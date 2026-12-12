@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分階段開發計畫 · DesignWeave</title>
+<meta name="description" content="先建立會揭露錯誤的測試，再決定需要多少指令、腳本和設計資料。每個階段都有前提、交付物與停止條件。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="規劃文件"><a href="index.html"><span>01</span>規劃總覽</a>
+<a href="architecture.html"><span>02</span>系統架構</a>
+<a href="roadmap.html" aria-current="page"><span>03</span>開發路線</a>
+<a href="evaluation.html"><span>04</span>驗收與實驗</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#pilot">先完成哪一件事</a>
+<a href="#stages">里程碑與決策條件</a>
+<a href="#data">設計資料與繁中檢索</a>
+<a href="#matrix">相容性與交付範圍</a></div>
+<a class="research" href="../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header><div class="meta"><span>03 / 04　ROADMAP</span><time datetime="2026-12-12">2026.12.12</time></div>
+<h1>分階段開發計畫</h1>
+<p class="intro">先建立會揭露錯誤的測試，再決定需要多少指令、腳本和設計資料。每個階段都有前提、交付物與停止條件。</p><div class="status"><b>研究提案</b> 尚未實作或評測</div></header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#pilot">先完成哪一件事</a>
+<a href="#stages">里程碑與決策條件</a>
+<a href="#data">設計資料與繁中檢索</a>
+<a href="#matrix">相容性與交付範圍</a></nav></details>
+<figure><figcaption>規劃順序　／　每階段先看驗證結果</figcaption><ol class="flow"><li><b>M0 – M1</b><span>量測與最小技能</span></li><li><b>M2 – M3</b><span>修復與設計延續</span></li><li><b>M4 – M5</b><span>相容與發布準備</span></li></ol></figure>
+<section id="pilot">
+<h2><span>03.1</span>先完成哪一件事</h2>
+<p>第一個可執行目標是<a href="evaluation.html#case-a">兩頁共用操作列</a>。選擇小型本機頁面以減少框架、帳號和連線對結果的干擾。先完成評分案例，再撰寫技能指令，才能辨認哪些錯誤本來就會發生。</p><ol class="steps"><li><h3>準備題目</h3><p>提供訂單頁、客戶頁、共用元件、長繁中標題和固定假資料。保存錯誤版本、人工確認的正確版本與起始提交。</p></li>
+<li><h3>校準評分</h3><p>讓正確版本通過，且各故障版本只要破壞必要條件就應被攔下。驗證輸出內容、次數、桌面排列與鍵盤路徑。</p></li>
+<li><h3>跑第一組對照</h3><p>用相同模型與預算跑無 Skill、只載入設計指令、加入重跑要求三組。每組各三次，共九次探索，記錄所有成功、失敗和未驗證案例。</p></li></ol>
+</section>
+<section id="stages">
+<h2><span>03.2</span>里程碑與決策條件</h2>
+<table><caption>各階段均待執行，M0–M5 是工作順序，不代表版本號或預定日期。</caption>
+<thead><tr><th scope="col">階段與前提</th><th scope="col">預計交付</th><th scope="col">如何決定是否前進</th></tr></thead>
+<tbody>
+<tr><th scope="row">M0　量測基準</th><td data-label="預計交付">一個可離線操作的雙頁範例、固定輸出、已知錯誤與獨立評分。</td><td data-label="如何決定是否前進">正確版本全過，原始缺陷和每種故障都因正確理由失敗。誤判時先修測試。</td></tr>
+<tr><th scope="row">M1　最小技能</th><td data-label="預計交付">M0 通過後，建立 SKILL.md、觸發題與可讀的驗收報告。</td><td data-label="如何決定是否前進">可被指定載入，能在審查時維持唯讀，必要證據不足時不誤報成功。用九次結果挑出下一個待改善項目。</td></tr>
+<tr><th scope="row">M2　複驗與修復</th><td data-label="預計交付">從 M1 重複漏掉的步驟中挑選自動化項目，保存每輪證據和停止原因。</td><td data-label="如何決定是否前進">在未參與調整的題目上與僅指令組比較。若回歸增加或效益不明，先查失敗紀錄，保留簡單方案。</td></tr>
+<tr><th scope="row">M3　建立與設計延續</th><td data-label="預計交付">加入新站、局部改版、審查、跨對話與文件衝突案例。</td><td data-label="如何決定是否前進">每類獨立判定。新站必要任務可操作，設計文件保留人工例外，審查零越界寫入。</td></tr>
+<tr><th scope="row">M4　檢索與相容</th><td data-label="預計交付">依 M3 的實際錯誤比較查表、別名、BM25，按使用需求擴充框架與宿主。</td><td data-label="如何決定是否前進">只保留有可重現收益的依賴。每個宣稱支援的組合有安裝、觸發、執行及移除紀錄。</td></tr>
+<tr><th scope="row">M5　發布準備</th><td data-label="預計交付">版本、變更紀錄、安裝範例、權限、限制、授權清單與重跑指南。</td><td data-label="如何決定是否前進">另一個乾淨環境可重建驗證，移除時保留使用者專案文件。未確認授權或未通過必要項目時暫緩發布。</td></tr>
+</tbody></table><div class="note"><strong>為什麼調整原本的順序</strong><p>早期構想先建大型設計資料庫，最後才做評測。現有工具已涵蓋多項相近功能，先測出實際失敗，才知道新增的資料、腳本或框架規則是否有用。</p></div>
+</section>
+<section id="data">
+<h2><span>03.3</span>設計資料與繁中檢索</h2>
+<p>知識分類先涵蓋風格、產業、色彩、字體、版型、元件、動效、無障礙及反例。每筆資料保留適用任務、語言別名、限制、原始來源、查閱日期與授權範圍。來源不明時只記錄研究線索，不納入散布內容。</p><table><caption>相關性由事先標註的可接受集合判定，允許多個合理選項。</caption>
+<thead><tr><th scope="col">比較方式</th><th scope="col">控制變因</th><th scope="col">判讀方法</th></tr></thead>
+<tbody>
+<tr><th scope="row">直接查表 → 加繁中別名</th><td data-label="控制變因">固定資料與題目，例如「後台／管理介面」、「購物車／結帳」。保留未見過的說法。</td><td data-label="判讀方法">分別記錄前三筆有合適結果的題數、無關結果和完全找不到的題數。</td></tr>
+<tr><th scope="row">加入 BM25 排序</th><td data-label="控制變因">沿用別名與相同候選，固定前三筆及輸入字數上限。</td><td data-label="判讀方法">比較召回、耗時、上下文用量和對實際設計的幫助。排序進步但成品退步時保留原方法。</td></tr>
+<tr><th scope="row">查無合適資料</th><td data-label="控制變因">加入跨領域及專案有特殊規則的題目。</td><td data-label="判讀方法">可明示缺資料，不能以外部建議覆蓋明確的本機規範。</td></tr>
+</tbody></table>
+</section>
+<section id="matrix">
+<h2><span>03.4</span>相容性與交付範圍</h2>
+<table><caption>目前未宣稱支援任何組合。</caption>
+<thead><tr><th scope="col">面向</th><th scope="col">先驗證</th><th scope="col">後續按需要擴充</th></tr></thead>
+<tbody>
+<tr><th scope="row">網頁技術</th><td data-label="先驗證">純 HTML、CSS、JavaScript 雙頁案例。</td><td data-label="後續按需要擴充">React、Next.js、Vue、Nuxt、Svelte。Tailwind 與 shadcn 另記為樣式或元件選項。</td></tr>
+<tr><th scope="row">宿主與系統</th><td data-label="先驗證">先以 Windows 上的 Codex 記錄版本與權限。</td><td data-label="後續按需要擴充">Claude Code、Cursor、其他系統。分開測試能否載入、呼叫工具及讀取資源。</td></tr>
+<tr><th scope="row">執行環境</th><td data-label="先驗證">本機 Chromium，固定字型、顯示比例、語系與資料。</td><td data-label="後續按需要擴充">Firefox、WebKit、觸控和實體裝置。Electron、Tauri 另立桌面案例，不能從網頁結果推論。</td></tr>
+<tr><th scope="row">分發與更新</th><td data-label="先驗證">乾淨副本、本機載入、相對路徑與斷網檢查。</td><td data-label="後續按需要擴充">再測 CLI 安裝、鎖定來源、升級、回退和移除。專案文件與測試證據不隨技能移除。</td></tr>
+</tbody></table><p>專案授權、是否需要獨立 CLI、外部服務和正式版本尚待確認。未確定項目不阻礙本機小型實驗。參考 <a href="../research/01-landscape.md">搜尋與審查（MD）</a>、<a href="../research/03-verification.md">評測與分發（MD）</a>。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="evaluation.html">驗收與實驗 →</a></footer>
+</main>
+</body>
+</html>

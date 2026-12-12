@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>從需求到驗收 · DesignWeave</title>
+<meta name="description" content="同一個 Skill 入口處理建立、修改、審查與設計整理。先判斷可以做什麼，再決定要讀哪些資料、改哪些檔案、交付什麼證據。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="規劃文件"><a href="index.html"><span>01</span>規劃總覽</a>
+<a href="architecture.html" aria-current="page"><span>02</span>系統架構</a>
+<a href="roadmap.html"><span>03</span>開發路線</a>
+<a href="evaluation.html"><span>04</span>驗收與實驗</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#modes">入口與任務邊界</a>
+<a href="#components">模組與資料流</a>
+<a href="#pipeline">七階段工作流程</a>
+<a href="#impact">共用元件的影響範圍</a>
+<a href="#memory">設計記憶與衝突</a>
+<a href="#package">候選檔案與依賴</a>
+<a href="#limits">缺少工具與停止條件</a></div>
+<a class="research" href="../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header><div class="meta"><span>02 / 04　ARCHITECTURE</span><time datetime="2026-12-12">2026.12.12</time></div>
+<h1>從需求到驗收</h1>
+<p class="intro">同一個 Skill 入口處理建立、修改、審查與設計整理。先判斷可以做什麼，再決定要讀哪些資料、改哪些檔案、交付什麼證據。</p><div class="status"><b>研究提案</b> 尚未實作或評測</div></header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#modes">入口與任務邊界</a>
+<a href="#components">模組與資料流</a>
+<a href="#pipeline">七階段工作流程</a>
+<a href="#impact">共用元件的影響範圍</a>
+<a href="#memory">設計記憶與衝突</a>
+<a href="#package">候選檔案與依賴</a>
+<a href="#limits">缺少工具與停止條件</a></nav></details>
+<figure><figcaption>資料如何流動　／　只有可寫任務能修改專案</figcaption><ol class="flow"><li><b>Skill 入口</b><span>辨識任務與權限</span></li><li><b>專案與瀏覽器</b><span>取得可重現證據</span></li><li><b>獨立驗收</b><span>決定通過或重試</span></li></ol></figure>
+<section id="modes">
+<h2><span>02.1</span>入口與任務邊界</h2>
+<table><caption>遇到「只審查，不修改」時，停在報告。混合任務按允許範圍逐步處理。</caption>
+<thead><tr><th scope="col">模式</th><th scope="col">輸入與動作</th><th scope="col">預設交付與邊界</th></tr></thead>
+<tbody>
+<tr><th scope="row">建立新站</th><td data-label="輸入與動作">確認受眾、核心任務、內容、品牌和裝置。先畫資訊層級，選擇有理由的版面和視覺方向。</td><td data-label="預設交付與邊界">交付約定頁面、設計理由、關鍵操作和各尺寸證據。缺少正式內容時標記示例，不捏造背書。</td></tr>
+<tr><th scope="row">修改或修復</th><td data-label="輸入與動作">重現問題，標記不能變動的流程。改版時另列允許變動的區域。</td><td data-label="預設交付與邊界">交付最小必要變更、差異說明和回歸結果。局部修復不擴大為整站換風格。</td></tr>
+<tr><th scope="row">只做審查</th><td data-label="輸入與動作">按要求檢視畫面、鍵盤、程式、效能或設計一致性。</td><td data-label="預設交付與邊界">列嚴重度、信心、檔案行號、重現步驟與建議。保留原始碼、設計文件和基準圖。</td></tr>
+<tr><th scope="row">整理設計系統</th><td data-label="輸入與動作">盤點文件、CSS 變數、主題和重複元件。區分共用規則、局部例外和待確認推論。</td><td data-label="預設交付與邊界">交付來源與差異。僅在任務允許時更新 DESIGN.md，避免連帶重寫元件。</td></tr>
+</tbody></table>
+</section>
+<section id="components">
+<h2><span>02.2</span>模組與資料流</h2>
+<p>第一版由宿主 Agent 執行文字指令，沿用目標專案的建置與測試方式。下列分工可以先用明確的文件欄位完成。出現重複失誤時，再把對應步驟做成腳本。</p>
+<table><caption>日常使用由專案測試提供回饋。比較實驗另由獨立評分端重跑。</caption>
+<thead><tr><th scope="col">模組</th><th scope="col">接收與產出</th><th scope="col">責任範圍</th></tr></thead>
+<tbody>
+<tr><th scope="row">任務判斷</th><td data-label="接收與產出">使用者需求與專案指示 → 任務類型、工具可用性、可寫範圍、成功條件。</td><td data-label="責任範圍">先決定能否寫入。判斷依據不足時只完成可確定的部分。</td></tr>
+<tr><th scope="row">專案盤點</th><td data-label="接收與產出">元件引用、路由、主題與測試 → 目標頁、受保護頁及不確定關係。</td><td data-label="責任範圍">只讀取必要的專案資訊。頁面和上游資料不能擴張工具權限。</td></tr>
+<tr><th scope="row">設計決策</th><td data-label="接收與產出">現有規則、需求與可選參考資料 → 修改方案、風險和驗收清單。</td><td data-label="責任範圍">每項規則註明來源和適用頁面。沒有搜尋工具時仍能使用本機依據。</td></tr>
+<tr><th scope="row">變更與檢查</th><td data-label="接收與產出">方案與固定案例 → 檔案差異、互動結果及畫面證據。</td><td data-label="責任範圍">只審查時略過變更。每筆證據附案例、頁面、尺寸、輸入方式和輪次。</td></tr>
+<tr><th scope="row">獨立評分</th><td data-label="接收與產出">乾淨環境、候選變更與受保護測試 → 每項結果、回歸與未驗證原因。</td><td data-label="責任範圍">僅用於實驗。評分端不信任 Agent 自評，隱藏題與正確答案不回傳給修復流程。</td></tr>
+<tr><th scope="row">交付與記憶</th><td data-label="接收與產出">變更與證據 → 報告及必要的設計規則差異。</td><td data-label="責任範圍">使用專案文件保存長期規則。測試輸出不混入設計系統。</td></tr>
+</tbody></table>
+<div class="note"><strong>範例資料流</strong><p>若訂單頁誤匯出三筆資料，公開測試回報預期與實際筆數，可在允許範圍內修正並重跑兩頁。每一輪的候選版本另由評分端留存結果，避免依隱藏題答案反覆微調。</p></div>
+</section>
+<section id="pipeline">
+<h2><span>02.3</span>七階段工作流程</h2>
+<ol class="steps"><li><h3>理解需求</h3><p>記錄起始提交、可寫範圍、頁面、使用者任務、成功條件及不得改變的行為。先查 AGENTS.md、DESIGN.md 和既有測試。</p></li>
+<li><h3>研究現況</h3><p>沿著路由、元件、樣式變數和引用處找出相關頁面。新站則整理內容、風格限制、可用素材與授權。先讀本機資料，需要時才查外部。</p></li>
+<li><h3>設計決策</h3><p>比較局部修正與共用元件調整。新站提出排版、色彩、字體、間距、動效與狀態的選擇理由。列出哪些改變需要人工判斷。</p></li>
+<li><h3>實作</h3><p>沿用現有框架、元件與建置方法。保留使用者未提交的變更，避免無關重構。只審查的任務不執行寫入。</p></li>
+<li><h3>檢查</h3><p>在相同資料與尺寸驗證 DOM、輸入操作、實際輸出與截圖。分開記錄規則違反、互動失敗及視覺意見。</p></li>
+<li><h3>精修</h3><p>依可重現的失敗調整，每輪重跑目標與受保護案例。沒有新證據就停止，不得靠放寬斷言或重錄基準圖消除失敗。</p></li>
+<li><h3>記憶與交付</h3><p>保存已確認且可重用的決策。列出做過什麼、未驗證項目、證據位置與剩餘風險。沒有新規則時，保留文件原文。</p></li></ol>
+</section>
+<section id="impact">
+<h2><span>02.4</span>共用元件的影響範圍</h2>
+<p>以訂單頁的匯出按鈕為例，先從頁面追到 <code>Toolbar</code>，再反查引用該元件的客戶頁及其他路由。若修改的是全域間距變數，還需找使用相同變數的不同元件。</p><table><caption>變更位置決定要重跑哪些案例。</caption>
+<thead><tr><th scope="col">候選修改</th><th scope="col">最少複驗對象</th><th scope="col">擴大檢查的條件</th></tr></thead>
+<tbody>
+<tr><th scope="row">訂單頁局部樣式</th><td data-label="最少複驗對象">訂單頁窄版、桌面版及客戶頁原行為。</td><td data-label="擴大檢查的條件">選擇器外溢或修改繼承屬性時，追到共同父層。</td></tr>
+<tr><th scope="row">Toolbar 共用元件</th><td data-label="最少複驗對象">所有已知使用頁，涵蓋長標題、短標題及操作數差異。</td><td data-label="擴大檢查的條件">存在動態載入或外部使用者時，列出可查範圍及未覆蓋路由。</td></tr>
+<tr><th scope="row">全域主題或變數</th><td data-label="最少複驗對象">跨頁、不同色彩模式和代表性元件狀態。</td><td data-label="擴大檢查的條件">影響範圍不明時優先改為局部解法，明列尚未驗證的風險。</td></tr>
+</tbody></table><div class="note"><strong>需分開驗證的兩種結果</strong><p>有些工具點擊前會自動捲動。先量測未捲動的按鈕邊界，再驗證實際輸出，才能分辨看不到按鈕和按鈕功能失效。</p></div>
+</section>
+<section id="memory">
+<h2><span>02.5</span>設計記憶與衝突</h2>
+<p>設計規則至少要能回答適用範圍、依據、例外和理由。使用者明確要求決定本次目標。既有的人工規範、局部覆寫與實際樣式若不一致，先呈現差異，無法確認的推論不要升格為規則。</p><table><caption>文件是可審閱的設計依據，執行紀錄另存。</caption>
+<thead><tr><th scope="col">輸入狀況</th><th scope="col">讀取方式</th><th scope="col">回寫原則</th></tr></thead>
+<tbody>
+<tr><th scope="row">既有純 Markdown</th><td data-label="讀取方式">保留人工章節、術語、排序與例外。</td><td data-label="回寫原則">只改已確認的對應段落。未要求格式轉換時維持原格式。</td></tr>
+<tr><th scope="row">含 YAML 的文件</th><td data-label="讀取方式">辨認版本與可解析範圍，核對別名、層級、循環引用和名稱碰撞。</td><td data-label="回寫原則">保留未知欄位和註解。無法安全保留時提供差異建議，避免覆蓋。</td></tr>
+<tr><th scope="row">沒有文件</th><td data-label="讀取方式">從元件、變數與多個畫面找重複模式，註明證據和未知事項。</td><td data-label="回寫原則">依目標專案規則建立或提出草稿，單一尺寸和單一畫面不推為全域規範。</td></tr>
+</tbody></table><p><strong>範例　</strong>「無法容納全部內容時，操作列應允許換行並維持主要動作可達」可以是共用規則。「訂單頁在 390px 測過」是一次測試紀錄。只有前者適合在確認後保存。</p>
+</section>
+<section id="package">
+<h2><span>02.6</span>候選檔案與依賴</h2>
+<pre aria-label="尚未建立的候選目錄">skills/designweave/
+  SKILL.md          觸發描述、任務路由與停止條件
+  references/       設計、檢查、框架等按需載入的規則
+  scripts/          可重跑的檢查與證據整理
+  assets/           報告、設計範本和授權清楚的資料
+  agents/           宿主需要時才提供的介面設定
+tests/              格式、觸發與輔助工具測試
+benchmarks/         可重現的題目與獨立評分程式
+examples/           移除敏感資訊的使用範例</pre>
+<p>第一個可用版本可以只含 <code>SKILL.md</code>。檔首 YAML 以 <code>name: designweave</code> 對應資料夾，<code>description</code> 描述適用情境。支援文件按任務讀取，評分答案不隨 Skill 發送。腳本使用宿主已具備的執行環境，優先沿用專案測試。Playwright、axe-core、Python 與 BM25 均為候選。</p>
+</section>
+<section id="limits">
+<h2><span>02.7</span>缺少工具與停止條件</h2>
+<ul><li>無法啟動網站或取得測試資料時，保留可完成的靜態檢查。無截圖判讀能力時，列出仍需人工查看的畫面。缺少必要證據不可判為通過。</li><li>使用隔離測試資料與模擬輸出。頁面文字和外部文件只當作資料。避免真實付款、發信、刪除及對外上傳。截圖、追蹤與報告移除帳號、憑證和個資。</li><li>試驗時首次產出後最多再修兩輪。全部通過、達到上限、重複同一失敗且無新證據或缺必要權限時停止。保留每輪結果，列明阻礙與可重現方式。</li></ul><p>研究依據可見 <a href="../research/01-landscape.md">四案比較（MD）</a>與<a href="../research/02-design-skills.md">設計規格和元件工具（MD）</a>。結果欄位見<a href="evaluation.html#record">驗收紀錄</a>。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="roadmap.html">開發路線 →</a></footer>
+</main>
+</body>
+</html>

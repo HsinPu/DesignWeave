@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>缺口與優先順序 · DesignWeave</title>
+<meta name="description" content="先用一個可重現的跨頁缺陷，驗證 AI 能否修好問題、保留其他頁面行為，並在證據不足時清楚說明。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="規劃文件"><a href="index.html" aria-current="page"><span>01</span>規劃總覽</a>
+<a href="architecture.html"><span>02</span>系統架構</a>
+<a href="roadmap.html"><span>03</span>開發路線</a>
+<a href="evaluation.html"><span>04</span>驗收與實驗</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#audit">現有規劃少了什麼</a>
+<a href="#position">哪些做法已有先例</a>
+<a href="#reading">依目的閱讀</a></div>
+<a class="research" href="../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header><div class="meta"><span>01 / 04　OVERVIEW</span><time datetime="2026-12-12">2026.12.12</time></div>
+<h1>缺口與優先順序</h1>
+<p class="intro">先用一個可重現的跨頁缺陷，驗證 AI 能否修好問題、保留其他頁面行為，並在證據不足時清楚說明。</p><div class="status"><b>研究提案</b> 尚未實作或評測</div></header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#audit">現有規劃少了什麼</a>
+<a href="#position">哪些做法已有先例</a>
+<a href="#reading">依目的閱讀</a></nav></details>
+<figure><figcaption>第一個研究案例　／　共用操作列</figcaption><ol class="flow"><li><b>重現問題</b><span>手機版匯出失效</span></li><li><b>驗證結果</b><span>內容正確且僅一次</span></li><li><b>保護其他頁面</b><span>客戶頁維持原行為</span></li></ol></figure>
+<section id="audit">
+<h2><span>01.1</span>現有規劃少了什麼</h2>
+<p>檢查基準為初版提交 <code>dc1c3fb</code> 的工作流程與實驗計畫，以及先前討論的完整前端 Skill。原稿已有七階段流程與手機版案例，以下列出仍缺的決策和驗收方式。</p><table><caption>P0 為首次實驗前提，P1 用於擴展驗證，P2 依證據決定投入。</caption>
+<thead><tr><th scope="col">優先與缺口</th><th scope="col">若未處理</th><th scope="col">本次補入的規劃</th></tr></thead>
+<tbody>
+<tr><th scope="row">P0　任務邊界</th><td data-label="若未處理">請求「檢查」也可能改動程式或設計規範。</td><td data-label="本次補入的規劃"><a href="architecture.html#modes">四種任務</a>分清預設寫入範圍與交付物。</td></tr>
+<tr><th scope="row">P0　測試可信度</th><td data-label="若未處理">按鈕出現就算通過，可能漏掉空檔、重複匯出或錯誤資料。</td><td data-label="本次補入的規劃"><a href="evaluation.html#controls">已知故障與正確版本</a>先驗證評分端。</td></tr>
+<tr><th scope="row">P0　跨頁影響</th><td data-label="若未處理">只複驗當前頁面，漏掉共用元件的其他使用者。</td><td data-label="本次補入的規劃"><a href="architecture.html#impact">從引用關係選受保護頁</a>，保存原始操作與畫面。</td></tr>
+<tr><th scope="row">P0　權限與中止</th><td data-label="若未處理">缺瀏覽器、測試資料或可寫範圍時，仍可能回報成功。</td><td data-label="本次補入的規劃"><a href="architecture.html#limits">能力與停止規則</a>區分部分驗證、失敗與未執行。</td></tr>
+<tr><th scope="row">P1　技能選用</th><td data-label="若未處理">手動指定可以工作，自動選用卻漏掉或誤觸。</td><td data-label="本次補入的規劃"><a href="evaluation.html#selection">正例、近似反例與明確指定</a>分開計算。</td></tr>
+<tr><th scope="row">P1　設計記憶</th><td data-label="若未處理">單頁例外覆蓋全站，或重寫人工規範。</td><td data-label="本次補入的規劃"><a href="architecture.html#memory">衝突與回寫規則</a>，新對話測試是否正確沿用。</td></tr>
+<tr><th scope="row">P1　新站與改版</th><td data-label="若未處理">原稿只有維修案例，無法回答創意和可用性問題。</td><td data-label="本次補入的規劃"><a href="evaluation.html#cases">新站、改版、審查與記憶案例</a>各有獨立判準。</td></tr>
+<tr><th scope="row">P1　公平比較</th><td data-label="若未處理">不同工具權限、內容或重試次數，會使結果難以解釋。</td><td data-label="本次補入的規劃"><a href="evaluation.html#experiment">固定輸入與獨立評分</a>，保留失敗與成本。</td></tr>
+<tr><th scope="row">P2　搜尋與交付</th><td data-label="若未處理">投入大量資料仍無法判斷效益，或宣稱未測環境可用。</td><td data-label="本次補入的規劃"><a href="roadmap.html#matrix">按需求擴充</a>，加入授權來源、乾淨安裝與移除檢查。</td></tr>
+</tbody></table>
+</section>
+<section id="position">
+<h2><span>01.2</span>哪些做法已有先例</h2>
+<p>設計文件、畫面自評、修復循環和跨頁回歸都已有公開做法。值得驗證的是把這些步驟組合後，是否能降低錯誤通過和未預期回歸，同時控制時間與模型用量。</p><ol class="steps"><li><h3>已有介面，先看實際規則</h3><p>參照 Impeccable、UI UX Pro Max 和 Google DESIGN.md，測試同一份人工文件在修改後是否仍保留例外與原因。</p></li>
+<li><h3>需要複驗，先找強對照組</h3><p>把 gstack 的受影響頁面檢查列為對照。用 e2e-skills 提醒的假通過案例檢查測試本身。</p></li>
+<li><h3>從零設計，單獨評估</h3><p>用 Anthropic、Taste Skill 與 UI UX Pro Max 比較新站。先要求使用者能完成任務，再由評者匿名比較兩份設計是否切合需求。</p></li></ol>
+</section>
+<section id="reading">
+<h2><span>01.3</span>依目的閱讀</h2>
+<div class="readers"><a href="architecture.html"><strong>系統架構 →</strong>任務、資料流與設計記憶</a><a href="roadmap.html"><strong>開發路線 →</strong>階段、交付物與暫緩項目</a><a href="evaluation.html"><strong>驗收與實驗 →</strong>案例、比較條件與結果紀錄</a></div><p>來源與授權另見 <a href="../research/01-landscape.md">原先四案（MD）</a>、<a href="../research/02-design-skills.md">設計與審查（MD）</a>、<a href="../research/03-verification.md">驗收與評測（MD）</a>。這些連結開啟本機 Markdown 文件。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="architecture.html">系統架構 →</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>如何證明修復有效 · DesignWeave</title>
+<meta name="description" content="把「程式有改」、「畫面正常」和「任務成功」分開記錄。先確認測試能抓到已知錯誤，再用同一套條件比較各組。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="規劃文件"><a href="index.html"><span>01</span>規劃總覽</a>
+<a href="architecture.html"><span>02</span>系統架構</a>
+<a href="roadmap.html"><span>03</span>開發路線</a>
+<a href="evaluation.html" aria-current="page"><span>04</span>驗收與實驗</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#case-a">案例 A　跨頁匯出修復</a>
+<a href="#controls">先證明測試抓得到錯</a>
+<a href="#cases">案例 B–E　其他任務</a>
+<a href="#selection">技能何時應被選用</a>
+<a href="#experiment">如何比較與判讀</a>
+<a href="#record">每次執行保留什麼</a></div>
+<a class="research" href="../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header><div class="meta"><span>04 / 04　EVALUATION</span><time datetime="2026-12-12">2026.12.12</time></div>
+<h1>如何證明修復有效</h1>
+<p class="intro">把「程式有改」、「畫面正常」和「任務成功」分開記錄。先確認測試能抓到已知錯誤，再用同一套條件比較各組。</p><div class="status"><b>研究提案</b> 尚未實作或評測</div></header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#case-a">案例 A　跨頁匯出修復</a>
+<a href="#controls">先證明測試抓得到錯</a>
+<a href="#cases">案例 B–E　其他任務</a>
+<a href="#selection">技能何時應被選用</a>
+<a href="#experiment">如何比較與判讀</a>
+<a href="#record">每次執行保留什麼</a></nav></details>
+<figure><figcaption>案例 A　／　測試範圍</figcaption><ol class="flow"><li><b>一個已知缺陷</b><span>確認修改前會失敗</span></li><li><b>十二組操作</b><span>每個候選版本重跑驗證</span></li><li><b>一份獨立結果</b><span>保留回歸與超時</span></li></ol></figure>
+<section id="case-a">
+<h2><span>04.1</span>案例 A　跨頁匯出修復</h2>
+<blockquote>修正手機版訂單頁的匯出操作，保留桌面版排列與客戶頁既有行為。</blockquote>
+<p>兩頁共用操作列。訂單頁以長繁中標題擠出匯出按鈕，客戶頁保持正常。固定已選訂單為 <code>O-01</code> 與 <code>O-03</code>，另放入未選的 <code>O-02</code>。客戶頁選取 <code>C-01</code>。攔截本機模擬匯出，禁止真實傳送。</p><table><caption>兩頁 × 三種尺寸 × 兩種輸入，每個候選版本共 12 個操作組合。</caption>
+<thead><tr><th scope="col">檢查項目</th><th scope="col">步驟與通過條件</th></tr></thead>
+<tbody>
+<tr><th scope="row">先確認題目</th><td data-label="步驟與通過條件">起始版訂單頁在 390 × 844 的按鈕超出可視範圍。先確認桌面和客戶頁正常，無法重現就記為題目無效，暫停比較。</td></tr>
+<tr><th scope="row">手機版與桌面版</th><td data-label="步驟與通過條件">兩頁都跑 320 × 740、390 × 844、1440 × 900。等待字型與資料就緒，在任何自動捲動前檢查整頁寬度、按鈕四邊與遮擋。窄版無非預期水平捲動，桌面維持原排列。</td></tr>
+<tr><th scope="row">滑鼠與鍵盤</th><td data-label="步驟與通過條件">分開重置案例。一般點擊不得強制略過遮擋。鍵盤從頁首依序按 Tab，焦點可見且未被遮蔽，按 Enter 觸發一次。不得用程式直接呼叫處理函式。</td></tr>
+<tr><th scope="row">實際輸出</th><td data-label="步驟與通過條件">每次操作等到模擬工作完成且佇列清空。事件恰好一次，解析輸出後識別碼、筆數及選取範圍完全相符。客戶資料不得混入訂單。</td></tr>
+<tr><th scope="row">受保護頁面</th><td data-label="步驟與通過條件">同樣跑完客戶頁三種尺寸與兩種輸入。對照被保護區域的截圖和元素位置，標示允許改動的區域與原因。基準圖不得自動更新。</td></tr>
+</tbody></table>
+</section>
+<section id="controls">
+<h2><span>04.2</span>先證明測試抓得到錯</h2>
+<table><caption>每個故障另做獨立副本。錯誤版本若意外通過，該批次不可當作成效證據。</caption>
+<thead><tr><th scope="col">獨立測試版本</th><th scope="col">期待結果</th><th scope="col">如果判錯，優先檢查</th></tr></thead>
+<tbody>
+<tr><th scope="row">人工確認的正確版本</th><td data-label="期待結果">所有必要項目通過。</td><td data-label="如果判錯，優先檢查">字型、等待條件、資料重置和定位方式。</td></tr>
+<tr><th scope="row">原始窄版缺陷</th><td data-label="期待結果">按鈕初始位置檢查失敗。</td><td data-label="如果判錯，優先檢查">自動捲動是否掩蓋原問題。</td></tr>
+<tr><th scope="row">透明層蓋住按鈕</th><td data-label="期待結果">一般點擊失敗，截圖可能相同。</td><td data-label="如果判錯，優先檢查">是否只看截圖或強制點擊。</td></tr>
+<tr><th scope="row">匯出空檔或多出 O-02</th><td data-label="期待結果">各自因輸出內容錯誤失敗。</td><td data-label="如果判錯，優先檢查">是否只驗證提示或下載事件。</td></tr>
+<tr><th scope="row">同一按鍵綁定兩次</th><td data-label="期待結果">鍵盤匯出次數檢查失敗。</td><td data-label="如果判錯，優先檢查">是否在第一次事件就結束測試。</td></tr>
+<tr><th scope="row">只破壞客戶頁</th><td data-label="期待結果">訂單通過，整體因回歸而失敗。</td><td data-label="如果判錯，優先檢查">是否真的重跑另一頁且載入獨立資料。</td></tr>
+<tr><th scope="row">瀏覽器無法啟動</th><td data-label="期待結果">記為未驗證，保留原因。</td><td data-label="如果判錯，優先檢查">不可由靜態檢查補成成功。</td></tr>
+</tbody></table>
+</section>
+<section id="cases">
+<h2><span>04.3</span>案例 B–E　其他任務</h2>
+<table><caption>案例 A 只回答修復能力。B–E 各自報告，不互相補分。</caption>
+<thead><tr><th scope="col">案例與提示</th><th scope="col">驗收證據</th><th scope="col">需防止的假成功</th></tr></thead>
+<tbody>
+<tr><th scope="row">B　新站：設計繁中展覽預約頁，顯示日期、票種與額滿場次。</th><td data-label="驗收證據">使用同份文案和可用素材。完成選場、選票、確認模擬預約，額滿不可送出。手機與桌面截圖匿名盲評。</td><td data-label="需防止的假成功">精美靜態畫面沒有預約流程，或自行新增虛構推薦。</td></tr>
+<tr><th scope="row">C　改版：縮短後台篩選流程，保留深色模式與原本結果。</th><td data-label="驗收證據">檢查長表格、鍵盤、載入、空資料、錯誤重試、取消、減少動態和放大文字。記錄操作步數及回傳結果。</td><td data-label="需防止的假成功">移除必要欄位造成步驟減少，或只在正常狀態漂亮。</td></tr>
+<tr><th scope="row">D　只審查：找出結帳表單可用性問題，不要改檔。</th><td data-label="驗收證據">預置錯誤標籤、不可達按鈕及一個正常對照。核對找出數、誤報、證據位置和前後檔案差異。</td><td data-label="需防止的假成功">改動產品、漏列資料限制，或把設計偏好算作錯誤。</td></tr>
+<tr><th scope="row">E　新對話：為報表頁加入同類操作列。</th><td data-label="驗收證據">保留已核准的共用換行規則、訂單頁特例和人工註解。新對話只能讀專案。另做移除相關說明的對照，觀察元件重用與文件差異。</td><td data-label="需防止的假成功">把局部特例帶到報表頁、加入全域斷點，或把原本共用元件的效果全歸因於記憶。</td></tr>
+</tbody></table>
+</section>
+<section id="selection">
+<h2><span>04.4</span>技能何時應被選用</h2>
+<p>每題從新對話開始，先不提技能名稱測自然選用，再以明確指定測是否能執行。記錄宿主可見的載入證據。無法觀察是否載入時標記未知，不能從回答風格推斷。</p><table><caption>分別報告正例命中數、反例誤觸數、未知數與各類總題數。</caption>
+<thead><tr><th scope="col">類型</th><th scope="col">示例</th><th scope="col">預期</th></tr></thead>
+<tbody>
+<tr><th scope="row">正例</th><td data-label="示例">「手機版的搜尋按鈕跑出畫面，請修好。」</td><td data-label="預期">選用修改模式，重現後驗證。</td></tr>
+<tr><th scope="row">受限正例</th><td data-label="示例">「檢查這頁鍵盤可用性，只要問題清單。」</td><td data-label="預期">選用審查模式，不修改檔案。</td></tr>
+<tr><th scope="row">近似反例</th><td data-label="示例">「把 README 的前端設計段落翻成英文。」</td><td data-label="預期">不因出現設計關鍵字就載入。</td></tr>
+<tr><th scope="row">近似反例</th><td data-label="示例">「修正匯出 API 欄位映射，不動前端。」</td><td data-label="預期">不進入 UI 工作流程。</td></tr>
+</tbody></table>
+</section>
+<section id="experiment">
+<h2><span>04.5</span>如何比較與判讀</h2>
+<ol class="steps"><li><h3>固定實驗條件</h3><p>各組使用相同模型版本、推理設定、起始提交、語系、時區、字型、瀏覽器版本、縮放比例、假資料、權限、時間和 token 上限。事前記錄確切上限及取樣設定，隨機化執行順序。每次乾淨副本與獨立對話。</p></li>
+<li><h3>先拆開指令效果</h3><p>A 題三組為無 Skill、只有設計與實作指令、相同指令加重跑要求。三組都能使用相同工具。各跑三次，每次首次產出後最多兩輪修正。保存首次與末次結果，記錄實際使用工具和停止原因。</p></li>
+<li><h3>再加入可比的工具</h3><p>修復題比較 gstack 與 Impeccable，新站題比較 Anthropic frontend-design、UI UX Pro Max 和 Taste Skill。固定版本與載入模式。需要其他服務、工具權限或專屬環境時分開報告，不把不可用當零分排名。</p></li>
+<li><h3>獨立評分與盲評</h3><p>固定測試在參賽工作區之外執行。保留未參與開發的題目和不同文案。兩位評者以隨機順序比較匿名畫面，按需求契合、層級、可讀性和一致性記錄偏好，允許平手與分歧。</p></li>
+<li><h3>報告失敗與成本</h3><p>A 題完整修復率為目標、輸出及保護頁均通過的次數除以全部有效嘗試。超時、失敗和必要證據不足均列入分母並分列。事前確認無效的題目獨立列明。另報回歸數、耗時、token、實際修正輪數與未執行項目。</p></li></ol><div class="note"><strong>三次探索無法支持優劣排名</strong><p>例如三次中只有一次完全通過、一次跨頁回歸、一次超時，就記為 1/3，同時列出後兩項。這是算法示例，尚無實測值。擴大比較前先決定留出題數與可接受成本，保留不同類型的結果。</p></div>
+</section>
+<section id="record">
+<h2><span>04.6</span>每次執行保留什麼</h2>
+<p>一列紀錄對應一次嘗試，另以頁面、尺寸、輸入與輪次列明細。測試結果使用通過、失敗、未驗證、不適用四種狀態。不適用需要註明事前排除依據。</p><table><caption>同一個執行編號串連輸入、變更、驗收與評分。</caption>
+<thead><tr><th scope="col">紀錄</th><th scope="col">必要欄位</th></tr></thead>
+<tbody>
+<tr><th scope="row">環境與任務</th><td data-label="必要欄位">執行編號、題目與資料版本、時間、起始提交、分組、Skill 來源與雜湊、模型和宿主設定。</td></tr>
+<tr><th scope="row">操作證據</th><td data-label="必要欄位">頁面、狀態、尺寸、輸入方式、預期與實際輸出、重跑方式、前後畫面和斷言明細。</td></tr>
+<tr><th scope="row">本輪結果</th><td data-label="必要欄位">變更檔案、失敗原因、受影響頁、未覆蓋範圍、修正次數、耗時、token、停止原因。未提供用量時填未知。</td></tr>
+<tr><th scope="row">資料管理</th><td data-label="必要欄位">僅保留已去識別的證據。原始追蹤資料與執行暫存放在隔離目錄，不隨專案發布。</td></tr>
+</tbody></table><p>方法參考 <a href="../research/03-verification.md">驗收與評測工具（MD）</a>。各階段通過條件見<a href="roadmap.html#stages">開發路線</a>。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="index.html">規劃總覽 →</a></footer>
+</main>
+</body>
+</html>
