@@ -2,11 +2,11 @@
 
 DesignWeave 是給程式助手使用的前端設計 Skill。它能依現有設計規範建立或修改介面，協助重現操作問題、檢查其他頁面有沒有受到影響，也能只審查、列出證據，或整理專案的 `DESIGN.md`。
 
-**1.1.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫提案](docs/planning/cases/index.html)
+**1.2.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫提案](docs/planning/cases/index.html)
 
 ## 快速開始
 
-只想使用 Skill 時，解壓縮 `DesignWeave-1.1.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
+只想使用 Skill 時，解壓縮 `DesignWeave-1.2.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
 
 重新載入宿主或開新對話後，可直接指定技能。文字指令不需要 npm，實際操作能力依宿主工具和權限而定。
 
@@ -19,7 +19,7 @@ DesignWeave 是給程式助手使用的前端設計 Skill。它能依現有設�
 
 ## 用原始碼包管理安裝
 
-若需要升級和回退，選用 `DesignWeave-1.1.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
+若需要升級和回退，選用 `DesignWeave-1.2.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
 
 ```sh
 node tools/install.mjs install "../my-project"
@@ -41,6 +41,14 @@ node tools/install.mjs status "../my-project"
 ### 查詢設計建議
 
 在來源根目錄試用 `node skills/designweave/scripts/search.mjs "售罄票券顏色太淡"`。安裝後從目標專案執行時，把 `skills/designweave` 換成 `.agents/skills/designweave`。文字上限 160 字，離線回傳最多三筆建議、來源及限制。若專案已有明確規則，優先遵守該規則。傳入 `--project-rule` 可跳過建議。
+
+### 離線找設計案例
+
+```sh
+node skills/designweave/scripts/cases.mjs "手機版陶藝工作坊報名，按地點篩選，查詢失敗可重試，選場時辨識額滿，核對材料費，返回保留選擇，淺色"
+```
+
+輸出為本機 JSON。上例依序選用展覽預約的場次、購物袋的費用明細與訂單篩選的重試。每案提供採用限制、命中理由和可追查的狀態。裝置、動作與排除條件可用 [JSON 格式](skills/designweave/references/cases.md) 指定。工具唯讀，不需要第三方相依套件。只有摘要時不能當成看過原作。
 
 ### 重跑前端驗收
 
@@ -97,6 +105,7 @@ npm test
 python -m pip install -r tools/requirements.txt
 python tools/library.py check
 npm run test:library
+npm run check:catalog
 python tools/library.py capture .artifacts/review-01
 python tools/library.py verify .artifacts/review-01
 ```

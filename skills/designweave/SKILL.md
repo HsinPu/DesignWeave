@@ -3,7 +3,7 @@ name: designweave
 description: "Design, implement, repair, or review web interfaces, responsive layouts, UI accessibility and project design systems. 適用於前端頁面設計、手機排版修復、介面審查與 DESIGN.md 整理。Skip documentation-only translations and backend-only changes."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # DesignWeave
@@ -24,6 +24,8 @@ metadata:
 優先套用目標專案已核准的規則。遇到尚無決策依據的設計問題，且宿主允許使用 Node.js 時，可用 [search.mjs](scripts/search.mjs) 查詢離線建議，例如 `node SKILL/scripts/search.mjs "售罄票券顏色太淡"`。將 SKILL 換成此技能所在的實際目錄。查詢最多 160 字，一次問一個問題，從前三筆結果核對任務、來源與限制。
 
 已有明確規則時略過查詢。自動化流程可傳入 `--project-rule` 跳過推薦。查無結果時沿用專案證據，明示未知事項，不能把搜尋結果當成使用者決定。沒有 Node.js 時可依任務直接讀[原創建議](assets/catalog.json)。
+
+要找可操作範例時，讀[案例查詢](references/cases.md)，用 [cases.mjs](scripts/cases.mjs) 查詢任務動作和使用限制。只有摘要時，不能宣稱檢視過原作。
 
 ## 驗證與交付
 

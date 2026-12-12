@@ -17,3 +17,4 @@
 - 在乾淨副本執行 npm test、npm run check:host、npm run test:release、npm run build 及 `python tools/release.py --verify`。若含 React 驗收，傳入 --react。dist/ 僅存本機成品。
 
 - library/cases/<id>/case.json 引用 examples/<id>/ 唯一原作。先以 review 狀態跑 tools/library.py capture，檢查每張狀態圖與權利後才 approve。修改核准內容要升案例版本。只提交核准摘要，原始圖留在 .artifacts/。詞表語意變更要同步重審。
+- `library/catalog.json` 管理目錄版本與撤回清單。發布新內容前升目錄版，執行 `python tools/catalog.py` 編目，再以 `npm run check:catalog` 驗證。切勿手改 Skill 的 cases.json 或鎖檔。
