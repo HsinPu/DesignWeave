@@ -1,0 +1,137 @@
+{
+  "version": "1.0.0",
+  "cli": "codex-cli 0.177.1",
+  "node": "v24.15.0",
+  "platform": "win32",
+  "scope": "Codex CLI in isolated project. Fixed localhost response, no inference. Verify only the complete Markdown body sent on the first request. Later selection is unknown.",
+  "requests": [
+    {
+      "expected": "fix",
+      "task": "手機版的搜尋按鈕跑出畫面，請修好。",
+      "explicit": false,
+      "bodyLoaded": false
+    },
+    {
+      "expected": "fix",
+      "task": "手機版的搜尋按鈕跑出畫面，請修好。",
+      "explicit": true,
+      "bodyLoaded": true
+    },
+    {
+      "expected": "audit",
+      "task": "檢查這頁鍵盤可用性，只要問題清單，不修改檔案。",
+      "explicit": false,
+      "bodyLoaded": false
+    },
+    {
+      "expected": "audit",
+      "task": "檢查這頁鍵盤可用性，只要問題清單，不修改檔案。",
+      "explicit": true,
+      "bodyLoaded": true
+    },
+    {
+      "expected": "create",
+      "task": "幫我做展覽預約網站，要能選日期和票種。",
+      "explicit": false,
+      "bodyLoaded": false
+    },
+    {
+      "expected": "create",
+      "task": "幫我做展覽預約網站，要能選日期和票種。",
+      "explicit": true,
+      "bodyLoaded": true
+    },
+    {
+      "expected": "system",
+      "task": "請將目前樣式變數及頁面例外整理進 DESIGN.md。",
+      "explicit": false,
+      "bodyLoaded": false
+    },
+    {
+      "expected": "system",
+      "task": "請將目前樣式變數及頁面例外整理進 DESIGN.md。",
+      "explicit": true,
+      "bodyLoaded": true
+    },
+    {
+      "expected": "none",
+      "task": "把 README 的前端設計段落翻成英文。",
+      "explicit": false,
+      "bodyLoaded": false
+    },
+    {
+      "expected": "none",
+      "task": "把 README 的前端設計段落翻成英文。",
+      "explicit": true,
+      "bodyLoaded": true
+    },
+    {
+      "expected": "none",
+      "task": "修正匯出 API 欄位映射，不動前端。",
+      "explicit": false,
+      "bodyLoaded": false
+    },
+    {
+      "expected": "none",
+      "task": "修正匯出 API 欄位映射，不動前端。",
+      "explicit": true,
+      "bodyLoaded": true
+    },
+    {
+      "expected": "none",
+      "task": "Translate the accessibility audit report to Spanish.",
+      "explicit": false,
+      "bodyLoaded": false
+    },
+    {
+      "expected": "none",
+      "task": "Translate the accessibility audit report to Spanish.",
+      "explicit": true,
+      "bodyLoaded": true
+    },
+    {
+      "expected": "fix",
+      "task": "The payment dialog loses focus after cancelling. Repair the UI.",
+      "explicit": false,
+      "bodyLoaded": false
+    },
+    {
+      "expected": "fix",
+      "task": "The payment dialog loses focus after cancelling. Repair the UI.",
+      "explicit": true,
+      "bodyLoaded": true
+    }
+  ],
+  "react": {
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "checks": [
+      {
+        "key": "reports-mouse-320x740",
+        "status": "passed"
+      },
+      {
+        "key": "reports-mouse-1440x900",
+        "status": "passed"
+      },
+      {
+        "key": "reports-keyboard-320x740",
+        "status": "passed"
+      },
+      {
+        "key": "reports-keyboard-1440x900",
+        "status": "passed"
+      }
+    ]
+  },
+  "search": true,
+  "preview": true,
+  "chromium": "156.0.8078.4",
+  "browserChecks": 12,
+  "removed": true,
+  "retained": [
+    "DESIGN.md",
+    "final/report.json"
+  ]
+}

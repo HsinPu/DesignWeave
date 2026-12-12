@@ -32,10 +32,15 @@ export function validate(plan) {
   check(Array.isArray(plan.cases)&&plan.cases.length,'No cases')
   const names = new Set()
   for (const c of plan.cases) {
-    fields(c,['id','path','protect','protectWidths','ready','see','steps','events'])
+    fields(c,['id','path','query','protect','protectWidths','ready','see','steps','events'])
     check(name(c.id)&&!names.has(c.id),'Invalid or duplicate case id')
     names.add(c.id)
-    check(localPath(c.path) && (!plan.files||plan.files.includes(c.path)), 'Invalid fixture path')
+    check((plan.origin && c.path==='/') || (localPath(c.path) &&
+      (!plan.files||plan.files.includes(c.path))), 'Invalid fixture path')
+    if(c.query!==undefined){
+      check(c.query && typeof c.query==='object' && !Array.isArray(c.query) &&
+        Object.entries(c.query).every(([key,value])=>name(key)&&typeof value==='string'),'Invalid query parameters')
+    }
     check(c.protect===undefined||typeof c.protect==='boolean','Invalid protect flag')
     if (c.protectWidths!==undefined) check(!c.protect && Array.isArray(c.protectWidths) &&
       c.protectWidths.length && c.protectWidths.every(w=>plan.sizes.some(size=>size[0]===w)),
@@ -198,6 +203,29 @@ async function scenario(browser,plan,c,[width,height],files,dir,base,baseline) {
     const page=await context.newPage()
     page.setDefaultTimeout(timeout)
     page.on('pageerror',()=>fail('page-error'))
+    const missing=new Set()
+    const resource=request=>{
+      const kind=request.resourceType()
+      if (['document','script','stylesheet','image','font'].includes(kind)) missing.add(kind)
+    }
+    // A page can still show the expected words when all its styles are missing.
+    // Keep resource types only. URLs may contain query parameters or local paths.
+    page.on('requestfailed',resource)
+    page.on('response',response=>{
+      if(response.status()>=400)resource(response.request())
+    })
+    async function checkAssets(){
+      const issues=await page.evaluate(()=>{
+        const out=[]
+        if([...document.querySelectorAll('link[rel~="stylesheet"]')].some(el=>
+          !el.disabled && !el.relList.contains('alternate') && (!el.media||matchMedia(el.media).matches) && !el.sheet))
+          out.push('stylesheet')
+        if([...document.images].some(el=>el.currentSrc && el.complete && el.naturalWidth===0))
+          out.push('image')
+        return out
+      })
+      for(const kind of issues)missing.add(kind)
+    }
     const events=new Map(Object.keys(c.events||{}).map(e=>[e,[]]))
     if (events.size) {
       await page.exposeFunction('__dwEvent',(name,detail)=>{events.get(name)?.push(detail)})
@@ -205,7 +233,10 @@ async function scenario(browser,plan,c,[width,height],files,dir,base,baseline) {
         for (const type of names) document.addEventListener(type,e=>window.__dwEvent(type,e.detail))
       },[...events.keys()])
     }
-    const response=await page.goto(origin+'/'+c.path,{waitUntil:'load'})
+    const target=new URL(c.path==='/'?origin:origin+'/'+c.path)
+    if(c.query)target.search=new URLSearchParams(c.query).toString()
+    check(target.origin===origin,'Unexpected page origin')
+    const response=await page.goto(target.href,{waitUntil:'load'})
     check(response?.ok(),'Page did not load')
     if (c.ready) await page.locator(c.ready).waitFor({state:'visible'})
     await page.evaluate(()=>document.fonts.ready)
@@ -218,6 +249,7 @@ async function scenario(browser,plan,c,[width,height],files,dir,base,baseline) {
       record.observed.push({selector,box:observation.box})
     }
     const capture=async suffix=>hash(await page.screenshot({path:join(dir,key+'-'+suffix+'.png'),animations:'disabled'}))
+    await checkAssets()
     record.before=await capture('before')
     for (const instruction of c.steps) {
       try {
@@ -230,6 +262,7 @@ async function scenario(browser,plan,c,[width,height],files,dir,base,baseline) {
       }
     }
     record.after=await capture('after')
+    await checkAssets()
     for (const [event,expected] of Object.entries(c.events||{})) {
       if (!isDeepStrictEqual(events.get(event),expected)) fail('event-mismatch',event)
     }
@@ -250,7 +283,11 @@ async function scenario(browser,plan,c,[width,height],files,dir,base,baseline) {
         }
       }
     }
-    record.status=record.issues.length?'failed':'passed'
+    if(missing.size) {
+      record.missingResources=[...missing].sort()
+      record.detail='Unavailable rendering resources: '+record.missingResources.join(', ')
+      record.status='unverified'
+    } else record.status=record.issues.length?'failed':'passed'
   } catch (e) {
     record.status='unverified'
     record.detail=e.message.split('\n')[0].slice(0,150)

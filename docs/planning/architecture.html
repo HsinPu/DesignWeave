@@ -20,20 +20,20 @@
 <a href="#pipeline">七階段工作流程</a>
 <a href="#impact">共用元件的影響範圍</a>
 <a href="#memory">設計記憶與衝突</a>
-<a href="#package">候選檔案與依賴</a>
+<a href="#package">版本內容與依賴</a>
 <a href="#limits">缺少工具與停止條件</a></div>
 <a class="research" href="../research/README.md">研究索引 <span>MD ↗</span></a>
 </aside>
 <main id="main">
 <header><div class="meta"><span>02 / 04　ARCHITECTURE</span><time datetime="2026-12-12">2026.12.12</time></div>
 <h1>從需求到驗收</h1>
-<p class="intro">同一個 Skill 入口處理建立、修改、審查與設計整理。先判斷可以做什麼，再決定要讀哪些資料、改哪些檔案、交付什麼證據。</p><div class="status"><b>設計規劃</b> 實作與測試狀態見 <a href="../../README.md">專案說明（MD）</a></div></header>
+<p class="intro">同一個 Skill 入口處理建立、修改、審查與設計整理。先判斷可以做什麼，再決定要讀哪些資料、改哪些檔案、交付什麼證據。</p><div class="status"><b>1.0.0</b> 本機交付 · MIT <a href="../../README.md">使用說明（MD）</a></div></header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#modes">入口與任務邊界</a>
 <a href="#components">模組與資料流</a>
 <a href="#pipeline">七階段工作流程</a>
 <a href="#impact">共用元件的影響範圍</a>
 <a href="#memory">設計記憶與衝突</a>
-<a href="#package">候選檔案與依賴</a>
+<a href="#package">版本內容與依賴</a>
 <a href="#limits">缺少工具與停止條件</a></nav></details>
 <figure><figcaption>資料如何流動　／　只有可寫任務能修改專案</figcaption><ol class="flow"><li><b>Skill 入口</b><span>辨識任務與權限</span></li><li><b>專案與瀏覽器</b><span>取得可重現證據</span></li><li><b>獨立驗收</b><span>決定通過或重試</span></li></ol></figure>
 <section id="modes">
@@ -93,17 +93,19 @@
 </tbody></table><p><strong>範例　</strong>「無法容納全部內容時，操作列應允許換行並維持主要動作可達」可以是共用規則。「訂單頁在 390px 測過」是一次測試紀錄。只有前者適合在確認後保存。</p>
 </section>
 <section id="package">
-<h2><span>02.6</span>候選檔案與依賴</h2>
-<pre aria-label="候選目錄">skills/designweave/
+<h2><span>02.6</span>版本內容與依賴</h2>
+<pre aria-label="版本目錄">skills/designweave/
   SKILL.md          觸發描述、任務路由與停止條件
-  references/       設計、檢查、框架等按需載入的規則
-  scripts/          可重跑的檢查與證據整理
-  assets/           報告、設計範本和授權清楚的資料
-  agents/           宿主需要時才提供的介面設定
+  references/       按任務載入的設計和驗證指引
+  scripts/          檢索、設計文件更新及瀏覽器檢查
+  assets/           17 筆附來源及限制的原創建議
+  agents/           Codex 介面設定
+  LICENSE           MIT 授權
+tools/              安裝管理、宿主驗證與打包
 tests/              格式、觸發與輔助工具測試
 benchmarks/         可重現的題目與獨立評分程式
 examples/           移除敏感資訊的使用範例</pre>
-<p>第一個可用版本可以只含 <code>SKILL.md</code>。檔首 YAML 以 <code>name: designweave</code> 對應資料夾，<code>description</code> 描述適用情境。支援文件按任務讀取，評分答案不隨 Skill 發送。腳本使用宿主已具備的執行環境，優先沿用專案測試。Playwright、axe-core、Python 與 BM25 均為候選。</p>
+<p>入口為 <code>SKILL.md</code>。檔首 YAML 以 <code>name: designweave</code> 對應資料夾，<code>description</code> 描述適用情境。支援文件按任務讀取，評分答案不隨 Skill 發送。腳本使用宿主已具備的執行環境，優先沿用專案測試。檢索與純文字更新使用 Node.js。瀏覽器檢查需要 Playwright 和 Chromium，解析 YAML 檔首時需要 yaml 2.x。Python 僅用於打包與發布檢查，BM25 留在實驗程式。</p>
 </section>
 <section id="limits">
 <h2><span>02.7</span>缺少工具與停止條件</h2>

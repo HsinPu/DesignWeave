@@ -22,7 +22,9 @@ test('plans require unambiguous outcomes and known methods',()=>{
   for(const change of [{cases:[]},{sizes:[[600,600],[600,600]]},{files:['../hidden']},
     {files:null,origin:'https://example.org'}, {origin:'http://127.0.0.1:5000'},
     {cases:[{...plan.cases[0],steps:[['click','a']],events:{}}]},
-    {cases:[{...plan.cases[0],steps:[['eval','a']]}]}])
+    {cases:[{...plan.cases[0],steps:[['eval','a']]}]},
+    {cases:[{...plan.cases[0],query:{token:57}}]},
+    {cases:[{...plan.cases[0],path:'//localhost/'}]}])
     assert.throws(()=>validate({...plan,...change}))
 })
 test('M1 regression: a locally working fix still fails if it changes a protected page',async()=>{
@@ -90,4 +92,24 @@ test('protect desktop layout while permitting a mobile repair on the same route'
   const result=await run(local,{root,out:join(root,'overreach'),baseline})
   assert.equal(result.cases[0].status,'passed')
   assert.ok(result.cases[1].issues.some(i=>i.reason==='protected-layout'))
+})
+
+test('visible text alone cannot certify missing render assets, including a protected baseline',async()=>{
+  const root=await sandbox()
+  const local={files:['index.html'],sizes:[[390,844]],cases:[
+    {id:'public',path:'index.html',see:['h1'],protect:true,steps:[['text','h1','Title']]}
+  ]}
+  const incomplete='<!doctype html><link rel="stylesheet" href="missing.css?secret=hidden">'+
+    '<script src="missing.js"></script><h1>Title</h1><img src="missing.png" alt="poster">'
+  await write(root,{'index.html':incomplete})
+  const baseline=join(root,'incomplete')
+  const first=await run(local,{root,mode:'capture',out:baseline})
+  assert.equal(first.cases[0].completed,1)
+  assert.equal(first.status,'unverified')
+  assert.deepEqual(first.cases[0].missingResources,['image','script','stylesheet'])
+  assert.ok(!JSON.stringify(first).includes('secret'))
+  await write(root,{'index.html':'<!doctype html><h1>Title</h1>'})
+  const after=await run(local,{root,baseline,out:join(root,'after')})
+  assert.equal(after.status,'failed')
+  assert.equal(after.cases[0].issues[0].reason,'missing-valid-reference')
 })

@@ -13,3 +13,5 @@
 - 案例 B、C 在 examples/。案例 D、E 的已去識別輸入和回應位於 benchmarks/fixtures/。重跑測試只驗證這批結果，重新抽樣請改用獨立對話與乾淨副本。不要將外部 Skill、測試金鑰或原始模型紀錄寫進 Git。
 - 檢索資料在技能內的 assets/catalog.json。每筆保留類別、來源、日期、適用任務、別名及限制。測量資料與 BM25 留在 benchmarks/。
 - 安裝工具只在指定專案操作。測試使用臨時副本，不改動真實主機設定。npm run check:host -- --react 另需獨立安裝 benchmarks/react 的測試依賴。
+- 發布時同步 package.json、鎖檔、SKILL.md 的 metadata.version、README.md 與 CHANGELOG.md。兩份 MIT LICENSE 必須一致。檢查暫存清單後，以 `python tools/release.py --refresh` 依 Git 所列路徑及工作區內容更新 tools/release.json，逐項審核檔案及雜湊再提交。禁止加入未授權的素材和含個資的內容。
+- 在乾淨副本執行 npm test、npm run check:host、npm run test:release、npm run build 及 `python tools/release.py --verify`。若含 React 驗收，傳入 --react。dist/ 僅存本機成品。

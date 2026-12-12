@@ -1,4 +1,5 @@
 import {test} from 'node:test'
+import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import {mkdtemp,readFile,writeFile,mkdir,rm,realpath,symlink,cp,unlink} from 'node:fs/promises'
 import {basename,dirname,join} from 'node:path'
@@ -36,6 +37,15 @@ test('installer: direct CLI, independent resource paths, upgrade, rollback and r
   const original=await readFile(join(target,'SKILL.md'),'utf8')
   await writeFile(join(source,'skills','designweave','SKILL.md'),original+'\nFuture version\n')
   await writeFile(join(source,'package.json'),JSON.stringify({version:'999.0.0'}))
+  await mkdir(join(source,'tools'))
+  const manifest=JSON.parse(await readFile('tools/release.json','utf8'))
+  const record=join(source,'tools','release.json')
+  manifest.version='999.0.0'
+  await writeFile(record,JSON.stringify(manifest))
+  await assert.rejects(manage('upgrade',project,source),/Source file mismatch/)
+  assert.equal(await readFile(join(target,'SKILL.md'),'utf8'),original)
+  manifest.skill['SKILL.md']=createHash('sha256').update((original+'\nFuture version\n').replaceAll('\r\n','\n')).digest('hex')
+  await writeFile(record,JSON.stringify(manifest))
   await assert.rejects(manage('install',project,source),/upgrade/)
   assert.equal((await manage('upgrade',project,source)).version,'999.0.0')
   assert.equal(cli('status').rollback,installed.version)

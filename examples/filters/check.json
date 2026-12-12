@@ -1,0 +1,57 @@
+{
+  "files": [
+    "examples/filters/index.html",
+    "examples/filters/filters.js",
+    "examples/filters/filters.css"
+  ],
+  "sizes": [
+    [
+      390,
+      844
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "cases": [
+    {
+      "id": "search",
+      "path": "examples/filters/index.html",
+      "see": [
+        "#theme",
+        "h1"
+      ],
+      "steps": [
+        ["count", "tbody tr", 80],
+        ["fill", "input", "南港"],
+        ["select", "select", "待出貨"],
+        ["click", "#submit"],
+        ["attribute", "form", "aria-busy", "false"],
+        ["count", "tbody tr", 14],
+        ["text", "[role=status]", "共 14 筆訂單"]
+      ]
+    },
+    {
+      "id": "retry",
+      "path": "examples/filters/index.html",
+      "query": {
+        "failure": "1"
+      },
+      "see": [
+        "#theme",
+        "h1"
+      ],
+      "steps": [
+        ["fill", "input", "T-001"],
+        ["click", "#submit"],
+        ["visible", "#retry"],
+        ["count", "tbody tr", 80],
+        ["click", "#retry"],
+        ["attribute", "form", "aria-busy", "false"],
+        ["count", "tbody tr", 1],
+        ["text", "tbody td:first-child", "T-001"]
+      ]
+    }
+  ]
+}

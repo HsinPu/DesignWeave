@@ -1,0 +1,42 @@
+{
+  "files": [
+    "examples/exhibition/index.html",
+    "examples/exhibition/booking.js",
+    "examples/exhibition/booking.css"
+  ],
+  "sizes": [
+    [
+      390,
+      844
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "cases": [
+    {
+      "id": "booking",
+      "path": "examples/exhibition/index.html",
+      "see": [
+        "header",
+        "h1"
+      ],
+      "steps": [
+        ["attribute", ".dates label:nth-child(2) input", "disabled", ""],
+        ["click", ".dates label:last-child"],
+        ["click", ".ticket:last-child"],
+        ["checked", "input[name=type][value=學生票]", true],
+        ["click", "#next"],
+        ["visible", "#details"],
+        ["click", "#edit"],
+        ["checked", ".dates label:last-child input", true],
+        ["click", "#next"],
+        ["click", "#confirm"],
+        ["text", "#summary", "潮間帶　·　海岸美術館\n4 月 10 日 14:00\n學生票 1 張　NT$ 120"],
+        ["click", "#reset"],
+        ["count", "input[name=date]:checked", 0]
+      ]
+    }
+  ]
+}

@@ -98,10 +98,24 @@ function newer(next,old) {
   return i>=0 && a[i]>b[i]
 }
 
+async function verifiedSource(source) {
+  const {version}=JSON.parse(await readText(join(source,'package.json')))
+  const manifest=JSON.parse(await readText(join(source,'tools','release.json')))
+  const files=await filesAt(join(source,'skills','designweave'),false)
+  requireOk(manifest.version===version && Object.keys(manifest.skill).length===Object.keys(files).length,
+    'Source version or file set mismatch')
+  for(const [key,value] of Object.entries(files)){
+    const digest=createHash('sha256').update(value.replaceAll('\r\n','\n')).digest('hex')
+    requireOk(manifest.skill[key]===digest,'Source file mismatch: '+key)
+  }
+  return snapshot(version,files)
+}
+
 export async function manage(action,project,source=root) {
   requireOk(['install','upgrade','rollback','remove','status'].includes(action)&&project,
     'Usage: node tools/install.mjs install|upgrade|rollback|remove|status <project>')
   await directory(resolve(project))
+  const release=action==='install'||action==='upgrade'?await verifiedSource(source):null
   const projectRoot=await realpath(project)
   const parent=join(projectRoot,'.agents')
   const skills=join(parent,'skills')
@@ -127,8 +141,8 @@ export async function manage(action,project,source=root) {
     if(!old && action!=='install')throw Error('Skill not installed')
     let current,previous=null
     if(action==='install'||action==='upgrade') {
-      const {version}=JSON.parse(await readText(join(source,'package.json')))
-      current=snapshot(version,await filesAt(join(source,'skills','designweave'),false))
+      current=release
+      const {version}=current
       if(old) {
         if(hash(current)===hash(old.current)) return {status:'unchanged',version,target}
         requireOk(action==='upgrade','Already installed. Choose upgrade explicitly')

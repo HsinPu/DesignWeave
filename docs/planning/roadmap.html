@@ -24,7 +24,7 @@
 <main id="main">
 <header><div class="meta"><span>03 / 04　ROADMAP</span><time datetime="2026-12-12">2026.12.12</time></div>
 <h1>分階段開發計畫</h1>
-<p class="intro">先建立會揭露錯誤的測試，再決定需要多少指令、腳本和設計資料。每個階段都有前提、交付物與停止條件。</p><div class="status"><b>設計規劃</b> 實作與測試狀態見 <a href="../../README.md">專案說明（MD）</a></div></header>
+<p class="intro">先建立會揭露錯誤的測試，再決定需要多少指令、腳本和設計資料。每個階段都有前提、交付物與停止條件。</p><div class="status"><b>1.0.0</b> 本機交付 · MIT <a href="../../README.md">使用說明（MD）</a></div></header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#pilot">先完成哪一件事</a>
 <a href="#stages">里程碑與決策條件</a>
 <a href="#data">設計資料與繁中檢索</a>
@@ -38,15 +38,15 @@
 </section>
 <section id="stages">
 <h2><span>03.2</span>里程碑與決策條件</h2>
-<table><caption>M0–M5 是工作順序，不代表版本號或預定日期。</caption>
+<table><caption>M0–M5 為工作順序。各階段的連結可查看驗收紀錄和交付說明。</caption>
 <thead><tr><th scope="col">階段與前提</th><th scope="col">預計交付</th><th scope="col">如何決定是否前進</th></tr></thead>
 <tbody>
-<tr><th scope="row">M0　量測基準</th><td data-label="預計交付">一個可離線操作的雙頁範例、固定輸出、已知錯誤與獨立評分。</td><td data-label="如何決定是否前進">正確版本全過，原始缺陷和每種故障都因正確理由失敗。誤判時先修測試。</td></tr>
-<tr><th scope="row">M1　最小技能</th><td data-label="預計交付">M0 通過後，建立 SKILL.md、觸發題與可讀的驗收報告。</td><td data-label="如何決定是否前進">可被指定載入，能在審查時維持唯讀，必要證據不足時不誤報成功。用九次結果挑出下一個待改善項目。</td></tr>
-<tr><th scope="row">M2　複驗與修復</th><td data-label="預計交付">從 M1 重複漏掉的步驟中挑選自動化項目，保存每輪證據和停止原因。</td><td data-label="如何決定是否前進">在未參與調整的題目上與僅指令組比較。若回歸增加或效益不明，先查失敗紀錄，保留簡單方案。</td></tr>
-<tr><th scope="row">M3　建立與設計延續</th><td data-label="預計交付">加入新站、局部改版、審查、跨對話與文件衝突案例。</td><td data-label="如何決定是否前進">每類獨立判定。新站必要任務可操作，設計文件保留人工例外，審查零越界寫入。</td></tr>
-<tr><th scope="row">M4　檢索與相容</th><td data-label="預計交付">依 M3 的實際錯誤比較查表、別名、BM25，按使用需求擴充框架與宿主。</td><td data-label="如何決定是否前進">只保留有可重現收益的依賴。每個宣稱支援的組合有安裝、觸發、執行及移除紀錄。</td></tr>
-<tr><th scope="row">M5　發布準備</th><td data-label="預計交付">版本、變更紀錄、安裝範例、權限、限制、授權清單與重跑指南。</td><td data-label="如何決定是否前進">另一個乾淨環境可重建驗證，移除時保留使用者專案文件。未確認授權或未通過必要項目時暫緩發布。</td></tr>
+<tr><th scope="row"><a href="../../benchmarks/results/m0.json">M0　量測基準</a></th><td data-label="預計交付">一個可離線操作的雙頁範例、固定輸出、已知錯誤與獨立評分。</td><td data-label="如何決定是否前進">正確版本全過，原始缺陷和每種故障都因正確理由失敗。誤判時先修測試。</td></tr>
+<tr><th scope="row"><a href="../../benchmarks/results/m1.json">M1　最小技能</a></th><td data-label="預計交付">M0 通過後，建立 SKILL.md、觸發題與可讀的驗收報告。</td><td data-label="如何決定是否前進">可被指定載入，能在審查時維持唯讀，必要證據不足時不誤報成功。用九次結果挑出下一個待改善項目。</td></tr>
+<tr><th scope="row"><a href="../../benchmarks/results/m2.json">M2　複驗與修復</a></th><td data-label="預計交付">從 M1 重複漏掉的步驟中挑選自動化項目，保存每輪證據和停止原因。</td><td data-label="如何決定是否前進">在未參與調整的題目上與僅指令組比較。若回歸增加或效益不明，先查失敗紀錄，保留簡單方案。</td></tr>
+<tr><th scope="row"><a href="../../benchmarks/results/m3.json">M3　建立與設計延續</a></th><td data-label="預計交付">加入新站、局部改版、審查、跨對話與文件衝突案例。</td><td data-label="如何決定是否前進">每類獨立判定。新站必要任務可操作，設計文件保留人工例外，審查零越界寫入。</td></tr>
+<tr><th scope="row"><a href="../../benchmarks/results/m4-host.json">M4　檢索與相容</a></th><td data-label="預計交付">依 M3 的實際錯誤比較查表、別名、BM25，按使用需求擴充框架與宿主。</td><td data-label="如何決定是否前進">只保留有可重現收益的依賴。每個宣稱支援的組合有安裝、觸發、執行及移除紀錄。</td></tr>
+<tr><th scope="row"><a href="../../CHANGELOG.md">M5　發布準備</a></th><td data-label="預計交付">版本、變更紀錄、安裝範例、權限、限制、授權清單與重跑指南。</td><td data-label="如何決定是否前進">另一個乾淨環境可重建驗證，移除時保留使用者專案文件。未確認授權或未通過必要項目時暫緩發布。</td></tr>
 </tbody></table><div class="note"><strong>為什麼調整原本的順序</strong><p>早期構想先建大型設計資料庫，最後才做評測。現有工具已涵蓋多項相近功能，先測出實際失敗，才知道新增的資料、腳本或框架規則是否有用。</p></div>
 </section>
 <section id="data">
@@ -61,14 +61,14 @@
 </section>
 <section id="matrix">
 <h2><span>03.4</span>相容性與交付範圍</h2>
-<table><caption>以下列出候選組合，實測環境見專案說明。</caption>
-<thead><tr><th scope="col">面向</th><th scope="col">先驗證</th><th scope="col">後續按需要擴充</th></tr></thead>
+<table><caption>左欄列出 1.0.0 本機核對的範圍，右欄為尚未納入的環境。</caption>
+<thead><tr><th scope="col">面向</th><th scope="col">本機實測</th><th scope="col">後續按需要擴充</th></tr></thead>
 <tbody>
-<tr><th scope="row">網頁技術</th><td data-label="先驗證">純 HTML、CSS、JavaScript 雙頁案例。</td><td data-label="後續按需要擴充">React、Next.js、Vue、Nuxt、Svelte。Tailwind 與 shadcn 另記為樣式或元件選項。</td></tr>
-<tr><th scope="row">宿主與系統</th><td data-label="先驗證">先以 Windows 上的 Codex 記錄版本與權限。</td><td data-label="後續按需要擴充">Claude Code、Cursor、其他系統。分開測試能否載入、呼叫工具及讀取資源。</td></tr>
-<tr><th scope="row">執行環境</th><td data-label="先驗證">本機 Chromium，固定字型、顯示比例、語系與資料。</td><td data-label="後續按需要擴充">Firefox、WebKit、觸控和實體裝置。Electron、Tauri 另立桌面案例，不能從網頁結果推論。</td></tr>
-<tr><th scope="row">分發與更新</th><td data-label="先驗證">乾淨副本、本機載入、相對路徑與斷網檢查。</td><td data-label="後續按需要擴充">再測 CLI 安裝、鎖定來源、升級、回退和移除。專案文件與測試證據不隨技能移除。</td></tr>
-</tbody></table><p>專案授權、是否需要獨立 CLI、外部服務和正式版本尚待確認。未確定項目不阻礙本機小型實驗。參考 <a href="../research/01-landscape.md">搜尋與審查（MD）</a>、<a href="../research/03-verification.md">評測與分發（MD）</a>。</p>
+<tr><th scope="row">網頁技術</th><td data-label="本機實測">原生 HTML、CSS、JavaScript 的多頁操作。另測 React 19.3.1 單頁報表元件。</td><td data-label="後續按需要擴充">Next.js、Vue、Nuxt、Svelte。Tailwind 與 shadcn 另記為樣式或元件選項。</td></tr>
+<tr><th scope="row">宿主與系統</th><td data-label="本機實測">Windows 與 Codex CLI 0.177.1，可發現及指定載入。模型後續自然選用未知。</td><td data-label="後續按需要擴充">Claude Code、Cursor、其他系統。分開測試能否載入、呼叫工具及讀取資源。</td></tr>
+<tr><th scope="row">執行環境</th><td data-label="本機實測">Playwright 1.64.1、Chromium 156、固定視窗及模擬資料。</td><td data-label="後續按需要擴充">Firefox、WebKit、觸控和實體裝置。Electron、Tauri 另立桌面案例，不能從網頁結果推論。</td></tr>
+<tr><th scope="row">分發與更新</th><td data-label="本機實測">從乾淨副本本機安裝，檢查升級、單次回退與移除。保留原有文件與證據。</td><td data-label="後續按需要擴充">遠端分發、簽章、其他作業系統及主機。</td></tr>
+</tbody></table><p>原創內容採用 MIT，原始碼包附本機安裝工具。模型比較為選用實驗，使用 Skill 不需要架設模型服務。參考 <a href="../research/01-landscape.md">搜尋與審查（MD）</a>、<a href="../research/03-verification.md">評測與分發（MD）</a>。</p>
 </section>
 <footer><a href="#top">↑ 回頁首</a><a href="evaluation.html">驗收與實驗 →</a></footer>
 </main>

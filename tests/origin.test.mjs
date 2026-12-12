@@ -29,12 +29,13 @@ test('local origin: deny redirects, external requests and POST, reject hidden re
   })
   await mkdir('.artifacts',{recursive:true})
   const root=await mkdtemp('.artifacts/test-origin-')
-  const spec={path:'index.html',see:['h1'],ready:'output'}
+  const spec={path:'/',query:{view:'測試 & proof'},see:['h1'],ready:'output'}
   const report=await run({origin,sizes:[[390,800]],timeoutMs:1500,cases:[
     {...spec,id:'normal',steps:[['text','output','done']]},
     {...spec,id:'hidden',steps:[['text','p','done']]}
   ]},{out:join(root,'network')})
   assert.deepEqual(remote,[])
+  assert.ok(traffic.some(([,path])=>path==='/?view=%E6%B8%AC%E8%A9%A6+%26+proof'))
   assert.ok(traffic.some(([,path])=>path==='/go'))
   assert.ok(traffic.every(([method,path])=>method==='GET'&&path!=='/edit'))
   assert.deepEqual(report.cases.map(r=>r.status),['passed','failed'])

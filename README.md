@@ -1,26 +1,42 @@
 # DesignWeave
 
-DesignWeave 是前端設計與驗證專案。目標是讓程式助手建立介面、延續設計規範、重現問題，並在修復後確認相關頁面仍然可用。
+DesignWeave 是給程式助手使用的前端設計 Skill。它能依現有設計規範建立或修改介面，協助重現操作問題、檢查其他頁面有沒有受到影響，也能只審查、列出證據，或整理專案的 `DESIGN.md`。
 
-**目前版本 0.5.0**　M4 加入繁中與英文別名、專案安裝管理及宿主相容檢查。
+**1.0.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html)
 
-## 使用 Skill
+## 快速開始
 
-在來源根目錄執行安裝命令。將範例路徑換成現有專案的根目錄。使用 Node.js 22 以上，不需要 npm 套件。
+只想使用 Skill 時，解壓縮 `DesignWeave-1.0.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
+
+重新載入宿主或開新對話後，可直接指定技能。文字指令不需要 npm，實際操作能力依宿主工具和權限而定。
+
+| 用途 | 請求範例 |
+| --- | --- |
+| 建立 | `$designweave 設計展覽預約頁，讓訪客選場、選票、返回修改及確認模擬預約。` |
+| 修復 | `$designweave 修正手機版操作列溢出，保留桌面與其他頁面的匯出行為。` |
+| 審查 | `$designweave 只審查結帳流程的鍵盤可用性，列出位置和依據，不改檔案。` |
+| 設計整理 | `$designweave 核對操作列的共用規則與頁面例外，先給我 DESIGN.md 差異預覽。` |
+
+## 用原始碼包管理安裝
+
+若需要升級和回退，選用 `DesignWeave-1.0.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
 
 ```sh
 node tools/install.mjs install "../my-project"
 node tools/install.mjs status "../my-project"
 ```
 
-工具只管理目標專案的 `.agents/skills/designweave/`。從較新版本的來源執行 `upgrade` 可保留上一版，用 `rollback` 回退一次，用 `remove` 移除技能及其上一版。各命令都要附同一個專案路徑。手動修改、額外檔案、連結、未受管理的目錄或安裝紀錄損壞會中止操作。請保留安裝目錄內的 `.designweave.json` 並避免同時編輯。管理工具不會移除專案文件及測試證據。
+安裝前會檢查技能來源清單及雜湊。請選用可信的來源，核對下載檔和 `SHA256SUMS.txt`。清單用於檢查完整性，未提供發布者數位簽章。
 
-也可手動複製整個 [skills/designweave](skills/designweave/SKILL.md) 到同一路徑，手動副本需自行備份和移除。重新載入宿主或開新對話後可試用下列請求。
+| 後續操作 | 行為 |
+| --- | --- |
+| `node tools/install.mjs upgrade "../my-project"` | 從較新版本的來源執行，保留上一版 |
+| `node tools/install.mjs rollback "../my-project"` | 回到上一版，使用一次後清除回退資料 |
+| `node tools/install.mjs remove "../my-project"` | 移除管理工具安裝的 Skill 及備份，保留專案文件和驗收資料 |
 
-- 「$designweave 修正手機版操作列溢出，保留桌面與其他頁面行為。」
-- 「$designweave 只審查結帳流程的鍵盤可用性，列出位置和依據，不改檔案。」
+工具在專案的 `.agents/` 內暫存與替換檔案。勿同時修改安裝目錄，並保留其中的 `.designweave.json`。手動副本、修改過的檔案、額外內容、連結或損壞的安裝紀錄會中止操作。
 
-Skill 的文字指令不需要 npm。是否能操作瀏覽器、產生截圖或執行命令取決於宿主權限。專案內的測試與選用工具另有依賴。
+## 選用工具與範例
 
 ### 查詢設計建議
 
@@ -28,7 +44,7 @@ Skill 的文字指令不需要 npm。是否能操作瀏覽器、產生截圖或�
 
 ### 重跑前端驗收
 
-從專案根目錄執行以下範例，在兩條命令之間進行目標修復。每次使用新的證據目錄。
+先依下方開發步驟準備 Playwright 及 Chromium，從來源根目錄執行下列命令。範例已是正常版本，可直接重跑。實際修復時，在兩次量測之間修改目標程式。每次使用新的證據目錄。
 
 ```sh
 node skills/designweave/scripts/check.mjs capture examples/ledger/check.json .artifacts/before
@@ -39,21 +55,20 @@ node skills/designweave/scripts/check.mjs verify examples/ledger/check.json .art
 
 ### 範例與設計規則
 
-直接開啟[展覽預約](examples/exhibition/index.html)操作額滿、選票、核對和返回修改，或用[後台查詢](examples/filters/index.html)試深色模式與篩選。在後台網址加上 `?original` 可對照舊流程，`?failure` 會模擬一次失敗。所有資料均為本機示例。
+直接開啟[展覽預約](examples/exhibition/index.html)操作額滿、選票、核對和返回修改，或用[後台查詢](examples/filters/index.html)試深色模式與篩選。在後台網址加上 `?original` 可對照舊流程，`?failure` 會模擬一次失敗。所有資料均為本機示例。可直接跑下列兩份計畫，分別驗證選票及返回修改、篩選及失敗重試。
 
-用 [DESIGN.md 指南](skills/designweave/references/memory.md)的 JSON 範例，把已核准的規則存成 `rule.json`。執行 `node skills/designweave/scripts/design.mjs DESIGN.md rule.json` 預覽。確認範圍後才附加 `--apply 預覽識別碼`。更新含 YAML 檔首的文件需要專案提供 yaml 2.x。手動修改、來源變更與無法解析的資料會中止寫入。
+```sh
+node skills/designweave/scripts/check.mjs verify examples/exhibition/check.json .artifacts/booking
+node skills/designweave/scripts/check.mjs verify examples/filters/check.json .artifacts/filters
+```
 
-## 實驗與限制
+用 [DESIGN.md 指南](skills/designweave/references/memory.md)的 JSON 範例，把已核准的規則存成 `rule.json`。執行 `node skills/designweave/scripts/design.mjs DESIGN.md rule.json` 預覽。確認範圍後才附加 `--apply 預覽識別碼`。更新含 YAML 檔首的文件需要專案提供 yaml 2.x。手動改過的受管區塊、預覽後的來源變更與不支援的 YAML 會中止寫入。
 
-- [M4 宿主實測](benchmarks/results/m4-host.json)在 Windows 的 Codex CLI 0.177.1 驗證安裝、發現、工具執行和移除。以本機固定回應捕捉首個請求，明確指定技能時 8/8 含完整正文，未指定時 0/8。模型後續自然選用未知。
-- [M0 校準](benchmarks/results/m0.json)中正常版 12/12，七種故障全被分辨。缺少瀏覽器會標為未驗證。
-- [M1 路由](benchmarks/results/m1-selection.json)是本機 Qwen 只讀描述的模擬選用，8/8 符合預期。另一次 Codex 明確指定的獨立靜態審查找到兩項表單缺陷，未改動範例。
-- [M1 跨頁實驗](benchmarks/results/m1.json)採相同 Qwen4、每組三次。無技能 3/3，僅指令 3/3，加入重跑要求 2/3。一次改到了客戶頁且未請求複驗。小樣本不支持技能較佳的結論。首次解析器預試有兩次因 JSON 前有文字未評分，修正解析後完整重跑九次，見[預試紀錄](benchmarks/results/preflight.json)。
-- 選用的模型實驗只連線至本機。指定 `DW_ENDPOINT`（如 `http://127.0.0.1:8080`）與 `DW_MODEL`，必要時以 `DW_LOCAL_KEY` 傳入驗證值。依序執行 `npm run bench:select` 和 `npm run bench:pilot`。服務需支援 OpenAI 相容的 chat completions。模型僅能提出 CSS 及請求公開量測，私有評分不送回模型。使用固定種子分組打亂順序，每次新對話，溫度 0.3，每輪輸出上限 640 tokens，最多三輪，每次嘗試時間預算 180 秒，記錄服務回報的 token 數。重現歷史數據需使用該階段的提交和相同模型。
-- [M2 保留題](benchmarks/results/m2.json)使用另一組文案和 CSS。公開檢查以 360、1280px 量測，獨立評分以 320、390、1440px 判定。指令組與強制複驗組各通過 3/3，後者有一次進入第二輪。不能由此推論品質提升。先前格式、渲染波動、未啟用寬度比對的[預試](benchmarks/results/m2-preflight.json)不納入本輪成績。執行 `npm run bench:holdout` 重跑，同樣需要本機模型，這組每輪上限為 1024 tokens。
-- [M3 建立、改版、審查與跨對話](benchmarks/results/m3.json)分開記錄。預約頁通過四個寬度，後台由 4 步減至 3 步且保留同一組 14 筆結果。審查找出兩項問題，保留正常欄位，檔案無變更。兩份報表都重用操作列，僅有設計文件的組別保留指定的 CSV 提示。
-- [額外比較](benchmarks/results/compare.json)只將五個上游專案的文字當作 CSS 生成參考，沒有執行它們的工具。第一次預約頁五組都截斷，第二次有一組使用禁止的 data URI，第三次明示限制後五組均完成兩種寬度的操作。兩名 AI 評審看過匿名截圖，都較偏好這次 DesignWeave 版的辨識度，也指出兩版的輔助文字偏淡。這只是一組畫面，沒有真人評分或跨工具排名。重跑時按 JSON 的 `sources` 將各固定版本的純文字存成 `.artifacts/upstream/<名稱>.md`，執行 `npm run bench:compare`，程式會檢查文字雜湊。
-- [M4 檢索](benchmarks/results/search.json)用 36 道內部標註題，29 題有合適資料，7 題應略過。直接查表命中 18 題，別名和 BM25 各命中 29 題並各多帶出 1 筆無關結果，三者都正確略過 7 題。[票券修復](benchmarks/results/advice.json)及[含冷啟動的首輪](benchmarks/results/advice-cold.json)中，別名和 BM25 都通過，直接查表留下刪除線和低對比。這組題目已知，不能推論新任務的成功率。Skill 採別名查表，BM25 僅用於比較。
+## 支援範圍與權限
+
+- 已在 Windows 上驗證 Codex CLI 0.177.1 的發現與明確載入，以及 Chromium 中的 HTML、CSS、JavaScript 範例和一個 React 19.3.1 報表元件。使用固定本機回應測得明確指定 8/8 載入，未指定時首個請求 0/8 含正文。模型後續自然選用未知。
+- 只在可信任的專案中執行工具。檢查腳本會載入目標專案提供的套件及頁面程式，並在指定新目錄寫入報告與截圖。使用隔離資料和模擬動作。請勿提交憑證、私人頁面或未去識別化的紀錄。
+- 驗收限於指定案例。沒有瀏覽器或缺少必要資料時應列為未驗證。缺少必要的樣式、圖片、腳本或字型時，報告會列出未載入的種類。自動化結果不能代表所有裝置、輔助科技或真人偏好。詳見[實測、預試與重跑指南](benchmarks/README.md)。
 
 ## 開發與驗證
 
@@ -73,15 +88,33 @@ npm test
 - 可選用 `npm --prefix benchmarks/react ci --ignore-scripts` 後執行 `npm run check:host -- --react`，增加 React 19.3.1 單頁元件的控制項、非同步狀態與重新渲染測試。React 只驗證此案例。其他框架、宿主、瀏覽器、實體裝置與螢幕閱讀器尚未驗證。
 - `npm run bench:search` 可離線重跑檢索。另以本機模型執行 `npm run bench:advice` 可重跑票券對比實驗。
 
+### 重建壓縮包
+
+打包另需 Python 3.10 以上的標準函式庫。解壓完整原始碼包，在乾淨目錄依上方步驟安裝及測試，再執行以下命令。
+
+```sh
+npm run test:release
+npm run build
+python tools/release.py --verify
+```
+
+`dist/` 會產生 Skill、原始碼兩個 ZIP 及 `SHA256SUMS.txt`。用同一份來源重建後可直接比較兩份校驗檔。Windows 亦可用 `Get-FileHash -Algorithm SHA256 -Path .\dist\*.zip` 檢查。
+
 ## 閱讀文件
 
 | 目的 | 入口 |
 | --- | --- |
 | 查公開專案、原始碼、授權與參考價值 | [研究索引](docs/research/README.md) · [原先四案](docs/research/01-landscape.md) · [設計工具](docs/research/02-design-skills.md) · [評測工具](docs/research/03-verification.md) |
-| 檢視候選架構、開發順序與測試計畫 | [規劃總覽](docs/planning/index.html) · [系統架構](docs/planning/architecture.html) · [開發路線](docs/planning/roadmap.html) · [驗收與實驗](docs/planning/evaluation.html) |
+| 檢視系統架構、開發順序與測試計畫 | [規劃總覽](docs/planning/index.html) · [系統架構](docs/planning/architecture.html) · [開發路線](docs/planning/roadmap.html) · [驗收與實驗](docs/planning/evaluation.html) |
 
 **離線閱讀**　保留完整目錄，以瀏覽器開啟 `docs/planning/index.html`。四頁 HTML 共用同目錄的 `style.css`，不需要伺服器或安裝套件。若 GitHub 顯示 HTML 原始碼，請下載完整儲存庫後在本機開啟。研究頁是 Markdown，可在 GitHub 或支援 Markdown 的編輯器閱讀。
 
-## 參與研究
+## 貢獻與支援
 
 新增資料時請附原始來源、查閱日期、版本與適用範圍。若有實測，請附重現步驟、環境、失敗案例與限制，並移除敏感資訊。開發提案與研究證據分開維護。
+
+回報問題時請附版本、作業系統、宿主、最小重現步驟、預期與實際結果。若儲存庫開放 Issues，可在該處附上去識別的報告。修改技能時請閱讀[維護規範](AGENTS.md)，並保留正常案例與已知故障的測試。
+
+## 授權
+
+DesignWeave 的原創內容採用 [MIT](LICENSE)。第三方依賴及外部研究來源見[授權與來源清單](THIRD_PARTY_NOTICES.md)。

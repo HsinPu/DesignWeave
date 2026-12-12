@@ -138,7 +138,7 @@ footer a {padding:4px 0}
 }
 @page {margin:16mm}
 @media print {
-  :root {font-size:11pt; background:white}
+  :root {font-size:11pt; line-height:1.6; background:white}
   aside,.skip,footer {display:none}
   main {padding:0; margin:0}
   figure,blockquote,.note,pre {color:black; background:white; border:1px solid #999; padding:12px}
@@ -146,12 +146,16 @@ footer a {padding:4px 0}
   .flow li:not(:last-child):after {content:none}
   h1 {font-size:24pt}
   h2 {font-size:17pt}
-  section {margin-top:20pt}
+  section {margin-top:16pt}
   h1,h2,h3,caption,thead {break-after:avoid}
   tr,figure,li,.note,blockquote,pre {break-inside:avoid}
   table,caption,td,th {font-size:10pt}
   table {overflow:visible}
-  .readers {break-inside:avoid}
+  .readers {break-inside:avoid; gap:8px}
+  .readers a {padding:6px 10px; line-height:1.4}
+  #reading {break-inside:avoid}
+  #position .steps li {padding-block:8px}
+  #position .steps li:before {top:8px}
   section>*+* {margin-top:8px}
   .steps li {padding-block:12px}
   .steps li:before {top:12px}

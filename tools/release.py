@@ -1,0 +1,139 @@
+"""Build or verify the local release with only the Python standard library."""
+import argparse
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+from zipfile import ZipFile, ZipInfo, ZIP_STORED
+
+ROOT = Path(__file__).resolve().parents[1]
+MANIFEST = "tools/release.json"
+SKILL = "skills/designweave/"
+ROOT_FILES = {".gitattributes", ".gitignore", "LICENSE", "CHANGELOG.md", "README.md",
+              "AGENTS.md", "MEMORY.md", "DESIGN.md", "THIRD_PARTY_NOTICES.md",
+              "package.json", "package-lock.json"}
+DIRS = {"skills", "benchmarks", "docs", "examples", "tests", "tools"}
+FORMATS = {".md", ".html", ".mjs", ".js", ".jsx", ".css", ".txt", ".py", ".json", ".yaml"}
+
+
+def check(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def load(root, name):
+    parts = name.split("/")
+    check(all(re.fullmatch(r"[a-zA-Z0-9_.-]+", p) and p not in (".", "..", "node_modules", "__pycache__")
+              and (not p.startswith(".") or name in ROOT_FILES) for p in parts), f"Unsafe path {name}")
+    check(name in ROOT_FILES or (parts[0] in DIRS and
+          (Path(name).suffix in FORMATS or name == SKILL + "LICENSE")), f"Not a release file {name}")
+    path = root.joinpath(*parts)
+    check(path.resolve() == path and path.is_file() and path.stat().st_nlink == 1, f"Not an independent file {name}")
+    raw = path.read_bytes()
+    check(b"\0" not in raw, f"Expected text {name}")
+    raw.decode("utf-8")
+    return raw.replace(b"\r\n", b"\n")
+
+
+def metadata(root):
+    package = json.loads(load(root, "package.json"))
+    version = package["version"]
+    check(re.fullmatch(r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)", version), "Invalid version")
+    check(package["license"] == "MIT" and package["private"] is True, "Unexpected package metadata")
+    lock = json.loads(load(root, "package-lock.json"))
+    check(lock["version"] == lock["packages"][""]["version"] == version, "Stale lockfile")
+    check(load(root, "LICENSE") == load(root, SKILL+"LICENSE"), "License mismatch")
+    head = load(root, SKILL+"SKILL.md").decode().split("\n---\n", 1)[0]
+    for token in ("name: designweave", "license: MIT", f'  version: "{version}"'):
+        check(token in head.splitlines(), f"Missing skill metadata {token}")
+    return version
+
+
+def skill_files(files):
+    return {p[len(SKILL):]: sha(data) for p, data in files.items() if p.startswith(SKILL)}
+
+
+def refresh(root):
+    # Only adopt the reviewed Git inventory when the maintainer asks explicitly.
+    tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=root).decode("utf-8")
+    names = sorted(set(tracked.rstrip("\0").split("\0")) | {MANIFEST})
+    files = {p: load(root, p) for p in names if p != MANIFEST}
+    manifest = {"version": metadata(root), "skill": skill_files(files), "source": names}
+    target = root / MANIFEST
+    check(target.resolve() == target and (not target.exists() or target.stat().st_nlink == 1),
+          "Unsafe release manifest")
+    target.write_bytes((json.dumps(manifest, indent=2) + "\n").encode())
+    print("Review", MANIFEST, len(names), "files")
+
+
+def archive(files):
+    stream = io.BytesIO()
+    with ZipFile(stream, "w", ZIP_STORED) as bundle:
+        for path, data in sorted(files.items()):
+            info = ZipInfo(path, (1980, 1, 1, 0, 0, 0))
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            bundle.writestr(info, data)
+    with ZipFile(stream) as result:
+        check(result.testzip() is None and sorted(files) == result.namelist(), "Archive verification failed")
+    return stream.getvalue()
+
+
+def build(root=ROOT):
+    manifest = json.loads(load(root, MANIFEST))
+    version = metadata(root)
+    check(manifest["version"] == version, "Refresh release manifest after version change")
+    names = manifest["source"]
+    check(names == sorted(set(names)) and len(set(n.casefold() for n in names)) == len(names), "Duplicate or unsorted names")
+    check(ROOT_FILES.issubset(names) and MANIFEST in names, "Missing source files")
+    files = {name: load(root, name) for name in names}
+    check(skill_files(files) == manifest["skill"], "Skill files changed, review the manifest")
+    folder = root / SKILL
+    actual = {p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file() or p.is_symlink()}
+    check(actual == set(manifest["skill"]), "Unexpected files in skill")
+    prefix = "DesignWeave-" + version
+    packages = {
+        prefix + "-skill.zip": archive({"designweave/"+p: files[SKILL+p] for p in manifest["skill"]}),
+        prefix + "-source.zip": archive({prefix+"/"+p: data for p, data in files.items()})
+    }
+    packages["SHA256SUMS.txt"] = "".join(f"{sha(data)}  {name}\n" for name, data in packages.items()).encode()
+    return packages
+
+
+def output(root, packages, verify=False):
+    folder = root / "dist"
+    check(folder.resolve() == folder, "Unsafe output path")
+    if not verify:
+        folder.mkdir(exist_ok=True)
+    for name, data in packages.items():
+        path = folder / name
+        check(path.resolve() == path, "Unsafe output file")
+        if not verify:
+            with tempfile.NamedTemporaryFile(dir=folder, delete=False) as f:
+                f.write(data)
+            try:
+                os.replace(f.name, path)
+            finally:
+                Path(f.name).unlink(missing_ok=True)
+        check(path.read_bytes() == data, f"Mismatch {name}")
+        print(sha(data), name, len(data), "bytes")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--verify", action="store_true", help="compare existing packages to a clean in-memory rebuild")
+    mode.add_argument("--refresh", action="store_true", help="maintainers only, record tracked paths and skill hashes")
+    args = parser.parse_args()
+    if args.refresh:
+        refresh(ROOT)
+    else:
+        output(ROOT, build(), args.verify)

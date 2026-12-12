@@ -1,0 +1,21 @@
+# 授權與來源
+
+DesignWeave 的原創程式、文件、範例、圖形與設計建議使用 [MIT](LICENSE)。技能目錄內另附[相同授權](skills/designweave/LICENSE)。兩種壓縮包都不含第三方 npm 套件、瀏覽器二進位檔、模型權重或外部 Skill 全文。專案名稱僅供辨識來源。
+
+## 開發與測試依賴
+
+版本及授權識別取自本次安裝的套件、[根鎖檔](package-lock.json)與 [React 測試鎖檔](benchmarks/react/package-lock.json)。套件及隨附材料各自保留上游授權。若另行分發相關材料，請一併查閱實際版本隨附的授權與聲明。
+
+| 名稱 | 版本 | 套件授權 | 使用位置 |
+| --- | --- | --- | --- |
+| playwright、playwright-core | 1.64.1 | Apache-2.0 | 開發測試與選用的瀏覽器量測 |
+| yaml | 2.9.1 | ISC | 含 YAML 檔首的 DESIGN.md 保護檢查 |
+| react、react-dom | 19.3.1 | MIT | 獨立 React 測試專案 |
+| scheduler | 0.28.0 | MIT | React 間接依賴 |
+| esbuild、對應平台的 @esbuild 套件 | 0.28.2 | MIT | 建置 React 測試頁 |
+
+Node.js、Python 標準函式庫、Codex CLI、Playwright 的 Chromium 與本機模型服務由執行環境另行提供。使用者專案中的設計資產、資料、字型與截圖都不在本專案的授權範圍內。
+
+## 研究及比較
+
+[研究索引](docs/research/README.md)分開記錄上游專案及查閱範圍。額外 CSS 比較只讀取指定提交的文字，有關來源及輸入雜湊見[比較紀錄](benchmarks/results/compare-preflight.json)。專案未捆綁這些上游指令或模型原始追蹤資料。
