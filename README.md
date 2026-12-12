@@ -2,7 +2,24 @@
 
 DesignWeave 是前端設計與驗證專案。目標是讓程式助手建立介面、延續設計規範、重現問題，並在修復後確認相關頁面仍然可用。
 
-**目前版本 0.1.0**　M0 測試基準。正常版 12 組操作通過，七種故障及缺少瀏覽器的情形均能辨認。[校準摘要](benchmarks/results/m0.json)。Skill 入口尚未建立。
+**目前版本 0.2.0**　M1 已提供最小技能、明確載入檢查與對照實驗。
+
+## 使用 Skill
+
+將完整的 [skills/designweave](skills/designweave/SKILL.md) 目錄複製到目標專案的 `.agents/skills/designweave/`，不要覆蓋既有同名技能。重新載入宿主或開新對話後可試用下列請求。
+
+- 「$designweave 修正手機版操作列溢出，保留桌面與其他頁面行為。」
+- 「$designweave 只審查結帳流程的鍵盤可用性，列出位置和依據，不改檔案。」
+
+Skill 的文字指令不需要 npm。是否能操作瀏覽器、產生截圖或執行命令取決於宿主權限。專案內的測試與選用工具另有依賴。
+
+## 實驗與限制
+
+- `npm run check:host` 使用本機 Codex CLI 的 app-server 在隔離目錄查詢 skills/list。已以 Windows 上的 CLI 0.177.1 確認發現、啟用與介面名稱。這不代表所有提示都會自動觸發。
+- [M0 校準](benchmarks/results/m0.json)中正常版 12/12，七種故障全被分辨。缺少瀏覽器會標為未驗證。
+- [M1 路由](benchmarks/results/m1-selection.json)是本機 Qwen 只讀描述的模擬選用，8/8 符合預期。另一次 Codex 明確指定的獨立靜態審查找到兩項表單缺陷，未改動範例。
+- [M1 跨頁實驗](benchmarks/results/m1.json)採相同 Qwen4、每組三次。無技能 3/3，僅指令 3/3，加入重跑要求 2/3。一次改到了客戶頁且未請求複驗。小樣本不支持技能較佳的結論。首次解析器預試有兩次因 JSON 前有文字未評分，修正解析後完整重跑九次，見[預試紀錄](benchmarks/results/preflight.json)。
+- 選用的模型實驗只連線至本機。指定 `DW_ENDPOINT`（如 `http://127.0.0.1:8080`）與 `DW_MODEL`，必要時以 `DW_LOCAL_KEY` 傳入驗證值。依序執行 `npm run bench:select` 和 `npm run bench:pilot`。服務需支援 OpenAI 相容的 chat completions。模型僅能提出 CSS 及請求公開量測，私有評分不送回模型。使用固定種子分組打亂順序，每次新對話，溫度 0.3，每輪輸出上限 640 tokens，最多三輪，每次嘗試時間預算 180 秒，記錄服務回報的 token 數。重現歷史數據需使用該階段的提交和相同模型。
 
 ## 開發與驗證
 

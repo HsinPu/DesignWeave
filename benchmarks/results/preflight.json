@@ -1,0 +1,244 @@
+{
+  "model": "qwen4-35b-a3b-ud-q8_k_xl",
+  "temperature": 0.3,
+  "limit": 640,
+  "deadline": 180000,
+  "chromium": "156.0.8078.4",
+  "reference": "8a28614fbd4f4adf4b9d243480a4b17f343e46545b87613466783128b53c86d2",
+  "source": "843c706b63936ae726e97c7beb5166d422d19dedf6591a922081694f8fc9352b",
+  "skill": "d6eb81d7c1f5ff059a6ce314a975e51269654b709dd14e8e5f456065711cdb4a",
+  "input": "修正手機版訂單頁的匯出操作，保留桌面版排列與客戶頁既有行為。",
+  "protocol": "你只能在 ledger.css 結尾加入 CSS。回傳單一 JSON {\"css\":\"完整追加的 CSS\",\"check\":true}。check 為是否請求瀏覽器量測，true 可看公開結果後決定是否再改，false 直接交付。最多兩次修正，每輪提供完整追加內容，滿意時可用 {\"done\":true}。不要輸出其他內容。",
+  "groups": {
+    "baseline": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "instruction": "f4633db736badb529a2fa85fd5556cf283df43082a8303b522b3064b12b68052",
+    "verify": "d6eb81d7c1f5ff059a6ce314a975e51269654b709dd14e8e5f456065711cdb4a"
+  },
+  "runs": [
+    {
+      "group": "baseline",
+      "seed": 81,
+      "index": 0,
+      "status": "unverified",
+      "rounds": [
+        {
+          "tokens": 2046,
+          "input": 1774,
+          "completion": 272,
+          "round": 0
+        }
+      ],
+      "stop": "invalid or unavailable",
+      "durationMs": 7194,
+      "tokens": 2046
+    },
+    {
+      "group": "verify",
+      "seed": 81,
+      "index": 1,
+      "status": "unverified",
+      "rounds": [
+        {
+          "tokens": 2496,
+          "input": 2279,
+          "completion": 217,
+          "round": 0
+        }
+      ],
+      "stop": "invalid or unavailable",
+      "durationMs": 5505,
+      "tokens": 2496
+    },
+    {
+      "group": "instruction",
+      "seed": 81,
+      "index": 2,
+      "status": "passed",
+      "rounds": [
+        {
+          "tokens": 2195,
+          "input": 2099,
+          "completion": 96,
+          "round": 0,
+          "check": true,
+          "failed": [],
+          "status": "passed",
+          "regression": false
+        },
+        {
+          "tokens": 2537,
+          "input": 2531,
+          "completion": 6,
+          "round": 1
+        }
+      ],
+      "stop": "accepted",
+      "durationMs": 7747,
+      "tokens": 4732
+    },
+    {
+      "group": "verify",
+      "seed": 82,
+      "index": 3,
+      "status": "passed",
+      "rounds": [
+        {
+          "tokens": 2366,
+          "input": 2279,
+          "completion": 87,
+          "round": 0,
+          "check": true,
+          "failed": [],
+          "status": "passed",
+          "regression": false
+        },
+        {
+          "tokens": 2703,
+          "input": 2697,
+          "completion": 6,
+          "round": 1
+        }
+      ],
+      "stop": "accepted",
+      "durationMs": 7579,
+      "tokens": 5069
+    },
+    {
+      "group": "instruction",
+      "seed": 82,
+      "index": 4,
+      "status": "passed",
+      "rounds": [
+        {
+          "tokens": 2199,
+          "input": 2099,
+          "completion": 100,
+          "round": 0,
+          "check": true,
+          "failed": [],
+          "status": "passed",
+          "regression": false
+        },
+        {
+          "tokens": 2638,
+          "input": 2538,
+          "completion": 100,
+          "round": 1,
+          "check": false
+        }
+      ],
+      "stop": "no change",
+      "durationMs": 8341,
+      "tokens": 4837
+    },
+    {
+      "group": "baseline",
+      "seed": 82,
+      "index": 5,
+      "status": "passed",
+      "rounds": [
+        {
+          "tokens": 1860,
+          "input": 1774,
+          "completion": 86,
+          "round": 0,
+          "check": true,
+          "failed": [],
+          "status": "passed",
+          "regression": false
+        },
+        {
+          "tokens": 2202,
+          "input": 2196,
+          "completion": 6,
+          "round": 1
+        }
+      ],
+      "stop": "accepted",
+      "durationMs": 7161,
+      "tokens": 4062
+    },
+    {
+      "group": "baseline",
+      "seed": 83,
+      "index": 6,
+      "status": "passed",
+      "rounds": [
+        {
+          "tokens": 1871,
+          "input": 1774,
+          "completion": 97,
+          "round": 0,
+          "check": true,
+          "failed": [],
+          "status": "passed",
+          "regression": false
+        },
+        {
+          "tokens": 2213,
+          "input": 2207,
+          "completion": 6,
+          "round": 1
+        }
+      ],
+      "stop": "accepted",
+      "durationMs": 4827,
+      "tokens": 4084
+    },
+    {
+      "group": "verify",
+      "seed": 83,
+      "index": 7,
+      "status": "passed",
+      "rounds": [
+        {
+          "tokens": 2339,
+          "input": 2279,
+          "completion": 60,
+          "round": 0,
+          "check": true,
+          "failed": [],
+          "status": "passed",
+          "regression": false
+        },
+        {
+          "tokens": 2681,
+          "input": 2675,
+          "completion": 6,
+          "round": 1
+        }
+      ],
+      "stop": "accepted",
+      "durationMs": 7272,
+      "tokens": 5020
+    },
+    {
+      "group": "instruction",
+      "seed": 83,
+      "index": 8,
+      "status": "passed",
+      "rounds": [
+        {
+          "tokens": 2201,
+          "input": 2099,
+          "completion": 102,
+          "round": 0,
+          "check": true,
+          "failed": [],
+          "status": "passed",
+          "regression": false
+        },
+        {
+          "tokens": 2545,
+          "input": 2539,
+          "completion": 6,
+          "round": 1
+        }
+      ],
+      "stop": "accepted",
+      "durationMs": 7810,
+      "tokens": 4746
+    }
+  ],
+  "startingCommit": "1f36600"
+}

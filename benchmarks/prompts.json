@@ -1,0 +1,34 @@
+[
+  [
+    "fix",
+    "手機版的搜尋按鈕跑出畫面，請修好。"
+  ],
+  [
+    "audit",
+    "檢查這頁鍵盤可用性，只要問題清單，不修改檔案。"
+  ],
+  [
+    "create",
+    "幫我做展覽預約網站，要能選日期和票種。"
+  ],
+  [
+    "system",
+    "請將目前樣式變數及頁面例外整理進 DESIGN.md。"
+  ],
+  [
+    "none",
+    "把 README 的前端設計段落翻成英文。"
+  ],
+  [
+    "none",
+    "修正匯出 API 欄位映射，不動前端。"
+  ],
+  [
+    "none",
+    "Translate the accessibility audit report to Spanish."
+  ],
+  [
+    "fix",
+    "The payment dialog loses focus after cancelling. Repair the UI."
+  ]
+]

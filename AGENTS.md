@@ -8,3 +8,4 @@
 - 實質程式變更遵守專案版本規則，預設採 SemVer。純文件不升版。提交前檢查連結、`git diff --cached --check` 與提交範圍，只提交本次變更，不自動推送。
 - Node.js ESM 以 package.json 與 package-lock.json 鎖定版本。執行 npm test 檢查獨立評分。examples/ledger 為人工查核的正常範例，benchmarks/ 在記憶體建立故障副本。不得用候選結果更新參考畫面。
 - 每階段獨立驗收與本機提交。僅提交去識別的測試摘要，不提交 .artifacts、模型設定或原始追蹤資料。
+- 技能只打包 skills/designweave/，不得混入評分答案。改動後執行 npm run check:host 驗證 Codex 發現能力。模型實驗需另外提供本機服務，禁止提交驗證值。

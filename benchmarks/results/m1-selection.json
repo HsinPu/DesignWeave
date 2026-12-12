@@ -1,0 +1,55 @@
+{
+  "model": "qwen4-35b-a3b-ud-q8_k_xl",
+  "kind": "description-only, not native host activation",
+  "skill": "d6eb81d7c1f5ff059a6ce314a975e51269654b709dd14e8e5f456065711cdb4a",
+  "results": [
+    {
+      "prompt": "手機版的搜尋按鈕跑出畫面，請修好。",
+      "expected": "fix",
+      "mode": "fix",
+      "tokens": 158
+    },
+    {
+      "prompt": "檢查這頁鍵盤可用性，只要問題清單，不修改檔案。",
+      "expected": "audit",
+      "mode": "audit",
+      "tokens": 156
+    },
+    {
+      "prompt": "幫我做展覽預約網站，要能選日期和票種。",
+      "expected": "create",
+      "mode": "create",
+      "tokens": 161
+    },
+    {
+      "prompt": "請將目前樣式變數及頁面例外整理進 DESIGN.md。",
+      "expected": "system",
+      "mode": "system",
+      "tokens": 157
+    },
+    {
+      "prompt": "把 README 的前端設計段落翻成英文。",
+      "expected": "none",
+      "mode": "none",
+      "tokens": 153
+    },
+    {
+      "prompt": "修正匯出 API 欄位映射，不動前端。",
+      "expected": "none",
+      "mode": "none",
+      "tokens": 154
+    },
+    {
+      "prompt": "Translate the accessibility audit report to Spanish.",
+      "expected": "none",
+      "mode": "none",
+      "tokens": 150
+    },
+    {
+      "prompt": "The payment dialog loses focus after cancelling. Repair the UI.",
+      "expected": "fix",
+      "mode": "fix",
+      "tokens": 154
+    }
+  ]
+}

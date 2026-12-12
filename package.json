@@ -1,6 +1,6 @@
 {
   "name": "designweave",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Frontend design skill and reproducible browser checks",
@@ -9,7 +9,10 @@
   },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "calibrate": "node benchmarks/calibrate.mjs"
+    "calibrate": "node benchmarks/calibrate.mjs",
+    "check:host": "node tools/check-host.mjs",
+    "bench:select": "node benchmarks/select.mjs",
+    "bench:pilot": "node benchmarks/pilot.mjs"
   },
   "devDependencies": {
     "playwright": "1.64.1"
