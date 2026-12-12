@@ -1,0 +1,61 @@
+:root { color:#102e41; background:#f6f4ed; font:16px/1.55 "Segoe UI","Microsoft JhengHei",sans-serif; --a:#124c62; --line:#bcc8c7 }
+* { box-sizing:border-box }
+body { width:min(1160px,92%); margin:auto }
+header,header strong,.location,.ticket { display:flex; align-items:center; justify-content:space-between }
+header { border-bottom:1px solid #b9c7c9; padding:22px 0; font-size:14px }
+header strong { font-size:19px; letter-spacing:.12em; gap:12px }
+i { width:30px; height:30px; border-radius:50%; background:repeating-linear-gradient(0deg,#11384b 0 3px,transparent 3px 5px) }
+main { display:grid; grid-template-columns:1.08fr 1fr; gap:7%; align-items:center; margin:36px 0 48px }
+.poster { position:relative; background:#103249; color:#fffae9; min-height:620px; padding:7%; isolation:isolate; overflow:hidden; aspect-ratio: .86 }
+.poster::after { content:""; position:absolute; inset:68% 0 0; background:linear-gradient(transparent,#0a253ee6); z-index:-1 }
+.poster svg { position:absolute; bottom:0; left:0; width:100%; z-index:-1 }
+.edition,.location,.step { font-size:14px; font-weight:600; letter-spacing:.1em }
+h1,h2,p { margin:0 }
+h1 { font-family:"PMingLiU","Noto Serif TC",serif; font-size:clamp(62px,7.5vw,98px); font-weight:500; line-height:1.18; margin:9% 0 4px; letter-spacing:.06em }
+.poster p { font:italic clamp(23px,2.6vw,36px) Georgia,serif }
+.location { position:absolute; inset:auto 7% 6%; border-top:1px solid #efeee6; padding-top:16px }
+.booking { min-width:0; padding-right:4% }
+.step { color:#266479; font-weight:700 }
+h2 { font-size:34px; margin-top:10px; letter-spacing:.04em }
+fieldset { padding:0; margin:24px 0; border:0; min-width:0 }
+legend { width:100%; padding:0; margin-bottom:10px; font-weight:bold }
+small { font-size:14px; color:#51666b; font-weight:400; float:right }
+.dates { display:grid; grid-template-columns:repeat(3,1fr); gap:10px }
+label { cursor:pointer; border:1px solid var(--line); background:#fffef9; border-radius:6px; padding:13px; position:relative }
+.dates label { text-align:center; font-size:14px; padding-inline:4px }
+.dates b { display:block; font-size:17px; margin-bottom:3px }
+.dates input { position:absolute; inset:0; width:100%; height:100%; opacity:0; margin:0; cursor:inherit }
+label:has(:checked) { background:#e1eee9; border-color:var(--a); box-shadow:inset 0 0 0 1px var(--a) }
+.dates label:has(:checked) { background:var(--a); color:white; text-decoration:underline; text-underline-offset:4px }
+label:has(:disabled) { background:#eae9e4; color:#586365; cursor:not-allowed }
+.ticket { justify-content:start; gap:12px; margin-top:6px }
+.ticket b { margin-left:auto }
+.ticket input { margin:0; width:18px; height:18px; accent-color:var(--a) }
+button { width:100%; border:0; background:#113d53; color:white; font:inherit; font-weight:bold; border-radius:6px; padding:15px; cursor:pointer }
+button:hover { background:#075d6d }
+.back { color:var(--a); background:transparent; margin:6px 0 }
+.back:hover { background:#deebe9 }
+label:has(:focus-visible),button:focus-visible,h2:focus-visible { outline:3px solid #ab390d; outline-offset:3px }
+.hint { text-align:center; margin:15px 0; font-size:14px; color:#51666b }
+section p { white-space:pre-line; margin:28px 0; padding:20px; border-block:1px solid var(--line); line-height:2 }
+[hidden] { display:none }
+@media(max-width:850px) {
+  main { grid-template-columns:1fr; gap:26px; margin-top:20px }
+  body { width:min(92%,530px) }
+  header { padding:15px 0; font-size:13px }
+  header strong { font-size:16px; gap:8px }
+  .poster { min-height:0; aspect-ratio:1.5; padding:5% }
+  .poster svg { width:100%; bottom:-17% }
+  .poster svg > g:not(#tide) { display:none }
+  h1 { font-size:clamp(38px,11vw,66px); margin:6% 0 0 }
+  .poster p { font-size:clamp(17px,4vw,23px) }
+  .poster svg > circle { transform:translate(36px,0) }
+  .location,.edition { font-size:12px; letter-spacing:.04em }
+  .location { inset:auto 5% 6%; padding-top:8px }
+  .booking { padding:0 }
+  h2 { font-size:27px }
+  .dates { gap:6px }
+  .dates label { padding:12px 2px; font-size:13px }
+  .dates b { font-size:15px }
+  fieldset { margin:18px 0 }
+}

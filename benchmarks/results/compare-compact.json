@@ -1,0 +1,143 @@
+{
+  "model": "qwen4-35b-a3b-ud-q8_k_xl",
+  "temperature": 0.3,
+  "sources": {
+    "anthropic": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/SKILL.md",
+    "taste": "https://github.com/Leonxlnx/taste-skill/blob/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill/SKILL.md",
+    "uipro": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/24355cfcc5296872bd9ebda9fe523f8b92230075/.claude/skills/ui-ux-pro-max/SKILL.md",
+    "gstack": "https://github.com/garrytan/gstack/blob/ecdae54566588522b9f31eb58e45e75450f1aeec/design-review/SKILL.md.tmpl",
+    "impeccable": "https://github.com/pbakaus/impeccable/blob/66b4191885c0b9bbda07247e85fc13d55e624470/.agents/skills/impeccable/SKILL.md"
+  },
+  "tasks": {
+    "A": "修正手機版訂單頁的匯出操作，保留桌面版與客戶頁。只提供追加於 ledger.css 的 CSS。",
+    "B": "為繁中海岸美術館潮間帶展覽預約頁設計整份 booking.css。保留所有文字、場次、票種、額滿和確認步驟。要支援手機與桌面，展覽主視覺有辨識度且文字清楚。SVG 的 tide 由 JavaScript 繪製。"
+  },
+  "scope": "text-only, one CSS completion per condition, no external tools",
+  "results": [
+    {
+      "type": "B",
+      "name": "designweave",
+      "limit": 4800,
+      "seed": 173,
+      "reference": "8364cd514e1c6c84ea0da9c29e56e47ee0856e5311e49f30a72ebeecce84147b",
+      "input": "574d314ef653753dc6718b8971875d1dc437e25a4cac8f491e8315239ac7a1a1",
+      "tokens": 4210,
+      "completion": 1616,
+      "status": "unverified",
+      "reason": "CSS format"
+    },
+    {
+      "type": "B",
+      "name": "baseline",
+      "limit": 4800,
+      "seed": 173,
+      "reference": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input": "574d314ef653753dc6718b8971875d1dc437e25a4cac8f491e8315239ac7a1a1",
+      "tokens": 2834,
+      "completion": 1205,
+      "css": "8c9abdbe39d17e846c977dde0c72507ea27c37dd6992feb78af9842fa05eb639",
+      "views": [
+        {
+          "width": 390,
+          "status": "passed",
+          "fits": true,
+          "soldOut": true,
+          "confirmed": true
+        },
+        {
+          "width": 1280,
+          "status": "passed",
+          "fits": true,
+          "soldOut": true,
+          "confirmed": true
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "type": "B",
+      "name": "uipro",
+      "limit": 4800,
+      "seed": 173,
+      "reference": "81b49635471256876aad81bd798f163834d1e3546f36bbac7267c116556425ff",
+      "input": "574d314ef653753dc6718b8971875d1dc437e25a4cac8f491e8315239ac7a1a1",
+      "tokens": 7622,
+      "completion": 1444,
+      "css": "f620f056616d6d95f41c6dbfe725f88e32c0389a9078bdaeecf0d6ebdecb3f24",
+      "views": [
+        {
+          "width": 390,
+          "status": "passed",
+          "fits": true,
+          "soldOut": true,
+          "confirmed": true
+        },
+        {
+          "width": 1280,
+          "status": "passed",
+          "fits": true,
+          "soldOut": true,
+          "confirmed": true
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "type": "B",
+      "name": "anthropic",
+      "limit": 4800,
+      "seed": 173,
+      "reference": "c3d0d3ea592ad4f01215009a7ebcf7b7d948f568c15dd77e24ff7172c8643f2b",
+      "input": "574d314ef653753dc6718b8971875d1dc437e25a4cac8f491e8315239ac7a1a1",
+      "tokens": 4924,
+      "completion": 1324,
+      "css": "994b803796821953df9e9875ac5bbcdf195290a1841823d2e8ffadbb59c1b08b",
+      "views": [
+        {
+          "width": 390,
+          "status": "passed",
+          "fits": true,
+          "soldOut": true,
+          "confirmed": true
+        },
+        {
+          "width": 1280,
+          "status": "passed",
+          "fits": true,
+          "soldOut": true,
+          "confirmed": true
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "type": "B",
+      "name": "taste",
+      "limit": 4800,
+      "seed": 173,
+      "reference": "bbebff4db8bfe172b9fcabcd0090f74fcaddd852f3d8906d9464ddae958783c8",
+      "input": "574d314ef653753dc6718b8971875d1dc437e25a4cac8f491e8315239ac7a1a1",
+      "tokens": 11754,
+      "completion": 1620,
+      "css": "cc4fd8e4e5a819cea6447029ef2e20865ad80ce9f816d5af221c1d3e662a352e",
+      "views": [
+        {
+          "width": 390,
+          "status": "passed",
+          "fits": true,
+          "soldOut": true,
+          "confirmed": true
+        },
+        {
+          "width": 1280,
+          "status": "passed",
+          "fits": true,
+          "soldOut": true,
+          "confirmed": true
+        }
+      ],
+      "status": "passed"
+    }
+  ],
+  "chromium": "156.0.8078.4"
+}

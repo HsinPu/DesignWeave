@@ -1,0 +1,34 @@
+:root { color-scheme:light; --paper:#f5f6f3; --ink:#172b42; --panel:white; --edge:#ccd6db; --label:#40566e; --accent:#006452; --active:#fff }
+:root[data-theme=dark] { color-scheme:dark; --paper:#101d2a; --ink:#eef8ff; --panel:#1b2b3b; --edge:#405569; --label:#c6d5e4; --accent:#7ce5cb; --active:#122438 }
+* { box-sizing:border-box }
+body { margin:auto; width:min(92%,980px); color:var(--ink); background:var(--paper); font:1rem/1.55 "Segoe UI","Microsoft JhengHei",sans-serif }
+header { display:flex; align-items:center; justify-content:space-between; padding:18px 0; border-bottom:1px solid var(--edge); gap:10px }
+header strong { letter-spacing:.15em }
+.eyebrow { color:var(--label); margin:36px 0 0 }
+h1 { margin:.25em 0 .8em }
+form:not([hidden]) { display:flex; align-items:end; gap:12px; flex-wrap:wrap; background:var(--panel); border:1px solid var(--edge); border-radius:12px; padding:20px }
+label { flex:1 1 14em; min-width:0 }
+button,select,input { display:block; font:inherit; padding:10px 16px; border:1px solid var(--edge); border-radius:7px; color:var(--ink); background:var(--panel) }
+[hidden] { display:none }
+input,select { width:100%; margin-top:6px; min-width:0 }
+button { cursor:pointer }
+button:hover { border-color:var(--accent) }
+button:disabled { opacity:.7 }
+#submit,#retry,#open { background:var(--accent); color:var(--active) }
+#retry { margin-bottom:1em }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+[role=status] { color:var(--label) }
+[role=region] { overflow:auto; border-radius:10px; background:var(--panel); border:1px solid var(--edge); max-height:55vh }
+table { width:100%; border-spacing:0; white-space:nowrap }
+td,th { padding:14px 20px; text-align:left; border-bottom:1px solid var(--edge) }
+td:first-child { font-family:Consolas,monospace }
+td:nth-child(3), th:nth-child(3) { text-align:right; font-variant-numeric:tabular-nums }
+th { background:var(--panel); position:sticky; top:0; color:var(--label); border-bottom-width:2px }
+td:last-child { color:var(--accent); font-weight:600 }
+@media(max-width:420px) {header {flex-wrap:wrap} form:not([hidden]) {padding:14px} }
+@media(prefers-reduced-motion:no-preference) {button {transition:border-color .15s}}
+input::placeholder { color:var(--label); opacity:.85 }
+@media(max-width:480px) {
+  td,th { padding:14px 6px; font-size:.9rem }
+  th { white-space:normal }
+}

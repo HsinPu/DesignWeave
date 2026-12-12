@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>潮間帶 · 展覽預約</title>
+  <link rel="stylesheet" href="booking.css">
+  <script defer src="booking.js"></script>
+</head>
+<body>
+<header><strong><i aria-hidden="true"></i>海岸美術館</strong><span>展覽預約　/　模擬</span></header>
+<main>
+  <article aria-label="潮間帶特展">
+    <div class="poster">
+      <div class="edition">海洋藝術計畫　 VOL. 03</div>
+      <h1>潮間帶</h1>
+      <p lang="en">Between the Tides</p>
+      <svg viewBox="0 0 560 400" aria-hidden="true">
+        <circle cx="391" cy="147" r="98" fill="#ff7149"/>
+        <g stroke="#f2ead6" fill="none" stroke-width="2" stroke-linecap="round">
+          <path d="M150 110q10 -5 18 4q4 -11 16 -12M208 84q7 -4 12 3q4 -8 10 -8M199 126q6 -3 10 3q3 -7 10 -7"/>
+        </g>
+        <g id="tide"></g>
+      </svg>
+      <div class="location"><span>2027.04.03 — 04.25</span><span>一樓　展間 A</span></div>
+    </div>
+  </article>
+  <div class="booking">
+    <p class="step" id="step">01 / 03　選擇票券</p>
+    <form>
+      <h2>預約參觀</h2>
+      <fieldset>
+        <legend>場次 <small>4 月 · 每場 60 分鐘</small></legend>
+        <div class="dates">
+          <label><input required type="radio" name="date" value="4 月 3 日 10:00"><b>4/03 六</b>10:00</label>
+          <label><input type="radio" name="date" value="4 月 4 日 14:00" disabled><b>4/04 日</b>14:00 額滿</label>
+          <label><input type="radio" name="date" value="4 月 10 日 14:00"><b>4/10 六</b>14:00</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>票種 <small>每次預約 1 張</small></legend>
+        <label class="ticket"><input type="radio" name="type" value="全票" checked>全票 <b>NT$ 240</b></label>
+        <label class="ticket"><input type="radio" name="type" value="學生票">學生票 <b>NT$ 120</b></label>
+      </fieldset>
+      <button id="next">核對預約　→</button>
+    </form>
+    <section hidden>
+      <h2 tabindex="-1">核對預約</h2>
+      <p id="details"></p>
+      <button id="confirm">確認模擬預約</button>
+      <button class="back" id="edit">返回修改</button>
+    </section>
+    <section hidden>
+      <h2 tabindex="-1">模擬預約完成</h2>
+      <p id="summary"></p>
+      <button id="reset">重新選擇</button>
+    </section>
+    <p class="hint">此為虛構展覽範例，未扣款或保留真實名額。</p>
+  </div>
+</main></body></html>

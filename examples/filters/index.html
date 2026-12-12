@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>訂單篩選 · 潮汐商行</title>
+  <link rel="stylesheet" href="filters.css">
+  <script defer src="filters.js"></script>
+</head>
+<body>
+<header><strong>潮汐商行</strong><button id="theme" type="button" aria-pressed="false">深色模式</button></header>
+<main>
+  <p class="eyebrow">經營管理　/　訂單</p>
+  <h1>訂單查詢</h1>
+  <button id="open" hidden>展開篩選條件</button>
+  <form>
+    <label>關鍵字<input name="query" type="search" placeholder="訂單編號或門市"></label>
+    <label>訂單狀態<select name="state"><option value="">全部</option><option>待出貨</option><option>已完成</option></select></label>
+    <button id="submit">套用篩選</button>
+    <button type="button" id="cancel">取消</button>
+  </form>
+  <p role="status"></p><button type="button" id="retry" hidden>重試</button>
+  <div role="region" tabindex="0" aria-label="訂單結果">
+    <table>
+      <thead><tr><th scope="col">訂單編號</th><th scope="col">門市</th><th scope="col">金額（元）</th><th scope="col">狀態</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</main>
+</body></html>

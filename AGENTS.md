@@ -10,3 +10,4 @@
 - 每階段獨立驗收與本機提交。僅提交去識別的測試摘要，不提交 .artifacts、模型設定或原始追蹤資料。
 - 技能只打包 skills/designweave/，不得混入評分答案。改動後執行 npm run check:host 驗證 Codex 發現能力。模型實驗需另外提供本機服務，禁止提交驗證值。
 - skills/designweave/scripts/check.mjs 為可攜式公開檢查，依使用者專案提供的 Playwright 執行。benchmarks 的瀏覽器斷言與結果不得回傳給參賽模型。
+- 案例 B、C 在 examples/。案例 D、E 的已去識別輸入和回應位於 benchmarks/fixtures/。重跑測試只驗證這批結果，重新抽樣請改用獨立對話與乾淨副本。不要將外部 Skill、測試金鑰或原始模型紀錄寫進 Git。

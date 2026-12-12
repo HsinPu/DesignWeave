@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>月報表 · 潮汐商行</title>
+  <link rel="stylesheet" href="ledger.css">
+</head>
+<body data-page="reports">
+  <header><div class="wrap">
+    <strong>潮汐商行</strong>
+    <nav aria-label="明細"><a href="orders.html">訂單</a>
+      <a href="customers.html">客戶</a>
+      <a href="reports.html" aria-current="page">報表</a></nav>
+  </div></header>
+  <main class="wrap">
+    <p class="kicker">經營管理　/　03　報表</p>
+    <div class="toolbar">
+      <h1>月報表</h1>
+      <button type="button" id="export" aria-describedby="prototype-note">匯出</button>
+    </div>
+    <small id="prototype-note">靜態原型　·　匯出按鈕僅供展示，尚未實作匯出功能</small>
+  </main>
+</body>
+</html>

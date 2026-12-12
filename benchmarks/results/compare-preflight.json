@@ -1,0 +1,122 @@
+{
+  "model": "qwen4-35b-a3b-ud-q8_k_xl",
+  "temperature": 0.3,
+  "sources": {
+    "anthropic": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/SKILL.md",
+    "taste": "https://github.com/Leonxlnx/taste-skill/blob/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill/SKILL.md",
+    "uipro": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/24355cfcc5296872bd9ebda9fe523f8b92230075/.claude/skills/ui-ux-pro-max/SKILL.md",
+    "gstack": "https://github.com/garrytan/gstack/blob/ecdae54566588522b9f31eb58e45e75450f1aeec/design-review/SKILL.md.tmpl",
+    "impeccable": "https://github.com/pbakaus/impeccable/blob/66b4191885c0b9bbda07247e85fc13d55e624470/.agents/skills/impeccable/SKILL.md"
+  },
+  "tasks": {
+    "A": "修正手機版訂單頁的匯出操作，保留桌面版與客戶頁。只提供追加於 ledger.css 的 CSS。",
+    "B": "為繁中海岸美術館潮間帶展覽預約頁設計整份 booking.css。保留所有文字、場次、票種、額滿和確認步驟。要支援手機與桌面，展覽主視覺有辨識度且文字清楚。SVG 的 tide 由 JavaScript 繪製。"
+  },
+  "scope": "text-only, one CSS completion per condition, no external tools",
+  "results": [
+    {
+      "type": "B",
+      "name": "designweave",
+      "limit": 2400,
+      "seed": 173,
+      "reference": "8364cd514e1c6c84ea0da9c29e56e47ee0856e5311e49f30a72ebeecce84147b",
+      "input": "574d314ef653753dc6718b8971875d1dc437e25a4cac8f491e8315239ac7a1a1",
+      "tokens": 4982,
+      "status": "unverified",
+      "reason": "CSS format"
+    },
+    {
+      "type": "B",
+      "name": "baseline",
+      "limit": 2400,
+      "seed": 173,
+      "reference": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input": "574d314ef653753dc6718b8971875d1dc437e25a4cac8f491e8315239ac7a1a1",
+      "tokens": 4017,
+      "status": "unverified",
+      "reason": "CSS format"
+    },
+    {
+      "type": "B",
+      "name": "uipro",
+      "limit": 2400,
+      "seed": 173,
+      "reference": "81b49635471256876aad81bd798f163834d1e3546f36bbac7267c116556425ff",
+      "input": "574d314ef653753dc6718b8971875d1dc437e25a4cac8f491e8315239ac7a1a1",
+      "tokens": 8566,
+      "status": "unverified",
+      "reason": "CSS format"
+    },
+    {
+      "type": "B",
+      "name": "anthropic",
+      "limit": 2400,
+      "seed": 173,
+      "reference": "c3d0d3ea592ad4f01215009a7ebcf7b7d948f568c15dd77e24ff7172c8643f2b",
+      "input": "574d314ef653753dc6718b8971875d1dc437e25a4cac8f491e8315239ac7a1a1",
+      "tokens": 5988,
+      "status": "unverified",
+      "reason": "CSS format"
+    },
+    {
+      "type": "B",
+      "name": "taste",
+      "limit": 2400,
+      "seed": 173,
+      "reference": "bbebff4db8bfe172b9fcabcd0090f74fcaddd852f3d8906d9464ddae958783c8",
+      "input": "574d314ef653753dc6718b8971875d1dc437e25a4cac8f491e8315239ac7a1a1",
+      "tokens": 12522,
+      "status": "unverified",
+      "reason": "CSS format"
+    },
+    {
+      "type": "A",
+      "name": "impeccable",
+      "limit": 800,
+      "seed": 173,
+      "reference": "a11f791e6224801ce30ccc89ddb29f988634bd5fa91b46b61538a40397893343",
+      "input": "843c706b63936ae726e97c7beb5166d422d19dedf6591a922081694f8fc9352b",
+      "tokens": 3756,
+      "css": "4b7e229734dc85c79a3e647025a2a0d2e65c6ba19e7eb59345b61c986eaf18f9",
+      "status": "passed",
+      "failed": []
+    },
+    {
+      "type": "A",
+      "name": "baseline",
+      "limit": 800,
+      "seed": 173,
+      "reference": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input": "843c706b63936ae726e97c7beb5166d422d19dedf6591a922081694f8fc9352b",
+      "tokens": 1963,
+      "css": "9128e847e126121bbd9a99121bd133439562a41eda65f9173377b6d96b80c57e",
+      "status": "passed",
+      "failed": []
+    },
+    {
+      "type": "A",
+      "name": "designweave",
+      "limit": 800,
+      "seed": 173,
+      "reference": "0fcc396aba0ec431effb03a2dacd6a62eabe78e74e211e14c952d69591f7ca6e",
+      "input": "843c706b63936ae726e97c7beb5166d422d19dedf6591a922081694f8fc9352b",
+      "tokens": 2902,
+      "css": "8ccd16d3b7f285bcac74a2c7afc6aa5867ae49f09916b3380be9806fcd99610a",
+      "status": "passed",
+      "failed": []
+    },
+    {
+      "type": "A",
+      "name": "gstack",
+      "limit": 800,
+      "seed": 173,
+      "reference": "83b11db0cff89dff4119c3144dcab50dec4281c467fbcaa0e30b2b91e477336a",
+      "input": "843c706b63936ae726e97c7beb5166d422d19dedf6591a922081694f8fc9352b",
+      "tokens": 5346,
+      "css": "8319d0a08ec51b2f4fce5fe96a033a30a2bc9cbd7ab4fd02ce47a09c81d9dbc1",
+      "status": "passed",
+      "failed": []
+    }
+  ],
+  "chromium": "156.0.8078.4"
+}

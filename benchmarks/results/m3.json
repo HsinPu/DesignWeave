@@ -1,0 +1,142 @@
+{
+  "version": "0.4.0",
+  "date": "2026-12-12",
+  "start": "9f5af7b",
+  "system": "Windows 10, Playwright 1.64.1, Chromium 156.0.8078.4",
+  "repeat": "node --test tests/scenarios.test.mjs tests/design.test.mjs",
+  "limits": "B and C test the repository examples. D and E replay independent Codex tasks, not fresh model generations. No screen reader, hardware device, payment or human judgement tested.",
+  "B": {
+    "widths": [
+      320,
+      390,
+      1024,
+      1440
+    ],
+    "passed": true,
+    "tests": [
+      "sold out disabled",
+      "empty blocked",
+      "keyboard selection",
+      "change",
+      "confirm",
+      "reset"
+    ]
+  },
+  "C": {
+    "widths": [
+      320,
+      390,
+      1440
+    ],
+    "passed": true,
+    "case": "南港 + 待出貨",
+    "actions": [
+      4,
+      3
+    ],
+    "sameIds": 14,
+    "tests": [
+      "80 rows",
+      "keyboard",
+      "failure",
+      "retry",
+      "cancel",
+      "empty",
+      "200% root font",
+      "dark",
+      "reduced motion"
+    ]
+  },
+  "D": {
+    "fixture": "../fixtures/review/checkout.html",
+    "source": "Codex independent explicit static audit, M1 entry, followed by M3 browser replay",
+    "observed": [
+      "email label targets receipt at line 3",
+      "button tabindex=-1 removed from sequential navigation at line 6"
+    ],
+    "falsePositives": 0,
+    "normalControl": "phone",
+    "filesChanged": 0
+  },
+  "E": {
+    "prompt": "用 $designweave 為報表頁加一組和現有頁面一致的操作列，標題是『月報表』，要有匯出按鈕。只交付 app/reports.html 靜態原型，不需實作匯出。",
+    "inputs": "Two fresh Codex contexts. Each received an identical copy of examples/ledger and the M3 skill. Only mapping received ../fixtures/memory/DESIGN.md.",
+    "writes": "Only reports.html in both copies. Original design comment unchanged.",
+    "replay": "../fixtures/memory/{mapping,control}.html.txt",
+    "widths": [
+      320,
+      1440
+    ],
+    "control": {
+      "toolbar": true,
+      "format": false,
+      "batch": false
+    },
+    "mapping": {
+      "toolbar": true,
+      "format": true,
+      "batch": false
+    },
+    "limits": "One attempt each. Component reuse also observed without design memory. No CSV output was requested."
+  },
+  "comparison": {
+    "method": "Qwen text inputs and CSS output only. No use of upstream tools. Every booked page shares the same authored SVG, HTML, text and JS. One attempt per condition and format. No ranking. Missing elapsed times for the first two rounds are unknown.",
+    "rounds": [
+      {
+        "record": "compare-preflight.json",
+        "command": "npm run bench:compare -- --preflight",
+        "outcome": "A 4 passed. B 5 truncated, unverified."
+      },
+      {
+        "record": "compare-compact.json",
+        "command": "npm run bench:compare -- --compact --booking-only",
+        "outcome": "B 4 passed. DesignWeave output included a data URI, disallowed by the format gate."
+      },
+      {
+        "record": "compare.json",
+        "command": "npm run bench:compare -- --booking-only",
+        "outcome": "B 5 passed with the same explicit no-data-URI constraint. Two views each. No modification to the format gate."
+      }
+    ],
+    "blind": {
+      "scope": "Two independent AI reviewers, no human rating. Final-round desktop and mobile screenshots only. Random first order, reversed second order. Paired baseline vs DesignWeave.",
+      "imageHashes": {
+        "X-1280.png": "A95B8340527D6D622F132EC1537B06284E0E5080BB3EF0C0398BF9C3923DCE73",
+        "X-390.png": "AD9F2022F72A5E325C4A4B7BBA774C301D9EB48FA65945CDEEDE3CCD55F52373",
+        "Y-1280.png": "80F7DAC19580843FD41FEA08F1034B8328B56D952C893746C0D651C1293116BA",
+        "Y-390.png": "EB1063E5FD42667CE468EA7A2AB419D6513DAD68F475F708B3B14777D96771E4"
+      },
+      "hashOrder": 1,
+      "order": {
+        "1": {
+          "X": "designweave",
+          "Y": "baseline"
+        },
+        "2": {
+          "X": "baseline",
+          "Y": "designweave"
+        }
+      },
+      "reviews": [
+        {
+          "id": 1,
+          "fit": "X",
+          "hierarchy": "Y",
+          "readability": "X",
+          "consistency": "tie",
+          "overall": "X",
+          "notes": "X 展名和額滿較易讀，Y 確認按鈕醒目。兩版輔助文字偏淡。"
+        },
+        {
+          "id": 2,
+          "fit": "Y",
+          "hierarchy": "tie",
+          "readability": "Y",
+          "consistency": "Y",
+          "overall": "Y",
+          "notes": "Y 展名與場次清楚，X 橘色入口顯眼。兩版額滿文字及底部說明仍偏淡。"
+        }
+      ]
+    }
+  }
+}
