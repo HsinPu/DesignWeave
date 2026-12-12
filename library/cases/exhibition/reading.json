@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "class=\"poster\"",
+    "how": "從展覽海報往下找到場次和票種。"
+  },
+  "full": {
+    "anchor": "value=\"4 月 4 日",
+    "how": "檢查第二個場次，顯示額滿且無法選取。"
+  },
+  "chosen": {
+    "anchor": "<div class=\"dates\">",
+    "how": "選擇第三個場次。"
+  },
+  "back": {
+    "anchor": "$('#edit')",
+    "how": "選第三場和學生票，核對預約，再返回修改。"
+  },
+  "done": {
+    "anchor": "$('#confirm')",
+    "how": "選擇場次與票種，核對後確認模擬預約。"
+  }
+}

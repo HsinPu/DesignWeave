@@ -1,6 +1,6 @@
 # 授權與來源
 
-DesignWeave 的原創程式、文件、範例、圖形與設計建議使用 [MIT](LICENSE)。技能目錄內另附[相同授權](skills/designweave/LICENSE)。兩種壓縮包都不含第三方 npm 套件、瀏覽器二進位檔、模型權重或外部 Skill 全文。專案名稱僅供辨識來源。
+DesignWeave 的原創程式、文件、範例、圖形與設計建議使用 [MIT](LICENSE)。技能目錄內另附[相同授權](skills/designweave/LICENSE)。Skill、原始碼與離線案例包都不含第三方 npm 套件、瀏覽器二進位檔、模型權重或外部 Skill 全文。專案名稱僅供辨識來源。
 
 ## 開發與測試依賴
 

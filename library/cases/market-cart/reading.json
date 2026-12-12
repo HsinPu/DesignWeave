@@ -1,0 +1,30 @@
+{
+  "start": {
+    "anchor": "class=\"bill\"",
+    "how": "開啟後核對兩件商品與宅配運費。"
+  },
+  "quantity": {
+    "anchor": "function adjust",
+    "how": "按一次赤土線紋杯的加號。"
+  },
+  "bill": {
+    "anchor": "$('#fee')",
+    "how": "增加一只杯子，選工作室自取，按核對訂單。"
+  },
+  "back": {
+    "anchor": "function shift",
+    "how": "增加一只杯子，改自取，核對後再按返回修改。"
+  },
+  "limit": {
+    "anchor": "item.count+n>item.limit",
+    "how": "連按三次線紋杯的加號，檢查超過庫存後的訊息。"
+  },
+  "empty": {
+    "anchor": "購物袋是空的",
+    "how": "將兩項商品都減至零。"
+  },
+  "done": {
+    "anchor": "next.onclick",
+    "how": "加一只杯子，改自取，核對後確認模擬下單。"
+  }
+}

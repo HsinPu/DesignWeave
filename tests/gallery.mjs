@@ -1,0 +1,102 @@
+// Standalone test for either an extracted archive or a fresh developer build.
+import assert from 'node:assert/strict'
+import {readFile} from 'node:fs/promises'
+import {resolve} from 'node:path'
+import {pathToFileURL} from 'node:url'
+import {chromium} from 'playwright'
+const site=resolve(process.argv[2]||'')
+const url=pathToFileURL(resolve(site,'index.html')).href
+const pack=JSON.parse(await readFile(resolve(site,'pack.json'),'utf8'))
+const browser=await chromium.launch()
+const errors=[]
+const widths=[320,390,690,691,768,1024,1041,1440]
+function monitor(page){
+  page.on('request',r=>{if(!r.url().startsWith('file:'))errors.push('Unexpected '+r.url())})
+  page.on('requestfailed',r=>errors.push(r.url()))
+  page.on('pageerror',e=>errors.push(e.message))
+  page.setDefaultTimeout(5000)
+}
+async function fit(page){
+  for(const width of widths){
+    await page.setViewportSize({width,height:870})
+    const over=await page.evaluate(()=>[...document.querySelectorAll('body,main,header,.view,.card,.tools,.hero,.states,aside,dialog,pre,#columns article')]
+      .filter(el=>el.offsetWidth && el.scrollWidth>el.clientWidth+1).map(el=>el.className||el.tagName))
+    assert.deepEqual(over,[],page.url()+' '+width+' '+over.join(','))
+  }
+}
+try{
+  const page=await browser.newPage({offline:true,locale:'zh-TW'})
+  monitor(page)
+  await page.goto(url)
+  const $=s=>page.locator(s)
+  await fit(page)
+  assert.equal(await $('.card').count(),pack.cases.length)
+  for(const item of pack.cases){
+    const data=JSON.parse(await readFile(resolve(site,'details',item.id+'.json'),'utf8'))
+    assert.deepEqual(data.states.map(s=>s.id),item.states)
+    await $('.card[data-case="'+item.id+'"] .cover').click()
+    await fit(page)
+    for(const state of data.states){
+      await $('button[data-state="'+state.id+'"]').click()
+      const pane=$('.view:visible')
+      assert.equal(await pane.locator('.expect').innerText(),state.expect)
+      assert.equal(await pane.locator('.try').getAttribute('href'),'../examples/'+item.id+'/index.html'+state.query)
+      for(const [device,size] of [['desktop','1440x900'],['mobile','390x844']]){
+        await $('button[data-device='+device+']').click()
+        const shot=pane.locator('img:visible')
+        assert.ok((await shot.getAttribute('src')).endsWith(item.id+'/'+state.id+'/'+size+'.png'))
+        await shot.evaluate(img=>img.decode())
+      }
+      await pane.locator('summary').click()
+      assert.equal(await pane.locator('code').textContent(),state.excerpt)
+    }
+    await $('.back').click()
+    await page.waitForSelector('.ready .cards')
+    assert.equal(await page.evaluate(()=>document.activeElement.closest('[data-case]')?.dataset.case),item.id)
+  }
+  await page.goto(url)
+  const box=$('.search input')
+  await box.fill('找不到這個案例')
+  assert.ok(await $('#none').isVisible())
+  await $('#none button').click()
+  assert.ok(await box.evaluate(el=>el===document.activeElement))
+  await page.setViewportSize({width:390,height:844})
+  await $('.toggle').click()
+  await $('select[name=industry]').selectOption('operations')
+  assert.equal(await $('.card:visible').count(),1)
+  await $('select[name=state]').selectOption('retry')
+  await $('.card:visible .cover').click()
+  await $('#view-retry').waitFor({state:'visible'})
+  await $('.back').click()
+  assert.equal(await $('select[name=state]').inputValue(),'retry')
+  await $('.card:visible input').check()
+  await $('.toggle').click()
+  await $('#reset').click()
+  await $('[data-case=exhibition] input').check()
+  await $('[data-case=market-cart] input').check()
+  assert.equal(await $('.card input:checked').count(),3)
+  if(pack.cases.length>3)assert.equal(await $('.card input:disabled').count(),pack.cases.length-3)
+  await box.fill('額滿')
+  await $('.selected button').last().click()
+  assert.equal(await $('.card input:checked').count(),2)
+  await $('#pair').focus()
+  await page.keyboard.press('Enter')
+  assert.equal(await $('#columns article').count(),2)
+  await $('select[name=shared]').selectOption('retry')
+  assert.equal(await $('#columns .pictures img').count(),2)
+  assert.match(await $('#columns').innerText(),/未提供此狀態/)
+  await fit(page)
+  await page.keyboard.press('Escape')
+  assert.ok(await $('dialog').isHidden())
+  assert.ok(await $('#pair').evaluate(el=>el===document.activeElement))
+  const plain=await browser.newPage({offline:true,javaScriptEnabled:false})
+  monitor(plain)
+  await plain.goto(url)
+  assert.equal(await plain.locator('.card:visible').count(),pack.cases.length)
+  await plain.locator('.card .cover').first().click()
+  await plain.locator('.view').first().waitFor({state:'visible'})
+  assert.equal(await plain.locator('.view:visible').count(),pack.cases[0].states.length)
+  assert.deepEqual(errors,[])
+  console.log('Gallery passed:',pack.cases.length,'examples,',pack.cases.flatMap(c=>c.states).length,
+    'states,',widths.length,'widths, mobile filters, compare, focus, offline and without JS')
+}finally{await browser.close()}

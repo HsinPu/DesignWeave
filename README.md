@@ -2,11 +2,11 @@
 
 DesignWeave 是給程式助手使用的前端設計 Skill。它能依現有設計規範建立或修改介面，協助重現操作問題、檢查其他頁面有沒有受到影響，也能只審查、列出證據，或整理專案的 `DESIGN.md`。
 
-**1.2.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫提案](docs/planning/cases/index.html)
+**1.3.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫提案](docs/planning/cases/index.html)
 
 ## 快速開始
 
-只想使用 Skill 時，解壓縮 `DesignWeave-1.2.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
+只想使用 Skill 時，解壓縮 `DesignWeave-1.3.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
 
 重新載入宿主或開新對話後，可直接指定技能。文字指令不需要 npm，實際操作能力依宿主工具和權限而定。
 
@@ -19,7 +19,7 @@ DesignWeave 是給程式助手使用的前端設計 Skill。它能依現有設�
 
 ## 用原始碼包管理安裝
 
-若需要升級和回退，選用 `DesignWeave-1.2.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
+若需要升級和回退，選用 `DesignWeave-1.3.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
 
 ```sh
 node tools/install.mjs install "../my-project"
@@ -49,6 +49,29 @@ node skills/designweave/scripts/cases.mjs "手機版陶藝工作坊報名，按�
 ```
 
 輸出為本機 JSON。上例依序選用展覽預約的場次、購物袋的費用明細與訂單篩選的重試。每案提供採用限制、命中理由和可追查的狀態。裝置、動作與排除條件可用 [JSON 格式](skills/designweave/references/cases.md) 指定。工具唯讀，不需要第三方相依套件。只有摘要時不能當成看過原作。
+
+### 瀏覽和安裝完整案例包
+
+解開 `DesignWeave-cases-1.0.0.zip` 到獨立目錄，直接開啟 `index.html`。可以篩選、比較兩到三個案例、檢視雙尺寸狀態和程式片段，再依「重現方式」操作模擬頁。不需要伺服器。停用 JavaScript 仍可閱讀詳頁和圖片。
+
+要讓助手讀取完整案例，從**可信任且配對的原始碼包**執行下列命令。案例包工具使用 Python 3.10 以上標準函式庫。將範例路徑換成現有專案及 ZIP 位置。
+
+```sh
+python tools/cases.py preview "../my-project" "dist/DesignWeave-cases-1.0.0.zip"
+python tools/cases.py install "../my-project" "dist/DesignWeave-cases-1.0.0.zip"
+python tools/cases.py status "../my-project"
+node skills/designweave/scripts/cases.mjs --project "../my-project" --state filters/retry "手機訂單篩選與重試"
+```
+
+`preview` 唯讀。安裝在目標的 `.designweave/cases/`，獨立於 Skill。先看預覽中的版本與摘要，確認來源及 `.sha256`。工具比對發行清單，沒有發布者數位簽章。手動解開的網頁不由管理工具接管。`status` 顯示與**目前執行工具的來源索引**是否相符，實際讀取仍依助手使用的 Skill 版本校驗。
+
+| 動作 | 用法 |
+| --- | --- |
+| 使用新版來源升級 | `python tools/cases.py upgrade "../my-project" "新版案例包.zip"` |
+| 與前一版互換 | `python tools/cases.py rollback "../my-project"` |
+| 只移除未修改的受管案例 | `python tools/cases.py remove "../my-project"` |
+
+升級中斷時先檢查狀態，勿自行覆蓋已修改或被鎖定的目錄。撤回資訊需隨可信來源更新，舊離線副本無法自動得知撤回。錯版或缺包仍可使用完整性檢查通過的摘要。未提供 `--project` 時不會查找專案的案例包。
 
 ### 重跑前端驗收
 
@@ -123,6 +146,16 @@ python tools/release.py --verify
 ```
 
 `dist/` 會產生 Skill、原始碼兩個 ZIP 及 `SHA256SUMS.txt`。用同一份來源重建後可直接比較兩份校驗檔。Windows 亦可用 `Get-FileHash -Algorithm SHA256 -Path .\dist\*.zip` 檢查。
+
+完整案例包另外建置。從已有的核准截圖目錄重建，或用可信案例包解開後含 `previews/` 的目錄代替 `.artifacts/review-01`。不同環境重新截圖可能無法符合既有核准值。
+
+```sh
+python tools/build_cases.py build .artifacts/review-01
+python tools/build_cases.py verify .artifacts/review-01
+npm run test:packs
+npm run test:gallery -- dist/DesignWeave-cases-1.0.0
+npm run test:bundle -- dist/DesignWeave-cases-1.0.0.zip
+```
 
 ## 閱讀文件
 

@@ -1,0 +1,30 @@
+{
+  "start": {
+    "anchor": "<form>",
+    "how": "直接開啟，檢視工具列與可捲動的訂單表。"
+  },
+  "results": {
+    "anchor": "orders.filter",
+    "how": "輸入「南港」，訂單狀態選「待出貨」，套用篩選。"
+  },
+  "error": {
+    "anchor": "if(failOnce)",
+    "how": "輸入 T-001 並套用篩選，這個入口會模擬一次失敗。"
+  },
+  "retry": {
+    "anchor": "$('#retry').onclick",
+    "how": "輸入 T-001 並套用篩選，失敗後按重試。"
+  },
+  "cancel": {
+    "anchor": "$('#cancel').onclick",
+    "how": "套用篩選後在查詢中立即按取消。"
+  },
+  "dark": {
+    "anchor": ":root[data-theme=dark]",
+    "how": "按深色模式，或以鍵盤 Tab 到按鈕再按 Enter。"
+  },
+  "empty": {
+    "anchor": "沒有符合條件",
+    "how": "輸入 T-999 並按套用篩選。"
+  }
+}

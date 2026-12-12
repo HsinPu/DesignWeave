@@ -1,4 +1,5 @@
 // No project discovery, network, writes or example execution.
+import {enrich} from './case-pack.mjs'
 import {createHash} from 'node:crypto'
 import {lstat,readFile} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
@@ -139,7 +140,14 @@ export async function lookup(input,options={}){
     catch {return empty('index-unavailable')}
     const {catalog}=loaded
     const q=interpret(input,catalog.taxonomy)
-    return rank(catalog,q)
+    const result=rank(catalog,q)
+    if(options.focus){
+      const [id,state,...extra]=options.focus.split('/')
+      check(options.project&&!extra.length&&result.items.some(i=>i.id===id)&&
+        catalog.entries.find(e=>e.id===id)?.states.some(s=>s.id===state))
+      options={...options,focus:{id,state}}
+    }
+    return await enrich(result,loaded,options.project,q.primaryDevice,textBudget,options.focus)
   }catch(err){
     if(err.message==='invalid-query')return empty('invalid-query')
     return empty('index-unavailable')
@@ -153,6 +161,13 @@ async function request(argv){
     const token=argv[i]
     if(flags.has(token))args[flags.get(token)]=true
     else if(token==='--json')options.json=true
+    else if(token==='--project'||token==='--state'){
+      const value=argv[++i]
+      check(value&&!value.startsWith('--'))
+      const target=token==='--project'?'project':'focus'
+      check(!options[target])
+      options[target]=value
+    }
     else { check(!token.startsWith('--')); terms.push(token) }
   }
   if(options.json||(!argv.length&&!process.stdin.isTTY)){
