@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>分發、階段與驗收 · DesignWeave 案例庫提案</title>
+<title>分發、階段與驗收 · DesignWeave 案例庫</title>
 <meta name="description" content="讓沒有完整案例包的專案也能工作。每次擴充前先證明原功能沒有退化，再檢查 AI 是否選對案例、做出更好的新介面。">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="cases.css">
@@ -21,26 +21,28 @@
 <a href="#stages">M6 到 M10 的交付順序</a>
 <a href="#fallback">故障與相容性表</a>
 <a href="#retrieval">選案怎麼評分</a>
-<a href="#experiment">案例有沒有改善新設計</a></div>
+<a href="#experiment">案例有沒有改善新設計</a>
+<a href="#results">實測結果與交付決策</a></div>
 <a class="research" href="../../research/04-case-libraries.md">案例研究 <span>MD ↗</span></a>
 </aside>
 <main id="main">
 <header><div class="meta"><span>04 / 04　DELIVERY</span><time datetime="2026-12-12">2026.12.12</time></div>
 <h1>分發、階段與驗收</h1>
 <p class="intro">讓沒有完整案例包的專案也能工作。每次擴充前先證明原功能沒有退化，再檢查 AI 是否選對案例、做出更好的新介面。</p>
-<div class="status"><b>架構提案 · 尚未實作</b><a href="../index.html">回到 1.0.0 規劃</a></div></header>
+<div class="status"><b>Skill 1.5.0 · 案例庫 1.1.0</b><a href="../index.html">回到 1.0.0 規劃</a></div></header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#delivery">三種交付物</a>
 <a href="#compatibility">版本配對與回退</a>
 <a href="#stages">M6 到 M10 的交付順序</a>
 <a href="#fallback">故障與相容性表</a>
 <a href="#retrieval">選案怎麼評分</a>
-<a href="#experiment">案例有沒有改善新設計</a></nav></details>
-<div class="jump"><a href="#stages">先看 M6–M10 的交付順序 ↓</a><span>所有階段與門檻均為提案</span></div>
+<a href="#experiment">案例有沒有改善新設計</a>
+<a href="#results">實測結果與交付決策</a></nav></details>
+<div class="jump"><a href="#stages">先看 M6–M10 的交付順序 ↓</a><a href="#results">直接看 72 次實測 ↓</a></div>
 <section id="delivery">
 <h2><span>04.1</span>三種交付物</h2>
-<p>沿用兩份既有 ZIP 的責任，另加一份可選的離線案例包。1.0.0 的 <a href="../../../tools/install.mjs">安裝工具</a>只允許指定路徑的文字檔。<a href="../../../tools/release.py">發布工具</a>也會檢查來源目錄、允許的副檔名與 UTF-8。新包需要獨立建置和驗證。</p>
+<p>沿用兩份既有 ZIP 的責任，另加一份可選的離線案例包。最初版本的 <a href="../../../tools/install.mjs">安裝工具</a>只允許指定路徑的文字檔。<a href="../../../tools/release.py">發布工具</a>也會檢查來源目錄、允許的副檔名與 UTF-8。新包需要獨立建置和驗證。</p>
 <table>
-<caption>提議的交付邊界</caption>
+<caption>1.5.0 的交付邊界</caption>
 <thead><tr><th scope="col">交付物</th><th scope="col">包含什麼</th><th scope="col">如何保持相容</th></tr></thead>
 <tbody>
 <tr><th scope="row">精簡 Skill</th><td data-label="包含什麼">維持既有 SKILL.md、搜尋與檢查工具。增加 <code>assets/cases.json</code>、<code>scripts/cases.mjs</code> 和一份選案說明。</td><td data-label="如何保持相容">維持單層文字檔規則。無案例包仍能查摘要。原本的文字建議、最多三筆及專案規則優先行為維持原樣。</td></tr>
@@ -48,13 +50,13 @@
 <tr><th scope="row">選配案例包</th><td data-label="包含什麼">靜態圖庫、原作所需檔案、核准的狀態圖、設計理由、來源、授權與 pack.json。</td><td data-label="如何保持相容">使用獨立白名單及完整性檢查。沒有評分答案、私人畫面、發行工具、安裝腳本或模型設定。</td></tr>
 </tbody></table>
 <p><strong>容量預算</strong>　小索引起始上限 256 KiB，超出先精簡描述。1.0.0 的單檔限制為小於 2,000,000 位元組。升級時安裝紀錄含上一版文字的 JSON 編碼，須連同整份紀錄測量。首批八案的完整包先以 50 MiB 為目標，超出時分析圖檔與重複素材，不靜默刪除必測狀態。</p>
-<p>這些是待測預算。文件不調升現有版本。相容新增功能時才依專案規則調整 Skill 版本，目錄、案例和格式各自管理版本。格式不相容要提供遷移或保留舊讀取器。</p>
+<p>本版輕量索引 13,511 位元組，案例 ZIP 共 8,004,974 位元組。Skill、目錄、原作和格式各自管理版本。格式不相容要提供遷移或保留舊讀取器。</p>
 </section>
 <section id="compatibility">
 <h2><span>04.2</span>版本配對與回退</h2>
 <p class="note"><strong>可重建範圍</strong>　文字原始碼及 Skill 同輸入須逐位元相同。案例圖以核准環境的實際 PNG 為準，在不同字型或瀏覽器重畫而摘要不符時停止發布，保留新證據另審。離線重建可從可信任的既有包匯入該批圖，不用重新核准相同內容。</p>
 <p>首次交付僅啟用一份與內建索引精確配對的案例包。使用者也可直接解開包閱讀，不用安裝到專案。助手不搜尋任意目錄，只有使用者選定的專案副本供查詢。</p>
-<pre aria-label="建議的專案內安裝佈局">&lt;目標專案&gt;/
+<pre aria-label="專案內安裝佈局">&lt;目標專案&gt;/
   .agents/skills/designweave/        原有安裝工具管理
   .designweave/cases/
     active.json                     當前與前一版指標
@@ -65,7 +67,7 @@
       previews/&lt;id&gt;/&lt;state&gt;/        固定尺寸的 PNG
       details/&lt;id&gt;.json             設計說明與證據定位</pre>
 <table>
-<caption>版本配對所需的最少資料</caption>
+<caption>配對與追溯所需的資料</caption>
 <thead><tr><th scope="col">檔案</th><th scope="col">內容</th><th scope="col">檢查</th></tr></thead>
 <tbody>
 <tr><th scope="row">cases.json</th><td data-label="內容">schemaVersion、catalogVersion、packId、詞表版本、可用案例摘要與各案版本。</td><td data-label="檢查">依固定排序、UTF-8、LF 生成唯一位元組序列。SHA-256 由外部計算，避免自我引用。</td></tr>
@@ -81,7 +83,7 @@
 </section>
 <section id="stages">
 <h2><span>04.3</span>M6 到 M10 的交付順序</h2>
-<p>延續<a href="../roadmap.html">原先 M0–M5</a>。每階段先驗收、記錄差異與限制，再做獨立本機提交。若未達門檻，保留有效的較小範圍，處理失敗原因後再擴充。下表全部待執行。</p>
+<p>延續<a href="../roadmap.html">原先 M0–M5</a>。每階段先驗收、記錄差異與限制，再做獨立本機提交。若未達門檻，保留有效的較小範圍，處理失敗原因後再擴充。M6 至 M10 已完成。下表保留各階段的原始交付與判斷條件。</p>
 <table>
 <caption>先證明一個完整流程能用，再擴充數量</caption>
 <thead><tr><th scope="col">階段與前提</th><th scope="col">交付</th><th scope="col">完成條件與停損</th></tr></thead>
@@ -112,7 +114,7 @@
 <h2><span>04.5</span>選案怎麼評分</h2>
 <p><strong>資料切分</strong>　至少八個不同案例家族才進入正式檢索評測。先以開發題調整詞表，再凍結目錄、規則與獨立題組。評分標籤只能由評測端讀取。每題事先標明可接受家族、必要動作、禁止項與預期是否略過。</p>
 <table>
-<caption>首輪驗收提議，數字尚未實測</caption>
+<caption>首輪事前門檻。實際結果在本頁最後一節。</caption>
 <thead><tr><th scope="col">項目</th><th scope="col">計算方式</th><th scope="col">先定門檻</th></tr></thead>
 <tbody>
 <tr><th scope="row">正例命中</th><td data-label="計算方式">24 題正例中至少六題為內容導覽與版面需求。涵蓋繁中、英文、混用、不同措辭與跨產業。前三名至少有一個可接受家族算命中。</td><td data-label="先定門檻">至少 20 / 24。另列第一名命中與各語言分項，不能只報整體。</td></tr>
@@ -142,6 +144,32 @@
 <p><strong>決策門檻</strong>　先比較 B 對 A，再比較 C 對較好的輕量方案。受保護流程退化、違反使用者限制或整頁搬用任一出現就停止預設啟用。新方案總成功次數不得下降，並需多完成至少 2 / 24 次，或在 12 題的匿名整體偏好中至少贏 8 題。每題兩次評比勝多於負才算贏。中位耗時與模型用量增幅各以 25% 為上限。比較 V 與基準 R 時，增幅按「V 的中位數 ÷ R 的中位數 − 1」計算。基準為零或沒有可比較的用量紀錄時，標為無法判定。</p>
 <p>同時達成品質與成本門檻才建議該模式成為安裝後的預設。只在少數任務受益就維持明確選用。證據不足、環境缺失或評閱未完成則保留原預設，不發布改善主張。完整包始終由使用者選擇是否安裝。模型無法檢視圖片時，另報文字與程式片段試驗。匿名評閱記錄評閱者種類，模型偏好不能當作真人結論。若 A、B 都沒有達到升級依據，以 A 作為 C 的比較基準。</p>
 <p class="note"><strong>判讀限制</strong>　這是小規模產品決策的起始門檻，不能據此推論所有模型、網站與裝置。每次要附上版本、分母、未驗證項和失敗案例。確認有效後再依缺口安排下一批。</p>
+</section>
+<section id="results">
+<h2><span>04.7</span>實測結果與交付決策</h2>
+<p class="note"><strong>採明確選用</strong>　保留原工作流程。想找例子時，直接要求 DesignWeave 查本機案例庫。內建摘要能在沒有案例包時運作。需要狀態截圖與程式片段，再另外安裝配對的完整包。首批維持八案。</p>
+<h3>選案結果</h3>
+<p>24 題正例的第一名與前三名均為 24 / 24，繁中、英文與混合各 8 / 8。兩種方法都覆蓋所有標註的必要動作。依動作補足缺口，27 筆推薦都在容許範圍內，負例正確略過 12 / 12。只按命中標籤數排序則有 27 / 57 筆多餘推薦，負例正確略過 9 / 12。負例有六題直接給予略過或專案規則旗標。<a href="../../../benchmarks/results/case-search.json">查閱檢索紀錄（JSON）</a>。</p>
+<h3>使用案例對完成度的影響</h3>
+<p>在本機以 Qwen4 35B A3B、Skill 1.4.0 與案例目錄 1.1.0 比較。12 個新需求各跑兩輪，三組合計 72 次。模型以同一套元件提供版面、顏色、文案與行為設定。完整組另送出 30 張狀態圖及相應片段。每次都在獨立瀏覽器環境測 390 × 844 與 1440 × 900。操作、資料、設計限制和對比都符合才計入通過。</p>
+<table>
+<caption>每組 24 次。時間與模型用量取中位數。</caption>
+<thead><tr><th scope="col">條件</th><th scope="col">操作通過</th><th scope="col">全部通過</th><th scope="col">生成時間</th><th scope="col">總用量</th></tr></thead>
+<tbody>
+<tr><th scope="row">A　原流程</th><td data-label="操作通過">23 / 24</td><td data-label="全部通過">20 / 24</td><td data-label="生成時間">6.71 秒</td><td data-label="總用量">2,479.5 tokens</td></tr>
+<tr><th scope="row">B　只讀摘要</th><td data-label="操作通過">24 / 24</td><td data-label="全部通過">21 / 24</td><td data-label="生成時間">7.20 秒</td><td data-label="總用量">2,708 tokens</td></tr>
+<tr><th scope="row">C　完整案例</th><td data-label="操作通過">24 / 24</td><td data-label="全部通過">20 / 24</td><td data-label="生成時間">8.09 秒</td><td data-label="總用量">3,253.5 tokens</td></tr>
+</tbody>
+</table>
+<p>三組切換到受保護頁面後都通過 48 / 48 次。A 有一次跨面板選取遺失。A 和 B 各有一次色彩對比不足、兩次圓角設定不符。C 有四次對比不足。固定元件不載入案例素材或程式，專屬名稱及長句比對沒有命中，仍無法自動判斷所有相似設計。</p>
+<p><strong>題意限制</strong>　借車點題目只寫「圓角」。事前規則要求 <code>round</code>，但 A 和 B 選的 <code>soft</code> 也有圓角。單獨移除這一條件後，三組分別通過 22、23、20 次，結論相同。表內保留原門檻。</p>
+<h3>為何維持選配</h3>
+<p>兩位相同模型家族的 AI 評閱者在獨立對話中只看需求與匿名初始畫面，依資訊層級、閱讀順序、品牌一致性和原創性比較。對每一對方案，兩位意見不同視為平手。每題用兩輪決勝，不把兩輪算成兩個產品。</p>
+<ul>
+<li><strong>B 相對 A</strong>　多完成 1 次。匿名偏好為 2 勝、9 平、1 負。耗時增加 7.3%，用量增加 9.2%。未達多完成 2 次或贏 8 題的條件。</li>
+<li><strong>C 相對 A</strong>　完成次數相同。匿名偏好為 2 勝、5 平、5 負。耗時增加 20.7%，用量增加 31.2%，超過用量上限。</li>
+</ul>
+<p>這是單一本機模型、模擬資料和固定元件的試驗。評閱結果無法代表真人偏好，也不涵蓋自由生成網站。耗時含取用參考與模型推論，瀏覽器驗收另計。<a href="../../../benchmarks/design/briefs.json">12 題需求</a> · <a href="../../../benchmarks/results/design-trial.json">逐次紀錄與匿名評分</a> · <a href="../../../benchmarks/README.md">重跑方法與限制</a>。</p>
 </section>
 <footer><a href="#top">↑ 回頁首</a><a href="index.html">架構總覽 →</a></footer>
 </main>

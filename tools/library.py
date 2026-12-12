@@ -10,6 +10,11 @@ import subprocess
 
 from jsonschema import Draft202012Validator
 
+if __package__:
+    from .case_paths import direct_path
+else:
+    from case_paths import direct_path
+
 ROOT = Path(__file__).resolve().parents[1]
 SIZES = [[390, 844], [1440, 900], [320, 768], [768, 1024]]
 ID = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
@@ -167,7 +172,7 @@ def main():
     parser.add_argument("--reviewer")
     parser.add_argument("--ids", nargs="+", default=[])
     args = parser.parse_args()
-    folder = args.folder.absolute() if args.folder else None
+    folder = direct_path(args.folder) if args.folder else None
     check((args.action == "check") == (folder is None), "Supply a folder except for check")
     if args.action == "capture":
         items = sources(selected=args.ids)

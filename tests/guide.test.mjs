@@ -4,6 +4,7 @@ import {chromium} from 'playwright'
 import {readFile,stat} from 'node:fs/promises'
 import {pathToFileURL,fileURLToPath} from 'node:url'
 import {resolve} from 'node:path'
+import {lookup} from '../skills/designweave/scripts/cases.mjs'
 
 test('offline planning pages: local links, section navigation and responsive tables',async()=>{
   const browser=await chromium.launch()
@@ -11,10 +12,24 @@ test('offline planning pages: local links, section navigation and responsive tab
     const page=await browser.newPage({locale:'zh-TW'})
     const network=[]
     await page.route(/^https?:/,route=>{network.push(route.request().url());return route.abort()})
-    for(const name of ['index','architecture','roadmap', 'evaluation',
+    for(const name of ['index','architecture','roadmap','evaluation',
                        'cases/index','cases/catalog','cases/selection','cases/roadmap']){
       const url=pathToFileURL(resolve('docs/planning/'+name+'.html'))
       await page.goto(url.href)
+      if(name==='cases/selection'){
+        const [input,shown]=(await page.locator('pre').allTextContents()).map(v=>JSON.parse(v))
+        const out=await lookup(input)
+        assert.equal(out.items.length,shown.items.length)
+        for(const [k,v] of Object.entries(shown))if(k!=='items')assert.deepEqual(out[k],v)
+        for(const [i,item] of shown.items.entries()){
+          for(const [k,v] of Object.entries(item))assert.deepEqual(out.items[i][k],v)
+        }
+      }
+      if(name==='cases/catalog'){
+        const draft=JSON.parse(await page.locator('pre').filter({hasText:'schemaVersion'}).textContent())
+        const original=JSON.parse(await readFile('library/cases/exhibition/case.json','utf8'))
+        assert.deepEqual(draft,{...original,status:'draft'})
+      }
       const anchors=await page.locator('section').evaluateAll(nodes=>nodes.map(n=>'#'+n.id))
       assert.ok(anchors.length>0)
       for(const selector of ['.toc a','.mobile-toc a']){

@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -6,6 +7,7 @@ from unittest.mock import patch
 
 from tools.build_cases import archive
 from tools.cases import manage, sha
+from tools.case_paths import direct_path
 
 
 class InstallTests(unittest.TestCase):
@@ -50,6 +52,20 @@ class InstallTests(unittest.TestCase):
     def action(self, verb):
         source = self.zip if verb in ("preview", "install", "upgrade") else None
         return manage(verb, self.project, source, self.root)
+
+    def test_sibling_paths_and_indirect_files(self):
+        sibling = self.root / ".." / self.project.name
+        archive = self.root / ".." / self.zip.name
+        self.assertEqual(direct_path(sibling), self.project)
+        self.assertEqual(direct_path(self.root / ".." / "new" / "out"), self.base / "new" / "out")
+        with self.assertRaises(ValueError):
+            direct_path(self.root / "missing" / ".." / "test")
+        self.assertEqual(manage("install", sibling, archive, self.root)["status"], "matched")
+        self.assertEqual(manage("remove", sibling, root=self.root)["status"], "removed")
+        os.link(self.zip, self.base / "other.zip")
+        with self.assertRaisesRegex(ValueError, "Unsafe file"):
+            manage("preview", sibling, archive, self.root)
+        self.assertEqual(self.user.read_bytes(), b"user data")
 
     def test_lifecycle_and_retained_project_content(self):
         self.assertEqual(self.action("preview")["status"], "absent")

@@ -11,6 +11,11 @@ from tempfile import TemporaryDirectory
 from uuid import uuid4
 from zipfile import ZipFile, BadZipFile
 
+if __package__:
+    from .case_paths import direct_path
+else:
+    from case_paths import direct_path
+
 ROOT = Path(__file__).resolve().parents[1]
 MANAGER = "designweave-cases/v1"
 MB = 1024 * 1024
@@ -195,7 +200,7 @@ def describe(state, sig, registry):
 
 
 def manage(action, project, archive=None, root=ROOT):
-    project = safe_dir(project.absolute())
+    project = safe_dir(direct_path(project))
     registry = json.loads(read(root / "tools/pack-trust.json"))
     sig = json.loads(read(root / "skills/designweave/assets/cases-lock.json"))
     version = json.loads(read(root / "package.json"))["version"]
@@ -204,7 +209,7 @@ def manage(action, project, archive=None, root=ROOT):
     need_archive = action in {"preview", "install", "upgrade"}
     require(need_archive == bool(archive), "Expected project and ZIP for preview, install or upgrade")
     if need_archive:
-        data = inspect_zip(archive.absolute(), sig, registry, version)
+        data = inspect_zip(direct_path(archive), sig, registry, version)
     parent = project / ".designweave"
     folder = parent / "cases"
     for directory in [parent, folder]:

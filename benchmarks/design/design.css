@@ -1,0 +1,94 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f0f2f5;color:#1d2b3a;font:16px/1.6 system-ui,"Microsoft JhengHei",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #a73800;outline-offset:4px}
+h1,h2,p{margin:0}
+.protected{max-width:650px;margin:36px auto;background:white;padding:24px}
+.protected button{margin-top:20px;padding:8px 16px;border:1px solid}
+.study{background:var(--paper);color:var(--ink);min-height:100vh;padding:0 6% 5vh;--fade:color-mix(in srgb,var(--ink) 18%,var(--paper));--wash:color-mix(in srgb,var(--accent) 8%,var(--paper));--gap:24px;--radius:12px}
+.tight{--gap:16px}
+.airy{--gap:32px}
+.square{--radius:0px}
+.round{--radius:24px}
+.study>header, .study main{max-width:1150px;margin:auto}
+.study>header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--fade);padding:21px 0;gap:20px}
+.study>header strong{color:var(--accent);font-size:21px;display:flex;align-items:center;gap:10px}
+.study>header strong::before{content:"";width:21px;aspect-ratio:1;border:6px double currentColor;border-radius:var(--radius)}
+.study>header small{font-size:14px;letter-spacing:.06em}
+.study main{padding-top:clamp(36px,6vh,70px)}
+.study h1{font-size:clamp(33px,4vw,58px);line-height:1.16;letter-spacing:-.028em;margin:14px 0 22px;text-wrap:balance}
+.study h2{font-size:22px;line-height:1.45}
+.serif :is(h1,h2,header strong){font-family:"PMingLiU",Georgia,serif}
+.study .lead{max-width:34em;line-height:1.9;font-size:17px}
+.study .tag{color:var(--accent);font-size:14px;font-weight:bold;letter-spacing:.08em}
+.study .art{display:block;color:var(--accent);max-width:280px;width:100%;height:auto}
+.study .center{text-align:center}
+.study .center :is(.lead,.art){margin-inline:auto}
+.study .intro{position:relative}
+.study .art{margin-top:24px}
+.study .work{min-width:0;border:1px solid var(--fade);background:white;border-radius:var(--radius);padding:clamp(23px,3vw,42px)}
+.rail main{display:grid;grid-template-columns:41% 53%;gap:6%;align-items:start}
+.rail .intro{padding-top:26px}
+.band .intro,.plain .intro{display:grid;align-items:center;grid-template-columns:1fr 26%;gap:6%;padding-bottom:var(--gap)}
+.band .intro{background:var(--wash);border-radius:var(--radius);padding:var(--gap) 4%}
+.band .art,.plain .art{margin-top:0}
+.band main,.plain main{max-width:930px;padding-top:4vh}
+.plain main{max-width:800px}
+.plain .intro.center,.band .intro.center{grid-template-columns:1fr}
+.plain .center .art,.band .center .art{display:none}
+.band .work{margin-top:var(--gap)}
+.plain .work{background:transparent;border:0;padding:0;border-radius:0}
+.study .area{display:grid;gap:calc(var(--gap)*.58);margin-block:var(--gap)}
+.study .row,.study button,.study input:not([type=checkbox],[type=radio]),.study select,.study textarea{border-radius:min(var(--radius),17px);background:#fff;border:1px solid var(--fade);padding:12px 17px;max-width:100%}
+.study :is(select,input:not([type=checkbox],[type=radio]),textarea){border-color:var(--ink);display:block;width:100%;margin-top:6px}
+.study label{font-weight:600}
+.study label.row{display:flex;align-items:center;gap:12px;cursor:pointer}
+.study .row span{margin-left:auto;flex:none;color:var(--accent);font-size:15px}
+.study .row:has(:checked),.study button[aria-pressed=true]{border-color:var(--accent);background:var(--wash);box-shadow:inset 3px 0 var(--accent)}
+.study .row:has(:disabled){cursor:default;border-style:dashed}
+.study input:is([type=checkbox],[type=radio]){margin:0;accent-color:var(--accent);width:19px;height:19px;flex:none}
+.study button{font-weight:600;color:var(--accent);border-color:var(--accent)}
+.study .primary{background:var(--accent);color:white}
+.study .actions{display:flex;gap:12px;flex-wrap:wrap}
+.study .status:not(:empty){margin-top:18px;padding:12px 18px;background:var(--wash);border-inline-start:4px solid var(--accent)}
+.study .panel{display:grid;gap:16px;margin-top:var(--gap)}
+.study dialog{border:1px solid var(--fade);color:var(--ink);background:var(--paper);width:min(92%,510px);border-radius:var(--radius);padding:24px}
+.study dialog::backdrop{background:#12243b85}
+.study .work p + button,.study .panel p + p{margin-top:10px}
+.study .area button{text-align:left}
+.study .hint{line-height:1.65}
+.study .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.study .cards button{display:grid;gap:12px;min-width:0;padding:12px}
+.study .cards button .mini{height:52px;background:var(--wash);border-radius:min(8px,var(--radius));display:grid;place-items:center}
+.study .cards button small{font-size:14px}
+.study .cards .art{margin:0;max-height:50px}
+.study [aria-invalid=true]{outline:2px solid #a73800;outline-offset:3px}
+.study .record{padding:14px;border-left:3px solid var(--accent);background:var(--wash)}
+.study .note{font-size:14px;margin-top:var(--gap);border-top:1px solid var(--fade);padding-top:14px}
+@media(max-width:820px){
+ .study{padding:0 5% 30px;--gap:20px}
+ .study.tight{--gap:13px}
+ .study.airy{--gap:25px}
+ .study>header{padding:14px 0;gap:10px}
+ .study>header strong{font-size:18px}
+ .study>header small{font-size:13px}
+ .study main{display:block;padding-top:22px}
+ .study main .intro{display:block;padding:0 0 var(--gap)}
+ .study.band .intro{padding:18px}
+ .study h1{font-size:32px;margin:8px 0 14px}
+ .study .lead{font-size:16px;line-height:1.65}
+ .study .intro:not(.center) .art{display:block;position:absolute;right:0;top:-5px;width:64px;height:31px;margin:0}
+ .study.band .intro:not(.center) .art{right:17px;top:13px}
+ .study .intro .tag{text-wrap:balance}
+ .study .intro:not(.center) .tag{padding-right:69px}
+ .study .work{padding:18px}
+ .study.plain .work{padding:0}
+ .study .row,.study button{padding:10px 12px}
+ .study .row span{font-size:14px}
+ .study .cards{grid-template-columns:1fr}
+ .study .cards button{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+ .study .cards button .mini{width:60px;height:42px;font-size:13px}
+ .study .cards button small{margin-left:auto}
+}

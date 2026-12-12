@@ -5,11 +5,13 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_STORED
 
 if __package__:
+    from .case_paths import direct_path
     from .library import ROOT, approved, checked_schema, check, encode, load, read, sha
     from .catalog import compile_index
     from .detail import details
     from .gallery import pages
 else:
+    from case_paths import direct_path
     from library import ROOT, approved, checked_schema, check, encode, load, read, sha
     from catalog import compile_index
     from detail import details
@@ -119,4 +121,4 @@ if __name__ == "__main__":
     parser.add_argument("evidence", type=Path, help="Captured evidence or trusted extracted pack with previews/")
     parser.add_argument("--out", type=Path, default=ROOT / "dist")
     args = parser.parse_args()
-    build(args.evidence.absolute(), args.command, args.out.absolute())
+    build(direct_path(args.evidence), args.command, direct_path(args.out))

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI 如何挑選與採用案例 · DesignWeave 案例庫提案</title>
+<title>AI 如何挑選與採用案例 · DesignWeave 案例庫</title>
 <meta name="description" content="先看使用者要做什麼，再看哪些案例能補足不同步驟。排名只決定先讀誰，每項做法仍須經過專案規範與實際操作檢查。">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="cases.css">
@@ -28,7 +28,7 @@
 <header><div class="meta"><span>03 / 04　SELECTION</span><time datetime="2026-12-12">2026.12.12</time></div>
 <h1>AI 如何挑選與採用案例</h1>
 <p class="intro">先看使用者要做什麼，再看哪些案例能補足不同步驟。排名只決定先讀誰，每項做法仍須經過專案規範與實際操作檢查。</p>
-<div class="status"><b>架構提案 · 尚未實作</b><a href="../index.html">回到 1.0.0 規劃</a></div></header>
+<div class="status"><b>Skill 1.5.0 · 案例庫 1.1.0</b><a href="../index.html">回到 1.0.0 規劃</a></div></header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#query">把需求整理成查詢</a>
 <a href="#rank">排除、計分與取捨</a>
 <a href="#walkthrough">試算一個陶藝課需求</a>
@@ -40,11 +40,11 @@
 <h2><span>03.1</span>把需求整理成查詢</h2>
 <p>先讀目標專案的 AGENTS.md、DESIGN.md、路由、現成元件和測試。把使用者明示要求、受保護流程與可自由決定的部分分開。若需求與專案規則衝突，先釐清範圍。案例永遠沒有覆寫權。</p>
 <ol class="steps">
-<li><h3>決定是否查詢</h3><p>依<a href="index.html#entry">任務類型</a>判斷。新建和整體重設預設查詢。使用者要求不參考、純設計記憶整理、規則已完整決定方案時跳過，記錄理由。</p></li>
+<li><h3>決定是否查詢</h3><p>依<a href="index.html#entry">任務類型</a>判斷。新建與整體重設在使用者提出需求或專案明確允許時才查。使用者要求不參考、純設計記憶整理、規則已完整決定方案時跳過，記錄理由。</p></li>
 <li><h3>抽取可觀察動作</h3><p>用有限詞表標註任務。先做 Unicode NFKC、英文小寫、空白整理，再以最長片語對應繁中與英文別名。例如「額滿」和 sold out 對應 show-full，「再試一次」和 retry 對應 retry。同一動作的別名去重。排除詞優先於正向命中，無法辨別否定範圍時改用明確動作和排除清單。未知詞不猜。</p></li>
 <li><h3>分離限制和偏好</h3><p>必須支援的裝置、不可使用的行為與授權限制屬硬條件。僅偏好的視覺風格可加分。品牌色、既有元件和無障礙要求逐項留在本地決策中。不要把整份專案、個資或密鑰放進查詢。</p></li>
 </ol>
-<p>提議以 <code>cases.mjs</code> 從標準輸入接受結構化 JSON，輸出單一 JSON 結果。工具只讀，先驗證欄位與詞表。文字別名查找沿用 160 個 Unicode 碼點上限，超出則提示濃縮，不靜默截斷限制。若連使用者要完成的事都無法辨識，只記錄缺口。</p>
+<p>以 <a href="../../../skills/designweave/scripts/cases.mjs"><code>cases.mjs --json</code></a> 從標準輸入接受結構化 JSON，輸出單一 JSON 結果。工具只讀，先驗證欄位與詞表。文字別名查找沿用 160 個 Unicode 碼點上限，超出回傳 <code>invalid-query</code>，請濃縮後重查。若連使用者要完成的事都無法辨識，只記錄缺口。</p>
 <div class="note"><strong>如果需求偏視覺呢？</strong><p>例如「做一個雜誌風攝影作品集，要能瀏覽系列、讀創作故事、找到委託入口」。把三個閱讀目的列為 <code>browse-series</code>、<code>read-story</code>、<code>find-contact</code>，雜誌風列為偏好。分別看縮圖如何分組、圖文如何交錯、行動入口是否清楚。只有「做得好看一點」又缺少頁面與內容時，先查專案脈絡，不臆造三個任務。</p></div>
 </section>
 <section id="rank">
@@ -54,7 +54,7 @@
 <p>所有「相同」或「相符」都取 0 或 1，空值不加分。裝置比對主要裝置，必要裝置另行把關。風格有任一交集只加一次。每項動作只計一次，必須命中至少一項且總分達 5。分數是初始排序假設，<a href="roadmap.html#retrieval">用凍結題組驗證</a>後才決定是否保留。</p>
 <ol class="steps">
 <li><h3>選主案例</h3><p>按總分、命中不同動作數、頁型是否相同依序由高到低，仍相同則取 ID 字典序在前者。只取已啟用版本。先用純文字和結構化輸入分開驗收，以免把手填動作命中當成別名識別成功。</p></li>
-<li><h3>再選互補案例</h3><p>按排名往下檢查。同 family 只留一案。每次至少新增一個尚未涵蓋的需求動作。通常選三案，若仍缺關鍵動作才取第四、第五案。</p></li>
+<li><h3>再選互補案例</h3><p>按排名往下檢查。同 family 只留一案。每次至少新增一個尚未涵蓋的需求動作。足夠即停止，最多五案。</p></li>
 <li><h3>停止並交代缺口</h3><p>全部涵蓋、候選用盡或已有五案即停。只找到一、兩案就列實數。若全無合格結果，回傳空清單、原因與未涵蓋動作，沿用既有設計流程。<code>limit</code> 可限制在 1 至 5 案，預設上限為 5。</p></li>
 </ol>
 <p>短任務可能只需要一案。版面標籤 <code>patterns</code> 供助手定位要看的狀態，例如檢查手機上場次清單和狀態標示如何排列。個別圖、配色與區塊不另占案例名額。</p>
@@ -62,7 +62,7 @@
 <section id="walkthrough">
 <h2><span>03.3</span>試算一個陶藝課需求</h2>
 <blockquote>做手機版陶藝工作坊報名頁。依地點找場次，查詢失敗能重試，看得出哪場額滿。核對時列出材料費，返回後保留選擇。沿用工作室的淺色品牌與現有表單。</blockquote>
-<p>以下是<strong>手算示例</strong>，假設三案未來都已通過審核，並另有只符合風格的候選。現有版本沒有執行這次檢索。使用者指定的表單與配色先鎖定，排名只用來挑做法。</p>
+<p>此例已由<a href="../../../tests/cases.test.mjs">實際查詢測試</a>重現前三案及分數。另列只有風格相近時的排除原因。使用者指定的表單與配色先鎖定，排名只用來挑做法。</p>
 <pre aria-label="陶藝工作坊查詢輸入">{
   "schemaVersion": 1,
   "mode": "create", "page": "booking", "industry": "culture",
@@ -85,16 +85,16 @@
 </section>
 <section id="read">
 <h2><span>03.4</span>選到之後讀多少</h2>
-<p>先用小索引在本機完成排名。結果列出目錄版本、狀態、每案 ID 與版本、分數、命中、實際補足的動作、證據層級和缺口。以下延續手算情境，示範僅安裝小索引時的輸出。案例版本是示意值。</p>
+<p>先用小索引在本機完成排名。結果列出目錄版本、狀態、每案 ID 與版本、分數、命中、實際補足的動作、證據層級和缺口。以下節錄同一筆輸入在只有小索引時的輸出欄位。</p>
 <pre aria-label="選案回傳摘要示意">{
-  "schemaVersion": 1, "catalogVersion": "1.0.0",
+  "schemaVersion": 1, "catalogVersion": "1.1.0",
   "status": "matched", "access": "summary-only",
   "items": [
     { "id": "exhibition", "version": "1.0.0", "score": 13,
       "matched": ["choose-slot", "show-full", "restore-choice"],
       "adds": ["choose-slot", "show-full", "restore-choice"] },
     { "id": "market-cart", "version": "1.0.0", "score": 10,
-      "matched": ["fee-breakdown", "restore-choice"],
+      "matched": ["restore-choice", "fee-breakdown"],
       "adds": ["fee-breakdown"] },
     { "id": "filters", "version": "1.0.0", "score": 9,
       "matched": ["filter-list", "retry"],
@@ -102,7 +102,7 @@
   ],
   "uncovered": []
 }</pre>
-<p><strong>讀取預算</strong>　單次最多五則摘要，連同相關程式片段與說明先限 12 KiB UTF-8。先讀主案同一狀態的手機、桌面兩圖，其餘每案至多一張對應狀態圖。超量先捨棄低排名的程式片段，保留限制和缺口，標明省略內容。按任務檢查實際成本再調整。</p>
+<p><strong>讀取預算</strong>　單次最多五則摘要，連同相關程式片段與說明上限 12 KiB UTF-8。主案依需要看同一狀態的手機、桌面圖各一張，其餘每案至多一張。超量先捨棄低排名的程式片段，保留限制和缺口，標明省略內容。按任務檢查實際成本再調整。</p>
 <table>
 <caption>找到、讀過、看過與操作過分開記錄</caption>
 <thead><tr><th scope="col">環境或結果</th><th scope="col">採取的行動</th><th scope="col">可以主張的證據</th></tr></thead>

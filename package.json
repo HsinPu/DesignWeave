@@ -1,6 +1,6 @@
 {
   "name": "designweave",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "type": "module",
   "description": "Frontend design skill and reproducible browser checks",
@@ -15,6 +15,9 @@
     "bench:pilot": "node benchmarks/pilot.mjs",
     "bench:holdout": "node benchmarks/holdout.mjs",
     "bench:compare": "node benchmarks/compare.mjs",
+    "bench:design": "node benchmarks/design/report.mjs",
+    "test:versions": "python tests/versions.py",
+    "test:comparison": "node tests/comparison.mjs",
     "bench:cases": "node benchmarks/case-search.mjs",
     "bench:search": "node benchmarks/search.mjs",
     "bench:advice": "node benchmarks/advice.mjs",

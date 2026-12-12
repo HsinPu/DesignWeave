@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'self' file:; style-src 'self' file:">
+<title>案例參考實測 · DesignWeave</title>
+<link rel="stylesheet" href="viewer.css">
+<script type="application/json" id="data"><!--DATA--></script>
+<script defer src="viewer.js"></script>
+</head>
+<body>
+<a href="#brief" class="skip">跳到本題</a>
+<header><div><strong>DesignWeave</strong><span>／</span>設計實測</div><span>12 題　·　72 次</span></header>
+<main>
+  <section class="report" aria-labelledby="headline">
+    <div><p>本機比較　／　M10</p><h1 id="headline">案例參考有幫助嗎？</h1>
+    <p id="decision"></p></div>
+    <div class="metrics"><!--SUMMARY--></div>
+  </section>
+  <noscript>請啟用此頁的本機 JavaScript，以切換題目及閱讀截圖。</noscript>
+  <div class="layout">
+    <aside>
+      <details id="tasks" open>
+        <summary>選擇任務</summary>
+        <nav aria-label="比較任務"><!--NAV--></nav>
+      </details>
+    </aside>
+    <article id="brief" tabindex="-1">
+      <div class="title"><div><span id="seq"></span><h2 id="topic"></h2></div>
+        <div class="pager"><button id="prev" aria-label="上一題">←</button><button id="next" aria-label="下一題">→</button></div>
+      </div>
+      <p id="request"></p>
+      <div class="controls">
+        <div role="group" aria-label="輪次"><button data-repeat="1">第一輪</button><button data-repeat="2">第二輪</button></div>
+        <div role="group" aria-label="尺寸"><button data-width="390">手機 390</button><button data-width="1440">桌機 1440</button></div>
+        <div role="group" aria-label="擷取時機"><button data-state="initial">初始</button><button data-state="end">操作後</button></div>
+      </div>
+      <p class="sub" role="status" id="current"></p>
+      <div class="views"></div>
+      <div class="reading"><h3>怎麼讀這份比較</h3><p id="preference"></p>
+        <p>分數按每組兩輪共 24 次計。每次需在兩個尺寸都通過操作、資料與保護頁檢查，並符合設計限制和對比門檻。截圖顯示瀏覽器實際呈現的內容，點圖可檢視原尺寸。動作失敗時可能沒有完成畫面。</p>
+        <p>兩位同模型家族的 AI 各自比較指定裝置的匿名初始畫面，對同一組比較有不同意見就記平手。讀取紀錄表示有送入該項材料，「採用」為模型自述。模型用量依本機服務回報，時間含讀取案例與產生回應，另行執行的瀏覽器測試不計入。</p>
+        <p>本機 Qwen4 35B A3B 使用固定元件與虛構資料。實測僅涵蓋這組任務，無法代表完整網站或真人偏好。</p>
+      </div>
+    </article>
+  </div>
+</main>
+</body>
+</html>

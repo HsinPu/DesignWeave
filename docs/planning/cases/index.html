@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>設計案例庫架構 · DesignWeave 案例庫提案</title>
+<title>設計案例庫架構 · DesignWeave 案例庫</title>
 <meta name="description" content="先做出可操作的原創案例，讓 AI 在設計前挑出有用的做法。每項採用都要能說清楚用在哪裡、如何配合專案，以及怎麼驗證。">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="cases.css">
@@ -27,7 +27,7 @@
 <header><div class="meta"><span>01 / 04　LIBRARY</span><time datetime="2026-12-12">2026.12.12</time></div>
 <h1>設計案例庫架構</h1>
 <p class="intro">先做出可操作的原創案例，讓 AI 在設計前挑出有用的做法。每項採用都要能說清楚用在哪裡、如何配合專案，以及怎麼驗證。</p>
-<div class="status"><b>架構提案 · 尚未實作</b><a href="../index.html">回到 1.0.0 規劃</a></div></header>
+<div class="status"><b>Skill 1.5.0 · 案例庫 1.1.0</b><a href="../index.html">回到 1.0.0 規劃</a></div></header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#scope">要解決的問題</a>
 <a href="#units">什麼算一個案例</a>
 <a href="#modules">模組如何分工</a>
@@ -47,15 +47,15 @@
 <h2><span>01.1</span>要解決的問題</h2>
 <p>想做一個報名頁，最有用的參考可能分散在三個地方。展覽頁讓人看懂場次，訂單查詢示範失敗後怎麼重試，購物車則說明費用如何拆開。助手需要能指出每項做法的來源、哪些部分不適用，以及放到新頁面後要怎麼測。</p>
 <table>
-<caption>從已交付的 1.0.0 延伸</caption>
-<thead><tr><th scope="col">範圍</th><th scope="col">現況</th><th scope="col">這次提案</th></tr></thead>
+<caption>從 1.0.0 到 1.5.0</caption>
+<thead><tr><th scope="col">範圍</th><th scope="col">1.0.0</th><th scope="col">1.5.0</th></tr></thead>
 <tbody>
-<tr><th scope="row">查找</th><td data-label="現況"><a href="../../../skills/designweave/scripts/search.mjs">文字搜尋</a>最多回傳三則設計建議。</td><td data-label="這次提案">保留原介面。另以使用者任務、頁面、限制和裝置搜尋完整案例。</td></tr>
-<tr><th scope="row">看範例</th><td data-label="現況"><a href="../../../examples/exhibition/index.html">展覽預約</a>和<a href="../../../examples/filters/index.html">訂單篩選</a>可在原始碼包中操作。</td><td data-label="這次提案">讓人與 AI 由同一份目錄找到對應狀態、畫面、程式片段和設計原因。</td></tr>
-<tr><th scope="row">做設計</th><td data-label="現況">按目標專案的規範與工具執行建立、修改、審查或設計整理。</td><td data-label="這次提案">新建與大改在動手前記錄採用理由。以目標頁實測決定是否保留。</td></tr>
-<tr><th scope="row">交付</th><td data-label="現況">Skill 與原始碼分開打包，安裝工具管理指定範圍的文字檔。</td><td data-label="這次提案">小索引可單獨運作。需要看完整畫面或實作時才讀取已安裝的對應案例包。</td></tr>
+<tr><th scope="row">查找</th><td data-label="1.0.0"><a href="../../../skills/designweave/scripts/search.mjs">文字搜尋</a>最多回傳三則設計建議。</td><td data-label="1.5.0">保留原介面。另以使用者任務、頁面、限制和裝置搜尋完整案例。</td></tr>
+<tr><th scope="row">看範例</th><td data-label="1.0.0"><a href="../../../examples/exhibition/index.html">展覽預約</a>和<a href="../../../examples/filters/index.html">訂單篩選</a>可在原始碼包中操作。</td><td data-label="1.5.0">讓人與 AI 由同一份目錄找到對應狀態、畫面、程式片段和設計原因。</td></tr>
+<tr><th scope="row">做設計</th><td data-label="1.0.0">按目標專案的規範與工具執行建立、修改、審查或設計整理。</td><td data-label="1.5.0">選用案例時先記錄採用及排除理由。以目標頁實測決定是否保留。</td></tr>
+<tr><th scope="row">交付</th><td data-label="1.0.0">Skill 與原始碼分開打包，安裝工具管理指定範圍的文字檔。</td><td data-label="1.5.0">小索引可單獨運作。需要看完整畫面或實作時才讀取已安裝的對應案例包。</td></tr>
 </tbody></table>
-<p class="note"><strong>本輪邊界</strong>　四頁文件中的新路徑、格式、分數和門檻皆為規劃。現有範例可直接體驗。尚未提供案例搜尋、作品庫介面、新安裝指令或成效數字。</p>
+<p class="note"><strong>交付結論</strong>　已完成 <a href="catalog.html#coverage">8 個原創案例</a>、45 個狀態、90 張核准畫面。使用者可指定查詢，完整案例包另外安裝。首輪實測未達預設啟用門檻，<a href="roadmap.html#results">查看三組比較與失敗原因</a>。</p>
 </section>
 <section id="units">
 <h2><span>01.2</span>什麼算一個案例</h2>
@@ -68,7 +68,7 @@
 <tr><th scope="row">區塊與狀態</th><td data-label="可以回答">哪個元件處理額滿、重試、空結果或取消？</td><td data-label="識別方式">用「案例 ID ＋ 狀態 ID」定位圖、相關程式與檢查步驟。</td></tr>
 <tr><th scope="row">視覺與動效</th><td data-label="可以回答">哪種層級、間距、色彩或轉場有助閱讀？</td><td data-label="識別方式">附在案例上，列出理由、限制和減少動態效果時的替代。深淺色與斷點不另計一案。</td></tr>
 </tbody></table>
-<p>第一批用兩個現有流程加一個原創購物車驗證格式。之後按缺少的任務擴到八案，確認檢索和設計結果確實有幫助，再決定是否擴到二十四案。<a href="catalog.html#coverage">查看題材與缺口</a>。</p>
+<p>先用兩個既有流程加上原創購物車驗證格式，再按缺少的任務擴到八案。擴到二十四案的決策暫緩。<a href="catalog.html#coverage">查看題材與缺口</a>。</p>
 </section>
 <section id="modules">
 <h2><span>01.3</span>模組如何分工</h2>
@@ -91,7 +91,7 @@
 <caption>先確認任務與權限，再決定讀取範圍</caption>
 <thead><tr><th scope="col">任務</th><th scope="col">預設動作</th><th scope="col">交付重點</th></tr></thead>
 <tbody>
-<tr><th scope="row">新建、整頁重設</th><td data-label="預設動作">先讀專案、盤點元件與限制，再查案例。通常讀三案，只有互補時增加至五案。</td><td data-label="交付重點">在實作前列採用、捨棄、轉化及驗收方式。適合的案例不足時如實減少。</td></tr>
+<tr><th scope="row">新建、整頁重設</th><td data-label="預設動作">先讀專案、盤點元件與限制。使用者要求或專案已啟用時才查，最多五案。</td><td data-label="交付重點">在實作前列採用、捨棄、轉化及驗收方式。適合的案例不足時如實減少。</td></tr>
 <tr><th scope="row">局部修正</th><td data-label="預設動作">先重現問題。只有缺少行為參考且允許調整時才查相關狀態。</td><td data-label="交付重點">最小差異，確認其他頁面與尺寸不受影響。</td></tr>
 <tr><th scope="row">只審查</th><td data-label="預設動作">有比較需求才查。僅讀取允許的資料。</td><td data-label="交付重點">區分可重現錯誤、專案違規及風格建議，不寫入專案。</td></tr>
 <tr><th scope="row">整理設計規範</th><td data-label="預設動作">從目標專案與使用者確認的規則取證，預設跳過選案。</td><td data-label="交付重點">保留頁面例外。外部偏好不自動寫入 DESIGN.md。</td></tr>

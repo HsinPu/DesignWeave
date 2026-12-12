@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>怎麼做好一個案例 · DesignWeave 案例庫提案</title>
+<title>怎麼做好一個案例 · DesignWeave 案例庫</title>
 <meta name="description" content="一個完整任務只維護一份原作。由同一版原始碼、操作紀錄和核准資料，產生給人瀏覽的作品與給 AI 搜尋的摘要。">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="cases.css">
@@ -28,7 +28,7 @@
 <header><div class="meta"><span>02 / 04　CONTENT</span><time datetime="2026-12-12">2026.12.12</time></div>
 <h1>怎麼做好一個案例</h1>
 <p class="intro">一個完整任務只維護一份原作。由同一版原始碼、操作紀錄和核准資料，產生給人瀏覽的作品與給 AI 搜尋的摘要。</p>
-<div class="status"><b>架構提案 · 尚未實作</b><a href="../index.html">回到 1.0.0 規劃</a></div></header>
+<div class="status"><b>Skill 1.5.0 · 案例庫 1.1.0</b><a href="../index.html">回到 1.0.0 規劃</a></div></header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#first">首批三個流程</a>
 <a href="#source">檔案與責任</a>
 <a href="#contract">案例資料格式</a>
@@ -41,18 +41,20 @@
 <div class="drawings">
 <article><svg aria-hidden="true" viewBox="0 0 320 166" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="166" fill="#efeada"/><rect x="18" y="15" width="132" height="136" fill="#113c53"/><circle cx="107" cy="76" r="29" fill="#ff7149"/><g fill="none" stroke="#f9efd3" stroke-linecap="round"><path d="M31 32h35m-35 8h21" stroke-width="4"/><path d="M18 91q28 -17 66 0t66 -5"/><path d="M18 97q28 -17 66 0t66 -5"/><path d="M18 103q28 -17 66 0t66 -5"/><path d="M18 109q28 -17 66 0t66 -5"/><path d="M18 115q28 -17 66 0t66 -5"/><path d="M18 121q28 -17 66 0t66 -5"/><path d="M18 127q28 -17 66 0t66 -5"/></g><g fill="#183e51"><rect x="169" y="30" width="67" height="8"/><rect x="169" y="49" width="96" height="3"/><rect x="169" y="119" width="132" height="18"/><rect x="169" y="62" width="40" height="22"/></g><path d="M169 100h126m-73 -33 21 12m0 -12 -21 12" stroke="#9b9784" stroke-width="2"/><g fill="none" stroke="#817f74"><rect x="215" y="62" width="40" height="22"/><rect x="261" y="62" width="40" height="22"/></g><path d="M224 128h22M179 73h19" stroke="white" stroke-width="2"/></svg><div><small>既有範例 · B</small><h3>展覽預約</h3><p>看額滿標記、日期選擇，核對後返回原場次。</p><a href="../../../examples/exhibition/index.html">操作展覽預約 ↗</a></div></article>
 <article><svg aria-hidden="true" viewBox="0 0 320 166" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="166" fill="#e5e9ec"/><rect x="16" y="14" width="288" height="138" rx="4" fill="#fff"/><path d="M16 18q0 -4 4 -4h280q4 0 4 4v16H16Z" fill="#172b42"/><path d="M27 24h29m214 0h20" stroke="white" stroke-width="4"/><rect x="30" y="48" width="62" height="6" fill="#172b42"/><g stroke="#aab8c7" fill="none"><rect x="30" y="64" width="104" height="14"/><rect x="142" y="64" width="82" height="14"/></g><rect x="231" y="64" width="59" height="14" rx="2" fill="#006452"/><rect x="30" y="88" width="260" height="10" fill="#e5e9ec"/><path d="M35 106h54M113 106h29M185 106h25" stroke="#516173" stroke-width="3"/><rect x="251" y="102" width="34" height="8" rx="4" fill="#9bd7c0"/><path d="M35 120h48M113 120h29M185 120h25" stroke="#516173" stroke-width="3"/><rect x="251" y="116" width="34" height="8" rx="4" fill="#efbf8a"/><path d="M35 134h42M113 134h29M185 134h25" stroke="#516173" stroke-width="3"/><rect x="251" y="130" width="34" height="8" rx="4" fill="#9bd7c0"/></svg><div><small>既有範例 · C</small><h3>訂單篩選</h3><p>看條件如何合併、失敗後保留清單，再用相同條件重試。</p><a href="../../../examples/filters/index.html?failure=1">操作一次失敗重試 ↗</a></div></article>
-<article><svg aria-hidden="true" viewBox="0 0 320 166" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="166" fill="#f2e1d4"/><rect x="20" y="15" width="280" height="136" rx="3" fill="#fffaf3"/><rect x="186" y="15" width="114" height="136" rx="3" fill="#833f2b"/><g stroke="#64351f" stroke-width="5"><path d="M34 32h65M86 57h65M86 106h54"/></g><path d="M86 68h37M86 79h15M86 117h49M86 128h15" stroke="#ce9580" stroke-width="3"/><g fill="#e8ccab"><rect x="34" y="48" width="41" height="38" rx="3"/><rect x="34" y="97" width="41" height="38" rx="3"/></g><path d="M44 57h21c-1 6 2 10 1 15q-1 6-12 6t-11-6c-1-5 2-9 1-15Z" fill="#9f4d2f"/><path d="M41 112h27q-5 26-27 0" fill="#4e6959"/><path d="M202 34h40m-40 20h26m44 0h12m-82 14h19m44 0h19m-82 19h31m27 0h24" fill="none" stroke="#f7ebcf" stroke-width="4"/><path d="M202 77h82" stroke="#d7a285"/><rect x="202" y="112" width="82" height="21" rx="3" fill="#f7ebcf"/><path d="M230 123h26" stroke="#833f2b" stroke-width="3"/></svg><div><small class="draft">原創提案 · 待製作</small><h3>小店購物車</h3><p>改數量、核對各項費用、返回修改，處理庫存不足。</p><a href="#coverage">看製作與驗收範圍 ↓</a></div></article>
+<article><svg aria-hidden="true" viewBox="0 0 320 166" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="166" fill="#f2e1d4"/><rect x="20" y="15" width="280" height="136" rx="3" fill="#fffaf3"/><rect x="186" y="15" width="114" height="136" rx="3" fill="#833f2b"/><g stroke="#64351f" stroke-width="5"><path d="M34 32h65M86 57h65M86 106h54"/></g><path d="M86 68h37M86 79h15M86 117h49M86 128h15" stroke="#ce9580" stroke-width="3"/><g fill="#e8ccab"><rect x="34" y="48" width="41" height="38" rx="3"/><rect x="34" y="97" width="41" height="38" rx="3"/></g><path d="M44 57h21c-1 6 2 10 1 15q-1 6-12 6t-11-6c-1-5 2-9 1-15Z" fill="#9f4d2f"/><path d="M41 112h27q-5 26-27 0" fill="#4e6959"/><path d="M202 34h40m-40 20h26m44 0h12m-82 14h19m44 0h19m-82 19h31m27 0h24" fill="none" stroke="#f7ebcf" stroke-width="4"/><path d="M202 77h82" stroke="#d7a285"/><rect x="202" y="112" width="82" height="21" rx="3" fill="#f7ebcf"/><path d="M230 123h26" stroke="#833f2b" stroke-width="3"/></svg><div><small>原創案例 · M6</small><h3>日常土器購物袋</h3><p>改數量、核對各項費用、返回修改，處理庫存不足。</p><a href="../../../examples/market-cart/index.html">操作購物袋 ↗</a></div></article>
 </div>
-<p class="detail">上圖是文件用的構圖示意。前兩個連結開啟 1.0.0 的實際本機頁面。試重試流程時，輸入 T-001 後套用篩選，等錯誤訊息出現再按「重試」。如需回到本頁，使用瀏覽器返回。</p>
+<p class="detail">上圖是文件用的構圖示意。三個連結都會開啟可操作的本機頁面。試重試流程時，輸入 T-001 後套用篩選，等錯誤訊息出現再按「重試」。如需回到本頁，使用瀏覽器返回。</p>
 <p>作者先寫出使用者要完成的事、資料限制和失敗結果，再依各情境選擇原創視覺。既有 B、C 直接引用原檔，先補齊驗收與來源說明，通過後才能入庫。購物車使用虛構商店與商品，只做本機試算。</p>
 </section>
 <section id="source">
 <h2><span>02.2</span>檔案與責任</h2>
-<pre aria-label="提議的來源與產物路徑">library/
+<pre aria-label="來源與產物路徑">library/
   schema/             case.schema.json、pack.schema.json
-  taxonomy.json       標籤、別名與語系
+  taxonomy.json       標籤、別名與語意版本
+  catalog.json        目錄版本、識別與撤回清單
   cases/&lt;id&gt;/
     case.json         作者維護的唯一描述
+    reading.json      重現步驟及片段定位
     approval.json     審核結果與證據摘要
 examples/&lt;id&gt;/
   index.html          原作入口及同目錄樣式、腳本
@@ -61,48 +63,43 @@ tools/                驗證、編目、打包程式
 .artifacts/           重跑證據與待審截圖，不進 Git
 skills/designweave/
   assets/cases.json   產生的輕量索引
-  scripts/cases.mjs   本機檢索與限量讀取
+  assets/cases-lock.json  索引與案例包核對值
+  scripts/cases.mjs   本機檢索入口
+  scripts/case-pack.mjs   本機核對與限量讀取
 dist/                 獨立的已審案例包，含瀏覽入口</pre>
-<p>以上為預定路徑。<code>library/</code> 是新增的開發資料夾，須在發行工具中明確列入文字來源。圖檔由固定環境重建，只從核准清單進入獨立案例包。保留目前 <a href="../../../examples/exhibition/check.json">B</a>、<a href="../../../examples/filters/check.json">C</a> 測試計畫以儲存庫根目錄為基準的路徑，編目時驗證它們只指向對應原作。</p>
+<p><a href="../../../library/schema/case.schema.json">案例格式</a>與<a href="../../../library/schema/pack.schema.json">案例包格式</a>位於 <code>library/</code>，已列入原始碼包。圖檔由固定環境重建，只從核准清單進入獨立案例包。保留目前 <a href="../../../examples/exhibition/check.json">B</a>、<a href="../../../examples/filters/check.json">C</a> 測試計畫以儲存庫根目錄為基準的路徑，編目時驗證它們只指向對應原作。</p>
 <p>每案的 <code>id</code> 唯一決定原作根目錄。作者只填相對檔名，同一原作的不同狀態共用檔案。新增視覺變體仍指向原家族。預覽、索引及作品詳頁都從核准資料產生，禁止各改一份。</p>
 </section>
 <section id="contract">
 <h2><span>02.3</span>案例資料格式</h2>
-<p>下列 JSON 用現有展覽預約示範作者應填的欄位。它是草稿範本，沒有捏造核准資訊或截圖雜湊。狀態的 <code>step</code> 代表執行完第幾步後取證，0 是初始頁。</p>
+<p>下列 JSON 用現有展覽預約示範作者應填的欄位。以下由<a href="../../../library/cases/exhibition/case.json">展覽原作描述</a>另轉為草稿狀態，不含核准資訊或截圖雜湊。狀態的 <code>step</code> 代表執行完第幾步後取證，0 是初始頁。</p>
 <pre aria-label="展覽預約案例草稿 JSON">{
   "schemaVersion": 1,
-  "id": "exhibition", "version": "1.0.0",
-  "family": "tide-booking", "title": "潮間帶展覽預約",
-  "status": "draft", "locale": "zh-Hant-TW",
-  "task": "辨識額滿場次，選票後可返回修改",
-  "page": "booking", "industry": "culture",
-  "devices": ["mobile", "desktop"], "style": ["poster"],
-  "entry": "index.html", "check": "check.json",
-  "files": ["index.html", "booking.css", "booking.js"],
-  "design": {
-    "layout": "海報與表單並列，窄版改成單欄",
-    "reason": "展名建立識別，場次依時間排列方便比對",
-    "type": "展名用襯線，操作文字用無襯線",
-    "palette": "深藍與紙白，橙色只用於主視覺",
-    "spacing": "場次成組，票種另起一區",
-    "motion": "完成選票不依賴動畫"
-  },
+  "id": "exhibition",
+  "version": "1.0.0",
+  "family": "tide-booking",
+  "title": "潮間帶・展覽預約",
+  "status": "draft",
+  "locale": "zh-Hant-TW",
+  "task": "辨認額滿場次，核對票種並返回修改。",
+  "page": "booking",
+  "industry": "culture",
+  "devices": ["mobile","desktop"],
+  "style": ["poster"],
+  "entry": "index.html",
+  "check": "check.json",
+  "files": ["index.html","booking.css","booking.js"],
+  "design": {"layout":"寬版海報與表單並列，窄版先海報再選場。","motion":"切換步驟立即移動焦點，不依賴動態效果。","palette":"海藍、紙白與橙色日輪。","reason":"用海報建立識別，場次按時間排列方便比對。","spacing":"場次水平等寬分組，票種另起一區。","type":"展名採襯線，選項採無襯線。"},
   "states": [
-    { "id": "full", "test": "booking", "step": 1,
-      "actions": ["show-full"], "source": "index.html",
-      "patterns": ["slot-list", "status-label"],
-      "expect": "額滿有文字且不可選" },
-    { "id": "chosen", "test": "booking", "step": 2,
-      "actions": ["choose-slot"], "source": "index.html",
-      "expect": "已選場次可辨識" },
-    { "id": "back", "test": "booking", "step": 8,
-      "actions": ["restore-choice"], "source": "booking.js",
-      "expect": "返回後保留原場次" }
+    {"actions":[],"assert":["visible","header"],"expect":"先讀展覽資訊，再選擇場次與票種。","id":"start","patterns":["poster-split"],"source":"index.html","step":0,"test":"booking"},
+    {"actions":["show-full"],"assert":["text",".dates label:nth-child(2)","4/04 日\n14:00 額滿"],"expect":"第二場停用，同時顯示額滿文字。","id":"full","patterns":["slot-list","status-label"],"source":"index.html","step":2,"test":"booking"},
+    {"actions":["choose-slot"],"assert":["checked",".dates label:last-child input",true],"expect":"選取第三場後可辨識選取狀態。","id":"chosen","patterns":["radio-group"],"source":"index.html","step":4,"test":"booking"},
+    {"actions":["restore-choice"],"assert":["checked","input[name=type][value=學生票]",true],"expect":"返回時保留原場次與學生票。","id":"back","patterns":["edit-step"],"source":"booking.js","step":11,"test":"booking"},
+    {"actions":["confirm-booking"],"assert":["text","#summary","潮間帶　·　海岸美術館\n4 月 10 日 14:00\n學生票 1 張　NT$ 120"],"expect":"確認單列出場次、票種、張數與金額。","id":"done","patterns":["result-summary"],"source":"booking.js","step":14,"test":"booking"}
   ],
-  "useWhen": "名額有限且允許回到前一步",
-  "avoidWhen": "需要即時鎖位或多人同步",
-  "rights": { "origin": "original", "license": "MIT",
-              "credits": [] }
+  "useWhen": "限額活動需要選時段、確認及返回修改。",
+  "avoidWhen": "需要真實庫存、付款、多人鎖位或同步排隊。",
+  "rights": {"credits":[],"license":"MIT","origin":"original"}
 }</pre>
 <p>正式規格以 JSON Schema 檢查必填、型別與有限列舉，拒絕未知主版本及未定義欄位。先用結構檢查，再逐項核對引用、權利與執行結果。</p>
 <table>
@@ -114,8 +111,8 @@ dist/                 獨立的已審案例包，含瀏覽入口</pre>
 <tr><th scope="row">狀態與檔案</th><td data-label="約束">test 對應 check.json 的 cases[].id。step 必須存在，source 與 entry 必須列在 files。</td><td data-label="退回作者的情況">只有截圖、找不到步驟、未驗證選取結果，或位置改變卻沿用舊圖。</td></tr>
 <tr><th scope="row">權利與隱私</th><td data-label="約束">原創案記錄作者來源與授權。外部素材逐件填路徑、作者、來源、授權及署名條件。</td><td data-label="退回作者的情況">權利不明、真實個資、對外請求，或圖片未通過人工檢查。</td></tr>
 </tbody></table>
-<p>例如舊測試中點擊第三個場次後尚未立刻檢查選取值。入庫前應補上該狀態的結果斷言，並同步更新步驟位置。每次測試變更都重新產生狀態對照。</p>
-<p class="note"><strong>複查後的實作規則</strong>　草稿中的步驟位置只供示範。入庫時每個狀態還要把該步的結果斷言原樣存入 <code>assert</code>。步驟編號與斷言必須同時相符，點擊不算結果。初始狀態另用 <code>visible</code> 對照實際可見的入口。每次改版都重跑全部路徑並逐張審查。</p>
+<p>展覽頁在點擊場次後已加入結果斷言，確保被選取的場次正確。每次測試變更都重新產生狀態對照。</p>
+<p class="note"><strong>複查後的實作規則</strong>　草稿中的步驟取自本版操作計畫。入庫時每個狀態還要把該步的結果斷言原樣存入 <code>assert</code>。步驟編號與斷言必須同時相符，點擊不算結果。初始狀態另用 <code>visible</code> 對照實際可見的入口。每次改版都重跑全部路徑並逐張審查。</p>
 </section>
 <section id="review">
 <h2><span>02.4</span>製作、審核與更新</h2>
@@ -144,19 +141,19 @@ dist/                 獨立的已審案例包，含瀏覽入口</pre>
 <section id="coverage">
 <h2><span>02.6</span>從三案擴到八案</h2>
 <table>
-<caption>提議的首批覆蓋矩陣，後五案以缺少的行為補位</caption>
+<caption>八個已核准案例，可按名稱開啟原作</caption>
 <thead><tr><th scope="col">案例 ID</th><th scope="col">任務和主要差異</th><th scope="col">至少要證明</th></tr></thead>
 <tbody>
-<tr><th scope="row"><code>exhibition</code></th><td data-label="任務和主要差異">文化預約，海報和選票並列。</td><td data-label="至少要證明">額滿不可選，返回保留場次，票種與總額正確。</td></tr>
-<tr><th scope="row"><code>filters</code></th><td data-label="任務和主要差異">營運後台，高密度表格與深色模式。</td><td data-label="至少要證明">複合條件正確，失敗保留舊資料，重試成功，取消後不被晚到結果覆蓋。</td></tr>
-<tr><th scope="row"><code>market-cart</code></th><td data-label="任務和主要差異">小店購物車，分項費用與確認摘要。</td><td data-label="至少要證明">數量變化重算明細，庫存不足可修正，核對後返回保留選擇。</td></tr>
-<tr><th scope="row"><code>folio</code></th><td data-label="任務和主要差異">作品集，圖像與長標題並存。</td><td data-label="至少要證明">鍵盤進入作品，關閉後回到原位置，圖片缺失仍可理解。</td></tr>
-<tr><th scope="row"><code>studio</code></th><td data-label="任務和主要差異">品牌服務，長文與詢問表單。</td><td data-label="至少要證明">長頁能定位到服務，欄位出錯不清空已填資料，可完成模擬送出。</td></tr>
-<tr><th scope="row"><code>team-setup</code></th><td data-label="任務和主要差異">SaaS 團隊設定，多步驟與權限。</td><td data-label="至少要證明">初次空狀態可引導，角色受限時不誤示成功，可回上一步。</td></tr>
-<tr><th scope="row"><code>assistant</code></th><td data-label="任務和主要差異">AI 工作區，模擬串流與引用。</td><td data-label="至少要證明">停止生成有效，草稿保留，重送不重複累加回覆。</td></tr>
-<tr><th scope="row"><code>file-desk</code></th><td data-label="任務和主要差異">桌面式網頁工具，多欄選取與批次操作。</td><td data-label="至少要證明">切換面板保留選取，撤銷可恢復，窄版有可用的替代動線。</td></tr>
+<tr><th scope="row"><a href="../../../examples/exhibition/index.html">潮間帶・展覽預約</a><br><code>exhibition</code></th><td data-label="任務和主要差異">文化預約，海報和選票並列。</td><td data-label="至少要證明">額滿不可選，返回保留場次，票種與總額正確。</td></tr>
+<tr><th scope="row"><a href="../../../examples/filters/index.html">潮汐商行・訂單篩選</a><br><code>filters</code></th><td data-label="任務和主要差異">營運後台，高密度表格與深色模式。</td><td data-label="至少要證明">複合條件正確，失敗保留舊資料，重試成功，取消後不被晚到結果覆蓋。</td></tr>
+<tr><th scope="row"><a href="../../../examples/market-cart/index.html">日常土器・購物袋</a><br><code>market-cart</code></th><td data-label="任務和主要差異">小店購物車，分項費用與確認摘要。</td><td data-label="至少要證明">數量變化重算明細，庫存不足可修正，核對後返回保留選擇。</td></tr>
+<tr><th scope="row"><a href="../../../examples/folio/index.html">島的側影・作品集</a><br><code>folio</code></th><td data-label="任務和主要差異">作品集，系列圖像與圖說並存。</td><td data-label="至少要證明">鍵盤進入作品，關閉後回到原位置，圖片缺失仍可理解。</td></tr>
+<tr><th scope="row"><a href="../../../examples/studio/index.html">小暑花房・花藝服務</a><br><code>studio</code></th><td data-label="任務和主要差異">品牌服務，長文與詢問表單。</td><td data-label="至少要證明">長頁能定位到服務，欄位出錯不清空已填資料，可完成模擬送出。</td></tr>
+<tr><th scope="row"><a href="../../../examples/team-setup/index.html">輕舟・團隊設定</a><br><code>team-setup</code></th><td data-label="任務和主要差異">SaaS 團隊設定，多步驟與權限。</td><td data-label="至少要證明">初次空狀態可引導，角色受限時不誤示成功，可回上一步。</td></tr>
+<tr><th scope="row"><a href="../../../examples/assistant/index.html">流光筆記・整理助手</a><br><code>assistant</code></th><td data-label="任務和主要差異">AI 工作區，模擬串流與引用。</td><td data-label="至少要證明">停止生成有效，草稿保留，重送不重複累加回覆。</td></tr>
+<tr><th scope="row"><a href="../../../examples/file-desk/index.html">分格・素材庫</a><br><code>file-desk</code></th><td data-label="任務和主要差異">桌面式網頁工具，多欄選取與批次操作。</td><td data-label="至少要證明">切換面板保留選取，撤銷可恢復，窄版有可用的替代動線。</td></tr>
 </tbody></table>
-<p>擴到二十四案前，依漏查紀錄挑選新任務或真正不同的解法。新增一案需寫明補了哪個缺口。單純換色、換產業名稱、換框架或重畫同一套卡片都不增加家族數。後續優先補不同密度、長繁中、低動態偏好及異常復原。</p>
+<p><a href="roadmap.html#results">本次評測</a>未達預設啟用門檻，先維持八案。日後依漏查紀錄挑選新任務或真正不同的解法。新增一案需寫明補了哪個缺口。單純換色、換產業名稱、換框架或重畫同一套卡片都不增加家族數。後續優先補不同密度、長繁中、低動態偏好及異常復原。</p>
 <p class="note"><strong>評測隔離</strong>　案例 A 留作跨頁回歸基準，D、E 與評分答案不編目。B、C 公開後只用於示範與相容性。新成效題須使用未入庫的任務家族、版面與資料。<a href="roadmap.html#experiment">看盲測設計</a>。</p>
 </section>
 <footer><a href="#top">↑ 回頁首</a><a href="selection.html">檢索與採用 →</a></footer>

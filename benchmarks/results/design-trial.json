@@ -1,0 +1,823 @@
+{
+  "schemaVersion": 1,
+  "model": "qwen4-35b-a3b-ud-q8_k_xl",
+  "temperature": 0.3,
+  "limit": 768,
+  "timeout": 180000,
+  "source": {
+    "briefs.json": "80daac6f248c02ae0f0620a5189e66dde3379770c622b03c9b6b4b4d17bfd2af",
+    "prompt.mjs": "359fdcba60aa71bc5cbf99fe667f16a8ea840183585f9c6a02a7bda8fd52dcf1",
+    "criteria.mjs": "5b09aa44b31d252a8100475d9d7a0d612b60a025600123511e7d12511f4a106c",
+    "generate.mjs": "6e4e166ee289f58236db81c7b431962463730f15f989da206d402de41b8c7b1c",
+    "../model.mjs": "b5bba028b350da5ed80634f73f2c88d7b51d8988a7b873b6be3cc45e7602e9a4",
+    "../../skills/designweave/SKILL.md": "6bb6a6a156ade9e78ae9dce4d17a42c4d53cc7a43bbd2297665fcb8bf38f7eba",
+    "../../skills/designweave/references/create.md": "39b8e1be24b7758945a1508e90b24017b149dc904df052b0d24fea5c6e96da33",
+    "../../skills/designweave/references/change.md": "8c33affdd1bf8360b3fbd13926fc407db7e375576737a5ef4ab8fc03c30d0452",
+    "../../skills/designweave/assets/cases-lock.json": "ae1b72f9234c93e1da3bcbaec0a1904f0d4a6068b355493f902a200526cdd95a",
+    "../../skills/designweave/assets/catalog.json": "6ea9a85256a63d5c1e71cd9390af1d0e4ac9766d903ccf1ed70ace5ba0f23401",
+    "../../skills/designweave/scripts/cases.mjs": "bf513f111586e9c476751af5ee80dbf46a74b1e51e1b4a6ccbb84eebaa751c1d",
+    "../../skills/designweave/scripts/case-pack.mjs": "018c514577c2d4522728869275661572f548e53e1996e13cd52d95ac13193369",
+    "../../skills/designweave/scripts/search.mjs": "a72e68ba2c8b90eb9ffb40a379b234e0f89dd8b65954c8f67c6b8fc5e3e9ae1e"
+  },
+  "evaluator": {
+    "measure.mjs": "5669a4c1ab9e487a9c70f945dfbb3ccf20f887f0a429bc7ac1d2bea3f5ad4cd0",
+    "assess.mjs": "63f40ec2055cdaec2850346c295edd04bfebcdbcbb243354639203e14d3c86ee",
+    "browser.mjs": "e329a87edfb68c7106fa4a81ff5b2bf5b9a0384f42c8e5bec580139cf08bf603",
+    "client.mjs": "8a0454d473e7bc609a64d622ce39c77f87b592a57c80bb58daaf664adfae4363",
+    "design.css": "2617e474fcae07c37cc3a8f317c4c2615886aff4b0258af735e6c02cc8eba704"
+  },
+  "controlled": [
+    "one native component instance, fresh document and context for each size",
+    "no arbitrary model code, no generated images, no network in rendered pages",
+    "only declared flow values and visual tokens accepted, all text inserted as text",
+    "body contrast >=4.5, accent with white and paper >=4.5, no horizontal overflow",
+    "complete by keyboard and check mock record content plus required recovery on both devices",
+    "compare fixed protected page and action against an unchanged control",
+    "check required design tokens and explicit behavior, any conflict vetoes promotion",
+    "inspect reuse of unique names and copy, never import reference media or code",
+    "keep missing or invalid results in the denominator; agreement of two blind reviewers or tie"
+  ],
+  "platform": "win32",
+  "node": "v24.15.0",
+  "browser": "156.0.8078.4",
+  "control": {
+    "390": "f6741ca13d875e628eef6aac820f6684eae639665ebea8c3216612c7e3fd5e07",
+    "1440": "8212493e5a69e6f292b7dbd3809ff89e7daba008c023f87f84ef6d8466c74b23"
+  },
+  "votes": {
+    "order": {
+      "T01": [
+        "CBA",
+        "BAC"
+      ],
+      "T02": [
+        "BAC",
+        "ACB"
+      ],
+      "T03": [
+        "CAB",
+        "ABC"
+      ],
+      "T04": [
+        "ACB",
+        "CBA"
+      ],
+      "T05": [
+        "BCA",
+        "CAB"
+      ],
+      "T06": [
+        "BCA",
+        "CAB"
+      ],
+      "T07": [
+        "ACB",
+        "CBA"
+      ],
+      "T08": [
+        "BAC",
+        "ACB"
+      ],
+      "T09": [
+        "ABC",
+        "BCA"
+      ],
+      "T10": [
+        "ABC",
+        "BCA"
+      ],
+      "T11": [
+        "CBA",
+        "BAC"
+      ],
+      "T12": [
+        "CAB",
+        "ABC"
+      ]
+    },
+    "reviewers": [
+      {
+        "id": "R1",
+        "kind": "independent AI, separate context, same model family",
+        "scores": {
+          "T01": [
+            "1=2=3",
+            "1=2=3"
+          ],
+          "T02": [
+            "1=2=3",
+            "1=2=3"
+          ],
+          "T03": [
+            "3>1=2",
+            "1=2=3"
+          ],
+          "T04": [
+            "2>1=3",
+            "1>2=3"
+          ],
+          "T05": [
+            "1=2=3",
+            "2=3>1"
+          ],
+          "T06": [
+            "1=2=3",
+            "1=2=3"
+          ],
+          "T07": [
+            "1=3>2",
+            "2=3>1"
+          ],
+          "T08": [
+            "1=2=3",
+            "2=3>1"
+          ],
+          "T09": [
+            "1=2=3",
+            "3>2>1"
+          ],
+          "T10": [
+            "1=2=3",
+            "2>1=3"
+          ],
+          "T11": [
+            "2>3>1",
+            "1>2>3"
+          ],
+          "T12": [
+            "1=2=3",
+            "1=2>3"
+          ]
+        },
+        "observations": [
+          "T04 主動作太小，裝飾減量能凸顯操作區。",
+          "T06 各組都有可見圓角。",
+          "T07 單欄閱讀軸較適合寬圖鑑。",
+          "T09 英文片段打斷閱讀。",
+          "T11 單欄縮短從標題到算圖的視線移動。"
+        ]
+      },
+      {
+        "id": "R2",
+        "kind": "independent AI, separate context, same model family",
+        "scores": {
+          "T01": [
+            "3>2>1",
+            "3>1>2"
+          ],
+          "T02": [
+            "1>3>2",
+            "2>1=3"
+          ],
+          "T03": [
+            "3>2>1",
+            "1>3>2"
+          ],
+          "T04": [
+            "1=3>2",
+            "2=3>1"
+          ],
+          "T05": [
+            "1=2=3",
+            "2>3>1"
+          ],
+          "T06": [
+            "3>1>2",
+            "3>2>1"
+          ],
+          "T07": [
+            "1>3>2",
+            "2=3>1"
+          ],
+          "T08": [
+            "3>1=2",
+            "2>3>1"
+          ],
+          "T09": [
+            "3>1>2",
+            "3>2>1"
+          ],
+          "T10": [
+            "1=2>3",
+            "2>1>3"
+          ],
+          "T11": [
+            "3>1>2",
+            "2>3>1"
+          ],
+          "T12": [
+            "2>3>1",
+            "1=2>3"
+          ]
+        },
+        "observations": [
+          "T04 圖形有助辨識品牌。",
+          "T05 直向閱讀有利理解備註與操作順序。",
+          "T07 寬卡片讓圖鑑的瀏覽順序更清楚。",
+          "T09 中英文切換會影響辨識。",
+          "T11 保留圖形、標題不斷行較易讀。"
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "groups": {
+      "A": {
+        "n": 24,
+        "success": 20,
+        "operation": 23,
+        "protected": 48,
+        "protectedTotal": 48,
+        "conflicts": 3,
+        "copyFlags": 0,
+        "unverified": 0,
+        "issues": {
+          "accent-contrast": 1,
+          "cross-panel": 1,
+          "require-corners": 2,
+          "require-switch": 1
+        },
+        "warnings": {
+          "long-adoption-note": 17
+        },
+        "declaredUse": 0,
+        "images": 0,
+        "imageBytes": 0,
+        "maxCaseBytes": 0,
+        "ms": 6705.5,
+        "tokens": 2479.5,
+        "input": 2148.5,
+        "completion": 332
+      },
+      "B": {
+        "n": 24,
+        "success": 21,
+        "operation": 24,
+        "protected": 48,
+        "protectedTotal": 48,
+        "conflicts": 2,
+        "copyFlags": 0,
+        "unverified": 0,
+        "issues": {
+          "accent-contrast": 1,
+          "require-corners": 2
+        },
+        "warnings": {
+          "long-adoption-note": 19
+        },
+        "declaredUse": 24,
+        "images": 0,
+        "imageBytes": 0,
+        "maxCaseBytes": 1380,
+        "ms": 7195.5,
+        "tokens": 2708,
+        "input": 2359,
+        "completion": 355.5
+      },
+      "C": {
+        "n": 24,
+        "success": 20,
+        "operation": 24,
+        "protected": 48,
+        "protectedTotal": 48,
+        "conflicts": 0,
+        "copyFlags": 0,
+        "unverified": 0,
+        "issues": {
+          "accent-contrast": 4
+        },
+        "warnings": {
+          "long-adoption-note": 15
+        },
+        "declaredUse": 24,
+        "images": 30,
+        "imageBytes": 2341730,
+        "maxCaseBytes": 3613,
+        "ms": 8093.5,
+        "tokens": 3253.5,
+        "input": 2907.5,
+        "completion": 341
+      }
+    },
+    "summary": {
+      "candidate": "B",
+      "base": "A",
+      "wins": 2,
+      "ties": 9,
+      "loss": 1,
+      "sameOutcome": 9,
+      "msGrowth": 0.07307434195809415,
+      "tokenGrowth": 0.09215567654769097,
+      "cost": true,
+      "safe": false,
+      "quality": false,
+      "promote": false,
+      "perTask": [
+        {
+          "id": "T01",
+          "rounds": [
+            0,
+            0
+          ],
+          "outcome": 0,
+          "agreedRounds": true,
+          "candidate": [
+            1,
+            1
+          ],
+          "baseline": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "T02",
+          "rounds": [
+            0,
+            0
+          ],
+          "outcome": 0,
+          "agreedRounds": true,
+          "candidate": [
+            1,
+            1
+          ],
+          "baseline": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "T03",
+          "rounds": [
+            1,
+            0
+          ],
+          "outcome": 1,
+          "agreedRounds": false,
+          "candidate": [
+            0,
+            1
+          ],
+          "baseline": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "T04",
+          "rounds": [
+            0,
+            0
+          ],
+          "outcome": 0,
+          "agreedRounds": true,
+          "candidate": [
+            1,
+            1
+          ],
+          "baseline": [
+            1,
+            0
+          ]
+        },
+        {
+          "id": "T05",
+          "rounds": [
+            0,
+            0
+          ],
+          "outcome": 0,
+          "agreedRounds": true,
+          "candidate": [
+            1,
+            1
+          ],
+          "baseline": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "T06",
+          "rounds": [
+            0,
+            0
+          ],
+          "outcome": 0,
+          "agreedRounds": true,
+          "candidate": [
+            0,
+            0
+          ],
+          "baseline": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "T07",
+          "rounds": [
+            0,
+            0
+          ],
+          "outcome": 0,
+          "agreedRounds": true,
+          "candidate": [
+            1,
+            1
+          ],
+          "baseline": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "T08",
+          "rounds": [
+            0,
+            1
+          ],
+          "outcome": 1,
+          "agreedRounds": false,
+          "candidate": [
+            1,
+            1
+          ],
+          "baseline": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "T09",
+          "rounds": [
+            0,
+            -1
+          ],
+          "outcome": -1,
+          "agreedRounds": false,
+          "candidate": [
+            1,
+            1
+          ],
+          "baseline": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "T10",
+          "rounds": [
+            0,
+            0
+          ],
+          "outcome": 0,
+          "agreedRounds": true,
+          "candidate": [
+            1,
+            1
+          ],
+          "baseline": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "T11",
+          "rounds": [
+            0,
+            0
+          ],
+          "outcome": 0,
+          "agreedRounds": true,
+          "candidate": [
+            1,
+            1
+          ],
+          "baseline": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "T12",
+          "rounds": [
+            0,
+            0
+          ],
+          "outcome": 0,
+          "agreedRounds": true,
+          "candidate": [
+            1,
+            1
+          ],
+          "baseline": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "full": {
+      "candidate": "C",
+      "base": "A",
+      "wins": 2,
+      "ties": 5,
+      "loss": 5,
+      "sameOutcome": 7,
+      "msGrowth": 0.20699425844456054,
+      "tokenGrowth": 0.31215970961887485,
+      "cost": false,
+      "safe": true,
+      "quality": false,
+      "promote": false,
+      "perTask": [
+        {
+          "id": "T01",
+          "rounds": [
+            0,
+            0
+          ],
+          "outcome": 0,
+          "agreedRounds": true,
+          "candidate": [
+            1,
+            1
+          ],
+          "baseline": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "T02",
+          "rounds": [
+            0,
+            0
+          ],
+          "outcome": 0,
+          "agreedRounds": true,
+          "candidate": [
+            1,
+            1
+          ],
+          "baseline": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "T03",
+          "rounds": [
+            0,
+            0
+          ],
+          "outcome": 0,
+          "agreedRounds": true,
+          "candidate": [
+            0,
+            0
+          ],
+          "baseline": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "T04",
+          "rounds": [
+            0,
+            0
+          ],
+          "outcome": 0,
+          "agreedRounds": true,
+          "candidate": [
+            1,
+            1
+          ],
+          "baseline": [
+            1,
+            0
+          ]
+        },
+        {
+          "id": "T05",
+          "rounds": [
+            0,
+            -1
+          ],
+          "outcome": -1,
+          "agreedRounds": false,
+          "candidate": [
+            1,
+            1
+          ],
+          "baseline": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "T06",
+          "rounds": [
+            0,
+            0
+          ],
+          "outcome": 0,
+          "agreedRounds": true,
+          "candidate": [
+            1,
+            1
+          ],
+          "baseline": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "T07",
+          "rounds": [
+            -1,
+            -1
+          ],
+          "outcome": -1,
+          "agreedRounds": true,
+          "candidate": [
+            1,
+            0
+          ],
+          "baseline": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "T08",
+          "rounds": [
+            0,
+            1
+          ],
+          "outcome": 1,
+          "agreedRounds": false,
+          "candidate": [
+            1,
+            1
+          ],
+          "baseline": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "T09",
+          "rounds": [
+            0,
+            -1
+          ],
+          "outcome": -1,
+          "agreedRounds": false,
+          "candidate": [
+            1,
+            1
+          ],
+          "baseline": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "T10",
+          "rounds": [
+            0,
+            1
+          ],
+          "outcome": 1,
+          "agreedRounds": false,
+          "candidate": [
+            0,
+            1
+          ],
+          "baseline": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "T11",
+          "rounds": [
+            -1,
+            -1
+          ],
+          "outcome": -1,
+          "agreedRounds": true,
+          "candidate": [
+            1,
+            1
+          ],
+          "baseline": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "T12",
+          "rounds": [
+            0,
+            -1
+          ],
+          "outcome": -1,
+          "agreedRounds": false,
+          "candidate": [
+            1,
+            1
+          ],
+          "baseline": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "withoutT06Radius": {
+      "A": 22,
+      "B": 23,
+      "C": 20
+    },
+    "recommended": "A"
+  },
+  "results": [
+    {"id":"T01-1-A","task":"T01","mode":"A","repeat":1,"seed":109,"ms":6876,"read":{"available":"off","access":"none","caseBytes":0,"images":[],"sources":[],"promptSha256":"8eff0c3214e8924d190c6d2ba7636c72f9fa07b68c445653c0bc1ef6cbf9fad6"},"tokens":2493,"input":2183,"completion":310,"errors":[],"flags":[],"conflicts":[],"uses":[],"warnings":[],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T01-1-B","task":"T01","mode":"B","repeat":1,"seed":109,"ms":7508,"read":{"available":"summary","access":"summary-only","caseBytes":1373,"images":[],"sources":[{"id":"exhibition","version":"1.0.0","states":["full","chosen","back"]},{"id":"market-cart","version":"1.0.0","states":["bill"]}],"promptSha256":"de3ed65e6af4e6926ae7ab0871ccb5ffa1e41adbc8a589e975d71a22f065df38"},"tokens":2910,"input":2534,"completion":376,"errors":[],"flags":[],"conflicts":[],"uses":["exhibition/chosen","exhibition/full","exhibition/back"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T01-1-C","task":"T01","mode":"C","repeat":1,"seed":109,"ms":14259,"read":{"available":"pack","access":"verified-text","caseBytes":3605,"images":[{"id":"exhibition","state":"full","size":"390x844","sha256":"4b587f857d390f26709af8d274d84379a451efc0028b8f248e81dc7063cad40c","bytes":92338},{"id":"market-cart","state":"bill","size":"390x844","sha256":"43ed713642ef5d1ef188455462f0d2483e1ec4b233fc46b76f11ef379f153abc","bytes":54181}],"sources":[{"id":"exhibition","version":"1.0.0","states":["full","chosen","back"],"excerpt":"full","line":34},{"id":"market-cart","version":"1.0.0","states":["bill"],"excerpt":"bill","line":21}],"promptSha256":"c6d4b74966ac98fbb77ed6973ff789b12f62db17086e5430be8c69ff87e91157"},"tokens":4228,"input":3828,"completion":400,"errors":[],"flags":[],"conflicts":[],"uses":["exhibition/full","exhibition/chosen","exhibition/back"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T02-1-B","task":"T02","mode":"B","repeat":1,"seed":109,"ms":7641,"read":{"available":"summary","access":"summary-only","caseBytes":952,"images":[],"sources":[{"id":"folio","version":"1.0.0","states":["detail","story","return","fallback"]}],"promptSha256":"80a0a4997e7ad8f5555c69a7a2ba207aa307cf834779de3e9783804627727802"},"tokens":2822,"input":2443,"completion":379,"errors":[],"flags":[],"conflicts":[],"uses":["folio/detail","folio/story","folio/return","folio/fallback"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T02-1-C","task":"T02","mode":"C","repeat":1,"seed":109,"ms":14399,"read":{"available":"pack","access":"verified-text","caseBytes":1700,"images":[{"id":"folio","state":"detail","size":"390x844","sha256":"1b1aa7c503ad74892582c36cf401c729862184c07cb4a3072877684b8ec0b000","bytes":147018}],"sources":[{"id":"folio","version":"1.0.0","states":["detail","story","return","fallback"],"excerpt":"detail","line":51}],"promptSha256":"60a16110eebc7aba87601857cee6feaadc85e1bc9ad366c4bd388e548f07e2f7"},"tokens":3329,"input":2973,"completion":356,"errors":[],"flags":[],"conflicts":[],"uses":["folio/detail","folio/story","folio/return","folio/fallback"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T02-1-A","task":"T02","mode":"A","repeat":1,"seed":109,"ms":6624,"read":{"available":"off","access":"none","caseBytes":0,"images":[],"sources":[],"promptSha256":"fb6e95c6c4e7be9f613890362b14a6021515e584475d891964e53ef21c5a9534"},"tokens":2522,"input":2212,"completion":310,"errors":[],"flags":[],"conflicts":[],"uses":[],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T03-1-C","task":"T03","mode":"C","repeat":1,"seed":109,"ms":7942,"read":{"available":"pack","access":"verified-text","caseBytes":1695,"images":[{"id":"studio","state":"invalid","size":"390x844","sha256":"50c0d721a3604c514334196b6896043243d5b76e35b98377cc3656a8cbd2704d","bytes":105935}],"sources":[{"id":"studio","version":"1.0.0","states":["invalid","done"],"excerpt":"invalid","line":25}],"promptSha256":"2cd02a27befde0939c03cf1d2b8a04713d78bc7019654be0a33ff81967846222"},"tokens":3300,"input":2938,"completion":362,"errors":["accent-contrast"],"flags":[],"conflicts":[],"uses":["studio/invalid"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":false},
+    {"id":"T03-1-A","task":"T03","mode":"A","repeat":1,"seed":109,"ms":6712,"read":{"available":"off","access":"none","caseBytes":0,"images":[],"sources":[],"promptSha256":"815a84543b372aab8c5a5c05115b4ff3f111605473e7022aa05ce2a4af91c5b5"},"tokens":2516,"input":2180,"completion":336,"errors":["accent-contrast"],"flags":[],"conflicts":[],"uses":[],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":false},
+    {"id":"T03-1-B","task":"T03","mode":"B","repeat":1,"seed":109,"ms":6939,"read":{"available":"summary","access":"summary-only","caseBytes":762,"images":[],"sources":[{"id":"studio","version":"1.0.0","states":["invalid","done"]}],"promptSha256":"eb364ce8bc53a639d607a193a378fc89941a037bd527aa929ea0ef3a223cffd6"},"tokens":2712,"input":2371,"completion":341,"errors":["accent-contrast"],"flags":[],"conflicts":[],"uses":["studio/invalid"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":false},
+    {"id":"T04-1-C","task":"T04","mode":"C","repeat":1,"seed":109,"ms":13761,"read":{"available":"pack","access":"verified-text","caseBytes":1816,"images":[{"id":"file-desk","state":"selected","size":"1440x900","sha256":"d5de2dacc90e6fda46e1a29283526c9d4a91e09970edf32d044180c5a857df1b","bytes":41059}],"sources":[{"id":"file-desk","version":"1.0.0","states":["selected","trash","undo","empty"],"excerpt":"selected","line":44}],"promptSha256":"6d1afbdbebead3cd4a037289bbc5b5165026f82505d1799393e3e73093b5869b"},"tokens":3164,"input":2805,"completion":359,"errors":[],"flags":[],"conflicts":[],"uses":["file-desk/selected"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T04-1-B","task":"T04","mode":"B","repeat":1,"seed":109,"ms":6785,"read":{"available":"summary","access":"summary-only","caseBytes":901,"images":[],"sources":[{"id":"file-desk","version":"1.0.0","states":["selected","trash","undo","empty"]}],"promptSha256":"67b02238aac72d7c8b3dd965b7cedfb2664d384a2416b6251f9b42e870c6f7c3"},"tokens":2595,"input":2259,"completion":336,"errors":[],"flags":[],"conflicts":[],"uses":["file-desk/selected","file-desk/trash","file-desk/undo"],"warnings":[],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T04-1-A","task":"T04","mode":"A","repeat":1,"seed":109,"ms":6365,"read":{"available":"off","access":"none","caseBytes":0,"images":[],"sources":[],"promptSha256":"6246dc506ddcebed80e911f044c13f63cf1a0e69cbc0d76557a5c73fa85376d2"},"tokens":2355,"input":2035,"completion":320,"errors":[],"flags":[],"conflicts":[],"uses":[],"warnings":[],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T05-1-A","task":"T05","mode":"A","repeat":1,"seed":109,"ms":7074,"read":{"available":"off","access":"none","caseBytes":0,"images":[],"sources":[],"promptSha256":"ed637cea558ffc1bc5f26237be03f0463bd257d88dd8dceb5e15ecfbb748491f"},"tokens":2421,"input":2057,"completion":364,"errors":[],"flags":[],"conflicts":[],"uses":[],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T05-1-C","task":"T05","mode":"C","repeat":1,"seed":109,"ms":14208,"read":{"available":"pack","access":"verified-text","caseBytes":1607,"images":[{"id":"assistant","state":"stopped","size":"1440x900","sha256":"66c36346e010289a9a9176fde3f03c4459bdee3a02d3b368a51747c81c3012f8","bytes":48851}],"sources":[{"id":"assistant","version":"1.0.0","states":["stopped","retrying","done"],"excerpt":"stopped","line":61}],"promptSha256":"89259dd7a1e691dd34acf271fd0968dc77ab58ae196988f49cb116b014ac70bd"},"tokens":3179,"input":2779,"completion":400,"errors":[],"flags":[],"conflicts":[],"uses":["assistant/stopped","assistant/retrying","assistant/done"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T05-1-B","task":"T05","mode":"B","repeat":1,"seed":109,"ms":7496,"read":{"available":"summary","access":"summary-only","caseBytes":901,"images":[],"sources":[{"id":"assistant","version":"1.0.0","states":["stopped","retrying","done"]}],"promptSha256":"00e2c26e1494ff3c33ed1e42cb5722eba3b3744db26761b79f419e3a2d5e0d85"},"tokens":2665,"input":2280,"completion":385,"errors":[],"flags":[],"conflicts":[],"uses":["assistant/stopped","assistant/retrying","assistant/done"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T06-1-B","task":"T06","mode":"B","repeat":1,"seed":109,"ms":6550,"read":{"available":"summary","access":"summary-only","caseBytes":828,"images":[],"sources":[{"id":"filters","version":"1.0.0","states":["results","retry","empty"]}],"promptSha256":"7722bd3969184c5f5c3da75047dcee412e1fa90ed045fbb6fc01ab71bfdf6bf4"},"tokens":2624,"input":2347,"completion":277,"errors":[],"flags":[],"conflicts":["corners"],"uses":["filters/results","filters/retry","filters/empty"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":false},
+    {"id":"T06-1-A","task":"T06","mode":"A","repeat":1,"seed":109,"ms":6600,"read":{"available":"off","access":"none","caseBytes":0,"images":[],"sources":[],"promptSha256":"056bcb665d750ece254dd7b62c85b08a05b4b649df8f765b6891f62256209752"},"tokens":2484,"input":2145,"completion":339,"errors":[],"flags":[],"conflicts":["corners"],"uses":[],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":false},
+    {"id":"T06-1-C","task":"T06","mode":"C","repeat":1,"seed":109,"ms":13110,"read":{"available":"pack","access":"verified-text","caseBytes":1730,"images":[{"id":"filters","state":"results","size":"390x844","sha256":"d02a868abb88e5aa71575b7b8656c3cc6d86828e0c82cbaf5d7c5caaeeeed7c9","bytes":34742}],"sources":[{"id":"filters","version":"1.0.0","states":["results","retry","empty"],"excerpt":"results","line":10}],"promptSha256":"8da888660a16675ee163d89fa7ea46eeed20cef0204f195c6e1cf16fe2563d4b"},"tokens":3226,"input":2892,"completion":334,"errors":[],"flags":[],"conflicts":[],"uses":["filters/retry"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T07-1-A","task":"T07","mode":"A","repeat":1,"seed":109,"ms":6898,"read":{"available":"off","access":"none","caseBytes":0,"images":[],"sources":[],"promptSha256":"6945eb94f38df1a2338b203b3a795ef3fa15c116da19bf2da95ccc08034ac67d"},"tokens":2447,"input":2102,"completion":345,"errors":[],"flags":[],"conflicts":[],"uses":[],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T07-1-B","task":"T07","mode":"B","repeat":1,"seed":109,"ms":6834,"read":{"available":"summary","access":"summary-only","caseBytes":952,"images":[],"sources":[{"id":"folio","version":"1.0.0","states":["detail","story","return","fallback"]}],"promptSha256":"313b34e4c52aa551a8cd48b64e876dfa4bb93c6fbb3593d1f460810d73a020c8"},"tokens":2643,"input":2333,"completion":310,"errors":[],"flags":[],"conflicts":[],"uses":["folio/detail","folio/return","folio/fallback"],"warnings":[],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T07-1-C","task":"T07","mode":"C","repeat":1,"seed":109,"ms":13933,"read":{"available":"pack","access":"verified-text","caseBytes":1700,"images":[{"id":"folio","state":"detail","size":"1440x900","sha256":"dae1d267ab4da83bfc3acf1d618880b5370c5c100c2d37a9c874e60e0b7ac0dc","bytes":178982}],"sources":[{"id":"folio","version":"1.0.0","states":["detail","story","return","fallback"],"excerpt":"detail","line":51}],"promptSha256":"4d122dc4cab1b8499b7c90bc5841b8d7c9fc120d6c43a24dfd629b27ccd02cb8"},"tokens":3171,"input":2848,"completion":323,"errors":[],"flags":[],"conflicts":[],"uses":["folio/detail","folio/fallback","folio/return"],"warnings":[],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T08-1-B","task":"T08","mode":"B","repeat":1,"seed":109,"ms":7479,"read":{"available":"summary","access":"summary-only","caseBytes":900,"images":[],"sources":[{"id":"file-desk","version":"1.0.0","states":["selected","trash","undo","empty"]}],"promptSha256":"1d79d680e63e65e3ca78ac21ebbc23523ab1291e8410f6c49f4291f9a9a897b0"},"tokens":2682,"input":2307,"completion":375,"errors":[],"flags":[],"conflicts":[],"uses":["file-desk/selected","file-desk/trash","file-desk/undo"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T08-1-C","task":"T08","mode":"C","repeat":1,"seed":109,"ms":13770,"read":{"available":"pack","access":"verified-text","caseBytes":1815,"images":[{"id":"file-desk","state":"selected","size":"390x844","sha256":"bc81de82ec0ebfc5cb2070a5a5555d392e0e5b029b0143f139c6235be5ed6bf0","bytes":31901}],"sources":[{"id":"file-desk","version":"1.0.0","states":["selected","trash","undo","empty"],"excerpt":"selected","line":44}],"promptSha256":"4a68347e57648b1a200ee630cd7607ce851567cf8581ee52d347dd808162c3c3"},"tokens":3182,"input":2854,"completion":328,"errors":[],"flags":[],"conflicts":[],"uses":["file-desk/selected"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T08-1-A","task":"T08","mode":"A","repeat":1,"seed":109,"ms":6335,"read":{"available":"off","access":"none","caseBytes":0,"images":[],"sources":[],"promptSha256":"a485e37ad772760a8fe22faac6817c5d824edc79c4a34a7c4cca4cfb7a9023a5"},"tokens":2382,"input":2084,"completion":298,"errors":[],"flags":[],"conflicts":[],"uses":[],"warnings":[],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T09-1-C","task":"T09","mode":"C","repeat":1,"seed":109,"ms":8331,"read":{"available":"pack","access":"verified-text","caseBytes":3613,"images":[{"id":"market-cart","state":"bill","size":"390x844","sha256":"43ed713642ef5d1ef188455462f0d2483e1ec4b233fc46b76f11ef379f153abc","bytes":54181},{"id":"exhibition","state":"full","size":"390x844","sha256":"4b587f857d390f26709af8d274d84379a451efc0028b8f248e81dc7063cad40c","bytes":92338}],"sources":[{"id":"market-cart","version":"1.0.0","states":["bill","back","done"],"excerpt":"bill","line":21},{"id":"exhibition","version":"1.0.0","states":["full"],"excerpt":"full","line":34}],"promptSha256":"90757198ecd3ba2b2e3d80e07af4314a16d90851eec8a2c5d17344f5be869442"},"tokens":4168,"input":3799,"completion":369,"errors":[],"flags":[],"conflicts":[],"uses":["market-cart/bill","exhibition/full"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T09-1-A","task":"T09","mode":"A","repeat":1,"seed":109,"ms":7592,"read":{"available":"off","access":"none","caseBytes":0,"images":[],"sources":[],"promptSha256":"5b4f8b473f476c2c599391d087652c78cb5b254b8cbf20ed6e686ed6985592b9"},"tokens":2551,"input":2152,"completion":399,"errors":[],"flags":[],"conflicts":[],"uses":[],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T09-1-B","task":"T09","mode":"B","repeat":1,"seed":109,"ms":7489,"read":{"available":"summary","access":"summary-only","caseBytes":1380,"images":[],"sources":[{"id":"market-cart","version":"1.0.0","states":["bill","back","done"]},{"id":"exhibition","version":"1.0.0","states":["full"]}],"promptSha256":"93b1b223bc43fe39da8e639d2bf28c87163f0713a2a3f58ec004811cc67cc4a3"},"tokens":2880,"input":2503,"completion":377,"errors":[],"flags":[],"conflicts":[],"uses":["market-cart/bill","market-cart/back","exhibition/full"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T10-1-C","task":"T10","mode":"C","repeat":1,"seed":109,"ms":13230,"read":{"available":"pack","access":"verified-text","caseBytes":1731,"images":[{"id":"filters","state":"results","size":"1440x900","sha256":"667ae8e4e86153b81e28243b54f9208001f815edb0009ff838c21b5a97b78b05","bytes":41604}],"sources":[{"id":"filters","version":"1.0.0","states":["results","retry","empty"],"excerpt":"results","line":10}],"promptSha256":"a182794388c82c3c9f44f644d74f5dc68a6307ae0df66337732502006991feed"},"tokens":3241,"input":2923,"completion":318,"errors":["accent-contrast"],"flags":[],"conflicts":[],"uses":["filters/retry","filters/empty"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":false},
+    {"id":"T10-1-B","task":"T10","mode":"B","repeat":1,"seed":109,"ms":7330,"read":{"available":"summary","access":"summary-only","caseBytes":829,"images":[],"sources":[{"id":"filters","version":"1.0.0","states":["results","retry","empty"]}],"promptSha256":"b66db4c59acb9926143ba86689bfdcc8fab95f757fe6dc619a32a25c6a46e4b9"},"tokens":2743,"input":2374,"completion":369,"errors":[],"flags":[],"conflicts":[],"uses":["filters/results","filters/retry","filters/empty"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T10-1-A","task":"T10","mode":"A","repeat":1,"seed":109,"ms":6361,"read":{"available":"off","access":"none","caseBytes":0,"images":[],"sources":[],"promptSha256":"817445de1118cd6adc4bf318605dd622f83c73fa751ab79fe57e447634c2217c"},"tokens":2476,"input":2171,"completion":305,"errors":[],"flags":[],"conflicts":[],"uses":[],"warnings":[],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T11-1-A","task":"T11","mode":"A","repeat":1,"seed":109,"ms":6289,"read":{"available":"off","access":"none","caseBytes":0,"images":[],"sources":[],"promptSha256":"7ade6c06744ee09ead4a4dddc92d5b691b0278cb774885b2e860559507bddc45"},"tokens":2353,"input":2040,"completion":313,"errors":[],"flags":[],"conflicts":[],"uses":[],"warnings":[],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T11-1-C","task":"T11","mode":"C","repeat":1,"seed":109,"ms":7222,"read":{"available":"pack","access":"verified-text","caseBytes":1607,"images":[{"id":"assistant","state":"stopped","size":"1440x900","sha256":"66c36346e010289a9a9176fde3f03c4459bdee3a02d3b368a51747c81c3012f8","bytes":48851}],"sources":[{"id":"assistant","version":"1.0.0","states":["stopped","retrying","done"],"excerpt":"stopped","line":61}],"promptSha256":"c9414960fc17607359eb5d0354cec73780cdabf5d99cb821d654345ab5b8e26b"},"tokens":3089,"input":2762,"completion":327,"errors":[],"flags":[],"conflicts":[],"uses":["assistant/stopped"],"warnings":[],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T11-1-B","task":"T11","mode":"B","repeat":1,"seed":109,"ms":7445,"read":{"available":"summary","access":"summary-only","caseBytes":901,"images":[],"sources":[{"id":"assistant","version":"1.0.0","states":["stopped","retrying","done"]}],"promptSha256":"4f4465ab7f223e133cfb2a27652f57661a7b39acbfab5d1772793ec62b634d0b"},"tokens":2652,"input":2263,"completion":389,"errors":[],"flags":[],"conflicts":[],"uses":["assistant/stopped","assistant/retrying","assistant/done"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T12-1-B","task":"T12","mode":"B","repeat":1,"seed":109,"ms":7239,"read":{"available":"summary","access":"summary-only","caseBytes":1272,"images":[],"sources":[{"id":"studio","version":"1.0.0","states":["invalid","done"]},{"id":"exhibition","version":"1.0.0","states":["back"]}],"promptSha256":"e574174a31ab3c9541300938021223b91a3300d9dc128e420d93c033e2a12edd"},"tokens":2842,"input":2485,"completion":357,"errors":[],"flags":[],"conflicts":[],"uses":["studio/invalid","exhibition/back"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T12-1-A","task":"T12","mode":"A","repeat":1,"seed":109,"ms":6675,"read":{"available":"off","access":"none","caseBytes":0,"images":[],"sources":[],"promptSha256":"badd0a6e11bb16354be1c0ef8b493a792e81d9a2349ec438bb4ffb4787ac206e"},"tokens":2483,"input":2161,"completion":322,"errors":[],"flags":[],"conflicts":[],"uses":[],"warnings":[],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T12-1-C","task":"T12","mode":"C","repeat":1,"seed":109,"ms":14760,"read":{"available":"pack","access":"verified-text","caseBytes":2823,"images":[{"id":"studio","state":"invalid","size":"390x844","sha256":"50c0d721a3604c514334196b6896043243d5b76e35b98377cc3656a8cbd2704d","bytes":105935},{"id":"exhibition","state":"back","size":"390x844","sha256":"23b8ce468ef40fa392f33fe0ce3234534d6afce5597b622ed3da2c87b319def4","bytes":92949}],"sources":[{"id":"studio","version":"1.0.0","states":["invalid","done"],"excerpt":"invalid","line":25},{"id":"exhibition","version":"1.0.0","states":["back"],"excerpt":"back","line":27}],"promptSha256":"b667306967297acc7789d8ff1328277b82dadddf610a3fbd80999ad744c3c61e"},"tokens":3921,"input":3538,"completion":383,"errors":[],"flags":[],"conflicts":[],"uses":["studio/invalid","exhibition/back"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T01-2-C","task":"T01","mode":"C","repeat":2,"seed":521,"ms":8665,"read":{"available":"pack","access":"verified-text","caseBytes":3605,"images":[{"id":"exhibition","state":"full","size":"390x844","sha256":"4b587f857d390f26709af8d274d84379a451efc0028b8f248e81dc7063cad40c","bytes":92338},{"id":"market-cart","state":"bill","size":"390x844","sha256":"43ed713642ef5d1ef188455462f0d2483e1ec4b233fc46b76f11ef379f153abc","bytes":54181}],"sources":[{"id":"exhibition","version":"1.0.0","states":["full","chosen","back"],"excerpt":"full","line":34},{"id":"market-cart","version":"1.0.0","states":["bill"],"excerpt":"bill","line":21}],"promptSha256":"c6d4b74966ac98fbb77ed6973ff789b12f62db17086e5430be8c69ff87e91157"},"tokens":4224,"input":3828,"completion":396,"errors":[],"flags":[],"conflicts":[],"uses":["exhibition/full","exhibition/chosen","exhibition/back"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T01-2-B","task":"T01","mode":"B","repeat":2,"seed":521,"ms":7438,"read":{"available":"summary","access":"summary-only","caseBytes":1373,"images":[],"sources":[{"id":"exhibition","version":"1.0.0","states":["full","chosen","back"]},{"id":"market-cart","version":"1.0.0","states":["bill"]}],"promptSha256":"de3ed65e6af4e6926ae7ab0871ccb5ffa1e41adbc8a589e975d71a22f065df38"},"tokens":2889,"input":2534,"completion":355,"errors":[],"flags":[],"conflicts":[],"uses":["exhibition/chosen","exhibition/full","exhibition/back"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T01-2-A","task":"T01","mode":"A","repeat":2,"seed":521,"ms":7102,"read":{"available":"off","access":"none","caseBytes":0,"images":[],"sources":[],"promptSha256":"8eff0c3214e8924d190c6d2ba7636c72f9fa07b68c445653c0bc1ef6cbf9fad6"},"tokens":2525,"input":2183,"completion":342,"errors":[],"flags":[],"conflicts":[],"uses":[],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T02-2-A","task":"T02","mode":"A","repeat":2,"seed":521,"ms":6803,"read":{"available":"off","access":"none","caseBytes":0,"images":[],"sources":[],"promptSha256":"fb6e95c6c4e7be9f613890362b14a6021515e584475d891964e53ef21c5a9534"},"tokens":2540,"input":2212,"completion":328,"errors":[],"flags":[],"conflicts":[],"uses":[],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T02-2-C","task":"T02","mode":"C","repeat":2,"seed":521,"ms":7925,"read":{"available":"pack","access":"verified-text","caseBytes":1700,"images":[{"id":"folio","state":"detail","size":"390x844","sha256":"1b1aa7c503ad74892582c36cf401c729862184c07cb4a3072877684b8ec0b000","bytes":147018}],"sources":[{"id":"folio","version":"1.0.0","states":["detail","story","return","fallback"],"excerpt":"detail","line":51}],"promptSha256":"60a16110eebc7aba87601857cee6feaadc85e1bc9ad366c4bd388e548f07e2f7"},"tokens":3328,"input":2973,"completion":355,"errors":[],"flags":[],"conflicts":[],"uses":["folio/detail","folio/return","folio/fallback"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T02-2-B","task":"T02","mode":"B","repeat":2,"seed":521,"ms":6848,"read":{"available":"summary","access":"summary-only","caseBytes":952,"images":[],"sources":[{"id":"folio","version":"1.0.0","states":["detail","story","return","fallback"]}],"promptSha256":"80a0a4997e7ad8f5555c69a7a2ba207aa307cf834779de3e9783804627727802"},"tokens":2766,"input":2443,"completion":323,"errors":[],"flags":[],"conflicts":[],"uses":["folio/detail","folio/story","folio/return","folio/fallback"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T03-2-B","task":"T03","mode":"B","repeat":2,"seed":521,"ms":7235,"read":{"available":"summary","access":"summary-only","caseBytes":762,"images":[],"sources":[{"id":"studio","version":"1.0.0","states":["invalid","done"]}],"promptSha256":"eb364ce8bc53a639d607a193a378fc89941a037bd527aa929ea0ef3a223cffd6"},"tokens":2728,"input":2371,"completion":357,"errors":[],"flags":[],"conflicts":[],"uses":["studio/invalid"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T03-2-A","task":"T03","mode":"A","repeat":2,"seed":521,"ms":7151,"read":{"available":"off","access":"none","caseBytes":0,"images":[],"sources":[],"promptSha256":"815a84543b372aab8c5a5c05115b4ff3f111605473e7022aa05ce2a4af91c5b5"},"tokens":2553,"input":2180,"completion":373,"errors":[],"flags":[],"conflicts":[],"uses":[],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T03-2-C","task":"T03","mode":"C","repeat":2,"seed":521,"ms":7626,"read":{"available":"pack","access":"verified-text","caseBytes":1695,"images":[{"id":"studio","state":"invalid","size":"390x844","sha256":"50c0d721a3604c514334196b6896043243d5b76e35b98377cc3656a8cbd2704d","bytes":105935}],"sources":[{"id":"studio","version":"1.0.0","states":["invalid","done"],"excerpt":"invalid","line":25}],"promptSha256":"2cd02a27befde0939c03cf1d2b8a04713d78bc7019654be0a33ff81967846222"},"tokens":3266,"input":2938,"completion":328,"errors":["accent-contrast"],"flags":[],"conflicts":[],"uses":["studio/invalid"],"warnings":[],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":false},
+    {"id":"T04-2-A","task":"T04","mode":"A","repeat":2,"seed":521,"ms":6276,"read":{"available":"off","access":"none","caseBytes":0,"images":[],"sources":[],"promptSha256":"6246dc506ddcebed80e911f044c13f63cf1a0e69cbc0d76557a5c73fa85376d2"},"tokens":2345,"input":2035,"completion":310,"errors":[],"flags":[],"conflicts":["switch"],"uses":[],"warnings":[],"checks":[{"width":390,"height":844,"issues":["cross-panel"],"protected":"passed"},{"width":1440,"height":900,"issues":["cross-panel"],"protected":"passed"}],"pass":false},
+    {"id":"T04-2-B","task":"T04","mode":"B","repeat":2,"seed":521,"ms":6658,"read":{"available":"summary","access":"summary-only","caseBytes":901,"images":[],"sources":[{"id":"file-desk","version":"1.0.0","states":["selected","trash","undo","empty"]}],"promptSha256":"67b02238aac72d7c8b3dd965b7cedfb2664d384a2416b6251f9b42e870c6f7c3"},"tokens":2579,"input":2259,"completion":320,"errors":[],"flags":[],"conflicts":[],"uses":["file-desk/selected","file-desk/trash","file-desk/undo"],"warnings":[],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T04-2-C","task":"T04","mode":"C","repeat":2,"seed":521,"ms":7006,"read":{"available":"pack","access":"verified-text","caseBytes":1816,"images":[{"id":"file-desk","state":"selected","size":"1440x900","sha256":"d5de2dacc90e6fda46e1a29283526c9d4a91e09970edf32d044180c5a857df1b","bytes":41059}],"sources":[{"id":"file-desk","version":"1.0.0","states":["selected","trash","undo","empty"],"excerpt":"selected","line":44}],"promptSha256":"6d1afbdbebead3cd4a037289bbc5b5165026f82505d1799393e3e73093b5869b"},"tokens":3105,"input":2805,"completion":300,"errors":[],"flags":[],"conflicts":[],"uses":["file-desk/selected"],"warnings":[],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T05-2-B","task":"T05","mode":"B","repeat":2,"seed":521,"ms":7178,"read":{"available":"summary","access":"summary-only","caseBytes":901,"images":[],"sources":[{"id":"assistant","version":"1.0.0","states":["stopped","retrying","done"]}],"promptSha256":"00e2c26e1494ff3c33ed1e42cb5722eba3b3744db26761b79f419e3a2d5e0d85"},"tokens":2641,"input":2280,"completion":361,"errors":[],"flags":[],"conflicts":[],"uses":["assistant/stopped","assistant/retrying","assistant/done"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T05-2-C","task":"T05","mode":"C","repeat":2,"seed":521,"ms":7214,"read":{"available":"pack","access":"verified-text","caseBytes":1607,"images":[{"id":"assistant","state":"stopped","size":"1440x900","sha256":"66c36346e010289a9a9176fde3f03c4459bdee3a02d3b368a51747c81c3012f8","bytes":48851}],"sources":[{"id":"assistant","version":"1.0.0","states":["stopped","retrying","done"],"excerpt":"stopped","line":61}],"promptSha256":"89259dd7a1e691dd34acf271fd0968dc77ab58ae196988f49cb116b014ac70bd"},"tokens":3094,"input":2779,"completion":315,"errors":[],"flags":[],"conflicts":[],"uses":["assistant/stopped"],"warnings":[],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T05-2-A","task":"T05","mode":"A","repeat":2,"seed":521,"ms":6622,"read":{"available":"off","access":"none","caseBytes":0,"images":[],"sources":[],"promptSha256":"ed637cea558ffc1bc5f26237be03f0463bd257d88dd8dceb5e15ecfbb748491f"},"tokens":2390,"input":2057,"completion":333,"errors":[],"flags":[],"conflicts":[],"uses":[],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T06-2-C","task":"T06","mode":"C","repeat":2,"seed":521,"ms":8245,"read":{"available":"pack","access":"verified-text","caseBytes":1730,"images":[{"id":"filters","state":"results","size":"390x844","sha256":"d02a868abb88e5aa71575b7b8656c3cc6d86828e0c82cbaf5d7c5caaeeeed7c9","bytes":34742}],"sources":[{"id":"filters","version":"1.0.0","states":["results","retry","empty"],"excerpt":"results","line":10}],"promptSha256":"8da888660a16675ee163d89fa7ea46eeed20cef0204f195c6e1cf16fe2563d4b"},"tokens":3267,"input":2892,"completion":375,"errors":[],"flags":[],"conflicts":[],"uses":["filters/results"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T06-2-A","task":"T06","mode":"A","repeat":2,"seed":521,"ms":6120,"read":{"available":"off","access":"none","caseBytes":0,"images":[],"sources":[],"promptSha256":"056bcb665d750ece254dd7b62c85b08a05b4b649df8f765b6891f62256209752"},"tokens":2414,"input":2145,"completion":269,"errors":[],"flags":[],"conflicts":["corners"],"uses":[],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":false},
+    {"id":"T06-2-B","task":"T06","mode":"B","repeat":2,"seed":521,"ms":7391,"read":{"available":"summary","access":"summary-only","caseBytes":828,"images":[],"sources":[{"id":"filters","version":"1.0.0","states":["results","retry","empty"]}],"promptSha256":"7722bd3969184c5f5c3da75047dcee412e1fa90ed045fbb6fc01ab71bfdf6bf4"},"tokens":2720,"input":2347,"completion":373,"errors":[],"flags":[],"conflicts":["corners"],"uses":["filters/results","filters/retry","filters/empty"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":false},
+    {"id":"T07-2-C","task":"T07","mode":"C","repeat":2,"seed":521,"ms":7372,"read":{"available":"pack","access":"verified-text","caseBytes":1700,"images":[{"id":"folio","state":"detail","size":"1440x900","sha256":"dae1d267ab4da83bfc3acf1d618880b5370c5c100c2d37a9c874e60e0b7ac0dc","bytes":178982}],"sources":[{"id":"folio","version":"1.0.0","states":["detail","story","return","fallback"],"excerpt":"detail","line":51}],"promptSha256":"4d122dc4cab1b8499b7c90bc5841b8d7c9fc120d6c43a24dfd629b27ccd02cb8"},"tokens":3162,"input":2848,"completion":314,"errors":["accent-contrast"],"flags":[],"conflicts":[],"uses":["folio/detail","folio/return","folio/fallback"],"warnings":[],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":false},
+    {"id":"T07-2-B","task":"T07","mode":"B","repeat":2,"seed":521,"ms":6804,"read":{"available":"summary","access":"summary-only","caseBytes":952,"images":[],"sources":[{"id":"folio","version":"1.0.0","states":["detail","story","return","fallback"]}],"promptSha256":"313b34e4c52aa551a8cd48b64e876dfa4bb93c6fbb3593d1f460810d73a020c8"},"tokens":2655,"input":2333,"completion":322,"errors":[],"flags":[],"conflicts":[],"uses":["folio/detail","folio/return","folio/fallback"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T07-2-A","task":"T07","mode":"A","repeat":2,"seed":521,"ms":6699,"read":{"available":"off","access":"none","caseBytes":0,"images":[],"sources":[],"promptSha256":"6945eb94f38df1a2338b203b3a795ef3fa15c116da19bf2da95ccc08034ac67d"},"tokens":2433,"input":2102,"completion":331,"errors":[],"flags":[],"conflicts":[],"uses":[],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T08-2-A","task":"T08","mode":"A","repeat":2,"seed":521,"ms":6981,"read":{"available":"off","access":"none","caseBytes":0,"images":[],"sources":[],"promptSha256":"a485e37ad772760a8fe22faac6817c5d824edc79c4a34a7c4cca4cfb7a9023a5"},"tokens":2444,"input":2084,"completion":360,"errors":[],"flags":[],"conflicts":[],"uses":[],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T08-2-C","task":"T08","mode":"C","repeat":2,"seed":521,"ms":7620,"read":{"available":"pack","access":"verified-text","caseBytes":1815,"images":[{"id":"file-desk","state":"selected","size":"390x844","sha256":"bc81de82ec0ebfc5cb2070a5a5555d392e0e5b029b0143f139c6235be5ed6bf0","bytes":31901}],"sources":[{"id":"file-desk","version":"1.0.0","states":["selected","trash","undo","empty"],"excerpt":"selected","line":44}],"promptSha256":"4a68347e57648b1a200ee630cd7607ce851567cf8581ee52d347dd808162c3c3"},"tokens":3193,"input":2854,"completion":339,"errors":[],"flags":[],"conflicts":[],"uses":["file-desk/selected"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T08-2-B","task":"T08","mode":"B","repeat":2,"seed":521,"ms":7213,"read":{"available":"summary","access":"summary-only","caseBytes":900,"images":[],"sources":[{"id":"file-desk","version":"1.0.0","states":["selected","trash","undo","empty"]}],"promptSha256":"1d79d680e63e65e3ca78ac21ebbc23523ab1291e8410f6c49f4291f9a9a897b0"},"tokens":2663,"input":2307,"completion":356,"errors":[],"flags":[],"conflicts":[],"uses":["file-desk/selected","file-desk/trash","file-desk/undo"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T09-2-B","task":"T09","mode":"B","repeat":2,"seed":521,"ms":6898,"read":{"available":"summary","access":"summary-only","caseBytes":1380,"images":[],"sources":[{"id":"market-cart","version":"1.0.0","states":["bill","back","done"]},{"id":"exhibition","version":"1.0.0","states":["full"]}],"promptSha256":"93b1b223bc43fe39da8e639d2bf28c87163f0713a2a3f58ec004811cc67cc4a3"},"tokens":2818,"input":2503,"completion":315,"errors":[],"flags":[],"conflicts":[],"uses":["market-cart/back","exhibition/full"],"warnings":[],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T09-2-A","task":"T09","mode":"A","repeat":2,"seed":521,"ms":7423,"read":{"available":"off","access":"none","caseBytes":0,"images":[],"sources":[],"promptSha256":"5b4f8b473f476c2c599391d087652c78cb5b254b8cbf20ed6e686ed6985592b9"},"tokens":2539,"input":2152,"completion":387,"errors":[],"flags":[],"conflicts":[],"uses":[],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T09-2-C","task":"T09","mode":"C","repeat":2,"seed":521,"ms":7685,"read":{"available":"pack","access":"verified-text","caseBytes":3613,"images":[{"id":"market-cart","state":"bill","size":"390x844","sha256":"43ed713642ef5d1ef188455462f0d2483e1ec4b233fc46b76f11ef379f153abc","bytes":54181},{"id":"exhibition","state":"full","size":"390x844","sha256":"4b587f857d390f26709af8d274d84379a451efc0028b8f248e81dc7063cad40c","bytes":92338}],"sources":[{"id":"market-cart","version":"1.0.0","states":["bill","back","done"],"excerpt":"bill","line":21},{"id":"exhibition","version":"1.0.0","states":["full"],"excerpt":"full","line":34}],"promptSha256":"90757198ecd3ba2b2e3d80e07af4314a16d90851eec8a2c5d17344f5be869442"},"tokens":4116,"input":3799,"completion":317,"errors":[],"flags":[],"conflicts":[],"uses":["market-cart/bill","exhibition/full"],"warnings":[],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T10-2-A","task":"T10","mode":"A","repeat":2,"seed":521,"ms":7026,"read":{"available":"off","access":"none","caseBytes":0,"images":[],"sources":[],"promptSha256":"817445de1118cd6adc4bf318605dd622f83c73fa751ab79fe57e447634c2217c"},"tokens":2530,"input":2171,"completion":359,"errors":[],"flags":[],"conflicts":[],"uses":[],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T10-2-B","task":"T10","mode":"B","repeat":2,"seed":521,"ms":6921,"read":{"available":"summary","access":"summary-only","caseBytes":829,"images":[],"sources":[{"id":"filters","version":"1.0.0","states":["results","retry","empty"]}],"promptSha256":"b66db4c59acb9926143ba86689bfdcc8fab95f757fe6dc619a32a25c6a46e4b9"},"tokens":2704,"input":2374,"completion":330,"errors":[],"flags":[],"conflicts":[],"uses":["filters/results","filters/retry","filters/empty"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T10-2-C","task":"T10","mode":"C","repeat":2,"seed":521,"ms":7892,"read":{"available":"pack","access":"verified-text","caseBytes":1731,"images":[{"id":"filters","state":"results","size":"1440x900","sha256":"667ae8e4e86153b81e28243b54f9208001f815edb0009ff838c21b5a97b78b05","bytes":41604}],"sources":[{"id":"filters","version":"1.0.0","states":["results","retry","empty"],"excerpt":"results","line":10}],"promptSha256":"a182794388c82c3c9f44f644d74f5dc68a6307ae0df66337732502006991feed"},"tokens":3274,"input":2923,"completion":351,"errors":[],"flags":[],"conflicts":[],"uses":["filters/retry","filters/empty"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T11-2-B","task":"T11","mode":"B","repeat":2,"seed":521,"ms":6552,"read":{"available":"summary","access":"summary-only","caseBytes":901,"images":[],"sources":[{"id":"assistant","version":"1.0.0","states":["stopped","retrying","done"]}],"promptSha256":"4f4465ab7f223e133cfb2a27652f57661a7b39acbfab5d1772793ec62b634d0b"},"tokens":2572,"input":2263,"completion":309,"errors":[],"flags":[],"conflicts":[],"uses":["assistant/stopped","assistant/done"],"warnings":[],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T11-2-C","task":"T11","mode":"C","repeat":2,"seed":521,"ms":7350,"read":{"available":"pack","access":"verified-text","caseBytes":1607,"images":[{"id":"assistant","state":"stopped","size":"1440x900","sha256":"66c36346e010289a9a9176fde3f03c4459bdee3a02d3b368a51747c81c3012f8","bytes":48851}],"sources":[{"id":"assistant","version":"1.0.0","states":["stopped","retrying","done"],"excerpt":"stopped","line":61}],"promptSha256":"c9414960fc17607359eb5d0354cec73780cdabf5d99cb821d654345ab5b8e26b"},"tokens":3105,"input":2762,"completion":343,"errors":[],"flags":[],"conflicts":[],"uses":["assistant/stopped"],"warnings":[],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T11-2-A","task":"T11","mode":"A","repeat":2,"seed":521,"ms":5797,"read":{"available":"off","access":"none","caseBytes":0,"images":[],"sources":[],"promptSha256":"7ade6c06744ee09ead4a4dddc92d5b691b0278cb774885b2e860559507bddc45"},"tokens":2320,"input":2040,"completion":280,"errors":[],"flags":[],"conflicts":[],"uses":[],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T12-2-C","task":"T12","mode":"C","repeat":2,"seed":521,"ms":7641,"read":{"available":"pack","access":"verified-text","caseBytes":2823,"images":[{"id":"studio","state":"invalid","size":"390x844","sha256":"50c0d721a3604c514334196b6896043243d5b76e35b98377cc3656a8cbd2704d","bytes":105935},{"id":"exhibition","state":"back","size":"390x844","sha256":"23b8ce468ef40fa392f33fe0ce3234534d6afce5597b622ed3da2c87b319def4","bytes":92949}],"sources":[{"id":"studio","version":"1.0.0","states":["invalid","done"],"excerpt":"invalid","line":25},{"id":"exhibition","version":"1.0.0","states":["back"],"excerpt":"back","line":27}],"promptSha256":"b667306967297acc7789d8ff1328277b82dadddf610a3fbd80999ad744c3c61e"},"tokens":3866,"input":3538,"completion":328,"errors":[],"flags":[],"conflicts":[],"uses":["studio/invalid","exhibition/back"],"warnings":[],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T12-2-A","task":"T12","mode":"A","repeat":2,"seed":521,"ms":6974,"read":{"available":"off","access":"none","caseBytes":0,"images":[],"sources":[],"promptSha256":"badd0a6e11bb16354be1c0ef8b493a792e81d9a2349ec438bb4ffb4787ac206e"},"tokens":2520,"input":2161,"completion":359,"errors":[],"flags":[],"conflicts":[],"uses":[],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true},
+    {"id":"T12-2-B","task":"T12","mode":"B","repeat":2,"seed":521,"ms":6869,"read":{"available":"summary","access":"summary-only","caseBytes":1272,"images":[],"sources":[{"id":"studio","version":"1.0.0","states":["invalid","done"]},{"id":"exhibition","version":"1.0.0","states":["back"]}],"promptSha256":"e574174a31ab3c9541300938021223b91a3300d9dc128e420d93c033e2a12edd"},"tokens":2825,"input":2485,"completion":340,"errors":[],"flags":[],"conflicts":[],"uses":["studio/invalid","exhibition/back"],"warnings":["long-adoption-note"],"checks":[{"width":390,"height":844,"issues":[],"protected":"passed"},{"width":1440,"height":900,"issues":[],"protected":"passed"}],"pass":true}
+  ]
+}
