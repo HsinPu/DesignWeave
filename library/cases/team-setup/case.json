@@ -1,0 +1,133 @@
+{
+  "avoidWhen": "真實身分驗證或寄信服務，這裡只有介面模擬。",
+  "check": "check.json",
+  "design": {
+    "layout": "左側顯示步驟，右側一次只處理一個選擇。",
+    "motion": "步驟切換直接移動焦點，不自動送出。",
+    "palette": "深靛色配水綠色，限制以深褐文字說明。",
+    "reason": "把操作者身分與受邀者權限分開。",
+    "spacing": "角色選項整列可按，主動作緊接選項。",
+    "type": "黑體標題、步驟數字和角色說明分層。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "crew-invite",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "team-setup",
+  "industry": "software",
+  "locale": "zh-Hant-TW",
+  "page": "setup",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [
+        "empty-team"
+      ],
+      "assert": [
+        "visible",
+        "header"
+      ],
+      "expect": "空團隊顯示示範名單和進入下一步的指引。",
+      "id": "start",
+      "patterns": [
+        "guided-empty"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "onboard"
+    },
+    {
+      "actions": [
+        "restore-choice"
+      ],
+      "assert": [
+        "checked",
+        "[value=\"編輯者\"]",
+        true
+      ],
+      "expect": "再次進入權限步驟，保留先前勾選的編輯者。",
+      "id": "review",
+      "patterns": [
+        "saved-role"
+      ],
+      "source": "index.html",
+      "step": 10,
+      "test": "onboard"
+    },
+    {
+      "actions": [
+        "restore-choice"
+      ],
+      "assert": [
+        "checked",
+        "[value=\"周盈\"]",
+        true
+      ],
+      "expect": "從指派角色回到名單，原成員仍為勾選狀態。",
+      "id": "back",
+      "patterns": [
+        "saved-selection"
+      ],
+      "source": "app.js",
+      "step": 8,
+      "test": "onboard"
+    },
+    {
+      "actions": [
+        "role-access"
+      ],
+      "assert": [
+        "text",
+        "#notice",
+        "唯讀身分無法邀請。可切回管理員繼續。"
+      ],
+      "expect": "示範身分改成唯讀，說明限制並阻擋邀請。",
+      "id": "role",
+      "patterns": [
+        "permission-feedback"
+      ],
+      "source": "app.js",
+      "step": 14,
+      "test": "onboard"
+    },
+    {
+      "actions": [
+        "invite-member"
+      ],
+      "assert": [
+        "text",
+        "#receipt",
+        "周盈 ・ 編輯者 ・ 待接受"
+      ],
+      "expect": "管理員送出後顯示受邀者與角色，狀態待接受。",
+      "id": "invite",
+      "patterns": [
+        "review-invite"
+      ],
+      "source": "app.js",
+      "step": 17,
+      "test": "onboard"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "minimal",
+    "light"
+  ],
+  "task": "邀請第一位夥伴，選擇成員權限，確認唯讀狀態不會送出邀請。",
+  "title": "輕舟・團隊設定",
+  "useWhen": "首次設定、成員邀請與多步驟返回。",
+  "version": "1.0.0"
+}

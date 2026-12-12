@@ -1,0 +1,147 @@
+{
+  "avoidWhen": "大量遠端圖片、需購買授權或真實寄送委託。",
+  "check": "check.json",
+  "design": {
+    "layout": "首幅偏寬，另外兩幅並列，窄版依序往下看。",
+    "motion": "滑過時輕微放大，偏好減少動態時停用。",
+    "palette": "紙白、墨綠、赭紅，三幅共用色階。",
+    "reason": "用一天的光線變化串起作品與創作故事。",
+    "spacing": "讓作品周圍保有紙邊，說明緊接畫面。",
+    "type": "襯線大標與等寬作品編號。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "island-print",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "folio",
+  "industry": "art",
+  "locale": "zh-Hant-TW",
+  "page": "portfolio",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        "header"
+      ],
+      "expect": "三幅作品以清晨、午後、夜間排列。",
+      "id": "start",
+      "patterns": [
+        "edition-grid"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "browse"
+    },
+    {
+      "actions": [
+        "browse-series"
+      ],
+      "assert": [
+        "text",
+        "#title",
+        "潮汐之前"
+      ],
+      "expect": "用鍵盤進入大圖與作品說明。",
+      "id": "detail",
+      "patterns": [
+        "lightbox"
+      ],
+      "source": "app.js",
+      "step": 4,
+      "test": "browse"
+    },
+    {
+      "actions": [
+        "read-story"
+      ],
+      "assert": [
+        "text",
+        "#title",
+        "風過稜線"
+      ],
+      "expect": "下一幅同步更新作品、編號與故事。",
+      "id": "story",
+      "patterns": [
+        "art-story"
+      ],
+      "source": "app.js",
+      "step": 6,
+      "test": "browse"
+    },
+    {
+      "actions": [
+        "return-focus"
+      ],
+      "assert": [
+        "visible",
+        "[data-work=\"0\"]:focus"
+      ],
+      "expect": "關閉詳情，焦點回到開啟它的縮圖。",
+      "id": "return",
+      "patterns": [
+        "dialog-return"
+      ],
+      "source": "app.js",
+      "step": 9,
+      "test": "browse"
+    },
+    {
+      "actions": [
+        "find-contact"
+      ],
+      "assert": [
+        "visible",
+        "#contact:target"
+      ],
+      "expect": "從頁首直接跳至創作合作與示範信箱。",
+      "id": "contact",
+      "patterns": [
+        "page-anchor"
+      ],
+      "source": "index.html",
+      "step": 11,
+      "test": "browse"
+    },
+    {
+      "actions": [
+        "image-fallback"
+      ],
+      "assert": [
+        "text",
+        "#title",
+        "潮汐之前"
+      ],
+      "expect": "作品圖缺失時仍能讀到構圖描述和故事。",
+      "id": "fallback",
+      "patterns": [
+        "text-fallback"
+      ],
+      "source": "app.js",
+      "step": 4,
+      "test": "missing"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "editorial",
+    "poster"
+  ],
+  "task": "走訪三幅數位版畫，閱讀創作故事並找到委託入口。",
+  "title": "島的側影・作品集",
+  "useWhen": "圖像為主，讀者需要看大圖、了解作者和委託方式。",
+  "version": "1.0.0"
+}

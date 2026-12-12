@@ -67,6 +67,16 @@ try {
   const requests=await probe(options,target)
   const suggestions=JSON.parse(execFileSync(process.execPath,[join(target,'scripts','search.mjs'),'額滿'],{...options,encoding:'utf8'}))
   assert.ok(suggestions.results.some(row=>row.id==='unavailable'))
+  const query=input=>JSON.parse(execFileSync(process.execPath,
+    [join(target,'scripts','cases.mjs'),'--project','.','--json'],
+    {...options,encoding:'utf8',input:JSON.stringify(input)}))
+  const picks=query({mode:'create',text:'作品集要能瀏覽系列、焦點還原與缺圖提示'})
+  assert.equal(picks.items[0].id,'folio')
+  assert.equal(picks.access,'summary-only')
+  assert.equal(picks.pack,'not-installed')
+  assert.equal(query({mode:'audit',text:'作品集要能瀏覽系列'}).status,'skipped')
+  assert.equal(query({mode:'redesign',text:'手機版篩選',projectRule:true}).status,'project-rule')
+  assert.equal(query({mode:'memory',text:'手機版篩選'}).status,'skipped')
   const rule={id:'test',scope:'報表',rule:'有標題',source:'專案決議',exceptions:'無'}
   await writeFile(join(project,'rule.json'),JSON.stringify(rule))
   const preview=execFileSync(process.execPath,[join(target,'scripts','design.mjs'),'DESIGN.md','rule.json'],{...options,encoding:'utf8'})
@@ -94,7 +104,7 @@ try {
   assert.equal(report.cases.length,12)
   const record={version,cli,node:process.version,platform:process.platform,
     scope:'Codex CLI in isolated project. Fixed localhost response, no inference. Verify only the complete Markdown body sent on the first request. Later selection is unknown.',
-    requests,react,search:true,preview:true,chromium:report.browser,browserChecks:report.cases.length,
+    requests,react,search:true,caseLookup:picks.access,preview:true,chromium:report.browser,browserChecks:report.cases.length,
     removed:true,retained:['DESIGN.md','final/report.json']}
   const file=join('.artifacts',basename(home)+'.json')
   await writeFile(file,JSON.stringify(record,null,2)+'\n',{flag:'wx'})

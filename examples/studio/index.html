@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小暑花房・花藝服務</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <strong><span aria-hidden="true">✳</span> 小暑花房</strong>
+  <nav><a href="#services">花藝服務</a><a href="#contact">洽詢花房 ↘</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <p class="tag">HSIAO SHU &nbsp; / &nbsp; FLORAL STUDIO</p>
+      <h1>把一季的光，<br>留在花裡。</h1>
+      <p>在台南的老屋裡，我們用當季的花、果和枝葉，為餐桌、展間與重要的日子留一份風景。</p>
+      <a href="#services" id="discover">看看我們的服務 ↓</a>
+    </div>
+    <figure>
+      <svg viewBox="0 0 600 540" role="img" aria-label="彎曲的墨綠葉片之間，盛開橘色和乳白的波斯菊。">
+        <defs>
+          <path id="petal" d="M0 3Q-54-76-26-100L-15-96L-3-105L9-97L25-101Q51-86 0 3" fill="currentColor"/>
+          <g id="bloom">
+      <use href="#petal" transform="rotate(0)"/>
+      <use href="#petal" transform="rotate(36)"/>
+      <use href="#petal" transform="rotate(72)"/>
+      <use href="#petal" transform="rotate(108)"/>
+      <use href="#petal" transform="rotate(144)"/>
+      <use href="#petal" transform="rotate(180)"/>
+      <use href="#petal" transform="rotate(216)"/>
+      <use href="#petal" transform="rotate(252)"/>
+      <use href="#petal" transform="rotate(288)"/>
+      <use href="#petal" transform="rotate(324)"/>
+            <circle r="29" fill="#502f1c"/><circle r="21" stroke="#ffd366" fill="#a54417" stroke-width="12" stroke-dasharray="3 4"/>
+            <circle r="9" fill="#ffd366"/>
+          </g>
+        </defs>
+        <path fill="none" stroke="#244e39" stroke-width="5" d="M328 548Q205 277 192 130M300 559Q418 415 440 289M326 551Q266 439 242 400M307 558Q284 175 418 100"/>
+        <path fill="#386f45" d="M302 484Q237 434 282 154Q343 234 302 484M205 292Q94 284-12 124Q154 152 205 292M307 532Q77 493 12 366Q223 396 307 532M376 436Q428 130 610 78Q510 298 376 436"/>
+        <path fill="#174730" d="M321 552Q403 459 622 414Q508 548 321 552M256 394Q76 281 105 198Q230 276 256 394M327 550Q429 392 487 394Q443 491 327 550"/>
+    <g transform="translate(192 130)rotate(-17)scale(1.05)" color="#f66538"><use href="#bloom"/></g>
+    <g transform="translate(440 289)rotate(24)scale(1.25)" color="#fffbee"><use href="#bloom"/></g>
+    <g transform="translate(242 400)rotate(10)scale(0.9)" color="#ff8e51"><use href="#bloom"/></g>
+    <g transform="translate(418 100)rotate(0)scale(0.5)" color="#f99c36"><use href="#bloom"/></g>
+      </svg>
+      <figcaption>01 &nbsp;／&nbsp; 盛夏 &nbsp;・&nbsp; 波斯菊</figcaption>
+    </figure>
+  </section>
+  <section id="services" tabindex="-1">
+    <p class="tag">01 &nbsp; / &nbsp; SERVICES</p>
+    <h2>花藝服務</h2>
+    <article>
+      <h3>空間週花</h3>
+      <p>從一道窗光開始。初訪時確認光線和檯面深度，再依空間選花器。每週二到店換花，收回舊花材與花器，留下這週的照顧方式。</p>
+      <a href="#contact" data-kind="weekly">洽詢週花 ↘</a>
+    </article>
+    <article>
+      <h3>餐桌佈置</h3>
+      <p>沿著菜單的時序鋪陳枝葉。避開香氣太濃的花材，把高度留在視線之下，讓同桌的人能看見彼此。含到場佈置與撤場。</p>
+      <a href="#contact" data-kind="table">洽詢餐桌 ↘</a>
+    </article>
+  </section>
+  <section id="contact" tabindex="-1">
+    <div>
+      <p class="tag">02 &nbsp; / &nbsp; CONTACT</p>
+      <h2>聊聊你的場地</h2>
+      <p>這是離線示範。請填虛構場地，不收集聯絡資料，也不會真的寄出。</p>
+    </div>
+    <form novalidate autocomplete="off">
+      <label for="kind">想了解的服務</label>
+      <select id="kind"><option value="weekly">空間週花</option><option value="table">餐桌佈置</option></select>
+      <label for="place">場地名稱</label>
+      <input id="place" maxlength="36" required placeholder="例如 南風小館">
+      <label for="idea">場地與需求</label>
+      <textarea id="idea" maxlength="240" required rows="3" placeholder="例如 二樓長桌，八人晚餐"></textarea>
+      <p id="error" role="alert"></p>
+      <button>送出詢問 ↗</button>
+      <p id="result" role="status"></p>
+    </form>
+  </section>
+</main>
+<footer>小暑花房　／　台南 &nbsp; <a href="#">回頁首 ↑</a></footer>
+</body>
+</html>

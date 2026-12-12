@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-12",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 11,
+        "test": "browse"
+      },
+      {
+        "steps": 4,
+        "test": "missing"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "folio",
+    "images": {
+      "contact/1440x900.png": "f9a944561b5bf3f6cedd53cbd55647f9e0318688a5cd8379440a290169ee30b2",
+      "contact/390x844.png": "80465ea8dd643b58399bc8c6f8c77ffbd921fbb35de304e76d48dc8b04854e4a",
+      "detail/1440x900.png": "dae1d267ab4da83bfc3acf1d618880b5370c5c100c2d37a9c874e60e0b7ac0dc",
+      "detail/390x844.png": "1b1aa7c503ad74892582c36cf401c729862184c07cb4a3072877684b8ec0b000",
+      "fallback/1440x900.png": "a4708753aff4235171704ee60a0dd36267d087ac572b8dc21aa46313aaf23d59",
+      "fallback/390x844.png": "41bb1a68bf2686cd9be956096ef1ad818e3d1b20b2dde51de0b3e025818385cd",
+      "return/1440x900.png": "f9a944561b5bf3f6cedd53cbd55647f9e0318688a5cd8379440a290169ee30b2",
+      "return/390x844.png": "80465ea8dd643b58399bc8c6f8c77ffbd921fbb35de304e76d48dc8b04854e4a",
+      "start/1440x900.png": "f9a944561b5bf3f6cedd53cbd55647f9e0318688a5cd8379440a290169ee30b2",
+      "start/390x844.png": "80465ea8dd643b58399bc8c6f8c77ffbd921fbb35de304e76d48dc8b04854e4a",
+      "story/1440x900.png": "c9b9082bdbfdb21e03020ee82632c7b394eca7c96d12ad0244e2244b2c101508",
+      "story/390x844.png": "e675d620ee398ef63c5231251af50d9a4ec875f815bb19798686cc02a7eaeec7"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "b8b6c51f463280324a4fd1479b1794f0468518a6d1ad27c8aaec21e5f9ec38aa",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex (visual review and local Chromium)"
+}

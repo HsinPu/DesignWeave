@@ -11,7 +11,8 @@ test('offline planning pages: local links, section navigation and responsive tab
     const page=await browser.newPage({locale:'zh-TW'})
     const network=[]
     await page.route(/^https?:/,route=>{network.push(route.request().url());return route.abort()})
-    for(const name of ['index','architecture','roadmap','evaluation']){
+    for(const name of ['index','architecture','roadmap', 'evaluation',
+                       'cases/index','cases/catalog','cases/selection','cases/roadmap']){
       const url=pathToFileURL(resolve('docs/planning/'+name+'.html'))
       await page.goto(url.href)
       const anchors=await page.locator('section').evaluateAll(nodes=>nodes.map(n=>'#'+n.id))

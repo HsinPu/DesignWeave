@@ -56,6 +56,11 @@ try{
   }
   await page.goto(url)
   const box=$('.search input')
+  if(pack.cases.some(c=>c.id==='folio')){
+    await box.fill('PoRtFoLiO')
+    assert.equal(await $('.card:visible').count(),1)
+    assert.equal(await $('.card:visible').getAttribute('data-case'),'folio')
+  }
   await box.fill('找不到這個案例')
   assert.ok(await $('#none').isVisible())
   await $('#none button').click()
@@ -77,7 +82,9 @@ try{
   assert.equal(await $('.card input:checked').count(),3)
   if(pack.cases.length>3)assert.equal(await $('.card input:disabled').count(),pack.cases.length-3)
   await box.fill('額滿')
-  await $('.selected button').last().click()
+  const omitted=await $('[data-case=market-cart] h2 a').textContent()
+  await $('.selected button').filter({hasText:omitted.trim()}).click()
+  assert.ok(await $('[data-case=filters] input').isChecked())
   assert.equal(await $('.card input:checked').count(),2)
   await $('#pair').focus()
   await page.keyboard.press('Enter')
@@ -93,9 +100,10 @@ try{
   monitor(plain)
   await plain.goto(url)
   assert.equal(await plain.locator('.card:visible').count(),pack.cases.length)
+  const first=await plain.locator('.card').first().getAttribute('data-case')
   await plain.locator('.card .cover').first().click()
   await plain.locator('.view').first().waitFor({state:'visible'})
-  assert.equal(await plain.locator('.view:visible').count(),pack.cases[0].states.length)
+  assert.equal(await plain.locator('.view:visible').count(),pack.cases.find(c=>c.id===first).states.length)
   assert.deepEqual(errors,[])
   console.log('Gallery passed:',pack.cases.length,'examples,',pack.cases.flatMap(c=>c.states).length,
     'states,',widths.length,'widths, mobile filters, compare, focus, offline and without JS')

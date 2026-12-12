@@ -1,0 +1,41 @@
+{
+  "files": ["examples/folio/index.html", "examples/folio/style.css", "examples/folio/app.js"],
+  "sizes": [
+    [390, 844],
+    [1440, 900]
+  ],
+  "cases": [
+    {
+      "id": "browse",
+      "path": "examples/folio/index.html",
+      "see": ["header", "h1"],
+      "steps": [
+        ["tabTo", "[data-work=\"0\"]"],
+        ["press", "[data-work=\"0\"]", "Enter"],
+        ["visible", "dialog"],
+        ["text", "#title", "潮汐之前"],
+        ["click", "#next"],
+        ["text", "#title", "風過稜線"],
+        ["click", "#close"],
+        ["hidden", "dialog"],
+        ["visible", "[data-work=\"0\"]:focus"],
+        ["click", "header a"],
+        ["visible", "#contact:target"]
+      ]
+    },
+    {
+      "id": "missing",
+      "path": "examples/folio/index.html",
+      "see": ["header", "h1"],
+      "steps": [
+        ["visible", ".fallback"],
+        ["click", "[data-work=\"0\"]"],
+        ["visible", "#large .fallback"],
+        ["text", "#title", "潮汐之前"]
+      ],
+      "query": {
+        "missing": "1"
+      }
+    }
+  ]
+}

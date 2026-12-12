@@ -1,0 +1,36 @@
+{
+  "files": ["examples/team-setup/index.html", "examples/team-setup/style.css", "examples/team-setup/app.js"],
+  "sizes": [
+    [390, 844],
+    [1440, 900]
+  ],
+  "cases": [
+    {
+      "id": "onboard",
+      "path": "examples/team-setup/index.html",
+      "see": ["header", "h1"],
+      "steps": [
+        ["visible", "#empty"],
+        ["click", "[value=\"周盈\"]"],
+        ["tabTo", "#next"],
+        ["press", "#next", "Enter"],
+        ["text", "#who", "周盈"],
+        ["click", "[value=\"編輯者\"]"],
+        ["click", "#back"],
+        ["checked", "[value=\"周盈\"]", true],
+        ["click", "#next"],
+        ["checked", "[value=\"編輯者\"]", true],
+        ["select", "#account", "viewer"],
+        ["visible", "#invite:disabled"],
+        ["hidden", "#done"],
+        ["text", "#notice", "唯讀身分無法邀請。可切回管理員繼續。"],
+        ["select", "#account", "owner"],
+        ["click", "#invite"],
+        ["text", "#receipt", "周盈 ・ 編輯者 ・ 待接受"],
+        ["click", "#restart"],
+        ["checked", "[value=\"周盈\"]", false],
+        ["visible", "#empty"]
+      ]
+    }
+  ]
+}

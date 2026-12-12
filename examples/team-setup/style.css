@@ -1,0 +1,57 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f2f7f6;color:#133341;font:16px/1.6 "Microsoft JhengHei",system-ui,sans-serif}
+header,header strong,header label,fieldset label,.actions{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;padding:18px 5%;background:white;border-bottom:1px solid #d7e4e2}
+header strong{font:bold 21px system-ui;gap:8px}
+header svg{width:31px}
+header label{font-size:14px}
+select,button{font:inherit;padding:8px 14px;border-radius:7px;background:#fff;border:1px solid #91a7ad;color:inherit;cursor:pointer}
+main{max-width:950px;width:92%;margin:clamp(28px,8vh,110px) auto;display:grid;grid-template-columns:36% 64%;border-radius:20px;background:#fff;box-shadow:0 10px 45px #224e5720}
+aside{border-radius:20px 0 0 20px;display:flex;flex-direction:column;background:#113848;color:#fff;justify-content:space-between;overflow:hidden}
+aside div{padding:40px 11% 20px}
+aside p{color:#8ce4cf;letter-spacing:.05em;margin:0;font-size:14px}
+h1,h2{font-size:clamp(24px,2.3vw,31px);margin:8px 0;line-height:1.35}
+ol{list-style:none;margin:32px 0 0;padding:0;counter-reset:step}
+li{display:flex;align-items:center;gap:14px;color:#c5ddde;font-size:15px}
+li+li{margin-top:18px}
+li::before{counter-increment:step;content:counter(step);border:1px solid #8ba7b0;font:14px/31px system-ui;text-align:center;width:31px;flex:none;border-radius:50%}
+li[aria-current]{font-weight:bold;color:#fff}
+li[aria-current]::before{background:#89eed2;color:#123546;border-color:transparent;font-weight:700}
+section{padding:clamp(28px,5vw,65px) 11%;align-self:center}
+h2{font-size:26px}
+h2:focus{outline:none}
+.muted{color:#496573;margin:0 0 24px}
+fieldset{padding:0;border:none;margin:0 0 24px;min-width:0}
+legend{font-weight:bold;font-size:14px;padding:0}
+fieldset label{padding:14px 17px;cursor:pointer;border:1px solid #b6c9ca;margin-top:10px;border-radius:9px;font-weight:600}
+fieldset label:has(:checked){background:#e9fbf4;border-color:#00755e;box-shadow:0 0 0 1px #00755e}
+.person{font:bold 19px/40px system-ui;width:40px;background:#ffe4c8;color:#87411b;text-align:center;border-radius:50%}
+label+label .person{background:#e2e1ff;color:#49428a}
+input{margin-left:auto;accent-color:#00755e;width:19px;height:19px}
+small{display:block;font-size:14px;color:#506774;font-weight:400}
+button{background:#006953;color:white;padding:11px 20px;border:0;font-weight:bold}
+#back{background:#e7eff1;color:#153947}
+button:hover:not(:disabled){box-shadow:inset 0 0 0 2px #0e3852}
+button:disabled{background:#e2e8e9;color:#505e65;cursor:default}
+#notice{color:#903419;font-weight:bold}
+#receipt{padding:1em;background:#e9fbf4;border-left:4px solid #00755e}
+:focus-visible{outline:3px solid #7430ae;outline-offset:3px}
+@media(max-width:700px){
+  main{display:block;margin:18px auto}
+  aside{border-radius:16px 16px 0 0}
+  aside svg,aside p{display:none}
+  aside div{padding:20px}
+  h1{margin:0}
+  ol{margin:16px 0 0;display:flex;justify-content:space-between;gap:6px}
+  li{display:grid;justify-items:center;gap:4px;font-size:13px}
+  li+li{margin:0}
+  li::before{line-height:24px;width:24px}
+  header{padding:12px 4%}
+  header strong{font-size:17px}
+  header label{gap:6px}
+  header svg{width:24px}
+  select{padding:8px 4px}
+  section{padding:20px 7%}
+  h2{font-size:22px}
+  button{padding:10px 15px}
+}

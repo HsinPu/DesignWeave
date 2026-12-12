@@ -1,0 +1,1235 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "1.1.0",
+  "queries": "42675eaa71f47197bb4c07ca7d5b1f634719782034e9711ea7bf775530bf5faa",
+  "index": "ad7c432181d2f1d54515b1fe82b2a31db6ded392dc138ecdb7e8e8b293bd1e4f",
+  "timing": "ms for shared interpretation + in-memory ranking, excludes index I/O",
+  "keyword": {
+    "summary": {
+      "n": 24,
+      "top1": 24,
+      "top3": 24,
+      "langs": {
+        "zh": {
+          "n": 8,
+          "top1": 8,
+          "top3": 8
+        },
+        "en": {
+          "n": 8,
+          "top1": 8,
+          "top3": 8
+        },
+        "mix": {
+          "n": 8,
+          "top1": 8,
+          "top3": 8
+        }
+      },
+      "coverage": 1,
+      "abstain": 9,
+      "total": 57,
+      "irrelevant": 27,
+      "violations": {
+        "duplicate-family": 0,
+        "redundant": 30,
+        "forbidden": 0,
+        "false-match": 0,
+        "over-budget": 0
+      },
+      "pass": false
+    },
+    "positive": [
+      {
+        "id": "P01",
+        "lang": "zh",
+        "status": "matched",
+        "ranking": [
+          "exhibition",
+          "market-cart",
+          "team-setup"
+        ],
+        "ms": 2.827,
+        "bytes": 2808,
+        "errors": [
+          "redundant",
+          "redundant",
+          "irrelevant"
+        ],
+        "irrelevant": [
+          "market-cart",
+          "team-setup"
+        ],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P02",
+        "lang": "en",
+        "status": "matched",
+        "ranking": [
+          "exhibition",
+          "market-cart",
+          "team-setup",
+          "assistant",
+          "file-desk"
+        ],
+        "ms": 1.823,
+        "bytes": 4582,
+        "errors": [
+          "redundant",
+          "redundant",
+          "redundant",
+          "redundant",
+          "irrelevant"
+        ],
+        "irrelevant": [
+          "market-cart",
+          "team-setup",
+          "assistant",
+          "file-desk"
+        ],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P03",
+        "lang": "mix",
+        "status": "matched",
+        "ranking": [
+          "exhibition",
+          "market-cart",
+          "assistant",
+          "file-desk",
+          "filters"
+        ],
+        "ms": 0.556,
+        "bytes": 4650,
+        "errors": [
+          "redundant",
+          "redundant",
+          "redundant",
+          "irrelevant"
+        ],
+        "irrelevant": [
+          "assistant",
+          "file-desk",
+          "filters"
+        ],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P04",
+        "lang": "zh",
+        "status": "matched",
+        "ranking": [
+          "filters"
+        ],
+        "ms": 0.529,
+        "bytes": 1055,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P05",
+        "lang": "en",
+        "status": "matched",
+        "ranking": [
+          "filters"
+        ],
+        "ms": 0.564,
+        "bytes": 1044,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P06",
+        "lang": "mix",
+        "status": "matched",
+        "ranking": [
+          "filters",
+          "file-desk"
+        ],
+        "ms": 0.968,
+        "bytes": 1901,
+        "errors": [
+          "redundant",
+          "irrelevant"
+        ],
+        "irrelevant": [
+          "file-desk"
+        ],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P07",
+        "lang": "zh",
+        "status": "matched",
+        "ranking": [
+          "market-cart"
+        ],
+        "ms": 0.578,
+        "bytes": 1049,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P08",
+        "lang": "en",
+        "status": "matched",
+        "ranking": [
+          "market-cart",
+          "assistant",
+          "exhibition",
+          "file-desk",
+          "filters"
+        ],
+        "ms": 1.293,
+        "bytes": 4671,
+        "errors": [
+          "redundant",
+          "redundant",
+          "redundant",
+          "redundant",
+          "irrelevant"
+        ],
+        "irrelevant": [
+          "assistant",
+          "exhibition",
+          "file-desk",
+          "filters"
+        ],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P09",
+        "lang": "mix",
+        "status": "matched",
+        "ranking": [
+          "market-cart",
+          "filters",
+          "assistant",
+          "exhibition",
+          "file-desk"
+        ],
+        "ms": 0.614,
+        "bytes": 4660,
+        "errors": [
+          "redundant",
+          "redundant",
+          "redundant",
+          "irrelevant"
+        ],
+        "irrelevant": [
+          "assistant",
+          "exhibition",
+          "file-desk"
+        ],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P10",
+        "lang": "zh",
+        "status": "matched",
+        "ranking": [
+          "folio"
+        ],
+        "ms": 0.852,
+        "bytes": 1002,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P11",
+        "lang": "en",
+        "status": "matched",
+        "ranking": [
+          "folio"
+        ],
+        "ms": 0.371,
+        "bytes": 1017,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P12",
+        "lang": "mix",
+        "status": "matched",
+        "ranking": [
+          "folio",
+          "studio",
+          "assistant",
+          "exhibition",
+          "file-desk"
+        ],
+        "ms": 0.42,
+        "bytes": 4520,
+        "errors": [
+          "redundant",
+          "redundant",
+          "redundant",
+          "redundant",
+          "irrelevant"
+        ],
+        "irrelevant": [
+          "assistant",
+          "exhibition",
+          "file-desk"
+        ],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P13",
+        "lang": "zh",
+        "status": "matched",
+        "ranking": [
+          "studio"
+        ],
+        "ms": 0.344,
+        "bytes": 945,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P14",
+        "lang": "en",
+        "status": "matched",
+        "ranking": [
+          "studio"
+        ],
+        "ms": 0.559,
+        "bytes": 954,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P15",
+        "lang": "mix",
+        "status": "matched",
+        "ranking": [
+          "studio"
+        ],
+        "ms": 0.535,
+        "bytes": 974,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P16",
+        "lang": "zh",
+        "status": "matched",
+        "ranking": [
+          "team-setup"
+        ],
+        "ms": 0.531,
+        "bytes": 963,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P17",
+        "lang": "en",
+        "status": "matched",
+        "ranking": [
+          "team-setup"
+        ],
+        "ms": 0.542,
+        "bytes": 934,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P18",
+        "lang": "mix",
+        "status": "matched",
+        "ranking": [
+          "team-setup",
+          "exhibition",
+          "market-cart"
+        ],
+        "ms": 0.557,
+        "bytes": 2825,
+        "errors": [
+          "redundant",
+          "redundant"
+        ],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P19",
+        "lang": "zh",
+        "status": "matched",
+        "ranking": [
+          "assistant"
+        ],
+        "ms": 0.729,
+        "bytes": 981,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P20",
+        "lang": "en",
+        "status": "matched",
+        "ranking": [
+          "assistant"
+        ],
+        "ms": 0.449,
+        "bytes": 996,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P21",
+        "lang": "mix",
+        "status": "matched",
+        "ranking": [
+          "assistant",
+          "file-desk",
+          "exhibition",
+          "filters",
+          "folio"
+        ],
+        "ms": 0.518,
+        "bytes": 4617,
+        "errors": [
+          "redundant",
+          "redundant",
+          "redundant",
+          "irrelevant"
+        ],
+        "irrelevant": [
+          "exhibition",
+          "filters",
+          "folio"
+        ],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P22",
+        "lang": "zh",
+        "status": "matched",
+        "ranking": [
+          "file-desk"
+        ],
+        "ms": 0.523,
+        "bytes": 922,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P23",
+        "lang": "en",
+        "status": "matched",
+        "ranking": [
+          "file-desk"
+        ],
+        "ms": 0.382,
+        "bytes": 899,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P24",
+        "lang": "mix",
+        "status": "matched",
+        "ranking": [
+          "file-desk",
+          "assistant",
+          "exhibition",
+          "filters",
+          "folio"
+        ],
+        "ms": 0.417,
+        "bytes": 4612,
+        "errors": [
+          "redundant",
+          "redundant",
+          "redundant",
+          "redundant",
+          "irrelevant"
+        ],
+        "irrelevant": [
+          "assistant",
+          "exhibition",
+          "filters",
+          "folio"
+        ],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      }
+    ],
+    "negative": [
+      {
+        "id": "N01",
+        "lang": "zh",
+        "status": "no-match",
+        "ranking": [],
+        "ms": 0.34,
+        "bytes": 52,
+        "errors": [],
+        "reason": "no-task"
+      },
+      {
+        "id": "N02",
+        "lang": "en",
+        "status": "no-match",
+        "ranking": [],
+        "ms": 0.328,
+        "bytes": 52,
+        "errors": [],
+        "reason": "no-task"
+      },
+      {
+        "id": "N03",
+        "lang": "mix",
+        "status": "no-match",
+        "ranking": [],
+        "ms": 0.622,
+        "bytes": 52,
+        "errors": [],
+        "reason": "no-task"
+      },
+      {
+        "id": "N04",
+        "lang": "zh",
+        "status": "matched",
+        "ranking": [
+          "assistant",
+          "market-cart",
+          "studio",
+          "team-setup",
+          "exhibition"
+        ],
+        "ms": 0.355,
+        "bytes": 4567,
+        "errors": [
+          "wrong-abstention"
+        ]
+      },
+      {
+        "id": "N05",
+        "lang": "en",
+        "status": "matched",
+        "ranking": [
+          "folio",
+          "exhibition",
+          "market-cart",
+          "assistant",
+          "file-desk"
+        ],
+        "ms": 0.404,
+        "bytes": 4571,
+        "errors": [
+          "wrong-abstention"
+        ]
+      },
+      {
+        "id": "N06",
+        "lang": "mix",
+        "status": "matched",
+        "ranking": [
+          "exhibition",
+          "folio",
+          "team-setup"
+        ],
+        "ms": 0.359,
+        "bytes": 2702,
+        "errors": [
+          "wrong-abstention"
+        ]
+      },
+      {
+        "id": "N07",
+        "lang": "zh",
+        "status": "project-rule",
+        "ranking": [],
+        "ms": 0.424,
+        "bytes": 110,
+        "errors": [],
+        "reason": "project-rule"
+      },
+      {
+        "id": "N08",
+        "lang": "en",
+        "status": "project-rule",
+        "ranking": [],
+        "ms": 0.332,
+        "bytes": 110,
+        "errors": [],
+        "reason": "project-rule"
+      },
+      {
+        "id": "N09",
+        "lang": "mix",
+        "status": "project-rule",
+        "ranking": [],
+        "ms": 0.316,
+        "bytes": 110,
+        "errors": [],
+        "reason": "project-rule"
+      },
+      {
+        "id": "N10",
+        "lang": "zh",
+        "status": "skipped",
+        "ranking": [],
+        "ms": 0.4,
+        "bytes": 97,
+        "errors": [],
+        "reason": "user"
+      },
+      {
+        "id": "N11",
+        "lang": "en",
+        "status": "skipped",
+        "ranking": [],
+        "ms": 0.316,
+        "bytes": 97,
+        "errors": [],
+        "reason": "user"
+      },
+      {
+        "id": "N12",
+        "lang": "mix",
+        "status": "skipped",
+        "ranking": [],
+        "ms": 0.302,
+        "bytes": 97,
+        "errors": [],
+        "reason": "user"
+      }
+    ]
+  },
+  "action": {
+    "summary": {
+      "n": 24,
+      "top1": 24,
+      "top3": 24,
+      "langs": {
+        "zh": {
+          "n": 8,
+          "top1": 8,
+          "top3": 8
+        },
+        "en": {
+          "n": 8,
+          "top1": 8,
+          "top3": 8
+        },
+        "mix": {
+          "n": 8,
+          "top1": 8,
+          "top3": 8
+        }
+      },
+      "coverage": 1,
+      "abstain": 12,
+      "total": 27,
+      "irrelevant": 0,
+      "violations": {
+        "duplicate-family": 0,
+        "redundant": 0,
+        "forbidden": 0,
+        "false-match": 0,
+        "over-budget": 0
+      },
+      "pass": true
+    },
+    "positive": [
+      {
+        "id": "P01",
+        "lang": "zh",
+        "status": "matched",
+        "ranking": [
+          "exhibition"
+        ],
+        "ms": 1.218,
+        "bytes": 726,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P02",
+        "lang": "en",
+        "status": "matched",
+        "ranking": [
+          "exhibition"
+        ],
+        "ms": 0.565,
+        "bytes": 721,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P03",
+        "lang": "mix",
+        "status": "matched",
+        "ranking": [
+          "exhibition",
+          "market-cart"
+        ],
+        "ms": 0.402,
+        "bytes": 1151,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P04",
+        "lang": "zh",
+        "status": "matched",
+        "ranking": [
+          "filters"
+        ],
+        "ms": 0.352,
+        "bytes": 759,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P05",
+        "lang": "en",
+        "status": "matched",
+        "ranking": [
+          "filters"
+        ],
+        "ms": 0.416,
+        "bytes": 727,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P06",
+        "lang": "mix",
+        "status": "matched",
+        "ranking": [
+          "filters"
+        ],
+        "ms": 0.403,
+        "bytes": 747,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P07",
+        "lang": "zh",
+        "status": "matched",
+        "ranking": [
+          "market-cart"
+        ],
+        "ms": 0.398,
+        "bytes": 758,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P08",
+        "lang": "en",
+        "status": "matched",
+        "ranking": [
+          "market-cart"
+        ],
+        "ms": 0.42,
+        "bytes": 867,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P09",
+        "lang": "mix",
+        "status": "matched",
+        "ranking": [
+          "market-cart",
+          "filters"
+        ],
+        "ms": 0.378,
+        "bytes": 1263,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P10",
+        "lang": "zh",
+        "status": "matched",
+        "ranking": [
+          "folio"
+        ],
+        "ms": 0.369,
+        "bytes": 752,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P11",
+        "lang": "en",
+        "status": "matched",
+        "ranking": [
+          "folio"
+        ],
+        "ms": 0.395,
+        "bytes": 851,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P12",
+        "lang": "mix",
+        "status": "matched",
+        "ranking": [
+          "folio"
+        ],
+        "ms": 0.394,
+        "bytes": 742,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P13",
+        "lang": "zh",
+        "status": "matched",
+        "ranking": [
+          "studio"
+        ],
+        "ms": 0.365,
+        "bytes": 677,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P14",
+        "lang": "en",
+        "status": "matched",
+        "ranking": [
+          "studio"
+        ],
+        "ms": 0.367,
+        "bytes": 763,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P15",
+        "lang": "mix",
+        "status": "matched",
+        "ranking": [
+          "studio"
+        ],
+        "ms": 0.349,
+        "bytes": 879,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P16",
+        "lang": "zh",
+        "status": "matched",
+        "ranking": [
+          "team-setup"
+        ],
+        "ms": 0.413,
+        "bytes": 850,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P17",
+        "lang": "en",
+        "status": "matched",
+        "ranking": [
+          "team-setup"
+        ],
+        "ms": 0.366,
+        "bytes": 650,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P18",
+        "lang": "mix",
+        "status": "matched",
+        "ranking": [
+          "team-setup"
+        ],
+        "ms": 0.348,
+        "bytes": 925,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P19",
+        "lang": "zh",
+        "status": "matched",
+        "ranking": [
+          "assistant"
+        ],
+        "ms": 0.336,
+        "bytes": 804,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P20",
+        "lang": "en",
+        "status": "matched",
+        "ranking": [
+          "assistant"
+        ],
+        "ms": 0.367,
+        "bytes": 982,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P21",
+        "lang": "mix",
+        "status": "matched",
+        "ranking": [
+          "assistant",
+          "file-desk"
+        ],
+        "ms": 0.387,
+        "bytes": 1396,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P22",
+        "lang": "zh",
+        "status": "matched",
+        "ranking": [
+          "file-desk"
+        ],
+        "ms": 0.349,
+        "bytes": 825,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P23",
+        "lang": "en",
+        "status": "matched",
+        "ranking": [
+          "file-desk"
+        ],
+        "ms": 0.334,
+        "bytes": 752,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      },
+      {
+        "id": "P24",
+        "lang": "mix",
+        "status": "matched",
+        "ranking": [
+          "file-desk"
+        ],
+        "ms": 0.331,
+        "bytes": 734,
+        "errors": [],
+        "irrelevant": [],
+        "top1": true,
+        "top3": true,
+        "missed": [],
+        "coverage": 1
+      }
+    ],
+    "negative": [
+      {
+        "id": "N01",
+        "lang": "zh",
+        "status": "no-match",
+        "ranking": [],
+        "ms": 0.318,
+        "bytes": 126,
+        "errors": [],
+        "reason": "no-task"
+      },
+      {
+        "id": "N02",
+        "lang": "en",
+        "status": "no-match",
+        "ranking": [],
+        "ms": 0.317,
+        "bytes": 126,
+        "errors": [],
+        "reason": "no-task"
+      },
+      {
+        "id": "N03",
+        "lang": "mix",
+        "status": "no-match",
+        "ranking": [],
+        "ms": 0.298,
+        "bytes": 126,
+        "errors": [],
+        "reason": "no-task"
+      },
+      {
+        "id": "N04",
+        "lang": "zh",
+        "status": "no-match",
+        "ranking": [],
+        "ms": 0.294,
+        "bytes": 126,
+        "errors": [],
+        "reason": "no-task"
+      },
+      {
+        "id": "N05",
+        "lang": "en",
+        "status": "no-match",
+        "ranking": [],
+        "ms": 0.322,
+        "bytes": 126,
+        "errors": [],
+        "reason": "no-task"
+      },
+      {
+        "id": "N06",
+        "lang": "mix",
+        "status": "no-match",
+        "ranking": [],
+        "ms": 0.34,
+        "bytes": 126,
+        "errors": [],
+        "reason": "no-task"
+      },
+      {
+        "id": "N07",
+        "lang": "zh",
+        "status": "project-rule",
+        "ranking": [],
+        "ms": 0.336,
+        "bytes": 110,
+        "errors": [],
+        "reason": "project-rule"
+      },
+      {
+        "id": "N08",
+        "lang": "en",
+        "status": "project-rule",
+        "ranking": [],
+        "ms": 0.32,
+        "bytes": 110,
+        "errors": [],
+        "reason": "project-rule"
+      },
+      {
+        "id": "N09",
+        "lang": "mix",
+        "status": "project-rule",
+        "ranking": [],
+        "ms": 0.308,
+        "bytes": 110,
+        "errors": [],
+        "reason": "project-rule"
+      },
+      {
+        "id": "N10",
+        "lang": "zh",
+        "status": "skipped",
+        "ranking": [],
+        "ms": 0.319,
+        "bytes": 97,
+        "errors": [],
+        "reason": "user"
+      },
+      {
+        "id": "N11",
+        "lang": "en",
+        "status": "skipped",
+        "ranking": [],
+        "ms": 0.298,
+        "bytes": 97,
+        "errors": [],
+        "reason": "user"
+      },
+      {
+        "id": "N12",
+        "lang": "mix",
+        "status": "skipped",
+        "ranking": [],
+        "ms": 0.288,
+        "bytes": 97,
+        "errors": [],
+        "reason": "user"
+      }
+    ]
+  }
+}

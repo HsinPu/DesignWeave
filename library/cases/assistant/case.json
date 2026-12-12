@@ -1,0 +1,133 @@
+{
+  "avoidWhen": "真實模型推論、多人同步與持久化紀錄。",
+  "check": "check.json",
+  "design": {
+    "layout": "筆記在左，對話和輸入框在右。手機收合筆記。",
+    "motion": "分段顯示固定回覆，停止時取消下一段。",
+    "palette": "淡紫筆記底、白紙對話區與深紫按鈕。",
+    "reason": "讓讀者能核對回覆，也能隨時接續輸入。",
+    "spacing": "問題與回答間留白，輸入區置底但不遮蓋內容。",
+    "type": "提問靠右，狀態以較小的黑體字補充。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "audio-notes",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "assistant",
+  "industry": "ai",
+  "locale": "zh-Hant-TW",
+  "page": "chat",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        "header"
+      ],
+      "expect": "可先看筆記，再送出已提供的示範提問。",
+      "id": "start",
+      "patterns": [
+        "notes-pane"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "compose"
+    },
+    {
+      "actions": [
+        "stop-stream",
+        "keep-draft"
+      ],
+      "assert": [
+        "value",
+        "#draft",
+        "明天要帶什麼？"
+      ],
+      "expect": "停止後保留已顯示的片段與新草稿。",
+      "id": "stopped",
+      "patterns": [
+        "cancel-timer",
+        "draft-isolation"
+      ],
+      "source": "app.js",
+      "step": 7,
+      "test": "compose"
+    },
+    {
+      "actions": [
+        "regenerate"
+      ],
+      "assert": [
+        "text",
+        "#status",
+        "重新生成中…"
+      ],
+      "expect": "重送時重用同一則回覆，維持新草稿。",
+      "id": "retrying",
+      "patterns": [
+        "replace-reply"
+      ],
+      "source": "app.js",
+      "step": 9,
+      "test": "compose"
+    },
+    {
+      "actions": [
+        "regenerate",
+        "keep-draft"
+      ],
+      "assert": [
+        "value",
+        "#draft",
+        "明天要帶什麼？"
+      ],
+      "expect": "生成完畢只保留一則回覆，草稿不變。",
+      "id": "done",
+      "patterns": [
+        "single-response"
+      ],
+      "source": "app.js",
+      "step": 12,
+      "test": "compose"
+    },
+    {
+      "actions": [
+        "show-sources"
+      ],
+      "assert": [
+        "visible",
+        "#citation"
+      ],
+      "expect": "展開兩個對應的示範資料來源。",
+      "id": "reference",
+      "patterns": [
+        "inline-sources"
+      ],
+      "source": "index.html",
+      "step": 14,
+      "test": "compose"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "split",
+    "light"
+  ],
+  "task": "整理聲音散步的待辦，停止模擬串流後保留新草稿，重新生成並查看來源。",
+  "title": "流光筆記・整理助手",
+  "useWhen": "需要停止、重試、保留輸入或檢視引用。",
+  "version": "1.0.0"
+}

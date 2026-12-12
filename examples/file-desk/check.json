@@ -1,0 +1,48 @@
+{
+  "files": ["examples/file-desk/index.html", "examples/file-desk/style.css", "examples/file-desk/app.js"],
+  "sizes": [
+    [390, 844],
+    [1440, 900]
+  ],
+  "cases": [
+    {
+      "id": "manage",
+      "path": "examples/file-desk/index.html",
+      "see": ["header", "h1"],
+      "steps": [
+        ["tabTo", "#plan"],
+        ["press", "#plan", "Space"],
+        ["checked", "#plan", true],
+        ["click", "[data-folder=\"files\"]"],
+        ["text", "#folder", "視覺素材"],
+        ["click", "#map"],
+        ["text", "#total", "已選 2 項"],
+        ["click", "[data-folder=\"drafts\"]"],
+        ["checked", "#plan", true],
+        ["click", "#trash"],
+        ["count", "#plan", 0],
+        ["text", "#notice", "已移除 2 項，回收區共 2 項"],
+        ["press", "#undo", "Enter"],
+        ["text", "#notice", "已復原 2 項，回收區共 0 項"],
+        ["checked", "#plan", true],
+        ["click", "[data-folder=\"files\"]"],
+        ["checked", "#map", true],
+        ["text", "#total", "已選 2 項"]
+      ]
+    },
+    {
+      "id": "all",
+      "path": "examples/file-desk/index.html",
+      "see": ["header", "h1"],
+      "steps": [
+        ["click", "#plan"],
+        ["click", "#book"],
+        ["click", "#print"],
+        ["click", "#trash"],
+        ["visible", "#empty"],
+        ["click", "#undo"],
+        ["count", "#list label", 3]
+      ]
+    }
+  ]
+}

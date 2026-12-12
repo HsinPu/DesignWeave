@@ -2,11 +2,11 @@
 
 DesignWeave 是給程式助手使用的前端設計 Skill。它能依現有設計規範建立或修改介面，協助重現操作問題、檢查其他頁面有沒有受到影響，也能只審查、列出證據，或整理專案的 `DESIGN.md`。
 
-**1.3.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫提案](docs/planning/cases/index.html)
+**1.4.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫提案](docs/planning/cases/index.html)
 
 ## 快速開始
 
-只想使用 Skill 時，解壓縮 `DesignWeave-1.3.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
+只想使用 Skill 時，解壓縮 `DesignWeave-1.4.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
 
 重新載入宿主或開新對話後，可直接指定技能。文字指令不需要 npm，實際操作能力依宿主工具和權限而定。
 
@@ -19,7 +19,7 @@ DesignWeave 是給程式助手使用的前端設計 Skill。它能依現有設�
 
 ## 用原始碼包管理安裝
 
-若需要升級和回退，選用 `DesignWeave-1.3.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
+若需要升級和回退，選用 `DesignWeave-1.4.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
 
 ```sh
 node tools/install.mjs install "../my-project"
@@ -44,6 +44,8 @@ node tools/install.mjs status "../my-project"
 
 ### 離線找設計案例
 
+案例功能採明確選用。可向助手說「用 DesignWeave 的案例庫比較手機選場，說明打算參考的狀態和如何驗證」。沒有完整包時，Skill 會使用內建的八案索引。
+
 ```sh
 node skills/designweave/scripts/cases.mjs "手機版陶藝工作坊報名，按地點篩選，查詢失敗可重試，選場時辨識額滿，核對材料費，返回保留選擇，淺色"
 ```
@@ -52,13 +54,13 @@ node skills/designweave/scripts/cases.mjs "手機版陶藝工作坊報名，按�
 
 ### 瀏覽和安裝完整案例包
 
-解開 `DesignWeave-cases-1.0.0.zip` 到獨立目錄，直接開啟 `index.html`。可以篩選、比較兩到三個案例、檢視雙尺寸狀態和程式片段，再依「重現方式」操作模擬頁。不需要伺服器。停用 JavaScript 仍可閱讀詳頁和圖片。
+解開 `DesignWeave-cases-1.1.0.zip` 到獨立目錄，直接開啟 `index.html`。收錄八案共 45 個狀態、90 張核准畫面。可以篩選、比較兩到三個案例、檢視雙尺寸狀態和程式片段，再依「重現方式」操作模擬頁。不需要伺服器。停用 JavaScript 仍可閱讀詳頁和圖片。
 
 要讓助手讀取完整案例，從**可信任且配對的原始碼包**執行下列命令。案例包工具使用 Python 3.10 以上標準函式庫。將範例路徑換成現有專案及 ZIP 位置。
 
 ```sh
-python tools/cases.py preview "../my-project" "dist/DesignWeave-cases-1.0.0.zip"
-python tools/cases.py install "../my-project" "dist/DesignWeave-cases-1.0.0.zip"
+python tools/cases.py preview "../my-project" "dist/DesignWeave-cases-1.1.0.zip"
+python tools/cases.py install "../my-project" "dist/DesignWeave-cases-1.1.0.zip"
 python tools/cases.py status "../my-project"
 node skills/designweave/scripts/cases.mjs --project "../my-project" --state filters/retry "手機訂單篩選與重試"
 ```
@@ -86,7 +88,17 @@ node skills/designweave/scripts/check.mjs verify examples/ledger/check.json .art
 
 ### 範例與設計規則
 
-直接開啟[展覽預約](examples/exhibition/index.html)操作額滿、選票、核對和返回修改，或用[後台查詢](examples/filters/index.html)試深色模式與篩選。在後台網址加上 `?original` 可對照舊流程，`?failure` 會模擬一次失敗。另可操作[日常土器購物袋](examples/market-cart/index.html)，驗證數量、庫存限制、取貨方式、核對與返回。所有資料均為本機示例。可直接跑下列三份操作計畫。
+直接開啟[展覽預約](examples/exhibition/index.html)操作額滿、選票、核對和返回修改，或用[後台查詢](examples/filters/index.html)試深色模式與篩選。在後台網址加上 `?original` 可對照舊流程，`?failure` 會模擬一次失敗。另可操作[日常土器購物袋](examples/market-cart/index.html)，驗證數量、庫存限制、取貨方式、核對與返回。所有資料均為本機示例。
+
+| 其他原創案例 | 可試的操作 |
+| --- | --- |
+| [島的側影](examples/folio/index.html) | 鍵盤讀作品故事、關閉回到縮圖、[缺圖示範](examples/folio/index.html?missing=1) |
+| [小暑花房](examples/studio/index.html) | 定位到服務、帶入方案、補填錯誤欄位 |
+| [輕舟](examples/team-setup/index.html) | 切換唯讀、返回保留人選及角色 |
+| [流光筆記](examples/assistant/index.html) | 停止模擬串流、保留草稿、重送和來源 |
+| [分格](examples/file-desk/index.html) | 跨資料夾多選、批次移除與復原 |
+
+每案都有自己的 `check.json`。以下三份可直接試跑。
 
 ```sh
 node skills/designweave/scripts/check.mjs verify examples/exhibition/check.json .artifacts/booking
@@ -129,6 +141,7 @@ python -m pip install -r tools/requirements.txt
 python tools/library.py check
 npm run test:library
 npm run check:catalog
+npm run bench:cases
 python tools/library.py capture .artifacts/review-01
 python tools/library.py verify .artifacts/review-01
 ```
@@ -153,8 +166,8 @@ python tools/release.py --verify
 python tools/build_cases.py build .artifacts/review-01
 python tools/build_cases.py verify .artifacts/review-01
 npm run test:packs
-npm run test:gallery -- dist/DesignWeave-cases-1.0.0
-npm run test:bundle -- dist/DesignWeave-cases-1.0.0.zip
+npm run test:gallery -- dist/DesignWeave-cases-1.1.0
+npm run test:bundle -- dist/DesignWeave-cases-1.1.0.zip
 ```
 
 ## 閱讀文件
@@ -163,7 +176,7 @@ npm run test:bundle -- dist/DesignWeave-cases-1.0.0.zip
 | --- | --- |
 | 查公開專案、原始碼、授權與參考價值 | [研究索引](docs/research/README.md) · [原先四案](docs/research/01-landscape.md) · [設計工具](docs/research/02-design-skills.md) · [評測工具](docs/research/03-verification.md) · [預製案例研究](docs/research/04-case-libraries.md) |
 | 檢視系統架構、開發順序與測試計畫 | [規劃總覽](docs/planning/index.html) · [系統架構](docs/planning/architecture.html) · [開發路線](docs/planning/roadmap.html) · [驗收與實驗](docs/planning/evaluation.html) |
-| 閱讀設計案例庫提案（尚未實作） | [案例庫架構](docs/planning/cases/index.html) · [案例製作與格式](docs/planning/cases/catalog.html) · [AI 選案試算](docs/planning/cases/selection.html#walkthrough) · [分發與驗收](docs/planning/cases/roadmap.html) |
+| 閱讀設計案例庫架構與驗收規劃 | [案例庫架構](docs/planning/cases/index.html) · [案例製作與格式](docs/planning/cases/catalog.html) · [AI 選案試算](docs/planning/cases/selection.html#walkthrough) · [分發與驗收](docs/planning/cases/roadmap.html) |
 
 **離線閱讀**　保留完整目錄，以瀏覽器開啟 `docs/planning/index.html`。原版規劃和 `cases/` 下的提案各四頁，使用本機樣式，不需要伺服器或安裝套件。若 GitHub 顯示 HTML 原始碼，請下載完整儲存庫後在本機開啟。研究頁是 Markdown，可在 GitHub 或支援 Markdown 的編輯器閱讀。
 

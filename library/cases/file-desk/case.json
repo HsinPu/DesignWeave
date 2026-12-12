@@ -1,0 +1,132 @@
+{
+  "avoidWhen": "實際存取磁碟、同步衝突或永久刪除。",
+  "check": "check.json",
+  "design": {
+    "layout": "資料夾、檔案與選取清單三欄並列，手機切成上下順序。",
+    "motion": "更新原地完成，移除後焦點交給復原。",
+    "palette": "深藍工作區與淺藍選取列，明黃鍵盤焦點。",
+    "reason": "讓跨區選取的內容與數量可隨時核對。",
+    "spacing": "行距容納勾選與檔名換行，窄版收起類型圖標。",
+    "type": "檔名主導，副檔名和大小以小字對齊。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "issue-assets",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "file-desk",
+  "industry": "productivity",
+  "locale": "zh-Hant-TW",
+  "page": "workspace",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        "header"
+      ],
+      "expect": "先選資料夾再勾選，沒有選取時無法移除。",
+      "id": "start",
+      "patterns": [
+        "folder-view"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "manage"
+    },
+    {
+      "actions": [
+        "multi-select",
+        "change-panel"
+      ],
+      "assert": [
+        "text",
+        "#total",
+        "已選 2 項"
+      ],
+      "expect": "切至視覺素材再勾一項，清單保留另一個資料夾的選擇。",
+      "id": "selected",
+      "patterns": [
+        "selection-set"
+      ],
+      "source": "app.js",
+      "step": 7,
+      "test": "manage"
+    },
+    {
+      "actions": [
+        "trash-files"
+      ],
+      "assert": [
+        "text",
+        "#notice",
+        "已移除 2 項，回收區共 2 項"
+      ],
+      "expect": "兩個檔案一起移除，回收區提示可復原。",
+      "id": "trash",
+      "patterns": [
+        "batch-history"
+      ],
+      "source": "app.js",
+      "step": 12,
+      "test": "manage"
+    },
+    {
+      "actions": [
+        "undo"
+      ],
+      "assert": [
+        "checked",
+        "#plan",
+        true
+      ],
+      "expect": "一次恢復整批，選取狀態保留。",
+      "id": "undo",
+      "patterns": [
+        "restore-batch"
+      ],
+      "source": "app.js",
+      "step": 15,
+      "test": "manage"
+    },
+    {
+      "actions": [
+        "trash-files"
+      ],
+      "assert": [
+        "visible",
+        "#empty"
+      ],
+      "expect": "移除目前資料夾內的全部檔案時顯示空白說明。",
+      "id": "empty",
+      "patterns": [
+        "empty-folder"
+      ],
+      "source": "app.js",
+      "step": 5,
+      "test": "all"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "split",
+    "dense",
+    "dark"
+  ],
+  "task": "跨資料夾多選檔案，批次移到回收區並復原。",
+  "title": "分格・素材庫",
+  "useWhen": "跨面板勾選、批次操作與復原歷史。",
+  "version": "1.0.0"
+}

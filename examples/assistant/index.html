@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>流光筆記・整理助手</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 26Q6 2 16 13T36 11M4 33Q6 9 17 20T37 18" stroke="#5937aa" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+    流光筆記
+  </div>
+  <span class="badge">離線示範</span>
+</header>
+<main>
+  <aside>
+    <p class="tag">筆記本　/　01</p>
+    <h1>聲音散步企劃</h1>
+    <p>從活動紀錄找出待辦和負責人。</p>
+    <details open id="notes">
+      <summary>已選資料　2 份</summary>
+      <div><b>01　籌備會議</b><p>小原負責週四試走河岸路線。</p></div>
+      <div><b>02　器材清單</b><p>安和週五清點耳機與電池。</p></div>
+    </details>
+  </aside>
+  <section aria-label="模擬對話">
+    <div class="conversation">
+      <p class="right" id="question" hidden></p>
+      <h2><span aria-hidden="true">✳</span> 整理助手</h2>
+      <p id="intro">想整理哪一段？試試「列出活動前的待辦」。</p>
+      <article hidden>
+        <p id="reply"></p>
+        <p id="status" role="status"></p>
+        <details hidden id="source">
+          <summary>查看來源（2）</summary>
+          <p id="citation">01 籌備會議・試走路線<br>02 器材清單・耳機與電池</p>
+        </details>
+        <button id="retry">↻　重新生成</button>
+      </article>
+    </div>
+    <form>
+      <label for="draft">你的草稿</label>
+      <textarea id="draft" rows="2" maxlength="240" required>列出活動前的待辦</textarea>
+      <div class="bar">
+        <small>固定示範回覆，僅保留最近一輪。</small>
+        <button id="send">送出 ↑</button>
+        <button type="button" id="stop" hidden>■ 停止生成</button>
+      </div>
+    </form>
+  </section>
+</main>
+</body>
+</html>

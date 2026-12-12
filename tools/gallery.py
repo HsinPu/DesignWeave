@@ -104,7 +104,9 @@ def pages(rows, catalog):
     tax, version = catalog["taxonomy"], catalog["catalogVersion"]
     result, cards, data = {}, [], []
     filters = {key: {} for key in ["page", "industry", "style", "state", "action"]}
-    for row in rows:
+    # Start with three contrasting tasks. Keep search ranking independent of the gallery.
+    featured = {"exhibition": 0, "folio": 1, "file-desk": 2, "studio": 3, "market-cart": 4}
+    for row in sorted(rows, key=lambda r: (featured.get(r["id"], 5), r["id"])):
         key, title = row["id"], row["title"]
         meta = {f: tax[f][row[f]][0] for f in ("page", "industry")}
         for field in meta:
@@ -120,7 +122,10 @@ def pages(rows, catalog):
                 filters["action"][action] = tax["actions"][action][0]
                 tags.extend(tax["actions"][action])
             states.append({"id": name, "label": TITLES[name], "expect": state["expect"], "actions": state["actions"]})
-        tags.extend(filters["style"][s] for s in row["style"])
+        for category in ("page", "industry", "style"):
+            values = row[category] if category == "style" else [row[category]]
+            for tag in values:
+                tags.extend(tax[category][tag])
         data.append({"id": key, "title": title, "page": row["page"], "industry": row["industry"],
                      "style": row["style"], "states": states, "tags": " ".join(tags),
                      "choice": row["design"]["reason"], "avoid": row["avoidWhen"]})

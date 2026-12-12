@@ -1,0 +1,129 @@
+{
+  "avoidWhen": "要預約付款、真的發信，或儲存個人資料。",
+  "check": "check.json",
+  "design": {
+    "layout": "拱形插畫與標題並列，服務和表單依序向下。",
+    "motion": "直接跳到段落，保留瀏覽器返回。",
+    "palette": "墨綠與米白打底，橘花集中視線。",
+    "reason": "讓讀者從品牌印象進到兩種可比較的服務。",
+    "spacing": "段落限定行長，細線分隔長頁。",
+    "type": "明體大標與清楚的黑體段落。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "seasonal-flowers",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "studio",
+  "industry": "services",
+  "locale": "zh-Hant-TW",
+  "page": "brand",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        "header"
+      ],
+      "expect": "先讀短介紹，可直達花藝服務與詢問入口。",
+      "id": "start",
+      "patterns": [
+        "brand-intro"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "inquire"
+    },
+    {
+      "actions": [
+        "discover-services"
+      ],
+      "assert": [
+        "visible",
+        "#services:target"
+      ],
+      "expect": "鍵盤跳轉到兩項服務的介紹。",
+      "id": "service",
+      "patterns": [
+        "service-list"
+      ],
+      "source": "index.html",
+      "step": 3,
+      "test": "inquire"
+    },
+    {
+      "actions": [
+        "find-contact"
+      ],
+      "assert": [
+        "value",
+        "#kind",
+        "table"
+      ],
+      "expect": "點餐桌服務直接帶入詢問表單。",
+      "id": "contact",
+      "patterns": [
+        "prefill-service"
+      ],
+      "source": "app.js",
+      "step": 6,
+      "test": "inquire"
+    },
+    {
+      "actions": [
+        "keep-fields"
+      ],
+      "assert": [
+        "visible",
+        "#idea:focus"
+      ],
+      "expect": "欄位出錯後聚焦空欄，保留場地及方案。",
+      "id": "invalid",
+      "patterns": [
+        "focus-invalid"
+      ],
+      "source": "app.js",
+      "step": 11,
+      "test": "inquire"
+    },
+    {
+      "actions": [
+        "send-inquiry"
+      ],
+      "assert": [
+        "text",
+        "#result",
+        "已完成模擬詢問・餐桌佈置，未寄送。"
+      ],
+      "expect": "補上需求後顯示模擬結果，沒有寄信。",
+      "id": "done",
+      "patterns": [
+        "offline-confirm"
+      ],
+      "source": "app.js",
+      "step": 14,
+      "test": "inquire"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "botanical",
+    "light"
+  ],
+  "task": "閱讀花藝服務，選擇合適的方案，修正詢問內容後模擬送出。",
+  "title": "小暑花房・花藝服務",
+  "useWhen": "品牌頁要介紹服務、帶入選擇並協助修正欄位。",
+  "version": "1.0.0"
+}

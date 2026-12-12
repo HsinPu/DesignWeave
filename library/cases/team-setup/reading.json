@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "id=\"empty\"",
+    "how": "閱讀空狀態，選擇要邀請的第一位成員。"
+  },
+  "review": {
+    "anchor": "id=\"role\"",
+    "how": "先選編輯者，回上一步再進入角色選擇頁。"
+  },
+  "back": {
+    "anchor": "function show",
+    "how": "選周盈，進入下一步選編輯者，再回上一步。"
+  },
+  "role": {
+    "anchor": "function permissions",
+    "how": "選擇成員並進入角色頁，從頁首切為唯讀。"
+  },
+  "invite": {
+    "anchor": "find('#invite').onclick",
+    "how": "切回管理員，核對角色後邀請成員。"
+  }
+}

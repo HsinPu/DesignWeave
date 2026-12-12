@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "id=\"notes\"",
+    "how": "查看筆記本與編輯區，窄版可展開兩份資料。"
+  },
+  "stopped": {
+    "anchor": "stopButton.onclick",
+    "how": "送出後立即在輸入區寫新草稿，按停止生成。"
+  },
+  "retrying": {
+    "anchor": "reply.textContent = chunks",
+    "how": "停止後按重新生成，觀察原回覆所在位置。"
+  },
+  "done": {
+    "anchor": "function finish",
+    "how": "等重新生成結束，確認只有一則待辦摘要。"
+  },
+  "reference": {
+    "anchor": "id=\"source\"",
+    "how": "等生成完成，展開查看來源。"
+  }
+}

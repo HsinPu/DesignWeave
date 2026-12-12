@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-12",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 14,
+        "test": "compose"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "assistant",
+    "images": {
+      "done/1440x900.png": "dff5694fd3b5df66e3b0aaeb0fbafc7d8aad475545f9ef13635c0f0fbb5bd81d",
+      "done/390x844.png": "f39c72480abcb82b51832c397c6ef904191a0f8d6e5d8f1834835f52133ff0ce",
+      "reference/1440x900.png": "29084c85a895093cd6c3cc57248c6a18641a65df70045a564d9f89d9cde137c5",
+      "reference/390x844.png": "1b042fc1165d68bd6aaaed192ed099a56c91d6540cc133f3aaefe69778c6693f",
+      "retrying/1440x900.png": "28a53fea48f2d99d15c0d23d3afb751564c71fac5968e292f848ecfaa5bb3fae",
+      "retrying/390x844.png": "268f90e48ba8b28ed0d91cb2d956f88183c9c9f62fd5e065e927a8a82f23990e",
+      "start/1440x900.png": "5d02b2557d4f285e0191191f2e4fbb8d52256be398fe7fc2b155c16335120280",
+      "start/390x844.png": "ac3dabb6c20e8298212258b6b9cb7ced9991f19aed84b4e843afd7355c7f1c19",
+      "stopped/1440x900.png": "66c36346e010289a9a9176fde3f03c4459bdee3a02d3b368a51747c81c3012f8",
+      "stopped/390x844.png": "76df040ea427b871de39747ac5b51da1c1d866ae49d3d49536eca1efb7c7db92"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "b47a45011d833427beaff2619ba745d4002bb0048fab3c2829824bae76770346",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex (visual review and local Chromium)"
+}

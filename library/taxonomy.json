@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "semanticVersion": 1,
   "actions": {
     "choose-slot": [
@@ -121,6 +121,237 @@
       "確認訂單",
       "checkout",
       "place order"
+    ],
+    "browse-series": [
+      "瀏覽系列",
+      "系列作品",
+      "看作品",
+      "打開作品",
+      "作品詳情",
+      "作品燈箱",
+      "作品瀏覽",
+      "看大圖",
+      "browse series",
+      "view artwork",
+      "lightbox",
+      "view gallery",
+      "open image",
+      "portfolio grid"
+    ],
+    "return-focus": [
+      "回到原位",
+      "回到原本",
+      "回原位置",
+      "焦點還原",
+      "返回焦點",
+      "焦點返回",
+      "回到縮圖",
+      "restore focus",
+      "return focus",
+      "back to grid",
+      "focus return"
+    ],
+    "read-story": [
+      "創作故事",
+      "創作背景",
+      "閱讀故事",
+      "作品說明",
+      "讀故事",
+      "作品介紹",
+      "創作理念",
+      "read story",
+      "artist statement",
+      "story behind",
+      "project story"
+    ],
+    "image-fallback": [
+      "圖片失效",
+      "缺圖",
+      "圖檔失效",
+      "圖片替代",
+      "圖片缺失",
+      "圖片載入失敗",
+      "broken image",
+      "missing image",
+      "image fallback"
+    ],
+    "find-contact": [
+      "委託入口",
+      "聯絡方式",
+      "合作邀請",
+      "聯繫工作室",
+      "洽詢入口",
+      "找聯絡",
+      "聯絡入口",
+      "contact",
+      "inquiry",
+      "commission"
+    ],
+    "discover-services": [
+      "服務內容",
+      "服務項目",
+      "查看服務",
+      "服務介紹",
+      "服務導覽",
+      "服務方案",
+      "選服務",
+      "view services",
+      "service list",
+      "explore services",
+      "pricing options"
+    ],
+    "keep-fields": [
+      "保留欄位",
+      "保留已填",
+      "不清空",
+      "輸入錯誤",
+      "表單驗證",
+      "欄位驗證",
+      "欄位出錯",
+      "填錯",
+      "validate form",
+      "retain fields",
+      "form validation",
+      "keep input",
+      "form errors"
+    ],
+    "send-inquiry": [
+      "送出詢問",
+      "送出表單",
+      "提交表單",
+      "送出洽詢",
+      "提交詢問",
+      "寄出詢問",
+      "發送詢問",
+      "send inquiry",
+      "submit form",
+      "contact form"
+    ],
+    "empty-team": [
+      "空白團隊",
+      "首次設定",
+      "新團隊",
+      "空白狀態",
+      "空狀態",
+      "空團隊",
+      "empty state",
+      "new team",
+      "empty team"
+    ],
+    "role-access": [
+      "權限",
+      "角色",
+      "唯讀成員",
+      "存取限制",
+      "role",
+      "roles",
+      "permission",
+      "permissions",
+      "access denied",
+      "read-only users"
+    ],
+    "invite-member": [
+      "邀請成員",
+      "邀請同事",
+      "邀請夥伴",
+      "新增成員",
+      "邀請新手",
+      "邀請團隊",
+      "成員邀請",
+      "invite",
+      "invite members",
+      "add member"
+    ],
+    "stop-stream": [
+      "停止生成",
+      "停止回覆",
+      "中止回應",
+      "停止輸出",
+      "中斷輸出",
+      "中斷生成",
+      "中止串流",
+      "停止串流",
+      "stop generating",
+      "stop stream",
+      "stop generation",
+      "cancel response"
+    ],
+    "keep-draft": [
+      "保留草稿",
+      "保留輸入",
+      "草稿保留",
+      "草稿不消失",
+      "保存草稿",
+      "keep draft",
+      "save draft",
+      "retain draft"
+    ],
+    "regenerate": [
+      "重新產生",
+      "重新生成",
+      "重新回答",
+      "再次生成",
+      "重送",
+      "重生回覆",
+      "regenerate",
+      "retry answer",
+      "resend"
+    ],
+    "show-sources": [
+      "查看來源",
+      "來源連結",
+      "看來源",
+      "引用",
+      "出處",
+      "資料來源",
+      "citation",
+      "citations",
+      "show sources",
+      "view source"
+    ],
+    "multi-select": [
+      "多選",
+      "批次選取",
+      "跨資料夾",
+      "跨欄選取",
+      "保留選取",
+      "選取多個",
+      "複選",
+      "multi-select",
+      "multiple selection",
+      "select files",
+      "multiselect"
+    ],
+    "change-panel": [
+      "切換資料夾",
+      "切換面板",
+      "切換目錄",
+      "跨面板",
+      "換資料夾",
+      "跨資料夾切換",
+      "switch folders",
+      "switch panel",
+      "switch pane"
+    ],
+    "trash-files": [
+      "批次移除",
+      "丟到回收",
+      "移至回收",
+      "移到回收",
+      "批次刪除",
+      "刪除檔案",
+      "批次操作",
+      "delete files",
+      "move to trash",
+      "batch delete"
+    ],
+    "undo": [
+      "復原",
+      "撤銷",
+      "還原檔案",
+      "反悔",
+      "undo",
+      "restore files"
     ]
   },
   "page": {
@@ -143,6 +374,44 @@
       "結帳",
       "cart",
       "checkout"
+    ],
+    "portfolio": [
+      "作品集",
+      "攝影集",
+      "插畫集",
+      "portfolio",
+      "photo series"
+    ],
+    "brand": [
+      "品牌官網",
+      "形象網站",
+      "品牌頁",
+      "工作室",
+      "brand site",
+      "landing page"
+    ],
+    "setup": [
+      "團隊設定",
+      "成員管理",
+      "邀請頁",
+      "onboarding",
+      "team setup"
+    ],
+    "chat": [
+      "AI 對話",
+      "聊天",
+      "對話工具",
+      "chat",
+      "assistant",
+      "chatbot"
+    ],
+    "workspace": [
+      "檔案管理",
+      "資料夾",
+      "桌面工具",
+      "檔案總管",
+      "workspace",
+      "file manager"
     ]
   },
   "industry": {
@@ -168,6 +437,37 @@
       "shop",
       "ecommerce",
       "retail"
+    ],
+    "art": [
+      "創作",
+      "攝影",
+      "版畫",
+      "artwork",
+      "photography"
+    ],
+    "services": [
+      "服務業",
+      "品牌服務",
+      "花藝",
+      "studio",
+      "services"
+    ],
+    "software": [
+      "軟體服務",
+      "訂閱服務",
+      "saas",
+      "software"
+    ],
+    "ai": [
+      "人工智慧",
+      "生成式",
+      "ai",
+      "llm"
+    ],
+    "productivity": [
+      "生產力",
+      "效率工具",
+      "productivity"
     ]
   },
   "devices": {
@@ -209,6 +509,25 @@
       "溫暖",
       "暖色",
       "warm"
+    ],
+    "editorial": [
+      "雜誌風",
+      "編輯風",
+      "editorial"
+    ],
+    "botanical": [
+      "植物風",
+      "花卉",
+      "botanical"
+    ],
+    "minimal": [
+      "極簡",
+      "minimal",
+      "minimalist"
+    ],
+    "split": [
+      "分欄",
+      "split view"
     ]
   }
 }

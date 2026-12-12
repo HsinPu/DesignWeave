@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>輕舟・團隊設定</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <strong><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M1 13L16 1l15 12-15 9Z" fill="#008671"/><path d="M1 21l15 9 15-9" fill="none" stroke="#123546" stroke-width="4"/></svg> 輕舟 &nbsp;Crew</strong>
+  <label>示範身分 <select id="account"><option value="owner">管理員</option><option value="viewer">唯讀</option></select></label>
+</header>
+<main>
+  <aside>
+    <div>
+      <p>設計工作區　／　設定</p>
+      <h1>組織你的團隊</h1>
+      <ol>
+        <li aria-current="step">選擇成員</li>
+        <li>指派角色</li>
+        <li>完成設定</li>
+      </ol>
+    </div>
+    <svg role="img" aria-label="兩艘小舟正要結伴出發" viewBox="0 0 340 168">
+      <circle cx="252" cy="56" r="42" fill="#fcd99b"/>
+      <path fill="#11957e" d="M-18 115Q87 84 208 109T380 91V190H-18Z"/>
+      <g fill="#e2fff6">
+        <path d="M121 15L62 88h59ZM128 36v52h43ZM57 94h115l-18 14H73Z"/>
+        <path d="M246 65l-37 56h37ZM251 82v39h29ZM202 126h83l-16 11h-55Z"/>
+      </g>
+      <path fill="none" stroke="#62ceb4" stroke-width="2" d="M53 119h88m-3 11h29m-82 17h30m89 2h60m-54 9h26"/>
+    </svg>
+  </aside>
+  <section aria-labelledby="stage">
+    <h2 id="stage" tabindex="-1">邀請第一位夥伴</h2>
+    <div id="choose">
+      <p class="muted" id="empty">目前還沒有成員。從示範名單選一位加入吧。</p>
+      <fieldset>
+        <legend>可邀請的人</legend>
+        <label><span class="person">岑</span><span>江岑<small>產品設計</small></span><input type="radio" name="person" value="江岑" checked></label>
+        <label><span class="person">盈</span><span>周盈<small>前端開發</small></span><input type="radio" name="person" value="周盈"></label>
+      </fieldset>
+      <button id="next">下一步　→</button>
+    </div>
+    <div id="role" hidden>
+      <p class="muted">將邀請 <b id="who"></b> 加入設計工作區。</p>
+      <fieldset>
+        <legend>新成員的權限</legend>
+        <label><span>檢視者<small>可閱讀文件與留言</small></span><input type="radio" name="access" value="檢視者" checked></label>
+        <label><span>編輯者<small>可新增與修改文件</small></span><input type="radio" name="access" value="編輯者"></label>
+      </fieldset>
+      <div class="actions"><button id="back">上一步</button><button id="invite">邀請成員</button></div>
+    </div>
+    <div id="done" hidden>
+      <p id="receipt"></p>
+      <button id="restart">重新體驗</button>
+    </div>
+    <p id="notice" role="status"></p>
+    <small>僅使用虛構資料，不會送出邀請。</small>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "class=\"hero\"",
+    "how": "打開花房，從插畫左側或上方閱讀主標。"
+  },
+  "service": {
+    "anchor": "id=\"services\"",
+    "how": "按 Tab 到看看我們的服務，再按 Enter。"
+  },
+  "contact": {
+    "anchor": "kind.value =",
+    "how": "按「洽詢餐桌」，查看表單內的服務。"
+  },
+  "invalid": {
+    "anchor": "if (missing)",
+    "how": "只填虛構場地，再按送出詢問。"
+  },
+  "done": {
+    "anchor": "result.textContent = '已完成",
+    "how": "在餐桌服務填兩項虛構內容，再送出。"
+  }
+}

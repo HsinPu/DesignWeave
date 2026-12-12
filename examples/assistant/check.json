@@ -1,0 +1,30 @@
+{
+  "files": ["examples/assistant/index.html", "examples/assistant/style.css", "examples/assistant/app.js"],
+  "sizes": [
+    [390, 844],
+    [1440, 900]
+  ],
+  "cases": [
+    {
+      "id": "compose",
+      "path": "examples/assistant/index.html",
+      "see": ["header", "h1"],
+      "steps": [
+        ["tabTo", "#send"],
+        ["press", "#send", "Enter"],
+        ["text", "#status", "正在整理…"],
+        ["fill", "#draft", "明天要帶什麼？"],
+        ["click", "#stop"],
+        ["text", "#status", "已停止，保留目前的內容。"],
+        ["value", "#draft", "明天要帶什麼？"],
+        ["click", "#retry"],
+        ["text", "#status", "重新生成中…"],
+        ["text", "#status", "已完成"],
+        ["count", "article", 1],
+        ["value", "#draft", "明天要帶什麼？"],
+        ["click", "#source summary"],
+        ["visible", "#citation"]
+      ]
+    }
+  ]
+}

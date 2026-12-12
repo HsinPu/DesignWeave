@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 1,
+  "positives": [
+    {
+      "id": "P01",
+      "lang": "zh",
+      "input": {
+        "text": "展覽報名頁要能辨識額滿和返回修改"
+      },
+      "allowed": [
+        "exhibition"
+      ],
+      "needs": [
+        "show-full",
+        "restore-choice"
+      ]
+    },
+    {
+      "id": "P02",
+      "lang": "en",
+      "input": {
+        "text": "A mobile class booking that preserves the time slot on go back"
+      },
+      "allowed": [
+        "exhibition"
+      ],
+      "needs": [
+        "choose-slot",
+        "restore-choice"
+      ]
+    },
+    {
+      "id": "P03",
+      "lang": "mix",
+      "input": {
+        "text": "陶藝課 mobile 選場，付款前想看到材料費明細"
+      },
+      "allowed": [
+        "exhibition",
+        "market-cart"
+      ],
+      "needs": [
+        "choose-slot",
+        "fee-breakdown"
+      ]
+    },
+    {
+      "id": "P04",
+      "lang": "zh",
+      "input": {
+        "text": "門市後台要能取消查詢，查無資料有提示"
+      },
+      "allowed": [
+        "filters"
+      ],
+      "needs": [
+        "cancel-request",
+        "empty-results"
+      ]
+    },
+    {
+      "id": "P05",
+      "lang": "en",
+      "input": {
+        "text": "Dashboard with filter and retry after a failed search"
+      },
+      "allowed": [
+        "filters"
+      ],
+      "needs": [
+        "filter-list",
+        "retry"
+      ]
+    },
+    {
+      "id": "P06",
+      "lang": "mix",
+      "input": {
+        "text": "訂單查詢切換 dark mode，要有空結果"
+      },
+      "allowed": [
+        "filters"
+      ],
+      "needs": [
+        "switch-theme",
+        "empty-results"
+      ]
+    },
+    {
+      "id": "P07",
+      "lang": "zh",
+      "input": {
+        "text": "購物車調整數量遇到庫存不足怎麼提示"
+      },
+      "allowed": [
+        "market-cart"
+      ],
+      "needs": [
+        "change-quantity",
+        "stock-limit"
+      ]
+    },
+    {
+      "id": "P08",
+      "lang": "en",
+      "input": {
+        "text": "Mobile cart with itemized fees, change quantity before checkout"
+      },
+      "allowed": [
+        "market-cart"
+      ],
+      "needs": [
+        "fee-breakdown",
+        "change-quantity",
+        "confirm-order"
+      ]
+    },
+    {
+      "id": "P09",
+      "lang": "mix",
+      "input": {
+        "text": "小店結帳畫面 subtotal 要搭配查詢失敗重試，手機用"
+      },
+      "allowed": [
+        "market-cart",
+        "filters"
+      ],
+      "needs": [
+        "fee-breakdown",
+        "retry"
+      ]
+    },
+    {
+      "id": "P10",
+      "lang": "zh",
+      "input": {
+        "text": "攝影作品集需要打開作品，關閉後回到縮圖"
+      },
+      "allowed": [
+        "folio"
+      ],
+      "needs": [
+        "browse-series",
+        "return-focus"
+      ]
+    },
+    {
+      "id": "P11",
+      "lang": "en",
+      "input": {
+        "text": "Portfolio lightbox with an artist statement and missing image alternative"
+      },
+      "allowed": [
+        "folio"
+      ],
+      "needs": [
+        "browse-series",
+        "read-story",
+        "image-fallback"
+      ]
+    },
+    {
+      "id": "P12",
+      "lang": "mix",
+      "input": {
+        "text": "手機上的作品集應有創作故事與 commission 入口"
+      },
+      "allowed": [
+        "folio",
+        "studio"
+      ],
+      "needs": [
+        "read-story",
+        "find-contact"
+      ]
+    },
+    {
+      "id": "P13",
+      "lang": "zh",
+      "input": {
+        "text": "花藝工作室的官網如何展示服務方案並引導聯絡"
+      },
+      "allowed": [
+        "studio"
+      ],
+      "needs": [
+        "discover-services"
+      ]
+    },
+    {
+      "id": "P14",
+      "lang": "en",
+      "input": {
+        "text": "Brand site for a studio with a contact form and form validation"
+      },
+      "allowed": [
+        "studio"
+      ],
+      "needs": [
+        "send-inquiry",
+        "keep-fields"
+      ]
+    },
+    {
+      "id": "P15",
+      "lang": "mix",
+      "input": {
+        "text": "服務導覽之後送出詢問，keep input，欄位出錯怎麼辦"
+      },
+      "allowed": [
+        "studio"
+      ],
+      "needs": [
+        "discover-services",
+        "send-inquiry",
+        "keep-fields"
+      ]
+    },
+    {
+      "id": "P16",
+      "lang": "zh",
+      "input": {
+        "text": "團隊設定首次進入的空狀態，邀請夥伴時指定角色"
+      },
+      "allowed": [
+        "team-setup"
+      ],
+      "needs": [
+        "empty-team",
+        "invite-member",
+        "role-access"
+      ]
+    },
+    {
+      "id": "P17",
+      "lang": "en",
+      "input": {
+        "text": "SaaS onboarding, roles and permissions when adding a member"
+      },
+      "allowed": [
+        "team-setup"
+      ],
+      "needs": [
+        "role-access"
+      ]
+    },
+    {
+      "id": "P18",
+      "lang": "mix",
+      "input": {
+        "text": "新團隊 invite members，返回修改要保留選項"
+      },
+      "allowed": [
+        "team-setup",
+        "exhibition",
+        "market-cart"
+      ],
+      "needs": [
+        "invite-member",
+        "restore-choice"
+      ]
+    },
+    {
+      "id": "P19",
+      "lang": "zh",
+      "input": {
+        "text": "對話工具要停止生成，避免丟掉草稿，保留草稿"
+      },
+      "allowed": [
+        "assistant"
+      ],
+      "needs": [
+        "stop-stream",
+        "keep-draft"
+      ]
+    },
+    {
+      "id": "P20",
+      "lang": "en",
+      "input": {
+        "text": "AI chat stop generating and regenerate, show citations"
+      },
+      "allowed": [
+        "assistant"
+      ],
+      "needs": [
+        "stop-stream",
+        "regenerate",
+        "show-sources"
+      ]
+    },
+    {
+      "id": "P21",
+      "lang": "mix",
+      "input": {
+        "text": "桌面 AI 對話要看來源及保留草稿，旁邊能多選檔案"
+      },
+      "allowed": [
+        "assistant",
+        "file-desk"
+      ],
+      "needs": [
+        "show-sources",
+        "keep-draft",
+        "multi-select"
+      ]
+    },
+    {
+      "id": "P22",
+      "lang": "zh",
+      "input": {
+        "text": "在檔案總管切換面板，需要保留選取並批次刪除"
+      },
+      "allowed": [
+        "file-desk"
+      ],
+      "needs": [
+        "change-panel",
+        "multi-select",
+        "trash-files"
+      ]
+    },
+    {
+      "id": "P23",
+      "lang": "en",
+      "input": {
+        "text": "File manager, move to trash and undo a batch delete"
+      },
+      "allowed": [
+        "file-desk"
+      ],
+      "needs": [
+        "trash-files",
+        "undo"
+      ]
+    },
+    {
+      "id": "P24",
+      "lang": "mix",
+      "input": {
+        "text": "桌面工具要複選、switch folders 再復原"
+      },
+      "allowed": [
+        "file-desk"
+      ],
+      "needs": [
+        "multi-select",
+        "change-panel",
+        "undo"
+      ]
+    }
+  ],
+  "negatives": [
+    {
+      "id": "N01",
+      "lang": "zh",
+      "input": {
+        "text": "調整伺服器記錄輪替"
+      },
+      "status": "no-match"
+    },
+    {
+      "id": "N02",
+      "lang": "en",
+      "input": {
+        "text": "Normalize a database table"
+      },
+      "status": "no-match"
+    },
+    {
+      "id": "N03",
+      "lang": "mix",
+      "input": {
+        "text": "改 Python API 的時區"
+      },
+      "status": "no-match"
+    },
+    {
+      "id": "N04",
+      "lang": "zh",
+      "input": {
+        "text": "手機畫面，淺色偏暖"
+      },
+      "status": "no-match"
+    },
+    {
+      "id": "N05",
+      "lang": "en",
+      "input": {
+        "text": "Desktop editorial poster with warm tones"
+      },
+      "status": "no-match"
+    },
+    {
+      "id": "N06",
+      "lang": "mix",
+      "input": {
+        "text": "海報風加上 minimal，沒有互動需求"
+      },
+      "status": "no-match"
+    },
+    {
+      "id": "N07",
+      "lang": "zh",
+      "input": {
+        "text": "已核定報名頁的額滿樣式",
+        "projectRule": true
+      },
+      "status": "project-rule"
+    },
+    {
+      "id": "N08",
+      "lang": "en",
+      "input": {
+        "text": "Keep the existing checkout subtotal logic",
+        "projectRule": true
+      },
+      "status": "project-rule"
+    },
+    {
+      "id": "N09",
+      "lang": "mix",
+      "input": {
+        "text": "照既定規範製作 retry 按鈕",
+        "projectRule": true
+      },
+      "status": "project-rule"
+    },
+    {
+      "id": "N10",
+      "lang": "zh",
+      "input": {
+        "text": "不要參考案例，修復手機篩選",
+        "skip": true
+      },
+      "status": "skipped"
+    },
+    {
+      "id": "N11",
+      "lang": "en",
+      "input": {
+        "text": "Skip examples on this desktop chat interface",
+        "skip": true
+      },
+      "status": "skipped"
+    },
+    {
+      "id": "N12",
+      "lang": "mix",
+      "input": {
+        "text": "不要查範例，照原版 invite members",
+        "skip": true
+      },
+      "status": "skipped"
+    }
+  ]
+}

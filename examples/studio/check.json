@@ -1,0 +1,30 @@
+{
+  "files": ["examples/studio/index.html", "examples/studio/style.css", "examples/studio/app.js"],
+  "sizes": [
+    [390, 844],
+    [1440, 900]
+  ],
+  "cases": [
+    {
+      "id": "inquire",
+      "path": "examples/studio/index.html",
+      "see": ["header", "h1"],
+      "steps": [
+        ["tabTo", "#discover"],
+        ["press", "#discover", "Enter"],
+        ["visible", "#services:target"],
+        ["click", "[data-kind=\"table\"]"],
+        ["visible", "#contact:target"],
+        ["value", "#kind", "table"],
+        ["fill", "#place", "南風小館"],
+        ["click", "button"],
+        ["text", "#error", "請填寫場地與需求。"],
+        ["value", "#place", "南風小館"],
+        ["visible", "#idea:focus"],
+        ["fill", "#idea", "二樓長桌，八人晚餐"],
+        ["click", "button"],
+        ["text", "#result", "已完成模擬詢問・餐桌佈置，未寄送。"]
+      ]
+    }
+  ]
+}

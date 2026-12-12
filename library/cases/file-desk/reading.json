@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "<nav",
+    "how": "查看兩個資料夾與空的已選清單。"
+  },
+  "selected": {
+    "anchor": "check.checked = selected",
+    "how": "在提案文件勾夏季提案，再切換至視覺素材勾海岸線。"
+  },
+  "trash": {
+    "anchor": "find('#trash').onclick",
+    "how": "切回提案文件，按移到回收區。"
+  },
+  "undo": {
+    "anchor": "find('#undo').onclick",
+    "how": "移除後按復原上次移除，再到兩邊確認。"
+  },
+  "empty": {
+    "anchor": "const visible = present",
+    "how": "在提案文件勾選三項，再移到回收區。"
+  }
+}

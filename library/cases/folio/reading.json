@@ -1,0 +1,26 @@
+{
+  "start": {
+    "anchor": "class=\"works\"",
+    "how": "開啟頁面，按時間順序閱讀三幅作品。"
+  },
+  "detail": {
+    "anchor": "dialog.showModal",
+    "how": "按 Tab 到第一幅作品並按 Enter。"
+  },
+  "story": {
+    "anchor": "function show",
+    "how": "打開第一幅作品，按下一幅。"
+  },
+  "return": {
+    "anchor": "dialog.close",
+    "how": "進入作品，按回到作品集或 Escape。"
+  },
+  "contact": {
+    "anchor": "id=\"contact\"",
+    "how": "在頁首按委託創作。"
+  },
+  "fallback": {
+    "anchor": "function frame",
+    "how": "此入口模擬缺圖。按第一幅，確認替代文字和故事。"
+  }
+}

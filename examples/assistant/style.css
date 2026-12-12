@@ -1,0 +1,50 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5fa;color:#232039;font:16px/1.7 "Microsoft JhengHei",system-ui,sans-serif}
+header,.brand,.bar,h2{display:flex;align-items:center;gap:12px}
+header,.bar{justify-content:space-between}
+header{padding:17px 4.5%;border-bottom:1px solid #e0dfe7;background:#fff}
+.brand{font-size:21px;font-weight:bold}
+svg{width:36px}
+.badge{color:#49425d;font-size:14px;border-radius:24px;background:#eeecf6;padding:4px 14px}
+main{width:min(1190px,92%);margin:4vh auto;display:grid;grid-template-columns:27% 1fr;gap:4%}
+aside{padding:32px 0;color:#534e6c}
+.tag{font-size:14px;font-weight:600;color:#6746bb;margin:0;letter-spacing:.08em}
+h1{font-size:clamp(21px,2.2vw,30px);color:#19122e;line-height:1.25;margin:10px 0}
+aside p{margin:0 0 1em}
+summary{cursor:pointer;font-weight:600;padding:10px 0;color:#4b358e}
+#notes{border-top:1px solid #dddae7}
+#notes div{border-left:3px solid #cbc2ec;padding-left:14px;margin:1em 0;font-size:15px}
+#notes div p{margin:.2em 0}
+section{display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(540px,76vh,770px);padding:clamp(22px,3vw,44px);background:white;border:1px solid #dedbea;border-radius:22px;min-width:0}
+.right{margin:0 0 1.6em auto;background:#efecfa;border-radius:18px 18px 3px 18px;padding:13px 20px;width:fit-content;max-width:85%;overflow-wrap:anywhere;white-space:pre-wrap}
+h2{margin:0;font-size:17px}
+h2 span{background:#603ebb;color:white;text-align:center;border-radius:10px;font:25px/36px system-ui;width:36px}
+#reply{white-space:pre-line}
+#status{font-size:14px;color:#534a6d}
+#source{border-top:1px solid #dedbea;font-size:15px}
+#citation{padding:10px 18px;background:#f5f3fb;margin:0 0 10px}
+button,textarea{font:inherit;color:inherit}
+button{white-space:nowrap;cursor:pointer;background:#f3f1fa;color:#5136a0;border:0;border-radius:9px;font-weight:600;font-size:15px;padding:10px 15px}
+button:hover{box-shadow:inset 0 0 0 2px #9981dc}
+form{padding:16px;border-radius:16px;border:1px solid #aaa4c2;box-shadow:0 4px 12px #3218650a;margin-top:28px}
+form:focus-within{border-color:#7350ce}
+label,small{font-size:14px;color:#615979}
+textarea{display:block;resize:vertical;border:none;width:100%;padding:6px 0;margin:4px 0 10px}
+#send,#stop{background:#5835ae;color:#fff}
+#stop{background:#30274d}
+:focus-visible{outline:3px solid #057d89;outline-offset:3px}
+@media(max-width:750px){
+  header{padding:11px 5%}
+  main{display:block;margin:0 auto 12px}
+  section{min-height:0;padding:20px 5%;border-radius:14px}
+  aside{padding:13px 3% 6px}
+  h1{font-size:21px;margin:0 0 4px}
+  .tag,aside>p{display:none}
+  #notes{border:none}
+  summary{font-size:14px;padding:7px 0}
+  form{margin-top:18px;padding:12px}
+  .bar{gap:6px}
+  .bar small{font-size:13px}
+  .right{max-width:95%;margin-bottom:1em}
+  button{padding:9px 12px}
+}
