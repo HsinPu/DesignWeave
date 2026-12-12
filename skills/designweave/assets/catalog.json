@@ -1,0 +1,459 @@
+[
+  {
+    "id": "poster",
+    "category": "風格",
+    "title": "展覽海報",
+    "tasks": [
+      "建立"
+    ],
+    "keywords": [
+      "海報",
+      "主視覺",
+      "展覽"
+    ],
+    "aliases": [
+      "美術館",
+      "策展",
+      "藝廊",
+      "poster",
+      "exhibition"
+    ],
+    "advice": "先以一個關鍵圖像建立展覽識別，讓展名和日期能獨立閱讀。窄版將報名動作接在識別資訊之後。",
+    "limit": "密集業務工具不宜讓大圖推遠主要動作。",
+    "source": "DesignWeave 原創 · 案例 B 主視覺與兩組匿名評語",
+    "reviewed": "2026-12-12",
+    "license": "MIT"
+  },
+  {
+    "id": "admin",
+    "category": "風格",
+    "title": "後台資訊密度",
+    "tasks": [
+      "建立",
+      "修改"
+    ],
+    "keywords": [
+      "後台",
+      "儀表板"
+    ],
+    "aliases": [
+      "管理介面",
+      "管理台",
+      "營運台",
+      "dashboard",
+      "admin"
+    ],
+    "advice": "先列操作者的高頻任務，再沿著掃讀方向安排查詢、結果數、批次動作與資料列，固定數字對齊。",
+    "limit": "避免為填滿區域新增沒有決策價值的指標。",
+    "source": "DesignWeave 原創 · 案例 C 查詢流程",
+    "reviewed": "2026-12-12",
+    "license": "MIT"
+  },
+  {
+    "id": "booking",
+    "category": "產業",
+    "title": "展覽預約",
+    "tasks": [
+      "建立",
+      "修改"
+    ],
+    "keywords": [
+      "預約",
+      "場次",
+      "票種"
+    ],
+    "aliases": [
+      "票券",
+      "訂票",
+      "選票",
+      "售票",
+      "booking",
+      "ticket"
+    ],
+    "advice": "將場次與票種拆成有標題的群組。從核對返回應保留選擇，完成前重驗當前有效場次、票價與張數。",
+    "limit": "靜態範例無法處理多人同時搶票。",
+    "source": "DesignWeave 原創 · 案例 B 票券操作",
+    "reviewed": "2026-12-12",
+    "license": "MIT"
+  },
+  {
+    "id": "checkout",
+    "category": "產業",
+    "title": "結帳核對",
+    "tasks": [
+      "建立",
+      "審查"
+    ],
+    "keywords": [
+      "結帳",
+      "運費"
+    ],
+    "aliases": [
+      "購物車",
+      "付款",
+      "購物袋",
+      "checkout",
+      "cart"
+    ],
+    "advice": "在最後送出前列出商品、數量、費用與總額。提供回到欄位更正的方法，避免重複送出。",
+    "limit": "測試只使用隔離資料及模擬提交。",
+    "source": "DesignWeave 原創 · 案例 D 結帳表單與原創延伸建議",
+    "reviewed": "2026-12-12",
+    "license": "MIT"
+  },
+  {
+    "id": "contrast",
+    "category": "色彩",
+    "title": "提示文字的前景與背景",
+    "tasks": [
+      "建立",
+      "修改",
+      "審查"
+    ],
+    "keywords": [
+      "對比",
+      "提示文字"
+    ],
+    "aliases": [
+      "太淡",
+      "看不清",
+      "灰字",
+      "輔助文字",
+      "說明字",
+      "對比度",
+      "contrast",
+      "readability"
+    ],
+    "advice": "在實際表面上量測前景及背景，納入父層透明度。淺色底可用深色文字，保留層級靠字重與間距，避免把整段透明化。分別檢查深色主題和小字。",
+    "limit": "高反差背景圖要另測最亮和最暗區塊，純色比值無法代表整張圖。",
+    "source": "DesignWeave 原創 · 案例 B 匿名評審指出輔助字偏淡",
+    "reviewed": "2026-12-12",
+    "license": "MIT"
+  },
+  {
+    "id": "theme",
+    "category": "色彩",
+    "title": "明暗主題",
+    "tasks": [
+      "建立",
+      "修改"
+    ],
+    "keywords": [
+      "深色模式",
+      "主題"
+    ],
+    "aliases": [
+      "夜間模式",
+      "暗色",
+      "亮色",
+      "配色",
+      "dark mode",
+      "theme"
+    ],
+    "advice": "定義表面、文字、邊線、焦點與動作的語意變數。測試切換時查詢內容、捲動位置和焦點是否仍在。",
+    "limit": "已有明確品牌色時先檢查專案覆寫。",
+    "source": "DesignWeave 原創 · 案例 C 雙主題",
+    "reviewed": "2026-12-12",
+    "license": "MIT"
+  },
+  {
+    "id": "type",
+    "category": "字體",
+    "title": "繁中排印",
+    "tasks": [
+      "建立",
+      "審查"
+    ],
+    "keywords": [
+      "字體",
+      "字型",
+      "標點"
+    ],
+    "aliases": [
+      "繁中",
+      "破行",
+      "換行禁則",
+      "排印",
+      "typography",
+      "font"
+    ],
+    "advice": "以繁中、英文和數字混排的真實長標題檢查行高與邊界。優先使用可用的本機字體與後備字體，讓文字能放大。",
+    "limit": "繁中與日文字形不同，系統字體在各平台需另驗。",
+    "source": "DesignWeave 原創 · 案例 A 長標題及案例 B 海報",
+    "reviewed": "2026-12-12",
+    "license": "MIT"
+  },
+  {
+    "id": "wrap",
+    "category": "版型",
+    "title": "窄版操作列",
+    "tasks": [
+      "建立",
+      "修改"
+    ],
+    "keywords": [
+      "操作列",
+      "溢出"
+    ],
+    "aliases": [
+      "跑版",
+      "推到畫面外",
+      "擠出",
+      "超出",
+      "畫面外",
+      "容器寬度",
+      "工具列",
+      "toolbar",
+      "overflow",
+      "responsive"
+    ],
+    "advice": "先追查容器最小寬度。允許文字欄收縮、標題換行，需要時讓主要動作移到下一列。量測未捲動的位置和所有引用頁。",
+    "limit": "長表格可考慮可聚焦的區域捲動。",
+    "source": "DesignWeave 原創 · 案例 A 手機匯出及桌面保護",
+    "reviewed": "2026-12-12",
+    "license": "MIT"
+  },
+  {
+    "id": "table",
+    "category": "版型",
+    "title": "長表格",
+    "tasks": [
+      "修改",
+      "審查"
+    ],
+    "keywords": [
+      "表格",
+      "欄標"
+    ],
+    "aliases": [
+      "資料表",
+      "大量資料",
+      "很多欄",
+      "大量列",
+      "長清單",
+      "data table",
+      "table"
+    ],
+    "advice": "讓欄名與資料維持關聯。必要時在有名稱、能聚焦的區域內捲動，保留頁面其他部分的正常寬度。",
+    "limit": "固定表頭不可遮住可聚焦內容。",
+    "source": "DesignWeave 原創 · 案例 C 80 筆長表格",
+    "reviewed": "2026-12-12",
+    "license": "MIT"
+  },
+  {
+    "id": "filters",
+    "category": "元件",
+    "title": "篩選工具",
+    "tasks": [
+      "修改"
+    ],
+    "keywords": [
+      "篩選",
+      "搜尋條件"
+    ],
+    "aliases": [
+      "過濾",
+      "關鍵字",
+      "查詢條件",
+      "縮小範圍",
+      "filter",
+      "search"
+    ],
+    "advice": "比較新舊流程時固定輸入。除步數外核對每個回傳識別碼和次序。取消應還原已套用條件。",
+    "limit": "只比較筆數會漏掉錯誤的資料。",
+    "source": "DesignWeave 原創 · 案例 C 查詢與取消",
+    "reviewed": "2026-12-12",
+    "license": "MIT"
+  },
+  {
+    "id": "unavailable",
+    "category": "元件",
+    "title": "額滿與不可用",
+    "tasks": [
+      "建立",
+      "修改",
+      "審查"
+    ],
+    "keywords": [
+      "額滿",
+      "不可用"
+    ],
+    "aliases": [
+      "已滿",
+      "售罄",
+      "缺貨",
+      "停用",
+      "禁用",
+      "無法選擇",
+      "sold out",
+      "disabled"
+    ],
+    "advice": "保留日期和時間的完整文字，另外標明額滿。用虛線邊框區隔，移除穿過內容的刪除線，維持足夠文字對比和不透明度。同步檢查控制項確實不能送出。",
+    "limit": "既定視覺規則優先。只改配色不能防止實際提交。",
+    "source": "DesignWeave 原創 · 案例 B 場次及匿名評審",
+    "reviewed": "2026-12-12",
+    "license": "MIT"
+  },
+  {
+    "id": "feedback",
+    "category": "元件",
+    "title": "失敗後復原",
+    "tasks": [
+      "建立",
+      "修改"
+    ],
+    "keywords": [
+      "重試",
+      "取消",
+      "載入"
+    ],
+    "aliases": [
+      "錯誤",
+      "查詢失敗",
+      "沒有資料",
+      "空狀態",
+      "恢復",
+      "retry",
+      "loading",
+      "empty state"
+    ],
+    "advice": "等待時保留舊結果並說明狀態，失敗後保留輸入與重試入口。取消後的遲到回應不應覆蓋使用者的新選擇。",
+    "limit": "資料可能過期時應明示最後更新時間或版本。",
+    "source": "DesignWeave 原創 · 案例 C 延遲回應",
+    "reviewed": "2026-12-12",
+    "license": "MIT"
+  },
+  {
+    "id": "motion",
+    "category": "動效",
+    "title": "減少動畫",
+    "tasks": [
+      "建立",
+      "修改"
+    ],
+    "keywords": [
+      "動畫",
+      "動效"
+    ],
+    "aliases": [
+      "動態",
+      "轉場",
+      "減少動態",
+      "位移",
+      "晃動",
+      "animation",
+      "reduced motion",
+      "transition"
+    ],
+    "advice": "預設以即時狀態傳達結果，只在使用者允許動態時增加短暫過渡。切到減少動態後，核對等待與完成提示仍然可讀。",
+    "limit": "不要讓工作流程依賴動畫結束事件。",
+    "source": "DesignWeave 原創 · 案例 C 按鈕過渡",
+    "reviewed": "2026-12-12",
+    "license": "MIT"
+  },
+  {
+    "id": "focus",
+    "category": "無障礙",
+    "title": "鍵盤焦點",
+    "tasks": [
+      "修改",
+      "審查"
+    ],
+    "keywords": [
+      "鍵盤",
+      "焦點"
+    ],
+    "aliases": [
+      "滑鼠",
+      "跳過",
+      "tab",
+      "enter",
+      "focus",
+      "keyboard"
+    ],
+    "advice": "從頁面起點依序走 Tab 路徑，核對焦點可見、未被遮擋且能操作。切換步驟後把焦點帶到銜接內容。",
+    "limit": "自訂控制項另驗方向鍵或空白鍵。只靠樣式檢查無法保證輔具體驗。",
+    "source": "DesignWeave 原創 · 案例 D 按鈕與案例 B 核對步驟",
+    "reviewed": "2026-12-12",
+    "license": "MIT"
+  },
+  {
+    "id": "labels",
+    "category": "無障礙",
+    "title": "表單標籤",
+    "tasks": [
+      "建立",
+      "審查"
+    ],
+    "keywords": [
+      "標籤",
+      "表單"
+    ],
+    "aliases": [
+      "輸入框",
+      "名稱",
+      "讀屏",
+      "螢幕閱讀器",
+      "label",
+      "accessible name"
+    ],
+    "advice": "確認 label 的目標唯一，點擊標籤會聚焦正確欄位，輸入框名稱與畫面相符。保留可見文字，避免只靠 placeholder。",
+    "limit": "複合欄位另查群組說明和對應錯誤。",
+    "source": "DesignWeave 原創 · 案例 D 電郵標籤關聯",
+    "reviewed": "2026-12-12",
+    "license": "MIT"
+  },
+  {
+    "id": "clip",
+    "category": "反例",
+    "title": "裁切掩蓋問題",
+    "tasks": [
+      "修改",
+      "審查"
+    ],
+    "keywords": [
+      "裁切",
+      "遮罩"
+    ],
+    "aliases": [
+      "截斷",
+      "遮住",
+      "省略號",
+      "被擋住",
+      "隱藏溢出",
+      "clipping",
+      "ellipsis"
+    ],
+    "advice": "若內容被推出畫面，先移除不必要的固定寬度或不換行限制。檢查祖先裁切、元素命中及實際操作結果。",
+    "limit": "裝飾圖案可在容器內裁切，必要資訊要保持可取得。",
+    "source": "DesignWeave 原創 · 案例 A 透明遮罩與溢出",
+    "reviewed": "2026-12-12",
+    "license": "MIT"
+  },
+  {
+    "id": "memory",
+    "category": "反例",
+    "title": "局部例外誤套全站",
+    "tasks": [
+      "整理",
+      "修改"
+    ],
+    "keywords": [
+      "局部例外",
+      "設計規範"
+    ],
+    "aliases": [
+      "人工註解",
+      "共用規則",
+      "跨頁",
+      "設計文件",
+      "design.md",
+      "design system"
+    ],
+    "advice": "先沿引用查共用元件。將專屬狀態限定在原頁，記下依據、例外與適用範圍，更新前先看差異。",
+    "limit": "衝突未釐清或唯讀任務時不自動回寫。",
+    "source": "DesignWeave 原創 · 案例 E 操作列對照",
+    "reviewed": "2026-12-12",
+    "license": "MIT"
+  }
+]

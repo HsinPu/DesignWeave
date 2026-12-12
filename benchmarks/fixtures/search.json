@@ -1,0 +1,292 @@
+[
+  {
+    "group": "development",
+    "query": "後台篩選一次完成",
+    "accept": [
+      "filters",
+      "admin"
+    ],
+    "projectRule": false
+  },
+  {
+    "group": "development",
+    "query": "管理介面大量資料",
+    "accept": [
+      "admin",
+      "table"
+    ],
+    "projectRule": false
+  },
+  {
+    "group": "development",
+    "query": "選擇額滿場次",
+    "accept": [
+      "booking",
+      "unavailable"
+    ],
+    "projectRule": false
+  },
+  {
+    "group": "development",
+    "query": "提示文字缺乏對比",
+    "accept": [
+      "contrast"
+    ],
+    "projectRule": false
+  },
+  {
+    "group": "development",
+    "query": "鍵盤焦點位置不明",
+    "accept": [
+      "focus"
+    ],
+    "projectRule": false
+  },
+  {
+    "group": "development",
+    "query": "避免用裁切遮掩標題",
+    "accept": [
+      "clip",
+      "wrap"
+    ],
+    "projectRule": false
+  },
+  {
+    "group": "development",
+    "query": "結帳送出前複核",
+    "accept": [
+      "checkout"
+    ],
+    "projectRule": false
+  },
+  {
+    "group": "development",
+    "query": "購物車要顯示運費",
+    "accept": [
+      "checkout"
+    ],
+    "projectRule": false
+  },
+  {
+    "group": "development",
+    "query": "減少動畫",
+    "accept": [
+      "motion"
+    ],
+    "projectRule": false
+  },
+  {
+    "group": "development",
+    "query": "展覽海報",
+    "accept": [
+      "poster"
+    ],
+    "projectRule": false
+  },
+  {
+    "group": "development",
+    "query": "表格在手機溢出",
+    "accept": [
+      "table",
+      "wrap"
+    ],
+    "projectRule": false
+  },
+  {
+    "group": "development",
+    "query": "繁中標點",
+    "accept": [
+      "type"
+    ],
+    "projectRule": false
+  },
+  {
+    "group": "development",
+    "query": "品牌字型",
+    "accept": [
+      "type"
+    ],
+    "projectRule": false
+  },
+  {
+    "group": "development",
+    "query": "只讀檢查錯誤標籤",
+    "accept": [
+      "labels"
+    ],
+    "projectRule": false
+  },
+  {
+    "group": "development",
+    "query": "撰寫資料庫遷移",
+    "accept": [],
+    "projectRule": false
+  },
+  {
+    "group": "development",
+    "query": "解壓 tar 檔",
+    "accept": [],
+    "projectRule": false
+  },
+  {
+    "group": "development",
+    "query": "夜間模式",
+    "accept": [],
+    "projectRule": true
+  },
+  {
+    "group": "development",
+    "query": "報表操作列",
+    "accept": [
+      "wrap",
+      "memory"
+    ],
+    "projectRule": false
+  },
+  {
+    "group": "development",
+    "query": "保留局部例外",
+    "accept": [
+      "memory"
+    ],
+    "projectRule": false
+  },
+  {
+    "group": "development",
+    "query": "查詢失敗重試",
+    "accept": [
+      "feedback"
+    ],
+    "projectRule": false
+  },
+  {
+    "group": "development",
+    "query": "USB 裝置驅動",
+    "accept": [],
+    "projectRule": false
+  },
+  {
+    "group": "reserve",
+    "query": "在營運台想快速縮小範圍",
+    "accept": [
+      "filters",
+      "admin"
+    ],
+    "projectRule": false
+  },
+  {
+    "group": "reserve",
+    "query": "售罄票券顏色太淡",
+    "accept": [
+      "unavailable",
+      "booking",
+      "contrast"
+    ],
+    "projectRule": false
+  },
+  {
+    "group": "reserve",
+    "query": "倉儲清單有很多欄",
+    "accept": [
+      "table"
+    ],
+    "projectRule": false
+  },
+  {
+    "group": "reserve",
+    "query": "深色主題的說明字灰到看不清",
+    "accept": [
+      "contrast",
+      "theme"
+    ],
+    "projectRule": false
+  },
+  {
+    "group": "reserve",
+    "query": "手機版 CTA 被推到畫面外",
+    "accept": [
+      "wrap",
+      "clip"
+    ],
+    "projectRule": false
+  },
+  {
+    "group": "reserve",
+    "query": "不要飄移的轉場",
+    "accept": [
+      "motion"
+    ],
+    "projectRule": false
+  },
+  {
+    "group": "reserve",
+    "query": "你可以幫忙調整連線池嗎",
+    "accept": [],
+    "projectRule": false
+  },
+  {
+    "group": "reserve",
+    "query": "別讓使用者要拿滑鼠才能送出",
+    "accept": [
+      "focus",
+      "labels"
+    ],
+    "projectRule": false
+  },
+  {
+    "group": "reserve",
+    "query": "錯誤發生後怎麼找回資料",
+    "accept": [
+      "feedback"
+    ],
+    "projectRule": false
+  },
+  {
+    "group": "reserve",
+    "query": "強制套用亮色",
+    "accept": [
+      "theme"
+    ],
+    "projectRule": true
+  },
+  {
+    "group": "reserve",
+    "query": "維護一個 Go 工具",
+    "accept": [],
+    "projectRule": false
+  },
+  {
+    "group": "reserve",
+    "query": "TICKET SELECTOR sold out",
+    "accept": [
+      "booking",
+      "unavailable"
+    ],
+    "projectRule": false
+  },
+  {
+    "group": "reserve",
+    "query": "typography 中文破行",
+    "accept": [
+      "type",
+      "wrap"
+    ],
+    "projectRule": false
+  },
+  {
+    "group": "reserve",
+    "query": "桌面版的商品列表要如何付款",
+    "accept": [
+      "checkout"
+    ],
+    "projectRule": false
+  },
+  {
+    "group": "reserve",
+    "query": "設計規範裡的人工註解",
+    "accept": [
+      "memory"
+    ],
+    "projectRule": false
+  }
+]

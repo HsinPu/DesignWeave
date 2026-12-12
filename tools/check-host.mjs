@@ -1,50 +1,106 @@
-import { spawn } from 'node:child_process'
-import { createInterface } from 'node:readline'
-import { mkdtemp, cp, mkdir, rm } from 'node:fs/promises'
-import { join, resolve } from 'node:path'
-import { tmpdir } from 'node:os'
+import {spawn,execFileSync} from 'node:child_process'
+import {createInterface} from 'node:readline'
+import {mkdtemp,mkdir,rm,realpath,writeFile,readFile,cp} from 'node:fs/promises'
+import {join,resolve,dirname,basename} from 'node:path'
 import assert from 'node:assert/strict'
+import {once} from 'node:events'
+import {manage} from './install.mjs'
+import {probe} from './probe.mjs'
 
-// Only query skills/list. No model call, user account, or changes to the real Codex home.
-const home=await mkdtemp(join(tmpdir(),'designweave-host-'))
+await mkdir('.artifacts',{recursive:true})
+const base=await realpath('.artifacts')
+const home=await mkdtemp(join(base,'designweave-host-'))
 const project=join(home,'project')
-const source=resolve(process.argv[2] || 'skills/designweave')
-const dest=join(project,'.agents','skills','designweave')
-await mkdir(project)
-await cp(source,dest,{recursive:true})
-const child=spawn('codex',['app-server','--stdio'],{
-  cwd:project,windowsHide:true,env:{...process.env,CODEX_HOME:home},
-  stdio:['pipe','pipe','ignore']
-})
-const closed=new Promise((resolve,reject)=>{child.on('close',resolve);child.on('error',reject)})
-const timeout=setTimeout(()=>child.kill(),25000)
-const send=obj=>child.stdin.write(JSON.stringify({jsonrpc:'2.0',...obj})+'\n')
-try {
-  const lines=createInterface({input:child.stdout})
-  send({method:'initialize',id:1,params:{clientInfo:{name:'designweave_test',version:'1.0.0'}}})
-  let found=false
-  for await (const line of lines) {
-    const msg=JSON.parse(line)
-    if (msg.error) throw Error(msg.error.message)
-    if (msg.id===1) {
-      send({method:'initialized'})
-      send({id:2,method:'skills/list',params:{cwds:[project],forceReload:true}})
+const env=Object.fromEntries(Object.entries(process.env).filter(([key])=>
+  /^(path|pathext|systemroot|comspec|temp|tmp|programdata|windir|localappdata|appdata|userprofile|home|lang)$/i.test(key)))
+env.CODEX_HOME=home
+const options={cwd:project,windowsHide:true,env}
+async function discover(dest,expected) {
+  const child=spawn('codex',['app-server','--stdio'],{...options,stdio:['pipe','pipe','ignore']})
+  const closed=once(child,'close').catch(()=>{})
+  child.stdin.on('error',()=>{})
+  const timeout=setTimeout(()=>child.kill(),25000)
+  const send=obj=>child.stdin.write(JSON.stringify({jsonrpc:'2.0',...obj})+'\n')
+  try {
+    const lines=createInterface({input:child.stdout})
+    send({method:'initialize',id:1,params:{clientInfo:{name:'designweave_test',version:'1.0.0'}}})
+    for await (const line of lines) {
+      const msg=JSON.parse(line)
+      if (msg.error) throw Error(msg.error.message)
+      if (msg.id===1) {
+        send({method:'initialized'})
+        send({id:2,method:'skills/list',params:{cwds:[project],forceReload:true}})
+      }
+      if (msg.id===2) {
+        const item=msg.result.data[0]
+        const found=item.skills.filter(s=>s.name==='designweave' && resolve(s.path)===join(dest,'SKILL.md'))
+        assert.equal(found.length,expected?1:0,JSON.stringify({errors:item.errors,names:item.skills.map(s=>s.name)}))
+        if(expected) {
+          assert.ok(found[0].enabled)
+          assert.equal(found[0].scope,'repo')
+          assert.equal(found[0].interface.displayName,'DesignWeave')
+        }
+        console.log('Codex skills/list:',found.length?'enabled project skill':'removed')
+        return
+      }
     }
-    if (msg.id===2) {
-      const item=msg.result.data[0]
-      const skill=item.skills.find(s=>s.name==='designweave' && resolve(s.path)===join(dest,'SKILL.md'))
-      assert.ok(skill,JSON.stringify({errors:item.errors,names:item.skills.map(s=>s.name)}))
-      assert.ok(skill.enabled)
-      assert.equal(skill.interface.displayName,'DesignWeave')
-      console.log('Codex skills/list:',skill.name,skill.scope,skill.enabled)
-      found=true
-      break
-    }
+    throw Error('Codex did not return skills/list')
+  } finally {
+    child.stdin.end()
+    await closed
+    clearTimeout(timeout)
   }
-  assert.ok(found,'Codex did not return skills/list')
+}
+try {
+  await mkdir(project)
+  const cli=execFileSync('codex',['--version'],{...options,encoding:'utf8'}).trim()
+  console.log(cli)
+  const doc=join(project,'DESIGN.md')
+  await writeFile(doc,'# 保留原有規範\n')
+  const {target,version}=await manage('install',project)
+  let react
+  if(process.argv.includes('--react')){
+    const {prepare}=await import('../benchmarks/react/prepare.mjs')
+    react=await prepare(project)
+  }
+  await discover(target,true)
+  const requests=await probe(options,target)
+  const suggestions=JSON.parse(execFileSync(process.execPath,[join(target,'scripts','search.mjs'),'額滿'],{...options,encoding:'utf8'}))
+  assert.ok(suggestions.results.some(row=>row.id==='unavailable'))
+  const rule={id:'test',scope:'報表',rule:'有標題',source:'專案決議',exceptions:'無'}
+  await writeFile(join(project,'rule.json'),JSON.stringify(rule))
+  const preview=execFileSync(process.execPath,[join(target,'scripts','design.mjs'),'DESIGN.md','rule.json'],{...options,encoding:'utf8'})
+  assert.match(preview,/^preview/)
+  await cp('examples/ledger',join(project,'examples/ledger'),{recursive:true})
+  const check=join(target,'scripts','check.mjs')
+  for(const args of [['capture','initial'],['verify','final','initial']]) {
+    execFileSync(process.execPath,[check,args[0],'examples/ledger/check.json',...args.slice(1)],
+      {...options,encoding:'utf8',timeout:90000})
+  }
+  if(react){
+    for(const args of [['capture','client-initial'],['verify','client-final','client-initial']]){
+      execFileSync(process.execPath,[check,args[0],'client/plan.json',...args.slice(1)],{...options,encoding:'utf8',timeout:60000})
+    }
+    const client=JSON.parse(await readFile(join(project,'client-final/report.json'),'utf8'))
+    assert.equal(client.status,'passed')
+    assert.equal(client.cases.length,4)
+    react={...react,checks:client.cases.map(({key,status})=>({key,status}))}
+  }
+  await manage('remove',project)
+  await discover(target,false)
+  assert.equal(await readFile(doc,'utf8'),'# 保留原有規範\n')
+  const report=JSON.parse(await readFile(join(project,'final','report.json'),'utf8'))
+  assert.equal(report.status,'passed')
+  assert.equal(report.cases.length,12)
+  const record={version,cli,node:process.version,platform:process.platform,
+    scope:'Codex CLI in isolated project. Fixed localhost response, no inference. Verify only the complete Markdown body sent on the first request. Later selection is unknown.',
+    requests,react,search:true,preview:true,chromium:report.browser,browserChecks:report.cases.length,
+    removed:true,retained:['DESIGN.md','final/report.json']}
+  const file=join('.artifacts',basename(home)+'.json')
+  await writeFile(file,JSON.stringify(record,null,2)+'\n',{flag:'wx'})
+  console.log('Installed helpers and retained project files verified',file)
 } finally {
-  child.stdin.end()
-  await closed
-  clearTimeout(timeout)
-  await rm(home,{recursive:true,force:true,maxRetries:5})
+  const verified=await realpath(home)
+  assert.ok(dirname(verified)===base && basename(verified).startsWith('designweave-host-'))
+  await rm(verified,{recursive:true,force:true,maxRetries:5})
 }

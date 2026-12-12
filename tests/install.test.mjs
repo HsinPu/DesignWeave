@@ -1,0 +1,87 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {mkdtemp,readFile,writeFile,mkdir,rm,realpath,symlink,cp,unlink} from 'node:fs/promises'
+import {basename,dirname,join} from 'node:path'
+import {tmpdir} from 'node:os'
+import {execFileSync} from 'node:child_process'
+import {manage} from '../tools/install.mjs'
+
+async function sandbox(t) {
+  const base=await realpath(tmpdir())
+  const dir=await mkdtemp(join(base,'dw-check-'))
+  t.after(async()=>{
+    const root=await realpath(dir)
+    assert.equal(dirname(root),base)
+    assert.ok(basename(root).startsWith('dw-check-'))
+    await rm(root,{recursive:true,force:true,maxRetries:3})
+  })
+  const project=join(dir,'訂單 範例')
+  await mkdir(project)
+  const target=join(project,'.agents','skills','designweave')
+  return {dir,project,target}
+}
+test('installer: direct CLI, independent resource paths, upgrade, rollback and removal keep project data',async t=>{
+  const {dir,project,target}=await sandbox(t)
+  const originals=['DESIGN.md','README.md','evidence.json']
+  for(const f of originals)await writeFile(join(project,f),'keep '+f)
+  const cli=action=>JSON.parse(execFileSync(process.execPath,['tools/install.mjs',action,project],{encoding:'utf8'}))
+  assert.equal(cli('status').status,'absent')
+  const installed=cli('install')
+  assert.equal(installed.status,'installed')
+  assert.equal(cli('install').status,'unchanged')
+  const output=JSON.parse(execFileSync(process.execPath,[join(target,'scripts/search.mjs'),'營運台'],{encoding:'utf8',cwd:dir}))
+  assert.equal(output.results[0].id,'admin')
+  const source=join(dir,'future')
+  await cp('skills/designweave',join(source,'skills','designweave'),{recursive:true})
+  const original=await readFile(join(target,'SKILL.md'),'utf8')
+  await writeFile(join(source,'skills','designweave','SKILL.md'),original+'\nFuture version\n')
+  await writeFile(join(source,'package.json'),JSON.stringify({version:'999.0.0'}))
+  await assert.rejects(manage('install',project,source),/upgrade/)
+  assert.equal((await manage('upgrade',project,source)).version,'999.0.0')
+  assert.equal(cli('status').rollback,installed.version)
+  assert.match(await readFile(join(target,'SKILL.md'),'utf8'),/Future version/)
+  await assert.rejects(manage('upgrade',project),/increase/)
+  assert.equal(cli('rollback').version,installed.version)
+  assert.equal(await readFile(join(target,'SKILL.md'),'utf8'),original)
+  await assert.rejects(manage('rollback',project),/No rollback/)
+  assert.equal(cli('remove').status,'removed')
+  assert.equal(cli('remove').status,'absent')
+  assert.equal(cli('status').status,'absent')
+  for(const f of originals) assert.equal(await readFile(join(project,f),'utf8'),'keep '+f)
+})
+test('installer: never overwrite untracked, edited, unexpected or locked content',async t=>{
+  const {project,target}=await sandbox(t)
+  const lock=join(project,'.agents','.designweave.lock')
+  await mkdir(target,{recursive:true})
+  await writeFile(join(target,'SKILL.md'),'handwritten')
+  for(const action of ['install','upgrade','remove'])await assert.rejects(manage(action,project),/Unmanaged/)
+  assert.equal(await readFile(join(target,'SKILL.md'),'utf8'),'handwritten')
+  const second=await sandbox(t)
+  await manage('install',second.project)
+  const note=join(second.target,'important.txt')
+  await writeFile(note,'do not delete')
+  await assert.rejects(manage('remove',second.project),/Unmanaged path/)
+  assert.equal(await readFile(note,'utf8'),'do not delete')
+  await unlink(note)
+  await writeFile(join(second.target,'SKILL.md'),'local edit')
+  await assert.rejects(manage('upgrade',second.project),/Edited/)
+  await assert.rejects(manage('remove',second.project),/Edited/)
+  await writeFile(lock,'busy')
+  await assert.rejects(manage('install',project),/EEXIST/)
+  assert.equal(await readFile(lock,'utf8'),'busy')
+})
+test('installer: refuse directory junctions, including nested resources',async t=>{
+  const {dir,project,target}=await sandbox(t)
+  const other=join(dir,'unrelated')
+  await mkdir(other)
+  const alias=join(project,'.agents')
+  await symlink(other,alias,'junction')
+  await assert.rejects(manage('install',project),/real directory/)
+  await unlink(alias)
+  await manage('install',project)
+  const file=join(target,'references','outside')
+  await symlink(other,file,'junction')
+  await assert.rejects(manage('remove',project),/Unmanaged path/)
+  await unlink(file)
+  assert.equal((await manage('remove',project)).status,'removed')
+})

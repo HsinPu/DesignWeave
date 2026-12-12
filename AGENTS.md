@@ -11,3 +11,5 @@
 - 技能只打包 skills/designweave/，不得混入評分答案。改動後執行 npm run check:host 驗證 Codex 發現能力。模型實驗需另外提供本機服務，禁止提交驗證值。
 - skills/designweave/scripts/check.mjs 為可攜式公開檢查，依使用者專案提供的 Playwright 執行。benchmarks 的瀏覽器斷言與結果不得回傳給參賽模型。
 - 案例 B、C 在 examples/。案例 D、E 的已去識別輸入和回應位於 benchmarks/fixtures/。重跑測試只驗證這批結果，重新抽樣請改用獨立對話與乾淨副本。不要將外部 Skill、測試金鑰或原始模型紀錄寫進 Git。
+- 檢索資料在技能內的 assets/catalog.json。每筆保留類別、來源、日期、適用任務、別名及限制。測量資料與 BM25 留在 benchmarks/。
+- 安裝工具只在指定專案操作。測試使用臨時副本，不改動真實主機設定。npm run check:host -- --react 另需獨立安裝 benchmarks/react 的測試依賴。

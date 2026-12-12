@@ -1,0 +1,817 @@
+{
+  "version": "0.5.0",
+  "node": "v24.15.0",
+  "queryHash": "db74a1ac8663ea1c1fa27da2b076466b87ae6bf872223202584c4f804431fdb1",
+  "catalogHash": "22618510642f7605ccdc5a0715ef2e581b45832c8dc7fd50071d0907fbdef87a",
+  "scope": "Internal labelled examples, including a separate reserve list. Authors know the prompts. Top 3, 160 characters. Times exclude startup and indexing. Bytes include JSON presentation.",
+  "methods": {
+    "direct": {
+      "medianMs": 0.0287,
+      "development": {
+        "counts": {
+          "positive": 17,
+          "hit": 16,
+          "miss": 1,
+          "irrelevant": 0,
+          "noResult": 5,
+          "negative": 4,
+          "correctAbstention": 4,
+          "bytes": 11752
+        },
+        "details": [
+          {
+            "query": "後台篩選一次完成",
+            "ids": [
+              "admin",
+              "filters"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "管理介面大量資料",
+            "ids": [],
+            "status": "no-match"
+          },
+          {
+            "query": "選擇額滿場次",
+            "ids": [
+              "booking",
+              "unavailable"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "提示文字缺乏對比",
+            "ids": [
+              "contrast"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "鍵盤焦點位置不明",
+            "ids": [
+              "focus"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "避免用裁切遮掩標題",
+            "ids": [
+              "clip"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "結帳送出前複核",
+            "ids": [
+              "checkout"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "購物車要顯示運費",
+            "ids": [
+              "checkout"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "減少動畫",
+            "ids": [
+              "motion"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "展覽海報",
+            "ids": [
+              "poster"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "表格在手機溢出",
+            "ids": [
+              "wrap",
+              "table"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "繁中標點",
+            "ids": [
+              "type"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "品牌字型",
+            "ids": [
+              "type"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "只讀檢查錯誤標籤",
+            "ids": [
+              "labels"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "撰寫資料庫遷移",
+            "ids": [],
+            "status": "no-match"
+          },
+          {
+            "query": "解壓 tar 檔",
+            "ids": [],
+            "status": "no-match"
+          },
+          {
+            "query": "夜間模式",
+            "ids": [],
+            "status": "project-rule"
+          },
+          {
+            "query": "報表操作列",
+            "ids": [
+              "wrap"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "保留局部例外",
+            "ids": [
+              "memory"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "查詢失敗重試",
+            "ids": [
+              "feedback"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "USB 裝置驅動",
+            "ids": [],
+            "status": "no-match"
+          }
+        ]
+      },
+      "reserve": {
+        "counts": {
+          "positive": 12,
+          "hit": 2,
+          "miss": 10,
+          "irrelevant": 0,
+          "noResult": 13,
+          "negative": 3,
+          "correctAbstention": 3,
+          "bytes": 1733
+        },
+        "details": [
+          {
+            "query": "在營運台想快速縮小範圍",
+            "ids": [],
+            "status": "no-match"
+          },
+          {
+            "query": "售罄票券顏色太淡",
+            "ids": [],
+            "status": "no-match"
+          },
+          {
+            "query": "倉儲清單有很多欄",
+            "ids": [],
+            "status": "no-match"
+          },
+          {
+            "query": "深色主題的說明字灰到看不清",
+            "ids": [
+              "theme"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "手機版 CTA 被推到畫面外",
+            "ids": [],
+            "status": "no-match"
+          },
+          {
+            "query": "不要飄移的轉場",
+            "ids": [],
+            "status": "no-match"
+          },
+          {
+            "query": "你可以幫忙調整連線池嗎",
+            "ids": [],
+            "status": "no-match"
+          },
+          {
+            "query": "別讓使用者要拿滑鼠才能送出",
+            "ids": [],
+            "status": "no-match"
+          },
+          {
+            "query": "錯誤發生後怎麼找回資料",
+            "ids": [],
+            "status": "no-match"
+          },
+          {
+            "query": "強制套用亮色",
+            "ids": [],
+            "status": "project-rule"
+          },
+          {
+            "query": "維護一個 Go 工具",
+            "ids": [],
+            "status": "no-match"
+          },
+          {
+            "query": "TICKET SELECTOR sold out",
+            "ids": [],
+            "status": "no-match"
+          },
+          {
+            "query": "typography 中文破行",
+            "ids": [],
+            "status": "no-match"
+          },
+          {
+            "query": "桌面版的商品列表要如何付款",
+            "ids": [],
+            "status": "no-match"
+          },
+          {
+            "query": "設計規範裡的人工註解",
+            "ids": [
+              "memory"
+            ],
+            "status": "matched"
+          }
+        ]
+      }
+    },
+    "aliases": {
+      "medianMs": 0.0796,
+      "development": {
+        "counts": {
+          "positive": 17,
+          "hit": 17,
+          "miss": 0,
+          "irrelevant": 1,
+          "noResult": 4,
+          "negative": 4,
+          "correctAbstention": 4,
+          "bytes": 13457
+        },
+        "details": [
+          {
+            "query": "後台篩選一次完成",
+            "ids": [
+              "admin",
+              "filters"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "管理介面大量資料",
+            "ids": [
+              "admin",
+              "table"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "選擇額滿場次",
+            "ids": [
+              "booking",
+              "unavailable"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "提示文字缺乏對比",
+            "ids": [
+              "contrast"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "鍵盤焦點位置不明",
+            "ids": [
+              "focus"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "避免用裁切遮掩標題",
+            "ids": [
+              "clip"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "結帳送出前複核",
+            "ids": [
+              "checkout"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "購物車要顯示運費",
+            "ids": [
+              "checkout"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "減少動畫",
+            "ids": [
+              "motion"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "展覽海報",
+            "ids": [
+              "poster"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "表格在手機溢出",
+            "ids": [
+              "wrap",
+              "table"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "繁中標點",
+            "ids": [
+              "type"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "品牌字型",
+            "ids": [
+              "type"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "只讀檢查錯誤標籤",
+            "ids": [
+              "feedback",
+              "labels"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "撰寫資料庫遷移",
+            "ids": [],
+            "status": "no-match"
+          },
+          {
+            "query": "解壓 tar 檔",
+            "ids": [],
+            "status": "no-match"
+          },
+          {
+            "query": "夜間模式",
+            "ids": [],
+            "status": "project-rule"
+          },
+          {
+            "query": "報表操作列",
+            "ids": [
+              "wrap"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "保留局部例外",
+            "ids": [
+              "memory"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "查詢失敗重試",
+            "ids": [
+              "feedback"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "USB 裝置驅動",
+            "ids": [],
+            "status": "no-match"
+          }
+        ]
+      },
+      "reserve": {
+        "counts": {
+          "positive": 12,
+          "hit": 12,
+          "miss": 0,
+          "irrelevant": 0,
+          "noResult": 3,
+          "negative": 3,
+          "correctAbstention": 3,
+          "bytes": 10573
+        },
+        "details": [
+          {
+            "query": "在營運台想快速縮小範圍",
+            "ids": [
+              "admin",
+              "filters"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "售罄票券顏色太淡",
+            "ids": [
+              "booking",
+              "contrast",
+              "unavailable"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "倉儲清單有很多欄",
+            "ids": [
+              "table"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "深色主題的說明字灰到看不清",
+            "ids": [
+              "contrast",
+              "theme"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "手機版 CTA 被推到畫面外",
+            "ids": [
+              "wrap"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "不要飄移的轉場",
+            "ids": [
+              "motion"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "你可以幫忙調整連線池嗎",
+            "ids": [],
+            "status": "no-match"
+          },
+          {
+            "query": "別讓使用者要拿滑鼠才能送出",
+            "ids": [
+              "focus"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "錯誤發生後怎麼找回資料",
+            "ids": [
+              "feedback"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "強制套用亮色",
+            "ids": [],
+            "status": "project-rule"
+          },
+          {
+            "query": "維護一個 Go 工具",
+            "ids": [],
+            "status": "no-match"
+          },
+          {
+            "query": "TICKET SELECTOR sold out",
+            "ids": [
+              "booking",
+              "unavailable"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "typography 中文破行",
+            "ids": [
+              "type"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "桌面版的商品列表要如何付款",
+            "ids": [
+              "checkout"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "設計規範裡的人工註解",
+            "ids": [
+              "memory"
+            ],
+            "status": "matched"
+          }
+        ]
+      }
+    },
+    "bm25": {
+      "medianMs": 0.0831,
+      "development": {
+        "counts": {
+          "positive": 17,
+          "hit": 17,
+          "miss": 0,
+          "irrelevant": 1,
+          "noResult": 4,
+          "negative": 4,
+          "correctAbstention": 4,
+          "bytes": 13457
+        },
+        "details": [
+          {
+            "query": "後台篩選一次完成",
+            "ids": [
+              "admin",
+              "filters"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "管理介面大量資料",
+            "ids": [
+              "admin",
+              "table"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "選擇額滿場次",
+            "ids": [
+              "booking",
+              "unavailable"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "提示文字缺乏對比",
+            "ids": [
+              "contrast"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "鍵盤焦點位置不明",
+            "ids": [
+              "focus"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "避免用裁切遮掩標題",
+            "ids": [
+              "clip"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "結帳送出前複核",
+            "ids": [
+              "checkout"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "購物車要顯示運費",
+            "ids": [
+              "checkout"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "減少動畫",
+            "ids": [
+              "motion"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "展覽海報",
+            "ids": [
+              "poster"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "表格在手機溢出",
+            "ids": [
+              "table",
+              "wrap"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "繁中標點",
+            "ids": [
+              "type"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "品牌字型",
+            "ids": [
+              "type"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "只讀檢查錯誤標籤",
+            "ids": [
+              "labels",
+              "feedback"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "撰寫資料庫遷移",
+            "ids": [],
+            "status": "no-match"
+          },
+          {
+            "query": "解壓 tar 檔",
+            "ids": [],
+            "status": "no-match"
+          },
+          {
+            "query": "夜間模式",
+            "ids": [],
+            "status": "project-rule"
+          },
+          {
+            "query": "報表操作列",
+            "ids": [
+              "wrap"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "保留局部例外",
+            "ids": [
+              "memory"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "查詢失敗重試",
+            "ids": [
+              "feedback"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "USB 裝置驅動",
+            "ids": [],
+            "status": "no-match"
+          }
+        ]
+      },
+      "reserve": {
+        "counts": {
+          "positive": 12,
+          "hit": 12,
+          "miss": 0,
+          "irrelevant": 0,
+          "noResult": 3,
+          "negative": 3,
+          "correctAbstention": 3,
+          "bytes": 10573
+        },
+        "details": [
+          {
+            "query": "在營運台想快速縮小範圍",
+            "ids": [
+              "admin",
+              "filters"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "售罄票券顏色太淡",
+            "ids": [
+              "booking",
+              "contrast",
+              "unavailable"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "倉儲清單有很多欄",
+            "ids": [
+              "table"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "深色主題的說明字灰到看不清",
+            "ids": [
+              "contrast",
+              "theme"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "手機版 CTA 被推到畫面外",
+            "ids": [
+              "wrap"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "不要飄移的轉場",
+            "ids": [
+              "motion"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "你可以幫忙調整連線池嗎",
+            "ids": [],
+            "status": "no-match"
+          },
+          {
+            "query": "別讓使用者要拿滑鼠才能送出",
+            "ids": [
+              "focus"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "錯誤發生後怎麼找回資料",
+            "ids": [
+              "feedback"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "強制套用亮色",
+            "ids": [],
+            "status": "project-rule"
+          },
+          {
+            "query": "維護一個 Go 工具",
+            "ids": [],
+            "status": "no-match"
+          },
+          {
+            "query": "TICKET SELECTOR sold out",
+            "ids": [
+              "booking",
+              "unavailable"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "typography 中文破行",
+            "ids": [
+              "type"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "桌面版的商品列表要如何付款",
+            "ids": [
+              "checkout"
+            ],
+            "status": "matched"
+          },
+          {
+            "query": "設計規範裡的人工註解",
+            "ids": [
+              "memory"
+            ],
+            "status": "matched"
+          }
+        ]
+      }
+    }
+  }
+}

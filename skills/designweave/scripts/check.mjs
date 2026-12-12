@@ -48,7 +48,7 @@ export function validate(plan) {
       const [op,selector,value,expected]=step
       const lengths={click:2,tabTo:2,press:3,fill:3,select:3,visible:2,hidden:2,
         text:3,value:3,attribute:4,count:3,checked:3}
-      check(Object.hasOwn(lengths,op)&&step.length===lengths[op]&&text(selector),'Invalid step '+op)
+      check(typeof op==='string'&&Object.hasOwn(lengths,op)&&step.length===lengths[op]&&text(selector),'Invalid step '+op)
       if (op==='count') check(Number.isInteger(value)&&value>=0,'Invalid count')
       else if (op==='checked') check(typeof value==='boolean','Expected boolean')
       else if (step.length>=3) check(typeof value==='string','Expected string for '+op)
@@ -121,7 +121,7 @@ async function step(page, [op,selector,value,expected], timeout) {
   const wanted=op==='attribute'?expected:value
   do {
     if (op==='count') actual=await loc.count()
-    else if (op==='text') actual=(await loc.innerText()).trim()
+    else if (op==='text') actual=await loc.isVisible() ? (await loc.innerText()).trim() : undefined
     else if (op==='value') actual=await loc.inputValue()
     else if (op==='attribute') actual=await loc.getAttribute(value)
     else actual=await loc.isChecked()
@@ -171,10 +171,22 @@ async function scenario(browser,plan,c,[width,height],files,dir,base,baseline) {
   const fail=(reason,selector)=>record.issues.push({reason,selector})
   try {
     await context.routeWebSocket('**/*',socket=>socket.close())
-    await context.route('**/*',route=>{
+    await context.route('**/*',async route=>{
       const url=new URL(route.request().url())
       if (url.origin!==origin || !['GET','HEAD'].includes(route.request().method())) return route.abort()
-      if (plan.origin) return route.continue()
+      if (plan.origin) {
+        // A browser may follow a redirect before its next route interception.
+        // Fetch one hop only. Never forward the request or a 3xx response.
+        let response
+        try {
+          response=await route.fetch({maxRedirects:0,timeout})
+          if(response.status()>=300 && response.status()<400) return await route.abort()
+          return await route.fulfill({response})
+        } catch {
+          await route.abort().catch(()=>{})
+          return
+        } finally {await response?.dispose().catch(()=>{})}
+      }
       let file
       try {file=decodeURIComponent(url.pathname)} catch {return route.abort()}
       if(!files.has(file)) return route.abort()

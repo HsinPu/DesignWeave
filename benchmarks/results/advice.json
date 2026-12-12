@@ -1,0 +1,101 @@
+{
+  "model": "qwen4-35b-a3b-ud-q8_k_xl",
+  "temperature": 0.3,
+  "query": "售罄票券顏色太淡",
+  "brief": "售罄票券顏色太淡。請改善按鈕和說明字的可讀性，時間保持完整可讀。保留原本淺底、可用按鈕的樣式、所有功能與原文。",
+  "seed": 304,
+  "limit": 480,
+  "input": "663e4e1c5d37793d9e6cf02e2592231f281e609d8760ffa7fa2dbbaa532fd3d8",
+  "scope": "One original ticket fixture, one CSS completion per method. Opaque flat sRGB colors only. No general ranking.",
+  "results": [
+    {
+      "method": "aliases",
+      "ids": [
+        "booking",
+        "contrast",
+        "unavailable"
+      ],
+      "tokens": 723,
+      "css": "bcd794c1d9578384e591c58051e6bf6ac2f5c9770d040390865158947a5c1fdb",
+      "render": {
+        "checks": [
+          {
+            "ratio": 4.8,
+            "readable": true
+          },
+          {
+            "ratio": 5.57,
+            "readable": true
+          }
+        ],
+        "active": "9dffef10c11b61188105c07c535e3ec81d4a361cec5fdef3f5b060e6cb6deb6e",
+        "disabled": true
+      },
+      "status": "passed",
+      "ms": 1042
+    },
+    {
+      "method": "direct",
+      "ids": [],
+      "tokens": 330,
+      "css": "a543c2b5b3700beb95c24036375ca3015d90d8af0294550498ca2bd4cbc2a47c",
+      "render": {
+        "checks": [
+          {
+            "ratio": 3.86,
+            "readable": false
+          },
+          {
+            "ratio": 7.46,
+            "readable": true
+          }
+        ],
+        "active": "9dffef10c11b61188105c07c535e3ec81d4a361cec5fdef3f5b060e6cb6deb6e",
+        "disabled": true
+      },
+      "status": "failed",
+      "ms": 1807
+    },
+    {
+      "method": "bm25",
+      "ids": [
+        "booking",
+        "contrast",
+        "unavailable"
+      ],
+      "tokens": 723,
+      "css": "bcd794c1d9578384e591c58051e6bf6ac2f5c9770d040390865158947a5c1fdb",
+      "render": {
+        "checks": [
+          {
+            "ratio": 4.8,
+            "readable": true
+          },
+          {
+            "ratio": 5.57,
+            "readable": true
+          }
+        ],
+        "active": "9dffef10c11b61188105c07c535e3ec81d4a361cec5fdef3f5b060e6cb6deb6e",
+        "disabled": true
+      },
+      "status": "passed",
+      "ms": 2363
+    }
+  ],
+  "before": {
+    "checks": [
+      {
+        "ratio": 2,
+        "readable": false
+      },
+      {
+        "ratio": 2.32,
+        "readable": false
+      }
+    ],
+    "active": "9dffef10c11b61188105c07c535e3ec81d4a361cec5fdef3f5b060e6cb6deb6e",
+    "disabled": true
+  },
+  "chromium": "156.0.8078.4"
+}
