@@ -2,7 +2,7 @@
 
 DesignWeave 是給程式助手使用的前端設計 Skill。它能依現有設計規範建立或修改介面，協助重現操作問題、檢查其他頁面有沒有受到影響，也能只審查、列出證據，或整理專案的 `DESIGN.md`。
 
-**1.0.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html)
+**1.0.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫提案](docs/planning/cases/index.html)
 
 ## 快速開始
 
@@ -104,10 +104,11 @@ python tools/release.py --verify
 
 | 目的 | 入口 |
 | --- | --- |
-| 查公開專案、原始碼、授權與參考價值 | [研究索引](docs/research/README.md) · [原先四案](docs/research/01-landscape.md) · [設計工具](docs/research/02-design-skills.md) · [評測工具](docs/research/03-verification.md) |
+| 查公開專案、原始碼、授權與參考價值 | [研究索引](docs/research/README.md) · [原先四案](docs/research/01-landscape.md) · [設計工具](docs/research/02-design-skills.md) · [評測工具](docs/research/03-verification.md) · [預製案例研究](docs/research/04-case-libraries.md) |
 | 檢視系統架構、開發順序與測試計畫 | [規劃總覽](docs/planning/index.html) · [系統架構](docs/planning/architecture.html) · [開發路線](docs/planning/roadmap.html) · [驗收與實驗](docs/planning/evaluation.html) |
+| 閱讀設計案例庫提案（尚未實作） | [案例庫架構](docs/planning/cases/index.html) · [案例製作與格式](docs/planning/cases/catalog.html) · [AI 選案試算](docs/planning/cases/selection.html#walkthrough) · [分發與驗收](docs/planning/cases/roadmap.html) |
 
-**離線閱讀**　保留完整目錄，以瀏覽器開啟 `docs/planning/index.html`。四頁 HTML 共用同目錄的 `style.css`，不需要伺服器或安裝套件。若 GitHub 顯示 HTML 原始碼，請下載完整儲存庫後在本機開啟。研究頁是 Markdown，可在 GitHub 或支援 Markdown 的編輯器閱讀。
+**離線閱讀**　保留完整目錄，以瀏覽器開啟 `docs/planning/index.html`。原版規劃和 `cases/` 下的提案各四頁，使用本機樣式，不需要伺服器或安裝套件。若 GitHub 顯示 HTML 原始碼，請下載完整儲存庫後在本機開啟。研究頁是 Markdown，可在 GitHub 或支援 Markdown 的編輯器閱讀。
 
 ## 貢獻與支援
 

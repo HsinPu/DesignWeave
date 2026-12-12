@@ -1,0 +1,73 @@
+/* Case-library proposal · additions to the shared reading layout */
+.blueprint {padding:24px 28px}
+.tracks {display:grid; grid-template-columns:1fr 1.18fr 1fr; gap:48px; align-items:stretch}
+.tracks>div {position:relative; min-width:0; display:flex; flex-direction:column; align-items:flex-start}
+.tracks>div+div:before {content:"→"; color:var(--mint); font:28px/1 var(--mono); position:absolute; left:-34px; top:48%}
+.tracks span {font:bold 14px/1.6 var(--mono); color:var(--mint); margin-bottom:12px}
+.phase {border-block:1px solid #6c859e; padding:12px 0 16px; justify-content:center}
+.phase b {font-size:20px; line-height:1.45}
+.phase p {font-size:15px; color:#e3ecf6; margin-top:6px; line-height:1.65}
+.channel {padding:12px 0 0}
+.channel>div {border:1px solid #6c859e; border-radius:6px; background:#213e5e; padding:7px 12px; width:100%; line-height:1.5}
+.channel>div+div {margin-top:8px}
+.channel small {color:#e3ecf6; font-size:14px; display:block}
+.boundary {display:flex; gap:20px; align-items:center; margin-top:20px; background:#103e43; color:white; border:1px solid #56ac9d; padding:10px 16px; border-radius:6px; font-size:15px}
+.boundary b {color:var(--mint); flex:none}
+.jump {display:flex; flex-wrap:wrap; gap:4px 12px; margin-top:18px; font-size:15px; color:var(--muted)}
+.jump a {font-weight:bold}
+.drawings {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+.drawings article {display:flex; flex-direction:column; min-width:0; overflow:hidden; border:1px solid var(--line); background:white; border-radius:9px}
+.drawings svg {display:block; width:100%; height:auto}
+.drawings article>div {padding:16px 18px; display:flex; flex-direction:column; flex:1}
+.drawings small {color:#146254; font-weight:bold; font-size:14px}
+.drawings .draft {color:#874005}
+.drawings h3 {margin:6px 0}
+.drawings p,.drawings a {font-size:15px; line-height:1.7}
+.drawings p {margin-bottom:12px}
+.drawings a {margin-top:auto; align-self:start; font-weight:bold}
+pre {overflow-wrap:anywhere; line-height:1.65}
+code {overflow-wrap:anywhere}
+.detail {font-size:15px; color:var(--muted)}
+.formula {font-size:16px; font-weight:bold; line-height:1.7; color:white; background:#182e4a; padding:16px 20px; border-radius:8px}
+.formula b {display:block; color:var(--mint); font:600 14px/1.7 var(--mono); margin-bottom:4px}
+@media screen and (max-width:1100px) {
+  .tracks {gap:36px}
+  .tracks>div+div:before {left:-28px; font-size:24px}
+  .drawings {gap:12px}
+  .drawings article>div {padding:14px}
+}
+@media screen and (max-width:720px) {
+  .blueprint {padding:18px}
+  .tracks {grid-template-columns:1fr; gap:12px}
+  .tracks>div {padding:10px 0 0; border-top:1px solid #6c859e; border-bottom:0}
+  .tracks>div+div:before {content:none}
+  .tracks span {margin-bottom:4px}
+  .phase b {font-size:17px}
+  .phase p {margin-top:2px}
+  .tracks>.channel {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px}
+  .channel span {grid-column:1/-1}
+  .channel>div {padding:8px; height:100%}
+  .channel>div+div {margin:0}
+  .channel b {font-size:15px}
+  .channel small {font-size:13px}
+  .boundary {display:block; margin-top:16px; padding:9px 12px}
+  .boundary b {display:block}
+  .drawings {grid-template-columns:1fr; gap:16px}
+  .drawings svg {max-height:186px; background:#e7edf6}
+}
+@media print {
+  .tracks {gap:30px}
+  .tracks>div+div:before {left:-24px; font-size:17pt}
+  .blueprint,.channel>div,.boundary,.formula {background:white; color:black; border-color:#888}
+  .tracks span,.tracks p,.tracks small,.boundary b,.formula b,.tracks>div+div:before {color:black}
+  .channel,.phase {padding-top:6px}
+  .phase b {font-size:13pt}
+  .drawings,.formula,.boundary {break-inside:avoid}
+  .drawings {gap:8px}
+  .drawings article>div {padding:10px}
+  .drawings p,.drawings a,.drawings small,.phase p,.channel small,.boundary,.jump,.detail {font-size:10pt}
+  pre {font-size:9pt; line-height:1.4}
+  .status a,.jump span {display:none}
+  h2 {margin-bottom:8pt}
+  p {orphans:2; widows:2}
+}

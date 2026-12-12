@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>設計案例庫架構 · DesignWeave 案例庫提案</title>
+<meta name="description" content="先做出可操作的原創案例，讓 AI 在設計前挑出有用的做法。每項採用都要能說清楚用在哪裡、如何配合專案，以及怎麼驗證。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="cases.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="案例庫規劃"><a href="index.html" aria-current="page"><span>01</span>架構總覽</a>
+<a href="catalog.html"><span>02</span>案例製作</a>
+<a href="selection.html"><span>03</span>檢索與採用</a>
+<a href="roadmap.html"><span>04</span>分發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#scope">要解決的問題</a>
+<a href="#units">什麼算一個案例</a>
+<a href="#modules">模組如何分工</a>
+<a href="#entry">不同任務怎麼進入</a>
+<a href="#reading">接下來讀哪一頁</a></div>
+<a class="research" href="../../research/04-case-libraries.md">案例研究 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header><div class="meta"><span>01 / 04　LIBRARY</span><time datetime="2026-12-12">2026.12.12</time></div>
+<h1>設計案例庫架構</h1>
+<p class="intro">先做出可操作的原創案例，讓 AI 在設計前挑出有用的做法。每項採用都要能說清楚用在哪裡、如何配合專案，以及怎麼驗證。</p>
+<div class="status"><b>架構提案 · 尚未實作</b><a href="../index.html">回到 1.0.0 規劃</a></div></header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#scope">要解決的問題</a>
+<a href="#units">什麼算一個案例</a>
+<a href="#modules">模組如何分工</a>
+<a href="#entry">不同任務怎麼進入</a>
+<a href="#reading">接下來讀哪一頁</a></nav></details>
+<figure class="blueprint">
+<figcaption>資料怎麼走　／　從一份原作到下一個專案</figcaption>
+<div class="tracks">
+<div class="phase"><span>01　作者</span><b>做好案例</b><p>可操作的原創頁面<br>設計理由與測試</p></div>
+<div class="channel"><span>02　驗收後產生</span><div><b>輕量索引</b><small>隨 Skill 安裝</small></div><div><b>離線案例包</b><small>選配原作與截圖</small></div></div>
+<div class="phase"><span>03　助手</span><b>先比對，再設計</b><p>挑選 3–5 個互補案例<br>說明取捨與驗證方法</p></div>
+</div>
+<div class="boundary"><b>目標專案</b><span>讀規範 → 選擇可用做法 → 以原有元件實作 → 重跑驗收</span></div>
+</figure>
+<div class="jump"><span>想先看怎麼用？</span><a href="selection.html#walkthrough">用一個陶藝課報名需求走完選案流程 →</a></div>
+<section id="scope">
+<h2><span>01.1</span>要解決的問題</h2>
+<p>想做一個報名頁，最有用的參考可能分散在三個地方。展覽頁讓人看懂場次，訂單查詢示範失敗後怎麼重試，購物車則說明費用如何拆開。助手需要能指出每項做法的來源、哪些部分不適用，以及放到新頁面後要怎麼測。</p>
+<table>
+<caption>從已交付的 1.0.0 延伸</caption>
+<thead><tr><th scope="col">範圍</th><th scope="col">現況</th><th scope="col">這次提案</th></tr></thead>
+<tbody>
+<tr><th scope="row">查找</th><td data-label="現況"><a href="../../../skills/designweave/scripts/search.mjs">文字搜尋</a>最多回傳三則設計建議。</td><td data-label="這次提案">保留原介面。另以使用者任務、頁面、限制和裝置搜尋完整案例。</td></tr>
+<tr><th scope="row">看範例</th><td data-label="現況"><a href="../../../examples/exhibition/index.html">展覽預約</a>和<a href="../../../examples/filters/index.html">訂單篩選</a>可在原始碼包中操作。</td><td data-label="這次提案">讓人與 AI 由同一份目錄找到對應狀態、畫面、程式片段和設計原因。</td></tr>
+<tr><th scope="row">做設計</th><td data-label="現況">按目標專案的規範與工具執行建立、修改、審查或設計整理。</td><td data-label="這次提案">新建與大改在動手前記錄採用理由。以目標頁實測決定是否保留。</td></tr>
+<tr><th scope="row">交付</th><td data-label="現況">Skill 與原始碼分開打包，安裝工具管理指定範圍的文字檔。</td><td data-label="這次提案">小索引可單獨運作。需要看完整畫面或實作時才讀取已安裝的對應案例包。</td></tr>
+</tbody></table>
+<p class="note"><strong>本輪邊界</strong>　四頁文件中的新路徑、格式、分數和門檻皆為規劃。現有範例可直接體驗。尚未提供案例搜尋、作品庫介面、新安裝指令或成效數字。</p>
+</section>
+<section id="units">
+<h2><span>01.2</span>什麼算一個案例</h2>
+<p><strong>用一個能完成的任務計數。</strong> 每案至少有入口、主要動作、結果、一次例外或返回路徑。先把狀態做出來，再替它命名、截圖與建立索引。作品集與品牌頁也能以「瀏覽作品、讀懂服務、找到聯絡方式」這類閱讀任務收錄。單張美圖不列入可操作案例。</p>
+<table>
+<caption>同一作品可有三種閱讀尺度</caption>
+<thead><tr><th scope="col">尺度</th><th scope="col">可以回答</th><th scope="col">識別方式</th></tr></thead>
+<tbody>
+<tr><th scope="row">完整流程</th><td data-label="可以回答">從哪裡開始？使用者如何完成、修改或復原？</td><td data-label="識別方式">一案一個穩定 ID。共用同一設計骨架的變體共用 family。</td></tr>
+<tr><th scope="row">區塊與狀態</th><td data-label="可以回答">哪個元件處理額滿、重試、空結果或取消？</td><td data-label="識別方式">用「案例 ID ＋ 狀態 ID」定位圖、相關程式與檢查步驟。</td></tr>
+<tr><th scope="row">視覺與動效</th><td data-label="可以回答">哪種層級、間距、色彩或轉場有助閱讀？</td><td data-label="識別方式">附在案例上，列出理由、限制和減少動態效果時的替代。深淺色與斷點不另計一案。</td></tr>
+</tbody></table>
+<p>第一批用兩個現有流程加一個原創購物車驗證格式。之後按缺少的任務擴到八案，確認檢索和設計結果確實有幫助，再決定是否擴到二十四案。<a href="catalog.html#coverage">查看題材與缺口</a>。</p>
+</section>
+<section id="modules">
+<h2><span>01.3</span>模組如何分工</h2>
+<p>整合點放在<a href="../architecture.html#pipeline">原本七階段流程</a>的「研究現況」與「設計決策」之間。建立目錄和用目錄分開執行。目標專案不需要安裝編目工具。</p>
+<table>
+<caption>只有發行流程能更新公開索引</caption>
+<thead><tr><th scope="col">責任</th><th scope="col">讀入與產出</th><th scope="col">不能越過的界線</th></tr></thead>
+<tbody>
+<tr><th scope="row">作者與審核者</th><td data-label="讀入與產出">維護原作、案例描述和受測狀態。通過審核後凍結來源與驗證紀錄。</td><td data-label="不能越過的界線">案例的輸入只用合成資料。使用者專案、測試答案與私有工作紀錄不回流。</td></tr>
+<tr><th scope="row">編目與發行</th><td data-label="讀入與產出">驗證格式與引用，從核准版本產生小索引、瀏覽目錄與案例包。</td><td data-label="不能越過的界線">所有產物帶同一版目錄識別。拒絕失效引用、版本混用和未授權素材。</td></tr>
+<tr><th scope="row">Skill 入口</th><td data-label="讀入與產出">判斷是否需要案例。把需求整理成有限標籤，交給獨立的本機選案工具。</td><td data-label="不能越過的界線">沿用現有規則搜尋。停用案例後仍可完成原工作流程。</td></tr>
+<tr><th scope="row">選案與讀取</th><td data-label="讀入與產出">先算排名，再取必要狀態的圖文。回傳可追溯的理由及實際讀取層級。</td><td data-label="不能越過的界線">唯讀、離線、限制讀取量。查詢不自動啟動案例程式或下載內容。</td></tr>
+<tr><th scope="row">設計與驗收</th><td data-label="讀入與產出">助手依任務改寫做法，沿用既有元件。由目標專案測試及瀏覽器檢查結果。</td><td data-label="不能越過的界線">案例通過只能證明該版本的原作。不能拿案例截圖當目標專案的回歸基準。</td></tr>
+</tbody></table>
+<p>起步採本機 JSON、確定性排序與靜態網頁。只有在查詢漏失可重現，且替代方法能在相同題組改善品質、維持離線能力時，再考慮向量檢索。首版無需資料庫、遠端服務或模型訓練。</p>
+</section>
+<section id="entry">
+<h2><span>01.4</span>不同任務怎麼進入</h2>
+<table>
+<caption>先確認任務與權限，再決定讀取範圍</caption>
+<thead><tr><th scope="col">任務</th><th scope="col">預設動作</th><th scope="col">交付重點</th></tr></thead>
+<tbody>
+<tr><th scope="row">新建、整頁重設</th><td data-label="預設動作">先讀專案、盤點元件與限制，再查案例。通常讀三案，只有互補時增加至五案。</td><td data-label="交付重點">在實作前列採用、捨棄、轉化及驗收方式。適合的案例不足時如實減少。</td></tr>
+<tr><th scope="row">局部修正</th><td data-label="預設動作">先重現問題。只有缺少行為參考且允許調整時才查相關狀態。</td><td data-label="交付重點">最小差異，確認其他頁面與尺寸不受影響。</td></tr>
+<tr><th scope="row">只審查</th><td data-label="預設動作">有比較需求才查。僅讀取允許的資料。</td><td data-label="交付重點">區分可重現錯誤、專案違規及風格建議，不寫入專案。</td></tr>
+<tr><th scope="row">整理設計規範</th><td data-label="預設動作">從目標專案與使用者確認的規則取證，預設跳過選案。</td><td data-label="交付重點">保留頁面例外。外部偏好不自動寫入 DESIGN.md。</td></tr>
+</tbody></table>
+<p>明示不參考、任務完全由專案規則決定，或無權讀取時直接略過。只有部分限制時保留限制，仍可找不衝突的其他行為。無可用案例也能繼續原流程。</p>
+</section>
+<section id="reading">
+<h2><span>01.5</span>接下來讀哪一頁</h2>
+<div class="readers">
+<a href="catalog.html"><strong>02　案例製作</strong>作者要準備什麼？如何讓人與 AI 看到同一版？</a>
+<a href="selection.html"><strong>03　檢索與採用</strong>如何算出前三名、看哪些檔案、把參考變成新設計？</a>
+<a href="roadmap.html"><strong>04　分發與驗收</strong>如何分包、回退與評測？哪個階段可以交付？</a>
+</div><p>外部專案的來源與適用限制收在<a href="../../research/04-case-libraries.md">案例研究（Markdown）</a>。已交付功能以<a href="../../../README.md">根目錄使用說明</a>為準。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="catalog.html">案例製作 →</a></footer>
+</main>
+</body>
+</html>

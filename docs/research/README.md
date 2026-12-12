@@ -7,6 +7,7 @@
 | 重查先前推薦的四個專案 | [原先四案的參考價值](01-landscape.md) | Impeccable 的渲染檢查、UI UX Pro Max 的繁中處理、Anthropic 的設計自評、Vercel 的規則快照 |
 | 研究設計工作與共用元件 | [新增 01–09，設計與審查](02-design-skills.md) | gstack 的修復與回歸、Google 的 DESIGN.md 格式、shadcn 的元件重用 |
 | 建立能判斷修復成敗的測試 | [新增 10–20，驗收與評測](03-verification.md) | e2e-skills 的假通過案例、Agent Skills 的格式驗證、WebAppBench 的分項評分 |
+| 查哪些專案先做好案例供人或助手參考 | [預製設計案例的四種用途](04-case-libraries.md) | 展示頁、作品截圖、可查程式碼、可測元件狀態的證據差異 |
 
 ## 如何解讀
 

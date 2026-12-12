@@ -2,7 +2,7 @@
 
 - 開始與結束任務時檢查本檔、MEMORY.md 和根目錄 README.md。使用繁體中文、UTF-8 與相對內部連結。
 - README.md 面向讀者，MEMORY.md 保存經驗與決策依據。docs/research/ 使用 GitHub Flavored Markdown，僅放來源、方法、參考價值與限制，由 README.md 索引。
-- 架構、規劃、優先順序和待執行的評測只在 docs/planning/ 維護為離線 HTML，入口為 index.html。不要另存 Markdown 版規劃。調整導覽時同步四頁及根目錄入口。
+- 架構、規劃、優先順序和待執行的評測只在 docs/planning/ 維護為離線 HTML，入口為 index.html。不要另存 Markdown 版規劃。1.0.0 規劃與 cases/ 案例庫提案各四頁。調整導覽時同步所屬四頁、兩組入口及根目錄說明，分開標示已交付功能和提案。
 - 分開標示來源陳述、提案與實測。研究記錄查閱日期、原始連結和授權範圍，GitHub 檔案優先固定提交。不得從文件缺漏推論功能不存在。
 - UI 工作先檢查 DESIGN.md 並依實際介面維護。規劃介面的樣式不限制未來產品風格。HTML 檢查窄版、桌面、鍵盤、列印與相對連結。
 - 實質程式變更遵守專案版本規則，預設採 SemVer。純文件不升版。提交前檢查連結、`git diff --cached --check` 與提交範圍，只提交本次變更，不自動推送。

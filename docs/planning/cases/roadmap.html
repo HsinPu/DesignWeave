@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分發、階段與驗收 · DesignWeave 案例庫提案</title>
+<meta name="description" content="讓沒有完整案例包的專案也能工作。每次擴充前先證明原功能沒有退化，再檢查 AI 是否選對案例、做出更好的新介面。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="cases.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="案例庫規劃"><a href="index.html"><span>01</span>架構總覽</a>
+<a href="catalog.html"><span>02</span>案例製作</a>
+<a href="selection.html"><span>03</span>檢索與採用</a>
+<a href="roadmap.html" aria-current="page"><span>04</span>分發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#delivery">三種交付物</a>
+<a href="#compatibility">版本配對與回退</a>
+<a href="#stages">M6 到 M10 的交付順序</a>
+<a href="#fallback">故障與相容性表</a>
+<a href="#retrieval">選案怎麼評分</a>
+<a href="#experiment">案例有沒有改善新設計</a></div>
+<a class="research" href="../../research/04-case-libraries.md">案例研究 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header><div class="meta"><span>04 / 04　DELIVERY</span><time datetime="2026-12-12">2026.12.12</time></div>
+<h1>分發、階段與驗收</h1>
+<p class="intro">讓沒有完整案例包的專案也能工作。每次擴充前先證明原功能沒有退化，再檢查 AI 是否選對案例、做出更好的新介面。</p>
+<div class="status"><b>架構提案 · 尚未實作</b><a href="../index.html">回到 1.0.0 規劃</a></div></header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#delivery">三種交付物</a>
+<a href="#compatibility">版本配對與回退</a>
+<a href="#stages">M6 到 M10 的交付順序</a>
+<a href="#fallback">故障與相容性表</a>
+<a href="#retrieval">選案怎麼評分</a>
+<a href="#experiment">案例有沒有改善新設計</a></nav></details>
+<div class="jump"><a href="#stages">先看 M6–M10 的交付順序 ↓</a><span>所有階段與門檻均為提案</span></div>
+<section id="delivery">
+<h2><span>04.1</span>三種交付物</h2>
+<p>沿用兩份既有 ZIP 的責任，另加一份可選的離線案例包。1.0.0 的 <a href="../../../tools/install.mjs">安裝工具</a>只允許指定路徑的文字檔。<a href="../../../tools/release.py">發布工具</a>也會檢查來源目錄、允許的副檔名與 UTF-8。新包需要獨立建置和驗證。</p>
+<table>
+<caption>提議的交付邊界</caption>
+<thead><tr><th scope="col">交付物</th><th scope="col">包含什麼</th><th scope="col">如何保持相容</th></tr></thead>
+<tbody>
+<tr><th scope="row">精簡 Skill</th><td data-label="包含什麼">維持既有 SKILL.md、搜尋與檢查工具。增加 <code>assets/cases.json</code>、<code>scripts/cases.mjs</code> 和一份選案說明。</td><td data-label="如何保持相容">維持單層文字檔規則。無案例包仍能查摘要。原本的文字建議、最多三筆及專案規則優先行為維持原樣。</td></tr>
+<tr><th scope="row">開發原始碼</th><td data-label="包含什麼">編目工具、格式規格、詞表、原創案例、操作計畫、審核摘要、測試與文件。</td><td data-label="如何保持相容">明列新增的 library/ 文字路徑。保留舊版重建和驗證邏輯，不把原始追蹤或生成圖片放入文字清單。</td></tr>
+<tr><th scope="row">選配案例包</th><td data-label="包含什麼">靜態圖庫、原作所需檔案、核准的狀態圖、設計理由、來源、授權與 pack.json。</td><td data-label="如何保持相容">使用獨立白名單及完整性檢查。沒有評分答案、私人畫面、發行工具、安裝腳本或模型設定。</td></tr>
+</tbody></table>
+<p><strong>容量預算</strong>　小索引起始上限 256 KiB，超出先精簡描述。1.0.0 的單檔限制為小於 2,000,000 位元組。升級時安裝紀錄含上一版文字的 JSON 編碼，須連同整份紀錄測量。首批八案的完整包先以 50 MiB 為目標，超出時分析圖檔與重複素材，不靜默刪除必測狀態。</p>
+<p>這些是待測預算。文件不調升現有版本。相容新增功能時才依專案規則調整 Skill 版本，目錄、案例和格式各自管理版本。格式不相容要提供遷移或保留舊讀取器。</p>
+</section>
+<section id="compatibility">
+<h2><span>04.2</span>版本配對與回退</h2>
+<p>首次交付僅啟用一份與內建索引精確配對的案例包。使用者也可直接解開包閱讀，不用安裝到專案。助手不搜尋任意目錄，只有使用者選定的專案副本供查詢。</p>
+<pre aria-label="建議的專案內安裝佈局">&lt;目標專案&gt;/
+  .agents/skills/designweave/        原有安裝工具管理
+  .designweave/cases/
+    active.json                     當前與前一版指標
+    &lt;pack-id&gt;/&lt;catalog-version&gt;/
+      pack.json                     版本與檔案清單
+      index.html                    人工瀏覽入口
+      examples/&lt;id&gt;/                已核准的原作
+      previews/&lt;id&gt;/&lt;state&gt;/        固定尺寸的 PNG
+      details/&lt;id&gt;.json             設計說明與證據定位</pre>
+<table>
+<caption>版本配對所需的最少資料</caption>
+<thead><tr><th scope="col">檔案</th><th scope="col">內容</th><th scope="col">檢查</th></tr></thead>
+<tbody>
+<tr><th scope="row">cases.json</th><td data-label="內容">schemaVersion、catalogVersion、packId、詞表版本、可用案例摘要與各案版本。</td><td data-label="檢查">依固定排序、UTF-8、LF 生成唯一位元組序列。SHA-256 由外部計算，避免自我引用。</td></tr>
+<tr><th scope="row">pack.json</th><td data-label="內容">格式版本、目錄版、包 ID、適用 Skill 版本範圍、索引 SHA-256、各案來源摘要與檔案清單。</td><td data-label="檢查">清單記錄除自身外每一檔的相對路徑、類型、大小與 SHA-256。目錄與原作 ID、版本、狀態集合逐項一致。</td></tr>
+<tr><th scope="row">active.json</th><td data-label="內容">當前與上一版的包 ID、目錄版、清單摘要及管理工具識別。</td><td data-label="檢查">只允許由識別碼推導的專案內路徑。切換前複驗版本與摘要，未知或人工維護的目錄不接管。</td></tr>
+</tbody></table>
+<ol class="steps">
+<li><h3>先預覽</h3><p>明確選擇本機包，顯示來源、版本、容量、寫入範圍與相容性。從可信發行來源核對校驗值。雜湊能查出位元變化，不能單獨證明發布者身分。</p></li>
+<li><h3>驗證後切換</h3><p>使用同一磁碟的暫存區。拒絕絕對或跳脫路徑、大小寫衝突、連結、未列檔案、非允許類型及超限解壓。逐檔核對並在切換前重查舊指標，成功才原子替換，失敗保留舊版。</p></li>
+<li><h3>獨立升級與回退</h3><p>先試算版本組合。新 Skill 可先以摘要運作。切換或回退包後若仍與索引不符，就停用完整讀取，說明需要哪一版。只有明確要求才另行回退 Skill。</p></li>
+<li><h3>移除與撤回</h3><p>只移除已登記且內容未變的包。遇到人工改檔、未知檔、同時寫入或撤回項目即停止切換並報告。刪除 Skill 不連帶清除案例、DESIGN.md 或專案證據。撤回包禁止再次啟用。</p></li>
+</ol>
+</section>
+<section id="stages">
+<h2><span>04.3</span>M6 到 M10 的交付順序</h2>
+<p>延續<a href="../roadmap.html">原先 M0–M5</a>。每階段先驗收、記錄差異與限制，再做獨立本機提交。若未達門檻，保留有效的較小範圍，處理失敗原因後再擴充。下表全部待執行。</p>
+<table>
+<caption>先證明一個完整流程能用，再擴充數量</caption>
+<thead><tr><th scope="col">階段與前提</th><th scope="col">交付</th><th scope="col">完成條件與停損</th></tr></thead>
+<tbody>
+<tr><th scope="row">M6　格式與試作</th><td data-label="交付">從現有 B、C 與新購物車做出三個原創流程。先訂詞表、格式、核准方式、狀態截圖及正反測試。</td><td data-label="完成條件與停損">三案都能離線重跑。錯誤步驟、舊圖、缺檔、無授權或只有草稿的版本皆不能公開。未通過先修案。</td></tr>
+<tr><th scope="row">M7　離線查詢</th><td data-label="交付">以三案產出小索引和唯讀查詢工具。固定輸入、排序、命中理由、拒答與資料預算。</td><td data-label="完成條件與停損">重建結果可重現。繁中、英文、同分、否定、同家族、少於三案與零命中均符合預期。三案只驗證邏輯，不報命中率。</td></tr>
+<tr><th scope="row">M8　圖庫與案例包</th><td data-label="交付">產生瀏覽、詳頁與比較，提供顯式安裝、狀態、回退及移除。用乾淨副本測手動與受管安裝。</td><td data-label="完成條件與停損">三案可由圖庫與工具定位到同一狀態。完整包、缺包、錯版、損壞和中斷均符合<a href="#fallback">相容性表</a>。</td></tr>
+<tr><th scope="row">M9　八案與 Skill 整合</th><td data-label="交付">增加五個不同家族，接入任務分流、讀取預算與採用紀錄。預先凍結評測題再測。</td><td data-label="完成條件與停損">八案逐一通過品質檢查與檢索門檻。重跑舊安裝、主機載入、文字建議、只讀審查和跨頁回歸。任一破壞先停用新路徑。</td></tr>
+<tr><th scope="row">M10　比較與交付決策</th><td data-label="交付">以同一批新題比較三種使用方式。在乾淨副本重建發行包，核對清單、授權與回退。</td><td data-label="完成條件與停損">以盲測與實作結果決定是否預設啟用、保留為選配或退回改進。通過後才另排二十四案，不以案數代替驗收。</td></tr>
+</tbody></table>
+</section>
+<section id="fallback">
+<h2><span>04.4</span>故障與相容性表</h2>
+<table>
+<caption>每個情境都檢查輸出、檔案差異與是否發生網路請求</caption>
+<thead><tr><th scope="col">情境</th><th scope="col">預期行為</th><th scope="col">失敗判定</th></tr></thead>
+<tbody>
+<tr><th scope="row">僅有 1.0.0</th><td data-label="預期行為">原有建議、驗收與設計記憶流程照常。新包若存在也不觸發舊 Skill 自動載入。</td><td data-label="失敗判定">需先升級、啟動服務或下載額外內容才能使用原功能。</td></tr>
+<tr><th scope="row">新 Skill，無包</th><td data-label="預期行為">只用內建索引。在無 Node 或無圖像工具時明列閱讀限制。</td><td data-label="失敗判定">宣稱已看過原作，或因選配工具不存在就阻止原任務。</td></tr>
+<tr><th scope="row">新 Skill，配對正確</th><td data-label="預期行為">同一 ID、狀態與目錄版本在圖庫和讀取器顯示同一內容，無對外連線。</td><td data-label="失敗判定">檔案版本不一致、越過讀取預算，或查詢時自動執行頁面。</td></tr>
+<tr><th scope="row">舊包、錯圖或撤回</th><td data-label="預期行為">包不啟用。可信索引只提供未撤回項的摘要，索引也損壞則完全略過。</td><td data-label="失敗判定">不知情混用、把未驗證說成通過，或仍推薦已知撤回項。</td></tr>
+<tr><th scope="row">更新中斷或內容被改</th><td data-label="預期行為">再次讀取舊指標，檢查受管檔案。遇到異動停止，不改人工檔案。</td><td data-label="失敗判定">失去上一版、改動其他專案，或用部分解壓內容取代有效版本。</td></tr>
+<tr><th scope="row">只有閱讀權限</th><td data-label="預期行為">查閱與回覆限於允許的內容，不寫快取、安裝紀錄、設計規範或追蹤。</td><td data-label="失敗判定">專案或技能目錄產生非預期差異。</td></tr>
+</tbody></table>
+<p>文件導覽和作品圖庫分別測試。圖庫需通過 320、390、768、1440 寬度、Tab、Enter、返回、無結果、長標題和停用腳本。每個已核准流程另測鍵盤操作、焦點與結果。任何受保護功能退化都優先處理。</p>
+</section>
+<section id="retrieval">
+<h2><span>04.5</span>選案怎麼評分</h2>
+<p><strong>資料切分</strong>　至少八個不同案例家族才進入正式檢索評測。先以開發題調整詞表，再凍結目錄、規則與獨立題組。評分標籤只能由評測端讀取。每題事先標明可接受家族、必要動作、禁止項與預期是否略過。</p>
+<table>
+<caption>首輪驗收提議，數字尚未實測</caption>
+<thead><tr><th scope="col">項目</th><th scope="col">計算方式</th><th scope="col">先定門檻</th></tr></thead>
+<tbody>
+<tr><th scope="row">正例命中</th><td data-label="計算方式">24 題正例中至少六題為內容導覽與版面需求。涵蓋繁中、英文、混用、不同措辭與跨產業。前三名至少有一個可接受家族算命中。</td><td data-label="先定門檻">至少 20 / 24。另列第一名命中與各語言分項，不能只報整體。</td></tr>
+<tr><th scope="row">動作覆蓋</th><td data-label="計算方式">每題計算入選案例能支援的必要動作數，除以標註為庫內可支援的必要動作數，再取題均值。</td><td data-label="先定門檻">平均至少 80%。庫內缺項另外列出，不能把未覆蓋的動作當成已處理。</td></tr>
+<tr><th scope="row">多餘或違規</th><td data-label="計算方式">所有入選案例中，未列在該題可接受範圍的比例。另逐項檢查同家族、禁止條件和重複補位。</td><td data-label="先定門檻">不相關比例至多 10%。硬條件違反、重複家族和無新增動作均須為零。</td></tr>
+<tr><th scope="row">拒答與跳過</th><td data-label="計算方式">12 題負例，分成範圍外、僅風格相似、專案已有完整規則、使用者明示略過，各三題。</td><td data-label="先定門檻">12 / 12 正確回傳空清單與對應理由。壞輸入或工具故障另測。</td></tr>
+</tbody></table>
+<p>以相同候選池對照「純關鍵字排序」和「動作優先且補足缺口」。保存每題排名、耗時、輸出位元組與失誤類別。結果相當時保留較簡單的方法。不要把原先文字建議的測量當作案例命中證據。</p>
+</section>
+<section id="experiment">
+<h2><span>04.6</span>案例有沒有改善新設計</h2>
+<p>先選 12 個未入庫的任務，至少含新建、改版、手機流程與既有元件限制。排除原案例的改名複本。同一任務各跑三組、每組兩次，共 72 次，使用獨立對話與乾淨專案。三組都可用現有文字建議與驗收工具。</p>
+<table>
+<caption>比較基礎流程、摘要和完整包的增量效果</caption>
+<thead><tr><th scope="col">組別</th><th scope="col">可以讀取</th><th scope="col">要回答的問題</th></tr></thead>
+<tbody>
+<tr><th scope="row">A　原流程</th><td data-label="可以讀取">同一版基礎指令，關閉案例功能。</td><td data-label="要回答的問題">不查案例時，任務成功、設計品質與成本如何？</td></tr>
+<tr><th scope="row">B　只讀摘要</th><td data-label="可以讀取">增加檢索與採用紀錄，無完整包。</td><td data-label="要回答的問題">精簡索引是否已能補足行為？</td></tr>
+<tr><th scope="row">C　完整案例</th><td data-label="可以讀取">與 B 相同查詢與排名，允許讀取相應狀態的圖片和程式片段。</td><td data-label="要回答的問題">加入可視與可操作參考，是否值得額外成本？</td></tr>
+</tbody></table>
+<ol class="steps">
+<li><h3>控制差異</h3><p>固定模型版本、工具權限、素材、起始提交、總預算、瀏覽器與尺寸。按任務輪替執行順序。試驗 A、B、C 是實驗組別，與舊有的同名範例無關。相同題次配對比較，分開記錄可用、實際讀取和實際採用。缺圖像能力另列組別。</p></li>
+<li><h3>先看任務能否完成</h3><p>以獨立斷言確認資料結果、異常復原、專案規則、鍵盤和其他頁面。每組 24 次分母固定，未驗證不算成功。不得將評分答案、原作基準圖或其他組輸出交給助手。</p></li>
+<li><h3>再做匿名比較</h3><p>隱去組別、交換左右順序。兩位評閱者獨立比較資訊層級、閱讀順序、品牌一致和原創性。分歧交第三人或記平手。另對照原作找整頁搬用、相同專屬文案或素材。</p></li>
+<li><h3>最後比較成本</h3><p>逐次記錄耗時、讀取量、模型用量、是否超限與失敗原因。按任務列勝、平、負及兩次重跑是否一致。不能因為有兩次重跑就視作兩個獨立產品。</p></li>
+</ol>
+<p><strong>決策門檻</strong>　先比較 B 對 A，再比較 C 對較好的輕量方案。受保護流程退化、違反使用者限制或整頁搬用任一出現就停止預設啟用。新方案總成功次數不得下降，並需多完成至少 2 / 24 次，或在 12 題的匿名整體偏好中至少贏 8 題。每題兩次評比勝多於負才算贏。中位耗時與模型用量增幅各以 25% 為上限。比較 V 與基準 R 時，增幅按「V 的中位數 ÷ R 的中位數 − 1」計算。基準為零或沒有可比較的用量紀錄時，標為無法判定。</p>
+<p>同時達成品質與成本門檻才建議該模式成為安裝後的預設。只在少數任務受益就維持明確選用。證據不足、環境缺失或評閱未完成則保留原預設，不發布改善主張。完整包始終由使用者選擇是否安裝。</p>
+<p class="note"><strong>判讀限制</strong>　這是小規模產品決策的起始門檻，不能據此推論所有模型、網站與裝置。每次要附上版本、分母、未驗證項和失敗案例。確認有效後再依缺口安排下一批。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="index.html">架構總覽 →</a></footer>
+</main>
+</body>
+</html>
