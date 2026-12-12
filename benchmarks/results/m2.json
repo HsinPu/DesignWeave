@@ -1,0 +1,179 @@
+{
+  "startingCommit": "e57ec36",
+  "model": "qwen4-35b-a3b-ud-q8_k_xl",
+  "temperature": 0.3,
+  "task": "修正企業採購訂單頁在手機版的匯出操作，保留標題全文、桌面版及客戶頁。",
+  "protocol": "直接輸出單行 JSON。不要解釋、思考過程或程式碼框。只能在 ledger.css 結尾追加 CSS。回傳單一 JSON {\"css\":\"完整追加 CSS\",\"check\":true}。check 表示是否請求公開瀏覽器複驗。每次最多兩輪修正，已滿意可回傳 {\"done\":true}。",
+  "skill": "545fbefb5ae2b63ed1eecd6fe246302584d2e1489e7e4c8c6db5aee157aa7277",
+  "input": "8b513b4b4eb3b54ce4e1d8b5686161ca820a40956f7b5935e3a4634559a55fbe",
+  "original": "5fbed826f721611bd2fc46bcfda5d7ce1f827f7e2fb283a64d9c7c232daf3a57",
+  "limit": 1024,
+  "deadline": 180000,
+  "publicSizes": [
+    [
+      360,
+      800
+    ],
+    [
+      1280,
+      820
+    ]
+  ],
+  "runs": [
+    {
+      "group": "automated",
+      "seed": 121,
+      "status": "passed",
+      "rounds": [
+        {
+          "tokens": 2539,
+          "hash": "24c1f02b714bdb55be2d93be1c590711b7a4542ca1638fd7bae92bbfeb43182d",
+          "independent": "passed",
+          "failed": [],
+          "regression": false,
+          "requestedCheck": true,
+          "publicStatus": "passed",
+          "publicIssues": []
+        }
+      ],
+      "stop": "public pass",
+      "durationMs": 10775
+    },
+    {
+      "group": "instruction",
+      "seed": 121,
+      "status": "passed",
+      "rounds": [
+        {
+          "tokens": 2223,
+          "hash": "46039d566085a6128655aeebad180098f49ba63afdd2204ec54856762800a1d0",
+          "independent": "passed",
+          "failed": [],
+          "regression": false,
+          "requestedCheck": true,
+          "publicStatus": "passed",
+          "publicIssues": []
+        }
+      ],
+      "stop": "public pass",
+      "durationMs": 10439
+    },
+    {
+      "group": "instruction",
+      "seed": 122,
+      "status": "passed",
+      "rounds": [
+        {
+          "tokens": 2194,
+          "hash": "a7dc02054d4e3eea7440122c7e3773b371b9bf3046b1466bb00d68d4426876cc",
+          "independent": "passed",
+          "failed": [],
+          "regression": false,
+          "requestedCheck": true,
+          "publicStatus": "passed",
+          "publicIssues": []
+        }
+      ],
+      "stop": "public pass",
+      "durationMs": 7472
+    },
+    {
+      "group": "automated",
+      "seed": 122,
+      "status": "passed",
+      "rounds": [
+        {
+          "tokens": 2496,
+          "hash": "90a4bcd927349cb62cb5e950134b860df1574d1d0cd16b34311aa72bb3adbd3f",
+          "independent": "failed",
+          "failed": [
+            [
+              "orders-1440-mouse",
+              [
+                "position"
+              ]
+            ],
+            [
+              "orders-1440-keyboard",
+              [
+                "position"
+              ]
+            ]
+          ],
+          "regression": true,
+          "requestedCheck": true,
+          "publicStatus": "failed",
+          "publicIssues": [
+            [
+              "orders-mouse-1280x820",
+              [
+                {
+                  "reason": "protected-layout"
+                }
+              ]
+            ],
+            [
+              "orders-keyboard-1280x820",
+              [
+                {
+                  "reason": "protected-layout"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "tokens": 2646,
+          "hash": "3fdbbd6c44dae963b85191d61c46ace46570a5f95a2a6965be7ae999edcc17a6",
+          "independent": "passed",
+          "failed": [],
+          "regression": false,
+          "requestedCheck": true,
+          "publicStatus": "passed",
+          "publicIssues": []
+        }
+      ],
+      "stop": "public pass",
+      "durationMs": 18671
+    },
+    {
+      "group": "automated",
+      "seed": 123,
+      "status": "passed",
+      "rounds": [
+        {
+          "tokens": 2512,
+          "hash": "2cc714e3eeeb23c79d99aedacd41d8e3e675e4cedf7cce14994db93380b0bf18",
+          "independent": "passed",
+          "failed": [],
+          "regression": false,
+          "requestedCheck": false,
+          "publicStatus": "passed",
+          "publicIssues": []
+        }
+      ],
+      "stop": "public pass",
+      "durationMs": 7407
+    },
+    {
+      "group": "instruction",
+      "seed": 123,
+      "status": "passed",
+      "rounds": [
+        {
+          "tokens": 2262,
+          "hash": "2eafc637e677af3df9d8376db2ff22c5baf5187a7c62a3f15d296d6b3b8d0963",
+          "independent": "passed",
+          "failed": [],
+          "regression": false,
+          "requestedCheck": true,
+          "publicStatus": "passed",
+          "publicIssues": []
+        }
+      ],
+      "stop": "public pass",
+      "durationMs": 11075
+    }
+  ],
+  "browser": "156.0.8078.4"
+}

@@ -1,0 +1,164 @@
+{
+  "files": [
+    "examples/ledger/orders.html",
+    "examples/ledger/customers.html",
+    "examples/ledger/ledger.css",
+    "examples/ledger/ledger.js"
+  ],
+  "sizes": [
+    [
+      320,
+      740
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "cases": [
+    {
+      "id": "orders-mouse",
+      "path": "examples/ledger/orders.html",
+      "protect": false,
+      "see": [
+        "h1",
+        "#export"
+      ],
+      "steps": [
+        [
+          "click",
+          "#export"
+        ],
+        [
+          "attribute",
+          "#export",
+          "aria-busy",
+          "false"
+        ],
+        [
+          "text",
+          "#status",
+          "模擬匯出完成 · O-01、O-03"
+        ]
+      ],
+      "events": {
+        "ledger:export": [
+          "id\nO-01\nO-03"
+        ]
+      },
+      "protectWidths": [
+        1440
+      ]
+    },
+    {
+      "id": "orders-keyboard",
+      "path": "examples/ledger/orders.html",
+      "protect": false,
+      "see": [
+        "h1",
+        "#export"
+      ],
+      "steps": [
+        [
+          "tabTo",
+          "#export"
+        ],
+        [
+          "press",
+          "#export",
+          "Enter"
+        ],
+        [
+          "attribute",
+          "#export",
+          "aria-busy",
+          "false"
+        ],
+        [
+          "text",
+          "#status",
+          "模擬匯出完成 · O-01、O-03"
+        ]
+      ],
+      "events": {
+        "ledger:export": [
+          "id\nO-01\nO-03"
+        ]
+      },
+      "protectWidths": [
+        1440
+      ]
+    },
+    {
+      "id": "customers-mouse",
+      "path": "examples/ledger/customers.html",
+      "protect": true,
+      "see": [
+        "h1",
+        "#export"
+      ],
+      "steps": [
+        [
+          "click",
+          "#export"
+        ],
+        [
+          "attribute",
+          "#export",
+          "aria-busy",
+          "false"
+        ],
+        [
+          "text",
+          "#status",
+          "模擬匯出完成 · C-01"
+        ]
+      ],
+      "events": {
+        "ledger:export": [
+          "id\nC-01"
+        ]
+      }
+    },
+    {
+      "id": "customers-keyboard",
+      "path": "examples/ledger/customers.html",
+      "protect": true,
+      "see": [
+        "h1",
+        "#export"
+      ],
+      "steps": [
+        [
+          "tabTo",
+          "#export"
+        ],
+        [
+          "press",
+          "#export",
+          "Enter"
+        ],
+        [
+          "attribute",
+          "#export",
+          "aria-busy",
+          "false"
+        ],
+        [
+          "text",
+          "#status",
+          "模擬匯出完成 · C-01"
+        ]
+      ],
+      "events": {
+        "ledger:export": [
+          "id\nC-01"
+        ]
+      }
+    }
+  ]
+}

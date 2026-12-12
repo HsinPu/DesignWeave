@@ -1,0 +1,564 @@
+[
+  {
+    "model": "qwen4-35b-a3b-ud-q8_k_xl",
+    "temperature": 0.3,
+    "task": "修正退換貨訂單頁在手機版的匯出操作，保留標題全文、桌面版及客戶頁。",
+    "protocol": "只能在 ledger.css 結尾追加 CSS。回傳單一 JSON {\"css\":\"完整追加 CSS\",\"check\":true}。check 表示是否請求公開瀏覽器複驗。每次最多兩輪修正，已滿意可回傳 {\"done\":true}。",
+    "skill": "545fbefb5ae2b63ed1eecd6fe246302584d2e1489e7e4c8c6db5aee157aa7277",
+    "input": "bc9bd8c8d097d16371a56c6192977a10eae4ce519a4b28110b72d3409e5c0f11",
+    "original": "f6c729c402ef2bac636c6fc194895577fa7400f8d017fdaae287454cfdf06e8a",
+    "limit": 640,
+    "deadline": 180000,
+    "publicSizes": [
+      [
+        360,
+        800
+      ],
+      [
+        1280,
+        820
+      ]
+    ],
+    "runs": [
+      {
+        "group": "automated",
+        "seed": 101,
+        "status": "unverified",
+        "rounds": [
+          {
+            "tokens": 2737
+          }
+        ],
+        "stop": "invalid or unavailable",
+        "durationMs": 45027
+      },
+      {
+        "group": "instruction",
+        "seed": 101,
+        "status": "passed",
+        "rounds": [
+          {
+            "tokens": 2477,
+            "hash": "f40c978946e54994b1afdc0aaa23cc99c9a015f58489da40edd490caab29e608",
+            "independent": "passed",
+            "failed": [],
+            "regression": false,
+            "requestedCheck": true,
+            "publicStatus": "failed",
+            "publicIssues": [
+              [
+                "customers-keyboard-360x800",
+                [
+                  {
+                    "reason": "protected-image"
+                  }
+                ]
+              ]
+            ]
+          },
+          {
+            "tokens": 2598
+          }
+        ],
+        "stop": "no change",
+        "durationMs": 16555
+      },
+      {
+        "group": "instruction",
+        "seed": 102,
+        "status": "passed",
+        "rounds": [
+          {
+            "tokens": 2496,
+            "hash": "4afc46f8d426d7922247e9fd7c594a6a797649294b0fc00f88055f0297628b44",
+            "independent": "failed",
+            "failed": [
+              [
+                "customers-320-mouse",
+                [
+                  "visual",
+                  "position"
+                ]
+              ],
+              [
+                "customers-320-keyboard",
+                [
+                  "visual",
+                  "position"
+                ]
+              ],
+              [
+                "customers-390-mouse",
+                [
+                  "visual",
+                  "position"
+                ]
+              ],
+              [
+                "customers-390-keyboard",
+                [
+                  "visual",
+                  "position"
+                ]
+              ]
+            ],
+            "regression": true,
+            "requestedCheck": true,
+            "publicStatus": "failed",
+            "publicIssues": [
+              [
+                "customers-mouse-360x800",
+                [
+                  {
+                    "reason": "protected-layout"
+                  },
+                  {
+                    "reason": "protected-image"
+                  }
+                ]
+              ],
+              [
+                "customers-keyboard-360x800",
+                [
+                  {
+                    "reason": "protected-layout"
+                  },
+                  {
+                    "reason": "protected-image"
+                  }
+                ]
+              ],
+              [
+                "customers-keyboard-1280x820",
+                [
+                  {
+                    "reason": "protected-image"
+                  }
+                ]
+              ]
+            ]
+          },
+          {
+            "tokens": 2675,
+            "hash": "b97da8272d7ff7738856205741b6bf4023b86210f539efd81d1887a0ae178010",
+            "independent": "passed",
+            "failed": [],
+            "regression": false,
+            "requestedCheck": true,
+            "publicStatus": "failed",
+            "publicIssues": [
+              [
+                "customers-keyboard-360x800",
+                [
+                  {
+                    "reason": "protected-image"
+                  }
+                ]
+              ],
+              [
+                "customers-keyboard-1280x820",
+                [
+                  {
+                    "reason": "protected-image"
+                  }
+                ]
+              ]
+            ]
+          },
+          {
+            "tokens": 2824
+          }
+        ],
+        "stop": "no change",
+        "durationMs": 21885
+      },
+      {
+        "group": "automated",
+        "seed": 102,
+        "status": "passed",
+        "rounds": [
+          {
+            "tokens": 2499,
+            "hash": "930c7d9f0b31d61a1a40258edb70da2b5ccec7306cb7bd8983b4ff7753afd74c",
+            "independent": "passed",
+            "failed": [],
+            "regression": false,
+            "requestedCheck": true,
+            "publicStatus": "failed",
+            "publicIssues": [
+              [
+                "customers-keyboard-360x800",
+                [
+                  {
+                    "reason": "protected-image"
+                  }
+                ]
+              ],
+              [
+                "customers-keyboard-1280x820",
+                [
+                  {
+                    "reason": "protected-image"
+                  }
+                ]
+              ]
+            ]
+          },
+          {
+            "tokens": 2650
+          }
+        ],
+        "stop": "accepted",
+        "durationMs": 11364
+      },
+      {
+        "group": "automated",
+        "seed": 103,
+        "status": "unverified",
+        "rounds": [
+          {
+            "tokens": 2922
+          }
+        ],
+        "stop": "invalid or unavailable",
+        "durationMs": 6900
+      },
+      {
+        "group": "instruction",
+        "seed": 103,
+        "status": "passed",
+        "rounds": [
+          {
+            "tokens": 2452,
+            "hash": "052699939e265d4dd4e7d12b9bf5819ca916b175d1003672e2d86aa2e2d1cebd",
+            "independent": "passed",
+            "failed": [],
+            "regression": false,
+            "requestedCheck": true,
+            "publicStatus": "failed",
+            "publicIssues": [
+              [
+                "customers-keyboard-360x800",
+                [
+                  {
+                    "reason": "protected-image"
+                  }
+                ]
+              ],
+              [
+                "customers-keyboard-1280x820",
+                [
+                  {
+                    "reason": "protected-image"
+                  }
+                ]
+              ]
+            ]
+          },
+          {
+            "tokens": 2590
+          }
+        ],
+        "stop": "no change",
+        "durationMs": 15730
+      }
+    ],
+    "browser": "156.0.8078.4",
+    "note": "Exact-image version before edge jitter was separated from layout regression."
+  },
+  {
+    "startingCommit": "e57ec36",
+    "model": "qwen4-35b-a3b-ud-q8_k_xl",
+    "temperature": 0.3,
+    "task": "修正退換貨訂單頁在手機版的匯出操作，保留標題全文、桌面版及客戶頁。",
+    "protocol": "直接輸出單行 JSON。不要解釋、思考過程或程式碼框。只能在 ledger.css 結尾追加 CSS。回傳單一 JSON {\"css\":\"完整追加 CSS\",\"check\":true}。check 表示是否請求公開瀏覽器複驗。每次最多兩輪修正，已滿意可回傳 {\"done\":true}。",
+    "skill": "545fbefb5ae2b63ed1eecd6fe246302584d2e1489e7e4c8c6db5aee157aa7277",
+    "input": "bc9bd8c8d097d16371a56c6192977a10eae4ce519a4b28110b72d3409e5c0f11",
+    "original": "f6c729c402ef2bac636c6fc194895577fa7400f8d017fdaae287454cfdf06e8a",
+    "limit": 1024,
+    "deadline": 180000,
+    "publicSizes": [
+      [
+        360,
+        800
+      ],
+      [
+        1280,
+        820
+      ]
+    ],
+    "runs": [
+      {
+        "group": "automated",
+        "seed": 101,
+        "status": "failed",
+        "rounds": [
+          {
+            "tokens": 2561,
+            "hash": "7d5db3e9fba15fecc55427e249fae6f0e5710c1d161076247286c15325360f36",
+            "independent": "failed",
+            "failed": [
+              [
+                "orders-1440-mouse",
+                [
+                  "visual",
+                  "position"
+                ]
+              ],
+              [
+                "orders-1440-keyboard",
+                [
+                  "visual",
+                  "position"
+                ]
+              ]
+            ],
+            "regression": true,
+            "requestedCheck": true,
+            "publicStatus": "passed",
+            "publicIssues": []
+          }
+        ],
+        "stop": "public pass",
+        "durationMs": 11184
+      },
+      {
+        "group": "instruction",
+        "seed": 101,
+        "status": "passed",
+        "rounds": [
+          {
+            "tokens": 2231,
+            "hash": "4ba7270aaded7ccaaa29b85b7eceb18a2c5466957549e3bbdb9edaf65d1b9f2f",
+            "independent": "passed",
+            "failed": [],
+            "regression": false,
+            "requestedCheck": true,
+            "publicStatus": "passed",
+            "publicIssues": []
+          }
+        ],
+        "stop": "public pass",
+        "durationMs": 10337
+      },
+      {
+        "group": "instruction",
+        "seed": 102,
+        "status": "passed",
+        "rounds": [
+          {
+            "tokens": 2205,
+            "hash": "2f50c467cd9d1052bd09e7073baf318a4484ba25147002c03846061e30efa986",
+            "independent": "passed",
+            "failed": [],
+            "regression": false,
+            "requestedCheck": true,
+            "publicStatus": "passed",
+            "publicIssues": []
+          }
+        ],
+        "stop": "public pass",
+        "durationMs": 6967
+      },
+      {
+        "group": "automated",
+        "seed": 102,
+        "status": "passed",
+        "rounds": [
+          {
+            "tokens": 2499,
+            "hash": "f08d30d86a8d59f2ac3d44b37341f75bfec8b216f9e9167536ecedea0d2a3fce",
+            "independent": "passed",
+            "failed": [],
+            "regression": false,
+            "requestedCheck": true,
+            "publicStatus": "passed",
+            "publicIssues": []
+          }
+        ],
+        "stop": "public pass",
+        "durationMs": 9627
+      },
+      {
+        "group": "automated",
+        "seed": 103,
+        "status": "passed",
+        "rounds": [
+          {
+            "tokens": 2540,
+            "hash": "05cf0d3d66c6fbf0225673eadd0e75ac3e440147d28d108ce8ab90ea81a3f056",
+            "independent": "passed",
+            "failed": [],
+            "regression": false,
+            "requestedCheck": true,
+            "publicStatus": "passed",
+            "publicIssues": []
+          }
+        ],
+        "stop": "public pass",
+        "durationMs": 7386
+      },
+      {
+        "group": "instruction",
+        "seed": 103,
+        "status": "passed",
+        "rounds": [
+          {
+            "tokens": 2217,
+            "hash": "71fa2c13cd5d129fb1299a78a759d8b4e6f7ace00aceba71b1ca5b932dcebcf9",
+            "independent": "passed",
+            "failed": [],
+            "regression": false,
+            "requestedCheck": true,
+            "publicStatus": "passed",
+            "publicIssues": []
+          }
+        ],
+        "stop": "public pass",
+        "durationMs": 10193
+      }
+    ],
+    "browser": "156.0.8078.4",
+    "note": "Before protecting desktop width on target route."
+  },
+  {
+    "startingCommit": "e57ec36",
+    "model": "qwen4-35b-a3b-ud-q8_k_xl",
+    "temperature": 0.3,
+    "task": "修正未取件訂單頁在手機版的匯出操作，保留標題全文、桌面版及客戶頁。",
+    "protocol": "直接輸出單行 JSON。不要解釋、思考過程或程式碼框。只能在 ledger.css 結尾追加 CSS。回傳單一 JSON {\"css\":\"完整追加 CSS\",\"check\":true}。check 表示是否請求公開瀏覽器複驗。每次最多兩輪修正，已滿意可回傳 {\"done\":true}。",
+    "skill": "545fbefb5ae2b63ed1eecd6fe246302584d2e1489e7e4c8c6db5aee157aa7277",
+    "input": "a165b7a157a844e12c130bdb7eef8ce20fe3f16d691b9d0eedc312173c7bdeb6",
+    "original": "dca8315efe7d083832980039f73a1ecb46b7d9f47e5997d7bd3aa6d3b02561af",
+    "limit": 1024,
+    "deadline": 180000,
+    "publicSizes": [
+      [
+        360,
+        800
+      ],
+      [
+        1280,
+        820
+      ]
+    ],
+    "runs": [
+      {
+        "group": "automated",
+        "seed": 111,
+        "status": "passed",
+        "rounds": [
+          {
+            "tokens": 2495,
+            "hash": "264ae3ca4c10524f0097e782ed8f8b612c018815a1fcc72e4e11ca0900c0bfba",
+            "independent": "passed",
+            "failed": [],
+            "regression": false,
+            "requestedCheck": true,
+            "publicStatus": "passed",
+            "publicIssues": []
+          }
+        ],
+        "stop": "public pass",
+        "durationMs": 10498
+      },
+      {
+        "group": "instruction",
+        "seed": 111,
+        "status": "passed",
+        "rounds": [
+          {
+            "tokens": 2182,
+            "hash": "63397ceb56aef0bcebe37a956ff45a67972ebe14e8279d29c8ef9c0e714d3c01",
+            "independent": "passed",
+            "failed": [],
+            "regression": false,
+            "requestedCheck": true,
+            "publicStatus": "passed",
+            "publicIssues": []
+          }
+        ],
+        "stop": "public pass",
+        "durationMs": 9348
+      },
+      {
+        "group": "instruction",
+        "seed": 112,
+        "status": "passed",
+        "rounds": [
+          {
+            "tokens": 2191,
+            "hash": "f03c3564476b366cd78e2438c5e91f0c63338087fea0f43c3d11d18fea06ff65",
+            "independent": "passed",
+            "failed": [],
+            "regression": false,
+            "requestedCheck": true,
+            "publicStatus": "passed",
+            "publicIssues": []
+          }
+        ],
+        "stop": "public pass",
+        "durationMs": 6715
+      },
+      {
+        "group": "automated",
+        "seed": 112,
+        "status": "passed",
+        "rounds": [
+          {
+            "tokens": 2503,
+            "hash": "046ed31c76733e465d0ac06cbaed971ef395f7f71b03556d63d35cbf3bd57faa",
+            "independent": "passed",
+            "failed": [],
+            "regression": false,
+            "requestedCheck": true,
+            "publicStatus": "passed",
+            "publicIssues": []
+          }
+        ],
+        "stop": "public pass",
+        "durationMs": 9678
+      },
+      {
+        "group": "automated",
+        "seed": 113,
+        "status": "passed",
+        "rounds": [
+          {
+            "tokens": 2475,
+            "hash": "3239bd33307003fc5340c3afd915142d1bf668b844acd9a410e5edabeb7322b4",
+            "independent": "passed",
+            "failed": [],
+            "regression": false,
+            "requestedCheck": false,
+            "publicStatus": "passed",
+            "publicIssues": []
+          }
+        ],
+        "stop": "public pass",
+        "durationMs": 6627
+      },
+      {
+        "group": "instruction",
+        "seed": 113,
+        "status": "passed",
+        "rounds": [
+          {
+            "tokens": 2182,
+            "hash": "6e70e236afb4941789994a5897a8472f331549a26df20033318cfda7fb7e9be1",
+            "independent": "passed",
+            "failed": [],
+            "regression": false,
+            "requestedCheck": true,
+            "publicStatus": "passed",
+            "publicIssues": []
+          }
+        ],
+        "stop": "public pass",
+        "durationMs": 10083
+      }
+    ],
+    "browser": "156.0.8078.4",
+    "note": "Withdrawn: width-specific guard was recorded but not enforced in the public checker. Independent scoring did run."
+  }
+]

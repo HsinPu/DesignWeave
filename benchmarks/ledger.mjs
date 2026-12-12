@@ -1,3 +1,4 @@
+import { comparePixels } from '../skills/designweave/scripts/check.mjs'
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
@@ -90,10 +91,15 @@ async function exercise(browser, files, spec, reference, dir) {
     if (!geometry.hit) error('hit')
     const shot = await page.screenshot({animations:'disabled'})
     result.image = hash(shot)
+    Object.defineProperty(result,'capture',{value:shot})
     if (dir) await writeFile(join(dir, name+'.png'), shot)
     if (reference && (pageName === 'customers' || width === 1440)) {
       const base = reference.find(test => test.name === name)
-      if (result.image !== base.image) error('visual')
+      if (result.image !== base.image) {
+        const diff=await comparePixels(browser,base.capture,shot)
+        result.pixels=diff
+        if (!diff.equal) error('visual')
+      }
       if (JSON.stringify(geometry) !== JSON.stringify(base.geometry)) error('position')
     }
     if (input === 'keyboard') {
