@@ -9,6 +9,7 @@ DesignWeave 的原創程式、文件、範例、圖形與設計建議使用 [MIT
 | 名稱 | 版本 | 套件授權 | 使用位置 |
 | --- | --- | --- | --- |
 | playwright、playwright-core | 1.64.1 | Apache-2.0 | 開發測試與選用的瀏覽器量測 |
+| jsonschema（Python） | 4.26.0 | MIT | 開發者檢查案例格式，未隨包分發 |
 | yaml | 2.9.1 | ISC | 含 YAML 檔首的 DESIGN.md 保護檢查 |
 | react、react-dom | 19.3.1 | MIT | 獨立 React 測試專案 |
 | scheduler | 0.28.0 | MIT | React 間接依賴 |

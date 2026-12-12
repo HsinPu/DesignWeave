@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-12",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 20,
+        "test": "checkout"
+      },
+      {
+        "steps": 7,
+        "test": "stock"
+      },
+      {
+        "steps": 6,
+        "test": "empty"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "market-cart",
+    "images": {
+      "back/1440x900.png": "3a05324da042d1660128877143f9795d077d934bce51e3a89fd7603126d13509",
+      "back/390x844.png": "bc718498e115e84bea7797aaaa4becc7556f5a7b420141e4a3c522187d41d730",
+      "bill/1440x900.png": "1370117029b342b8c982415f80ec83c828cfa480868da014641d8f4099a7ff78",
+      "bill/390x844.png": "43ed713642ef5d1ef188455462f0d2483e1ec4b233fc46b76f11ef379f153abc",
+      "done/1440x900.png": "38c1320ae5b4d30f34723503c39614d83af37ae4e120b5a0a401df0e3f0f4075",
+      "done/390x844.png": "10431b7a055d6bdf0bfab8bd852dff1c5592f7441e9efc484cff3fffc09262ab",
+      "empty/1440x900.png": "4200f067e8142ea3db448a08c9da39d1747e50033f201cf83dd8573311c80a41",
+      "empty/390x844.png": "cb9a3f03eddc43e4d60ba95707084c3a39206b2242f84317987433b46d51cc49",
+      "limit/1440x900.png": "6eff13f42ed68db6eb2003b1039a90750389a6840b6a755be46f08cc36ab436c",
+      "limit/390x844.png": "20ecf20a29d40d0c70ea51194dd310d981053dc89dde0167e05bd07af387829c",
+      "quantity/1440x900.png": "1fab5866bd3bc6170120c36e965edb76c6201a2a9005fd287a52fd6f977177d9",
+      "quantity/390x844.png": "91baf60cc0f1b6671e90a5922560283cf3fd173a32f0df208184a9289edc7af1",
+      "start/1440x900.png": "548cac20ee0f47642d3bffda04a1ddbce66f9a17aa1cd4a6f63f97b1396742d2",
+      "start/390x844.png": "3b7f98f2fb64b366b361ead26813cd9c8f40866158df843aec18fa3036c3ca25"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "0273653bfcd740b4edab41afb573250164e6fbebca51e6dad0ba3c38f32beb3e",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex (visual review and local Chromium)"
+}

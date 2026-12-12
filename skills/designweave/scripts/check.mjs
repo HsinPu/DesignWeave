@@ -95,7 +95,7 @@ async function observe(locator) {
   })
 }
 
-async function step(page, [op,selector,value,expected], timeout) {
+export async function step(page, [op,selector,value,expected], timeout) {
   const loc=page.locator(selector)
   if (op==='click') return loc.click()
   if (op==='fill') return loc.fill(value)

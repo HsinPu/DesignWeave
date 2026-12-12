@@ -1,27 +1,14 @@
 {
-  "files": [
-    "examples/filters/index.html",
-    "examples/filters/filters.js",
-    "examples/filters/filters.css"
-  ],
+  "files": ["examples/filters/index.html", "examples/filters/filters.js", "examples/filters/filters.css"],
   "sizes": [
-    [
-      390,
-      844
-    ],
-    [
-      1440,
-      900
-    ]
+    [390, 844],
+    [1440, 900]
   ],
   "cases": [
     {
       "id": "search",
       "path": "examples/filters/index.html",
-      "see": [
-        "#theme",
-        "h1"
-      ],
+      "see": ["#theme", "h1"],
       "steps": [
         ["count", "tbody tr", 80],
         ["fill", "input", "南港"],
@@ -38,10 +25,7 @@
       "query": {
         "failure": "1"
       },
-      "see": [
-        "#theme",
-        "h1"
-      ],
+      "see": ["#theme", "h1"],
       "steps": [
         ["fill", "input", "T-001"],
         ["click", "#submit"],
@@ -51,6 +35,41 @@
         ["attribute", "form", "aria-busy", "false"],
         ["count", "tbody tr", 1],
         ["text", "tbody td:first-child", "T-001"]
+      ]
+    },
+    {
+      "id": "empty",
+      "path": "examples/filters/index.html",
+      "see": ["#theme", "h1"],
+      "steps": [
+        ["fill", "input", "T-999"],
+        ["click", "#submit"],
+        ["text", "[role=status]", "沒有符合條件的訂單，請調整篩選條件。"],
+        ["count", "tbody tr", 0]
+      ]
+    },
+    {
+      "id": "theme",
+      "path": "examples/filters/index.html",
+      "see": ["#theme", "h1"],
+      "steps": [
+        ["tabTo", "#theme"],
+        ["press", "#theme", "Enter"],
+        ["attribute", "#theme", "aria-pressed", "true"],
+        ["attribute", "html", "data-theme", "dark"]
+      ]
+    },
+    {
+      "id": "cancel",
+      "path": "examples/filters/index.html",
+      "see": ["#theme", "h1"],
+      "steps": [
+        ["fill", "input", "T-001"],
+        ["click", "#submit"],
+        ["click", "#cancel"],
+        ["value", "input", ""],
+        ["count", "tbody tr", 80],
+        ["text", "[role=status]", "共 80 筆訂單"]
       ]
     }
   ]

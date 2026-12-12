@@ -1,0 +1,58 @@
+:root {color:#3c2d25; background:#f9f6ef; font:16px/1.6 "Segoe UI","Microsoft JhengHei",sans-serif; --red:#8b3d24; --rule:#dcd1c1; --serif:Georgia,"PMingLiU",serif}
+* {box-sizing:border-box}
+body {margin:0 auto; width:min(91%,1110px)}
+header,header strong,dl div,.heading,article,[role=group] {display:flex; align-items:center}
+header,dl div {justify-content:space-between}
+header {padding:23px 0; border-bottom:1px solid var(--rule)}
+header strong {font:bold 23px var(--serif); letter-spacing:.14em; gap:12px}
+header svg {width:40px; fill:var(--red); color:var(--red)}
+small,.heading span {font-size:12px; letter-spacing:.13em; color:var(--red); font-weight:600}
+.heading {flex-direction:column; align-items:start; margin:54px 0 32px; gap:12px}
+h1,h2,p,dd {margin:0}
+h1,h2 {font:600 44px/1.25 var(--serif); letter-spacing:.05em}
+h2 {font-size:23px; margin:5px 0}
+.grid {display:grid; grid-template-columns:minmax(0,1.68fr) minmax(300px,1fr); gap:clamp(26px,6vw,92px); align-items:start}
+article {padding:22px 0; border-bottom:1px solid var(--rule); gap:24px}
+article:first-child {border-top:1px solid var(--rule)}
+article>strong {margin-left:auto; align-self:flex-start; font-weight:600}
+.piece {width:31%; max-width:180px; border-radius:2px}
+.product p,.care {color:#69594d; font-size:14px}
+.product b {font-size:14px; font-weight:500}
+[role=group] {width:max-content; border:1px solid #a99687; margin-top:12px}
+button,select {font:inherit; color:inherit; cursor:pointer; background:transparent; border:none}
+button:hover:not(:disabled) {background:#efe4d6}
+[role=group] button {width:42px; height:40px}
+output {width:34px; text-align:center}
+#feedback {margin-top:18px; color:var(--red); font-weight:600}
+.care {margin:8px 0 36px}
+.bill {background:#efe9dd; padding:clamp(20px,2.6vw,36px); border-radius:3px; margin-bottom:32px}
+.bill h2 {margin:0 0 26px}
+select {width:100%; border:1px solid #998979; margin-top:6px; padding:12px; background:#faf8f2}
+dl {font-variant-numeric:tabular-nums; margin:24px 0}
+dl div {margin-bottom:12px}
+.total {font-size:20px; font-weight:600; margin-top:24px; border-top:1px solid #c9bdaa; padding-top:20px; flex-wrap:wrap}
+.bill button {display:block; width:100%; font-weight:600; padding:14px; border-radius:3px}
+#next {background:var(--red); color:#fff}
+#next:hover:not(:disabled) {background:#62250f}
+.bill p {font-size:13px; color:#644f42; text-align:center; margin-top:14px}
+#review:not(:empty) {font-size:16px; margin:16px 0; color:#453623}
+button:disabled,select:disabled {opacity:.6; cursor:not-allowed}
+:focus-visible {outline:3px solid #0e6575; outline-offset:3px}
+[hidden] {display:none!important}
+@media(max-width:880px) {
+ .grid {grid-template-columns:1fr; gap:8px}
+ body {max-width:640px}
+ .heading {margin:28px 0 22px}
+ h1 {font-size:36px}
+ .care {margin-bottom:20px}
+}
+@media(max-width:540px) {
+ header {padding:16px 0}
+ header strong {font-size:18px; gap:6px}
+ header svg {width:30px}
+ header small {font-size:10px; letter-spacing:0}
+ article {gap:15px; padding:16px 0}
+ article>strong {display:none}
+ h2 {font-size:20px}
+ .piece {width:39%}
+}

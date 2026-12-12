@@ -2,11 +2,11 @@
 
 DesignWeave 是給程式助手使用的前端設計 Skill。它能依現有設計規範建立或修改介面，協助重現操作問題、檢查其他頁面有沒有受到影響，也能只審查、列出證據，或整理專案的 `DESIGN.md`。
 
-**1.0.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫提案](docs/planning/cases/index.html)
+**1.1.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫提案](docs/planning/cases/index.html)
 
 ## 快速開始
 
-只想使用 Skill 時，解壓縮 `DesignWeave-1.0.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
+只想使用 Skill 時，解壓縮 `DesignWeave-1.1.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
 
 重新載入宿主或開新對話後，可直接指定技能。文字指令不需要 npm，實際操作能力依宿主工具和權限而定。
 
@@ -19,7 +19,7 @@ DesignWeave 是給程式助手使用的前端設計 Skill。它能依現有設�
 
 ## 用原始碼包管理安裝
 
-若需要升級和回退，選用 `DesignWeave-1.0.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
+若需要升級和回退，選用 `DesignWeave-1.1.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
 
 ```sh
 node tools/install.mjs install "../my-project"
@@ -55,11 +55,12 @@ node skills/designweave/scripts/check.mjs verify examples/ledger/check.json .art
 
 ### 範例與設計規則
 
-直接開啟[展覽預約](examples/exhibition/index.html)操作額滿、選票、核對和返回修改，或用[後台查詢](examples/filters/index.html)試深色模式與篩選。在後台網址加上 `?original` 可對照舊流程，`?failure` 會模擬一次失敗。所有資料均為本機示例。可直接跑下列兩份計畫，分別驗證選票及返回修改、篩選及失敗重試。
+直接開啟[展覽預約](examples/exhibition/index.html)操作額滿、選票、核對和返回修改，或用[後台查詢](examples/filters/index.html)試深色模式與篩選。在後台網址加上 `?original` 可對照舊流程，`?failure` 會模擬一次失敗。另可操作[日常土器購物袋](examples/market-cart/index.html)，驗證數量、庫存限制、取貨方式、核對與返回。所有資料均為本機示例。可直接跑下列三份操作計畫。
 
 ```sh
 node skills/designweave/scripts/check.mjs verify examples/exhibition/check.json .artifacts/booking
 node skills/designweave/scripts/check.mjs verify examples/filters/check.json .artifacts/filters
+node skills/designweave/scripts/check.mjs verify examples/market-cart/check.json .artifacts/cart
 ```
 
 用 [DESIGN.md 指南](skills/designweave/references/memory.md)的 JSON 範例，把已核准的規則存成 `rule.json`。執行 `node skills/designweave/scripts/design.mjs DESIGN.md rule.json` 預覽。確認範圍後才附加 `--apply 預覽識別碼`。更新含 YAML 檔首的文件需要專案提供 yaml 2.x。手動改過的受管區塊、預覽後的來源變更與不支援的 YAML 會中止寫入。
@@ -87,6 +88,20 @@ npm test
 - `npm run check:host` 另需 Codex CLI。它在隔離專案使用本機固定回應，不需要登入或付費模型。用安裝後的工具執行 12 組靜態頁操作並驗證移除。
 - 可選用 `npm --prefix benchmarks/react ci --ignore-scripts` 後執行 `npm run check:host -- --react`，增加 React 19.3.1 單頁元件的控制項、非同步狀態與重新渲染測試。React 只驗證此案例。其他框架、宿主、瀏覽器、實體裝置與螢幕閱讀器尚未驗證。
 - `npm run bench:search` 可離線重跑檢索。另以本機模型執行 `npm run bench:advice` 可重跑票券對比實驗。
+
+### 維護原創案例
+
+案例描述位於 `library/cases/`，實作與驗收計畫在 `examples/`。檢查案例需要 Python 3.10 以上、[開發相依套件](tools/requirements.txt)與前述 Playwright 環境。安裝 Skill 無需這些套件。
+
+```sh
+python -m pip install -r tools/requirements.txt
+python tools/library.py check
+npm run test:library
+python tools/library.py capture .artifacts/review-01
+python tools/library.py verify .artifacts/review-01
+```
+
+每次擷取請用新目錄。先比對輸出、畫面、授權、來源和版本。瀏覽器或字型不同可能改變 PNG 的位元組，校驗失敗請分開保留結果。新增或改版時，將對應描述設為 `review`、調整案例版本，以 `--ids` 限定重跑的案例。人工或工具審查者確認後才執行 `python tools/library.py approve .artifacts/review-01 --ids market-cart --reviewer 名稱`。已核准版本不會就地重寫。
 
 ### 重建壓縮包
 

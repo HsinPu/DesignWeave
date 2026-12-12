@@ -1,8 +1,8 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "skill": {
     "LICENSE": "a8778c5ea5546ad9257ed1f818cc0d52df97a159c9d5ac1492a632f28236eacb",
-    "SKILL.md": "5752b4837f916fcc1fc39f25e4fdabdf9769aa2cc4deeadaed13564e486df657",
+    "SKILL.md": "c5c6097aef114e81b4aa35b2966421f7c50fd906be7551b556aee98d7afae2ea",
     "agents/openai.yaml": "d5c7f6ea68dcc620f49c1fc02351ff4eb15a00362d4df5ae3dd689eed03fcb6e",
     "assets/catalog.json": "6ea9a85256a63d5c1e71cd9390af1d0e4ac9766d903ccf1ed70ace5ba0f23401",
     "references/audit.md": "4d40a02a2add483b6770b705177bae0d1efa6ffa7e9390848985c6ad327d6b96",
@@ -10,7 +10,7 @@
     "references/change.md": "f86289e48ba0a83b4a27478613d9177048086e6adbf88a5507582aee9fcd4a8f",
     "references/create.md": "e10c74b6d63932c9dadc9e6c9327760b80cfed22da18ee78f5bfe6578469470c",
     "references/memory.md": "8f4f9c2fa98de6091e5bdeec2b2d68ed38ed60121f666af8603da2df00fa2464",
-    "scripts/check.mjs": "ccff6a8ca4e788ee4dbd27aa1ff214fdb1f6bf07b57d04fd93cd5f1bfa21af1e",
+    "scripts/check.mjs": "9a832d831a0b2d539d45bbce7965826379f7395904419efa64c30975adc07d2b",
     "scripts/design.mjs": "9df061ec4738155faa64c6e4a86c1f7ce5c3d41c987a0207cfbca39b5d0f9bae",
     "scripts/search.mjs": "a72e68ba2c8b90eb9ffb40a379b234e0f89dd8b65954c8f67c6b8fc5e3e9ae1e"
   },
@@ -87,6 +87,18 @@
     "examples/ledger/ledger.css",
     "examples/ledger/ledger.js",
     "examples/ledger/orders.html",
+    "examples/market-cart/cart.css",
+    "examples/market-cart/cart.js",
+    "examples/market-cart/check.json",
+    "examples/market-cart/index.html",
+    "library/cases/exhibition/approval.json",
+    "library/cases/exhibition/case.json",
+    "library/cases/filters/approval.json",
+    "library/cases/filters/case.json",
+    "library/cases/market-cart/approval.json",
+    "library/cases/market-cart/case.json",
+    "library/schema/case.schema.json",
+    "library/taxonomy.json",
     "package-lock.json",
     "package.json",
     "skills/designweave/LICENSE",
@@ -111,11 +123,15 @@
     "tests/scenarios.test.mjs",
     "tests/search.test.mjs",
     "tests/skill.test.mjs",
+    "tests/test_library.py",
     "tests/test_release.py",
     "tools/check-host.mjs",
     "tools/install.mjs",
+    "tools/library.py",
     "tools/probe.mjs",
     "tools/release.json",
-    "tools/release.py"
+    "tools/release.py",
+    "tools/render-cases.mjs",
+    "tools/requirements.txt"
   ]
 }

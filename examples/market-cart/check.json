@@ -1,0 +1,63 @@
+{
+  "files": ["examples/market-cart/index.html", "examples/market-cart/cart.css", "examples/market-cart/cart.js"],
+  "sizes": [
+    [390, 844],
+    [1440, 900]
+  ],
+  "cases": [
+    {
+      "id": "checkout",
+      "path": "examples/market-cart/index.html",
+      "see": ["header", "h1"],
+      "steps": [
+        ["text", "#total", "NT$ 1,720"],
+        ["tabTo", "[aria-label=\"增加線紋杯\"]"],
+        ["press", "[aria-label=\"增加線紋杯\"]", "Enter"],
+        ["text", "[data-id=cup] output", "2"],
+        ["text", "#subtotal", "NT$ 2,280"],
+        ["text", "#total", "NT$ 2,400"],
+        ["select", "#delivery", "0"],
+        ["text", "#fee", "NT$ 0"],
+        ["text", "#total", "NT$ 2,280"],
+        ["click", "#next"],
+        ["text", "#review", "工作室自取 · 3 件 · NT$ 2,280"],
+        ["click", "#back"],
+        ["value", "#delivery", "0"],
+        ["text", "[data-id=cup] output", "2"],
+        ["click", "#next"],
+        ["click", "#next"],
+        ["text", "h1", "模擬訂單完成"],
+        ["text", "#total", "NT$ 2,280"],
+        ["click", "#next"],
+        ["text", "#total", "NT$ 1,720"]
+      ]
+    },
+    {
+      "id": "stock",
+      "path": "examples/market-cart/index.html",
+      "see": ["header", "h1"],
+      "steps": [
+        ["click", "[aria-label=\"增加線紋杯\"]"],
+        ["click", "[aria-label=\"增加線紋杯\"]"],
+        ["click", "[aria-label=\"增加線紋杯\"]"],
+        ["text", "#feedback", "赤土線紋杯僅剩 3 件，已保留原數量。"],
+        ["text", "[data-id=cup] output", "3"],
+        ["click", "[aria-label=\"減少線紋杯\"]"],
+        ["text", "[data-id=cup] output", "2"]
+      ]
+    },
+    {
+      "id": "empty",
+      "path": "examples/market-cart/index.html",
+      "see": ["header", "h1"],
+      "steps": [
+        ["click", "[aria-label=\"減少線紋杯\"]"],
+        ["click", "[aria-label=\"減少淺缽\"]"],
+        ["text", "#total", "NT$ 0"],
+        ["attribute", "#next", "disabled", ""],
+        ["click", "[aria-label=\"增加線紋杯\"]"],
+        ["text", "#total", "NT$ 800"]
+      ]
+    }
+  ]
+}

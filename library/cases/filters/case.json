@@ -1,0 +1,166 @@
+{
+  "avoidWhen": "含機密營運資料、伺服器分頁或即時同步。",
+  "check": "check.json",
+  "design": {
+    "layout": "工具列與可捲動資料表分開，窄版條件換列。",
+    "motion": "查詢時顯示狀態，偏好少動態時關閉轉場。",
+    "palette": "深靛搭配綠色，深色版反轉表面階層。",
+    "reason": "保留上次成功結果，避免失敗清空參照資料。",
+    "spacing": "條件群組留出 12px 間距，表頭固定。",
+    "type": "輸入欄沿用介面字型，編號等寬。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "tide-orders",
+  "files": [
+    "index.html",
+    "filters.css",
+    "filters.js"
+  ],
+  "id": "filters",
+  "industry": "operations",
+  "locale": "zh-Hant-TW",
+  "page": "admin",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        "#theme"
+      ],
+      "expect": "初始清單有 80 筆訂單。",
+      "id": "start",
+      "patterns": [
+        "sticky-table"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "search"
+    },
+    {
+      "actions": [
+        "filter-list"
+      ],
+      "assert": [
+        "text",
+        "[role=status]",
+        "共 14 筆訂單"
+      ],
+      "expect": "組合南港及待出貨，結果為 14 筆。",
+      "id": "results",
+      "patterns": [
+        "filter-toolbar"
+      ],
+      "source": "filters.js",
+      "step": 7,
+      "test": "search"
+    },
+    {
+      "actions": [],
+      "assert": [
+        "count",
+        "tbody tr",
+        80
+      ],
+      "expect": "查詢失敗仍有原本的 80 筆與重試入口。",
+      "id": "error",
+      "patterns": [
+        "recoverable-error"
+      ],
+      "source": "filters.js",
+      "step": 4,
+      "test": "retry"
+    },
+    {
+      "actions": [
+        "retry"
+      ],
+      "assert": [
+        "text",
+        "tbody td:first-child",
+        "T-001"
+      ],
+      "expect": "按重試後只剩 T-001。",
+      "id": "retry",
+      "patterns": [
+        "retry-query"
+      ],
+      "source": "filters.js",
+      "step": 8,
+      "test": "retry"
+    },
+    {
+      "actions": [
+        "empty-results"
+      ],
+      "assert": [
+        "text",
+        "[role=status]",
+        "沒有符合條件的訂單，請調整篩選條件。"
+      ],
+      "expect": "無結果時提示調整條件。",
+      "id": "empty",
+      "patterns": [
+        "empty-state"
+      ],
+      "source": "filters.js",
+      "step": 3,
+      "test": "empty"
+    },
+    {
+      "actions": [
+        "switch-theme"
+      ],
+      "assert": [
+        "attribute",
+        "html",
+        "data-theme",
+        "dark"
+      ],
+      "expect": "鍵盤可切換深色表面。",
+      "id": "dark",
+      "patterns": [
+        "dark-table"
+      ],
+      "source": "filters.css",
+      "step": 4,
+      "test": "theme"
+    },
+    {
+      "actions": [
+        "cancel-request"
+      ],
+      "assert": [
+        "text",
+        "[role=status]",
+        "共 80 筆訂單"
+      ],
+      "expect": "取消後還原條件與 80 筆資料。",
+      "id": "cancel",
+      "patterns": [
+        "cancel-request"
+      ],
+      "source": "filters.js",
+      "step": 6,
+      "test": "cancel"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "dense",
+    "dark"
+  ],
+  "task": "組合查詢條件，處理取消、查無資料與失敗重試。",
+  "title": "潮汐商行・訂單篩選",
+  "useWhen": "大量記錄需要縮小範圍，變更條件時要保留舊結果。",
+  "version": "1.0.0"
+}

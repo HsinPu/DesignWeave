@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-12",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 16,
+        "test": "booking"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "exhibition",
+    "images": {
+      "back/1440x900.png": "cd4ef8ef1d080391ef2e4c04e51f9aed96c86d41b18d58cc5f7d404f36649d8a",
+      "back/390x844.png": "23b8ce468ef40fa392f33fe0ce3234534d6afce5597b622ed3da2c87b319def4",
+      "chosen/1440x900.png": "0157b9bc6b475db9b3c4d85bee9249a641facd95c8358ca9d1e83f3c7b5216dd",
+      "chosen/390x844.png": "216395df66359d22d002e970aca3d866a3f86c49e961aa8a7a08913e5f9f852f",
+      "done/1440x900.png": "2ff4b17551334fb0223c6107fb31b905695139c2bca4ded4e7be49c6dfbfd320",
+      "done/390x844.png": "ebd39a636801175ec5f8e6c0ad17a214137cafa9b3c974d70dbe93e58e91e75e",
+      "full/1440x900.png": "1ea2a1675cd092e02e13a54d6e1a1310ed66da1788282d25119ec45c04164cf0",
+      "full/390x844.png": "4b587f857d390f26709af8d274d84379a451efc0028b8f248e81dc7063cad40c",
+      "start/1440x900.png": "1ea2a1675cd092e02e13a54d6e1a1310ed66da1788282d25119ec45c04164cf0",
+      "start/390x844.png": "4b587f857d390f26709af8d274d84379a451efc0028b8f248e81dc7063cad40c"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "49ffb3dd6d9f69a425590d4a5846aec09897f27d18b0555ccea872cad1c6acc7",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex (visual review and local Chromium)"
+}

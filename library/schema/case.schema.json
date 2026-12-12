@@ -1,0 +1,281 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DesignWeave original, offline example",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "maxLength": 60,
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "family": {
+      "type": "string",
+      "maxLength": 60,
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 250,
+      "pattern": "\\S"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "review",
+        "published",
+        "retired"
+      ]
+    },
+    "locale": {
+      "const": "zh-Hant-TW"
+    },
+    "task": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 250,
+      "pattern": "\\S"
+    },
+    "page": {
+      "type": "string",
+      "maxLength": 60,
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "industry": {
+      "type": "string",
+      "maxLength": 60,
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "devices": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 60,
+        "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+      },
+      "minItems": 1,
+      "maxItems": 24,
+      "uniqueItems": true
+    },
+    "style": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 60,
+        "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+      },
+      "minItems": 1,
+      "maxItems": 24,
+      "uniqueItems": true
+    },
+    "entry": {
+      "const": "index.html"
+    },
+    "check": {
+      "const": "check.json"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*\\.(html|css|js)$"
+      },
+      "minItems": 1,
+      "maxItems": 24,
+      "uniqueItems": true
+    },
+    "design": {
+      "type": "object",
+      "properties": {
+        "layout": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250,
+          "pattern": "\\S"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250,
+          "pattern": "\\S"
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250,
+          "pattern": "\\S"
+        },
+        "palette": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250,
+          "pattern": "\\S"
+        },
+        "spacing": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250,
+          "pattern": "\\S"
+        },
+        "motion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "layout",
+        "reason",
+        "type",
+        "palette",
+        "spacing",
+        "motion"
+      ],
+      "additionalProperties": false
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 60,
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+          },
+          "test": {
+            "type": "string",
+            "maxLength": 60,
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+          },
+          "step": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "assert": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": [
+                "string",
+                "integer",
+                "boolean"
+              ]
+            }
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 60,
+              "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+            },
+            "minItems": 0,
+            "maxItems": 24,
+            "uniqueItems": true
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*\\.(html|css|js)$"
+          },
+          "expect": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 250,
+            "pattern": "\\S"
+          },
+          "patterns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 60,
+              "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+            },
+            "minItems": 1,
+            "maxItems": 24,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "test",
+          "step",
+          "assert",
+          "actions",
+          "source",
+          "expect",
+          "patterns"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 24,
+      "uniqueItems": true
+    },
+    "useWhen": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 250,
+      "pattern": "\\S"
+    },
+    "avoidWhen": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 250,
+      "pattern": "\\S"
+    },
+    "rights": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "const": "original"
+        },
+        "license": {
+          "const": "MIT"
+        },
+        "credits": {
+          "type": "array",
+          "maxItems": 0
+        }
+      },
+      "required": [
+        "origin",
+        "license",
+        "credits"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "version",
+    "family",
+    "title",
+    "status",
+    "locale",
+    "task",
+    "page",
+    "industry",
+    "devices",
+    "style",
+    "entry",
+    "check",
+    "files",
+    "design",
+    "states",
+    "useWhen",
+    "avoidWhen",
+    "rights"
+  ],
+  "additionalProperties": false
+}

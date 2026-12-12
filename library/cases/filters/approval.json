@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-12",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 7,
+        "test": "search"
+      },
+      {
+        "steps": 8,
+        "test": "retry"
+      },
+      {
+        "steps": 4,
+        "test": "empty"
+      },
+      {
+        "steps": 4,
+        "test": "theme"
+      },
+      {
+        "steps": 6,
+        "test": "cancel"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "filters",
+    "images": {
+      "cancel/1440x900.png": "911eaa2ef25b7f0fce27b1f1607a53da5aa1354cbe3b7888650196ef0a5e0afd",
+      "cancel/390x844.png": "3f01a39455301e716d508166b5b8da79997664dccad3e18544e1e8f36e94c076",
+      "dark/1440x900.png": "d7862e945b629eae2f6cf555ea202e216da5c98a27ccf4fca5db343522773c4d",
+      "dark/390x844.png": "88da1a266af35a39b4912fca4b58fc8251daaab2f9a549a698787607a6747b37",
+      "empty/1440x900.png": "2dc35556073b0d3bb9032fe3be582502bbeb22ddab506a853a654c90e7d0eaed",
+      "empty/390x844.png": "6b6fafc73385b6d9ce7e2d40af3ba189a6530d5ad15f1b7901655412d5964958",
+      "error/1440x900.png": "8dd2adb97b53e49da86fdb72a95714aa3b3d94b020170a42781e1161384a20ae",
+      "error/390x844.png": "90d39d5189434bf9927538a1919842832f48e941e1fe74a6f0038cb69212e323",
+      "results/1440x900.png": "667ae8e4e86153b81e28243b54f9208001f815edb0009ff838c21b5a97b78b05",
+      "results/390x844.png": "d02a868abb88e5aa71575b7b8656c3cc6d86828e0c82cbaf5d7c5caaeeeed7c9",
+      "retry/1440x900.png": "b9868eafaec814c0ea9cbf5d3825d58afb3805df231993df35ccc2607eb14a4b",
+      "retry/390x844.png": "e765cefb37e33237fd024530434ec4b030f7e4cc694be49f84a13198ade51315",
+      "start/1440x900.png": "e3cbdc924bb018e083091ada7e10c6afd94d0a51c7d1bbb4ac29ef6bdd7816b7",
+      "start/390x844.png": "3f01a39455301e716d508166b5b8da79997664dccad3e18544e1e8f36e94c076"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "70e13ed70178c0f0a08e35b864cf65ecf27d33b3a80fee85dc58e281b081da50",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex (visual review and local Chromium)"
+}

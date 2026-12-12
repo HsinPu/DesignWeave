@@ -1,0 +1,131 @@
+{
+  "avoidWhen": "需要真實庫存、付款、多人鎖位或同步排隊。",
+  "check": "check.json",
+  "design": {
+    "layout": "寬版海報與表單並列，窄版先海報再選場。",
+    "motion": "切換步驟立即移動焦點，不依賴動態效果。",
+    "palette": "海藍、紙白與橙色日輪。",
+    "reason": "用海報建立識別，場次按時間排列方便比對。",
+    "spacing": "場次水平等寬分組，票種另起一區。",
+    "type": "展名採襯線，選項採無襯線。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "tide-booking",
+  "files": [
+    "index.html",
+    "booking.css",
+    "booking.js"
+  ],
+  "id": "exhibition",
+  "industry": "culture",
+  "locale": "zh-Hant-TW",
+  "page": "booking",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        "header"
+      ],
+      "expect": "先讀展覽資訊，再選擇場次與票種。",
+      "id": "start",
+      "patterns": [
+        "poster-split"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "booking"
+    },
+    {
+      "actions": [
+        "show-full"
+      ],
+      "assert": [
+        "text",
+        ".dates label:nth-child(2)",
+        "4/04 日\n14:00 額滿"
+      ],
+      "expect": "第二場停用，同時顯示額滿文字。",
+      "id": "full",
+      "patterns": [
+        "slot-list",
+        "status-label"
+      ],
+      "source": "index.html",
+      "step": 2,
+      "test": "booking"
+    },
+    {
+      "actions": [
+        "choose-slot"
+      ],
+      "assert": [
+        "checked",
+        ".dates label:last-child input",
+        true
+      ],
+      "expect": "選取第三場後可辨識選取狀態。",
+      "id": "chosen",
+      "patterns": [
+        "radio-group"
+      ],
+      "source": "index.html",
+      "step": 4,
+      "test": "booking"
+    },
+    {
+      "actions": [
+        "restore-choice"
+      ],
+      "assert": [
+        "checked",
+        "input[name=type][value=學生票]",
+        true
+      ],
+      "expect": "返回時保留原場次與學生票。",
+      "id": "back",
+      "patterns": [
+        "edit-step"
+      ],
+      "source": "booking.js",
+      "step": 11,
+      "test": "booking"
+    },
+    {
+      "actions": [
+        "confirm-booking"
+      ],
+      "assert": [
+        "text",
+        "#summary",
+        "潮間帶　·　海岸美術館\n4 月 10 日 14:00\n學生票 1 張　NT$ 120"
+      ],
+      "expect": "確認單列出場次、票種、張數與金額。",
+      "id": "done",
+      "patterns": [
+        "result-summary"
+      ],
+      "source": "booking.js",
+      "step": 14,
+      "test": "booking"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "poster"
+  ],
+  "task": "辨認額滿場次，核對票種並返回修改。",
+  "title": "潮間帶・展覽預約",
+  "useWhen": "限額活動需要選時段、確認及返回修改。",
+  "version": "1.0.0"
+}

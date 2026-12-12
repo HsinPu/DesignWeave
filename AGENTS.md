@@ -15,3 +15,5 @@
 - 安裝工具只在指定專案操作。測試使用臨時副本，不改動真實主機設定。npm run check:host -- --react 另需獨立安裝 benchmarks/react 的測試依賴。
 - 發布時同步 package.json、鎖檔、SKILL.md 的 metadata.version、README.md 與 CHANGELOG.md。兩份 MIT LICENSE 必須一致。檢查暫存清單後，以 `python tools/release.py --refresh` 依 Git 所列路徑及工作區內容更新 tools/release.json，逐項審核檔案及雜湊再提交。禁止加入未授權的素材和含個資的內容。
 - 在乾淨副本執行 npm test、npm run check:host、npm run test:release、npm run build 及 `python tools/release.py --verify`。若含 React 驗收，傳入 --react。dist/ 僅存本機成品。
+
+- library/cases/<id>/case.json 引用 examples/<id>/ 唯一原作。先以 review 狀態跑 tools/library.py capture，檢查每張狀態圖與權利後才 approve。修改核准內容要升案例版本。只提交核准摘要，原始圖留在 .artifacts/。詞表語意變更要同步重審。

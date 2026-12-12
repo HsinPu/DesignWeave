@@ -1,0 +1,214 @@
+{
+  "version": "1.0.0",
+  "semanticVersion": 1,
+  "actions": {
+    "choose-slot": [
+      "選場",
+      "選日期",
+      "預約時段",
+      "挑時段",
+      "choose a slot",
+      "time slot",
+      "select a date",
+      "choose timeslot"
+    ],
+    "show-full": [
+      "額滿",
+      "滿班",
+      "售罄",
+      "已滿",
+      "sold out",
+      "fully booked",
+      "unavailable slots"
+    ],
+    "restore-choice": [
+      "返回修改",
+      "回上一步",
+      "保留選擇",
+      "保留場次",
+      "保留選項",
+      "返回保留",
+      "keep selection",
+      "go back",
+      "preserve choices"
+    ],
+    "confirm-booking": [
+      "確認預約",
+      "核對預約",
+      "完成報名",
+      "訂位成功",
+      "confirm booking",
+      "complete reservation"
+    ],
+    "filter-list": [
+      "篩選",
+      "過濾",
+      "依地點找",
+      "條件查詢",
+      "按地點",
+      "門市查詢",
+      "filter",
+      "filtering",
+      "search list"
+    ],
+    "retry": [
+      "重試",
+      "重新查詢",
+      "再試一次",
+      "retry",
+      "try again"
+    ],
+    "cancel-request": [
+      "取消查詢",
+      "取消請求",
+      "中止查詢",
+      "cancel search",
+      "cancel request"
+    ],
+    "empty-results": [
+      "查無資料",
+      "查無結果",
+      "沒有結果",
+      "無結果",
+      "空結果",
+      "no results",
+      "no matches"
+    ],
+    "switch-theme": [
+      "深色模式",
+      "暗色模式",
+      "深淺切換",
+      "夜間模式",
+      "dark mode",
+      "theme switch"
+    ],
+    "fee-breakdown": [
+      "明細",
+      "材料費",
+      "費用拆分",
+      "總額",
+      "小計",
+      "費用試算",
+      "合計",
+      "fee breakdown",
+      "total cost",
+      "subtotal",
+      "itemized fees"
+    ],
+    "change-quantity": [
+      "改數量",
+      "調整數量",
+      "修改數量",
+      "增減數量",
+      "更新數量",
+      "change quantity",
+      "update quantity",
+      "adjust quantities"
+    ],
+    "stock-limit": [
+      "庫存不足",
+      "數量上限",
+      "缺貨",
+      "庫存限制",
+      "超出庫存",
+      "stock limit",
+      "out of stock",
+      "low stock"
+    ],
+    "confirm-order": [
+      "結帳",
+      "下單",
+      "確認訂單",
+      "checkout",
+      "place order"
+    ]
+  },
+  "page": {
+    "booking": [
+      "預約",
+      "報名",
+      "選場",
+      "booking",
+      "reservation"
+    ],
+    "admin": [
+      "後台",
+      "訂單查詢",
+      "管理台",
+      "admin",
+      "dashboard"
+    ],
+    "cart": [
+      "購物車",
+      "結帳",
+      "cart",
+      "checkout"
+    ]
+  },
+  "industry": {
+    "culture": [
+      "展覽",
+      "陶藝",
+      "文化",
+      "工作坊",
+      "美術館",
+      "exhibition",
+      "workshop"
+    ],
+    "operations": [
+      "營運",
+      "內勤",
+      "operations"
+    ],
+    "retail": [
+      "小店",
+      "電商",
+      "零售",
+      "商店",
+      "shop",
+      "ecommerce",
+      "retail"
+    ]
+  },
+  "devices": {
+    "mobile": [
+      "手機",
+      "行動版",
+      "行動裝置",
+      "窄版",
+      "mobile",
+      "phone"
+    ],
+    "desktop": [
+      "桌面",
+      "電腦",
+      "desktop"
+    ]
+  },
+  "style": {
+    "light": [
+      "淺色",
+      "明亮",
+      "light"
+    ],
+    "poster": [
+      "海報",
+      "poster"
+    ],
+    "dense": [
+      "高密度",
+      "密集",
+      "dense"
+    ],
+    "dark": [
+      "深色",
+      "暗色",
+      "dark"
+    ],
+    "warm": [
+      "溫暖",
+      "暖色",
+      "warm"
+    ]
+  }
+}

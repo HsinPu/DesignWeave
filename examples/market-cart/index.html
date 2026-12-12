@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>購物袋 · 日常土器</title>
+<link rel="stylesheet" href="cart.css">
+<script src="cart.js" defer></script>
+</head>
+<body>
+<header><strong><svg aria-hidden="true" viewBox="0 0 48 40"><path d="M2 9h44c-3 13-9 19-22 19S5 22 2 9Zm11 22h22v4H13Z" fill="currentColor"/><circle cx="24" cy="3" r="3"/></svg>日常土器</strong><small>NICHI　/　CERAMICS</small></header>
+<main>
+<div class="heading"><span>器物商店　/　手作陶器</span><h1 tabindex="-1">購物袋</h1></div>
+<div class="grid">
+<section aria-label="選購內容">
+<article>
+<svg class="piece" aria-hidden="true" viewBox="0 0 180 168">
+<defs>
+<linearGradient id="clay"><stop stop-color="#844630"/><stop offset=".32" stop-color="#c37552"/><stop offset=".69" stop-color="#aa5334"/><stop offset="1" stop-color="#6c3624"/></linearGradient>
+<pattern id="grain" width="16" height="13" patternUnits="userSpaceOnUse"><path d="M4 2h.3m8 7h.2" stroke="#552614" stroke-linecap="round" opacity=".4" stroke-width="1.4"/></pattern>
+</defs>
+<rect width="180" height="168" fill="#eddfc9"/><path d="M0 126 180 82v86H0Z" fill="#e6d1b6"/>
+<ellipse cx="90" cy="131" rx="62" ry="9" fill="#604222" opacity=".17"/>
+<path d="M112 61c55-27 59 51-2 45" fill="none" stroke="#94472f" stroke-width="12"/>
+<path d="M29 43h91l-6 75c-3 21-77 21-79 0Z" fill="url(#clay)"/>
+<path d="M32 79q43 15 85 0m-83 15q42 15 82 0" stroke="#fff2ce" stroke-width="4" fill="none"/>
+<path d="M29 43h91l-6 75c-3 21-77 21-79 0Z" fill="url(#grain)"/>
+<ellipse cx="74.5" cy="43" rx="45.5" ry="13" fill="#5a2c1d" stroke="#d49370" stroke-width="3"/>
+<path d="M40 46q37-13 70 0-34 14-70 0Z" fill="#773c29"/>
+</svg>
+<div class="product"><small>01　/　CUP</small><h2>赤土線紋杯</h2><p>磚紅 · 280 ml</p><b>NT$ 680</b>
+<div role="group" aria-label="赤土線紋杯數量" data-id="cup">
+<button aria-label="減少線紋杯">−</button><output>1</output><button aria-label="增加線紋杯">＋</button>
+</div></div><strong id="cup-price"></strong>
+</article>
+<article>
+<svg class="piece" aria-hidden="true" viewBox="0 0 180 168">
+<defs>
+<linearGradient id="ash"><stop stop-color="#45554a"/><stop offset=".34" stop-color="#b5c0a1"/><stop offset=".72" stop-color="#778e78"/><stop offset="1" stop-color="#3f594e"/></linearGradient>
+<radialGradient id="inside" cx=".65" cy=".84" r=".75"><stop stop-color="#899e83"/><stop offset="1" stop-color="#33483d"/></radialGradient>
+</defs>
+<rect width="180" height="168" fill="#e1e2d5"/><path d="M0 87 180 37v131H0Z" fill="#d4d7c8"/>
+<ellipse cx="100" cy="127" rx="55" ry="9" fill="#495332" opacity=".2"/>
+<path d="M62 107h56v16q-28 10-56 0Z" fill="#4e6554"/>
+<path d="M16 61h148q-9 61-74 61T16 61Z" fill="url(#ash)"/>
+<ellipse cx="90" cy="61" rx="73" ry="24" fill="url(#inside)" stroke="#f3eed5" stroke-width="3"/>
+<path d="M28 94q60 28 124 0M23 86q69 29 134 0" stroke="#d6ddc4" opacity=".6" fill="none"/>
+</svg>
+<div class="product"><small>02　/　BOWL</small><h2>青灰淺缽</h2><p>草木灰釉 · 16 cm</p><b>NT$ 920</b>
+<div role="group" aria-label="青灰淺缽數量" data-id="bowl">
+<button aria-label="減少淺缽">−</button><output>1</output><button aria-label="增加淺缽">＋</button>
+</div></div><strong id="bowl-price"></strong>
+</article>
+<p id="feedback" role="status"></p>
+<p class="care">每件器物皆手工成形，釉色與紋理會有細微差異。</p>
+</section>
+<section class="bill" aria-labelledby="bill-title">
+<h2 id="bill-title">費用明細</h2>
+<label for="delivery">取貨方式</label>
+<select id="delivery"><option value="120">宅配到府</option><option value="0">工作室自取</option></select>
+<dl><div><dt>商品小計 <span id="units"></span></dt><dd id="subtotal"></dd></div>
+<div><dt>運費</dt><dd id="fee"></dd></div>
+<div class="total"><dt>合計</dt><dd id="total" aria-live="polite"></dd></div></dl>
+<p id="review"></p><button id="next">核對訂單　→</button>
+<button id="back" hidden>返回修改</button>
+<p>本機模擬，無須填寫資料或支付費用。</p>
+</section></div></main>
+</body></html>

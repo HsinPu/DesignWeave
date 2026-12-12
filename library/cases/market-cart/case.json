@@ -1,0 +1,166 @@
+{
+  "avoidWhen": "真實付款、即時庫存、折扣稅制或多幣別結算。",
+  "check": "check.json",
+  "design": {
+    "layout": "清單與明細並排，手機將明細接在商品後。",
+    "motion": "用文字和焦點切換核對、修改與完成，不依賴動畫。",
+    "palette": "陶土紅與米色紙面，算式用深褐色。",
+    "reason": "讓每次數量和取貨變更都反映在同一份帳單。",
+    "spacing": "商品以細線分段，數量按鈕至少 40px 高。",
+    "type": "襯線商品名配固定寬度數字。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "nichi-shop",
+  "files": [
+    "index.html",
+    "cart.css",
+    "cart.js"
+  ],
+  "id": "market-cart",
+  "industry": "retail",
+  "locale": "zh-Hant-TW",
+  "page": "cart",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        "header"
+      ],
+      "expect": "初始兩件，按宅配計算費用。",
+      "id": "start",
+      "patterns": [
+        "cart-list"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "checkout"
+    },
+    {
+      "actions": [
+        "change-quantity"
+      ],
+      "assert": [
+        "text",
+        "#total",
+        "NT$ 2,400"
+      ],
+      "expect": "增加杯子後含運合計 2,400 元。",
+      "id": "quantity",
+      "patterns": [
+        "quantity-stepper"
+      ],
+      "source": "cart.js",
+      "step": 6,
+      "test": "checkout"
+    },
+    {
+      "actions": [
+        "fee-breakdown"
+      ],
+      "assert": [
+        "text",
+        "#review",
+        "工作室自取 · 3 件 · NT$ 2,280"
+      ],
+      "expect": "自取免運，三件合計 2,280 元。",
+      "id": "bill",
+      "patterns": [
+        "bill-summary"
+      ],
+      "source": "cart.js",
+      "step": 11,
+      "test": "checkout"
+    },
+    {
+      "actions": [
+        "restore-choice"
+      ],
+      "assert": [
+        "text",
+        "[data-id=cup] output",
+        "2"
+      ],
+      "expect": "返回修改保留自取和數量。",
+      "id": "back",
+      "patterns": [
+        "edit-step"
+      ],
+      "source": "cart.js",
+      "step": 14,
+      "test": "checkout"
+    },
+    {
+      "actions": [
+        "confirm-order"
+      ],
+      "assert": [
+        "text",
+        "#total",
+        "NT$ 2,280"
+      ],
+      "expect": "模擬下單完成，金額不變。",
+      "id": "done",
+      "patterns": [
+        "result-summary"
+      ],
+      "source": "cart.js",
+      "step": 18,
+      "test": "checkout"
+    },
+    {
+      "actions": [
+        "stock-limit"
+      ],
+      "assert": [
+        "text",
+        "[data-id=cup] output",
+        "3"
+      ],
+      "expect": "超過庫存時保留三件並說明原因。",
+      "id": "limit",
+      "patterns": [
+        "inline-limit"
+      ],
+      "source": "cart.js",
+      "step": 5,
+      "test": "stock"
+    },
+    {
+      "actions": [],
+      "assert": [
+        "attribute",
+        "#next",
+        "disabled",
+        ""
+      ],
+      "expect": "清空後免收運費並停用核對。",
+      "id": "empty",
+      "patterns": [
+        "empty-state"
+      ],
+      "source": "cart.js",
+      "step": 4,
+      "test": "empty"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "light",
+    "warm"
+  ],
+  "task": "調整數量與取貨方式，核對運費，修正庫存不足。",
+  "title": "日常土器・購物袋",
+  "useWhen": "有固定庫存、分項金額與返回修改的短流程。",
+  "version": "1.0.0"
+}

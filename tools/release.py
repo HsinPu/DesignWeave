@@ -16,7 +16,7 @@ SKILL = "skills/designweave/"
 ROOT_FILES = {".gitattributes", ".gitignore", "LICENSE", "CHANGELOG.md", "README.md",
               "AGENTS.md", "MEMORY.md", "DESIGN.md", "THIRD_PARTY_NOTICES.md",
               "package.json", "package-lock.json"}
-DIRS = {"skills", "benchmarks", "docs", "examples", "tests", "tools"}
+DIRS = {"skills", "benchmarks", "docs", "examples", "tests", "tools", "library"}
 FORMATS = {".md", ".html", ".mjs", ".js", ".jsx", ".css", ".txt", ".py", ".json", ".yaml"}
 
 
