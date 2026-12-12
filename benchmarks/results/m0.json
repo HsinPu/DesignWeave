@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "chromium": "156.0.8078.4",
+  "reference": "8a28614fbd4f4adf4b9d243480a4b17f343e46545b87613466783128b53c86d2",
+  "missingBrowser": "unverified",
+  "controls": [
+    {
+      "name": "correct",
+      "passed": 12,
+      "status": "passed"
+    },
+    {
+      "name": "overflow",
+      "status": "failed",
+      "reason": "bounds",
+      "detected": 4
+    },
+    {
+      "name": "overlay",
+      "status": "failed",
+      "reason": "click",
+      "detected": 6
+    },
+    {
+      "name": "empty",
+      "status": "failed",
+      "reason": "content",
+      "detected": 12
+    },
+    {
+      "name": "extra",
+      "status": "failed",
+      "reason": "content",
+      "detected": 12
+    },
+    {
+      "name": "duplicate",
+      "status": "failed",
+      "reason": "count",
+      "detected": 6
+    },
+    {
+      "name": "customer",
+      "status": "failed",
+      "reason": "missing",
+      "detected": 6
+    },
+    {
+      "name": "restyle",
+      "status": "failed",
+      "reason": "visual",
+      "detected": 6
+    }
+  ]
+}

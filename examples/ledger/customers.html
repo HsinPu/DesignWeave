@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>客戶名單 · 潮汐商行</title>
+  <link rel="stylesheet" href="ledger.css">
+  <script defer src="ledger.js"></script>
+</head>
+<body data-page="customers">
+  <header><div class="wrap">
+    <strong>潮汐商行</strong>
+    <nav aria-label="明細"><a href="orders.html">訂單</a>
+      <a href="customers.html" aria-current="page">客戶</a></nav>
+  </div></header>
+  <main class="wrap">
+    <p class="kicker">經營管理　/　02　客戶</p>
+    <div class="toolbar">
+      <h1>客戶名單</h1>
+      <button type="button" id="export">匯出</button>
+    </div>
+    <p id="status" role="status"></p>
+    <section aria-label="可選資料"></section>
+    <small>練習環境　·　只使用模擬資料</small>
+  </main>
+</body>
+</html>

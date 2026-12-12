@@ -1,8 +1,22 @@
 # DesignWeave
 
-DesignWeave 探索 AI 程式助手如何設計新介面、延續既有的設計規則，並以可重現的瀏覽器操作驗證修改。第一個研究問題是修復手機版匯出功能時，如何同時保護使用相同元件的其他頁面。
+DesignWeave 是前端設計與驗證專案。目標是讓程式助手建立介面、延續設計規範、重現問題，並在修復後確認相關頁面仍然可用。
 
-目前僅有研究與規劃文件，尚無可安裝的 Skill、發布版本或實驗成績。
+**目前版本 0.1.0**　M0 測試基準。正常版 12 組操作通過，七種故障及缺少瀏覽器的情形均能辨認。[校準摘要](benchmarks/results/m0.json)。Skill 入口尚未建立。
+
+## 開發與驗證
+
+在專案根目錄使用 Node.js 22 以上及 npm。本機已測 Windows 10、Node.js 24、Playwright 1.64.1。首次取得依賴和 Chromium 需要網路或已有快取。
+
+```sh
+npm ci --ignore-scripts
+npx playwright install chromium
+npm test
+```
+
+`npm run calibrate` 單獨執行案例 A。開啟[訂單頁](examples/ledger/orders.html)或[客戶頁](examples/ledger/customers.html)可操作正常版。所有匯出只發出本機模擬事件。
+
+評分工具逐次載入獨立頁面，測試兩頁、三種尺寸及滑鼠與鍵盤。比較按鈕初始位置、焦點、匯出次數、CSV 選取內容，以及客戶頁和桌面版的畫面與位置。每次在相同瀏覽器由只讀正常範例產生對照，不用候選版本更新基準。詳細報告和圖片寫入 `.artifacts/`，不進 Git。沒有瀏覽器時不會判定成功。
 
 ## 閱讀文件
 
