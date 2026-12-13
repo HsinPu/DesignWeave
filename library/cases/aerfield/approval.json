@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-13",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 15,
+        "test": "aerfield"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "aerfield",
+    "images": {
+      "plan/1440x900.png": "e3212fdbad0ca64e3b32e051fb945ab2f9b3725db67cd4fc0dee8125d389fe58",
+      "plan/390x844.png": "17b4c861e1bade1f44733f091fcaec450fe757f32f5978cc4cdcf4bfeb3fbe3a",
+      "profile/1440x900.png": "4c7281a29f853714add0868dbba6a526f19c7bb1af5b6c11271f152199a19bbd",
+      "profile/390x844.png": "d14c898b88f42ad596ec051e1140ea8fd7a7ce5cc59d305f99e388067846b2f1",
+      "sites/1440x900.png": "e258c5c3348cedb16ddf9d16d57e247b75861c2c95feac69279e252ea449635c",
+      "sites/390x844.png": "aa8da17e29d349f6dda4367b08bbf67aa20a445d14f1ef8972d80044661d3177",
+      "start/1440x900.png": "7bda1d0e4acbb4fedb48aaf8a19c939228a1e131b2dae3288676c752b28763c2",
+      "start/390x844.png": "993e5f7b8c8fd380c5feb7b8288556961c73bfe1c7ece13c181e8a1477ff75ab",
+      "target/1440x900.png": "d444a254d911c77e1ecefab5630028765f68aee6f1bf8fa859b8a1f0b70860e2",
+      "target/390x844.png": "fbeab0a57491e4ad497e382db119fa213f0fbab25cd0ba476383d368c42a3ef5"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "f184acd8abc0c7f34dfd3a3cfb7236197c68362c9f525924dc30277bce300557",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

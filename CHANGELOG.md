@@ -2,6 +2,12 @@
 
 版本依 SemVer 管理。以下日期使用臺北時間，僅記錄本機版本，未上傳套件服務。
 
+## 1.8.0 · 2026-12-13
+
+- 新增四個企業官網，支援綠電試算、辦公艙規格比較與詢價、船期搜尋與貨態追蹤、顧問工作坊預約。四個 SaaS 範例涵蓋專案協作、漏斗分析、共享客服信箱與表單編輯。各站可離線操作。
+- [風格圖鑑](examples/index.html)新增「企業官網」與「SaaS」分類。原「本期新作」連結轉到「生活風格」。全庫 23 站、146 個頁面視圖、65 個內頁捷徑、46 張整頁預覽。
+- 案例庫 1.4.0 收錄 140 個狀態與 280 張核准畫面。支援新任務的中英文查詢及狀態比較，保留選用設定。另有[八站研究筆記](docs/research/05-business-sites.md)。
+
 ## 1.7.0 · 2026-12-13
 
 - 新增 [Tavola](examples/tavola/index.html)、[野岸](examples/wild-coast/index.html)、[FORMA](examples/forma/index.html) 和[紙上島](examples/paper-isle/index.html)。原有 11 案也補上內頁、導覽及跨頁操作。

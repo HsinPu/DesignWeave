@@ -10,8 +10,16 @@ const url = pathToFileURL(resolve('examples/index.html')).href
 const featured = ['mist-lodge','sunzip','night-wave']
 const linkTo = id => new URL(id + '/index.html', url).href
 
-test('the seven featured sites are searchable by task in Chinese and English',async()=>{
+test('featured sites are searchable by task in Chinese and English',async()=>{
   for (const [id,zh,en] of [
+    ['aerfield','能源企業綠電試算與採購提案','electricity target and energy plan'],
+    ['hushform','辦公艙規格比較與詢價單','office pods compare products and request quote'],
+    ['portlane','海運查船期與貨態追蹤','vessel schedule and track shipment'],
+    ['margin','顧問案例與工作坊預約','consulting case studies book workshop'],
+    ['relay','SaaS 專案看板與指派任務','kanban assign task'],
+    ['signal','SaaS 分析儀表板與轉換漏斗','analytics dashboard funnel'],
+    ['sunday','共享信箱分派信件與內部便條','assign conversation and internal note'],
+    ['foldform','表單範本與條件追問','form templates conditional fields'],
     ['tavola','餐廳訂位剩餘座位','reserve a table available seats'],
     ['forma','建築作品集篩選作品、洽談專案','architecture project index filter projects project brief'],
     ['wild-coast','步道篩選與裝備清單','filter trails gear checklist'],
@@ -43,7 +51,7 @@ async function browserFor(t) {
   }
 }
 
-test('source gallery, README, mobile and desktop previews match the same 15 examples',async t=>{
+test('source gallery, README, mobile and desktop previews match the same 23 examples',async t=>{
   const open=await browserFor(t)
   const page=await open()
   await page.goto(url)
@@ -51,9 +59,10 @@ test('source gallery, README, mobile and desktop previews match the same 15 exam
   const catalog=JSON.parse(await readFile('skills/designweave/assets/cases.json','utf8'))
   const readme=await readFile('README.md','utf8')
   const ids=await $('article').evaluateAll(cards=>cards.map(el=>el.dataset.case))
-  assert.equal(ids.length,15)
-  assert.deepEqual(ids.slice(0,4),['tavola','wild-coast','forma','paper-isle'])
-  assert.deepEqual(ids.slice(4,7),featured)
+  assert.equal(ids.length,23)
+  assert.deepEqual(ids.slice(0,8),['aerfield','hushform','portlane','margin','relay','signal','sunday','foldform'])
+  assert.deepEqual(ids.slice(8,12),['tavola','wild-coast','forma','paper-isle'])
+  assert.deepEqual(ids.slice(12,15),featured)
   assert.deepEqual(ids.toSorted(),catalog.entries.map(e=>e.id).toSorted())
   assert.equal(await $('article .swatches circle').count(),ids.length*3)
   for (const id of ids) {
@@ -80,7 +89,7 @@ test('source gallery, README, mobile and desktop previews match the same 15 exam
       assert.deepEqual(overflow,[],width+' '+mode)
     }
   }
-  await $('[data-group="本期新作"]').click()
+  await $('[data-group="生活風格"]').click()
   assert.equal(await $('article:visible').count(),4)
   await $('[data-group="影像主視覺"]').click()
   assert.equal(await $('article:visible').count(),3)
@@ -113,6 +122,27 @@ test('source gallery, README, mobile and desktop previews match the same 15 exam
   assert.equal(await plain.locator('article:visible').count(),ids.length)
   assert.equal(await plain.locator('noscript a:visible').count(),ids.length)
   assert.ok(await plain.locator('.tools').isHidden())
+})
+
+test('mobile gallery preserves business filters and recognizes previous links',async t=>{
+  const open=await browserFor(t)
+  const page=await open({viewport:{width:320,height:740}})
+  const cases=()=>page.locator('article:visible').evaluateAll(cards=>cards.map(c=>c.dataset.case))
+  await page.goto(url+'#device=mobile&group='+encodeURIComponent('本期新作'))
+  assert.deepEqual(await cases(),['tavola','wild-coast','forma','paper-isle'])
+  for(const [group,expected] of [
+    ['企業官網',['aerfield','hushform','portlane','margin']],
+    ['SaaS',['relay','signal','sunday','foldform']]
+  ]){
+    await page.locator('[data-group="'+group+'"]').click()
+    await page.reload()
+    assert.deepEqual(await cases(),expected)
+    assert.equal(await page.locator('article .mobile:visible').count(),4)
+    await page.locator('article:visible .shot').first().click()
+    await page.keyboard.press('ArrowLeft')
+    assert.equal(await page.locator('#visit').evaluate(a=>a.href),linkTo(expected.at(-1)))
+    await page.keyboard.press('Escape')
+  }
 })
 
 test('preview pages fit the image, respect keyboard controls and keep audio local',async t=>{

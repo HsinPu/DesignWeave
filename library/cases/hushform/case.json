@@ -1,0 +1,137 @@
+{
+  "avoidWhen": "精確空間丈量、聲學認證、正式報價或交易。",
+  "check": "check.json",
+  "design": {
+    "layout": "暖白大字搭配滿版產品照，內頁用三欄規格。",
+    "motion": "篩選保留詢價數量，整批費用隨選項重新計算。",
+    "palette": "紅陶搭配米灰和黑色，實物色也用文字標示。",
+    "reason": "以一張詢價單跨型號試算，讓採購者分辨單項費用和整批費用。",
+    "spacing": "產品尺寸靠右並列，手機改成一款一組。",
+    "type": "粗黑無襯線配斜體襯線與等寬編號。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "furnishing",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "hero.webp",
+    "plates.webp"
+  ],
+  "id": "hushform",
+  "industry": "furnishing",
+  "locale": "zh-Hant-TW",
+  "page": "corporate",
+  "rights": {
+    "credits": [
+      "hero.webp · OpenAI imagegen 生成示意圖",
+      "plates.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".copy .serial"
+      ],
+      "expect": "單人辦公艙產品照引導至系列與比較。",
+      "id": "start",
+      "patterns": [
+        "pod-cover"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "hushform"
+    },
+    {
+      "actions": [
+        "size-pods"
+      ],
+      "assert": [
+        "count",
+        "#models article:visible",
+        2
+      ],
+      "expect": "選擇至少兩人，只顯示 Duo 和 Team。",
+      "id": "range",
+      "patterns": [
+        "capacity-cut"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "hushform"
+    },
+    {
+      "actions": [
+        "request-quote"
+      ],
+      "assert": [
+        "text",
+        "#badge",
+        "1"
+      ],
+      "expect": "雙人艙已加入，詢價單顯示一台。",
+      "id": "model",
+      "patterns": [
+        "per-model-count"
+      ],
+      "source": "app.js",
+      "step": 6,
+      "test": "hushform"
+    },
+    {
+      "actions": [
+        "spec-compare"
+      ],
+      "assert": [
+        "text",
+        "#badge",
+        "2"
+      ],
+      "expect": "三款規格並列，加入單人艙後合計兩台。",
+      "id": "compare",
+      "patterns": [
+        "model-columns"
+      ],
+      "source": "app.js",
+      "step": 9,
+      "test": "hushform"
+    },
+    {
+      "actions": [
+        "request-quote"
+      ],
+      "assert": [
+        "text",
+        "#due",
+        "NT$ 370,000"
+      ],
+      "expect": "三台共計三十七萬元，家具移位只收取一次。",
+      "id": "quote",
+      "patterns": [
+        "batch-charge"
+      ],
+      "source": "app.js",
+      "step": 13,
+      "test": "hushform"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "minimal",
+    "warm",
+    "split"
+  ],
+  "task": "按人數篩選辦公艙，比較容量與外徑，建立多款產品的列印詢價單。",
+  "title": "Hushform・序作辦公艙",
+  "useWhen": "商用產品有多種規格、數量限制和整批一次計價的加選服務。",
+  "version": "1.0.0"
+}

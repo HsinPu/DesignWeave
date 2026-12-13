@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sunday · 共享客服信箱</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Sunday · 共享客服信箱 首頁"><svg aria-hidden="true" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"><path d="M2 29h36M7 22a13 13 0 0 1 26 0M20 2v2M5 8l2 2m26 0 2-2M9 36h22"/></g></svg>Sunday</a>
+    <nav data-nav id="nav" aria-label="主要導覽"><a href="#home">產品</a><a href="#tour">團隊分工</a><a href="#snippets">回覆範本</a><a href="#report">服務週報</a><a href="#prices">費用</a></nav>
+    <a class="entry" href="#inbox">進入信箱 <b id="count">3</b></a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <div data-page="home">
+      <section class="sky">
+        <div class="pitch">
+          <p class="eyebrow">YOUR TEAM INBOX</p>
+          <h1>每一封信，<br>都有人接住。</h1>
+          <p>給小團隊的共享客服信箱。一起收信，分配問題，留張便條再交班。</p>
+          <a href="#inbox" class="go">打開示範信箱　→</a>
+        </div>
+        <div class="bird"><img src="hero.webp" alt="藍色燕子輕快地銜著一封貼有紅心的黃色信封">
+          <span>✓　已交給小岑</span></div>
+      </section>
+      <section class="wrap"><p class="eyebrow">IN GOOD COMPANY</p><h2>一封信的三個去處。</h2>
+        <div class="tiles"><a href="#inbox"><b>01</b><h3>等我接手　↗</h3>看未分派信件，認領一個問題。</a>
+          <a href="#snippets"><b>02</b><h3>有話好說　↗</h3>用一段常見回覆開頭，再補上細節。</a>
+          <a href="#report"><b>03</b><h3>回顧本週　↗</h3>數一數還有哪幾封需要跟進。</a></div>
+      </section>
+    </div>
+    <section data-page="tour" class="wrap" data-title="團隊分工" hidden>
+      <p class="eyebrow">HOW IT WORKS</p><h2>今天，換你值班。</h2>
+      <div class="tiles"><article><b>01</b><h3>誰來回？</h3>每封信只有一位負責人。從未分派開始，依據問題指派給負責包裝或活動的小夥伴。</article>
+        <article><b>02</b><h3>誰會看到？</h3>「內部便條」單獨存放給同事的話。切回回覆就會找回寫到一半的草稿。</article>
+        <article><b>03</b><h3>還要再問嗎？</h3>問題處理完可以結案，若有後續也能重新開啟。服務週報同步反映最新狀態。</article></div>
+      <a class="go" href="#inbox">試試看　→</a>
+    </section>
+    <section data-page="inbox" class="desk wrap" data-title="收件匣" hidden>
+      <div class="bar"><h2>收件匣</h2><a href="#report">週報 ↗</a></div>
+      <div class="bar tools"><div id="filters"><button data-box="open" aria-pressed="true">處理中</button><button data-box="free" aria-pressed="false">未分派</button><button data-box="done" aria-pressed="false">已結案</button></div>
+        <label>搜尋 <input type="search" id="search" maxlength="50" placeholder="來信者或主旨"></label></div>
+      <p role="status" id="matches"></p><div id="mail"></div>
+      <button class="link" id="reset" hidden>顯示全部處理中信件</button>
+    </section>
+    <section data-page="thread" class="desk wrap" data-title="對話" hidden>
+      <div class="bar"><a href="#inbox" class="link">← 收件匣</a><button id="resolve"></button></div>
+      <h2 id="subject"></h2><div class="bar"><p id="sender"></p>
+        <label>負責人 <select id="agent"><option>未分派</option><option>小岑</option><option>阿漫</option></select></label></div>
+      <div id="messages"></div>
+      <form id="reply">
+        <div class="bar"><div><button type="button" id="public" aria-pressed="true">回覆</button><button type="button" id="private" aria-pressed="false">內部便條</button></div>
+          <a id="pick" class="link" href="#snippets">加入範本 ↗</a></div>
+        <label for="draft" id="audience">模擬回覆客人</label>
+        <textarea id="draft" rows="3" maxlength="600" required placeholder="試寫一封回信…"></textarea>
+        <div class="bar"><small>示範信件，不會寄出</small><button class="go" id="send">模擬回覆</button></div>
+      </form>
+      <p id="status" role="status"></p>
+    </section>
+    <section class="desk wrap" data-page="snippets" data-title="回覆範本" hidden>
+      <p class="eyebrow">SAVED REPLIES</p><h2>給回信一個開頭。</h2>
+      <p id="recipient"></p><div id="library"></div>
+      <a class="link" href="#inbox">改選另一封信　→</a>
+    </section>
+    <section class="wrap desk" data-page="report" data-title="服務週報" hidden>
+      <p class="eyebrow">WEEKLY UPDATE</p><h2>這週的收件匣</h2>
+      <div class="tiles"><article>處理中<h3 id="openCount"></h3></article><article>未分派待接手<h3 id="freeCount"></h3></article><article>已結案<h3 id="closedCount"></h3></article></div>
+      <p>未分派只計入處理中信件。以下分類顯示每位同事目前的待辦量。</p>
+      <div id="loads"></div><a class="go" href="#inbox" id="todo">處理剩餘信件　→</a>
+    </section>
+    <section class="wrap desk" data-page="prices" data-title="方案費用" hidden>
+      <p class="eyebrow">PRICING</p><h2>幾個人一起收信？</h2>
+      <label>同事人數　<output for="people" id="team"></output><input type="range" min="1" max="15" value="3" id="people"></label>
+      <div class="price"><h3 id="cost"></h3><p>兩人內免費。第三位起，每加一位每月 NT$ 180。兩個方案都包含不限次數的回覆範本和便條。</p></div>
+      <a href="#inbox" class="go">免登入體驗　→</a>
+    </section>
+  </main>
+  <footer><b>Sunday ✷　共享信箱</b><span>虛構對話，僅在本頁模擬。請勿輸入個人資料。</span><a href="#home">回首頁 ↑</a></footer>
+</body>
+</html>

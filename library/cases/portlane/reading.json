@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "class=\"splash\"",
+    "how": "看首頁下緣的查詢表。"
+  },
+  "late": {
+    "anchor": "function search()",
+    "how": "最早開航日選五月十五日，搜尋航班。"
+  },
+  "schedule": {
+    "anchor": "function schedule()",
+    "how": "從月初重新找，排序改成最短航程。"
+  },
+  "sailing-list": {
+    "anchor": "$('#fav').onclick",
+    "how": "開最短航程明細，儲存後開啟我的航程。"
+  },
+  "parcel": {
+    "anchor": "$('#trace').onsubmit",
+    "how": "從首頁追蹤貨件，輸入 ZZ 後再試 PL1002。"
+  }
+}

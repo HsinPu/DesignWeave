@@ -1,0 +1,131 @@
+{
+  "avoidWhen": "即時數據平台、跨裝置身分追蹤、正式訂閱與外部資料源。",
+  "check": "check.json",
+  "design": {
+    "layout": "左側提問搭配可切換樣本的折線圖，總覽與漏斗共用分析範圍。",
+    "motion": "切換期間或裝置重新計算，使用滑桿逐日讀值。",
+    "palette": "墨綠底、萊姆黃重點和青綠漏斗。",
+    "reason": "比較基準採用明確分母，提供數字與文字，保留使用者儲存的條件。",
+    "spacing": "桌面橫列三個指標，手機一行一個指標。",
+    "type": "數字採等寬排列，英文輔助資料使用 Consolas。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "product-analytics",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "signal",
+  "industry": "product-analytics",
+  "locale": "zh-Hant-TW",
+  "page": "saas",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".hero .tag"
+      ],
+      "expect": "首屏可切換裝置，趨勢圖和統計一起更新。",
+      "id": "start",
+      "patterns": [
+        "sample-curve"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "signal"
+    },
+    {
+      "actions": [
+        "traffic-range"
+      ],
+      "assert": [
+        "text",
+        "#stats article:first-child strong",
+        "5,710"
+      ],
+      "expect": "手機第二週的七日到站人次合計 5,710。",
+      "id": "traffic",
+      "patterns": [
+        "device-scope"
+      ],
+      "source": "app.js",
+      "step": 4,
+      "test": "signal"
+    },
+    {
+      "actions": [
+        "conversion-base"
+      ],
+      "assert": [
+        "text",
+        "#bands section:last-child b",
+        "12.0%"
+      ],
+      "expect": "發佈約占手機到站人次的百分之十二。",
+      "id": "rate",
+      "patterns": [
+        "cohort-base"
+      ],
+      "source": "app.js",
+      "step": 6,
+      "test": "signal"
+    },
+    {
+      "actions": [
+        "conversion-base"
+      ],
+      "assert": [
+        "text",
+        "#bands section:last-child b",
+        "30.0%"
+      ],
+      "expect": "切換占上一步，發佈約占註冊的三成。",
+      "id": "previous",
+      "patterns": [
+        "prior-step"
+      ],
+      "source": "app.js",
+      "step": 8,
+      "test": "signal"
+    },
+    {
+      "actions": [
+        "report-preset"
+      ],
+      "assert": [
+        "count",
+        "#shelf a:visible",
+        1
+      ],
+      "expect": "同裝置和期間重存會更新，沒有重複收藏。",
+      "id": "report",
+      "patterns": [
+        "unique-parameters"
+      ],
+      "source": "app.js",
+      "step": 13,
+      "test": "signal"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "dark",
+    "dense"
+  ],
+  "task": "按裝置與期間檢視用戶趨勢，切換漏斗比較基準，收藏可以重開的報表。",
+  "title": "Signal・產品分析",
+  "useWhen": "數據 SaaS 需要用同一份樣本解釋指標、圖表和漏斗分母。",
+  "version": "1.0.0"
+}

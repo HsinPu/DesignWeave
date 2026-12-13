@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "class=\"sky\"",
+    "how": "開啟 Relay，預覽區的卡片可進入工作區。"
+  },
+  "board": {
+    "anchor": "function columns(",
+    "how": "試用專案看板。"
+  },
+  "new": {
+    "anchor": "$('#add').onsubmit",
+    "how": "新增任務「確認品牌色」，選小瑜後建立。"
+  },
+  "list": {
+    "anchor": "function render()",
+    "how": "變更為進行中並儲存，切換清單後篩選小瑜。"
+  },
+  "activity": {
+    "anchor": "function record(",
+    "how": "由工作區開啟活動紀錄。"
+  }
+}

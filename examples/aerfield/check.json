@@ -1,0 +1,30 @@
+{
+  "files": ["examples/aerfield/index.html", "examples/aerfield/style.css", "examples/aerfield/app.js", "examples/aerfield/hero.webp", "examples/aerfield/plates.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "aerfield",
+      "path": "examples/aerfield/index.html",
+      "see": [
+        ".lead .tag"
+      ],
+      "steps": [
+        ["click", ".lead .pill"],
+        ["click", "[data-type=wind]"],
+        ["count", "#sites a:visible", 2],
+        ["click", "#sites [href=\"#hill\"]"],
+        ["visible", "[data-source=hill]"],
+        ["click", "[data-source=hill]"],
+        ["value", "#mix", "hill"],
+        ["fill", "#usage", "250000"],
+        ["text", "#kwh", "100,000"],
+        ["select", "#mix", "blend"],
+        ["click", "#save"],
+        ["text", "#energy", "風力 60,000 度　光電 40,000 度"],
+        ["click", "#edit"],
+        ["value", "#usage", "250000"],
+        ["value", "#mix", "blend"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hushform · 序作辦公艙</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Hushform · 序作辦公艙 首頁"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M2 36V12Q2 3 11 3H23V36H18V8H12Q7 8 7 13V36ZM27 3H30Q38 3 38 11V36H33V12Q33 8 27 8Z"/></svg>hushform</a>
+    <nav data-nav id="nav" aria-label="主要導覽"><a href="#home">首頁</a><a href="#range">全系列</a><a href="#compare">規格比較</a><a href="#design">結構與材質</a><a href="#service">交付服務</a></nav>
+    <a class="entry" href="#quote">詢價單 <span id="badge">0</span></a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <div data-page="home">
+      <section class="feature">
+        <div class="copy">
+          <p class="serial"><i></i>　THE POD COLLECTION　 /　 01—03</p>
+          <h1>Space <br>to <em>focus.</em></h1>
+          <h2>留一間，給專心的時候。</h2>
+          <p>為電話、視訊與小型會議，<br>在開放辦公室裡加一扇門。</p>
+          <a class="buy" href="#range">探索辦公艙　↗</a>
+          <a class="line" href="#compare">比較規格</a>
+        </div>
+        <figure><img src="hero.webp" alt="紅陶色單人辦公艙，玻璃門內有小桌與座椅">
+          <figcaption>01　/　SOLO　<span>Terra red</span></figcaption></figure>
+      </section>
+      <section class="wrap"><div class="row"><h2>幾個人使用？</h2><a class="line" href="#compare">規格對照 ↗</a></div><div class="models" id="collection"></div></section>
+      <section class="sample"><div class="plate d" role="img" aria-label="灰色毛氈、橡木和朱紅鋼板樣本"></div><div><h2>安靜，藏在細節裡。</h2><a class="line" href="#design">拆解三層材料　↗</a></div></section>
+    </div>
+    <section data-page="range" class="wrap" data-title="全系列" hidden>
+      <p class="serial">01　/　COLLECTION</p><h2>為手上的事，挑一間艙。</h2>
+      <div class="row"><label>至少容納 <select id="seats"><option value="1">1 人</option><option value="2">2 人</option><option value="4">4 人</option></select></label>
+        <a href="#compare" class="line">所有規格　↗</a></div>
+      <div class="models" id="models"></div>
+    </section>
+    <div id="detail"></div>
+    <section data-page="compare" data-title="規格比較" class="wrap" hidden>
+      <p class="serial">02　/　COMPARE</p><h2>三個尺寸，一起看。</h2>
+      <div class="models" id="specs"></div>
+      <p class="hint">尺寸以公分表示。數字為產品外徑，不含走道與開門空間。可加入多款，再到詢價單增減數量。</p>
+      <a href="#quote" class="buy">檢視詢價單　→</a>
+    </section>
+    <section data-page="design" data-title="結構與材質" class="wrap" hidden>
+      <p class="serial">03　/　MATERIALS</p><h2>從一塊毛氈開始。</h2>
+      <div class="profile"><div class="plate d" role="img" aria-label="毛氈和木紋、烤漆金屬的層次"></div>
+        <div><h3>01　毛氈</h3><p>從天花板延伸到側牆的細緻纖維，讓談話少一些回音。</p>
+          <h3>02　橡木</h3><p>桌緣磨出一段柔和弧度，手肘靠上去剛剛好。</p>
+          <h3>03　烤漆鋼板</h3><p>可替換的側板，以紅陶、鼠尾草和燕麥三種顏色區別尺寸。</p><a href="#service" class="line">認識交付流程　→</a></div></div>
+    </section>
+    <section data-page="service" data-title="交付服務" class="wrap lean" hidden>
+      <p class="serial">04　/　SERVICE</p><h2>從丈量到入座。</h2>
+      <details open><summary>01　確認現場</summary>先記下預留的位置、樓層與電梯淨寬。單人艙的桌板朝向可在場勘時決定。</details>
+      <details><summary>02　排定組裝</summary>板材分批到場，由安裝團隊組裝。詢價單可另外選擇既有家具移位服務，整批只計一次。</details>
+      <details><summary>03　後續照顧</summary>保留產品背面的批次標籤。日後搬遷可以按原型號安排拆裝或單換側板。</details>
+      <a class="buy" href="#range">開始選型　↗</a>
+    </section>
+    <section data-page="quote" data-title="詢價單" class="wrap lean" hidden>
+      <p class="serial">05　/　PROJECT LIST</p><h2>辦公艙詢價單</h2>
+      <div id="lines"></div>
+      <div id="costs" hidden>
+        <label class="no-print"><input type="checkbox" id="move"> 加選既有家具移位（整批 NT$ 6,000）</label>
+        <div class="row"><span id="service-note"></span><strong id="due" aria-live="polite"></strong></div>
+        <p>包含基本組裝，僅供估算。列印後也不會送出訂單。</p>
+        <button class="buy" data-print>列印詢價單　↗</button>
+      </div>
+      <a href="#range" class="line no-print">回全系列</a>
+    </section>
+  </main>
+  <footer><b>hushform　/　序作辦公艙</b><span>原創產品示範，規格與金額均為虛構。</span><a href="#home">回首頁 ↑</a></footer>
+</body>
+</html>

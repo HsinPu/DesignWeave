@@ -1,10 +1,18 @@
 """Presentation order, visible style names and representative colors for both galleries."""
 # Group, style, three swatches. These labels do not change task ranking.
 LOOKS = {
-    "tavola": ("本期新作", "義式餐桌", ("8b2019", "fff5df", "c75b31")),
-    "wild-coast": ("本期新作", "戶外紀實", ("102422", "d4ff54", "f2f3eb")),
-    "forma": ("本期新作", "建築編輯", ("21211f", "ad4319", "f8f8f5")),
-    "paper-isle": ("本期新作", "紙本拼貼", ("113775", "fff7dc", "bf371d")),
+    "aerfield": ("企業官網", "海上風場", ("083c3d", "b8f6d5", "6193c0")),
+    "hushform": ("企業官網", "工業型錄", ("b0351c", "f7f5ee", "251e1c")),
+    "portlane": ("企業官網", "海運調度", ("072c49", "ff733d", "dcebf3")),
+    "margin": ("企業官網", "顧問誌", ("521a2a", "faf5e9", "f1cb8b")),
+    "relay": ("SaaS", "協作看板", ("5144d1", "e6e5fd", "1c1935")),
+    "signal": ("SaaS", "深色數據", ("091110", "bcff60", "79dfcc")),
+    "sunday": ("SaaS", "插畫客服", ("0c2758", "cfeafd", "ffdb61")),
+    "foldform": ("SaaS", "撞色表單", ("b5a3ff", "d4fc73", "ff754c")),
+    "tavola": ("生活風格", "義式餐桌", ("8b2019", "fff5df", "c75b31")),
+    "wild-coast": ("生活風格", "戶外紀實", ("102422", "d4ff54", "f2f3eb")),
+    "forma": ("生活風格", "建築編輯", ("21211f", "ad4319", "f8f8f5")),
+    "paper-isle": ("生活風格", "紙本拼貼", ("113775", "fff7dc", "bf371d")),
     "mist-lodge": ("影像主視覺", "山林攝影", ("183c31", "e0ad69", "faf8ee")),
     "sunzip": ("影像主視覺", "普普撞色", ("fcec9e", "ff8918", "103499")),
     "night-wave": ("影像主視覺", "霓虹光影", ("09091a", "6766e7", "d3b4ff")),
@@ -21,6 +29,14 @@ LOOKS = {
 
 # Useful entry points that work in a fresh tab without prior session data.
 VISITS = {
+    "aerfield": {"projects": "發電場址", "estimate": "綠電試算", "impact": "社區共好"},
+    "hushform": {"range": "全系列", "compare": "規格比較", "design": "結構與材質"},
+    "portlane": {"schedule": "船期表", "track": "貨態追蹤", "guide": "託運指南"},
+    "margin": {"work": "合作故事", "notes": "田野手記", "workshop": "工作坊"},
+    "relay": {"board": "專案看板", "activity": "活動紀錄", "pricing": "方案費用"},
+    "signal": {"overview": "分析總覽", "funnel": "轉換漏斗", "pricing": "用量試算"},
+    "sunday": {"inbox": "收件匣", "snippets": "回覆範本", "report": "服務週報"},
+    "foldform": {"templates": "範本庫", "build": "編輯表單", "fill": "試填問卷"},
     "tavola": {"menu": "今日菜單", "kitchen": "小館故事", "reserve": "預約座位"},
     "wild-coast": {"routes": "找步道", "bluff": "青岬稜線", "gear": "裝備清單"},
     "forma": {"works": "作品索引", "house": "海光宅", "brief": "洽談專案"},

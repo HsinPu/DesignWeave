@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "id=\"cover-chart\"",
+    "how": "從 Signal 首頁看十四日到站趨勢。"
+  },
+  "traffic": {
+    "anchor": "function update()",
+    "how": "首頁選手機，進入分析總覽，選 3/08–3/14。"
+  },
+  "rate": {
+    "anchor": "const base = relative",
+    "how": "從手機的七日總覽開啟轉換漏斗。"
+  },
+  "previous": {
+    "anchor": "const rate =",
+    "how": "比較基準改成占上一步。"
+  },
+  "report": {
+    "anchor": "$('#pin').onclick",
+    "how": "返回總覽儲存兩次，檢視已存報表。"
+  }
+}

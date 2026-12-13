@@ -1,0 +1,33 @@
+{
+  "files": ["examples/hushform/index.html", "examples/hushform/style.css", "examples/hushform/app.js", "examples/hushform/hero.webp", "examples/hushform/plates.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "hushform",
+      "path": "examples/hushform/index.html",
+      "see": [
+        ".copy .serial"
+      ],
+      "steps": [
+        ["click", ".copy .buy"],
+        ["select", "#seats", "2"],
+        ["count", "#models article:visible", 2],
+        ["click", "#models [href=\"#duo\"]"],
+        ["click", "[data-page=duo] [data-add]"],
+        ["text", "#badge", "1"],
+        ["click", "[data-page=duo] [href=\"#compare\"]"],
+        ["click", "#specs [data-add=\"0\"]"],
+        ["text", "#badge", "2"],
+        ["click", ".entry"],
+        ["select", "[data-count=\"1\"]", "2"],
+        ["click", "#move"],
+        ["text", "#due", "NT$ 370,000"],
+        ["click", "[data-remove=\"1\"]"],
+        ["text", "#due", "NT$ 94,000"],
+        ["click", "[data-remove=\"0\"]"],
+        ["visible", "#empty"],
+        ["checked", "#move", false]
+      ]
+    }
+  ]
+}

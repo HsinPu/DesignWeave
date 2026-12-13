@@ -1,0 +1,135 @@
+{
+  "avoidWhen": "真實航期、報關、運價、貨件資料或正式託運。",
+  "check": "check.json",
+  "design": {
+    "layout": "貨輪空拍與下方船期查詢並列，班次進入時間軸。",
+    "motion": "依條件或排序重排結果，收藏依班次保留。",
+    "palette": "海軍藍與貨櫃橙識別查詢按鈕。",
+    "reason": "區分最早開航與最短航程，查無資料時保留港口。",
+    "spacing": "桌機班次橫排，窄版以出發、抵達兩欄對齊。",
+    "type": "粗體港名搭配小型班次代碼。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "freight",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "hero.webp",
+    "plates.webp"
+  ],
+  "id": "portlane",
+  "industry": "freight",
+  "locale": "zh-Hant-TW",
+  "page": "corporate",
+  "rights": {
+    "credits": [
+      "hero.webp · OpenAI imagegen 生成示意圖",
+      "plates.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".hero-text p"
+      ],
+      "expect": "首頁從港口和日期開始查出航班次。",
+      "id": "start",
+      "patterns": [
+        "ship-overhead"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "portlane"
+    },
+    {
+      "actions": [
+        "find-vessel"
+      ],
+      "assert": [
+        "visible",
+        "#none"
+      ],
+      "expect": "沒有班次時可保留兩港並改從月初查詢。",
+      "id": "late",
+      "patterns": [
+        "keep-ports"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "portlane"
+    },
+    {
+      "actions": [
+        "find-vessel"
+      ],
+      "assert": [
+        "text",
+        "#sailings .sailing:first-child span",
+        "3 天"
+      ],
+      "expect": "最短航程三天的船排在最上方。",
+      "id": "schedule",
+      "patterns": [
+        "transit-order"
+      ],
+      "source": "app.js",
+      "step": 6,
+      "test": "portlane"
+    },
+    {
+      "actions": [
+        "save-vessel"
+      ],
+      "assert": [
+        "count",
+        "#bookmarks .sailing:visible",
+        1
+      ],
+      "expect": "可在我的航程對照日期與天數。",
+      "id": "sailing-list",
+      "patterns": [
+        "shortlist"
+      ],
+      "source": "app.js",
+      "step": 10,
+      "test": "portlane"
+    },
+    {
+      "actions": [
+        "parcel-state"
+      ],
+      "assert": [
+        "text",
+        "#progress h3",
+        "已送達"
+      ],
+      "expect": "從查無貨件改選示範編號，可見簽收進度。",
+      "id": "parcel",
+      "patterns": [
+        "demo-recovery"
+      ],
+      "source": "app.js",
+      "step": 20,
+      "test": "portlane"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "split",
+    "dense"
+  ],
+  "task": "按起訖港和日期查船期，排列航程、暫存班次並查示範貨態。",
+  "title": "Portlane・泊程物流",
+  "useWhen": "物流官網需要分開處理找班次和用單號追蹤。",
+  "version": "1.0.0"
+}

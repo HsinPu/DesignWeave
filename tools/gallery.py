@@ -9,6 +9,14 @@ else:
 
 LABELS = {"layout": "版面", "reason": "取捨", "type": "字體", "palette": "配色", "spacing": "間距", "motion": "動效"}
 TITLES = {
+    "sites": "場址篩選", "profile": "場址介紹", "target": "用電試算", "plan": "綠電提案",
+    "range": "產品選型", "model": "型號明細", "compare": "規格比較", "quote": "詢價單",
+    "late": "查無航班", "schedule": "船期表", "sailing-list": "我的航程", "parcel": "貨態追蹤",
+    "stories": "產業篩選", "case-study": "顧問案例", "agenda": "安排日期", "brief": "工作坊議程",
+    "board": "專案看板", "new": "新增任務", "list": "清單檢視", "activity": "任務動態",
+    "traffic": "到站趨勢", "rate": "占到站人數", "previous": "占上一步", "report": "已存報表",
+    "assign": "信件分派", "note": "內部便條", "reply": "客服回覆", "closed": "結案",
+    "templates": "範本庫", "build": "編輯表單", "branch": "條件追問", "answers": "回覆分析",
     "rooms": "選擇客房", "itinerary": "我的行程", "recipe": "調飲配方", "checkout": "結帳",
     "liked": "收藏曲目", "queue": "播放佇列", "exhibits": "展間導覽", "pass": "參觀清單",
     "menu": "今日菜單", "seats": "剩餘席次", "elevation": "路線高度圖", "kit": "裝備清單",

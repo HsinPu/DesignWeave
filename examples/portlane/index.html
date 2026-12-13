@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Portlane · 泊程物流</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Portlane · 泊程物流 首頁"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M0 4h28l10 9H10Zm0 12h28l10 9H10Z"/><path fill="#ff6430" d="M0 28h20l10 9H10Z"/></svg>PORTLANE</a>
+    <nav data-nav id="nav" aria-label="主要導覽"><a href="#home">首頁</a><a href="#services">物流服務</a><a href="#schedule">船期表</a><a href="#track">貨態追蹤</a><a href="#guide">託運指南</a></nav>
+    <a class="entry" href="#saved">我的航程 <b id="total">0</b></a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <div data-page="home">
+      <div class="splash"><div class="hero-text">
+        <p>泊程物流　/　ASIA PACIFIC</p>
+        <h1>從這一港，<br>到下一站<span>。</span></h1>
+        <a href="#services">海運、倉儲與陸運　↗</a></div>
+        <img src="hero.webp" alt="從上方俯瞰滿載橘藍貨櫃的貨輪駛過大海">
+      </div>
+      <div class="dock">
+        <div class="choices"><b>查詢船期</b><a href="#track">追蹤貨件　↗</a></div>
+        <form id="search">
+          <label>出發港<select id="from"><option>高雄</option><option>基隆</option></select></label>
+          <i aria-hidden="true">⟶</i>
+          <label>目的港<select id="to"><option>橫濱</option><option>釜山</option><option>新加坡</option></select></label>
+          <label>最早開航日<select id="depart"><option value="1">2027 年 5 月 1 日</option><option value="8">2027 年 5 月 8 日</option><option value="15">2027 年 5 月 15 日</option></select></label>
+          <button class="primary">搜尋航班 <b>→</b></button>
+        </form>
+      </div>
+      <section class="wrap"><p class="tag">NETWORK　/　01</p><h2>把海、陸兩段接起來。</h2>
+        <div class="pair"><a href="#services"><div class="plate a" role="img" aria-label="清晨港口的吊車"></div><h3>港到港運輸　↗</h3><p>從出發港找到合適航線，儲存班次後一起核對。</p></a>
+        <a href="#guide"><div class="plate d" role="img" aria-label="不同顏色的貨櫃"></div><h3>第一次出貨　↗</h3><p>看看日期怎麼讀、貨件編號在哪找。</p></a></div>
+      </section>
+    </div>
+    <section class="wrap" data-page="services" data-title="物流服務" hidden>
+      <p class="tag">01　/　SERVICES</p><h2>同一批貨，三段旅程。</h2>
+      <div class="tri">
+        <article><div class="plate" role="img" aria-label="貨櫃碼頭"></div><h3>海運</h3><p>從高雄、基隆出發，比對三個目的港的示範航線，預留抵港時間。</p><a class="go" href="#home">查詢班次 →</a></article>
+        <article><div class="plate b" role="img" aria-label="倉庫高架棧板"></div><h3>倉儲</h3><p>到港拆櫃後，按收件地分區，再把同一路線的貨集中入庫。</p><a class="go" href="#guide">閱讀託運指南 →</a></article>
+        <article><div class="plate c" role="img" aria-label="沿著海岸線運送的貨車"></div><h3>陸運</h3><p>從港區倉庫轉交車隊，運送進度會接續記錄在同一張貨件單上。</p><a class="go" href="#track">查看貨態 →</a></article>
+      </div>
+    </section>
+    <section class="wrap" data-page="schedule" data-title="船期表" hidden>
+      <p class="tag">02　/　SCHEDULES</p><div class="bar"><h2 id="route"></h2><a href="#home" class="go">更改查詢 ↗</a></div>
+      <div class="bar"><p id="matches" role="status"></p><label>排序 <select id="sort"><option value="day">最早開航</option><option value="days">最短航程</option></select></label></div>
+      <div id="sailings"></div>
+      <p id="none" hidden>本月沒有符合日期的示範班次。<button id="earlier" class="go">從 5 月 1 日重新找</button></p>
+    </section>
+    <section class="wrap" data-page="voyage" data-title="航程明細" hidden>
+      <a href="#schedule" class="go">← 船期表</a><h2 id="voyage-title"></h2>
+      <div class="split"><div><p class="tag" id="vessel"></p><ol id="times"></ol></div>
+        <aside><h3 id="duration"></h3><p>航期為港到港的示意天數，不含陸上運輸。</p>
+          <button id="fav" class="primary" aria-pressed="false">儲存航程</button><a href="#saved" class="go">查看我的航程 →</a></aside></div>
+    </section>
+    <section class="wrap" data-page="saved" data-title="我的航程" hidden>
+      <p class="tag">03　/　SAVED</p><h2>我的航程</h2><div id="bookmarks"></div>
+      <a class="go" href="#home">繼續查詢 →</a>　<button data-print class="go">列印清單</button>
+    </section>
+    <section class="wrap" data-page="track" data-title="貨態追蹤" hidden>
+      <p class="tag">04　/　TRACKING</p><h2>貨件到哪裡了？</h2>
+      <div class="split"><div><form id="trace"><label>示範編號<input id="code" maxlength="15" placeholder="PL1001" required></label><button class="primary">追蹤 →</button></form>
+        <p>試試 <button class="go" data-sample="PL1001">PL1001</button>　或　<button class="go" data-sample="PL1002">PL1002</button></p>
+        <p id="error" role="alert"></p></div>
+        <aside id="progress" aria-live="polite"><h3>等待查詢</h3><p>只支援畫面中的兩個模擬編號。</p></aside></div>
+    </section>
+    <section class="wrap" data-page="guide" data-title="託運指南" hidden>
+      <p class="tag">05　/　GUIDE</p><h2>出貨前，核對三件事。</h2>
+      <details open><summary>選哪個出發港？</summary>這裡提供高雄與基隆。先確認委託車隊的交貨地，再從首頁選擇目的港。</details>
+      <details><summary>開航日和抵達日怎麼看？</summary>前者是船離開出發港的日期，後者是預定抵達目的港的日期。航程短的班次也可能較晚出發。</details>
+      <details><summary>儲存航程後會有貨件編號嗎？</summary>儲存只用來比較，沒有成立託運。想體驗追蹤，可使用 PL1001 或 PL1002。</details>
+      <a class="go" href="#track">試試貨態追蹤　→</a>
+    </section>
+  </main>
+  <footer><b>泊程物流　/　PORTLANE</b><span>班次、航期和貨件均為本機示範。</span><a href="#home">回首頁 ↑</a></footer>
+</body>
+</html>

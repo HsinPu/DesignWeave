@@ -1,0 +1,37 @@
+{
+  "files": ["examples/sunday/index.html", "examples/sunday/style.css", "examples/sunday/app.js", "examples/sunday/hero.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "sunday",
+      "path": "examples/sunday/index.html",
+      "see": [
+        ".pitch .eyebrow"
+      ],
+      "steps": [
+        ["click", ".pitch .go"],
+        ["click", "[data-box=free]"],
+        ["click", "#mail a"],
+        ["select", "#agent", "小岑"],
+        ["value", "#agent", "小岑"],
+        ["fill", "#draft", "你好！"],
+        ["click", "#private"],
+        ["fill", "#draft", "請查核保留期限"],
+        ["click", "#send"],
+        ["text", "#messages [data-person=team] p", "請查核保留期限"],
+        ["click", "#public"],
+        ["value", "#draft", "你好！"],
+        ["click", "#pick"],
+        ["click", "#library article:first-child a"],
+        ["click", "#send"],
+        ["count", "#messages [data-person=agent]:visible", 1],
+        ["click", "#resolve"],
+        ["text", "#resolve", "重新開啟"],
+        ["text", "#count", "2"],
+        ["click", "#resolve"],
+        ["text", "#count", "3"],
+        ["visible", "#draft"]
+      ]
+    }
+  ]
+}

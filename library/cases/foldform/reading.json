@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "class=\"feature\"",
+    "how": "開啟 Foldform 首頁。"
+  },
+  "templates": {
+    "anchor": "forms.forEach((form,i)",
+    "how": "在首頁選個範本開始。"
+  },
+  "build": {
+    "anchor": "function preview()",
+    "how": "編輯體驗回饋，改寫題目與三個選項。"
+  },
+  "branch": {
+    "anchor": "function conditional()",
+    "how": "儲存並試填，選第三項，輸入補充說明。"
+  },
+  "answers": {
+    "anchor": "function showAnswers()",
+    "how": "送出模擬回覆，開啟回覆分析看第二版。"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-13",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 19,
+        "test": "foldform"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "foldform",
+    "images": {
+      "answers/1440x900.png": "299d9ad5bef121a018503abd16115887851055a7ef311617966e0c37855e7fe9",
+      "answers/390x844.png": "f1e4f50a02b81fbe63c5760e351311443185d470092d83c5b59d25d1068ec435",
+      "branch/1440x900.png": "83a0376f2cce0c7efddb50f2898f70eb04dd01309c6b29ca7ff54d06e2483ca4",
+      "branch/390x844.png": "83aee84883f8c210c76b2dfb7bd002b750b0280a0f87afc915de14382ddf06ec",
+      "build/1440x900.png": "564d9314d2bc1b07e011c557dbc17121936615736739d81005b18c47075712ce",
+      "build/390x844.png": "70d7d10ebf59956241db6748aec3d6e25ceb3a80a3f8fbeb43c4ecfc82556d62",
+      "start/1440x900.png": "ff6005cd0f0db4afdc32a7ab54605c452473dfac657745738051745d3f46ca4a",
+      "start/390x844.png": "5db0aa0e0308951e966a8251936ca036a500108d73bbb491f28a813a16ce80a5",
+      "templates/1440x900.png": "daf78f969422093782d30f8dcb581292876ca4ef0608c27b4520b4f5c3c22b51",
+      "templates/390x844.png": "23a6bca68a52ed79dccc5bcd59e7dd1ac022ecf78f0c7dd1f01f2ede339ba721"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "0a9ab1d2555099d76ffc082a08d384b8419e7745cbf0da06f6a355ed12e8f8c2",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

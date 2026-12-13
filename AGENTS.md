@@ -16,7 +16,7 @@
 - 發布時同步 package.json、鎖檔、SKILL.md 的 metadata.version、README.md 與 CHANGELOG.md。兩份 MIT LICENSE 必須一致。檢查暫存清單後，以 `python tools/release.py --refresh` 依 Git 所列路徑及工作區內容更新 tools/release.json，逐項審核檔案及雜湊再提交。禁止加入未授權的素材和含個資的內容。
 - 在乾淨副本執行 npm test、npm run check:host、npm run test:release、npm run build 及 `python tools/release.py --verify`。若含 React 驗收，傳入 --react。dist/ 僅存本機成品。
 
-- library/cases/<id>/case.json 引用 examples/<id>/ 唯一原作。先以 review 狀態跑 tools/library.py capture 並用 tests/examples.test.mjs 驗證公開操作計畫，檢查每張狀態圖與權利後才 approve。修改核准內容要升案例版本。原始狀態 PNG 留在 .artifacts/，核准摘要入 Git。詞表語意變更要同步重審。
+- library/cases/<id>/case.json 引用 examples/<id>/ 唯一原作。先以 review 狀態跑 tools/library.py capture 並用 tests/examples.test.mjs 驗證公開操作計畫，檢查每張狀態圖與權利後才 approve。修改核准內容要升案例版本。原始狀態 PNG 留在 .artifacts/，核准摘要入 Git。詞表語意變更要同步重審。只新增案例時可用 `--ids` 限定擷取與核准，和未變動案例的可信截圖合併後，對完整目錄執行 `python tools/library.py verify <截圖目錄>`。
 - 網站共用 examples/site.css 與 site.js，內頁由 data-page 和網址片段切換。只在各案目錄定義品牌、內容與業務操作。共用檔變更會使所有依賴案例的核准失效，須同步升版、重跑和重審。
 - 原作 WebP 限各案的 hero.webp 與 plates.webp，逐檔填來源。以 tools/looks.py 維護兩種圖庫的順序、風格、代表色與可直接開啟的內頁。從已核准的初始截圖執行 `python tools/previews.py build <截圖目錄>` 產生 examples/index.html、桌機和手機 WebP 與清單。同步 README 預覽，執行 `npm run check:previews`。勿將圖檔裝進精簡 Skill。輕量網站集由 tools/release.py 建置，解壓後可設 DESIGNWEAVE_TEST_SITES 為該目錄，再執行 `node --test tests/sites.test.mjs`。
 - `library/catalog.json` 管理目錄版本與撤回清單。發布新內容前升目錄版，執行 `python tools/catalog.py` 編目，再以 `npm run check:catalog` 驗證。切勿手改 Skill 的 cases.json 或鎖檔。

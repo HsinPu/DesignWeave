@@ -1,0 +1,31 @@
+{
+  "files": ["examples/signal/index.html", "examples/signal/style.css", "examples/signal/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "signal",
+      "path": "examples/signal/index.html",
+      "see": [
+        ".hero .tag"
+      ],
+      "steps": [
+        ["click", "#sample button:last-child"],
+        ["click", ".intro .button"],
+        ["select", "#period", "7"],
+        ["text", "#stats article:first-child strong", "5,710"],
+        ["click", "[data-page=overview] [href=\"#funnel\"]"],
+        ["text", "#bands section:last-child b", "12.0%"],
+        ["click", "#prev"],
+        ["text", "#bands section:last-child b", "30.0%"],
+        ["click", "[data-page=funnel] [href=\"#overview\"]"],
+        ["click", "#pin"],
+        ["click", "#pin"],
+        ["click", "[data-page=overview] [href=\"#saved\"]"],
+        ["count", "#shelf a:visible", 1],
+        ["click", "#shelf a"],
+        ["value", "#period", "7"],
+        ["attribute", "#devices button:last-child", "aria-pressed", "true"]
+      ]
+    }
+  ]
+}

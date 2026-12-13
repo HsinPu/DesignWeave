@@ -5,7 +5,9 @@ const devices = [...document.querySelectorAll('[data-mode]')]
 const dialog = $('dialog')
 const params = new URLSearchParams(location.hash.slice(1))
 let mode = params.get('device') === 'mobile' ? 'mobile' : 'desktop'
-let category = groups.find(b => b.dataset.group === params.get('group'))?.dataset.group || ''
+// Keep 1.7 links to the original four featured sites working.
+const group = params.get('group') === '本期新作' ? '生活風格' : params.get('group')
+let category = groups.find(b => b.dataset.group === group)?.dataset.group || ''
 let visible = []
 let active
 

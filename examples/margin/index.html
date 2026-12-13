@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>餘白策略 · Margin Office</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="餘白策略 · Margin Office 首頁"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M2 38V3h15v35zM22 38V3h16z"/></svg>Margin<span>餘白策略</span></a>
+    <nav data-nav id="nav" aria-label="主要導覽"><a href="#home">首頁</a><a href="#work">合作故事</a><a href="#practice">顧問服務</a><a href="#notes">田野手記</a><a href="#about">關於餘白</a></nav>
+    <a class="entry" href="#workshop">預約工作坊 ↗</a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <div data-page="home">
+      <section class="cover">
+        <div class="opening">
+          <p class="label">STRATEGY &amp; RESEARCH　　/　　TAIPEI</p>
+          <h1>改變，始於<br>一個好問題。</h1>
+          <p>我們跟著一線同事工作，從顧客的選擇和現場的小事，找出組織下一步能做的改變。</p>
+          <a class="more" href="#work">讀三段合作故事 <span>↘</span></a>
+          <div class="edition">Fieldwork<span>01</span></div>
+        </div>
+        <figure><img src="hero.webp" alt="午後工作室裡，策略顧問在玻璃牆上整理觀察卡"></figure>
+      </section>
+      <section class="paper"><p class="label">FEATURED CASE　/　01</p>
+        <a href="#market" class="feature"><div class="plate" role="img" aria-label="顧客在市場裡選購蔬果"></div>
+          <div><small>零售　·　顧客研究</small><h2>下班後的十分鐘，<br>他們在找什麼？</h2><span class="more">前往早市商行　↗</span></div></a>
+      </section>
+      <a href="#practice" class="across">有一道問題想一起解？ <span>看看顧問服務　→</span></a>
+    </div>
+    <section class="paper" data-page="work" data-title="合作故事" hidden>
+      <p class="label">SELECTED WORK　/　01–03</p><h2>不同產業的三個提問。</h2>
+      <div class="links" aria-label="依產業篩選"><button data-industry="all" aria-pressed="true">所有產業</button><button data-industry="market" aria-pressed="false">零售</button><button data-industry="mill" aria-pressed="false">製造</button><button data-industry="hotel" aria-pressed="false">旅宿</button></div>
+      <div class="index" id="cases"></div>
+    </section>
+    <div id="studies"></div>
+    <section data-page="practice" data-title="顧問服務" class="paper" hidden>
+      <p class="label">OUR PRACTICE</p><h2>先到現場，再回到會議桌。</h2>
+      <div id="methods"></div>
+      <a class="more" href="#work">從故事找方法　→</a>
+    </section>
+    <section data-page="notes" data-title="田野手記" class="paper reading" hidden>
+      <p class="label">FIELD NOTES　/　VOL. 01</p><h2>別急著問「為什麼」。</h2>
+      <p>訪談一開始，店長總說結帳不會花太久。直到我們跟著他走了一遍，才看到他在不同機器前切換三次，最後還得拿紙筆抄一次編號。</p>
+      <blockquote>「可以帶我做一次嗎？」</blockquote>
+      <p>這句話讓我們看見流程，也讓同事說起每次換系統的困擾。在下一次訪談，我們試著把「花多久」改成「從哪一步開始」。</p>
+      <details><summary>帶到下次訪談的三句話</summary><ol><li>上一次遇到這種情況是什麼時候？</li><li>你會先找誰一起處理？</li><li>哪一個步驟最容易需要重來？</li></ol></details>
+      <a href="#market" class="more">閱讀相關案例　↗</a>
+    </section>
+    <section data-page="about" data-title="關於餘白" class="paper" hidden>
+      <p class="label">THE OFFICE</p><h2>我們把筆記寫在同一張紙上。</h2>
+      <div class="feature"><div class="plate d" role="img" aria-label="同事在木桌上整理卡片與手稿"></div>
+        <div><h3>餘白策略研究室</h3><p>研究員、服務設計師與專案主持人共組一支小隊。專案開始與結束時，我們都會在現場待上一天，看看討論出來的方法能不能用。</p>
+        <a href="#notes" class="more">打開田野筆記　↗</a></div></div>
+    </section>
+    <section data-page="workshop" data-title="工作坊規劃" class="paper" hidden>
+      <p class="label">FIRST CONVERSATION</p><h2>邀請誰一起坐下來？</h2>
+      <a id="current" href="#brief" hidden>查看已預約的議程　→</a>
+      <form id="prepare" class="feature">
+        <div>
+          <label>討論主題<select id="topic"></select></label>
+          <label>出席人數<select id="size"><option value="6">4–6 人</option><option value="12">7–12 人</option><option value="18">13–18 人</option></select></label>
+          <fieldset><legend>可選日期　／　2027 年 6 月</legend>
+            <label><input type="radio" name="slot" value="08" checked> 6 月 8 日 <span id="limit">（最多 6 人）</span></label>
+            <label><input type="radio" name="slot" value="15"> 6 月 15 日（最多 18 人）</label>
+          </fieldset>
+        </div>
+        <aside><small>本次議程　/　14:00 – 17:00</small><h3 id="agenda"></h3><ol id="topics"></ol>
+          <p id="notice" role="status"></p><button class="submit">確認模擬預約　→</button></aside>
+      </form>
+    </section>
+    <section data-page="brief" data-title="議程確認" class="paper reading" hidden>
+      <p class="label">WORKSHOP BRIEF</p><h2 id="result"></h2><p id="booking"></p>
+      <ol id="schedule"></ol><p>本機模擬，沒有送出資料或保留名額。</p>
+      <div class="links no-print"><a class="more" id="edit" href="#workshop">規劃工作坊</a><button data-print hidden>列印議程</button><button id="clear" hidden>取消預約</button></div>
+    </section>
+  </main>
+  <footer><b>Margin Strategy Office</b><span>顧問事務所示範　／　企業、人物與故事均為虛構。</span><a href="#home">回首頁 ↑</a></footer>
+</body>
+</html>

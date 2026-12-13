@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-13",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 16,
+        "test": "signal"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "signal",
+    "images": {
+      "previous/1440x900.png": "698eee5af9b9f7049891e405531203006eb41249935facd5ca5b34d743791a1e",
+      "previous/390x844.png": "e7f0aa2f30e8da0b30389526226c88564116d042f6225fc9e9345220a18dafe2",
+      "rate/1440x900.png": "76f49e20a7e751141497102a98f9bae69b7ef8c2655f75789a4205cc1e5b1a42",
+      "rate/390x844.png": "1623b80d5b07669e533ec54ff33e1af7c47ad327bc2a2e9fb269063a7fc54860",
+      "report/1440x900.png": "1c7f18f0fac3f0a0243d8e15542c1b2fd22fd49782e6f951193324173b942c92",
+      "report/390x844.png": "2158d5ef92b22cb7388cf6e354462d0504d85c5b08ae607df1d652a16287fbec",
+      "start/1440x900.png": "8ecd8690a583dd7040f26e145875fb4ed552b1143e44273b5278d4372966730b",
+      "start/390x844.png": "4155cbb585df3ad4010c12564f66711f7094c977958d96b7d43b25795d2e5121",
+      "traffic/1440x900.png": "f415af5626fac62d55ff081b7e6b19e1a79aa4c4a296c8956d9b890ff006be49",
+      "traffic/390x844.png": "6da0f527504aa5e0beb4f184f040923c0a888b5c1c4e42ce2a5274390db3930e"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "55bc672684b25353999dd4b7a38b0ca8309143eb49bbfbfc86e88ffbc32d2399",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

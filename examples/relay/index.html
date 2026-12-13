@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Relay · 產品團隊協作</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Relay · 產品團隊協作 首頁"><svg aria-hidden="true" viewBox="0 0 40 40"><path fill="#5148db" d="M1 10 15 1h15L16 10Zm0 5h15l21-14v12L16 27H1Zm4 24 32-21v11L23 39Z"/></svg>Relay</a>
+    <nav data-nav id="nav" aria-label="主要導覽"><a href="#home">產品</a><a href="#tour">工作方式</a><a href="#pricing">方案費用</a><a href="#guide">使用指南</a></nav>
+    <a class="entry" href="#board">開啟工作區 →</a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <div data-page="home">
+      <section class="sky">
+        <p class="flag"><span>✦</span>　產品團隊的日常工作台</p>
+        <h1>從第一筆想法，到<span>上線。<svg viewBox="0 0 260 22" aria-hidden="true"><path d="M3 18Q101 -2 254 13Q119 5 40 21" fill="#6c56ed"/></svg></span></h1>
+        <p>把散落的任務排進同一塊看板。每個人都知道，下一步輪到誰。</p>
+        <div class="actions"><a class="primary" href="#board">試用專案看板　→</a><a class="soft" href="#tour">看工作方式</a></div>
+        <div class="demo">
+          <div class="demo-bar"><span class="appmark">R</span> 產品小組　/　<b>春季改版</b><small>各欄精選一張</small><a href="#board">開啟看板 ↗</a></div>
+          <div class="lanes" id="preview"></div>
+        </div>
+      </section>
+      <section class="wrap"><p class="eyebrow">HOW WE WORK</p><h2>少開一次追進度的會。</h2>
+        <div class="pair"><article><h3>一張卡，一位負責人。</h3><p>先記下標題和任務說明，選一個人接棒。依負責人查看，不必從頭掃過整張表。</p><a class="link" href="#create">開一張任務卡　→</a></article>
+        <article><h3>交接有跡可循。</h3><p>每次改動都會寫進活動紀錄。從動態回到原卡片，就能接續同事手上的工作。</p><a class="link" href="#activity">查看活動　→</a></article></div>
+      </section>
+    </div>
+    <section class="wrap" data-page="tour" data-title="工作方式" hidden>
+      <p class="eyebrow">A BETTER HANDOFF</p><h2>一個專案，兩個視角。</h2>
+      <div class="pair"><article><h3>週一　／　一起排工作</h3><p>用看板分出待辦、進行中和完成。點開任務卡，替這一週的重點工作安排負責人。</p>
+        <a href="#board" data-mode="board" class="link">用看板開啟 →</a></article>
+        <article><h3>週五　／　逐項核對</h3><p>用清單掃過負責人與狀態，檢查還剩下哪些項目。兩種檢視共用同一批任務。</p>
+        <a href="#board" data-mode="list" class="link">用清單開啟 →</a></article></div>
+      <a href="#guide" class="link">閱讀操作指南 →</a>
+    </section>
+    <section class="wrap" data-page="pricing" data-title="方案費用" hidden>
+      <p class="eyebrow">PLANS</p><h2>團隊有幾個人？</h2>
+      <div class="actions"><label>席位數 <select id="seats"><option>3</option><option>5</option><option>10</option><option>20</option></select></label><label><input type="checkbox" id="annual"> 年繳享八折</label></div>
+      <div class="pair"><article><h3>Studio　/　NT$ 0</h3><p>一個專案，最多三人。看板與清單都能用。</p><p id="fits"></p></article>
+        <article><h3>Team　/　每人每月 NT$ 250</h3><p>不限專案數，提供跨專案活動紀錄。</p><strong id="quote" aria-live="polite"></strong></article></div>
+      <p>只做費用試算。示範工作區免登入，不收費。</p><a class="primary" href="#board">進入工作區　→</a>
+    </section>
+    <section class="wrap" data-page="guide" data-title="使用指南" hidden>
+      <p class="eyebrow">GUIDE</p><h2>試試第一次交接。</h2>
+      <details open><summary>01　如何開一張任務？</summary>在工作區選「新增任務」，填上標題、簡述與負責人，按「建立任務」。新卡會先放在待辦。</details>
+      <details><summary>02　如何移動任務？</summary>開啟任務卡，在狀態選單改成「進行中」或「完成」，再儲存。鍵盤也能操作。</details>
+      <details><summary>03　找不到同事的任務？</summary>將負責人篩選改回全部。工作區只使用這個分頁的本機資料，重新整理會還原。</details>
+      <a class="primary" href="#board">到工作區練習　→</a>
+    </section>
+    <section data-page="board" class="workspace" data-title="春季改版" hidden>
+      <div class="bar"><a class="link" href="#activity">產品小組　/　查看活動 ↗</a><a href="#create" class="primary">＋ 新增任務</a></div>
+      <h2>春季改版</h2>
+      <div class="bar">
+        <div class="actions"><button data-layout="board" aria-pressed="true">▥ 看板</button><button data-layout="list" aria-pressed="false">☰ 清單</button></div>
+        <label>負責人 <select id="filter"><option value="">全部</option></select></label>
+      </div>
+      <p id="summary" role="status"></p><div id="items" class="lanes"></div>
+      <p id="none" hidden>沒有指派給這位同事的任務。 <button class="link" id="reset">顯示全部</button></p>
+    </section>
+    <section class="wrap inline" data-page="create" data-title="新增任務" hidden>
+      <a class="link" href="#board">← 春季改版</a><h2>新增任務</h2>
+      <form id="add"><label>任務名稱<input id="title" required maxlength="64" placeholder="例如，整理訪談紀錄"></label>
+        <label>任務簡述<textarea id="note" maxlength="260" rows="3"></textarea></label>
+        <label>負責人<select id="owner"></select></label>
+        <button class="primary">建立任務　→</button> <a href="#board" class="link">稍後再寫</a></form>
+    </section>
+    <section class="wrap inline" data-page="task" data-title="任務明細" hidden>
+      <a class="link" href="#board">← 春季改版</a><p class="eyebrow" id="number"></p><h2 id="subject"></h2>
+      <p id="description"></p>
+      <form id="change"><label>負責人<select id="assignee"></select></label>
+        <label>狀態<select id="stage"><option>待辦</option><option>進行中</option><option>完成</option></select></label>
+        <button class="primary">儲存變更</button> <a class="link" href="#activity">查看活動</a></form>
+    </section>
+    <section class="wrap" data-page="activity" data-title="活動紀錄" hidden>
+      <a class="link" href="#board">← 春季改版</a><h2>活動紀錄</h2><ol id="log"></ol>
+    </section>
+  </main>
+  <footer><b>Relay　/　團隊協作</b><span>離線工作區 · 重新整理後回到範例資料。</span><a href="#home">回首頁 ↑</a></footer>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "files": ["examples/margin/index.html", "examples/margin/style.css", "examples/margin/app.js", "examples/margin/hero.webp", "examples/margin/plates.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "margin",
+      "path": "examples/margin/index.html",
+      "see": [
+        ".opening .label"
+      ],
+      "steps": [
+        ["click", ".opening .more"],
+        ["click", "[data-industry=mill]"],
+        ["count", "#cases a:visible", 1],
+        ["click", "#cases a:visible"],
+        ["visible", "[data-page=mill] h2"],
+        ["click", "[data-page=mill] .more"],
+        ["text", "#agenda", "流程設計工作坊"],
+        ["select", "#size", "12"],
+        ["checked", "[value=\"15\"]", true],
+        ["count", "[name=slot]:disabled", 1],
+        ["click", ".submit"],
+        ["text", "#result", "流程設計工作坊"],
+        ["count", "#schedule li", 3],
+        ["click", "#edit"],
+        ["value", "#size", "12"],
+        ["click", ".submit"],
+        ["click", "#clear"],
+        ["text", "#result", "目前沒有預約"]
+      ]
+    }
+  ]
+}

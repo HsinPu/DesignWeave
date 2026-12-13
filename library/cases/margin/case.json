@@ -1,0 +1,136 @@
+{
+  "avoidWhen": "正式諮詢、即時行事曆、傳送個人資料或合約。",
+  "check": "check.json",
+  "design": {
+    "layout": "長文配人物攝影，讀完案例可直接選擇該主題。",
+    "motion": "依團隊人數調整日期，保留已確認議程直到再次送出。",
+    "palette": "酒紅底配米白字、暖金色連結。",
+    "reason": "讀者從具體情境理解顧問服務，再看議程是否符合需要。",
+    "spacing": "索引三欄，手記收窄至適合閱讀。",
+    "type": "明體標題與英文字標呼應雜誌，內文使用無襯線。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "consulting",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "hero.webp",
+    "plates.webp"
+  ],
+  "id": "margin",
+  "industry": "consulting",
+  "locale": "zh-Hant-TW",
+  "page": "corporate",
+  "rights": {
+    "credits": [
+      "hero.webp · OpenAI imagegen 生成示意圖",
+      "plates.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".opening .label"
+      ],
+      "expect": "訪談人物照旁可前往三則企業案例。",
+      "id": "start",
+      "patterns": [
+        "editorial-portrait"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "margin"
+    },
+    {
+      "actions": [
+        "industry-stories"
+      ],
+      "assert": [
+        "count",
+        "#cases a:visible",
+        1
+      ],
+      "expect": "製造類別留下織造業的故事。",
+      "id": "stories",
+      "patterns": [
+        "industry-stories"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "margin"
+    },
+    {
+      "actions": [
+        "industry-stories"
+      ],
+      "assert": [
+        "visible",
+        "[data-page=mill] h2"
+      ],
+      "expect": "案例說明觀察與改動，並提供適合的工作坊。",
+      "id": "case-study",
+      "patterns": [
+        "consulting-outcome"
+      ],
+      "source": "app.js",
+      "step": 5,
+      "test": "margin"
+    },
+    {
+      "actions": [
+        "workshop-agenda"
+      ],
+      "assert": [
+        "count",
+        "[name=slot]:disabled",
+        1
+      ],
+      "expect": "流程設計已帶入。超出首場容量會改選十五日。",
+      "id": "agenda",
+      "patterns": [
+        "meeting-limit"
+      ],
+      "source": "app.js",
+      "step": 10,
+      "test": "margin"
+    },
+    {
+      "actions": [
+        "book-workshop"
+      ],
+      "assert": [
+        "count",
+        "#schedule li",
+        3
+      ],
+      "expect": "已確認的議程可列印、修改或取消。",
+      "id": "brief",
+      "patterns": [
+        "agenda-print"
+      ],
+      "source": "app.js",
+      "step": 13,
+      "test": "margin"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "editorial",
+    "warm",
+    "split"
+  ],
+  "task": "依產業閱讀顧問案例，帶入服務主題和人數，安排或調整工作坊議程。",
+  "title": "Margin・餘白策略",
+  "useWhen": "專業服務網站要從實例引導訪客找到合適的討論內容。",
+  "version": "1.0.0"
+}

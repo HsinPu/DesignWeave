@@ -1,0 +1,130 @@
+{
+  "avoidWhen": "正式問卷收件、個資蒐集、跨裝置發佈或受訪者去重。",
+  "check": "check.json",
+  "design": {
+    "layout": "大字標與傾斜的問卷示例並排，編輯區有同款預覽。",
+    "motion": "編輯即時預覽，選項控制追問是否必填，儲存決定版本。",
+    "palette": "淡紫、亮橘與青檸，搭配深墨輪廓和硬陰影。",
+    "reason": "題目變動分版，單純變更配色會沿用原始回答。",
+    "spacing": "窄版預覽移到編輯區下方，填寫卡置中。",
+    "type": "緊排黑體搭配斜體，編號用等寬字。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "survey",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "foldform",
+  "industry": "survey",
+  "locale": "zh-Hant-TW",
+  "page": "saas",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".pitch .cta"
+      ],
+      "expect": "首頁示例可進入問卷或挑選範本。",
+      "id": "start",
+      "patterns": [
+        "poll-cover"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "foldform"
+    },
+    {
+      "actions": [
+        "form-template"
+      ],
+      "assert": [
+        "count",
+        "#library article:visible",
+        3
+      ],
+      "expect": "三個範本可分別編輯與統計。",
+      "id": "templates",
+      "patterns": [
+        "template-switch"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "foldform"
+    },
+    {
+      "actions": [
+        "form-build"
+      ],
+      "assert": [
+        "text",
+        "#preview h3",
+        "今天最想聊什麼？"
+      ],
+      "expect": "改動問卷題目時同步預覽。",
+      "id": "build",
+      "patterns": [
+        "live-question"
+      ],
+      "source": "app.js",
+      "step": 8,
+      "test": "foldform"
+    },
+    {
+      "actions": [
+        "conditional-field"
+      ],
+      "assert": [
+        "visible",
+        "#extra"
+      ],
+      "expect": "選 C 顯示補充欄位並要求填寫。",
+      "id": "branch",
+      "patterns": [
+        "follow-up-question"
+      ],
+      "source": "app.js",
+      "step": 12,
+      "test": "foldform"
+    },
+    {
+      "actions": [
+        "survey-results"
+      ],
+      "assert": [
+        "text",
+        "#comments li",
+        "更想知道紙張的由來"
+      ],
+      "expect": "新題目在第二版累計一票及補充內容。",
+      "id": "answers",
+      "patterns": [
+        "versioned-tally"
+      ],
+      "source": "app.js",
+      "step": 16,
+      "test": "foldform"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "pop",
+    "illustrated"
+  ],
+  "task": "挑選問卷範本、自訂問題與配色，試填條件追問，再分版統計回覆。",
+  "title": "Foldform・表單工房",
+  "useWhen": "表單 SaaS 需要即時預覽、保留舊版回覆及展示條件欄位。",
+  "version": "1.0.0"
+}

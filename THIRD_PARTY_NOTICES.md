@@ -4,7 +4,11 @@ DesignWeave 的原創程式、文件、範例、圖形與設計建議使用 [MIT
 
 ## 圖片與聲音
 
-[山居](examples/mist-lodge/hero.webp)、[甜橙氣泡飲](examples/sunzip/hero.webp)、[光纖封面](examples/night-wave/hero.webp)由 OpenAI 內建 imagegen 依文字描述生成。場景、商品與試聽專輯均為示範。[義式小館](examples/tavola/index.html)、[步道計畫](examples/wild-coast/index.html)、[方序建築](examples/forma/index.html)和[紙上島](examples/paper-isle/index.html)的主圖與分圖，以及山居、甜橙、試聽室、[花房](examples/studio/index.html)、[土器](examples/market-cart/index.html)的分圖亦由內建 imagegen 生成。共 7 個 hero.webp 與 9 個 plates.webp，來源逐檔記錄在各案的 [case.json（以義式小館為例）](library/cases/tavola/case.json)及網站集的 CREDITS.txt。
+[山居](examples/mist-lodge/hero.webp)、[甜橙氣泡飲](examples/sunzip/hero.webp)、[光纖封面](examples/night-wave/hero.webp)由 OpenAI 內建 imagegen 依文字描述生成。場景、商品與試聽專輯均為示範。[義式小館](examples/tavola/index.html)、[步道計畫](examples/wild-coast/index.html)、[方序建築](examples/forma/index.html)和[紙上島](examples/paper-isle/index.html)的主圖與分圖，以及山居、甜橙、試聽室、[花房](examples/studio/index.html)、[土器](examples/market-cart/index.html)的分圖亦由內建 imagegen 生成。
+
+[沿風能源](examples/aerfield/index.html)、[序作辦公艙](examples/hushform/index.html)、[泊程物流](examples/portlane/index.html)與[餘白策略](examples/margin/index.html)的主圖和內頁分圖，以及 [Sunday](examples/sunday/index.html) 的插畫主圖同樣由內建 imagegen 生成。各站使用虛構情境和本機資料。[企業與 SaaS 研究](docs/research/05-business-sites.md)只作設計參考，沒有匯入外站素材。
+
+全庫共 12 個 hero.webp 與 13 個 plates.webp，來源逐檔記錄在各案的 [case.json（以義式小館為例）](library/cases/tavola/case.json)及網站集的 CREDITS.txt。
 
 三段短曲由[播放程式](examples/night-wave/app.js)在瀏覽器內合成，沒有引用音檔。
 

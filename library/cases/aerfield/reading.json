@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "class=\"horizon\"",
+    "how": "從首頁向下看三個案場的裝置容量。"
+  },
+  "sites": {
+    "anchor": "const types =",
+    "how": "從首頁走進風場，選擇風力。"
+  },
+  "profile": {
+    "anchor": "$('#profiles').insertAdjacentHTML",
+    "how": "在風力場址選擇青丘陸域風場。"
+  },
+  "target": {
+    "anchor": "function update()",
+    "how": "以青丘試算，年用電量改成 250000，維持 40%。"
+  },
+  "plan": {
+    "anchor": "$('#calc').onsubmit",
+    "how": "切換風光搭配，儲存提案並核對。"
+  }
+}

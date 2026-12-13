@@ -1,0 +1,35 @@
+{
+  "files": ["examples/portlane/index.html", "examples/portlane/style.css", "examples/portlane/app.js", "examples/portlane/hero.webp", "examples/portlane/plates.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "portlane",
+      "path": "examples/portlane/index.html",
+      "see": [
+        ".hero-text p"
+      ],
+      "steps": [
+        ["select", "#depart", "15"],
+        ["click", "#search button"],
+        ["visible", "#none"],
+        ["click", "#earlier"],
+        ["select", "#sort", "days"],
+        ["text", "#sailings .sailing:first-child span", "3 天"],
+        ["click", "#sailings .sailing:first-child a"],
+        ["click", "#fav"],
+        ["click", ".entry"],
+        ["count", "#bookmarks .sailing:visible", 1],
+        ["click", "#bookmarks .go"],
+        ["click", "#fav"],
+        ["text", "#total", "0"],
+        ["click", "footer a:last-child"],
+        ["click", ".choices a"],
+        ["fill", "#code", "ZZ"],
+        ["click", "#trace button"],
+        ["visible", "#error"],
+        ["click", "[data-sample=PL1002]"],
+        ["text", "#progress h3", "已送達"]
+      ]
+    }
+  ]
+}

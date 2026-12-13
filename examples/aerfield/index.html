@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>沿風能源 · Aerfield</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="沿風能源 · Aerfield 首頁"><svg aria-hidden="true" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="4"><path d="M2 23Q7 27 14 20T32 9M3 30Q10 35 21 23T38 16M13 36Q25 34 31 26T39 24"/><path d="M2 15Q8 18 14 12T24 4"/></g></svg>Aerfield<span>沿風能源</span></a>
+    <nav data-nav id="nav" aria-label="主要導覽"><a href="#home">首頁</a><a href="#solutions">企業綠電</a><a href="#projects">發電場址</a><a href="#impact">社區共好</a><a href="#plan">我的提案</a></nav>
+    <a class="entry" href="#estimate">試算需求 ↗</a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <div data-page="home">
+      <section class="horizon">
+        <img src="hero.webp" alt="晨曦裡，白色離岸風機從海上向遠方延伸">
+        <div class="lead">
+          <p class="tag">RENEWABLE ENERGY　/　TAIWAN</p>
+          <h1>讓海風，<br>成為日常<span>。</span></h1>
+          <p>從海峽到廠房，為企業安排風與光的下一站。</p>
+          <a class="pill" href="#projects">走進我們的風場 <b>↗</b></a>
+        </div>
+        <div class="hNote"><span>01　∕　03　　 澄海離岸風場</span><a href="#sea">查看場址　→</a></div>
+      </section>
+      <section class="metrics">
+        <div><b>03</b> 示範案場</div><div><b>168 <i>MW</i></b> 裝置容量</div><div><b>02</b> 能源類別</div>
+      </section>
+      <section class="wrap split"><div class="plate d" role="img" aria-label="兩位工程人員在岸邊看向風場"></div>
+        <div><p class="tag">OUR APPROACH</p><h2>每一度電，<br>都有它的來處。</h2>
+        <p>跟著工程團隊從海上回到岸邊，認識沿岸社區與產業用電的關係。</p><a class="more" href="#impact">認識在地行動　↗</a></div></section>
+      <a class="stripe" href="#solutions">第一次規劃綠電？<span>先了解企業方案　→</span></a>
+    </div>
+    <section class="wrap" data-page="solutions" data-title="企業綠電" hidden>
+      <p class="tag">01　/　SOLUTIONS</p><h2>先盤點用電，再挑選電源。</h2>
+      <div class="duo">
+        <article><h3>單一場址</h3><p>想追蹤特定電源的企業，可以從鄰近的風場或光電站開始，先排定年度採購目標。</p><a href="#projects" class="more">找一座發電場　→</a></article>
+        <article><h3>風光搭配</h3><p>從年度用電量出發，自訂綠電比例，再把目標度數分配給風力和日照。適合有多處據點的團隊。</p><a href="#estimate" class="more" id="combo">用兩種電源試算　→</a></article>
+      </div>
+      <details><summary>先準備哪些資料？</summary>加總同一年度各帳單的用電度數。這個示範不需要上傳電費單或填公司資料。</details>
+      <details><summary>試算後就能開始供電嗎？</summary>這裡只做年度需求分配。實際供應量、費用與供電時間需要另行確認。</details>
+    </section>
+    <section class="wrap" data-page="projects" data-title="發電場址" hidden>
+      <p class="tag">02　/　OUR SITES</p><h2>從沿海，到丘陵。</h2>
+      <div class="tabs" aria-label="電源類型"><button aria-pressed="true" data-type="all">全部</button><button data-type="wind" aria-pressed="false">風力</button><button aria-pressed="false" data-type="solar">太陽能</button></div>
+      <div class="grid" id="sites"></div>
+    </section>
+    <div id="profiles"></div>
+    <section data-page="impact" data-title="社區共好" class="wrap" hidden>
+      <p class="tag">03　/　COMMUNITY</p><h2>在漁港，聽風說話。</h2>
+      <div class="split"><figure class="plate d" role="img" aria-label="在岸邊的工作人員"></figure>
+        <div><h3>岸邊觀察日誌</h3><p>四月，小學自然社和工程夥伴在舊堤防架起望遠鏡，一起記錄候鳥離岸的時間。觀察筆記留在漁會閱覽室，讓每個季節的變化都找得到。</p>
+          <h3>讓地方參與規劃</h3><p>每季的港邊說明會先請漁民標出常用航線，再由團隊說明下一季的調查範圍。</p><a class="more" href="#sea">回到澄海風場　→</a></div></div>
+    </section>
+    <section data-page="estimate" data-title="綠電試算" class="wrap" hidden>
+      <p class="tag">04　/　PLANNER</p><h2>今年要用多少綠電？</h2>
+      <form id="calc" class="calc">
+        <div><label>年度用電量（度）<input id="usage" type="number" min="1" max="999999999" step="1" value="120000" required></label>
+          <label>年度綠電目標 <output id="ratio"></output><input id="target" type="range" min="5" max="100" step="5" value="40"></label>
+          <label>供電組合<select id="mix"><option value="blend">風光搭配 · 風力 60% ／ 光電 40%</option></select></label>
+          <button class="pill" id="save">儲存提案並核對　→</button></div>
+        <article aria-live="polite"><div class="ring"><small>年度綠電目標</small><b id="kwh"></b><small>度</small></div><p id="share"></p></article>
+      </form>
+      <p class="note">年用電量乘以綠電比例，四捨五入到整度。數據只代表目標，不保證實際發電量。</p>
+    </section>
+    <section data-page="plan" data-title="我的提案" class="wrap" hidden>
+      <p class="tag">05　/　BRIEF</p><h2>年度採購提案</h2>
+      <p id="empty">還沒儲存提案，可以先輸入年度用電量。</p>
+      <article id="brief" hidden><h3 id="source"></h3><p id="result"></p><p id="energy"></p><p>僅作規劃示範，尚未送出任何申請。</p></article>
+      <div class="tabs no-print"><a class="pill" href="#estimate" id="edit">開始試算</a><button data-print hidden>列印提案</button></div>
+    </section>
+  </main>
+  <footer><strong>Aerfield　沿風能源</strong><span>虛構場址與用電數據，僅供操作示範。</span><a href="#home">回首頁 ↑</a></footer>
+</body>
+</html>

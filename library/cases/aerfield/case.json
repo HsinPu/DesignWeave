@@ -1,0 +1,135 @@
+{
+  "avoidWhen": "要取得電價、實際發電預測、簽約或即時監控。",
+  "check": "check.json",
+  "design": {
+    "layout": "首屏是海面風機與白色導覽，場址依電源類型分類。",
+    "motion": "調整比例時同步更新圓環、度數和電源分配。",
+    "palette": "深海藍襯薄荷綠，深綠用於內頁操作。",
+    "reason": "場址選擇能影響試算，已儲存提案與正在調整的數值分開。",
+    "spacing": "寬螢幕左右配置試算與結果，窄版讓結果接在輸入區下。",
+    "type": "主標用大號無襯線搭配細小英文字距。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "renewables",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "hero.webp",
+    "plates.webp"
+  ],
+  "id": "aerfield",
+  "industry": "renewables",
+  "locale": "zh-Hant-TW",
+  "page": "corporate",
+  "rights": {
+    "credits": [
+      "hero.webp · OpenAI imagegen 生成示意圖",
+      "plates.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".lead .tag"
+      ],
+      "expect": "首頁以風場攝影連接場址與企業方案。",
+      "id": "start",
+      "patterns": [
+        "wind-horizon"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "aerfield"
+    },
+    {
+      "actions": [
+        "energy-sites"
+      ],
+      "assert": [
+        "count",
+        "#sites a:visible",
+        2
+      ],
+      "expect": "風力只顯示兩座風場。",
+      "id": "sites",
+      "patterns": [
+        "generation-filter"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "aerfield"
+    },
+    {
+      "actions": [
+        "energy-sites"
+      ],
+      "assert": [
+        "visible",
+        "[data-source=hill]"
+      ],
+      "expect": "陸域風場列出容量與試算入口。",
+      "id": "profile",
+      "patterns": [
+        "site-handoff"
+      ],
+      "source": "app.js",
+      "step": 5,
+      "test": "aerfield"
+    },
+    {
+      "actions": [
+        "power-target"
+      ],
+      "assert": [
+        "text",
+        "#kwh",
+        "100,000"
+      ],
+      "expect": "沿用青丘風電，二十五萬度的四成為十萬度。",
+      "id": "target",
+      "patterns": [
+        "ratio-ring"
+      ],
+      "source": "app.js",
+      "step": 9,
+      "test": "aerfield"
+    },
+    {
+      "actions": [
+        "energy-plan"
+      ],
+      "assert": [
+        "text",
+        "#energy",
+        "風力 60,000 度　光電 40,000 度"
+      ],
+      "expect": "風光搭配拆成六萬度風力與四萬度光電。",
+      "id": "plan",
+      "patterns": [
+        "saved-target"
+      ],
+      "source": "app.js",
+      "step": 12,
+      "test": "aerfield"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "cinematic",
+    "light"
+  ],
+  "task": "從能源場址帶入電源，依年用電量和目標比例試算、儲存及修改綠電提案。",
+  "title": "Aerfield・沿風能源",
+  "useWhen": "能源企業官網想讓客戶看完場址，就能試算採購需求並列印。",
+  "version": "1.0.0"
+}

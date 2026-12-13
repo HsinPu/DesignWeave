@@ -1,0 +1,132 @@
+{
+  "avoidWhen": "需要多人同步、帳戶登入、真實團隊資料或持久儲存。",
+  "check": "check.json",
+  "design": {
+    "layout": "中央標題下直接放可開啟的任務卡，看板與清單共用資料。",
+    "motion": "切換版面與負責人時更新清單，活動可回開任務。",
+    "palette": "淺紫底與藍紫按鈕，三個欄位各自有名稱和底色。",
+    "reason": "把指派、狀態變更和活動連起來，鍵盤也能移動任務。",
+    "spacing": "每欄分開顯示狀態與數量，手機改成直向分組。",
+    "type": "粗體標題配等寬任務編號。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "project-tools",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "relay",
+  "industry": "project-tools",
+  "locale": "zh-Hant-TW",
+  "page": "saas",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".sky .flag"
+      ],
+      "expect": "產品首頁顯示三個狀態，各取一張任務。",
+      "id": "start",
+      "patterns": [
+        "live-board"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "relay"
+    },
+    {
+      "actions": [
+        "task-board"
+      ],
+      "assert": [
+        "count",
+        "#items .card",
+        6
+      ],
+      "expect": "工作區三欄合計六張任務。",
+      "id": "board",
+      "patterns": [
+        "stage-columns"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "relay"
+    },
+    {
+      "actions": [
+        "assign-task"
+      ],
+      "assert": [
+        "text",
+        "#subject",
+        "確認品牌色"
+      ],
+      "expect": "新任務交給小瑜，明細可調整狀態。",
+      "id": "new",
+      "patterns": [
+        "work-owner"
+      ],
+      "source": "app.js",
+      "step": 7,
+      "test": "relay"
+    },
+    {
+      "actions": [
+        "change-stage",
+        "task-board"
+      ],
+      "assert": [
+        "text",
+        "#items .card:first-child i",
+        "進行中"
+      ],
+      "expect": "任務轉入進行中，清單依小瑜留下兩筆。",
+      "id": "list",
+      "patterns": [
+        "same-issue"
+      ],
+      "source": "app.js",
+      "step": 13,
+      "test": "relay"
+    },
+    {
+      "actions": [
+        "task-log"
+      ],
+      "assert": [
+        "count",
+        "#log li:visible",
+        3
+      ],
+      "expect": "活動包括建立和修改，可回到同一筆明細。",
+      "id": "activity",
+      "patterns": [
+        "activity-trail"
+      ],
+      "source": "app.js",
+      "step": 15,
+      "test": "relay"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "light",
+    "minimal"
+  ],
+  "task": "從產品首頁進入專案工作區，新增任務、指派負責人、切換看板與清單並檢視活動。",
+  "title": "Relay・專案協作",
+  "useWhen": "協作軟體需要讓不同檢視和活動紀錄反映同一批任務。",
+  "version": "1.0.0"
+}

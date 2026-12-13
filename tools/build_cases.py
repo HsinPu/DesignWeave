@@ -59,7 +59,7 @@ def produce(folder, root=ROOT):
             check(sha(data) == digest, f"Unapproved image {path}")
             files[path] = data
     manifest = {"schemaVersion": 1, "packId": catalog["packId"], "catalogVersion": catalog["catalogVersion"],
-                "indexSha256": sha(read(assets / "cases.json")), "minimumSkill": "1.7.0",
+                "indexSha256": sha(read(assets / "cases.json")), "minimumSkill": "1.8.0",
                 "maximumSkillExclusive": "2.0.0", "cases": metadata,
                 "files": [{"path": name, "bytes": len(data), "sha256": sha(data),
                            "type": name.rsplit(".", 1)[1] if "." in name else "license"}

@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "semanticVersion": 1,
   "actions": {
     "choose-slot": [
@@ -652,6 +652,185 @@
       "門市報表",
       "出貨進度",
       "store report"
+    ],
+    "energy-sites": [
+      "篩選場址",
+      "選擇風場",
+      "發電場址",
+      "wind farms"
+    ],
+    "power-target": [
+      "綠電試算",
+      "目標綠電",
+      "企業用電",
+      "綠電比例",
+      "electricity target"
+    ],
+    "energy-plan": [
+      "採購提案",
+      "綠電提案",
+      "energy plan"
+    ],
+    "size-pods": [
+      "辦公艙選型",
+      "容納人數",
+      "選型",
+      "filter capacity"
+    ],
+    "spec-compare": [
+      "規格比較",
+      "比較規格",
+      "產品比較",
+      "compare products"
+    ],
+    "request-quote": [
+      "產品詢價",
+      "詢價單",
+      "詢價",
+      "request quote",
+      "rfq"
+    ],
+    "find-vessel": [
+      "查船期",
+      "船期查詢",
+      "搜尋航班",
+      "船期",
+      "vessel schedule",
+      "port to port"
+    ],
+    "save-vessel": [
+      "儲存航程",
+      "收藏班次",
+      "最短航程",
+      "save sailing"
+    ],
+    "parcel-state": [
+      "貨態追蹤",
+      "追蹤貨件",
+      "物流查詢",
+      "貨件編號",
+      "track shipment",
+      "tracking number"
+    ],
+    "industry-stories": [
+      "產業故事",
+      "顧問案例",
+      "合作故事",
+      "case studies"
+    ],
+    "workshop-agenda": [
+      "工作坊議程",
+      "顧問服務",
+      "顧問工作坊",
+      "workshop agenda"
+    ],
+    "book-workshop": [
+      "預約顧問",
+      "工作坊預約",
+      "預約工作坊",
+      "book workshop"
+    ],
+    "task-board": [
+      "任務看板",
+      "專案看板",
+      "看板",
+      "kanban",
+      "task board"
+    ],
+    "assign-task": [
+      "指派任務",
+      "任務指派",
+      "新增任務",
+      "建立任務",
+      "assign task",
+      "create issue"
+    ],
+    "change-stage": [
+      "切換清單",
+      "移動任務",
+      "任務狀態",
+      "切換看板",
+      "move task"
+    ],
+    "task-log": [
+      "活動紀錄",
+      "活動記錄",
+      "交接紀錄",
+      "activity log"
+    ],
+    "traffic-range": [
+      "分析總覽",
+      "裝置趨勢",
+      "分析儀表板",
+      "趨勢圖",
+      "analytics dashboard",
+      "traffic trend"
+    ],
+    "conversion-base": [
+      "轉換漏斗",
+      "轉換率",
+      "漏斗分析",
+      "轉換分析",
+      "funnel",
+      "conversion rate"
+    ],
+    "report-preset": [
+      "收藏報表",
+      "儲存報表",
+      "已存報表",
+      "save report"
+    ],
+    "assign-mail": [
+      "客服指派",
+      "指派來信",
+      "分派信件",
+      "未分派",
+      "assign conversation"
+    ],
+    "staff-note": [
+      "內部便條",
+      "內部備註",
+      "交班便條",
+      "internal note"
+    ],
+    "saved-reply": [
+      "回覆範本",
+      "客服回覆",
+      "快速回覆",
+      "saved replies"
+    ],
+    "close-thread": [
+      "客服結案",
+      "信件結案",
+      "重開對話",
+      "結案",
+      "resolve conversation"
+    ],
+    "form-template": [
+      "表單範本",
+      "問卷範本",
+      "選範本",
+      "form templates"
+    ],
+    "form-build": [
+      "自訂表單",
+      "編輯表單",
+      "表單製作",
+      "編輯問卷",
+      "build form"
+    ],
+    "conditional-field": [
+      "條件追問",
+      "條件顯示",
+      "條件欄位",
+      "問卷試填",
+      "conditional fields"
+    ],
+    "survey-results": [
+      "回覆分析",
+      "問卷統計",
+      "統計回覆",
+      "survey results"
     ]
   },
   "page": {
@@ -758,6 +937,18 @@
       "閱讀頁",
       "bookshelf",
       "reader"
+    ],
+    "corporate": [
+      "企業官網",
+      "公司網站",
+      "企業網站",
+      "enterprise website",
+      "corporate"
+    ],
+    "saas": [
+      "SaaS",
+      "軟體服務",
+      "雲端服務"
     ]
   },
   "industry": {
@@ -868,6 +1059,67 @@
       "出版",
       "bookshop",
       "bookstore"
+    ],
+    "renewables": [
+      "綠能",
+      "綠電",
+      "風電",
+      "再生能源",
+      "wind power",
+      "renewable energy"
+    ],
+    "furnishing": [
+      "辦公家具",
+      "辦公艙",
+      "電話亭",
+      "office pods",
+      "furniture"
+    ],
+    "freight": [
+      "貨運",
+      "海運",
+      "物流",
+      "shipping",
+      "freight",
+      "logistics"
+    ],
+    "consulting": [
+      "顧問公司",
+      "企業顧問",
+      "顧問",
+      "策略研究",
+      "consulting",
+      "consultancy"
+    ],
+    "project-tools": [
+      "專案管理",
+      "產品協作",
+      "團隊協作",
+      "project management",
+      "issue tracker"
+    ],
+    "product-analytics": [
+      "數據分析",
+      "統計報表",
+      "產品分析",
+      "分析軟體",
+      "analytics"
+    ],
+    "support": [
+      "客服",
+      "共享信箱",
+      "客服信箱",
+      "help desk",
+      "helpdesk",
+      "shared inbox"
+    ],
+    "survey": [
+      "表單製作",
+      "問卷",
+      "表單工具",
+      "調查問卷",
+      "survey",
+      "form builder"
     ]
   },
   "devices": {

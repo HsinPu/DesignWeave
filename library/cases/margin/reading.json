@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "class=\"cover\"",
+    "how": "開啟餘白策略首頁。"
+  },
+  "stories": {
+    "anchor": "const filters =",
+    "how": "讀合作故事並選製造。"
+  },
+  "case-study": {
+    "anchor": "$('#studies').insertAdjacentHTML",
+    "how": "點選樣衣的案例標題。"
+  },
+  "agenda": {
+    "anchor": "function plan()",
+    "how": "預約流程設計工作坊，人數改成 7–12 人。"
+  },
+  "brief": {
+    "anchor": "function brief()",
+    "how": "確認模擬預約，查看三段議程。"
+  }
+}

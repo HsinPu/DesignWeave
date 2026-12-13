@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "class=\"feature\"",
+    "how": "開啟序作首頁。"
+  },
+  "range": {
+    "anchor": "$('#seats').onchange",
+    "how": "探索辦公艙，選擇至少容納 2 人。"
+  },
+  "model": {
+    "anchor": "const key = button.dataset.add",
+    "how": "開啟 Duo，再加入詢價單。"
+  },
+  "compare": {
+    "anchor": "$('#specs').insertAdjacentHTML",
+    "how": "比較三款規格，再加入 Solo。"
+  },
+  "quote": {
+    "anchor": "function price()",
+    "how": "開詢價單，把 Duo 改成 2 台並加選家具移位。"
+  }
+}

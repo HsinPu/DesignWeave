@@ -1,0 +1,134 @@
+{
+  "avoidWhen": "真實寄信、使用者權限、跨團隊同步或處理客戶個資。",
+  "check": "check.json",
+  "design": {
+    "layout": "送信燕子插畫導向信箱，信件明細保留單欄對話。",
+    "motion": "切換管道帶回對應草稿，結案更新所有信件的統計。",
+    "palette": "天藍和黃色搭配深藍，內部便條另標僅團隊可見。",
+    "reason": "草稿依信件和回覆管道分開，避免把交班內容混入回信。",
+    "spacing": "寬版圖文並列，手機依標題、按鈕、插圖閱讀。",
+    "type": "粗體主標配襯線斜體字標，發言者使用粗體。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "support",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "hero.webp"
+  ],
+  "id": "sunday",
+  "industry": "support",
+  "locale": "zh-Hant-TW",
+  "page": "saas",
+  "rights": {
+    "credits": [
+      "hero.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".pitch .eyebrow"
+      ],
+      "expect": "主視覺以燕子銜信帶入共享信箱。",
+      "id": "start",
+      "patterns": [
+        "mail-bird"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "sunday"
+    },
+    {
+      "actions": [
+        "assign-mail"
+      ],
+      "assert": [
+        "value",
+        "#agent",
+        "小岑"
+      ],
+      "expect": "將未分派的取貨問題交給小岑。",
+      "id": "assign",
+      "patterns": [
+        "agent-select"
+      ],
+      "source": "app.js",
+      "step": 5,
+      "test": "sunday"
+    },
+    {
+      "actions": [
+        "staff-note"
+      ],
+      "assert": [
+        "text",
+        "#messages [data-person=team] p",
+        "請查核保留期限"
+      ],
+      "expect": "內部便條以獨立底色與文字標注。",
+      "id": "note",
+      "patterns": [
+        "distinct-channel"
+      ],
+      "source": "app.js",
+      "step": 10,
+      "test": "sunday"
+    },
+    {
+      "actions": [
+        "saved-reply"
+      ],
+      "assert": [
+        "count",
+        "#messages [data-person=agent]:visible",
+        1
+      ],
+      "expect": "範本接在原有草稿後，回覆進入本機對話。",
+      "id": "reply",
+      "patterns": [
+        "append-template"
+      ],
+      "source": "app.js",
+      "step": 16,
+      "test": "sunday"
+    },
+    {
+      "actions": [
+        "close-thread"
+      ],
+      "assert": [
+        "text",
+        "#count",
+        "2"
+      ],
+      "expect": "結案後可重新開啟，處理中的信件減為兩封。",
+      "id": "closed",
+      "patterns": [
+        "resolved-thread"
+      ],
+      "source": "app.js",
+      "step": 19,
+      "test": "sunday"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "illustrated",
+    "light"
+  ],
+  "task": "從共享信箱指派來信，分別保留回覆與內部便條，套用範本再結案、重開。",
+  "title": "Sunday・共享客服信箱",
+  "useWhen": "客服 SaaS 需要清楚區別回覆對象和同事交接，並核對未結案數。",
+  "version": "1.0.0"
+}

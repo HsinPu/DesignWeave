@@ -2,17 +2,33 @@
 
 DesignWeave 是給程式助手使用的前端設計 Skill。它能依現有設計規範建立或修改介面，協助重現操作問題、檢查其他頁面有沒有受到影響，也能只審查、列出證據，或整理專案的 `DESIGN.md`。
 
-**1.7.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html)
+**1.8.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html)
 
 ## 先看風格
 
 [開啟風格圖鑑](examples/index.html) · [比較操作狀態](#瀏覽和安裝完整案例包) · [開發與驗證](#開發與驗證)
 
-收錄 **15 個網站與工作區，共 82 個可切換的頁面視圖**。下載原始碼後直接開啟 `examples/index.html`。若已有 `DesignWeave-1.7.0-sites.zip`，請完整解壓再開啟最外層的 `index.html`。不需要伺服器或安裝 Skill。GitHub 檔案頁可看截圖，互動請使用本機瀏覽器。
+收錄 **23 個網站與工作區，共 146 個可切換的頁面視圖**。下載原始碼後直接開啟 `examples/index.html`。若已有 `DesignWeave-1.8.0-sites.zip`，請完整解壓再開啟最外層的 `index.html`。不需要伺服器或安裝 Skill。GitHub 檔案頁可看截圖，互動請使用本機瀏覽器。
 
-點截圖看整頁，按左右鍵換作品。點「進入網站」或「開啟工作區」從首頁開始，也能用卡片下方的捷徑直接進入內頁。每站使用獨立 HTML 入口，支援網址片段與瀏覽器上一頁。
+先選「企業官網」或「SaaS」，切換桌面與手機。點截圖看整頁，按左右鍵換作品。點「進入網站」或「開啟工作區」從首頁開始，也能用卡片下方共 65 個捷徑直接進入內頁。每站使用獨立 HTML 入口，支援網址片段與瀏覽器上一頁。
 
-### 本期新作
+### 企業官網
+
+| 海上風場 | 工業型錄 | 海運調度 | 顧問誌 |
+| --- | --- | --- | --- |
+| [![Aerfield・沿風能源的桌面截圖](examples/previews/aerfield-desktop.webp)](examples/previews/aerfield-desktop.webp) | [![Hushform・序作辦公艙的桌面截圖](examples/previews/hushform-desktop.webp)](examples/previews/hushform-desktop.webp) | [![Portlane・泊程物流的桌面截圖](examples/previews/portlane-desktop.webp)](examples/previews/portlane-desktop.webp) | [![Margin・餘白策略的桌面截圖](examples/previews/margin-desktop.webp)](examples/previews/margin-desktop.webp) |
+| [Aerfield・沿風能源](examples/aerfield/index.html) · [手機](examples/previews/aerfield-mobile.webp) | [Hushform・序作辦公艙](examples/hushform/index.html) · [手機](examples/previews/hushform-mobile.webp) | [Portlane・泊程物流](examples/portlane/index.html) · [手機](examples/previews/portlane-mobile.webp) | [Margin・餘白策略](examples/margin/index.html) · [手機](examples/previews/margin-mobile.webp) |
+| 篩選風場、調整目標、列印綠電提案 | 依人數選型、比較規格、試算詢價單 | 查船期、收藏航程、追蹤模擬貨件 | 依產業找案例、調整工作坊預約 |
+
+### SaaS
+
+| 協作看板 | 深色數據 | 插畫客服 | 撞色表單 |
+| --- | --- | --- | --- |
+| [![Relay・專案協作的桌面截圖](examples/previews/relay-desktop.webp)](examples/previews/relay-desktop.webp) | [![Signal・產品分析的桌面截圖](examples/previews/signal-desktop.webp)](examples/previews/signal-desktop.webp) | [![Sunday・共享客服信箱的桌面截圖](examples/previews/sunday-desktop.webp)](examples/previews/sunday-desktop.webp) | [![Foldform・表單工房的桌面截圖](examples/previews/foldform-desktop.webp)](examples/previews/foldform-desktop.webp) |
+| [Relay・專案協作](examples/relay/index.html) · [手機](examples/previews/relay-mobile.webp) | [Signal・產品分析](examples/signal/index.html) · [手機](examples/previews/signal-mobile.webp) | [Sunday・共享客服信箱](examples/sunday/index.html) · [手機](examples/previews/sunday-mobile.webp) | [Foldform・表單工房](examples/foldform/index.html) · [手機](examples/previews/foldform-mobile.webp) |
+| 建任務、指派同事、切換看板與清單 | 查趨勢、改漏斗分母、重開報表 | 分派信件、寫便條、回覆與結案 | 編輯問卷、條件追問、分版看統計 |
+
+### 生活風格
 
 | 義式餐桌 | 戶外紀實 | 建築編輯 | 紙本拼貼 |
 | --- | --- | --- | --- |
@@ -33,7 +49,7 @@ DesignWeave 是給程式助手使用的前端設計 Skill。它能依現有設�
 
 ## 快速開始
 
-只想使用 Skill 時，解壓縮 `DesignWeave-1.7.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
+只想使用 Skill 時，解壓縮 `DesignWeave-1.8.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
 
 重新載入宿主或開新對話後，可直接指定技能。文字指令不需要 npm，實際操作能力依宿主工具和權限而定。
 
@@ -46,7 +62,7 @@ DesignWeave 是給程式助手使用的前端設計 Skill。它能依現有設�
 
 ## 用原始碼包管理安裝
 
-若需要升級和回退，選用 `DesignWeave-1.7.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
+若需要升級和回退，選用 `DesignWeave-1.8.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
 
 ```sh
 node tools/install.mjs install "../my-project"
@@ -71,7 +87,7 @@ node tools/install.mjs status "../my-project"
 
 ### 離線找設計案例
 
-案例功能採明確選用。可向助手說「用 DesignWeave 的案例庫比較手機選場，說明打算參考的狀態和如何驗證」。沒有完整包時，Skill 會使用內建的 15 案索引。
+案例功能採明確選用。可向助手說「用 DesignWeave 的案例庫比較手機選場，說明打算參考的狀態和如何驗證」。沒有完整包時，Skill 會使用內建的 23 案索引。
 
 ```sh
 node skills/designweave/scripts/cases.mjs "手機版陶藝工作坊報名，按地點篩選，查詢失敗可重試，選場時辨識額滿，核對材料費，返回保留選擇，淺色"
@@ -79,19 +95,21 @@ node skills/designweave/scripts/cases.mjs "手機版陶藝工作坊報名，按�
 
 輸出為本機 JSON。上例依序選用展覽預約的場次、購物袋的費用明細與訂單篩選的重試。每案提供採用限制、命中理由和可追查的狀態。裝置、動作與排除條件可用 [JSON 格式](skills/designweave/references/cases.md) 指定。工具唯讀，不需要第三方相依套件。只有摘要時不能當成看過原作。
 
-**圖片案例的查詢範例**　可試 `node skills/designweave/scripts/cases.mjs "手機旅宿查詢空房，客滿改查日期"`、`"氣泡飲商品頁切換規格，加入購物袋"` 或 `"音樂播放器切換曲目，調整播放進度"`。本期也能查「餐廳訂位剩餘座位」、「步道篩選與裝備清單」、「建築作品集篩選作品、洽談專案」或「書店搜尋書名與收藏頁碼」。純看風格時，直接開[圖鑑](examples/index.html)。
+**企業與 SaaS 查詢範例**　試試「辦公艙規格比較與詢價單」、「海運查船期與貨態追蹤」、「SaaS 專案看板與指派任務」或「共享信箱分派信件與內部便條」。可從[設計參考](docs/research/05-business-sites.md)查閱各案的任務由來。
+
+**圖片案例的查詢範例**　可試 `node skills/designweave/scripts/cases.mjs "手機旅宿查詢空房，客滿改查日期"`、`"氣泡飲商品頁切換規格，加入購物袋"` 或 `"音樂播放器切換曲目，調整播放進度"`。也能查「餐廳訂位剩餘座位」、「步道篩選與裝備清單」、「建築作品集篩選作品、洽談專案」或「書店搜尋書名與收藏頁碼」。純看風格時，直接開[圖鑑](examples/index.html)。
 
 **採用範圍**　目錄 1.1.0 的[本機比較](docs/planning/cases/roadmap.html#results)中，原流程、只讀摘要、完整案例分別通過 20、21、20 次，各組 24 次。未達預設啟用門檻。這是固定元件與單一模型的結果。使用者可按需啟用案例，原有設計、建議、修復和審查流程不依賴圖庫。
 
 ### 瀏覽和安裝完整案例包
 
-解開 `DesignWeave-cases-1.3.1.zip` 到獨立目錄，直接開啟 `index.html`。收錄 15 案共 100 個狀態、200 張核准畫面。完整包約 67.5 MiB，若只想操作網站，可用約 12.8 MiB 的輕量網站集。可以篩選、比較兩到三個案例、檢視雙尺寸狀態和程式片段，再依「重現方式」操作模擬頁。不需要伺服器。停用 JavaScript 仍可閱讀詳頁和圖片。
+解開 `DesignWeave-cases-1.4.0.zip` 到獨立目錄，直接開啟 `index.html`。收錄 23 案共 140 個狀態、280 張核准畫面。完整包約 85.1 MiB，若只想操作網站，可用約 17.0 MiB 的輕量網站集。可以篩選、比較兩到三個案例、檢視雙尺寸狀態和程式片段，再依「重現方式」操作模擬頁。不需要伺服器。停用 JavaScript 仍可閱讀詳頁和圖片。
 
 要讓助手讀取完整案例，從**可信任且配對的原始碼包**執行下列命令。案例包工具使用 Python 3.10 以上標準函式庫。將範例路徑換成現有專案及 ZIP 位置。
 
 ```sh
-python tools/cases.py preview "../my-project" "dist/DesignWeave-cases-1.3.1.zip"
-python tools/cases.py install "../my-project" "dist/DesignWeave-cases-1.3.1.zip"
+python tools/cases.py preview "../my-project" "dist/DesignWeave-cases-1.4.0.zip"
+python tools/cases.py install "../my-project" "dist/DesignWeave-cases-1.4.0.zip"
 python tools/cases.py status "../my-project"
 node skills/designweave/scripts/cases.mjs --project "../my-project" --state filters/retry "手機訂單篩選與重試"
 ```
@@ -208,21 +226,21 @@ python tools/release.py --verify
 
 `dist/` 會產生 Skill、輕量網站集、原始碼三個 ZIP 及 `SHA256SUMS.txt`。用同一份來源重建後可直接比較兩份校驗檔。Windows 亦可用 `Get-FileHash -Algorithm SHA256 -Path .\dist\*.zip` 檢查。
 
-完整案例包另外建置，校驗檔為 `DesignWeave-cases-1.3.1.sha256`。從已有的核准截圖目錄重建，或用可信案例包解開後含 `previews/` 的目錄代替 `.artifacts/review-01`。不同環境重新截圖可能無法符合既有核准值。
+完整案例包另外建置，校驗檔為 `DesignWeave-cases-1.4.0.sha256`。從已有的核准截圖目錄重建，或用可信案例包解開後含 `previews/` 的目錄代替 `.artifacts/review-01`。不同環境重新截圖可能無法符合既有核准值。
 
 ```sh
 python tools/build_cases.py build .artifacts/review-01
 python tools/build_cases.py verify .artifacts/review-01
 npm run test:packs
-npm run test:gallery -- dist/DesignWeave-cases-1.3.1
-npm run test:bundle -- dist/DesignWeave-cases-1.3.1.zip
+npm run test:gallery -- dist/DesignWeave-cases-1.4.0
+npm run test:bundle -- dist/DesignWeave-cases-1.4.0.zip
 ```
 
 ## 閱讀文件
 
 | 目的 | 入口 |
 | --- | --- |
-| 查公開專案、原始碼、授權與參考價值 | [研究索引](docs/research/README.md) · [原先四案](docs/research/01-landscape.md) · [設計工具](docs/research/02-design-skills.md) · [評測工具](docs/research/03-verification.md) · [預製案例研究](docs/research/04-case-libraries.md) |
+| 查公開專案、原始碼、授權與參考價值 | [研究索引](docs/research/README.md) · [原先四案](docs/research/01-landscape.md) · [設計工具](docs/research/02-design-skills.md) · [評測工具](docs/research/03-verification.md) · [預製案例研究](docs/research/04-case-libraries.md) · [企業與 SaaS](docs/research/05-business-sites.md) |
 | 檢視系統架構、開發順序與測試計畫 | [規劃總覽](docs/planning/index.html) · [系統架構](docs/planning/architecture.html) · [開發路線](docs/planning/roadmap.html) · [驗收與實驗](docs/planning/evaluation.html) |
 | 閱讀設計案例庫架構與驗收規劃 | [案例庫架構](docs/planning/cases/index.html) · [案例製作與格式](docs/planning/cases/catalog.html) · [AI 選案試算](docs/planning/cases/selection.html#walkthrough) · [分發與驗收](docs/planning/cases/roadmap.html) · [交付決策](docs/planning/cases/roadmap.html#results) |
 

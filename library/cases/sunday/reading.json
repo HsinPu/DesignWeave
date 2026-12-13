@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "class=\"bird\"",
+    "how": "由 Sunday 首頁進入示範信箱。"
+  },
+  "assign": {
+    "anchor": "$('#agent').onchange",
+    "how": "進入未分派的信件，選小岑。"
+  },
+  "note": {
+    "anchor": "function compose()",
+    "how": "先寫「你好！」，切到內部便條，輸入提醒並儲存。"
+  },
+  "reply": {
+    "anchor": "current.drafts.public =",
+    "how": "回到回覆並加入第一個範本，再按模擬回覆。"
+  },
+  "closed": {
+    "anchor": "$('#resolve').onclick",
+    "how": "按右上角結案。"
+  }
+}

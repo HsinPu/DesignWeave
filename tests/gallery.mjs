@@ -33,7 +33,18 @@ try{
   assert.equal(await $('.card').count(),pack.cases.length)
   if(pack.cases.some(item=>item.id==='night-wave')){
     const ids=await $('.card').evaluateAll(cards=>cards.map(c=>c.dataset.case))
-    if(ids.includes('tavola'))assert.deepEqual(ids.slice(0,4),['tavola','wild-coast','forma','paper-isle'])
+    if(ids.includes('aerfield')){
+      assert.deepEqual(ids.slice(0,8),['aerfield','hushform','portlane','margin','relay','signal','sunday','foldform'])
+      for(const [group,expected] of [['corporate',ids.slice(0,4)],['saas',ids.slice(4,8)]]){
+        await $('select[name=page]').selectOption(group)
+        assert.deepEqual(await $('.card:visible').evaluateAll(cards=>cards.map(e=>e.dataset.case)),expected)
+      }
+      await $('#reset').click()
+      await $('.search input').fill('SaaS 內部便條')
+      assert.equal(await $('.card:visible').getAttribute('data-case'),'sunday')
+      await $('#reset').click()
+    }
+    if(ids.includes('tavola'))assert.deepEqual(ids.filter(id=>['tavola','wild-coast','forma','paper-isle'].includes(id)),['tavola','wild-coast','forma','paper-isle'])
     assert.deepEqual(ids.filter(id=>['mist-lodge','sunzip','night-wave'].includes(id)),
       ['mist-lodge','sunzip','night-wave'])
     assert.equal(await $('.card .swatches circle').count(),pack.cases.length*3)

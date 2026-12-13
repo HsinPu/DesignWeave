@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-13",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 20,
+        "test": "portlane"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "portlane",
+    "images": {
+      "late/1440x900.png": "b8f09d8a6e00eed359acba7feaffd5771cf29100474cbae5c2615a36b2449768",
+      "late/390x844.png": "e8545346ae1d75816238f038823897a81fb202ac40db77aa9d2e93ddbd421504",
+      "parcel/1440x900.png": "276135f1d3b7b8035abb2feddb4c90e7eae66ba8d2d29b57c3e37eb50aa11b67",
+      "parcel/390x844.png": "a1765d43e352d71a3fefc7c8ead0ce42bdb356da4c68f6d28072850d8e1136a2",
+      "sailing-list/1440x900.png": "008d0d458224c174edbc1aba1b82e82ece901912f200d4cf26cf7aeb060706ad",
+      "sailing-list/390x844.png": "339128dae9ec2d8eb14be4e1312dfb7e2b30639e95304ee04482afb0cbf43ab0",
+      "schedule/1440x900.png": "3ddc0bf7cb1cc6e6dd000984556fba4d0708b56b8f5e021184754c2f0597299c",
+      "schedule/390x844.png": "4dcff2e4e63108c88f15f8c1d25a0bae4b42107e4a2ca0de84fb772a2ed769e3",
+      "start/1440x900.png": "3819121795526e52148113afdd5c4bf407c0d001c92a4c6c210e2c79de523029",
+      "start/390x844.png": "c7e3d07f1c48e2c2da446c9c3e17f705b54da4f9865e05fa21711670aeb1f3f5"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "75b90a3192a7f83c0f89dee38da29867effcdfe9aa0fd1051645da26c847f6ae",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

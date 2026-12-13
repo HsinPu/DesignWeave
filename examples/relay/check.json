@@ -1,0 +1,32 @@
+{
+  "files": ["examples/relay/index.html", "examples/relay/style.css", "examples/relay/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "relay",
+      "path": "examples/relay/index.html",
+      "see": [
+        ".sky .flag"
+      ],
+      "steps": [
+        ["click", ".sky .primary"],
+        ["count", "#items .card", 6],
+        ["click", "[data-page=board] .primary"],
+        ["fill", "#title", "確認品牌色"],
+        ["select", "#owner", "小瑜"],
+        ["click", "#add button"],
+        ["text", "#subject", "確認品牌色"],
+        ["select", "#stage", "進行中"],
+        ["click", "#change button"],
+        ["click", "[data-layout=list]"],
+        ["select", "#filter", "小瑜"],
+        ["count", "#items .card", 2],
+        ["text", "#items .card:first-child i", "進行中"],
+        ["click", "[data-page=board] [href=\"#activity\"]"],
+        ["count", "#log li:visible", 3],
+        ["click", "#log li:first-child a"],
+        ["text", "#subject", "確認品牌色"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Signal · 產品數據分析</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Signal · 產品數據分析 首頁"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M0 28h6V17H0Zm11 8h6V8h-6Zm11-4h6V1h-6Zm11-5h6V11h-6Z"/></svg>Signal</a>
+    <nav data-nav id="nav" aria-label="主要導覽"><a href="#home">產品</a><a href="#overview">分析總覽</a><a href="#funnel">轉換漏斗</a><a href="#saved">已存報表</a><a href="#guide">指標字典</a></nav>
+    <a class="entry" href="#pricing">方案與用量 ↗</a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <div data-page="home">
+      <div class="hero">
+        <div class="intro">
+          <div><p class="tag"><span></span>　PRODUCT ANALYTICS</p>
+            <h1>用戶在哪一步<br><em>停了下來？</em></h1>
+            <p>從到站、建立帳號到第一次發佈，找出最需要改善的一步。</p>
+            <a class="button" href="#overview">探索示範數據　↗</a>
+          </div>
+          <div class="live">
+            <div class="bar"><b>每日到站人數</b><small>03.01 — 03.14</small></div>
+            <div id="sum"></div><p id="diff"></p>
+            <div class="graph" id="cover-chart"></div>
+            <div class="bar axis"><span>01</span><span>03</span><span>05</span><span>07</span><span>09</span><span>11</span><span>14</span></div>
+            <div class="bar"><small>範例資料　／　2027.03</small><div class="buttons" id="sample"></div></div>
+          </div>
+        </div>
+        <div class="steps"><a href="#overview"><small>01　/　TRENDS</small> 趨勢總覽　↗</a>
+          <a href="#funnel"><small>02　/　FUNNELS</small> 轉換漏斗　↗</a><a href="#saved"><small>03　/　REPORTS</small> 報表收藏　↗</a></div>
+      </div>
+      <div class="wrap"><p class="tag">READ THE NUMBERS</p><h2>「完成」的分母，是哪一群人？</h2>
+        <p>同一個數字，除以上一步和除以第一步，讀到的訊息不同。切換漏斗的比較方式，看看註冊後有多少人真正發佈。</p>
+        <a class="link" href="#guide">讀懂三個事件　→</a></div>
+    </div>
+    <section class="wrap" data-page="overview" data-title="分析總覽" hidden>
+      <div class="bar"><h2>分析總覽</h2><a href="#funnel" class="link">拆解轉換漏斗　→</a></div>
+      <div class="bar filters">
+        <label>觀察期間 <select id="period"><option value="14">3/01–3/14</option><option value="7">3/08–3/14</option></select></label>
+        <div id="devices" class="buttons"></div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="frame"><div class="bar"><h3>每日到站人數</h3><span id="cursor" aria-live="polite"></span></div>
+        <div class="graph" id="chart"></div>
+        <label class="scrub">逐日讀值 <input id="day" type="range" min="1" max="14" value="14"></label>
+      </div>
+      <div class="bar"><p>合計採每日人數加總，資料為 2027 年 3 月的示範樣本。</p><button class="button" id="pin">儲存報表 ＋</button></div>
+      <div id="feedback" role="status"></div><a class="link" href="#saved">檢視已存報表　→</a>
+    </section>
+    <section class="wrap" data-page="funnel" data-title="轉換漏斗" hidden>
+      <div class="bar"><h2>轉換漏斗</h2><a class="link" href="#overview">調整分析條件　↗</a></div>
+      <div class="bar filters"><p id="scope"></p><div class="buttons"><button id="first" aria-pressed="true">占到站人數</button><button id="prev" aria-pressed="false">占上一步</button></div></div>
+      <div class="frame" id="bands"></div>
+      <h3 id="drop"></h3><p>比較流失人數來找出差距。百分比四捨五入至小數一位。</p>
+      <a class="link" href="#guide">查看指標定義　↗</a>
+    </section>
+    <section class="wrap" data-page="saved" data-title="已存報表" hidden>
+      <h2>已存報表</h2><p>重開報表時，總覽會帶回當時的期間、裝置和讀值日。</p>
+      <div id="shelf"></div><a class="link" href="#overview">回到分析總覽　→</a>
+    </section>
+    <section class="wrap" data-page="guide" data-title="指標字典" hidden>
+      <p class="tag">EVENT DICTIONARY</p><h2>我們怎麼算？</h2>
+      <div class="stats"><article><small>01　/　VISIT</small><h3>到站</h3><p>同一天在同一裝置類別造訪產品首頁的人數。跨日回訪會重複計入。</p></article>
+        <article><small>02　/　SIGN UP</small><h3>註冊</h3><p>這批到站人次中，當天完成新帳號註冊的人次。</p></article>
+        <article><small>03　/　PUBLISH</small><h3>發佈</h3><p>當天完成註冊，並在當天完成第一次發佈的人次。</p></article></div>
+      <h3>讀一個例子</h3><p>一百人到站，四十人註冊，其中十人發佈。發佈占到站的 10%，占上一步的 25%。期間轉換率用整段期間的總人次相除。</p>
+      <a href="#funnel" class="link">試著切換分母　→</a>
+    </section>
+    <section class="wrap" data-page="pricing" data-title="方案與用量" hidden>
+      <p class="tag">PLANS</p><h2>一個月有多少事件？</h2>
+      <div class="frame">
+        <label>預估事件數 <output id="events"></output><input type="range" id="amount" min="1" max="50" value="5"></label>
+        <h3 id="fee" aria-live="polite"></h3>
+        <p>每月前 5 萬筆免費，超過後每萬筆 NT$ 120。此為整萬筆的示範試算，不會啟用訂閱。</p>
+      </div>
+      <a class="link" href="#overview">進入範例工作區　↗</a>
+    </section>
+  </main>
+  <footer><b>Signal Analytics</b><span>示範資料為固定樣本，不追蹤訪客，不連接外部服務。</span><a href="#home">回首頁 ↑</a></footer>
+</body>
+</html>

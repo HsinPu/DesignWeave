@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Foldform · 表單工房</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Foldform · 表單工房 首頁"><svg aria-hidden="true" viewBox="0 0 40 40"><path fill="#1d1527" d="M3 38V3h34L26 14H14v4h16L20 28h-6v10Z"/></svg>foldform</a>
+    <nav data-nav id="nav" aria-label="主要導覽"><a href="#home">首頁</a><a href="#templates">範本庫</a><a href="#answers">回覆分析</a><a href="#guide">操作手冊</a><a href="#pricing">方案</a></nav>
+    <a class="entry" href="#build">編輯表單 ↗</a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <div data-page="home">
+      <section class="feature">
+        <div class="pitch">
+          <p class="micro">01 — 03　　 FORM BUILDER</p>
+          <h1>Ask <span>it.</span><br>Fold it.</h1>
+          <h2>把想知道的事，摺成一張表單。</h2>
+          <a class="cta" href="#templates">選個範本開始　↗</a>
+        </div>
+        <div class="stage">
+          <div class="poster">
+            <div class="row"><b>小小調查</b><small>單選</small></div>
+            <h3>最想參加哪種活動？</h3>
+            <a href="#fill" data-example="0">A　手沖咖啡</a>
+            <a href="#fill" data-example="1">B　活版印刷</a>
+            <a href="#fill" data-example="2">C　其他想法</a>
+            <p>點選試填　→</p>
+          </div>
+          <svg class="spark" aria-hidden="true" viewBox="0 0 120 120"><path d="M60 3 72 30 96 11 91 40 118 37 99 59 118 79 90 79 97 109 72 91 60 118 48 91 23 109 30 80 1 82 20 59 2 38 30 41 23 11 47 31Z" fill="#ff754c" stroke="#20152c" stroke-width="2"/><path fill="none" stroke="#20152c" stroke-width="7" d="m40 60 14 14 26-31"/></svg>
+        </div>
+      </section>
+      <div class="strip"><span>01　選範本</span><span>✳</span><span>02　改問題</span><span>✳</span><span>03　看回覆</span></div>
+      <section class="wrap"><h2>把追問留給需要的人。</h2>
+        <div class="cols"><article><h3>不想被選項框住？</h3><p>第三個選項可以多問一句。選了「其他想法」的讀者，就會多看到一個文字欄位。</p><a class="line" href="#fill">試試條件追問 →</a></article>
+          <article><h3>換題目時怎麼辦？</h3><p>每次儲存新題目或選項，都會保留上一版統計，讓不同版本的回答分開看。</p><a class="line" href="#guide">看看怎麼用 →</a></article></div>
+      </section>
+    </div>
+    <section class="wrap" data-page="templates" data-title="範本庫" hidden>
+      <p class="micro">01　／　PICK A START</p><h2>今天想問什麼？</h2>
+      <p>每個範本有自己的問卷、配色與回覆。切換時會保留已儲存的版本。</p><div id="library" class="grid"></div>
+    </section>
+    <section class="wrap" data-page="build" data-title="編輯表單" hidden>
+      <p class="micro">02　／　EDIT</p><div class="row"><h2>編輯表單</h2><a href="#templates" class="line">切換範本 ↗</a></div>
+      <div class="cols">
+        <form id="editor">
+          <label>問題<input required maxlength="50" id="question"></label>
+          <label>選項 A<input required maxlength="22" id="a"></label>
+          <label>選項 B<input required maxlength="22" id="b"></label>
+          <label>選項 C<input required maxlength="22" id="c"></label>
+          <label><input type="checkbox" id="branch"> 選 C 時請填一行補充說明</label>
+          <label>卡片配色 <select id="theme"><option value="lilac">紫丁香</option><option value="peach">橙珊瑚</option><option value="lime">青檸</option></select></label>
+          <p role="alert" id="warning"></p><button class="cta">儲存並試填　→</button>
+        </form>
+        <div><small>即時預覽</small><div class="poster" id="preview"></div><p id="hint"></p></div>
+      </div>
+    </section>
+    <section data-page="fill" data-title="試填" class="wrap slim" hidden>
+      <a href="#build" class="line">← 編輯問題</a>
+      <form class="poster" id="poll">
+        <p class="micro" id="edition"></p>
+        <fieldset><legend id="prompt"></legend><div id="choices"></div></fieldset>
+        <label id="extra" hidden>補充說明<textarea id="comment" maxlength="120" rows="2" placeholder="輸入示範回答，不要填入個資"></textarea></label>
+        <button class="cta">送出模擬回覆　↗</button>
+      </form>
+    </section>
+    <section data-page="thanks" data-title="試填結果" class="wrap slim" hidden>
+      <div class="poster" data-theme="lime"><p class="micro">03　／　DONE</p><h2 id="success">試填一張表單。</h2><p id="answer"></p>
+        <a href="#answers" class="cta">查看回覆分析　↗</a>　<a href="#fill" class="line" id="again">前往試填</a></div>
+    </section>
+    <section class="wrap slim" data-page="answers" data-title="回覆分析" hidden>
+      <p class="micro">RESULTS</p><h2>回覆分析</h2>
+      <label>範本與版本<select id="version"></select></label>
+      <div class="poster" id="analysis"><h3 id="name"></h3><p id="amount"></p>
+        <div id="bars"></div><h3 id="comment-title">補充說明</h3><ul id="comments"></ul></div>
+      <a href="#fill" class="line" id="return">試填最新版本 →</a>
+    </section>
+    <section class="wrap slim" data-page="guide" data-title="操作手冊" hidden>
+      <p class="micro">FIELD GUIDE</p><h2>從一個小問題開始。</h2>
+      <details open><summary>怎麼加入追問？</summary>打開編輯表單，勾選「選 C 時請填一行補充說明」。儲存後試選 C，必填欄位才會出現。</details>
+      <details><summary>統計如何分版？</summary>改題目、選項或追問設定，儲存後會建立新版本。只換配色會沿用原版回答。每次送出都算一票，不做身分比對。</details>
+      <details><summary>我可以寄給客戶嗎？</summary>這裡只供本機試填。重新整理後所有自訂內容與回覆都會清除，沒有對外收件功能。</details>
+      <a href="#templates" class="cta">開始試作　↗</a>
+    </section>
+    <section class="wrap" data-page="pricing" data-title="方案" hidden>
+      <p class="micro">PLANS</p><h2>自己試，或跟夥伴一起做。</h2>
+      <div class="cols"><article><h3>Free　／　免費</h3><p>一位編輯、三款問卷範本和條件追問。適合第一次試作。</p><a href="#templates" class="line">瀏覽範本　↗</a></article>
+        <article><h3>Team　／　NT$ 420 每月</h3><p>五人協作與品牌配色的方案示意。此範例只有單機體驗，不開放付費。</p><a class="line" href="#build">試用編輯器　↗</a></article></div>
+    </section>
+  </main>
+  <footer><b>foldform　表單工房</b><span>本機體驗 · 不會發佈、連網或儲存至帳戶。</span><a href="#home">回首頁 ↑</a></footer>
+</body>
+</html>

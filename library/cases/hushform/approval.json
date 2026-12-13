@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-13",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 18,
+        "test": "hushform"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "hushform",
+    "images": {
+      "compare/1440x900.png": "ee49503de3e84b154aa2c637a78f689374243e8d5a4c985db7e638df37afc3c7",
+      "compare/390x844.png": "8beecff7e22c6a706b0898cdc7d7c1abff53ff129803ebdb6610fdf5c085d612",
+      "model/1440x900.png": "ae3e080c061e92f0ded89912a0bed91a6f056660c54ef6e035fc44e388821ddb",
+      "model/390x844.png": "28165a8726942306daa1c88a1da7226c951e278be9ab08b04a13e511888a9ac4",
+      "quote/1440x900.png": "b73b7065778e8f0e12384d9143b39e56869cc0adf56c73e0b1d7c60af9845811",
+      "quote/390x844.png": "ebefe22b1c8faf2db2daba8b293a17f3e0db85f17f9fbceb00c765785dff5df9",
+      "range/1440x900.png": "a2f72a0a594eb6811a6cb34284c19f98f3b85b422b06241a17ae55cd93d41a50",
+      "range/390x844.png": "16fb18f864b39c38294123b067acd0af31aba357fba8aa49625450779178ae0e",
+      "start/1440x900.png": "166ce2181b7f14280254d8208035ebc5e7d13bead7a0619177a94b788bed5858",
+      "start/390x844.png": "1efd9a3d18fdbd93337f5f454410952b783d87acbf0cc6a0bb23c0c945ae82f0"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "d4dfbfa79375bd51f8e26ff378fe84b3f0ae971c827cbe126a4dccff1a821eef",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

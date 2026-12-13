@@ -1,0 +1,78 @@
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 Arial,"Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg)}
+a{text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;padding:0;border:0}
+h1,h2,h3,p,figure{margin:0}
+header,nav,.brand,footer{display:flex;align-items:center}
+.brand{gap:9px;margin-right:auto;line-height:1;white-space:nowrap}
+.brand svg{width:36px;fill:currentColor}
+nav{gap:clamp(16px,2.4vw,44px)}
+nav a{padding:10px 0}
+nav a:hover,nav a[aria-current=page],footer a:hover{text-decoration:underline;text-underline-offset:.45em}
+footer{flex-wrap:wrap;gap:14px 28px;font-size:14px}
+footer a:last-child{margin-left:auto}
+:focus-visible{outline:3px solid var(--focus,#0662b1);outline-offset:3px}
+:root{--ink:#251e1c;--bg:#f7f5ee;--line:#38292144;--red:#b0351c;--pad:max(5.4vw,calc((100vw - 1320px)/2))}
+header,footer{padding:0 var(--pad);height:84px;gap:3.5vw;border-bottom:1px solid var(--line)}
+.brand{font-size:clamp(23px,2.3vw,37px);letter-spacing:-.071em;font-weight:700}
+.brand svg{fill:var(--red);width:31px}
+nav{font-size:14px;font-weight:600}
+.entry{white-space:nowrap}
+.entry span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:white;font-size:14px}
+footer{border:0;border-top:1px solid var(--line);padding-block:30px;height:auto}
+main{min-height:74vh}
+.feature,.sample{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.copy{align-self:center;padding:64px 2vw 64px var(--pad)}
+.serial,figcaption{font:600 12px/1.5 "Courier New",monospace;letter-spacing:.05em}
+.serial i{display:inline-block;width:11px;height:11px;background:var(--red);border-radius:50%}
+h1{font:600 clamp(84px,8.9vw,152px)/.92 Arial,sans-serif;margin:clamp(40px,4vw,75px) 0 36px;letter-spacing:-.085em}
+h1 em{color:var(--red);font:italic 400 1.04em/.9 Georgia,serif;letter-spacing:-.07em}
+h2{font-size:clamp(32px,3.8vw,56px);line-height:1.3;letter-spacing:-.035em;max-width:24em;font-weight:500;margin:16px 0 38px}
+.copy h2{font-size:clamp(24px,2.25vw,40px);margin:0 0 12px;font-weight:600}
+.copy>p:not(.serial){color:#675c54}
+.buy,.line{display:inline-flex;padding:14px 23px;align-items:center;margin:31px 15px 0 0;background:var(--ink);color:white;font-size:15px}
+.line{padding:3px 0;color:var(--ink);background:none;border-bottom:1px solid}
+.buy:hover{background:var(--red)}
+.line:hover,.entry:hover{color:var(--red)}
+figure{position:relative;min-height:59vw;background:#f3b497}
+figure img{position:absolute;height:100%;width:100%;object-fit:cover;object-position:50% center}
+figcaption{position:absolute;left:25px;right:25px;bottom:19px;display:flex;justify-content:space-between}
+.plate:before{background-image:url(plates.webp)}
+.wrap{padding:clamp(42px,6vw,102px) var(--pad)}
+.lean{max-width:990px;margin:auto;padding-inline:5vw}
+.row{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.row>*{margin:0}
+select{padding:8px 25px 8px 11px;border:1px solid var(--line);background:transparent}
+.models{display:grid;gap:2vw;grid-template-columns:repeat(3,minmax(0,1fr));margin:36px 0}
+h3{font-size:22px;line-height:1.4;margin:18px 0 8px}
+.models a:hover h3{text-decoration:underline}
+.sample{background:#e8e6d8;align-items:center}
+.sample>div+div{padding:4vw}
+.sample h2{margin:0}
+.profile{display:grid;grid-template-columns:1.4fr 1fr;gap:5vw;align-items:center;margin-bottom:22px}
+dl{margin:22px 0 0;display:grid;grid-template-columns:auto 1fr;font-size:15px}
+dt,dd{margin:0;padding:10px 0;border-top:1px solid var(--line)}
+dd{text-align:right}
+.hint{color:#65594f;font-size:14px;margin:18px 0}
+button[data-add]{margin-top:18px;display:block}
+details{padding:20px 0;border-top:1px solid var(--line)}
+summary{font-size:21px;font-weight:bold}
+#lines{margin-bottom:32px}
+#lines .row{padding:22px 0;border-bottom:1px solid var(--line)}
+#lines button{padding:9px 12px;text-decoration:underline}
+#costs .row{margin:22px 0}
+#due{font-size:clamp(25px,2.5vw,38px)}
+input{width:18px;height:18px;accent-color:var(--red)}
+@media(min-width:761px) and (max-width:980px){nav{gap:14px}h1{font-size:75px}header{padding-inline:3.5vw;gap:2.2vw}.brand svg{width:25px}.entry{font-size:14px}}
+@media(max-width:760px){
+ header{height:68px;gap:9px;padding:0 4%}.brand svg{width:25px}.brand{gap:5px}.entry{font-size:13px}.entry span{width:23px;height:23px}
+ .feature,.sample,.profile,.models{grid-template-columns:100%}.models{gap:36px}
+ .copy{padding:34px var(--pad) 30px}h1{font-size:clamp(56px,13.7vw,90px);margin:21px 0 16px}
+ h1 br{display:none}h1{word-spacing:.04em}
+ .copy h2{font-size:22px}.copy>p:not(.serial){font-size:14px}.copy .buy{margin-top:17px}
+ figure{min-height:0;aspect-ratio:1/1.15}figcaption{bottom:9px;left:16px;right:16px}
+ .sample>div+div{padding:36px var(--pad)}.sample h2{font-size:27px}
+ .serial,figcaption{font-size:11px}
+}
+@media print{.lean{padding:10px}#lines select{appearance:none;border:0}}
