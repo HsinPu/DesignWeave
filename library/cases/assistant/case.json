@@ -119,6 +119,60 @@
       "source": "index.html",
       "step": 14,
       "test": "compose"
+    },
+    {
+      "actions": [
+        "check-tasks"
+      ],
+      "assert": [
+        "text",
+        "#completed",
+        "已完成 1 / 2 件"
+      ],
+      "expect": "勾選一項後進度與完成數同步。",
+      "id": "todo",
+      "patterns": [
+        "action-progress"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "plan"
+    },
+    {
+      "actions": [
+        "organize-notes"
+      ],
+      "assert": [
+        "text",
+        "#hits",
+        "找到 1 則"
+      ],
+      "expect": "只顯示符合關鍵字的私人便條，不改動示範來源。",
+      "id": "notebook",
+      "patterns": [
+        "local-notes"
+      ],
+      "source": "app.js",
+      "step": 9,
+      "test": "plan"
+    },
+    {
+      "actions": [
+        "save-answer"
+      ],
+      "assert": [
+        "text",
+        "#count",
+        "已保存 1 份整理。"
+      ],
+      "expect": "保存一份包含問題與回覆的整理。",
+      "id": "saved",
+      "patterns": [
+        "answer-archive"
+      ],
+      "source": "app.js",
+      "step": 4,
+      "test": "save"
     }
   ],
   "status": "published",
@@ -126,8 +180,8 @@
     "split",
     "light"
   ],
-  "task": "整理聲音散步的待辦，停止模擬串流後保留新草稿，重新生成並查看來源。",
+  "task": "從活動筆記帶入提問，停止或重送示範回覆，查閱來源、保存整理並追蹤待辦。",
   "title": "流光筆記・整理助手",
   "useWhen": "需要停止、重試、保留輸入或檢視引用。",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

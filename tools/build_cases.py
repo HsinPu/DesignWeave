@@ -6,13 +6,15 @@ from zipfile import ZipFile, ZipInfo, ZIP_STORED
 
 if __package__:
     from .case_paths import direct_path
-    from .library import ROOT, approved, checked_schema, check, encode, load, read, sha, case_bytes
+    from .cases import MAX_ARCHIVE_BYTES
+    from .library import ROOT, SHARED, approved, checked_schema, check, encode, load, read, sha, case_bytes
     from .catalog import compile_index
     from .detail import details
     from .gallery import pages
 else:
     from case_paths import direct_path
-    from library import ROOT, approved, checked_schema, check, encode, load, read, sha, case_bytes
+    from cases import MAX_ARCHIVE_BYTES
+    from library import ROOT, SHARED, approved, checked_schema, check, encode, load, read, sha, case_bytes
     from catalog import compile_index
     from detail import details
     from gallery import pages
@@ -26,7 +28,7 @@ def archive(files):
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             z.writestr(info, data, compress_type=ZIP_STORED)
-    check(out.tell() <= 50*1024*1024, "Archive exceeds 50 MiB limit")
+    check(out.tell() <= MAX_ARCHIVE_BYTES, "Case pack exceeds archive size limit")
     return out.getvalue()
 
 
@@ -40,6 +42,8 @@ def produce(folder, root=ROOT):
     files["LICENSE"] = read(root / "LICENSE").replace(b"\r\n", b"\n")
     for name in ["gallery.css", "gallery.js"]:
         files[name] = read(root / "tools/gallery" / name).replace(b"\r\n", b"\n")
+    for name in SHARED:
+        files[f"examples/{name}"] = case_bytes(root / "examples" / name)
     metadata = []
     for row, item in zip(rows, items):
         key = row["id"]
@@ -55,7 +59,7 @@ def produce(folder, root=ROOT):
             check(sha(data) == digest, f"Unapproved image {path}")
             files[path] = data
     manifest = {"schemaVersion": 1, "packId": catalog["packId"], "catalogVersion": catalog["catalogVersion"],
-                "indexSha256": sha(read(assets / "cases.json")), "minimumSkill": "1.6.0",
+                "indexSha256": sha(read(assets / "cases.json")), "minimumSkill": "1.7.0",
                 "maximumSkillExclusive": "2.0.0", "cases": metadata,
                 "files": [{"path": name, "bytes": len(data), "sha256": sha(data),
                            "type": name.rsplit(".", 1)[1] if "." in name else "license"}

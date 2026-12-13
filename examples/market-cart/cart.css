@@ -56,3 +56,45 @@ button:disabled,select:disabled {opacity:.6; cursor:not-allowed}
  h2 {font-size:20px}
  .piece {width:39%}
 }
+
+nav,footer,.set{display:flex;gap:26px;align-items:center}
+a{text-decoration:none}
+a:hover,nav [aria-current]{text-decoration:underline}
+nav{margin-left:auto;margin-right:36px}
+#bag-link{padding:8px 14px;border:1px solid var(--red);color:var(--red)}
+.plate:before{background-image:url("plates.webp")}
+.opening,.tiles{display:grid;grid-template-columns:1fr 1.4fr;align-items:center;gap:5%;padding:64px 0}
+.opening h2,.inner>h2{font-weight:normal;font-size:clamp(38px,4vw,70px);line-height:1.35;margin:18px 0 28px}
+.opening p,details p{margin:14px 0;line-height:2.1}
+.line{display:table;width:fit-content;border-bottom:1px solid;color:var(--red);padding:10px 0;margin-top:16px}
+#shop,.inner{padding:40px 0;border-top:1px solid var(--rule)}
+#shop h2{font-size:34px;margin-top:16px}
+.tiles{grid-template-columns:repeat(3,1fr);gap:24px;padding:24px 0}
+h3{font:normal 24px/1.5 var(--serif);margin:16px 0 4px}
+.set{justify-content:space-between;background:#efe9dd;padding:34px 5%}
+.set button,.item button{background:var(--red);color:white;padding:14px 22px;margin:12px 0}
+.set button:hover:not(:disabled),.item button:hover:not(:disabled){background:#5b2918}
+.item{grid-template-columns:1.35fr 1fr;min-height:68svh}
+.item h2{font-size:36px}
+.item .line{margin-top:0}
+.item p[role=status],#outcome{color:var(--red);font-weight:600}
+#dish-row .plate{aspect-ratio:1.1}
+.inner{min-height:70vh;border-top:none}
+.inner .opening{grid-template-columns:1.1fr 1fr;padding-top:12px}
+details{padding:16px 0;border-bottom:1px solid var(--rule)}
+summary{font-size:18px;padding:12px 0}
+footer{border-top:1px solid var(--rule);padding:36px 0;margin-top:54px;font-size:14px;flex-wrap:wrap}
+footer span{margin-left:auto}
+@media(max-width:900px){
+  nav{gap:16px;margin-right:18px;font-size:14px}
+  .opening,.tiles,.inner .opening{grid-template-columns:1fr;gap:28px;padding-block:32px}
+  .opening:not(.item) h2 br{display:none}
+  .opening h2{font-size:33px}
+}
+@media(max-width:760px){
+  header{gap:10px}
+  header [data-menu]{order:3}
+  #bag-link{margin-left:auto;font-size:14px;padding:8px 10px}
+  .set,footer{flex-wrap:wrap;gap:16px}
+  footer span{margin:0;width:100%}
+}

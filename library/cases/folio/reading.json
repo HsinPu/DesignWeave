@@ -22,5 +22,13 @@
   "fallback": {
     "anchor": "function frame",
     "how": "此入口模擬缺圖。按第一幅，確認替代文字和故事。"
+  },
+  "edition": {
+    "anchor": "function update()",
+    "how": "點第二幅畫，選這一幅並改大幅。"
+  },
+  "commission": {
+    "anchor": "$('#draft').textContent",
+    "how": "按帶入這張版畫，填希望六月取件，預覽委託單。"
   }
 }

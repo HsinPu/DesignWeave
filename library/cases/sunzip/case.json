@@ -19,7 +19,8 @@
     "index.html",
     "style.css",
     "app.js",
-    "hero.webp"
+    "hero.webp",
+    "plates.webp"
   ],
   "id": "sunzip",
   "industry": "beverage",
@@ -27,7 +28,8 @@
   "page": "product",
   "rights": {
     "credits": [
-      "hero.webp · OpenAI imagegen 生成示意圖"
+      "hero.webp · OpenAI imagegen 生成示意圖",
+      "plates.webp · OpenAI imagegen 生成示意圖"
     ],
     "license": "MIT",
     "origin": "original"
@@ -102,6 +104,59 @@
       "source": "app.js",
       "step": 9,
       "test": "order"
+    },
+    {
+      "actions": [
+        "mix-drink"
+      ],
+      "assert": [
+        "text",
+        "#ingredients",
+        "甜橙氣泡飲 660 mL\n香草冰淇淋 4 球"
+      ],
+      "expect": "選四杯後顯示 660 mL 飲料和四球冰淇淋。",
+      "id": "recipe",
+      "patterns": [
+        "scale-recipe"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "checkout"
+    },
+    {
+      "actions": [
+        "order-drinks"
+      ],
+      "assert": [
+        "text",
+        "#total",
+        "商品 NT$ 1,200　運費 NT$ 0\n應付 NT$ 1,200"
+      ],
+      "expect": "兩箱 12 罐裝達免運，合計 1,200 元。",
+      "id": "checkout",
+      "patterns": [
+        "shipping-threshold"
+      ],
+      "source": "app.js",
+      "step": 10,
+      "test": "checkout"
+    },
+    {
+      "actions": [
+        "order-drinks"
+      ],
+      "assert": [
+        "visible",
+        "#repeat"
+      ],
+      "expect": "訂單留下箱數、取貨和金額，可再買一次。",
+      "id": "done",
+      "patterns": [
+        "repeat-order"
+      ],
+      "source": "app.js",
+      "step": 12,
+      "test": "checkout"
     }
   ],
   "status": "published",
@@ -110,8 +165,8 @@
     "light",
     "warm"
   ],
-  "task": "選擇包裝入數，查看單箱價格，加入購物袋後移除品項。",
-  "title": "SUNZIP・甜橙氣泡飲",
+  "task": "挑規格、換算調飲、混搭購物袋，依箱數和配送方式試算運費並模擬結帳。",
+  "title": "SUNZIP・甜橙商店",
   "useWhen": "單品頁需用包裝照片傳達風味，並在選擇規格時更新售價。",
-  "version": "1.0.1"
+  "version": "1.1.0"
 }

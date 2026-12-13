@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FORMA · 方序建築</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+<header>
+  <a class="logo" href="#home"><i aria-hidden="true"></i>FORMA</a>
+  <nav data-nav id="nav" aria-label="事務所"><a href="#works">作品索引</a><a href="#practice">事務所</a><a href="#process">設計流程</a></nav>
+  <a class="hello" href="#brief">洽談專案　↗</a><button aria-expanded="false" aria-label="導覽選單" data-menu aria-controls="nav"></button>
+</header>
+<main>
+  <div data-page="home">
+    <div class="mast"><h1>FORMA</h1><div><b>方序建築事務所</b><p>Architecture &amp; Interiors<br>Taichung, Taiwan</p></div></div>
+    <figure class="cover">
+      <a href="#house" id="open-project"><img src="hero.webp" alt="海邊的清水混凝土住宅與一棵迎風的松樹"><span class="plate" role="img" hidden></span></a>
+      <figcaption><span id="number">01 — 03</span><a href="#house" id="featured">海光宅　House by the Sea　↗</a>
+        <div><button aria-label="上一件作品" id="prev">←</button><button aria-label="下一件作品" id="next">→</button></div></figcaption>
+    </figure>
+    <section class="statement">
+      <small>01　/　PRACTICE</small>
+      <div><h2>從日照的角度，到一扇窗的高度。</h2><p>我們在台中工作。從住宅、社區閱讀空間，到街角的小店，我們用剖面與模型，練習把光、風和日常的動線安排在一起。</p>
+        <a class="more" href="#practice">走進事務所　↗</a></div>
+    </section>
+    <div class="duo">
+      <a href="#library"><span class="plate b" role="img" aria-label="挑高木質書牆與庭院"></span><span>02　樹下閱覽室　↗</span></a>
+      <a href="#roastery"><span class="plate c" role="img" aria-label="磚牆上有一扇圓形窗戶的咖啡店"></span><span>03　磚弧烘焙所　↗</span></a>
+    </div>
+    <a class="cta" href="#works">作品索引 <span>View all projects ↗</span></a>
+  </div>
+  <section data-page="works" data-title="作品索引" class="inside" hidden>
+    <small>PROJECTS　/　2023 — 2026</small><h2>作品索引</h2>
+    <div class="filters" aria-label="作品分類" role="group"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="house">住宅</button><button data-filter="library">公共空間</button><button data-filter="roastery">商業空間</button></div>
+    <div id="list"></div>
+  </section>
+  <div id="project"></div>
+  <section data-page="practice" data-title="事務所" class="inside" hidden>
+    <small>THE PRACTICE　/　TAICHUNG</small><h2>方序建築事務所</h2>
+    <div class="pair"><div class="plate d" role="img" aria-label="斜陽下的建築模型及圖紙"></div>
+      <div><h3>先沿著基地走一圈。</h3><p>2017 年，我們在台中一間有長窗的二樓工作室開業。每個委託都從一趟散步開始。哪個轉角最有風？下午四點的影子會落在哪一戶門前？</p>
+      <p>建築師和室內設計師共用一張模型桌。建築的外牆與廚房的檯面，可以放在同一張圖上一起討論。</p>
+      <a class="more" href="#process">我們怎麼工作　↗</a></div>
+    </div>
+    <dl><dt>服務項目</dt><dd>建築規劃、室內設計、既有空間改造</dd><dt>洽談時段</dt><dd>週一至週五 10:00 — 17:30 · 預約制</dd></dl>
+  </section>
+  <section data-page="process" data-title="設計流程" class="inside" hidden>
+    <small>HOW WE WORK</small><h2>從現場到交屋。</h2>
+    <div class="steps">
+      <article><b>01</b><h3>場勘與訪談</h3><p>帶著平面圖走一次現場，記錄日照、鄰房和使用習慣，整理成空間需求表。</p></article>
+      <article><b>02</b><h3>概念與模型</h3><p>一起討論兩組配置，對照採光、動線與預算，選定最合用的方向。</p></article>
+      <article><b>03</b><h3>細部與選材</h3><p>讓材料回到現場看光線。確認接縫、設備和家具尺度後，交付細部圖與材料清單。</p></article>
+      <article><b>04</b><h3>施工與回訪</h3><p>核對工序與樣板，交付時一同巡檢。入住一季後，再回來聽聽空間用起來如何。</p></article>
+    </div>
+    <a class="cta" href="#brief">開始整理需求 <span>Project brief ↗</span></a>
+  </section>
+  <section data-page="brief" data-title="洽談專案" class="inside" hidden>
+    <small>PROJECT BRIEF</small><h2>說說你的空間。</h2>
+    <div class="pair brief">
+      <div><p>先留一份需求單，方便帶去第一次會談。選一件你喜歡的作品，寫下希望保留的特色。</p><p>這裡只會產生本機預覽，不會傳送資料。請使用虛構內容。</p>
+        <div class="plate" id="inspiration" role="img" aria-label="參考作品"></div></div>
+      <form novalidate>
+        <label>參考作品<select id="ref"><option value="house">海光宅</option><option value="library">樹下閱覽室</option><option value="roastery">磚弧烘焙所</option></select></label>
+        <label>空間類型<select id="kind"><option>住宅</option><option>公共空間</option><option>商業空間</option></select></label>
+        <label>預估室內坪數<input required id="area" type="number" min="1" max="9999" step=".1" placeholder="例如 32" aria-describedby="hint"></label>
+        <label>最想改善什麼？<textarea required id="request" placeholder="希望從廚房也看得到庭院。" rows="3" maxlength="300" aria-describedby="hint"></textarea></label>
+        <p id="hint" role="alert"></p><button class="primary">預覽需求單 ↗</button>
+      </form>
+    </div>
+  </section>
+  <section data-page="summary" data-title="需求單" class="inside" hidden>
+    <small>BRIEF　/　LOCAL COPY</small><h2>空間需求單</h2>
+    <p id="empty">還沒有內容，先選一件作品作為參考。</p>
+    <div id="sheet" hidden><dl><dt>參考作品</dt><dd id="inspired"></dd><dt>類型與面積</dt><dd id="scope"></dd><dt>空間需求</dt><dd id="idea"></dd></dl>
+      <p>這份需求單僅供洽談，尚未寄出。重新整理前可列印留存。</p><button class="primary" data-print>列印需求單</button></div>
+    <a class="more" href="#brief">返回填寫　↗</a>
+  </section>
+</main>
+<footer><a class="logo" href="#home">FORMA</a><span>方序建築事務所 · 虛構案例</span><a href="#works">作品索引</a><a href="#brief">洽談專案　↗</a></footer>
+</body>
+</html>

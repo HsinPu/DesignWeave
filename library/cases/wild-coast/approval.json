@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-13",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 21,
+        "test": "walk"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "wild-coast",
+    "images": {
+      "elevation/1440x900.png": "ab57a79e22e0281b5ebc5bca1ea40ed390c0450b58f6766a2922d5fe20b9cce3",
+      "elevation/390x844.png": "17f18b41b1a50669edfa424bf372cd257418e6068878bd5479f9cf4a5626d4b8",
+      "empty/1440x900.png": "6997275e9c4e49d28aacb0e3ae1cf9c752b10893326fe4cb16e9ec29e2f8dc4e",
+      "empty/390x844.png": "090ebcc6601ffe455e1398a13cb89a9facb6662a1b3834b51bffec0807ebde5a",
+      "itinerary/1440x900.png": "64c2a5945e8e23117739ddd54604edfd41078e110368a9dd9393bfc773934e15",
+      "itinerary/390x844.png": "ca3934d9cb3cb9dee453f9c946f99b4dad91800cb169732113988e86f0930043",
+      "kit/1440x900.png": "acd515e634a09c6a620282e3aaef1c9eb483aaf19812940ac1572085458433fd",
+      "kit/390x844.png": "f1c9d91bd3b32424bf693946d2fee78d2bdb79e11a7b430e2bfa794b76305947",
+      "start/1440x900.png": "b9664b15b0655688eb81accbb28c71884d7a7f8aa2657b83252aa59e6c7833da",
+      "start/390x844.png": "df910790707650c9a19b75ee06984b39991617f3d839d73e678418d12a324f7f"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "c19bb97035fa452868fb987928bbef835d53f4a11d990dc7eab5d5a453f8bb93",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

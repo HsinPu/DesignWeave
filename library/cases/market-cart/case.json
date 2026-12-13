@@ -2,7 +2,7 @@
   "avoidWhen": "真實付款、即時庫存、折扣稅制或多幣別結算。",
   "check": "check.json",
   "design": {
-    "layout": "清單與明細並排，手機將明細接在商品後。",
+    "layout": "首頁陳列手作工序與三件商品。購物袋用插畫、數量與費用明細核對價格。",
     "motion": "用文字和焦點切換核對、修改與完成，不依賴動畫。",
     "palette": "陶土紅與米色紙面，算式用深褐色。",
     "reason": "讓每次數量和取貨變更都反映在同一份帳單。",
@@ -18,14 +18,17 @@
   "files": [
     "index.html",
     "cart.css",
-    "cart.js"
+    "cart.js",
+    "plates.webp"
   ],
   "id": "market-cart",
   "industry": "retail",
   "locale": "zh-Hant-TW",
   "page": "cart",
   "rights": {
-    "credits": [],
+    "credits": [
+      "plates.webp · OpenAI imagegen 生成示意圖"
+    ],
     "license": "MIT",
     "origin": "original"
   },
@@ -35,12 +38,12 @@
       "actions": [],
       "assert": [
         "visible",
-        "header"
+        "[data-page=home] .opening"
       ],
-      "expect": "初始兩件，按宅配計算費用。",
+      "expect": "商店首頁展示三款器物，可選單品或早餐組合。",
       "id": "start",
       "patterns": [
-        "cart-list"
+        "studio-store"
       ],
       "source": "index.html",
       "step": 0,
@@ -61,7 +64,7 @@
         "quantity-stepper"
       ],
       "source": "cart.js",
-      "step": 6,
+      "step": 8,
       "test": "checkout"
     },
     {
@@ -79,7 +82,7 @@
         "bill-summary"
       ],
       "source": "cart.js",
-      "step": 11,
+      "step": 13,
       "test": "checkout"
     },
     {
@@ -97,7 +100,7 @@
         "edit-step"
       ],
       "source": "cart.js",
-      "step": 14,
+      "step": 16,
       "test": "checkout"
     },
     {
@@ -115,7 +118,7 @@
         "result-summary"
       ],
       "source": "cart.js",
-      "step": 18,
+      "step": 20,
       "test": "checkout"
     },
     {
@@ -133,7 +136,7 @@
         "inline-limit"
       ],
       "source": "cart.js",
-      "step": 5,
+      "step": 7,
       "test": "stock"
     },
     {
@@ -150,8 +153,25 @@
         "empty-state"
       ],
       "source": "cart.js",
-      "step": 4,
+      "step": 6,
       "test": "empty"
+    },
+    {
+      "actions": [
+        "ceramic-item"
+      ],
+      "assert": [
+        "visible",
+        "[data-add=dish]"
+      ],
+      "expect": "商品頁有尺寸、釉色、定價和加入購物袋入口。",
+      "id": "ceramics",
+      "patterns": [
+        "handmade-item"
+      ],
+      "source": "cart.js",
+      "step": 3,
+      "test": "single"
     }
   ],
   "status": "published",
@@ -159,8 +179,8 @@
     "light",
     "warm"
   ],
-  "task": "調整數量與取貨方式，核對運費，修正庫存不足。",
-  "title": "日常土器・購物袋",
+  "task": "從單件器物或早餐組合選購，調整數量與取貨方式，核對運費與庫存。",
+  "title": "日常土器・器物商店",
   "useWhen": "有固定庫存、分項金額與返回修改的短流程。",
-  "version": "1.0.0"
+  "version": "1.1.1"
 }

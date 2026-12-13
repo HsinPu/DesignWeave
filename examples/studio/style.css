@@ -19,7 +19,7 @@ h1,h2,h3{font-family:"PMingLiU",serif;font-weight:500;margin:.45em 0}
 h1{font-size:clamp(40px,5.45vw,86px);line-height:1.28;letter-spacing:-.03em}
 p{max-width:24em;margin:0}
 .hero p:not(.tag){margin:0 0 2em}
-#discover,button{display:inline-block;background:var(--ink);color:var(--cream);border:none;border-radius:40px;padding:.7em 1.55em;font:inherit;cursor:pointer;text-decoration:none}
+#discover,button:not([data-menu]){display:inline-block;background:var(--ink);color:var(--cream);border:none;border-radius:40px;padding:.7em 1.55em;font:inherit;cursor:pointer;text-decoration:none}
 #discover:hover,button:hover{background:#873719}
 figure{margin:0;position:relative}
 svg{display:block;width:100%;background:#dfea9b;border-radius:52% 52% 4px 4px}
@@ -49,3 +49,30 @@ footer{border-top:1px solid}
   article a{justify-self:start}
 }
 @media(max-width:355px){strong span{display:none}}
+
+.plate:before{background-image:url("plates.webp")}
+.brand,nav a,footer a,.flowers a{text-decoration:none}
+nav a[aria-current],nav a:hover{text-decoration:underline}
+.flowers,.detail{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;align-items:center}
+.flowers{margin:28px 0}
+.flowers .plate{margin-bottom:14px;border-radius:6px}
+.detail{grid-template-columns:1.2fr 1fr;gap:6vw;margin-top:36px}
+.detail p{margin:22px 0}
+.sub{min-height:72vh}
+.tabs,footer{display:flex;gap:15px;flex-wrap:wrap}
+.tabs{margin:24px 0 16px}
+.tabs button{border:1px solid var(--ink);font-size:15px}
+.tabs [aria-pressed=false]{background:none;color:var(--ink)}
+.estimate{background:#e9efd6;padding:6%}
+.line{display:table;margin-top:14px}
+#quote-note:not(:empty){font-weight:bold;margin:0 0 24px}
+footer a:first-child{margin-right:auto}
+header [data-menu]:hover{background:none}
+@media(max-width:900px){nav{font-size:14px;gap:14px}}
+@media(max-width:760px){
+  header{padding-block:12px}
+  .flowers,.detail{grid-template-columns:1fr;gap:24px}
+  .tabs{gap:8px}
+  .tabs button{font-size:14px;padding:10px}
+  footer a:first-child{width:100%}
+}

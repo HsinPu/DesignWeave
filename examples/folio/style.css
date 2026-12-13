@@ -54,3 +54,33 @@ body:has(dialog[open]){overflow:hidden}
  #large svg{height:40vh}
  .story{align-items:start;flex-direction:column}
 }
+
+nav,footer,.notes{display:flex;gap:clamp(16px,3vw,58px);align-items:center}
+header .logo{border:0;margin-right:auto}
+nav a{border:0}
+nav a[aria-current],.line{border-bottom:1px solid}
+.line{padding:8px 0;display:table}
+#see-print{flex-shrink:0}
+.notes{padding-bottom:36px}
+footer{border-top:1px solid;padding:36px 0;flex-wrap:wrap}
+footer a:first-child{margin-right:auto}
+.inside{padding:clamp(32px,6vw,92px) 0;min-height:74vh}
+.inside h2{font-size:clamp(36px,4.8vw,76px);margin:20px 0 .85em;line-height:1.35}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center;max-width:1140px}
+.split svg{width:100%;display:block;max-height:580px}
+.split p{margin:18px 0;line-height:2;max-width:30em}
+h3{font:normal 28px var(--serif);margin:26px 0}
+select,textarea{width:100%;display:block;margin:6px 0 20px;padding:14px;font:inherit;background:#faf8f1;color:inherit;border:1px solid}
+#reference:not(:empty),#sheet{border-block:1px solid;padding:22px 0;margin:32px 0;white-space:pre-line}
+#draft{margin-block:20px;overflow-wrap:anywhere}
+@media(max-width:760px){
+  header{gap:10px}
+  header b{font-size:15px;letter-spacing:-.03em}
+  header i{display:none}
+  [data-menu]{order:3}
+  .split{grid-template-columns:1fr;gap:24px}
+  footer{font-size:14px}
+  footer a:first-child{width:100%}
+}
+@media(max-width:360px){header b{font-size:13px}}
+@media print{[data-page=brief]:has(#sheet:not([hidden])) .split{display:none}}

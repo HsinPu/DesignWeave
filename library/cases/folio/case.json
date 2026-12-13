@@ -133,6 +133,42 @@
       "source": "app.js",
       "step": 4,
       "test": "missing"
+    },
+    {
+      "actions": [
+        "choose-print"
+      ],
+      "assert": [
+        "text",
+        "#price",
+        "NT$ 2,400"
+      ],
+      "expect": "從作品帶入版畫，選擇大幅後價格同步調整。",
+      "id": "edition",
+      "patterns": [
+        "size-price"
+      ],
+      "source": "app.js",
+      "step": 6,
+      "test": "edition"
+    },
+    {
+      "actions": [
+        "commission"
+      ],
+      "assert": [
+        "text",
+        "#draft",
+        "限量版畫\n風過稜線　·　大幅 40 × 44 cm　·　NT$ 2,400\n希望六月取件"
+      ],
+      "expect": "委託單保留作品、尺寸、費用與取件需求。",
+      "id": "commission",
+      "patterns": [
+        "print-draft"
+      ],
+      "source": "app.js",
+      "step": 11,
+      "test": "edition"
     }
   ],
   "status": "published",
@@ -140,8 +176,8 @@
     "editorial",
     "poster"
   ],
-  "task": "走訪三幅數位版畫，閱讀創作故事並找到委託入口。",
+  "task": "放大三幅版畫，閱讀創作過程與故事，選定尺寸後整理並列印委託單。",
   "title": "島的側影・作品集",
   "useWhen": "圖像為主，讀者需要看大圖、了解作者和委託方式。",
-  "version": "1.0.0"
+  "version": "1.1.1"
 }

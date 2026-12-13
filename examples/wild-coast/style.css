@@ -1,0 +1,102 @@
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,ul,ol{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;padding:0;border:0}
+a{color:inherit;text-decoration:none}
+.plate::before{background-image:url("plates.webp")}
+:root{--black:#102422;--lime:#d4ff54;--menu-bg:var(--black);--menu-fg:var(--lime)}
+body{color:var(--black);background:#f2f3eb;font:16px/1.75 "Microsoft JhengHei",sans-serif}
+header,nav,.brand,.planner,.low,.row,footer,.trip{display:flex;align-items:center;gap:clamp(18px,3vw,56px)}
+header{padding:24px 5.5%;color:white;z-index:3;background:var(--black)}
+[data-view=home] header{position:absolute;inset:0 0 auto;background:linear-gradient(#07130fa6,transparent)}
+.brand{margin-right:auto;gap:10px;font:bold 24px "Microsoft JhengHei",sans-serif;letter-spacing:.06em}
+.brand svg{width:50px;color:var(--lime)}
+.brand span{font:900 13px Arial;letter-spacing:.05em;border-left:1px solid;padding-left:12px}
+nav a,.planner{font-weight:600;font-size:15px}
+nav a[aria-current],nav a:hover{color:var(--lime)}
+.planner{gap:12px;padding:8px 14px;border:1px solid #fffc}
+.planner span{background:var(--lime);color:var(--black);padding:1px 7px;line-height:1.5;border-radius:50%}
+.coast{position:relative;isolation:isolate;min-height:max(680px,100svh);padding:126px 5.5% 28px;display:flex;flex-direction:column;color:white}
+.coast>img,.coast:before{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:64% 50%}
+.coast:before{content:"";z-index:-1;background:linear-gradient(90deg,#051c20a6,transparent 72%),linear-gradient(transparent 64%,#041212ba)}
+.lead{margin:auto 0;padding:20px 0 52px}
+small,.low,.stats,.caps{font:700 13px/1.6 "Courier New","Microsoft JhengHei",monospace;letter-spacing:.08em}
+.lead small{display:flex;align-items:center;gap:12px}
+.lead i{width:10px;height:10px;background:var(--lime);border-radius:100%}
+h1{font:1000 clamp(116px,min(13vw,19svh),224px)/.83 "Arial Black",Impact,sans-serif;letter-spacing:-.08em;margin:28px 0 24px -.045em}
+h1 span{color:var(--lime)}
+.lead p{font-size:clamp(20px,1.7vw,32px);letter-spacing:.14em}
+.go{display:inline-flex;gap:42px;align-items:center;background:var(--lime);color:var(--black);font-weight:700;padding:13px 23px;min-height:52px}
+.go span{font:23px/1 Arial}
+.go:hover{background:var(--black);color:var(--lime)}
+.coast .go,.field .go,article .go{margin-top:32px}
+.coast .go:hover,.field .go:hover{background:white;color:black}
+.low{border-top:1px solid #fff7;padding-top:24px}
+.low a,footer small{margin-left:auto}
+.low a:hover,.text:hover,footer a:hover,.trip button:hover{text-decoration:underline}
+.wrap{width:min(89%,1380px);margin:auto}
+.home-list,.inside,.field>div+div{padding-block:clamp(48px,7.4vw,132px)}
+h2{font-weight:900;font-size:clamp(32px,4.1vw,78px);line-height:1.36;letter-spacing:-.04em;margin:16px 0 .85em}
+h3{font-size:clamp(22px,2vw,34px);margin:14px 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2.1vw}
+.card{display:block;border-bottom:1px solid;padding-bottom:22px}
+.card .plate{margin-bottom:16px}
+.card h3{display:flex;justify-content:space-between;margin:8px 0}
+.card:hover h3 span{background:var(--lime)}
+.card .caps{color:#3f635e}
+.field,.detail{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.field,footer{background:var(--black);color:white}
+.field>div+div{padding-right:10vw}
+footer{border-top:1px solid #fff4;padding:54px 5.5%;flex-wrap:wrap}
+footer a:first-child{font-weight:900;color:var(--lime)}
+.inside{min-height:77svh}
+.row{flex-wrap:wrap;gap:22px;align-items:flex-end;margin:32px 0}
+.row label{font-weight:bold}
+.row button:not(.go),.trip button,.text{padding:12px 0;text-decoration:underline}
+select,input[type=text]{display:block;margin-top:6px;background:none;min-height:52px;border:1px solid;padding:10px 16px;width:228px}
+#matches,.stats{margin-bottom:22px;font-weight:bold}
+.stats{font-size:15px}
+.profile{color:#20504c;width:100%;display:block;margin:28px 0 16px}
+.route{padding:0;display:flex;list-style:none;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.route li{display:grid;gap:4px}
+.route b{font-size:14px;color:#46716d}
+.inside .go:not(form .go){border:1px solid}
+.go[aria-pressed=true]{background:#173a36;color:white}
+.trip{padding:20px 0;border-top:1px solid;gap:24px}
+.trip .plate{width:20%}
+.trip a{font-size:22px;font-weight:bold}
+.trip .move{margin-left:auto;display:flex;flex-wrap:wrap;gap:18px}
+#totals{background:#dfe5db;padding:20px 24px;font-weight:700}
+.note{font-size:14px;color:#50635e}
+.slim{max-width:760px}
+#kit label{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid #aaa;overflow-wrap:anywhere}
+#kit label:has(:checked){text-decoration:line-through;color:#55706c}
+#kit input{width:22px;height:22px;accent-color:#15382d;flex-shrink:0}
+progress{width:100%;height:18px;accent-color:var(--black);margin:12px 0}
+article p{margin-top:24px;font-size:18px;line-height:2}
+@media(max-width:970px){.brand span{display:none}header,nav{gap:16px}.detail{gap:3vw}.stats{font-size:13px}}
+@media(max-width:760px){
+  header{padding:14px 5%;gap:10px}
+  .brand{font-size:19px;gap:6px}
+  .brand svg{width:38px}
+  .planner{font-size:13px;padding:6px 10px;gap:6px}
+  .coast{min-height:max(660px,94svh);padding:94px 5% 22px}
+  .coast>img{object-position:80% center}
+  .coast:before{background:linear-gradient(#00161363,#00161305 65%,#001613b3),linear-gradient(90deg,#081b2170,transparent)}
+  .lead{margin:0 0 auto}
+  .lead p{font-size:17px;text-shadow:0 2px 4px #000}
+  h1{font-size:21vw;line-height:.91}
+  .low{flex-wrap:wrap;gap:8px;font-size:12px}
+  .low span{order:3;width:100%}
+  .cards,.field,.detail{grid-template-columns:1fr;gap:32px}
+  .field>div+div{padding:0 6% 42px}
+  footer{font-size:14px}
+  footer small,footer a:first-child{margin:0;width:100%}
+  .row{gap:12px 20px}
+  .row label,.row input[type=text],.row select{width:100%}
+  .trip{flex-wrap:wrap;gap:10px}
+  .trip .plate{width:30%}
+  .trip a{font-size:18px}
+  .trip .move{width:100%}
+  .route{font-size:14px}
+}

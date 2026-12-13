@@ -9,6 +9,10 @@
       {
         "steps": 8,
         "test": "audio"
+      },
+      {
+        "steps": 16,
+        "test": "queue"
       }
     ],
     "environment": {
@@ -19,14 +23,18 @@
     },
     "id": "night-wave",
     "images": {
-      "mute/1440x900.png": "1f9f92a3302e6f4fa530f58301f616b246311b16798f5d3c9cc742c84bfb103c",
-      "mute/390x844.png": "20eb31f94000fff3dacc620ddff3eb5be613a9dc172dca9246c301c66ffbd6dd",
-      "seek/1440x900.png": "12cf304ae8489790fc10d0c2f04f730eac3fff6355effd3c6e67c92210025e33",
-      "seek/390x844.png": "fa3acbc4b1698a1c2ad212eec15be47283c3d564099554b857d67779a0c2b6fa",
-      "start/1440x900.png": "c6822bc3433714976dac89346a865405cdddc6133fc83875b61a8d8b2782bea8",
-      "start/390x844.png": "b68a96b96834f82e84b2b6235da8a88d372531a5a734f69e6a8795706a51d871",
-      "track/1440x900.png": "790f7c115b58ca7f9b265be1afa1489dcb7be5c29d7b27e71ca99ede103e7a34",
-      "track/390x844.png": "f2c524d0841a5f20058e6c0a59005f37570dab67798a3083c2469a0c611fd0fd"
+      "liked/1440x900.png": "e281efbfdb4b40e4c56d1cb99530f36da1a56e02190b66f53822098ed1bf406d",
+      "liked/390x844.png": "51b511292894514e23aadfa02d653f63983da1f97bb4db40ce3c6978402d277d",
+      "mute/1440x900.png": "ce15b1b0cf2c89d548fefcc4d215d967d223f6220103db466fda8ea733d41b79",
+      "mute/390x844.png": "9d6ee28284e2d7fc358af66648dcaa625caad035abe51b1aea7277fff4c13ea3",
+      "queue/1440x900.png": "91aac105284a39b8a0593a9ac03aefc6f27e7940c4a40e50c7baa467c3f9eb85",
+      "queue/390x844.png": "1b5e8a6694fbde807ab6ed29ea7038cdbdf70ba51568883ea6ce8d12bb9e62ae",
+      "seek/1440x900.png": "72250f441384dec91cf3853fd9d660769a42a1378e25b20e2bbc6f6cc51d4e2b",
+      "seek/390x844.png": "c0a09fae349b25df0155d398258a4d764f7871a2db982c7a3cf44181dabb0612",
+      "start/1440x900.png": "efc5865c7f616cc3219bc48f0f9645e9d0cd082de43cdf1fc5ea56e07ca8f7ee",
+      "start/390x844.png": "c0b9f7ac8f63ec802cff0bebddc08f833e24f4a4c325f4a780e1dab9080fa3e3",
+      "track/1440x900.png": "a714fb63d805b4c091737d2303106909cd1e6b110658ef1f40204b2b7ca3a1a2",
+      "track/390x844.png": "e8baa16230dc9629a6102b2d4451d04f353a6cfe45ed55ccd4d3296d6f9cd80b"
     },
     "sizes": [
       [
@@ -46,8 +54,8 @@
         1024
       ]
     ],
-    "source": "5b540984814d5ee9c08f93a9866b9e6d5fa9cbfa876447bf0ebb0ed5fb9f4255",
-    "version": "1.0.0"
+    "source": "4817eb32389a9282a6622ad3eff10c806872e94844e54fcca73eb8c3a289bb7b",
+    "version": "1.1.0"
   },
-  "reviewer": "Codex (AI), Chromium screenshot and interaction review"
+  "reviewer": "Codex - local Chromium desktop and mobile review"
 }

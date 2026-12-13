@@ -1,0 +1,137 @@
+{
+  "avoidWhen": "即時桌位、廚房接單、收取訂金，或需要實際地址與聯絡資訊。",
+  "check": "check.json",
+  "design": {
+    "layout": "拱門餐桌照片搭配大字標題，內頁用清單呈現菜色與時段。",
+    "motion": "切換餐別時直接篩選，已選菜色與訂位分開保留。",
+    "palette": "紅醬、奶油白背景和格紋分界線呼應桌布。",
+    "reason": "保留用餐偏好，同時讓人數不符或客滿的時段不能選取。",
+    "spacing": "菜單的圖、說明與收藏並列，窄螢幕改成上下排列。",
+    "type": "義大利文用 Georgia 斜體，餐點名稱與中文標題用明體。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "trattoria",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "hero.webp",
+    "plates.webp"
+  ],
+  "id": "tavola",
+  "industry": "dining",
+  "locale": "zh-Hant-TW",
+  "page": "restaurant",
+  "rights": {
+    "credits": [
+      "hero.webp · OpenAI imagegen 生成示意圖",
+      "plates.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".feature"
+      ],
+      "expect": "小館首頁可前往菜單、餐廳故事與訂位。",
+      "id": "start",
+      "patterns": [
+        "arched-pasta"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "dine"
+    },
+    {
+      "actions": [
+        "choose-dishes"
+      ],
+      "assert": [
+        "text",
+        "#sum",
+        "選了 1 道，每道各一份共 NT$ 380。"
+      ],
+      "expect": "只看主菜與麵，加入手工麵，保留一份餐費。",
+      "id": "menu",
+      "patterns": [
+        "separate-wishlist"
+      ],
+      "source": "app.js",
+      "step": 5,
+      "test": "dine"
+    },
+    {
+      "actions": [
+        "seat-capacity"
+      ],
+      "assert": [
+        "count",
+        "#slots input:disabled",
+        2
+      ],
+      "expect": "四人只剩中午可選，另外兩個時段分別顯示額滿與僅剩兩位。",
+      "id": "seats",
+      "patterns": [
+        "party-size"
+      ],
+      "source": "app.js",
+      "step": 8,
+      "test": "dine"
+    },
+    {
+      "actions": [
+        "reserve-table"
+      ],
+      "assert": [
+        "text",
+        "#summary",
+        "4 月 16 日（五）　·　12:00　·　4 位　·　大桌"
+      ],
+      "expect": "核對日期、時間、人數及座位，同時看到清單金額。",
+      "id": "review",
+      "patterns": [
+        "check-dining"
+      ],
+      "source": "app.js",
+      "step": 11,
+      "test": "dine"
+    },
+    {
+      "actions": [
+        "reserve-table"
+      ],
+      "assert": [
+        "text",
+        "#total",
+        "選了 1 道，每道各一份共 NT$ 380。"
+      ],
+      "expect": "我的餐桌分開顯示模擬訂位與想吃清單。",
+      "id": "done",
+      "patterns": [
+        "table-receipt"
+      ],
+      "source": "app.js",
+      "step": 17,
+      "test": "dine"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "warm",
+    "editorial",
+    "split"
+  ],
+  "task": "挑選餐點、估算餐費，依人數檢查剩餘座位，核對或修改訂位。",
+  "title": "Tavola・大桌義式小館",
+  "useWhen": "小型餐廳需在同一網站提供菜單與分時訂位，並區分想吃清單和預約。",
+  "version": "1.0.0"
+}

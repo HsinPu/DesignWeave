@@ -1,0 +1,33 @@
+{
+  "files": ["examples/forma/index.html", "examples/forma/style.css", "examples/forma/app.js", "examples/forma/hero.webp", "examples/forma/plates.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "brief",
+      "path": "examples/forma/index.html",
+      "see": [
+        ".mast"
+      ],
+      "steps": [
+        ["click", "#next"],
+        ["attribute", "#featured", "href", "#library"],
+        ["click", ".cta[href=\"#works\"]"],
+        ["click", "[data-filter=library]"],
+        ["count", "#list a:visible", 1],
+        ["click", "#list a:visible"],
+        ["visible", "[data-page=library] dl"],
+        ["click", "[data-brief=\"1\"]"],
+        ["value", "#ref", "library"],
+        ["fill", "#area", "48"],
+        ["click", "form .primary"],
+        ["visible", "#request:focus"],
+        ["fill", "#request", "保留靠窗的閱讀區。"],
+        ["click", "form .primary"],
+        ["text", "#scope", "公共空間　/　48 坪"],
+        ["text", "#idea", "保留靠窗的閱讀區。"],
+        ["click", "[data-page=summary] a"],
+        ["value", "#area", "48"]
+      ]
+    }
+  ]
+}

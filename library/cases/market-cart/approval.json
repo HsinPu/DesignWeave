@@ -1,18 +1,22 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "evidence": {
     "checks": [
       {
-        "steps": 20,
+        "steps": 24,
         "test": "checkout"
       },
       {
-        "steps": 7,
+        "steps": 9,
         "test": "stock"
       },
       {
-        "steps": 6,
+        "steps": 8,
         "test": "empty"
+      },
+      {
+        "steps": 13,
+        "test": "single"
       }
     ],
     "environment": {
@@ -23,20 +27,22 @@
     },
     "id": "market-cart",
     "images": {
-      "back/1440x900.png": "3a05324da042d1660128877143f9795d077d934bce51e3a89fd7603126d13509",
-      "back/390x844.png": "bc718498e115e84bea7797aaaa4becc7556f5a7b420141e4a3c522187d41d730",
-      "bill/1440x900.png": "1370117029b342b8c982415f80ec83c828cfa480868da014641d8f4099a7ff78",
-      "bill/390x844.png": "43ed713642ef5d1ef188455462f0d2483e1ec4b233fc46b76f11ef379f153abc",
-      "done/1440x900.png": "38c1320ae5b4d30f34723503c39614d83af37ae4e120b5a0a401df0e3f0f4075",
-      "done/390x844.png": "10431b7a055d6bdf0bfab8bd852dff1c5592f7441e9efc484cff3fffc09262ab",
-      "empty/1440x900.png": "4200f067e8142ea3db448a08c9da39d1747e50033f201cf83dd8573311c80a41",
-      "empty/390x844.png": "cb9a3f03eddc43e4d60ba95707084c3a39206b2242f84317987433b46d51cc49",
-      "limit/1440x900.png": "6eff13f42ed68db6eb2003b1039a90750389a6840b6a755be46f08cc36ab436c",
-      "limit/390x844.png": "20ecf20a29d40d0c70ea51194dd310d981053dc89dde0167e05bd07af387829c",
-      "quantity/1440x900.png": "1fab5866bd3bc6170120c36e965edb76c6201a2a9005fd287a52fd6f977177d9",
-      "quantity/390x844.png": "91baf60cc0f1b6671e90a5922560283cf3fd173a32f0df208184a9289edc7af1",
-      "start/1440x900.png": "548cac20ee0f47642d3bffda04a1ddbce66f9a17aa1cd4a6f63f97b1396742d2",
-      "start/390x844.png": "3b7f98f2fb64b366b361ead26813cd9c8f40866158df843aec18fa3036c3ca25"
+      "back/1440x900.png": "9611799b74e45aefe4f519dc4ce615c8c2a1d60a68b6442f6df18b4d39ec027b",
+      "back/390x844.png": "d5adfc278a120838beb138320d6c7726a9d24ebbf312d97a8a19910c8f0565d6",
+      "bill/1440x900.png": "14be8fd5ff41b32f9e0b9d524dc9b393b03037b80557368d5adf40281bd28494",
+      "bill/390x844.png": "b8c07d6c54567cd26c4806e0652e3ffda4a1920d16f643738bf655895f19cb74",
+      "ceramics/1440x900.png": "1f666d5369b266dd0b946c207b617441c76ca343e6b20644592c2980ec1910f5",
+      "ceramics/390x844.png": "4b5374a7d0ca98a3abe8f131476b45383538a23ffdba34cd70170109fe44a8ed",
+      "done/1440x900.png": "f65f536965c8c037b921eb3d02dc4bbc3075258ac2859a150b544ad17677777d",
+      "done/390x844.png": "4ea01088e309635816e1d2eae3f04f72458ff766d1a11e178875cc3c582e57bb",
+      "empty/1440x900.png": "0392f60875bbed9e979ad53406f0a29142484523d1ee53e8e1888adf4cb2c4b4",
+      "empty/390x844.png": "3c792d25451061be42d5f1558ee82671c0652a963e7fafaded722e02a6fd2358",
+      "limit/1440x900.png": "64aa35fb5dee6e348d7b5be0a874f538bb96be183b6c89e4a379ea4112218029",
+      "limit/390x844.png": "9a018ca60f59c4d472f1849c48f0b9861a13a160c6630601f9c6b31d9dacea49",
+      "quantity/1440x900.png": "074ce7710210b0e917c9f6bbbe3e8245f739b034e9125e6a62d51f77a57ec596",
+      "quantity/390x844.png": "edd25ea410475778a002e31927bd98e50f54df9ebbf0d5453331e69358fb61d6",
+      "start/1440x900.png": "68ae7f470aa2b42feada80885baabb2345e820e02233286ea895de9264b11d77",
+      "start/390x844.png": "82423c763ebc8475ecbbb99e12c8cb5365fe8b4e4817720640898ddd692774c8"
     },
     "sizes": [
       [
@@ -56,8 +62,8 @@
         1024
       ]
     ],
-    "source": "0273653bfcd740b4edab41afb573250164e6fbebca51e6dad0ba3c38f32beb3e",
-    "version": "1.0.0"
+    "source": "14e4366e1ba5e5691d0070918cef4845e4470c3d6483545d8fe13ffdeb58fc39",
+    "version": "1.1.1"
   },
-  "reviewer": "Codex (visual review and local Chromium)"
+  "reviewer": "Codex - Chromium visual and initial viewport review"
 }

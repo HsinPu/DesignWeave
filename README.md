@@ -2,22 +2,38 @@
 
 DesignWeave 是給程式助手使用的前端設計 Skill。它能依現有設計規範建立或修改介面，協助重現操作問題、檢查其他頁面有沒有受到影響，也能只審查、列出證據，或整理專案的 `DESIGN.md`。
 
-**1.6.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html)
+**1.7.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html)
 
 ## 先看風格
+
+[開啟風格圖鑑](examples/index.html) · [比較操作狀態](#瀏覽和安裝完整案例包) · [開發與驗證](#開發與驗證)
+
+收錄 **15 個網站與工作區，共 82 個可切換的頁面視圖**。下載原始碼後直接開啟 `examples/index.html`。若已有 `DesignWeave-1.7.0-sites.zip`，請完整解壓再開啟最外層的 `index.html`。不需要伺服器或安裝 Skill。GitHub 檔案頁可看截圖，互動請使用本機瀏覽器。
+
+點截圖看整頁，按左右鍵換作品。點「進入網站」或「開啟工作區」從首頁開始，也能用卡片下方的捷徑直接進入內頁。每站使用獨立 HTML 入口，支援網址片段與瀏覽器上一頁。
+
+### 本期新作
+
+| 義式餐桌 | 戶外紀實 | 建築編輯 | 紙本拼貼 |
+| --- | --- | --- | --- |
+| [![Tavola 的義式餐桌](examples/previews/tavola-desktop.webp)](examples/previews/tavola-desktop.webp) | [![野岸的海崖步道](examples/previews/wild-coast-desktop.webp)](examples/previews/wild-coast-desktop.webp) | [![FORMA 的海邊住宅](examples/previews/forma-desktop.webp)](examples/previews/forma-desktop.webp) | [![紙上島的海邊書店](examples/previews/paper-isle-desktop.webp)](examples/previews/paper-isle-desktop.webp) |
+| [Tavola 義式小館](examples/tavola/index.html) · [手機](examples/previews/tavola-mobile.webp) | [野岸步道計畫](examples/wild-coast/index.html) · [手機](examples/previews/wild-coast-mobile.webp) | [FORMA 方序建築](examples/forma/index.html) · [手機](examples/previews/forma-mobile.webp) | [紙上島書店](examples/paper-isle/index.html) · [手機](examples/previews/paper-isle-mobile.webp) |
+| 挑菜、試算、查席次、修改訂位 | 篩選路線、讀高度圖、排行程、勾選裝備 | 看專案、帶入設計參考、列印空間需求單 | 搜尋三篇短篇、翻頁、收藏續讀、報名共讀 |
+
+### 影像主視覺
 
 | 山林攝影 | 普普撞色 | 霓虹光影 |
 | --- | --- | --- |
 | [![霧棲山居的山林攝影桌面截圖](examples/previews/mist-lodge-desktop.webp)](examples/previews/mist-lodge-desktop.webp) | [![SUNZIP 甜橙氣泡飲的普普撞色桌面截圖](examples/previews/sunzip-desktop.webp)](examples/previews/sunzip-desktop.webp) | [![Nightwave 試聽室的霓虹光影桌面截圖](examples/previews/night-wave-desktop.webp)](examples/previews/night-wave-desktop.webp) |
 | [霧棲山居](examples/mist-lodge/index.html) · [手機](examples/previews/mist-lodge-mobile.webp) | [SUNZIP 甜橙氣泡飲](examples/sunzip/index.html) · [手機](examples/previews/sunzip-mobile.webp) | [Nightwave 試聽室](examples/night-wave/index.html) · [手機](examples/previews/night-wave-mobile.webp) |
 
-點截圖看大圖。下載原始碼後，開啟[風格圖鑑](examples/index.html)就能篩選 **11 個案例**、切換桌面與手機，或按左右鍵翻看放大的畫面。點作品名稱可操作模擬訂房、商品選購，也能試聽三段本機合成的短曲。無需安裝套件或啟動伺服器。
+霧棲山居可選客房、查空房、安排早餐接駁和散步。SUNZIP 可調整飲料配方、混搭包裝、試算運費及模擬結帳。Nightwave 提供三段本機合成的短曲、收藏和佇列排序。另有[插畫、服務網站與工作介面](#範例與設計規則)。
 
-這三案的主視覺由 AI 生成，截圖來自 Chromium 實際渲染的網頁。可繼續看[插畫與工作介面](#範例與設計規則)，或用[完整案例包](#瀏覽和安裝完整案例包)比較不同操作狀態。
+所有畫面由 Chromium 實際截取，[部分影像](THIRD_PARTY_NOTICES.md)由 AI 生成。資料、庫存、預訂、表單與交易均為本機示範，請使用虛構資料。書店會嘗試在瀏覽器儲存書架與頁碼，其他操作重新整理後重設。互動需要 JavaScript。
 
 ## 快速開始
 
-只想使用 Skill 時，解壓縮 `DesignWeave-1.6.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
+只想使用 Skill 時，解壓縮 `DesignWeave-1.7.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
 
 重新載入宿主或開新對話後，可直接指定技能。文字指令不需要 npm，實際操作能力依宿主工具和權限而定。
 
@@ -30,7 +46,7 @@ DesignWeave 是給程式助手使用的前端設計 Skill。它能依現有設�
 
 ## 用原始碼包管理安裝
 
-若需要升級和回退，選用 `DesignWeave-1.6.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
+若需要升級和回退，選用 `DesignWeave-1.7.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
 
 ```sh
 node tools/install.mjs install "../my-project"
@@ -55,7 +71,7 @@ node tools/install.mjs status "../my-project"
 
 ### 離線找設計案例
 
-案例功能採明確選用。可向助手說「用 DesignWeave 的案例庫比較手機選場，說明打算參考的狀態和如何驗證」。沒有完整包時，Skill 會使用內建的 11 案索引。
+案例功能採明確選用。可向助手說「用 DesignWeave 的案例庫比較手機選場，說明打算參考的狀態和如何驗證」。沒有完整包時，Skill 會使用內建的 15 案索引。
 
 ```sh
 node skills/designweave/scripts/cases.mjs "手機版陶藝工作坊報名，按地點篩選，查詢失敗可重試，選場時辨識額滿，核對材料費，返回保留選擇，淺色"
@@ -63,19 +79,19 @@ node skills/designweave/scripts/cases.mjs "手機版陶藝工作坊報名，按�
 
 輸出為本機 JSON。上例依序選用展覽預約的場次、購物袋的費用明細與訂單篩選的重試。每案提供採用限制、命中理由和可追查的狀態。裝置、動作與排除條件可用 [JSON 格式](skills/designweave/references/cases.md) 指定。工具唯讀，不需要第三方相依套件。只有摘要時不能當成看過原作。
 
-**圖片案例的查詢範例**　可試 `node skills/designweave/scripts/cases.mjs "手機旅宿查詢空房，客滿改查日期"`、`"氣泡飲商品頁切換規格，加入購物袋"` 或 `"音樂播放器切換曲目，調整播放進度"`。純看風格時，直接開[圖鑑](examples/index.html)。
+**圖片案例的查詢範例**　可試 `node skills/designweave/scripts/cases.mjs "手機旅宿查詢空房，客滿改查日期"`、`"氣泡飲商品頁切換規格，加入購物袋"` 或 `"音樂播放器切換曲目，調整播放進度"`。本期也能查「餐廳訂位剩餘座位」、「步道篩選與裝備清單」、「建築作品集篩選作品、洽談專案」或「書店搜尋書名與收藏頁碼」。純看風格時，直接開[圖鑑](examples/index.html)。
 
 **採用範圍**　目錄 1.1.0 的[本機比較](docs/planning/cases/roadmap.html#results)中，原流程、只讀摘要、完整案例分別通過 20、21、20 次，各組 24 次。未達預設啟用門檻。這是固定元件與單一模型的結果。使用者可按需啟用案例，原有設計、建議、修復和審查流程不依賴圖庫。
 
 ### 瀏覽和安裝完整案例包
 
-解開 `DesignWeave-cases-1.2.0.zip` 到獨立目錄，直接開啟 `index.html`。收錄 11 案共 57 個狀態、114 張核准畫面。可以篩選、比較兩到三個案例、檢視雙尺寸狀態和程式片段，再依「重現方式」操作模擬頁。不需要伺服器。停用 JavaScript 仍可閱讀詳頁和圖片。
+解開 `DesignWeave-cases-1.3.1.zip` 到獨立目錄，直接開啟 `index.html`。收錄 15 案共 100 個狀態、200 張核准畫面。完整包約 67.5 MiB，若只想操作網站，可用約 12.8 MiB 的輕量網站集。可以篩選、比較兩到三個案例、檢視雙尺寸狀態和程式片段，再依「重現方式」操作模擬頁。不需要伺服器。停用 JavaScript 仍可閱讀詳頁和圖片。
 
 要讓助手讀取完整案例，從**可信任且配對的原始碼包**執行下列命令。案例包工具使用 Python 3.10 以上標準函式庫。將範例路徑換成現有專案及 ZIP 位置。
 
 ```sh
-python tools/cases.py preview "../my-project" "dist/DesignWeave-cases-1.2.0.zip"
-python tools/cases.py install "../my-project" "dist/DesignWeave-cases-1.2.0.zip"
+python tools/cases.py preview "../my-project" "dist/DesignWeave-cases-1.3.1.zip"
+python tools/cases.py install "../my-project" "dist/DesignWeave-cases-1.3.1.zip"
 python tools/cases.py status "../my-project"
 node skills/designweave/scripts/cases.mjs --project "../my-project" --state filters/retry "手機訂單篩選與重試"
 ```
@@ -114,17 +130,17 @@ node skills/designweave/scripts/check.mjs verify examples/ledger/check.json .art
 | [![日常土器的暖色器物桌面截圖](examples/previews/market-cart-desktop.webp)](examples/previews/market-cart-desktop.webp) | [![輕舟的分步導覽桌面截圖](examples/previews/team-setup-desktop.webp)](examples/previews/team-setup-desktop.webp) |
 | [日常土器](examples/market-cart/index.html) · 暖色器物 · [手機](examples/previews/market-cart-mobile.webp) | [輕舟](examples/team-setup/index.html) · 分步導覽 · [手機](examples/previews/team-setup-mobile.webp) |
 
-直接開啟[展覽預約](examples/exhibition/index.html)操作額滿、選票、核對和返回修改，或用[後台查詢](examples/filters/index.html)試深色模式與篩選。在後台網址加上 `?original` 可對照舊流程，`?failure` 會模擬一次失敗。另可操作[日常土器購物袋](examples/market-cart/index.html)，驗證數量、庫存限制、取貨方式、核對與返回。所有資料均為本機示例。
+[潮間帶](examples/exhibition/index.html)可將展間作品加入觀展清單，預約完成後併入票券頁。[潮汐商行](examples/filters/index.html)支援深色模式、訂單篩選、出貨與門市報表。在後台網址加上 `?original` 可對照舊流程，`?failure` 會模擬一次失敗。另可從[日常土器](examples/market-cart/index.html)逛商品、選早餐兩件組，驗證數量、庫存限制、取貨方式、核對與返回。所有資料均為本機示例。
 
 | 其他原創案例 | 可試的操作 |
 | --- | --- |
-| [島的側影](examples/folio/index.html) | 鍵盤讀作品故事、關閉回到縮圖、[缺圖示範](examples/folio/index.html?missing=1) |
-| [小暑花房](examples/studio/index.html) | 定位到服務、帶入方案、補填錯誤欄位 |
-| [輕舟](examples/team-setup/index.html) | 切換唯讀、返回保留人選及角色 |
-| [流光筆記](examples/assistant/index.html) | 停止模擬串流、保留草稿、重送和來源 |
-| [分格](examples/file-desk/index.html) | 跨資料夾多選、批次移除與復原 |
+| [島的側影](examples/folio/index.html) | 鍵盤讀作品故事、關閉回到縮圖、選尺寸和整理委託單、[缺圖示範](examples/folio/index.html?missing=1) |
+| [小暑花房](examples/studio/index.html) | 從花作試算費用、帶入方案、補填錯誤欄位 |
+| [輕舟](examples/team-setup/index.html) | 切換唯讀、保留角色、接受或撤回邀請、檢視活動紀錄 |
+| [流光筆記](examples/assistant/index.html) | 停止模擬串流、保留草稿、重送、查來源、保存回覆與追蹤待辦 |
+| [分格](examples/file-desk/index.html) | 搜尋預覽、加星號、跨資料夾多選、批次移除、逐筆還原與復原 |
 
-每案都有自己的 `check.json`。以下三份可直接試跑。
+每案都有自己的 `check.json`，共用 `examples/site.css` 和 `examples/site.js`，請保留上層目錄。以下三份可直接試跑。
 
 ```sh
 node skills/designweave/scripts/check.mjs verify examples/exhibition/check.json .artifacts/booking
@@ -190,16 +206,16 @@ npm run build
 python tools/release.py --verify
 ```
 
-`dist/` 會產生 Skill、原始碼兩個 ZIP 及 `SHA256SUMS.txt`。用同一份來源重建後可直接比較兩份校驗檔。Windows 亦可用 `Get-FileHash -Algorithm SHA256 -Path .\dist\*.zip` 檢查。
+`dist/` 會產生 Skill、輕量網站集、原始碼三個 ZIP 及 `SHA256SUMS.txt`。用同一份來源重建後可直接比較兩份校驗檔。Windows 亦可用 `Get-FileHash -Algorithm SHA256 -Path .\dist\*.zip` 檢查。
 
-完整案例包另外建置。從已有的核准截圖目錄重建，或用可信案例包解開後含 `previews/` 的目錄代替 `.artifacts/review-01`。不同環境重新截圖可能無法符合既有核准值。
+完整案例包另外建置，校驗檔為 `DesignWeave-cases-1.3.1.sha256`。從已有的核准截圖目錄重建，或用可信案例包解開後含 `previews/` 的目錄代替 `.artifacts/review-01`。不同環境重新截圖可能無法符合既有核准值。
 
 ```sh
 python tools/build_cases.py build .artifacts/review-01
 python tools/build_cases.py verify .artifacts/review-01
 npm run test:packs
-npm run test:gallery -- dist/DesignWeave-cases-1.2.0
-npm run test:bundle -- dist/DesignWeave-cases-1.2.0.zip
+npm run test:gallery -- dist/DesignWeave-cases-1.3.1
+npm run test:bundle -- dist/DesignWeave-cases-1.3.1.zip
 ```
 
 ## 閱讀文件

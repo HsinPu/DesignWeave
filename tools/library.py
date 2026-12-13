@@ -18,6 +18,7 @@ else:
     from web_image import inspect_webp
 
 ROOT = Path(__file__).resolve().parents[1]
+SHARED = ("site.css", "site.js")
 SIZES = [[390, 844], [1440, 900], [320, 768], [768, 1024]]
 ID = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
 OUTCOMES = {"text", "value", "visible", "attribute", "checked", "count"}
@@ -55,7 +56,7 @@ def checked_schema(root, name):
 
 def case_bytes(path):
     data = read(path)
-    if path.name == "hero.webp":
+    if path.suffix == ".webp":
         inspect_webp(data)
         return data
     return data.decode("utf-8").replace("\r\n", "\n").encode()
@@ -69,7 +70,9 @@ def validate_source(root, record, plan, taxonomy):
         check(set(terms) <= taxonomy[field].keys(), f"{key}: unknown {field}")
     check(set(record["devices"]) == {"mobile", "desktop"}, f"{key}: both layouts required")
     expected = [f"examples/{key}/{name}" for name in record["files"]]
-    check(("hero.webp" in record["files"]) == bool(record["rights"]["credits"]),
+    expected.extend(f"examples/{name}" for name in SHARED)
+    artwork = {name for name in record["files"] if name.endswith(".webp")}
+    check(artwork == {credit.split()[0] for credit in record["rights"]["credits"]},
           f"{key}: missing or unexpected artwork credit")
     check(record["entry"] in record["files"] and sorted(plan.get("files", [])) == sorted(expected) and
           not plan.get("origin") and plan.get("sizes") == SIZES[:2], f"{key}: invalid fixture list")
@@ -98,6 +101,8 @@ def validate_source(root, record, plan, taxonomy):
     identity = {k: v for k, v in record.items() if k != "status"}
     digests = {f: sha(case_bytes(base/f))
                for f in [*record["files"], "check.json"]}
+    # Each site depends on the same navigation code and layout primitives.
+    digests.update({f"examples/{f}": sha(case_bytes(root / "examples" / f)) for f in SHARED})
     return sha(encode([identity, taxonomy["semanticVersion"], digests]))
 
 

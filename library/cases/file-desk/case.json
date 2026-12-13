@@ -117,6 +117,43 @@
       "source": "app.js",
       "step": 5,
       "test": "all"
+    },
+    {
+      "actions": [
+        "preview-file"
+      ],
+      "assert": [
+        "attribute",
+        "#star",
+        "aria-pressed",
+        "true"
+      ],
+      "expect": "預覽燕鷗插畫並標為星號。",
+      "id": "file",
+      "patterns": [
+        "file-star"
+      ],
+      "source": "app.js",
+      "step": 7,
+      "test": "stars"
+    },
+    {
+      "actions": [
+        "restore-single"
+      ],
+      "assert": [
+        "text",
+        "#bin-count",
+        "文章目錄.txt 已還原到提案文件。回收區共 1 項"
+      ],
+      "expect": "還原文章目錄後，回收區只餘夏季提案。",
+      "id": "bin",
+      "patterns": [
+        "partial-undo"
+      ],
+      "source": "app.js",
+      "step": 6,
+      "test": "restore"
     }
   ],
   "status": "published",
@@ -125,8 +162,8 @@
     "dense",
     "dark"
   ],
-  "task": "跨資料夾多選檔案，批次移到回收區並復原。",
+  "task": "從兩個資料夾搜尋與預覽素材，標記星號，跨資料夾批次移除後逐筆或整批還原。",
   "title": "分格・素材庫",
   "useWhen": "跨面板勾選、批次操作與復原歷史。",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

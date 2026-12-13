@@ -26,5 +26,13 @@
   "empty": {
     "anchor": "沒有符合條件",
     "how": "輸入 T-999 並按套用篩選。"
+  },
+  "fulfill": {
+    "anchor": "$('#ship').onclick",
+    "how": "從第一筆訂單進入明細後按確認模擬出貨。"
+  },
+  "branches": {
+    "anchor": "function report()",
+    "how": "將第一筆訂單模擬出貨後開啟門市報表。"
   }
 }

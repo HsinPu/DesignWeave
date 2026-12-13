@@ -14,5 +14,13 @@
   "done": {
     "anchor": "show('已完成模擬預訂'",
     "how": "在可入住的報價畫面按確認模擬預訂。"
+  },
+  "rooms": {
+    "anchor": "data-page=\"rooms\"",
+    "how": "點看看兩間客房，核對兩種房價。"
+  },
+  "itinerary": {
+    "anchor": "function itinerary()",
+    "how": "選擇霧浴套房，查空房，選九點早餐及接駁，確認後查看我的行程。"
   }
 }

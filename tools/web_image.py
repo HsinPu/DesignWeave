@@ -4,7 +4,7 @@ from struct import unpack_from
 
 
 def artwork(name):
-    return re.fullmatch(r"examples/[a-z][a-z0-9-]*/hero\.webp", name) is not None
+    return re.fullmatch(r"examples/[a-z][a-z0-9-]*/(?:hero|plates)\.webp", name) is not None
 
 
 def preview(name):

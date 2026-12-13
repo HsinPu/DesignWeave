@@ -3,16 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>輕舟・團隊設定</title>
-<link rel="stylesheet" href="style.css">
+<title>輕舟・團隊管理</title>
+<link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="style.css">
 <script defer src="app.js"></script>
+  <script defer src="../site.js"></script>
 </head>
 <body>
 <header>
   <strong><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M1 13L16 1l15 12-15 9Z" fill="#008671"/><path d="M1 21l15 9 15-9" fill="none" stroke="#123546" stroke-width="4"/></svg> 輕舟 &nbsp;Crew</strong>
-  <label>示範身分 <select id="account"><option value="owner">管理員</option><option value="viewer">唯讀</option></select></label>
+  <nav aria-label="工作區" id="nav" data-nav><a href="#home">邀請成員</a><a href="#members">團隊名單</a><a href="#permissions">權限說明</a><a href="#activity">活動紀錄</a></nav>
+    <button data-menu aria-expanded="false" aria-controls="nav" aria-label="導覽選單"></button>
+  <label><span>示範身分</span> <select id="account" aria-label="示範身分"><option value="owner">管理員</option><option value="viewer">唯讀</option></select></label>
 </header>
 <main>
+<div class="setup" data-page="home">
   <aside>
     <div>
       <p>設計工作區　／　設定</p>
@@ -42,7 +47,7 @@
         <label><span class="person">岑</span><span>江岑<small>產品設計</small></span><input type="radio" name="person" value="江岑" checked></label>
         <label><span class="person">盈</span><span>周盈<small>前端開發</small></span><input type="radio" name="person" value="周盈"></label>
       </fieldset>
-      <button id="next">下一步　→</button>
+      <p id="full" hidden>所有夥伴已在名單中。<a href="#members">查看團隊名單</a></p><button id="next">下一步　→</button>
     </div>
     <div id="role" hidden>
       <p class="muted">將邀請 <b id="who"></b> 加入設計工作區。</p>
@@ -55,11 +60,38 @@
     </div>
     <div id="done" hidden>
       <p id="receipt"></p>
-      <button id="restart">重新體驗</button>
+      <a href="#members" class="cta">查看團隊名單　→</a>
+      <button id="restart">清空名單重新體驗</button>
     </div>
     <p id="notice" role="status"></p>
     <small>僅使用虛構資料，不會送出邀請。</small>
   </section>
+</div>
+<section data-page="members" data-title="團隊名單" class="panel" hidden>
+  <small>設計工作區　／　夥伴</small><h2>團隊名單</h2>
+  <p id="stats" class="muted"></p>
+  <div class="member"><span class="person">我</span><div><b>范雨</b><small>工作區擁有者</small></div><b>管理員</b></div>
+  <div id="members-list"></div>
+  <p id="message" role="status"></p>
+  <p class="muted" id="hint"></p>
+  <a class="cta" id="another" href="#home">＋ 邀請夥伴</a>
+  <a href="#permissions">瞭解角色與權限</a>
+</section>
+<section data-page="permissions" data-title="權限說明" class="panel" hidden>
+  <small>設計工作區　／　角色</small><h2>誰可以做什麼？</h2>
+  <p class="muted">在右上方切換示範身分，預覽同一份名單。切換不會清除現有的邀請。</p>
+  <dl><dt>管理員</dt><dd>管理團隊名單、調整角色、撤回尚未接受的邀請。每個工作區保留一位擁有者。</dd>
+    <dt>編輯者</dt><dd>能檢視、建立和修改工作區文件。適合共同編寫內容的夥伴。</dd>
+    <dt>檢視者</dt><dd>能閱讀文件與留言。適合只需要追蹤專案進度的夥伴。</dd></dl>
+  <a href="#members" class="cta">回到團隊名單　→</a>
+</section>
+<section data-page="activity" data-title="活動紀錄" class="panel" hidden>
+  <small>設計工作區　／　活動</small><h2>活動紀錄</h2>
+  <p class="muted">最新的變更排在最前面。重新整理頁面後會清空此示範工作區。</p>
+  <div id="log" role="list"><p role="listitem">建立設計工作區　·　范雨</p></div>
+  <a class="cta" href="#members">查看團隊名單　→</a>
+</section>
 </main>
+<footer>輕舟　／　設計工作區 <a href="#members">團隊名單</a><a href="#activity">活動紀錄</a></footer>
 </body>
 </html>

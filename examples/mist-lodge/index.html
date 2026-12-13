@@ -1,57 +1,136 @@
 <!doctype html>
 <html lang="zh-Hant-TW">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>霧棲山居 · Kiri Lodge</title>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
 </head>
 <body>
+  <header>
+    <a class="brand" href="#home">
+      <svg aria-hidden="true" viewBox="0 0 64 46"><circle cx="44" cy="11" r="7"/>
+        <path d="M2 39 24 8l21 31M14 39 25 24l11 15M36 24l5-6 18 21M5 44h52"/>
+      </svg>
+      <span>霧棲山居<small>KIRI LODGE</small></span>
+    </a>
+    <nav data-nav id="nav" aria-label="山居資訊">
+      <a href="#home">關於山居</a><a href="#rooms">客房</a><a href="#table">山中食堂</a>
+      <a href="#walk">林間散步</a><a href="#visit">交通與須知</a><a href="#trip">我的行程</a>
+    </nav>
+    <a class="reserve" href="#booking">預訂住宿 ↗</a>
+    <button data-menu aria-label="導覽選單" aria-expanded="false" aria-controls="nav"></button>
+  </header>
   <main>
-    <img class="forest" src="hero.webp" alt="暮色裡的杉木林，坡上的小屋亮起橙黃燈火">
-    <header>
-      <div class="brand">
-        <svg aria-hidden="true" viewBox="0 0 64 46"><circle cx="44" cy="11" r="7"/>
-          <path d="M2 39 24 8l21 31M14 39 25 24l11 15M36 24l5-6 18 21M5 44h52"/>
-        </svg>
-        <span>霧棲山居<small>KIRI LODGE</small></span>
+    <div data-page="home">
+      <section class="hero">
+        <img class="forest" src="hero.webp" alt="暮色裡的杉木林，坡上的小屋亮起橙黃燈火">
+        <div class="intro">
+          <p class="eyebrow">ALISHAN　/　1,420 M</p>
+          <h1 lang="en">Into the<br><i>mist.</i></h1>
+          <p class="line">在杉林與霧之間，留一晚給自己。</p>
+        </div>
+        <form id="booking" aria-label="模擬查詢空房">
+          <label>入住日期
+            <select name="date" id="date">
+              <option value="16">2027 年 4 月 16 日</option>
+              <option value="17">2027 年 4 月 17 日</option>
+              <option value="18">2027 年 4 月 18 日</option>
+              <option value="19">2027 年 4 月 19 日</option>
+            </select>
+          </label>
+          <label>住宿晚數<select name="nights" id="nights">
+            <option value="1">1 晚</option><option value="2">2 晚</option>
+          </select></label>
+          <label>入住人數<select name="people" id="people">
+            <option value="1">1 位大人</option><option value="2" selected>2 位大人</option>
+          </select></label>
+          <button class="primary" id="check">查詢空房 <span aria-hidden="true">↗</span></button>
+        </form>
+      </section>
+      <div class="wrap">
+        <section class="spread">
+          <div class="plate" role="img" aria-label="杉木牆上的暖燈照亮落地窗旁的白床"></div>
+          <div><p class="eyebrow">01　/　STAY</p><h2>醒來，<br>就是整座森林。</h2>
+            <p>山居只有兩間客房。靠東的杉景木屋收進第一道晨光，向西的霧浴套房留給喜歡傍晚泡澡的人。掀開窗簾，都能看見樹。</p>
+            <a href="#rooms" class="more">看看兩間客房　↗</a></div>
+        </section>
+        <section class="pair">
+          <a href="#table"><span class="plate b" role="img" aria-label="山野朝食與熱茶"></span><small>02　/　BREAKFAST</small><h2>清晨的第一碗飯 <i>↗</i></h2></a>
+          <a href="#walk"><span class="plate c" role="img" aria-label="青苔杉林中的棧道"></span><small>03　/　A WALK</small><h2>順著木棧道，走進霧裡 <i>↗</i></h2></a>
+        </section>
       </div>
-      <nav aria-label="山居資訊">
-        <button data-info="lodge">關於山居</button>
-        <button data-info="visit">入住須知</button>
-      </nav>
-    </header>
-    <div class="intro">
-      <p class="eyebrow">ALISHAN　/　1,420 M</p>
-      <h1 lang="en">Into the<br><i>mist.</i></h1>
-      <p class="line">在杉林與霧之間，留一晚給自己。</p>
+      <div class="band"><p>上山之前，先把回程也安排好。</p><a href="#visit">查看接駁與入住須知　↗</a></div>
     </div>
-    <form id="booking" aria-label="模擬查詢空房">
-      <label>入住日期
-        <select name="date" id="date">
-          <option value="16">2027 年 4 月 16 日</option>
-          <option value="17">2027 年 4 月 17 日</option>
-          <option value="18">2027 年 4 月 18 日</option>
-          <option value="19">2027 年 4 月 19 日</option>
-        </select>
-      </label>
-      <label>住宿晚數<select name="nights" id="nights">
-        <option value="1">1 晚</option><option value="2">2 晚</option>
-      </select></label>
-      <label>入住人數<select name="people" id="people">
-        <option value="1">1 位大人</option><option value="2" selected>2 位大人</option>
-      </select></label>
-      <button class="primary" id="check">查詢空房 <span aria-hidden="true">↗</span></button>
-    </form>
+    <div data-page="rooms" data-title="客房" class="wrap inner" hidden>
+      <p class="eyebrow">THE ROOMS</p><h2>兩間房，兩種看山的方法。</h2>
+      <section class="spread">
+        <div class="plate" role="img" aria-label="杉景木屋的雙人床和大片景觀窗"></div>
+        <div><small>01　/　CEDAR</small><h3>杉景木屋</h3><p>窗前的小桌備有一壺烏龍。放下行李，坐下來等一陣風吹過樹梢。</p>
+          <p>32 m²　·　一大床　·　淋浴　·　木露臺</p><b>NT$ 6,800　/　晚，含早餐</b><a class="more" data-room="0" href="#booking">選擇杉景木屋　↗</a></div>
+      </section>
+      <section class="spread reverse">
+        <div class="plate d" role="img" aria-label="霧浴套房的石砌浴池與橫窗"></div>
+        <div><small>02　/　STONE</small><h3>霧浴套房</h3><p>沿著石階走到廊下，讓暖水漫過肩膀。天色暗了，浴池邊的紙燈會自己亮起來。</p>
+          <p>46 m²　·　一大床　·　獨立浴池　·　閱讀榻</p><b>NT$ 8,400　/　晚，含早餐</b><a class="more" data-room="1" href="#booking">選擇霧浴套房　↗</a></div>
+      </section>
+      <a class="more" href="#visit">入住與退房時間　↗</a>
+    </div>
+    <div data-page="table" data-title="山中食堂" class="wrap inner" hidden>
+      <p class="eyebrow">THE MOUNTAIN TABLE</p><h2>熱飯、野菇與一壺茶。</h2>
+      <section class="spread">
+        <div class="plate b" role="img" aria-label="陶器盛裝白飯、菇類、玉子燒和山茶"></div>
+        <div><small>07:30 — 09:30　/　每日供應</small><h3>山居朝食</h3>
+          <p>熱騰騰的米飯上撒一撮芝麻，旁邊是奶油香煎野菇、厚蛋捲和當日的青菜。最後一口留給焙火烏龍。</p>
+          <p>每晚房價含隔日早餐，在主屋長桌享用。想晚一點起床，預訂時可以改選九點入席。</p>
+          <a class="more" href="#booking">選擇入住日與用餐時間　↗</a></div>
+      </section>
+      <details><summary>有不含蛋奶的早餐嗎？</summary><p>預訂時可選純植物餐，兩位同行會一起改為豆腐、清炒山蔬、米飯和茶。</p></details>
+      <details><summary>午餐和晚餐怎麼安排？</summary><p>食堂只供應早餐。傍晚可以搭接駁車到山腳聚落用餐，回程班次為 19:30。</p></details>
+    </div>
+    <div data-page="walk" data-title="林間散步" class="wrap inner" hidden>
+      <p class="eyebrow">FOREST NOTES</p><h2>今天，往哪裡走？</h2>
+      <section class="spread">
+        <div class="plate c" role="img" aria-label="清晨的木棧道"></div>
+        <div><small>從主屋出發　/　環形路線</small><h3>晨霧小徑</h3>
+          <p>走出木門，沿蕨類長滿的石牆轉個彎。前半段聽溪聲，後半段的棧道穿過一小片柳杉，最後會回到山居的後院。</p>
+          <p>全長 1.2 公里，散步約 35 分鐘。建議早餐前或午後四時出發。</p>
+          <button class="more" id="hike" aria-pressed="false">加入我的行程 ＋</button> <a class="more" href="#trip">查看行程　↗</a></div>
+      </section>
+      <ol class="steps"><li>00′　主屋石牆</li><li>10′　聽溪平臺</li><li>25′　柳杉棧道</li><li>35′　後院茶席</li></ol>
+    </div>
+    <div data-page="visit" data-title="交通與須知" class="wrap inner compact" hidden>
+      <p class="eyebrow">ARRIVAL GUIDE</p><h2>上山的那一天。</h2>
+      <p>山居位於阿里山的杉林間。此為虛構旅宿，以下交通與班次僅供體驗，請勿用於實際導航。</p>
+      <h3>旅人接駁</h3><ol class="steps"><li>14:10<br>山腳茶站</li><li>14:35<br>杉林入口</li><li>14:50<br>霧棲山居</li></ol>
+      <p>入住當天接駁只行駛一班。預訂時勾選接駁，退房當天 11:15 從主屋原路返回。自行開車可停主屋旁的碎石車位。</p>
+      <h3>入住須知</h3>
+      <details open><summary>幾點入住與退房？</summary><p>下午 3 點至 6 點入住，上午 11 點前退房。主屋可從中午起寄放行李。</p></details>
+      <details><summary>可以加床或攜帶寵物嗎？</summary><p>兩種房型都限一至兩位成人，無加床服務，暫不開放寵物同住。</p></details>
+      <details><summary>如何修改行程？</summary><p>從「我的行程」返回預訂，可修改日期及餐食並重新確認，或取消目前的模擬預訂。</p></details>
+      <a class="more" href="#rooms">查看客房　↗</a>
+    </div>
+    <div data-page="trip" data-title="我的行程" class="wrap inner compact" hidden>
+      <p class="eyebrow">MY STAY</p><h2>我的行程</h2>
+      <div id="itinerary" aria-live="polite"></div>
+      <p id="walk-note"></p><a class="more" href="#walk">安排林間散步　↗</a>
+      <div class="tools"><a class="primary" id="edit" href="#booking">預訂住宿</a>
+        <button id="cancel" hidden>取消模擬預訂</button><button data-print>列印行程</button></div>
+      <small>行程只保留在本頁，重新整理後重設。沒有成立實際訂單。</small>
+    </div>
   </main>
+  <footer><a href="#home">霧棲山居　KIRI LODGE</a><a href="#rooms">找客房</a><a href="#visit">上山之前</a><a href="#trip">我的行程</a><small>虛構旅宿 · 離線體驗</small></footer>
   <dialog id="panel" aria-labelledby="title">
     <button class="close" aria-label="關閉" autofocus>×</button>
-    <p class="eyebrow">KIRI LODGE</p>
-    <h2 id="title"></h2>
-    <p id="message"></p>
+    <p class="eyebrow">KIRI LODGE</p><h2 id="title"></h2><p id="message" aria-live="polite"></p>
+    <div id="extras" hidden>
+      <label>客房<select id="room"><option>杉景木屋</option><option>霧浴套房</option></select></label>
+      <label>用餐時間<select id="time"><option>07:30</option><option>09:00</option></select></label>
+      <label>早餐<select id="meal"><option>山居朝食</option><option>純植物餐</option></select></label>
+      <label><input type="checkbox" id="ride"> 預留免費接駁</label>
+    </div>
     <p id="note"></p>
-    <button class="primary" id="action"></button>
+    <button class="primary" id="action"></button><a id="my-trip" hidden href="#trip">查看我的行程　↗</a>
   </dialog>
 </body>
 </html>

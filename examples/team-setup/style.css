@@ -6,7 +6,7 @@ header strong{font:bold 21px system-ui;gap:8px}
 header svg{width:31px}
 header label{font-size:14px}
 select,button{font:inherit;padding:8px 14px;border-radius:7px;background:#fff;border:1px solid #91a7ad;color:inherit;cursor:pointer}
-main{max-width:950px;width:92%;margin:clamp(28px,8vh,110px) auto;display:grid;grid-template-columns:36% 64%;border-radius:20px;background:#fff;box-shadow:0 10px 45px #224e5720}
+.setup{max-width:950px;width:92%;margin:clamp(28px,8vh,110px) auto;display:grid;grid-template-columns:36% 64%;border-radius:20px;background:#fff;box-shadow:0 10px 45px #224e5720}
 aside{border-radius:20px 0 0 20px;display:flex;flex-direction:column;background:#113848;color:#fff;justify-content:space-between;overflow:hidden}
 aside div{padding:40px 11% 20px}
 aside p{color:#8ce4cf;letter-spacing:.05em;margin:0;font-size:14px}
@@ -37,7 +37,7 @@ button:disabled{background:#e2e8e9;color:#505e65;cursor:default}
 #receipt{padding:1em;background:#e9fbf4;border-left:4px solid #00755e}
 :focus-visible{outline:3px solid #7430ae;outline-offset:3px}
 @media(max-width:700px){
-  main{display:block;margin:18px auto}
+  .setup{display:block;margin:18px auto}
   aside{border-radius:16px 16px 0 0}
   aside svg,aside p{display:none}
   aside div{padding:20px}
@@ -55,3 +55,24 @@ button:disabled{background:#e2e8e9;color:#505e65;cursor:default}
   h2{font-size:22px}
   button{padding:10px 15px}
 }
+
+header nav,footer{display:flex;align-items:center;gap:clamp(14px,2vw,32px);font-size:15px}
+header a,footer a{text-decoration:none;padding:9px 0}
+header [aria-current]{color:#006953;box-shadow:inset 0 -3px}
+.panel,footer{max-width:950px;width:92%;margin:40px auto}
+footer{flex-wrap:wrap;color:#466270;border-top:1px solid #ccdddc;padding:16px 0;font-size:14px}
+.panel{border-radius:20px;background:white;padding:clamp(22px,6vw,60px);box-shadow:0 10px 45px #224e5712}
+.panel h2{font-size:clamp(26px,3vw,36px)}
+.member{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:20px 0;border-top:1px solid #d7e4e2}
+.member>div{flex:auto}.member select{min-height:44px}
+.member button,#restart{padding:10px 12px;font-size:14px}
+.member .soft,#restart{background:#e7eff1;color:#153947}
+.member .soft:disabled,#restart:disabled{color:#505e65}
+#message{color:#006953;font-weight:600}
+dt,#log p{border-top:1px solid #d7e4e2;padding:18px 0 5px;font-weight:700}
+dd{margin:0 0 18px;color:#466270}
+.cta{display:inline-block;padding:12px 18px;border-radius:8px;background:#006953;color:white;text-decoration:none;font-weight:bold;margin:12px 16px 12px 0}
+#log p{color:#215669;font-weight:500}
+@media(max-width:960px){header{padding-inline:3%}header strong{font-size:17px}header label span{display:none}}
+@media(max-width:760px){header{gap:8px}header [data-menu]{order:3}header label{margin-left:auto}.panel,footer{margin:20px auto}.person{flex-shrink:0}footer{font-size:13px;gap:12px}}
+@media(max-width:480px){.member{gap:10px}.member>div{width:calc(100% - 54px)}.member button,.member select{flex:auto}.member>div small{display:inline;margin-left:12px}header svg{width:22px}header strong{font-size:16px}}

@@ -5,7 +5,7 @@ header,header strong,.location,.ticket { display:flex; align-items:center; justi
 header { border-bottom:1px solid #b9c7c9; padding:22px 0; font-size:14px }
 header strong { font-size:19px; letter-spacing:.12em; gap:12px }
 i { width:30px; height:30px; border-radius:50%; background:repeating-linear-gradient(0deg,#11384b 0 3px,transparent 3px 5px) }
-main { display:grid; grid-template-columns:1.08fr 1fr; gap:7%; align-items:center; margin:36px 0 48px }
+.entry { display:grid; grid-template-columns:1.08fr 1fr; gap:7%; align-items:center; margin:36px 0 48px }
 .poster { position:relative; background:#103249; color:#fffae9; min-height:620px; padding:7%; isolation:isolate; overflow:hidden; aspect-ratio: .86 }
 .poster::after { content:""; position:absolute; inset:68% 0 0; background:linear-gradient(transparent,#0a253ee6); z-index:-1 }
 .poster svg { position:absolute; bottom:0; left:0; width:100%; z-index:-1 }
@@ -40,7 +40,7 @@ label:has(:focus-visible),button:focus-visible,h2:focus-visible { outline:3px so
 section p { white-space:pre-line; margin:28px 0; padding:20px; border-block:1px solid var(--line); line-height:2 }
 [hidden] { display:none }
 @media(max-width:850px) {
-  main { grid-template-columns:1fr; gap:26px; margin-top:20px }
+  .entry { grid-template-columns:1fr; gap:26px; margin-top:20px }
   body { width:min(92%,530px) }
   header { padding:15px 0; font-size:13px }
   header strong { font-size:16px; gap:8px }
@@ -59,3 +59,33 @@ section p { white-space:pre-line; margin:28px 0; padding:20px; border-block:1px 
   .dates b { font-size:15px }
   fieldset { margin:18px 0 }
 }
+
+a{text-decoration:none}
+a:hover,nav [aria-current]{text-decoration:underline}
+nav,footer,.tabs{display:flex;gap:clamp(16px,3vw,44px);align-items:center}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:34px 0;flex-wrap:wrap;font-size:14px}
+footer span{margin-left:auto}
+.splash,.prints{display:grid;grid-template-columns:1.08fr 1fr;gap:7%;padding:56px 0;align-items:center;border-top:1px solid var(--line)}
+.splash p,.inner p{margin:18px 0;line-height:2}
+.splash h2,.inner h2{font:normal clamp(32px,3.5vw,56px)/1.35 "PMingLiU",serif;margin:18px 0}
+.splash b,.inner>b{font:600 13px/1.5 Consolas,"Microsoft JhengHei",sans-serif;letter-spacing:.1em}
+.open{display:table;font-weight:bold;border-bottom:1px solid;padding:10px 0;margin-top:16px}
+.prints{grid-template-columns:repeat(3,1fr);gap:24px;padding:32px 0 12px}
+.prints svg,#piece svg{width:100%;display:block;margin-bottom:12px}
+.inner{min-height:72vh;padding-top:60px}
+.narrow{max-width:760px;margin:auto}
+.tabs{gap:12px;margin-block:32px}
+.tabs button{max-width:150px;background:none;border:1px solid;color:inherit;padding:12px 8px}
+.tabs [aria-pressed=true]{color:white;background:#124c62}
+dl{display:grid;grid-template-columns:20% 1fr;margin-bottom:36px}
+dd,dt,details{padding:15px 0;border-top:1px solid var(--line);margin:0}
+summary{padding:10px 0}
+#pass{padding:30px;color:#fffaf0;background:#103249;border-inline-start:10px solid #ff7149;white-space:pre-line}
+[data-print]{width:auto;margin-top:28px}
+@media(max-width:850px){
+  .splash,.prints{grid-template-columns:1fr;gap:22px;padding-block:36px}
+  .tabs{gap:6px}
+  .tabs button{font-size:14px}
+  footer span{margin:0;width:100%}
+}
+@media(min-width:761px) and (max-width:850px){nav{gap:10px}}

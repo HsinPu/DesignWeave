@@ -14,5 +14,17 @@
   "empty": {
     "anchor": "bag.delete(pack)",
     "how": "在購物袋移除唯一品項。"
+  },
+  "recipe": {
+    "anchor": "function mix()",
+    "how": "點首頁的香草漂浮，份量選四杯。"
+  },
+  "checkout": {
+    "anchor": "const shipping=",
+    "how": "選 12 罐裝加入購物袋，前往結帳並增加一箱。"
+  },
+  "done": {
+    "anchor": "lastOrder=[...bag]",
+    "how": "確認模擬訂單，檢查明細與再買一次。"
   }
 }

@@ -3,16 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>購物袋 · 日常土器</title>
-<link rel="stylesheet" href="cart.css">
+<title>日常土器 · NICHI CERAMICS</title>
+<link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="cart.css">
 <script src="cart.js" defer></script>
+  <script defer src="../site.js"></script>
 </head>
 <body>
-<header><strong><svg aria-hidden="true" viewBox="0 0 48 40"><path d="M2 9h44c-3 13-9 19-22 19S5 22 2 9Zm11 22h22v4H13Z" fill="currentColor"/><circle cx="24" cy="3" r="3"/></svg>日常土器</strong><small>NICHI　/　CERAMICS</small></header>
+<header><a href="#home"><strong><svg aria-hidden="true" viewBox="0 0 48 40"><path d="M2 9h44c-3 13-9 19-22 19S5 22 2 9Zm11 22h22v4H13Z" fill="currentColor"/><circle cx="24" cy="3" r="3"/></svg>日常土器</strong></a><nav aria-label="網站導覽" id="nav" data-nav><a href="#home">器物商店</a><a href="#clay">製作日誌</a><a href="#care">保養與取貨</a></nav>
+    <button data-menu aria-expanded="false" aria-controls="nav" aria-label="導覽選單"></button><a id="bag-link" href="#basket">購物袋 <span id="qty"></span></a></header>
 <main>
+<div data-page="home">
+  <div class="opening"><div><small>NICHI　/　CERAMICS</small><h2>一雙手，<br>做一日三餐。</h2><p>一人份的早餐，一桌人的晚飯。<br>選一件能陪你用上許久的器物。</p><a href="#shop" class="line">本季器物 ↓</a></div><div class="plate d" role="img" aria-label="陶人的雙手在拉坯機上塑形"></div></div>
+  <div id="shop"><small>SPRING　/　01 — 03</small><h2>本季器物</h2>
+    <div class="tiles"><a href="#cup"><div class="plate" role="img" aria-label="紅土把手杯"></div><h3>赤土線紋杯　↗</h3>NT$ 680</a>
+      <a href="#bowl"><div class="plate c" role="img" aria-label="草木灰釉缽"></div><h3>青灰淺缽　↗</h3>NT$ 920</a>
+      <a href="#dish"><div class="plate b" role="img" aria-label="燕麥白淺盤"></div><h3>米釉圓盤　↗</h3>NT$ 760</a></div>
+  </div>
+  <div class="set"><div><small>THE BREAKFAST PAIR</small><h3>早餐兩件組 · 杯與缽</h3>各一件　NT$ 1,600</div><button id="bundle">選購兩件組　→</button></div>
+  <p id="outcome" role="status"></p>
+</div>
+<div id="products"></div>
+<section data-page="clay" class="inner" data-title="製作日誌" hidden>
+  <small>INSIDE THE STUDIO</small><h2>轉盤上的小事。</h2>
+  <div class="opening"><div class="plate d" role="img" aria-label="雙手托住軟土"></div><div><h3>從一團土開始</h3>
+    <p>把泥土放在轉盤正中，手心圍出圓弧，慢慢把杯壁拉高。坯體稍乾後再修掉多餘的土，替它留一圈站得穩的底足。</p>
+    <p>杯耳最後才裝。每次試拿，食指都要能靠在杯身旁邊。出窯後，還要再拿一次。</p>
+    <a href="#cup" class="line">看看線紋杯　↗</a></div></div>
+</section>
+<section data-page="care" class="inner" data-title="保養與取貨" hidden>
+  <small>CARE AND DELIVERY</small><h2>從窯口到餐桌。</h2>
+  <details open><summary>器物怎麼收納？</summary><p>溫水與柔軟海綿洗淨後，先擦乾底足再晾乾。不同口徑的釉面疊放時，可以隔一片軟布。</p></details>
+  <details><summary>可以挑選一樣的釉色嗎？</summary><p>同一批釉藥也會因窯內位置不同，留下深淺不一的斑點。成對器物由工作室依色調配對。</p></details>
+  <details><summary>怎麼取貨？</summary><p>示範宅配每筆 NT$ 120。工作室自取免運，選自取後可在訂單確認頁核對。</p></details>
+  <a class="line" href="#shop">回到器物清單　↗</a>
+</section>
+<div data-page="basket" data-title="購物袋" hidden>
 <div class="heading"><span>器物商店　/　手作陶器</span><h1 tabindex="-1">購物袋</h1></div>
 <div class="grid">
 <section aria-label="選購內容">
+<p id="empty-cart">購物袋還是空的。下方可直接加購，或<a href="#shop">瀏覽本季器物</a>。</p>
 <article>
 <svg class="piece" aria-hidden="true" viewBox="0 0 180 168">
 <defs>
@@ -51,6 +81,13 @@
 <button aria-label="減少淺缽">−</button><output>1</output><button aria-label="增加淺缽">＋</button>
 </div></div><strong id="bowl-price"></strong>
 </article>
+<article id="dish-row">
+<div class="piece plate b" role="img" aria-label="米釉圓盤"></div>
+<div class="product"><small>03　/　DISH</small><h2>米釉圓盤</h2><p>燕麥白 · 22 cm</p><b>NT$ 760</b>
+<div role="group" aria-label="米釉圓盤數量" data-id="dish">
+<button aria-label="減少圓盤">−</button><output>0</output><button aria-label="增加圓盤">＋</button>
+</div></div><strong id="dish-price"></strong>
+</article>
 <p id="feedback" role="status"></p>
 <p class="care">每件器物皆手工成形，釉色與紋理會有細微差異。</p>
 </section>
@@ -64,5 +101,7 @@
 <p id="review"></p><button id="next">核對訂單　→</button>
 <button id="back" hidden>返回修改</button>
 <p>本機模擬，無須填寫資料或支付費用。</p>
-</section></div></main>
+</section></div><a class="line" href="#shop">← 繼續選購</a></div>
+</main>
+<footer><a href="#home">日常土器　NICHI</a><a href="#clay">製作日誌</a><a href="#care">保養與取貨</a><span>本機模擬商店</span></footer>
 </body></html>

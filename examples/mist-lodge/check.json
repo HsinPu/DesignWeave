@@ -1,20 +1,16 @@
 {
-  "files": ["examples/mist-lodge/index.html", "examples/mist-lodge/style.css", "examples/mist-lodge/app.js", "examples/mist-lodge/hero.webp"],
-  "sizes": [
-    [
-      390,
-      844
-    ],
-    [
-      1440,
-      900
-    ]
-  ],
+  "files": ["examples/mist-lodge/index.html", "examples/mist-lodge/style.css", "examples/mist-lodge/app.js", "examples/mist-lodge/hero.webp", "examples/mist-lodge/plates.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
   "cases": [
     {
       "id": "stay",
       "ready": "img.forest",
-      "see": ["#booking", "h1", "#check"],
+      "see": [
+        "#booking",
+        "h1",
+        "#check"
+      ],
+      "path": "examples/mist-lodge/index.html",
       "steps": [
         ["select", "#date", "16"],
         ["select", "#nights", "2"],
@@ -31,24 +27,35 @@
         ["click", "#action"],
         ["hidden", "#panel"],
         ["visible", "#check:focus"]
-      ],
-      "path": "examples/mist-lodge/index.html"
+      ]
     },
     {
-      "id": "info",
-      "see": ["header"],
-      "steps": [
-        ["tabTo", "[data-info=lodge]"],
-        ["press", "[data-info=lodge]", "Enter"],
-        ["text", "#title", "住進一片杉林"],
-        ["press", ".close", "Escape"],
-        ["visible", "[data-info=lodge]:focus"],
-        ["click", "[data-info=visit]"],
-        ["text", "#title", "入住須知"],
-        ["click", ".close"],
-        ["hidden", "#panel"]
+      "id": "itinerary",
+      "path": "examples/mist-lodge/index.html",
+      "see": [
+        "#booking"
       ],
-      "path": "examples/mist-lodge/index.html"
+      "steps": [
+        ["click", "[data-page=home] a.more[href=\"#rooms\"]"],
+        ["visible", "[data-room=\"1\"]"],
+        ["click", "[data-room=\"1\"]"],
+        ["click", "#check"],
+        ["select", "#time", "09:00"],
+        ["click", "#ride"],
+        ["text", "#message", "4 月 16 日至 17 日，2 位大人，1 晚。含早餐共 NT$ 8,400。"],
+        ["click", "#action"],
+        ["click", "#my-trip"],
+        ["text", "#edit", "修改預訂"],
+        ["click", "#edit"],
+        ["click", "#check"],
+        ["value", "#time", "09:00"],
+        ["checked", "#ride", true],
+        ["click", ".close"],
+        ["click", "footer a[href=\"#trip\"]"],
+        ["click", "#cancel"],
+        ["click", "#action"],
+        ["text", "#edit", "預訂住宿"]
+      ]
     }
   ]
 }

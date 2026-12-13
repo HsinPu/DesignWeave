@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>紙上島 · Paper Isle</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+<header>
+  <a href="#home" class="brand"><svg aria-hidden="true" viewBox="0 0 72 56" fill="#ffca39" stroke="currentColor" stroke-linejoin="round" stroke-width="3"><path d="M4 22 36 30 68 20 62 43 36 50 9 44Z"/><path d="M36 28C22 19 12 21 5 19V8Q17 7 36 17Q45 9 66 6V19Q52 17 36 28Z" fill="#fff"/><path d="M36 18V48M2 50Q12 42 22 49T43 49 68 46" fill="none"/></svg>
+    <span>紙上島<small>PAPER ISLE</small></span></a>
+  <nav data-nav id="nav" aria-label="紙上島"><a href="#books">本月選書</a><a href="#events">島上活動</a><a href="#about">來書店</a></nav>
+  <a href="#shelf" class="shelf">我的書架 <b id="count">0</b></a>
+  <button data-menu aria-label="導覽選單" aria-expanded="false" aria-controls="nav"></button>
+</header>
+<main>
+  <div data-page="home">
+    <div class="opening">
+      <div class="words">
+        <span class="edition">第 07 期　/　海邊的書店</span>
+        <h1>翻一頁，<br>就到<span>海邊</span>。</h1>
+        <p>我們在島上開了一家小書店。<br>每個月選三本書，陪你等下一班船。</p>
+        <a class="go" href="#books">上島選書　↗</a>
+      </div>
+      <img src="hero.webp" alt="一本書化成海上的小島，屋簷下的貓咪和海鷗守著一間書店">
+    </div>
+    <div class="wave" aria-hidden="true"></div>
+    <section class="wrap featured">
+      <span class="edition">BOOK CLUB　/　04</span><h2>店長貓的床頭書</h2>
+      <div class="grid" id="picks"></div>
+    </section>
+    <section class="callout"><div class="plate d" role="img" aria-label="書架底下熟睡的黑白貓"></div>
+      <div><span class="edition">WEEKEND</span><h2>週六，坐下來讀。</h2>
+        <p>午後留六張椅子，給想聽故事的人。帶一本自己的書，或來店裡挑一本。</p><a href="#events" class="go">看看週末活動　→</a></div></section>
+  </div>
+  <section data-page="books" data-title="本月選書" class="wrap inside" hidden>
+    <span class="edition">THIS MONTH</span><h2>本月選書</h2>
+    <div class="search"><label>找書<input type="search" id="keyword" placeholder="書名、作者或主題" maxlength="60"></label><button id="clear">清除</button></div>
+    <p id="result" role="status"></p><div class="grid" id="collection"></div>
+  </section>
+  <div id="stories"></div>
+  <section data-page="shelf" data-title="我的書架" class="wrap inside" hidden>
+    <span class="edition">MY BOOKSHELF</span><h2>我的書架</h2>
+    <p id="message" aria-live="polite"></p><div id="bookmarks"></div>
+    <div class="buttons"><a href="#books" class="go">繼續找書　↗</a><a class="link" href="#events">我的活動　→</a></div>
+    <p class="note" id="persistence">收藏與頁碼只存在這台裝置的瀏覽器。</p>
+  </section>
+  <section data-page="events" data-title="島上活動" class="wrap inside slim" hidden>
+    <span class="edition">ON THE ISLAND</span><h2>週末共讀會</h2>
+    <p>每人帶來一段喜歡的文字。先讀給彼此聽，再留半小時安靜看書。地點在紙上島靠窗的長桌。</p>
+    <div class="ticket"><h3>選擇週六場次</h3>
+      <form id="event">
+        <label><input required type="radio" name="slot" value="4 月 10 日 · 海上的信"> 04.10　海上的信 <b>剩 2 位</b></label>
+        <label><input type="radio" name="slot" disabled> 04.17　街角讀詩 <b>已額滿</b></label>
+        <label><input type="radio" name="slot" value="4 月 24 日 · 旅行的顏色"> 04.24　旅行的顏色 <b>剩 1 位</b></label>
+        <p>2027 年 14:00 – 15:30，每次限一位，免費。</p>
+        <button class="go">模擬報名　→</button>
+      </form>
+      <div id="pass" hidden><p id="booking" role="status"></p><p>14:00 開始，請在 13:50 到紙上島長桌。這是模擬入場券。</p>
+        <div class="buttons"><button id="cancel" class="link">取消報名</button><button data-print class="link">列印入場券</button></div></div>
+    </div>
+    <p class="note">場次與店址為虛構。模擬報名在重新整理後清除。</p>
+    <a class="link" href="#about">來書店的路　→</a>
+  </section>
+  <section data-page="about" data-title="來書店" class="wrap inside slim" hidden>
+    <span class="edition">COME VISIT</span><h2>沿著海堤，找一頂橘色遮陽棚。</h2>
+    <div class="plate d" role="img" aria-label="繽紛的書店內部，海光照著木地板"></div>
+    <p>紙上島從一台載書的腳踏車開始。來回碼頭和菜市場的路上，我們收集了很多消息，也認識了一隻總是躲在書箱裡的賓士貓。</p>
+    <p>現在牠在店裡有了一張自己的椅子。歡迎坐在牠旁邊讀書。</p>
+    <dl><dt>開店時間</dt><dd>週三至週日 11:00 – 19:00</dd><dt>虛構店址</dt><dd>紙上島南岸　風帆街 7 號</dd><dt>路線</dt><dd>南碼頭下船後沿著海堤走，在郵局前左轉。</dd></dl>
+    <a class="go" href="#events">預約週末共讀　↗</a>
+  </section>
+</main>
+<footer><a href="#home">紙上島　PAPER ISLE</a><a href="#books">選書</a><a href="#events">活動</a><a href="#shelf">我的書架</a><small>原創短篇 · 離線書店</small></footer>
+</body>
+</html>

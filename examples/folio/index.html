@@ -4,12 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>島的側影・作品集</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="style.css">
 <script defer src="app.js"></script>
+  <script defer src="../site.js"></script>
 </head>
 <body>
-<header><b><i aria-hidden="true"></i> 林之序　Lin Chih-Hsu</b><a href="#contact">委託創作 ↘</a></header>
+<header><a href="#home" class="logo"><b><i aria-hidden="true"></i> 林之序　Lin Chih-Hsu</b></a><nav aria-label="網站導覽" id="nav" data-nav><a href="#home">作品</a><a href="#about">創作者</a><a href="#edition">版畫選集</a></nav>
+    <button data-menu aria-expanded="false" aria-controls="nav" aria-label="導覽選單"></button><a href="#contact">委託創作 ↘</a></header>
 <main>
+<div data-page="home">
 <div class="title"><h1>島的側影<span>Island Edges</span></h1>
 <p>三幅數位版畫，從海岸一路往山裡走。<br>記下沿途短暫的光，和留下來的地形。</p></div>
 <div class="works" aria-label="系列作品">
@@ -18,12 +22,41 @@
 <button data-work="2"><span class="print"></span><span class="label"><b>03　夜渡</b><span>入夜　19:07 ↗</span></span></button>
 </div>
 <section id="contact" tabindex="-1"><div><small>COMMISSIONS　/　創作合作</small><h2>有一片風景想留下嗎？</h2></div>
-<p>可洽詢書封插畫、裝幀與限量版畫。<br><strong>studio@island.example</strong>　示範信箱</p></section>
+<p>可洽詢書封插畫、裝幀與限量版畫。<br><strong>studio@island.example</strong>　示範信箱</p><a class="line" id="inquiry" href="#brief">整理委託內容　→</a></section>
+<div class="notes"><a href="#about">關於林之序　↗</a><a href="#edition">挑一幅版畫　↗</a></div>
+</div>
+<section data-page="about" data-title="創作者" class="inside" hidden>
+  <small>LIN CHIH-HSU　/　ABOUT</small><h2>沿著島的邊緣，慢慢畫。</h2>
+  <div class="split"><div id="process"></div><div><h3>林之序</h3>
+    <p>住在多雨的港邊，以數位版畫記錄日常。畫山之前會先畫幾十條平行線，練習讓每一條都偏離上一條一點點。</p>
+    <h3>一片風景的三次印刷</h3><p>底層先留下日光的顏色，再從山的輪廓切出遠近。最後套上墨色，變成樹、石頭和一艘船。放大畫面，還能看見我留下的小刻痕。</p>
+    <a class="line" href="#edition">看看三種色版　↗</a></div></div>
+</section>
+<section data-page="edition" data-title="版畫選集" class="inside" hidden>
+  <small>PRINT EDITIONS　/　01 — 03</small><h2>把那天的光帶回去。</h2>
+  <div class="split"><div id="proof"></div>
+    <div><label>選作品<select id="art"><option>潮汐之前</option><option>風過稜線</option><option>夜渡</option></select></label>
+      <p id="caption"></p><label>版畫大小<select id="format"><option>小幅 20 × 22 cm</option><option>大幅 40 × 44 cm</option></select></label>
+      <h3 id="price" aria-live="polite"></h3><p>微噴版畫、無框、每版 20 張。金額為示例，洽詢不會成立訂單。</p>
+      <a href="#brief" id="choose" class="line">帶入這張版畫　↗</a>
+    </div></div>
+</section>
+<section data-page="brief" data-title="委託創作" class="inside" hidden>
+  <small>COMMISSIONS</small><h2>想留住什麼風景？</h2>
+  <div class="split"><div><p>可委託書封、裝幀，或詢問限量版畫。請寫一段場景、用途和希望交付的時間。使用示範文字即可，內容不會對外送出。</p>
+    <p id="reference"></p><a class="line" href="#edition">挑選參考作品　↗</a></div>
+    <form><label>合作形式<select id="type"><option>書封插畫</option><option>整體裝幀</option><option>限量版畫</option></select></label>
+      <label>委託摘要<textarea id="description" rows="4" required maxlength="360" placeholder="海港小說的書封，想留一角晨光。"></textarea></label>
+      <button class="line">預覽委託單　→</button></form>
+  </div>
+  <div id="sheet" hidden><small>LOCAL DRAFT</small><p id="draft"></p><button data-print class="line">列印委託單</button></div>
+</section>
 </main>
+<footer><a href="#home">島的側影　/　Island Edges</a><a href="#about">創作者</a><a href="#brief">委託創作</a></footer>
 <dialog aria-labelledby="title">
 <div class="toolbar"><span id="counter"></span><button id="close">回到作品集　×</button></div>
 <div id="large"></div><div class="story"><div><h2 id="title"></h2><p id="text"></p></div>
-<button id="next">下一幅 →</button></div>
+<a class="line" href="#edition" id="see-print">選這一幅</a><button id="next">下一幅 →</button></div>
 </dialog>
 </body>
 </html>

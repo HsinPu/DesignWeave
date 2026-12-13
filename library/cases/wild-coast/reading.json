@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "class=\"coast\"",
+    "how": "開啟野岸，捲動到三條步道。"
+  },
+  "empty": {
+    "anchor": "function filter()",
+    "how": "探索步道，選稜線及一小時內。"
+  },
+  "elevation": {
+    "anchor": "function detail(t",
+    "how": "重設條件，進入青岬稜線。"
+  },
+  "itinerary": {
+    "anchor": "const sum = field",
+    "how": "先加入青岬再加入蕨林，查看計畫並把第二條往上移。"
+  },
+  "kit": {
+    "anchor": "function progress()",
+    "how": "裝備清單勾選水壺，再填相機並加入。"
+  }
+}

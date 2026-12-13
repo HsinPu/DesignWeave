@@ -1,14 +1,14 @@
 {
-  "files": ["examples/filters/index.html", "examples/filters/filters.js", "examples/filters/filters.css"],
-  "sizes": [
-    [390, 844],
-    [1440, 900]
-  ],
+  "files": ["examples/filters/index.html", "examples/filters/filters.css", "examples/filters/filters.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
   "cases": [
     {
       "id": "search",
       "path": "examples/filters/index.html",
-      "see": ["#theme", "h1"],
+      "see": [
+        "#theme",
+        "h1"
+      ],
       "steps": [
         ["count", "tbody tr", 80],
         ["fill", "input", "南港"],
@@ -25,7 +25,10 @@
       "query": {
         "failure": "1"
       },
-      "see": ["#theme", "h1"],
+      "see": [
+        "#theme",
+        "h1"
+      ],
       "steps": [
         ["fill", "input", "T-001"],
         ["click", "#submit"],
@@ -40,7 +43,10 @@
     {
       "id": "empty",
       "path": "examples/filters/index.html",
-      "see": ["#theme", "h1"],
+      "see": [
+        "#theme",
+        "h1"
+      ],
       "steps": [
         ["fill", "input", "T-999"],
         ["click", "#submit"],
@@ -51,7 +57,10 @@
     {
       "id": "theme",
       "path": "examples/filters/index.html",
-      "see": ["#theme", "h1"],
+      "see": [
+        "#theme",
+        "h1"
+      ],
       "steps": [
         ["tabTo", "#theme"],
         ["press", "#theme", "Enter"],
@@ -62,7 +71,10 @@
     {
       "id": "cancel",
       "path": "examples/filters/index.html",
-      "see": ["#theme", "h1"],
+      "see": [
+        "#theme",
+        "h1"
+      ],
       "steps": [
         ["fill", "input", "T-001"],
         ["click", "#submit"],
@@ -70,6 +82,29 @@
         ["value", "input", ""],
         ["count", "tbody tr", 80],
         ["text", "[role=status]", "共 80 筆訂單"]
+      ]
+    },
+    {
+      "id": "dispatch",
+      "path": "examples/filters/index.html",
+      "see": [
+        "h1"
+      ],
+      "steps": [
+        ["click", "tbody tr:first-child a"],
+        ["text", "#order", "訂單 T-001"],
+        ["click", "#ship"],
+        ["text", "#state", "已完成"],
+        ["click", ".pages [href=\"#stores\"]"],
+        ["text", "#pending", "39 筆"],
+        ["click", "[data-shop=\"南港\"]"],
+        ["text", "[role=status]", "共 13 筆訂單"],
+        ["click", "[data-page=home] [href=\"#activity\"]"],
+        ["click", "#changes a"],
+        ["click", "#ship"],
+        ["text", "#state", "待出貨"],
+        ["click", ".actions a"],
+        ["text", "[role=status]", "共 14 筆訂單"]
       ]
     }
   ]

@@ -1,30 +1,34 @@
 {
   "start": {
-    "anchor": "class=\"bill\"",
-    "how": "開啟後核對兩件商品與宅配運費。"
+    "how": "開啟器物商店，捲動到本季器物與早餐組合。",
+    "anchor": "class=\"opening\""
   },
   "quantity": {
     "anchor": "function adjust",
-    "how": "按一次赤土線紋杯的加號。"
+    "how": "先選購早餐兩件組。按一次赤土線紋杯的加號。"
   },
   "bill": {
     "anchor": "$('#fee')",
-    "how": "增加一只杯子，選工作室自取，按核對訂單。"
+    "how": "先選購早餐兩件組。增加一只杯子，選工作室自取，按核對訂單。"
   },
   "back": {
     "anchor": "function shift",
-    "how": "增加一只杯子，改自取，核對後再按返回修改。"
+    "how": "先選購早餐兩件組。增加一只杯子，改自取，核對後再按返回修改。"
   },
   "limit": {
     "anchor": "item.count+n>item.limit",
-    "how": "連按三次線紋杯的加號，檢查超過庫存後的訊息。"
+    "how": "先選購早餐兩件組。連按三次線紋杯的加號，檢查超過庫存後的訊息。"
   },
   "empty": {
     "anchor": "購物袋是空的",
-    "how": "將兩項商品都減至零。"
+    "how": "先選購早餐兩件組。將兩項商品都減至零。"
   },
   "done": {
     "anchor": "next.onclick",
-    "how": "加一只杯子，改自取，核對後確認模擬下單。"
+    "how": "先選購早餐兩件組。加一只杯子，改自取，核對後確認模擬下單。"
+  },
+  "ceramics": {
+    "anchor": "const descriptions",
+    "how": "從本季器物點選米釉圓盤。"
   }
 }

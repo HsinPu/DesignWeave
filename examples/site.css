@@ -1,0 +1,42 @@
+/* Shared mechanics only. Every site owns its typography, layout and color. */
+[hidden]{display:none!important}
+[data-page]:focus{outline:none}
+[data-menu]{display:none}
+[data-menu]:before,[data-menu]:after{content:"";display:block;width:23px;height:2px;background:currentColor;margin:5px auto}
+.menu-open [data-menu]:before{transform:translateY(3.5px) rotate(45deg)}
+.menu-open [data-menu]:after{transform:translateY(-3.5px) rotate(-45deg)}
+:where(a,button,input,select,summary,textarea):focus-visible{outline:3px solid currentColor;outline-offset:4px}
+:where(a){color:inherit;text-underline-offset:.28em}
+:where(button,summary,select){cursor:pointer}
+:where(a,button,select,textarea,input){touch-action:manipulation}
+:where(img,svg){max-width:100%}
+:where(p,li,h1,h2,h3,summary,dd){overflow-wrap:anywhere}
+:where(p,h1,h2,h3){text-wrap:pretty}
+:where([data-page]){min-width:0}
+:where([data-page] input,[data-page] select,[data-page] textarea){min-width:0;max-width:100%}
+:where([data-page] button){font:inherit}
+:where([data-page] details summary){min-height:44px}
+:where([data-page] details[open] summary){font-weight:bold}
+/* Square-edged four-frame editorial plates, inset to avoid the centre seam. */
+.plate{display:block;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.5;margin:0}
+.plate::before{content:"";position:absolute;inset:-1%;background-size:204% 204%;background-position:1% 1%}
+.plate.b::before{background-position:99% 1%}
+.plate.c::before{background-position:1% 99%}
+.plate.d::before{background-position:99% 99%}
+@media(max-width:760px){
+  header:has([data-menu]){position:relative;z-index:5}
+  header [data-menu]{display:block;width:44px;min-height:44px;padding:0;border:0;background:transparent;color:inherit;flex-shrink:0}
+  header [data-nav]{display:none}
+  .menu-open header [data-nav]{display:flex;position:absolute;top:100%;inset-inline:0;align-items:stretch;flex-direction:column;gap:0;background:var(--menu-bg,#fff);color:var(--menu-fg,#19241d);padding:12px 20px;box-shadow:0 18px 32px #0002;max-height:70svh;overflow:auto;z-index:10}
+  .menu-open [data-nav] a{font-size:16px;padding:14px 0;line-height:1.4;text-align:start;min-height:48px;text-shadow:none;text-decoration:none}
+  .menu-open [data-nav] a+a{border-top:1px solid color-mix(in srgb, currentColor 20%, transparent)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+@media print{
+  html body{background:white!important;color:#121212!important}
+  body header,body footer,[data-print],[data-menu],.no-print{display:none!important}
+  [data-page]{break-inside:auto}
+  .plate,article,figure{break-inside:avoid;print-color-adjust:exact}
+}

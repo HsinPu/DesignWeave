@@ -96,6 +96,40 @@ def archive(files):
     return stream.getvalue()
 
 
+def sites_archive(files):
+    """Publish only the approved, active sites, their shared files and gallery previews."""
+    index = json.loads(files[SKILL+"assets/cases.json"])
+    shots = json.loads(files["examples/previews/shots.json"])
+    names = {"index.html", "previews/app.js", "previews/style.css", "site.css", "site.js"}
+    credits = ["DesignWeave　／　風格圖鑑 " + index["catalogVersion"],
+               "解壓完整資料夾，再以瀏覽器開啟 index.html。請保留所有相對路徑。",
+               "內容均為本機示範。請使用虛構資料。書架會嘗試在瀏覽器記住閱讀位置。",
+               "原創程式與文件採 MIT 授權，詳見 LICENSE。", "", "示意圖來源"]
+    for case in index["entries"]:
+        key = case["id"]
+        check(re.fullmatch(r"[a-z][a-z0-9-]*", key) and key not in index["revoked"],
+              "Unexpected site identifier")
+        prefix = f"library/cases/{key}/"
+        record = json.loads(files[prefix+"case.json"])
+        evidence = json.loads(files[prefix+"approval.json"])["evidence"]
+        check(record["status"] == "published" and record["id"] == evidence["id"] == key and
+              record["version"] == case["version"] == evidence["version"] and
+              case["source"] == evidence["source"], f"Unapproved site {key}")
+        for name in record["files"]:
+            check(re.fullmatch(r"[a-z0-9-]+\.(?:html|css|js|webp)", name), f"Unexpected site asset {name}")
+            names.add(f"{key}/{name}")
+        for device, size in [("desktop", "1440x900"), ("mobile", "390x844")]:
+            name = f"{key}-{device}.webp"
+            check(shots[name]["approvedPng"] == evidence["images"][f"start/{size}.png"] and
+                  shots[name]["webp"] == sha(files[f"examples/previews/{name}"]), f"Stale screenshot {key}")
+            names.add("previews/"+name)
+        credits.extend(key + "/" + text for text in record["rights"]["credits"])
+    output = {name: files["examples/"+name] for name in names}
+    output["LICENSE"] = files["LICENSE"]
+    output["CREDITS.txt"] = ("\n".join(credits) + "\n").encode()
+    return archive(output)
+
+
 def build(root=ROOT):
     manifest = json.loads(load(root, MANIFEST))
     version = metadata(root)
@@ -111,6 +145,7 @@ def build(root=ROOT):
     prefix = "DesignWeave-" + version
     packages = {
         prefix + "-skill.zip": archive({"designweave/"+p: files[SKILL+p] for p in manifest["skill"]}),
+        prefix + "-sites.zip": sites_archive(files),
         prefix + "-source.zip": archive({prefix+"/"+p: data for p, data in files.items()})
     }
     packages["SHA256SUMS.txt"] = "".join(f"{sha(data)}  {name}\n" for name, data in packages.items()).encode()

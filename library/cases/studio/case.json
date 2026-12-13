@@ -18,14 +18,17 @@
   "files": [
     "index.html",
     "style.css",
-    "app.js"
+    "app.js",
+    "plates.webp"
   ],
   "id": "studio",
   "industry": "services",
   "locale": "zh-Hant-TW",
   "page": "brand",
   "rights": {
-    "credits": [],
+    "credits": [
+      "plates.webp · OpenAI imagegen 生成示意圖"
+    ],
     "license": "MIT",
     "origin": "original"
   },
@@ -115,6 +118,42 @@
       "source": "app.js",
       "step": 14,
       "test": "inquire"
+    },
+    {
+      "actions": [
+        "flower-gallery"
+      ],
+      "assert": [
+        "text",
+        "#title",
+        "席間的小花園"
+      ],
+      "expect": "從餐桌照片查看本次佈置的想法和照顧方式。",
+      "id": "flowers",
+      "patterns": [
+        "flower-portfolio"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "quote"
+    },
+    {
+      "actions": [
+        "estimate-flowers"
+      ],
+      "assert": [
+        "text",
+        "#budget",
+        "NT$ 10,800"
+      ],
+      "expect": "三桌佈置費用為 10,800 元，能帶入詢問表單。",
+      "id": "estimate",
+      "patterns": [
+        "quote-units"
+      ],
+      "source": "app.js",
+      "step": 6,
+      "test": "quote"
     }
   ],
   "status": "published",
@@ -122,8 +161,8 @@
     "botanical",
     "light"
   ],
-  "task": "閱讀花藝服務，選擇合適的方案，修正詢問內容後模擬送出。",
+  "task": "查看花作、按週數或桌數試算，將方案帶進詢問表單並修正內容。",
   "title": "小暑花房・花藝服務",
   "useWhen": "品牌頁要介紹服務、帶入選擇並協助修正欄位。",
-  "version": "1.0.0"
+  "version": "1.1.1"
 }

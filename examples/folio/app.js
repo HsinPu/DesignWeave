@@ -11,7 +11,7 @@ const palettes=[
 ]
 const path=(d,fill)=>'<path d="'+d+'" fill="'+fill+'"/>'
 const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
-function print(index){
+function woodcut(index){
   const [paper,sun,far,mid,near,line]=palettes[index]
   const grain=repeat(170,i=>'<path d="M'+((i*151)%500)+' '+((i*283)%540)+'h'+(2+i%9)+'" stroke="'+near+'" stroke-width=".65" opacity=".16"/>')
   let image='<rect width="500" height="540" fill="'+paper+'"/><circle cx="'+[310,180,328][index]+'" cy="144" r="'+[82,99,64][index]+'" fill="'+sun+'"/>'
@@ -39,7 +39,7 @@ let current=0
 const dialog=$('dialog')
 const missing=new URLSearchParams(location.search).has('missing')
 function frame(i){
-  return missing&&i===0?'<span class="fallback">圖像暫缺 · '+works[i][1]+'</span>':print(i)
+  return missing&&i===0?'<span class="fallback">圖像暫缺 · '+works[i][1]+'</span>':woodcut(i)
 }
 function show(i){
   current=i
@@ -54,3 +54,35 @@ document.querySelectorAll('[data-work]').forEach((button,i)=>{
 })
 $('#close').onclick=()=>dialog.close()
 $('#next').onclick=()=>show((current+1)%works.length)
+
+$('#process').innerHTML=frame(1)
+const art=$('#art')
+function update() {
+  $('#proof').innerHTML=frame(art.selectedIndex)
+  $('#caption').textContent=works[art.selectedIndex][2]
+  $('#price').textContent=$('#format').selectedIndex?'NT$ 2,400':'NT$ 1,200'
+}
+art.onchange=$('#format').onchange=update
+update()
+$('#see-print').onclick=()=>{art.selectedIndex=current;update();dialog.close()}
+const form=$('form')
+const draft=$('#description')
+const resetPreview=()=>{ $('#sheet').hidden=true;draft.setCustomValidity('') }
+form.oninput=resetPreview
+$('#choose').onclick=()=>{
+  $('#type').selectedIndex=2
+  $('#reference').textContent=[art.value,$('#format').value,$('#price').textContent].join('　·　')
+  resetPreview()
+}
+$('#type').onchange=()=>{ $('#reference').textContent='' }
+form.onsubmit=e=>{
+  e.preventDefault()
+  if (!draft.value.trim()) {
+    draft.setCustomValidity('請填寫委託摘要。')
+    draft.reportValidity()
+    return
+  }
+  $('#draft').textContent=[$('#type').value,$('#reference').textContent,draft.value.trim()].filter(Boolean).join('\n')
+  $('#sheet').hidden=false
+  $('#sheet button').focus()
+}

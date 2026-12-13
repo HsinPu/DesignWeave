@@ -152,6 +152,42 @@
       "source": "filters.js",
       "step": 6,
       "test": "cancel"
+    },
+    {
+      "actions": [
+        "fulfillment"
+      ],
+      "assert": [
+        "text",
+        "#state",
+        "已完成"
+      ],
+      "expect": "將第一筆訂單模擬出貨，確認仍能退回待出貨。",
+      "id": "fulfill",
+      "patterns": [
+        "fulfill-detail"
+      ],
+      "source": "filters.js",
+      "step": 4,
+      "test": "dispatch"
+    },
+    {
+      "actions": [
+        "store-report"
+      ],
+      "assert": [
+        "text",
+        "#pending",
+        "39 筆"
+      ],
+      "expect": "報表同步更新待出貨筆數，可以按門市回到篩選結果。",
+      "id": "branches",
+      "patterns": [
+        "branch-queue"
+      ],
+      "source": "filters.js",
+      "step": 6,
+      "test": "dispatch"
     }
   ],
   "status": "published",
@@ -159,8 +195,8 @@
     "dense",
     "dark"
   ],
-  "task": "組合查詢條件，處理取消、查無資料與失敗重試。",
-  "title": "潮汐商行・訂單篩選",
+  "task": "查詢訂單、重試失敗的搜尋並在明細調整出貨，核對各店進度和異動紀錄。",
+  "title": "潮汐商行・訂單管理",
   "useWhen": "大量記錄需要縮小範圍，變更條件時要保留舊結果。",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

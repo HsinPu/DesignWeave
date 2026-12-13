@@ -3,7 +3,7 @@ import { chromium } from 'playwright'
 import { createHash } from 'node:crypto'
 import { readFile, mkdir, writeFile } from 'node:fs/promises'
 import { extname, join } from 'node:path'
-import { step, validate } from '../skills/designweave/scripts/check.mjs'
+import { observe, step, validate } from '../skills/designweave/scripts/check.mjs'
 
 const chunks=[]
 for await (const chunk of process.stdin) chunks.push(chunk)
@@ -43,7 +43,14 @@ async function exercise(example, test, assets, shots, [width,height], capture) {
       await hero.evaluate(img=>img.decode())
     }
     await page.evaluate(()=>document.fonts.ready)
-    for (const selector of test.see) await step(page,['visible',selector],5000)
+    for (const selector of test.see) {
+      await step(page,['visible',selector],5000)
+      // Apply the public plan's first-viewport contract at its two declared sizes.
+      if (capture) {
+        const {why}=await observe(page.locator(selector))
+        if (why.length) throw Error('Invalid first-screen target '+selector+': '+why.join(', '))
+      }
+    }
     const states=example.states.filter(s=>s.test===test.id)
     for(let i=0;i<=test.steps.length;i++){
       if(i)await step(page,test.steps[i-1],5000)
@@ -55,8 +62,21 @@ async function exercise(example, test, assets, shots, [width,height], capture) {
       const name=state.id+'/'+width+'x'+height+'.png'
       // Fix pointer position. Do not modify the page to conceal visual defects.
       await page.mouse.move(0,0)
-      await page.evaluate(()=>document.fonts.ready)
-      const data=await page.screenshot({animations:'disabled',caret:'hide',fullPage:true,timeout:12000})
+      await page.evaluate(async()=>{
+        await document.fonts.ready
+        await Promise.all([...document.images].filter(i=>i.offsetWidth).map(i=>i.decode()))
+        for (const el of document.querySelectorAll('.plate')) {
+          if (!el.offsetWidth) continue
+          const url=getComputedStyle(el,'::before').backgroundImage.match(/^url\("(.+)"\)$/)?.[1]
+          if (!url) throw Error('Missing artwork for '+el.className)
+          const image=new Image()
+          image.src=url
+          await image.decode()
+        }
+      })
+      // Modal evidence shows the real viewport. The rest of the site belongs in the full start shot.
+      const fullPage=!(await page.locator('dialog[open]').count())
+      const data=await page.screenshot({animations:'disabled',caret:'hide',fullPage,timeout:12000})
       const dir=join(input.folder,'previews',example.id)
       await mkdir(join(dir,state.id),{recursive:true})
       await writeFile(join(dir,name),data,{flag:'wx'})

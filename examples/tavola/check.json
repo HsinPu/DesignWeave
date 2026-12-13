@@ -1,0 +1,34 @@
+{
+  "files": ["examples/tavola/index.html", "examples/tavola/style.css", "examples/tavola/app.js", "examples/tavola/hero.webp", "examples/tavola/plates.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "dine",
+      "path": "examples/tavola/index.html",
+      "see": [
+        ".feature"
+      ],
+      "steps": [
+        ["click", ".welcome a[href=\"#menu\"]"],
+        ["click", "[data-type=main]"],
+        ["count", "article:visible", 2],
+        ["click", "[data-save=\"1\"]"],
+        ["text", "#sum", "選了 1 道，每道各一份共 NT$ 380。"],
+        ["click", "header .solid"],
+        ["select", "#guests", "4"],
+        ["count", "#slots input:disabled", 2],
+        ["click", "#slots input:enabled"],
+        ["click", "#review"],
+        ["text", "#summary", "4 月 16 日（五）　·　12:00　·　4 位　·　大桌"],
+        ["click", "#edit"],
+        ["value", "#guests", "4"],
+        ["click", "#review"],
+        ["click", "#finish"],
+        ["text", "#status", "已完成模擬訂位"],
+        ["text", "#total", "選了 1 道，每道各一份共 NT$ 380。"],
+        ["click", "#cancel"],
+        ["text", "#status", "已取消訂位"]
+      ]
+    }
+  ]
+}

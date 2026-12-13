@@ -27,7 +27,7 @@
 <header><div class="meta"><span>01 / 04　LIBRARY</span><time datetime="2026-12-12">2026.12.12</time></div>
 <h1>設計案例庫架構</h1>
 <p class="intro">先做出可操作的原創案例，讓 AI 在設計前挑出有用的做法。每項採用都要能說清楚用在哪裡、如何配合專案，以及怎麼驗證。</p>
-<div class="status"><b>Skill 1.6.0 · 案例庫 1.2.0</b><a href="../index.html">回到 1.0.0 規劃</a></div></header>
+<div class="status"><b>Skill 1.7.0 · 案例庫 1.3.1</b><a href="../index.html">回到 1.0.0 規劃</a></div></header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#scope">要解決的問題</a>
 <a href="#units">什麼算一個案例</a>
 <a href="#modules">模組如何分工</a>
@@ -47,15 +47,15 @@
 <h2><span>01.1</span>要解決的問題</h2>
 <p>想做一個報名頁，最有用的參考可能分散在三個地方。展覽頁讓人看懂場次，訂單查詢示範失敗後怎麼重試，購物車則說明費用如何拆開。助手需要能指出每項做法的來源、哪些部分不適用，以及放到新頁面後要怎麼測。</p>
 <table>
-<caption>從 1.0.0 到 1.6.0</caption>
-<thead><tr><th scope="col">範圍</th><th scope="col">1.0.0</th><th scope="col">1.6.0</th></tr></thead>
+<caption>從 1.0.0 到 1.7.0</caption>
+<thead><tr><th scope="col">範圍</th><th scope="col">1.0.0</th><th scope="col">1.7.0</th></tr></thead>
 <tbody>
-<tr><th scope="row">查找</th><td data-label="1.0.0"><a href="../../../skills/designweave/scripts/search.mjs">文字搜尋</a>最多回傳三則設計建議。</td><td data-label="1.6.0">保留原介面。另以使用者任務、頁面、限制和裝置搜尋完整案例。</td></tr>
-<tr><th scope="row">看範例</th><td data-label="1.0.0"><a href="../../../examples/exhibition/index.html">展覽預約</a>和<a href="../../../examples/filters/index.html">訂單篩選</a>可在原始碼包中操作。</td><td data-label="1.6.0">讓人與 AI 由同一份目錄找到對應狀態、畫面、程式片段和設計原因。</td></tr>
-<tr><th scope="row">做設計</th><td data-label="1.0.0">按目標專案的規範與工具執行建立、修改、審查或設計整理。</td><td data-label="1.6.0">選用案例時先記錄採用及排除理由。以目標頁實測決定是否保留。</td></tr>
-<tr><th scope="row">交付</th><td data-label="1.0.0">Skill 與原始碼分開打包，安裝工具管理指定範圍的文字檔。</td><td data-label="1.6.0">小索引可單獨運作。需要看完整畫面或實作時才讀取已安裝的對應案例包。</td></tr>
+<tr><th scope="row">查找</th><td data-label="1.0.0"><a href="../../../skills/designweave/scripts/search.mjs">文字搜尋</a>最多回傳三則設計建議。</td><td data-label="1.7.0">保留原介面。另以使用者任務、頁面、限制和裝置搜尋完整案例。</td></tr>
+<tr><th scope="row">看範例</th><td data-label="1.0.0"><a href="../../../examples/exhibition/index.html">展覽預約</a>和<a href="../../../examples/filters/index.html">訂單篩選</a>可在原始碼包中操作。</td><td data-label="1.7.0">讓人與 AI 由同一份目錄找到對應狀態、畫面、程式片段和設計原因。</td></tr>
+<tr><th scope="row">做設計</th><td data-label="1.0.0">按目標專案的規範與工具執行建立、修改、審查或設計整理。</td><td data-label="1.7.0">選用案例時先記錄採用及排除理由。以目標頁實測決定是否保留。</td></tr>
+<tr><th scope="row">交付</th><td data-label="1.0.0">Skill 與原始碼分開打包，安裝工具管理指定範圍的文字檔。</td><td data-label="1.7.0">小索引能單獨運作。瀏覽網站可取輕量網站集，檢視狀態圖與原始碼可取完整案例包。</td></tr>
 </tbody></table>
-<p class="note"><strong>交付結論</strong>　已完成 <a href="catalog.html#coverage">11 個原創案例</a>、57 個狀態、114 張核准畫面。<a href="../../../examples/index.html">開啟風格圖鑑</a>即可依實際截圖挑選。使用者可指定查詢，完整案例包另外安裝。首輪實測未達預設啟用門檻，<a href="roadmap.html#results">查看三組比較與失敗原因</a>。</p>
+<p class="note"><strong>交付結論</strong>　已完成 <a href="catalog.html#coverage">15 個網站與工作區</a>、82 個頁面視圖、100 個狀態及 200 張核准畫面。<a href="../../../examples/index.html">開啟風格圖鑑</a>即可依實際截圖挑選。使用者可指定查詢，完整案例包另外安裝。首輪實測未達預設啟用門檻，<a href="roadmap.html#results">查看三組比較與失敗原因</a>。</p>
 </section>
 <section id="units">
 <h2><span>01.2</span>什麼算一個案例</h2>
@@ -68,7 +68,7 @@
 <tr><th scope="row">區塊與狀態</th><td data-label="可以回答">哪個元件處理額滿、重試、空結果或取消？</td><td data-label="識別方式">用「案例 ID ＋ 狀態 ID」定位圖、相關程式與檢查步驟。</td></tr>
 <tr><th scope="row">視覺與動效</th><td data-label="可以回答">哪種層級、間距、色彩或轉場有助閱讀？</td><td data-label="識別方式">附在案例上，列出理由、限制和減少動態效果時的替代。深淺色與斷點不另計一案。</td></tr>
 </tbody></table>
-<p>先用兩個既有流程加上原創購物車驗證格式，再按缺少的任務擴到八案。1.2.0 為了讓人從截圖辨識風格，增加三個影像案例，涵蓋查房改期、包裝規格與音樂試聽。沒有更改自動啟用門檻。<a href="catalog.html#coverage">查看題材與缺口</a>。</p>
+<p>先用兩個既有流程加上原創購物車驗證格式，再按缺少的任務擴到八案。1.2.0 為了讓人從截圖辨識風格，增加三個影像案例，涵蓋查房改期、包裝規格與音樂試聽。1.3.1 新增餐廳、步道、建築與書店，將所有原作補成可跨頁操作的網站或工作區。沒有更改自動啟用門檻。<a href="catalog.html#coverage">查看題材與缺口</a>。</p>
 </section>
 <section id="modules">
 <h2><span>01.3</span>模組如何分工</h2>

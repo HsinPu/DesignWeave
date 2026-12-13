@@ -1,0 +1,32 @@
+{
+  "files": ["examples/paper-isle/index.html", "examples/paper-isle/style.css", "examples/paper-isle/app.js", "examples/paper-isle/hero.webp", "examples/paper-isle/plates.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "reading",
+      "path": "examples/paper-isle/index.html",
+      "see": [
+        ".opening"
+      ],
+      "steps": [
+        ["click", ".words a"],
+        ["fill", "#keyword", "郵差"],
+        ["text", "#result", "共 1 本書"],
+        ["click", "#collection a:visible"],
+        ["click", "[data-save=ferry]"],
+        ["click", "[data-page=ferry] .next"],
+        ["text", "[data-page=ferry] .turns b", "2 / 3"],
+        ["click", "header .shelf"],
+        ["text", "#message", "收藏了 1 本書。打開就能繼續讀。"],
+        ["click", "#bookmarks a"],
+        ["text", "[data-page=ferry] .turns b", "2 / 3"],
+        ["click", "footer [href=\"#events\"]"],
+        ["click", "#event input[value*=\"24\"]"],
+        ["click", "#event button"],
+        ["text", "#booking", "已模擬報名　4 月 24 日 · 旅行的顏色"],
+        ["click", "#cancel"],
+        ["visible", "#event"]
+      ]
+    }
+  ]
+}

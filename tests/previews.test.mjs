@@ -10,8 +10,12 @@ const url = pathToFileURL(resolve('examples/index.html')).href
 const featured = ['mist-lodge','sunzip','night-wave']
 const linkTo = id => new URL(id + '/index.html', url).href
 
-test('the three visual examples are searchable by task in Chinese and English',async()=>{
+test('the seven featured sites are searchable by task in Chinese and English',async()=>{
   for (const [id,zh,en] of [
+    ['tavola','餐廳訂位剩餘座位','reserve a table available seats'],
+    ['forma','建築作品集篩選作品、洽談專案','architecture project index filter projects project brief'],
+    ['wild-coast','步道篩選與裝備清單','filter trails gear checklist'],
+    ['paper-isle','書店搜尋書名與收藏頁碼','bookshop search books save page'],
     ['mist-lodge','手機旅宿查詢空房，客滿改查日期','hotel booking check availability and alternative dates'],
     ['sunzip','氣泡飲商品頁切換規格，加入購物袋','soda product page pack size add to bag'],
     ['night-wave','音樂播放器切換曲目，調整播放進度','music player next track and seek audio']
@@ -39,7 +43,7 @@ async function browserFor(t) {
   }
 }
 
-test('source gallery, README, mobile and desktop previews match the same 11 examples',async t=>{
+test('source gallery, README, mobile and desktop previews match the same 15 examples',async t=>{
   const open=await browserFor(t)
   const page=await open()
   await page.goto(url)
@@ -47,8 +51,9 @@ test('source gallery, README, mobile and desktop previews match the same 11 exam
   const catalog=JSON.parse(await readFile('skills/designweave/assets/cases.json','utf8'))
   const readme=await readFile('README.md','utf8')
   const ids=await $('article').evaluateAll(cards=>cards.map(el=>el.dataset.case))
-  assert.equal(ids.length,11)
-  assert.deepEqual(ids.slice(0,3),featured)
+  assert.equal(ids.length,15)
+  assert.deepEqual(ids.slice(0,4),['tavola','wild-coast','forma','paper-isle'])
+  assert.deepEqual(ids.slice(4,7),featured)
   assert.deepEqual(ids.toSorted(),catalog.entries.map(e=>e.id).toSorted())
   assert.equal(await $('article .swatches circle').count(),ids.length*3)
   for (const id of ids) {
@@ -75,9 +80,11 @@ test('source gallery, README, mobile and desktop previews match the same 11 exam
       assert.deepEqual(overflow,[],width+' '+mode)
     }
   }
+  await $('[data-group="本期新作"]').click()
+  assert.equal(await $('article:visible').count(),4)
   await $('[data-group="影像主視覺"]').click()
   assert.equal(await $('article:visible').count(),3)
-  const first=$('article .shot').first()
+  const first=$('article[data-case=mist-lodge] .shot')
   await first.focus()
   await page.keyboard.press('Enter')
   assert.ok(await $('dialog').isVisible())

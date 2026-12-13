@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "evidence": {
     "checks": [
       {
@@ -21,6 +21,10 @@
       {
         "steps": 6,
         "test": "cancel"
+      },
+      {
+        "steps": 14,
+        "test": "dispatch"
       }
     ],
     "environment": {
@@ -31,20 +35,24 @@
     },
     "id": "filters",
     "images": {
-      "cancel/1440x900.png": "911eaa2ef25b7f0fce27b1f1607a53da5aa1354cbe3b7888650196ef0a5e0afd",
-      "cancel/390x844.png": "3f01a39455301e716d508166b5b8da79997664dccad3e18544e1e8f36e94c076",
-      "dark/1440x900.png": "d7862e945b629eae2f6cf555ea202e216da5c98a27ccf4fca5db343522773c4d",
-      "dark/390x844.png": "88da1a266af35a39b4912fca4b58fc8251daaab2f9a549a698787607a6747b37",
-      "empty/1440x900.png": "2dc35556073b0d3bb9032fe3be582502bbeb22ddab506a853a654c90e7d0eaed",
-      "empty/390x844.png": "6b6fafc73385b6d9ce7e2d40af3ba189a6530d5ad15f1b7901655412d5964958",
-      "error/1440x900.png": "8dd2adb97b53e49da86fdb72a95714aa3b3d94b020170a42781e1161384a20ae",
-      "error/390x844.png": "90d39d5189434bf9927538a1919842832f48e941e1fe74a6f0038cb69212e323",
-      "results/1440x900.png": "667ae8e4e86153b81e28243b54f9208001f815edb0009ff838c21b5a97b78b05",
-      "results/390x844.png": "d02a868abb88e5aa71575b7b8656c3cc6d86828e0c82cbaf5d7c5caaeeeed7c9",
-      "retry/1440x900.png": "b9868eafaec814c0ea9cbf5d3825d58afb3805df231993df35ccc2607eb14a4b",
-      "retry/390x844.png": "e765cefb37e33237fd024530434ec4b030f7e4cc694be49f84a13198ade51315",
-      "start/1440x900.png": "e3cbdc924bb018e083091ada7e10c6afd94d0a51c7d1bbb4ac29ef6bdd7816b7",
-      "start/390x844.png": "3f01a39455301e716d508166b5b8da79997664dccad3e18544e1e8f36e94c076"
+      "branches/1440x900.png": "c5540a15c704933bbcf1761331507fca3f73186dffcf74331e059ff4ffc75d62",
+      "branches/390x844.png": "d00989bfe7c8efa6fe2587177c63a3b01b1eefed577483a5aa2304cd3e38d103",
+      "cancel/1440x900.png": "6d85d411a682a071a7b6b41f8fb12ec0e11f1d1135c31feb5540ab0b3e91efee",
+      "cancel/390x844.png": "a3de029fc1019adb8ae931615d76577b7c4fdf17779079d2b37c749e77c03f19",
+      "dark/1440x900.png": "62d71c373f61b6ef99dbf7e76bd3af64161ebfeb0b36ba1a27c09c63edebd1b8",
+      "dark/390x844.png": "7ef36273156fff8ad29d797ce39abbee7d46c4e21e63128459024c14caf51279",
+      "empty/1440x900.png": "5740ed309f65f2b89512f9886e7a13417b4af1e2817f30b947832cf0e281d8d2",
+      "empty/390x844.png": "036ed0e9729bbf8b19fa9d55ba8fe25b0a830e2a870115a539dbe86461ad2238",
+      "error/1440x900.png": "05a3c75bfb1b2475e65820dacf1b8b86454f645ce4f56b112742b87ca22f4b3e",
+      "error/390x844.png": "fee748a3ca4433f565050ea504dc1ba8137838332f1f98a772f0e69d9e593e09",
+      "fulfill/1440x900.png": "3fdce52bf4bb19fcc62f917f417e76ff122356648df5ca82af5ed5123c24d161",
+      "fulfill/390x844.png": "fb6410b3318b9f7759b9d9b4af64cf9f5c8c86b0cf84932205ace2bb713ea71a",
+      "results/1440x900.png": "8c6d9fc57bbe3b5bee93958bba3538531245c0ede0b1460ffc2a69a8e21032ba",
+      "results/390x844.png": "910441242b33d72821994be8a2488856274738c9e213071048246271a78b8e6d",
+      "retry/1440x900.png": "f271e06c1b321135e1e809dd78bf901fa0cb79f43a4d2235bee11779fe1bfb29",
+      "retry/390x844.png": "bde5a2b7a75e67ca04e839db247d50a224091a34ed984fabefaf744398042700",
+      "start/1440x900.png": "6d85d411a682a071a7b6b41f8fb12ec0e11f1d1135c31feb5540ab0b3e91efee",
+      "start/390x844.png": "a3de029fc1019adb8ae931615d76577b7c4fdf17779079d2b37c749e77c03f19"
     },
     "sizes": [
       [
@@ -64,8 +72,8 @@
         1024
       ]
     ],
-    "source": "70e13ed70178c0f0a08e35b864cf65ecf27d33b3a80fee85dc58e281b081da50",
-    "version": "1.0.0"
+    "source": "0a97cfe128333ae2253b5f9764c47dffb7adc8b4c2778064e95f3ceb9efa6e9c",
+    "version": "1.1.0"
   },
-  "reviewer": "Codex (visual review and local Chromium)"
+  "reviewer": "Codex - local Chromium desktop and mobile review"
 }

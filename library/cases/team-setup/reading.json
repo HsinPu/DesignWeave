@@ -18,5 +18,13 @@
   "invite": {
     "anchor": "find('#invite').onclick",
     "how": "切回管理員，核對角色後邀請成員。"
+  },
+  "member": {
+    "anchor": "function update(",
+    "how": "邀請江岑後，前往團隊名單並按模擬接受。"
+  },
+  "audit": {
+    "anchor": "entry.setAttribute('role'",
+    "how": "接受邀請後改為編輯者，再從頁尾開啟活動紀錄。"
   }
 }

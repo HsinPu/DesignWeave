@@ -1,14 +1,14 @@
 {
-  "files": ["examples/assistant/index.html", "examples/assistant/style.css", "examples/assistant/app.js"],
-  "sizes": [
-    [390, 844],
-    [1440, 900]
-  ],
+  "files": ["examples/assistant/index.html", "examples/assistant/style.css", "examples/assistant/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
   "cases": [
     {
       "id": "compose",
       "path": "examples/assistant/index.html",
-      "see": ["header", "h1"],
+      "see": [
+        "header",
+        "h1"
+      ],
       "steps": [
         ["tabTo", "#send"],
         ["press", "#send", "Enter"],
@@ -24,6 +24,47 @@
         ["value", "#draft", "明天要帶什麼？"],
         ["click", "#source summary"],
         ["visible", "#citation"]
+      ]
+    },
+    {
+      "id": "plan",
+      "path": "examples/assistant/index.html",
+      "see": [
+        "h1"
+      ],
+      "steps": [
+        ["click", "footer [href=\"#tasks\"]"],
+        ["click", ".task:first-of-type input"],
+        ["text", "#completed", "已完成 1 / 2 件"],
+        ["click", "[data-page=tasks] .shortcut"],
+        ["fill", "#note", "週三要先整理收音清單"],
+        ["click", "#new-note button"],
+        ["text", "#hits", "找到 3 則"],
+        ["fill", "#search", "收音"],
+        ["text", "#hits", "找到 1 則"],
+        ["click", "#documents button"],
+        ["text", "#hits", "沒有相符的筆記。"],
+        ["click", "footer [href=\"#home\"]"],
+        ["click", ".ideas button:last-child"],
+        ["value", "#draft", "週五要整理什麼？"],
+        ["click", "#send"],
+        ["text", "#status", "已完成"],
+        ["text", "#reply", "安和負責整理器材。\n清點耳機、電池和錄音筆。\n分裝六副耳機，備用電池放進藍袋。"]
+      ]
+    },
+    {
+      "id": "save",
+      "path": "examples/assistant/index.html",
+      "see": [
+        "h1"
+      ],
+      "steps": [
+        ["click", "#send"],
+        ["text", "#status", "已完成"],
+        ["click", "#save"],
+        ["text", "#count", "已保存 1 份整理。"],
+        ["click", ".memo button"],
+        ["count", ".memo", 0]
       ]
     }
   ]

@@ -14,5 +14,13 @@
   "mute": {
     "anchor": "$('#volume').oninput",
     "how": "切到第二首，將頂端音量拖到最左端。"
+  },
+  "liked": {
+    "anchor": "function catalog()",
+    "how": "在試聽室收藏第一首，再到曲庫按只看收藏。"
+  },
+  "queue": {
+    "anchor": "function drawQueue()",
+    "how": "將第一與第三首加入佇列，再將第三首往前移。"
   }
 }

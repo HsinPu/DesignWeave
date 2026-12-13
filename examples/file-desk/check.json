@@ -1,14 +1,14 @@
 {
-  "files": ["examples/file-desk/index.html", "examples/file-desk/style.css", "examples/file-desk/app.js"],
-  "sizes": [
-    [390, 844],
-    [1440, 900]
-  ],
+  "files": ["examples/file-desk/index.html", "examples/file-desk/style.css", "examples/file-desk/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
   "cases": [
     {
       "id": "manage",
       "path": "examples/file-desk/index.html",
-      "see": ["header", "h1"],
+      "see": [
+        "header",
+        "h1"
+      ],
       "steps": [
         ["tabTo", "#plan"],
         ["press", "#plan", "Space"],
@@ -33,7 +33,10 @@
     {
       "id": "all",
       "path": "examples/file-desk/index.html",
-      "see": ["header", "h1"],
+      "see": [
+        "header",
+        "h1"
+      ],
       "steps": [
         ["click", "#plan"],
         ["click", "#book"],
@@ -42,6 +45,47 @@
         ["visible", "#empty"],
         ["click", "#undo"],
         ["count", "#list label", 3]
+      ]
+    },
+    {
+      "id": "stars",
+      "path": "examples/file-desk/index.html",
+      "see": [
+        "h1"
+      ],
+      "steps": [
+        ["click", "footer [href=\"#search\"]"],
+        ["fill", "#search-box", "svg"],
+        ["text", "#matches", "共 2 項"],
+        ["click", "#results [data-file=bird]"],
+        ["text", "#filename", "燕鷗.svg"],
+        ["click", "#star"],
+        ["attribute", "#star", "aria-pressed", "true"],
+        ["click", "[data-page=preview] [href=\"#stars\"]"],
+        ["text", "#star-count", "已加星號 1 項"],
+        ["click", "#starred [data-file=bird]"],
+        ["click", "#locate"],
+        ["text", "#folder", "視覺素材"]
+      ]
+    },
+    {
+      "id": "restore",
+      "path": "examples/file-desk/index.html",
+      "see": [
+        "h1"
+      ],
+      "steps": [
+        ["click", "#plan"],
+        ["click", "#book"],
+        ["click", "#trash"],
+        ["click", "footer [href=\"#bin\"]"],
+        ["click", "[data-restore=book]"],
+        ["text", "#bin-count", "文章目錄.txt 已還原到提案文件。回收區共 1 項"],
+        ["click", "#back"],
+        ["click", "#undo"],
+        ["checked", "#plan", true],
+        ["checked", "#book", false],
+        ["text", "#total", "已選 1 項"]
       ]
     }
   ]

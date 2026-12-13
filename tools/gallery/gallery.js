@@ -50,7 +50,7 @@ if(catalog){
       const focus=frame||entry.states.find(s=>s.actions.includes(params.action))||entry.states.find(s=>s.id==='start')
       const next=new URLSearchParams({state:focus.id,device,return:saved.toString()})
       next.set('focus',entry.id)
-      for(const link of card.querySelectorAll('a'))link.href='details/'+entry.id+'.html#'+next
+      for(const link of card.querySelectorAll('.cover, h2 a'))link.href='details/'+entry.id+'.html#'+next
       for(const img of card.querySelectorAll('img')){
         const mobile=img.className==='mobile'
         img.src='previews/'+entry.id+'/'+focus.id+'/'+(mobile?'390x844':'1440x900')+'.png'

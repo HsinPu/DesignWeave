@@ -50,6 +50,27 @@ class ReleaseTests(unittest.TestCase):
                 self.assertRegex(name, r"^designweave/(SKILL\.md|LICENSE|(?:agents|assets|references|scripts)/[\w.-]+)$")
                 self.assertEqual(sha(archive.read(name)), expected[name.split("/", 1)[1]])
 
+    def test_sites_zip_is_portable_without_build_or_evaluation_files(self):
+        root = self.fresh()
+        entries = json.loads((root / SKILL / "assets/cases.json").read_bytes())["entries"]
+        with ZipFile(io.BytesIO(self.release[self.prefix + "-sites.zip"])) as archive:
+            expected = {"index.html", "site.js", "site.css", "previews/app.js", "previews/style.css"}
+            credits = archive.read("CREDITS.txt").decode()
+            for key in [case["id"] for case in entries]:
+                case = json.loads((root / "library/cases" / key / "case.json").read_bytes())
+                expected.update(key + "/" + name for name in case["files"])
+                expected.update(f"previews/{key}-{device}.webp" for device in ["mobile", "desktop"])
+                for credit in case["rights"]["credits"]:
+                    self.assertIn(key + "/" + credit, credits)
+            self.assertEqual(set(archive.namelist()), expected | {"LICENSE", "CREDITS.txt"})
+            for name in expected:
+                self.assertEqual(archive.read(name), (root / "examples" / name).read_bytes())
+            self.assertEqual(archive.read("LICENSE"), (root / "LICENSE").read_bytes())
+        view = root / "examples/previews"
+        (view / "tavola-mobile.webp").write_bytes((view / "forma-mobile.webp").read_bytes())
+        with self.assertRaisesRegex(ValueError, "Stale screenshot"):
+            build(root)
+
     def test_unexpected_file_and_changed_contents_stop_packaging(self):
         root = self.fresh()
         extra = root / SKILL / "private.txt"
@@ -69,7 +90,13 @@ class ReleaseTests(unittest.TestCase):
     def test_source_only_webp_paths_round_trip_without_text_normalization(self):
         root = self.fresh()
         assets = [p for p in self.manifest["source"] if p.endswith(".webp")]
-        self.assertEqual(len(assets), 2*11+3)
+        expected = set()
+        for path in (ROOT / "library/cases").glob("*/case.json"):
+            record = json.loads(path.read_bytes())
+            key = record["id"]
+            expected.update(f"examples/{key}/{name}" for name in record["files"] if name.endswith(".webp"))
+            expected.update(f"examples/previews/{key}-{device}.webp" for device in ["desktop", "mobile"])
+        self.assertEqual(set(assets), expected)
         for name in assets:
             self.assertEqual((ROOT / name).read_bytes(), (root / name).read_bytes())
         for name in ("examples/extra.webp", "examples/sunzip/unreviewed.webp", "docs/file.webp",

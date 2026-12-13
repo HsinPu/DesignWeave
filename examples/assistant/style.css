@@ -6,7 +6,7 @@ header{padding:17px 4.5%;border-bottom:1px solid #e0dfe7;background:#fff}
 .brand{font-size:21px;font-weight:bold}
 svg{width:36px}
 .badge{color:#49425d;font-size:14px;border-radius:24px;background:#eeecf6;padding:4px 14px}
-main{width:min(1190px,92%);margin:4vh auto;display:grid;grid-template-columns:27% 1fr;gap:4%}
+.workspace{width:min(1190px,92%);margin:4vh auto;display:grid;grid-template-columns:27% 1fr;gap:4%}
 aside{padding:32px 0;color:#534e6c}
 .tag{font-size:14px;font-weight:600;color:#6746bb;margin:0;letter-spacing:.08em}
 h1{font-size:clamp(21px,2.2vw,30px);color:#19122e;line-height:1.25;margin:10px 0}
@@ -35,7 +35,7 @@ textarea{display:block;resize:vertical;border:none;width:100%;padding:6px 0;marg
 :focus-visible{outline:3px solid #057d89;outline-offset:3px}
 @media(max-width:750px){
   header{padding:11px 5%}
-  main{display:block;margin:0 auto 12px}
+  .workspace{display:block;margin:0 auto 12px}
   section{min-height:0;padding:20px 5%;border-radius:14px}
   aside{padding:13px 3% 6px}
   h1{font-size:21px;margin:0 0 4px}
@@ -48,3 +48,36 @@ textarea{display:block;resize:vertical;border:none;width:100%;padding:6px 0;marg
   .right{max-width:95%;margin-bottom:1em}
   button{padding:9px 12px}
 }
+
+nav,footer,.task,.memo{display:flex;align-items:center;gap:24px}
+nav a,footer a,.shortcut,#task-link{color:#5136a0;text-decoration:none;font-size:15px}
+nav a[aria-current],a:hover{text-decoration:underline}
+.shortcut{display:inline-block;font-weight:600;margin:8px 0;padding:10px 0}
+.view{max-width:810px;width:92%;margin:5vh auto;min-height:66vh;padding:clamp(22px,4vw,60px);border-radius:20px;background:white;border:1px solid #dfdbea}
+.view h2{font-size:26px;margin-top:12px}
+.view p{line-height:1.9;color:#504867}
+.view input[type=search]{display:block;width:100%;background:#faf9fe;font:inherit;border:1px solid #bcb3d4;border-radius:10px;padding:12px;margin:8px 0 22px}
+.view details,.task,.memo{border-top:1px solid #dedbea;padding:14px 0;overflow-wrap:anywhere}
+.view details p{margin-top:4px}
+.view summary{padding:10px 0}
+.task{font-size:16px;cursor:pointer;color:inherit;gap:12px}
+.task:has(:checked){text-decoration:line-through;color:#696380}
+.task input{accent-color:#5734c9;width:19px;height:19px}
+.task b,footer small{margin-left:auto}
+.memo div{min-width:0;flex:1}
+.memo p{white-space:pre-line}
+progress{accent-color:#5937aa;width:100%}
+footer{width:min(1190px,92%);margin:30px auto;padding:20px 0;border-top:1px solid #dedbea;flex-wrap:wrap}
+#save,#retry{margin:4px 8px 4px 0}
+@media(max-width:760px){
+  .view{margin:16px auto;padding:22px 6%}
+  .badge{display:none}
+  .shortcut{font-size:14px;margin:0;padding:6px 0}
+  footer{gap:16px}
+  footer small{width:100%;margin:0}
+  .memo{align-items:flex-start;flex-direction:column;gap:6px}
+}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:22px 0 6px}
+.ideas button{text-align:left;background:#faf9fe;border:1px solid #e1dbf2;white-space:normal;line-height:1.7;padding:20px}
+.ideas small{display:block;margin-bottom:4px;letter-spacing:.06em}
+@media(max-width:750px){.ideas{gap:8px;margin:8px 0}.ideas button{padding:12px}.ideas small{font-size:13px}}

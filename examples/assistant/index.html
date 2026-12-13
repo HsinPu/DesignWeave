@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>流光筆記・整理助手</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="style.css">
 <script defer src="app.js"></script>
+  <script defer src="../site.js"></script>
 </head>
 <body>
 <header>
@@ -13,9 +15,11 @@
     <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 26Q6 2 16 13T36 11M4 33Q6 9 17 20T37 18" stroke="#5937aa" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
     流光筆記
   </div>
+  <nav aria-label="流光筆記" id="nav" data-nav><a href="#home">整理助手</a><a href="#library">筆記本</a><a href="#tasks">待辦清單</a><a href="#saved">整理紀錄</a></nav>
+    <button data-menu aria-expanded="false" aria-controls="nav" aria-label="導覽選單"></button>
   <span class="badge">離線示範</span>
 </header>
-<main>
+<main><div data-page="home" class="workspace">
   <aside>
     <p class="tag">筆記本　/　01</p>
     <h1>聲音散步企劃</h1>
@@ -25,12 +29,20 @@
       <div><b>01　籌備會議</b><p>小原負責週四試走河岸路線。</p></div>
       <div><b>02　器材清單</b><p>安和週五清點耳機與電池。</p></div>
     </details>
+    <a class="shortcut" href="#library">開啟筆記本 ↗</a>
   </aside>
   <section aria-label="模擬對話">
     <div class="conversation">
       <p class="right" id="question" hidden></p>
       <h2><span aria-hidden="true">✳</span> 整理助手</h2>
-      <p id="intro">想整理哪一段？試試「列出活動前的待辦」。</p>
+      <div id="intro">
+        <p>想整理哪一段？從本週的兩份筆記開始。</p>
+        <div class="ideas">
+          <button data-ask="河岸試走由誰負責？"><small>01　籌備會議</small>河岸試走由誰負責？　↘</button>
+          <button data-ask="週五要整理什麼？"><small>02　器材清單</small>週五要整理什麼？　↘</button>
+        </div>
+        <a class="shortcut" href="#tasks">直接查看兩項待辦　→</a>
+      </div>
       <article hidden>
         <p id="reply"></p>
         <p id="status" role="status"></p>
@@ -39,18 +51,47 @@
           <p id="citation">01 籌備會議・試走路線<br>02 器材清單・耳機與電池</p>
         </details>
         <button id="retry">↻　重新生成</button>
+        <button id="save" hidden>存到整理紀錄</button>
+        <a id="task-link" href="#tasks" hidden>查看待辦 →</a>
       </article>
     </div>
     <form>
       <label for="draft">你的草稿</label>
       <textarea id="draft" rows="2" maxlength="240" required>列出活動前的待辦</textarea>
       <div class="bar">
-        <small>固定示範回覆，僅保留最近一輪。</small>
+        <small>本機預設回覆，可另存本次整理。</small>
         <button id="send">送出 ↑</button>
         <button type="button" id="stop" hidden>■ 停止生成</button>
       </div>
     </form>
   </section>
+</div>
+<div data-page="library" data-title="筆記本" class="view" hidden>
+  <p class="tag">聲音散步企劃　/　筆記本</p><h2>活動筆記</h2>
+  <p>前兩份是整理助手的固定來源。私人便條只在這裡顯示，不會影響示範回覆。</p>
+  <label>搜尋內容<input type="search" id="search" placeholder="例如，河岸" maxlength="64"></label>
+  <div id="documents">
+    <details><summary>01　籌備會議</summary><p>週四傍晚集合。小原先試走河岸一圈，記下橋下的回聲、腳踏車鈴與水聲，再決定三個停留點。</p><a href="#home" data-ask="河岸試走由誰負責？">帶入提問　→</a></details>
+    <details><summary>02　器材清單</summary><p>週五由安和清點耳機、電池與錄音筆。六副耳機要分裝，備用電池集中放在藍袋。</p><a href="#home" data-ask="週五要整理什麼？">帶入提問　→</a></details>
+  </div>
+  <p id="hits" role="status"></p>
+  <form id="new-note"><label>追加私人便條<textarea rows="2" maxlength="240" id="note" required placeholder="只保留在目前頁面"></textarea></label>
+    <button>新增便條</button></form>
+</div>
+<div data-page="tasks" data-title="待辦清單" class="view" hidden>
+  <p class="tag">聲音散步企劃　/　執行</p><h2>待辦清單</h2>
+  <p>這兩筆工作來自籌備會議和器材清單，勾選就能更新進度。</p>
+  <progress id="progress" value="0" max="2" aria-label="任務完成數"></progress><p id="completed" role="status"></p>
+  <label class="task"><input type="checkbox">小原　試走河岸路線 <b>週四</b></label>
+  <label class="task"><input type="checkbox">安和　清點耳機與電池 <b>週五</b></label>
+  <a class="shortcut" href="#library">翻閱來源筆記　→</a>
+</div>
+<div data-page="saved" data-title="整理紀錄" class="view" hidden>
+  <p class="tag">聲音散步企劃　/　已保存</p><h2>整理紀錄</h2>
+  <p id="count" role="status"></p><div id="history"></div>
+  <a class="shortcut" href="#home">回到整理助手　→</a>
+</div>
 </main>
+<footer><a href="#home">流光筆記</a><a href="#tasks">待辦清單</a><a href="#saved">整理紀錄</a><small>重新整理會清空本機練習</small></footer>
 </body>
 </html>

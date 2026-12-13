@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-13",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 17,
+        "test": "reading"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "paper-isle",
+    "images": {
+      "event/1440x900.png": "fdc3b1e9fe6b92c9a460dd4da46faeb572cc0fcaca8aa898df18e9be4faa5537",
+      "event/390x844.png": "c64de9b920c323df6c1241a23424d80aab48235ef1b90c008b600f513835b577",
+      "reading/1440x900.png": "c627b8c45dc24663e47877588fb0b6fb10af2f912424951091f0213ff8712139",
+      "reading/390x844.png": "bdde54c537c8d7c9ecb7d0860519e55637bc30c237a5772173f7364f73b3ce6b",
+      "results/1440x900.png": "6a527f4769fdec0e1d2db75dc023b6f7ee810c0304fec6dacf8e15d5e9e6063a",
+      "results/390x844.png": "6a9904b0d5afcb785bb28a2689bcc93d94692f40109c995155bb319adfa72e03",
+      "shelf/1440x900.png": "50b59f28ab79b8e1d228119ed3b4d855ebbd75619461183b84d2d5a077e3b0ce",
+      "shelf/390x844.png": "31e355119154d80ea02f5797133d42bc60a04f1eecc25c63a4c72c39477a8b8f",
+      "start/1440x900.png": "5f32b05214dd0149c0b4602d389d3f7d5db95c632a6ce702c306af3313d6cc86",
+      "start/390x844.png": "c55da01adf596d0a26fd141616879a89af1fd937ca9e5d9ffd54a0074ca0eac6"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "c28d5c1419ee0a3628308bb9b60bae6a8fa31742b8702dd88ce97a47212d1bea",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

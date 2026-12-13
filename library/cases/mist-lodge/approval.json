@@ -7,8 +7,8 @@
         "test": "stay"
       },
       {
-        "steps": 9,
-        "test": "info"
+        "steps": 19,
+        "test": "itinerary"
       }
     ],
     "environment": {
@@ -19,14 +19,18 @@
     },
     "id": "mist-lodge",
     "images": {
-      "available/1440x900.png": "84ac0de32109be75372ca32c93612d668cfac8b5607e162d171af97fdefe835a",
-      "available/390x844.png": "18db0b2a433d6dd51846dc57539af4c589f00bb00a4abed96f02162f09929b4e",
-      "done/1440x900.png": "8f99cf7e980a76eba75cafd0569ae8798bdb95b94b4f1767d68c159b8c83f2e0",
-      "done/390x844.png": "b0ef9913339020f6e40ea74e6d0ae5414d94e9009dd68ffa2a2013ed1dd6121d",
-      "start/1440x900.png": "2ad859099204ee528eba1cbe89a4ec8c7f6385da51a08a2330f1d1cb413dd4d2",
-      "start/390x844.png": "95b4eff28d9868b1d451a1b9273aa182809119ea40f3845fa42fa16043164d5a",
-      "unavailable/1440x900.png": "61581a9a8ff17c18b06c088dc84c3473feff6bf403eb852f26ff6e9fcc2a0677",
-      "unavailable/390x844.png": "faca962bd393e9f6630b88d3b824dfeef4405f45ac965555858500e2bc2465d4"
+      "available/1440x900.png": "a06351912c599c6bb9fb325de8336c32263343ddae9e6af4079acc9f98725da5",
+      "available/390x844.png": "61cad49ca48e8d1f3330e165e1a1bd848fb9b5bc04929955a8e7abef383e98b5",
+      "done/1440x900.png": "cd1e07f5455de208ceea5a024565625bb2e914f139e4f652b82641c947ec57b8",
+      "done/390x844.png": "873b6acb93342af5eaa816e9ac1e61d27876958f5be90cf45a008ee5e394cdff",
+      "itinerary/1440x900.png": "4cd87935308155bf89173a5448b1d7c17c5d67300c53efe0e458a098f8a156b7",
+      "itinerary/390x844.png": "a77a522db771848530b188da31b9b9dff2e00732a1f238b6c39272e03d9c1ef5",
+      "rooms/1440x900.png": "9bb1fced7bad4271c9bea7fa658e49d8dc501bb4f8ab19c90f22035f736c7f75",
+      "rooms/390x844.png": "1278d2cb832a40059a3270a5e53ba096c6129bfe86aebbc00b515c9b056edb67",
+      "start/1440x900.png": "2bb97da3fc2b82e98f112554bad1a9aa8ab7352714579e703837b006faca69bc",
+      "start/390x844.png": "ce40394ef16ff3eeb904699b929844f0df57a5a1eb60b4c41db2f900c18f6d14",
+      "unavailable/1440x900.png": "dcc0d6e9f346b6a7d7eccb430ec155cc02393902db20ea5ea805a43cad74055d",
+      "unavailable/390x844.png": "8abaffd508b1f8af9ec4f2cb06417a93ac6a20104596492fc7fd8150cee2f0b7"
     },
     "sizes": [
       [
@@ -46,8 +50,8 @@
         1024
       ]
     ],
-    "source": "8eb69157ae91d2ee9316f438dca037eaa260742b16c45d7028e6d2e287271a50",
-    "version": "1.0.1"
+    "source": "0a2d8c806ddde71e8d86ed4b61889ead6bb8c72f269d3f3f93cee8ed410db4ec",
+    "version": "1.1.0"
   },
-  "reviewer": "Codex (AI), Chromium screenshot and interaction review"
+  "reviewer": "Codex - local Chromium desktop and mobile review"
 }

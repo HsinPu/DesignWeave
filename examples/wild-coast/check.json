@@ -1,0 +1,36 @@
+{
+  "files": ["examples/wild-coast/index.html", "examples/wild-coast/style.css", "examples/wild-coast/app.js", "examples/wild-coast/hero.webp", "examples/wild-coast/plates.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "walk",
+      "path": "examples/wild-coast/index.html",
+      "see": [
+        ".coast"
+      ],
+      "steps": [
+        ["click", ".lead a"],
+        ["select", "#land", "稜線"],
+        ["select", "#hours", "60"],
+        ["text", "#matches", "沒有符合的步道，試著放寬時間或重設條件。"],
+        ["click", "#reset"],
+        ["click", "#index [href=\"#bluff\"]"],
+        ["visible", "[data-page=bluff] .profile"],
+        ["click", "[data-trail=bluff]"],
+        ["click", "[data-page=bluff] [href=\"#rail\"]"],
+        ["click", "[data-trail=rail]"],
+        ["click", "[data-page=rail] [href=\"#plan\"]"],
+        ["click", "[data-up=\"1\"]"],
+        ["text", ".trip:first-child a", "1　蕨林舊線"],
+        ["text", "#totals", "合計 10.2 km　↑ 530 m　5 小時 20 分"],
+        ["click", ".trip:first-child button"],
+        ["text", "#totals", "合計 6.8 km　↑ 420 m　3 小時 40 分"],
+        ["click", "[data-page=plan] [href=\"#gear\"]"],
+        ["click", "#kit label:first-child"],
+        ["fill", "#extra", "相機"],
+        ["click", "#add-item button"],
+        ["text", "#packed", "已整理 1 / 7 件"]
+      ]
+    }
+  ]
+}

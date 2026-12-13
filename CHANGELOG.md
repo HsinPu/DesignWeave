@@ -2,6 +2,12 @@
 
 版本依 SemVer 管理。以下日期使用臺北時間，僅記錄本機版本，未上傳套件服務。
 
+## 1.7.0 · 2026-12-13
+
+- 新增 [Tavola](examples/tavola/index.html)、[野岸](examples/wild-coast/index.html)、[FORMA](examples/forma/index.html) 和[紙上島](examples/paper-isle/index.html)。原有 11 案也補上內頁、導覽及跨頁操作。
+- [風格圖鑑](examples/index.html)可開啟 15 個網站與工作區，共 82 個頁面視圖、41 個內頁捷徑和 30 張整頁預覽。另提供解壓即用的 `-sites.zip`。
+- 案例庫 1.3.1 收錄 100 個狀態、200 張桌機與手機截圖。共用導覽與樣式納入各案校驗。完整案例 ZIP 容量上限調整為 96 MiB，單檔及解壓總量上限不變。精簡 Skill 維持純文字與選用查詢。
+
 ## 1.6.0 · 2026-12-13
 
 - 新增[風格圖鑑](examples/index.html)，README 與規劃頁直接展示實際截圖。支援分類、手機與桌面切換、放大及鍵盤翻頁。

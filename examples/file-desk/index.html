@@ -4,16 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>分格・素材庫</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="style.css">
 <script defer src="app.js"></script>
+  <script defer src="../site.js"></script>
 </head>
 <body>
 <header>
   <strong><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 4h11l4 4h13v20H2Z" fill="#6193ff"/><path d="M2 13h28v15H2Z" fill="#b8d6ff"/></svg> 分格 <span>/</span> 素材庫</strong>
+  <nav aria-label="工作區" id="nav" data-nav><a href="#home">檔案總管</a><a href="#search">搜尋</a><a href="#stars">星號</a><a href="#bin">回收區</a></nav>
+    <button data-menu aria-expanded="false" aria-controls="nav" aria-label="導覽選單"></button>
   <span class="local">本機示範</span>
 </header>
 <main>
-  <nav aria-label="切換資料夾">
+<div class="desk" data-page="home">
+  <nav class="folders" aria-label="切換資料夾">
     <h2>工作區</h2>
     <button data-folder="drafts" aria-pressed="true">提案文件 <span>3</span></button>
     <button data-folder="files" aria-pressed="false">視覺素材 <span>3</span></button>
@@ -21,7 +26,7 @@
   <section aria-labelledby="folder">
     <p class="crumb">北岸刊物　/　2026</p>
     <h1 id="folder">提案文件</h1>
-    <div class="legend"><span>名稱</span><span>大小</span></div>
+    <div class="legend"><span>名稱</span><span>大小　／　開啟檔案</span></div>
     <div id="list"></div>
     <p id="empty" hidden>這個資料夾目前沒有檔案。</p>
   </section>
@@ -36,14 +41,40 @@
     </div>
     <small>僅操作虛構檔名。重新整理即可重設。</small>
   </aside>
+</div>
+<section data-page="search" data-title="搜尋素材" class="view" hidden>
+  <p class="crumb">北岸刊物　/　全部資料夾</p><h2>尋找檔案</h2>
+  <input type="search" id="search-box" placeholder="輸入檔名或副檔名，例：svg" aria-label="搜尋檔案" maxlength="60">
+  <p id="matches" role="status"></p><div id="results"></div>
+</section>
+<section data-page="preview" data-title="預覽檔案" class="view" hidden>
+  <p class="crumb" id="meta"></p><h2 id="filename"></h2>
+  <div id="preview"></div>
+  <button id="star" aria-pressed="false">☆ 加入星號</button>
+  <a href="#stars">星號清單</a><a id="locate" href="#home">開啟所在資料夾　→</a>
+</section>
+<section data-page="stars" data-title="星號清單" class="view" hidden>
+  <p class="crumb">北岸刊物　/　常用素材</p><h2>星號清單</h2>
+  <p id="star-count"></p><div id="starred"></div>
+  <a href="#search">搜尋其他檔案　→</a>
+</section>
+<section data-page="bin" data-title="回收區" class="view" hidden>
+  <p class="crumb">北岸刊物　/　暫存</p><h2>回收區</h2>
+  <p id="bin-count" role="status"></p><div id="removed"></div>
+  <a href="#home" id="back">← 返回檔案總管</a>
+</section>
 </main>
+<footer><a href="#search">搜尋所有檔案</a><a href="#stars">星號清單</a><a href="#bin">查看回收區</a></footer>
 <template>
+<div class="file">
   <label>
     <input type="checkbox">
     <span class="ext" aria-hidden="true"></span>
     <span class="name"></span>
     <span class="size"></span>
   </label>
+  <a href="#preview">預覽</a>
+</div>
 </template>
 </body>
 </html>

@@ -28,6 +28,22 @@ class LibraryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "WebP"):
             approved(self.root, selected=["sunzip"])
 
+    def test_shared_navigation_and_plates_belong_to_the_approved_source(self):
+        for name in ["site.css", "site.js"]:
+            path = self.root / "examples" / name
+            original = path.read_bytes()
+            path.write_bytes(original + b" ")
+            for key in ["tavola", "filters"]:
+                with self.assertRaisesRegex(ValueError, "stale evidence"):
+                    approved(self.root, selected=[key])
+            path.write_bytes(original)
+        case = self.root / "library/cases/mist-lodge/case.json"
+        record = load(case)
+        record["rights"]["credits"] = record["rights"]["credits"][:1]
+        case.write_bytes(encode(record))
+        with self.assertRaisesRegex(ValueError, "artwork credit"):
+            approved(self.root, selected=["mist-lodge"])
+
     def test_preview_lists_must_correspond_to_approved_start_screens(self):
         from tools.previews import process
         process(root=self.root)

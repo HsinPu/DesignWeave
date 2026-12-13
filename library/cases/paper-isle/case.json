@@ -1,0 +1,137 @@
+{
+  "avoidWhen": "跨裝置同步、受限制出版品、真實報名、會員或需要遠端書庫。",
+  "check": "check.json",
+  "design": {
+    "layout": "以海上書店插畫與標題分欄，書封引導到每篇獨立的閱讀頁。",
+    "motion": "手動翻頁，到邊界時把焦點移到仍可用的方向。",
+    "palette": "暖黃紙色、海軍藍、柿紅與薄荷綠呼應書封。",
+    "reason": "每一篇有可收藏的頁碼，書架同時提供接續閱讀及移除。",
+    "spacing": "書架橫列顯示續讀位置，手機選書改為一列一本。",
+    "type": "標題用粗無襯線字，試讀內文改用明體與雙倍行高。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "illustrated-bookshop",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "hero.webp",
+    "plates.webp"
+  ],
+  "id": "paper-isle",
+  "industry": "publishing",
+  "locale": "zh-Hant-TW",
+  "page": "bookshelf",
+  "rights": {
+    "credits": [
+      "hero.webp · OpenAI imagegen 生成示意圖",
+      "plates.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".opening"
+      ],
+      "expect": "首頁提供三本原創短篇與週末共讀入口。",
+      "id": "start",
+      "patterns": [
+        "illustrated-shop"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "reading"
+    },
+    {
+      "actions": [
+        "search-books"
+      ],
+      "assert": [
+        "text",
+        "#result",
+        "共 1 本書"
+      ],
+      "expect": "輸入郵差後只顯示對應短篇。",
+      "id": "results",
+      "patterns": [
+        "book-by-name"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "reading"
+    },
+    {
+      "actions": [
+        "read-sample"
+      ],
+      "assert": [
+        "text",
+        "[data-page=ferry] .turns b",
+        "2 / 3"
+      ],
+      "expect": "收藏後翻到第三頁前，頁碼顯示第二頁。",
+      "id": "reading",
+      "patterns": [
+        "short-fiction"
+      ],
+      "source": "app.js",
+      "step": 7,
+      "test": "reading"
+    },
+    {
+      "actions": [
+        "save-page"
+      ],
+      "assert": [
+        "text",
+        "#message",
+        "收藏了 1 本書。打開就能繼續讀。"
+      ],
+      "expect": "書架顯示收藏的短篇與接續頁碼。",
+      "id": "shelf",
+      "patterns": [
+        "local-shelf"
+      ],
+      "source": "app.js",
+      "step": 9,
+      "test": "reading"
+    },
+    {
+      "actions": [
+        "join-reading"
+      ],
+      "assert": [
+        "text",
+        "#booking",
+        "已模擬報名　4 月 24 日 · 旅行的顏色"
+      ],
+      "expect": "共讀會票券顯示場次，保留取消按鈕。",
+      "id": "event",
+      "patterns": [
+        "reading-event"
+      ],
+      "source": "app.js",
+      "step": 15,
+      "test": "reading"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "warm",
+    "split",
+    "illustrated"
+  ],
+  "task": "搜尋書名、翻頁試讀，收藏後從書架接續閱讀，也能報名共讀。",
+  "title": "紙上島・海邊書店",
+  "useWhen": "書店希望試讀與書架共用頁碼，並串起實體活動的模擬報名。",
+  "version": "1.0.0"
+}

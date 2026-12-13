@@ -7,12 +7,12 @@ import subprocess
 if __package__:
     from .case_paths import direct_path
     from .library import ROOT, approved, check, encode, load, read, sha
-    from .looks import LOOKS, ordered, swatches
+    from .looks import LOOKS, ordered, shortcuts, swatches
     from .web_image import inspect_webp
 else:
     from case_paths import direct_path
     from library import ROOT, approved, check, encode, load, read, sha
-    from looks import LOOKS, ordered, swatches
+    from looks import LOOKS, ordered, shortcuts, swatches
     from web_image import inspect_webp
 
 SIZES = {"desktop": (1440, 900), "mobile": (390, 844)}
@@ -27,6 +27,7 @@ def render(rows, version):
         key = row["id"]
         group, style, _ = LOOKS[key]
         title = escape(row["title"])
+        visit = "開啟工作區" if group == "工作介面" else "進入網站"
         images = []
         for mode, label in NAMES.items():
             src = f'previews/{key}-{mode}.webp'
@@ -35,7 +36,8 @@ def render(rows, version):
         cards.append(f"""<article data-case="{key}" data-category="{group}">
 <a class="shot" href="previews/{key}-desktop.webp" aria-label="放大{title}截圖">{''.join(images)}</a>
 <div class="info"><p>{style}{swatches(key)}</p>
-<h2><a class="open" href="{key}/index.html">{title}<span aria-hidden="true">↗</span></a></h2></div>
+<h2><a class="open" href="{key}/index.html">{title}<span>{visit} ↗</span></a></h2>
+{shortcuts(key)}</div>
 <noscript><a href="previews/{key}-mobile.webp">手機截圖</a></noscript>
 </article>""")
     return f"""<!doctype html>
@@ -56,7 +58,7 @@ def render(rows, version):
 <span>案例庫　{escape(version)}</span>
 </div></header>
 <main class="wrap">
-<div class="intro"><h1>風格圖鑑</h1><p>點截圖放大，點作品名稱開啟互動範例。</p></div>
+<div class="intro"><h1>風格圖鑑</h1><p>{len(rows)} 個網站與工作區。點截圖看整頁，也可以直接開啟作品或內頁。</p></div>
 <div class="tools enhanced">
 <div class="groups" role="group" aria-label="案例分類"><button data-group="" aria-pressed="true">全部</button>{filters}</div>
 <div class="devices" role="group" aria-label="預覽裝置">
@@ -66,14 +68,14 @@ def render(rows, version):
 <p class="sr" id="match" role="status">共 {len(rows)} 個案例</p>
 <div class="grid">{''.join(cards)}</div>
 </main>
-<footer class="wrap">Chromium 實際截圖　·　霧棲山居、SUNZIP、Nightwave 的主視覺由 AI 生成　·　所有範例在本機執行</footer>
+<footer class="wrap">Chromium 整頁實拍　·　部分示意圖由 OpenAI imagegen 生成　·　資料與交易均為本機示範</footer>
 <dialog aria-labelledby="detail">
 <div class="bar"><h2 id="detail" aria-live="polite"></h2>
 <button id="toggle" type="button"></button><button id="close" aria-label="關閉預覽" autofocus>×</button></div>
-<div class="frame"><img id="picture" alt=""></div>
+<div class="frame" role="region" aria-label="完整截圖" tabindex="0"><img id="picture" alt=""></div>
 <div class="bar"><button id="previous" aria-label="上一個案例">←</button>
 <span id="index"></span><button id="next" aria-label="下一個案例">→</button>
-<a id="visit">操作範例 ↗</a></div></dialog>
+<a id="visit">開啟作品 ↗</a></div></dialog>
 </body></html>
 """.encode()
 

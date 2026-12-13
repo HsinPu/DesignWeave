@@ -1,14 +1,14 @@
 {
-  "files": ["examples/team-setup/index.html", "examples/team-setup/style.css", "examples/team-setup/app.js"],
-  "sizes": [
-    [390, 844],
-    [1440, 900]
-  ],
+  "files": ["examples/team-setup/index.html", "examples/team-setup/style.css", "examples/team-setup/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
   "cases": [
     {
       "id": "onboard",
       "path": "examples/team-setup/index.html",
-      "see": ["header", "h1"],
+      "see": [
+        "header",
+        "h1"
+      ],
       "steps": [
         ["visible", "#empty"],
         ["click", "[value=\"周盈\"]"],
@@ -30,6 +30,31 @@
         ["click", "#restart"],
         ["checked", "[value=\"周盈\"]", false],
         ["visible", "#empty"]
+      ]
+    },
+    {
+      "id": "members",
+      "path": "examples/team-setup/index.html",
+      "see": [
+        "h1"
+      ],
+      "steps": [
+        ["click", "#next"],
+        ["click", "#invite"],
+        ["click", "#done a"],
+        ["text", "#stats", "已加入 1 人　·　待接受 1 人"],
+        ["click", ".accept"],
+        ["text", "#stats", "已加入 2 人　·　待接受 0 人"],
+        ["select", "#account", "viewer"],
+        ["visible", "#members-list select:disabled"],
+        ["select", "#account", "owner"],
+        ["select", "#members-list select", "編輯者"],
+        ["text", "#message", "將江岑改為編輯者"],
+        ["click", "footer [href=\"#activity\"]"],
+        ["count", "#log p", 4],
+        ["click", "[data-page=activity] a"],
+        ["click", "#members-list .soft"],
+        ["text", "#stats", "已加入 1 人　·　待接受 0 人"]
       ]
     }
   ]

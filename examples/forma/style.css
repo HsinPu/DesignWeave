@@ -1,0 +1,86 @@
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,ul,ol{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;padding:0;border:0}
+a{color:inherit;text-decoration:none}
+.plate::before{background-image:url("plates.webp")}
+:root{--ink:#21211f;--paper:#f8f8f5;--accent:#ad4319;--menu-bg:var(--paper)}
+body{margin-inline:3.8vw;background:var(--paper);color:var(--ink);font:16px/1.75 Arial,"Microsoft JhengHei",sans-serif}
+header,footer,.logo,nav,.filters,.mast,figcaption,.cta,.steps article,.listing{display:flex;align-items:center;gap:clamp(20px,4vw,80px)}
+header,footer{border-bottom:1px solid #888880;padding:24px 0;font-size:14px}
+.logo{font:700 23px/1 Arial;letter-spacing:-.065em;gap:10px;margin-right:auto}
+.logo i{width:29px;height:24px;display:inline-block;background:linear-gradient(to bottom,var(--ink) 0 20%,transparent 20% 38%,var(--ink) 38% 60%,transparent 60% 80%,var(--ink) 80%);clip-path:polygon(0 0,100% 0,100% 22%,77% 22%,77% 68%,51% 68%,51% 100%,0 100%)}
+a:hover,nav a[aria-current],button:hover{color:var(--accent)}
+.hello{border-bottom:1px solid}
+.mast{justify-content:space-between;padding:2.4vw 0 3.3vw}
+h1{font:500 20.3vw/.82 Arial,sans-serif;letter-spacing:-.088em;margin-left:-.068em}
+.mast b{font-weight:600;font-size:clamp(16px,1.5vw,27px);letter-spacing:.11em}
+.mast p{font-size:clamp(13px,1.1vw,22px);line-height:1.3;margin-top:1vw}
+.cover img,.cover .plate{width:100%;display:block;object-fit:cover;height:clamp(330px,37vw,800px)}
+.cover .plate:before{inset:-12% 0}
+figcaption{font-size:15px;border-bottom:1px solid;padding:10px 0}
+figcaption>div{margin-left:auto;display:flex;gap:12px}
+figcaption button{width:48px;height:44px;font:32px/1 Arial}
+small,figcaption>span{font:14px/1.4 "Courier New",monospace}
+.statement,.pair,.duo{display:grid;grid-template-columns:1fr 1fr;gap:5vw}
+.statement{grid-template-columns:31% 1fr;padding:9vw 0}
+.statement small{padding-top:12px}
+.statement p,.inside p{max-width:36em;line-height:2.1;margin:1em 0;color:#52534d}
+h2{font:400 clamp(32px,3.6vw,70px)/1.4 "Microsoft JhengHei",sans-serif;letter-spacing:-.04em}
+.more{display:table;padding:12px 0 6px;margin-top:18px;border-bottom:1px solid}
+.duo{gap:2vw}
+.duo .plate{margin-bottom:18px}
+.duo a+a{margin-top:8vw}
+.cta{margin:8vw 0;justify-content:space-between;border-block:1px solid;padding:3.2vw 0;font-size:clamp(28px,4vw,72px)}
+.cta span{font-size:clamp(14px,1.6vw,28px)}
+footer{border-top:1px solid;border-bottom:none;padding:44px 0;flex-wrap:wrap}
+.inside{min-height:74vh;padding:6vw 0}
+.inside h2{font-size:clamp(44px,6vw,114px);margin:16px 0 4vw}
+.filters{gap:24px;flex-wrap:wrap;margin-bottom:30px}
+.filters button{min-height:44px;border-bottom:1px solid transparent}
+.filters [aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.listing{padding:2vw 0;border-top:1px solid #999}
+.listing .plate{width:27%}
+.listing strong{font-size:clamp(23px,2.4vw,48px);font-weight:500}
+.listing span:last-child{margin-left:auto}
+.pair{grid-template-columns:1.3fr 1fr;align-items:start}
+.pair h3,h3{font-size:clamp(24px,2.1vw,40px);font-weight:400}
+dl{display:grid;grid-template-columns:24% 1fr;margin-block:56px}
+dt,dd{margin:0;border-top:1px solid #ccc;padding:18px 0;white-space:pre-line}
+.steps article{padding:32px 0;border-top:1px solid #aaa}
+.steps h3{flex:1}
+.steps p{width:46%}
+.brief{grid-template-columns:1fr 1fr;gap:10vw}
+.brief p{margin-top:0}
+form label{display:block;margin-bottom:24px}
+form :is(select,input,textarea){display:block;width:100%;border:0;background:transparent;border-bottom:1px solid;padding:14px 0;border-radius:0}
+form #hint{color:#9c2511}
+.primary{padding:15px 38px;background:var(--ink);color:white}
+.primary:hover{background:var(--accent);color:white}
+@media(max-width:760px){
+  body{margin-inline:5%}header{padding:10px 0;gap:10px}
+  .logo{font-size:20px;gap:6px}.logo i{width:22px;height:19px}
+  .mast{display:block;padding:26px 0 22px}
+  h1{font-size:28vw}
+  .mast div{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+  .mast b{font-size:14px}
+  .mast p{margin-top:0;font-size:12px}
+  .cover img,.cover .plate{height:clamp(320px,48svh,510px);object-position:72% center}
+  .cover .plate:before{inset:0 -32%}
+  figcaption{gap:6px;flex-wrap:wrap}
+  figcaption a{order:3;width:100%}
+  .statement,.inside{padding:52px 0}
+  .statement,.pair,.duo,.brief{grid-template-columns:1fr;gap:24px}
+  .cta{padding:24px 0;margin:48px 0;gap:12px}
+  .inside h2{font-size:36px;margin-bottom:26px}
+  .listing,.steps article{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:24px 0}
+  .listing .plate,.listing span:last-child,.steps p{grid-column:1/-1;width:100%}
+  .listing span:last-child{order:3}
+  .listing .plate{order:2}
+  .filters{gap:12px;font-size:14px}
+  .steps p{margin:0}
+  dl{grid-template-columns:35% 1fr}
+  header+main .pair>div+div{width:100%}
+  footer .logo{width:100%}
+  footer span{width:100%;order:4}
+}

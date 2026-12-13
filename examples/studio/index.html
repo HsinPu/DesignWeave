@@ -4,15 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>小暑花房・花藝服務</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="style.css">
 <script defer src="app.js"></script>
+  <script defer src="../site.js"></script>
 </head>
 <body>
 <header>
-  <strong><span aria-hidden="true">✳</span> 小暑花房</strong>
-  <nav><a href="#services">花藝服務</a><a href="#contact">洽詢花房 ↘</a></nav>
+  <a class="brand" href="#home"><strong><span aria-hidden="true">✳</span> 小暑花房</strong></a>
+  <nav aria-label="網站導覽" id="nav" data-nav><a href="#services">花藝服務</a><a href="#gallery">花作選集</a><a href="#visit">走進花房</a><a href="#estimate">費用試算</a><a href="#contact">洽詢花房 ↘</a></nav>
+    <button data-menu aria-expanded="false" aria-controls="nav" aria-label="導覽選單"></button>
 </header>
 <main>
+<div data-page="home">
   <section class="hero">
     <div>
       <p class="tag">HSIAO SHU &nbsp; / &nbsp; FLORAL STUDIO</p>
@@ -63,6 +67,13 @@
       <p>沿著菜單的時序鋪陳枝葉。避開香氣太濃的花材，把高度留在視線之下，讓同桌的人能看見彼此。含到場佈置與撤場。</p>
       <a href="#contact" data-kind="table">洽詢餐桌 ↘</a>
     </article>
+    <article><h3>季節花束</h3><p>以當週市場最適合的花材綁束，搭配手寫小卡與提袋，可在花房取件。</p><a href="#contact" data-kind="bouquet">洽詢花束 ↘</a></article>
+    <div class="flowers">
+      <a href="#gallery" data-see="0"><span class="plate" role="img" aria-label="陽光下的橘白花與陶瓶"></span>本月週花　↗</a>
+      <a href="#gallery" data-see="1"><span class="plate b" role="img" aria-label="長桌上的洋甘菊"></span>長桌花景　↗</a>
+      <a href="#gallery" data-see="2"><span class="plate c" role="img" aria-label="粉橘手綁花束"></span>季節花束　↗</a>
+    </div>
+    <a href="#estimate" class="line">先試算花藝費用　→</a>
   </section>
   <section id="contact" tabindex="-1">
     <div>
@@ -72,8 +83,8 @@
     </div>
     <form novalidate autocomplete="off">
       <label for="kind">想了解的服務</label>
-      <select id="kind"><option value="weekly">空間週花</option><option value="table">餐桌佈置</option></select>
-      <label for="place">場地名稱</label>
+      <select id="kind"><option value="weekly">空間週花</option><option value="table">餐桌佈置</option><option value="bouquet">季節花束</option></select>
+      <p id="quote-note"></p><label for="place">場地名稱</label>
       <input id="place" maxlength="36" required placeholder="例如 南風小館">
       <label for="idea">場地與需求</label>
       <textarea id="idea" maxlength="240" required rows="3" placeholder="例如 二樓長桌，八人晚餐"></textarea>
@@ -82,7 +93,31 @@
       <p id="result" role="status"></p>
     </form>
   </section>
-</main>
-<footer>小暑花房　／　台南 &nbsp; <a href="#">回頁首 ↑</a></footer>
+</div>
+<section data-page="gallery" class="sub" data-title="花作選集" hidden>
+  <p class="tag">THE FLOWER ARCHIVE</p><h2>一間屋子，一束花。</h2>
+  <div class="tabs" aria-label="花藝作品" role="group"><button data-pick="0">空間週花</button><button data-pick="1">餐桌佈置</button><button data-pick="2">季節花束</button></div>
+  <div class="detail"><div id="picture" class="plate" role="img"></div>
+    <div><p class="tag" id="month"></p><h3 id="title"></h3><p id="description"></p><p id="care"></p><a id="quote" class="line" href="#estimate">試算這個方案　↗</a></div>
+  </div>
+</section>
+<section data-page="estimate" class="sub" data-title="費用試算" hidden>
+  <p class="tag">YOUR PLAN</p><h2>這次想怎麼佈置？</h2>
+  <div class="detail">
+    <div><h3>花材與服務</h3><p>空間週花每週 1,800 元，餐桌佈置每桌 3,600 元，花束每束 1,200 元。佈置含市區到場，花束限自取。</p><p>試算金額僅供示範。將方案帶入洽詢時，原先填寫的場地與補充文字會保留。</p></div>
+    <div class="estimate"><label>服務類別<select id="service"><option>空間週花</option><option>餐桌佈置</option><option>季節花束</option></select></label>
+      <label><span id="unit">週數</span><select id="amount"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+      <h3 id="budget" aria-live="polite"></h3><a class="line" href="#contact" id="carry">帶入洽詢　↗</a>
+    </div>
+  </div>
+</section>
+<section data-page="visit" class="sub" data-title="走進花房" hidden>
+  <p class="tag">OUR STUDIO　/　TAINAN</p><h2>來花房坐坐。</h2>
+  <div class="detail"><div class="plate d" role="img" aria-label="花桶和綠磁磚圍繞著木門"></div><div>
+    <h3>老屋裡的一張長桌</h3><p>長桌上一半在修剪枝葉，另一半是留給客人的座位。帶上空間照片或一小塊桌布，我們可以一起把花器擺上去試試看。</p>
+    <p>週三至週六 11:00 – 18:00<br>台南市小暑巷 6 號 · 虛構店址</p><a href="#contact" class="line">和我們聊聊　↗</a>
+  </div></div>
+</section></main>
+<footer><a href="#home">小暑花房　／　台南</a><a href="#gallery">花作選集</a><a href="#visit">走進花房</a><a href="#estimate">試算費用</a></footer>
 </body>
 </html>

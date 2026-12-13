@@ -1,6 +1,10 @@
 """Presentation order, visible style names and representative colors for both galleries."""
 # Group, style, three swatches. These labels do not change task ranking.
 LOOKS = {
+    "tavola": ("本期新作", "義式餐桌", ("8b2019", "fff5df", "c75b31")),
+    "wild-coast": ("本期新作", "戶外紀實", ("102422", "d4ff54", "f2f3eb")),
+    "forma": ("本期新作", "建築編輯", ("21211f", "ad4319", "f8f8f5")),
+    "paper-isle": ("本期新作", "紙本拼貼", ("113775", "fff7dc", "bf371d")),
     "mist-lodge": ("影像主視覺", "山林攝影", ("183c31", "e0ad69", "faf8ee")),
     "sunzip": ("影像主視覺", "普普撞色", ("fcec9e", "ff8918", "103499")),
     "night-wave": ("影像主視覺", "霓虹光影", ("09091a", "6766e7", "d3b4ff")),
@@ -13,6 +17,32 @@ LOOKS = {
     "filters": ("工作介面", "密集表格", ("172b42", "006452", "f5f6f3")),
     "team-setup": ("工作介面", "分步導覽", ("173650", "86d4c6", "e6f5f2")),
 }
+
+
+# Useful entry points that work in a fresh tab without prior session data.
+VISITS = {
+    "tavola": {"menu": "今日菜單", "kitchen": "小館故事", "reserve": "預約座位"},
+    "wild-coast": {"routes": "找步道", "bluff": "青岬稜線", "gear": "裝備清單"},
+    "forma": {"works": "作品索引", "house": "海光宅", "brief": "洽談專案"},
+    "paper-isle": {"books": "本月選書", "ferry": "短篇試讀", "events": "共讀活動"},
+    "mist-lodge": {"rooms": "比較客房", "table": "山中食堂", "walk": "林間散步"},
+    "sunzip": {"mixes": "調飲實驗室", "faq": "配送問答"},
+    "night-wave": {"catalog": "曲庫", "queue": "播放佇列", "studio": "製作手記"},
+    "exhibition": {"guide": "展間導覽", "visit": "參觀資訊"},
+    "folio": {"about": "創作者", "edition": "版畫選集", "brief": "委託創作"},
+    "studio": {"gallery": "花作選集", "estimate": "費用試算", "visit": "走進花房"},
+    "market-cart": {"cup": "赤土線紋杯", "clay": "製作日誌", "care": "保養與取貨"},
+    "file-desk": {"search": "搜尋素材", "preview": "文件預覽", "bin": "回收區"},
+    "assistant": {"library": "筆記本", "tasks": "待辦清單"},
+    "filters": {"detail": "訂單明細", "stores": "門市報表"},
+    "team-setup": {"members": "團隊名單", "permissions": "權限說明", "activity": "活動紀錄"},
+}
+
+
+def shortcuts(key, prefix=""):
+    links = "".join(f'<a href="{prefix}{key}/index.html#{view}">{label}</a>'
+                    for view, label in VISITS[key].items())
+    return f'<div class="shortcuts">{links}</div>'
 
 
 def ordered(rows):

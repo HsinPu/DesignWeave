@@ -5,17 +5,17 @@ body{display:flex;min-height:100vh;min-height:100svh;flex-direction:column;backg
 button{cursor:pointer;background:transparent;color:inherit;font:700 16px/1.4 Arial,"Microsoft JhengHei",sans-serif;border:0;min-height:44px;padding:0}
 button:focus-visible{outline:3px solid #a52409;outline-offset:4px}
 button:hover{text-decoration:underline;text-underline-offset:4px}
-header,.brand,#cart,.primary,.options,#items>div,footer{display:flex;align-items:center}
-header,main{width:min(89%,1450px);margin-inline:auto}
+header,.brand,#cart,.primary,.options,#items>div,.ticker{display:flex;align-items:center}
+header,.lead{width:min(89%,1450px);margin-inline:auto}
 header{gap:36px;padding:22px 0 18px;border-bottom:2px solid}
-.brand,.micro,h1,footer{font-family:"Arial Black",Impact,Arial,sans-serif;font-weight:1000}
+.brand,.micro,h1,.ticker{font-family:"Arial Black",Impact,Arial,sans-serif;font-weight:1000}
 .brand{margin-right:auto;font-size:34px;line-height:1;letter-spacing:-.075em;font-style:italic;gap:8px;transform:rotate(-4deg)}
 .brand svg{fill:currentColor;width:48px;transform:rotate(-10deg)}
 .smile{stroke:var(--butter);stroke-width:3;stroke-linecap:round;fill:none}
 #cart,.options button{gap:10px;border:2px solid;border-radius:40px;padding:6px 20px}
 #cart svg{width:21px;fill:none;stroke:currentColor;stroke-width:2}
 #count{font:700 14px/24px Arial;background:var(--blue);color:white;border-radius:20px;min-width:24px;padding:0 4px}
-main{display:grid;grid-template-columns:44% 56%;grid-template-rows:auto auto;flex:auto;align-content:center;align-items:center;padding:34px 0 40px}
+.lead{display:grid;grid-template-columns:44% 56%;grid-template-rows:auto auto;flex:auto;align-content:center;align-items:center;padding:34px 0 40px}
 .headline,.shop{position:relative;z-index:1;padding-left:6%}
 .headline{align-self:end;width:100%}
 .headline h1{width:max-content}
@@ -34,9 +34,9 @@ small{font:700 16px Arial;letter-spacing:0;margin-left:6px}
 .options [aria-pressed=true]{background:#fffdf1;box-shadow:2px 3px 0}
 .primary{justify-content:space-between;border-radius:50px;background:var(--blue);color:white;width:100%;padding:15px 26px;font-size:18px;min-height:60px}
 .primary:hover{background:#051e63}
-footer{background:var(--blue);color:var(--butter);overflow:hidden;justify-content:center;height:64px;font-size:clamp(16px,1.4vw,24px);letter-spacing:.025em}
-footer div{display:flex;align-items:center;gap:2.5vw;white-space:nowrap}
-footer b{color:#ff8e26;font:38px/1 Arial}
+.ticker{background:var(--blue);color:var(--butter);overflow:hidden;justify-content:center;height:64px;font-size:clamp(16px,1.4vw,24px);letter-spacing:.025em}
+.ticker div{display:flex;align-items:center;gap:2.5vw;white-space:nowrap}
+.ticker b{color:#ff8e26;font:38px/1 Arial}
 dialog{width:min(94%,460px);background:#fffae0;color:inherit;border:3px solid;box-shadow:6px 6px 0;border-radius:24px;padding:clamp(20px,3.5vw,36px)}
 dialog::backdrop{background:#06194c80}
 .close{position:absolute;top:10px;right:10px;width:44px;font-size:30px}
@@ -49,7 +49,7 @@ dialog .primary{justify-content:center;margin-top:24px}
 #items button{font-size:14px;margin-left:4px;text-decoration:underline}
 #bill{font-weight:bold;margin-top:14px;font-size:20px}
 @media(max-width:1100px){
-  main{column-gap:3%;grid-template-columns:44% 53%}
+  .lead{column-gap:3%;grid-template-columns:44% 53%}
   .headline,.shop{padding-left:0}
   h1{margin-top:calc(36px - .38em)}
   .shop{max-width:360px}
@@ -59,7 +59,7 @@ dialog .primary{justify-content:center;margin-top:24px}
   .brand{font-size:24px;gap:4px}.brand svg{width:32px}
   #story,#cart{font-size:14px}
   #cart{padding:6px 10px;gap:6px}#cart svg{display:none}
-  main{grid-template-columns:1fr;grid-template-rows:auto auto auto;padding:18px 0 24px;justify-items:center}
+  .lead{grid-template-columns:1fr;grid-template-rows:auto auto auto;padding:18px 0 24px;justify-items:center}
   .headline{display:flex;align-items:center;justify-content:center;text-align:center}
   .micro{font-size:11px}
   .headline .micro{display:none}
@@ -71,10 +71,76 @@ dialog .primary{justify-content:center;margin-top:24px}
   .shop p{font-size:14px;margin:5px 0 15px}
   .options{margin-bottom:13px}
   .primary{min-height:54px;font-size:16px}
-  footer{height:48px}footer div{gap:22px}
+  .ticker{height:48px}.ticker div{gap:22px}
 }
 @media(max-width:380px){
   header{gap:7px}.brand{font-size:22px;letter-spacing:-.08em}.brand svg{width:26px}
   #story,#cart{font-size:13px}#cart{padding:4px 7px}
   .options button{padding-inline:8px}
 }
+
+:root{--menu-bg:#fffae0;--menu-fg:var(--ink)}
+a{text-decoration:none;font-weight:bold}
+a:hover{text-decoration:underline}
+.plate::before{background-image:url("plates.webp")}
+nav,footer,.choices,.order-row{display:flex;gap:24px;align-items:center}
+nav a[aria-current]{text-decoration:underline}
+.lead{min-height:calc(100svh - 154px)}
+main{flex:1}
+.inside{width:min(89%,1280px);margin:auto;padding:clamp(50px,7vw,112px) 0}
+.small{max-width:720px}
+.inside h2,.orange h2{font-size:clamp(30px,3.8vw,62px);font-weight:900;letter-spacing:-.035em;margin:16px 0 32px}
+.mix,.orange,.recipe{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;align-items:center}
+.mix a{font-size:clamp(19px,1.6vw,28px)}
+.plate{border:3px solid;border-radius:36px;box-shadow:5px 6px 0}
+.mix .plate{margin:10px 7px 20px 0}
+.mix a:hover .plate{transform:rotate(-2deg)}
+.orange,.recipe{grid-template-columns:1fr 1fr;gap:6%}
+.orange{background:#ffaf49;border-top:3px solid}
+.orange .plate{border-radius:0;box-shadow:none;border-width:0 3px 0 0}
+.orange>div{padding:24px 10% 24px 0}
+#story,.jump{display:inline-block;margin-top:16px;text-decoration:underline;padding-block:10px}
+.choices{flex-wrap:wrap;gap:12px;margin-bottom:36px}
+.choices button,.order-row button{border:2px solid;padding:8px 18px;border-radius:60px}
+.choices [aria-pressed=true]{color:white;background:var(--blue)}
+.recipe h3{font-size:32px;margin:14px 0}
+.recipe p,#pay p,#receipt{margin-top:18px;line-height:1.9;white-space:pre-line}
+#ingredients,#total{font-size:20px;font-weight:bold}
+select{border:2px solid;padding:10px;border-radius:12px;background:#fffae0;color:inherit;font:inherit}
+#checkout-link{justify-content:center}
+#back{background:transparent;color:inherit;border:2px solid}
+.order-row{border-top:2px solid;justify-content:space-between;flex-wrap:wrap;padding:22px 0;gap:10px;font-weight:bold}
+.order-row button{min-width:44px;padding:4px}
+.order-row b{margin-left:auto}
+#pay{margin-top:28px}
+.small .primary{margin-top:24px}
+details{border-top:2px solid;padding:18px 0}
+summary{font-size:20px;font-weight:700}
+footer{background:var(--blue);color:var(--butter);padding:4vw 6%;flex-wrap:wrap}
+footer a:first-child{font:italic 900 28px "Arial Black",sans-serif;letter-spacing:-.06em;margin-right:auto}
+footer span{font-size:14px}
+@media(max-width:1020px){
+  header,nav{gap:16px}
+  nav a{font-size:14px}
+  #cart{padding-inline:10px}
+  .brand{font-size:27px}
+  .brand svg{width:35px}
+}
+@media(max-width:760px){
+  [data-menu]{order:3}
+  .lead{min-height:0}
+  header{gap:8px;width:92%}
+  .brand{font-size:22px}
+  .brand svg{width:28px}
+  .mix,.orange,.recipe{grid-template-columns:1fr;gap:24px}
+  .orange .plate{border-width:0 0 3px}
+  .orange>div{padding:12px 6% 30px}
+  .recipe .plate{margin-right:6px}
+  .choices{gap:8px}
+  .choices button{font-size:14px;padding:6px 10px}
+  .order-row b{margin:0;width:100%}
+  footer{padding-block:36px;gap:16px}
+  footer a:first-child,footer span{width:100%}
+  footer a{font-size:14px}
+}
+@media(max-width:380px){.brand{font-size:19px}.brand svg{width:24px}}

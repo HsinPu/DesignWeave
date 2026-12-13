@@ -1,10 +1,12 @@
 # 授權與來源
 
-DesignWeave 的原創程式、文件、範例、圖形與設計建議使用 [MIT](LICENSE)。技能目錄內另附[相同授權](skills/designweave/LICENSE)。Skill、原始碼與離線案例包都不含第三方 npm 套件、瀏覽器二進位檔、模型權重或外部 Skill 全文。專案名稱僅供辨識來源。
+DesignWeave 的原創程式、文件、範例、圖形與設計建議使用 [MIT](LICENSE)。技能目錄內另附[相同授權](skills/designweave/LICENSE)。Skill、原始碼、網站集與離線案例包都不含第三方 npm 套件、瀏覽器二進位檔、模型權重或外部 Skill 全文。專案名稱僅供辨識來源。
 
 ## 圖片與聲音
 
-[山居](examples/mist-lodge/hero.webp)、[甜橙氣泡飲](examples/sunzip/hero.webp)、[光纖封面](examples/night-wave/hero.webp)由 OpenAI 內建 imagegen 依文字描述生成。場景、商品與試聽專輯均為示範。三段短曲由[播放程式](examples/night-wave/app.js)在瀏覽器內合成，沒有引用音檔。
+[山居](examples/mist-lodge/hero.webp)、[甜橙氣泡飲](examples/sunzip/hero.webp)、[光纖封面](examples/night-wave/hero.webp)由 OpenAI 內建 imagegen 依文字描述生成。場景、商品與試聽專輯均為示範。[義式小館](examples/tavola/index.html)、[步道計畫](examples/wild-coast/index.html)、[方序建築](examples/forma/index.html)和[紙上島](examples/paper-isle/index.html)的主圖與分圖，以及山居、甜橙、試聽室、[花房](examples/studio/index.html)、[土器](examples/market-cart/index.html)的分圖亦由內建 imagegen 生成。共 7 個 hero.webp 與 9 個 plates.webp，來源逐檔記錄在各案的 [case.json（以義式小館為例）](library/cases/tavola/case.json)及網站集的 CREDITS.txt。
+
+三段短曲由[播放程式](examples/night-wave/app.js)在瀏覽器內合成，沒有引用音檔。
 
 圖鑑的 WebP 來自本專案案例的 Chromium 截圖。每張對應的核准 PNG 和預覽摘要見[預覽清單](examples/previews/shots.json)。FFmpeg 與 libwebp 僅用於本機轉檔，未隨包分發。
 

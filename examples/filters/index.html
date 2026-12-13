@@ -3,13 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>訂單篩選 · 潮汐商行</title>
+  <title>潮汐商行 · 訂單管理</title>
+  <link rel="stylesheet" href="../site.css">
   <link rel="stylesheet" href="filters.css">
   <script defer src="filters.js"></script>
+  <script defer src="../site.js"></script>
 </head>
 <body>
 <header><strong>潮汐商行</strong><button id="theme" type="button" aria-pressed="false">深色模式</button></header>
 <main>
+  <div data-page="home">
   <p class="eyebrow">經營管理　/　訂單</p>
   <h1>訂單查詢</h1>
   <button id="open" hidden>展開篩選條件</button>
@@ -19,6 +22,7 @@
     <button id="submit">套用篩選</button>
     <button type="button" id="cancel">取消</button>
   </form>
+  <nav aria-label="營運導覽"><a href="#home">訂單查詢</a><a href="#stores">門市報表</a><a href="#activity">出貨紀錄</a></nav>
   <p role="status"></p><button type="button" id="retry" hidden>重試</button>
   <div role="region" tabindex="0" aria-label="訂單結果">
     <table>
@@ -26,5 +30,34 @@
       <tbody></tbody>
     </table>
   </div>
+  <p class="note">點選訂單編號可核對明細，並在本機模擬出貨。</p>
+  </div>
+  <div class="pages"><nav aria-label="營運導覽"><a href="#home">訂單查詢</a><a href="#stores">門市報表</a><a href="#activity">出貨紀錄</a></nav></div>
+  <section data-page="detail" data-title="訂單明細" hidden>
+    <p class="eyebrow">門市配貨　/　訂單明細</p><h2 id="order"></h2>
+    <div class="sheet">
+      <div><b id="store"></b><p id="state"></p></div>
+      <dl><div><dt>品項</dt><dd>潮汐手記 · A6 方格本</dd></div>
+        <div><dt>單價</dt><dd>NT$ 120</dd></div>
+        <div><dt>訂購數量</dt><dd id="units"></dd></div>
+        <div><dt>金額</dt><dd id="amount"></dd></div>
+      </dl>
+      <p class="note">此操作只更新本機訂單、門市報表及出貨紀錄。</p>
+      <div class="actions"><button id="ship">確認模擬出貨</button><a href="#home">回到查詢結果</a></div>
+      <p aria-live="polite" id="notice"></p>
+    </div>
+  </section>
+  <section data-page="stores" data-title="門市報表" hidden>
+    <p class="eyebrow">經營管理　/　全部訂單</p><h2>門市報表</h2>
+    <div id="summary"></div>
+    <h3>各店出貨進度</h3><p class="note">依全店訂單筆數計算完成比例。選取門市可查看待出貨清單。</p>
+    <div class="sheet" id="branches"></div>
+  </section>
+  <section data-page="activity" data-title="出貨紀錄" hidden>
+    <p class="eyebrow">經營管理　/　異動</p><h2>出貨紀錄</h2>
+    <p class="note">依本次操作順序顯示，最新一筆在最上方。點編號可以回到該筆明細。</p>
+    <div class="sheet" id="changes"></div>
+  </section>
 </main>
+<footer>潮汐商行　／　示範資料，重新整理即重設</footer>
 </body></html>

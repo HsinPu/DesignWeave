@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "class=\"mast\"",
+    "how": "在首頁切換作品，也可捲到作品索引。"
+  },
+  "results": {
+    "anchor": "const filters=",
+    "how": "前往作品索引，按公共空間。"
+  },
+  "detail": {
+    "anchor": "$('#project').innerHTML",
+    "how": "點樹下閱覽室。"
+  },
+  "invalid": {
+    "anchor": "const field=",
+    "how": "以這件作品洽談，填 48 坪，未寫需求就按預覽。"
+  },
+  "review": {
+    "anchor": "$('#inspired').textContent",
+    "how": "寫下「保留靠窗的閱讀區。」再預覽。"
+  }
+}

@@ -38,6 +38,7 @@ function display() {
   $('#seek').setAttribute('aria-valuetext', stamp(position) + ' / ' + stamp(seconds))
   bars.forEach((bar, i) => bar.classList.toggle('on', i <= position / seconds * bars.length))
   $('#play').setAttribute('aria-label', source ? '暫停' : '播放')
+  $('#mini').textContent = source ? '暫停' : '播放'
 }
 
 function stop() {
@@ -67,6 +68,8 @@ function play() {
     source.connect(gain)
     source.onended = () => {
       stop()
+      if (sequencing && queue.length) return playNext()
+      sequencing = false
       position = 0
       display()
     }
@@ -99,6 +102,8 @@ function select(index) {
   position = 0
   const track = tracks[current]
   $('#title').textContent = track.title
+  $('#dock-title').textContent = track.title
+  showLike()
   $('#genre').textContent = track.genre
   $('#marker').textContent = '0' + (current + 1)
   $('#duration').textContent = stamp(track.seconds)
@@ -121,7 +126,7 @@ $('#play').onclick = () => {
     display()
   } else play()
 }
-$('#next').onclick = () => select(current + 1)
+$('#next').onclick = () => sequencing && queue.length ? playNext() : select(current + 1)
 $('#prev').onclick = () => select(current - 1)
 list.forEach((button, i) => button.onclick = () => select(i))
 $('#volume').oninput = event => {
@@ -135,4 +140,96 @@ $('#seek').oninput = event => {
   else display()
 }
 window.addEventListener('pagehide', () => { stop(); display() })
+
+const likes = new Set()
+const queue = []
+let sequencing = false
+let favoritesOnly = false
+const captions = [
+  '夜幕落下，海上的光圈微微起伏。低音維持不動，旋律每半秒向前走一步。',
+  '讓第一個音從高處下墜。每一輪在相同位置轉彎，偶爾錯開的泛音帶出殘響。',
+  '從慢慢下降的琶音開始，尾端又往上攀升。三首之中，這首留給每個音最多時間。'
+]
+function showLike() {
+  $('#heart').textContent=likes.has(current)?'♥ 已收藏':'♡ 收藏'
+  $('#heart').setAttribute('aria-pressed',String(likes.has(current)))
+}
+function like(i) {
+  if (likes.has(i)) likes.delete(i)
+  else likes.add(i)
+  showLike()
+  catalog()
+}
+function catalog() {
+  $('#all').setAttribute('aria-pressed',String(!favoritesOnly))
+  $('#liked').setAttribute('aria-pressed',String(favoritesOnly))
+  $('#match').textContent=favoritesOnly && !likes.size ? '還沒有收藏，回到所有曲目按收藏。':'共 '+(favoritesOnly?likes.size:tracks.length)+' 首'
+  $('#records').innerHTML=tracks.map((t,i)=> favoritesOnly && !likes.has(i) ? '' :
+    '<div class="record" data-index="'+i+'"><div class="plate '+['a','b','c'][i]+'" aria-hidden="true"></div><div><h3>'+t.title+'　<time>'+stamp(t.seconds)+'</time></h3>'+
+    '<p>'+captions[i]+'</p></div><button data-play="'+i+'">播放</button><button data-like="'+i+'" aria-pressed="'+likes.has(i)+'">'+(likes.has(i)?'取消收藏':'收藏')+'</button>'+
+    '<button data-add="'+i+'" '+(queue.includes(i)?'disabled':'')+'>'+(queue.includes(i)?'已加入':'＋ 佇列')+'</button></div>').join('')
+}
+function drawQueue() {
+  $('#playlist').innerHTML=queue.map((index,i)=>'<div class="record"><div><h3>'+(i+1)+'　'+tracks[index].title+'</h3><time>'+stamp(tracks[index].seconds)+'</time></div>'+
+    (i?'<button data-up="'+i+'">往前移</button>':'')+'<button data-remove="'+i+'">移除</button></div>').join('')
+  $('#left').textContent=queue.length ? '待播 '+queue.length+' 首，共 '+queue.reduce((s,i)=>s+tracks[i].seconds,0)+' 秒。' : '沒有待播曲目。'
+  $('#clear').disabled=$('#run').disabled=!queue.length
+  catalog()
+}
+function playNext() {
+  if (!queue.length) return
+  sequencing=true
+  stop()
+  select(queue.shift())
+  play()
+  drawQueue()
+}
+$('#heart').onclick=()=>like(current)
+$('#mini').onclick=()=>$('#play').click()
+$('#skip').onclick=()=>$('#next').click()
+$('#run').onclick=()=>{playNext();$('#mini').focus()}
+$('#clear').onclick=()=>{queue.length=0;sequencing=false;drawQueue();$('[data-page=queue] .link').focus()}
+$('#all').onclick=()=>{favoritesOnly=false;catalog()}
+$('#liked').onclick=()=>{favoritesOnly=true;catalog()}
+$('#records').onclick=event=>{
+  const {like:which,play:track,add}=event.target.dataset
+  if (which!==undefined) {
+    like(Number(which))
+    ;($('[data-like="'+which+'"]') || $('#liked')).focus()
+  }
+  if (track!==undefined) {
+    sequencing=false
+    stop()
+    select(Number(track))
+    play()
+  }
+  if (add!==undefined && !queue.includes(Number(add))) {
+    queue.push(Number(add))
+    drawQueue()
+    $('[data-like="'+add+'"]').focus()
+  }
+}
+$('#playlist').onclick=event=>{
+  const {up,remove}=event.target.dataset
+  if (up!==undefined) queue.splice(Number(up)-1,0, ...queue.splice(Number(up),1))
+  else if (remove!==undefined) queue.splice(Number(remove),1)
+  else return
+  drawQueue()
+  ;($('#playlist button') || $('[data-page=queue] .link')).focus()
+}
+let focusSong
+for (const link of document.querySelectorAll('[data-song]')) link.onclick=()=>{
+  favoritesOnly=false
+  focusSong=link.dataset.song
+  catalog()
+}
+document.addEventListener('siteview',e=>{
+  $('#dock').hidden=e.detail==='home'
+  if (e.detail==='catalog' && focusSong!==undefined) {
+    const target=$('[data-play="'+focusSong+'"]')
+    focusSong=undefined
+    requestAnimationFrame(()=>target.focus())
+  }
+})
+drawQueue()
 select(0)

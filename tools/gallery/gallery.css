@@ -178,3 +178,7 @@ html:has(#tray:not([hidden])){scroll-padding-bottom:110px}
   #pair svg{display:none}
   .selected button{font-size:13px}
 }
+.shortcuts{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:auto;padding-bottom:8px}
+.shortcuts a,.actions .visit{width:auto;color:var(--accent);font-size:14px;gap:5px;min-height:40px}
+.actions{margin-top:0;flex-wrap:wrap}
+.actions .visit{font-weight:bold}

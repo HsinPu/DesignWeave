@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "class=\"welcome\"",
+    "how": "開啟首頁，沿著紅白格紋往下看特色菜。"
+  },
+  "menu": {
+    "anchor": "function showList()",
+    "how": "翻開菜單，選主菜與麵，在波浪麵旁按想吃。"
+  },
+  "seats": {
+    "anchor": "radio.disabled=",
+    "how": "預約座位，第一天改選四人。"
+  },
+  "review": {
+    "anchor": "book.onsubmit",
+    "how": "選 12:00，按核對預約。"
+  },
+  "done": {
+    "anchor": "$('#finish').onclick",
+    "how": "返回修改再確認模擬訂位。"
+  }
+}

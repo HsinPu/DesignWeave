@@ -1,0 +1,135 @@
+{
+  "avoidWhen": "需要進度管理、真實建築報價、遠端委託或後台存檔。",
+  "check": "check.json",
+  "design": {
+    "layout": "以大字標準字及橫幅建築圖開場，作品頁並列照片和材料說明。",
+    "motion": "作品由左右按鈕手動切換，洽談頁保存尚未送出的輸入。",
+    "palette": "灰白紙面、黑字與磚紅焦點色，保留建材原色。",
+    "reason": "從特定作品跳轉時，需求單預選範例和類型，也能自行更改。",
+    "spacing": "以細線區隔清單，兩欄之間留白，手機改成直排。",
+    "type": "英文字採無襯線緊排，專案編號採等寬字。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "spatial-archive",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "hero.webp",
+    "plates.webp"
+  ],
+  "id": "forma",
+  "industry": "architecture",
+  "locale": "zh-Hant-TW",
+  "page": "project-index",
+  "rights": {
+    "credits": [
+      "hero.webp · OpenAI imagegen 生成示意圖",
+      "plates.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".mast"
+      ],
+      "expect": "標準字、橫幅照片和作品導覽共用一組邊界。",
+      "id": "start",
+      "patterns": [
+        "architect-mast"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "brief"
+    },
+    {
+      "actions": [
+        "filter-projects"
+      ],
+      "assert": [
+        "count",
+        "#list a:visible",
+        1
+      ],
+      "expect": "選擇公共空間只留下樹下閱覽室。",
+      "id": "results",
+      "patterns": [
+        "category-index"
+      ],
+      "source": "app.js",
+      "step": 5,
+      "test": "brief"
+    },
+    {
+      "actions": [
+        "view-project"
+      ],
+      "assert": [
+        "visible",
+        "[data-page=library] dl"
+      ],
+      "expect": "檢視建築細節、材料與以此洽談的連結。",
+      "id": "detail",
+      "patterns": [
+        "project-spec"
+      ],
+      "source": "app.js",
+      "step": 7,
+      "test": "brief"
+    },
+    {
+      "actions": [
+        "project-brief"
+      ],
+      "assert": [
+        "visible",
+        "#request:focus"
+      ],
+      "expect": "需求單保留參考作品與坪數，焦點移至缺少的文字。",
+      "id": "invalid",
+      "patterns": [
+        "restore-project"
+      ],
+      "source": "app.js",
+      "step": 12,
+      "test": "brief"
+    },
+    {
+      "actions": [
+        "project-brief"
+      ],
+      "assert": [
+        "text",
+        "#idea",
+        "保留靠窗的閱讀區。"
+      ],
+      "expect": "本機需求單含類別、坪數與需求，可列印或返回修改。",
+      "id": "review",
+      "patterns": [
+        "print-brief"
+      ],
+      "source": "app.js",
+      "step": 16,
+      "test": "brief"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "minimal",
+    "editorial",
+    "light"
+  ],
+  "task": "按空間類別找建築作品，帶入參考設計，再列印洽談需求單。",
+  "title": "FORMA・方序建築",
+  "useWhen": "設計公司需要以作品帶出委託條件，來回修改並保留欄位。",
+  "version": "1.0.1"
+}

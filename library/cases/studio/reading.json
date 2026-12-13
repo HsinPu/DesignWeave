@@ -18,5 +18,13 @@
   "done": {
     "anchor": "result.textContent = '已完成",
     "how": "在餐桌服務填兩項虛構內容，再送出。"
+  },
+  "flowers": {
+    "anchor": "function show(i)",
+    "how": "點首頁長桌花景。"
+  },
+  "estimate": {
+    "anchor": "function quote()",
+    "how": "在長桌花景按試算這個方案，選三桌。"
   }
 }

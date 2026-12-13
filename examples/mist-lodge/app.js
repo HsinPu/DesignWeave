@@ -1,11 +1,12 @@
 const $ = selector => document.querySelector(selector)
 const panel = $('#panel')
 const form = $('#booking')
-const notes = {
-  lodge: ['住進一片杉林', '霧棲只有一間雙人木屋。落地窗面向林間步道，傍晚可在露臺等霧散去。', '木屋、地點與房況皆為此頁的虛構示例。'],
-  visit: ['入住須知', '下午 3 點後入住，隔天上午 11 點前退房。含早餐，限一至兩位成人。', '每晚 NT$ 6,800，最多連住兩晚。此示範不接受實際訂房。']
-}
+let stay = null
+let walk = false
+
 function show(title, message, note, action = '返回山居', next = () => panel.close()) {
+  $('#extras').hidden = true
+  $('#my-trip').hidden = true
   $('#title').textContent = title
   $('#message').textContent = message
   $('#note').textContent = note
@@ -14,10 +15,41 @@ function show(title, message, note, action = '返回山居', next = () => panel.
   if (!panel.open) panel.showModal()
   else $('.close').focus()
 }
-for (const button of document.querySelectorAll('[data-info]')) {
-  button.onclick = () => show(...notes[button.dataset.info])
-}
 $('.close').onclick = () => panel.close()
+
+function roomHint() {
+  $('#check').firstChild.textContent = $('#room').selectedIndex ? '查詢霧浴套房 ' : '查詢空房 '
+}
+for (const link of document.querySelectorAll('[data-room]')) {
+  link.onclick = () => {
+    $('#room').selectedIndex = Number(link.dataset.room)
+    roomHint()
+  }
+}
+
+function itinerary() {
+  $('#itinerary').textContent = stay ? stay.details : '還沒有預訂。挑一個晚上，看看哪間房有空。'
+  $('#walk-note').textContent = walk ? '✓ 晨霧小徑　主屋出發，步行 35 分鐘。' : '尚未安排散步。'
+  $('#hike').setAttribute('aria-pressed',String(walk))
+  $('#hike').textContent = walk ? '從行程移除 −' : '加入我的行程 ＋'
+  $('#edit').textContent = stay ? '修改預訂' : '預訂住宿'
+  $('#cancel').hidden = !stay
+}
+$('#hike').onclick = () => { walk = !walk; itinerary() }
+$('#cancel').onclick = () => show('取消這次預訂？', stay.summary, '散步安排會保留。', '確認取消', () => {
+  stay = null
+  panel.close()
+  itinerary()
+  $('#edit').focus()
+})
+const fields = ['date','nights','people','room','time','meal']
+$('#edit').onclick = () => {
+  if (!stay) return
+  for (const key of fields) $('#'+key).value = stay[key]
+  $('#ride').checked = stay.ride
+  roomHint()
+}
+itinerary()
 form.onsubmit = event => {
   event.preventDefault()
   const date = Number($('#date').value)
@@ -30,7 +62,22 @@ form.onsubmit = event => {
     })
     return
   }
-  const fee = (6800 * nights).toLocaleString('en-US')
-  show('杉景木屋有空房', summary + '含早餐共 NT$ ' + fee + '。', '房況與價格均為示範，確認後不會扣款或送出訂單。', '確認模擬預訂', () =>
-    show('已完成模擬預訂', summary, '沒有成立實際訂單。'))
+  function quote() {
+    const fee = (([6800,8400][$('#room').selectedIndex]) * nights).toLocaleString('en-US')
+    $('#title').textContent = $('#room').value + '有空房'
+    $('#message').textContent = summary + '含早餐共 NT$ ' + fee + '。'
+    roomHint()
+  }
+  show('', '', stay ? '確認後將取代目前的模擬預訂。' : '模擬房況，確認後不會扣款或送出訂單。', '確認模擬預訂', () => {
+    stay = Object.fromEntries(fields.map(key => [key,$('#'+key).value]))
+    stay.ride = $('#ride').checked
+    stay.summary = $('#message').textContent
+    stay.details = [stay.room,stay.summary,stay.time+'　'+stay.meal,stay.ride?'14:10　山腳茶站接駁 · 退房日 11:15 返回':'自行抵達','15:00 入住　／　11:00 退房'].join('\n')
+    itinerary()
+    show('已完成模擬預訂', stay.details, '沒有成立實際訂單。')
+    $('#my-trip').hidden = false
+  })
+  $('#extras').hidden = false
+  $('#room').onchange = quote
+  quote()
 }

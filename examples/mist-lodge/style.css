@@ -4,17 +4,17 @@ body{font:16px/1.6 "Microsoft JhengHei","PingFang TC",sans-serif;color:#fffdf5;b
 button,select{font:inherit;cursor:pointer;color:inherit;border:0;background:none;padding:0;border-radius:0}
 button{min-height:44px}
 button:focus-visible,select:focus-visible{outline:3px solid #edb665;outline-offset:4px}
-main{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:0 6.4% clamp(30px,6vh,72px)}
-.forest,main:after{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% center}
-main:after{content:"";z-index:-1;background:linear-gradient(#04181775,transparent 24%,transparent 68%,#041713a8),linear-gradient(90deg,#04171563,transparent 65%)}
+.hero{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:105px 6.4% clamp(30px,6vh,72px)}
+.forest,.hero:after{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% center}
+.hero:after{content:"";z-index:-1;background:linear-gradient(#04181775,transparent 24%,transparent 68%,#041713a8),linear-gradient(90deg,#04171563,transparent 65%)}
 header,.brand,nav,.eyebrow,.primary{display:flex;align-items:center}
-header{justify-content:space-between;padding:30px 0 23px;border-bottom:1px solid #fff6}
+header{justify-content:space-between;padding:25px 0 23px;border-bottom:1px solid #fff6;margin:0 6.4%;gap:16px}
 .brand{font:20px/1.3 "PMingLiU","Songti TC",serif;letter-spacing:.22em;gap:14px}
 .brand svg{width:56px;fill:none;stroke:#fff9de;stroke-width:1.6}
 .brand small{display:block;font:10px/1.7 Arial,sans-serif;letter-spacing:.34em}
-nav{gap:40px}
-nav button{font-size:14px;letter-spacing:.15em;text-shadow:0 1px 5px #041817}
-nav button:hover{text-decoration:underline;text-underline-offset:9px}
+nav{gap:clamp(14px,2.4vw,42px)}
+nav a{font-size:14px;letter-spacing:.15em;text-shadow:0 1px 5px #041817}
+nav a:hover{text-decoration:underline;text-underline-offset:9px}
 .intro{margin:auto 0;padding:48px 0 60px}
 .eyebrow{font:12px/1.5 Arial,sans-serif;letter-spacing:.28em;gap:18px}
 .eyebrow:before{content:"";width:48px;height:1px;background:#dabc84}
@@ -22,10 +22,10 @@ nav button:hover{text-decoration:underline;text-underline-offset:9px}
 h1{font:400 clamp(90px,min(11.8vw,18vh),182px)/.82 "Times New Roman",serif;letter-spacing:-.065em;padding-block:.25em;margin:calc(30px - .25em) 0 calc(36px - .25em) -.035em}
 h1 i{color:#f8e3b9;letter-spacing:-.055em}
 .line{font:clamp(17px,1.4vw,21px)/1.6 "PMingLiU","Songti TC",serif;letter-spacing:.19em;text-shadow:0 2px 12px #001915}
-form{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;align-items:center;background:#faf8ee;color:#19332b;padding:12px;box-shadow:0 10px 30px #00120e26}
-label{position:relative;display:block;padding:0 clamp(18px,2.6vw,54px);color:#4e5e54;font-size:13px;letter-spacing:.13em}
-label+label{border-left:1px solid #cfd0c5}
-label:after{position:absolute;content:"";bottom:16px;right:clamp(18px,2.6vw,54px);border:solid currentColor;border-width:0 1px 1px 0;width:7px;height:7px;transform:rotate(45deg);pointer-events:none}
+#booking{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;align-items:center;background:#faf8ee;color:#19332b;padding:12px;box-shadow:0 10px 30px #00120e26}
+#booking label{position:relative;display:block;padding:0 clamp(18px,2.6vw,54px);color:#4e5e54;font-size:13px;letter-spacing:.13em}
+#booking label+label{border-left:1px solid #cfd0c5}
+#booking label:after{position:absolute;content:"";bottom:16px;right:clamp(18px,2.6vw,54px);border:solid currentColor;border-width:0 1px 1px 0;width:7px;height:7px;transform:rotate(45deg);pointer-events:none}
 select{display:block;width:100%;padding:6px 15px 3px 0;appearance:none;font:500 clamp(15px,1.24vw,20px)/1.55 "Segoe UI","Microsoft JhengHei",sans-serif;color:#142e25}
 .primary{background:#1f4436;color:#fffdf5;justify-content:space-between;gap:12px;min-height:76px;padding:0 clamp(22px,2.6vw,52px);font-size:17px;letter-spacing:.18em}
 .primary span{font:28px/1 Arial,sans-serif}
@@ -36,31 +36,116 @@ dialog::backdrop{background:#071d1ea8}
 h2{font:400 32px/1.4 "PMingLiU","Songti TC",serif;margin:20px 0}
 #note{color:#53675f;font-size:14px;margin:15px 0 24px}
 dialog .primary{min-height:54px;width:100%;justify-content:center;letter-spacing:.08em}
-@media(max-width:950px){
-  main{padding-inline:4.5%}label{padding-inline:14px}label:after{right:14px}
-  form{grid-template-columns:1.55fr .8fr 1fr 1.15fr}
+@media(max-width:1000px){
+  .hero{padding-inline:4.5%}#booking label{padding-inline:14px}#booking label:after{right:14px}
+  #booking{grid-template-columns:1.55fr .8fr 1fr 1.15fr}
   .primary{font-size:15px;padding-inline:16px}
 }
-@media(max-width:730px){
-  main{padding:0 5.2% 5vw}
+@media(max-width:760px){
+  .hero{padding:76px 5.2% 5vw}
   .forest{object-position:67% center}
-  main:after{background:linear-gradient(#081b1fd1,#081b1f62 40%,transparent 59%,#051818b0 80%),linear-gradient(90deg,#02171663,transparent 82%)}
+  .hero:after{background:linear-gradient(#081b1fd1,#081b1f62 40%,transparent 59%,#051818b0 80%),linear-gradient(90deg,#02171663,transparent 82%)}
   header{padding:14px 0 12px}
-  nav{gap:14px}nav button{letter-spacing:0;font-size:13px}
+  nav{gap:14px}nav a{letter-spacing:0;font-size:13px}
   .brand{font-size:16px;letter-spacing:.13em;gap:7px}.brand svg{width:36px}
   .brand small{font-size:8px;letter-spacing:.29em}
   .intro{margin:0 0 auto;padding:clamp(35px,6vh,65px) 0 clamp(116px,20vh,210px)}
   .eyebrow{font-size:10px;gap:12px}
   h1{font-size:clamp(66px,21vw,102px);margin:calc(22px - .25em) 0 calc(24px - .25em)}
   .line{font-size:16px;letter-spacing:.11em}
-  form{grid-template-columns:1fr 1fr;gap:10px 0;padding:16px}
-  label{font-size:12px}
-  label:first-child{grid-column:1/-1;border-bottom:1px solid #cfd0c5;padding-bottom:6px}
-  label:first-child:after{bottom:21px}
-  label:nth-child(2){border:0}
-  label:nth-child(-n+2){padding-left:0}
-  label:nth-child(odd):after{right:4px}
+  #booking{grid-template-columns:1fr 1fr;gap:10px 0;padding:16px}
+  #booking label{font-size:12px}
+  #booking label:first-child{grid-column:1/-1;border-bottom:1px solid #cfd0c5;padding-bottom:6px}
+  #booking label:first-child:after{bottom:21px}
+  #booking label:nth-child(2){border:0}
+  #booking label:nth-child(-n+2){padding-left:0}
+  #booking label:nth-child(odd):after{right:4px}
   select{padding-top:3px;font-size:16px}
-  form .primary{grid-column:1/-1;min-height:52px;justify-content:center;gap:20px}
+  #booking .primary{grid-column:1/-1;min-height:52px;justify-content:center;gap:20px}
 }
 @media(max-width:350px){nav{gap:10px}.brand{gap:4px;letter-spacing:.05em}.brand small{letter-spacing:.18em}}
+
+.plate:before{background-image:url("plates.webp")}
+:root{--menu-bg:#f9f7ed;--ink:#19382d}
+body{color:var(--ink);background:#f9f7ed}
+a{text-decoration:none}
+a:hover{text-decoration:underline}
+header{position:relative;z-index:4;border-color:#19382d47}
+[data-view=home] header{position:absolute;inset:0 0 auto;color:#fffdf5;border-color:#fff6}
+header .brand svg{stroke:currentColor}
+nav a{white-space:nowrap;text-shadow:none}
+nav a[aria-current]{text-decoration:underline;text-underline-offset:9px}
+.reserve{border:1px solid;padding:10px 18px;font-size:14px;letter-spacing:.09em;white-space:nowrap}
+.reserve:hover{color:#1f4436;background:#faf8ee;text-decoration:none}
+.hero{color:#fffdf5;background:#102320}
+.wrap{width:min(87.2%,1280px);margin:auto}
+.spread,.pair{display:grid;grid-template-columns:1.35fr 1fr;gap:7vw;align-items:center;padding-block:clamp(48px,8vw,126px);border-bottom:1px solid #c4cbbb}
+.spread>div:not(.plate){max-width:28em}
+.spread h2,.inner h2{font-size:clamp(32px,3.4vw,58px);line-height:1.4;letter-spacing:.07em}
+.wrap p:not(.eyebrow),details p{font-size:16px;line-height:2.1;color:#516358;letter-spacing:.045em;margin-bottom:1em}
+.more{display:table;width:fit-content;border-bottom:1px solid;padding:.6em 0;margin-top:22px;letter-spacing:.1em;text-decoration:none!important}
+.more:hover{color:#8c491f}
+.pair{grid-template-columns:1fr 1fr;gap:4vw;border:0}
+.pair h2{font-size:clamp(22px,2.1vw,38px);margin:12px 0}
+.pair h2 i{float:right;font:24px/1.4 sans-serif}
+.pair a:hover{text-decoration:none}
+.pair a:hover i{transform:translate(3px,-3px)}
+.pair small,.wrap small{display:block;font:12px/1.8 "Microsoft JhengHei",sans-serif;letter-spacing:.14em}
+.pair small{margin-top:24px}
+.band,footer,.tools,.steps{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.band,footer{padding:5vw 6.4%;background:#e5e5d7}
+.band p{font:clamp(20px,2vw,38px)/1.5 "PMingLiU",serif;margin-right:auto}
+.band a{text-decoration:underline}
+footer{background:#19382d;color:#f9f7ed;font-size:14px}
+footer a:first-child{font:22px "PMingLiU",serif;letter-spacing:.14em;margin-right:auto}
+.inner{min-height:68vh;padding-block:clamp(50px,6vw,110px)}
+.inner .spread{padding-block:4vw 6vw}
+.wrap h3{font:normal clamp(27px,2.4vw,42px)/1.6 "PMingLiU",serif;margin:.65em 0}
+.reverse{grid-template-columns:1fr 1.35fr}
+.reverse .plate{order:1}
+.compact{max-width:880px}
+.compact h3{margin-top:1.4em}
+.steps{background:#e8e9dd;padding:26px 5%;justify-content:space-between;list-style:none}
+.steps li+li:before{content:'↗';float:left;margin-left:-1.3em;color:#906733}
+details{border-bottom:1px solid #c4cbbb;padding:14px 0}
+summary{padding:10px 0}
+.tools{margin:40px 0}
+#itinerary{background:#edecdf;padding:32px;margin:24px 0;line-height:2.2}
+#itinerary,#message{white-space:pre-line}
+#cancel{color:#913427}
+#extras{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;font-size:13px}
+#extras label:last-child{align-self:center}
+#extras select{appearance:auto;padding:8px 0;border-bottom:1px solid #b3b6a9;font-size:16px}
+#extras input{vertical-align:middle;width:18px;height:18px;accent-color:#1f4436}
+#my-trip{display:block;margin-top:14px;text-align:center;padding:8px}
+#panel{width:min(508px,94%)}
+#panel h2{font-size:clamp(24px,3vw,32px)}
+#booking{scroll-margin-top:19vh}
+@media(max-width:1100px){
+  header{margin-inline:4.5%;gap:10px}
+  nav{gap:1.5vw}nav a{font-size:14px;letter-spacing:0}
+  .reserve{padding:10px;letter-spacing:0}
+}
+@media(min-width:761px) and (max-width:940px){
+  .reserve{display:none}
+  .brand svg{width:42px}
+  .brand{font-size:17px;gap:6px}
+  #booking{grid-template-columns:1.6fr .85fr .95fr 1.1fr}
+  #check{font-size:14px;letter-spacing:.02em}
+}
+@media(max-width:760px){
+  header{gap:6px}
+  .reserve{margin-left:auto;font-size:13px}
+  .brand{letter-spacing:.08em}
+  .wrap{width:89.6%}
+  .pair,.spread,.inner .spread{grid-template-columns:1fr;gap:30px;padding-block:42px}
+  .reverse .plate{order:0}
+  .pair small{margin-top:18px}
+  .steps{align-items:start;flex-direction:column;padding:26px 35px;gap:12px}
+  footer,.band{align-items:start;gap:16px;padding:35px 5.2%}
+  footer>*:first-child,footer small{width:100%}
+  .tools{gap:16px}
+  .primary{min-height:52px}
+  #extras{gap:12px}
+}
+@media print{body #itinerary{padding:0}}

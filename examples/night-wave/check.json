@@ -1,19 +1,15 @@
 {
-  "files": ["examples/night-wave/index.html", "examples/night-wave/style.css", "examples/night-wave/app.js", "examples/night-wave/hero.webp"],
-  "sizes": [
-    [
-      390,
-      844
-    ],
-    [
-      1440,
-      900
-    ]
-  ],
+  "files": ["examples/night-wave/index.html", "examples/night-wave/style.css", "examples/night-wave/app.js", "examples/night-wave/hero.webp", "examples/night-wave/plates.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
   "cases": [
     {
       "id": "music",
-      "see": ["#title", "#play", "img"],
+      "see": [
+        "#title",
+        "#play",
+        "img"
+      ],
+      "path": "examples/night-wave/index.html",
       "steps": [
         ["fill", "#seek", "12"],
         ["text", "#now", "0:12"],
@@ -31,12 +27,14 @@
         ["text", "#title", "Vesper"],
         ["click", "#next"],
         ["text", "#title", "Afterglow"]
-      ],
-      "path": "examples/night-wave/index.html"
+      ]
     },
     {
       "id": "audio",
-      "see": ["#play"],
+      "see": [
+        "#play"
+      ],
+      "path": "examples/night-wave/index.html",
       "steps": [
         ["click", "#play"],
         ["attribute", "#play", "aria-label", "暫停"],
@@ -46,8 +44,32 @@
         ["click", "#play"],
         ["attribute", "#play", "aria-label", "播放"],
         ["hidden", "#error"]
+      ]
+    },
+    {
+      "id": "queue",
+      "path": "examples/night-wave/index.html",
+      "see": [
+        "#heart"
       ],
-      "path": "examples/night-wave/index.html"
+      "steps": [
+        ["click", "#heart"],
+        ["click", "footer a[href=\"#catalog\"]"],
+        ["click", "#liked"],
+        ["text", "#match", "共 1 首"],
+        ["click", "#all"],
+        ["click", "[data-add=\"0\"]"],
+        ["click", "[data-add=\"2\"]"],
+        ["click", "[data-page=catalog] .link"],
+        ["click", "[data-up=\"1\"]"],
+        ["text", "#left", "待播 2 首，共 60 秒。"],
+        ["click", "#run"],
+        ["text", "#dock-title", "Vesper"],
+        ["click", "#skip"],
+        ["text", "#dock-title", "Afterglow"],
+        ["click", "#mini"],
+        ["text", "#mini", "播放"]
+      ]
     }
   ]
 }

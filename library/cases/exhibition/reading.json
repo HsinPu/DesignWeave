@@ -18,5 +18,13 @@
   "done": {
     "anchor": "$('#confirm')",
     "how": "選擇場次與票種，核對後確認模擬預約。"
+  },
+  "exhibits": {
+    "anchor": "function choose(i)",
+    "how": "在首頁下方點漂流。"
+  },
+  "pass": {
+    "anchor": "$('#pass').textContent",
+    "how": "漂流加入清單後預約第一場全票，完成後查看票券。"
   }
 }

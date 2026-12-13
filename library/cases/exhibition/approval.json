@@ -1,10 +1,14 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "evidence": {
     "checks": [
       {
         "steps": 16,
         "test": "booking"
+      },
+      {
+        "steps": 13,
+        "test": "guide"
       }
     ],
     "environment": {
@@ -15,16 +19,20 @@
     },
     "id": "exhibition",
     "images": {
-      "back/1440x900.png": "cd4ef8ef1d080391ef2e4c04e51f9aed96c86d41b18d58cc5f7d404f36649d8a",
-      "back/390x844.png": "23b8ce468ef40fa392f33fe0ce3234534d6afce5597b622ed3da2c87b319def4",
-      "chosen/1440x900.png": "0157b9bc6b475db9b3c4d85bee9249a641facd95c8358ca9d1e83f3c7b5216dd",
-      "chosen/390x844.png": "216395df66359d22d002e970aca3d866a3f86c49e961aa8a7a08913e5f9f852f",
-      "done/1440x900.png": "2ff4b17551334fb0223c6107fb31b905695139c2bca4ded4e7be49c6dfbfd320",
-      "done/390x844.png": "ebd39a636801175ec5f8e6c0ad17a214137cafa9b3c974d70dbe93e58e91e75e",
-      "full/1440x900.png": "1ea2a1675cd092e02e13a54d6e1a1310ed66da1788282d25119ec45c04164cf0",
-      "full/390x844.png": "4b587f857d390f26709af8d274d84379a451efc0028b8f248e81dc7063cad40c",
-      "start/1440x900.png": "1ea2a1675cd092e02e13a54d6e1a1310ed66da1788282d25119ec45c04164cf0",
-      "start/390x844.png": "4b587f857d390f26709af8d274d84379a451efc0028b8f248e81dc7063cad40c"
+      "back/1440x900.png": "21830013a4d726a0b0745700624300d8badfe01dd2934d423b853331136e0aa5",
+      "back/390x844.png": "489b107dfdc9ca4c08e776b557aeb7e75ff1e3bc30aeae168da14901ed97d6ce",
+      "chosen/1440x900.png": "b0c8ab93b25473e5b461c71e7b68112898f20796508b795b21883efde9a54bc2",
+      "chosen/390x844.png": "8a8c637cccf2a107de03817001f96ec4c4bd792eab0b3b74f860c99f97718424",
+      "done/1440x900.png": "5ed5f2dc8a598832329232bf3156e07cf6b13924a329998da23756341eb1df28",
+      "done/390x844.png": "9482ca0ce2823a339db096452569250ff2b851236db3bccdc3c5de84a8cad6e1",
+      "exhibits/1440x900.png": "c0cf577a8d18cd263de4f43d74c6dcff9d5e790990af493e2ff41cd0339d0fd4",
+      "exhibits/390x844.png": "c84eb2c461c715b08c314743c621e99856e4e0e48c9664fa604af4c74836ad8c",
+      "full/1440x900.png": "a3f7251b570342c64ee3b6dd9bf61fb6554a6c8dfc4480eefff4581c66aafb93",
+      "full/390x844.png": "764a75cb291fef16f678a680d9db7cef662d7dce353720d2bc627c216b9e6d26",
+      "pass/1440x900.png": "de75b80e941d3a0afa031fcad46ca99892dfecc6386335a50b8972dfbb6a92a9",
+      "pass/390x844.png": "9d56abe6a4942d05cc4ee6f1a3cb7fba95bc14461e5f7b4e5899fced468271da",
+      "start/1440x900.png": "a3f7251b570342c64ee3b6dd9bf61fb6554a6c8dfc4480eefff4581c66aafb93",
+      "start/390x844.png": "764a75cb291fef16f678a680d9db7cef662d7dce353720d2bc627c216b9e6d26"
     },
     "sizes": [
       [
@@ -44,8 +52,8 @@
         1024
       ]
     ],
-    "source": "49ffb3dd6d9f69a425590d4a5846aec09897f27d18b0555ccea872cad1c6acc7",
-    "version": "1.0.0"
+    "source": "76564b67bae539840b5a828b23c8fa463120aabeee490ba8e78e833c92fa8688",
+    "version": "1.1.1"
   },
-  "reviewer": "Codex (visual review and local Chromium)"
+  "reviewer": "Codex - Chromium visual and initial viewport review"
 }

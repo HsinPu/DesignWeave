@@ -3,13 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>潮間帶 · 展覽預約</title>
+  <title>海岸美術館 · 潮間帶</title>
+  <link rel="stylesheet" href="../site.css">
   <link rel="stylesheet" href="booking.css">
   <script defer src="booking.js"></script>
+  <script defer src="../site.js"></script>
 </head>
 <body>
-<header><strong><i aria-hidden="true"></i>海岸美術館</strong><span>展覽預約　/　模擬</span></header>
+<header><a href="#home"><strong><i aria-hidden="true"></i>海岸美術館</strong></a><nav aria-label="網站導覽" id="nav" data-nav><a href="#home">展覽預約</a><a href="#guide">展間導覽</a><a href="#visit">參觀資訊</a><a href="#ticket">我的票券</a></nav>
+    <button data-menu aria-expanded="false" aria-controls="nav" aria-label="導覽選單"></button></header>
 <main>
+<div data-page="home">
+<div class="entry">
   <article aria-label="潮間帶特展">
     <div class="poster">
       <div class="edition">海洋藝術計畫　 VOL. 03</div>
@@ -53,8 +58,36 @@
     <section hidden>
       <h2 tabindex="-1">模擬預約完成</h2>
       <p id="summary"></p>
-      <button id="reset">重新選擇</button>
+      <button id="reset">重新選擇</button><a class="open" href="#ticket">查看我的票券　↗</a>
     </section>
     <p class="hint">此為虛構展覽範例，未扣款或保留真實名額。</p>
   </div>
-</main></body></html>
+</div>
+  <div class="splash">
+    <div><b>ABOUT THE EXHIBITION</b><h2>一退一進，<br>海岸換了模樣。</h2></div>
+    <div><p>從一張航海圖的空白開始，三位創作者各自留下潮水的痕跡。請從靠窗的沙洲走起，跟著光線、聲音與時間，走完三件作品。</p><a class="open" href="#guide">先看展間導覽　↗</a></div>
+  </div>
+  <div class="prints"></div><a class="open" href="#visit">開館時間與樓層資訊　↗</a>
+</div>
+<div class="inner" data-page="guide" data-title="展間導覽" hidden>
+  <b>GALLERY GUIDE　/　1F A</b><h2>沿著潮線走</h2><p>按作品切換圖版。想多留一點時間的作品，可以加進你的票券。</p>
+  <div class="tabs" role="group" aria-label="展出作品"><button data-piece="0">01 沙洲</button><button data-piece="1">02 漂流</button><button data-piece="2">03 回聲</button></div>
+  <div class="splash"><div id="piece"></div><div><b id="artist"></b><h2 id="work"></h2><p id="notes"></p>
+  <button id="save" aria-pressed="false">加入參觀清單</button><a class="open" href="#ticket">看我的清單　↗</a></div></div>
+</div>
+<div class="inner narrow" data-page="visit" data-title="參觀資訊" hidden>
+  <b>YOUR VISIT</b><h2>來海岸美術館</h2><p>潮間帶特展　2027.04.03 — 04.25　<br>週二至週日 10:00 — 18:00，週一休館。特展須依預約時段進入。</p>
+  <h3>樓層索引</h3><dl><dt>2F</dt><dd>海洋資料室、閱讀桌、露臺</dd><dt>1F</dt><dd>入口服務臺、展間 A、寄物櫃、無障礙洗手間</dd><dt>B1</dt><dd>工作坊、團體報到處</dd></dl>
+  <details open><summary>從哪裡入館？</summary><p>海風站沿木棧道步行 7 分鐘抵達東側入口。推車與輪椅可從一旁緩坡進入大廳，服務臺旁有電梯。</p></details>
+  <details><summary>可以拍照嗎？</summary><p>沙洲、漂流開放個人拍攝，請關閉閃光燈。回聲為聲音展間，請先收起相機。</p></details>
+  <a class="open" href="#home">選場次與票種　↗</a>
+</div>
+<div class="inner narrow" data-page="ticket" data-title="我的票券" hidden>
+  <b>VISIT PASS</b><h2>我的票券</h2><p id="pass" role="status">尚未預約，歡迎先選喜歡的作品。</p>
+  <a class="open" href="#home" id="reserve">預約參觀　↗</a>
+  <h3>我的參觀清單</h3><div id="saved"></div>
+  <a class="open" href="#guide">編輯參觀清單　↗</a><button data-print>列印參觀單</button>
+</div>
+</main>
+<footer><a href="#home">海岸美術館</a><a href="#guide">展間導覽</a><a href="#visit">參觀資訊</a><a href="#ticket">我的票券</a><span>虛構展覽 · 本頁暫存</span></footer>
+</body></html>

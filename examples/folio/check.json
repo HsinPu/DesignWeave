@@ -1,14 +1,14 @@
 {
-  "files": ["examples/folio/index.html", "examples/folio/style.css", "examples/folio/app.js"],
-  "sizes": [
-    [390, 844],
-    [1440, 900]
-  ],
+  "files": ["examples/folio/index.html", "examples/folio/style.css", "examples/folio/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
   "cases": [
     {
       "id": "browse",
       "path": "examples/folio/index.html",
-      "see": ["header", "h1"],
+      "see": [
+        "header",
+        "h1"
+      ],
       "steps": [
         ["tabTo", "[data-work=\"0\"]"],
         ["press", "[data-work=\"0\"]", "Enter"],
@@ -19,23 +19,47 @@
         ["click", "#close"],
         ["hidden", "dialog"],
         ["visible", "[data-work=\"0\"]:focus"],
-        ["click", "header a"],
+        ["click", "header a[href='#contact']"],
         ["visible", "#contact:target"]
       ]
     },
     {
       "id": "missing",
       "path": "examples/folio/index.html",
-      "see": ["header", "h1"],
-      "steps": [
-        ["visible", ".fallback"],
-        ["click", "[data-work=\"0\"]"],
-        ["visible", "#large .fallback"],
-        ["text", "#title", "潮汐之前"]
+      "see": [
+        "header",
+        "h1"
       ],
       "query": {
         "missing": "1"
-      }
+      },
+      "steps": [
+        ["visible", ".works .fallback"],
+        ["click", "[data-work=\"0\"]"],
+        ["visible", "#large .fallback"],
+        ["text", "#title", "潮汐之前"]
+      ]
+    },
+    {
+      "id": "edition",
+      "path": "examples/folio/index.html",
+      "see": [
+        "header",
+        "h1"
+      ],
+      "steps": [
+        ["visible", ".works"],
+        ["click", "[data-work=\"1\"]"],
+        ["click", "#see-print"],
+        ["value", "#art", "風過稜線"],
+        ["select", "#format", "大幅 40 × 44 cm"],
+        ["text", "#price", "NT$ 2,400"],
+        ["click", "#choose"],
+        ["value", "#type", "限量版畫"],
+        ["fill", "#description", "希望六月取件"],
+        ["click", "form button"],
+        ["text", "#draft", "限量版畫\n風過稜線　·　大幅 40 × 44 cm　·　NT$ 2,400\n希望六月取件"]
+      ]
     }
   ]
 }

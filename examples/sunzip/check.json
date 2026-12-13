@@ -1,19 +1,15 @@
 {
-  "files": ["examples/sunzip/index.html", "examples/sunzip/style.css", "examples/sunzip/app.js", "examples/sunzip/hero.webp"],
-  "sizes": [
-    [
-      390,
-      844
-    ],
-    [
-      1440,
-      900
-    ]
-  ],
+  "files": ["examples/sunzip/index.html", "examples/sunzip/style.css", "examples/sunzip/app.js", "examples/sunzip/hero.webp", "examples/sunzip/plates.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
   "cases": [
     {
       "id": "order",
-      "see": ["#add", "img", "h1"],
+      "see": [
+        "#add",
+        "img",
+        "h1"
+      ],
+      "path": "examples/sunzip/index.html",
       "steps": [
         ["click", "[data-pack=\"12\"]"],
         ["attribute", "[data-pack=\"12\"]", "aria-pressed", "true"],
@@ -27,12 +23,14 @@
         ["click", "#back"],
         ["text", "#count", "0"],
         ["text", "#price", "NT$ 600"]
-      ],
-      "path": "examples/sunzip/index.html"
+      ]
     },
     {
       "id": "mix",
-      "see": [".shop"],
+      "see": [
+        ".shop"
+      ],
+      "path": "examples/sunzip/index.html",
       "steps": [
         ["tabTo", "#story"],
         ["press", "#story", "Enter"],
@@ -50,8 +48,32 @@
         ["text", "#bill", "共 1 箱，合計 NT$ 600"],
         ["click", "#back"],
         ["text", "#count", "1"]
+      ]
+    },
+    {
+      "id": "checkout",
+      "path": "examples/sunzip/index.html",
+      "see": [
+        "#add"
       ],
-      "path": "examples/sunzip/index.html"
+      "steps": [
+        ["click", "[data-flavor=\"1\"]"],
+        ["select", "#cups", "4"],
+        ["text", "#ingredients", "甜橙氣泡飲 660 mL\n香草冰淇淋 4 球"],
+        ["click", "[data-page=mixes] a"],
+        ["click", "[data-pack=\"12\"]"],
+        ["click", "#add"],
+        ["click", "#checkout-link"],
+        ["text", "#total", "商品 NT$ 600　運費 NT$ 90\n應付 NT$ 690"],
+        ["click", "[aria-label=\"增加12罐裝箱數\"]"],
+        ["text", "#total", "商品 NT$ 1,200　運費 NT$ 0\n應付 NT$ 1,200"],
+        ["click", "#confirm"],
+        ["visible", "#repeat"],
+        ["click", "#repeat"],
+        ["click", "[aria-label=\"減少12罐裝箱數\"]"],
+        ["select", "#shipping", "0"],
+        ["text", "#total", "商品 NT$ 600　運費 NT$ 0\n應付 NT$ 600"]
+      ]
     }
   ]
 }

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tavola · 大桌義式小館</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+<header>
+  <a class="mark" href="#home">Tavola<span>大桌義式小館</span></a>
+  <nav data-nav id="nav" aria-label="小館"><a href="#home">首頁</a><a href="#menu">今日菜單</a><a href="#kitchen">關於小館</a><a href="#visit">來店資訊</a><a href="#ticket">我的餐桌</a></nav>
+  <a href="#reserve" class="solid">預約座位 ↗</a>
+  <button data-menu aria-controls="nav" aria-label="導覽選單" aria-expanded="false"></button>
+</header>
+<main>
+  <div data-page="home">
+    <div class="front">
+      <div class="welcome">
+        <svg aria-hidden="true" class="tomato" viewBox="0 0 128 90" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M58 25C20 12 6 48 31 69S95 89 105 54C114 22 81 12 58 25ZM57 27c-32 9-23 41 1 50M53 33c-11 12-6 34 9 39M82 29c17 10 14 30 1 40M76 33c11 12 8 28-3 39"/>
+          <path fill="currentColor" d="M59 23Q46 9 30 15l21 10-17 9 24-4 8 13 2-14 18 5-14-11 9-12-18 12 2-18-8 2Z"/>
+        </svg>
+        <small>TRATTORIA　·　TAIPEI</small>
+        <h1 lang="it">Tavola<span>.</span></h1>
+        <p class="motto">揉一點麵，慢慢吃頓飯。</p>
+        <p>台北巷口的十二張椅子。<br>每天現做的手工麵，還有一桌時令小菜。</p>
+        <div class="buttons"><a href="#menu" class="solid">翻開菜單　→</a><a href="#kitchen" class="link">認識大桌</a></div>
+      </div>
+      <figure class="feature"><img src="hero.webp" alt="紅格桌布上的番茄手工波浪麵，灑著羅勒和起司">
+        <figcaption><span>01</span> 手工波浪麵 <i>Mafaldine</i></figcaption></figure>
+    </div>
+    <div class="checkered" aria-hidden="true"></div>
+    <section class="wrap picks">
+      <small>OGGI IN CUCINA</small><h2>今天，廚房裡有什麼？</h2>
+      <div class="courses">
+        <a href="#menu" data-to="starter"><span class="plate" role="img" aria-label="番茄與布拉塔乳酪"></span><i>Antipasti</i>　前菜 ↗</a>
+        <a href="#menu" data-to="main"><span class="plate b" role="img" aria-label="香煎鮮魚"></span><i>Secondi</i>　主菜 ↗</a>
+        <a href="#menu" data-to="sweet"><span class="plate c" role="img" aria-label="可可提拉米蘇"></span><i>Dolci</i>　甜點 ↗</a>
+      </div>
+    </section>
+    <div class="invite"><div class="plate d" role="img" aria-label="傍晚點燈的小館"></div>
+      <div><small>A TAVOLA!</small><h2>桌子已經擺好了。</h2><p>週三至週日，午餐與晚餐時段開放。<br>每輪只接待十二位客人。</p><a class="link" href="#visit">來店方式與營業時間　↗</a></div>
+    </div>
+  </div>
+  <div data-page="menu" data-title="今日菜單" class="wrap inner" hidden>
+    <small>IL MENÙ　/　SPRING</small><h2>今日菜單</h2>
+    <div class="choices" aria-label="依餐別篩選" role="group">
+      <button data-type="all" aria-pressed="true">全部</button><button data-type="starter" aria-pressed="false">前菜</button>
+      <button data-type="main" aria-pressed="false">主菜與麵</button><button data-type="sweet" aria-pressed="false">甜點</button>
+    </div>
+    <div class="dishes">
+      <article data-kind="starter"><div class="plate" role="img" aria-label="番茄布拉塔"></div>
+        <div><h3>牛番茄與布拉塔 <b>320</b></h3><i>Pomodori e burrata</i><p>乳酪劃開後混著柑橘油和番茄的汁水，記得留一片麵包。</p></div>
+        <button data-save="0" aria-pressed="false">＋ 想吃</button></article>
+      <article data-kind="main"><div class="pasta" role="img" aria-label="番茄手工波浪麵"></div>
+        <div><h3>番茄手工波浪麵 <b>380</b></h3><i>Mafaldine al pomodoro</i><p>一早擀的麵，拌入慢煮四小時的番茄醬，起鍋再放幾片羅勒。</p></div>
+        <button data-save="1" aria-pressed="false">＋ 想吃</button></article>
+      <article data-kind="main"><div class="plate b" role="img" aria-label="檸檬奶油鮮魚"></div>
+        <div><h3>檸檬奶油鮮魚 <b>520</b></h3><i>Pesce al limone</i><p>魚皮煎到酥脆，佐一小撮生茴香和烤檸檬。</p></div>
+        <button data-save="2" aria-pressed="false">＋ 想吃</button></article>
+      <article data-kind="sweet"><div class="plate c" role="img" aria-label="提拉米蘇"></div>
+        <div><h3>大桌提拉米蘇 <b>180</b></h3><i>Tiramisù</i><p>手指餅乾沾一點濃縮咖啡。入口先是苦，然後才是柔軟的甜。</p></div>
+        <button data-save="3" aria-pressed="false">＋ 想吃</button></article>
+    </div>
+    <div class="bar"><p id="sum" role="status"></p><a href="#ticket" class="link">查看想吃清單 →</a></div>
+  </div>
+  <section data-page="kitchen" data-title="關於小館" class="wrap inner" hidden>
+    <small>LA NOSTRA STORIA</small><h2>從一張木桌開始。</h2>
+    <div class="split"><div class="plate d" role="img" aria-label="牆上掛著暖燈的小館入口"></div>
+      <div><h3>寧願做少一點</h3><p>大桌最早是兩個朋友每週日為鄰居煮的一頓飯。後來那張舊餐桌被搬進轉角的小店，從四張椅子，慢慢添到十二張。</p>
+        <h3>每天只有四道菜</h3><p>早上先到市場，再決定今天的醬汁。麵團醒著的時候煮番茄，收拾午餐後，做一盤隔天才切的提拉米蘇。</p>
+        <a class="link" href="#menu">看看今天做了什麼　↗</a></div>
+    </div>
+  </section>
+  <section data-page="visit" data-title="來店資訊" class="wrap inner thin" hidden>
+    <small>ORARI E INDIRIZZO</small><h2>我們在巷子的轉角。</h2>
+    <h3>台北市　日光巷 12 號</h3><p>從榕樹廣場沿著日光巷步行約五分鐘，看到紅白格紋桌布就到了。這是示範用的虛構地址。</p>
+    <dl><dt>週三至週日</dt><dd>12:00 – 14:30<br>18:00 – 21:30</dd><dt>週一、週二</dt><dd>整日店休</dd></dl>
+    <details><summary>幾個人適合來？</summary><p>可預約一至四人。兩人以下可選吧台，多人安排在大桌。</p></details>
+    <details><summary>想吃清單是預先點餐嗎？</summary><p>清單用來估算餐費，可以隨時調整。菜色和訂位都在本機模擬。</p></details>
+    <a class="solid" href="#reserve">選用餐時段 →</a>
+  </section>
+  <section data-page="reserve" data-title="預約座位" class="wrap inner thin" hidden>
+    <small>PRENOTAZIONE</small><h2>留一張桌給你。</h2>
+    <form id="book">
+      <div class="double">
+        <label>用餐日期<select id="date"><option>4 月 16 日（五）</option><option>4 月 17 日（六）</option><option>4 月 18 日（日）</option></select></label>
+        <label>用餐人數<select id="guests"><option value="1">1 位</option><option value="2" selected>2 位</option><option value="3">3 位</option><option value="4">4 位</option></select></label>
+      </div>
+      <fieldset><legend>選擇時段</legend><div id="slots"></div></fieldset>
+      <label>座位偏好<select id="seat"><option>大桌</option><option>吧台</option></select></label>
+      <p role="status" id="availability"></p>
+      <p>2027 年春季限定 · 本機預約練習，不收取訂金。重新確認將取代上一筆預約。</p>
+      <button class="solid" id="review">核對預約 →</button>
+    </form>
+    <div id="confirm" hidden><h3>核對這一餐</h3><p id="summary"></p><p id="wish-summary"></p>
+      <div class="buttons"><button id="edit" class="link">返回修改</button><button class="solid" id="finish">確認模擬訂位</button></div></div>
+  </section>
+  <section data-page="ticket" data-title="我的餐桌" class="wrap inner thin" hidden>
+    <small>IL MIO TAVOLO</small><h2>我的餐桌</h2>
+    <div class="receipt"><h3 id="status">還沒有預約</h3><p id="details"></p>
+      <div class="buttons"><a class="link" href="#reserve" id="change">預約座位 ↗</a><button id="cancel" class="link" hidden>取消這次訂位</button></div></div>
+    <h3>想吃清單</h3><div id="wish"></div><p id="total"></p>
+    <div class="buttons"><a class="link" href="#menu">再看看菜單</a><button class="link" data-print>列印餐桌小卡</button></div>
+    <p>清單與訂位僅保留至重新整理，不會送到餐廳。</p>
+  </section>
+</main>
+<footer><a class="mark" href="#home">Tavola.</a><a href="#menu">菜單</a><a href="#visit">營業時間</a><a href="#ticket">我的餐桌</a><small>TAIPEI　·　虛構小館</small></footer>
+</body>
+</html>

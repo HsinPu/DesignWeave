@@ -1,15 +1,17 @@
 {
-  "files": ["examples/market-cart/index.html", "examples/market-cart/cart.css", "examples/market-cart/cart.js"],
-  "sizes": [
-    [390, 844],
-    [1440, 900]
-  ],
+  "files": ["examples/market-cart/index.html", "examples/market-cart/cart.css", "examples/market-cart/cart.js", "examples/market-cart/plates.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
   "cases": [
     {
       "id": "checkout",
       "path": "examples/market-cart/index.html",
-      "see": ["header", "h1"],
+      "see": [
+        "[data-page=home] .opening",
+        "header"
+      ],
       "steps": [
+        ["click", "#bundle"],
+        ["visible", "h1"],
         ["text", "#total", "NT$ 1,720"],
         ["tabTo", "[aria-label=\"增加線紋杯\"]"],
         ["press", "[aria-label=\"增加線紋杯\"]", "Enter"],
@@ -29,14 +31,21 @@
         ["text", "h1", "模擬訂單完成"],
         ["text", "#total", "NT$ 2,280"],
         ["click", "#next"],
+        ["visible", "#bundle"],
+        ["click", "#bundle"],
         ["text", "#total", "NT$ 1,720"]
       ]
     },
     {
       "id": "stock",
       "path": "examples/market-cart/index.html",
-      "see": ["header", "h1"],
+      "see": [
+        "[data-page=home] .opening",
+        "header"
+      ],
       "steps": [
+        ["click", "#bundle"],
+        ["visible", "h1"],
         ["click", "[aria-label=\"增加線紋杯\"]"],
         ["click", "[aria-label=\"增加線紋杯\"]"],
         ["click", "[aria-label=\"增加線紋杯\"]"],
@@ -49,13 +58,41 @@
     {
       "id": "empty",
       "path": "examples/market-cart/index.html",
-      "see": ["header", "h1"],
+      "see": [
+        "[data-page=home] .opening",
+        "header"
+      ],
       "steps": [
+        ["click", "#bundle"],
+        ["visible", "h1"],
         ["click", "[aria-label=\"減少線紋杯\"]"],
         ["click", "[aria-label=\"減少淺缽\"]"],
         ["text", "#total", "NT$ 0"],
         ["attribute", "#next", "disabled", ""],
         ["click", "[aria-label=\"增加線紋杯\"]"],
+        ["text", "#total", "NT$ 800"]
+      ]
+    },
+    {
+      "id": "single",
+      "path": "examples/market-cart/index.html",
+      "see": [
+        "header",
+        "[data-page=home] .opening"
+      ],
+      "steps": [
+        ["visible", "#shop"],
+        ["click", "#shop [href=\"#dish\"]"],
+        ["visible", "[data-add=dish]"],
+        ["click", "[data-add=dish]"],
+        ["text", "#total", "NT$ 880"],
+        ["click", "#next"],
+        ["text", "#review", "宅配到府 · 1 件 · NT$ 880"],
+        ["click", "#next"],
+        ["text", "h1", "模擬訂單完成"],
+        ["click", "[data-page=basket] .line[href=\"#shop\"]"],
+        ["click", "#shop [href=\"#cup\"]"],
+        ["click", "[data-add=cup]"],
         ["text", "#total", "NT$ 800"]
       ]
     }

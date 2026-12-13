@@ -9,6 +9,10 @@
       {
         "steps": 16,
         "test": "mix"
+      },
+      {
+        "steps": 16,
+        "test": "checkout"
       }
     ],
     "environment": {
@@ -19,14 +23,20 @@
     },
     "id": "sunzip",
     "images": {
-      "bag/1440x900.png": "d7404b94541d79b94f3726ec1005ae571b13692fae76c3d6b21430a13dd2accf",
-      "bag/390x844.png": "8f516f592409ec7675deaa637b722559d75ffc87f66cc6095454c54ce7a8e00b",
-      "empty/1440x900.png": "662855817ca79515374099c2e638cca09154eb096585de1c307551e0222a19b2",
-      "empty/390x844.png": "3b073816ccf60b1d5c090660488a611a0cc8bd83669bfb5ed8f8568b98c5d4a4",
-      "pack/1440x900.png": "2fc67693be4d3c074a104b554ca62b917ef224ad776c0428d6e614c7f25fe1b5",
-      "pack/390x844.png": "a015e27d1ac41a212d379e413794305a6261577a789f756eb802d77dcc180892",
-      "start/1440x900.png": "eb449c14b54227790fba320be01f92c20ad043b226f95521e5f89f67b5b1073b",
-      "start/390x844.png": "597b678042e36d38c64972ae68ca194650acc698b54012f0a1ee2b5996d39b76"
+      "bag/1440x900.png": "a188c26a98ba311e072a325a8fe91894309eeeb0916f278a7ff2a942fb040390",
+      "bag/390x844.png": "0c420cfe142e6dd303a9f622c40ed90abef9b54a93e76ac0942ae1829822578b",
+      "checkout/1440x900.png": "ef83bc66f0703f7b604014027575c7f4ed6e55b7fc164d6b9cf911ccd9a235a0",
+      "checkout/390x844.png": "55b234eaded20f6861a19aacb63842b8245bc1b5889f4f08216259523aa79969",
+      "done/1440x900.png": "9e7e1cb4782b26a12feeab83c10461f0db9f99ad0385a03e56127c92fb1f70ff",
+      "done/390x844.png": "10da629eed6ef291a22d31285c20f1f36c8b46c0a0fd7e56bff7eac8f1a2de0c",
+      "empty/1440x900.png": "44d5a614dc65e40645afe4bc26ccabc75b731116aa215e36ce0d6fed3f4530ca",
+      "empty/390x844.png": "292e27879bf76314795c4ba1081e4dae6d4c1ed9cce7a4739ad5805703fce284",
+      "pack/1440x900.png": "8b7ff8841fc58a3f9d15362a644073641aa9f6dd07b006e92c2479d98f6b49cf",
+      "pack/390x844.png": "8c66f6b56ebddd01e31e869255fa5758278e891156a080dc13227d8365500771",
+      "recipe/1440x900.png": "6f1d2e12440abc408ae2f0de623d3a04f704aa05bdb753dbc8f4e2d406353f54",
+      "recipe/390x844.png": "363f92d83b1782f4922af9b6c86784f8270d928afbe07c33e4ed04334600bfc8",
+      "start/1440x900.png": "0c74d453a4d5c5c713a911a882823ac820653d99a8868bc6fc186c49306db42b",
+      "start/390x844.png": "930b946661e94435b6e11e3cafe65f9308edcd587833d71cbca2d038ab240574"
     },
     "sizes": [
       [
@@ -46,8 +56,8 @@
         1024
       ]
     ],
-    "source": "1673c8ba9d4dc34fa4a9eaba2531d1908e2e7ad26d79f2b861340dc1a3f908e0",
-    "version": "1.0.1"
+    "source": "8dac6b2a572e6370cd9ebf322bff451e69e936cf2c71d34f74604b08a4e4cd2f",
+    "version": "1.1.0"
   },
-  "reviewer": "Codex (AI), Chromium screenshot and interaction review"
+  "reviewer": "Codex - local Chromium desktop and mobile review"
 }

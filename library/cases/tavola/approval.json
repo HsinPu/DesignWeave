@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-13",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 19,
+        "test": "dine"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "tavola",
+    "images": {
+      "done/1440x900.png": "a892ed7dc759a9f980183065affc24270cae6da509141df1de6340df9aa397e6",
+      "done/390x844.png": "22f22f4e3667f46a95d8f8e57dcf884c9fdf2b561ab0a61f2f1957390333a93c",
+      "menu/1440x900.png": "13ea88655c39eea4c14908f030e8708ff8dd91beaafdf855aca861e973ac0847",
+      "menu/390x844.png": "dc042173485393267741bed5c870e79b208aa4e19558409d91a8e5482c255366",
+      "review/1440x900.png": "bddf281cec51bc6bc26f6044e112e0b644da17797c49df6a03f680e44d8c93ac",
+      "review/390x844.png": "a980e5562bc4485c486dfbe642dd2de054219e61e9e0205fcc71eb65dd401179",
+      "seats/1440x900.png": "8aedebff2598a1a33a5aed8418360801ae4bedee57dab13b97910f49cb4095a2",
+      "seats/390x844.png": "a70b406ca82200ad48a29279565d8028ad44e3d1c825c26d5aa22355b4608393",
+      "start/1440x900.png": "0c6460f2d495508febc69ca835f44c16d839786993f572ae426b233ba4e6a582",
+      "start/390x844.png": "4b6833c1a18f6094aff2c631d216d0d926b49605c1f6be09b9dceff9f7c0486c"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "2bd090a275ffe293cb6e30e0d331002e371f884722f9cf67bde17a85c9311693",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

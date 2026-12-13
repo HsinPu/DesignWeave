@@ -19,7 +19,8 @@
     "index.html",
     "style.css",
     "app.js",
-    "hero.webp"
+    "hero.webp",
+    "plates.webp"
   ],
   "id": "night-wave",
   "industry": "audio",
@@ -27,7 +28,8 @@
   "page": "player",
   "rights": {
     "credits": [
-      "hero.webp · OpenAI imagegen 生成示意圖"
+      "hero.webp · OpenAI imagegen 生成示意圖",
+      "plates.webp · OpenAI imagegen 生成示意圖"
     ],
     "license": "MIT",
     "origin": "original"
@@ -106,6 +108,42 @@
       "source": "app.js",
       "step": 10,
       "test": "music"
+    },
+    {
+      "actions": [
+        "like-song"
+      ],
+      "assert": [
+        "text",
+        "#match",
+        "共 1 首"
+      ],
+      "expect": "只看收藏時只顯示第一首。",
+      "id": "liked",
+      "patterns": [
+        "saved-tracks"
+      ],
+      "source": "app.js",
+      "step": 4,
+      "test": "queue"
+    },
+    {
+      "actions": [
+        "audio-queue"
+      ],
+      "assert": [
+        "text",
+        "#left",
+        "待播 2 首，共 60 秒。"
+      ],
+      "expect": "調整曲序後，第三首成為下一首，共兩首六十秒。",
+      "id": "queue",
+      "patterns": [
+        "local-sequence"
+      ],
+      "source": "app.js",
+      "step": 10,
+      "test": "queue"
     }
   ],
   "status": "published",
@@ -114,8 +152,8 @@
     "dark",
     "split"
   ],
-  "task": "播放本機合成短曲，調整進度、切歌及音量。",
+  "task": "試聽合成短曲、拖移進度、調整音量、收藏和排序播放佇列。",
   "title": "Nightwave・深夜試聽室",
   "useWhen": "音樂作品要用專輯封面、波形與曲目清單呈現播放狀態。",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

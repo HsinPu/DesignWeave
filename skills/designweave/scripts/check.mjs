@@ -82,7 +82,7 @@ async function readFiles(plan,root) {
   return map
 }
 
-async function observe(locator) {
+export async function observe(locator) {
   return locator.evaluate(el=>{
     const r=el.getBoundingClientRect()
     const style=getComputedStyle(el)

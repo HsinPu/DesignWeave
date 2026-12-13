@@ -118,14 +118,50 @@
       "source": "booking.js",
       "step": 14,
       "test": "booking"
+    },
+    {
+      "actions": [
+        "gallery-tour"
+      ],
+      "assert": [
+        "text",
+        "#work",
+        "漂流"
+      ],
+      "expect": "第二幅作品顯示漂流的說明與參觀清單入口。",
+      "id": "exhibits",
+      "patterns": [
+        "piece-tour"
+      ],
+      "source": "booking.js",
+      "step": 3,
+      "test": "guide"
+    },
+    {
+      "actions": [
+        "plan-visit"
+      ],
+      "assert": [
+        "text",
+        "#pass",
+        "潮間帶　·　海岸美術館\n4 月 3 日 10:00\n全票 1 張　NT$ 240\n展間 A · 模擬票券，入場時間 60 分鐘"
+      ],
+      "expect": "模擬票券與想看的作品成為同一張參觀單。",
+      "id": "pass",
+      "patterns": [
+        "visit-pass"
+      ],
+      "source": "booking.js",
+      "step": 13,
+      "test": "guide"
     }
   ],
   "status": "published",
   "style": [
     "poster"
   ],
-  "task": "辨認額滿場次，核對票種並返回修改。",
-  "title": "潮間帶・展覽預約",
+  "task": "瀏覽展間作品、選票與場次，返回修改，將觀展清單和模擬票券放在一起。",
+  "title": "海岸美術館・潮間帶",
   "useWhen": "限額活動需要選時段、確認及返回修改。",
-  "version": "1.0.0"
+  "version": "1.1.1"
 }

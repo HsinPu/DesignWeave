@@ -1,0 +1,135 @@
+{
+  "avoidWhen": "要取得真實地圖、導航、安全建議、天氣或路況資訊。",
+  "check": "check.json",
+  "design": {
+    "layout": "海岸全景左側為粗體標題，路線索引與高度圖緊接在內頁。",
+    "motion": "高度圖與路線同步顯示，計畫可用按鈕排序。",
+    "palette": "深石綠配螢光黃綠，文字與選擇狀態同時標示。",
+    "reason": "把路況示意與個人行程分開，每次排序能看見新的順序與合計。",
+    "spacing": "路線在桌面排列三欄，手機將圖片放到說明之前。",
+    "type": "英文用粗黑體，里程與時間用等寬字體。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "field-guide",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "hero.webp",
+    "plates.webp"
+  ],
+  "id": "wild-coast",
+  "industry": "outdoors",
+  "locale": "zh-Hant-TW",
+  "page": "route-guide",
+  "rights": {
+    "credits": [
+      "hero.webp · OpenAI imagegen 生成示意圖",
+      "plates.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".coast"
+      ],
+      "expect": "海岸攝影、步道和打包入口組成首頁。",
+      "id": "start",
+      "patterns": [
+        "trail-landing"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "walk"
+    },
+    {
+      "actions": [
+        "find-trail"
+      ],
+      "assert": [
+        "text",
+        "#matches",
+        "沒有符合的步道，試著放寬時間或重設條件。"
+      ],
+      "expect": "窄化至一小時稜線時顯示無結果和重設按鈕。",
+      "id": "empty",
+      "patterns": [
+        "reset-trails"
+      ],
+      "source": "app.js",
+      "step": 4,
+      "test": "walk"
+    },
+    {
+      "actions": [
+        "elevation-profile"
+      ],
+      "assert": [
+        "visible",
+        "[data-page=bluff] .profile"
+      ],
+      "expect": "路線頁同時提供高度圖、海拔與里程文字。",
+      "id": "elevation",
+      "patterns": [
+        "height-nodes"
+      ],
+      "source": "app.js",
+      "step": 7,
+      "test": "walk"
+    },
+    {
+      "actions": [
+        "plan-route"
+      ],
+      "assert": [
+        "text",
+        "#totals",
+        "合計 10.2 km　↑ 530 m　5 小時 20 分"
+      ],
+      "expect": "移動路線後總里程仍為 10.2 公里，合計五小時二十分。",
+      "id": "itinerary",
+      "patterns": [
+        "reorder-distance"
+      ],
+      "source": "app.js",
+      "step": 14,
+      "test": "walk"
+    },
+    {
+      "actions": [
+        "pack-list"
+      ],
+      "assert": [
+        "text",
+        "#packed",
+        "已整理 1 / 7 件"
+      ],
+      "expect": "勾一項再新增相機，進度改為一件完成、共七件。",
+      "id": "kit",
+      "patterns": [
+        "custom-progress"
+      ],
+      "source": "app.js",
+      "step": 21,
+      "test": "walk"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "cinematic",
+    "editorial"
+  ],
+  "task": "篩選虛構步道、查看高度圖、編排行程並核對行李。",
+  "title": "野岸・步道計畫",
+  "useWhen": "活動指南需要讓人比較路線、時長與爬升，再安排自己的順序。",
+  "version": "1.0.0"
+}

@@ -4,28 +4,35 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Nightwave · 深夜試聽室</title>
+  <link rel="stylesheet" href="../site.css">
   <link rel="stylesheet" href="style.css">
   <script defer src="app.js"></script>
+  <script defer src="../site.js"></script>
 </head>
 <body>
   <header>
-    <div class="brand">
+    <a href="#home" class="brand">
       <svg viewBox="0 0 52 40" aria-hidden="true"><path d="m3 27 7-14m1 19L24 5M21 36 35 6m-4 26 9-19m2 12 5-10"/></svg>
       Nightwave
-    </div>
+    </a>
+    <nav aria-label="網站導覽" id="nav" data-nav><a href="#home">試聽室</a><a href="#catalog">曲庫</a><a href="#queue">播放佇列</a><a href="#studio">製作手記</a></nav>
+    <button data-menu aria-expanded="false" aria-controls="nav" aria-label="導覽選單"></button>
     <label class="volume">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
       <input id="volume" aria-label="音量" type="range" min="0" max="100" value="40">
     </label>
   </header>
+  <div id="dock" hidden><a href="#home">↗ <span id="dock-title"></span></a><button id="mini">播放</button><button id="skip">下一首 →</button></div>
   <main>
+  <div data-page="home">
+    <div class="player">
     <figure>
       <img src="hero.webp" alt="藍紫色光纖扭轉交疊，形成漂浮的立體環結">
     </figure>
     <section aria-label="音樂播放">
       <div class="kicker"><span id="marker">01</span>　/　NOCTURNAL EP</div>
       <h1 id="title" aria-live="polite">Afterglow</h1>
-      <p class="artist">夜波計畫 <span>·</span> <span id="genre">氛圍電子</span></p>
+      <div class="byline"><p class="artist">夜波計畫 <span>·</span> <span id="genre">氛圍電子</span></p><button id="heart" aria-pressed="false">♡ 收藏</button></div>
       <div class="wave">
         <div id="bars" aria-hidden="true"></div>
         <input id="seek" type="range" min="0" max="24" value="0" step="1" aria-label="播放位置">
@@ -46,6 +53,40 @@
         <button aria-pressed="false"><span>03</span>Vesper<time>0:36</time></button>
       </div>
     </section>
+    </div>
+    <div class="highlights">
+      <p class="kicker">LISTEN DEEPER</p><h2>關於這三段聲音</h2>
+      <div class="albums">
+        <a href="#catalog" data-song="0"><span class="plate" role="img" aria-label="海平面的光環"></span>01　Afterglow　↗</a>
+        <a href="#catalog" data-song="1"><span class="plate b" role="img" aria-label="行星軌道的鏡面球"></span>02　Orbit　↗</a>
+        <a href="#catalog" data-song="2"><span class="plate c" role="img" aria-label="沙丘間的紅色光線"></span>03　Vesper　↗</a>
+      </div>
+    </div>
+  </div>
+  <div data-page="catalog" data-title="曲庫" class="room" hidden>
+    <p class="kicker">THE COLLECTION</p><h2>曲庫</h2>
+    <div class="filters" aria-label="曲庫篩選" role="group">
+      <button aria-pressed="true" id="all">所有曲目</button><button aria-pressed="false" id="liked">只看收藏</button>
+    </div>
+    <p role="status" id="match"></p><div id="records"></div>
+    <a class="link" href="#queue">我的播放佇列　↗</a>
+  </div>
+  <div data-page="queue" data-title="播放佇列" class="room" hidden>
+    <p class="kicker">UP NEXT</p><h2>播放佇列</h2>
+    <p>按「依序播放」後，每首結束時會接著播放下一首。切換到其他頁面仍會播放。</p>
+    <div id="playlist"></div><p id="left" role="status"></p>
+    <div class="filters"><button id="run">▶ 依序播放</button><button id="clear">清空佇列</button></div>
+    <a class="link" href="#catalog">去曲庫加歌　↗</a>
+  </div>
+  <article data-page="studio" data-title="製作手記" class="room" hidden>
+    <p class="kicker">STUDIO DIARY　/　01</p><h2>在瀏覽器裡寫一張 EP。</h2>
+    <div class="story"><div class="plate d" role="img" aria-label="紫光下的合成器與旋鈕"></div>
+      <div><h3>八個音，三種夜色</h3><p>我們把每首曲子切成四十八拍，讓八個音高重複六次。旋律之外還有一條緩慢起伏的低音。每段錄音的長度不同，鐘聲與低音彼此錯開的時間也不同。</p>
+      <h3>聽得見的波形</h3><p>畫面的九十六條直線取自同一份音訊資料，每一條都記下半拍裡最大的振幅。拖動波形，就能從那段開始聽。</p>
+      <a href="#home" class="link">回試聽室　↗</a></div>
+    </div>
+  </article>
   </main>
+  <footer><a href="#home">Nightwave</a><a href="#catalog">曲庫</a><a href="#queue">播放佇列</a><span>本機合成音訊 · 重新整理清除收藏與佇列</span></footer>
 </body>
 </html>

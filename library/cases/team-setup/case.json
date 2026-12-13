@@ -119,6 +119,42 @@
       "source": "app.js",
       "step": 17,
       "test": "onboard"
+    },
+    {
+      "actions": [
+        "accept-member"
+      ],
+      "assert": [
+        "text",
+        "#stats",
+        "已加入 2 人　·　待接受 0 人"
+      ],
+      "expect": "成員從待接受移到已加入，管理員也列入統計。",
+      "id": "member",
+      "patterns": [
+        "manage-invites"
+      ],
+      "source": "app.js",
+      "step": 6,
+      "test": "members"
+    },
+    {
+      "actions": [
+        "role-change"
+      ],
+      "assert": [
+        "count",
+        "#log p",
+        4
+      ],
+      "expect": "邀請、接受和編輯者變更皆有紀錄。",
+      "id": "audit",
+      "patterns": [
+        "role-log"
+      ],
+      "source": "app.js",
+      "step": 13,
+      "test": "members"
     }
   ],
   "status": "published",
@@ -126,8 +162,8 @@
     "minimal",
     "light"
   ],
-  "task": "邀請第一位夥伴，選擇成員權限，確認唯讀狀態不會送出邀請。",
-  "title": "輕舟・團隊設定",
+  "task": "邀請夥伴加入工作區，核對身分限制、調整成員角色並回查活動紀錄。",
+  "title": "輕舟・團隊管理",
   "useWhen": "首次設定、成員邀請與多步驟返回。",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

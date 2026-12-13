@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "evidence": {
     "checks": [
       {
@@ -9,6 +9,14 @@
       {
         "steps": 7,
         "test": "all"
+      },
+      {
+        "steps": 12,
+        "test": "stars"
+      },
+      {
+        "steps": 11,
+        "test": "restore"
       }
     ],
     "environment": {
@@ -19,16 +27,20 @@
     },
     "id": "file-desk",
     "images": {
-      "empty/1440x900.png": "34a2fb0b7c316a8c70da95c26bf81ce8a9a2b082aa1a68b1ad99370819dfe30e",
-      "empty/390x844.png": "82b2e9b9d7e0cb659b6d550c6284679887d2b68dfcbac6c1333bb18b9044bfda",
-      "selected/1440x900.png": "d5de2dacc90e6fda46e1a29283526c9d4a91e09970edf32d044180c5a857df1b",
-      "selected/390x844.png": "bc81de82ec0ebfc5cb2070a5a5555d392e0e5b029b0143f139c6235be5ed6bf0",
-      "start/1440x900.png": "fb33b4bc07c22f15bd7a26c45692136b575f5f90a984d460f98ec37f8058d862",
-      "start/390x844.png": "1e835f3c739b1a4daee2a42930e3e9def7782c53e76de7c2c2f9154d03609399",
-      "trash/1440x900.png": "014569698c5b17fe6a1a2865ce2b99816a792c1b1916efdf51d1b43ea915266a",
-      "trash/390x844.png": "9905ef5b7a18f39b3ff66bd0007a0447b1352ef4b2bb78a6c9ed4b92430619cd",
-      "undo/1440x900.png": "f974ee2e2a0a4bdd604da7c5983abc475e023fdb3be3de2af301f3365c7a7fe9",
-      "undo/390x844.png": "28c66c21a959f402f3bda4f2b8ae5e62e5dd6fdac2e1c78caa932942da4083da"
+      "bin/1440x900.png": "5c2cd10d3707172ebe9578ff6e1cbd682342d37811fe922bafcc98506fcde611",
+      "bin/390x844.png": "7599a818d679b4f29d59681ab257b73ca4871a17e5db60e79313ad9d10655efd",
+      "empty/1440x900.png": "cf7e8517017b97cb43cc5a40b51a80bdbbe9bb40dd5b6621128ca65d5d00edd7",
+      "empty/390x844.png": "c2046dd8d487fdc973902a90090c0d34681df4876d16167b8e9e944a0dea5713",
+      "file/1440x900.png": "a7567a7c63834a93d10f55d75b747cc4fc4f0747693db257ef5b82d2cfe5b063",
+      "file/390x844.png": "5fc19b441a2b80195257a4368415426c0b125184e9dff1fdeed9ed08668e8f55",
+      "selected/1440x900.png": "ac959d1508729302cbff2b97c471bd953e5496700eba9058621847bb715b6223",
+      "selected/390x844.png": "90898f852e8c62aa0ea8c401fbacd41ac5341c5f453f8dc8885366b678480d65",
+      "start/1440x900.png": "cc1683bb23af33874738824cb5a713ee90def1e8b746bbc7846cf69dd911b445",
+      "start/390x844.png": "a4848e31a53cbbe440d13809cf1df5ab3e83a9abe793cc421cb9ba03c71aec7a",
+      "trash/1440x900.png": "d4f655232044c6097b24ae6b5ba911bb3aa3543bf9667a8472d61f1982ac0bf7",
+      "trash/390x844.png": "3bbd34d5db429bbbd19b96710478aaa7e725f5b4ddcf8db4d0751597d7193142",
+      "undo/1440x900.png": "ca90f598eaf54cf40a400dff460b4d8669d22563382df68d7b6be90ebdb6816c",
+      "undo/390x844.png": "7a8f8a3d9bf3cd77fb4b2abddff4948e6c947b766d5c5adb8cc7c223f553a0fc"
     },
     "sizes": [
       [
@@ -48,8 +60,8 @@
         1024
       ]
     ],
-    "source": "c7469a3f4eea8f3034d1ab4b528cdc43c91366564ff7339708bab6b1196252cb",
-    "version": "1.0.0"
+    "source": "23fba66bf3e68c65e8de80db40812fba024ad83fea4de8bb438548f882fda78b",
+    "version": "1.1.0"
   },
-  "reviewer": "Codex (visual review and local Chromium)"
+  "reviewer": "Codex - local Chromium desktop and mobile review"
 }

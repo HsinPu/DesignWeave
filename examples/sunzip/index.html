@@ -4,22 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>SUNZIP · 甜橙氣泡飲</title>
+  <link rel="stylesheet" href="../site.css">
   <link rel="stylesheet" href="style.css">
   <script defer src="app.js"></script>
+  <script defer src="../site.js"></script>
 </head>
 <body>
   <header>
-    <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true">
+    <a class="brand" href="#home"><svg viewBox="0 0 48 48" aria-hidden="true">
       <path d="M24 1l5 7 7-4 1 8 8 1-4 7 6 5-7 4 4 8-9 0-1 8-7-5-5 7-4-8-8 4 1-8-9-2 6-7-7-6 9-3-3-8 9 2 1-9 6 6Z"/>
       <path class="smile" d="M16 25q7 13 17 0M19 18v3m9-3v3"/>
-    </svg>SUNZIP</div>
-    <button id="story">風味筆記</button>
+    </svg>SUNZIP</a>
+    <nav aria-label="網站導覽" id="nav" data-nav><a href="#home">商品</a><a href="#mixes">調飲實驗室</a><a href="#faq">配送問答</a><a href="#order">我的訂單</a></nav>
+    <button data-menu aria-expanded="false" aria-controls="nav" aria-label="導覽選單"></button>
     <button id="cart" aria-haspopup="dialog">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3zM8 9V6a4 4 0 1 1 8 0v3"/></svg>
       購物袋 <span id="count">0</span>
     </button>
   </header>
   <main>
+  <div data-page="home"><div class="lead">
     <div class="headline">
       <p class="micro" lang="en">01　/　ORANGE SODA</p>
       <h1 lang="en">SIP THE<br><span>SUN!</span></h1>
@@ -38,8 +42,54 @@
         <span>加入購物袋</span><span id="price" aria-live="polite">NT$ 330</span>
       </button>
     </div>
+
+  </div>
+  <div class="ticker" aria-hidden="true"><div>ORANGE SODA <b>✹</b> MADE FOR SUNSHINE <b>✹</b> 甜橙氣泡飲 <b>✹</b> SUNZIP <b>✹</b> ORANGE SODA <b>✹</b> MADE FOR SUNSHINE <b>✹</b> 甜橙氣泡飲 <b>✹</b> SUNZIP</div></div>
+  <div class="inside">
+    <p class="micro">02　/　SUNNY MIXES</p><h2>這罐，還能怎麼喝？</h2>
+    <div class="mix">
+      <a href="#mixes" data-flavor="0"><span class="plate" role="img" aria-label="冰塊與甜橙切片"></span>橙光氣泡　↗</a>
+      <a href="#mixes" data-flavor="1"><span class="plate b" role="img" aria-label="香草冰淇淋漂浮飲"></span>香草漂浮　↗</a>
+      <a href="#mixes" data-flavor="2"><span class="plate c" role="img" aria-label="咖啡與甜橙雙色調飲"></span>橙香濃縮　↗</a>
+    </div>
+  </div>
+  <div class="orange"><span class="plate d" role="img" aria-label="多汁的甜橙切面"></span><div>
+    <p class="micro">03　/　THE GOOD STUFF</p><h2>打開一顆橘色的太陽。</h2>
+    <p>從果皮的苦香到果肉的甜，裝進剛好一杯的細緻氣泡。</p>
+    <button id="story">讀風味筆記　↗</button></div></div>
+  </div>
+  <div data-page="mixes" class="inside" data-title="調飲實驗室" hidden>
+    <p class="micro">MIX IT UP</p><h2>調飲實驗室</h2>
+    <div class="choices" role="group" aria-label="選擇調飲"><button data-mix="0">橙光氣泡</button><button data-mix="1">香草漂浮</button><button data-mix="2">橙香濃縮</button></div>
+    <div class="recipe"><div class="plate" role="img" id="drink"></div>
+      <div><h3 id="name"></h3><label>份量 <select id="cups"><option value="1">1 杯</option><option value="2">2 杯</option><option value="4">4 杯</option></select></label>
+        <p id="ingredients" aria-live="polite"></p><p id="method"></p><a class="jump" href="#home">買一箱來試　↗</a></div>
+    </div>
+  </div>
+  <div data-page="faq" class="inside small" data-title="配送問答" hidden>
+    <p class="micro">GOOD TO KNOW</p><h2>買之前，先說好。</h2>
+    <details open><summary>宅配怎麼算？</summary><p>試算宅配每筆 NT$ 90。飲品合計達 NT$ 1,000 免運，也可以免費到櫃位取貨。</p></details>
+    <details><summary>可以混搭嗎？</summary><p>6 罐和 12 罐兩種箱裝可以在同一筆訂單結帳。到結帳頁還能調整箱數。</p></details>
+    <details><summary>一箱能做幾杯？</summary><p>一罐 330 mL，依照實驗室的食譜可做兩杯。六罐裝約能做十二杯。</p><a class="jump" href="#mixes">查看配方　↗</a></details>
+    <details><summary>會真的寄來嗎？</summary><p>這是虛構品牌。示範結帳不收取個資、付款或安排出貨。</p></details>
+    <a href="#home" class="jump">回到商品　↗</a>
+  </div>
+  <div data-page="checkout" data-title="結帳" class="inside small" hidden>
+    <p class="micro">CHECKOUT</p><h2>核對這一箱。</h2>
+    <div id="order-lines"></div>
+    <div id="pay"><label>收貨方式 <select id="shipping"><option value="90">宅配</option><option value="0">櫃位取貨</option></select></label>
+      <p id="total" aria-live="polite"></p><p class="note">商品滿 NT$ 1,000 免運。僅本機試算，不會實際扣款。</p>
+      <button class="primary" id="confirm">確認模擬訂單　→</button></div>
+    <a href="#home" class="jump">繼續選購</a>
+  </div>
+  <div data-page="order" data-title="訂單紀錄" class="inside small" hidden>
+    <p class="micro">MY SUNZIP</p><h2>我的訂單</h2>
+    <p id="receipt">還沒有訂單。來挑一箱甜橙吧。</p><p class="note">本機只顯示最近一筆，重新整理即清除。</p>
+    <button id="repeat" hidden class="primary">再買一次　＋</button>
+    <a href="#home" class="jump">回商店　↗</a>
+  </div>
   </main>
-  <footer aria-hidden="true"><div>ORANGE SODA <b>✹</b> MADE FOR SUNSHINE <b>✹</b> 甜橙氣泡飲 <b>✹</b> SUNZIP <b>✹</b> ORANGE SODA <b>✹</b> MADE FOR SUNSHINE <b>✹</b> 甜橙氣泡飲 <b>✹</b> SUNZIP</div></footer>
+  <footer><a href="#home">SUNZIP ✹</a><a href="#mixes">調飲實驗室</a><a href="#faq">配送問答</a><a href="#order">我的訂單</a><span>虛構飲品 · 離線商店</span></footer>
   <dialog id="tasting" aria-labelledby="flavor">
     <button class="close" aria-label="關閉" autofocus>×</button>
     <p class="micro">TASTING NOTES</p>
@@ -54,6 +104,7 @@
     <div id="items"></div>
     <p id="bill" aria-live="polite"></p>
     <p class="note">本機示範，僅試算金額。重新整理會清空。</p>
+    <a href="#checkout" class="primary" id="checkout-link">前往結帳　→</a>
     <button id="back" class="primary">繼續選購</button>
   </dialog>
 </body>

@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "class=\"opening\"",
+    "how": "開啟書店，向下看書封與共讀會。"
+  },
+  "results": {
+    "anchor": "function search()",
+    "how": "上島選書，搜尋「郵差」。"
+  },
+  "reading": {
+    "anchor": "function turn(delta)",
+    "how": "點書封，收藏末班船的郵差，按下頁。"
+  },
+  "shelf": {
+    "anchor": "function renderShelf()",
+    "how": "翻到第二頁後進入我的書架。"
+  },
+  "event": {
+    "anchor": "eventForm.onsubmit",
+    "how": "島上活動選 4 月 24 日後模擬報名。"
+  }
+}

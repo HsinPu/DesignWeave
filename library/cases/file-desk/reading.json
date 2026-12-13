@@ -18,5 +18,13 @@
   "empty": {
     "anchor": "const visible = present",
     "how": "在提案文件勾選三項，再移到回收區。"
+  },
+  "file": {
+    "anchor": "function showFile()",
+    "how": "從頁尾搜尋 svg，預覽燕鷗再按加入星號。"
+  },
+  "bin": {
+    "anchor": "historyStack[i] =",
+    "how": "移除提案和目錄，從頁尾進入回收區並還原文章目錄。"
   }
 }

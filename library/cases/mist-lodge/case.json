@@ -2,10 +2,10 @@
   "avoidWhen": "需要即時庫存、任意日期、會員訂單或實際收款。",
   "check": "check.json",
   "design": {
-    "layout": "以林間小屋鋪滿首屏，主標放左側樹蔭，查詢列固定在構圖下緣。",
+    "layout": "首屏為林間小屋與查詢列，向下展開客房、朝食和步道。內頁分開提供兩間客房與行程。",
     "motion": "不自動輪播，原生對話框可按 Escape 關閉。",
     "palette": "冷綠杉林對比暖黃燈光，以象牙白承接選項。",
-    "reason": "先讓旅客看見住宿環境，查詢時仍保留日期、人數與總額。",
+    "reason": "旅客可先選房，再核對日期、早餐、接駁和步道，修改預訂前仍保有已確認的行程。",
     "spacing": "桌面用細線分欄，手機改為日期整行、晚數與人數並列。",
     "type": "大字襯線主標與斜體尾字，表單用無襯線文字。"
   },
@@ -19,7 +19,8 @@
     "index.html",
     "style.css",
     "app.js",
-    "hero.webp"
+    "hero.webp",
+    "plates.webp"
   ],
   "id": "mist-lodge",
   "industry": "hospitality",
@@ -27,7 +28,8 @@
   "page": "stay",
   "rights": {
     "credits": [
-      "hero.webp · OpenAI imagegen 生成示意圖"
+      "hero.webp · OpenAI imagegen 生成示意圖",
+      "plates.webp · OpenAI imagegen 生成示意圖"
     ],
     "license": "MIT",
     "origin": "original"
@@ -102,6 +104,41 @@
       "source": "app.js",
       "step": 12,
       "test": "stay"
+    },
+    {
+      "actions": [
+        "choose-room"
+      ],
+      "assert": [
+        "visible",
+        "[data-room=\"1\"]"
+      ],
+      "expect": "兩間客房各有設備、空間、價格與預訂入口。",
+      "id": "rooms",
+      "patterns": [
+        "room-prices"
+      ],
+      "source": "index.html",
+      "step": 2,
+      "test": "itinerary"
+    },
+    {
+      "actions": [
+        "edit-stay"
+      ],
+      "assert": [
+        "text",
+        "#edit",
+        "修改預訂"
+      ],
+      "expect": "霧浴套房的預訂含九點早餐、接駁與修改入口。",
+      "id": "itinerary",
+      "patterns": [
+        "editable-stay"
+      ],
+      "source": "app.js",
+      "step": 10,
+      "test": "itinerary"
     }
   ],
   "status": "published",
@@ -110,8 +147,8 @@
     "editorial",
     "dark"
   ],
-  "task": "試算山居房價，遇到客滿時換日期，保留人數和晚數。",
-  "title": "霧棲山居・空房查詢",
+  "task": "比較客房、確認連住空房，遇到客滿時換日期，保留人數、餐食和接駁。",
+  "title": "霧棲山居・森林旅宿",
   "useWhen": "旅宿要在大圖上清楚提供訂房入口，並說明連續晚數中的客滿日。",
-  "version": "1.0.1"
+  "version": "1.1.0"
 }

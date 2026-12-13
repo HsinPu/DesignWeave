@@ -18,5 +18,17 @@
   "reference": {
     "anchor": "id=\"source\"",
     "how": "等生成完成，展開查看來源。"
+  },
+  "todo": {
+    "anchor": "function progress()",
+    "how": "從頁尾開啟待辦清單，勾選小原的工作。"
+  },
+  "notebook": {
+    "anchor": "function filter()",
+    "how": "在筆記本新增一則含收音的便條，搜尋收音。"
+  },
+  "saved": {
+    "anchor": "find('#save').onclick",
+    "how": "送出預設問題，完成後按存到整理紀錄。"
   }
 }

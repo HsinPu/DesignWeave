@@ -3,12 +3,19 @@ from html import escape
 import json
 
 if __package__:
-    from .looks import LOOKS, ordered, swatches
+    from .looks import LOOKS, ordered, shortcuts, swatches
 else:
-    from looks import LOOKS, ordered, swatches
+    from looks import LOOKS, ordered, shortcuts, swatches
 
 LABELS = {"layout": "版面", "reason": "取捨", "type": "字體", "palette": "配色", "spacing": "間距", "motion": "動效"}
 TITLES = {
+    "rooms": "選擇客房", "itinerary": "我的行程", "recipe": "調飲配方", "checkout": "結帳",
+    "liked": "收藏曲目", "queue": "播放佇列", "exhibits": "展間導覽", "pass": "參觀清單",
+    "menu": "今日菜單", "seats": "剩餘席次", "elevation": "路線高度圖", "kit": "裝備清單",
+    "reading": "試讀", "shelf": "書架", "event": "共讀報名", "ceramics": "器物詳情",
+    "edition": "版畫尺寸", "commission": "委託單", "flowers": "花作選集", "estimate": "費用試算",
+    "todo": "待辦清單", "notebook": "筆記搜尋", "saved": "整理紀錄", "member": "成員名單",
+    "audit": "活動紀錄", "file": "檔案預覽", "bin": "逐筆還原", "fulfill": "模擬出貨", "branches": "門市報表",
     "unavailable": "客滿改期", "available": "可入住", "pack": "選擇規格", "bag": "加入購物袋",
     "seek": "播放進度", "track": "切換曲目", "mute": "靜音",
     "start": "初始畫面", "full": "場次額滿", "chosen": "選取場次", "back": "返回修改", "done": "完成",
@@ -143,14 +150,15 @@ def pages(rows, catalog):
 <div class="screen">{pictures(row, start, "")}</div></a>
 <div class="caption"><div class="tag">{escape(style)}　/　{escape(meta["page"])}{swatches(key)}</div>
 <h2><a href="{href}">{escape(title)} {icon("open")}</a></h2><p>{escape(row["task"])}</p>
-<div class="actions"><span>{len(states)} 個狀態</span>
+{shortcuts(key, "examples/")}
+<div class="actions"><a class="visit" href="examples/{key}/index.html">開啟作品 {icon("open")}</a><span>{len(states)} 個狀態</span>
 <label class="enhanced"><input type="checkbox" value="{key}" aria-label="比較{escape(title)}">比較</label></div>
 </div></article>""")
         result[href] = case_detail(row, version, meta)
     controls = ''.join(select(k, name, filters[k]) for k, name in
                        [("page", "頁面類型"), ("industry", "產業"), ("style", "視覺風格"), ("state", "畫面狀態"), ("action", "互動任務")])
     main = f"""<div class="hero"><div><h1>設計案例庫</h1>
-<p>從實際截圖挑風格，點開作品查看操作狀態與原始碼。</p></div>
+<p>點截圖看狀態與原始碼，或直接開啟網站和工作區。</p></div>
 <button id="compare" class="primary enhanced" disabled>{icon('compare')}比較案例 <span id="count">0 / 3</span></button></div>
 <div class="tools enhanced">
 <label class="search">{icon("search")}<input maxlength="160" type="search" aria-label="搜尋案例" placeholder="搜尋案例、動作或關鍵字"></label>

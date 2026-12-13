@@ -32,7 +32,9 @@ try{
   await fit(page)
   assert.equal(await $('.card').count(),pack.cases.length)
   if(pack.cases.some(item=>item.id==='night-wave')){
-    assert.deepEqual((await $('.card').evaluateAll(cards=>cards.map(c=>c.dataset.case))).slice(0,3),
+    const ids=await $('.card').evaluateAll(cards=>cards.map(c=>c.dataset.case))
+    if(ids.includes('tavola'))assert.deepEqual(ids.slice(0,4),['tavola','wild-coast','forma','paper-isle'])
+    assert.deepEqual(ids.filter(id=>['mist-lodge','sunzip','night-wave'].includes(id)),
       ['mist-lodge','sunzip','night-wave'])
     assert.equal(await $('.card .swatches circle').count(),pack.cases.length*3)
     await $('select[name=style]').selectOption('neon')
@@ -44,9 +46,17 @@ try{
   }
   for(const item of pack.cases){
     const data=JSON.parse(await readFile(resolve(site,'details',item.id+'.json'),'utf8'))
+    const card=$('.card[data-case="'+item.id+'"]')
+    assert.equal(await card.locator('.visit').getAttribute('href'),'examples/'+item.id+'/index.html')
+    assert.ok(await card.locator('.shortcuts a').count()>=2)
+    for (const link of await card.locator('.shortcuts a').all()) {
+      assert.ok((await link.getAttribute('href')).startsWith('examples/'+item.id+'/index.html#'))
+    }
+    for(const name of data.files.filter(name=>name.endsWith('.webp'))){
+      const original=await readFile(resolve('examples',item.id,name))
+      assert.deepEqual(await readFile(resolve(site,'examples',item.id,name)),original)
+    }
     if(data.files.includes('hero.webp')){
-      const original=await readFile(resolve('examples',item.id,'hero.webp'))
-      assert.deepEqual(await readFile(resolve(site,'examples',item.id,'hero.webp')),original)
       const demo=await browser.newPage({offline:true})
       monitor(demo)
       await demo.goto(pathToFileURL(resolve(site,'examples',item.id,'index.html')).href)
