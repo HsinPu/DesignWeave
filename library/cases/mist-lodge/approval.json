@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-13",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 15,
+        "test": "stay"
+      },
+      {
+        "steps": 9,
+        "test": "info"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "mist-lodge",
+    "images": {
+      "available/1440x900.png": "84ac0de32109be75372ca32c93612d668cfac8b5607e162d171af97fdefe835a",
+      "available/390x844.png": "18db0b2a433d6dd51846dc57539af4c589f00bb00a4abed96f02162f09929b4e",
+      "done/1440x900.png": "8f99cf7e980a76eba75cafd0569ae8798bdb95b94b4f1767d68c159b8c83f2e0",
+      "done/390x844.png": "b0ef9913339020f6e40ea74e6d0ae5414d94e9009dd68ffa2a2013ed1dd6121d",
+      "start/1440x900.png": "2ad859099204ee528eba1cbe89a4ec8c7f6385da51a08a2330f1d1cb413dd4d2",
+      "start/390x844.png": "95b4eff28d9868b1d451a1b9273aa182809119ea40f3845fa42fa16043164d5a",
+      "unavailable/1440x900.png": "61581a9a8ff17c18b06c088dc84c3473feff6bf403eb852f26ff6e9fcc2a0677",
+      "unavailable/390x844.png": "faca962bd393e9f6630b88d3b824dfeef4405f45ac965555858500e2bc2465d4"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "8eb69157ae91d2ee9316f438dca037eaa260742b16c45d7028e6d2e287271a50",
+    "version": "1.0.1"
+  },
+  "reviewer": "Codex (AI), Chromium screenshot and interaction review"
+}

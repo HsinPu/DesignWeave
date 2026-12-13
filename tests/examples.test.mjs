@@ -4,7 +4,8 @@ import {mkdir,mkdtemp,readFile} from 'node:fs/promises'
 import {join} from 'node:path'
 import {run} from '../skills/designweave/scripts/check.mjs'
 
-for(const example of ['exhibition','filters','market-cart','folio','studio','team-setup','assistant','file-desk']){
+const catalog=JSON.parse(await readFile('skills/designweave/assets/cases.json','utf8'))
+for(const {id:example} of catalog.entries){
   test('public skill plan operates the '+example+' example',async()=>{
     const plan=JSON.parse(await readFile('examples/'+example+'/check.json','utf8'))
     await mkdir('.artifacts',{recursive:true})

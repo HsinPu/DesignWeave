@@ -1,0 +1,117 @@
+{
+  "avoidWhen": "需要即時庫存、任意日期、會員訂單或實際收款。",
+  "check": "check.json",
+  "design": {
+    "layout": "以林間小屋鋪滿首屏，主標放左側樹蔭，查詢列固定在構圖下緣。",
+    "motion": "不自動輪播，原生對話框可按 Escape 關閉。",
+    "palette": "冷綠杉林對比暖黃燈光，以象牙白承接選項。",
+    "reason": "先讓旅客看見住宿環境，查詢時仍保留日期、人數與總額。",
+    "spacing": "桌面用細線分欄，手機改為日期整行、晚數與人數並列。",
+    "type": "大字襯線主標與斜體尾字，表單用無襯線文字。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "forest-stay",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "hero.webp"
+  ],
+  "id": "mist-lodge",
+  "industry": "hospitality",
+  "locale": "zh-Hant-TW",
+  "page": "stay",
+  "rights": {
+    "credits": [
+      "hero.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        "#booking"
+      ],
+      "expect": "山林大圖下方可選入住日期、晚數和人數。",
+      "id": "start",
+      "patterns": [
+        "hero-search"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "stay"
+    },
+    {
+      "actions": [
+        "check-nights"
+      ],
+      "assert": [
+        "text",
+        "#title",
+        "這晚已客滿"
+      ],
+      "expect": "連住跨過客滿日，提示改查可用日期。",
+      "id": "unavailable",
+      "patterns": [
+        "overlap-check"
+      ],
+      "source": "app.js",
+      "step": 5,
+      "test": "stay"
+    },
+    {
+      "actions": [
+        "alternate-stay"
+      ],
+      "assert": [
+        "text",
+        "#message",
+        "4 月 18 日至 20 日，1 位大人，2 晚。含早餐共 NT$ 13,600。"
+      ],
+      "expect": "改查 18 日後仍是 1 位、2 晚，總額為 NT$ 13,600。",
+      "id": "available",
+      "patterns": [
+        "keep-guests"
+      ],
+      "source": "app.js",
+      "step": 10,
+      "test": "stay"
+    },
+    {
+      "actions": [
+        "stay-summary"
+      ],
+      "assert": [
+        "text",
+        "#title",
+        "已完成模擬預訂"
+      ],
+      "expect": "顯示入住區間與人數，沒有成立真實訂單。",
+      "id": "done",
+      "patterns": [
+        "local-only"
+      ],
+      "source": "app.js",
+      "step": 12,
+      "test": "stay"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "cinematic",
+    "editorial",
+    "dark"
+  ],
+  "task": "試算山居房價，遇到客滿時換日期，保留人數和晚數。",
+  "title": "霧棲山居・空房查詢",
+  "useWhen": "旅宿要在大圖上清楚提供訂房入口，並說明連續晚數中的客滿日。",
+  "version": "1.0.1"
+}

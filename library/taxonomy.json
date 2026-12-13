@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "semanticVersion": 1,
   "actions": {
     "choose-slot": [
@@ -352,6 +352,100 @@
       "反悔",
       "undo",
       "restore files"
+    ],
+    "check-nights": [
+      "查詢空房",
+      "查空房",
+      "查房況",
+      "查詢房況",
+      "訂房日期",
+      "住宿晚數",
+      "連住",
+      "check availability",
+      "room availability",
+      "length of stay"
+    ],
+    "alternate-stay": [
+      "改查日期",
+      "替代日期",
+      "更改入住日",
+      "改期入住",
+      "其他入住日",
+      "alternative dates",
+      "change check-in"
+    ],
+    "stay-summary": [
+      "確認訂房",
+      "模擬預訂",
+      "核對住宿",
+      "訂房明細",
+      "confirm stay",
+      "booking summary"
+    ],
+    "choose-pack": [
+      "選擇規格",
+      "規格切換",
+      "切換規格",
+      "選擇包裝",
+      "罐裝",
+      "包裝入數",
+      "選規格",
+      "pack size",
+      "choose variant"
+    ],
+    "add-to-bag": [
+      "加入購物袋",
+      "加入購物車",
+      "放入購物袋",
+      "加到購物車",
+      "加購商品",
+      "add to bag",
+      "add to cart"
+    ],
+    "remove-pack": [
+      "移除品項",
+      "移除商品",
+      "清空購物袋",
+      "刪除品項",
+      "remove item",
+      "remove product"
+    ],
+    "play-music": [
+      "播放音樂",
+      "暫停播放",
+      "試聽",
+      "播放控制",
+      "play music",
+      "play audio",
+      "audio controls"
+    ],
+    "seek-track": [
+      "播放進度",
+      "拖曳進度",
+      "調整進度",
+      "跳轉進度",
+      "進度條",
+      "seek audio",
+      "seek track",
+      "scrub audio"
+    ],
+    "choose-track": [
+      "切換曲目",
+      "切歌",
+      "選曲",
+      "下一首",
+      "上一首",
+      "換歌",
+      "next track",
+      "switch tracks"
+    ],
+    "track-volume": [
+      "調整音量",
+      "音量控制",
+      "靜音",
+      "change volume",
+      "volume control",
+      "mute audio"
     ]
   },
   "page": {
@@ -412,6 +506,30 @@
       "檔案總管",
       "workspace",
       "file manager"
+    ],
+    "stay": [
+      "訂房頁",
+      "住宿預訂",
+      "民宿頁",
+      "旅宿官網",
+      "hotel booking",
+      "lodge booking"
+    ],
+    "product": [
+      "商品頁",
+      "單品頁",
+      "商品詳情",
+      "產品頁",
+      "product page",
+      "product detail"
+    ],
+    "player": [
+      "播放器",
+      "播放頁",
+      "試聽室",
+      "試聽頁",
+      "music player",
+      "audio player"
     ]
   },
   "industry": {
@@ -468,6 +586,34 @@
       "生產力",
       "效率工具",
       "productivity"
+    ],
+    "hospitality": [
+      "旅宿",
+      "民宿",
+      "小屋",
+      "飯店",
+      "旅館",
+      "住宿",
+      "訂房",
+      "lodge",
+      "hotel",
+      "lodging"
+    ],
+    "beverage": [
+      "飲品",
+      "氣泡飲",
+      "汽水",
+      "果汁",
+      "飲料",
+      "soda",
+      "beverage"
+    ],
+    "audio": [
+      "音樂",
+      "聲音",
+      "音訊",
+      "music",
+      "audio"
     ]
   },
   "devices": {
@@ -528,6 +674,32 @@
     "split": [
       "分欄",
       "split view"
+    ],
+    "cinematic": [
+      "電影感",
+      "沉浸攝影",
+      "山林",
+      "滿版攝影",
+      "寫實攝影",
+      "cinematic",
+      "full-bleed"
+    ],
+    "pop": [
+      "普普風",
+      "普普藝術",
+      "復古鮮彩",
+      "亮黃",
+      "撞色",
+      "pop art",
+      "bold packaging"
+    ],
+    "neon": [
+      "霓虹",
+      "深夜",
+      "光纖",
+      "發光",
+      "neon",
+      "synthwave"
     ]
   }
 }

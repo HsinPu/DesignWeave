@@ -6,13 +6,13 @@ from zipfile import ZipFile, ZipInfo, ZIP_STORED
 
 if __package__:
     from .case_paths import direct_path
-    from .library import ROOT, approved, checked_schema, check, encode, load, read, sha
+    from .library import ROOT, approved, checked_schema, check, encode, load, read, sha, case_bytes
     from .catalog import compile_index
     from .detail import details
     from .gallery import pages
 else:
     from case_paths import direct_path
-    from library import ROOT, approved, checked_schema, check, encode, load, read, sha
+    from library import ROOT, approved, checked_schema, check, encode, load, read, sha, case_bytes
     from catalog import compile_index
     from detail import details
     from gallery import pages
@@ -48,14 +48,14 @@ def produce(folder, root=ROOT):
         files[f"details/{key}.json"] = encode(row)
         for name in row["files"]:
             path = f"examples/{key}/{name}"
-            files[path] = read(root / path).replace(b"\r\n", b"\n")
+            files[path] = case_bytes(root / path)
         for name, digest in item["approval"]["evidence"]["images"].items():
             path = f"previews/{key}/{name}"
             data = read(folder / path)
             check(sha(data) == digest, f"Unapproved image {path}")
             files[path] = data
     manifest = {"schemaVersion": 1, "packId": catalog["packId"], "catalogVersion": catalog["catalogVersion"],
-                "indexSha256": sha(read(assets / "cases.json")), "minimumSkill": "1.3.0",
+                "indexSha256": sha(read(assets / "cases.json")), "minimumSkill": "1.6.0",
                 "maximumSkillExclusive": "2.0.0", "cases": metadata,
                 "files": [{"path": name, "bytes": len(data), "sha256": sha(data),
                            "type": name.rsplit(".", 1)[1] if "." in name else "license"}

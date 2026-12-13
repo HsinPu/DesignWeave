@@ -31,8 +31,28 @@ try{
   const $=s=>page.locator(s)
   await fit(page)
   assert.equal(await $('.card').count(),pack.cases.length)
+  if(pack.cases.some(item=>item.id==='night-wave')){
+    assert.deepEqual((await $('.card').evaluateAll(cards=>cards.map(c=>c.dataset.case))).slice(0,3),
+      ['mist-lodge','sunzip','night-wave'])
+    assert.equal(await $('.card .swatches circle').count(),pack.cases.length*3)
+    await $('select[name=style]').selectOption('neon')
+    assert.equal(await $('.card:visible').getAttribute('data-case'),'night-wave')
+    await $('#reset').click()
+    await $('.search input').fill('普普撞色')
+    assert.equal(await $('.card:visible').getAttribute('data-case'),'sunzip')
+    await $('#reset').click()
+  }
   for(const item of pack.cases){
     const data=JSON.parse(await readFile(resolve(site,'details',item.id+'.json'),'utf8'))
+    if(data.files.includes('hero.webp')){
+      const original=await readFile(resolve('examples',item.id,'hero.webp'))
+      assert.deepEqual(await readFile(resolve(site,'examples',item.id,'hero.webp')),original)
+      const demo=await browser.newPage({offline:true})
+      monitor(demo)
+      await demo.goto(pathToFileURL(resolve(site,'examples',item.id,'index.html')).href)
+      await demo.locator('img').evaluate(img=>img.decode())
+      await demo.close()
+    }
     assert.deepEqual(data.states.map(s=>s.id),item.states)
     await $('.card[data-case="'+item.id+'"] .cover').click()
     await fit(page)

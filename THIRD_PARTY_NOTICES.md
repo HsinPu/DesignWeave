@@ -2,6 +2,12 @@
 
 DesignWeave 的原創程式、文件、範例、圖形與設計建議使用 [MIT](LICENSE)。技能目錄內另附[相同授權](skills/designweave/LICENSE)。Skill、原始碼與離線案例包都不含第三方 npm 套件、瀏覽器二進位檔、模型權重或外部 Skill 全文。專案名稱僅供辨識來源。
 
+## 圖片與聲音
+
+[山居](examples/mist-lodge/hero.webp)、[甜橙氣泡飲](examples/sunzip/hero.webp)、[光纖封面](examples/night-wave/hero.webp)由 OpenAI 內建 imagegen 依文字描述生成。場景、商品與試聽專輯均為示範。三段短曲由[播放程式](examples/night-wave/app.js)在瀏覽器內合成，沒有引用音檔。
+
+圖鑑的 WebP 來自本專案案例的 Chromium 截圖。每張對應的核准 PNG 和預覽摘要見[預覽清單](examples/previews/shots.json)。FFmpeg 與 libwebp 僅用於本機轉檔，未隨包分發。
+
 ## 開發與測試依賴
 
 版本及授權識別取自本次安裝的套件、[根鎖檔](package-lock.json)與 [React 測試鎖檔](benchmarks/react/package-lock.json)。套件及隨附材料各自保留上游授權。若另行分發相關材料，請一併查閱實際版本隨附的授權與聲明。

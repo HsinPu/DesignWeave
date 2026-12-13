@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "id=\"booking\"",
+    "how": "開啟頁面，查看標題、木屋與查詢列的位置。"
+  },
+  "unavailable": {
+    "anchor": "date <= 17",
+    "how": "4 月 16 日入住，選 2 晚、1 位大人，按查詢空房。"
+  },
+  "available": {
+    "anchor": "form.requestSubmit()",
+    "how": "在客滿提示中選改查 4 月 18 日。"
+  },
+  "done": {
+    "anchor": "show('已完成模擬預訂'",
+    "how": "在可入住的報價畫面按確認模擬預訂。"
+  }
+}

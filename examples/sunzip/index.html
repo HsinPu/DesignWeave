@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SUNZIP · 甜橙氣泡飲</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M24 1l5 7 7-4 1 8 8 1-4 7 6 5-7 4 4 8-9 0-1 8-7-5-5 7-4-8-8 4 1-8-9-2 6-7-7-6 9-3-3-8 9 2 1-9 6 6Z"/>
+      <path class="smile" d="M16 25q7 13 17 0M19 18v3m9-3v3"/>
+    </svg>SUNZIP</div>
+    <button id="story">風味筆記</button>
+    <button id="cart" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3zM8 9V6a4 4 0 1 1 8 0v3"/></svg>
+      購物袋 <span id="count">0</span>
+    </button>
+  </header>
+  <main>
+    <div class="headline">
+      <p class="micro" lang="en">01　/　ORANGE SODA</p>
+      <h1 lang="en">SIP THE<br><span>SUN!</span></h1>
+    </div>
+    <div class="product">
+      <img src="hero.webp" alt="印著笑臉甜橙的 SUNZIP 橘色鋁罐，圍繞著柳橙切片和水花">
+    </div>
+    <div class="shop">
+      <h2>甜橙氣泡飲 <small>330 mL</small></h2>
+      <p>第一口是甜橙，接著是一串細細的氣泡。</p>
+      <div class="options" role="group" aria-label="每箱入數">
+        <button type="button" data-pack="6" aria-pressed="true">6 罐裝</button>
+        <button type="button" data-pack="12" aria-pressed="false">12 罐裝</button>
+      </div>
+      <button id="add" class="primary" aria-haspopup="dialog">
+        <span>加入購物袋</span><span id="price" aria-live="polite">NT$ 330</span>
+      </button>
+    </div>
+  </main>
+  <footer aria-hidden="true"><div>ORANGE SODA <b>✹</b> MADE FOR SUNSHINE <b>✹</b> 甜橙氣泡飲 <b>✹</b> SUNZIP <b>✹</b> ORANGE SODA <b>✹</b> MADE FOR SUNSHINE <b>✹</b> 甜橙氣泡飲 <b>✹</b> SUNZIP</div></footer>
+  <dialog id="tasting" aria-labelledby="flavor">
+    <button class="close" aria-label="關閉" autofocus>×</button>
+    <p class="micro">TASTING NOTES</p>
+    <h2 id="flavor">一顆橙的三個表情</h2>
+    <p>開罐時先聞到橙皮的清香。喝一口，果肉的甜味和氣泡一起散開，尾韻帶點果皮的微苦。</p>
+    <p>想把香氣留久一點？倒進加了冰塊的玻璃杯，擠一小片新鮮甜橙。</p>
+  </dialog>
+  <dialog id="bag" aria-labelledby="bag-title">
+    <button class="close" aria-label="關閉購物袋" autofocus>×</button>
+    <p class="micro">SUNZIP</p>
+    <h2 id="bag-title">購物袋</h2>
+    <div id="items"></div>
+    <p id="bill" aria-live="polite"></p>
+    <p class="note">本機示範，僅試算金額。重新整理會清空。</p>
+    <button id="back" class="primary">繼續選購</button>
+  </dialog>
+</body>
+</html>

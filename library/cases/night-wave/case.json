@@ -1,0 +1,121 @@
+{
+  "avoidWhen": "需要真實串流、下載、帳號或跨次保存。",
+  "check": "check.json",
+  "design": {
+    "layout": "發光立體封面與右側播放器並排，波形、控制鍵、清單依序往下。",
+    "motion": "不自動播放。播放時才更新波形位置，切歌時重設播放時間。",
+    "palette": "深靛黑底色、紫色控制鍵和冷光纖維封面。",
+    "reason": "保留專輯視覺，並讓目前曲名、進度與清單同步。",
+    "spacing": "大尺寸保留封面與操作區的間隙，小尺寸把封面放在控制區上方。",
+    "type": "曲名用緊排大字，時間和曲序使用等寬數字。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "listening-room",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "hero.webp"
+  ],
+  "id": "night-wave",
+  "industry": "audio",
+  "locale": "zh-Hant-TW",
+  "page": "player",
+  "rights": {
+    "credits": [
+      "hero.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [
+        "play-music"
+      ],
+      "assert": [
+        "visible",
+        "#title"
+      ],
+      "expect": "載入第一首與合成波形，按播放後才輸出聲音。",
+      "id": "start",
+      "patterns": [
+        "manual-play"
+      ],
+      "source": "app.js",
+      "step": 0,
+      "test": "music"
+    },
+    {
+      "actions": [
+        "seek-track"
+      ],
+      "assert": [
+        "attribute",
+        "#seek",
+        "aria-valuetext",
+        "0:12 / 0:24"
+      ],
+      "expect": "波形顯示第一首短曲的第 12 秒。",
+      "id": "seek",
+      "patterns": [
+        "waveform-seek"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "music"
+    },
+    {
+      "actions": [
+        "choose-track"
+      ],
+      "assert": [
+        "attribute",
+        "#tracks button:nth-child(2)",
+        "aria-pressed",
+        "true"
+      ],
+      "expect": "切到 Orbit，曲名、亮起的曲序和時長同步更新。",
+      "id": "track",
+      "patterns": [
+        "reset-playhead"
+      ],
+      "source": "app.js",
+      "step": 8,
+      "test": "music"
+    },
+    {
+      "actions": [
+        "track-volume"
+      ],
+      "assert": [
+        "value",
+        "#volume",
+        "0"
+      ],
+      "expect": "音量歸零時仍保留目前曲目。",
+      "id": "mute",
+      "patterns": [
+        "local-gain"
+      ],
+      "source": "app.js",
+      "step": 10,
+      "test": "music"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "neon",
+    "dark",
+    "split"
+  ],
+  "task": "播放本機合成短曲，調整進度、切歌及音量。",
+  "title": "Nightwave・深夜試聽室",
+  "useWhen": "音樂作品要用專輯封面、波形與曲目清單呈現播放狀態。",
+  "version": "1.0.0"
+}

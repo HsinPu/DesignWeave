@@ -10,6 +10,11 @@ import subprocess
 import tempfile
 from zipfile import ZipFile, ZipInfo, ZIP_STORED
 
+if __package__:
+    from .web_image import artwork, preview, inspect_webp
+else:
+    from web_image import artwork, preview, inspect_webp
+
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "tools/release.json"
 SKILL = "skills/designweave/"
@@ -33,11 +38,15 @@ def load(root, name):
     parts = name.split("/")
     check(all(re.fullmatch(r"[a-zA-Z0-9_.-]+", p) and p not in (".", "..", "node_modules", "__pycache__")
               and (not p.startswith(".") or name in ROOT_FILES) for p in parts), f"Unsafe path {name}")
-    check(name in ROOT_FILES or (parts[0] in DIRS and
+    binary = artwork(name) or preview(name)
+    check(binary or name in ROOT_FILES or (parts[0] in DIRS and
           (Path(name).suffix in FORMATS or name == SKILL + "LICENSE")), f"Not a release file {name}")
     path = root.joinpath(*parts)
     check(path.resolve() == path and path.is_file() and path.stat().st_nlink == 1, f"Not an independent file {name}")
     raw = path.read_bytes()
+    if binary:
+        inspect_webp(raw)
+        return raw
     check(b"\0" not in raw, f"Expected text {name}")
     raw.decode("utf-8")
     return raw.replace(b"\r\n", b"\n")

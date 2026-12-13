@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-13",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 12,
+        "test": "order"
+      },
+      {
+        "steps": 16,
+        "test": "mix"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "sunzip",
+    "images": {
+      "bag/1440x900.png": "d7404b94541d79b94f3726ec1005ae571b13692fae76c3d6b21430a13dd2accf",
+      "bag/390x844.png": "8f516f592409ec7675deaa637b722559d75ffc87f66cc6095454c54ce7a8e00b",
+      "empty/1440x900.png": "662855817ca79515374099c2e638cca09154eb096585de1c307551e0222a19b2",
+      "empty/390x844.png": "3b073816ccf60b1d5c090660488a611a0cc8bd83669bfb5ed8f8568b98c5d4a4",
+      "pack/1440x900.png": "2fc67693be4d3c074a104b554ca62b917ef224ad776c0428d6e614c7f25fe1b5",
+      "pack/390x844.png": "a015e27d1ac41a212d379e413794305a6261577a789f756eb802d77dcc180892",
+      "start/1440x900.png": "eb449c14b54227790fba320be01f92c20ad043b226f95521e5f89f67b5b1073b",
+      "start/390x844.png": "597b678042e36d38c64972ae68ca194650acc698b54012f0a1ee2b5996d39b76"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "1673c8ba9d4dc34fa4a9eaba2531d1908e2e7ad26d79f2b861340dc1a3f908e0",
+    "version": "1.0.1"
+  },
+  "reviewer": "Codex (AI), Chromium screenshot and interaction review"
+}

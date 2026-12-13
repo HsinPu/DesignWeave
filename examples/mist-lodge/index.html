@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>霧棲山居 · Kiri Lodge</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <img class="forest" src="hero.webp" alt="暮色裡的杉木林，坡上的小屋亮起橙黃燈火">
+    <header>
+      <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 64 46"><circle cx="44" cy="11" r="7"/>
+          <path d="M2 39 24 8l21 31M14 39 25 24l11 15M36 24l5-6 18 21M5 44h52"/>
+        </svg>
+        <span>霧棲山居<small>KIRI LODGE</small></span>
+      </div>
+      <nav aria-label="山居資訊">
+        <button data-info="lodge">關於山居</button>
+        <button data-info="visit">入住須知</button>
+      </nav>
+    </header>
+    <div class="intro">
+      <p class="eyebrow">ALISHAN　/　1,420 M</p>
+      <h1 lang="en">Into the<br><i>mist.</i></h1>
+      <p class="line">在杉林與霧之間，留一晚給自己。</p>
+    </div>
+    <form id="booking" aria-label="模擬查詢空房">
+      <label>入住日期
+        <select name="date" id="date">
+          <option value="16">2027 年 4 月 16 日</option>
+          <option value="17">2027 年 4 月 17 日</option>
+          <option value="18">2027 年 4 月 18 日</option>
+          <option value="19">2027 年 4 月 19 日</option>
+        </select>
+      </label>
+      <label>住宿晚數<select name="nights" id="nights">
+        <option value="1">1 晚</option><option value="2">2 晚</option>
+      </select></label>
+      <label>入住人數<select name="people" id="people">
+        <option value="1">1 位大人</option><option value="2" selected>2 位大人</option>
+      </select></label>
+      <button class="primary" id="check">查詢空房 <span aria-hidden="true">↗</span></button>
+    </form>
+  </main>
+  <dialog id="panel" aria-labelledby="title">
+    <button class="close" aria-label="關閉" autofocus>×</button>
+    <p class="eyebrow">KIRI LODGE</p>
+    <h2 id="title"></h2>
+    <p id="message"></p>
+    <p id="note"></p>
+    <button class="primary" id="action"></button>
+  </dialog>
+</body>
+</html>

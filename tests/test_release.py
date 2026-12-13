@@ -65,3 +65,17 @@ class ReleaseTests(unittest.TestCase):
         for name in ("../README.md", "tools/../README.md", "tools/.env", "tests/node_modules/leak.txt", "C:/README.md"):
             with self.subTest(name=name), self.assertRaises(ValueError):
                 load(ROOT, name)
+
+    def test_source_only_webp_paths_round_trip_without_text_normalization(self):
+        root = self.fresh()
+        assets = [p for p in self.manifest["source"] if p.endswith(".webp")]
+        self.assertEqual(len(assets), 2*11+3)
+        for name in assets:
+            self.assertEqual((ROOT / name).read_bytes(), (root / name).read_bytes())
+        for name in ("examples/extra.webp", "examples/sunzip/unreviewed.webp", "docs/file.webp",
+                     "skills/designweave/assets/hero.webp", "examples/previews/other.webp"):
+            with self.assertRaisesRegex(ValueError, "Not a release file"):
+                load(root, name)
+        (root / "examples/sunzip/hero.webp").write_bytes(b"data")
+        with self.assertRaisesRegex(ValueError, "WebP"):
+            build(root)

@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-13",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 16,
+        "test": "music"
+      },
+      {
+        "steps": 8,
+        "test": "audio"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "night-wave",
+    "images": {
+      "mute/1440x900.png": "1f9f92a3302e6f4fa530f58301f616b246311b16798f5d3c9cc742c84bfb103c",
+      "mute/390x844.png": "20eb31f94000fff3dacc620ddff3eb5be613a9dc172dca9246c301c66ffbd6dd",
+      "seek/1440x900.png": "12cf304ae8489790fc10d0c2f04f730eac3fff6355effd3c6e67c92210025e33",
+      "seek/390x844.png": "fa3acbc4b1698a1c2ad212eec15be47283c3d564099554b857d67779a0c2b6fa",
+      "start/1440x900.png": "c6822bc3433714976dac89346a865405cdddc6133fc83875b61a8d8b2782bea8",
+      "start/390x844.png": "b68a96b96834f82e84b2b6235da8a88d372531a5a734f69e6a8795706a51d871",
+      "track/1440x900.png": "790f7c115b58ca7f9b265be1afa1489dcb7be5c29d7b27e71ca99ede103e7a34",
+      "track/390x844.png": "f2c524d0841a5f20058e6c0a59005f37570dab67798a3083c2469a0c611fd0fd"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "5b540984814d5ee9c08f93a9866b9e6d5fa9cbfa876447bf0ebb0ed5fb9f4255",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex (AI), Chromium screenshot and interaction review"
+}

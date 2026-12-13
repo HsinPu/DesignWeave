@@ -17,7 +17,9 @@
 .jump a {font-weight:bold}
 .drawings {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
 .drawings article {display:flex; flex-direction:column; min-width:0; overflow:hidden; border:1px solid var(--line); background:white; border-radius:9px}
-.drawings svg {display:block; width:100%; height:auto}
+.drawings a.example-shot {display:block; width:100%; margin:0; cursor:zoom-in}
+.drawings img {width:100%; aspect-ratio:1.6; object-fit:cover; object-position:top; display:block}
+.drawings a.example-shot:focus-visible {outline-offset:-4px}
 .drawings article>div {padding:16px 18px; display:flex; flex-direction:column; flex:1}
 .drawings small {color:#146254; font-weight:bold; font-size:14px}
 .drawings .draft {color:#874005}
@@ -53,7 +55,6 @@ code {overflow-wrap:anywhere}
   .boundary {display:block; margin-top:16px; padding:9px 12px}
   .boundary b {display:block}
   .drawings {grid-template-columns:1fr; gap:16px}
-  .drawings svg {max-height:186px; background:#e7edf6}
 }
 @media print {
   .tracks {gap:30px}

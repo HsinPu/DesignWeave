@@ -9,6 +9,33 @@ from tools.library import ROOT, approved, approve, encode, load, validate_eviden
 
 
 class LibraryTests(unittest.TestCase):
+    def test_approved_artwork_is_binary_and_attributed(self):
+        base = self.root / 'library/cases/sunzip'
+        case = base / 'case.json'
+        record = load(case)
+        approved(self.root, selected=["sunzip"])
+        record['rights']['credits'] = []
+        case.write_bytes(encode(record))
+        with self.assertRaisesRegex(ValueError, "artwork credit"):
+            approved(self.root, selected=["sunzip"])
+        case.write_bytes((ROOT / "library/cases/sunzip/case.json").read_bytes())
+        image = self.root / 'examples/sunzip/hero.webp'
+        before = image.read_bytes()
+        image.write_bytes(before[:-1] + bytes([before[-1] ^ 1]))
+        with self.assertRaisesRegex(ValueError, "stale evidence"):
+            approved(self.root, selected=["sunzip"])
+        image.write_bytes(b'bad image')
+        with self.assertRaisesRegex(ValueError, "WebP"):
+            approved(self.root, selected=["sunzip"])
+
+    def test_preview_lists_must_correspond_to_approved_start_screens(self):
+        from tools.previews import process
+        process(root=self.root)
+        images = self.root / "examples/previews"
+        (images / "mist-lodge-desktop.webp").write_bytes((images / "sunzip-desktop.webp").read_bytes())
+        with self.assertRaisesRegex(ValueError, "Stale preview"):
+            process(root=self.root)
+
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)

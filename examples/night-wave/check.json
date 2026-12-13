@@ -1,0 +1,53 @@
+{
+  "files": ["examples/night-wave/index.html", "examples/night-wave/style.css", "examples/night-wave/app.js", "examples/night-wave/hero.webp"],
+  "sizes": [
+    [
+      390,
+      844
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "cases": [
+    {
+      "id": "music",
+      "see": ["#title", "#play", "img"],
+      "steps": [
+        ["fill", "#seek", "12"],
+        ["text", "#now", "0:12"],
+        ["attribute", "#seek", "aria-valuetext", "0:12 / 0:24"],
+        ["click", "#next"],
+        ["text", "#title", "Orbit"],
+        ["text", "#now", "0:00"],
+        ["text", "#duration", "0:30"],
+        ["attribute", "#tracks button:nth-child(2)", "aria-pressed", "true"],
+        ["fill", "#volume", "0"],
+        ["value", "#volume", "0"],
+        ["click", "#prev"],
+        ["text", "#title", "Afterglow"],
+        ["click", "#prev"],
+        ["text", "#title", "Vesper"],
+        ["click", "#next"],
+        ["text", "#title", "Afterglow"]
+      ],
+      "path": "examples/night-wave/index.html"
+    },
+    {
+      "id": "audio",
+      "see": ["#play"],
+      "steps": [
+        ["click", "#play"],
+        ["attribute", "#play", "aria-label", "暫停"],
+        ["click", "#tracks button:nth-child(3)"],
+        ["text", "#title", "Vesper"],
+        ["attribute", "#play", "aria-label", "暫停"],
+        ["click", "#play"],
+        ["attribute", "#play", "aria-label", "播放"],
+        ["hidden", "#error"]
+      ],
+      "path": "examples/night-wave/index.html"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {readFile} from 'node:fs/promises'
+import {resolve} from 'node:path'
+import {pathToFileURL} from 'node:url'
+import {chromium} from 'playwright'
+import {lookup} from '../skills/designweave/scripts/cases.mjs'
+
+const url = pathToFileURL(resolve('examples/index.html')).href
+const featured = ['mist-lodge','sunzip','night-wave']
+const linkTo = id => new URL(id + '/index.html', url).href
+
+test('the three visual examples are searchable by task in Chinese and English',async()=>{
+  for (const [id,zh,en] of [
+    ['mist-lodge','手機旅宿查詢空房，客滿改查日期','hotel booking check availability and alternative dates'],
+    ['sunzip','氣泡飲商品頁切換規格，加入購物袋','soda product page pack size add to bag'],
+    ['night-wave','音樂播放器切換曲目，調整播放進度','music player next track and seek audio']
+  ]) {
+    for (const text of [zh,en]) {
+      const result=await lookup({text})
+      assert.equal(result.items[0]?.id,id,text)
+      assert.equal(result.items[0].matched.length,2)
+    }
+  }
+  assert.equal((await lookup({text:'霓虹 普普風 山林攝影'})).status,'no-match')
+})
+
+async function browserFor(t) {
+  const browser=await chromium.launch()
+  const errors=[]
+  t.after(async()=>{await browser.close();assert.deepEqual(errors,[])})
+  return async (options={})=>{
+    const page=await browser.newPage({offline:true,locale:'zh-TW',...options})
+    page.setDefaultTimeout(6000)
+    page.on('request',request=>{if(!request.url().startsWith('file:'))errors.push(request.url())})
+    page.on('requestfailed',request=>errors.push(request.url()))
+    page.on('pageerror',e=>errors.push(e.message))
+    return page
+  }
+}
+
+test('source gallery, README, mobile and desktop previews match the same 11 examples',async t=>{
+  const open=await browserFor(t)
+  const page=await open()
+  await page.goto(url)
+  const $=selector=>page.locator(selector)
+  const catalog=JSON.parse(await readFile('skills/designweave/assets/cases.json','utf8'))
+  const readme=await readFile('README.md','utf8')
+  const ids=await $('article').evaluateAll(cards=>cards.map(el=>el.dataset.case))
+  assert.equal(ids.length,11)
+  assert.deepEqual(ids.slice(0,3),featured)
+  assert.deepEqual(ids.toSorted(),catalog.entries.map(e=>e.id).toSorted())
+  assert.equal(await $('article .swatches circle').count(),ids.length*3)
+  for (const id of ids) {
+    const item=$('article[data-case="'+id+'"]')
+    assert.equal(await item.locator('.open').getAttribute('href'),id+'/index.html')
+    for(const [mode,w] of [['desktop',1440],['mobile',390]]) {
+      const src='previews/'+id+'-'+mode+'.webp'
+      const img=item.locator('.'+mode)
+      assert.equal(await img.getAttribute('src'),src)
+      assert.ok(readme.includes('](examples/'+src+')'))
+      assert.equal(await img.evaluate(async el=>{
+        el.loading='eager'
+        await el.decode()
+        return el.naturalWidth
+      }),w)
+    }
+  }
+  for (const width of [320,360,390,650,651,760,761,768,1040,1050,1051,1440]) {
+    await page.setViewportSize({width,height:844})
+    for(const mode of ['mobile','desktop']){
+      await $('button[data-mode='+mode+']').click()
+      const overflow=await page.evaluate(()=>[...document.querySelectorAll('html,header,article,.groups,.devices,.open')]
+        .filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.className||e.tagName))
+      assert.deepEqual(overflow,[],width+' '+mode)
+    }
+  }
+  await $('[data-group="影像主視覺"]').click()
+  assert.equal(await $('article:visible').count(),3)
+  const first=$('article .shot').first()
+  await first.focus()
+  await page.keyboard.press('Enter')
+  assert.ok(await $('dialog').isVisible())
+  await page.keyboard.press('ArrowLeft')
+  assert.equal(await $('#visit').evaluate(a=>a.href),linkTo('night-wave'))
+  await $('#toggle').click()
+  assert.match(await $('#picture').getAttribute('src'),/night-wave-mobile.webp$/)
+  await page.keyboard.press('ArrowRight')
+  await $('#next').click()
+  assert.match(await $('#picture').getAttribute('src'),/sunzip-mobile.webp$/)
+  await $('#previous').click()
+  await page.keyboard.press('Escape')
+  await first.locator('.mobile').waitFor({state:'visible'})
+  await page.waitForFunction(()=>document.activeElement.matches('article[data-case="mist-lodge"] .shot'))
+  await page.reload()
+  assert.equal(await $('article:visible').count(),3)
+  assert.equal(await $('[data-mode=mobile]').getAttribute('aria-pressed'),'true')
+  await page.setViewportSize({width:320,height:740})
+  await first.click()
+  assert.ok(await $('dialog').evaluate(el=>el.scrollWidth<=el.clientWidth))
+  await $('#visit').click()
+  await page.waitForURL(linkTo('mist-lodge'))
+  assert.ok(await $('#booking').isVisible())
+  const plain=await open({javaScriptEnabled:false})
+  await plain.goto(url)
+  assert.equal(await plain.locator('article:visible').count(),ids.length)
+  assert.equal(await plain.locator('noscript a:visible').count(),ids.length)
+  assert.ok(await plain.locator('.tools').isHidden())
+})
+
+test('preview pages fit the image, respect keyboard controls and keep audio local',async t=>{
+  const open=await browserFor(t)
+  const page=await open()
+  for(const id of featured){
+    await page.goto(linkTo(id))
+    await page.locator('img').evaluate(el=>el.decode())
+    for(const width of [320,351,390,730,731,768,940,951,1101,1440]){
+      await page.setViewportSize({width,height:width<700?780:900})
+      const fits=await page.evaluate(()=>[...document.querySelectorAll('html,header,main,.headline,section,label,button')]
+        .every(node=>node.scrollWidth<=node.clientWidth+1))
+      assert.ok(fits,id+' @ '+width)
+    }
+  }
+  const play=page.locator('#play')
+  const seek=page.locator('#seek')
+  assert.equal(await play.getAttribute('aria-label'),'播放')
+  await seek.focus()
+  await page.keyboard.press('ArrowRight')
+  assert.equal(await seek.inputValue(),'1')
+  await play.click()
+  await page.waitForFunction(()=>document.querySelector('#seek').valueAsNumber>=2)
+  await play.click()
+  assert.equal(await play.getAttribute('aria-label'),'播放')
+  await page.locator('#volume').focus()
+  await page.keyboard.press('Home')
+  assert.equal(await page.locator('#volume').inputValue(),'0')
+  await page.locator('#prev').click()
+  assert.equal(await page.locator('h1').innerText(),'Vesper')
+  assert.equal(await seek.inputValue(),'0')
+  assert.ok(await page.locator('#error').isHidden())
+})

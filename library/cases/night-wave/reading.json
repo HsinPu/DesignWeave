@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "$('#play').onclick",
+    "how": "開啟試聽室，查看首曲並按播放，再按一下暫停。"
+  },
+  "seek": {
+    "anchor": "$('#seek').oninput",
+    "how": "尚未播放時將進度調到 0:12。"
+  },
+  "track": {
+    "anchor": "function select(index)",
+    "how": "按下一首，確認新曲從 0:00 開始。"
+  },
+  "mute": {
+    "anchor": "$('#volume').oninput",
+    "how": "切到第二首，將頂端音量拖到最左端。"
+  }
+}

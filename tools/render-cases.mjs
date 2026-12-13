@@ -9,7 +9,7 @@ const chunks=[]
 for await (const chunk of process.stdin) chunks.push(chunk)
 const input=JSON.parse(Buffer.concat(chunks).toString('utf8'))
 const sizes = [[390,844],[1440,900],[320,768],[768,1024]]
-const mime = {'.css':'text/css','.js':'text/javascript','.html':'text/html'}
+const mime = {'.css':'text/css','.js':'text/javascript','.html':'text/html','.webp':'image/webp'}
 const origin = 'https://cases.designweave.test'
 const sha = data => createHash('sha256').update(data).digest('hex')
 const browser = await chromium.launch({args:['--disable-gpu','--num-raster-threads=1','--force-color-profile=srgb','--disable-lcd-text']})
@@ -26,7 +26,8 @@ async function exercise(example, test, assets, shots, [width,height], capture) {
         errors.push('unexpected request')
         return route.abort()
       }
-      return route.fulfill({body:assets.get(key),contentType:mime[extname(key)]+'; charset=utf-8'})
+      const type=mime[extname(key)]
+      return route.fulfill({body:assets.get(key),contentType:type.startsWith('text/')?type+'; charset=utf-8':type})
     })
     const page=await context.newPage()
     page.setDefaultTimeout(5000)
@@ -36,6 +37,11 @@ async function exercise(example, test, assets, shots, [width,height], capture) {
     const url=new URL(test.path,origin)
     if(test.query)url.search=new URLSearchParams(test.query).toString()
     await page.goto(url.href)
+    if (example.files.includes('hero.webp')) {
+      const hero = page.locator('img[src="hero.webp"]')
+      await hero.waitFor({state:'visible'})
+      await hero.evaluate(img=>img.decode())
+    }
     await page.evaluate(()=>document.fonts.ready)
     for (const selector of test.see) await step(page,['visible',selector],5000)
     const states=example.states.filter(s=>s.test===test.id)

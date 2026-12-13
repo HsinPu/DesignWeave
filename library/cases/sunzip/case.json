@@ -1,0 +1,117 @@
+{
+  "avoidWhen": "需要實際結帳、跨裝置保存或庫存鎖定。",
+  "check": "check.json",
+  "design": {
+    "layout": "左側大標和購買選項，右側放置飛濺的柑橘與鋁罐。",
+    "motion": "規格切換更新標記與價格，底部標語保持靜止。",
+    "palette": "奶油黃襯托鮮橘商品，鈷藍文字與購買按鈕形成對比。",
+    "reason": "用單一商品照先建立辨識度，讓入數、單價和加入按鈕緊鄰。",
+    "spacing": "手機先顯示標題與包裝，再接兩個等寬規格和整列購買按鈕。",
+    "type": "粗黑斜排英文字搭配繁中品名，金額保持水平。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "citrus-soda",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "hero.webp"
+  ],
+  "id": "sunzip",
+  "industry": "beverage",
+  "locale": "zh-Hant-TW",
+  "page": "product",
+  "rights": {
+    "credits": [
+      "hero.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        "#add"
+      ],
+      "expect": "商品圖、兩種包裝和 6 罐售價 NT$ 330 同頁呈現。",
+      "id": "start",
+      "patterns": [
+        "single-product"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "order"
+    },
+    {
+      "actions": [
+        "choose-pack"
+      ],
+      "assert": [
+        "text",
+        "#price",
+        "NT$ 600"
+      ],
+      "expect": "選取 12 罐裝後，按鈕同步更新為 NT$ 600。",
+      "id": "pack",
+      "patterns": [
+        "price-by-pack"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "order"
+    },
+    {
+      "actions": [
+        "add-to-bag"
+      ],
+      "assert": [
+        "text",
+        "#bill",
+        "共 1 箱，合計 NT$ 600"
+      ],
+      "expect": "顯示 12 罐裝一箱，小計與合計均為 NT$ 600。",
+      "id": "bag",
+      "patterns": [
+        "group-by-size"
+      ],
+      "source": "app.js",
+      "step": 5,
+      "test": "order"
+    },
+    {
+      "actions": [
+        "remove-pack"
+      ],
+      "assert": [
+        "text",
+        "#bill",
+        "購物袋還是空的。"
+      ],
+      "expect": "移除最後一項後提示空袋，焦點落在繼續選購。",
+      "id": "empty",
+      "patterns": [
+        "empty-focus"
+      ],
+      "source": "app.js",
+      "step": 9,
+      "test": "order"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "pop",
+    "light",
+    "warm"
+  ],
+  "task": "選擇包裝入數，查看單箱價格，加入購物袋後移除品項。",
+  "title": "SUNZIP・甜橙氣泡飲",
+  "useWhen": "單品頁需用包裝照片傳達風味，並在選擇規格時更新售價。",
+  "version": "1.0.1"
+}

@@ -12,8 +12,10 @@ from jsonschema import Draft202012Validator
 
 if __package__:
     from .case_paths import direct_path
+    from .web_image import inspect_webp
 else:
     from case_paths import direct_path
+    from web_image import inspect_webp
 
 ROOT = Path(__file__).resolve().parents[1]
 SIZES = [[390, 844], [1440, 900], [320, 768], [768, 1024]]
@@ -51,6 +53,14 @@ def checked_schema(root, name):
     return Draft202012Validator(schema)
 
 
+def case_bytes(path):
+    data = read(path)
+    if path.name == "hero.webp":
+        inspect_webp(data)
+        return data
+    return data.decode("utf-8").replace("\r\n", "\n").encode()
+
+
 def validate_source(root, record, plan, taxonomy):
     key = record["id"]
     base = root / "examples" / key
@@ -59,6 +69,8 @@ def validate_source(root, record, plan, taxonomy):
         check(set(terms) <= taxonomy[field].keys(), f"{key}: unknown {field}")
     check(set(record["devices"]) == {"mobile", "desktop"}, f"{key}: both layouts required")
     expected = [f"examples/{key}/{name}" for name in record["files"]]
+    check(("hero.webp" in record["files"]) == bool(record["rights"]["credits"]),
+          f"{key}: missing or unexpected artwork credit")
     check(record["entry"] in record["files"] and sorted(plan.get("files", [])) == sorted(expected) and
           not plan.get("origin") and plan.get("sizes") == SIZES[:2], f"{key}: invalid fixture list")
     check({f.name for f in base.iterdir()} == set(record["files"]) | {"check.json"},
@@ -84,7 +96,7 @@ def validate_source(root, record, plan, taxonomy):
           and actions and actions <= taxonomy["actions"].keys(), f"{key}: missing entry or unknown actions")
     # Normalize only the text tracked in Git. Binary evidence remains byte-exact.
     identity = {k: v for k, v in record.items() if k != "status"}
-    digests = {f: sha(read(base/f).decode("utf-8").replace("\r\n", "\n").encode())
+    digests = {f: sha(case_bytes(base/f))
                for f in [*record["files"], "check.json"]}
     return sha(encode([identity, taxonomy["semanticVersion"], digests]))
 

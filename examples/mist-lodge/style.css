@@ -1,0 +1,66 @@
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{font:16px/1.6 "Microsoft JhengHei","PingFang TC",sans-serif;color:#fffdf5;background:#102320}
+button,select{font:inherit;cursor:pointer;color:inherit;border:0;background:none;padding:0;border-radius:0}
+button{min-height:44px}
+button:focus-visible,select:focus-visible{outline:3px solid #edb665;outline-offset:4px}
+main{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:0 6.4% clamp(30px,6vh,72px)}
+.forest,main:after{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% center}
+main:after{content:"";z-index:-1;background:linear-gradient(#04181775,transparent 24%,transparent 68%,#041713a8),linear-gradient(90deg,#04171563,transparent 65%)}
+header,.brand,nav,.eyebrow,.primary{display:flex;align-items:center}
+header{justify-content:space-between;padding:30px 0 23px;border-bottom:1px solid #fff6}
+.brand{font:20px/1.3 "PMingLiU","Songti TC",serif;letter-spacing:.22em;gap:14px}
+.brand svg{width:56px;fill:none;stroke:#fff9de;stroke-width:1.6}
+.brand small{display:block;font:10px/1.7 Arial,sans-serif;letter-spacing:.34em}
+nav{gap:40px}
+nav button{font-size:14px;letter-spacing:.15em;text-shadow:0 1px 5px #041817}
+nav button:hover{text-decoration:underline;text-underline-offset:9px}
+.intro{margin:auto 0;padding:48px 0 60px}
+.eyebrow{font:12px/1.5 Arial,sans-serif;letter-spacing:.28em;gap:18px}
+.eyebrow:before{content:"";width:48px;height:1px;background:#dabc84}
+/* Keep the italic descenders inside the heading without adding space to the composition. */
+h1{font:400 clamp(90px,min(11.8vw,18vh),182px)/.82 "Times New Roman",serif;letter-spacing:-.065em;padding-block:.25em;margin:calc(30px - .25em) 0 calc(36px - .25em) -.035em}
+h1 i{color:#f8e3b9;letter-spacing:-.055em}
+.line{font:clamp(17px,1.4vw,21px)/1.6 "PMingLiU","Songti TC",serif;letter-spacing:.19em;text-shadow:0 2px 12px #001915}
+form{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;align-items:center;background:#faf8ee;color:#19332b;padding:12px;box-shadow:0 10px 30px #00120e26}
+label{position:relative;display:block;padding:0 clamp(18px,2.6vw,54px);color:#4e5e54;font-size:13px;letter-spacing:.13em}
+label+label{border-left:1px solid #cfd0c5}
+label:after{position:absolute;content:"";bottom:16px;right:clamp(18px,2.6vw,54px);border:solid currentColor;border-width:0 1px 1px 0;width:7px;height:7px;transform:rotate(45deg);pointer-events:none}
+select{display:block;width:100%;padding:6px 15px 3px 0;appearance:none;font:500 clamp(15px,1.24vw,20px)/1.55 "Segoe UI","Microsoft JhengHei",sans-serif;color:#142e25}
+.primary{background:#1f4436;color:#fffdf5;justify-content:space-between;gap:12px;min-height:76px;padding:0 clamp(22px,2.6vw,52px);font-size:17px;letter-spacing:.18em}
+.primary span{font:28px/1 Arial,sans-serif}
+.primary:hover{background:#2f5c48}
+dialog{width:min(440px,92%);color:#19332b;background:#faf8ee;border:0;padding:clamp(24px,4vw,48px)}
+dialog::backdrop{background:#071d1ea8}
+.close{position:absolute;right:12px;top:10px;width:44px;font-size:29px}
+h2{font:400 32px/1.4 "PMingLiU","Songti TC",serif;margin:20px 0}
+#note{color:#53675f;font-size:14px;margin:15px 0 24px}
+dialog .primary{min-height:54px;width:100%;justify-content:center;letter-spacing:.08em}
+@media(max-width:950px){
+  main{padding-inline:4.5%}label{padding-inline:14px}label:after{right:14px}
+  form{grid-template-columns:1.55fr .8fr 1fr 1.15fr}
+  .primary{font-size:15px;padding-inline:16px}
+}
+@media(max-width:730px){
+  main{padding:0 5.2% 5vw}
+  .forest{object-position:67% center}
+  main:after{background:linear-gradient(#081b1fd1,#081b1f62 40%,transparent 59%,#051818b0 80%),linear-gradient(90deg,#02171663,transparent 82%)}
+  header{padding:14px 0 12px}
+  nav{gap:14px}nav button{letter-spacing:0;font-size:13px}
+  .brand{font-size:16px;letter-spacing:.13em;gap:7px}.brand svg{width:36px}
+  .brand small{font-size:8px;letter-spacing:.29em}
+  .intro{margin:0 0 auto;padding:clamp(35px,6vh,65px) 0 clamp(116px,20vh,210px)}
+  .eyebrow{font-size:10px;gap:12px}
+  h1{font-size:clamp(66px,21vw,102px);margin:calc(22px - .25em) 0 calc(24px - .25em)}
+  .line{font-size:16px;letter-spacing:.11em}
+  form{grid-template-columns:1fr 1fr;gap:10px 0;padding:16px}
+  label{font-size:12px}
+  label:first-child{grid-column:1/-1;border-bottom:1px solid #cfd0c5;padding-bottom:6px}
+  label:first-child:after{bottom:21px}
+  label:nth-child(2){border:0}
+  label:nth-child(-n+2){padding-left:0}
+  label:nth-child(odd):after{right:4px}
+  select{padding-top:3px;font-size:16px}
+  form .primary{grid-column:1/-1;min-height:52px;justify-content:center;gap:20px}
+}
+@media(max-width:350px){nav{gap:10px}.brand{gap:4px;letter-spacing:.05em}.brand small{letter-spacing:.18em}}

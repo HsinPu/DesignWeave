@@ -117,6 +117,7 @@ class InstallTests(unittest.TestCase):
 
     def test_unknown_archive_and_unsafe_paths(self):
         for paths in [{"../escape.js": b"x"}, {"C:/escape.js": b"x"}, {"bad.exe": b"x"},
+                      {"hero.webp": b"x"}, {"examples/sunzip/unknown.webp": b"x"},
                       {"one.js": b"x", "ONE.js": b"y"}, {"index.html": b"fake"}]:
             self.zip.write_bytes(archive(paths))
             with self.assertRaises(ValueError):

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nightwave · 深夜試聽室</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 52 40" aria-hidden="true"><path d="m3 27 7-14m1 19L24 5M21 36 35 6m-4 26 9-19m2 12 5-10"/></svg>
+      Nightwave
+    </div>
+    <label class="volume">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+      <input id="volume" aria-label="音量" type="range" min="0" max="100" value="40">
+    </label>
+  </header>
+  <main>
+    <figure>
+      <img src="hero.webp" alt="藍紫色光纖扭轉交疊，形成漂浮的立體環結">
+    </figure>
+    <section aria-label="音樂播放">
+      <div class="kicker"><span id="marker">01</span>　/　NOCTURNAL EP</div>
+      <h1 id="title" aria-live="polite">Afterglow</h1>
+      <p class="artist">夜波計畫 <span>·</span> <span id="genre">氛圍電子</span></p>
+      <div class="wave">
+        <div id="bars" aria-hidden="true"></div>
+        <input id="seek" type="range" min="0" max="24" value="0" step="1" aria-label="播放位置">
+      </div>
+      <div class="time"><span id="now">0:00</span><span id="duration">0:24</span></div>
+      <div class="transport">
+        <button id="prev" aria-label="上一首"><svg viewBox="0 0 24 24"><path d="M3 4h3v16H3zM20 4v16L7 12z"/></svg></button>
+        <button id="play" aria-label="播放">
+          <svg viewBox="0 0 24 24"><path class="triangle" d="M6 3v18l15-9z"/><path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+        </button>
+        <button id="next" aria-label="下一首"><svg viewBox="0 0 24 24"><path d="M18 4h3v16h-3zM4 4v16l13-8z"/></svg></button>
+      </div>
+      <p id="error" role="alert" hidden></p>
+      <div class="list-head"><h2>試聽曲目</h2><small>03 TRACKS</small></div>
+      <div id="tracks" role="group" aria-label="選擇曲目">
+        <button aria-pressed="true"><span>01</span>Afterglow<time>0:24</time></button>
+        <button aria-pressed="false"><span>02</span>Orbit<time>0:30</time></button>
+        <button aria-pressed="false"><span>03</span>Vesper<time>0:36</time></button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -29,7 +29,7 @@
 <header><div class="meta"><span>04 / 04　DELIVERY</span><time datetime="2026-12-12">2026.12.12</time></div>
 <h1>分發、階段與驗收</h1>
 <p class="intro">讓沒有完整案例包的專案也能工作。每次擴充前先證明原功能沒有退化，再檢查 AI 是否選對案例、做出更好的新介面。</p>
-<div class="status"><b>Skill 1.5.0 · 案例庫 1.1.0</b><a href="../index.html">回到 1.0.0 規劃</a></div></header>
+<div class="status"><b>Skill 1.6.0 · 案例庫 1.2.0</b><a href="../index.html">回到 1.0.0 規劃</a></div></header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#delivery">三種交付物</a>
 <a href="#compatibility">版本配對與回退</a>
 <a href="#stages">M6 到 M10 的交付順序</a>
@@ -42,11 +42,11 @@
 <h2><span>04.1</span>三種交付物</h2>
 <p>沿用兩份既有 ZIP 的責任，另加一份可選的離線案例包。最初版本的 <a href="../../../tools/install.mjs">安裝工具</a>只允許指定路徑的文字檔。<a href="../../../tools/release.py">發布工具</a>也會檢查來源目錄、允許的副檔名與 UTF-8。新包需要獨立建置和驗證。</p>
 <table>
-<caption>1.5.0 的交付邊界</caption>
+<caption>1.6.0 的交付邊界</caption>
 <thead><tr><th scope="col">交付物</th><th scope="col">包含什麼</th><th scope="col">如何保持相容</th></tr></thead>
 <tbody>
 <tr><th scope="row">精簡 Skill</th><td data-label="包含什麼">維持既有 SKILL.md、搜尋與檢查工具。增加 <code>assets/cases.json</code>、<code>scripts/cases.mjs</code> 和一份選案說明。</td><td data-label="如何保持相容">維持單層文字檔規則。無案例包仍能查摘要。原本的文字建議、最多三筆及專案規則優先行為維持原樣。</td></tr>
-<tr><th scope="row">開發原始碼</th><td data-label="包含什麼">編目工具、格式規格、詞表、原創案例、操作計畫、審核摘要、測試與文件。</td><td data-label="如何保持相容">明列新增的 library/ 文字路徑。保留舊版重建和驗證邏輯，不把原始追蹤或生成圖片放入文字清單。</td></tr>
+<tr><th scope="row">開發原始碼</th><td data-label="包含什麼">編目工具、格式規格、詞表、原創案例、操作計畫、審核摘要、測試與文件。</td><td data-label="如何保持相容">原始碼包含三張主視覺與 22 張首屏預覽。WebP 限指定路徑，保留二進位內容。核准的原始 PNG 留在獨立案例包。</td></tr>
 <tr><th scope="row">選配案例包</th><td data-label="包含什麼">靜態圖庫、原作所需檔案、核准的狀態圖、設計理由、來源、授權與 pack.json。</td><td data-label="如何保持相容">使用獨立白名單及完整性檢查。沒有評分答案、私人畫面、發行工具、安裝腳本或模型設定。</td></tr>
 </tbody></table>
 <p><strong>容量預算</strong>　小索引起始上限 256 KiB，超出先精簡描述。1.0.0 的單檔限制為小於 2,000,000 位元組。升級時安裝紀錄含上一版文字的 JSON 編碼，須連同整份紀錄測量。首批八案的完整包先以 50 MiB 為目標，超出時分析圖檔與重複素材，不靜默刪除必測狀態。</p>
@@ -147,8 +147,10 @@
 </section>
 <section id="results">
 <h2><span>04.7</span>實測結果與交付決策</h2>
-<p class="note"><strong>採明確選用</strong>　保留原工作流程。想找例子時，直接要求 DesignWeave 查本機案例庫。內建摘要能在沒有案例包時運作。需要狀態截圖與程式片段，再另外安裝配對的完整包。首批維持八案。</p>
-<h3>選案結果</h3>
+<p class="note"><strong>採明確選用</strong>　保留原工作流程。想找例子時，直接要求 DesignWeave 查本機案例庫。內建摘要能在沒有案例包時運作。需要狀態截圖與程式片段，再另外安裝配對的完整包。</p>
+<h3>1.2.0 的圖片案例</h3>
+<p><a href="../../../examples/index.html">風格圖鑑</a>將 11 個原作按影像、插畫與工作介面分組。完整案例包有 57 個狀態，兩種尺寸共 114 張截圖。下方實驗使用 1.1.0 的八個原作，不能用來推論三個新案例的成效。</p>
+<h3>1.1.0 的選案結果</h3>
 <p>24 題正例的第一名與前三名均為 24 / 24，繁中、英文與混合各 8 / 8。兩種方法都覆蓋所有標註的必要動作。依動作補足缺口，27 筆推薦都在容許範圍內，負例正確略過 12 / 12。只按命中標籤數排序則有 27 / 57 筆多餘推薦，負例正確略過 9 / 12。負例有六題直接給予略過或專案規則旗標。<a href="../../../benchmarks/results/case-search.json">查閱檢索紀錄（JSON）</a>。</p>
 <h3>使用案例對完成度的影響</h3>
 <p>在本機以 Qwen4 35B A3B、Skill 1.4.0 與案例目錄 1.1.0 比較。12 個新需求各跑兩輪，三組合計 72 次。模型以同一套元件提供版面、顏色、文案與行為設定。完整組另送出 30 張狀態圖及相應片段。每次都在獨立瀏覽器環境測 390 × 844 與 1440 × 900。操作、資料、設計限制和對比都符合才計入通過。</p>

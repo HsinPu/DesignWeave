@@ -2,8 +2,15 @@
 from html import escape
 import json
 
+if __package__:
+    from .looks import LOOKS, ordered, swatches
+else:
+    from looks import LOOKS, ordered, swatches
+
 LABELS = {"layout": "版面", "reason": "取捨", "type": "字體", "palette": "配色", "spacing": "間距", "motion": "動效"}
 TITLES = {
+    "unavailable": "客滿改期", "available": "可入住", "pack": "選擇規格", "bag": "加入購物袋",
+    "seek": "播放進度", "track": "切換曲目", "mute": "靜音",
     "start": "初始畫面", "full": "場次額滿", "chosen": "選取場次", "back": "返回修改", "done": "完成",
     "results": "篩選結果", "error": "錯誤", "retry": "重試成功", "empty": "空狀態", "dark": "深色模式",
     "cancel": "取消", "quantity": "調整數量", "bill": "費用明細", "limit": "庫存不足",
@@ -74,6 +81,7 @@ def select(key, title, choices):
 
 def case_detail(row, version, meta):
     key = row["id"]
+    credit = "".join(f'<br>{escape(note)}' for note in row["rights"]["credits"])
     decisions = "".join(f'<div><dt>{label}</dt><dd>{escape(row["design"][k])}</dd></div>' for k, label in LABELS.items())
     tabs, frames = [], []
     for state in row["states"]:
@@ -96,7 +104,7 @@ def case_detail(row, version, meta):
 <aside><h2>設計筆記</h2><dl>{decisions}</dl>
 <h3>適用情境</h3><p>{escape(row['useWhen'])}</p>
 <h3>使用限制</h3><p>{escape(row['avoidWhen'])}</p>
-<hr><p class="sub">{key} · {row['version']}<br>原創 · MIT · {row["reviewDate"]} 審核<br>Chromium {escape(row["browser"])}<br>320、390、768、1440 px</p></aside></div>"""
+<hr><p class="sub">{key} · {row['version']}<br>原創 · MIT · {row["reviewDate"]} 審核{credit}<br>Chromium {escape(row["browser"])}<br>320、390、768、1440 px</p></aside></div>"""
     return doc(row["title"], version, main, "../", {"id": key})
 
 
@@ -104,16 +112,15 @@ def pages(rows, catalog):
     tax, version = catalog["taxonomy"], catalog["catalogVersion"]
     result, cards, data = {}, [], []
     filters = {key: {} for key in ["page", "industry", "style", "state", "action"]}
-    # Start with three contrasting tasks. Keep search ranking independent of the gallery.
-    featured = {"exhibition": 0, "folio": 1, "file-desk": 2, "studio": 3, "market-cart": 4}
-    for row in sorted(rows, key=lambda r: (featured.get(r["id"], 5), r["id"])):
+    for row in ordered(rows):
         key, title = row["id"], row["title"]
+        group, style, _ = LOOKS[key]
         meta = {f: tax[f][row[f]][0] for f in ("page", "industry")}
         for field in meta:
             filters[field][row[field]] = meta[field]
         for name in row["style"]:
             filters["style"][name] = tax["style"][name][0]
-        states, tags = [], [key, title, row["task"], *meta.values()]
+        states, tags = [], [key, title, group, style, row["task"], *meta.values()]
         for state in row["states"]:
             name = state["id"]
             filters["state"][name] = TITLES[name]
@@ -134,7 +141,7 @@ def pages(rows, catalog):
         cards.append(f"""<article class="card" data-case="{key}">
 <a href="{href}" class="cover" aria-label="檢視{escape(title)}">
 <div class="screen">{pictures(row, start, "")}</div></a>
-<div class="caption"><div class="tag">{escape(meta["industry"])}　/　{escape(meta["page"])}</div>
+<div class="caption"><div class="tag">{escape(style)}　/　{escape(meta["page"])}{swatches(key)}</div>
 <h2><a href="{href}">{escape(title)} {icon("open")}</a></h2><p>{escape(row["task"])}</p>
 <div class="actions"><span>{len(states)} 個狀態</span>
 <label class="enhanced"><input type="checkbox" value="{key}" aria-label="比較{escape(title)}">比較</label></div>
@@ -143,7 +150,7 @@ def pages(rows, catalog):
     controls = ''.join(select(k, name, filters[k]) for k, name in
                        [("page", "頁面類型"), ("industry", "產業"), ("style", "視覺風格"), ("state", "畫面狀態"), ("action", "互動任務")])
     main = f"""<div class="hero"><div><h1>設計案例庫</h1>
-<p>依任務瀏覽畫面、互動與實作方式。</p></div>
+<p>從實際截圖挑風格，點開作品查看操作狀態與原始碼。</p></div>
 <button id="compare" class="primary enhanced" disabled>{icon('compare')}比較案例 <span id="count">0 / 3</span></button></div>
 <div class="tools enhanced">
 <label class="search">{icon("search")}<input maxlength="160" type="search" aria-label="搜尋案例" placeholder="搜尋案例、動作或關鍵字"></label>

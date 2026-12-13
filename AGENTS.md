@@ -16,7 +16,8 @@
 - 發布時同步 package.json、鎖檔、SKILL.md 的 metadata.version、README.md 與 CHANGELOG.md。兩份 MIT LICENSE 必須一致。檢查暫存清單後，以 `python tools/release.py --refresh` 依 Git 所列路徑及工作區內容更新 tools/release.json，逐項審核檔案及雜湊再提交。禁止加入未授權的素材和含個資的內容。
 - 在乾淨副本執行 npm test、npm run check:host、npm run test:release、npm run build 及 `python tools/release.py --verify`。若含 React 驗收，傳入 --react。dist/ 僅存本機成品。
 
-- library/cases/<id>/case.json 引用 examples/<id>/ 唯一原作。先以 review 狀態跑 tools/library.py capture，檢查每張狀態圖與權利後才 approve。修改核准內容要升案例版本。只提交核准摘要，原始圖留在 .artifacts/。詞表語意變更要同步重審。
+- library/cases/<id>/case.json 引用 examples/<id>/ 唯一原作。先以 review 狀態跑 tools/library.py capture，檢查每張狀態圖與權利後才 approve。修改核准內容要升案例版本。原始狀態 PNG 留在 .artifacts/，核准摘要入 Git。詞表語意變更要同步重審。
+- 案例主圖限原作目錄的 hero.webp，須填來源。以 tools/looks.py 維護兩種圖庫的順序、風格和代表色。從已核准的初始截圖執行 `python tools/previews.py build <截圖目錄>` 產生 examples/index.html、桌機和手機 WebP 與清單。同步 README 預覽，執行 `npm run check:previews`。勿將圖檔裝進精簡 Skill。
 - `library/catalog.json` 管理目錄版本與撤回清單。發布新內容前升目錄版，執行 `python tools/catalog.py` 編目，再以 `npm run check:catalog` 驗證。切勿手改 Skill 的 cases.json 或鎖檔。
 - 透過 reading.json 指定原始碼片段及重現步驟。案例包先以 tools/build_cases.py preview 產生，通過 tests/gallery.mjs 後再 seal。審查 tools/pack-trust.json 和技能的 cases-lock.json，切勿信任包內自述的來源。build 與 verify 不得改寫信任清單。管理工具測試使用臨時專案。
 - 以 `npm run bench:cases` 重跑凍結查詢。評測檔、標註和基準不得進入技能或案例包。不按測試題反向調詞。圖庫測試靠案例身分定位，避免依賴展出順序。

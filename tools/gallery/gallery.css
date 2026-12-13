@@ -52,7 +52,10 @@ select:hover,.search:hover{border-color:#95a8ad}
 .cards,#columns{display:grid;gap:24px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .card{background:white;border:1px solid var(--line);border-radius:15px;display:flex;flex-direction:column;min-width:0}
 .card:focus-within,.card:hover{border-color:#8fafaa;box-shadow:0 6px 24px #11293d0d}
-.cover{justify-content:center;width:100%;aspect-ratio:1.58;background:#e3e9ef;border-radius:14px 14px 0 0;overflow:hidden;position:relative}
+.cover{justify-content:center;width:100%;aspect-ratio:1.6;background:#e3e9ef;border-radius:14px 14px 0 0;overflow:hidden;position:relative}
+[data-case=mist-lodge] .cover{background:#c5d3cc}
+[data-case=sunzip] .cover{background:#f6d693}
+[data-case=night-wave] .cover{background:#d4ccf1}
 [data-case=exhibition] .cover{background:#c4dfdf}
 [data-case=filters] .cover{background:#dce4ef}
 [data-case=market-cart] .cover{background:#e9d6c2}
@@ -61,16 +64,14 @@ select:hover,.search:hover{border-color:#95a8ad}
 [data-case=assistant] .cover{background:#e1dff1}
 [data-case=team-setup] .cover{background:#d6ebe0}
 [data-case=file-desk] .cover{background:#ccd9e9}
-.screen{position:absolute;top:10%;width:88%;border-radius:7px;overflow:hidden;box-shadow:0 8px 28px #172b4230;background:#fff}
-.screen:before{display:block;content:"";height:14px;background:radial-gradient(circle at 10px 7px,#adb8bf 2px,transparent 2.3px),radial-gradient(circle at 17px 7px,#adb8bf 2px,transparent 2.3px),radial-gradient(circle at 24px 7px,#adb8bf 2px,transparent 2.3px),#ffffff}
+.screen{position:absolute;top:0;width:100%;height:100%;overflow:hidden;background:white}
 .pictures img{display:block;width:100%;height:auto}
 .card .mobile,.ready [data-device=desktop] .pictures .mobile,.ready [data-device=mobile] .pictures .desktop{display:none}
 .ready [data-device=mobile] .pictures .mobile{display:block}
-[data-device=mobile] .screen{width:42%;top:7%;border:5px solid #172b42;border-radius:16px}
-[data-device=mobile] .screen:before{display:none}
+[data-device=mobile] .screen{width:27%;height:auto;aspect-ratio:390/844;top:3%;border:3px solid #172b42;border-radius:12px;box-shadow:0 8px 24px #172b4226}
 .caption{padding:21px 23px 10px;display:flex;flex-direction:column;flex:1}
 .tag,.kicker{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.05em}
-.tag:before{content:"";width:6px;height:6px;background:#22806d;border-radius:50%}
+.swatches{margin-left:auto}
 .caption h2{font-size:21px;margin:7px 0}
 .caption a{gap:10px;justify-content:space-between;width:100%;min-height:34px}
 .caption p,.actions,.sub,aside,.expect,#columns{font-size:15px}
@@ -155,7 +156,7 @@ aside .sub{font:14px/1.9 Consolas,"Microsoft JhengHei",monospace;margin:0}
  .detail{margin-top:12px}
 }
 @media(max-width:365px){.local{display:none}.switch button{font-size:13px;padding-inline:6px}}
-@media(prefers-reduced-motion:no-preference){.screen{transition:transform .2s}.cover:hover .screen{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:no-preference){.card{transition:box-shadow .2s,border-color .2s}}
 
 .refine{display:contents}
 .toggle{display:none}

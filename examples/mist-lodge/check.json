@@ -1,0 +1,54 @@
+{
+  "files": ["examples/mist-lodge/index.html", "examples/mist-lodge/style.css", "examples/mist-lodge/app.js", "examples/mist-lodge/hero.webp"],
+  "sizes": [
+    [
+      390,
+      844
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "cases": [
+    {
+      "id": "stay",
+      "ready": "img.forest",
+      "see": ["#booking", "h1", "#check"],
+      "steps": [
+        ["select", "#date", "16"],
+        ["select", "#nights", "2"],
+        ["select", "#people", "1"],
+        ["click", "#check"],
+        ["text", "#title", "這晚已客滿"],
+        ["click", "#action"],
+        ["value", "#date", "18"],
+        ["value", "#nights", "2"],
+        ["value", "#people", "1"],
+        ["text", "#message", "4 月 18 日至 20 日，1 位大人，2 晚。含早餐共 NT$ 13,600。"],
+        ["click", "#action"],
+        ["text", "#title", "已完成模擬預訂"],
+        ["click", "#action"],
+        ["hidden", "#panel"],
+        ["visible", "#check:focus"]
+      ],
+      "path": "examples/mist-lodge/index.html"
+    },
+    {
+      "id": "info",
+      "see": ["header"],
+      "steps": [
+        ["tabTo", "[data-info=lodge]"],
+        ["press", "[data-info=lodge]", "Enter"],
+        ["text", "#title", "住進一片杉林"],
+        ["press", ".close", "Escape"],
+        ["visible", "[data-info=lodge]:focus"],
+        ["click", "[data-info=visit]"],
+        ["text", "#title", "入住須知"],
+        ["click", ".close"],
+        ["hidden", "#panel"]
+      ],
+      "path": "examples/mist-lodge/index.html"
+    }
+  ]
+}

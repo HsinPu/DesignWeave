@@ -13,8 +13,10 @@ from zipfile import ZipFile, BadZipFile
 
 if __package__:
     from .case_paths import direct_path
+    from .web_image import artwork, inspect_webp
 else:
     from case_paths import direct_path
+    from web_image import artwork, inspect_webp
 
 ROOT = Path(__file__).resolve().parents[1]
 MANAGER = "designweave-cases/v1"
@@ -49,7 +51,7 @@ def safe_name(name):
             all(re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]*", s) and not s.endswith(".")
                 and not re.match(r"^(?:con|nul|prn|aux|com\d|lpt\d)(?:\.|$)", s, re.I) for s in name.split("/")),
             "Unsafe archive path")
-    require(name == "LICENSE" or name.rsplit(".", 1)[-1] in {"json", "html", "css", "js", "png"},
+    require(name == "LICENSE" or artwork(name) or name.rsplit(".", 1)[-1] in {"json", "html", "css", "js", "png"},
             "Disallowed file type")
 
 
@@ -81,6 +83,8 @@ def manifest(raw, sig):
 
 def verify_file(entry, data):
     require(len(data) == entry["bytes"] and sha(data) == entry["sha256"], f"Changed file: {entry['path']}")
+    if artwork(entry["path"]):
+        inspect_webp(data)
 
 
 def inspect_zip(archive, sig, registry, version):

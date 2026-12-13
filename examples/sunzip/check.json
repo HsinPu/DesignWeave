@@ -1,0 +1,57 @@
+{
+  "files": ["examples/sunzip/index.html", "examples/sunzip/style.css", "examples/sunzip/app.js", "examples/sunzip/hero.webp"],
+  "sizes": [
+    [
+      390,
+      844
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "cases": [
+    {
+      "id": "order",
+      "see": ["#add", "img", "h1"],
+      "steps": [
+        ["click", "[data-pack=\"12\"]"],
+        ["attribute", "[data-pack=\"12\"]", "aria-pressed", "true"],
+        ["text", "#price", "NT$ 600"],
+        ["click", "#add"],
+        ["text", "#bill", "共 1 箱，合計 NT$ 600"],
+        ["click", "#items button"],
+        ["count", "#items button", 0],
+        ["visible", "#back:focus"],
+        ["text", "#bill", "購物袋還是空的。"],
+        ["click", "#back"],
+        ["text", "#count", "0"],
+        ["text", "#price", "NT$ 600"]
+      ],
+      "path": "examples/sunzip/index.html"
+    },
+    {
+      "id": "mix",
+      "see": [".shop"],
+      "steps": [
+        ["tabTo", "#story"],
+        ["press", "#story", "Enter"],
+        ["visible", "#tasting[open]"],
+        ["press", "#tasting .close", "Escape"],
+        ["click", "#add"],
+        ["click", "#back"],
+        ["click", "#add"],
+        ["text", "#bill", "共 2 箱，合計 NT$ 660"],
+        ["click", "#back"],
+        ["click", "[data-pack=\"12\"]"],
+        ["click", "#add"],
+        ["text", "#bill", "共 3 箱，合計 NT$ 1,260"],
+        ["click", "[aria-label=\"移除 6 罐裝\"]"],
+        ["text", "#bill", "共 1 箱，合計 NT$ 600"],
+        ["click", "#back"],
+        ["text", "#count", "1"]
+      ],
+      "path": "examples/sunzip/index.html"
+    }
+  ]
+}

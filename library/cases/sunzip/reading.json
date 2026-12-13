@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "class=\"product\"",
+    "how": "開啟甜橙氣泡飲，確認預選 6 罐裝。"
+  },
+  "pack": {
+    "anchor": "size = Number",
+    "how": "切換到 12 罐裝，核對所選規格和價格。"
+  },
+  "bag": {
+    "anchor": "bag.set(size",
+    "how": "選 12 罐裝後按加入購物袋。"
+  },
+  "empty": {
+    "anchor": "bag.delete(pack)",
+    "how": "在購物袋移除唯一品項。"
+  }
+}

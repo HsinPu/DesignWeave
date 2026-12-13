@@ -85,7 +85,7 @@
       "type": "array",
       "items": {
         "type": "string",
-        "pattern": "^[a-z][a-z0-9-]*\\.(html|css|js)$"
+        "pattern": "^([a-z][a-z0-9-]*\\.(html|css|js)|hero\\.webp)$"
       },
       "minItems": 1,
       "maxItems": 24,
@@ -244,7 +244,8 @@
         },
         "credits": {
           "type": "array",
-          "maxItems": 0
+          "maxItems": 1,
+          "items": { "const": "hero.webp · OpenAI imagegen 生成示意圖" }
         }
       },
       "required": [

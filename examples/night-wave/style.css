@@ -1,0 +1,74 @@
+*{box-sizing:border-box}
+body,h1,h2,p,figure{margin:0}
+body{--accent:#c4a6ff;--muted:#a8a8bf;--line:#ffffff29;background:#060610;color:#f6f5ff;font:16px/1.5 "Segoe UI","Microsoft JhengHei",sans-serif}
+header,main{width:min(89%,1440px);margin:auto}
+header,.brand,.volume,.transport,.time,.list-head,#tracks button{display:flex;align-items:center}
+header,.time,.list-head{justify-content:space-between}
+header{min-height:92px;border-bottom:1px solid var(--line)}
+.brand{font:bold 30px/1 Arial,sans-serif;letter-spacing:-.07em;gap:10px}
+.brand svg{width:44px;stroke:var(--accent);stroke-width:5;stroke-linecap:round;fill:none}
+.volume{gap:12px}
+.volume svg{width:22px;stroke:currentColor;stroke-width:1.7;fill:none}
+input[type=range]{cursor:pointer;margin:0;accent-color:var(--accent);height:44px}
+#volume{width:114px}
+main{display:grid;min-height:calc(100svh - 92px);grid-template-columns:52% 42%;gap:6%;padding:48px 0;align-items:center}
+figure{position:relative;isolation:isolate;background:#060610}
+figure:before{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,#43288260,transparent);z-index:-1}
+figure img{display:block;width:100%;filter:hue-rotate(var(--tint,0deg));mix-blend-mode:screen}
+section{max-width:580px;width:100%;justify-self:center;padding-right:4%}
+.kicker,.list-head small,#tracks span,time,.time{font:14px/1.4 Consolas,monospace;letter-spacing:.08em}
+.kicker{display:flex;align-items:center;gap:10px;color:var(--accent);letter-spacing:.13em}
+.kicker:before{content:"";height:8px;width:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px #b18cff99}
+h1{font:600 clamp(54px,6.8vw,109px)/1.08 Arial,sans-serif;letter-spacing:-.075em;margin:16px 0 10px -.04em}
+.artist{color:#c4c3da;letter-spacing:.09em}
+.artist span:first-child{margin-inline:6px}
+.wave{position:relative;margin:38px 0 6px}
+#bars{display:flex;align-items:center;justify-content:space-between;height:62px;gap:2px}
+#bars i{width:100%;border-radius:2px;background:#8270c4}
+#bars i.on{background:#e0ccff}
+#seek{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.wave:has(:focus-visible),button:focus-visible,#volume:focus-visible{outline:3px solid #ffbffb;outline-offset:4px}
+.time,.list-head small,time,#tracks span{color:var(--muted)}
+button{font:inherit;color:inherit;cursor:pointer;background:transparent;border:0;padding:0;min-height:44px}
+.transport{gap:24px;justify-content:center;margin:6px 0 42px}
+.transport button{display:grid;place-items:center;width:48px;height:48px}
+.transport svg{display:block;fill:currentColor;width:24px;pointer-events:none}
+#play{border-radius:50%;width:68px;height:68px;color:#0f0b1e;background:var(--accent)}
+#play svg{width:32px}
+#play:hover{background:#ebdfff}
+.transport button:not(#play):hover{color:var(--accent)}
+#play[aria-label=播放] .pause,#play[aria-label=暫停] .triangle{display:none}
+#error{color:var(--accent)}
+.list-head{padding-bottom:14px}
+h2{font-size:15px;font-weight:500;letter-spacing:.12em}
+.list-head small{font-size:12px}
+#tracks button{width:100%;border-top:1px solid var(--line);min-height:56px;gap:22px;font:500 18px/1.4 "Segoe UI",Arial,sans-serif}
+#tracks button:hover{background:#b399ff0f}
+#tracks [aria-pressed=true],#tracks [aria-pressed=true] :is(span,time){color:var(--accent)}
+#tracks [aria-pressed=true]:after{content:"";width:18px;height:15px;background:currentColor;clip-path:polygon(0 36%,14% 36%,14% 100%,29% 100%,29% 0,43% 0,43% 100%,57% 100%,57% 50%,71% 50%,71% 100%,86% 100%,86% 16%,100% 16%,100% 100%,0 100%)}
+time{margin-left:auto;order:1}
+@media(max-width:940px){
+  main{grid-template-columns:47% 48%;gap:5%}
+  section{padding-right:0}
+  #bars{gap:1px}
+}
+@media(max-width:730px){
+  header{min-height:68px}
+  .brand{font-size:23px;gap:6px}.brand svg{width:31px}
+  #volume{width:80px}.volume{gap:8px}
+  main{display:flex;flex-direction:column;gap:24px;padding:24px 0 32px;min-height:0}
+  figure{width:min(80%,34vh,340px)}
+  section{max-width:460px}
+  .kicker{font-size:12px}
+  h1{font-size:clamp(46px,13vw,68px);margin:8px 0}
+  .artist{font-size:14px}
+  .wave{margin:18px 0 0}#bars{height:45px}
+  .transport{margin:0 0 22px}
+  #play{width:58px;height:58px}
+  #tracks button{min-height:49px;font-size:16px}
+  .list-head{padding-bottom:12px}
+}
+@media(max-height:780px) and (min-width:731px){
+  header{min-height:76px}main{min-height:calc(100svh - 76px);padding:24px 0}
+  #tracks button{min-height:46px}.transport{margin:0 0 22px}.wave{margin-top:18px}
+}

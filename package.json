@@ -1,6 +1,6 @@
 {
   "name": "designweave",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "private": true,
   "type": "module",
   "description": "Frontend design skill and reproducible browser checks",
@@ -24,6 +24,7 @@
     "skill": "node tools/install.mjs",
     "build": "python tools/release.py",
     "test:packs": "python -m unittest discover -s tests -p test_packs.py",
+    "check:previews": "python tools/previews.py verify",
     "test:gallery": "node tests/gallery.mjs",
     "test:bundle": "python tests/bundle.py",
     "check:catalog": "python tools/catalog.py --verify",

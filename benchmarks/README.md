@@ -41,6 +41,8 @@
 
 ## 八案檢索 · 目錄 1.1.0
 
+下表與保存檔屬於原八案。目錄 1.2.0 加入三個圖片案例，指令會在目前索引重跑舊題。新增的查房、商品規格與播放器查詢另見[瀏覽測試](../tests/previews.test.mjs)，不計入舊版盲測。
+
 在同一台電腦執行 `npm run bench:cases` 重跑[固定題組](fixtures/case-queries.json)，以[已保存摘要與逐題紀錄](results/case-search.json)對照。`-- --save` 才會重寫結果。計時為記憶體內的解讀與排名，未計讀檔。每次同時核對實際 Skill 查詢結果。時間僅供診斷，輸出位元組以 UTF-8 JSON 加換行計，兩種輸出欄位不同。
 
 | 方法 | 第一名命中 | 前三名命中 | 必要動作平均覆蓋 | 不相關推薦 | 應略過且正確略過 |
@@ -91,4 +93,4 @@ npm run test:comparison -- .artifacts/trial-local/comparison
 
 ### 版本切換驗收
 
-可從已信任的 1.0.0、1.3.0 來源及兩份案例包重跑 `npm run test:versions -- "../source-1.0.0" "../source-1.3.0" "../DesignWeave-cases-1.0.0.zip" "../DesignWeave-cases-1.1.0.zip"`。測試會在臨時專案執行各版安裝工具，核對舊 Skill、錯配時的摘要、兩種回退順序及移除後專案資料。舊版來源與圖片不隨本版原始碼包附送。
+可從已信任的 1.0.0、1.3.0 來源及兩份案例包重跑 `npm run test:versions -- "../source-1.0.0" "../source-1.3.0" "../DesignWeave-cases-1.0.0.zip" "../DesignWeave-cases-1.2.0.zip"`。測試會在臨時專案執行各版安裝工具，核對舊 Skill、錯配時的摘要、兩種回退順序及移除後專案資料。舊版來源與圖片不隨本版原始碼包附送。
