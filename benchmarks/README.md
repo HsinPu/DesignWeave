@@ -105,3 +105,7 @@ npm run test:comparison -- .artifacts/trial-local/comparison
 ### 版本切換驗收
 
 可從已信任的 1.0.0、1.3.0 來源及兩份案例包重跑 `npm run test:versions -- "../source-1.0.0" "../source-1.3.0" "../DesignWeave-cases-1.0.0.zip" "../DesignWeave-cases-1.2.0.zip"`。測試會在臨時專案執行各版安裝工具，核對舊 Skill、錯配時的摘要、兩種回退順序及移除後專案資料。舊版來源與圖片不隨本版原始碼包附送。
+
+## 配色基準
+
+以 `npm run colors:baseline` 比對 [1.10.0 原作](fixtures/color-baseline.json)。不在日常測試重建基準。以 Chromium 在空白文件逐案載入原作 CSS，不執行網站腳本。字面色碼與媒體旗標只標示稽核線索。以 `node --test tests/colors-baseline.test.mjs` 執行正常和故障副本。查詢題組與獨立評分只留在 benchmarks，與 Skill 和案例包隔離。

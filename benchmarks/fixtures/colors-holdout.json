@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "kind": "word",
+      "text": "簡潔的文件表格",
+      "series": "neutral"
+    },
+    {
+      "kind": "word",
+      "text": "minimal paperwork",
+      "series": "neutral"
+    },
+    {
+      "kind": "word",
+      "text": "銀行企業官網",
+      "series": "business"
+    },
+    {
+      "kind": "word",
+      "text": "business homepage",
+      "series": "business"
+    },
+    {
+      "kind": "word",
+      "text": "科技產品的紫藍色",
+      "series": "tech"
+    },
+    {
+      "kind": "word",
+      "text": "saas dashboard",
+      "series": "tech"
+    },
+    {
+      "kind": "word",
+      "text": "多台伺服器狀況",
+      "series": "studio"
+    },
+    {
+      "kind": "word",
+      "text": "video editing suite",
+      "series": "studio"
+    },
+    {
+      "kind": "word",
+      "text": "電競實況遊戲",
+      "series": "neon"
+    },
+    {
+      "kind": "word",
+      "text": "esports highlights",
+      "series": "neon"
+    },
+    {
+      "kind": "word",
+      "text": "山林露營旅宿",
+      "series": "forest"
+    },
+    {
+      "kind": "word",
+      "text": "botanical lodge",
+      "series": "forest"
+    },
+    {
+      "kind": "word",
+      "text": "暖色陶器餐飲",
+      "series": "earth"
+    },
+    {
+      "kind": "word",
+      "text": "cafe terracotta",
+      "series": "earth"
+    },
+    {
+      "kind": "word",
+      "text": "精品珠寶櫥窗",
+      "series": "luxury"
+    },
+    {
+      "kind": "word",
+      "text": "premium jewellery",
+      "series": "luxury"
+    },
+    {
+      "kind": "word",
+      "text": "粉彩幼兒教育",
+      "series": "pastel"
+    },
+    {
+      "kind": "word",
+      "text": "soft beauty",
+      "series": "pastel"
+    },
+    {
+      "kind": "word",
+      "text": "活潑海報撞色",
+      "series": "pop"
+    },
+    {
+      "kind": "word",
+      "text": "vibrant poster",
+      "series": "pop"
+    },
+    {
+      "kind": "word",
+      "text": "黑膠唱片復古風",
+      "series": "retro"
+    },
+    {
+      "kind": "word",
+      "text": "vintage exhibition",
+      "series": "retro"
+    },
+    {
+      "kind": "word",
+      "text": "日系生活誌",
+      "series": "quiet"
+    },
+    {
+      "kind": "word",
+      "text": "low saturation portfolio",
+      "series": "quiet"
+    },
+    {
+      "kind": "exact",
+      "role": "action.fill",
+      "theme": "dark",
+      "sample": 2
+    },
+    {
+      "kind": "exact",
+      "role": "text.body",
+      "theme": "both",
+      "sample": 9
+    },
+    {
+      "kind": "exact",
+      "role": "surface.panel",
+      "theme": "light",
+      "sample": 16
+    },
+    {
+      "kind": "exact",
+      "role": "status.warning.fg",
+      "theme": "dark",
+      "sample": null
+    },
+    {
+      "kind": "exact",
+      "role": "chart.cat.1",
+      "theme": "both",
+      "sample": 30
+    },
+    {
+      "kind": "exact",
+      "role": "action.hover",
+      "theme": "light",
+      "sample": 37
+    },
+    {
+      "kind": "exact",
+      "role": "surface.page",
+      "theme": "dark",
+      "sample": 44
+    },
+    {
+      "kind": "exact",
+      "role": "text.muted",
+      "theme": "both",
+      "sample": null
+    },
+    {
+      "kind": "exact",
+      "role": "status.danger.bg",
+      "theme": "light",
+      "sample": 58
+    },
+    {
+      "kind": "exact",
+      "role": "chart.div.3",
+      "theme": "dark",
+      "sample": 65
+    },
+    {
+      "kind": "exact",
+      "role": "focus.outer",
+      "theme": "both",
+      "sample": 72
+    },
+    {
+      "kind": "exact",
+      "role": "text.link",
+      "theme": "light",
+      "sample": null
+    },
+    {
+      "kind": "nearest",
+      "role": "action.hover",
+      "theme": "dark",
+      "hex": "#FC5739"
+    },
+    {
+      "kind": "nearest",
+      "role": "surface.page",
+      "theme": "both",
+      "hex": "#818181"
+    },
+    {
+      "kind": "nearest",
+      "role": "text.muted",
+      "theme": "light",
+      "hex": "#ABCDEF"
+    },
+    {
+      "kind": "nearest",
+      "role": "status.danger.bg",
+      "theme": "dark",
+      "hex": "#FFFFFF"
+    },
+    {
+      "kind": "nearest",
+      "role": "chart.div.3",
+      "theme": "both",
+      "hex": "#101010"
+    },
+    {
+      "kind": "nearest",
+      "role": "focus.outer",
+      "theme": "light",
+      "hex": "#885522"
+    },
+    {
+      "kind": "nearest",
+      "role": "text.link",
+      "theme": "dark",
+      "hex": "#6FFFF1"
+    },
+    {
+      "kind": "nearest",
+      "role": "action.fill",
+      "theme": "both",
+      "hex": "#0D01C8"
+    },
+    {
+      "kind": "nearest",
+      "role": "text.body",
+      "theme": "light",
+      "hex": "#288FAC"
+    },
+    {
+      "kind": "nearest",
+      "role": "surface.panel",
+      "theme": "dark",
+      "hex": "#000000"
+    },
+    {
+      "kind": "nearest",
+      "role": "status.warning.fg",
+      "theme": "both",
+      "hex": "#DAE4F3"
+    },
+    {
+      "kind": "nearest",
+      "role": "chart.cat.1",
+      "theme": "light",
+      "hex": "#12121B"
+    },
+    {
+      "kind": "guard",
+      "scenario": "skip",
+      "variant": 1
+    },
+    {
+      "kind": "guard",
+      "scenario": "project-rule",
+      "variant": 1
+    },
+    {
+      "kind": "guard",
+      "scenario": "memory",
+      "variant": 1
+    },
+    {
+      "kind": "guard",
+      "scenario": "audit",
+      "variant": 1
+    },
+    {
+      "kind": "guard",
+      "scenario": "fix",
+      "variant": 1
+    },
+    {
+      "kind": "guard",
+      "scenario": "exclude",
+      "variant": 1
+    },
+    {
+      "kind": "guard",
+      "scenario": "bad-hex",
+      "variant": 1
+    },
+    {
+      "kind": "guard",
+      "scenario": "bad-role",
+      "variant": 1
+    },
+    {
+      "kind": "guard",
+      "scenario": "bad-limit",
+      "variant": 1
+    },
+    {
+      "kind": "guard",
+      "scenario": "corrupt",
+      "variant": 1
+    },
+    {
+      "kind": "guard",
+      "scenario": "two-locks",
+      "variant": 1
+    },
+    {
+      "kind": "guard",
+      "scenario": "missing-evidence",
+      "variant": 1
+    }
+  ]
+}

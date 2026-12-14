@@ -1,0 +1,3820 @@
+{
+  "catalog": "1.6.1",
+  "indexSha256": "005e3ebdb28f527fbfdee70864ba576c6810cf3fb010d27800578d281c718787",
+  "items": [
+    {
+      "id": "aerfield",
+      "version": "1.0.0",
+      "source": "f184acd8abc0c7f34dfd3a3cfb7236197c68362c9f525924dc30277bce300557",
+      "states": [
+        "start",
+        "sites",
+        "profile",
+        "target",
+        "plan"
+      ],
+      "root": {
+        "bg": "#f8faf6",
+        "panel": null,
+        "ink": "#083c3d",
+        "muted": null,
+        "line": null,
+        "accent": null
+      },
+      "literal": [
+        "#021e2ad6",
+        "#022a40d9",
+        "#041e29e6",
+        "#042036aa",
+        "#062233a3",
+        "#0662b1",
+        "#0c2b4477",
+        "#123d36",
+        "#13435d",
+        "#137866",
+        "#16785c",
+        "#27ae92",
+        "#305f5444",
+        "#96aaa255",
+        "#aac2ba",
+        "#b0cac0",
+        "#c5ded2",
+        "#e4f1ea",
+        "#ffffff44",
+        "#ffffff45",
+        "#ffffff75"
+      ],
+      "script": [],
+      "inMarkup": [],
+      "inspect": [
+        "media",
+        "composite",
+        "graph",
+        "script"
+      ]
+    },
+    {
+      "id": "aircut",
+      "version": "1.0.0",
+      "source": "9f1327097823618119019a777fa948ebc98192a4a5dc8fbcf7587da644f44d40",
+      "states": [
+        "start",
+        "trim-talk",
+        "reorder-talk",
+        "talk-notes"
+      ],
+      "root": {
+        "bg": "#faf7ef",
+        "panel": "#fffdf7",
+        "ink": "#241e1c",
+        "muted": "#695e52",
+        "line": "#d8cfc2",
+        "accent": "#bc370d"
+      },
+      "literal": [
+        "#3d3634",
+        "#504237",
+        "#e9501b",
+        "#eee8dc",
+        "#f3eddf",
+        "#ffd8b3",
+        "#fff0ce",
+        "#fff0d8",
+        "#ffffff"
+      ],
+      "script": [
+        "#2c6354",
+        "#bc370d"
+      ],
+      "inMarkup": [],
+      "inspect": [
+        "composite",
+        "graph",
+        "script"
+      ]
+    },
+    {
+      "id": "arcspan",
+      "version": "1.0.0",
+      "source": "a44c043c7df51dc163ad97e0b49216b4be1e48c4ce68d232c24e0feb35e10db8",
+      "states": [
+        "start",
+        "drawing-layer",
+        "bridge-detail",
+        "office-walk"
+      ],
+      "root": {
+        "bg": "#123c8e",
+        "panel": "#123c8e",
+        "ink": "#f2f8ff",
+        "muted": "#d1e3ff",
+        "line": "#7397d7",
+        "accent": "#ffc951"
+      },
+      "literal": [
+        "#123573",
+        "#182c50",
+        "#213a6a",
+        "#e1eeff0d",
+        "#f5f4eb"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#ffcf5b"
+      ],
+      "inspect": [
+        "composite",
+        "graph",
+        "script"
+      ]
+    },
+    {
+      "id": "assistant",
+      "version": "1.1.0",
+      "source": "aa25436a4d6a32190bed208b5373cc219db43020ab1f8957e9889882db3bcded",
+      "states": [
+        "start",
+        "stopped",
+        "retrying",
+        "done",
+        "reference",
+        "todo",
+        "notebook",
+        "saved"
+      ],
+      "root": {
+        "bg": null,
+        "panel": null,
+        "ink": null,
+        "muted": null,
+        "line": null,
+        "accent": null
+      },
+      "literal": [
+        "#057d89",
+        "#19122e",
+        "#232039",
+        "#30274d",
+        "#3218650a",
+        "#49425d",
+        "#4b358e",
+        "#504867",
+        "#5136a0",
+        "#534a6d",
+        "#534e6c",
+        "#5734c9",
+        "#5835ae",
+        "#5937aa",
+        "#603ebb",
+        "#615979",
+        "#6746bb",
+        "#696380",
+        "#7350ce",
+        "#9981dc",
+        "#aaa4c2",
+        "#bcb3d4",
+        "#cbc2ec",
+        "#dddae7",
+        "#dedbea",
+        "#dfdbea",
+        "#e0dfe7",
+        "#e1dbf2",
+        "#eeecf6",
+        "#efecfa",
+        "#f3f1fa",
+        "#f5f3fb",
+        "#f6f5fa",
+        "#faf9fe",
+        "#fff"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#5937aa"
+      ],
+      "inspect": [
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "aurora",
+      "version": "1.0.0",
+      "source": "2447c20a73c890f269b6e82d6590eab9f941048041256052533f109407079e0c",
+      "states": [
+        "start",
+        "polar-night",
+        "polar-exposure",
+        "polar-frames"
+      ],
+      "root": {
+        "bg": "#0e1121",
+        "panel": "#1c2037",
+        "ink": "#f4f7fe",
+        "muted": "#c7c9e0",
+        "line": "#69718f",
+        "accent": "#b8f4dc"
+      },
+      "literal": [
+        "#090b1ed9",
+        "#0e1121",
+        "#101329",
+        "#10132c",
+        "#10132cbb",
+        "#11172a",
+        "#120d3377",
+        "#171239",
+        "#191b2c",
+        "#202542",
+        "#252743",
+        "#9395ad",
+        "#a989fc80",
+        "#ccc3ff",
+        "#dddcee"
+      ],
+      "script": [],
+      "inMarkup": [],
+      "inspect": [
+        "media",
+        "composite",
+        "graph",
+        "script"
+      ]
+    },
+    {
+      "id": "beacon",
+      "version": "1.0.0",
+      "source": "a8579e7c4094c4db89c2d7e1253750075ea028068e8ccb28d6e98ff2a34b4f60",
+      "states": [
+        "start",
+        "fleet-health",
+        "host-trends",
+        "host-ack",
+        "next-sample"
+      ],
+      "root": {
+        "bg": "#0b0e17",
+        "panel": "#141a28",
+        "ink": "#f1f3ff",
+        "muted": "#a2aec9",
+        "line": "#293147",
+        "accent": "#acb6ff"
+      },
+      "literal": [
+        "#0b102a",
+        "#101420",
+        "#222b43",
+        "#303952",
+        "#99a6ff",
+        "#bec5e2",
+        "#c6cdfd",
+        "#ffc175"
+      ],
+      "script": [
+        "#55dec2",
+        "#8896ff",
+        "#aab4ff",
+        "#ff8196",
+        "#ffbd65"
+      ],
+      "inMarkup": [
+        "#929bff"
+      ],
+      "inspect": [
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "brine",
+      "version": "1.0.0",
+      "source": "dc0b38f339996b4cb5242dd8c98425c0c2fc202af9c18125658e9480bd4b5c51",
+      "states": [
+        "start",
+        "surf-tide",
+        "surf-lesson",
+        "surf-day"
+      ],
+      "root": {
+        "bg": "#faf8ee",
+        "panel": "#ffffff",
+        "ink": "#0b3e39",
+        "muted": "#37574d",
+        "line": "#829a91",
+        "accent": "#015648"
+      },
+      "literal": [
+        "#002b22a6",
+        "#002b2980",
+        "#002b29da",
+        "#002f28",
+        "#015648",
+        "#0b3e39",
+        "#affcee",
+        "#e0efe6",
+        "#ffdb80",
+        "#ffffff"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#96dace",
+        "#fff"
+      ],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "cartograph",
+      "version": "1.0.0",
+      "source": "fa3aad3eb09568bf09d4756cb95a271f28aed38b7974035fc54d1c1a363a55f1",
+      "states": [
+        "start",
+        "city-marker",
+        "city-route",
+        "city-card"
+      ],
+      "root": {
+        "bg": "#f1f3f6",
+        "panel": "#ffffff",
+        "ink": "#182939",
+        "muted": "#506074",
+        "line": "#d3dbe4",
+        "accent": "#214dca"
+      },
+      "literal": [
+        "#224eb8",
+        "#24593112",
+        "#2547a4",
+        "#26414540",
+        "#415868",
+        "#c5d2cf",
+        "#e5ebfc",
+        "#e8efff",
+        "#ebedfb",
+        "#fff",
+        "#ffffff"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#214dca",
+        "#2651d4",
+        "#85c8cf",
+        "#92bd79",
+        "#a6dedd",
+        "#b8d999",
+        "#dfded6",
+        "#ece9de",
+        "#f6f6ee",
+        "#fbfbf3",
+        "#fcfcf5",
+        "#ffd998",
+        "#fff"
+      ],
+      "inspect": [
+        "media",
+        "composite",
+        "graph",
+        "script"
+      ]
+    },
+    {
+      "id": "chroma",
+      "version": "1.0.0",
+      "source": "4d9405c89a46746606d1fce40e0c3e5fa1f13ea1bc648e7ccec4289b423ffe30",
+      "states": [
+        "start",
+        "color-preset",
+        "save-grade",
+        "grade-wipe",
+        "grade-all"
+      ],
+      "root": {
+        "bg": "#131415",
+        "panel": "#212325",
+        "ink": "#eaeaea",
+        "muted": "#b6b9be",
+        "line": "#3b3d40",
+        "accent": "#9de1d0"
+      },
+      "literal": [
+        "#0b0b0c",
+        "#102623",
+        "#232426",
+        "#49cfe8",
+        "#65dc89",
+        "#7046bd",
+        "#b2b2b2",
+        "#c4b740",
+        "#d64d4a",
+        "#ed7abb"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#181818",
+        "#86e6cf",
+        "#bac0ff",
+        "#e98881"
+      ],
+      "inspect": [
+        "media",
+        "composite",
+        "graph",
+        "script"
+      ]
+    },
+    {
+      "id": "claims",
+      "version": "1.0.0",
+      "source": "381b7ba11b6a1c0682ab9a0b8bf7442ad9027519b097ad2af0480b20022e427f",
+      "states": [
+        "start",
+        "approve-expense",
+        "expense-return",
+        "check-funds",
+        "undo-expense"
+      ],
+      "root": {
+        "bg": "#f0f1e9",
+        "panel": "#fffef9",
+        "ink": "#252d22",
+        "muted": "#54604c",
+        "line": "#ced4c9",
+        "accent": "#295633"
+      },
+      "literal": [
+        "#18381f",
+        "#213d2c",
+        "#252d2208",
+        "#285035",
+        "#864204",
+        "#903f1a",
+        "#c0c6bb24",
+        "#d1ec93",
+        "#d5fa92",
+        "#deecdd",
+        "#dfeec9",
+        "#e3e6db",
+        "#e8f3dd",
+        "#ffead3",
+        "#fffdf1",
+        "#ffffff"
+      ],
+      "script": [],
+      "inMarkup": [],
+      "inspect": [
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "clayroom",
+      "version": "1.0.0",
+      "source": "ceb44e5a279a39b0e78c4460285828f34fe32b5d3fbc51d5828f504a3923523b",
+      "states": [
+        "start",
+        "kiln-pick",
+        "kiln-time",
+        "kiln-ticket"
+      ],
+      "root": {
+        "bg": "#fff2cf",
+        "panel": "#fff7e7",
+        "ink": "#3a3027",
+        "muted": "#655142",
+        "line": "#b97f57",
+        "accent": "#ae3e24"
+      },
+      "literal": [
+        "#b03c23",
+        "#bb421f",
+        "#ef8558",
+        "#f6dfa7",
+        "#ffdc56",
+        "#ffffff"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#000",
+        "#172321",
+        "#254792",
+        "#2d3530",
+        "#663831",
+        "#697740",
+        "#b03c23",
+        "#bc4625",
+        "#ce4827",
+        "#d7ad77",
+        "#d8842c",
+        "#f59d6c",
+        "#ffdc56",
+        "#fff1c4",
+        "#fff5dc"
+      ],
+      "inspect": [
+        "media",
+        "composite",
+        "graph",
+        "script"
+      ]
+    },
+    {
+      "id": "counter",
+      "version": "1.0.0",
+      "source": "6999e434daf20f1369e2841e0c44569d7fc9dc5911558c91104cbd684521c01e",
+      "states": [
+        "start",
+        "pos-add",
+        "cash-short",
+        "pos-receipt"
+      ],
+      "root": {
+        "bg": "#faf2e7",
+        "panel": "#fffdf8",
+        "ink": "#522b18",
+        "muted": "#775c47",
+        "line": "#e4d1bc",
+        "accent": "#914019"
+      },
+      "literal": [
+        "#78341009",
+        "#f8ead4",
+        "#ffffff"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#703319",
+        "#ffb248"
+      ],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "cove",
+      "version": "1.0.1",
+      "source": "0107d6910caead2aa52fff54d67e383ba0ffedab42d5fc731942296f0ffc2e67",
+      "states": [
+        "start",
+        "login-error",
+        "show-password",
+        "member-home",
+        "reset-password"
+      ],
+      "root": {
+        "bg": "#faf8f3",
+        "panel": "#fffdf8",
+        "ink": "#213c35",
+        "muted": "#5e6b63",
+        "line": "#c8c7b9",
+        "accent": "#1c5144"
+      },
+      "literal": [
+        "#153f35",
+        "#160f04a8",
+        "#27180066",
+        "#61553f",
+        "#876434",
+        "#a51f1b",
+        "#dee8de",
+        "#efece2",
+        "#fff"
+      ],
+      "script": [],
+      "inMarkup": [],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "cuecast",
+      "version": "1.0.0",
+      "source": "117e5fccd128037d5ac69e0a76a0c1d92eabaf315b2b03e71ad146f760d01001",
+      "states": [
+        "start",
+        "camera-ready",
+        "camera-live",
+        "lower-title",
+        "program-feed"
+      ],
+      "root": {
+        "bg": "#0d0f12",
+        "panel": "#1b1e23",
+        "ink": "#f3f5fa",
+        "muted": "#a7afbb",
+        "line": "#343941",
+        "accent": "#e5fa75"
+      },
+      "literal": [
+        "#0d1714",
+        "#101113",
+        "#111418",
+        "#111621e8",
+        "#15171b",
+        "#15181d",
+        "#16392b",
+        "#20230f",
+        "#242830",
+        "#373c45",
+        "#424751",
+        "#50565d",
+        "#c0c6cf",
+        "#ccd1dd",
+        "#e1e4eb"
+      ],
+      "script": [
+        "#feed"
+      ],
+      "inMarkup": [
+        "#121419",
+        "#e5fa75"
+      ],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "cutline",
+      "version": "1.0.0",
+      "source": "a9a792743835ca86f29507cc01c56cc3507dbe413a510c2e5dad6e9ad981e07a",
+      "states": [
+        "start",
+        "blade",
+        "clip-title",
+        "clip-order",
+        "edit-list"
+      ],
+      "root": {
+        "bg": "#0e0e12",
+        "panel": "#1b1b22",
+        "ink": "#f5f4fa",
+        "muted": "#b4b3c2",
+        "line": "#373743",
+        "accent": "#bb9bff"
+      },
+      "literal": [
+        "#08080a",
+        "#111116",
+        "#111117",
+        "#11131aa8",
+        "#121217",
+        "#16151a",
+        "#17171d",
+        "#173938",
+        "#1e4c72",
+        "#21172d",
+        "#292a33",
+        "#2c2c35",
+        "#343045",
+        "#363541",
+        "#3c3155",
+        "#464655",
+        "#49386e",
+        "#555362",
+        "#bed",
+        "#d3baff",
+        "#d4bcff",
+        "#eadbff",
+        "#ff796f",
+        "#ff9ca2",
+        "#ffabae"
+      ],
+      "script": [
+        "#64d9bc",
+        "#bed"
+      ],
+      "inMarkup": [
+        "#b69afa"
+      ],
+      "inspect": [
+        "media",
+        "composite",
+        "graph",
+        "script"
+      ]
+    },
+    {
+      "id": "daymark",
+      "version": "1.0.0",
+      "source": "331250f89d1ec71cadb476e7f5f4701feae6586367103bfb406de6bcb56b9959",
+      "states": [
+        "start",
+        "time-clash",
+        "schedule-draft",
+        "schedule-review",
+        "schedule-live"
+      ],
+      "root": {
+        "bg": "#faf9f6",
+        "panel": "white",
+        "ink": "#322a2a",
+        "muted": "#6f6662",
+        "line": "#e6e2db",
+        "accent": "#b73d22"
+      },
+      "literal": [
+        "#195033",
+        "#351e16",
+        "#48292605",
+        "#675c56",
+        "#746c66",
+        "#8c807a",
+        "#923c25",
+        "#943117",
+        "#968f89",
+        "#9e3019",
+        "#a1331d",
+        "#a35135",
+        "#bd4020",
+        "#bf4121",
+        "#e37a5a",
+        "#e4f3e9",
+        "#edeae4",
+        "#eeeae4",
+        "#efece8",
+        "#f7eee9",
+        "#fc6845",
+        "#ffe6da",
+        "#ffebe2",
+        "#fff",
+        "#fffaf6"
+      ],
+      "script": [],
+      "inMarkup": [],
+      "inspect": [
+        "composite",
+        "graph",
+        "script"
+      ]
+    },
+    {
+      "id": "daypost",
+      "version": "1.0.1",
+      "source": "0e2cb892a1602fc3b8487fddae34dcf9a51cb8446e04d468db98db89bbce79b1",
+      "states": [
+        "start",
+        "mail-otp",
+        "resend-otp",
+        "verify-otp"
+      ],
+      "root": {
+        "bg": "#ffdf63",
+        "panel": "#fffbee",
+        "ink": "#151f39",
+        "muted": "#40372e",
+        "line": "#151f39",
+        "accent": "#224ad5"
+      },
+      "literal": [
+        "#444561",
+        "#b22d28",
+        "#d6a824",
+        "#ffecac"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#151f39",
+        "#3767fc",
+        "#f35a40",
+        "#fb5b42",
+        "#ff664a",
+        "#ffb534",
+        "#ffc831",
+        "#fff",
+        "#fff9dd"
+      ],
+      "inspect": [
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "dealroom",
+      "version": "1.0.0",
+      "source": "c6ee02980084264348536cab40db48cc86652241705f1da3d32535566d0a7d8b",
+      "states": [
+        "start",
+        "deal-phase",
+        "deal-note",
+        "deal-forecast"
+      ],
+      "root": {
+        "bg": "#fff9f4",
+        "panel": "#fff9f4",
+        "ink": "#411934",
+        "muted": "#704862",
+        "line": "#d9c5cb",
+        "accent": "#541d41"
+      },
+      "literal": [
+        "#3a1531",
+        "#401331",
+        "#71254142",
+        "#ad352e",
+        "#f2cce3",
+        "#ffb1a8",
+        "#ffe2d7",
+        "#fff",
+        "#fff6e7",
+        "#ffffff"
+      ],
+      "script": [
+        "#f68474",
+        "#f8a395",
+        "#ffc76d",
+        "#ffc8c9"
+      ],
+      "inMarkup": [],
+      "inspect": [
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "diffdesk",
+      "version": "1.0.0",
+      "source": "72a8c180098ff9b2b28fd95a3013304a4d510e0d70f1819b2b0795269cec20f4",
+      "states": [
+        "start",
+        "copy-decide",
+        "copy-comment",
+        "copy-merge",
+        "copy-undo"
+      ],
+      "root": {
+        "bg": "#11131a",
+        "panel": "#1b1d27",
+        "ink": "#f3f1fb",
+        "muted": "#b0b2ce",
+        "line": "#363948",
+        "accent": "#b5a8ff"
+      },
+      "literal": [
+        "#151821",
+        "#16332c",
+        "#19152a",
+        "#241f31",
+        "#312e49",
+        "#342128",
+        "#5e5467",
+        "#62d0b0",
+        "#bbf7df",
+        "#f8f6ef",
+        "#ffd6dc"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#201a45",
+        "#a9a4ff"
+      ],
+      "inspect": [
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "dispatch",
+      "version": "1.0.0",
+      "source": "df2f8b954922051b9b9cb3187dda5f3c53f540d3b77417f19d43daeb3961c9f6",
+      "states": [
+        "start",
+        "delivery-limit",
+        "delivery-assign",
+        "delivery-run"
+      ],
+      "root": {
+        "bg": "#faf8f4",
+        "panel": "#ffffff",
+        "ink": "#24242b",
+        "muted": "#62616a",
+        "line": "#d9d6d0",
+        "accent": "#bb3716"
+      },
+      "literal": [
+        "#25272c",
+        "#29261e4a",
+        "#923312",
+        "#ab3113",
+        "#ecece8",
+        "#f45729",
+        "#faf6f4",
+        "#fce3d9",
+        "#fff",
+        "#ffffff"
+      ],
+      "script": [
+        "#00755c",
+        "#2d50ab",
+        "#bc3913"
+      ],
+      "inMarkup": [
+        "#94c6dc",
+        "#b5cf9b",
+        "#dedfda",
+        "#ecd59f",
+        "#f45729",
+        "#fff",
+        "#fffdf5",
+        "#fffef9"
+      ],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "drift",
+      "version": "1.0.0",
+      "source": "fdef2b615980d21d8f9e7cfa68db5bff3d35db8441813bcd0d4eefe7720a6d9f",
+      "states": [
+        "start",
+        "sole-layer",
+        "sole-fit",
+        "sole-list"
+      ],
+      "root": {
+        "bg": "#f5f5f2",
+        "panel": "#ffffff",
+        "ink": "#111526",
+        "muted": "#4c5267",
+        "line": "#777782",
+        "accent": "#091fe1"
+      },
+      "literal": [
+        "#000",
+        "#0006",
+        "#0606bc",
+        "#091236",
+        "#101223",
+        "#c1fc38",
+        "#fff",
+        "#ffffff"
+      ],
+      "script": [],
+      "inMarkup": [],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "exhibition",
+      "version": "1.1.1",
+      "source": "76564b67bae539840b5a828b23c8fa463120aabeee490ba8e78e833c92fa8688",
+      "states": [
+        "start",
+        "full",
+        "chosen",
+        "back",
+        "done",
+        "exhibits",
+        "pass"
+      ],
+      "root": {
+        "bg": null,
+        "panel": null,
+        "ink": null,
+        "muted": null,
+        "line": "#bcc8c7",
+        "accent": null
+      },
+      "literal": [
+        "#075d6d",
+        "#0a253ee6",
+        "#102e41",
+        "#103249",
+        "#11384b",
+        "#113d53",
+        "#124c62",
+        "#266479",
+        "#51666b",
+        "#586365",
+        "#ab390d",
+        "#b9c7c9",
+        "#deebe9",
+        "#e1eee9",
+        "#eae9e4",
+        "#efeee6",
+        "#f6f4ed",
+        "#ff7149",
+        "#fffae9",
+        "#fffaf0",
+        "#fffef9"
+      ],
+      "script": [
+        "#103249",
+        "#172f46",
+        "#204c58",
+        "#579fae",
+        "#85d6ce",
+        "#87dbda",
+        "#d9b171",
+        "#eb6e49",
+        "#f8e3a7",
+        "#f8ebcf",
+        "#ff7149"
+      ],
+      "inMarkup": [
+        "#f2ead6",
+        "#ff7149"
+      ],
+      "inspect": [
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "file-desk",
+      "version": "1.1.0",
+      "source": "23fba66bf3e68c65e8de80db40812fba024ad83fea4de8bb438548f882fda78b",
+      "states": [
+        "start",
+        "selected",
+        "trash",
+        "undo",
+        "empty",
+        "file",
+        "bin"
+      ],
+      "root": {
+        "bg": null,
+        "panel": null,
+        "ink": null,
+        "muted": null,
+        "line": null,
+        "accent": null
+      },
+      "literal": [
+        "#0e2444",
+        "#101620",
+        "#131b28",
+        "#132a48",
+        "#171f2e",
+        "#18253c",
+        "#203861",
+        "#233e38",
+        "#2d415e",
+        "#313e53",
+        "#334056",
+        "#344157",
+        "#354155",
+        "#373154",
+        "#402f2b",
+        "#607088",
+        "#748299",
+        "#7ed9b2",
+        "#80afff",
+        "#83b2ff",
+        "#84ebbc",
+        "#97baff",
+        "#99bcff",
+        "#a8c9ff",
+        "#adbacf",
+        "#b2c0d4",
+        "#b5d1ff",
+        "#b8d6ff",
+        "#bcdaff",
+        "#c5d9ff",
+        "#c5dbff",
+        "#cfdefe",
+        "#d6c6ff",
+        "#f4f7fb",
+        "#f5f2e9",
+        "#ffb889",
+        "#ffdc70",
+        "#fff"
+      ],
+      "script": [
+        "#193646",
+        "#1a3047",
+        "#2c5461",
+        "#4c7b93",
+        "#87b4ca",
+        "#8dc7ca",
+        "#bb5331",
+        "#e7e0be",
+        "#ea9c71",
+        "#f4ece0",
+        "#ffee9e",
+        "#fff9e9"
+      ],
+      "inMarkup": [
+        "#6193ff",
+        "#b8d6ff"
+      ],
+      "inspect": [
+        "graph"
+      ]
+    },
+    {
+      "id": "filters",
+      "version": "1.1.0",
+      "source": "0a97cfe128333ae2253b5f9764c47dffb7adc8b4c2778064e95f3ceb9efa6e9c",
+      "states": [
+        "start",
+        "results",
+        "error",
+        "retry",
+        "empty",
+        "dark",
+        "cancel",
+        "fulfill",
+        "branches"
+      ],
+      "root": {
+        "bg": null,
+        "panel": "white",
+        "ink": "#172b42",
+        "muted": null,
+        "line": null,
+        "accent": "#006452"
+      },
+      "literal": [],
+      "script": [],
+      "inMarkup": [],
+      "inspect": [
+        "composite",
+        "theme"
+      ]
+    },
+    {
+      "id": "flowkit",
+      "version": "1.0.0",
+      "source": "9fb2fe4ca2e8e941445afba43d47202e00a8f05aa47315d4d3fa69cfe22baa42",
+      "states": [
+        "start",
+        "flow-gate",
+        "flow-run",
+        "flow-history"
+      ],
+      "root": {
+        "bg": "#0e1010",
+        "panel": "#191c1a",
+        "ink": "#f4f6ec",
+        "muted": "#b4beb6",
+        "line": "#424944",
+        "accent": "#d0fa75"
+      },
+      "literal": [
+        "#0005",
+        "#0f110f",
+        "#141715",
+        "#162018",
+        "#1b2313",
+        "#1c201d",
+        "#202621",
+        "#222723",
+        "#303932",
+        "#525755",
+        "#757d78",
+        "#93c6ff",
+        "#ccc"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#d0fa75"
+      ],
+      "inspect": [
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "foldform",
+      "version": "1.0.0",
+      "source": "0a9ab1d2555099d76ffc082a08d384b8419e7745cbf0da06f6a355ed12e8f8c2",
+      "states": [
+        "start",
+        "templates",
+        "build",
+        "branch",
+        "answers"
+      ],
+      "root": {
+        "bg": "#fffef7",
+        "panel": null,
+        "ink": "#1e1727",
+        "muted": null,
+        "line": null,
+        "accent": null
+      },
+      "literal": [
+        "#0662b1",
+        "#483a7b",
+        "#a02518",
+        "#fffef7"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#1d1527",
+        "#20152c",
+        "#ff754c"
+      ],
+      "inspect": [
+        "graph",
+        "script",
+        "theme"
+      ]
+    },
+    {
+      "id": "folio",
+      "version": "1.1.1",
+      "source": "8f7b6d2e8e0324019ad3f3fe3fb9468b2c428e02ca7eadee252bec1a3d4fbc9e",
+      "states": [
+        "start",
+        "detail",
+        "story",
+        "return",
+        "contact",
+        "fallback",
+        "edition",
+        "commission"
+      ],
+      "root": {
+        "bg": null,
+        "panel": null,
+        "ink": null,
+        "muted": null,
+        "line": null,
+        "accent": null
+      },
+      "literal": [
+        "#112723ba",
+        "#1d423d",
+        "#242e2b",
+        "#404b43",
+        "#42544d",
+        "#4a5d56",
+        "#9d3219",
+        "#a53825",
+        "#c04a2b",
+        "#e3e1d6",
+        "#e7e4da",
+        "#f1efe6",
+        "#faf8f1",
+        "#faf9f2"
+      ],
+      "script": [
+        "#112f41",
+        "#123f3c",
+        "#244257",
+        "#306c65",
+        "#367482",
+        "#415d75",
+        "#462f2c",
+        "#809d90",
+        "#94c7ba",
+        "#9d3d28",
+        "#ce4928",
+        "#da6637",
+        "#e5d7b4",
+        "#efcd87",
+        "#f2dbac",
+        "#f5be67",
+        "#f6dda8",
+        "#f9e6b2"
+      ],
+      "inMarkup": [],
+      "inspect": [
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "forma",
+      "version": "1.0.1",
+      "source": "a010fb32e389ffc1d7e703325bcc36e202f08cb0dc99a24fc1f60b5340d63e9c",
+      "states": [
+        "start",
+        "results",
+        "detail",
+        "invalid",
+        "review"
+      ],
+      "root": {
+        "bg": null,
+        "panel": null,
+        "ink": "#21211f",
+        "muted": null,
+        "line": null,
+        "accent": "#ad4319"
+      },
+      "literal": [
+        "#52534d",
+        "#888880",
+        "#999",
+        "#9c2511",
+        "#aaa",
+        "#ccc"
+      ],
+      "script": [],
+      "inMarkup": [],
+      "inspect": [
+        "media",
+        "composite"
+      ]
+    },
+    {
+      "id": "gatehouse",
+      "version": "1.0.0",
+      "source": "0532d6ce04f28f3ec9e73edb2272fc38b94a3b1ef45ae07b1b000763c449197b",
+      "states": [
+        "start",
+        "role-draft",
+        "role-applied",
+        "member-policy",
+        "policy-log"
+      ],
+      "root": {
+        "bg": "#f8f9fd",
+        "panel": "white",
+        "ink": "#202237",
+        "muted": "#646980",
+        "line": "#e4e5ef",
+        "accent": "#5942ca"
+      },
+      "literal": [
+        "#197260",
+        "#21164c07",
+        "#216956",
+        "#33157c05",
+        "#365ada",
+        "#4a37b6",
+        "#5135ce",
+        "#533baa",
+        "#554881",
+        "#574893",
+        "#676a79",
+        "#6d39ba",
+        "#743711",
+        "#7564ec50",
+        "#783e1a",
+        "#8d511a",
+        "#9d70ff",
+        "#d6f2ed",
+        "#d9d2fd",
+        "#dcdde7",
+        "#e1e7fd",
+        "#e6f6ee",
+        "#e7dfff",
+        "#efedff",
+        "#f3f3fa",
+        "#f4f3ff",
+        "#f7f8fd",
+        "#fafaff",
+        "#fbfbfe",
+        "#fce3c7",
+        "#ffead6",
+        "#fff5e0"
+      ],
+      "script": [],
+      "inMarkup": [],
+      "inspect": [
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "greenbar",
+      "version": "1.0.0",
+      "source": "659aed4111ee932918cd230aaf52b6027ce49c88f85b7f966f33513143f038da",
+      "states": [
+        "start",
+        "gpu-load",
+        "gpu-drain",
+        "gpu-pull"
+      ],
+      "root": {
+        "bg": "#090e0b",
+        "panel": "#101812",
+        "ink": "#d5ead8",
+        "muted": "#9bbb9f",
+        "line": "#304339",
+        "accent": "#a9ee76"
+      },
+      "literal": [
+        "#090e0b",
+        "#0a110d",
+        "#101912",
+        "#101c11",
+        "#28382d",
+        "#ffc963"
+      ],
+      "script": [
+        "#a9ee76",
+        "#feed",
+        "#ff9588",
+        "#ffcf67"
+      ],
+      "inMarkup": [
+        "#101714",
+        "#a9ee76"
+      ],
+      "inspect": [
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "habitbox",
+      "version": "1.0.0",
+      "source": "ce84702ab558e386eb42610267f0d72e0faf5af72fd9f35342263621bbfa876a",
+      "states": [
+        "start",
+        "habit-day",
+        "habit-week",
+        "habit-goal",
+        "habit-review"
+      ],
+      "root": {
+        "bg": "#f8f7f1",
+        "panel": "#ffffff",
+        "ink": "#303530",
+        "muted": "#64695e",
+        "line": "#e1e0d5",
+        "accent": "#2b493b"
+      },
+      "literal": [
+        "#0c271616",
+        "#203028",
+        "#314739",
+        "#3b5342",
+        "#94271e",
+        "#bdbeb0",
+        "#e55926",
+        "#e7774f",
+        "#e9ebe3",
+        "#ffe1c9",
+        "#fff5ec",
+        "#ffffff",
+        "#ffffff90"
+      ],
+      "script": [
+        "#c0c1b9",
+        "#d5e9ff",
+        "#d9eccd",
+        "#e6def8",
+        "#e87843",
+        "#f2f2f1",
+        "#fae9ad",
+        "#ffded9"
+      ],
+      "inMarkup": [
+        "#add",
+        "#eb602b",
+        "#fff"
+      ],
+      "inspect": [
+        "composite",
+        "graph",
+        "script"
+      ]
+    },
+    {
+      "id": "hearth",
+      "version": "1.0.1",
+      "source": "b24b0c1cabc2aff6f60197090adc413f3e4fc9c7eee8182ba00226f273c528d3",
+      "states": [
+        "start",
+        "select-reader",
+        "reader-pin",
+        "lock-reader"
+      ],
+      "root": {
+        "bg": "#0f1d35",
+        "panel": "#182336",
+        "ink": "#fff6e4",
+        "muted": "#e4dcd1",
+        "line": "#ffffff4d",
+        "accent": "#f8d28b"
+      },
+      "literal": [
+        "#020818af",
+        "#070d2e6b",
+        "#070f19bb",
+        "#101b2dda",
+        "#122139dc",
+        "#19243c",
+        "#25334dbd",
+        "#ece2d236",
+        "#eee",
+        "#ffaf9f",
+        "#ffffff10",
+        "#ffffff22",
+        "#ffffff2e"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#241718",
+        "#7c502c",
+        "#9dc9bc",
+        "#d3a464",
+        "#e6b6b4",
+        "#e87837",
+        "#f8d490",
+        "#fff6e7"
+      ],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "hostline",
+      "version": "1.0.0",
+      "source": "c8f418b8ccde6dde6d95c2c1b0b7058340425335b69603fda80f0d3d0d3afdfb",
+      "states": [
+        "start",
+        "sort-hosts",
+        "pin-hosts",
+        "compare-hosts",
+        "report-host"
+      ],
+      "root": {
+        "bg": "#fbfcfe",
+        "panel": "#ffffff",
+        "ink": "#12233b",
+        "muted": "#51627a",
+        "line": "#dfe5f0",
+        "accent": "#1456ce"
+      },
+      "literal": [
+        "#006245",
+        "#12233b28",
+        "#25a789",
+        "#4c83e5",
+        "#8b4800",
+        "#b00d2c",
+        "#cfdcee",
+        "#d5404e",
+        "#d9f8ef",
+        "#dd6827",
+        "#e4e9f1",
+        "#e7efff",
+        "#ebfaf3",
+        "#ecf3fe",
+        "#edf0f5",
+        "#eff6ff",
+        "#f1f5fa",
+        "#ffe1e1",
+        "#ffe8e8",
+        "#fff2ce",
+        "#ffffff"
+      ],
+      "script": [
+        "#3974d8",
+        "#e48123"
+      ],
+      "inMarkup": [
+        "#1456ce"
+      ],
+      "inspect": [
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "hushform",
+      "version": "1.0.0",
+      "source": "d4dfbfa79375bd51f8e26ff378fe84b3f0ae971c827cbe126a4dccff1a821eef",
+      "states": [
+        "start",
+        "range",
+        "model",
+        "compare",
+        "quote"
+      ],
+      "root": {
+        "bg": "#f7f5ee",
+        "panel": null,
+        "ink": "#251e1c",
+        "muted": null,
+        "line": "#38292144",
+        "accent": null
+      },
+      "literal": [
+        "#0662b1",
+        "#65594f",
+        "#675c54",
+        "#e8e6d8",
+        "#f3b497"
+      ],
+      "script": [],
+      "inMarkup": [],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "inbox",
+      "version": "1.0.0",
+      "source": "36642396a19663163c318f04f7e871f0f5a362e62bc0c9db4f96dcdd248e4d12",
+      "states": [
+        "start",
+        "letter-filter",
+        "letter-label",
+        "letter-reply",
+        "letter-saved"
+      ],
+      "root": {
+        "bg": "#f7f7fb",
+        "panel": "#ffffff",
+        "ink": "#222138",
+        "muted": "#66647b",
+        "line": "#e3e3ee",
+        "accent": "#5841c6"
+      },
+      "literal": [
+        "#45359f",
+        "#4c3140",
+        "#50409b",
+        "#e4e1fb",
+        "#efecff",
+        "#f0eeff",
+        "#f1effb",
+        "#f4f4fa",
+        "#f6f5ff",
+        "#ffdbbc",
+        "#ffffff"
+      ],
+      "script": [
+        "#c6f3d5",
+        "#d4e4ff",
+        "#e8d4f7",
+        "#fecdda",
+        "#ffdbc3",
+        "#ffe59c"
+      ],
+      "inMarkup": [
+        "#5841c6"
+      ],
+      "inspect": [
+        "composite",
+        "graph",
+        "script"
+      ]
+    },
+    {
+      "id": "keyring",
+      "version": "1.0.1",
+      "source": "599f07f7edc899ec8162c9c775cbd81c8928f21ba185d49d025b1ffc993b6398",
+      "states": [
+        "start",
+        "choose-passkey",
+        "passkey-cancel",
+        "backup-login",
+        "used-code"
+      ],
+      "root": {
+        "bg": "#070714",
+        "panel": "#16152a",
+        "ink": "#f2f0ff",
+        "muted": "#b3b3cc",
+        "line": "#49435e",
+        "accent": "#c1adff"
+      },
+      "literal": [
+        "#000",
+        "#04040e99",
+        "#100f21",
+        "#191963",
+        "#24213bee",
+        "#271551",
+        "#321e65",
+        "#322852",
+        "#392d65",
+        "#3c2f8f",
+        "#6c4bcd",
+        "#7062a481",
+        "#8146ed22",
+        "#8275f870",
+        "#9363ff73",
+        "#b5a0ff",
+        "#b8a3ff",
+        "#c785fa6b",
+        "#d8cbff",
+        "#daccff91",
+        "#e1d1ff",
+        "#e5deff66",
+        "#f5ddff8a",
+        "#fab97f",
+        "#fff",
+        "#ffffff08",
+        "#ffffff1a",
+        "#ffffff20"
+      ],
+      "script": [],
+      "inMarkup": [],
+      "inspect": [
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "kite",
+      "version": "1.0.0",
+      "source": "eae4d5024f86d8f9861f5fb230f15a03a660bf0dc78013b183e28ce6e7ec5819",
+      "states": [
+        "start",
+        "kite-overlap",
+        "kite-agenda",
+        "kite-map"
+      ],
+      "root": {
+        "bg": "#fff2d7",
+        "panel": "#ffffff",
+        "ink": "#122b64",
+        "muted": "#2a4266",
+        "line": "#243660",
+        "accent": "#183c9a"
+      },
+      "literal": [
+        "#183c9a",
+        "#193d96",
+        "#242544",
+        "#a0ddfb",
+        "#e9471c",
+        "#ffca19",
+        "#fff",
+        "#fff0c5",
+        "#fff4d4",
+        "#fff8d9",
+        "#ffffff"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#1356b5",
+        "#183b84",
+        "#202243",
+        "#223094",
+        "#253fae",
+        "#328860",
+        "#55b5ee",
+        "#a4db7e",
+        "#be4b26",
+        "#e4452b",
+        "#fa522b",
+        "#fdf5dc",
+        "#fec600",
+        "#ff642c",
+        "#ffc91a",
+        "#ffcc19",
+        "#ffefca",
+        "#fff1ce",
+        "#fff5ce"
+      ],
+      "inspect": [
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "ledgerly",
+      "version": "1.0.0",
+      "source": "cfa85c473514b972bf3c12f656069e8b96c1867bcf0a4150dc5baaac8a581448",
+      "states": [
+        "start",
+        "mrr-window",
+        "mrr-bridge",
+        "tier-split"
+      ],
+      "root": {
+        "bg": "#f6f9f3",
+        "panel": "#ffffff",
+        "ink": "#123f33",
+        "muted": "#456756",
+        "line": "#c6d8cd",
+        "accent": "#105649"
+      },
+      "literal": [
+        "#0e5743",
+        "#117353",
+        "#157963",
+        "#183f281b",
+        "#8fc6a4",
+        "#cdd7cf",
+        "#d9ebcc",
+        "#dbecda",
+        "#e5ebe6",
+        "#e6f3ea",
+        "#efdfbc",
+        "#ffffff"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#0d564b"
+      ],
+      "inspect": [
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "lenslab",
+      "version": "1.0.1",
+      "source": "e80bb22b8011789a6fc5ac79a01d12d22ac9c1f2bea55eeb60dd696c3710f8d7",
+      "states": [
+        "start",
+        "lens-layers",
+        "select-optics",
+        "lens-sample"
+      ],
+      "root": {
+        "bg": "#06101f",
+        "panel": "#0d1b2d",
+        "ink": "#f1f7ff",
+        "muted": "#afc4d8",
+        "line": "#304560",
+        "accent": "#75deff"
+      },
+      "literal": [
+        "#06101f",
+        "#123271",
+        "#1f539e",
+        "#f0f6fc"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#00c4e4",
+        "#01101c",
+        "#051329",
+        "#0d2e5c",
+        "#0e1a35",
+        "#0eadc5",
+        "#2adeff",
+        "#2b4cbe",
+        "#2d8dc7",
+        "#3880e3",
+        "#61d7ef",
+        "#638cfc",
+        "#73e2ff",
+        "#7edfff",
+        "#95f5ff",
+        "#adffff",
+        "#b3ecff",
+        "#bbf4ff",
+        "#d4fcff",
+        "#e7feff",
+        "#f0fcff",
+        "#fff"
+      ],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "loopmill",
+      "version": "1.0.0",
+      "source": "abd5c201f0c5df586baad1f5d532aace07ee9a15388f90790a120f1ff4c0f0ef",
+      "states": [
+        "start",
+        "material-view",
+        "material-kit",
+        "material-remove"
+      ],
+      "root": {
+        "bg": "#f9f8ed",
+        "panel": "#fffff8",
+        "ink": "#153726",
+        "muted": "#3c5343",
+        "line": "#526755",
+        "accent": "#173f29"
+      },
+      "literal": [
+        "#ae491f",
+        "#c6e88e",
+        "#daeea9",
+        "#ddf0ad",
+        "#f9c497",
+        "#ffffff"
+      ],
+      "script": [
+        "#2150bb",
+        "#a9c466",
+        "#f29854"
+      ],
+      "inMarkup": [],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "lumos",
+      "version": "1.0.0",
+      "source": "a25d3c7b6adaee282324a58db5473815c9895764df77c1c76c944d01c3b14168",
+      "states": [
+        "start",
+        "light-scene",
+        "light-cue",
+        "blackout"
+      ],
+      "root": {
+        "bg": "#0d0d12",
+        "panel": "#1a1a22",
+        "ink": "#eae8fb",
+        "muted": "#babaCB",
+        "line": "#353441",
+        "accent": "#f1b3ff"
+      },
+      "literal": [
+        "#171720",
+        "#24242e",
+        "#270731"
+      ],
+      "script": [
+        "#408cff",
+        "#5af8fc",
+        "#ae72ff",
+        "#ea80ff",
+        "#ff6a8b",
+        "#ffaa4e"
+      ],
+      "inMarkup": [
+        "#040409",
+        "#090a10",
+        "#121118",
+        "#21222d",
+        "#393848",
+        "#464452",
+        "#83868f",
+        "#ecadfb"
+      ],
+      "inspect": [
+        "media",
+        "composite",
+        "graph",
+        "script"
+      ]
+    },
+    {
+      "id": "margin",
+      "version": "1.0.0",
+      "source": "e4e937d053bedd50b265eed41dd00d503a659e197e11488abdba973e7ae01a9a",
+      "states": [
+        "start",
+        "stories",
+        "case-study",
+        "agenda",
+        "brief"
+      ],
+      "root": {
+        "bg": "#faf5e9",
+        "panel": null,
+        "ink": "#48202a",
+        "muted": null,
+        "line": null,
+        "accent": null
+      },
+      "literal": [
+        "#0662b1",
+        "#e9d5b0",
+        "#eddfcb",
+        "#f7ecd359",
+        "#fffaf0"
+      ],
+      "script": [],
+      "inMarkup": [],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "market-cart",
+      "version": "1.1.1",
+      "source": "14e4366e1ba5e5691d0070918cef4845e4470c3d6483545d8fe13ffdeb58fc39",
+      "states": [
+        "start",
+        "quantity",
+        "bill",
+        "back",
+        "done",
+        "limit",
+        "empty",
+        "ceramics"
+      ],
+      "root": {
+        "bg": null,
+        "panel": null,
+        "ink": null,
+        "muted": null,
+        "line": null,
+        "accent": null
+      },
+      "literal": [
+        "#0e6575",
+        "#3c2d25",
+        "#453623",
+        "#5b2918",
+        "#62250f",
+        "#644f42",
+        "#69594d",
+        "#998979",
+        "#a99687",
+        "#c9bdaa",
+        "#efe4d6",
+        "#efe9dd",
+        "#f9f6ef",
+        "#faf8f2",
+        "#fff"
+      ],
+      "script": [
+        "#fee"
+      ],
+      "inMarkup": [
+        "#33483d",
+        "#3f594e",
+        "#45554a",
+        "#495332",
+        "#4e6554",
+        "#552614",
+        "#5a2c1d",
+        "#604222",
+        "#6c3624",
+        "#773c29",
+        "#778e78",
+        "#844630",
+        "#899e83",
+        "#94472f",
+        "#aa5334",
+        "#b5c0a1",
+        "#c37552",
+        "#d49370",
+        "#d4d7c8",
+        "#d6ddc4",
+        "#e1e2d5",
+        "#e6d1b6",
+        "#eddfc9",
+        "#f3eed5",
+        "#fff2ce"
+      ],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "meshview",
+      "version": "1.0.0",
+      "source": "ca3ea53c3f3f95eed1cdda953994329efe36a4d2b75690033a2f3beb4575ab2c",
+      "states": [
+        "start",
+        "route-loss",
+        "zone-health",
+        "path-latency"
+      ],
+      "root": {
+        "bg": "#f6faf9",
+        "panel": "#ffffff",
+        "ink": "#0e393b",
+        "muted": "#4a6b6f",
+        "line": "#cddfdc",
+        "accent": "#076d66"
+      },
+      "literal": [
+        "#038b860f",
+        "#135851",
+        "#18414122",
+        "#2b4f4930",
+        "#993817",
+        "#def4eb",
+        "#e0f1ef",
+        "#e9f1ef",
+        "#ffe4cf",
+        "#ffffff",
+        "#ffffffcc"
+      ],
+      "script": [
+        "#086864",
+        "#af430c",
+        "#bad"
+      ],
+      "inMarkup": [
+        "#117267",
+        "#8fbdba"
+      ],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "mist-lodge",
+      "version": "1.1.0",
+      "source": "0a2d8c806ddde71e8d86ed4b61889ead6bb8c72f269d3f3f93cee8ed410db4ec",
+      "states": [
+        "start",
+        "unavailable",
+        "available",
+        "done",
+        "rooms",
+        "itinerary"
+      ],
+      "root": {
+        "bg": null,
+        "panel": null,
+        "ink": "#19382d",
+        "muted": null,
+        "line": null,
+        "accent": null
+      },
+      "literal": [
+        "#00120e26",
+        "#001915",
+        "#02171663",
+        "#041713a8",
+        "#04171563",
+        "#041817",
+        "#04181775",
+        "#051818b0",
+        "#071d1ea8",
+        "#081b1f62",
+        "#081b1fd1",
+        "#102320",
+        "#142e25",
+        "#19332b",
+        "#19382d",
+        "#19382d47",
+        "#1f4436",
+        "#2f5c48",
+        "#4e5e54",
+        "#516358",
+        "#53675f",
+        "#8c491f",
+        "#906733",
+        "#913427",
+        "#b3b6a9",
+        "#c4cbbb",
+        "#cfd0c5",
+        "#dabc84",
+        "#e5e5d7",
+        "#e8e9dd",
+        "#edb665",
+        "#edecdf",
+        "#f8e3b9",
+        "#f9f7ed",
+        "#faf8ee",
+        "#fff6",
+        "#fff9de",
+        "#fffdf5"
+      ],
+      "script": [],
+      "inMarkup": [],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "mixroom",
+      "version": "1.0.0",
+      "source": "dc88ed9c289792028f26815ca2f82f860fff0ad5208dbca3b667a71b2f09fea7",
+      "states": [
+        "start",
+        "solo-track",
+        "beat-grid",
+        "mix-scene",
+        "mix-wav"
+      ],
+      "root": {
+        "bg": "#171716",
+        "panel": "#2d2d2b",
+        "ink": "#f6f0e8",
+        "muted": "#bfbab2",
+        "line": "#565652",
+        "accent": "#ff7c40"
+      },
+      "literal": [
+        "#0005",
+        "#0006",
+        "#0008",
+        "#0009",
+        "#111712",
+        "#12120f",
+        "#141713",
+        "#151412",
+        "#151513",
+        "#151514",
+        "#161613",
+        "#171713",
+        "#191918",
+        "#1c1d1b",
+        "#20211e",
+        "#20211f",
+        "#231900",
+        "#23221e",
+        "#232521",
+        "#252623",
+        "#252624",
+        "#252723",
+        "#282824",
+        "#302f2b",
+        "#30302e",
+        "#333",
+        "#343531",
+        "#343c3544",
+        "#393936",
+        "#41463e",
+        "#42413f",
+        "#44453f",
+        "#474741",
+        "#494742",
+        "#50534e",
+        "#53534d",
+        "#636361",
+        "#646260",
+        "#88887f",
+        "#8adb91",
+        "#a0ecc4",
+        "#ac2b1c",
+        "#d5d1c8",
+        "#ebe6d9",
+        "#f1eddf",
+        "#f7ce53",
+        "#fd5c37",
+        "#ffbb36",
+        "#fff",
+        "#fff2",
+        "#fff3"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#ff7136"
+      ],
+      "inspect": [
+        "composite",
+        "graph",
+        "script"
+      ]
+    },
+    {
+      "id": "moonmail",
+      "version": "1.0.0",
+      "source": "2f3d17f7764e2f635f1ae4b39c5c76598a35c0bb1ba679b08110c0de2e950e11",
+      "states": [
+        "start",
+        "stamp-design",
+        "stamp-album",
+        "stamp-proof"
+      ],
+      "root": {
+        "bg": "#282080",
+        "panel": "#21196b",
+        "ink": "#fbf1d7",
+        "muted": "#e5dcff",
+        "line": "#c0b7f4",
+        "accent": "#ffdc54"
+      },
+      "literal": [
+        "#15063833",
+        "#161044",
+        "#201961",
+        "#251e59",
+        "#544ac0",
+        "#554b9a",
+        "#63c1e9",
+        "#b44da2",
+        "#f75d42",
+        "#fff1cf",
+        "#ffffff55"
+      ],
+      "script": [
+        "#081958",
+        "#28246d",
+        "#401347",
+        "#420f50",
+        "#77d7fb",
+        "#8d72ff",
+        "#f2a3d6",
+        "#f66a59",
+        "#fd742f",
+        "#ff7943",
+        "#ffd752",
+        "#ffe65d",
+        "#fff3da",
+        "#fff6df"
+      ],
+      "inMarkup": [
+        "#ffdc54"
+      ],
+      "inspect": [
+        "composite",
+        "graph",
+        "script"
+      ]
+    },
+    {
+      "id": "night-wave",
+      "version": "1.1.0",
+      "source": "4817eb32389a9282a6622ad3eff10c806872e94844e54fcca73eb8c3a289bb7b",
+      "states": [
+        "start",
+        "seek",
+        "track",
+        "mute",
+        "liked",
+        "queue"
+      ],
+      "root": {
+        "bg": null,
+        "panel": null,
+        "ink": null,
+        "muted": null,
+        "line": null,
+        "accent": null
+      },
+      "literal": [
+        "#060610",
+        "#0f0b1e",
+        "#141426",
+        "#17162c",
+        "#43288260",
+        "#8270c4",
+        "#9977dd",
+        "#a4a4b6",
+        "#a583ff66",
+        "#b18cff99",
+        "#b399ff0f",
+        "#c4c3da",
+        "#c7c6de",
+        "#e0ccff",
+        "#ebdfff",
+        "#f6f5ff",
+        "#ffbffb"
+      ],
+      "script": [],
+      "inMarkup": [],
+      "inspect": [
+        "media",
+        "composite",
+        "graph",
+        "script"
+      ]
+    },
+    {
+      "id": "noteboard",
+      "version": "1.0.0",
+      "source": "e01ef54f8eab6cade266e236316b809b2c8799a2a571fae8b828ac7ee8ad2920",
+      "states": [
+        "start",
+        "sticky-draft",
+        "sticky-wall",
+        "sticky-poll",
+        "sticky-rank"
+      ],
+      "root": {
+        "bg": "#f4f3ed",
+        "panel": "#fdfcf9",
+        "ink": "#222522",
+        "muted": "#555a54",
+        "line": "#c8c9bf",
+        "accent": "#292c29"
+      },
+      "literal": [
+        "#21160409",
+        "#222",
+        "#263027",
+        "#292927",
+        "#48391437",
+        "#7a776e",
+        "#882603",
+        "#95bf97",
+        "#962800",
+        "#b6d6f9",
+        "#c4c4ba",
+        "#c8cbc1",
+        "#eeaf36",
+        "#efbd34",
+        "#f2bbaf",
+        "#feda75",
+        "#fff",
+        "#ffffff",
+        "#ffffff40",
+        "#ffffff66"
+      ],
+      "script": [
+        "#badff9",
+        "#bfeaaf",
+        "#ffbbc9",
+        "#ffe684"
+      ],
+      "inMarkup": [
+        "#facb36"
+      ],
+      "inspect": [
+        "composite",
+        "graph",
+        "script"
+      ]
+    },
+    {
+      "id": "orbital",
+      "version": "1.0.0",
+      "source": "6753b03ad07a73547157320c047ce32be2b84933fac1d7231b41d570f6e27991",
+      "states": [
+        "start",
+        "acoustic-demo",
+        "acoustic-tune",
+        "acoustic-profiles"
+      ],
+      "root": {
+        "bg": "#0d0d0d",
+        "panel": "#191919",
+        "ink": "#f8f6f2",
+        "muted": "#b6b1ae",
+        "line": "#52504f",
+        "accent": "#f1a255"
+      },
+      "literal": [
+        "#010101",
+        "#050505",
+        "#161616",
+        "#191717",
+        "#291e16",
+        "#eea963"
+      ],
+      "script": [],
+      "inMarkup": [],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "paper-isle",
+      "version": "1.0.0",
+      "source": "c28d5c1419ee0a3628308bb9b60bae6a8fa31742b8702dd88ce97a47212d1bea",
+      "states": [
+        "start",
+        "results",
+        "reading",
+        "shelf",
+        "event"
+      ],
+      "root": {
+        "bg": null,
+        "panel": null,
+        "ink": "#113775",
+        "muted": null,
+        "line": null,
+        "accent": null
+      },
+      "literal": [
+        "#246249",
+        "#646972",
+        "#b3becf",
+        "#b4341a",
+        "#b7e7df",
+        "#ee6239",
+        "#ffca39",
+        "#ffe69a",
+        "#fff9",
+        "#fffef7",
+        "#fffef8"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#ffca39",
+        "#fff"
+      ],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "parade",
+      "version": "1.0.0",
+      "source": "822495e3df9407de70db5e91260b4fcf848abb14c6f448f3108fa3c96a77f6a3",
+      "states": [
+        "start",
+        "port-walk",
+        "port-stamp",
+        "port-letter"
+      ],
+      "root": {
+        "bg": "#faf0d6",
+        "panel": "#fff9e9",
+        "ink": "#123e55",
+        "muted": "#37576a",
+        "line": "#b79f72",
+        "accent": "#ab341e"
+      },
+      "literal": [
+        "#0b5767",
+        "#0d5660",
+        "#235286",
+        "#5e4a3124",
+        "#5e4a3133",
+        "#73541226",
+        "#74664c",
+        "#8b713d27",
+        "#dccead",
+        "#f6e5bd",
+        "#fff9e9",
+        "#ffffff"
+      ],
+      "script": [],
+      "inMarkup": [],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "parfum",
+      "version": "1.0.0",
+      "source": "f9acdf1379b8b7f6777e14b103d418b7866496ea370d6cf0eba340b0017c55c5",
+      "states": [
+        "start",
+        "perfume-notes",
+        "perfume-wrap",
+        "perfume-letter"
+      ],
+      "root": {
+        "bg": "#fee7e6",
+        "panel": "#fff6ef",
+        "ink": "#642431",
+        "muted": "#794148",
+        "line": "#b98180",
+        "accent": "#791938"
+      },
+      "literal": [
+        "#5d1a302b",
+        "#fff",
+        "#fff4ec",
+        "#fff6ef",
+        "#fff8ef",
+        "#ffffff"
+      ],
+      "script": [
+        "#405d4e",
+        "#791938",
+        "#c48036"
+      ],
+      "inMarkup": [],
+      "inspect": [
+        "media",
+        "composite",
+        "graph",
+        "script"
+      ]
+    },
+    {
+      "id": "pedal",
+      "version": "1.0.0",
+      "source": "dd2154d115b804fd868c8cd959eee3a44272dea0693ffdfbe8d6dd3327da072d",
+      "states": [
+        "start",
+        "cycle-profile",
+        "cycle-pace",
+        "cycle-checklist"
+      ],
+      "root": {
+        "bg": "#f5f3ed",
+        "panel": "#ffffff",
+        "ink": "#171717",
+        "muted": "#52504e",
+        "line": "#86827f",
+        "accent": "#bc3010"
+      },
+      "literal": [
+        "#030304c7",
+        "#13110e",
+        "#190b04bf",
+        "#191919",
+        "#d73d15",
+        "#e33b0d",
+        "#e9e6db",
+        "#ebeaea",
+        "#f64b22",
+        "#fa4a22",
+        "#ff5226",
+        "#ff6238",
+        "#ff815e",
+        "#fff",
+        "#ffffff"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#16171c",
+        "#fff"
+      ],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "polyglot",
+      "version": "1.0.0",
+      "source": "7de56289b7e42589caade52c75447f12ea756d42f10806f2e01303bec32f20e2",
+      "states": [
+        "start",
+        "locale-switch",
+        "locale-token",
+        "locale-check"
+      ],
+      "root": {
+        "bg": "#fffaf4",
+        "panel": "#ffffff",
+        "ink": "#38205a",
+        "muted": "#604477",
+        "line": "#e3c5db",
+        "accent": "#38205a"
+      },
+      "literal": [
+        "#3d133e",
+        "#3d1b5b",
+        "#593ac0",
+        "#79337325",
+        "#8b3069",
+        "#8c3684",
+        "#b5e597",
+        "#f2dcf8",
+        "#f3ecff",
+        "#f7d8fb",
+        "#fb724b",
+        "#fff5b1",
+        "#ffffff"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#38205a",
+        "#eb603e"
+      ],
+      "inspect": [
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "portal",
+      "version": "1.0.1",
+      "source": "fc83c2fb4f94dadaf2c593affdaa8a6f6c21c5652dd4e4da68fb67c762075192",
+      "states": [
+        "start",
+        "find-tenant",
+        "sso-account",
+        "sso-apps"
+      ],
+      "root": {
+        "bg": "#f0f4fa",
+        "panel": "white",
+        "ink": "#131f38",
+        "muted": "#54617a",
+        "line": "#cad2e1",
+        "accent": "#1344de"
+      },
+      "literal": [
+        "#0d309f",
+        "#1038b3",
+        "#103b9e",
+        "#1c51f4",
+        "#29345b12",
+        "#873118",
+        "#a23120",
+        "#d4edff",
+        "#f8e9da",
+        "#ffffff65"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#1344de"
+      ],
+      "inspect": [
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "portlane",
+      "version": "1.0.0",
+      "source": "75b90a3192a7f83c0f89dee38da29867effcdfe9aa0fd1051645da26c847f6ae",
+      "states": [
+        "start",
+        "late",
+        "schedule",
+        "sailing-list",
+        "parcel"
+      ],
+      "root": {
+        "bg": "#fff",
+        "panel": null,
+        "ink": "#072c49",
+        "muted": null,
+        "line": null,
+        "accent": null
+      },
+      "literal": [
+        "#062c4a",
+        "#0662b1",
+        "#132e4640",
+        "#141f28",
+        "#2371a9",
+        "#405d71",
+        "#485f6f",
+        "#8ba4b5",
+        "#96adbe",
+        "#9eb4c6",
+        "#a7371b",
+        "#b5c4d1",
+        "#bcc8cf",
+        "#ccd7de",
+        "#cfdae3",
+        "#dcebf3",
+        "#edf4f8",
+        "#ffa67d"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#ff6430"
+      ],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "pulsegrid",
+      "version": "1.0.0",
+      "source": "5b7bd0a53608d4497fc0982111fc8cff05e844554ddf039dd260c7b99d96691c",
+      "states": [
+        "start",
+        "service-window",
+        "alert-detail",
+        "alert-ack",
+        "alert-closed"
+      ],
+      "root": {
+        "bg": "#0c111a",
+        "panel": "#141d29",
+        "ink": "#ebf2fc",
+        "muted": "#9aaec4",
+        "line": "#293444",
+        "accent": "#59e5d4"
+      },
+      "literal": [
+        "#082d2c",
+        "#0b3538",
+        "#0e151f",
+        "#101924",
+        "#121a24",
+        "#15262f",
+        "#283c4e",
+        "#319e93",
+        "#352b1e",
+        "#488c89",
+        "#543f26",
+        "#9af3e7",
+        "#a7b8cf",
+        "#b3c1d2",
+        "#bdccdc",
+        "#ffca78"
+      ],
+      "script": [
+        "#344255",
+        "#55e7d4",
+        "#d59a4d"
+      ],
+      "inMarkup": [],
+      "inspect": [
+        "composite",
+        "graph",
+        "script"
+      ]
+    },
+    {
+      "id": "rackbay",
+      "version": "1.0.0",
+      "source": "cf08e77b59e1794ad733094b463d9e9050bb2935f898d1670e556804fe112013",
+      "states": [
+        "start",
+        "rack-heat",
+        "rack-unit",
+        "rack-check"
+      ],
+      "root": {
+        "bg": "#f2f0ea",
+        "panel": "#fffef9",
+        "ink": "#242424",
+        "muted": "#5c5b55",
+        "line": "#c5c3bb",
+        "accent": "#c44008"
+      },
+      "literal": [
+        "#070707",
+        "#121314",
+        "#141718",
+        "#1c1d1e",
+        "#1d1d1d",
+        "#201703",
+        "#27282a",
+        "#38362d",
+        "#393632",
+        "#3a3c3e",
+        "#454748",
+        "#4b4c4c",
+        "#4d5050",
+        "#aaa69a66",
+        "#d1d4d5",
+        "#ec6f34",
+        "#f7f6ee",
+        "#ff9641",
+        "#ffa163",
+        "#fff",
+        "#ffffff"
+      ],
+      "script": [
+        "#0e605f",
+        "#51545c",
+        "#8be8bc",
+        "#943410",
+        "#dbdaee",
+        "#ffbd89"
+      ],
+      "inMarkup": [
+        "#db4908"
+      ],
+      "inspect": [
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "relay",
+      "version": "1.0.0",
+      "source": "3614a201206d9daba77549a26160fa0089a957690a48626f465d4ea9f6e976f3",
+      "states": [
+        "start",
+        "board",
+        "new",
+        "list",
+        "activity"
+      ],
+      "root": {
+        "bg": "#fbfbff",
+        "panel": null,
+        "ink": "#1c1935",
+        "muted": null,
+        "line": "#dfdff0",
+        "accent": null
+      },
+      "literal": [
+        "#000",
+        "#0662b1",
+        "#16134e0a",
+        "#25243714",
+        "#3726ae",
+        "#3926a228",
+        "#413599",
+        "#4236ba",
+        "#4c428c",
+        "#5445bc14",
+        "#555171",
+        "#595578",
+        "#5b5673",
+        "#5b56aa3d",
+        "#68609a12",
+        "#9688ff",
+        "#bab9d1",
+        "#bbb9cb",
+        "#d0cde4",
+        "#d8e3ff",
+        "#d9d5ff",
+        "#e0d6ff",
+        "#e3f3ef",
+        "#e4f5f1",
+        "#e6e5fd",
+        "#eeeafe",
+        "#eeedfd",
+        "#efeff9",
+        "#f0f1ff",
+        "#f3f1ff",
+        "#fbfbff",
+        "#fff",
+        "#fff5e6",
+        "#ffffff65",
+        "#ffffff70"
+      ],
+      "script": [
+        "#add"
+      ],
+      "inMarkup": [
+        "#5148db",
+        "#6c56ed"
+      ],
+      "inspect": [
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "remit",
+      "version": "1.0.0",
+      "source": "5e8806763a91d647dc2b4d365d75a11f9d887de1031486e10ccd6d0f97974ecc",
+      "states": [
+        "start",
+        "match-party",
+        "pair-many",
+        "paired-pay"
+      ],
+      "root": {
+        "bg": "#f5f6f9",
+        "panel": "#ffffff",
+        "ink": "#171b37",
+        "muted": "#565b76",
+        "line": "#d6d9e5",
+        "accent": "#202176"
+      },
+      "literal": [
+        "#c4ccff",
+        "#ebedff",
+        "#ffda84",
+        "#ffffff"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#202176"
+      ],
+      "inspect": [
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "renderbay",
+      "version": "1.0.0",
+      "source": "74a611cc7be03d64ee32098bccaa2454ba2060d398b0e6840d475f074a55ee3a",
+      "states": [
+        "start",
+        "render-resume",
+        "render-progress",
+        "render-frames"
+      ],
+      "root": {
+        "bg": "#f5f6fa",
+        "panel": "#ffffff",
+        "ink": "#1a2336",
+        "muted": "#556278",
+        "line": "#dfe2ed",
+        "accent": "#264ee5"
+      },
+      "literal": [
+        "#1e40ba",
+        "#e6e8f3",
+        "#e7ecfe",
+        "#ffffff"
+      ],
+      "script": [
+        "#d2f6de",
+        "#dbe5ff",
+        "#e4e7f0",
+        "#ffebc2"
+      ],
+      "inMarkup": [],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "roastery",
+      "version": "1.0.0",
+      "source": "99fbf92876193bc0c880b4b0d22af1f678fc4a0da103ede0a308f393784ba655",
+      "states": [
+        "start",
+        "coffee-blend",
+        "coffee-volume",
+        "coffee-stock"
+      ],
+      "root": {
+        "bg": "#211510",
+        "panel": "#35231b",
+        "ink": "#fff3d9",
+        "muted": "#dac1aa",
+        "line": "#845840",
+        "accent": "#f5b575"
+      },
+      "literal": [
+        "#271609",
+        "#29180e",
+        "#392218",
+        "#482a1d",
+        "#72452b",
+        "#f5b575",
+        "#f5e9d6"
+      ],
+      "script": [],
+      "inMarkup": [],
+      "inspect": [
+        "media",
+        "composite"
+      ]
+    },
+    {
+      "id": "shiftbook",
+      "version": "1.0.0",
+      "source": "4e518955af37082d1324a5f2a3b452cd6f38a1739f76af2da59cbe6736455fd5",
+      "states": [
+        "start",
+        "draft-shift",
+        "staff-shift",
+        "weekly-hours"
+      ],
+      "root": {
+        "bg": "#111b21",
+        "panel": "#1c2930",
+        "ink": "#eef4f6",
+        "muted": "#b4c2c8",
+        "line": "#374650",
+        "accent": "#c0ed72"
+      },
+      "literal": [
+        "#11221b",
+        "#164b30",
+        "#192027",
+        "#2d3d46",
+        "#374650",
+        "#382b68",
+        "#5d4026",
+        "#beeec4",
+        "#c3cdd2",
+        "#ccc8fd",
+        "#ffca77",
+        "#ffd9a3"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#1b2c2b",
+        "#b2de53"
+      ],
+      "inspect": [
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "signal",
+      "version": "1.0.0",
+      "source": "55bc672684b25353999dd4b7a38b0ca8309143eb49bbfbfc86e88ffbc32d2399",
+      "states": [
+        "start",
+        "traffic",
+        "rate",
+        "previous",
+        "report"
+      ],
+      "root": {
+        "bg": "#091110",
+        "panel": null,
+        "ink": "#eef8f5",
+        "muted": "#a7bcba",
+        "line": "#2b3a39",
+        "accent": null
+      },
+      "literal": [
+        "#0003",
+        "#060e0e",
+        "#0662b1",
+        "#0a1610",
+        "#0b1715",
+        "#101e1c",
+        "#17443870",
+        "#182d29",
+        "#263a37",
+        "#2b4740",
+        "#375047",
+        "#37504755",
+        "#37504788",
+        "#3a524e",
+        "#67837e",
+        "#79dfcc",
+        "#b5ff64",
+        "#b8cdcd",
+        "#e0ffad"
+      ],
+      "script": [
+        "#92ffbe",
+        "#baff60",
+        "#baff6044",
+        "#e5ffa8",
+        "#fee"
+      ],
+      "inMarkup": [],
+      "inspect": [
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "slotty",
+      "version": "1.0.0",
+      "source": "30ac2f48c01d926680aeb1273655c7152bf3c3b0fc9796cfb3f1fef4b7813d07",
+      "states": [
+        "start",
+        "zone-clock",
+        "zone-invite",
+        "add-meeting"
+      ],
+      "root": {
+        "bg": "#fcfcff",
+        "panel": "#ffffff",
+        "ink": "#14294a",
+        "muted": "#4b6081",
+        "line": "#c5d2ef",
+        "accent": "#295ad2"
+      },
+      "literal": [
+        "#25365d",
+        "#335e9821",
+        "#b6d5ff",
+        "#daeaff",
+        "#e6e7ff",
+        "#fdefe4",
+        "#fff",
+        "#ffffff",
+        "#ffffffa8"
+      ],
+      "script": [
+        "#1e3159",
+        "#add",
+        "#fa7444",
+        "#fffaf4"
+      ],
+      "inMarkup": [
+        "#305bd9"
+      ],
+      "inspect": [
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "sonata",
+      "version": "1.0.0",
+      "source": "3e7d10da66164206eee6d447993b7557b036ba35f6884c5ea6c9810564bbe4aa",
+      "states": [
+        "start",
+        "chamber-program",
+        "chamber-seats",
+        "chamber-pass"
+      ],
+      "root": {
+        "bg": "#291018",
+        "panel": "#461726",
+        "ink": "#f9ecd8",
+        "muted": "#e1cbb7",
+        "line": "#92685c",
+        "accent": "#edc791"
+      },
+      "literal": [
+        "#33151d",
+        "#34121b",
+        "#441521",
+        "#522c36",
+        "#7a2335",
+        "#ffffff33"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#edc791",
+        "#efc894"
+      ],
+      "inspect": [
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "soundcheck",
+      "version": "1.0.0",
+      "source": "fa91221bb878a03f0aa9d0438bf3998e5cab1439131180e063b62b6da7096078",
+      "states": [
+        "start",
+        "gig-filter",
+        "gig-clock",
+        "gig-follow"
+      ],
+      "root": {
+        "bg": "#141313",
+        "panel": "#231f23",
+        "ink": "#fff9f5",
+        "muted": "#d7cfd0",
+        "line": "#a5a39d",
+        "accent": "#f4ff62"
+      },
+      "literal": [
+        "#141313",
+        "#ee60ad",
+        "#ee70bd",
+        "#ee80c3",
+        "#ef60ad",
+        "#f4ff62"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#141313",
+        "#ee60ad",
+        "#f4ff62"
+      ],
+      "inspect": [
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "sprout",
+      "version": "1.0.0",
+      "source": "514cb3e60c1206e38c5b09d2519926c6df433b0033f48951eec2fcc9246faf1a",
+      "states": [
+        "start",
+        "seed-types",
+        "seed-pouch",
+        "seed-slip"
+      ],
+      "root": {
+        "bg": "#fbf8e9",
+        "panel": "#fdfbf3",
+        "ink": "#1c462a",
+        "muted": "#425d44",
+        "line": "#99a88e",
+        "accent": "#2e5c2d"
+      },
+      "literal": [
+        "#20472e",
+        "#873f1a",
+        "#9b471a",
+        "#f1e9cc",
+        "#ffdc9d",
+        "#ffffff"
+      ],
+      "script": [],
+      "inMarkup": [],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "stillwood",
+      "version": "1.0.0",
+      "source": "9ec23b0a86b90d6459cc4f462041669cc7a51bd564c08c7af849ee492bbd1a19",
+      "states": [
+        "start",
+        "wood-tone",
+        "chair-list",
+        "chair-width"
+      ],
+      "root": {
+        "bg": "#f9f9f6",
+        "panel": "#ffffff",
+        "ink": "#232321",
+        "muted": "#64605a",
+        "line": "#c2bcb2",
+        "accent": "#393426"
+      },
+      "literal": [
+        "#151515",
+        "#685242",
+        "#79604d",
+        "#eae5dd",
+        "#ebe6df",
+        "#ffffff"
+      ],
+      "script": [
+        "#add"
+      ],
+      "inMarkup": [
+        "#292927",
+        "#70442f",
+        "#d2af82"
+      ],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "stockroom",
+      "version": "1.0.0",
+      "source": "aae6bff96069ec431c785707615b96719fb82f980837ad722479e299815d708f",
+      "states": [
+        "start",
+        "below-stock",
+        "partial-stock",
+        "after-stock",
+        "stock-audit"
+      ],
+      "root": {
+        "bg": "#f5f7f3",
+        "panel": "white",
+        "ink": "#172e27",
+        "muted": "#60726a",
+        "line": "#dee4dd",
+        "accent": "#1d684f"
+      },
+      "literal": [
+        "#11221d04",
+        "#123c31",
+        "#144e3a",
+        "#155c43",
+        "#164232",
+        "#196745",
+        "#9a410c",
+        "#9d401c",
+        "#ad4806",
+        "#becbc4",
+        "#c8ded3",
+        "#cde9d5",
+        "#d3f494",
+        "#d5e6df",
+        "#d6f2a4",
+        "#e3f2e7",
+        "#e7f4e6",
+        "#ebf6ee",
+        "#f3f6f2",
+        "#fbf2d5",
+        "#fff1d6",
+        "#fff3"
+      ],
+      "script": [],
+      "inMarkup": [],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "strataworks",
+      "version": "1.0.1",
+      "source": "930593a87e5512a7e6ae756404d064cc2c1881247ffcff9121640dc180d03c82",
+      "states": [
+        "start",
+        "construction-tour",
+        "civic-work",
+        "civic-brief"
+      ],
+      "root": {
+        "bg": "#f6f6f2",
+        "panel": "#ffffff",
+        "ink": "#171819",
+        "muted": "#494b4b",
+        "line": "#c8c8c3",
+        "accent": "#c43710"
+      },
+      "literal": [
+        "#242526",
+        "#eb4716",
+        "#f8f8f0",
+        "#fc552a",
+        "#ffffff"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#e74719"
+      ],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "studio",
+      "version": "1.1.1",
+      "source": "3e7566134b42a4ac07a37272b022364620ee6137e9299ac3edf5ddfdfb548f80",
+      "states": [
+        "start",
+        "service",
+        "contact",
+        "invalid",
+        "done",
+        "flowers",
+        "estimate"
+      ],
+      "root": {
+        "bg": null,
+        "panel": null,
+        "ink": null,
+        "muted": null,
+        "line": null,
+        "accent": null
+      },
+      "literal": [
+        "#718569",
+        "#873719",
+        "#873eae",
+        "#8a3419",
+        "#943320",
+        "#96391c",
+        "#a73a17",
+        "#aebca8",
+        "#d8541d",
+        "#dfea9b",
+        "#e9efd6",
+        "#fffef8"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#174730",
+        "#244e39",
+        "#386f45",
+        "#502f1c",
+        "#a54417",
+        "#f66538",
+        "#f99c36",
+        "#ff8e51",
+        "#ffd366",
+        "#fffbee"
+      ],
+      "inspect": [
+        "media",
+        "graph"
+      ]
+    },
+    {
+      "id": "subtext",
+      "version": "1.0.1",
+      "source": "9a78ffb0f1d61ed14ff0a3534c6c324661443452a1a3dc99588b5ef8e20fb1ee",
+      "states": [
+        "start",
+        "caption-overlap",
+        "dual-caption",
+        "clip-language",
+        "webvtt-file"
+      ],
+      "root": {
+        "bg": "#f4f3fa",
+        "panel": "#ffffff",
+        "ink": "#242039",
+        "muted": "#625e77",
+        "line": "#dcd9ea",
+        "accent": "#4c359a"
+      },
+      "literal": [
+        "#111016cd",
+        "#37227e",
+        "#4c359a",
+        "#7151ed",
+        "#763530",
+        "#e0deeb",
+        "#e6e1ff",
+        "#f3f1ff",
+        "#ffffff"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#4c359a",
+        "#ffdf66",
+        "#ffffff"
+      ],
+      "inspect": [
+        "media",
+        "composite",
+        "graph",
+        "script"
+      ]
+    },
+    {
+      "id": "sunday",
+      "version": "1.0.0",
+      "source": "949a43a94f369a37944c1680af81cfaf9688e8c89d66a38bdef875fad7473c2e",
+      "states": [
+        "start",
+        "assign",
+        "note",
+        "reply",
+        "closed"
+      ],
+      "root": {
+        "bg": "#fffdf5",
+        "panel": null,
+        "ink": "#0c2758",
+        "muted": null,
+        "line": null,
+        "accent": null
+      },
+      "literal": [
+        "#000",
+        "#0009",
+        "#0662b1",
+        "#0c275844",
+        "#a7afc3",
+        "#f8c8bd",
+        "#fff2bf",
+        "#fffdf5"
+      ],
+      "script": [],
+      "inMarkup": [],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "sunzip",
+      "version": "1.1.0",
+      "source": "8dac6b2a572e6370cd9ebf322bff451e69e936cf2c71d34f74604b08a4e4cd2f",
+      "states": [
+        "start",
+        "pack",
+        "bag",
+        "empty",
+        "recipe",
+        "checkout",
+        "done"
+      ],
+      "root": {
+        "bg": null,
+        "panel": null,
+        "ink": "#0b2c86",
+        "muted": null,
+        "line": null,
+        "accent": null
+      },
+      "literal": [
+        "#000",
+        "#051e63",
+        "#06194c80",
+        "#a52409",
+        "#ff8e26",
+        "#ffaf49",
+        "#fffae0",
+        "#fffdf1"
+      ],
+      "script": [
+        "#add"
+      ],
+      "inMarkup": [],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "takebook",
+      "version": "1.0.0",
+      "source": "112a761481d5365767c93e1600f70c7a1976c1ba990a4c682c28b46185a37fb1",
+      "states": [
+        "start",
+        "shot-length",
+        "shot-done",
+        "shot-open",
+        "call-sheet"
+      ],
+      "root": {
+        "bg": "#f5f1e7",
+        "panel": "#fffdf5",
+        "ink": "#261f1a",
+        "muted": "#685f55",
+        "line": "#cfc7b8",
+        "accent": "#244fd2"
+      },
+      "literal": [
+        "#171615",
+        "#2c2713",
+        "#7957301c",
+        "#a19886",
+        "#a62c18",
+        "#ebe4d8",
+        "#fbf8f0",
+        "#fffdf5",
+        "#fffdf7"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#244fd2",
+        "#fffcf3"
+      ],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "tavola",
+      "version": "1.0.0",
+      "source": "2bd090a275ffe293cb6e30e0d331002e371f884722f9cf67bde17a85c9311693",
+      "states": [
+        "start",
+        "menu",
+        "seats",
+        "review",
+        "done"
+      ],
+      "root": {
+        "bg": null,
+        "panel": null,
+        "ink": null,
+        "muted": null,
+        "line": null,
+        "accent": null
+      },
+      "literal": [
+        "#5c3726",
+        "#631510",
+        "#832a254d",
+        "#922a224f",
+        "#e64927",
+        "#ecdfbe",
+        "#f7e6c6"
+      ],
+      "script": [],
+      "inMarkup": [],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "tea-day",
+      "version": "1.0.0",
+      "source": "f90db9e523458b4e48816a762f7105b763cd06c7dfc8f5b5bb66e83ebd6e5267",
+      "states": [
+        "start",
+        "tea-menu",
+        "tea-brew",
+        "tea-notes"
+      ],
+      "root": {
+        "bg": "#f5f2e8",
+        "panel": "#fbfaf3",
+        "ink": "#243e31",
+        "muted": "#53624f",
+        "line": "#c5c7b4",
+        "accent": "#93432b"
+      },
+      "literal": [
+        "#243e31",
+        "#7a8567",
+        "#e7e9dc",
+        "#ffffff"
+      ],
+      "script": [],
+      "inMarkup": [],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "team-setup",
+      "version": "1.1.0",
+      "source": "65b74ef7213d6d15f03da7d58ef26742da9ba498f4817f4602a8f4def69609bf",
+      "states": [
+        "start",
+        "review",
+        "back",
+        "role",
+        "invite",
+        "member",
+        "audit"
+      ],
+      "root": {
+        "bg": null,
+        "panel": null,
+        "ink": null,
+        "muted": null,
+        "line": null,
+        "accent": null
+      },
+      "literal": [
+        "#006953",
+        "#00755e",
+        "#0e3852",
+        "#113848",
+        "#123546",
+        "#133341",
+        "#153947",
+        "#215669",
+        "#224e5712",
+        "#224e5720",
+        "#466270",
+        "#49428a",
+        "#496573",
+        "#505e65",
+        "#506774",
+        "#7430ae",
+        "#87411b",
+        "#89eed2",
+        "#8ba7b0",
+        "#8ce4cf",
+        "#903419",
+        "#91a7ad",
+        "#b6c9ca",
+        "#c5ddde",
+        "#ccdddc",
+        "#d7e4e2",
+        "#e2e1ff",
+        "#e2e8e9",
+        "#e7eff1",
+        "#e9fbf4",
+        "#f2f7f6",
+        "#ffe4c8",
+        "#fff"
+      ],
+      "script": [],
+      "inMarkup": [
+        "#008671",
+        "#11957e",
+        "#123546",
+        "#62ceb4",
+        "#e2fff6",
+        "#fcd99b"
+      ],
+      "inspect": [
+        "composite",
+        "graph"
+      ]
+    },
+    {
+      "id": "wild-coast",
+      "version": "1.0.0",
+      "source": "c19bb97035fa452868fb987928bbef835d53f4a11d990dc7eab5d5a453f8bb93",
+      "states": [
+        "start",
+        "empty",
+        "elevation",
+        "itinerary",
+        "kit"
+      ],
+      "root": {
+        "bg": null,
+        "panel": null,
+        "ink": null,
+        "muted": null,
+        "line": null,
+        "accent": null
+      },
+      "literal": [
+        "#000",
+        "#00161305",
+        "#00161363",
+        "#001613b3",
+        "#041212ba",
+        "#051c20a6",
+        "#07130fa6",
+        "#081b2170",
+        "#15382d",
+        "#173a36",
+        "#20504c",
+        "#3f635e",
+        "#46716d",
+        "#50635e",
+        "#55706c",
+        "#aaa",
+        "#dfe5db",
+        "#f2f3eb",
+        "#fff4",
+        "#fff7",
+        "#fffc"
+      ],
+      "script": [
+        "#add",
+        "#b9c8b6",
+        "#d4ff54"
+      ],
+      "inMarkup": [],
+      "inspect": [
+        "media",
+        "composite",
+        "graph"
+      ]
+    }
+  ]
+}

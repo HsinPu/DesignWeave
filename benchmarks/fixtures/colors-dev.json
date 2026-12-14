@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "kind": "word",
+      "text": "極簡中性的文件",
+      "series": "neutral"
+    },
+    {
+      "kind": "word",
+      "text": "neutral table",
+      "series": "neutral"
+    },
+    {
+      "kind": "word",
+      "text": "企業商務的網銀",
+      "series": "business"
+    },
+    {
+      "kind": "word",
+      "text": "corporate finance",
+      "series": "business"
+    },
+    {
+      "kind": "word",
+      "text": "科技藍紫 SaaS 平台",
+      "series": "tech"
+    },
+    {
+      "kind": "word",
+      "text": "AI software violet",
+      "series": "tech"
+    },
+    {
+      "kind": "word",
+      "text": "深色專業監控台",
+      "series": "studio"
+    },
+    {
+      "kind": "word",
+      "text": "server monitoring console",
+      "series": "studio"
+    },
+    {
+      "kind": "word",
+      "text": "電競霓虹",
+      "series": "neon"
+    },
+    {
+      "kind": "word",
+      "text": "neon gaming",
+      "series": "neon"
+    },
+    {
+      "kind": "word",
+      "text": "自然森林的木屋旅宿",
+      "series": "forest"
+    },
+    {
+      "kind": "word",
+      "text": "outdoor forest",
+      "series": "forest"
+    },
+    {
+      "kind": "word",
+      "text": "溫暖大地的咖啡店",
+      "series": "earth"
+    },
+    {
+      "kind": "word",
+      "text": "earthy coffee",
+      "series": "earth"
+    },
+    {
+      "kind": "word",
+      "text": "奢華精品建築",
+      "series": "luxury"
+    },
+    {
+      "kind": "word",
+      "text": "luxury boutique",
+      "series": "luxury"
+    },
+    {
+      "kind": "word",
+      "text": "柔和粉彩化妝品",
+      "series": "pastel"
+    },
+    {
+      "kind": "word",
+      "text": "pastel education",
+      "series": "pastel"
+    },
+    {
+      "kind": "word",
+      "text": "高彩度撞色活動",
+      "series": "pop"
+    },
+    {
+      "kind": "word",
+      "text": "bold pop campaign",
+      "series": "pop"
+    },
+    {
+      "kind": "word",
+      "text": "復古懷舊音樂",
+      "series": "retro"
+    },
+    {
+      "kind": "word",
+      "text": "retro record store",
+      "series": "retro"
+    },
+    {
+      "kind": "word",
+      "text": "日系低飽和作品集",
+      "series": "quiet"
+    },
+    {
+      "kind": "word",
+      "text": "muted japanese",
+      "series": "quiet"
+    },
+    {
+      "kind": "exact",
+      "role": "action.fill",
+      "theme": "light",
+      "sample": 1
+    },
+    {
+      "kind": "exact",
+      "role": "text.body",
+      "theme": "dark",
+      "sample": 8
+    },
+    {
+      "kind": "exact",
+      "role": "surface.panel",
+      "theme": "both",
+      "sample": 15
+    },
+    {
+      "kind": "exact",
+      "role": "status.warning.fg",
+      "theme": "light",
+      "sample": null
+    },
+    {
+      "kind": "exact",
+      "role": "chart.cat.1",
+      "theme": "dark",
+      "sample": 29
+    },
+    {
+      "kind": "exact",
+      "role": "action.hover",
+      "theme": "both",
+      "sample": 36
+    },
+    {
+      "kind": "exact",
+      "role": "surface.page",
+      "theme": "light",
+      "sample": 43
+    },
+    {
+      "kind": "exact",
+      "role": "text.muted",
+      "theme": "dark",
+      "sample": null
+    },
+    {
+      "kind": "exact",
+      "role": "status.danger.bg",
+      "theme": "both",
+      "sample": 57
+    },
+    {
+      "kind": "exact",
+      "role": "chart.div.3",
+      "theme": "light",
+      "sample": 64
+    },
+    {
+      "kind": "exact",
+      "role": "focus.outer",
+      "theme": "dark",
+      "sample": 71
+    },
+    {
+      "kind": "exact",
+      "role": "text.link",
+      "theme": "both",
+      "sample": null
+    },
+    {
+      "kind": "nearest",
+      "role": "action.fill",
+      "theme": "light",
+      "hex": "#ADB3CC"
+    },
+    {
+      "kind": "nearest",
+      "role": "text.body",
+      "theme": "dark",
+      "hex": "#011141"
+    },
+    {
+      "kind": "nearest",
+      "role": "surface.panel",
+      "theme": "both",
+      "hex": "#808080"
+    },
+    {
+      "kind": "nearest",
+      "role": "status.warning.fg",
+      "theme": "light",
+      "hex": "#BDBDCC"
+    },
+    {
+      "kind": "nearest",
+      "role": "chart.cat.1",
+      "theme": "dark",
+      "hex": "#713440"
+    },
+    {
+      "kind": "nearest",
+      "role": "action.hover",
+      "theme": "both",
+      "hex": "#9955CC"
+    },
+    {
+      "kind": "nearest",
+      "role": "surface.page",
+      "theme": "light",
+      "hex": "#F23D76"
+    },
+    {
+      "kind": "nearest",
+      "role": "text.muted",
+      "theme": "dark",
+      "hex": "#000000"
+    },
+    {
+      "kind": "nearest",
+      "role": "status.danger.bg",
+      "theme": "both",
+      "hex": "#FFFFFF"
+    },
+    {
+      "kind": "nearest",
+      "role": "chart.div.3",
+      "theme": "light",
+      "hex": "#ADB1FB"
+    },
+    {
+      "kind": "nearest",
+      "role": "focus.outer",
+      "theme": "dark",
+      "hex": "#BBDD00"
+    },
+    {
+      "kind": "nearest",
+      "role": "text.link",
+      "theme": "both",
+      "hex": "#80FF52"
+    },
+    {
+      "kind": "guard",
+      "scenario": "skip",
+      "variant": 0
+    },
+    {
+      "kind": "guard",
+      "scenario": "project-rule",
+      "variant": 0
+    },
+    {
+      "kind": "guard",
+      "scenario": "memory",
+      "variant": 0
+    },
+    {
+      "kind": "guard",
+      "scenario": "audit",
+      "variant": 0
+    },
+    {
+      "kind": "guard",
+      "scenario": "fix",
+      "variant": 0
+    },
+    {
+      "kind": "guard",
+      "scenario": "exclude",
+      "variant": 0
+    },
+    {
+      "kind": "guard",
+      "scenario": "bad-hex",
+      "variant": 0
+    },
+    {
+      "kind": "guard",
+      "scenario": "bad-role",
+      "variant": 0
+    },
+    {
+      "kind": "guard",
+      "scenario": "bad-limit",
+      "variant": 0
+    },
+    {
+      "kind": "guard",
+      "scenario": "corrupt",
+      "variant": 0
+    },
+    {
+      "kind": "guard",
+      "scenario": "two-locks",
+      "variant": 0
+    },
+    {
+      "kind": "guard",
+      "scenario": "missing-evidence",
+      "variant": 0
+    }
+  ]
+}
