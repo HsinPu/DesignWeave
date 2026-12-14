@@ -1,0 +1,135 @@
+{
+  "avoidWhen": "需要影片解碼、硬體色彩管理或專業調色檔案輸出。",
+  "check": "check.json",
+  "design": {
+    "layout": "大監看窗與四格片段並列右側參數，另有滑動對照。",
+    "motion": "拖動滑桿即時套用瀏覽器色彩濾鏡。",
+    "palette": "中性石墨底，薄荷色標示套用操作。",
+    "reason": "每個鏡頭留有獨立參數，整批套用前可先比對。",
+    "spacing": "手機四格保留一列，調色盤移到畫面下。",
+    "type": "時間軸標記和數值使用等寬字。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "grade-studio",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "plates.webp"
+  ],
+  "id": "chroma",
+  "industry": "color-grading",
+  "locale": "zh-Hant-TW",
+  "page": "production",
+  "rights": {
+    "credits": [
+      "plates.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "雨夜公車所在的電影靜幀，下方可切換四個鏡頭。",
+      "id": "start",
+      "patterns": [
+        "grade-studio"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "chroma"
+    },
+    {
+      "actions": [
+        "color-preset"
+      ],
+      "assert": [
+        "text",
+        "#sliders label:nth-child(2) output",
+        "120%"
+      ],
+      "expect": "選取午夜藍預設後，對比更新為 120%。",
+      "id": "color-preset",
+      "patterns": [
+        "color-preset-view"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "chroma"
+    },
+    {
+      "actions": [
+        "save-grade"
+      ],
+      "assert": [
+        "text",
+        "#saved",
+        "已收藏 1 組色調"
+      ],
+      "expect": "飽和度降為 42%，收藏第一組。",
+      "id": "save-grade",
+      "patterns": [
+        "save-grade-view"
+      ],
+      "source": "app.js",
+      "step": 5,
+      "test": "chroma"
+    },
+    {
+      "actions": [
+        "grade-wipe"
+      ],
+      "assert": [
+        "text",
+        "#ratio",
+        "60%"
+      ],
+      "expect": "原始佔四成，調色畫面佔六成。",
+      "id": "grade-wipe",
+      "patterns": [
+        "grade-wipe-view"
+      ],
+      "source": "app.js",
+      "step": 8,
+      "test": "chroma"
+    },
+    {
+      "actions": [
+        "grade-all"
+      ],
+      "assert": [
+        "text",
+        "#copy",
+        "已套用至全部 4 個鏡頭"
+      ],
+      "expect": "相同色調套用至全片四鏡。",
+      "id": "grade-all",
+      "patterns": [
+        "grade-all-view"
+      ],
+      "source": "app.js",
+      "step": 12,
+      "test": "chroma"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "dark",
+    "dense",
+    "cinematic"
+  ],
+  "task": "為四個電影靜幀逐鏡調整色彩、收藏參數，滑動分割線比較前後效果。",
+  "title": "Chroma・逐鏡調色台",
+  "useWhen": "需要以影像為主體的調色面板，並行核對各鏡頭色調。",
+  "version": "1.0.0"
+}

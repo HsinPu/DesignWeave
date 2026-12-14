@@ -1,0 +1,116 @@
+{
+  "avoidWhen": "要真人合腳保證、門市現貨或訂購。",
+  "check": "check.json",
+  "design": {
+    "layout": "鞋款照片和壓縮斜體分占兩側，下接高亮規格帶。",
+    "motion": "點選局部更新說明，改腳長會清掉舊估值。",
+    "palette": "鈷藍底和螢光綠取自鞋身細節。",
+    "reason": "重複加入相同尺寸時只保留一筆，便於比較。",
+    "spacing": "窄版將整鞋上移，圖上三個座標維持比例。",
+    "type": "斜黑字標出型號，尺寸保留一位小數。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "speed-shoe",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "hero.webp"
+  ],
+  "id": "drift",
+  "industry": "sneakers",
+  "locale": "zh-Hant-TW",
+  "page": "product",
+  "rights": {
+    "credits": [
+      "hero.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "飛馳跑鞋照片、型號和結構入口可見。",
+      "id": "start",
+      "patterns": [
+        "speed-shoe"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "drift"
+    },
+    {
+      "actions": [
+        "sole-layer"
+      ],
+      "assert": [
+        "text",
+        "#part",
+        "02　後跟提環"
+      ],
+      "expect": "後跟熱點揭示提環說明。",
+      "id": "sole-layer",
+      "patterns": [
+        "sole-layer-view"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "drift"
+    },
+    {
+      "actions": [
+        "sole-fit"
+      ],
+      "assert": [
+        "text",
+        "#size",
+        "26.5 cm · 寬楦"
+      ],
+      "expect": "25.3 cm 加預留空間，試穿碼為 26.5 cm 寬楦。",
+      "id": "sole-fit",
+      "patterns": [
+        "sole-fit-view"
+      ],
+      "source": "app.js",
+      "step": 8,
+      "test": "drift"
+    },
+    {
+      "actions": [
+        "sole-list"
+      ],
+      "assert": [
+        "count",
+        "#list .row",
+        1
+      ],
+      "expect": "試穿單有一組可移除的尺寸。",
+      "id": "sole-list",
+      "patterns": [
+        "sole-list-view"
+      ],
+      "source": "app.js",
+      "step": 10,
+      "test": "drift"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "pop",
+    "cinematic"
+  ],
+  "task": "以跑鞋大圖的標記探索結構，透過腳長和楦寬找鞋碼並加入試穿清單。",
+  "title": "DRIFT・城市跑鞋",
+  "useWhen": "機能商品想把大圖與尺寸試算結合。",
+  "version": "1.0.0"
+}

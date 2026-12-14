@@ -1,0 +1,131 @@
+{
+  "avoidWhen": "需要連線到設備或取得實際停機時長。",
+  "check": "check.json",
+  "design": {
+    "layout": "狀態格放在主機資料最右，點選後展開逐時明細。",
+    "motion": "勾選後即時更新比較數，第四台會提示上限。",
+    "palette": "白底、鈷藍進度、青綠回報與紅色缺口。",
+    "reason": "同欄對齊便於比較，未回報主機固定排在用量排序末位。",
+    "spacing": "窄版每台分為名稱、三項指標和歷史格。",
+    "type": "等寬機名配百分比與文字標記。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "host-comparison",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "hostline",
+  "industry": "data-center",
+  "locale": "zh-Hant-TW",
+  "page": "fleet",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "八台主機清冊呈現磁碟壓力和 24 個連線觀測點。",
+      "id": "start",
+      "patterns": [
+        "host-comparison"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "hostline"
+    },
+    {
+      "actions": [
+        "sort-hosts"
+      ],
+      "assert": [
+        "text",
+        "#rows .record:first-child strong",
+        "db-01"
+      ],
+      "expect": "最上方為資料庫主機 db-01。",
+      "id": "sort-hosts",
+      "patterns": [
+        "sort-hosts-view"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "hostline"
+    },
+    {
+      "actions": [
+        "pin-hosts"
+      ],
+      "assert": [
+        "text",
+        "#compare",
+        "並排比較 (3)"
+      ],
+      "expect": "勾選 store-01，共選三台。",
+      "id": "pin-hosts",
+      "patterns": [
+        "pin-hosts-view"
+      ],
+      "source": "app.js",
+      "step": 4,
+      "test": "hostline"
+    },
+    {
+      "actions": [
+        "compare-hosts"
+      ],
+      "assert": [
+        "text",
+        "#delta",
+        "在線主機的 CPU 用量相差 57 個百分點。"
+      ],
+      "expect": "三台主機的 CPU 相差 57 個百分點。",
+      "id": "compare-hosts",
+      "patterns": [
+        "compare-hosts-view"
+      ],
+      "source": "app.js",
+      "step": 6,
+      "test": "hostline"
+    },
+    {
+      "actions": [
+        "report-host"
+      ],
+      "assert": [
+        "count",
+        "#hours .lost",
+        5
+      ],
+      "expect": "測試主機最後五小時沒有回報。",
+      "id": "report-host",
+      "patterns": [
+        "report-host-view"
+      ],
+      "source": "app.js",
+      "step": 9,
+      "test": "hostline"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "light",
+    "dense"
+  ],
+  "task": "在主機清冊篩選環境、排序資源，將三台伺服器並排，逐時檢查回報狀況。",
+  "title": "Hostline・主機對照表",
+  "useWhen": "需要在高密度表格對照多機負載或規劃可用磁碟空間。",
+  "version": "1.0.0"
+}

@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 8,
+        "test": "moonmail"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "moonmail",
+    "images": {
+      "stamp-album/1440x900.png": "a1513976ed828c2c01f8a9902aae882030eb6769ebe215c8ce00fcc629d42fba",
+      "stamp-album/390x844.png": "228ee5d8b557ccc508ac25ede140633c06356323d6d0acdae09bea1e50889030",
+      "stamp-design/1440x900.png": "9167ddb0c70e11beec122af4ea980cfda9651e39eab46837f8fb2f088f43afd2",
+      "stamp-design/390x844.png": "e81440f128f27b40cb75ca71360c42b5db2081bc4d69ab09b0477a90937accbb",
+      "stamp-proof/1440x900.png": "51d83d7a9ffa412e7507dd50951b7b4fc77d53c976c47d3c81080d281f4d5dba",
+      "stamp-proof/390x844.png": "6fb64e65aab5828fb4d9d0485dd536e248789e233dea93981ac45469065e6643",
+      "start/1440x900.png": "73a18ceeefa9d28ffa814a0d8dd3b1160f2bfe48b0d6fcaea9a9162107a98397",
+      "start/390x844.png": "832096fcef7e8c27479c17c435047fbfc20c0904fe9f7cd20668e5bb472f7fa7"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "2f3d17f7764e2f635f1ae4b39c5c76598a35c0bb1ba679b08110c0de2e950e11",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

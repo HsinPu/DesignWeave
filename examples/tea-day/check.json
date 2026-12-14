@@ -1,0 +1,24 @@
+{
+  "files": ["examples/tea-day/index.html", "examples/tea-day/style.css", "examples/tea-day/app.js", "examples/tea-day/plates.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "tea-day",
+      "path": "examples/tea-day/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#browse"],
+        ["count", "[data-tea]", 3],
+        ["click", "[data-tea=\"2\"]"],
+        ["select", "#infusion", "1"],
+        ["text", "#guide", "90 °C，浸泡 35 秒"],
+        ["click", "#write"],
+        ["fill", "#note", "甜香，尾韻有一點薄荷。"],
+        ["click", "form button"],
+        ["count", "#entries li", 1]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 9,
+        "test": "portal"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "portal",
+    "images": {
+      "find-tenant/1440x900.png": "a874ed885e45bebfa0b5b830e7463f6456de845040b409c5555e468eba0d974b",
+      "find-tenant/390x844.png": "b8762ea4d2f4705f52aaac561f446ce298370e36e738d46ef5fbe3da6d46b94d",
+      "sso-account/1440x900.png": "15920ab43c407edfe15abf10677eb779894a5dbb77d726ec29261dcc476f1c39",
+      "sso-account/390x844.png": "fcbffed9d2a0e47ac048c5359d070074c4d02e2d1f15ec56b5c84428bbbb2e15",
+      "sso-apps/1440x900.png": "dd4c0a003624b782ba06e2144c13237c3284861d225c1aa7809b51d05a7728f1",
+      "sso-apps/390x844.png": "8f53b8f66a24c77931d791c60964e88d7cd3bee5ba35705ef837f4f06e12a407",
+      "start/1440x900.png": "31de4a5a4774f75fcf3b04029e8130d96e6ece40e30c692929fa8572d594834e",
+      "start/390x844.png": "f52cc7fca73ba2248ac1ec78ad7afc105defadbd3c4b20d2e62c0a561fcaabdf"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "fc83c2fb4f94dadaf2c593affdaa8a6f6c21c5652dd4e4da68fb67c762075192",
+    "version": "1.0.1"
+  },
+  "reviewer": "Codex - reviewed matching Chromium desktop and mobile screenshots"
+}

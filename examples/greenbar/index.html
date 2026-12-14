@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>greenbar · GPU 叢集終端</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="greenbar GPU 叢集終端 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path fill="#a9ee76" d="M2 2h28v28H2z"/><path fill="none" stroke="#101714" stroke-width="2.8" d="m7 10 6 6-6 6m8 0h10"/></svg>greenbar</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">節點</a>
+      <a href="#gpu">顯示卡</a>
+      <a href="#jobs">排程</a>
+      <a href="#log">事件簿</a>
+    </nav>
+    <span class="tag">DEV / 離線</span>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="head"><div><small>~/compute　 /　 STUDIO-08</small><h1>GPU 叢集<span>_</span></h1></div><div class="row"><button id="hot" aria-pressed="false">高負載</button><button id="queue" aria-pressed="false">有排隊</button></div></div>
+      <div id="counters"></div>
+      <div class="workspace"><div id="board"></div><aside><h2>EVENTS / 事件</h2><div id="feed"></div><a href="#log">全部事件 ↗</a></aside></div><p class="note">UTIL 為 GPU 使用率，VRAM 為已用顯示記憶體。負載達 90% 標黃。</p>
+    </section>
+    <section data-page="gpu" data-title="顯示卡" hidden>
+      <div class="head"><h1>顯示卡讀值</h1><select id="host" aria-label="選擇主機"></select></div><div id="details"></div><a href="#jobs" class="cta">調整排程 →</a>
+    </section>
+    <section data-page="jobs" data-title="排程" hidden>
+      <div class="head"><h1>排程演練</h1><button id="reset">還原範例</button></div>
+      <p>暫停接單會保留執行中的工作，把等待項目移回共用佇列。恢復接單時可手動領取下一項。</p>
+      <div class="panel" id="waiting"></div><div id="dispatch"></div><p id="status" role="status"></p>
+    </section>
+    <section data-page="log" data-title="事件簿" hidden>
+      <div class="head"><h1>事件簿</h1><select id="type" aria-label="事件類型"><option value="">全部類型</option><option>LOAD</option><option>QUEUE</option><option>STATUS</option></select></div><div id="records"></div>
+    </section>
+  </main>
+  <footer>GB-08　・　固定樣本　/　所有操作僅影響本機演練<a href="#home">回到節點 ↑</a></footer>
+</body>
+</html>

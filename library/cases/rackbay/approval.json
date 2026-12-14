@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 7,
+        "test": "rackbay"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "rackbay",
+    "images": {
+      "rack-check/1440x900.png": "96032998f5e9f160a2687f8fe25ac17b35a057f6d9ce1a1fa05657872586f0ac",
+      "rack-check/390x844.png": "54778edb4df82e4465b2759f616cdf4364be4acf4ab48e4ec2c6a2ef27f4f9cb",
+      "rack-heat/1440x900.png": "fc8bff5cc667473646dea1265d930dea4f12ecc099a197888063f86453a5c669",
+      "rack-heat/390x844.png": "c9112e724130f51a24c09dc78eb2b4bf81d2ddf50bd1652e89cd4662cd7cd0e5",
+      "rack-unit/1440x900.png": "0fe8e4d5679330c137e47c9d734fdade7f7d00cdcc5ad6f4ff87e5d72d7f2cd7",
+      "rack-unit/390x844.png": "7e88cb2fa1bb9254ed64be34df7dfa42a5a09593bca81ec3a24b967d90ed0dd0",
+      "start/1440x900.png": "bb236bb67649b69afdc5003c0d6d1c8b6171681438486f1a3cfc540c9a101259",
+      "start/390x844.png": "a611e950b422ccbe48222ee7e85d934def74f5b1ee040616fb4f53f622a772a3"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "cf08e77b59e1794ad733094b463d9e9050bb2935f898d1670e556804fe112013",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

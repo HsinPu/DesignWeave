@@ -1,0 +1,65 @@
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 Arial,"Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0}
+button:disabled{opacity:.46;cursor:not-allowed}
+button,a,.row,nav,header,footer{display:flex;align-items:center;gap:8px}
+a,button{display:inline-flex;justify-content:center}
+svg{flex:none;vertical-align:middle}
+input,select,textarea{padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);max-width:100%;min-width:0}
+input[type=range],input[type=checkbox],input[type=radio]{padding:0;accent-color:var(--accent)}
+input[type=range]{cursor:pointer;margin:0}
+h1,h2,h3,p{margin:0}
+[aria-live]:empty{display:none}
+:focus-visible{outline:3px solid var(--focus,var(--accent));outline-offset:3px}
+.brand{font-size:22px;letter-spacing:-.8px;font-weight:800;white-space:nowrap}
+footer{font-size:13px;justify-content:space-between;flex-wrap:wrap;padding:18px var(--pad);color:var(--muted)}
+footer a{text-decoration:underline}
+.row{flex-wrap:wrap}
+@media(max-width:760px){
+  header{padding-inline:var(--pad);gap:10px}
+  .brand{margin-right:auto;font-size:19px}
+  header [data-nav] a{justify-content:flex-start}
+}
+:root{--bg:#fbf8e9;--ink:#1c462a;--panel:#fdfbf3;--line:#99a88e;--muted:#425d44;--accent:#2e5c2d;--pad:max(5vw,(100vw - 1300px)/2);--menu-bg:var(--panel);--menu-fg:var(--ink);}
+header{min-height:78px;padding:0 var(--pad);justify-content:space-between}
+nav{gap:clamp(18px,2.5vw,46px);font-size:14px;font-weight:600}
+nav [aria-current=page],nav a:hover{color:var(--accent);text-decoration:underline}
+main{min-height:calc(100svh - 150px)}
+main p{font-size:16px;line-height:1.9;color:var(--muted);margin:16px 0}
+small{font-size:12px;font-weight:bold;letter-spacing:.13em}
+.cta,.alt{background:var(--accent);color:#ffffff;padding:13px 24px;min-height:48px;font-weight:bold;gap:18px}
+.alt{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.cta:hover,.alt:hover{box-shadow:inset 0 0 0 2px currentColor}
+.inset{padding:clamp(36px,6vw,108px) var(--pad)}
+h1,h2{line-height:1.24;letter-spacing:-.04em;font-size:clamp(30px,3.8vw,64px);font-weight:700}
+h3{font-size:21px}
+footer{border-top:1px solid var(--line);padding-block:32px}
+@media(max-width:760px){header{min-height:64px}.brand{font-size:20px}main p{font-size:15px}footer{padding-block:22px}.cta,.alt{padding:11px 18px}}
+
+body{font-family:Georgia,"PMingLiU",serif;letter-spacing:.06em}
+header{background:#20472e;color:var(--bg)}header a[href="#pouch"]{gap:0}
+.brand{letter-spacing:.12em;font-weight:400;font-size:26px}
+@media(min-width:761px){nav [aria-current=page],nav a:hover{color:#ffdc9d}}
+.mast{display:flex;justify-content:space-between;margin:24px var(--pad) 0;border-top:5px double var(--ink);border-bottom:1px solid;padding:10px 0;font-size:14px;letter-spacing:.2em}
+.plate{mix-blend-mode:multiply}.plate:before{background-image:url(plates.webp)}
+.sheet{display:grid;grid-template-columns:1fr 1.33fr;align-items:center;padding:4vw var(--pad)}
+.sheet i{display:block;text-align:center;font:italic 16px Georgia;color:var(--muted);margin-top:18px}
+small{color:#9b471a;font-size:14px}
+h1,h2{font-weight:500;letter-spacing:.07em}h1{font-size:clamp(48px,6.3vw,100px);margin:26px 0}
+h2{margin:20px 0}
+.exchange{background:#f1e9cc;text-align:center;padding:46px var(--pad);border-block:1px solid var(--line)}
+.cta,.alt{border-radius:4px;font-weight:400}.sheet .cta{margin-top:16px}
+#tabs .alt{min-height:38px;padding:8px 15px}
+[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#floraGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(236px,100%),1fr));gap:18px;margin:24px 0}
+#floraGrid article{border-top:1px solid;padding:16px 0}
+#floraGrid .plate{margin:18px auto;max-width:330px}
+#floraGrid i{display:block;margin:4px 0 12px}
+#msg{color:#873f1a}
+#bagList .row{max-width:880px;flex-wrap:nowrap;border-block:1px solid var(--line);padding:14px 0}
+#bagList .plate{width:24%}#bagList button{margin-left:auto}
+.voucher{background:var(--panel);border:5px double;padding:5vw;margin:auto;max-width:720px}.voucher li{border-bottom:1px solid var(--line);padding:14px 0}
+@media(max-width:760px){.mast{font-size:10px;letter-spacing:.05em}.sheet{grid-template-columns:1fr;gap:24px;padding-block:30px}.sheet>div+div{grid-row:1;width:min(96%,400px);margin:auto}.sheet i{font-size:13px;margin-top:8px}h1{font-size:13vw;margin:14px 0 0}.brand{font-size:20px}.sheet p{font-size:14px}.sheet .cta{margin:0}.inset{padding-top:28px}#floraGrid{grid-template-columns:1fr 1fr;gap:12px}#floraGrid h3{font-size:18px}#floraGrid .alt{padding:8px 10px;font-size:14px}#floraGrid i{font-size:12px;min-height:40px}#tabs .alt{padding:8px}#bagList .alt{padding:10px}.voucher{padding:24px}}
+@media print{.voucher a{display:none}}

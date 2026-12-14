@@ -1,0 +1,117 @@
+{
+  "avoidWhen": "需要線上結帳或離開後保留提醒。",
+  "check": "check.json",
+  "design": {
+    "layout": "拱形照片和錯位大標先呈現茶席，第二段轉到產地。",
+    "motion": "茶種及沖次會重設計時，倒數由使用者開始。",
+    "palette": "山綠、米紙和紅土色呼應茶具。",
+    "reason": "溫度、秒數與筆記都帶著所選茶名，方便對照。",
+    "spacing": "寬留白將茶單分成三幅，手機依序排開。",
+    "type": "細明體搭配分散字距與直排印章。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "seasonal-tea",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "plates.webp"
+  ],
+  "id": "tea-day",
+  "industry": "tea-shop",
+  "locale": "zh-Hant-TW",
+  "page": "brand",
+  "rights": {
+    "credits": [
+      "plates.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "茶壺拱照和選茶入口可見。",
+      "id": "start",
+      "patterns": [
+        "seasonal-tea"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "tea-day"
+    },
+    {
+      "actions": [
+        "tea-menu"
+      ],
+      "assert": [
+        "count",
+        "[data-tea]",
+        3
+      ],
+      "expect": "三款茶各有香氣和入口。",
+      "id": "tea-menu",
+      "patterns": [
+        "tea-menu-view"
+      ],
+      "source": "index.html",
+      "step": 2,
+      "test": "tea-day"
+    },
+    {
+      "actions": [
+        "tea-brew"
+      ],
+      "assert": [
+        "text",
+        "#guide",
+        "90 °C，浸泡 35 秒"
+      ],
+      "expect": "紅玉第二沖變成 90 度、35 秒。",
+      "id": "tea-brew",
+      "patterns": [
+        "tea-brew-view"
+      ],
+      "source": "app.js",
+      "step": 5,
+      "test": "tea-day"
+    },
+    {
+      "actions": [
+        "tea-notes"
+      ],
+      "assert": [
+        "count",
+        "#entries li",
+        1
+      ],
+      "expect": "加入一則有茶名和沖次的筆記。",
+      "id": "tea-notes",
+      "patterns": [
+        "tea-notes-view"
+      ],
+      "source": "app.js",
+      "step": 9,
+      "test": "tea-day"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "warm",
+    "editorial",
+    "botanical"
+  ],
+  "task": "以台灣山茶品牌導覽節氣茶單，依茶種與沖次計時並寫下試飲記錄。",
+  "title": "日茶所・四時茶帖",
+  "useWhen": "以慢節奏的生活頁引導沖泡與品茶。",
+  "version": "1.0.0"
+}

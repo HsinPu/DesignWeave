@@ -1,0 +1,117 @@
+{
+  "avoidWhen": "需要 3D 實景套用、庫存或付款。",
+  "check": "check.json",
+  "design": {
+    "layout": "寬幅餐廳照搭配較小的單品正面，延續到選品頁。",
+    "motion": "選色同步改圖說與金額，調整滑桿即時計算張數。",
+    "palette": "淡灰白界面襯出三種木色。",
+    "reason": "清單按材質合併，保留數量與每款小計。",
+    "spacing": "桌面以不等寬雙欄呈現，手機將照片置前。",
+    "type": "緊排無襯線品名和斜體編號形成對比。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "nordic-chair",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "plates.webp"
+  ],
+  "id": "stillwood",
+  "industry": "home-furnishing",
+  "locale": "zh-Hant-TW",
+  "page": "brand",
+  "rights": {
+    "credits": [
+      "plates.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "弧背椅情境圖旁有單品選色入口。",
+      "id": "start",
+      "patterns": [
+        "nordic-chair"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "stillwood"
+    },
+    {
+      "actions": [
+        "wood-tone"
+      ],
+      "assert": [
+        "text",
+        "#finish",
+        "胡桃木"
+      ],
+      "expect": "切換胡桃木後可見對應圖片和木色名。",
+      "id": "wood-tone",
+      "patterns": [
+        "wood-tone-view"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "stillwood"
+    },
+    {
+      "actions": [
+        "chair-list"
+      ],
+      "assert": [
+        "text",
+        "#subtotal",
+        "共 2 張　NT$ 22,400"
+      ],
+      "expect": "兩張胡桃木椅的合計為 22,400 元。",
+      "id": "chair-list",
+      "patterns": [
+        "chair-list-view"
+      ],
+      "source": "app.js",
+      "step": 7,
+      "test": "stillwood"
+    },
+    {
+      "actions": [
+        "chair-width"
+      ],
+      "assert": [
+        "text",
+        "#fit",
+        "單側可放 2 張"
+      ],
+      "expect": "以 150 公分內寬測得單側能放兩張。",
+      "id": "chair-width",
+      "patterns": [
+        "chair-width-view"
+      ],
+      "source": "app.js",
+      "step": 9,
+      "test": "stillwood"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "light",
+    "minimal",
+    "editorial"
+  ],
+  "task": "在弧背椅型錄切換木色示意圖，量桌腳間距並彙整不同張數和價格。",
+  "title": "stillwood・弧木家居",
+  "useWhen": "家居單品有材質變體，選購之前要確認空間。",
+  "version": "1.0.0"
+}

@@ -1,0 +1,117 @@
+{
+  "avoidWhen": "需要正式寄樣、驗證材料性能或取得環境認證數據。",
+  "check": "check.json",
+  "design": {
+    "layout": "果綠首屏並列標語與板材，接著呈現家具應用和選樣入口。",
+    "motion": "換色即切換照片與名稱，前往選材頁保留順序。",
+    "palette": "果綠和杏桃底色搭森林綠按鈕。",
+    "reason": "先比較板材，再以同一編號組合樣品，方便對照。",
+    "spacing": "窄版色票仍貼著樣板下方，樣盒保持數量提示。",
+    "type": "小寫厚實字標配大字排印。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "material-swatches",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "plates.webp"
+  ],
+  "id": "loopmill",
+  "industry": "circular-materials",
+  "locale": "zh-Hant-TW",
+  "page": "corporate",
+  "rights": {
+    "credits": [
+      "plates.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "首頁展示果綠板材、成品家具與三色選擇。",
+      "id": "start",
+      "patterns": [
+        "material-swatches"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "loopmill"
+    },
+    {
+      "actions": [
+        "material-view"
+      ],
+      "assert": [
+        "text",
+        "#color",
+        "03　藍調積木"
+      ],
+      "expect": "藍調積木成為首頁主圖。",
+      "id": "material-view",
+      "patterns": [
+        "material-view-view"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "loopmill"
+    },
+    {
+      "actions": [
+        "material-kit"
+      ],
+      "assert": [
+        "text",
+        "#count",
+        "已選 2 款"
+      ],
+      "expect": "藍調和杏桃都進入樣盒。",
+      "id": "material-kit",
+      "patterns": [
+        "material-kit-view"
+      ],
+      "source": "app.js",
+      "step": 6,
+      "test": "loopmill"
+    },
+    {
+      "actions": [
+        "material-remove"
+      ],
+      "assert": [
+        "text",
+        "#tray b",
+        "03　藍調積木"
+      ],
+      "expect": "整理樣盒後只保留藍調。",
+      "id": "material-remove",
+      "patterns": [
+        "material-remove-view"
+      ],
+      "source": "app.js",
+      "step": 9,
+      "test": "loopmill"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "warm",
+    "light",
+    "pop"
+  ],
+  "task": "在三款再生板材中切換近照，挑選樣品並整理可列印的樣盒。",
+  "title": "loopmill・再生材料樣板室",
+  "useWhen": "企業選材網站需要把顏色與實際製成品並列。",
+  "version": "1.0.0"
+}

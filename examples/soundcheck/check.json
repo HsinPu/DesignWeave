@@ -1,0 +1,26 @@
+{
+  "files": ["examples/soundcheck/index.html", "examples/soundcheck/style.css", "examples/soundcheck/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "soundcheck",
+      "path": "examples/soundcheck/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#lineup"],
+        ["click", "[data-genre=\"電子\"]"],
+        ["count", "#acts article", 3],
+        ["click", "#acts [data-artist=\"1\"]"],
+        ["click", "#clock"],
+        ["fill", "#minute", "45"],
+        ["text", "#who", "換場中"],
+        ["fill", "#minute", "180"],
+        ["click", "#star"],
+        ["click", "#saved"],
+        ["count", "#order article", 2]
+      ]
+    }
+  ]
+}

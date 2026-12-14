@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「DRIFT」的「新品」。"
+  },
+  "sole-layer": {
+    "anchor": "function selectPart",
+    "how": "從拆解鞋身點 02。"
+  },
+  "sole-fit": {
+    "anchor": "const mm =",
+    "how": "挑選尺寸，輸入 25.3，選寬楦並計算。"
+  },
+  "sole-list": {
+    "anchor": "function refresh",
+    "how": "放入試穿單。"
+  }
+}

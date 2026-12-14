@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 11,
+        "test": "parade"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "parade",
+    "images": {
+      "port-letter/1440x900.png": "898726296abe3f23d4ba3f81d08c6c33d932099a947d98bc1153f050e553c778",
+      "port-letter/390x844.png": "cd4ab440031097ebf1d3ec85753b91f7edea8f78202bc47dbac1e3b30ffba15e",
+      "port-stamp/1440x900.png": "a572160e91bdf578f1eb6ef2db019fc943e6f4378e6b7e50fbde47cba27b71af",
+      "port-stamp/390x844.png": "1538f122a66b80e1c1d147686d3558c7b0086c388297df8b5962d29cc1f23a7c",
+      "port-walk/1440x900.png": "843929506aa7bf1bdddd3c591c4b38240a78310b3b2bdd1034cf8851b77106ee",
+      "port-walk/390x844.png": "59384a471064a9cf2ff1892ccdc2bb2d3b364c85773154fc199b92aaa1395dc5",
+      "start/1440x900.png": "67faa388f66ca6418d66e9a927bef4a1c3795f3cb7e8c451100696c7936ba8de",
+      "start/390x844.png": "2b88d99c2de307c565cb6de07f378918aaba05b8cd7694dce41f2dd173800be6"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "822495e3df9407de70db5e91260b4fcf848abb14c6f448f3108fa3c96a77f6a3",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

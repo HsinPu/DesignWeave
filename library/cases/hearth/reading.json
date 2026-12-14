@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Hearth」的「讀者登入」。"
+  },
+  "select-reader": {
+    "anchor": "current=+b.dataset.profile",
+    "how": "點選白桃。"
+  },
+  "reader-pin": {
+    "anchor": "unlocked=typed===",
+    "how": "用畫面數字鍵輸入 4242。"
+  },
+  "lock-reader": {
+    "anchor": "$('#lock').onclick",
+    "how": "按下一頁，再鎖定書架。"
+  }
+}

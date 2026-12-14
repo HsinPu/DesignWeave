@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Meshview · 區域連線地圖</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Meshview 區域連線地圖 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><g fill="none" stroke="#117267" stroke-width="2.5"><circle cx="16" cy="16" r="13"/><ellipse cx="16" cy="16" rx="6" ry="13"/><path d="M3 16h26"/></g></svg>Meshview</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">節點地圖</a>
+      <a href="#region">區域主機</a>
+      <a href="#routes">路徑比較</a>
+      <a href="#history">區域紀錄</a>
+    </nav>
+    <span class="tag">APAC · 模擬</span>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="head"><div><small>亞太服務網　 /　 APAC</small><h1>跨區連線</h1></div><div class="row"><button id="speed" aria-pressed="true">延遲</button><button id="loss" aria-pressed="false">封包遺失</button></div></div>
+      <div class="world"><div class="map"><svg viewBox="0 0 700 500" preserveAspectRatio="none" aria-hidden="true">
+      <defs><pattern id="dot" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.9" fill="#8fbdba"/></pattern></defs>
+      <g fill="url(#dot)"><path d="M0 0H530L502 25 453 30 412 65 400 79 389 102 375 111 389 144 368 153 352 131 345 101 312 108 330 144 308 154 326 177 291 223 242 240 200 257 174 268 164 305 186 331 160 377 132 352 118 312 98 302 99 369 135 436 115 447 78 400 56 310 34 299 0 310Z"/><path d="M513 86 537 67 555 86 528 113 512 100ZM521 116 535 125 517 180 486 191 470 181 431 203 402 183 469 164 496 163ZM422 206 398 232 382 208 399 192ZM354 234 346 268 328 261 337 237ZM317 310l34-13 8 54 30 36-40-9zM329 412l53-5 10 28-42 12zM196 460l54-48 42-7 12 37-39 45-66-5zM0 382l90 73 33 45H78L0 436z"/></g>
+      <g id="arcs" fill="none" stroke-width="2"></g></svg>
+      <div id="locations"></div><span class="legend">台北出發　／　虛線表示異常</span></div>
+      <aside class="panel stack"><div id="focus"></div><div id="summary"></div><a class="cta" href="#region">開啟區域主機 →</a></aside></div>
+      <div id="glance"></div>
+    </section>
+    <section data-page="region" data-title="區域主機" hidden>
+      <div class="head"><h1>區域主機</h1><select id="site" aria-label="區域"></select></div><div id="servers"></div><a class="cta" href="#routes">比較路徑 →</a>
+    </section>
+    <section data-page="routes" data-title="路徑比較" hidden>
+      <div class="head"><h1>台北出發</h1><select id="dest" aria-label="目的地"></select></div><div class="panel stack"><div id="paths"></div><p>依模擬樣本比較直連與備援線路。兩條路徑各自測量，切換此處選項只改變比較畫面。</p></div>
+    </section>
+    <section data-page="history" data-title="區域紀錄" hidden>
+      <div class="head"><h1>區域紀錄</h1><button id="bad" aria-pressed="false">只看異常</button></div><div class="panel"><p>09:00 – 09:30　每十分鐘一筆，單位 ms。延遲達 100 ms 或最新遺失率達 2% 標示異常。</p><div id="timeline"></div></div>
+    </section>
+  </main>
+  <footer>MESHVIEW　／　區域示意圖・非地理比例　09:30 UTC+8<a href="#home">回到節點地圖 ↑</a></footer>
+</body>
+</html>

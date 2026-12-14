@@ -1,0 +1,131 @@
+{
+  "avoidWhen": "需要連接真實主機、取得即時讀值或送出通知。",
+  "check": "check.json",
+  "design": {
+    "layout": "狀態計數兼作篩選器，九張主機卡等寬對齊。",
+    "motion": "手動推進或循環回放取樣，離開總覽時暫停。",
+    "palette": "靛藍標記資源，薄荷、琥珀與粉紅配上狀態文字。",
+    "reason": "離線資料留空，確認事件不會讓異常讀值消失。",
+    "spacing": "桌面三欄，手機單欄並保留三支用量條。",
+    "type": "主機名使用等寬字，資源百分比使用表列數字。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "fleet-wall",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "beacon",
+  "industry": "server-fleet",
+  "locale": "zh-Hant-TW",
+  "page": "fleet",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "三個機房共九台主機，其中兩台警告、一台離線。",
+      "id": "start",
+      "patterns": [
+        "fleet-wall"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "beacon"
+    },
+    {
+      "actions": [
+        "fleet-health"
+      ],
+      "assert": [
+        "count",
+        ".node",
+        2
+      ],
+      "expect": "警告清單留下兩台用量達標的主機。",
+      "id": "fleet-health",
+      "patterns": [
+        "fleet-health-view"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "beacon"
+    },
+    {
+      "actions": [
+        "host-trends"
+      ],
+      "assert": [
+        "count",
+        "#history .chart",
+        4
+      ],
+      "expect": "資料庫主機顯示四項兩小時的趨勢。",
+      "id": "host-trends",
+      "patterns": [
+        "host-trends-view"
+      ],
+      "source": "app.js",
+      "step": 5,
+      "test": "beacon"
+    },
+    {
+      "actions": [
+        "host-ack"
+      ],
+      "assert": [
+        "text",
+        "#open",
+        "待確認 2 筆"
+      ],
+      "expect": "已確認資料庫異常，仍有兩筆待確認。",
+      "id": "host-ack",
+      "patterns": [
+        "host-ack-view"
+      ],
+      "source": "app.js",
+      "step": 8,
+      "test": "beacon"
+    },
+    {
+      "actions": [
+        "next-sample"
+      ],
+      "assert": [
+        "text",
+        "#time",
+        "17:20 取樣"
+      ],
+      "expect": "取樣時間推進到 17:20。",
+      "id": "next-sample",
+      "patterns": [
+        "next-sample-view"
+      ],
+      "source": "app.js",
+      "step": 11,
+      "test": "beacon"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "dark",
+    "dense"
+  ],
+  "task": "在三座機房的九台伺服器間檢視 CPU、RAM、磁碟和網路，直接追查異常與確認事件。",
+  "title": "Beacon・多機監控牆",
+  "useWhen": "同時觀察多台主機的健康狀態、趨勢和資源警戒線。",
+  "version": "1.0.0"
+}

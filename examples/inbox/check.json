@@ -1,0 +1,28 @@
+{
+  "files": ["examples/inbox/index.html", "examples/inbox/style.css", "examples/inbox/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "inbox",
+      "path": "examples/inbox/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["fill", "#search", "海報"],
+        ["count", "#messages button", 2],
+        ["click", "#tag"],
+        ["fill", "#match", "海報"],
+        ["click", "#apply"],
+        ["text", "#info", "已套用「海報」"],
+        ["click", "#return"],
+        ["click", "#mail-4"],
+        ["click", "#respond"],
+        ["fill", "#text", "看過打樣了，選米色紙。"],
+        ["text", "#state", "未儲存"],
+        ["click", "#save"],
+        ["text", "#saved p", "看過打樣了，選米色紙。"]
+      ]
+    }
+  ]
+}

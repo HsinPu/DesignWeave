@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>土曜日 · 捏陶俱樂部</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="土曜日 捏陶俱樂部 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path d="M1 6h22v3q11-2 8 7-1 5-10 5-1 6-10 6T1 20zm22 6v6q8-2 5-5Z" fill-rule="evenodd"/></svg>土曜日</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">陶教室</a>
+      <a href="#studio">捏一個</a>
+      <a href="#calendar">課表</a>
+      <a href="#ticket">我的陶票</a>
+    </nav>
+    <a class="cta" href="#calendar">找時段 →</a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="intro"><div><small>土曜日のやきもの</small><h1>捏一點<br>小<span>日</span>子！</h1><p>兩隻手，一塊土，兩個小時的週末。<br>捏一隻歪歪的杯子，帶一點個性回家。</p><a class="cta" href="#studio" id="make">玩玩器型和釉色　↗</a></div><svg viewBox="0 0 640 530" class="ceramics" aria-hidden="true"><defs><pattern id="dash" width="38" height="35" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)"><path d="M12 8l4 12" stroke="#fff1c4" stroke-width="6" stroke-linecap="round"/></pattern></defs>
+      <path fill="#f59d6c" d="M98 415q-161-212 63-337T542 120q149 166-4 339T98 415"/>
+      <ellipse cx="337" cy="435" rx="280" ry="48" fill="#bc4625"/>
+      <g transform="rotate(-11 264 309)"><path fill="#2d3530" d="M185 72q54-5 133 0l-13 126Q475 239 349 422q-103 21-196-7Q66 220 202 196Z"/><path fill="url(#dash)" d="M185 72q54-5 133 0l-13 126Q475 239 349 422q-103 21-196-7Q66 220 202 196Z"/><ellipse cx="251" cy="74" rx="69" ry="14" fill="#172321" stroke="#fff1c4" stroke-width="5"/></g>
+      <g transform="rotate(7 413 367)"><ellipse cx="520" cy="333" rx="52" ry="56" fill="none" stroke="#ffdc56" stroke-width="28"/><path fill="#ffdc56" d="M292 252q105 20 205-8L480 439q-92 20-171-1Z"/><ellipse cx="395" cy="250" rx="105" ry="22" fill="#d8842c" stroke="#ffdc56" stroke-width="9"/><g fill="#663831"><ellipse cx="358" cy="334" rx="8" ry="15"/><ellipse cx="406" cy="334" rx="8" ry="15"/></g><path d="M346 369q34 48 78-3" fill="none" stroke="#663831" stroke-width="7" stroke-linecap="round"/></g>
+      <g stroke="#b03c23" fill="none" stroke-width="6" stroke-linecap="round"><path d="M60 176l35 10m-19-46 28 20m-5-44 20 22M446 85l22 26m24-39-8 35m37 15 20-18"/></g></svg></div>
+      <div class="band"><span>揉土　✿</span><span>手捏　✿</span><span>上釉　✿</span><span>窯燒　✿</span><span>取件</span></div>
+      <div class="inset"><h2>第一次也可以</h2><p>教室準備好陶土、圍裙和工具。課後由老師修整和窯燒，四週後回來和它見面。</p><a href="#calendar" class="alt">本月課表 ↗</a></div>
+    </section>
+    <section data-page="studio" data-title="捏一個" hidden>
+      <div class="inset bench"><div class="stage"><svg viewBox="0 0 350 330" role="img" aria-label="釉色器型預覽"><ellipse cx="174" cy="263" rx="124" ry="22" fill="#d7ad77"/><g id="vessel"><path d="M73 98Q179 87 251 97L234 254Q153 270 83 252Z"/><path d="M245 125Q345 111 304 190Q293 209 240 211" fill="none" stroke="currentColor" stroke-width="21"/><ellipse cx="162" cy="99" rx="82" ry="11" fill="#000" opacity=".36"/></g><g id="jar" hidden><path d="M130 60H220L210 129Q295 152 245 257Q174 270 101 257Q50 156 139 129Z"/><ellipse cx="175" cy="61" rx="42" ry="7" fill="#000" opacity=".36"/></g><path d="M90 175q25 45 42 0t40 0t40 0t34 0" stroke="#fff5dc" fill="none" stroke-width="9"/></svg></div><div><small>STEP 01</small><h2>這是我的。</h2><h3>器型</h3><div class="row"><button data-form>馬克杯</button><button data-form>小花瓶</button></div><h3>釉色</h3><div class="row"><button data-glaze="#ce4827"><i></i>落日橙</button><button data-glaze="#697740"><i></i>抹茶綠</button><button data-glaze="#254792"><i></i>海洋藍</button></div><p id="piece" aria-live="polite"></p><a href="#calendar" class="cta" id="choose">帶去選課 →</a></div></div>
+    </section>
+    <section data-page="calendar" data-title="課表" hidden>
+      <div class="inset bench"><div><small>STEP 02　／　九月班</small><h2>一起玩土吧</h2><p id="plan"></p><p>每人 NT$ 1,200，含一次燒製。<br>手捏入門班，14:00 – 16:00。</p><a href="#studio">改配色 ↗</a></div><div><label for="people">一起來的人數（含自己）</label>　<select id="people"><option>1</option><option>2</option><option>3</option></select><div id="dates"></div><p id="preview" aria-live="polite"></p><button id="book" class="cta">製作陶票 ↗</button></div></div>
+    </section>
+    <section data-page="ticket" data-title="我的陶票" hidden>
+      <div class="inset"><article><small>HANDMADE CLUB　／　票根</small><h2>週末見！</h2><p id="receipt">還沒有預約。選一個週末來捏陶。</p><a href="#calendar" class="cta">選擇時段 →</a><button id="drop" class="alt" hidden>取消陶票</button></article></div>
+    </section>
+  </main>
+  <footer>CLAY CLUB　／　土曜日的創作練習 · 示範預約<a href="#home">回到陶教室 ↑</a></footer>
+</body>
+</html>

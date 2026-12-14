@@ -1,0 +1,113 @@
+{
+  "avoidWhen": "需要串接正式審核系統、自動送出請求或跨頁保存版本。",
+  "check": "check.json",
+  "design": {
+    "layout": "點陣畫布由觸發節點、條件與兩個出口組成。",
+    "motion": "儲存規則更新版本，試跑一次記下一筆路徑。",
+    "palette": "炭黑底以不同色框和文字標出節點類型。",
+    "reason": "歷程保留各次的條件快照，調整門檻後仍可回顧。",
+    "spacing": "手機改為由上往下連線，底部兩個分支並排。",
+    "type": "大標下放等寬分類和清楚的節點動作。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "rule-designer",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "flowkit",
+  "industry": "business-automation",
+  "locale": "zh-Hant-TW",
+  "page": "saas",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "請購單以五千元為門檻，分成主管審核和直接登記。",
+      "id": "start",
+      "patterns": [
+        "rule-designer"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "flowkit"
+    },
+    {
+      "actions": [
+        "flow-gate"
+      ],
+      "assert": [
+        "text",
+        "#msg",
+        "已儲存 v2"
+      ],
+      "expect": "門檻降至三千元並將達標路徑改為財務覆核。",
+      "id": "flow-gate",
+      "patterns": [
+        "flow-gate-view"
+      ],
+      "source": "app.js",
+      "step": 5,
+      "test": "flowkit"
+    },
+    {
+      "actions": [
+        "flow-run"
+      ],
+      "assert": [
+        "text",
+        "#result",
+        "試跑完成 → 財務覆核"
+      ],
+      "expect": "三千六百元達到新版門檻。",
+      "id": "flow-run",
+      "patterns": [
+        "flow-run-view"
+      ],
+      "source": "app.js",
+      "step": 8,
+      "test": "flowkit"
+    },
+    {
+      "actions": [
+        "flow-history"
+      ],
+      "assert": [
+        "text",
+        "#log details:first-child summary",
+        "#2　v2　NT$ 900 → 直接登記"
+      ],
+      "expect": "紀錄包含第二筆較低金額的路徑與既有試跑。",
+      "id": "flow-history",
+      "patterns": [
+        "flow-history-view"
+      ],
+      "source": "app.js",
+      "step": 12,
+      "test": "flowkit"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "dark",
+    "neon"
+  ],
+  "task": "用節點圖編輯請購分流條件，輸入金額試跑，保留當下的規則版本與路徑。",
+  "title": "Flowkit・節點流程編輯器",
+  "useWhen": "流程型 SaaS 需要讓使用者從流程圖操作條件並核對結果。",
+  "version": "1.0.0"
+}

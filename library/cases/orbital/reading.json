@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Orbital」的「概覽」。"
+  },
+  "acoustic-demo": {
+    "anchor": "const presets",
+    "how": "開啟試聽室並選深沉。"
+  },
+  "acoustic-tune": {
+    "anchor": "function render",
+    "how": "進入調音室並拖曳第三個滑桿。"
+  },
+  "acoustic-profiles": {
+    "anchor": "$('#save').onclick",
+    "how": "保存這組音色。"
+  }
+}

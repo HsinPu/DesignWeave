@@ -1,0 +1,24 @@
+{
+  "files": ["examples/hostline/index.html", "examples/hostline/style.css", "examples/hostline/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "hostline",
+      "path": "examples/hostline/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["select", "#order", "4"],
+        ["text", "#rows .record:first-child strong", "db-01"],
+        ["click", "#rows [value=\"6\"]"],
+        ["text", "#compare", "並排比較 (3)"],
+        ["click", "#compare"],
+        ["text", "#delta", "在線主機的 CPU 用量相差 57 個百分點。"],
+        ["click", ".brand"],
+        ["click", "[data-detail=\"5\"]"],
+        ["count", "#hours .lost", 5]
+      ]
+    }
+  ]
+}

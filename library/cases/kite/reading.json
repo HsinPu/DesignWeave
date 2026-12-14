@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「風來啦」的「風箏節」。"
+  },
+  "kite-overlap": {
+    "anchor": "const conflict",
+    "how": "排我的一天後依序加入前兩項。"
+  },
+  "kite-agenda": {
+    "anchor": "function schedule",
+    "how": "再加入第三場並開啟行程。"
+  },
+  "kite-map": {
+    "anchor": "function locate",
+    "how": "點第二筆的找場地。"
+  }
+}

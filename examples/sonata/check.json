@@ -1,0 +1,25 @@
+{
+  "files": ["examples/sonata/index.html", "examples/sonata/style.css", "examples/sonata/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "sonata",
+      "path": "examples/sonata/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#read"],
+        ["click", "details:nth-child(2) summary"],
+        ["visible", "details[open] p"],
+        ["click", "#pick"],
+        ["select", "#event", "10.17　15:00"],
+        ["click", "#seat-A2"],
+        ["click", "#seat-D2"],
+        ["text", "#selected", "A2、D2 · NT$ 2,000"],
+        ["click", "#hold"],
+        ["visible", "#clear"]
+      ]
+    }
+  ]
+}

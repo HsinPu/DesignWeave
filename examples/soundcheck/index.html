@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>音檢中 · 地下音樂夜</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="音檢中 地下音樂夜 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path d="M0 12h5v8H0zm7-6h4v19H7zm7-4h4v28h-4zm7 6h4v16h-4zm7 2h4v11h-4Z"/></svg>音檢中</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">海報</a>
+      <a href="#artists">演出陣容</a>
+      <a href="#stage">舞台時間</a>
+      <a href="#playlist">我的夜場</a>
+    </nav>
+    <a class="mini" href="#playlist">追蹤　<b id="qty">00</b></a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="poster"><div class="row"><b>LIVE AT B2　↘　南倉二樓</b><b>11.08　／　18:00–23:00</b></div><div class="press"><h1>SOUND<br>CHECK</h1><svg class="fan" viewBox="0 0 480 480" aria-hidden="true"><path d="M240 240L203 14Q258 -18 275 16Z" transform="rotate(0 240 240)" fill="#f4ff62"/><path d="M240 240L203 14Q258 -18 275 16Z" transform="rotate(16.363636363636363 240 240)" fill="#141313"/><path d="M240 240L203 14Q258 -18 275 16Z" transform="rotate(32.72727272727273 240 240)" fill="#f4ff62"/><path d="M240 240L203 14Q258 -18 275 16Z" transform="rotate(49.09090909090909 240 240)" fill="#141313"/><path d="M240 240L203 14Q258 -18 275 16Z" transform="rotate(65.45454545454545 240 240)" fill="#f4ff62"/><path d="M240 240L203 14Q258 -18 275 16Z" transform="rotate(81.81818181818181 240 240)" fill="#141313"/><path d="M240 240L203 14Q258 -18 275 16Z" transform="rotate(98.18181818181819 240 240)" fill="#f4ff62"/><path d="M240 240L203 14Q258 -18 275 16Z" transform="rotate(114.54545454545455 240 240)" fill="#141313"/><path d="M240 240L203 14Q258 -18 275 16Z" transform="rotate(130.9090909090909 240 240)" fill="#f4ff62"/><path d="M240 240L203 14Q258 -18 275 16Z" transform="rotate(147.27272727272728 240 240)" fill="#141313"/><path d="M240 240L203 14Q258 -18 275 16Z" transform="rotate(163.63636363636363 240 240)" fill="#f4ff62"/><path d="M240 240L203 14Q258 -18 275 16Z" transform="rotate(180 240 240)" fill="#141313"/><path d="M240 240L203 14Q258 -18 275 16Z" transform="rotate(196.36363636363637 240 240)" fill="#f4ff62"/><path d="M240 240L203 14Q258 -18 275 16Z" transform="rotate(212.72727272727272 240 240)" fill="#141313"/><path d="M240 240L203 14Q258 -18 275 16Z" transform="rotate(229.0909090909091 240 240)" fill="#f4ff62"/><path d="M240 240L203 14Q258 -18 275 16Z" transform="rotate(245.45454545454547 240 240)" fill="#141313"/><path d="M240 240L203 14Q258 -18 275 16Z" transform="rotate(261.8181818181818 240 240)" fill="#f4ff62"/><path d="M240 240L203 14Q258 -18 275 16Z" transform="rotate(278.1818181818182 240 240)" fill="#141313"/><path d="M240 240L203 14Q258 -18 275 16Z" transform="rotate(294.54545454545456 240 240)" fill="#f4ff62"/><path d="M240 240L203 14Q258 -18 275 16Z" transform="rotate(310.90909090909093 240 240)" fill="#141313"/><path d="M240 240L203 14Q258 -18 275 16Z" transform="rotate(327.27272727272725 240 240)" fill="#f4ff62"/><path d="M240 240L203 14Q258 -18 275 16Z" transform="rotate(343.6363636363636 240 240)" fill="#141313"/><circle cx="240" cy="240" r="92" fill="#141313"/><circle cx="240" cy="240" r="65" fill="#ee60ad"/><path d="M190 240h20l10-30 20 68 15-56 10 18h25" fill="none" stroke="#141313" stroke-width="10" stroke-linejoin="round"/></svg></div><div class="names">深夜游泳社　×　Low Tide　×　五分糖　×　合成樹　×　斷訊</div><div class="row"><h2>音檢中，請靠近。</h2><a href="#artists" id="lineup" class="cta">看演出陣容　↗</a></div></div>
+      <div class="inset"><small>THE VENUE</small><h2>一座舞台，五組聲音。</h2><p>南倉的貨梯在傍晚六點打開。從吉他、合成器一路到地下舞曲，每小時一組，每場演出四十五分鐘。</p><a class="alt" href="#stage">看舞台時間 →</a></div>
+    </section>
+    <section data-page="artists" data-title="演出陣容" hidden>
+      <div class="inset"><small>01　／　LINEUP</small><h2>今晚誰上台？</h2><div class="row" id="filters"><button class="alt" data-genre="全部">全部</button><button class="alt" data-genre="獨立">獨立</button><button class="alt" data-genre="電子">電子</button></div><div id="acts"></div><a id="clock" class="cta" href="#stage">查看現在演出　↗</a></div>
+    </section>
+    <section data-page="stage" data-title="舞台時間" hidden>
+      <div class="inset set"><div><small>02　／　模擬舞台時間</small><h2>此刻是誰？</h2><p>拖曳時鐘或以方向鍵前進 15 分鐘。</p><label>場內時間 <output id="time" for="minute"></output><input type="range" id="minute" min="0" max="300" value="150" step="15"></label></div><div class="screen"><small>●　ON STAGE</small><h2 id="who" aria-live="polite"></h2><p id="later"></p><button id="star" class="cta">追蹤</button></div><a class="alt" id="saved" href="#playlist">查看我的夜場 →</a></div>
+    </section>
+    <section data-page="playlist" data-title="我的夜場" hidden>
+      <div class="inset"><small>03　／　FOLLOWING</small><h2>我的夜場</h2><p id="none">還沒追蹤任何樂團。</p><div id="order"></div><a href="#artists" class="cta">回到陣容 ↗</a></div>
+    </section>
+  </main>
+  <footer>SOUND CHECK　／　虛構演出・節目時鐘示範<a href="#home">回到海報 ↑</a></footer>
+</body>
+</html>

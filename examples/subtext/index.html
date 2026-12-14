@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Subtext · 雙語字幕室</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Subtext 雙語字幕室 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path d="M1 4h30v22H20l-5 5v-5H1z" fill="#4c359a"/><path d="M6 13h11m2 0h7M6 19h20" stroke="white" stroke-width="3"/></svg>Subtext</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">字幕編輯</a>
+      <a href="#style">字幕外觀</a>
+      <a href="#proof">逐句校對</a>
+      <a href="#export">匯出</a>
+    </nav>
+
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="head"><h1>玻璃的一天 <small>／ 工房記 EP.05</small></h1><a class="cta" href="#export">匯出字幕 ↗</a></div>
+      <div class="studio"><div class="panel"><div class="head"><h2>字幕段落</h2><small id="position"></small></div><div id="lines"></div></div>
+      <div class="preview"><div id="frame" class="plate"><span class="caption"></span></div>
+      <div id="track"></div><div class="row transport"><button id="prev">← 上一句</button><b id="time"></b><button id="next">下一句 →</button></div>
+      <div class="panel"><label>繁體中文<input id="zh" maxlength="36"></label><label>English<input id="en" maxlength="70" lang="en"></label>
+      <div class="row"><label>起秒<input id="start" type="number" min="0" max="15" step="1"></label><label>末秒<input id="end" type="number" min="1" max="16" step="1"></label><button id="save" class="cta">套用本句</button><a href="#style">外觀</a></div>
+      <p id="message" aria-live="polite"></p></div></div></div>
+    </section>
+    <section data-page="style" data-title="字幕外觀" hidden>
+      <div class="head"><h1>字幕外觀</h1><a class="cta" href="#home">回到剪輯</a></div>
+      <div class="studio"><div class="panel stack"><h2>影片預覽設定</h2><label>顯示語言<select id="lang"><option value="both">中英雙語</option><option value="zh">繁體中文</option><option value="en">English</option></select></label><label>字幕顏色<select id="ink"><option value="#ffffff">白</option><option value="#ffdf66">黃</option></select></label><label>位置<select id="place"><option value="bottom">下方</option><option value="top">上方</option></select></label><p>顏色與位置只用於預覽。匯出使用目前選定的語言。</p></div><div id="demo" class="plate"><span class="caption"></span></div></div>
+    </section>
+    <section data-page="proof" data-title="逐句校對" hidden>
+      <div class="head"><h1>逐句校對</h1><a class="cta" href="#export">準備匯出</a></div><p>點選文字回到對應段落。只有按下套用的內容會出現於此。</p><div id="pairs" class="stack"></div>
+    </section>
+    <section data-page="export" data-title="匯出" hidden>
+      <div class="head"><h1>WebVTT 字幕</h1><a href="#proof">返回校對</a></div><div class="panel"><p>下載已套用的 4 個段落，以純文字時間碼保存。尚未套用的編輯會留在編輯頁。</p><pre id="vtt"></pre><button id="download" class="cta">下載 glass.vtt</button></div>
+    </section>
+  </main>
+  <footer>SUBTEXT　／　工房記・四格靜幀　　時碼以秒為單位<a href="#home">回到字幕編輯 ↑</a></footer>
+</body>
+</html>

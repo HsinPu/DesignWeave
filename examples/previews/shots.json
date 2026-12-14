@@ -7,6 +7,22 @@
     "approvedPng": "993e5f7b8c8fd380c5feb7b8288556961c73bfe1c7ece13c181e8a1477ff75ab",
     "webp": "35249e969df24d67e63ab30e76345c42caafba290df1929d20985292722581a1"
   },
+  "aircut-desktop.webp": {
+    "approvedPng": "e5ad11d5293ce559c258c2d893776eeff4b6ad2042f380fcb133c3e42bd4b6c2",
+    "webp": "bf74f8ee76535915c28a0b24913041fdf3882b9eaa88fa740bce00e0b70e5b20"
+  },
+  "aircut-mobile.webp": {
+    "approvedPng": "d3278374209b91eeca2468971bf7f1ad2071d1b4fca6c774bb820458f0bcfaf2",
+    "webp": "63c38348b355bf9f93c6528e618e71f89c9f7164e1c1474720b51cf55a753c4a"
+  },
+  "arcspan-desktop.webp": {
+    "approvedPng": "58e0b78da531d7fa9d85793d198eabec48f6e7f8e99f2897d5d8365ed5240f36",
+    "webp": "1009d121177e20797c5796acd5b0ff1f1d28b5d3af6c078687c977b2846df10c"
+  },
+  "arcspan-mobile.webp": {
+    "approvedPng": "00d02282d6a4fe5624285807e8c31973b1fe305f625929fa0eee85ae02c20c75",
+    "webp": "3355d662de6698b9d8d60f3c9a754091f64f3e183ac6a595b11ceae0bd6f87f2"
+  },
   "assistant-desktop.webp": {
     "approvedPng": "d10761bc08701efe7b4e2e3e410070e6ef5d2474728e4cb37c1243a0223057f3",
     "webp": "6997bc5738ce923ec46cb548260563fcb43e26f1a344e40a40ae9cea30b8add2"
@@ -14,6 +30,78 @@
   "assistant-mobile.webp": {
     "approvedPng": "6ce9b0e91fd1f88964da8f91f2ff3529dcc1dc2c07a5a50ea8817338263d2085",
     "webp": "f7cfe8b9264ec06bc3e6718ee98479ae198be9a017631e67a3425c646d992673"
+  },
+  "aurora-desktop.webp": {
+    "approvedPng": "112548e6e8f9b6783c3a5630969adc215f08bdcabbf8c17ce48eb215ecfa3bf7",
+    "webp": "58fcf024c92592ce250946cac1d5c505bc11902fe6a6cebf8462be624d9befe5"
+  },
+  "aurora-mobile.webp": {
+    "approvedPng": "1248a486d7c687a9ef99377686c2b1c4267b8d17dab018e8fdf7e10fc20ba5a3",
+    "webp": "d426c3b243ade62fa847f0586211b10423bb20bd9eb9f26d94f32ce7c7d844ad"
+  },
+  "beacon-desktop.webp": {
+    "approvedPng": "92b842a61fea27f9c51b96c3ee250d29941e9869b2ea2f41201c3dab0c323ee8",
+    "webp": "9b2dc6789c74b49747328d75503bc3aebb609dee6f0835c42f8328ad6a51da43"
+  },
+  "beacon-mobile.webp": {
+    "approvedPng": "254c207ea488842017dd41a5cbd6dae50c47c3387e26afc471eb0f3162340b82",
+    "webp": "bcf7e8191353742be47c55621059d329a01d5d35c2c848888a429902d1d2e7c3"
+  },
+  "brine-desktop.webp": {
+    "approvedPng": "b545a7bf1752a78ae1d3668089613d2de8f8835ffcd36bae560e00b1396e5e3a",
+    "webp": "581d62b1585329998c04e74bebeddc790294e8a69d533be97a45c1b197564712"
+  },
+  "brine-mobile.webp": {
+    "approvedPng": "f6d2974672b701a3b776cc84c9c6636b95f4ca11009b38c5516bb09b63a300b7",
+    "webp": "062a0973f47d1583bfbb6291d8fa1c20f79012a3d38f9f79abdfdbe02e6953a2"
+  },
+  "cartograph-desktop.webp": {
+    "approvedPng": "afb7767515125c3613816f10878a7b9365106c6f71910beed9636a461b7d9764",
+    "webp": "8647ba6e0398496ac4f10d6661dc1ca885ba5cf2e2cdf191e8d6762f1feb6d31"
+  },
+  "cartograph-mobile.webp": {
+    "approvedPng": "8cb1eeb42f92c53bb0d090e004506d675fd7bc9fb4d51f3d65c8900eefe19b31",
+    "webp": "a04e0c1960e0cf8d09b4356e191d5798241e535b5f7d6786b40e01ba6abc6256"
+  },
+  "chroma-desktop.webp": {
+    "approvedPng": "ff79be662627398a117ebb36d60e4c7194016fbe7967faffa23493bc644d8262",
+    "webp": "6761ad36a6419ae5e35dcc8d1e854f71e1402a5dcd5b4a302c9f71665eb0054a"
+  },
+  "chroma-mobile.webp": {
+    "approvedPng": "23c22e9a1fc9ab5fae6142048ba1ddf8795a8f496848688b5de6431046f64084",
+    "webp": "bb3e0f62440cd41cfe91d83dff515eccdec24d7dc7f3715bbd3ff1be831c8556"
+  },
+  "claims-desktop.webp": {
+    "approvedPng": "cb543b08a5bfc70ff6c4e2db17cbce09128e43c2041ae9906bc1f4f6e6c528f4",
+    "webp": "515dc62516e0c370c33f65b71c526c9b821a4d50ae1e2a0f8f02d0d7c4cf938b"
+  },
+  "claims-mobile.webp": {
+    "approvedPng": "9f4ee403cc4dadeb111704eddc7ff1a4f3942ef583820f628edfa53cf0e4c829",
+    "webp": "4e0432bb1e66d92e918fd71fdf077e2e93b4402488b674bdd8fb05c856f466e2"
+  },
+  "clayroom-desktop.webp": {
+    "approvedPng": "ff571cc80193184c2ad63b7482634e6d52055908e06c25030505eefdb657b40b",
+    "webp": "5f25c1e857b9cd1f33e38d1548797530f70fc23fd56b7aae0a37341136937f62"
+  },
+  "clayroom-mobile.webp": {
+    "approvedPng": "e38687fde69a1ff1e856d0c75a6628a2398c6e0fd053a371fe5d99627720bd36",
+    "webp": "fcc79688d4625828005e9db231c6f3dc4f2f5ad1cdd83fa65a795ad228419da1"
+  },
+  "counter-desktop.webp": {
+    "approvedPng": "5b32a6d8ad3d593715936db6487fd8a881d14aa0d41fe5c761e3f555a5d9327d",
+    "webp": "56f0a3b173a518301a797daa0f2781a4cdc379f7aa7633dbdecf97de387f5c64"
+  },
+  "counter-mobile.webp": {
+    "approvedPng": "88b43f1a283bbbfb4265ef5e82777cb14cd468784aafc056217f9a9aae0ac617",
+    "webp": "d466756bf74d329537f959d1e1e3878b4e077fbb4abdf9793b70573e387de343"
+  },
+  "cove-desktop.webp": {
+    "approvedPng": "e0cd0cf395be2ee6f0ed08e9f7c2dded9b653484c6ab80032b08a83f3702b0c2",
+    "webp": "db6d8997c0457426611203f891b059c4485ffa97a6f672dc8ee59b59b67a3c49"
+  },
+  "cove-mobile.webp": {
+    "approvedPng": "2208b2d6fc987c68e79d2619f610c6854a65192180c05607399274c137feef50",
+    "webp": "b5514602b0d06082c383f7d7fbb2396c00d1df26f3e87f0e6bd2dec5453d400b"
   },
   "cuecast-desktop.webp": {
     "approvedPng": "442dc6ab252cf33dab973f6d46f01d54deb42f457ce83d4540d4c1281fb57e57",
@@ -39,6 +127,46 @@
     "approvedPng": "4efaa3626347c16189fdd8fd8b8b796504c8384716e3390b8cbdcbb959ce03d3",
     "webp": "5d1a1428ca23fa683a37a344688b07e8fa6597d59654882555d38578d5d07ff2"
   },
+  "daypost-desktop.webp": {
+    "approvedPng": "e9b69e21368d3f369a43d4c84910895dcaedad99d417ede9071820997eb44f1c",
+    "webp": "00a78a6397c8e9fddad06f9bfa1c443c065f36ae4883889ee7d1a94285cafb0b"
+  },
+  "daypost-mobile.webp": {
+    "approvedPng": "d8ba2aff8ed52bbf2502cc18efb3d84dd6ce88d958e3bf5b54ba173f8d4b4330",
+    "webp": "4974ac4b2e3398f8e595d3a9fe5ed0b925ae6e4212f9ef37bbf23ca407757eb1"
+  },
+  "dealroom-desktop.webp": {
+    "approvedPng": "3fa5f37e42a8c1559613905604620b31bb91e243d4ca0f10758b9bfbd9bbacfe",
+    "webp": "ef599c9677d6ac0ec08af2a7f1fa6606d4f604274c829d3b20cd62999252a42d"
+  },
+  "dealroom-mobile.webp": {
+    "approvedPng": "0b7975958abd291f6f34b6a3a641f6e82523a9bf4f09f8a37d68e2649f725d6c",
+    "webp": "4f9faae759f19a434ec568e71f5c5e43697b778dd5bc9df87ae8b24a93ac7922"
+  },
+  "diffdesk-desktop.webp": {
+    "approvedPng": "16aac95030591ac3493410092ef1b4f783f7b2056192d360e91eeef70075468c",
+    "webp": "87155d76f00486730fce877ffeef43f90432346a1564dee9733d64e73ce990a7"
+  },
+  "diffdesk-mobile.webp": {
+    "approvedPng": "0527fe387d968651ab8f0b727966f3e89be7bf9fe6e5708f85d37448c0f0f116",
+    "webp": "f5db4a33f7f31790470d848cafdf7260c4be015efb8973ecddf078f6f9294ef5"
+  },
+  "dispatch-desktop.webp": {
+    "approvedPng": "2f410bb6b601df071018acc92a52c50cbfe396a5f1647c0ffe04c90b371e5df9",
+    "webp": "b7e6122ac9175d6628ed2ba414ae1b7ee65d1bf215052246e3158252d938a190"
+  },
+  "dispatch-mobile.webp": {
+    "approvedPng": "0de551313d68fb59967ff2d788b60e9fefa59c0846f9fa5812cb1c13d7bd7457",
+    "webp": "f495f9b025a92ad5a89ed4e45d16de605a350b7fd0173ac024e2231f177360af"
+  },
+  "drift-desktop.webp": {
+    "approvedPng": "d75e912a0939e55d4a7b1b4bf50b5154bcdbf4f7012010f37dfef69d666f4a30",
+    "webp": "102fb3e951a6023bdb21ab16dadd4ee773fba02f4d8719b0b9a670d13b67110f"
+  },
+  "drift-mobile.webp": {
+    "approvedPng": "1bda1399235dafd4cc4536f89e2dedb6404f0820f0e3127f71731765e14d2e1c",
+    "webp": "29ca870af0fce2b993ed7a9de1201f7ec8de2b8bb15702c7798a4594fd0276ef"
+  },
   "exhibition-desktop.webp": {
     "approvedPng": "a3f7251b570342c64ee3b6dd9bf61fb6554a6c8dfc4480eefff4581c66aafb93",
     "webp": "429ed9d409f36588d8a5337c669d4e7632809965794358e167421bb4828bc42e"
@@ -62,6 +190,14 @@
   "filters-mobile.webp": {
     "approvedPng": "a3de029fc1019adb8ae931615d76577b7c4fdf17779079d2b37c749e77c03f19",
     "webp": "8ec8d478ec5e8f29c9cf54024889f37fd00739cfdc6f0852242026f14c9f016c"
+  },
+  "flowkit-desktop.webp": {
+    "approvedPng": "226e15a779aca98bb7a64dd2bcf15cebb2b7092b52289e00682a1bc07a5c46d0",
+    "webp": "48d1405f629108976cadfaf12792578ec5bcb27aec80af55b2b4226d83504ec1"
+  },
+  "flowkit-mobile.webp": {
+    "approvedPng": "8f1f4691abf756331ddc8e4f367ef6288ec4c59fc74ee7fe3a7d8004b9e571b9",
+    "webp": "a10826ebf49d38dfe2976ce6e0140a315bebee167ab34220878762a3a9347066"
   },
   "foldform-desktop.webp": {
     "approvedPng": "ff6005cd0f0db4afdc32a7ab54605c452473dfac657745738051745d3f46ca4a",
@@ -95,6 +231,38 @@
     "approvedPng": "a830db7e09d23728431662c4fc4f84a9fbcaa4397043b8b790d872424001cc9a",
     "webp": "6e7e3af271da96fef5b2749765c00fb441c3bfdaa47a086ee0071e2f496a9f3c"
   },
+  "greenbar-desktop.webp": {
+    "approvedPng": "7b0a0bbb0cd544fbd4d07a77df14e18c2ca68ff8035f81ab8bef2a1a9de5eb76",
+    "webp": "2259555f6e435310a260b26a678710d7ced4daadd290be140bbd4a68eed5bb7d"
+  },
+  "greenbar-mobile.webp": {
+    "approvedPng": "ff5caf7b4b2795d6d0ca4b146b48fce4ce2c8237c4b7ebfdc33af1cdebfa1047",
+    "webp": "61b78a1bc0ad7594f54969321babc583c0099cb313caf5c9ec31389517b62bfe"
+  },
+  "habitbox-desktop.webp": {
+    "approvedPng": "38520f5a91e92e2ab7b4db8d3e65fc06e65b3da21528d3600d2c15bfd239b270",
+    "webp": "4ac6d8d44363a754a17fcc435c2f82fc385153497590ac3175fd77b7e003f6b7"
+  },
+  "habitbox-mobile.webp": {
+    "approvedPng": "76561d1819ad21cb4b00453ef7136a5818a33e8f37bbf221e3949cacfc7eb887",
+    "webp": "1b28be26ac3ec730fd2ff9fcc16ebb03d0565499df74ca6619f2d0bc0e6145ba"
+  },
+  "hearth-desktop.webp": {
+    "approvedPng": "c0771fd90afecccd978742f4ac0ee7e6c7f10e125bcc752cbaebfcb85ca6c2f6",
+    "webp": "7b42df63319c866f7556e0e547653ab9bcb232ea19e41b836a4fba0fc64d549f"
+  },
+  "hearth-mobile.webp": {
+    "approvedPng": "4f3a2dc5de774b27cc5eb7b8c529b11673e0ad52f49608ff5e28d310a9a28596",
+    "webp": "eecfe8c7f3d045205e5968c17afcda5c470e55e1755cc19430ff88fba77f7aac"
+  },
+  "hostline-desktop.webp": {
+    "approvedPng": "06e0e70929f24429d66db7e3ba785f5472e91b48c3e30d3d23e09cbd2113c4f4",
+    "webp": "8a024a5af7d8218564d9fa5c8a36373eb029c5731eba5b20c8969918a0571c62"
+  },
+  "hostline-mobile.webp": {
+    "approvedPng": "8133abb7857af83dec424bbee31783d19050c04c5ec68e1633c66beee1c43cd4",
+    "webp": "e3245bd30dadbfa6bbad8748e90d9e6f99eb547c0a94d54b9b591e2f999bb788"
+  },
   "hushform-desktop.webp": {
     "approvedPng": "166ce2181b7f14280254d8208035ebc5e7d13bead7a0619177a94b788bed5858",
     "webp": "356d6fc05c1e27e8d78331e62753c6e03188736255a857f7f7abee7af027c5f7"
@@ -102,6 +270,62 @@
   "hushform-mobile.webp": {
     "approvedPng": "1efd9a3d18fdbd93337f5f454410952b783d87acbf0cc6a0bb23c0c945ae82f0",
     "webp": "8b76053f9f78d6e4852d73a0bdda4a6b3a5563d717336ffa9d4ad6f1ca6f5ca7"
+  },
+  "inbox-desktop.webp": {
+    "approvedPng": "08efc0d69870992dc0bc513b6d024341ad2e626c05ed2c3a065214784f4bc527",
+    "webp": "d24a16a4e0a971f7435047528efda6a983530b56a0dda46ccfef24ef2c10d077"
+  },
+  "inbox-mobile.webp": {
+    "approvedPng": "bd52678a91e898e1b74dd5d2a0a432ec59469bab0400e66ac0354305dc638d2b",
+    "webp": "63ceb1186c01affec6823bf7412b4f233ca0f4a4f735c34879ef61c581ff6ce0"
+  },
+  "keyring-desktop.webp": {
+    "approvedPng": "d461f1b225451ac4cc405bd6e002486de121a07ae00b9500830566a05ad4eff2",
+    "webp": "fa8326390ed7ca6f29965d5499f3b732fddf61f51d35a9eb864970d7e5549c24"
+  },
+  "keyring-mobile.webp": {
+    "approvedPng": "088839344efbde5df1041dbfc656dce310bfb0c016624d5ad7cc66cf4a046768",
+    "webp": "ccc8ca74aeb9f783cc3b4b83440dc4a42b8b6eabb95e3906b7c5bf049ca50ffa"
+  },
+  "kite-desktop.webp": {
+    "approvedPng": "c25775b167682af317f809bfc054057ee5ee2eb87c1851f4009efd6fe1ec9e17",
+    "webp": "2dc48b7593520c9a2475cc0c0b2a53e9532702e30a37af7f05ac8445a3f536ed"
+  },
+  "kite-mobile.webp": {
+    "approvedPng": "a3a2060ff5f488c33eff9aba4efcd7be44b1644192087e393d1cd057b7064b88",
+    "webp": "a473b33bf7b6a0dc5ab769be730d8ec03fa88ed1330b1a12bc303f7c8b055cb1"
+  },
+  "ledgerly-desktop.webp": {
+    "approvedPng": "e5af149de1c453a09e42781930aab01d8884509c6078ddf644847e7c2eb1fcde",
+    "webp": "4dfe77996d6fb5862b68ffaf7bb3b7f7ee78fc9efabed220dbb0f7f22c0954b2"
+  },
+  "ledgerly-mobile.webp": {
+    "approvedPng": "dc4cffe8e73d820868748bddac72e3f12682b2f886de3423b617416157bc0f48",
+    "webp": "39c1c482eb5ae8663baba55a844a9e699ae84398ee45f91189bbaa2b41aed7e1"
+  },
+  "lenslab-desktop.webp": {
+    "approvedPng": "90227400efe360a1df7c6d47bb6b88f610f25fb50b657b6fb35bc5ab9a5f80cf",
+    "webp": "5ed9e764eb56fe4b9f75a90af61dc1421487919012d9a3576bae55b3ba9b401a"
+  },
+  "lenslab-mobile.webp": {
+    "approvedPng": "920814fa1e3294724440c7a9639f59baeeff50780953b802a1d0fc917bc7108d",
+    "webp": "b8376ca4353f9ff35fb878b5abe9584331249bef9c56ae6b06bd05d69d4065b1"
+  },
+  "loopmill-desktop.webp": {
+    "approvedPng": "48582fc28510711906895fcb844e445ab08b71e7c3e2969c755aa13033df9a22",
+    "webp": "b41a361223a1d500e7cde8c12b9a2a228e78c5dc07761563ec70c1e56db91a3e"
+  },
+  "loopmill-mobile.webp": {
+    "approvedPng": "9a741c3e7c17278b2d479cdc2e5688ed51b708bf796bb739628f9dce18943ec1",
+    "webp": "4d2e14a39361de5ec57b23a449bccd56a92e385cd9a4f1a40d2c7e0eb3d413f6"
+  },
+  "lumos-desktop.webp": {
+    "approvedPng": "dc1d19f35ce110b5795e9514b9747e45edb9ade27a53f66d39ca83c0c15a1aba",
+    "webp": "9aa3e754cbbf6ed6522463a2d9cd6bbf29aa0754dca66ecde5aeafc0bbd3c707"
+  },
+  "lumos-mobile.webp": {
+    "approvedPng": "58338bf8c581c8dbbcbe5504ed189d37acd13d11c47afc6454aed07711ab9e1b",
+    "webp": "4838cd723419bb3cee84318e6e7cf4b9e66551b8bc37c70e2b8977cb38a6bb3f"
   },
   "margin-desktop.webp": {
     "approvedPng": "37a28ad19d1b785832b6c079e8581dccb6e5a525ca7d3058dfea2df250f0dc2f",
@@ -119,6 +343,14 @@
     "approvedPng": "82423c763ebc8475ecbbb99e12c8cb5365fe8b4e4817720640898ddd692774c8",
     "webp": "9ec2ae25a066d4283196eea4340e5a786127fefe00f5e2fa4b2e3f0e51ce091f"
   },
+  "meshview-desktop.webp": {
+    "approvedPng": "03fa4a5679aa9a945312eae4b3385af07c48898b230b8d4fe40e468e6514b592",
+    "webp": "05c17da1624813554bf4840b9518006eff7277335c9b274f2f2871877273c5f2"
+  },
+  "meshview-mobile.webp": {
+    "approvedPng": "cff88d27a644e0c98373c0597d794c8c05d605f5f9c71bfa648081329ce9c466",
+    "webp": "96fae235ba7b661b5b3dabf2722de6594f6aab8f95ea0e018f3ce63a920faf4f"
+  },
   "mist-lodge-desktop.webp": {
     "approvedPng": "2bb97da3fc2b82e98f112554bad1a9aa8ab7352714579e703837b006faca69bc",
     "webp": "449aff7a006e2fb55a9f5d20b1b65d0bb5922bfdd6ab2432a47a9fc0b2c9a7cb"
@@ -135,6 +367,14 @@
     "approvedPng": "badb270178c63eb41903e39b86f3727519ddb648de6d31fd944ecf9e876753d8",
     "webp": "14e4d65e2d583c53672b046b20743624332242f9d41e934233511a5f331bb120"
   },
+  "moonmail-desktop.webp": {
+    "approvedPng": "73a18ceeefa9d28ffa814a0d8dd3b1160f2bfe48b0d6fcaea9a9162107a98397",
+    "webp": "401e445f5bf65ba01675f0344785217635a0d954e065315d4d6f788fc2675a7b"
+  },
+  "moonmail-mobile.webp": {
+    "approvedPng": "832096fcef7e8c27479c17c435047fbfc20c0904fe9f7cd20668e5bb472f7fa7",
+    "webp": "c954b7e615b4655499c9a3cd4f143bf26e0c8f3926d439e0dbc5931cb62bd629"
+  },
   "night-wave-desktop.webp": {
     "approvedPng": "efc5865c7f616cc3219bc48f0f9645e9d0cd082de43cdf1fc5ea56e07ca8f7ee",
     "webp": "8f96889f2e1ee9b81d59c2dbfbd018495056a05c1b213592ed348741dea6cc59"
@@ -143,6 +383,22 @@
     "approvedPng": "c0b9f7ac8f63ec802cff0bebddc08f833e24f4a4c325f4a780e1dab9080fa3e3",
     "webp": "643c49ba3fa64a92d582dd0a0393e19a0e7387b6c8bfec100af6d0ed87d16929"
   },
+  "noteboard-desktop.webp": {
+    "approvedPng": "3136cb214a5873634c4e3add961bfac2ed8093a49d0e8f2e320ea7bd1ab60c98",
+    "webp": "e8c953e402e163c36ec68ec3aaa968b0bdad99cea1f37b89d22d458c892fae0b"
+  },
+  "noteboard-mobile.webp": {
+    "approvedPng": "3e2066ad43c869c3f81b317c1bcb65ee0d1af76c2ab26d116585714f1c05763d",
+    "webp": "3d4e5e26a46a0cdef477a85ed6d450cf0b11249c431e633f4fc066aab6caa3a3"
+  },
+  "orbital-desktop.webp": {
+    "approvedPng": "afdb070d70de4dd720d866e1ae02e4bbdfab43d6564baa3f7bbffd41c333ec61",
+    "webp": "97dfbf637d59f6d3e207b3430a27ad6faf281df77bf717c2e600e14d585d0b76"
+  },
+  "orbital-mobile.webp": {
+    "approvedPng": "cdf100be5000923e772c2c904eabe7cb9cad68a5e00436867228137a7809a929",
+    "webp": "f25407247cd596cac94c59ba975b46a34565c57d33eb842a251ecd587bebc251"
+  },
   "paper-isle-desktop.webp": {
     "approvedPng": "5f32b05214dd0149c0b4602d389d3f7d5db95c632a6ce702c306af3313d6cc86",
     "webp": "0379bda708a439015859b349a14234ae42e252062a050c6c4251cb07f6441394"
@@ -150,6 +406,46 @@
   "paper-isle-mobile.webp": {
     "approvedPng": "c55da01adf596d0a26fd141616879a89af1fd937ca9e5d9ffd54a0074ca0eac6",
     "webp": "4dac39c8a546355eed0434bd421567d6ccf580cee9257f29635eb5b78a9774e5"
+  },
+  "parade-desktop.webp": {
+    "approvedPng": "67faa388f66ca6418d66e9a927bef4a1c3795f3cb7e8c451100696c7936ba8de",
+    "webp": "8720ae7c568a2fe38c1bcfc5fd3df2baa338da41da99fc50ee154c497f6fe803"
+  },
+  "parade-mobile.webp": {
+    "approvedPng": "2b88d99c2de307c565cb6de07f378918aaba05b8cd7694dce41f2dd173800be6",
+    "webp": "4f13a8c9ddd5a0d629390ca4548d64c324d69e06f1e047072d64b091e7ae81c9"
+  },
+  "parfum-desktop.webp": {
+    "approvedPng": "aacde4898ce43d981390b271a8ca6c276d3715aaec7085e16cef199cfa1cfc70",
+    "webp": "d245ae2a4d6136975abb0864aa1442fd87db67adc1953a35702e230e027b81f4"
+  },
+  "parfum-mobile.webp": {
+    "approvedPng": "3f62b2fca7960270ad847fc094fb99ca1e6425aca3389cfdecf0a4cc00aa16fb",
+    "webp": "429ec7ba61cce3be5eedf734c1906c9c9c09d8fb09108d2836c958c174fedb6d"
+  },
+  "pedal-desktop.webp": {
+    "approvedPng": "39eac0caa799b824dadd38e39d97ead77d07e6f50d53b1f2c7bb7d304dae4bdc",
+    "webp": "24c75783a9fc085483b73d4c62fdc54432fb51de5776932e8cbb908732486923"
+  },
+  "pedal-mobile.webp": {
+    "approvedPng": "cac0af982e3a7a5711a83b15942110f7c0321e93941bd2207274451d24d55060",
+    "webp": "c7dc19352515a80ba5ae3cea264ddfb2614b8d4e567343b48b69304ff1186c19"
+  },
+  "polyglot-desktop.webp": {
+    "approvedPng": "95d880e4ad4ebcccfd747d30e1c5a537733e40fd23730ad07efc6e055cf47d0b",
+    "webp": "b59727517a4656cc5084aef5215c20c7211967d431a22ad1ba4ce0038807479a"
+  },
+  "polyglot-mobile.webp": {
+    "approvedPng": "7fc29e725130b5b8e6298d8e8bec8f2d8bf11ff6ddeb0cf05706465b7de7cf7a",
+    "webp": "359d633d673de5f110dd3e88e4a9ea7394e354c8a6cce2c4897205f9b5b46dbe"
+  },
+  "portal-desktop.webp": {
+    "approvedPng": "31de4a5a4774f75fcf3b04029e8130d96e6ece40e30c692929fa8572d594834e",
+    "webp": "e5daf7774930c2d9e1ffc7252e933de686a998c358199588a56de395eea86d67"
+  },
+  "portal-mobile.webp": {
+    "approvedPng": "f52cc7fca73ba2248ac1ec78ad7afc105defadbd3c4b20d2e62c0a561fcaabdf",
+    "webp": "2926b192d53c785335f9ff9e3e24c948e5d6b380e0bbdcae1749404882a25da8"
   },
   "portlane-desktop.webp": {
     "approvedPng": "3819121795526e52148113afdd5c4bf407c0d001c92a4c6c210e2c79de523029",
@@ -167,6 +463,14 @@
     "approvedPng": "0448ac4974560255f588b39d37abb4dfd1a5cdb61cd496d00d9e99bba8f7192f",
     "webp": "8782ccb8cd4199a0df06c540677cb22604698c024e669edf1a0501862e4537d4"
   },
+  "rackbay-desktop.webp": {
+    "approvedPng": "bb236bb67649b69afdc5003c0d6d1c8b6171681438486f1a3cfc540c9a101259",
+    "webp": "79909ef2e729db064b5b7cef361d268ccaf753766047b1bcb47a9861426478a8"
+  },
+  "rackbay-mobile.webp": {
+    "approvedPng": "a611e950b422ccbe48222ee7e85d934def74f5b1ee040616fb4f53f622a772a3",
+    "webp": "7c4d2ad7f40e3e93340d0bb6d9d741aa556bb00dcc4648f31908b331204e016c"
+  },
   "relay-desktop.webp": {
     "approvedPng": "701507874960033fb08eb7cdd3dce226b74f102a3c630b3dd17a730aebe7393b",
     "webp": "4ccc33348afd8eff72c9547f7d208ec5f7de9bac2ecc42f93827b62571470a25"
@@ -174,6 +478,38 @@
   "relay-mobile.webp": {
     "approvedPng": "3c617e9fa350c563b0c12e14bc36c43bce218c0d5044923615b042a22edc81fa",
     "webp": "69cf58d5c09244457903e2413bbd043795d70f89f3de552ebf0a021feaf1d94f"
+  },
+  "remit-desktop.webp": {
+    "approvedPng": "bc8e3f4a3b3f2605c42d4e7324e693fce62ab5a6078237baa4273eaae30d3654",
+    "webp": "6297ac8b1f871f33cd41e33ddb0e80ae5db920be2031ab89edc49982422f0e3e"
+  },
+  "remit-mobile.webp": {
+    "approvedPng": "cbe6f5de34476bde0d823c427c5e60daaca530762642778306367ee447123dd3",
+    "webp": "d7e86944f23e2b6a58525610f9ee42790d7cdbcf555e0c5f181fa3293ffbefef"
+  },
+  "renderbay-desktop.webp": {
+    "approvedPng": "fb048aaaa0316946332a471d6000c1d6dbc5ca7183b6b39aaa4004ce7008ed22",
+    "webp": "791981cb3ea37f80797be3f7306148511431b2ad1801bd1d01afcb11f81cea37"
+  },
+  "renderbay-mobile.webp": {
+    "approvedPng": "c616763ca0400a0854b1b5115715a1d7618fe7dbc5d211aec9d13bd1e85c3d83",
+    "webp": "f33f8acf4559942ecbc2d5abb2c3bf510d4e53201d75a3c9822e3846d53d4280"
+  },
+  "roastery-desktop.webp": {
+    "approvedPng": "e06ffb4cc2936310cbabb42b527c3470a4411544bdda82a06c8ce8f0bb366d3d",
+    "webp": "8705edb5ba19113149bcce59ffa73a929df97e250084b5e8eec3684694460603"
+  },
+  "roastery-mobile.webp": {
+    "approvedPng": "44589e09657ed31720727a5d872c263b96b55a907b8dd783e2e5969a7fe50ab2",
+    "webp": "223a3925f24635e1f7582c8564fd5ea8224705d00a9444d2c87431261021e8d0"
+  },
+  "shiftbook-desktop.webp": {
+    "approvedPng": "18f12e0813aea93a2d818a27953e85bc9e56ab56e5ec6e90acfd0c5c0d9488b4",
+    "webp": "b67056ae27845439315984f13a83cf6b1ee96f6a322ec91c12b097a0b1f09fa6"
+  },
+  "shiftbook-mobile.webp": {
+    "approvedPng": "ba963bb6343602e34286f0af4dcc58a003515272f6f1554ad4108e23f4d06512",
+    "webp": "6be7e1b5b8dd121aad5343b9622633e76b0c2f18b99dd67c431ee9a1ea473f40"
   },
   "signal-desktop.webp": {
     "approvedPng": "8ecd8690a583dd7040f26e145875fb4ed552b1143e44273b5278d4372966730b",
@@ -183,6 +519,46 @@
     "approvedPng": "4155cbb585df3ad4010c12564f66711f7094c977958d96b7d43b25795d2e5121",
     "webp": "4fec89d1b75f1d39bb96db9b3f5ba3a106f19a4868f69094799557f30b5c0e5d"
   },
+  "slotty-desktop.webp": {
+    "approvedPng": "33efe541eee85140cd798f2bddd73a49448566887f9365569b046c803eb74735",
+    "webp": "0432f885abf85b9e32eb567fc1ad4f3d297423d20e6da26723832f0294a21d10"
+  },
+  "slotty-mobile.webp": {
+    "approvedPng": "6ebbc88ecc62da2b6430f99f954a24f5ff198aad9935e415ccb17b6b3aa9db7b",
+    "webp": "cc97566b4ab5e5a6073cf159b6b71ea6d12def9b853237790b928c6666fae1e1"
+  },
+  "sonata-desktop.webp": {
+    "approvedPng": "d3914850934180df44052b62ab445f16b890bc238a770f34ba80c169e2370dcb",
+    "webp": "bffe13ed339eef6e171000c9d775947189b8a376a832f4501994e16602f13f2d"
+  },
+  "sonata-mobile.webp": {
+    "approvedPng": "62b2344dfa60de41a26f0a353f43bf77e1ffe0f339a363385a32e847ef712a8f",
+    "webp": "0e6d05f3727058bab6ae11e93ed860705ce6a0bf6fbcb09e2e2322b813735d31"
+  },
+  "soundcheck-desktop.webp": {
+    "approvedPng": "97e69d39dcf8a97210b196e63f6cc293f3e841b159b9662e6a5de7b5e26ed53d",
+    "webp": "5ddb9596d7c7fa5382a32d6764fd1d1bae112987658efd076f21dcc770ab8215"
+  },
+  "soundcheck-mobile.webp": {
+    "approvedPng": "a85c5bb3f90e5e084ece420126d99454ba3ed9c3d0a59599ad2d9f12f1b59422",
+    "webp": "880da0c37245d788230b13487b8d6d54eff92a94c3fa15733831685d65a040b1"
+  },
+  "sprout-desktop.webp": {
+    "approvedPng": "f710d91972c9a411eae6784b5994f11b03da8077514136b69542b9b05e3447ee",
+    "webp": "2b13498ec5889d123fad64a51edb6a8499eb27cca9b1a0291270019f8fd0af12"
+  },
+  "sprout-mobile.webp": {
+    "approvedPng": "93e5a72805cd71b9a9097c39737898ff67ee52586323c879a42cadad13df2487",
+    "webp": "1d802153f85e041c9bb6f4656c72a3dd5d3ed0d8a1fcaf1ec71bf69d88a553b5"
+  },
+  "stillwood-desktop.webp": {
+    "approvedPng": "0601c6670e26418edb060b909147af1db2c7fed7971bfdd400e5c08110914e3a",
+    "webp": "236a8d52f6d30391968f7094cc37eb0b4fee5bcfb99b3253c4d6e534e203c775"
+  },
+  "stillwood-mobile.webp": {
+    "approvedPng": "72d83ff8114aeb36e5f3baefa61d28f8f12a955eda2fd794bdba2416012abefe",
+    "webp": "8ffc922c303a33964ecad914226a87bad8d14ec8cc164b2fed5e6946ce24ed6b"
+  },
   "stockroom-desktop.webp": {
     "approvedPng": "ef176972efe4ac0d5aa18e67fae8e9f72d83ff36f93198a700738a249e4a7bab",
     "webp": "7be983e50b29437541263ddfc2afee255234816257b2a6e7619973b7437b2613"
@@ -191,6 +567,14 @@
     "approvedPng": "d33c5025727af40bcb08a7b89107fc8234e74bf5e8d2ade4b7d021dfd0a07b66",
     "webp": "92d614a9ca9aa3fde486f1fa8aaa79c0c2338e766307d023de4358ed26113270"
   },
+  "strataworks-desktop.webp": {
+    "approvedPng": "fe9456fa9f53a355f6f20eb81a69cc9aeb09ed6a57c9a357faa3ddc875abf2f0",
+    "webp": "35691fb5bd9dee0326ae0871e6622e7238a7e7c78fd4c118c44ee9fa3691758a"
+  },
+  "strataworks-mobile.webp": {
+    "approvedPng": "59ebadbe2af7addb88fcb9f8b87524e335594ae7b8a5c0d2f051c2a5fb712494",
+    "webp": "f25ce81bd7185ac629af662065502c17577f43189fee2d8c4dcd6488c01f8c8e"
+  },
   "studio-desktop.webp": {
     "approvedPng": "48bd827aefe2eb55534df84bbd991f4bc4bd692659165965c527d73ae1deaba8",
     "webp": "fb92924d897827391708bd5d60ad0f932631d5abee3134e6506f39e29c84b779"
@@ -198,6 +582,14 @@
   "studio-mobile.webp": {
     "approvedPng": "dc93cfeddc974672cc389887350d56a945606404897b803473e98ddbab9a7c73",
     "webp": "1660cdaa647ed6988e118d438c11acf6966ec463b841b16edfc1443de4127531"
+  },
+  "subtext-desktop.webp": {
+    "approvedPng": "a87172a7de2c00b04ad5785c7f06f8070be4f9b4d1c2c5ca9ca54489490de6d6",
+    "webp": "390468d81d1d4a9b6e4af89feb2a8da13b0b1cdeeba84af0c457e7d5b70573a0"
+  },
+  "subtext-mobile.webp": {
+    "approvedPng": "cc66d99f4ab3b524df055ed38738209d0ca41a902e73b891cb8eb941a521cea9",
+    "webp": "9bde00435b1c4d0d77447ceffe68de72c0fa1bf6efecd0804c095cedd43229f1"
   },
   "sunday-desktop.webp": {
     "approvedPng": "b64d2bf572535ba9fb3788939ce4cc97ac154667cb5f48b03844a12e5c20a5c3",
@@ -230,6 +622,14 @@
   "tavola-mobile.webp": {
     "approvedPng": "4b6833c1a18f6094aff2c631d216d0d926b49605c1f6be09b9dceff9f7c0486c",
     "webp": "441ee44b02261444a8a5b5d1c1c57d0eedd96476894625fc88c575dec8dfacdd"
+  },
+  "tea-day-desktop.webp": {
+    "approvedPng": "e8fc0ddd9b010264b9e58c8badc137cf9645579f01db2da9e167d15dec145858",
+    "webp": "002d963bb7387ccc2bfca0d8f0d2e30a9310fc8bd5c7e657d9f73d12cd051ba5"
+  },
+  "tea-day-mobile.webp": {
+    "approvedPng": "035023249cd93210591d9df419fb91d0033ff5497534c304061cbfe52c63302a",
+    "webp": "0f1949eb9e06b51574850251b292ebc2fc74d9343c246345a082204b2451d13c"
   },
   "team-setup-desktop.webp": {
     "approvedPng": "09a5d3d48c984d6c9a94b8720cf171674dac8601b51f264861f46814c67cfc36",

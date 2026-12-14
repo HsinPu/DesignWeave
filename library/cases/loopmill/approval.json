@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 9,
+        "test": "loopmill"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "loopmill",
+    "images": {
+      "material-kit/1440x900.png": "60b565fe9928e5f52eb4bd11993e645801c1f613ac0f59a17a22c928b9794b14",
+      "material-kit/390x844.png": "2084763ed7d3da397422ba31ffb19b96b51e9ddbaa6211a1af643a3cae557f23",
+      "material-remove/1440x900.png": "c2988a7e3671a37ecc6162bd0f42cfa971821f4e23c6eccd64424724c7133e85",
+      "material-remove/390x844.png": "d666e6364d2418805f3b8aa486df151e46ae20724ed8289fa2eef4c6db140d92",
+      "material-view/1440x900.png": "1f29779ccec6b0105b7907c78acb08ed7ace2aa7f34a7e69041df6b14b22b8c9",
+      "material-view/390x844.png": "45be48aedcd8e59f8e645b03ef569b52c5cb8d8ca8a9adad79cdda70e052135a",
+      "start/1440x900.png": "48582fc28510711906895fcb844e445ab08b71e7c3e2969c755aa13033df9a22",
+      "start/390x844.png": "9a741c3e7c17278b2d479cdc2e5688ed51b708bf796bb739628f9dce18943ec1"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "abd5c201f0c5df586baad1f5d532aace07ee9a15388f90790a120f1ff4c0f0ef",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

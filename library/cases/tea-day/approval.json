@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 9,
+        "test": "tea-day"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "tea-day",
+    "images": {
+      "start/1440x900.png": "e8fc0ddd9b010264b9e58c8badc137cf9645579f01db2da9e167d15dec145858",
+      "start/390x844.png": "035023249cd93210591d9df419fb91d0033ff5497534c304061cbfe52c63302a",
+      "tea-brew/1440x900.png": "1442bb839a9913dbbffee2bf29e57247e646d3a0ccff35b2b3f3bb2145f47136",
+      "tea-brew/390x844.png": "7a3e8c2bf527027e3d73506a7a58a678fdedd3420f63559118115fc381bec223",
+      "tea-menu/1440x900.png": "a1061243135dddbb01ae73ddbba0dea3b9a61bc1db4d3d32fe66e7bf94e06d09",
+      "tea-menu/390x844.png": "81ce8588456099689980477d9451ad8d56fa997fa42ece3337ba315325af01dc",
+      "tea-notes/1440x900.png": "31581e29e72170215f9e4ab3261fa2954fde003f1f43decd93313cd44851e80f",
+      "tea-notes/390x844.png": "255cb2ecf0f1cd413b26a6a719e13c91335d262608d3c86602573ec77796a575"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "f90db9e523458b4e48816a762f7105b763cd06c7dfc8f5b5bb66e83ebd6e5267",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Nótt」的「序章」。"
+  },
+  "polar-night": {
+    "anchor": "function choose",
+    "how": "探索三個夜晚並選星野。"
+  },
+  "polar-exposure": {
+    "anchor": "function expose",
+    "how": "開始試鏡，調整感光度和快門。"
+  },
+  "polar-frames": {
+    "anchor": "$('#snap').onclick",
+    "how": "收錄目前設定，改兩秒再收錄，開啟取景簿。"
+  }
+}

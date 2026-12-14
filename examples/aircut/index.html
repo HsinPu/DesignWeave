@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Aircut · 播客文字剪輯</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Aircut 播客文字剪輯 首頁"><svg aria-hidden="true" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 6a4 4 0 0 1 8 0v5a4 4 0 0 1-8 0zM4 10a8 8 0 0 0 16 0m-8 8v4"/></svg>Aircut</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">逐字稿</a>
+      <a href="#order">編排</a>
+      <a href="#notes">章節筆記</a>
+      <a href="#proof">試讀</a>
+    </nav>
+    <span class="tag">EP. 18</span>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="head"><div><small>聲音散步　/　城市系列</small><h1>市場醒來之前</h1></div><a class="cta" href="#order">編排片段 <svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+      <div id="tape"></div><div class="row times"><b>00:00</b><span>原始訪談　·　點選段落定位</span><b>02:18</b></div>
+      <div class="page"><div><div class="head"><h2>逐字稿</h2><button id="clean" aria-pressed="false">隱藏剪除段</button></div><div id="words"></div></div>
+      <aside><div id="cover"><p>ON<br>FOOT<span>.</span></p><b>18</b></div><small>粗剪長度</small><strong id="duration"></strong><p id="amount"></p><button id="undo">復原上一步</button><p id="status" aria-live="polite"></p></aside></div>
+    </section>
+    <section data-page="order" data-title="編排" hidden>
+      <div class="head"><h1>片段編排</h1><a class="cta" href="#notes">章節筆記 →</a></div><p>依剪輯順序重新計算每段起點。已移除的段落可以回逐字稿恢復。</p><div id="sequence"></div>
+    </section>
+    <section data-page="notes" data-title="章節筆記" hidden>
+      <div class="head"><h1>章節筆記</h1><a class="cta" href="#proof">組合試讀 →</a></div><p>章節名稱會放進節目試讀頁。</p><div id="titles"></div>
+    </section>
+    <section data-page="proof" data-title="試讀" hidden>
+      <div class="head"><h1>市場醒來之前</h1><a href="#home">修改逐字稿</a></div><article class="panel" id="article"></article>
+    </section>
+  </main>
+  <footer>AIRCUT　／　文字粗剪示範・波形為段落示意，未載入音檔<a href="#home">回到逐字稿 ↑</a></footer>
+</body>
+</html>

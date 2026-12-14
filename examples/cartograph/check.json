@@ -1,0 +1,24 @@
+{
+  "files": ["examples/cartograph/index.html", "examples/cartograph/style.css", "examples/cartograph/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "cartograph",
+      "path": "examples/cartograph/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#pin-2"],
+        ["click", "#detail button"],
+        ["text", "#qty", "4 站"],
+        ["click", "#plan"],
+        ["click", "#action-2-0"],
+        ["select", "#hour", "10:00"],
+        ["text", "#order .row:first-child b", "10:00　榕樹園"],
+        ["click", "#finish"],
+        ["text", "#times li:first-child span", "10:00"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "avoidWhen": "需要工程報價、規格驗算或寄送真實聯絡資料。",
+  "check": "check.json",
+  "design": {
+    "layout": "巨幅標題下方橫跨整頁工程照片，搭配現場專欄與領域索引。",
+    "motion": "手動切換照片，工程內頁記住同一筆實績。",
+    "palette": "工程橘打破灰白水泥色。",
+    "reason": "從具體作品出發，需求頁能針對專案進度提示準備資料。",
+    "spacing": "手機把重點照片改為接近方形，導覽控制保留在左下角。",
+    "type": "粗體中文標題，地區和面積採細小字級。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "build-journal",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "plates.webp"
+  ],
+  "id": "strataworks",
+  "industry": "construction",
+  "locale": "zh-Hant-TW",
+  "page": "corporate",
+  "rights": {
+    "credits": [
+      "plates.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "石岸文化中心的實景風格照片搭配企業簡介和工程領域。",
+      "id": "start",
+      "patterns": [
+        "build-journal"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "strataworks"
+    },
+    {
+      "actions": [
+        "construction-tour"
+      ],
+      "assert": [
+        "text",
+        "#number",
+        "02 / 03　南城轉運站"
+      ],
+      "expect": "第二張展示南城轉運站。",
+      "id": "construction-tour",
+      "patterns": [
+        "construction-tour-view"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "strataworks"
+    },
+    {
+      "actions": [
+        "civic-work"
+      ],
+      "assert": [
+        "text",
+        "#job",
+        "南堤散步道"
+      ],
+      "expect": "進入水岸景觀的散步道介紹。",
+      "id": "civic-work",
+      "patterns": [
+        "civic-work-view"
+      ],
+      "source": "app.js",
+      "step": 5,
+      "test": "strataworks"
+    },
+    {
+      "actions": [
+        "civic-brief"
+      ],
+      "assert": [
+        "text",
+        "#summary",
+        "水岸景觀 · 維護更新。參考「南堤散步道」，請準備現況照片與維修紀錄。"
+      ],
+      "expect": "摘要連結參考作品和維護資料。",
+      "id": "civic-brief",
+      "patterns": [
+        "civic-brief-view"
+      ],
+      "source": "app.js",
+      "step": 9,
+      "test": "strataworks"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "light",
+    "editorial",
+    "cinematic"
+  ],
+  "task": "瀏覽公共工程攝影、切換工程領域，依參考專案和進度整理合作摘要。",
+  "title": "STRATA・層野營造",
+  "useWhen": "實績導向的營造官網，需要從照片一路銜接到合作洽談。",
+  "version": "1.0.1"
+}

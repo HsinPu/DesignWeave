@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 10,
+        "test": "pedal"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "pedal",
+    "images": {
+      "cycle-checklist/1440x900.png": "7d88658e4e15450213182551d7eb21eb022e110abcfab7182941138acb722463",
+      "cycle-checklist/390x844.png": "7ba95beca05e14ab6bf6b490beb5d05072cc721a64d8fd7508247b5805707a7f",
+      "cycle-pace/1440x900.png": "57a0ac2322d150739b547cf5846686af624425220b13a106d17a68bf02912628",
+      "cycle-pace/390x844.png": "26576cb122e43b0cdc6faf37c4ed150f5f04fd532f0b9eeeb9b928a42d00464c",
+      "cycle-profile/1440x900.png": "9deaf05481528042d97efb4b7c2b93e235b2f47ac4daeb3d9ed43981df48b52d",
+      "cycle-profile/390x844.png": "7f96c446f85e54bcc42080953f163762aa45344bbbc3b30faa7e1713d341b5d8",
+      "start/1440x900.png": "39eac0caa799b824dadd38e39d97ead77d07e6f50d53b1f2c7bb7d304dae4bdc",
+      "start/390x844.png": "cac0af982e3a7a5711a83b15942110f7c0321e93941bd2207274451d24d55060"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "dd2154d115b804fd868c8cd959eee3a44272dea0693ffdfbe8d6dd3327da072d",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

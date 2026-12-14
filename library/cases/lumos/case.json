@@ -1,0 +1,114 @@
+{
+  "avoidWhen": "需要控制真實硬體、模擬精確光學或輸出燈控協定。",
+  "check": "check.json",
+  "design": {
+    "layout": "左上虛擬舞台，旁邊是場景庫，下方六支推桿。",
+    "motion": "推桿立即改變光束透明度，全暗保留各軌設定。",
+    "palette": "深炭黑配粉紫主鍵，每道燈光有對應色條。",
+    "reason": "分開記錄通道設定和總輸出，方便演出前核對每一場。",
+    "spacing": "窄版推桿分兩列，每列三軌。",
+    "type": "繁中場名搭配等寬通道號和輸出百分比。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "light-console",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "lumos",
+  "industry": "stage-lighting",
+  "locale": "zh-Hant-TW",
+  "page": "production",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "六道燈束從舞台上方照下，總亮度九成。",
+      "id": "start",
+      "patterns": [
+        "light-console"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "lumos"
+    },
+    {
+      "actions": [
+        "light-scene"
+      ],
+      "assert": [
+        "text",
+        "#live",
+        "琥珀獨白"
+      ],
+      "expect": "琥珀獨白只保留少量冷色燈束。",
+      "id": "light-scene",
+      "patterns": [
+        "light-scene-view"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "lumos"
+    },
+    {
+      "actions": [
+        "light-cue"
+      ],
+      "assert": [
+        "text",
+        "#status",
+        "已存下六軌設定 · 自訂 1"
+      ],
+      "expect": "將第五盞燈改至九成，保存自訂場景。",
+      "id": "light-cue",
+      "patterns": [
+        "light-cue-view"
+      ],
+      "source": "app.js",
+      "step": 5,
+      "test": "lumos"
+    },
+    {
+      "actions": [
+        "blackout"
+      ],
+      "assert": [
+        "text",
+        "#level",
+        "0%"
+      ],
+      "expect": "全暗後輸出為零，保留推桿設定。",
+      "id": "blackout",
+      "patterns": [
+        "blackout-view"
+      ],
+      "source": "app.js",
+      "step": 7,
+      "test": "lumos"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "dark",
+    "neon",
+    "dense"
+  ],
+  "task": "操作六軌舞台光束、總亮度與全暗鍵，儲存並切換演出場景。",
+  "title": "LUMOS・舞台燈控台",
+  "useWhen": "需要併看舞台示意、分軌推桿和場次順序。",
+  "version": "1.0.0"
+}

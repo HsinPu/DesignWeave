@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 9,
+        "test": "stillwood"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "stillwood",
+    "images": {
+      "chair-list/1440x900.png": "dfe18ec54e8652d2d4dff560d28fafe0bc78a0fa9b81263c7d50351d125948ba",
+      "chair-list/390x844.png": "81f3f7bf1899ecf8fe8021007a69d62c70a13b1c30196b18b96890357d3d2bcf",
+      "chair-width/1440x900.png": "aed3349441897d37a7ec3734c3e554871a74fc77147ead4339fb19f32b7b1c29",
+      "chair-width/390x844.png": "96bd0cc139c1839eec6d71afa04b211a16bc89f0c33e5dc471bcf96c409a07db",
+      "start/1440x900.png": "0601c6670e26418edb060b909147af1db2c7fed7971bfdd400e5c08110914e3a",
+      "start/390x844.png": "72d83ff8114aeb36e5f3baefa61d28f8f12a955eda2fd794bdba2416012abefe",
+      "wood-tone/1440x900.png": "570e4a38e70b0c9be0fb739832c1e099ad3c8a0122e2667c7365bcd6b41661a1",
+      "wood-tone/390x844.png": "793af8efd259954802848f3d03980d25d0b8aac660e14ef6b58dceca050e7e2d"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "9ec23b0a86b90d6459cc4f462041669cc7a51bd564c08c7af849ee492bbd1a19",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

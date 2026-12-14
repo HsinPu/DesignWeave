@@ -1,0 +1,23 @@
+{
+  "files": ["examples/moonmail/index.html", "examples/moonmail/style.css", "examples/moonmail/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "moonmail",
+      "path": "examples/moonmail/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#new"],
+        ["click", "[data-motif=\"2\"]"],
+        ["click", "[data-ink=\"2\"]"],
+        ["text", "#idText", "月兔 · 藍調"],
+        ["click", "#keep"],
+        ["count", "#book svg", 1],
+        ["click", "#book a"],
+        ["text", "#chosen", "月兔 · 藍調"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "files": ["examples/ledgerly/index.html", "examples/ledgerly/style.css", "examples/ledgerly/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "ledgerly",
+      "path": "examples/ledgerly/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "[data-months=\"6\"]"],
+        ["count", "#bars a", 6],
+        ["click", "#bars a:first-child"],
+        ["text", "#heading", "7 月 · 全部"],
+        ["click", "[data-page=\"movement\"] .cta"],
+        ["select", "#tier", "1"],
+        ["click", "#table a:first-child"],
+        ["text", "#rows .line:nth-child(3) b", "NT$ 1,200"]
+      ]
+    }
+  ]
+}

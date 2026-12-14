@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Hostline」的「主機清冊」。"
+  },
+  "sort-hosts": {
+    "anchor": "if(sort)rows.sort",
+    "how": "在清冊切換磁碟由高到低。"
+  },
+  "pin-hosts": {
+    "anchor": "picks.add",
+    "how": "勾選儲存主機。"
+  },
+  "compare-hosts": {
+    "anchor": "const active =",
+    "how": "開啟並排比較。"
+  },
+  "report-host": {
+    "anchor": "function report()",
+    "how": "回到主機清冊，開啟 lab-03 的歷史格。"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 9,
+        "test": "kite"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "kite",
+    "images": {
+      "kite-agenda/1440x900.png": "808824fb31f69d9dfe282ba9640303c9fc2b99d22b28f11cfa997790d0feb885",
+      "kite-agenda/390x844.png": "6ce5ea5d19946f667c0961089be6c76cf22fe755dd3dd119ad116b310835d413",
+      "kite-map/1440x900.png": "5128ce941733397cb81e7cfcd9a8093ec191a9c796624aba39a15d7bf75d416e",
+      "kite-map/390x844.png": "7c4c95b58515c30e2f067d63fa8e1aefb5c1e3ae2fc491015015bbbfecc7d350",
+      "kite-overlap/1440x900.png": "1fba5690ba6d6f4eb66bbffae17896892b093a6bf8d1ac1c54a4b04be3a4ca14",
+      "kite-overlap/390x844.png": "8ab35041f0a3593197299f7da2d0976bbd109412069b5ae71416c6dfad9e732e",
+      "start/1440x900.png": "c25775b167682af317f809bfc054057ee5ee2eb87c1851f4009efd6fe1ec9e17",
+      "start/390x844.png": "a3a2060ff5f488c33eff9aba4efcd7be44b1644192087e393d1cd057b7064b88"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "eae4d5024f86d8f9861f5fb230f15a03a660bf0dc78013b183e28ce6e7ec5819",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

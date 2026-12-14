@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>STRATA · 層野營造</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="STRATA 層野營造 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path fill="#e74719" d="M1 2h30v6H1zm0 11h21v6H1zm0 11h12v6H1z"/></svg>STRATA</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">層野營造</a>
+      <a href="#projects">工程實績</a>
+      <a href="#field">施工筆記</a>
+      <a href="#brief">合作需求</a>
+    </nav>
+
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="headline"><div><small>STRATA WORKS　/　公共營造</small><h1>為城市留下一層<span>。</span></h1></div>
+      <div><p>從河岸、月台到街區公共空間。<br>我們專注在每天都有人使用的建築。</p><a href="#projects" class="cta">瀏覽工程 <svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></a></div></div>
+      <div class="hero"><div class="plate" id="shot" role="img" aria-label="文化中心的橘色戶外樓梯"></div><div class="label"><span id="number"></span><button aria-label="前一案" id="prev"><svg aria-hidden="true" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></svg></button><button aria-label="下一案" id="next"><svg aria-hidden="true" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div></div>
+      <div class="inset about"><h2>工地，是一座<br>還在生長的城市。</h2><div><p>層野從中部的社區工事出發，與設計師及在地團隊一起，把圖說變成可以走進去的地方。我們整理每一次施工留下的現場記錄，讓日後的維護有所依據。</p><a href="#field">走進現場 <svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></div>
+      <div class="services"><small>01　公共建築</small><small>02　軌道工程</small><small>03　水岸景觀</small><a href="#brief">談合作 ↗</a></div>
+    </section>
+    <section data-page="projects" data-title="工程實績" hidden>
+      <div class="inset"><small>SELECTED WORKS</small><h1>工程實績</h1><div class="row" id="choose"></div>
+      <div class="work"><div id="feature" class="plate"></div><div><small id="area"></small><h2 id="job"></h2><p id="description"></p><a class="cta" href="#brief" id="include">以此案洽詢 <svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></a></div></div></div>
+    </section>
+    <section data-page="field" data-title="施工筆記" hidden>
+      <div class="inset"><small>FIELD NOTES　／　VOL. 08</small><h1>橋下的一天</h1><div class="work"><div class="plate b" role="img" aria-label="巡視工地的工程團隊"></div><div><h2>現場之外</h2><p>早上七點，工程團隊沿著臨時步道走了一遍。沿街住戶開始出門，市場開始進貨，同一條路上還有等候進場的材料車。</p><p>這週的現場紀錄收進里民提出的轉角視線、接駁車臨停和行人動線。協調會結束前，我們逐項標註了下一次回訪的時間。</p><a href="#projects">延伸閱讀　／　公共建築 ↗</a></div></div></div>
+    </section>
+    <section data-page="brief" data-title="合作需求" hidden>
+      <div class="inset"><small>START A PROJECT</small><h1>工程合作需求</h1><div class="about"><div><label>工程類型<select id="project"></select></label><label>目前進度<select id="phase"><option>初步規劃</option><option>已有設計圖</option><option>維護更新</option></select></label><button class="cta" id="compile">整理需求摘要 →</button></div><div><h2>討論前準備</h2><p id="summary" role="status">選擇工程類型及進度後，即可整理會議提綱。資料只留在本頁。</p></div></div></div>
+    </section>
+  </main>
+  <footer>層野營造　Strata Works　 /　Taichung, Taiwan　　示範企業<a href="#home">回到層野營造 ↑</a></footer>
+</body>
+</html>

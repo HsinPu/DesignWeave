@@ -1,0 +1,131 @@
+{
+  "avoidWhen": "需要跨人即時同步、拖曳白板或永久儲存。",
+  "check": "check.json",
+  "design": {
+    "layout": "點陣畫布分三個提問區，每張便條連到可編輯預覽。",
+    "motion": "編輯能保留作者與票數，投滿三票鎖住未選項。",
+    "palette": "四種粉彩紙與深色工具列按鈕分開。",
+    "reason": "排序與牆面共用票數，改票後兩邊都會更新。",
+    "spacing": "手機每組兩欄，區域依序直排。",
+    "type": "粗黑問題標題配短句，票數留在底邊。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "workshop-wall",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "noteboard",
+  "industry": "ideation",
+  "locale": "zh-Hant-TW",
+  "page": "workspace",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "三個問題區和便利貼牆可見。",
+      "id": "start",
+      "patterns": [
+        "workshop-wall"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "noteboard"
+    },
+    {
+      "actions": [
+        "sticky-draft"
+      ],
+      "assert": [
+        "text",
+        "#sample strong",
+        "開一間靜音放映室"
+      ],
+      "expect": "粉紅便條同步顯示輸入文字。",
+      "id": "sticky-draft",
+      "patterns": [
+        "sticky-draft-view"
+      ],
+      "source": "app.js",
+      "step": 4,
+      "test": "noteboard"
+    },
+    {
+      "actions": [
+        "sticky-wall"
+      ],
+      "assert": [
+        "text",
+        "#hits",
+        "10 張"
+      ],
+      "expect": "加入便條後整面牆有十張。",
+      "id": "sticky-wall",
+      "patterns": [
+        "sticky-wall-view"
+      ],
+      "source": "app.js",
+      "step": 6,
+      "test": "noteboard"
+    },
+    {
+      "actions": [
+        "sticky-poll"
+      ],
+      "assert": [
+        "text",
+        "#balance",
+        "剩 1 票"
+      ],
+      "expect": "選兩張後還剩一票。",
+      "id": "sticky-poll",
+      "patterns": [
+        "sticky-poll-view"
+      ],
+      "source": "app.js",
+      "step": 10,
+      "test": "noteboard"
+    },
+    {
+      "actions": [
+        "sticky-rank"
+      ],
+      "assert": [
+        "text",
+        "#rank div:first-child b",
+        "4 票"
+      ],
+      "expect": "朗讀會以四票排到第一。",
+      "id": "sticky-rank",
+      "patterns": [
+        "sticky-rank-view"
+      ],
+      "source": "app.js",
+      "step": 12,
+      "test": "noteboard"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "light",
+    "illustrated"
+  ],
+  "task": "在三區便利貼牆新增和編輯想法，搜尋文字，進行三票點選並按結果排序。",
+  "title": "Sticky・靈感牆",
+  "useWhen": "共創工作坊要切換發散、收斂與回顧。",
+  "version": "1.0.0"
+}

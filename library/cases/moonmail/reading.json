@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Moonmail」的「郵局」。"
+  },
+  "stamp-design": {
+    "anchor": "function stamp",
+    "how": "開始設計，點月兔與藍調。"
+  },
+  "stamp-album": {
+    "anchor": "function album",
+    "how": "加入票冊。"
+  },
+  "stamp-proof": {
+    "anchor": "$('#download').onclick",
+    "how": "開啟票冊第一枚的輸出頁。"
+  }
+}

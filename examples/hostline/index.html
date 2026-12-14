@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hostline · 主機對照表</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Hostline 主機對照表 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><rect fill="#1456ce" rx="8" width="32" height="32"/><path stroke="white" stroke-width="3" d="M8 9h16M8 16h10M8 23h14"/></svg>Hostline</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">主機清冊</a>
+      <a href="#compare">並排比較</a>
+      <a href="#capacity">空間規劃</a>
+      <a href="#daily">穩定度</a>
+    </nav>
+    <span class="tag">信義站 · 示範</span>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="head"><div><small>基礎設施　 /　 本日快照</small><h1>主機清冊 <sup>08</sup></h1></div>
+      <div class="row"><a href="#daily">24 小時報告 <svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></a><a id="compare" class="cta" href="#compare"></a></div></div>
+      <div class="health"><div><small>連線中</small><b>7 / 8</b></div><div><small>空間不足</small><b>2 台</b></div><div><small>過去 24 小時・共 192 個觀測點</small><div id="series"></div></div></div>
+      <div class="head"><div id="filter" class="row"><button aria-pressed="true">全部</button><button>正式</button><button>測試</button></div>
+      <label>排序　<select id="order"><option value="0">主機名稱</option><option value="2">CPU 由高到低</option><option value="3">RAM 由高到低</option><option value="4">磁碟由高到低</option></select></label></div>
+      <div class="table"><div class="record heading"><span>加入對照 / 主機</span><span>狀態</span><span>CPU</span><span>RAM</span><span>磁碟</span><span>每小時回報　−23h → 現在</span></div><div id="rows"></div></div>
+      <p id="message" role="status">勾選最多三台主機進行比較。綠格代表有回報，紅格代表失聯。</p>
+    </section>
+    <section data-page="compare" data-title="並排比較" hidden>
+      <div class="head"><h1>並排比較</h1><a class="cta" href="#home">更換主機</a></div><div id="cards"></div><p id="delta"></p>
+    </section>
+    <section data-page="capacity" data-title="空間規劃" hidden>
+      <div class="head"><h1>磁碟空間規劃</h1><label>預留百分比　<select id="reserve"><option>15</option><option>25</option><option>35</option></select> %</label></div><div class="panel stack"><h2 id="press"></h2><p>試算已掛載磁碟的可用容量。清單依剩餘百分比排列，失聯主機另列。</p><div id="available"></div></div>
+    </section>
+    <section data-page="daily" data-title="穩定度" hidden>
+      <div class="head"><h1>連線穩定度</h1><select id="machine" aria-label="選取主機"></select></div>
+      <div class="stack panel"><h2 id="ratio"></h2><div id="hours"></div><p>昨天 15 時至今天 14 時，每小時取樣一次。這裡計算回報次數，無法推算實際停機時長。</p></div>
+    </section>
+  </main>
+  <footer>HL / TAIPEI DATA　取樣時間 14:00　模擬資料<a href="#home">回到主機清冊 ↑</a></footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Aircut」的「逐字稿」。"
+  },
+  "trim-talk": {
+    "anchor": "order=order.filter",
+    "how": "將第二段剪除。"
+  },
+  "reorder-talk": {
+    "anchor": "order[j]=order",
+    "how": "開啟編排，將第二個保留片段上移。"
+  },
+  "talk-notes": {
+    "anchor": "h.textContent=pos",
+    "how": "進入章節筆記，修改第一章再組合試讀。"
+  }
+}

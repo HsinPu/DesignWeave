@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Chroma」的「調色」。"
+  },
+  "color-preset": {
+    "anchor": "$('#preset').onchange",
+    "how": "改為午夜藍。"
+  },
+  "save-grade": {
+    "anchor": "saved.push",
+    "how": "將飽和度設為 42，按收藏色調。"
+  },
+  "grade-wipe": {
+    "anchor": "function compare()",
+    "how": "點前後對照，把分割線移到 40。"
+  },
+  "grade-all": {
+    "anchor": "const source=values",
+    "how": "回到調色，開啟其他鏡頭並套用至全部。"
+  }
+}

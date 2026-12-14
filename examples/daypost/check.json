@@ -1,0 +1,24 @@
+{
+  "files": ["examples/daypost/index.html", "examples/daypost/style.css", "examples/daypost/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "daypost",
+      "path": "examples/daypost/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#send"],
+        ["text", "#sent", "morning@example.test　示範驗證碼 413862"],
+        ["click", "#again"],
+        ["fill", "#otp", "413862"],
+        ["click", "#verify .action"],
+        ["text", "#error", "驗證碼不符，請使用最新的一組。"],
+        ["fill", "#otp", "413863"],
+        ["click", "#verify .action"],
+        ["text", "#account", "morning@example.test"]
+      ]
+    }
+  ]
+}

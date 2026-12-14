@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ember & Co. · 餘燼咖啡供應</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Ember & Co. 餘燼咖啡供應 首頁">Ember & Co.</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">烘焙所</a>
+      <a href="#beans">本季配方</a>
+      <a href="#supply">供應試算</a>
+      <a href="#sheet">備貨單</a>
+    </nav>
+    <a class="mini" href="#supply">批發合作 ↗</a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="hero"><div><small>TAIPEI　 ⁕　 COFFEE ROASTERS</small><h1>Roast<br><i>for</i> more.</h1><h2>陪你開店的烘焙所。</h2><p>從第一杯濃縮到最後一壺手沖，<br>我們為咖啡館設計一整年的供豆計畫。</p><a href="#beans" class="cta">挑選本季配方 ↗</a></div>
+      <div class="plate" role="img" aria-label="晨光照進烘焙機，咖啡豆落在冷卻盤"></div></div>
+      <div class="feature inset"><div class="plate b" role="img" aria-label="杯測桌與咖啡匙"></div><div><small>01　/　CUPPING</small><h2>先坐下來喝一杯。</h2><p>每週二早晨，我們把前一天烘好的豆子擺上長桌。讓吧台的夥伴和烘豆師一起選出適合牛奶、冰塊與店裡甜點的味道。</p><a href="#beans">本季配方與風味 →</a></div></div>
+      <div class="bar"><h2>一週，磨掉多少豆子？</h2><a href="#supply" class="alt">門市備貨試算 →</a></div>
+    </section>
+    <section data-page="beans" data-title="本季配方" hidden>
+      <div class="feature inset"><div class="plate d" role="img" aria-label="樹上的紅色咖啡果實"></div><div><small>BLEND LIBRARY</small><h1>本季配方</h1><div id="blends" class="row"></div><h2 id="tasting"></h2><p id="desc"></p><a href="#supply" class="cta">以此配方試算 →</a></div></div>
+    </section>
+    <section data-page="supply" data-title="供應試算" hidden>
+      <div class="feature inset"><div><small>SUPPLY　／　01</small><h1>每週用量</h1><h2 id="coffee"></h2>
+      <label>每日杯數<input id="cups" type="number" inputmode="numeric" min="1" max="1000" value="50"></label><label>每週營業天數<select id="days"><option>7</option><option selected>6</option><option>5</option><option>4</option></select></label><label>每杯使用<select id="grams"><option value="16">16 g</option><option value="18" selected>18 g</option><option value="20">20 g</option></select></label></div>
+      <div><div class="plate c" role="img" aria-label="烘焙豆批發包裝"></div><p id="need" aria-live="polite"></p><button class="cta" id="make">建立備貨單 →</button></div></div>
+    </section>
+    <section data-page="sheet" data-title="備貨單" hidden>
+      <div class="inset"><small>WHOLESALE　/　PLAN</small><h1>每週備貨單</h1><div id="order"><p>先從供應試算建立一份示範備貨單。</p></div><a class="alt" href="#supply">修改用量</a> <button class="cta" data-print hidden>列印備貨單</button><p>僅供內部規劃。每包 1 公斤，未計入試機損耗。此網站不會寄出訂單。</p></div>
+    </section>
+  </main>
+  <footer>Ember & Co.　／　餘燼烘焙所　・　批發示範型錄<a href="#home">回到烘焙所 ↑</a></footer>
+</body>
+</html>

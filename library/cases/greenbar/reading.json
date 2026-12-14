@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「greenbar」的「節點」。"
+  },
+  "gpu-load": {
+    "anchor": "high=!high",
+    "how": "開啟高負載篩選。"
+  },
+  "gpu-drain": {
+    "anchor": "pool+=jobs[i]",
+    "how": "開啟 gpu-a01，進入排程並暫停接單。"
+  },
+  "gpu-pull": {
+    "anchor": "jobs[i]++",
+    "how": "由 gpu-a02 領取一項。"
+  }
+}

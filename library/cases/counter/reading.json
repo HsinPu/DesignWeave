@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「麥角」的「點餐台」。"
+  },
+  "pos-add": {
+    "anchor": "const due=",
+    "how": "點巧克力酥，再勾選紙袋。"
+  },
+  "cash-short": {
+    "anchor": "const diff=cash",
+    "how": "前往收款，選 100 元。"
+  },
+  "pos-receipt": {
+    "anchor": "sales.push",
+    "how": "選 500 元並確認模擬收款。"
+  }
+}

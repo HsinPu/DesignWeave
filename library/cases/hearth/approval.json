@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 11,
+        "test": "hearth"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "hearth",
+    "images": {
+      "lock-reader/1440x900.png": "8a6b87b6f58137a92289ee3463eac2d5ff7559283221e1643a8d50768921bacc",
+      "lock-reader/390x844.png": "327fe9bbd7624a38b76778102be225a72cef24c2f9c84a018a9bf2aca4c1023c",
+      "reader-pin/1440x900.png": "a034d4a136c0f62c7bb9aa13ceccd17ffc854c84587b6b2da03a598baeec43a7",
+      "reader-pin/390x844.png": "5e1402022a00afab7fa4d9375e14ca6a84a019c9e8eeb0707dee0fa8ff26227e",
+      "select-reader/1440x900.png": "63848a766560ea281158c484cd0241ee9359a5b69c9582758d501081c8cba7d9",
+      "select-reader/390x844.png": "327fe9bbd7624a38b76778102be225a72cef24c2f9c84a018a9bf2aca4c1023c",
+      "start/1440x900.png": "c0771fd90afecccd978742f4ac0ee7e6c7f10e125bcc752cbaebfcb85ca6c2f6",
+      "start/390x844.png": "4f3a2dc5de774b27cc5eb7b8c529b11673e0ad52f49608ff5e28d310a9a28596"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "b24b0c1cabc2aff6f60197090adc413f3e4fc9c7eee8182ba00226f273c528d3",
+    "version": "1.0.1"
+  },
+  "reviewer": "Codex - reviewed matching Chromium desktop and mobile screenshots"
+}

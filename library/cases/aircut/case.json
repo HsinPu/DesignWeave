@@ -1,0 +1,113 @@
+{
+  "avoidWhen": "需要操作真實音訊、語音辨識或播放輸出。",
+  "check": "check.json",
+  "design": {
+    "layout": "分色波形下方放逐字稿，側邊為節目封面與長度。",
+    "motion": "點示意波形定位句子，剪除後重算總長。",
+    "palette": "橘紅與松綠標記主持人和來賓。",
+    "reason": "原稿保留刪除線，剪後順序在獨立編排頁查核。",
+    "spacing": "手機將時長摘要濃縮為逐字稿前的橫列。",
+    "type": "標題採印刷襯線，時間使用等寬字。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "transcript-cut",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "aircut",
+  "industry": "podcast",
+  "locale": "zh-Hant-TW",
+  "page": "production",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "訪談原稿共有六段、兩分十八秒。",
+      "id": "start",
+      "patterns": [
+        "transcript-cut"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "aircut"
+    },
+    {
+      "actions": [
+        "trim-talk"
+      ],
+      "assert": [
+        "text",
+        "#duration",
+        "02:06"
+      ],
+      "expect": "剪除第二段收音調整，剩兩分六秒。",
+      "id": "trim-talk",
+      "patterns": [
+        "trim-talk-view"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "aircut"
+    },
+    {
+      "actions": [
+        "reorder-talk"
+      ],
+      "assert": [
+        "text",
+        "#sequence .item:first-child b",
+        "最早的聲音"
+      ],
+      "expect": "把第三段的提問移到片頭。",
+      "id": "reorder-talk",
+      "patterns": [
+        "reorder-talk-view"
+      ],
+      "source": "app.js",
+      "step": 5,
+      "test": "aircut"
+    },
+    {
+      "actions": [
+        "talk-notes"
+      ],
+      "assert": [
+        "text",
+        "#article h2:first-child",
+        "00:00　從聲音開始"
+      ],
+      "expect": "試讀頁第一段標示自訂章節。",
+      "id": "talk-notes",
+      "patterns": [
+        "talk-notes-view"
+      ],
+      "source": "app.js",
+      "step": 9,
+      "test": "aircut"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "editorial",
+    "warm"
+  ],
+  "task": "用逐字稿剪除訪談雜句、改變敘事順序，重計章節時碼並試讀。",
+  "title": "Aircut・播客文字剪輯",
+  "useWhen": "需要透過對話文字和說話者標記安排播客粗剪。",
+  "version": "1.0.0"
+}

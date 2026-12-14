@@ -1,0 +1,26 @@
+{
+  "files": ["examples/beacon/index.html", "examples/beacon/style.css", "examples/beacon/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "beacon",
+      "path": "examples/beacon/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "[data-state=\"2\"]"],
+        ["count", ".node", 2],
+        ["click", ".node[data-host=\"1\"]"],
+        ["text", "#profile h2", "db-tpe-01"],
+        ["count", "#history .chart", 4],
+        ["click", "[data-page=\"node\"] a.cta"],
+        ["click", "#alerts button:first-of-type >> nth=0"],
+        ["text", "#open", "待確認 2 筆"],
+        ["click", ".brand"],
+        ["click", "#next"],
+        ["text", "#time", "17:20 取樣"]
+      ]
+    }
+  ]
+}

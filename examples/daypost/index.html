@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Daypost · 郵件驗證碼</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Daypost 郵件驗證碼 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path fill="#ff664a" stroke="currentColor" stroke-width="2.4" d="M1 5h30v22H1zM1 5l15 13L31 5"/></svg>Daypost</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">收信登入</a>
+      <a href="#code">輸入驗證碼</a>
+      <a href="#letters">我的信箱</a>
+      <a href="#help">登入說明</a>
+    </nav>
+
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="art"><svg role="img" aria-label="飛越信封的藍色郵差鳥" viewBox="0 0 500 350"><circle cx="234" cy="174" r="161" fill="#ffb534"/><path d="M14 284q112-110 151-30t231 29q106-47 68-164" fill="none" stroke="#151f39" stroke-width="4" stroke-dasharray="10 9"/>
+      <g stroke="#151f39" stroke-linejoin="round" stroke-width="6"><path fill="#3767fc" d="M56 141l104 8q92-162 176-99 63 51 5 145-43 76-201 20L75 239l14-35-42-5 37-24z"/><path fill="#fff9dd" d="M143 168q88-65 105-88 49-64 92-19 45 66-14 134-34 46-148 25z"/><path fill="#3767fc" d="M253 129Q116-10 114 54q0 16 28 38Q37 42 87 108q52 85 154 70"/>
+      <path fill="#fb5b42" d="M349 86l57 6-56 31z"/><circle cx="313" cy="85" r="6"/><path fill="none" d="M279 111q6 11 16 0"/>
+      <g transform="translate(231 161) rotate(12)"><rect width="202" height="125" rx="8" fill="#fff"/><path fill="#f35a40" d="M2 5l100 76 98-76z"/><path fill="none" d="M2 120l72-58m51 0 75 58"/><circle cx="102" cy="75" r="19" fill="#ffc831"/></g></g>
+      <path fill="#151f39" d="M437 33l6 22 22 5-22 6-6 22-6-22-22-6 22-5zM108 269l6 16 16 6-16 6-6 16-6-16-16-6 16-6z"/></svg><p>Good mail,<br>good day<span>!</span></p></div>
+      <div class="ticket"><small>一封信，兩步驟　 /　 01</small><h1>收信，登入！</h1><p>選一個示範信箱，領取六位數登入碼。</p>
+      <label for="recipient">電子信箱</label><select id="recipient"><option>morning@example.test</option><option>late@example.test</option></select>
+      <button class="action" id="send">取得驗證碼　→</button><p>只在本頁模擬收信，不會寄出郵件。</p><a href="#help">收不到信？</a></div>
+    </section>
+    <section data-page="code" data-title="輸入驗證碼" hidden>
+      <div class="ticket"><small>一封信，兩步驟　 /　 02</small><h1>查看你的信</h1><p id="sent">先回登入頁，選擇示範信箱。</p><form id="verify" hidden autocomplete="off"><label for="otp">六位數示範碼</label><input id="otp" aria-describedby="error" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="000000"><p class="error" id="error" aria-live="polite"></p>
+      <button class="action">驗證並登入</button><button type="button" id="again">重發驗證碼</button></form><a href="#home">改選信箱</a></div>
+    </section>
+    <section data-page="letters" data-title="我的信箱" hidden>
+      <div class="ticket"><small>INBOX　/　DAYPOST</small><h1>我的信箱</h1><p id="account"></p><div id="mailbox" hidden><details><summary>今天的第一封信</summary><p>一杯熱茶，一個可以看雲的窗邊座位。今天也留一點時間給自己。</p></details><button id="leave" class="action">登出</button></div><a href="#home">前往登入</a></div>
+    </section>
+    <section data-page="help" data-title="登入說明" hidden>
+      <div class="ticket"><small>HELP DESK</small><h1>登入說明</h1><details open><summary>在哪裡收信？</summary><p>這是離線示範。選擇信箱後，六位數驗證碼就會出現在輸入頁的收件人下方。</p></details><details><summary>重新取得後用哪一組？</summary><p>只有最新一組驗證碼可用。登入成功後要再登入，需要重新領取。</p></details><a href="#home">回去收信 →</a></div>
+    </section>
+  </main>
+  <footer>Daypost　／　僅供離線體驗<a href="#home">回到收信登入 ↑</a></footer>
+</body>
+</html>

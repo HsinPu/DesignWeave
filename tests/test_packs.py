@@ -53,6 +53,16 @@ class InstallTests(unittest.TestCase):
         source = self.zip if verb in ("preview", "install", "upgrade") else None
         return manage(verb, self.project, source, self.root)
 
+    def test_archive_and_expanded_limits_are_enforced_before_installation(self):
+        for limit, reason in [("MAX_ARCHIVE_BYTES", "Unsafe file"),
+                              ("MAX_CONTENT_BYTES", "Too much content"),
+                              ("MAX_FILES", "Too much content")]:
+            with self.subTest(limit=limit), patch("tools.cases." + limit, 1):
+                with self.assertRaisesRegex(ValueError, reason):
+                    self.action("install")
+                self.assertFalse(self.active.exists())
+        self.assertEqual(self.action("install")["status"], "matched")
+
     def test_sibling_paths_and_indirect_files(self):
         sibling = self.root / ".." / self.project.name
         archive = self.root / ".." / self.zip.name

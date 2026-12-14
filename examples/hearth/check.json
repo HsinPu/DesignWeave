@@ -1,0 +1,26 @@
+{
+  "files": ["examples/hearth/index.html", "examples/hearth/style.css", "examples/hearth/app.js", "examples/hearth/hero.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "hearth",
+      "path": "examples/hearth/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", ".profiles [data-profile=\"1\"]"],
+        ["text", "#tip", "示範 PIN　4242　·　請勿使用真實資料"],
+        ["click", "[data-key=\"4\"]"],
+        ["click", "[data-key=\"2\"]"],
+        ["click", "[data-key=\"4\"]"],
+        ["click", "[data-key=\"2\"]"],
+        ["text", "#book", "《山徑手札》"],
+        ["click", "#next"],
+        ["text", "#page", "2 / 3"],
+        ["click", "#lock"],
+        ["visible", "#pad"]
+      ]
+    }
+  ]
+}

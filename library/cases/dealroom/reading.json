@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Dealroom」的「產品介紹」。"
+  },
+  "deal-phase": {
+    "anchor": "$('#list').innerHTML",
+    "how": "點漏斗的提案。"
+  },
+  "deal-note": {
+    "anchor": "leads[current][3]=",
+    "how": "開啟一月花藝，改為議價並填下次跟進。"
+  },
+  "deal-forecast": {
+    "anchor": "const weighted=",
+    "how": "從更新頁開啟預測。"
+  }
+}

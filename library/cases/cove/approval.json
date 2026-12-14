@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 13,
+        "test": "cove"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "cove",
+    "images": {
+      "login-error/1440x900.png": "08e6e4fbc8158e9f85e336c9b64255f669d85d246679dd5d7ca7d9e2a3b9572f",
+      "login-error/390x844.png": "ab9697cd56ae52f268a742280e5313d07cd4d3c0e7d2458575082e47a40a8a06",
+      "member-home/1440x900.png": "4adefbb159965ccae5f0454e732ff47d94ccbf7fdd931e5d1531f3f35562abf2",
+      "member-home/390x844.png": "e79dc8995e6c6dccf5796977a6ac0f2267da39c1b5bb58dddaea73c2275c5de5",
+      "reset-password/1440x900.png": "06ceced0f757b610925193ef2c41371b55b7945305752f63236fa5fb88f4ecd3",
+      "reset-password/390x844.png": "1b53ad4332fc97d2312cdbe8528cc3563f6390b585a6679f51e6e401d06629cf",
+      "show-password/1440x900.png": "4fc28d353cc301c3e4163c3b17b21ddb927fec6819f134cf41bb8c294b513414",
+      "show-password/390x844.png": "25ffccbdb9510a728d3b2396464bf295912fe4e61d93004b29446ded134e53f0",
+      "start/1440x900.png": "e0cd0cf395be2ee6f0ed08e9f7c2dded9b653484c6ab80032b08a83f3702b0c2",
+      "start/390x844.png": "2208b2d6fc987c68e79d2619f610c6854a65192180c05607399274c137feef50"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "0107d6910caead2aa52fff54d67e383ba0ffedab42d5fc731942296f0ffc2e67",
+    "version": "1.0.1"
+  },
+  "reviewer": "Codex - reviewed matching Chromium desktop and mobile screenshots"
+}

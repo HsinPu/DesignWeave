@@ -1,0 +1,116 @@
+{
+  "avoidWhen": "需要即時 GPS、真實路況與導航。",
+  "check": "check.json",
+  "design": {
+    "layout": "動態車隊照片底部排大字，下接里程摘要。",
+    "motion": "切換路線會重繪剖面，配速帶到騎乘卡。",
+    "palette": "橘紅、煤黑和灰白構成高對比底。",
+    "reason": "休息時間與騎乘分鐘分列，方便核對估算。",
+    "spacing": "窄螢幕保留剖面全寬和時間讀值。",
+    "type": "緊縮斜體數字呼應單車行進方向。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "sunday-cycling",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "hero.webp"
+  ],
+  "id": "pedal",
+  "industry": "cycle-club",
+  "locale": "zh-Hant-TW",
+  "page": "brand",
+  "rights": {
+    "credits": [
+      "hero.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "週日騎乘入口和集合摘要可見。",
+      "id": "start",
+      "patterns": [
+        "sunday-cycling"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "pedal"
+    },
+    {
+      "actions": [
+        "cycle-profile"
+      ],
+      "assert": [
+        "text",
+        "#height",
+        "36 km　／　海拔 235 m"
+      ],
+      "expect": "山線環道中段 36 公里為 235 公尺。",
+      "id": "cycle-profile",
+      "patterns": [
+        "cycle-profile-view"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "pedal"
+    },
+    {
+      "actions": [
+        "cycle-pace"
+      ],
+      "assert": [
+        "text",
+        "#eta",
+        "10:30"
+      ],
+      "expect": "以 24 公里時速騎 72 公里並休息半小時，抵達時間為 10:30。",
+      "id": "cycle-pace",
+      "patterns": [
+        "cycle-pace-view"
+      ],
+      "source": "app.js",
+      "step": 7,
+      "test": "pedal"
+    },
+    {
+      "actions": [
+        "cycle-checklist"
+      ],
+      "assert": [
+        "text",
+        "#packed",
+        "準備完成 1 / 3"
+      ],
+      "expect": "騎乘卡記下勾選數。",
+      "id": "cycle-checklist",
+      "patterns": [
+        "cycle-checklist-view"
+      ],
+      "source": "app.js",
+      "step": 10,
+      "test": "pedal"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "cinematic",
+    "editorial"
+  ],
+  "task": "挑單車路線、查剖面海拔、依時速和休息估抵達時間，再勾選騎乘卡。",
+  "title": "PEDAL・週日自由車隊",
+  "useWhen": "運動社群以跟拍和精簡數字銜接路線規劃。",
+  "version": "1.0.0"
+}

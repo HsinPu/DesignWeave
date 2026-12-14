@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 9,
+        "test": "clayroom"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "clayroom",
+    "images": {
+      "kiln-pick/1440x900.png": "bad169d515dc6771323d775f14ac5625458d7ff47a8213c5f3ed1ba34f6eb80f",
+      "kiln-pick/390x844.png": "5162b45226dbca8f8c9dc00322c3de47194ead6ce3a32908bb5d72cc3e807cd1",
+      "kiln-ticket/1440x900.png": "6e61557d3e72d2df1dc17ba8730b01723cb29f748ceb5820a1f6b34a5f0181a9",
+      "kiln-ticket/390x844.png": "78fa1970ac8b300e4fd89f5d0d84becce3069c97d73c89280b31d1770ef72952",
+      "kiln-time/1440x900.png": "883a17d64db199c82e97307ea63249e1db3f430d4be20405178a70789b064076",
+      "kiln-time/390x844.png": "d98c75603e8c28c4c4b4ad72d8975ea0d9b71fc205908060134a35ebe8552352",
+      "start/1440x900.png": "ff571cc80193184c2ad63b7482634e6d52055908e06c25030505eefdb657b40b",
+      "start/390x844.png": "e38687fde69a1ff1e856d0c75a6628a2398c6e0fd053a371fe5d99627720bd36"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "ceb44e5a279a39b0e78c4460285828f34fe32b5d3fbc51d5828f504a3923523b",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

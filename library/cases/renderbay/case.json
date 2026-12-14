@@ -1,0 +1,116 @@
+{
+  "avoidWhen": "需要真正派工、影片編碼、影格檔或背景執行。",
+  "check": "check.json",
+  "design": {
+    "layout": "作品以兩欄圖卡陳列，右欄列出工作站及最近操作。",
+    "motion": "每次推進最多二十格，完成會釋放工作站。",
+    "palette": "淺灰工作區、群青進度和四種文字狀態。",
+    "reason": "透過暫停、排隊、接手的差別，讓資源分派可追溯。",
+    "spacing": "手機維持完整操作列，工作站移至圖卡下方。",
+    "type": "用等寬數字顯示影格數，另列整數百分比。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "render-queue",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "plates.webp"
+  ],
+  "id": "renderbay",
+  "industry": "animation-studio",
+  "locale": "zh-Hant-TW",
+  "page": "production",
+  "rights": {
+    "credits": [
+      "plates.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "四個作品分別處於渲染、暫停、等待與完成。",
+      "id": "start",
+      "patterns": [
+        "render-queue"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "renderbay"
+    },
+    {
+      "actions": [
+        "render-resume"
+      ],
+      "assert": [
+        "text",
+        "#allocation .machine:last-child span",
+        "Plush / 絨 · 剩 44 格"
+      ],
+      "expect": "暫停的絨球專案接上第二台工作站。",
+      "id": "render-resume",
+      "patterns": [
+        "render-resume-view"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "renderbay"
+    },
+    {
+      "actions": [
+        "render-progress"
+      ],
+      "assert": [
+        "text",
+        "#allocation .machine:first-child span",
+        "Mint / 晶 · 剩 100 格"
+      ],
+      "expect": "結完成後由晶接手第一台工作站。",
+      "id": "render-progress",
+      "patterns": [
+        "render-progress-view"
+      ],
+      "source": "app.js",
+      "step": 5,
+      "test": "renderbay"
+    },
+    {
+      "actions": [
+        "render-frames"
+      ],
+      "assert": [
+        "text",
+        "#caption",
+        "Plush / 絨　76 / 80 格"
+      ],
+      "expect": "絨球有 76 格完成、4 格待算。",
+      "id": "render-frames",
+      "patterns": [
+        "render-frames-view"
+      ],
+      "source": "app.js",
+      "step": 7,
+      "test": "renderbay"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "light",
+    "dense"
+  ],
+  "task": "管理四個三維作品的影格進度、暫停與恢復分派，查看兩台工作站的負載。",
+  "title": "Renderbay・算圖佇列",
+  "useWhen": "需要縮圖辨認專案，從等待清單追蹤到完成。",
+  "version": "1.0.0"
+}

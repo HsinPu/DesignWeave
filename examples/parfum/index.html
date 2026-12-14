@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Miette · 花信香水</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Miette 花信香水 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path d="M16 16C-14-4 38-4 16 16C46-4 30 44 16 16C12 50-16 7 16 16Z"/></svg>Miette</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">花信</a>
+      <a href="#notes">香調</a>
+      <a href="#gift">禮物包裝</a>
+      <a href="#card">我的卡片</a>
+    </nav>
+    <small>EAU DE PARFUM</small>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="spread"><img src="hero.webp" alt="粉紅石台上的花信香水、玉蘭花和一捲橘皮"><div><small>COLLECTION　N° 03</small><h1>Fleur<br><i>du jour</i></h1><h3>花 信　／　淡 香 精</h3><p>揉一小片橘皮，等一朵玉蘭。<br>一封用香氣寫下的短箋。</p><a class="cta" id="read" href="#notes">遇見三段香氣　→</a></div></div>
+      <div class="inset story"><svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor"><ellipse cx="100" cy="55" rx="24" ry="44" transform="rotate(0 100 100)"/><ellipse cx="100" cy="55" rx="24" ry="44" transform="rotate(30 100 100)"/><ellipse cx="100" cy="55" rx="24" ry="44" transform="rotate(60 100 100)"/><ellipse cx="100" cy="55" rx="24" ry="44" transform="rotate(90 100 100)"/><ellipse cx="100" cy="55" rx="24" ry="44" transform="rotate(120 100 100)"/><ellipse cx="100" cy="55" rx="24" ry="44" transform="rotate(150 100 100)"/><ellipse cx="100" cy="55" rx="24" ry="44" transform="rotate(180 100 100)"/><ellipse cx="100" cy="55" rx="24" ry="44" transform="rotate(210 100 100)"/><ellipse cx="100" cy="55" rx="24" ry="44" transform="rotate(240 100 100)"/><ellipse cx="100" cy="55" rx="24" ry="44" transform="rotate(270 100 100)"/><ellipse cx="100" cy="55" rx="24" ry="44" transform="rotate(300 100 100)"/><ellipse cx="100" cy="55" rx="24" ry="44" transform="rotate(330 100 100)"/></svg><div><h2>寫給一個人的花季。</h2><p>挑選容量和緞帶，附上一句話。禮物上多一點，只有你們知道的意思。</p><a href="#gift">準備一份禮物 ↗</a></div></div>
+    </section>
+    <section data-page="notes" data-title="香調" hidden>
+      <div class="inset story"><div class="pyramid"><button data-note="0">前調</button><button data-note="1">中調</button><button data-note="2">後調</button></div><div><small>OLFACTORY NOTES</small><h2 id="noteTitle" aria-live="polite"></h2><p id="noteDetail"></p><a id="wrap" href="#gift" class="cta">包成禮物 →</a></div></div>
+    </section>
+    <section data-page="gift" data-title="禮物包裝" hidden>
+      <div class="inset story"><div><small>GIFT ATELIER</small><h2>包一束香</h2><label>容量　<select id="volume"><option>10 ml</option><option selected>30 ml</option><option>50 ml</option></select></label><p>緞帶</p><div class="row"><button data-band="0" class="alt"><i></i>酒紅</button><button data-band="1" class="alt"><i></i>金杏</button><button data-band="2" class="alt"><i></i>苔綠</button></div><label for="message">卡片短句（最多 42 字）</label><input id="message" maxlength="42" value="願每個早晨，都開一朵花。"><p id="price" aria-live="polite"></p><a class="cta" href="#card" id="view">打開卡片 ↗</a></div><div class="box"><b>Miette</b><span id="bottle"></span></div></div>
+    </section>
+    <section data-page="card" data-title="我的卡片" hidden>
+      <div class="inset center"><article><svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor"><ellipse cx="100" cy="55" rx="24" ry="44" transform="rotate(0 100 100)"/><ellipse cx="100" cy="55" rx="24" ry="44" transform="rotate(30 100 100)"/><ellipse cx="100" cy="55" rx="24" ry="44" transform="rotate(60 100 100)"/><ellipse cx="100" cy="55" rx="24" ry="44" transform="rotate(90 100 100)"/><ellipse cx="100" cy="55" rx="24" ry="44" transform="rotate(120 100 100)"/><ellipse cx="100" cy="55" rx="24" ry="44" transform="rotate(150 100 100)"/><ellipse cx="100" cy="55" rx="24" ry="44" transform="rotate(180 100 100)"/><ellipse cx="100" cy="55" rx="24" ry="44" transform="rotate(210 100 100)"/><ellipse cx="100" cy="55" rx="24" ry="44" transform="rotate(240 100 100)"/><ellipse cx="100" cy="55" rx="24" ry="44" transform="rotate(270 100 100)"/><ellipse cx="100" cy="55" rx="24" ry="44" transform="rotate(300 100 100)"/><ellipse cx="100" cy="55" rx="24" ry="44" transform="rotate(330 100 100)"/></svg><small>MIETTE　／　N° 03</small><h2 id="words"></h2><b id="summary"></b></article><div class="row no-print"><a href="#gift" class="alt">改短句</a><button class="cta" data-print>列印卡片</button></div></div>
+    </section>
+  </main>
+  <footer>Miette　／　香氛禮物試作 · 不成立訂單<a href="#home">回到花信 ↑</a></footer>
+</body>
+</html>

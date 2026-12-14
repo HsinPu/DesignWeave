@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 9,
+        "test": "lenslab"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "lenslab",
+    "images": {
+      "lens-layers/1440x900.png": "56097cb57e2e97f573648d386f0985d3c285ebe83f21eed90f70434a9f62f750",
+      "lens-layers/390x844.png": "2938b51fed85ab4ae26899d9ca25377fa676944fab96650ef29c02ca9a0dac56",
+      "lens-sample/1440x900.png": "3692173498a6a917dec510397183b7e018bb21adc0ae5b21678fa4b9ff9d5ebc",
+      "lens-sample/390x844.png": "277f759d2d64b0205461cde87d60110df3a9511fb8ef0a4e03a24b11f7d1b3e6",
+      "select-optics/1440x900.png": "bd05eae7adb0de3ba583fb3bcc1526eeb18472f4ce35dca17090ae570ec0e3a8",
+      "select-optics/390x844.png": "9ad673d136a7a37e51b3a4896c16803c657fed2354137ac5a0b3198b951f1426",
+      "start/1440x900.png": "90227400efe360a1df7c6d47bb6b88f610f25fb50b657b6fb35bc5ab9a5f80cf",
+      "start/390x844.png": "920814fa1e3294724440c7a9639f59baeeff50780953b802a1d0fc917bc7108d"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "e80bb22b8011789a6fc5ac79a01d12d22ac9c1f2bea55eeb60dd696c3710f8d7",
+    "version": "1.0.1"
+  },
+  "reviewer": "Codex - reviewed matching Chromium desktop and mobile screenshots"
+}

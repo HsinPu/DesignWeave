@@ -1,0 +1,25 @@
+{
+  "files": ["examples/pedal/index.html", "examples/pedal/style.css", "examples/pedal/app.js", "examples/pedal/hero.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "pedal",
+      "path": "examples/pedal/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#start"],
+        ["click", "[data-route=\"2\"]"],
+        ["text", "#height", "36 km　／　海拔 235 m"],
+        ["click", "#plan"],
+        ["click", "[data-speed=\"24\"]"],
+        ["select", "#rest", "30"],
+        ["text", "#eta", "10:30"],
+        ["click", "#card"],
+        ["click", "article label:first-of-type input"],
+        ["text", "#packed", "準備完成 1 / 3"]
+      ]
+    }
+  ]
+}

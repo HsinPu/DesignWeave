@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Mellow」的「這一天」。"
+  },
+  "habit-day": {
+    "anchor": "$('#percent').textContent",
+    "how": "點讀書二十分鐘。"
+  },
+  "habit-week": {
+    "anchor": "function toggle",
+    "how": "切到整週，勾週三的讀書。"
+  },
+  "habit-goal": {
+    "anchor": "items.push(",
+    "how": "新增習慣，輸入伸展、睡前、三天並加入。"
+  },
+  "habit-review": {
+    "anchor": "const counts =",
+    "how": "前往週回顧。"
+  }
+}

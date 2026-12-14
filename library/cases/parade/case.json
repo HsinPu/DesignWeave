@@ -1,0 +1,116 @@
+{
+  "avoidWhen": "需要 GPS 到訪驗證、跨裝置集章或兌換商品。",
+  "check": "check.json",
+  "design": {
+    "layout": "傾斜明信片以港景開場，三幅小景延續同一本遊記。",
+    "motion": "站點與故事同步，蓋過的印章無法重複收集。",
+    "palette": "奶油紙、藍綠海灣與朱紅印泥。",
+    "reason": "把進度、未訪地點和最後一封信放在同一本冊子。",
+    "spacing": "窄版照片在前、敘事在後，三枚章維持同排。",
+    "type": "明體故事標題和小型英文字標。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "postcard-stroll",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "plates.webp"
+  ],
+  "id": "parade",
+  "industry": "local-walk",
+  "locale": "zh-Hant-TW",
+  "page": "brand",
+  "rights": {
+    "credits": [
+      "plates.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "港景明信片和散步入口可見。",
+      "id": "start",
+      "patterns": [
+        "postcard-stroll"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "parade"
+    },
+    {
+      "actions": [
+        "port-walk"
+      ],
+      "assert": [
+        "count",
+        ".post .plate",
+        3
+      ],
+      "expect": "三個停靠點各有插畫。",
+      "id": "port-walk",
+      "patterns": [
+        "port-walk-view"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "parade"
+    },
+    {
+      "actions": [
+        "port-stamp"
+      ],
+      "assert": [
+        "text",
+        "#msg",
+        "已收下「坡上書房」紀念章。"
+      ],
+      "expect": "書房紀念章蓋下後出現回饋。",
+      "id": "port-stamp",
+      "patterns": [
+        "port-stamp-view"
+      ],
+      "source": "app.js",
+      "step": 5,
+      "test": "parade"
+    },
+    {
+      "actions": [
+        "port-letter"
+      ],
+      "assert": [
+        "visible",
+        "#letter"
+      ],
+      "expect": "收齊三枚後能讀信。",
+      "id": "port-letter",
+      "patterns": [
+        "port-letter-view"
+      ],
+      "source": "app.js",
+      "step": 11,
+      "test": "parade"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "illustrated",
+    "warm",
+    "editorial"
+  ],
+  "task": "沿海港小鎮漫遊三個插畫地點，讀短篇、蓋紀念章並解鎖來信。",
+  "title": "小港漫遊・夏日集章散步",
+  "useWhen": "地方活動以短篇圖文和集章進度鼓勵探索。",
+  "version": "1.0.0"
+}

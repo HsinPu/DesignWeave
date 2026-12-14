@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 12,
+        "test": "aurora"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "aurora",
+    "images": {
+      "polar-exposure/1440x900.png": "856b3ae4e1ae8bcf5ffc6a35b9483d6f7f7160fcf15523145364e60f76cf2e14",
+      "polar-exposure/390x844.png": "6a96c75ff1fefbadce6b01af2b46f7d7a6682229fb8910950f462043f6662cc8",
+      "polar-frames/1440x900.png": "b77bc5ddf1ebbc7ef7869c6d6b13d5f86d27b3f5f464416f9a65a91493bd6da1",
+      "polar-frames/390x844.png": "7e47c3fd2a3811b52d501042a97bab1470423bfcd1545896eeecc0813e483067",
+      "polar-night/1440x900.png": "d099231bb5723f5d3a1ccfc77b5f3d6c7a70113e612d11155cdf7edba00b74d1",
+      "polar-night/390x844.png": "0f9634977afd712d0c450a2aa7003f35b378afd68d359055b528be275b3eb363",
+      "start/1440x900.png": "112548e6e8f9b6783c3a5630969adc215f08bdcabbf8c17ce48eb215ecfa3bf7",
+      "start/390x844.png": "1248a486d7c687a9ef99377686c2b1c4267b8d17dab018e8fdf7e10fc20ba5a3"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "2447c20a73c890f269b6e82d6590eab9f941048041256052533f109407079e0c",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

@@ -1,0 +1,24 @@
+{
+  "files": ["examples/portal/index.html", "examples/portal/style.css", "examples/portal/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "portal",
+      "path": "examples/portal/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["fill", "#org", "demo"],
+        ["click", "#pick .cta"],
+        ["text", "#error", "查無此組織，請使用 north 或 arch。"],
+        ["click", "#list [data-org=\"arch\"]"],
+        ["select", "#who", "guest"],
+        ["text", "#role", "協作夥伴 · 1 項應用程式"],
+        ["click", "#consent"],
+        ["click", "#products summary"],
+        ["text", "#products p", "橋川工程 示範工作區 · 僅供檢視"]
+      ]
+    }
+  ]
+}

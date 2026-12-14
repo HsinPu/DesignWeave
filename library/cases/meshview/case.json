@@ -1,0 +1,113 @@
+{
+  "avoidWhen": "需要精確地圖、主動量測連線或切換實際路由。",
+  "check": "check.json",
+  "design": {
+    "layout": "五個區域沿弧線連到台北，旁欄呈現三台伺服器。",
+    "motion": "切換量測指標同步更新地圖與區域按鈕。",
+    "palette": "淺綠點陣與墨綠節點，橘色虛線標示異常。",
+    "reason": "異常線路與離線設備分開呈現，避免把區域問題視為全數離線。",
+    "spacing": "窄版地圖比例變高，下方放主機清單。",
+    "type": "地名搭配機場式短碼，延遲與比例使用大字。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "region-map",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "meshview",
+  "industry": "edge-cloud",
+  "locale": "zh-Hant-TW",
+  "page": "fleet",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "地圖標示新加坡延遲異常，三台主機中有一台離線。",
+      "id": "start",
+      "patterns": [
+        "region-map"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "meshview"
+    },
+    {
+      "actions": [
+        "route-loss"
+      ],
+      "assert": [
+        "text",
+        "#focus strong",
+        "2.4%"
+      ],
+      "expect": "新加坡遺失率 2.4%。",
+      "id": "route-loss",
+      "patterns": [
+        "route-loss-view"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "meshview"
+    },
+    {
+      "actions": [
+        "zone-health"
+      ],
+      "assert": [
+        "text",
+        "#servers article:first-child h2",
+        "TYO-01"
+      ],
+      "expect": "東京三台主機同步顯示。",
+      "id": "zone-health",
+      "patterns": [
+        "zone-health-view"
+      ],
+      "source": "app.js",
+      "step": 5,
+      "test": "meshview"
+    },
+    {
+      "actions": [
+        "path-latency"
+      ],
+      "assert": [
+        "text",
+        "#paths p",
+        "兩條路徑相差 22 ms"
+      ],
+      "expect": "顯示台北至東京直連與備援相差 22 ms。",
+      "id": "path-latency",
+      "patterns": [
+        "path-latency-view"
+      ],
+      "source": "app.js",
+      "step": 7,
+      "test": "meshview"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "light",
+    "split"
+  ],
+  "task": "從五個區域檢查十五台主機的在線比例、封包遺失與延遲，對照備援路徑。",
+  "title": "Meshview・區域連線地圖",
+  "useWhen": "希望用節點地圖定位跨區網路異常，查到單一主機讀值。",
+  "version": "1.0.0"
+}

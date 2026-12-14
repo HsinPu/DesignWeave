@@ -1,0 +1,116 @@
+{
+  "avoidWhen": "要真實海況判斷、即時預報或付費訂位。",
+  "check": "check.json",
+  "design": {
+    "layout": "全幅海浪把人物留在右側，活動名稱和入口落在深色浪壁。",
+    "motion": "選日期會改潮位和浪高，課程同步帶入清單。",
+    "palette": "深綠、潮汐淺綠和暖黃按鈕。",
+    "reason": "示範海況清楚標記，實際可用的打包清單獨立呈現。",
+    "spacing": "直幅把人物往上移，標題接在海面下方。",
+    "type": "細明體大字和寬間距校名並置。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "wave-school",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "hero.webp"
+  ],
+  "id": "brine",
+  "industry": "surfing",
+  "locale": "zh-Hant-TW",
+  "page": "booking",
+  "rights": {
+    "credits": [
+      "hero.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "浪管中的人物和選浪日入口同時可見。",
+      "id": "start",
+      "patterns": [
+        "wave-school"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "brine"
+    },
+    {
+      "actions": [
+        "surf-tide"
+      ],
+      "assert": [
+        "text",
+        "#reading",
+        "07:00　浪高 0.6 m · 南風"
+      ],
+      "expect": "第三天示範浪高為 0.6 公尺。",
+      "id": "surf-tide",
+      "patterns": [
+        "surf-tide-view"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "brine"
+    },
+    {
+      "actions": [
+        "surf-lesson"
+      ],
+      "assert": [
+        "text",
+        "#detail",
+        "06.08 · 個人練習 · NT$ 2,400"
+      ],
+      "expect": "個人課顯示日期和單價。",
+      "id": "surf-lesson",
+      "patterns": [
+        "surf-lesson-view"
+      ],
+      "source": "app.js",
+      "step": 6,
+      "test": "brine"
+    },
+    {
+      "actions": [
+        "surf-day"
+      ],
+      "assert": [
+        "text",
+        "#bag",
+        "還有 3 件"
+      ],
+      "expect": "勾選泳衣後還有三件。",
+      "id": "surf-day",
+      "patterns": [
+        "surf-day-view"
+      ],
+      "source": "app.js",
+      "step": 9,
+      "test": "brine"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "cinematic",
+    "light"
+  ],
+  "task": "衝浪學校以浪管攝影引導選日期、看潮位曲線，搭配教練課和出發清單。",
+  "title": "brine・潮汐浪校",
+  "useWhen": "海岸體驗活動需要把場景想像帶到選課。",
+  "version": "1.0.0"
+}

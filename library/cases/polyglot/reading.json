@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Babelly」的「產品」。"
+  },
+  "locale-switch": {
+    "anchor": "display=+e.target.dataset.lang",
+    "how": "點選日本語。"
+  },
+  "locale-token": {
+    "anchor": "tokens(target)!==",
+    "how": "開啟工作台，移除姓名變數後儲存。"
+  },
+  "locale-check": {
+    "anchor": "terms[row][lang+1]=target",
+    "how": "補回變數並儲存，在試讀頁修改姓名。"
+  }
+}

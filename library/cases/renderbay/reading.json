@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Renderbay」的「渲染佇列」。"
+  },
+  "render-resume": {
+    "anchor": "function assign()",
+    "how": "按絨球專案的恢復。"
+  },
+  "render-progress": {
+    "anchor": "j.count=Math.min",
+    "how": "連按兩次推進 20 格。"
+  },
+  "render-frames": {
+    "anchor": "function frames()",
+    "how": "開啟絨球作品的影格分布。"
+  }
+}

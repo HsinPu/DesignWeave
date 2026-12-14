@@ -1,0 +1,133 @@
+{
+  "avoidWhen": "需要解碼實際影片、自動聽打或輸出燒錄字幕的成片。",
+  "check": "check.json",
+  "design": {
+    "layout": "字幕清單旁顯示靜幀與短時間軸，表單緊貼預覽。",
+    "motion": "切換段落同步更新時碼，明確套用才進入校對。",
+    "palette": "淡薰衣草底搭深紫選取框。",
+    "reason": "匯出前預覽純文字時間碼，可及早看出重疊與空句。",
+    "spacing": "手機將影像與編輯區移至清單上方。",
+    "type": "時碼使用等寬字，雙語分行。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "caption-desk",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "plates.webp"
+  ],
+  "id": "subtext",
+  "industry": "localization-film",
+  "locale": "zh-Hant-TW",
+  "page": "production",
+  "rights": {
+    "credits": [
+      "plates.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "四段玻璃工房靜幀配有完整中英字幕與十六秒時間軸。",
+      "id": "start",
+      "patterns": [
+        "caption-desk"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "subtext"
+    },
+    {
+      "actions": [
+        "caption-overlap"
+      ],
+      "assert": [
+        "text",
+        "#message",
+        "請使用整秒，避免倒置或與相鄰字幕重疊。"
+      ],
+      "expect": "第二句的起點早於第一句的終點，提示時碼重疊。",
+      "id": "caption-overlap",
+      "patterns": [
+        "caption-overlap-view"
+      ],
+      "source": "app.js",
+      "step": 4,
+      "test": "subtext"
+    },
+    {
+      "actions": [
+        "dual-caption"
+      ],
+      "assert": [
+        "text",
+        "#message",
+        "已套用第 2 句"
+      ],
+      "expect": "第二句修改後同步預覽。",
+      "id": "dual-caption",
+      "patterns": [
+        "dual-caption-view"
+      ],
+      "source": "app.js",
+      "step": 9,
+      "test": "subtext"
+    },
+    {
+      "actions": [
+        "clip-language"
+      ],
+      "assert": [
+        "text",
+        "#demo .caption",
+        "Light flows through glass."
+      ],
+      "expect": "只顯示修訂後的英文字幕。",
+      "id": "clip-language",
+      "patterns": [
+        "clip-language-view"
+      ],
+      "source": "app.js",
+      "step": 12,
+      "test": "subtext"
+    },
+    {
+      "actions": [
+        "webvtt-file"
+      ],
+      "assert": [
+        "visible",
+        "#vtt"
+      ],
+      "expect": "匯出頁顯示四句英文字軌。",
+      "id": "webvtt-file",
+      "patterns": [
+        "webvtt-file-view"
+      ],
+      "source": "app.js",
+      "step": 15,
+      "test": "subtext"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "light",
+    "split"
+  ],
+  "task": "校對中英字幕、修正時碼重疊、設定預覽語言，下載 WebVTT。",
+  "title": "Subtext・雙語字幕室",
+  "useWhen": "編輯固定時間軸時需要同步看靜幀、原文與翻譯。",
+  "version": "1.0.1"
+}

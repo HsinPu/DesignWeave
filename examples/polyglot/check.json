@@ -1,0 +1,26 @@
+{
+  "files": ["examples/polyglot/index.html", "examples/polyglot/style.css", "examples/polyglot/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "polyglot",
+      "path": "examples/polyglot/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "[data-lang=\"2\"]"],
+        ["text", "#welcome", "こんにちは、小佳さん！"],
+        ["click", ".poster a"],
+        ["fill", "#target", "ようこそ！"],
+        ["click", "#save"],
+        ["text", "#status", "請填寫譯文並保留原文變數 {name}。"],
+        ["fill", "#target", "{name}さん、ようこそ！"],
+        ["click", "#save"],
+        ["click", "[data-page=\"editor\"] .alt"],
+        ["fill", "#user", "美月"],
+        ["text", "#demo b", "美月さん、ようこそ！"]
+      ]
+    }
+  ]
+}

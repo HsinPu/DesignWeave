@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Keyring」的「登入」。"
+  },
+  "choose-passkey": {
+    "anchor": "device=e.target.textContent",
+    "how": "選通行密鑰，再選工作手機。"
+  },
+  "passkey-cancel": {
+    "anchor": "已取消，可重試",
+    "how": "取消裝置驗證。"
+  },
+  "backup-login": {
+    "anchor": "unlock('備用碼')",
+    "how": "改用第一組備用碼。"
+  },
+  "used-code": {
+    "anchor": "if(used.has",
+    "how": "鎖定後再次選用同一組備用碼。"
+  }
+}

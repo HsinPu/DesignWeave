@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cove · 旅人會員登入</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Cove 旅人會員登入 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 28V15a12 12 0 0 1 24 0v13zM4 21q4-4 12 0t12 0M10 19a6 6 0 0 1 12 0"/></svg>Cove</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">旅人登入</a>
+      <a href="#recover">找回密碼</a>
+      <a href="#post">示範信箱</a>
+      <a href="#stay">我的旅程</a>
+    </nav>
+
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="photo"><img src="hero.webp" alt="石灰色拱門望向海灣與遠方白帆"><span>CASA DEL MAR　　/　　01</span><p>Slow days<br><i>by the sea.</i></p></div>
+      <div class="entry"><form id="sign" autocomplete="off" novalidate>
+      <small>MEMBERS　/　01</small><h1>好久不見。</h1><p>登入後，繼續安排你的海岸假期。</p>
+      <label for="mail">電子信箱</label><input type="email" id="mail" value="guest@example.test" readonly>
+      <div class="row"><label for="secret">密碼</label><a href="#recover">忘記密碼？</a></div>
+      <div class="reveal"><input type="password" id="secret" placeholder="輸入示範密碼" autocomplete="off" maxlength="32" aria-describedby="hint err"><button id="eye" aria-label="顯示密碼" aria-pressed="false" type="button"><svg aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12 12 28 2 12m7 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg></button></div>
+      <p class="error" id="err" role="alert" aria-live="assertive"></p><button type="submit" class="primary">登入 <svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+      <div class="tip" id="hint">僅供本機示範，請勿輸入真實資料。<br>密碼 <b id="sample">cove28</b>　<button id="fill" type="button">帶入示範密碼</button></div></form></div>
+    </section>
+    <section data-page="recover" data-title="找回密碼" hidden>
+      <div class="paper"><small>ACCOUNT　/　RECOVERY</small><h1>找回旅人密碼</h1><p>示範信箱會收到一封重設通知。只在本頁演練，不會寄出郵件。</p><label for="address">會員信箱</label><input id="address" readonly value="guest@example.test"><button id="send" class="primary">模擬寄出重設信 <svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button><a href="#home">回到登入</a></div>
+    </section>
+    <section data-page="post" data-title="示範信箱" hidden>
+      <div class="paper"><small>MAIL　/　GUEST</small><h1>示範信箱</h1><p id="notice">暫無重設信件。</p><button class="primary" id="activate" hidden>啟用新示範密碼</button><a href="#recover">重新取得信件</a>　<a href="#home">返回登入</a></div>
+    </section>
+    <section data-page="stay" data-title="我的旅程" hidden>
+      <div class="paper"><small>COVE　/　JOURNEY</small><h1>我的旅程</h1><div id="private" hidden><h2>海灣別館　·　兩晚</h2><p>雙人海景房　／　6 月 18 至 20 日</p><p>抵達日 15:00 開放入住，在露台享用迎賓冰茶。隔天 08:30 於南側石階集合，步行前往港邊市集。</p><button class="primary" id="out">登出示範帳號</button></div><p id="locked">請先登入，查看示範行程。</p><a href="#home">回到登入</a></div>
+    </section>
+  </main>
+  <footer>COVE　 /　 TRAVELLER CLUB　　離線體驗<a href="#home">回到旅人登入 ↑</a></footer>
+</body>
+</html>

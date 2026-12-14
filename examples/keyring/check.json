@@ -1,0 +1,27 @@
+{
+  "files": ["examples/keyring/index.html", "examples/keyring/style.css", "examples/keyring/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "keyring",
+      "path": "examples/keyring/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "[data-page=\"home\"] .action"],
+        ["click", "#choices button:last-child"],
+        ["attribute", "#choices button:last-child", "aria-pressed", "true"],
+        ["click", "#cancel"],
+        ["text", "#cancelled", "已取消，可重試或使用備用碼。"],
+        ["click", "[data-page=\"verify\"] a"],
+        ["click", "[data-code=\"ORBIT-45\"]"],
+        ["text", "#session", "已透過備用碼登入。"],
+        ["click", "#lock"],
+        ["click", "[data-page=\"home\"] .soft"],
+        ["click", "[data-code=\"ORBIT-45\"]"],
+        ["visible", "#result"]
+      ]
+    }
+  ]
+}

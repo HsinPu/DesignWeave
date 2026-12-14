@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>brine · 潮汐浪校</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="brine 潮汐浪校 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path d="M0 24C11 26 5 1 26 10Q8 11 24 18C29 21 30 19 32 17V24Q26 29 18 25T0 28Z"/></svg>brine</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">海岸</a>
+      <a href="#conditions">潮汐表</a>
+      <a href="#lessons">課程</a>
+      <a href="#plan">我的浪日</a>
+    </nav>
+    <a href="#conditions" class="forecast">看浪況　↗</a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="wave"><img src="hero.webp" alt="金色晨光中，衝浪者沿碧綠的浪壁滑行"><div><small>BRINE SURF HOUSE　/　東 岸</small><h1>和海，<br>一起醒來。</h1><p>一張板，一個清晨。<br>從岸邊的第一道白浪開始。</p><a class="cta" href="#conditions" id="go">選個浪日　↗</a></div><span>01 ／ 03　清晨練習　·　模擬浪況</span></div>
+      <div class="inset coast"><div><small>OUR SESSIONS</small><h2>從沙灘到浪頭</h2></div><div><p>初次下水，或想有人陪著修正動作？團體課和個別課都包括租板，教練會在沙灘的小屋等你。</p><a href="#lessons">看看兩種課程 ↗</a></div></div>
+    </section>
+    <section data-page="conditions" data-title="潮汐表" hidden>
+      <div class="inset"><small>01　／　海岸練習日誌</small><h2>選個早晨</h2><p>教學用潮位曲線與示範浪高，非即時預報。</p><div class="row dates"><button class="alt" data-day>06.06</button><button class="alt" data-day>06.07</button><button class="alt" data-day>06.08</button></div><div class="sea"><div class="row"><b id="reading" aria-live="polite"></b><span>潮位變化　↓</span></div><svg viewBox="0 0 700 130" preserveAspectRatio="none" aria-hidden="true"><path id="curve" fill="#96dace"/><path d="M350 0v130" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/></svg><div class="row"><span>04:00</span><b>07:00</b><span>10:00</span></div></div><a class="cta" id="pick" href="#lessons">用這天選課 →</a></div>
+    </section>
+    <section data-page="lessons" data-title="課程" hidden>
+      <div class="inset"><small>02　／　SESSIONS</small><h2 id="day"></h2><div class="courses"><article><b>01　／　一起學</b><h3>初學團體班</h3><p>最多四人，120 分鐘。<br>陸上練習、白浪體驗和教練回饋。</p><button data-surf class="alt">選團體班 · NT$ 1,600</button></article><article><b>02　／　專屬指導</b><h3>個人練習</h3><p>一對一，90 分鐘。<br>依照當天目標練習並一起回看影像。</p><button data-surf class="alt">選個人課 · NT$ 2,400</button></article></div><p id="detail" role="status"></p><a href="#plan" id="view" class="cta">查看我的浪日 ↗</a></div>
+    </section>
+    <section data-page="plan" data-title="我的浪日" hidden>
+      <div class="inset coast"><div><small>03　／　SURF DAY</small><h2 id="session"></h2><p id="meet"></p><a href="#conditions">換個日子 ↗</a></div><article><h3>放進海灘袋</h3><label><input type="checkbox">　泳衣</label><label><input type="checkbox">　毛巾</label><label><input type="checkbox">　水壺</label><label><input type="checkbox">　換洗衣物</label><p id="bag" role="status"></p><a href="#lessons">修改課程 ↗</a></article></div>
+    </section>
+  </main>
+  <footer>BRINE SURF HOUSE · 示例數據，不作海況預報<a href="#home">回到海岸 ↑</a></footer>
+</body>
+</html>

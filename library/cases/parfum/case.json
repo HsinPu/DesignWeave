@@ -1,0 +1,117 @@
+{
+  "avoidWhen": "需要輸入寄送地址、結帳或精準印刷對色。",
+  "check": "check.json",
+  "design": {
+    "layout": "左側放玻璃瓶和玉蘭花，右側保留淡粉底與產品名。",
+    "motion": "切換香調更新文字，輸入短句即帶到卡片。",
+    "palette": "花瓣粉托住酒紅文字，禮盒跟隨緞帶色。",
+    "reason": "把價格留在包裝頁，卡片單獨列印不會印出金額。",
+    "spacing": "窄版保留完整瓶身，包裝移到表單前。",
+    "type": "高反差斜體與中文字以行距分層。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "perfume-gift",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "hero.webp"
+  ],
+  "id": "parfum",
+  "industry": "perfume",
+  "locale": "zh-Hant-TW",
+  "page": "product",
+  "rights": {
+    "credits": [
+      "hero.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "靜物主圖和香調入口並列。",
+      "id": "start",
+      "patterns": [
+        "perfume-gift"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "parfum"
+    },
+    {
+      "actions": [
+        "perfume-notes"
+      ],
+      "assert": [
+        "text",
+        "#noteTitle",
+        "玉蘭與玫瑰"
+      ],
+      "expect": "中調說明為玉蘭與玫瑰。",
+      "id": "perfume-notes",
+      "patterns": [
+        "perfume-notes-view"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "parfum"
+    },
+    {
+      "actions": [
+        "perfume-wrap"
+      ],
+      "assert": [
+        "text",
+        "#price",
+        "NT$ 3,380 · 含禮盒"
+      ],
+      "expect": "切換苔綠和 50 ml，金額隨容量更新。",
+      "id": "perfume-wrap",
+      "patterns": [
+        "perfume-wrap-view"
+      ],
+      "source": "app.js",
+      "step": 7,
+      "test": "parfum"
+    },
+    {
+      "actions": [
+        "perfume-letter"
+      ],
+      "assert": [
+        "text",
+        "#words",
+        "送妳一場春天。"
+      ],
+      "expect": "顯示剛填入的短句。",
+      "id": "perfume-letter",
+      "patterns": [
+        "perfume-letter-view"
+      ],
+      "source": "app.js",
+      "step": 10,
+      "test": "parfum"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "warm",
+    "split",
+    "editorial"
+  ],
+  "task": "透過香水靜物、三段香調與緞帶配色，組出可列印的個人禮物卡。",
+  "title": "Miette・花信香水",
+  "useWhen": "香氛或精品單品要展示感官故事與贈禮選項。",
+  "version": "1.0.0"
+}

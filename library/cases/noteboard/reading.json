@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Sticky」的「便利貼牆」。"
+  },
+  "sticky-draft": {
+    "anchor": "function preview",
+    "how": "寫便條，填想法並選粉。"
+  },
+  "sticky-wall": {
+    "anchor": "function draw",
+    "how": "貼到牆上。"
+  },
+  "sticky-poll": {
+    "anchor": "function votes",
+    "how": "開始投票，投給朗讀會和新想法。"
+  },
+  "sticky-rank": {
+    "anchor": "const order =",
+    "how": "查看投票結果。"
+  }
+}

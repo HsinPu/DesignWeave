@@ -1,0 +1,30 @@
+{
+  "files": ["examples/subtext/index.html", "examples/subtext/style.css", "examples/subtext/app.js", "examples/subtext/plates.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "subtext",
+      "path": "examples/subtext/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#next"],
+        ["fill", "#start", "3"],
+        ["click", "#save"],
+        ["text", "#message", "請使用整秒，避免倒置或與相鄰字幕重疊。"],
+        ["fill", "#start", "4"],
+        ["fill", "#zh", "光線沿著玻璃流動。"],
+        ["fill", "#en", "Light flows through glass."],
+        ["click", "#save"],
+        ["text", "#message", "已套用第 2 句"],
+        ["click", ".preview a"],
+        ["select", "#lang", "en"],
+        ["text", "#demo .caption", "Light flows through glass."],
+        ["click", "[data-page=\"style\"] a"],
+        ["click", "[data-page=\"home\"] .head a"],
+        ["visible", "#vtt"]
+      ]
+    }
+  ]
+}

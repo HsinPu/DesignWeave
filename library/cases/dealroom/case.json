@@ -1,0 +1,113 @@
+{
+  "avoidWhen": "需要串接公司通訊錄或使用真實營收資料。",
+  "check": "check.json",
+  "design": {
+    "layout": "產品首頁以四色階段條開啟清單，商機資料與編輯表單分欄。",
+    "motion": "從漏斗開啟清單自動帶入階段，存檔才重算預測。",
+    "palette": "蜜桃底與酒紅色漏斗，階段由淡粉到橙黃。",
+    "reason": "並列原始金額與示範機率，讓人知道預測增減原因。",
+    "spacing": "手機漏斗置於產品介紹之後，保留完整階段按鈕。",
+    "type": "醒目粗標搭配斜體提問及襯線金額。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "crm-funnel",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "dealroom",
+  "industry": "crm",
+  "locale": "zh-Hant-TW",
+  "page": "saas",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "首頁提供八筆商機的入口，依四個階段顯示件數。",
+      "id": "start",
+      "patterns": [
+        "crm-funnel"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "dealroom"
+    },
+    {
+      "actions": [
+        "deal-phase"
+      ],
+      "assert": [
+        "count",
+        "#list a",
+        2
+      ],
+      "expect": "提案清單只列出兩家公司。",
+      "id": "deal-phase",
+      "patterns": [
+        "deal-phase-view"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "dealroom"
+    },
+    {
+      "actions": [
+        "deal-note"
+      ],
+      "assert": [
+        "text",
+        "#status",
+        "已更新 議價"
+      ],
+      "expect": "一月花藝更新至議價並保存下一步。",
+      "id": "deal-note",
+      "patterns": [
+        "deal-note-view"
+      ],
+      "source": "app.js",
+      "step": 7,
+      "test": "dealroom"
+    },
+    {
+      "actions": [
+        "deal-forecast"
+      ],
+      "assert": [
+        "text",
+        "#summary .record:nth-child(3) strong",
+        "NT$ 92,000"
+      ],
+      "expect": "議價商機合計十一萬五千元，加權為九萬二千元。",
+      "id": "deal-forecast",
+      "patterns": [
+        "deal-forecast-view"
+      ],
+      "source": "app.js",
+      "step": 9,
+      "test": "dealroom"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "warm",
+    "split"
+  ],
+  "task": "從銷售漏斗選取商機，更新客戶階段和備註，確認季度加權預測。",
+  "title": "Dealroom・銷售漏斗",
+  "useWhen": "希望 SaaS 首頁就能直接進入對應的業務資料。",
+  "version": "1.0.0"
+}

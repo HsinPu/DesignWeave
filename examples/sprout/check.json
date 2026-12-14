@@ -1,0 +1,25 @@
+{
+  "files": ["examples/sprout/index.html", "examples/sprout/style.css", "examples/sprout/app.js", "examples/sprout/plates.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "sprout",
+      "path": "examples/sprout/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#browse"],
+        ["click", "[data-kind=\"香草\"]"],
+        ["count", "#floraGrid article:not([hidden])", 2],
+        ["click", "#pack-1"],
+        ["click", "[data-kind=\"花卉\"]"],
+        ["click", "#pack-2"],
+        ["click", "#bag"],
+        ["count", "#bagList .row", 2],
+        ["click", "#claim"],
+        ["text", "#bring", "請準備 2 包種子，到現場交換。"]
+      ]
+    }
+  ]
+}

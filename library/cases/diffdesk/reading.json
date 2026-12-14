@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Diffdesk」的「比對」。"
+  },
+  "copy-decide": {
+    "anchor": "function render",
+    "how": "接受標題和保留開場，勾選只看待處理。"
+  },
+  "copy-comment": {
+    "anchor": "function notes",
+    "how": "到人物註記，填入核對建議並新增。"
+  },
+  "copy-merge": {
+    "anchor": "$('#article').append",
+    "how": "回比對後查看整合稿。"
+  },
+  "copy-undo": {
+    "anchor": "$('#undo').onclick",
+    "how": "核對修訂紀錄並復原上一步。"
+  }
+}

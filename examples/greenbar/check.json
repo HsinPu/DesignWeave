@@ -1,0 +1,23 @@
+{
+  "files": ["examples/greenbar/index.html", "examples/greenbar/style.css", "examples/greenbar/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "greenbar",
+      "path": "examples/greenbar/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#hot"],
+        ["count", ".node", 2],
+        ["click", "[data-server=\"0\"]"],
+        ["click", "[data-page=\"gpu\"] .cta"],
+        ["click", "[data-toggle=\"0\"]"],
+        ["text", "#status", "gpu-a01 移回 3 項"],
+        ["click", "[data-pull=\"1\"]"],
+        ["text", "#status", "gpu-a02 領取 1 項"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>麥角 · 烘焙門市收銀</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="麥角 烘焙門市收銀 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path fill="#ffb248" stroke="#703319" stroke-width="2" d="M5 28V16Q-5 3 16 3t11 13v12z"/><path d="m7 10 4 4m2-5 4 4m2-5 4 4" stroke="#703319" stroke-width="2"/></svg>麥角</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">點餐台</a>
+      <a href="#cash">現金收款</a>
+      <a href="#receipt">收據</a>
+      <a href="#sales">交班</a>
+    </nav>
+    <span class="tag">南門店　/　01</span>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="desk"><div><div class="head"><h1>今日出爐</h1><small>點選加入訂單</small></div><div id="bread"></div></div>
+      <aside class="panel"><div class="head"><h2 id="ticket"></h2><button id="empty">清空</button></div><div id="items"></div>
+      <div class="foot"><label><input type="checkbox" id="bag"> 加購紙袋　NT$ 5</label>
+      <p class="row">應收 <b id="due"></b></p><button class="cta" id="bill">前往收款 →</button></div></aside></div>
+    </section>
+    <section data-page="cash" data-title="現金收款" hidden>
+      <div class="paper"><h1>現金收款</h1><strong id="amt"></strong><p id="summary"></p>
+      <label for="paid">收到現金</label><input type="number" inputmode="numeric" id="paid" step="1" min="0" max="99999" placeholder="0">
+      <div class="row" id="keys"><button>100</button><button>500</button><button>1000</button><button>剛好</button></div>
+      <p id="balance" role="status"></p><button id="confirm" class="cta">確認模擬收款</button><a href="#home">回點餐台</a></div>
+    </section>
+    <section data-page="receipt" data-title="收據" hidden>
+      <div class="paper"><h1>麥角 · 南門店</h1><small>範例收據，僅供演練</small><div id="printout"></div><a href="#home" class="cta">下一筆交易</a><a href="#sales">查看交班報表 →</a></div>
+    </section>
+    <section data-page="sales" data-title="交班" hidden>
+      <div class="paper"><h1>本班銷售</h1><div id="report"></div><button data-print>列印交班報表</button></div>
+    </section>
+  </main>
+  <footer>BAKE COUNTER　・　離線收銀演練，不收取款項<a href="#home">回到點餐台 ↑</a></footer>
+</body>
+</html>

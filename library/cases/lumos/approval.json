@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 7,
+        "test": "lumos"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "lumos",
+    "images": {
+      "blackout/1440x900.png": "0388e42171dc1e57a883a92247a66b2841eeb8d9a48aa66d4af534d3a5d5957e",
+      "blackout/390x844.png": "942828afc32d93297d48f43987d34e9656551d7bb47f0a7c3c84c550a2f7bd6e",
+      "light-cue/1440x900.png": "c622d4d32ce7a2a0074aa31d5ddfc2ad13bffdafb53d6a27094404a312eb91c4",
+      "light-cue/390x844.png": "2e12b3cfd12982b554c84f4b2e9eefbcd828005ab00ad8c7a2d33c3ecd0a73e6",
+      "light-scene/1440x900.png": "da15c5c548d65f16d70c0c8ae643cbc7a47078828c3cea237f4067baf7b9d3fa",
+      "light-scene/390x844.png": "514e800b5ec436354e997d299d9731106c4d37f2d979b2e3c99b43cd975ea4e5",
+      "start/1440x900.png": "dc1d19f35ce110b5795e9514b9747e45edb9ade27a53f66d39ca83c0c15a1aba",
+      "start/390x844.png": "58338bf8c581c8dbbcbe5504ed189d37acd13d11c47afc6454aed07711ab9e1b"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "a25d3c7b6adaee282324a58db5473815c9895764df77c1c76c944d01c3b14168",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

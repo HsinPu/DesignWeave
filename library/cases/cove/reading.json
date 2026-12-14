@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Cove」的「旅人登入」。"
+  },
+  "login-error": {
+    "anchor": "if(!ok)",
+    "how": "填入錯誤示範密碼並登入。"
+  },
+  "show-password": {
+    "anchor": "$('#secret').type='text'",
+    "how": "帶入示範密碼並點眼睛。"
+  },
+  "member-home": {
+    "anchor": "active=true",
+    "how": "按登入開啟行程。"
+  },
+  "reset-password": {
+    "anchor": "example=example===",
+    "how": "登出後走忘記密碼、模擬寄出與啟用。"
+  }
+}

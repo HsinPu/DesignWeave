@@ -1,0 +1,132 @@
+{
+  "avoidWhen": "需要雲端同步、推播或持續跨週追蹤。",
+  "check": "check.json",
+  "design": {
+    "layout": "七日列下左側大圓環，右側五色日常清單。",
+    "motion": "點按後同步更新每日比例、週表與回顧。",
+    "palette": "杏桃底與南瓜色環，完成用勾選標示。",
+    "reason": "總完成次數與每項目標天數分開顯示，超額仍保留實數。",
+    "spacing": "手機圓環縮進摘要，週曆維持七格。",
+    "type": "襯線百分比配簡潔的時段和次數。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "week-journal",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "habitbox",
+  "industry": "routine",
+  "locale": "zh-Hant-TW",
+  "page": "workspace",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "五項生活習慣與週五的完成圓環可見。",
+      "id": "start",
+      "patterns": [
+        "week-journal"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "habitbox"
+    },
+    {
+      "actions": [
+        "habit-day"
+      ],
+      "assert": [
+        "text",
+        "#percent",
+        "80%"
+      ],
+      "expect": "勾選讀書後達到八成。",
+      "id": "habit-day",
+      "patterns": [
+        "habit-day-view"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "habitbox"
+    },
+    {
+      "actions": [
+        "habit-week"
+      ],
+      "assert": [
+        "attribute",
+        "#tick-2-2",
+        "aria-pressed",
+        "true"
+      ],
+      "expect": "補登週三讀書。",
+      "id": "habit-week",
+      "patterns": [
+        "habit-week-view"
+      ],
+      "source": "app.js",
+      "step": 5,
+      "test": "habitbox"
+    },
+    {
+      "actions": [
+        "habit-goal"
+      ],
+      "assert": [
+        "count",
+        ".task",
+        6
+      ],
+      "expect": "新增一項睡前目標，總項目六項。",
+      "id": "habit-goal",
+      "patterns": [
+        "habit-goal-view"
+      ],
+      "source": "app.js",
+      "step": 11,
+      "test": "habitbox"
+    },
+    {
+      "actions": [
+        "habit-review"
+      ],
+      "assert": [
+        "text",
+        ".goal:nth-child(3) span",
+        "5 / 5 天 ✓"
+      ],
+      "expect": "讀書五天已達目標。",
+      "id": "habit-review",
+      "patterns": [
+        "habit-review-view"
+      ],
+      "source": "app.js",
+      "step": 13,
+      "test": "habitbox"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "light",
+    "minimal"
+  ],
+  "task": "切換日期記錄習慣，到週曆補登，自訂每週目標天數並查看各天進度。",
+  "title": "Mellow・一週習慣手帳",
+  "useWhen": "個人手帳需在每日清單與整週視角之間來回。",
+  "version": "1.0.0"
+}

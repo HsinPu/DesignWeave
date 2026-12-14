@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Slotty」的「產品」。"
+  },
+  "zone-clock": {
+    "anchor": "const local=",
+    "how": "把台北滑桿移到 23。"
+  },
+  "zone-invite": {
+    "anchor": "$('#zones').innerHTML",
+    "how": "選用這個時間，改到十八日並準備邀請。"
+  },
+  "add-meeting": {
+    "anchor": "events.push",
+    "how": "選設計討論，再排入行程。"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "semanticVersion": 1,
   "actions": {
     "choose-slot": [
@@ -1107,6 +1107,921 @@
       "結案摘要",
       "resolve incident",
       "resolve alert"
+    ],
+    "fleet-health": [
+      "伺服器監控",
+      "主機監控",
+      "監控server",
+      "監控 server",
+      "server 監控",
+      "server",
+      "servers",
+      "多台伺服器",
+      "多台主機",
+      "server monitoring",
+      "server dashboard",
+      "多台 server",
+      "多機監控",
+      "伺服器狀況",
+      "管理伺服器",
+      "伺服器管理",
+      "監控伺服器",
+      "伺服器狀態",
+      "server health",
+      "server status",
+      "server fleet",
+      "server的狀況",
+      "server 的狀況",
+      "伺服器健康",
+      "管理多台伺服器",
+      "監控服務器",
+      "服務器監控"
+    ],
+    "host-trends": [
+      "CPU 用量",
+      "主機趨勢",
+      "記憶體用量",
+      "disk usage",
+      "host metrics"
+    ],
+    "host-ack": [
+      "確認主機告警",
+      "acknowledge host"
+    ],
+    "next-sample": [
+      "回放主機",
+      "監控回放",
+      "replay metrics"
+    ],
+    "sort-hosts": [
+      "主機排序",
+      "磁碟使用率",
+      "sort servers",
+      "主機清冊",
+      "server table",
+      "伺服器清冊"
+    ],
+    "pin-hosts": [
+      "勾選伺服器",
+      "pin servers"
+    ],
+    "compare-hosts": [
+      "主機比較",
+      "比較伺服器",
+      "compare hosts",
+      "compare servers",
+      "主機對照",
+      "多機比較",
+      "伺服器比較",
+      "比較主機",
+      "server comparison"
+    ],
+    "report-host": [
+      "主機回報",
+      "主機連線",
+      "host uptime"
+    ],
+    "rack-heat": [
+      "機架監控",
+      "機櫃監控",
+      "機櫃溫度",
+      "rack temperature",
+      "rack view",
+      "server rack",
+      "rack monitoring",
+      "機櫃圖"
+    ],
+    "rack-unit": [
+      "設備溫度",
+      "風扇轉速",
+      "inspect hardware"
+    ],
+    "rack-check": [
+      "伺服器巡檢",
+      "機櫃巡檢",
+      "rack checklist"
+    ],
+    "route-loss": [
+      "跨區監控",
+      "封包遺失",
+      "節點地圖",
+      "packet loss",
+      "region map",
+      "跨區主機",
+      "拓撲圖",
+      "server topology",
+      "多區監控"
+    ],
+    "zone-health": [
+      "區域主機",
+      "跨區延遲",
+      "regional servers"
+    ],
+    "path-latency": [
+      "備援路徑",
+      "路徑比較",
+      "compare latency"
+    ],
+    "gpu-load": [
+      "GPU 監控",
+      "GPU 使用率",
+      "VRAM",
+      "顯示卡監控",
+      "gpu monitoring",
+      "GPU server",
+      "GPU主機",
+      "GPU 伺服器",
+      "GPU伺服器",
+      "GPU監控",
+      "GPU 叢集"
+    ],
+    "gpu-drain": [
+      "暫停接單",
+      "運算排程",
+      "drain queue"
+    ],
+    "gpu-pull": [
+      "主機派工",
+      "GPU 排程",
+      "reassign jobs"
+    ],
+    "login-error": [
+      "登入",
+      "登入頁",
+      "登入頁面",
+      "登錄頁",
+      "帳密登入",
+      "登入失敗",
+      "login",
+      "sign in",
+      "log in",
+      "signin",
+      "login error",
+      "登入畫面",
+      "登入介面",
+      "登錄頁面",
+      "登录",
+      "sign-in",
+      "log-in",
+      "密碼登入",
+      "帳號密碼登入",
+      "username and password"
+    ],
+    "show-password": [
+      "顯示密碼",
+      "看密碼",
+      "show password"
+    ],
+    "member-home": [
+      "會員登入",
+      "旅人登入",
+      "member login"
+    ],
+    "reset-password": [
+      "忘記密碼",
+      "重設密碼",
+      "forgot password",
+      "reset password"
+    ],
+    "choose-passkey": [
+      "通行密鑰",
+      "passkey",
+      "無密碼登入",
+      "passwordless login",
+      "passkey 登入",
+      "passkey登入",
+      "通行密鑰登入",
+      "passkey login",
+      "passkey sign in",
+      "login with passkey",
+      "passwordless"
+    ],
+    "passkey-cancel": [
+      "取消驗證",
+      "cancel passkey"
+    ],
+    "backup-login": [
+      "備用碼登入",
+      "備援登入",
+      "backup code"
+    ],
+    "used-code": [
+      "重複備用碼",
+      "used code"
+    ],
+    "mail-otp": [
+      "驗證碼登入",
+      "信箱驗證碼",
+      "OTP",
+      "email code",
+      "OTP 登入",
+      "OTP登入",
+      "OTP login",
+      "login with otp",
+      "一次性驗證碼",
+      "email otp",
+      "郵件驗證碼"
+    ],
+    "resend-otp": [
+      "重新寄送",
+      "重發驗證碼",
+      "resend code"
+    ],
+    "verify-otp": [
+      "驗證登入碼",
+      "verify email code"
+    ],
+    "find-tenant": [
+      "工作區登入",
+      "組織代碼",
+      "tenant login"
+    ],
+    "sso-account": [
+      "企業登入",
+      "單一登入",
+      "SSO",
+      "single sign on",
+      "SSO 登入",
+      "SSO登入",
+      "SSO login",
+      "login with SSO",
+      "企業單一登入",
+      "single sign-on"
+    ],
+    "sso-apps": [
+      "企業應用入口",
+      "application portal"
+    ],
+    "select-reader": [
+      "切換帳號",
+      "選擇使用者",
+      "頭像登入",
+      "profile picker"
+    ],
+    "reader-pin": [
+      "PIN 登入",
+      "數字鍵盤登入",
+      "四位數登入",
+      "PIN login",
+      "PIN 碼",
+      "PIN登入",
+      "PIN 碼登入",
+      "login with pin",
+      "profile login"
+    ],
+    "lock-reader": [
+      "鎖定帳戶",
+      "共用裝置登入",
+      "lock profile"
+    ],
+    "color-preset": [
+      "調色台",
+      "影片調色",
+      "調色預設",
+      "color grading"
+    ],
+    "save-grade": [
+      "儲存色調",
+      "調整飽和度",
+      "save grade"
+    ],
+    "grade-wipe": [
+      "調色前後",
+      "滑動對照",
+      "split wipe"
+    ],
+    "grade-all": [
+      "整批調色",
+      "套用色調",
+      "apply grade"
+    ],
+    "caption-overlap": [
+      "字幕時碼",
+      "字幕重疊",
+      "caption timing"
+    ],
+    "dual-caption": [
+      "雙語字幕",
+      "字幕校對",
+      "subtitle editor"
+    ],
+    "clip-language": [
+      "字幕語言",
+      "字幕外觀",
+      "caption style"
+    ],
+    "webvtt-file": [
+      "下載字幕檔",
+      "WebVTT",
+      "vtt export"
+    ],
+    "trim-talk": [
+      "播客剪輯",
+      "逐字稿剪輯",
+      "podcast edit"
+    ],
+    "reorder-talk": [
+      "訪談排序",
+      "移動章節",
+      "reorder segments"
+    ],
+    "talk-notes": [
+      "播客章節",
+      "章節筆記",
+      "podcast chapters"
+    ],
+    "light-scene": [
+      "燈控台",
+      "燈光控制",
+      "舞台燈光",
+      "stage lights"
+    ],
+    "light-cue": [
+      "燈光預設",
+      "燈光場景",
+      "stage cue"
+    ],
+    "blackout": [
+      "舞台全暗",
+      "blackout"
+    ],
+    "render-resume": [
+      "渲染佇列",
+      "算圖管理",
+      "算圖佇列",
+      "render queue"
+    ],
+    "render-progress": [
+      "渲染進度",
+      "推進影格",
+      "render progress"
+    ],
+    "render-frames": [
+      "影格分布",
+      "影格狀態",
+      "frame grid"
+    ],
+    "approve-expense": [
+      "簽核後台",
+      "費用簽核",
+      "核准費用",
+      "expense approval"
+    ],
+    "expense-return": [
+      "退回補件",
+      "核銷退件",
+      "return expense"
+    ],
+    "check-funds": [
+      "部門預算",
+      "預算不足",
+      "expense limit"
+    ],
+    "undo-expense": [
+      "撤銷簽核",
+      "undo approval"
+    ],
+    "delivery-limit": [
+      "配送調度",
+      "車隊調度",
+      "裝載上限",
+      "delivery dispatch"
+    ],
+    "delivery-assign": [
+      "分派車輛",
+      "配車",
+      "assign driver"
+    ],
+    "delivery-run": [
+      "出車表",
+      "配送路線",
+      "delivery manifest"
+    ],
+    "pos-add": [
+      "門市收銀",
+      "收銀台",
+      "點餐後台",
+      "POS",
+      "cash register"
+    ],
+    "cash-short": [
+      "現金收款",
+      "收款不足",
+      "cash payment"
+    ],
+    "pos-receipt": [
+      "收據",
+      "找零",
+      "receipt",
+      "cash change"
+    ],
+    "draft-shift": [
+      "員工排班",
+      "排班後台",
+      "調班",
+      "staff schedule"
+    ],
+    "staff-shift": [
+      "班表",
+      "班別調整",
+      "work shift"
+    ],
+    "weekly-hours": [
+      "工時統計",
+      "每週工時",
+      "weekly hours"
+    ],
+    "match-party": [
+      "對帳後台",
+      "核對客戶",
+      "reconcile accounts"
+    ],
+    "pair-many": [
+      "合併收款",
+      "多筆對帳",
+      "發票配對",
+      "match invoices"
+    ],
+    "paired-pay": [
+      "收款對帳",
+      "款項核對",
+      "匯款對帳",
+      "bank reconciliation"
+    ],
+    "construction-tour": [
+      "工程輪播",
+      "營造官網",
+      "construction carousel"
+    ],
+    "civic-work": [
+      "工程實績",
+      "公共建築案例",
+      "civil projects"
+    ],
+    "civic-brief": [
+      "工程洽詢",
+      "營造需求",
+      "construction brief"
+    ],
+    "lens-layers": [
+      "光學官網",
+      "鏡片結構",
+      "exploded optics"
+    ],
+    "select-optics": [
+      "模組選型",
+      "產品選型",
+      "lens selector"
+    ],
+    "lens-sample": [
+      "樣品需求",
+      "索取樣品",
+      "optical samples"
+    ],
+    "material-view": [
+      "再生材料官網",
+      "材料色票",
+      "material swatches"
+    ],
+    "material-kit": [
+      "板材樣品",
+      "樣板牆",
+      "sample kit"
+    ],
+    "material-remove": [
+      "移除樣品",
+      "調整樣盒",
+      "remove swatch"
+    ],
+    "drawing-layer": [
+      "工程藍圖",
+      "圖層標註",
+      "blueprint layers"
+    ],
+    "bridge-detail": [
+      "建築剖面",
+      "設計圖稿",
+      "bridge detail"
+    ],
+    "office-walk": [
+      "企業參訪",
+      "現場導覽",
+      "office tour"
+    ],
+    "coffee-blend": [
+      "咖啡批發",
+      "咖啡配方",
+      "coffee blend"
+    ],
+    "coffee-volume": [
+      "門市試算",
+      "用豆量",
+      "coffee volume"
+    ],
+    "coffee-stock": [
+      "咖啡備貨",
+      "備貨單",
+      "wholesale coffee"
+    ],
+    "deal-phase": [
+      "銷售漏斗",
+      "CRM",
+      "商機清單",
+      "sales funnel"
+    ],
+    "deal-note": [
+      "客戶跟進",
+      "商機管理",
+      "crm notes"
+    ],
+    "deal-forecast": [
+      "銷售預測",
+      "成交機率",
+      "sales forecast"
+    ],
+    "zone-clock": [
+      "跨時區",
+      "多地時間",
+      "timezone planner"
+    ],
+    "zone-invite": [
+      "跨國會議",
+      "會議預約",
+      "meeting scheduler"
+    ],
+    "add-meeting": [
+      "建立會議",
+      "排入行程",
+      "schedule meeting"
+    ],
+    "mrr-window": [
+      "MRR",
+      "訂閱分析",
+      "訂閱收入",
+      "subscription analytics"
+    ],
+    "mrr-bridge": [
+      "營收變化",
+      "月經常性收入",
+      "mrr breakdown"
+    ],
+    "tier-split": [
+      "方案營收",
+      "訂閱比較",
+      "plan revenue"
+    ],
+    "locale-switch": [
+      "多語系網站",
+      "語系切換",
+      "switch locale"
+    ],
+    "locale-token": [
+      "翻譯變數",
+      "介面翻譯",
+      "translation placeholders"
+    ],
+    "locale-check": [
+      "翻譯預覽",
+      "介面試讀",
+      "localization preview"
+    ],
+    "flow-gate": [
+      "節點編輯器",
+      "流程自動化",
+      "工作流程",
+      "流程圖",
+      "workflow builder"
+    ],
+    "flow-run": [
+      "分流測試",
+      "試跑流程",
+      "workflow test"
+    ],
+    "flow-history": [
+      "流程紀錄",
+      "執行紀錄",
+      "run history"
+    ],
+    "tea-menu": [
+      "茶單",
+      "選茶",
+      "tea list"
+    ],
+    "tea-brew": [
+      "沖泡",
+      "泡茶計時",
+      "brew timer"
+    ],
+    "tea-notes": [
+      "品茶記",
+      "試飲筆記",
+      "tasting notes"
+    ],
+    "wood-tone": [
+      "木色",
+      "家具選色",
+      "wood finish"
+    ],
+    "chair-list": [
+      "家具清單",
+      "選品清單",
+      "furniture list"
+    ],
+    "chair-width": [
+      "桌下空間",
+      "椅子尺寸",
+      "chair width"
+    ],
+    "kiln-pick": [
+      "陶藝課",
+      "釉色",
+      "glaze color"
+    ],
+    "kiln-time": [
+      "捏陶預約",
+      "體驗課時段",
+      "pottery class"
+    ],
+    "kiln-ticket": [
+      "陶票",
+      "課程票根",
+      "class ticket"
+    ],
+    "cycle-profile": [
+      "單車路線",
+      "高度剖面",
+      "cycle route"
+    ],
+    "cycle-pace": [
+      "單車配速",
+      "騎乘時間",
+      "cycling pace"
+    ],
+    "cycle-checklist": [
+      "騎乘卡",
+      "單車裝備",
+      "cycling checklist"
+    ],
+    "chamber-program": [
+      "音樂會節目單",
+      "弦樂演出",
+      "concert program"
+    ],
+    "chamber-seats": [
+      "音樂廳選座",
+      "座位圖",
+      "seat map"
+    ],
+    "chamber-pass": [
+      "預選票",
+      "音樂會票券",
+      "concert pass"
+    ],
+    "surf-tide": [
+      "潮汐表",
+      "衝浪教室",
+      "surf tide"
+    ],
+    "surf-lesson": [
+      "衝浪課",
+      "surf lesson"
+    ],
+    "surf-day": [
+      "海灘袋",
+      "衝浪裝備",
+      "surf gear"
+    ],
+    "polar-night": [
+      "極光攝影",
+      "觀測夜",
+      "aurora night"
+    ],
+    "polar-exposure": [
+      "模擬曝光",
+      "快門",
+      "exposure preview"
+    ],
+    "polar-frames": [
+      "取景簿",
+      "攝影對照",
+      "camera comparison"
+    ],
+    "perfume-notes": [
+      "香調",
+      "前中後調",
+      "fragrance notes"
+    ],
+    "perfume-wrap": [
+      "緞帶",
+      "香氛禮盒",
+      "gift wrapping"
+    ],
+    "perfume-letter": [
+      "香水卡片",
+      "贈禮短句",
+      "gift message"
+    ],
+    "sole-layer": [
+      "跑鞋結構",
+      "商品熱點",
+      "shoe hotspots"
+    ],
+    "sole-fit": [
+      "鞋碼",
+      "腳長",
+      "楦寬",
+      "shoe size"
+    ],
+    "sole-list": [
+      "試穿清單",
+      "試穿單",
+      "try-on list"
+    ],
+    "acoustic-demo": [
+      "耳機試聽",
+      "耳機展示",
+      "headphone demo"
+    ],
+    "acoustic-tune": [
+      "合成音",
+      "調音室",
+      "tone editor"
+    ],
+    "acoustic-profiles": [
+      "音色記憶",
+      "音色預設",
+      "tone memory"
+    ],
+    "kite-overlap": [
+      "風箏節",
+      "行程衝突",
+      "festival conflict"
+    ],
+    "kite-agenda": [
+      "戶外節目表",
+      "自選場次",
+      "festival planner"
+    ],
+    "kite-map": [
+      "場地地圖",
+      "活動集合",
+      "event map"
+    ],
+    "port-walk": [
+      "插畫散步",
+      "港町散步",
+      "port walk"
+    ],
+    "port-stamp": [
+      "集章",
+      "紀念章",
+      "stamp rally"
+    ],
+    "port-letter": [
+      "集章解鎖",
+      "收集獎勵",
+      "stamp reward"
+    ],
+    "gig-filter": [
+      "樂團陣容",
+      "曲風篩選",
+      "music lineup"
+    ],
+    "gig-clock": [
+      "舞台時鐘",
+      "換場時間",
+      "stage clock"
+    ],
+    "gig-follow": [
+      "追蹤樂團",
+      "喜愛演出",
+      "follow artists"
+    ],
+    "seed-types": [
+      "植物圖鑑",
+      "香草圖譜",
+      "plant guide"
+    ],
+    "seed-pouch": [
+      "種子紙袋",
+      "選種子",
+      "seed pouch"
+    ],
+    "seed-slip": [
+      "交換憑單",
+      "種子交換",
+      "exchange slip"
+    ],
+    "stamp-design": [
+      "郵票設計",
+      "郵票套色",
+      "stamp design"
+    ],
+    "stamp-album": [
+      "集郵冊",
+      "票冊",
+      "stamp album"
+    ],
+    "stamp-proof": [
+      "郵票輸出",
+      "下載郵票",
+      "stamp export"
+    ],
+    "sticky-draft": [
+      "便利貼",
+      "便條牆",
+      "sticky note"
+    ],
+    "sticky-wall": [
+      "腦力激盪",
+      "靈感牆",
+      "idea board"
+    ],
+    "sticky-poll": [
+      "點點投票",
+      "點數投票",
+      "dot voting"
+    ],
+    "sticky-rank": [
+      "便條排名",
+      "工作坊回顧",
+      "vote ranking"
+    ],
+    "copy-decide": [
+      "雙欄校稿",
+      "接受修改",
+      "文稿比對",
+      "copy diff"
+    ],
+    "copy-comment": [
+      "校稿註記",
+      "段落註解",
+      "paragraph comment"
+    ],
+    "copy-merge": [
+      "文稿整合",
+      "校稿預覽",
+      "merged draft"
+    ],
+    "copy-undo": [
+      "復原校稿",
+      "校稿紀錄",
+      "undo edit"
+    ],
+    "habit-day": [
+      "習慣打卡",
+      "每日打卡",
+      "habit check"
+    ],
+    "habit-week": [
+      "習慣週曆",
+      "補登習慣",
+      "habit calendar"
+    ],
+    "habit-goal": [
+      "設定習慣",
+      "習慣目標",
+      "habit goal"
+    ],
+    "habit-review": [
+      "習慣回顧",
+      "每週進度",
+      "habit review"
+    ],
+    "city-marker": [
+      "地圖選點",
+      "行程地圖",
+      "map marker"
+    ],
+    "city-route": [
+      "景點排序",
+      "調整停靠點",
+      "reorder stops"
+    ],
+    "city-card": [
+      "行程卡",
+      "列印行程",
+      "itinerary builder"
+    ],
+    "letter-filter": [
+      "郵件搜尋",
+      "信箱篩選",
+      "mail search"
+    ],
+    "letter-label": [
+      "郵件規則",
+      "自動標籤",
+      "inbox rules"
+    ],
+    "letter-reply": [
+      "郵件草稿",
+      "信件回覆",
+      "mail draft"
+    ],
+    "letter-saved": [
+      "儲存草稿",
+      "草稿夾",
+      "draft folder"
     ]
   },
   "page": {
@@ -1261,6 +2176,124 @@
       "weekly calendar",
       "permission matrix",
       "monitoring dashboard"
+    ],
+    "fleet": [
+      "伺服器監控",
+      "主機監控",
+      "server",
+      "server 監控",
+      "監控 server",
+      "server monitoring",
+      "servers",
+      "server dashboard",
+      "機架監控",
+      "跨區監控",
+      "GPU 監控",
+      "主機比較",
+      "多台主機",
+      "多台伺服器",
+      "監控server",
+      "伺服器狀況",
+      "管理伺服器",
+      "伺服器管理",
+      "監控伺服器",
+      "伺服器狀態",
+      "多機監控",
+      "主機清冊",
+      "伺服器巡檢",
+      "機櫃監控",
+      "機櫃溫度",
+      "節點地圖",
+      "運算排程",
+      "主機排序",
+      "server health",
+      "server status",
+      "host uptime",
+      "rack view",
+      "compare hosts",
+      "gpu monitoring",
+      "region map",
+      "監控服務器",
+      "服務器監控",
+      "伺服器比較",
+      "比較主機",
+      "主機對照",
+      "比較伺服器",
+      "多機比較",
+      "主機趨勢",
+      "跨區延遲",
+      "多區監控",
+      "跨區主機",
+      "區域主機",
+      "封包遺失",
+      "GPU 排程",
+      "VRAM",
+      "server comparison",
+      "compare servers",
+      "regional servers",
+      "compare latency",
+      "packet loss",
+      "host metrics",
+      "機櫃巡檢",
+      "sort servers",
+      "rack temperature"
+    ],
+    "login": [
+      "登入頁面",
+      "登入頁",
+      "登入",
+      "登錄頁",
+      "login",
+      "log in",
+      "sign in",
+      "signin",
+      "passkey",
+      "SSO",
+      "OTP",
+      "PIN 登入",
+      "帳密登入",
+      "登入畫面",
+      "登入介面",
+      "登錄頁面",
+      "登录",
+      "sign-in",
+      "log-in",
+      "通行密鑰",
+      "企業登入",
+      "單一登入",
+      "切換帳號",
+      "信箱驗證碼",
+      "備用碼登入",
+      "忘記密碼",
+      "工作區登入",
+      "無密碼登入",
+      "頭像登入",
+      "四位數登入",
+      "密碼登入",
+      "PIN 碼",
+      "PIN login",
+      "backup code",
+      "passwordless",
+      "single sign on",
+      "profile picker",
+      "email code",
+      "forgot password",
+      "驗證碼登入",
+      "郵件驗證碼",
+      "一次性驗證碼",
+      "single sign-on",
+      "show password",
+      "reset password",
+      "passwordless login",
+      "profile login",
+      "PIN登入",
+      "登入失敗",
+      "重設密碼",
+      "會員登入",
+      "共用裝置登入",
+      "數字鍵盤登入",
+      "通行密鑰登入",
+      "驗證登入碼"
     ]
   },
   "industry": {
@@ -1488,6 +2521,258 @@
       "可觀測性",
       "observability",
       "site reliability"
+    ],
+    "server-fleet": [
+      "伺服器",
+      "多機管理",
+      "server",
+      "servers",
+      "server fleet"
+    ],
+    "data-center": [
+      "資料中心",
+      "伺服器清冊",
+      "data center"
+    ],
+    "hardware": [
+      "機房巡檢",
+      "機櫃",
+      "rack",
+      "server rack"
+    ],
+    "edge-cloud": [
+      "區域網路",
+      "雲端節點",
+      "edge cloud"
+    ],
+    "compute": [
+      "GPU 叢集",
+      "推論主機",
+      "GPU",
+      "compute fleet"
+    ],
+    "travel-club": [
+      "旅人會員",
+      "旅遊會員",
+      "traveller club"
+    ],
+    "personal-cloud": [
+      "個人雲端",
+      "personal cloud"
+    ],
+    "webmail": [
+      "電子郵件",
+      "郵件服務",
+      "webmail"
+    ],
+    "workplace-identity": [
+      "企業身分",
+      "企業帳號",
+      "workplace identity"
+    ],
+    "family-reading": [
+      "共讀",
+      "家庭圖書館",
+      "family library"
+    ],
+    "color-grading": [
+      "調色",
+      "電影調色",
+      "color grading"
+    ],
+    "localization-film": [
+      "聽打",
+      "字幕組",
+      "subtitling"
+    ],
+    "podcast": [
+      "播客",
+      "訪談",
+      "podcast"
+    ],
+    "stage-lighting": [
+      "舞台燈光",
+      "燈光師",
+      "stage lighting"
+    ],
+    "animation-studio": [
+      "動畫製作",
+      "算圖公司",
+      "animation studio"
+    ],
+    "expenses": [
+      "費用管理",
+      "核銷",
+      "expenses"
+    ],
+    "local-delivery": [
+      "市內物流",
+      "同城配送",
+      "last mile"
+    ],
+    "bakery": [
+      "烘焙門市",
+      "麵包店",
+      "bakery"
+    ],
+    "staffing": [
+      "人事管理",
+      "排班管理",
+      "staffing"
+    ],
+    "bookkeeping": [
+      "對帳",
+      "應收帳款",
+      "bookkeeping"
+    ],
+    "construction": [
+      "公共工程",
+      "營造業",
+      "營造公司",
+      "construction company"
+    ],
+    "optics": [
+      "精密光學",
+      "鏡頭模組",
+      "optics"
+    ],
+    "circular-materials": [
+      "再生材料",
+      "循環設計",
+      "recycled materials"
+    ],
+    "infrastructure-design": [
+      "橋梁設計",
+      "設計研究所",
+      "bridge design"
+    ],
+    "coffee-supply": [
+      "咖啡批發",
+      "烘焙所",
+      "咖啡豆",
+      "coffee roaster"
+    ],
+    "crm": [
+      "銷售團隊",
+      "客戶關係",
+      "CRM",
+      "sales team"
+    ],
+    "meetings": [
+      "會議安排",
+      "時區轉換",
+      "team meetings"
+    ],
+    "subscription-billing": [
+      "訂閱分析",
+      "訂閱營收",
+      "subscription analytics"
+    ],
+    "translation": [
+      "軟體翻譯",
+      "在地化",
+      "localization",
+      "translation"
+    ],
+    "business-automation": [
+      "工作流",
+      "流程自動化",
+      "automation builder"
+    ],
+    "tea-shop": [
+      "茶行",
+      "茶葉",
+      "tea shop"
+    ],
+    "home-furnishing": [
+      "家具",
+      "家居",
+      "furnishing"
+    ],
+    "cycle-club": [
+      "單車",
+      "自由車",
+      "cycling"
+    ],
+    "chamber": [
+      "室內樂",
+      "音樂廳",
+      "弦樂",
+      "chamber music"
+    ],
+    "surfing": [
+      "衝浪",
+      "surf school"
+    ],
+    "night-photo": [
+      "夜景",
+      "極光",
+      "astrophotography"
+    ],
+    "perfume": [
+      "香氛",
+      "香水",
+      "perfume"
+    ],
+    "sneakers": [
+      "跑鞋",
+      "球鞋",
+      "鞋款",
+      "sneakers"
+    ],
+    "headphones": [
+      "耳機",
+      "headphones"
+    ],
+    "kites": [
+      "風箏",
+      "kite festival"
+    ],
+    "local-walk": [
+      "小鎮散步",
+      "街區導覽",
+      "illustrated walk"
+    ],
+    "music-event": [
+      "樂團",
+      "演唱會",
+      "gig poster"
+    ],
+    "seed-swap": [
+      "種子",
+      "園藝",
+      "植物圖鑑",
+      "seed swap"
+    ],
+    "postage": [
+      "郵票",
+      "集郵",
+      "postage"
+    ],
+    "ideation": [
+      "腦力激盪",
+      "工作坊引導",
+      "brainstorming"
+    ],
+    "editorial-tools": [
+      "編輯部",
+      "文字編輯",
+      "copy editing"
+    ],
+    "routine": [
+      "習慣",
+      "手帳",
+      "habit tracker"
+    ],
+    "trip-planning": [
+      "旅程規劃",
+      "行程編排",
+      "trip planning"
+    ],
+    "mail-desk": [
+      "收件匣",
+      "郵件管理",
+      "mail client"
     ]
   },
   "devices": {

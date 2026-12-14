@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「音檢中」的「海報」。"
+  },
+  "gig-filter": {
+    "anchor": "function render",
+    "how": "看演出陣容再點電子。"
+  },
+  "gig-clock": {
+    "anchor": "function clock",
+    "how": "追蹤 Low Tide，進入目前演出並移到 18:45。"
+  },
+  "gig-follow": {
+    "anchor": "function follow",
+    "how": "切到 21:00 追蹤此團，打開我的夜場。"
+  }
+}

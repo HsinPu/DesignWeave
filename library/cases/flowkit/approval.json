@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 12,
+        "test": "flowkit"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "flowkit",
+    "images": {
+      "flow-gate/1440x900.png": "843f25846827cd8bddf15546d202a40e2172d53d952fecaa1d5f4ee5bdf5a42b",
+      "flow-gate/390x844.png": "d00e4627b1791c61fcadb74cb8e8151b2edb040b4eef2ac1ea37971ad4eed20d",
+      "flow-history/1440x900.png": "0d3e33810bd7a54882c9c13d4c9a43a1cdaccdb5fd37520eb3cb4d71b61d3dac",
+      "flow-history/390x844.png": "5828ce6e56751176152a72571bc4e33b6b7206037e21006cfa691d081a82315f",
+      "flow-run/1440x900.png": "f89d66751f72a318c00300690a8b9198db6ae14ce0e877ca8ecd035c4384ba79",
+      "flow-run/390x844.png": "2d3db129e6726a7ec7b802141a000623d4cd257cab38c4d5b1657a89ce613e4c",
+      "start/1440x900.png": "226e15a779aca98bb7a64dd2bcf15cebb2b7092b52289e00682a1bc07a5c46d0",
+      "start/390x844.png": "8f1f4691abf756331ddc8e4f367ef6288ec4c59fc74ee7fe3a7d8004b9e571b9"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "9fb2fe4ca2e8e941445afba43d47202e00a8f05aa47315d4d3fa69cfe22baa42",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

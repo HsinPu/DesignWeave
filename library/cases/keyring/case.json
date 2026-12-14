@@ -1,0 +1,132 @@
+{
+  "avoidWhen": "需要實際通行密鑰、系統生物辨識或安全驗證。",
+  "check": "check.json",
+  "design": {
+    "layout": "深色中央卡片置於交錯的軌道上，帳戶資料緊接主要操作。",
+    "motion": "選取裝置時即時標示，取消後保留備援路徑。",
+    "palette": "近黑紫底和薰衣草紫光點綴密鑰。",
+    "reason": "示範已用備用碼失效，避免誤以為可以重複使用。",
+    "spacing": "手機縮小留白，操作維持整列。",
+    "type": "大標題與細小英文段落標配對。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "passkey-entry",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "keyring",
+  "industry": "personal-cloud",
+  "locale": "zh-Hant-TW",
+  "page": "login",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "中央卡片提供通行密鑰與備用碼兩種入口。",
+      "id": "start",
+      "patterns": [
+        "passkey-entry"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "keyring"
+    },
+    {
+      "actions": [
+        "choose-passkey"
+      ],
+      "assert": [
+        "attribute",
+        "#choices button:last-child",
+        "aria-pressed",
+        "true"
+      ],
+      "expect": "選中工作手機，仍待使用者確認。",
+      "id": "choose-passkey",
+      "patterns": [
+        "choose-passkey-view"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "keyring"
+    },
+    {
+      "actions": [
+        "passkey-cancel"
+      ],
+      "assert": [
+        "text",
+        "#cancelled",
+        "已取消，可重試或使用備用碼。"
+      ],
+      "expect": "保留重試與備用碼入口。",
+      "id": "passkey-cancel",
+      "patterns": [
+        "passkey-cancel-view"
+      ],
+      "source": "app.js",
+      "step": 5,
+      "test": "keyring"
+    },
+    {
+      "actions": [
+        "backup-login"
+      ],
+      "assert": [
+        "text",
+        "#session",
+        "已透過備用碼登入。"
+      ],
+      "expect": "使用備用碼開啟工作空間。",
+      "id": "backup-login",
+      "patterns": [
+        "backup-login-view"
+      ],
+      "source": "app.js",
+      "step": 8,
+      "test": "keyring"
+    },
+    {
+      "actions": [
+        "used-code"
+      ],
+      "assert": [
+        "visible",
+        "#result"
+      ],
+      "expect": "重複使用備用碼會顯示提示。",
+      "id": "used-code",
+      "patterns": [
+        "used-code-view"
+      ],
+      "source": "app.js",
+      "step": 12,
+      "test": "keyring"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "dark",
+    "neon",
+    "minimal"
+  ],
+  "task": "體驗通行密鑰登入、取消與改用一次性備用碼，再鎖定個人空間。",
+  "title": "Keyring・通行密鑰登入",
+  "useWhen": "需要暗色登入面板、裝置選擇與備援流程。",
+  "version": "1.0.1"
+}

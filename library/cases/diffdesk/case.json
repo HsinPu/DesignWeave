@@ -1,0 +1,132 @@
+{
+  "avoidWhen": "需要讀取任意文件、自動找差異或多人同步評註。",
+  "check": "check.json",
+  "design": {
+    "layout": "段落目錄在左，兩欄文字下方各有本段決定與註記。",
+    "motion": "狀態篩選只影響清單，註記草稿隨段落保留。",
+    "palette": "靛灰工作台搭配刪減紅與新增綠，另用正負號標示。",
+    "reason": "逐段保留決定前的狀態，整合稿與復原結果可核對。",
+    "spacing": "窄版改為原稿在上、建議在下，附上文字標籤。",
+    "type": "行號和版本等寬，整合稿換明體。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "copy-diff",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "diffdesk",
+  "industry": "editorial-tools",
+  "locale": "zh-Hant-TW",
+  "page": "workspace",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "專欄的五組修改建議可以逐段比對。",
+      "id": "start",
+      "patterns": [
+        "copy-diff"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "diffdesk"
+    },
+    {
+      "actions": [
+        "copy-decide"
+      ],
+      "assert": [
+        "count",
+        ".diff",
+        3
+      ],
+      "expect": "接受標題、保留開場並只看三筆未決修改。",
+      "id": "copy-decide",
+      "patterns": [
+        "copy-decide-view"
+      ],
+      "source": "app.js",
+      "step": 4,
+      "test": "diffdesk"
+    },
+    {
+      "actions": [
+        "copy-comment"
+      ],
+      "assert": [
+        "text",
+        "#comments p",
+        "再確認攤位交接的年份。"
+      ],
+      "expect": "人物段落下有一筆編輯意見。",
+      "id": "copy-comment",
+      "patterns": [
+        "copy-comment-view"
+      ],
+      "source": "app.js",
+      "step": 8,
+      "test": "diffdesk"
+    },
+    {
+      "actions": [
+        "copy-merge"
+      ],
+      "assert": [
+        "text",
+        "#article h2",
+        "潮水與鐘聲之間"
+      ],
+      "expect": "整合稿採用新標題。",
+      "id": "copy-merge",
+      "patterns": [
+        "copy-merge-view"
+      ],
+      "source": "app.js",
+      "step": 11,
+      "test": "diffdesk"
+    },
+    {
+      "actions": [
+        "copy-undo"
+      ],
+      "assert": [
+        "count",
+        "#records p",
+        1
+      ],
+      "expect": "復原最後一次決定後剩一筆紀錄。",
+      "id": "copy-undo",
+      "patterns": [
+        "copy-undo-view"
+      ],
+      "source": "app.js",
+      "step": 14,
+      "test": "diffdesk"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "dark",
+    "dense",
+    "split"
+  ],
+  "task": "並排比對專欄兩版文字，逐段接受或保留、留下校稿註記、讀整合稿和復原決定。",
+  "title": "Diffdesk・雙欄校稿",
+  "useWhen": "文字工作區需要能核對原文與修改歷程。",
+  "version": "1.0.0"
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>loopmill · 再生材料樣板室</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="loopmill 再生材料樣板室 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><g stroke="currentColor" stroke-width="4" fill="none"><circle cx="11" cy="16" r="9"/><circle cx="21" cy="16" r="9"/></g></svg>loopmill</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">材料首頁</a>
+      <a href="#chips">樣板牆</a>
+      <a href="#process">再製故事</a>
+      <a href="#kit">我的樣盒</a>
+    </nav>
+    <a href="#kit" id="badge">樣盒　0</a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="intro"><div class="pitch"><small>LOOPMILL MATERIALS　/　01—03</small>
+      <h1>碎片，<br>也有新表情<span>✳</span></h1><p>把用過的塑料，變成摸得到的顏色。<br>為空間、家具與日常物件設計的再生板材。</p><a href="#chips" class="cta">配一盒樣板　↗</a></div>
+      <div><div id="hero" class="plate" role="img" aria-label="果綠碎花板材"></div><div class="picker row"><b id="color"></b><div id="dots" class="row"></div></div></div></div>
+      <div class="story"><div class="plate d" role="img" aria-label="碎花塑料小凳"></div><div><small>FROM CHIPS TO CHAIRS</small><h2>一張凳子，<br>好多種從前。</h2><p>白色的瓶蓋、果綠的收納盒、零散的藍色邊料。做一張新板時，我們會刻意讓不同批次的碎片留下自己的形狀。</p><a href="#process" class="alt">看看材料的旅程 →</a></div></div>
+      <div class="inset closing"><h2>下一片，換你來選。</h2><a href="#chips">探索樣板牆 ↗</a></div>
+    </section>
+    <section data-page="chips" data-title="樣板牆" hidden>
+      <div class="inset"><small>THE COLLECTION</small><h1>樣板牆</h1><div id="stock"></div><div class="row"><a href="#kit" class="cta">整理樣盒 →</a><p id="count" aria-live="polite"></p></div></div>
+    </section>
+    <section data-page="process" data-title="再製故事" hidden>
+      <div class="inset"><small>OUR PROCESS</small><h1>再製故事</h1><div class="story"><div class="plate a"></div><div><h3>01　依顏色分組</h3><p>單一來源的邊料先分成幾組色系，再一起試出每批的配色。</p><h3>02　試做小樣</h3><p>碎片的尺寸和色點會改變板面的紋理，每塊小樣都記下它的來源。</p><h3>03　留下下一輪的材料</h3><p>裁切剩下的邊角回到工作室，重新成為新樣板的一部分。</p><a class="cta" href="#chips">看樣板 →</a></div></div></div>
+    </section>
+    <section data-page="kit" data-title="我的樣盒" hidden>
+      <div class="inset"><small>YOUR SAMPLE BOX</small><h1>我的樣盒</h1><div id="tray"></div><p>同一色系各取一片。此為線上選材示範，不會送出訂單。</p><div class="row"><a href="#chips" class="alt">繼續挑選</a><button class="cta" data-print>列印色票單</button></div></div>
+    </section>
+  </main>
+  <footer>Loopmill Studio　／　再生板材示範品牌<a href="#home">回到材料首頁 ↑</a></footer>
+</body>
+</html>

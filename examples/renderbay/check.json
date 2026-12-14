@@ -1,0 +1,22 @@
+{
+  "files": ["examples/renderbay/index.html", "examples/renderbay/style.css", "examples/renderbay/app.js", "examples/renderbay/plates.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "renderbay",
+      "path": "examples/renderbay/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "[data-job=\"1\"]"],
+        ["text", "#allocation .machine:last-child span", "Plush / 絨 · 剩 44 格"],
+        ["click", "#advance"],
+        ["click", "#advance"],
+        ["text", "#allocation .machine:first-child span", "Mint / 晶 · 剩 100 格"],
+        ["click", "#jobs [data-open=\"1\"]"],
+        ["text", "#caption", "Plush / 絨　76 / 80 格"]
+      ]
+    }
+  ]
+}

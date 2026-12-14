@@ -19,7 +19,7 @@ function monitor(page){
 async function fit(page){
   for(const width of widths){
     await page.setViewportSize({width,height:870})
-    const over=await page.evaluate(()=>[...document.querySelectorAll('body,main,header,.view,.card,.tools,.hero,.states,aside,dialog,pre,#columns article')]
+    const over=await page.evaluate(()=>[...document.querySelectorAll('body,main,header,.view,.card,.tools,.hero,.states,aside,dialog,details[open] pre,#columns article')]
       .filter(el=>el.offsetWidth && el.scrollWidth>el.clientWidth+1).map(el=>el.className||el.tagName))
     assert.deepEqual(over,[],page.url()+' '+width+' '+over.join(','))
   }
@@ -41,6 +41,24 @@ try{
       if(ids.includes('cuecast'))groups.unshift(
         ['production',['cuecast','cutline','takebook','mixroom']],
         ['backoffice',['stockroom','daymark','gatehouse','pulsegrid']])
+      if(ids.includes('beacon')){
+        const recent={
+          fleet:['beacon','hostline','rackbay','meshview','greenbar'],
+          login:['cove','keyring','daypost','portal','hearth'],
+          production:['chroma','subtext','aircut','lumos','renderbay'],
+          backoffice:['claims','dispatch','counter','shiftbook','remit'],
+          corporate:['strataworks','lenslab','loopmill','arcspan','roastery'],
+          saas:['dealroom','slotty','ledgerly','polyglot','flowkit']
+        }
+        for(const [group,expected] of groups)expected.unshift(...recent[group])
+        groups.push(['fleet',recent.fleet],['login',recent.login])
+        for(const [query,expected] of [['server',recent.fleet],['主機監控',recent.fleet],
+          ['login',recent.login],['登入頁面風格',recent.login],['SSO',['portal']],['OTP',['daypost']],['GPU',['greenbar']]]){
+          await $('.search input').fill(query)
+          assert.deepEqual(await $('.card:visible').evaluateAll(cards=>cards.map(e=>e.dataset.case)),expected,query)
+        }
+        await $('#reset').click()
+      }
       for(const [group,expected] of groups){
         await $('select[name=page]').selectOption(group)
         assert.deepEqual(await $('.card:visible').evaluateAll(cards=>cards.map(e=>e.dataset.case)),expected)
@@ -55,7 +73,8 @@ try{
       ['mist-lodge','sunzip','night-wave'])
     assert.equal(await $('.card .swatches circle').count(),pack.cases.length*3)
     await $('select[name=style]').selectOption('neon')
-    assert.equal(await $('.card:visible').getAttribute('data-case'),'night-wave')
+    assert.deepEqual(await $('.card:visible').evaluateAll(cards=>cards.map(e=>e.dataset.case)),
+      ids.includes('beacon')?['greenbar','keyring','lumos','lenslab','flowkit','night-wave']:['night-wave'])
     await $('#reset').click()
     await $('.search input').fill('普普撞色')
     assert.equal(await $('.card:visible').getAttribute('data-case'),'sunzip')
@@ -77,11 +96,16 @@ try{
       const demo=await browser.newPage({offline:true})
       monitor(demo)
       await demo.goto(pathToFileURL(resolve(site,'examples',item.id,'index.html')).href)
-      await demo.locator('img').evaluate(img=>img.decode())
+      const images=demo.locator('img')
+      assert.ok(await images.count(),item.id)
+      await images.evaluateAll(list=>Promise.all(list.map(img=>img.decode())))
       await demo.close()
     }
     assert.deepEqual(data.states.map(s=>s.id),item.states)
     await $('.card[data-case="'+item.id+'"] .cover').click()
+    // During navigation all views coexist until the detail script selects one.
+    await page.waitForSelector('html.ready .view:visible')
+    await page.evaluate(()=>document.fonts.ready)
     await fit(page)
     for(const state of data.states){
       await $('button[data-state="'+state.id+'"]').click()
@@ -95,7 +119,10 @@ try{
         await shot.evaluate(img=>img.decode())
       }
       await pane.locator('summary').click()
-      assert.equal(await pane.locator('code').textContent(),state.excerpt)
+      const code=pane.locator('details[open] code')
+      await code.waitFor({state:'visible'})
+      assert.equal(await code.textContent(),state.excerpt)
+      await fit(page)
     }
     await $('.back').click()
     await page.waitForSelector('.ready .cards')

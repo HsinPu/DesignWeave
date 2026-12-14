@@ -1,0 +1,24 @@
+{
+  "files": ["examples/aircut/index.html", "examples/aircut/style.css", "examples/aircut/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "aircut",
+      "path": "examples/aircut/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "[data-id=\"1\"]"],
+        ["text", "#duration", "02:06"],
+        ["click", "[data-page=\"home\"] .cta"],
+        ["click", "#sequence .item:nth-child(2) [data-step=\"-1\"]"],
+        ["text", "#sequence .item:first-child b", "最早的聲音"],
+        ["click", "[data-page=\"order\"] .cta"],
+        ["fill", "#titles label:first-child input", "從聲音開始"],
+        ["click", "[data-page=\"notes\"] .cta"],
+        ["text", "#article h2:first-child", "00:00　從聲音開始"]
+      ]
+    }
+  ]
+}

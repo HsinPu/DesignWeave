@@ -1,0 +1,23 @@
+{
+  "files": ["examples/orbital/index.html", "examples/orbital/style.css", "examples/orbital/app.js", "examples/orbital/hero.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "orbital",
+      "path": "examples/orbital/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#demo"],
+        ["click", "[data-profile=\"1\"]"],
+        ["text", "#preset", "深沉 · 90 / 45 / 15 %"],
+        ["click", "#adjust"],
+        ["fill", "[data-channel=\"2\"]", "65"],
+        ["text", "#values", "90 / 45 / 65 %"],
+        ["click", "#save"],
+        ["text", "#memory b", "90 / 45 / 65 %"]
+      ]
+    }
+  ]
+}

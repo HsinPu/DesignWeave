@@ -3,7 +3,7 @@ name: designweave
 description: "Design, implement, repair, or review web interfaces, responsive layouts, UI accessibility and project design systems. 適用於前端頁面設計、手機排版修復、介面審查與 DESIGN.md 整理。Skip documentation-only translations and backend-only changes."
 license: MIT
 metadata:
-  version: "1.9.0"
+  version: "1.10.0"
 ---
 
 # DesignWeave

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Slotty · 跨時區會議</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Slotty 跨時區會議 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><circle cx="16" cy="16" r="14" fill="#305bd9"/><path d="M16 7v9l6 4" stroke="white" stroke-width="3" fill="none"/></svg>Slotty</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">產品</a>
+      <a href="#times">挑時間</a>
+      <a href="#invite">會議邀請</a>
+      <a href="#agenda">我的行程</a>
+    </nav>
+    <a class="cta mini" href="#times">安排會議</a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="sky inset"><small>MEET ACROSS TIME ZONES</small><h1>你的下午，<br>我的幾點？</h1><p>滑動時間軸，讓三地同事都看得懂這場會議。</p>
+      <div id="clocks"></div><div class="finder"><label>台北時間　<input type="range" min="0" max="23" value="16" id="hour"></label>
+      <a class="cta" href="#times">用這個時間安排 →</a></div></div>
+      <div class="inset band"><h2>時差交給 Slotty。</h2><p>選好台北的日期與時間，再確認東京及倫敦的當地日期。邀請摘要會收錄三地時間，同一個時段不會重複排入行程。</p><a href="#agenda">查看本週行程 ↗</a></div>
+    </section>
+    <section data-page="times" data-title="挑時間" hidden>
+      <div class="inset"><small>DEC　/　2026</small><h1>約個半小時</h1><div id="days" class="row"></div><p>請選台北時間，每場 30 分鐘。已排定的時段會停用。</p><div id="choices"></div><div class="row"><a href="#invite" class="cta" id="prepare">準備邀請 →</a><p id="picked"></p></div></div>
+    </section>
+    <section data-page="invite" data-title="會議邀請" hidden>
+      <div class="inset"><small>INVITATION</small><h1>會議邀請</h1><label>主題　<select id="topic"><option>每週進度</option><option>設計討論</option><option>產品訪談</option></select></label><div id="zones"></div><p>模擬排入本機行程，不會寄送信件。</p><div class="row"><button id="add" class="cta">排入行程</button><a class="alt" href="#times">更改時段</a></div></div>
+    </section>
+    <section data-page="agenda" data-title="我的行程" hidden>
+      <div class="inset"><small>THIS WEEK　 /　 TAIPEI</small><h1>我的行程</h1><div id="events"></div><a href="#times" class="cta">安排另一場 →</a></div>
+    </section>
+  </main>
+  <footer>Slotty　／　示範週次使用固定 UTC 偏移・不連接行事曆<a href="#home">回到產品 ↑</a></footer>
+</body>
+</html>

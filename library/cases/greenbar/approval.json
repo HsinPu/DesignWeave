@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 8,
+        "test": "greenbar"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "greenbar",
+    "images": {
+      "gpu-drain/1440x900.png": "2ae6aba9743f63a6b2282f5932bb932a8c4bca86f3f3141cb5f608b69f429c8c",
+      "gpu-drain/390x844.png": "cf43b80612b0035a9ce77615edf19de9c58ff940e7af90ca3e4a9bb9974e4eb4",
+      "gpu-load/1440x900.png": "26b9b11f98c8320d991d02d95bbb6be1e37b007ab17967070d163918743a617c",
+      "gpu-load/390x844.png": "350406a1fbd6be44c6cd63ae16a3c807066c30c93ad12835bb9c6e5d9d24d816",
+      "gpu-pull/1440x900.png": "5c22aae7b4c45b78050fa04dc4f2d36282f396505a28bb9b54efb103b483f91b",
+      "gpu-pull/390x844.png": "2dfcc186e568b7b5bd152a636d97e930d083235eec05217925b6b967b934a6ba",
+      "start/1440x900.png": "7b0a0bbb0cd544fbd4d07a77df14e18c2ca68ff8035f81ab8bef2a1a9de5eb76",
+      "start/390x844.png": "ff5caf7b4b2795d6d0ca4b146b48fce4ce2c8237c4b7ebfdc33af1cdebfa1047"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "659aed4111ee932918cd230aaf52b6027ce49c88f85b7f966f33513143f038da",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

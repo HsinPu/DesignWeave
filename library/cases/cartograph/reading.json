@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Pathways」的「地圖」。"
+  },
+  "city-marker": {
+    "anchor": "function toggle",
+    "how": "點雲朵茶室並加入路線。"
+  },
+  "city-route": {
+    "anchor": "route.forEach",
+    "how": "調整路線，將茶室上移並選十點。"
+  },
+  "city-card": {
+    "anchor": "const start =",
+    "how": "開啟預覽行程卡。"
+  }
+}

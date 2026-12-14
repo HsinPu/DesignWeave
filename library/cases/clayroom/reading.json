@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「土曜日」的「陶教室」。"
+  },
+  "kiln-pick": {
+    "anchor": "function draw",
+    "how": "進入試作，選小花瓶和海洋藍。"
+  },
+  "kiln-time": {
+    "anchor": "function update",
+    "how": "帶去選課並將人數改為三人。"
+  },
+  "kiln-ticket": {
+    "anchor": "$('#book').onclick",
+    "how": "點製作陶票。"
+  }
+}

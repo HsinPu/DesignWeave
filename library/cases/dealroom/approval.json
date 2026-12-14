@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 9,
+        "test": "dealroom"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "dealroom",
+    "images": {
+      "deal-forecast/1440x900.png": "a4849d5ccdb2f19b8bfc461427245a2248dfef38c9fcb4b34f1e44c61b7235bd",
+      "deal-forecast/390x844.png": "cf7fdff7b2ce1c5dafa9f84c9ec05ae16ef3468a6f36e2ef63dc886a7b76634f",
+      "deal-note/1440x900.png": "181bc49cdca63a1ec62cfd6a41a03c0defb42f99a54c8ae880780814122c046d",
+      "deal-note/390x844.png": "03f70b9068d8fe674d607308d4358ce636b2f5e399aaab39b5692f45b0489ce0",
+      "deal-phase/1440x900.png": "d5ac0c0a207f9512151a4efa2ddd04eb010165be16f4727ada348be7fc051fbe",
+      "deal-phase/390x844.png": "b9b676b78addcf57982a1783b25ed0c438e59ab843237065bd5ff15fee31157b",
+      "start/1440x900.png": "3fa5f37e42a8c1559613905604620b31bb91e243d4ca0f10758b9bfbd9bbacfe",
+      "start/390x844.png": "0b7975958abd291f6f34b6a3a641f6e82523a9bf4f09f8a37d68e2649f725d6c"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "c6ee02980084264348536cab40db48cc86652241705f1da3d32535566d0a7d8b",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

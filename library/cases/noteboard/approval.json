@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 12,
+        "test": "noteboard"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "noteboard",
+    "images": {
+      "start/1440x900.png": "3136cb214a5873634c4e3add961bfac2ed8093a49d0e8f2e320ea7bd1ab60c98",
+      "start/390x844.png": "3e2066ad43c869c3f81b317c1bcb65ee0d1af76c2ab26d116585714f1c05763d",
+      "sticky-draft/1440x900.png": "efb5823d9ca83fb9f2931fab1a58c651f47df460216c4593df3ea783b4d63665",
+      "sticky-draft/390x844.png": "9b7e67b969e2302d767a8d26c925e99b75a9ea875747324dec09b0073e5c3d4c",
+      "sticky-poll/1440x900.png": "e6f88f9663af1ae52f0d5d8ae1dc3feaa81507f976a97e39c0f8145830ebae36",
+      "sticky-poll/390x844.png": "5660b029f23b89351933caf138879b05121829fff7414de2bc350a8be2bcae40",
+      "sticky-rank/1440x900.png": "ccee41c21ccd36acb1f436abe981243f2c646734be12205228bdf55e7175bd1d",
+      "sticky-rank/390x844.png": "b20e9423b953d6684a178195f2e779bdb6166fe3156d55cf8009785ce7f75c77",
+      "sticky-wall/1440x900.png": "b1283324f6abc131cb59d0afdec562f9cdac7bb0203d23e81b1a56790abdd470",
+      "sticky-wall/390x844.png": "e28ba436e352c8941b9e0dd3e594395596cdba3dff5513053ba634848afd17cc"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "e01ef54f8eab6cade266e236316b809b2c8799a2a571fae8b828ac7ee8ad2920",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

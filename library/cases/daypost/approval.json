@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 9,
+        "test": "daypost"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "daypost",
+    "images": {
+      "mail-otp/1440x900.png": "f89832ca7ef11487deb80efbdfdf1d21159d26cb52b7a5eb46611fa689aa8b64",
+      "mail-otp/390x844.png": "a18188f555c38e5be986de28f99cedb9a264744050cb5bd5db815a7e7d2c9867",
+      "resend-otp/1440x900.png": "4062a9f5999d53b4ebe4ef0bf6763b5e0ea126e2c4a1bb983dd56a3b2b6c4c3d",
+      "resend-otp/390x844.png": "f1dfe0b33316ff0d812b3fb27263b3fc5858657af1ce9129df6fed0aa936844e",
+      "start/1440x900.png": "e9b69e21368d3f369a43d4c84910895dcaedad99d417ede9071820997eb44f1c",
+      "start/390x844.png": "d8ba2aff8ed52bbf2502cc18efb3d84dd6ce88d958e3bf5b54ba173f8d4b4330",
+      "verify-otp/1440x900.png": "ccd09ae2c4e594668620c8cf1c378a5d04d3614456754409d1c0dd55ffdd6755",
+      "verify-otp/390x844.png": "1a5fc052372b99544a902ac19460d7685a6d5237c21a2a079acc0e33a53a3409"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "0e2cb892a1602fc3b8487fddae34dcf9a51cb8446e04d468db98db89bbce79b1",
+    "version": "1.0.1"
+  },
+  "reviewer": "Codex - reviewed matching Chromium desktop and mobile screenshots"
+}

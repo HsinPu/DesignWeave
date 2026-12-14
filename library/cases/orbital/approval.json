@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 8,
+        "test": "orbital"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "orbital",
+    "images": {
+      "acoustic-demo/1440x900.png": "6fdafc953d54f294446f8d76cf595ec524213ed3fc459e506a25d80cf0896427",
+      "acoustic-demo/390x844.png": "efa1e9292636ba0833e6d929e7d38d6c2a458ae18b1f5aad50561b2b5614c276",
+      "acoustic-profiles/1440x900.png": "30b40392e972059136b4111f804673b8f2df443aa25b352be7aaba48866e7d13",
+      "acoustic-profiles/390x844.png": "7c82f8ffc0f0b89b7e0142ee108fa2b371c3c548b81b66165c84e6f779f7ddc4",
+      "acoustic-tune/1440x900.png": "d8123abeaf9546091c7c303a189eaac795d254fb69b990bf976910514572ae58",
+      "acoustic-tune/390x844.png": "44b59822c44d0222fd3cd1991f73e2fd7ae11bc669dd48ecee314b638cc709b9",
+      "start/1440x900.png": "afdb070d70de4dd720d866e1ae02e4bbdfab43d6564baa3f7bbffd41c333ec61",
+      "start/390x844.png": "cdf100be5000923e772c2c904eabe7cb9cad68a5e00436867228137a7809a929"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "6753b03ad07a73547157320c047ce32be2b84933fac1d7231b41d570f6e27991",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

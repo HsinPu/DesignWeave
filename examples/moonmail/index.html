@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Moonmail · 月球郵便局</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Moonmail 月球郵便局 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><circle cx="16" cy="16" r="15" fill="#ffdc54"/><ellipse cx="16" cy="16" rx="16" ry="6" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-24 16 16)"/></svg>Moonmail</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">郵局</a>
+      <a href="#draw">製票</a>
+      <a href="#album">票冊</a>
+      <a href="#preview">輸出</a>
+    </nav>
+    <a href="#album" class="stats">票冊 <b id="qty">0</b></a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="cosmos"><div><small>✦　LUNAR POST OFFICE　✦</small><h1>月球<br>郵便局<span>✶</span></h1><p>下一班郵差，飛往土星環。<br>把一顆小星球，做成自己的郵票。</p><a class="cta" href="#draw" id="new">設計第一枚　↗</a></div><div id="cascade" aria-hidden="true"></div></div>
+      <div class="tape"></div><div class="inset"><small>FORMAT　／　SVG</small><h2>從票冊，到紙上。</h2><p>三種圖樣，四款套色。先在票冊比較喜歡的搭配，再把圖案存成向量檔。</p><a href="#preview" class="alt">看輸出尺寸 →</a></div>
+    </section>
+    <section data-page="draw" data-title="製票" hidden>
+      <div class="inset studio"><div class="desk" id="live"></div><div><small>01　／　DESIGN</small><h2>配一枚郵票</h2><h3>主題</h3><div class="row"><button data-motif="0" class="alt">星環</button><button data-motif="1" class="alt">彗星</button><button data-motif="2" class="alt">月兔</button></div><h3>套色</h3><div class="row"><button data-ink="0" class="alt"><i></i>晨曦</button><button data-ink="1" class="alt"><i></i>暮色</button><button data-ink="2" class="alt"><i></i>藍調</button><button data-ink="3" class="alt"><i></i>蜜柑</button></div><p id="idText" aria-live="polite"></p><button class="cta" id="keep">加入票冊　＋</button></div></div>
+    </section>
+    <section data-page="album" data-title="票冊" hidden>
+      <div class="inset"><small>02　／　COLLECTION</small><h2>我的票冊</h2><p id="empty">票冊是空的。將設計加入就能在同一次開啟時比較。</p><div id="book"></div><a href="#draw" class="cta">設計另一枚 ↗</a></div>
+    </section>
+    <section data-page="preview" data-title="輸出" hidden>
+      <div class="inset studio"><div class="desk" id="proof"></div><div><small>03　／　VECTOR</small><h2 id="chosen"></h2><p>SVG 向量檔　／　400 × 500<br>圖案不含外部圖片。字型依裝置而異。</p><div class="row"><button id="download" class="cta">下載 SVG ↓</button><a href="#album" class="alt">回票冊</a></div><p role="status" id="notice"></p></div></div>
+    </section>
+  </main>
+  <footer>MOONMAIL　／　虛構紀念票，無郵資效力<a href="#home">回到郵局 ↑</a></footer>
+</body>
+</html>

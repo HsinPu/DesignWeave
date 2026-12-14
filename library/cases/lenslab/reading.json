@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Lenslab」的「光學技術」。"
+  },
+  "lens-layers": {
+    "anchor": "spread=!spread",
+    "how": "按合併鏡片。"
+  },
+  "select-optics": {
+    "anchor": "function choose(i)",
+    "how": "選擇模組，再點近距細節。"
+  },
+  "lens-sample": {
+    "anchor": "$('#note').textContent",
+    "how": "從詳細資料選用此型號，再改為三組。"
+  }
+}

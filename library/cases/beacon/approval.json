@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 11,
+        "test": "beacon"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "beacon",
+    "images": {
+      "fleet-health/1440x900.png": "7fbf4219a3a740790ddfcafd391012ef31bd3ed6c1df8a419c0349f96321a85d",
+      "fleet-health/390x844.png": "483f20851c8f413adb2c029db4a4c975f1d3f5271fb36103cda213c5a1c2e1f0",
+      "host-ack/1440x900.png": "a93a5e4461167de995f116eec19f096f5d44ea9ba7f8c71301f541bfae340960",
+      "host-ack/390x844.png": "678b29331b17886b682d3b69eaa3e1f3c2037d02cfd0667acad52f31a1b9fccc",
+      "host-trends/1440x900.png": "465ddced7e0b431355d79801539b3c7a3bcf64880b228940054f61bc0017d2e9",
+      "host-trends/390x844.png": "510f174252d5bc357ad33552358b85c570bc7b044c8f94404a68f9a7218f7c95",
+      "next-sample/1440x900.png": "dd6a450ed365818ee1b976cf89dc4730e961c2b2cbe1338bafb3dd83c640c4d0",
+      "next-sample/390x844.png": "f53989b95b1aa29074fad80915fe3516070af9445b7dd823f7ea0ff25714d24e",
+      "start/1440x900.png": "92b842a61fea27f9c51b96c3ee250d29941e9869b2ea2f41201c3dab0c323ee8",
+      "start/390x844.png": "254c207ea488842017dd41a5cbd6dae50c47c3387e26afc471eb0f3162340b82"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "a8579e7c4094c4db89c2d7e1253750075ea028068e8ccb28d6e98ff2a34b4f60",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

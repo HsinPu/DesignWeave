@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Orbital · 環耳聲學</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Orbital 環耳聲學 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="13"/><circle cx="16" cy="16" r="9"/><circle cx="16" cy="16" r="5"/></g></svg>Orbital</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">概覽</a>
+      <a href="#listen">試聽</a>
+      <a href="#tune">調音室</a>
+      <a href="#profiles">我的音色</a>
+    </nav>
+    <small>01　／　AUDIO</small>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="cover"><img src="hero.webp" alt="拉絲鈦色耳罩與亮起的琥珀色指示燈"><div><small>●　STUDIO SERIES</small><h1>O<span>–</span>1</h1><h3>給安靜，一點深度。</h3><p>環耳式耳機　／　鈦灰</p><a href="#listen" class="cta" id="demo"><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/></svg> 開啟試聽室</a></div></div>
+      <div class="row specs"><span><b>40</b> mm 動圈</span><span><b>268</b> g 機身</span><span><b>03</b> 種音色</span></div><div class="inset"><small>YOUR SOUND</small><h2>有時，低一點更好。</h2><p>從一組音色開始，把低、中、高音推到自己喜歡的位置。<br>使用瀏覽器產生三層合成音，無法重現實際耳機音質。</p><a href="#tune" class="alt">自行調音 ↗</a></div>
+    </section>
+    <section data-page="listen" data-title="試聽" hidden>
+      <div class="inset"><small>01 / LISTEN</small><h2>選一種質地。</h2><div id="tones"><button data-profile="0"><span>均衡</span>適中的三層和聲</button><button data-profile="1"><span>深沉</span>保留低音，收斂高頻</button><button data-profile="2"><span>明亮</span>讓上方的泛音浮出</button></div><p id="preset" aria-live="polite"></p><a class="alt" href="#tune" id="adjust">微調三個音層 ↗</a></div>
+    </section>
+    <section data-page="tune" data-title="調音室" hidden>
+      <div class="inset"><small>02 / EDIT</small><h2>調音室</h2><p>三層合成音相對音量（%），切換到我的音色就會停止播放。</p><div id="sliders"><label>低音　110 Hz<input data-channel="0" type="range" min="0" max="100" value="50"><output></output></label><label>中音　330 Hz<input data-channel="1" type="range" min="0" max="100" value="50"><output></output></label><label>高音　880 Hz<input data-channel="2" type="range" min="0" max="100" value="50"><output></output></label></div><p id="values" role="status"></p><div class="row"><button class="cta" id="save">保存這組　＋</button><button class="alt" id="reset">回到均衡</button></div></div>
+    </section>
+    <section data-page="profiles" data-title="我的音色" hidden>
+      <div class="inset"><small>03 / MEMORY</small><h2>我的音色</h2><p id="empty">這次試聽尚未保存設定。</p><div id="memory"></div><p>套用後請按播放，以新的設定試聽。</p><a href="#listen" class="cta">回到試聽 →</a></div><div class="inset" id="transport" hidden><button id="sound" class="cta">播放合成音</button><span id="now" role="status">聲音已關閉，請先把音量調低。</span></div>
+    </section>
+  </main>
+  <footer>Orbital Audio　·　虛構產品，試聽為合成音<a href="#home">回到概覽 ↑</a></footer>
+</body>
+</html>

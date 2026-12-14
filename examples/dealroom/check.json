@@ -1,0 +1,24 @@
+{
+  "files": ["examples/dealroom/index.html", "examples/dealroom/style.css", "examples/dealroom/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "dealroom",
+      "path": "examples/dealroom/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "[data-phase=\"1\"]"],
+        ["count", "#list a", 2],
+        ["click", "[data-lead=\"1\"]"],
+        ["select", "#current", "2"],
+        ["fill", "#memo", "確認拆單細節。"],
+        ["click", "#save"],
+        ["text", "#status", "已更新 議價"],
+        ["click", "[data-page=\"detail\"] a[href=\"#forecast\"]"],
+        ["text", "#summary .record:nth-child(3) strong", "NT$ 92,000"]
+      ]
+    }
+  ]
+}

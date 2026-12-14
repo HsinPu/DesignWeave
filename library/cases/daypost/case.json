@@ -1,0 +1,114 @@
+{
+  "avoidWhen": "需要實際寄信、發簡訊或核驗真實帳號。",
+  "check": "check.json",
+  "design": {
+    "layout": "郵差鳥橫跨左側插畫，右側用票券承載兩步操作。",
+    "motion": "重發後清空欄位並給予焦點，舊碼失效。",
+    "palette": "明黃、海藍與橘紅，深色實線框。",
+    "reason": "同一個六位數欄位支援直接貼上，避免分格跳焦。",
+    "spacing": "手機縮小插畫，收件人與驗證欄位仍為整列。",
+    "type": "大斜體英字搭配粗黑繁中，數字等寬。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "mail-code-login",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "daypost",
+  "industry": "webmail",
+  "locale": "zh-Hant-TW",
+  "page": "login",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "可選擇兩個示範信箱，不必輸入個人資料。",
+      "id": "start",
+      "patterns": [
+        "mail-code-login"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "daypost"
+    },
+    {
+      "actions": [
+        "mail-otp"
+      ],
+      "assert": [
+        "text",
+        "#sent",
+        "morning@example.test　示範驗證碼 413862"
+      ],
+      "expect": "顯示寄給 morning 的第一組示範碼。",
+      "id": "mail-otp",
+      "patterns": [
+        "mail-otp-view"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "daypost"
+    },
+    {
+      "actions": [
+        "resend-otp"
+      ],
+      "assert": [
+        "text",
+        "#error",
+        "驗證碼不符，請使用最新的一組。"
+      ],
+      "expect": "第二次領取後第一組驗證碼失效。",
+      "id": "resend-otp",
+      "patterns": [
+        "resend-otp-view"
+      ],
+      "source": "app.js",
+      "step": 6,
+      "test": "daypost"
+    },
+    {
+      "actions": [
+        "verify-otp"
+      ],
+      "assert": [
+        "text",
+        "#account",
+        "morning@example.test"
+      ],
+      "expect": "最新的示範碼開啟信箱。",
+      "id": "verify-otp",
+      "patterns": [
+        "verify-otp-view"
+      ],
+      "source": "app.js",
+      "step": 9,
+      "test": "daypost"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "pop",
+    "illustrated",
+    "split"
+  ],
+  "task": "領取信箱驗證碼，重發後嘗試舊碼，再用最新的一組登入。",
+  "title": "Daypost・郵件驗證碼",
+  "useWhen": "需要輕鬆的分步驗證，保留收件人與重發、改選入口。",
+  "version": "1.0.1"
+}

@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 12,
+        "test": "keyring"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "keyring",
+    "images": {
+      "backup-login/1440x900.png": "016666fa70571a346a26591c2f8b1089e08618e0065078887473d7892fcfd3e1",
+      "backup-login/390x844.png": "c5263e203cfb67ae77fd26a567d88d6738c1b030833fdc2ff0664e9cae7ba162",
+      "choose-passkey/1440x900.png": "f23cc142d2b2086c5f16a044fee258501e21091cec4e6b05edfb7e231c67a514",
+      "choose-passkey/390x844.png": "f0d674d5c026a59080c23a5e5bbf4338464bb498344c30cec33f32a24cb26e3a",
+      "passkey-cancel/1440x900.png": "97cda04e5ec3ab6dafba01d6a26fb4509d7ef94061915e90b5cc5f5bd23fde1b",
+      "passkey-cancel/390x844.png": "eaa5a39e4d37459b04c133d347df877ba5a3a856e8678d8f073e4285d5a2611c",
+      "start/1440x900.png": "d461f1b225451ac4cc405bd6e002486de121a07ae00b9500830566a05ad4eff2",
+      "start/390x844.png": "088839344efbde5df1041dbfc656dce310bfb0c016624d5ad7cc66cf4a046768",
+      "used-code/1440x900.png": "2cb94311e4a09e88286dcb937a88d7bd2f7481e87fea1e99fe31bdd14d9c82b0",
+      "used-code/390x844.png": "f7edc13de443675929ae683a8b35fa61380c1b0647069ed2d957f65894cee9ba"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "599f07f7edc899ec8162c9c775cbd81c8928f21ba185d49d025b1ffc993b6398",
+    "version": "1.0.1"
+  },
+  "reviewer": "Codex - reviewed matching Chromium desktop and mobile screenshots"
+}

@@ -1,0 +1,113 @@
+{
+  "avoidWhen": "需要連接身分供應商或實作企業權限驗證。",
+  "check": "check.json",
+  "design": {
+    "layout": "品牌幾何牆與白色步驟面板並排，常用組織列在查找框下。",
+    "motion": "選組織後更新服務名稱與帳戶，完成後只列對應應用。",
+    "palette": "企業藍配霧灰，組織字頭使用不同底色。",
+    "reason": "先確認工作區再選身分，減少誤進其他組織的情形。",
+    "spacing": "手機縮成品牌橫幅與單欄流程。",
+    "type": "粗標與小型數字步驟，保留網域尾碼。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "enterprise-sso",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "portal",
+  "industry": "workplace-identity",
+  "locale": "zh-Hant-TW",
+  "page": "login",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "三個步驟從組織入口開始，提供代碼欄和常用組織。",
+      "id": "start",
+      "patterns": [
+        "enterprise-sso"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "portal"
+    },
+    {
+      "actions": [
+        "find-tenant"
+      ],
+      "assert": [
+        "text",
+        "#error",
+        "查無此組織，請使用 north 或 arch。"
+      ],
+      "expect": "無法識別代碼時顯示可用範例。",
+      "id": "find-tenant",
+      "patterns": [
+        "find-tenant-view"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "portal"
+    },
+    {
+      "actions": [
+        "sso-account"
+      ],
+      "assert": [
+        "text",
+        "#role",
+        "協作夥伴 · 1 項應用程式"
+      ],
+      "expect": "橋川工程的合作身分有一項應用。",
+      "id": "sso-account",
+      "patterns": [
+        "sso-account-view"
+      ],
+      "source": "app.js",
+      "step": 6,
+      "test": "portal"
+    },
+    {
+      "actions": [
+        "sso-apps"
+      ],
+      "assert": [
+        "text",
+        "#products p",
+        "橋川工程 示範工作區 · 僅供檢視"
+      ],
+      "expect": "顧芸登入後只能檢視圖面資料夾。",
+      "id": "sso-apps",
+      "patterns": [
+        "sso-apps-view"
+      ],
+      "source": "app.js",
+      "step": 9,
+      "test": "portal"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "split",
+    "light"
+  ],
+  "task": "尋找工作區，確認組織與企業身分，再檢查面向內部成員和協作夥伴的應用清單。",
+  "title": "Portico・企業單一登入",
+  "useWhen": "需要多組織登入、代碼查找、單一登入與登入後的權限提示。",
+  "version": "1.0.1"
+}

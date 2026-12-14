@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ledgerly · 訂閱營收分析</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Ledgerly 訂閱營收分析 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><circle cx="16" cy="16" r="15" fill="#0d564b"/><path stroke="white" stroke-width="3" d="M9 22v-6m7 6V9m7 13V13"/></svg>Ledgerly</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">產品</a>
+      <a href="#report">營收報表</a>
+      <a href="#movement">增減明細</a>
+      <a href="#plan">方案比較</a>
+    </nav>
+    <a href="#report" class="cta mini">體驗報表</a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="hero inset"><small>SUBSCRIPTION ANALYTICS</small><h1>看清每一筆<br><i>訂閱</i>的來去。</h1><p>把新增、升級和取消攤開來看，找出本月經常性收入變化的原因。</p><a href="#report" class="cta">試用分析工作台 ↗</a>
+      <div class="dashboard"><div class="top"><span>月經常性收入　/　MRR</span><div class="row" id="period"><button data-months="6" aria-pressed="false">半年</button><button data-months="12" aria-pressed="true">全年</button></div></div><div class="number" id="metric"></div><div id="bars"></div><a href="#movement">檢查本月變化 →</a></div></div>
+      <div class="strip"><small>01　追蹤月度變化</small><small>02　拆分方案貢獻</small><small>03　核對取消影響</small></div>
+      <div class="inset faq"><h2>從哪裡開始？</h2><details open><summary>柱狀圖可以查看單一月份嗎？</summary><p>請點選任一月份。增減明細會列出上期收入、新增、升級與取消。</p></details><details><summary>我可以比較兩種訂閱嗎？</summary><p>在營收報表中選擇特定方案，或開啟方案比較，同時對照月收入和帳戶數。</p></details></div>
+    </section>
+    <section data-page="report" data-title="營收報表" hidden>
+      <div class="inset"><small>MONTHLY　/　2026</small><h1>營收報表</h1><div class="row"><label>訂閱方案　<select id="tier"><option value="2">全部</option><option value="0">個人</option><option value="1">團隊</option></select></label><a href="#plan" class="alt">比較方案 ↗</a></div><div id="table"></div></div>
+    </section>
+    <section data-page="movement" data-title="增減明細" hidden>
+      <div class="inset"><small>MONTHLY CHANGE</small><h1 id="heading"></h1>
+      <select id="month" aria-label="月份"></select><div id="rows"></div><h2 id="result"></h2><p>期初 ＋ 新增 ＋ 升級 − 取消 ＝ 期末。僅展示本組模擬訂閱。</p><a href="#report" class="cta">回營收報表 →</a></div>
+    </section>
+    <section data-page="plan" data-title="方案比較" hidden>
+      <div class="inset"><small>PLANS</small><h1>方案比較</h1><div id="split"></div><p>依目前選擇的月份比較個人及團隊方案，帳戶數以示範方案單價計算。</p><a href="#movement" class="alt">切換月份</a></div>
+    </section>
+  </main>
+  <footer>Ledgerly　／　所有金額為虛構訂閱樣本，單位為新台幣<a href="#home">回到產品 ↑</a></footer>
+</body>
+</html>

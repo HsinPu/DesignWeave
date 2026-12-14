@@ -1,0 +1,24 @@
+{
+  "files": ["examples/lenslab/index.html", "examples/lenslab/style.css", "examples/lenslab/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "lenslab",
+      "path": "examples/lenslab/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#expand"],
+        ["attribute", "#expand", "aria-pressed", "false"],
+        ["click", ".hero .cta"],
+        ["click", "#modes button:last-child"],
+        ["text", "#spec h2", "L-35"],
+        ["click", "[data-page=\"selector\"] .cta"],
+        ["click", "[data-page=\"sheet\"] .cta"],
+        ["select", "#count", "3"],
+        ["text", "#note", "L-35　×　3 組"]
+      ]
+    }
+  ]
+}

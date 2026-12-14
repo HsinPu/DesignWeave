@@ -1,0 +1,27 @@
+{
+  "files": ["examples/noteboard/index.html", "examples/noteboard/style.css", "examples/noteboard/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "noteboard",
+      "path": "examples/noteboard/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#add"],
+        ["fill", "#idea", "開一間靜音放映室"],
+        ["click", "[data-hue=\"1\"]"],
+        ["text", "#sample strong", "開一間靜音放映室"],
+        ["click", "#save"],
+        ["text", "#hits", "10 張"],
+        ["click", "[data-page=\"home\"] .head a[href=\"#vote\"]"],
+        ["click", "[data-vote=\"3\"]"],
+        ["click", "[data-vote=\"9\"]"],
+        ["text", "#balance", "剩 1 票"],
+        ["click", "#result"],
+        ["text", "#rank div:first-child b", "4 票"]
+      ]
+    }
+  ]
+}

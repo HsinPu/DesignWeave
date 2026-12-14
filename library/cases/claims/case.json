@@ -1,0 +1,132 @@
+{
+  "avoidWhen": "需要傳送核銷資料、真實簽章或串接會計系統。",
+  "check": "check.json",
+  "design": {
+    "layout": "左邊依部門分件，右邊擬紙本費用申請單。",
+    "motion": "核准後移到下一筆，撤銷會還原餘額和意見。",
+    "palette": "橄欖綠抬頭與米色紙面，橙色標示缺件。",
+    "reason": "預算不足與缺少收據都需要說明，退回前強制填理由。",
+    "spacing": "手機使用兩欄摘要，完整申請單接在下方。",
+    "type": "明體單名搭配襯線總額。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "expense-review",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "claims",
+  "industry": "expenses",
+  "locale": "zh-Hant-TW",
+  "page": "backoffice",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "待簽清單四筆，首筆有兩個費用明細。",
+      "id": "start",
+      "patterns": [
+        "expense-review"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "claims"
+    },
+    {
+      "actions": [
+        "approve-expense"
+      ],
+      "assert": [
+        "text",
+        "#status",
+        "#1241 已核准"
+      ],
+      "expect": "首筆核准並移到缺收據的申請。",
+      "id": "approve-expense",
+      "patterns": [
+        "approve-expense-view"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "claims"
+    },
+    {
+      "actions": [
+        "expense-return"
+      ],
+      "assert": [
+        "text",
+        "#status",
+        "#1242 已退回"
+      ],
+      "expect": "申請因缺收據退回。",
+      "id": "expense-return",
+      "patterns": [
+        "expense-return-view"
+      ],
+      "source": "app.js",
+      "step": 5,
+      "test": "claims"
+    },
+    {
+      "actions": [
+        "check-funds"
+      ],
+      "assert": [
+        "text",
+        "#flag",
+        "預算不足 · 餘額 NT$ 3,560"
+      ],
+      "expect": "設計部餘額不足，無法再核准樣品打版。",
+      "id": "check-funds",
+      "patterns": [
+        "check-funds-view"
+      ],
+      "source": "app.js",
+      "step": 7,
+      "test": "claims"
+    },
+    {
+      "actions": [
+        "undo-expense"
+      ],
+      "assert": [
+        "text",
+        "#subject",
+        "展場輸出"
+      ],
+      "expect": "撤回展場輸出的簽核紀錄，回到原申請。",
+      "id": "undo-expense",
+      "patterns": [
+        "undo-expense-view"
+      ],
+      "source": "app.js",
+      "step": 10,
+      "test": "claims"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "light",
+    "warm",
+    "split"
+  ],
+  "task": "逐筆核對部門費用、預算和收據，核准或退回補件並撤銷。",
+  "title": "簽閱・費用審核台",
+  "useWhen": "需要並列案件清單、核銷單和審核結果。",
+  "version": "1.0.0"
+}

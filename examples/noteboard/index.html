@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sticky · 靈感牆</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Sticky 靈感牆 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path fill="#facb36" d="M2 2h28v18L19 30H2Z"/><path d="M19 30V19h11Z"/></svg>Sticky</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">便利貼牆</a>
+      <a href="#edit">寫一張</a>
+      <a href="#vote">點點投票</a>
+      <a href="#summary">回顧</a>
+    </nav>
+    <a class="cta" href="#edit"><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg> 新增</a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="head"><div><small>創意工作室　／　工作坊 04</small><h1>如果圖書館開到深夜？</h1></div><div class="row"><div class="team" aria-label="四位成員"><b>安</b><b>林</b><b>薇</b><b>我</b></div><a href="#vote" class="cta">開始投票　↗</a></div></div>
+      <div class="bar row"><label><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M17 17l5 5M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 1 1-15 0"/></svg><input type="search" placeholder="尋找便利貼" aria-label="尋找便利貼" id="query"></label><span id="hits" aria-live="polite"></span><a href="#edit" id="add"><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg> 寫便條</a></div>
+      <div class="board"><section class="group"><h2>01　想吸引誰？</h2><div id="group-0"></div></section><section class="group"><h2>02　可以做什麼？</h2><div id="group-1"></div></section><section class="group"><h2>03　先試試看</h2><div id="group-2"></div></section></div><p id="miss" hidden>沒有符合的便利貼，試試「書」。</p>
+    </section>
+    <section data-page="edit" data-title="寫一張" hidden>
+      <div class="head"><h1 id="heading">寫一張便利貼</h1><a href="#home">回牆面 ↗</a></div><div class="studio"><form class="panel stack"><label>想法<textarea required rows="3" id="idea" maxlength="96" placeholder="我在想……"></textarea></label><label>放到哪裡<select id="category"><option>想吸引誰？</option><option>可以做什麼？</option><option>先試試看</option></select></label><div class="row"><button type="button" data-hue="0">黃</button><button type="button" data-hue="1">粉</button><button type="button" data-hue="2">綠</button><button type="button" data-hue="3">藍</button></div><button class="cta" id="save">貼到牆上 →</button></form><div id="sample"></div></div>
+    </section>
+    <section data-page="vote" data-title="點點投票" hidden>
+      <div class="head"><div><small>一張一票，至多三票</small><h1>給想法一個點</h1></div><div class="row"><b id="balance" role="status"></b><a class="cta" id="result" href="#summary">看結果 →</a></div></div><div class="tiles" id="choices"></div>
+    </section>
+    <section data-page="summary" data-title="回顧" hidden>
+      <div class="head"><div><small>包含三位成員的範例票數</small><h1>哪些想法有共鳴？</h1></div><a href="#vote" class="cta">修改投票</a></div><div class="stack panel" id="rank"></div><p id="count"></p>
+    </section>
+  </main>
+  <footer>Sticky　／　離線共創範例・重新整理還原<a href="#home">回到便利貼牆 ↑</a></footer>
+</body>
+</html>

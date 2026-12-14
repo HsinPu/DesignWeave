@@ -1,0 +1,113 @@
+{
+  "avoidWhen": "需要即時時區資料、同步真實日曆或發送邀請。",
+  "check": "check.json",
+  "design": {
+    "layout": "三座類比時鐘與同一條時間軸，下面解說邀請流程。",
+    "motion": "移動滑桿同步更新指針與日期，衝突時阻擋重複排入。",
+    "palette": "天空藍漸層與晚霞色，夜間時鐘反白。",
+    "reason": "保留時間到邀請頁，方便確認前一天或隔天的會議。",
+    "spacing": "手機保留三欄比較，滑桿與按鈕分兩行。",
+    "type": "大字數位讀值，時區下標較細。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "zoned-scheduling",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "slotty",
+  "industry": "meetings",
+  "locale": "zh-Hant-TW",
+  "page": "saas",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "台北、東京及倫敦時鐘顯示同一時刻。",
+      "id": "start",
+      "patterns": [
+        "zoned-scheduling"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "slotty"
+    },
+    {
+      "actions": [
+        "zone-clock"
+      ],
+      "assert": [
+        "text",
+        "#clocks article:nth-child(2) span",
+        "12/17 · UTC+9"
+      ],
+      "expect": "台北 23 時，東京是次日零時。",
+      "id": "zone-clock",
+      "patterns": [
+        "zone-clock-view"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "slotty"
+    },
+    {
+      "actions": [
+        "zone-invite"
+      ],
+      "assert": [
+        "text",
+        "#zones .item:nth-child(2) span",
+        "12/19　00:00"
+      ],
+      "expect": "換到十八日後，東京會議時間為十九日零時。",
+      "id": "zone-invite",
+      "patterns": [
+        "zone-invite-view"
+      ],
+      "source": "app.js",
+      "step": 6,
+      "test": "slotty"
+    },
+    {
+      "actions": [
+        "add-meeting"
+      ],
+      "assert": [
+        "text",
+        "#events .item:last-child b",
+        "設計討論"
+      ],
+      "expect": "行程中顯示新的設計討論。",
+      "id": "add-meeting",
+      "patterns": [
+        "add-meeting-view"
+      ],
+      "source": "app.js",
+      "step": 9,
+      "test": "slotty"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "light",
+    "minimal"
+  ],
+  "task": "從台北時間同步檢視東京與倫敦日期，建立半小時的本機會議，再取消釋出時段。",
+  "title": "Slotty・跨時區會議",
+  "useWhen": "需要三地時鐘與會議邀請，讓跨日情況清楚可見。",
+  "version": "1.0.0"
+}

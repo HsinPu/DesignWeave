@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PEDAL · 週日自由車隊</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="PEDAL 週日自由車隊 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path d="M0 8h30l-6 5H5zm4 7h21l-6 5H8zm4 7h11l-6 5z"/></svg>PEDAL</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">俱樂部</a>
+      <a href="#routes">選路線</a>
+      <a href="#pace">配速計畫</a>
+      <a href="#ride">騎乘卡</a>
+    </nav>
+    <small>TW　／　07:00</small>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="cover"><img src="hero.webp" alt="橘紅與湖藍車衣的隊伍沿海疾行"><div><small>VOL. 18　/　海岸晨騎</small><h1>SUNDAY<br>RIDE.</h1><a href="#routes" id="start" class="cta">挑一條路線　↗</a></div></div>
+      <div class="summary"><h2>下一站，海邊。</h2><span>集合<br><b>07:00</b></span><span>路線<br><b>03</b></span><span>最長里程<br><b>72 km</b></span></div><div class="inset"><small>RIDE TOGETHER</small><h2>留一段路，一起騎。</h2><p>河濱慢騎、岬角折返、山線環道。從海岸車站出發，挑一個距離，算出你的返程時間。</p><a class="alt" href="#pace">先看配速 →</a></div>
+    </section>
+    <section data-page="routes" data-title="選路線" hidden>
+      <div class="inset"><small>01　/　COURSES</small><h2>挑戰哪一段？</h2><div class="row buttons"><button class="alt" data-route="0">01　河岸緩行</button><button class="alt" data-route="1">02　岬角折返</button><button class="alt" data-route="2">03　山線環道</button></div><div class="chart"><div class="row"><b id="length" aria-live="polite"></b><span>海拔剖面　/　m</span></div><svg viewBox="0 0 720 180" preserveAspectRatio="none" aria-hidden="true"><path id="profile" fill="currentColor"/><circle id="marker" r="6" fill="#fff" stroke="#16171c" stroke-width="2"/></svg><input type="range" id="km" aria-label="查看沿線海拔"><output for="km" id="height"></output></div><p id="routeText"></p><a class="cta" href="#pace" id="plan">計算騎乘時間　→</a></div>
+    </section>
+    <section data-page="pace" data-title="配速計畫" hidden>
+      <div class="inset"><small>02　/　TARGET SPEED</small><h2 id="selected"></h2><div class="config"><div><p>平均時速（不含休息）</p><div class="row" id="speed"><button class="alt" data-speed="16">16 km/h</button><button class="alt" data-speed="20">20 km/h</button><button class="alt" data-speed="24">24 km/h</button><button class="alt" data-speed="30">30 km/h</button></div><p><label>休息時間　<select id="rest"><option value="0">不休息</option><option value="15" selected>15 分鐘</option><option value="30">30 分鐘</option></select></label></p><a href="#routes">← 改路線</a></div><aside><small>預計抵達</small><b id="eta" aria-live="polite"></b><p id="duration"></p><a class="cta" href="#ride" id="card">查看騎乘卡 ↗</a></aside></div></div>
+    </section>
+    <section data-page="ride" data-title="騎乘卡" hidden>
+      <div class="inset"><article><small>PSC　／　SUNDAY RIDE</small><h2 id="course"></h2><p>07:00　海岸車站　／　南口</p><p id="brief"></p><h3>行前清單</h3><label><input type="checkbox"> 水壺與補給</label><label><input type="checkbox"> 安全帽與車燈</label><label><input type="checkbox"> 打氣筒與備胎</label><p id="packed" aria-live="polite"></p><a href="#pace">修改配速 ↗</a></article></div>
+    </section>
+  </main>
+  <footer>PEDAL SOCIAL CLUB　·　虛構路線，供介面體驗<a href="#home">回到俱樂部 ↑</a></footer>
+</body>
+</html>

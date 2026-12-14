@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>小港漫遊 · 夏日集章散步</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="小港漫遊 夏日集章散步 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path d="M3 17h26l-6 10H9zm13-16L4 15h12zm2 5v9h11zM0 29h32v2H0z"/></svg>小港漫遊</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">散步誌</a>
+      <a href="#spots">三個停靠點</a>
+      <a href="#visit">讀故事</a>
+      <a href="#book">集章本</a>
+    </nav>
+    <a href="#book" class="round" id="badge">0／3</a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="paper"><figure class="plate" role="img" aria-label="騎著單車，穿過沿著海灣起伏的彩色街道"></figure><div><small>SUMMER IN PORT　／　07</small><h1>沿著風<br>去看海。</h1><p>從坡上的小書店，走到海堤盡頭。<br>三段故事，三枚港町紀念章。</p><a class="cta" href="#spots" id="depart">開始散步 ↗</a></div></div>
+      <div class="inset"><small>POSTMARKS</small><h2>走到哪，就蓋一枚。</h2><p>圖章藏在每一篇故事後面。收齊三枚，看看堤岸的最後一封信。</p><a href="#book">翻翻集章本 →</a></div>
+    </section>
+    <section data-page="spots" data-title="三個停靠點" hidden>
+      <div class="inset"><small>WALK 01 – 03</small><h2>在小鎮停下來</h2><div class="trio"><a class="post" href="#visit" data-story="0"><figure class="plate b"></figure><h3>01　坡上書房 ↗</h3><span></span></a><a class="post" href="#visit" data-story="1"><figure class="plate c"></figure><h3>02　夏日冰菓室 ↗</h3><span></span></a><a class="post" href="#visit" data-story="2"><figure class="plate d"></figure><h3>03　橘色燈塔 ↗</h3><span></span></a></div></div>
+    </section>
+    <section data-page="visit" data-title="讀故事" hidden>
+      <div class="inset spread"><figure id="photo" class="plate b" role="img" aria-label="書房"></figure><div><small id="number"></small><h2 id="story"></h2><p id="copy"></p><button id="mark" class="cta">蓋下紀念章</button><p id="msg" role="status"></p><div class="row"><a id="next" href="#visit">下一站 →</a><a id="check" href="#book">集章本 ↗</a></div></div></div>
+    </section>
+    <section data-page="book" data-title="集章本" hidden>
+      <div class="inset"><article><small>SOUVENIR　／　港町來信</small><h2>夏日集章本</h2><div id="seals" class="trio"><div><b>書</b><span></span></div><div><b>冰</b><span></span></div><div><b>燈</b><span></span></div></div><p id="progress" aria-live="polite"></p><p id="letter" hidden>給走過小鎮的你。風從書頁，繞過盛滿冰的碗，最後停在晚歸的漁船上。謝謝你讓這一天，走得這麼慢。</p><a class="cta" href="#spots">回停靠點 →</a></article></div>
+    </section>
+  </main>
+  <footer>港町散步誌　／　虛構街區，集章不需定位<a href="#home">回到散步誌 ↑</a></footer>
+</body>
+</html>

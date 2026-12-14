@@ -1,0 +1,117 @@
+{
+  "avoidWhen": "需要實際庫存、採購金額或建立出貨單。",
+  "check": "check.json",
+  "design": {
+    "layout": "深棕跨欄主視覺搭拱形烘豆照片，下方轉入淺色杯測故事。",
+    "motion": "變更杯數立即更新公斤及包數，建立後保留備貨摘要。",
+    "palette": "烘焙棕、暖杏色按鈕和棉紙底色。",
+    "reason": "小數用量和整包數分開呈現，備貨單能查到換算來源。",
+    "spacing": "手機先看品牌與入口，照片保留拱頂造型。",
+    "type": "大號斜體襯線英文搭中文字標。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "wholesale-roaster",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "plates.webp"
+  ],
+  "id": "roastery",
+  "industry": "coffee-supply",
+  "locale": "zh-Hant-TW",
+  "page": "corporate",
+  "rights": {
+    "credits": [
+      "plates.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "深色首屏顯示烘豆機與配方入口，下方展開杯測與供應服務。",
+      "id": "start",
+      "patterns": [
+        "wholesale-roaster"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "roastery"
+    },
+    {
+      "actions": [
+        "coffee-blend"
+      ],
+      "assert": [
+        "text",
+        "#tasting",
+        "榛果與牛奶巧克力"
+      ],
+      "expect": "街燈配方帶榛果與牛奶巧克力風味。",
+      "id": "coffee-blend",
+      "patterns": [
+        "coffee-blend-view"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "roastery"
+    },
+    {
+      "actions": [
+        "coffee-volume"
+      ],
+      "assert": [
+        "text",
+        "#need",
+        "每週 8.1 kg　／　整包 9 包"
+      ],
+      "expect": "每週用量 8.1 公斤，整包數為九包。",
+      "id": "coffee-volume",
+      "patterns": [
+        "coffee-volume-view"
+      ],
+      "source": "app.js",
+      "step": 6,
+      "test": "roastery"
+    },
+    {
+      "actions": [
+        "coffee-stock"
+      ],
+      "assert": [
+        "text",
+        "#order h2",
+        "街燈配方 · 9 包"
+      ],
+      "expect": "備貨單顯示街燈配方九包。",
+      "id": "coffee-stock",
+      "patterns": [
+        "coffee-stock-view"
+      ],
+      "source": "app.js",
+      "step": 8,
+      "test": "roastery"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "warm",
+    "dark",
+    "editorial"
+  ],
+  "task": "挑選咖啡配方，從門市杯數、營業天數與單杯用量換算每週整包需求。",
+  "title": "Ember & Co.・餘燼咖啡供應",
+  "useWhen": "B2B 供應商希望把品牌故事、產品風味和採購試算放在同一網站。",
+  "version": "1.0.0"
+}

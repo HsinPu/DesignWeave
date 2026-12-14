@@ -1,0 +1,24 @@
+{
+  "files": ["examples/brine/index.html", "examples/brine/style.css", "examples/brine/app.js", "examples/brine/hero.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "brine",
+      "path": "examples/brine/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#go"],
+        ["click", "[data-day]:nth-child(3)"],
+        ["text", "#reading", "07:00　浪高 0.6 m · 南風"],
+        ["click", "#pick"],
+        ["click", "article:nth-child(2) [data-surf]"],
+        ["text", "#detail", "06.08 · 個人練習 · NT$ 2,400"],
+        ["click", "#view"],
+        ["click", "label:first-of-type input"],
+        ["text", "#bag", "還有 3 件"]
+      ]
+    }
+  ]
+}

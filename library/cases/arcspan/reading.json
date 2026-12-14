@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「ARC / SPAN」的「首頁」。"
+  },
+  "drawing-layer": {
+    "anchor": "$('#layer').onclick",
+    "how": "按隱藏圖註。"
+  },
+  "bridge-detail": {
+    "anchor": "function chapter(i)",
+    "how": "閱讀圖稿並選 B 橋面。"
+  },
+  "office-walk": {
+    "anchor": "$('#make').onclick",
+    "how": "選導覽，先改成三人，依不足提示換到第二場再製作。"
+  }
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mellow · 一週習慣手帳</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Mellow 一週習慣手帳 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><g fill="#eb602b"><circle cx="16" cy="8" r="8"/><circle cx="8" cy="16" r="8"/><circle cx="24" cy="16" r="8"/><circle cx="16" cy="24" r="8"/></g><circle cx="16" cy="16" r="5" fill="#fff"/></svg>Mellow</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">這一天</a>
+      <a href="#week">整週記錄</a>
+      <a href="#add">新習慣</a>
+      <a href="#review">週回顧</a>
+    </nav>
+    <a class="tag" href="#add"><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg> 建立習慣</a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="head"><div><small>APRIL · 04.06 – 04.12</small><h1>今天，留一點給自己。</h1></div><a class="cta" id="calendar" href="#week"><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM3 10h18M8 3v4m8-4v4"/></svg> 整週記錄</a></div>
+      <div id="days"></div><div class="today"><div class="panel progress"><b id="date"></b><div id="circle"><div><strong id="percent"></strong><span id="done"></span></div></div><h2 id="cheer"></h2><a href="#review">去看這週的我　↗</a></div><div><div id="tasks" class="stack"></div><a class="new" href="#add"><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg> 加入新習慣</a></div></div>
+    </section>
+    <section data-page="week" data-title="整週記錄" hidden>
+      <div class="head"><div><small>TRACKER · 04.06 – 04.12</small><h1>整週記錄</h1></div><a class="cta" href="#add" id="create"><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg> 新習慣</a></div><div class="panel"><p>點選格子補記，或再按一次取消。</p><div id="matrix"></div></div><a href="#review" class="new">看週回顧　→</a>
+    </section>
+    <section data-page="add" data-title="新習慣" hidden>
+      <div class="form"><small>01　／　NEW ROUTINE</small><h1>給自己一個小目標</h1><form class="panel stack"><label>習慣名稱<input id="title" maxlength="26" placeholder="例如　睡前寫一句日記" required></label><label>安排時段<select id="slot"><option>早晨</option><option>午後</option><option>傍晚</option><option>睡前</option></select></label><label>本週目標天數<select id="goal"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></label><p id="error" role="alert"></p><button class="cta">加入本週 →</button></form></div>
+    </section>
+    <section data-page="review" data-title="週回顧" hidden>
+      <div class="head"><div><small>WEEKLY REVIEW</small><h1>一週的腳印</h1></div><a class="cta" href="#week">補登記錄 ↗</a></div><div class="today"><div class="panel"><h2>每天完成幾項</h2><div id="bars"></div><b id="total"></b></div><div id="goals" class="panel"></div></div><a class="new" href="#home">回這一天 →</a>
+    </section>
+  </main>
+  <footer>Mellow　／　示範週 4.06 – 4.12　·　關閉頁面即重設<a href="#home">回到這一天 ↑</a></footer>
+</body>
+</html>

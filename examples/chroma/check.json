@@ -1,0 +1,27 @@
+{
+  "files": ["examples/chroma/index.html", "examples/chroma/style.css", "examples/chroma/app.js", "examples/chroma/plates.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "chroma",
+      "path": "examples/chroma/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["select", "#preset", "午夜藍"],
+        ["text", "#sliders label:nth-child(2) output", "120%"],
+        ["fill", "[data-param=\"2\"]", "42"],
+        ["click", "#store"],
+        ["text", "#saved", "已收藏 1 組色調"],
+        ["click", ".top a"],
+        ["fill", "#wipe", "40"],
+        ["text", "#ratio", "60%"],
+        ["click", "[data-page=\"wipe\"] .cta"],
+        ["click", ".controls a"],
+        ["click", "#apply"],
+        ["text", "#copy", "已套用至全部 4 個鏡頭"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Portico」的「組織入口」。"
+  },
+  "find-tenant": {
+    "anchor": "if(!found)",
+    "how": "輸入未知的組織代碼並繼續。"
+  },
+  "sso-account": {
+    "anchor": "function role()",
+    "how": "由常用組織選擇橋川工程，改用協作夥伴。"
+  },
+  "sso-apps": {
+    "anchor": "const tools=team.tools",
+    "how": "按模擬單一登入，開啟第一項應用。"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "avoidWhen": "需要真實會員帳號、密碼驗證或寄送信件。",
+  "check": "check.json",
+  "design": {
+    "layout": "左欄海灣攝影，右欄直式帳密欄位與提示。",
+    "motion": "可切換顯示或隱藏，頁面跳轉時清除輸入。",
+    "palette": "象牙紙、海松綠和暖色砂岩。",
+    "reason": "固定示範信箱與帶入按鈕讓使用者不必提供個人資料。",
+    "spacing": "手機將照片縮至頂部橫幅，欄位保持整行。",
+    "type": "襯線標題配斜體誌名，輸入框維持十六像素。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "travel-signin",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "hero.webp"
+  ],
+  "id": "cove",
+  "industry": "travel-club",
+  "locale": "zh-Hant-TW",
+  "page": "login",
+  "rights": {
+    "credits": [
+      "hero.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "旅人登入表單顯示固定示範信箱和本機範例密碼。",
+      "id": "start",
+      "patterns": [
+        "travel-signin"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "cove"
+    },
+    {
+      "actions": [
+        "login-error"
+      ],
+      "assert": [
+        "text",
+        "#err",
+        "密碼不符，請帶入本頁示範密碼。"
+      ],
+      "expect": "密碼錯誤時焦點回到輸入框。",
+      "id": "login-error",
+      "patterns": [
+        "login-error-view"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "cove"
+    },
+    {
+      "actions": [
+        "show-password"
+      ],
+      "assert": [
+        "attribute",
+        "#secret",
+        "type",
+        "text"
+      ],
+      "expect": "範例密碼可以在欄位中查看。",
+      "id": "show-password",
+      "patterns": [
+        "show-password-view"
+      ],
+      "source": "app.js",
+      "step": 6,
+      "test": "cove"
+    },
+    {
+      "actions": [
+        "member-home"
+      ],
+      "assert": [
+        "visible",
+        "#private"
+      ],
+      "expect": "登入成功，能查看海灣別館行程。",
+      "id": "member-home",
+      "patterns": [
+        "member-home-view"
+      ],
+      "source": "app.js",
+      "step": 8,
+      "test": "cove"
+    },
+    {
+      "actions": [
+        "reset-password"
+      ],
+      "assert": [
+        "text",
+        "#notice",
+        "已啟用新示範密碼 tide57，請回到登入頁。"
+      ],
+      "expect": "新示範密碼取代先前密碼。",
+      "id": "reset-password",
+      "patterns": [
+        "reset-password-view"
+      ],
+      "source": "app.js",
+      "step": 13,
+      "test": "cove"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "warm",
+    "cinematic",
+    "split"
+  ],
+  "task": "從旅宿會員的帳密登入頁顯示密碼、修正錯誤並開啟行程，也可演練重設。",
+  "title": "Cove・旅人會員登入",
+  "useWhen": "需要風景攝影、登入表單與可回復的錯誤提示並存。",
+  "version": "1.0.1"
+}

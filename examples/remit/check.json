@@ -1,0 +1,23 @@
+{
+  "files": ["examples/remit/index.html", "examples/remit/style.css", "examples/remit/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "remit",
+      "path": "examples/remit/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#invoices [value=\"1\"]"],
+        ["text", "#status", "客戶不符，請選同一客戶的單據。"],
+        ["click", "#invoices [value=\"1\"]"],
+        ["click", "#invoices [value=\"2\"]"],
+        ["text", "#gap", "0"],
+        ["click", "#match"],
+        ["click", "[data-page=\"home\"] .head a"],
+        ["text", "#links span", "INV-230 + INV-232"]
+      ]
+    }
+  ]
+}

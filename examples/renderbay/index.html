@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Renderbay · 算圖佇列</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Renderbay 算圖佇列 首頁"><svg aria-hidden="true" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5zM2 7v10l10 5 10-5V7M12 12v10M7 4.5l10 5"/></svg>Renderbay</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">渲染佇列</a>
+      <a href="#frames">影格分布</a>
+      <a href="#nodes">工作站</a>
+      <a href="#done">完成清單</a>
+    </nav>
+    <span class="tag">Studio 04</span>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="head"><div><small>PROJECT ── SHAPE STUDIES</small><h1>算圖佇列</h1></div>
+      <div class="row"><button id="reset"><svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 11a9 9 0 1 1 1 6M2 4v7h7"/></svg> 還原</button><button class="cta" id="advance">推進 20 格 <svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div></div>
+      <div class="work"><div id="jobs"></div><div class="panel">
+      <h2>工作站負載</h2><div id="allocation"></div>
+      <a href="#nodes">查看分派 →</a><div class="update"><h2>近期動作</h2><ol id="events" aria-live="polite"></ol></div></div></div>
+    </section>
+    <section data-page="frames" data-title="影格分布" hidden>
+      <div class="head"><h1>影格分布</h1><select aria-label="專案" id="project"></select></div><div class="panel"><h2 id="caption"></h2><div id="pixels"></div><p>由左至右，每一格代表一張影格，藍色表示已完成。</p></div>
+    </section>
+    <section data-page="nodes" data-title="工作站" hidden>
+      <div class="head"><h1>工作站</h1><a class="cta" href="#home">回到佇列</a></div><div class="panel"><p>一台工作站同時處理一個專案。暫停會釋放工作站，下一筆等待中的專案依清單順序接手。</p><div id="farm"></div></div>
+    </section>
+    <section data-page="done" data-title="完成清單" hidden>
+      <div class="head"><h1>完成清單</h1><span id="total"></span></div><div id="finished"></div>
+    </section>
+  </main>
+  <footer>RENDERBAY　／　離線排程演練・不執行實際渲染<a href="#home">回到渲染佇列 ↑</a></footer>
+</body>
+</html>

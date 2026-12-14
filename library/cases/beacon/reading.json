@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Beacon」的「主機總覽」。"
+  },
+  "fleet-health": {
+    "anchor": "filter = +b.dataset.state",
+    "how": "選擇警告計數。"
+  },
+  "host-trends": {
+    "anchor": "function detail()",
+    "how": "開啟 db-tpe-01 的資源趨勢。"
+  },
+  "host-ack": {
+    "anchor": "ack.add",
+    "how": "由主機下方進入事件，確認第一筆警告。"
+  },
+  "next-sample": {
+    "anchor": "function advance()",
+    "how": "從品牌連結返回總覽，再取下一筆。"
+  }
+}

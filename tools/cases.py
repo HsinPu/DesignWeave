@@ -21,8 +21,8 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 MANAGER = "designweave-cases/v1"
 MB = 1024 * 1024
-MAX_ARCHIVE_BYTES = 128 * MB
-MAX_CONTENT_BYTES = 128 * MB
+MAX_ARCHIVE_BYTES = 192 * MB
+MAX_CONTENT_BYTES = 192 * MB
 MAX_FILES = 4096
 
 

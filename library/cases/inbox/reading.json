@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Letterly」的「收件匣」。"
+  },
+  "letter-filter": {
+    "anchor": "function messages",
+    "how": "在搜尋列輸入海報。"
+  },
+  "letter-label": {
+    "anchor": "function rule",
+    "how": "到管理規則，將主旨改為海報並套用。"
+  },
+  "letter-reply": {
+    "anchor": "$('#text').oninput",
+    "how": "回收件匣，選陳新的信並撰寫回覆。"
+  },
+  "letter-saved": {
+    "anchor": "drafts.set",
+    "how": "按儲存到草稿夾。"
+  }
+}

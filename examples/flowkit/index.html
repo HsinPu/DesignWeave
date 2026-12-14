@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Flowkit · 節點流程編輯器</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Flowkit 節點流程編輯器 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><g stroke="#d0fa75" fill="none" stroke-width="3"><rect x="2" y="12" width="8" height="8" rx="2"/><path d="M10 16h6V6h6m-6 10v10h6"/><circle cx="26" cy="6" r="4"/><circle cx="26" cy="26" r="4"/></g></svg>Flowkit</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">產品</a>
+      <a href="#rules">編輯規則</a>
+      <a href="#simulate">試跑</a>
+      <a href="#runs">執行紀錄</a>
+    </nav>
+    <a href="#simulate" class="cta mini">試跑一次</a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="hero inset"><small>BUILT FOR OPERATIONS</small><h1>把重複的判斷，交給流程。</h1><p>收到請購單之後，下一站該去哪？選一條規則，先用範例資料試跑。</p>
+      <div class="graph"><div class="row"><b>採購申請 <i>v1</i></b><a class="alt" href="#rules">調整規則 <svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 6h12m3 0h3M3 12h4m4 0h10M3 18h9m4 0h5M16 4v4m-7 2v4m5 2v4"/></svg></a></div>
+      <div class="nodes"><a class="node" href="#simulate"><i><svg aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg></i><small>01　觸發</small><b>收到請購單</b></a><a class="node condition" href="#rules"><i><svg aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 6h12m3 0h3M3 12h4m4 0h10M3 18h9m4 0h5M16 4v4m-7 2v4m5 2v4"/></svg></i><small>02　判斷</small><b id="rule"></b></a>
+      <div class="fork"><a class="node yes" data-branch="yes" href="#rules"><i><svg aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 21v-2a5 5 0 0 0-10 0v2m9-14a4 4 0 1 1-8 0 4 4 0 1 1 8 0m4-3a4 4 0 0 1 0 7m1 3a5 5 0 0 1 6 5v2"/></svg></i><small>是　YES</small><b id="yes"></b></a><a class="node no" data-branch="no" href="#rules"><i><svg aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5zM2 7v10l10 5 10-5V7M12 12v10M7 4.5l10 5"/></svg></i><small>否　NO</small><b id="no"></b></a></div></div>
+      <div class="row"><span>範例節點　04</span><a class="cta" href="#simulate"><svg aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/></svg> 開始試跑</a></div></div></div>
+      <div class="bottom inset"><h2>兩條路，都能追蹤。</h2><p>每次試跑都保留當下的金額、規則版本與目的地。改動規則之後，可以再用相同的資料，對照前後差異。</p><a href="#runs">查看紀錄 ↗</a></div>
+    </section>
+    <section data-page="rules" data-title="編輯規則" hidden>
+      <div class="inset"><small>BUILDER　 /　 採購申請</small><h1>編輯分流條件</h1><div class="config"><label>金額門檻（NT$）<input id="threshold" type="number" value="5000" min="1" max="999999"></label>
+      <label>達到門檻<select id="ifTrue"><option>主管審核</option><option>採購覆核</option><option>財務覆核</option></select></label>
+      <label>未達門檻<select id="ifFalse"><option>直接登記</option><option>送組長確認</option></select></label></div>
+      <button id="apply" class="cta">儲存規則</button><p role="status" id="msg"></p><a href="#simulate" class="alt">前往試跑 →</a></div>
+    </section>
+    <section data-page="simulate" data-title="試跑" hidden>
+      <div class="inset"><small>DRY RUN</small><h1>模擬請購單</h1><p id="active"></p><label>示範金額（NT$）<input type="number" id="price" value="3600" min="1" max="999999"></label><button id="fire" class="cta">執行一次 <svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/></svg></button><p id="result" role="status" aria-live="polite"></p><a class="alt" href="#runs">對照紀錄 ↗</a></div>
+    </section>
+    <section data-page="runs" data-title="執行紀錄" hidden>
+      <div class="inset"><small>RUN LOG</small><h1>執行紀錄</h1><div id="log"></div><a href="#simulate" class="cta">再試一次 →</a></div>
+    </section>
+  </main>
+  <footer>Flowkit　／　虛擬收件流程・沒有外部串接<a href="#home">回到產品 ↑</a></footer>
+</body>
+</html>

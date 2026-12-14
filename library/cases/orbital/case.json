@@ -1,0 +1,117 @@
+{
+  "avoidWhen": "需要真實耳機頻率量測、硬體控制或背景常駐播放。",
+  "check": "check.json",
+  "design": {
+    "layout": "金屬耳罩佔右側，左側留大面積黑底展示型號。",
+    "motion": "使用者按鍵才產生聲音，離開試聽或調音室即停。",
+    "palette": "鈦灰配琥珀燈色表示操作。",
+    "reason": "透過音量值和預設狀態，不發聲也能驗證混合。",
+    "spacing": "窄版把旋鈕細節留在文字上方，試聽條貼底。",
+    "type": "超大細黑字配等寬小標。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "acoustic-lab",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "hero.webp"
+  ],
+  "id": "orbital",
+  "industry": "headphones",
+  "locale": "zh-Hant-TW",
+  "page": "product",
+  "rights": {
+    "credits": [
+      "hero.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "鈦色耳罩和試聽入口清楚可見。",
+      "id": "start",
+      "patterns": [
+        "acoustic-lab"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "orbital"
+    },
+    {
+      "actions": [
+        "acoustic-demo"
+      ],
+      "assert": [
+        "text",
+        "#preset",
+        "深沉 · 90 / 45 / 15 %"
+      ],
+      "expect": "深沉預設顯示三層音量比例。",
+      "id": "acoustic-demo",
+      "patterns": [
+        "acoustic-demo-view"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "orbital"
+    },
+    {
+      "actions": [
+        "acoustic-tune"
+      ],
+      "assert": [
+        "text",
+        "#values",
+        "90 / 45 / 65 %"
+      ],
+      "expect": "調整高音至 65，低音和中音保持不變。",
+      "id": "acoustic-tune",
+      "patterns": [
+        "acoustic-tune-view"
+      ],
+      "source": "app.js",
+      "step": 6,
+      "test": "orbital"
+    },
+    {
+      "actions": [
+        "acoustic-profiles"
+      ],
+      "assert": [
+        "text",
+        "#memory b",
+        "90 / 45 / 65 %"
+      ],
+      "expect": "音色清單保留剛調整的比例。",
+      "id": "acoustic-profiles",
+      "patterns": [
+        "acoustic-profiles-view"
+      ],
+      "source": "app.js",
+      "step": 8,
+      "test": "orbital"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "dark",
+    "cinematic",
+    "minimal"
+  ],
+  "task": "從耳罩式耳機形象頁試聽三層合成音，自訂低中高頻的音量比例，儲存與套用音色。",
+  "title": "Orbital・環耳聲學",
+  "useWhen": "聲音商品希望訪客自行比較幾組混合比例。",
+  "version": "1.0.0"
+}

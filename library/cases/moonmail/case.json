@@ -1,0 +1,114 @@
+{
+  "avoidWhen": "要真實郵資、郵寄或自訂上傳圖檔。",
+  "check": "check.json",
+  "design": {
+    "layout": "主標和三枚傾斜的太空郵票平衡構圖，航空信封條紋作分隔。",
+    "motion": "主題與套色重繪向量圖，票冊用組合編號去重。",
+    "palette": "深藍紫底襯托金黃、蜜柑和粉紅。",
+    "reason": "展示與匯出共用向量來源，保留鋸齒、序號和套色。",
+    "spacing": "窄版主標改為單行，製票預覽縮到控制項上方。",
+    "type": "粗體中文配等寬郵票序號。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "lunar-stamps",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "moonmail",
+  "industry": "postage",
+  "locale": "zh-Hant-TW",
+  "page": "workspace",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "三枚郵票與設計入口呈現月球郵便局風格。",
+      "id": "start",
+      "patterns": [
+        "lunar-stamps"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "moonmail"
+    },
+    {
+      "actions": [
+        "stamp-design"
+      ],
+      "assert": [
+        "text",
+        "#idText",
+        "月兔 · 藍調"
+      ],
+      "expect": "設計改成藍調月兔。",
+      "id": "stamp-design",
+      "patterns": [
+        "stamp-design-view"
+      ],
+      "source": "app.js",
+      "step": 4,
+      "test": "moonmail"
+    },
+    {
+      "actions": [
+        "stamp-album"
+      ],
+      "assert": [
+        "count",
+        "#book svg",
+        1
+      ],
+      "expect": "收藏的組合出現在票冊。",
+      "id": "stamp-album",
+      "patterns": [
+        "stamp-album-view"
+      ],
+      "source": "app.js",
+      "step": 6,
+      "test": "moonmail"
+    },
+    {
+      "actions": [
+        "stamp-proof"
+      ],
+      "assert": [
+        "text",
+        "#chosen",
+        "月兔 · 藍調"
+      ],
+      "expect": "輸出頁保有選中的圖案與套色。",
+      "id": "stamp-proof",
+      "patterns": [
+        "stamp-proof-view"
+      ],
+      "source": "app.js",
+      "step": 8,
+      "test": "moonmail"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "illustrated",
+    "pop",
+    "poster"
+  ],
+  "task": "在月球郵便局混搭主題和套色、收藏設計，將選中的郵票下載為獨立 SVG。",
+  "title": "Moonmail・月球郵便局",
+  "useWhen": "創作工具要讓使用者從插畫海報一路試作到向量輸出。",
+  "version": "1.0.0"
+}

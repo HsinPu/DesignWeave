@@ -1,0 +1,114 @@
+{
+  "avoidWhen": "需要讀取硬體感測器、控制電源或保存工單。",
+  "check": "check.json",
+  "design": {
+    "layout": "兩座立面旁顯示總耗電與所選主機，設備按 U 位排列。",
+    "motion": "切換圖層會依讀值更換槽位色彩。",
+    "palette": "灰黑槽位、暖白方格與工業橘，燈號附上文字。",
+    "reason": "已維護的設備不參與用電加總，避免誤認目前讀值。",
+    "spacing": "手機並排保留兩櫃，點設備直接進詳細頁。",
+    "type": "粗黑站名配等寬設備編碼。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "rack-elevation",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "rackbay",
+  "industry": "hardware",
+  "locale": "zh-Hant-TW",
+  "page": "fleet",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "兩座機櫃列出九台正常、兩台高溫與一台維護中的設備。",
+      "id": "start",
+      "patterns": [
+        "rack-elevation"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "rackbay"
+    },
+    {
+      "actions": [
+        "rack-heat"
+      ],
+      "assert": [
+        "attribute",
+        "#bays",
+        "class",
+        "thermal"
+      ],
+      "expect": "機櫃立面開啟溫度圖層。",
+      "id": "rack-heat",
+      "patterns": [
+        "rack-heat-view"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "rackbay"
+    },
+    {
+      "actions": [
+        "rack-unit"
+      ],
+      "assert": [
+        "text",
+        "#readings h2",
+        "A01-S3"
+      ],
+      "expect": "確認 A01-S3 的設備代號與溫度。",
+      "id": "rack-unit",
+      "patterns": [
+        "rack-unit-view"
+      ],
+      "source": "app.js",
+      "step": 4,
+      "test": "rackbay"
+    },
+    {
+      "actions": [
+        "rack-check"
+      ],
+      "assert": [
+        "text",
+        "#done",
+        "已記錄 1 / 3 項"
+      ],
+      "expect": "第一個異常項目已記錄。",
+      "id": "rack-check",
+      "patterns": [
+        "rack-check-view"
+      ],
+      "source": "app.js",
+      "step": 7,
+      "test": "rackbay"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "dense",
+    "light"
+  ],
+  "task": "按實體位置核對兩櫃十二台伺服器的溫度、風扇與用電量，記錄本班待辦。",
+  "title": "RACKBAY・機櫃巡檢",
+  "useWhen": "管理機櫃時需要根據 U 位找到設備、對照功耗與進氣溫度。",
+  "version": "1.0.0"
+}

@@ -7,33 +7,36 @@ import subprocess
 if __package__:
     from .case_paths import direct_path
     from .library import ROOT, approved, check, encode, load, read, sha
-    from .looks import LOOKS, ordered, shortcuts, swatches
+    from .looks import LOOKS, NEW, ordered, search_terms, shortcuts, swatches
     from .web_image import inspect_webp
 else:
     from case_paths import direct_path
     from library import ROOT, approved, check, encode, load, read, sha
-    from looks import LOOKS, ordered, shortcuts, swatches
+    from looks import LOOKS, NEW, ordered, search_terms, shortcuts, swatches
     from web_image import inspect_webp
 
 SIZES = {"desktop": (1440, 900), "mobile": (390, 844)}
 NAMES = {"desktop": "桌面", "mobile": "手機"}
 
 
-def render(rows, version):
+def render(rows, version, taxonomy):
     groups = dict.fromkeys(LOOKS[row["id"]][0] for row in rows)
     filters = ''.join(f'<button data-group="{g}" aria-pressed="false">{g}</button>' for g in groups)
+    new_count = sum(row["id"] in NEW for row in rows)
     cards = []
     for i, row in enumerate(rows):
         key = row["id"]
         group, style, _ = LOOKS[key]
         title = escape(row["title"])
-        visit = "開啟工作區" if group in {"工作介面", "影音製作", "後台管理"} else "進入網站"
+        visit = "開啟工作區" if group in {"工作介面", "影音製作", "後台管理", "伺服器監控"} else "進入網站"
+        tags = escape(search_terms(row, taxonomy))
+        new = " data-new" if key in NEW else ""
         images = []
         for mode, label in NAMES.items():
             src = f'previews/{key}-{mode}.webp'
             lazy = ' loading="lazy"' if i > 2 else ''
             images.append(f'<img class="{mode}"{lazy} alt="{title}，{label}截圖" src="{src}">')
-        cards.append(f"""<article data-case="{key}" data-category="{group}">
+        cards.append(f"""<article data-case="{key}" data-category="{group}" data-keywords="{tags}"{new}>
 <a class="shot" href="previews/{key}-desktop.webp" aria-label="放大{title}截圖">{''.join(images)}</a>
 <div class="info"><p>{style}{swatches(key)}</p>
 <h2><a class="open" href="{key}/index.html">{title}<span>{visit} ↗</span></a></h2>
@@ -60,12 +63,17 @@ def render(rows, version):
 <main class="wrap">
 <div class="intro"><h1>風格圖鑑</h1><p>{len(rows)} 個網站與工作區。點截圖看整頁，也可以直接開啟作品或內頁。</p></div>
 <div class="tools enhanced">
-<div class="groups" role="group" aria-label="案例分類"><button data-group="" aria-pressed="true">全部</button>{filters}</div>
+<div class="controls">
+<label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" id="query" maxlength="120" aria-label="搜尋案例" placeholder="搜尋名稱、風格或功能" autocomplete="off"></label>
+<label class="new"><input type="checkbox" id="recent">只看新增 <b>{new_count}</b></label>
 <div class="devices" role="group" aria-label="預覽裝置">
 <button data-mode="desktop" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8m-4-3v3"/></svg>桌面</button>
 <button data-mode="mobile" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>手機</button>
 </div></div>
-<p class="sr" id="match" role="status">共 {len(rows)} 個案例</p>
+<div class="groups" role="group" aria-label="案例分類"><button data-group="" aria-pressed="true">全部</button>{filters}
+<span id="match" role="status">共 {len(rows)} 個案例</span></div></div>
+<div id="none" hidden><h2>沒有符合的案例</h2><p>換個關鍵字，或清除系列和新增條件再試一次。</p><button type="button" id="reset">清除篩選</button></div>
 <div class="grid">{''.join(cards)}</div>
 </main>
 <footer class="wrap">Chromium 整頁實拍　·　部分示意圖由 OpenAI imagegen 生成　·　資料與交易均為本機示範</footer>
@@ -118,7 +126,7 @@ def process(evidence=None, root=ROOT):
             check(w == width and h >= height, f"Invalid preview dimensions {name}")
             entries[name] = {"approvedPng": digest, "webp": sha(data)}
     check({f.name for f in folder.glob("*.webp")} == entries.keys(), "Incorrect screenshot inventory")
-    html = render(ordered(rows), catalog["catalogVersion"])
+    html = render(ordered(rows), catalog["catalogVersion"], load(root / "library/taxonomy.json"))
     for path, blob in [(record, encode(entries)), (page, html)]:
         if evidence:
             check(path.resolve() == path and (not path.exists() or path.stat().st_nlink == 1),

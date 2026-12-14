@@ -1,0 +1,26 @@
+{
+  "files": ["examples/parade/index.html", "examples/parade/style.css", "examples/parade/app.js", "examples/parade/plates.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "parade",
+      "path": "examples/parade/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#depart"],
+        ["count", ".post .plate", 3],
+        ["click", "[data-story=\"0\"]"],
+        ["click", "#mark"],
+        ["text", "#msg", "已收下「坡上書房」紀念章。"],
+        ["click", "#next"],
+        ["click", "#mark"],
+        ["click", "#next"],
+        ["click", "#mark"],
+        ["click", "#check"],
+        ["visible", "#letter"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「小港漫遊」的「散步誌」。"
+  },
+  "port-walk": {
+    "anchor": "const posts",
+    "how": "點開始散步。"
+  },
+  "port-stamp": {
+    "anchor": "visits.add",
+    "how": "進入坡上書房，蓋下紀念章。"
+  },
+  "port-letter": {
+    "anchor": "$('#letter').hidden",
+    "how": "依序造訪後兩站並蓋章，開集章本。"
+  }
+}

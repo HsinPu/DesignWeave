@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Shiftbook」的「每週班表」。"
+  },
+  "draft-shift": {
+    "anchor": "function preview()",
+    "how": "選蘇青週四的休假，改為早班。"
+  },
+  "staff-shift": {
+    "anchor": "board[person][day]=next",
+    "how": "按套用班別。"
+  },
+  "weekly-hours": {
+    "anchor": "$('#hours').innerHTML",
+    "how": "從班表底部核對個人工時。"
+  }
+}

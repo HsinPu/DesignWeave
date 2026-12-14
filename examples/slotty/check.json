@@ -1,0 +1,24 @@
+{
+  "files": ["examples/slotty/index.html", "examples/slotty/style.css", "examples/slotty/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "slotty",
+      "path": "examples/slotty/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["fill", "#hour", "23"],
+        ["text", "#clocks article:nth-child(2) span", "12/17 · UTC+9"],
+        ["click", ".finder a"],
+        ["click", "[data-day=\"18\"]"],
+        ["click", "#prepare"],
+        ["text", "#zones .item:nth-child(2) span", "12/19　00:00"],
+        ["select", "#topic", "設計討論"],
+        ["click", "#add"],
+        ["text", "#events .item:last-child b", "設計討論"]
+      ]
+    }
+  ]
+}

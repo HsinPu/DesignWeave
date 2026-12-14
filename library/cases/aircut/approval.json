@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 9,
+        "test": "aircut"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "aircut",
+    "images": {
+      "reorder-talk/1440x900.png": "7ca454b9c733326e9db724de01a958f4df87f3064654abb835638d34ac799118",
+      "reorder-talk/390x844.png": "e6b6b063625ad6f6d14eb37394ad55db86a318e3caf3c903cfba1fb5e55bdae0",
+      "start/1440x900.png": "e5ad11d5293ce559c258c2d893776eeff4b6ad2042f380fcb133c3e42bd4b6c2",
+      "start/390x844.png": "d3278374209b91eeca2468971bf7f1ad2071d1b4fca6c774bb820458f0bcfaf2",
+      "talk-notes/1440x900.png": "ac63c3c8dc1fbdbf103577e1862ee0e55103ae18fc70a18b412be9a015170144",
+      "talk-notes/390x844.png": "ef942e1f65e62374c389d45bb328cb45b9ebc0ebccf9a8e1aa05c9dc25692196",
+      "trim-talk/1440x900.png": "ecd6076aa6220f97b32f35e1b8207010eb86fcd5fb64e89a80a6921e8647f5a8",
+      "trim-talk/390x844.png": "87a2f46e6baf7e9a7b31fb3b1d581103eee875d8213195689e03ef7de03221ba"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "9f1327097823618119019a777fa948ebc98192a4a5dc8fbcf7587da644f44d40",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

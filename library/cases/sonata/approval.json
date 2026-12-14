@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 10,
+        "test": "sonata"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "sonata",
+    "images": {
+      "chamber-pass/1440x900.png": "c3ac4c17fbe7350ce5b2f517bab31df38527129ddd4e8d5d204944b09ab43492",
+      "chamber-pass/390x844.png": "fff7f1bc8aa8afd2ca6ee67581a0100d71abf5c8d421701ad0a597d7cbe851fd",
+      "chamber-program/1440x900.png": "69f6331410117ac3d950498ba13579674c98771fbc06409cbe16188e72235f69",
+      "chamber-program/390x844.png": "4b5abee1f096d810d304c88fc1dbaeb970f44dfc9692ff2d5e99b76fac78345d",
+      "chamber-seats/1440x900.png": "8eed448492ad42aa739fbf2250b792dcb587542c9866ece81ee3baba0ba032ba",
+      "chamber-seats/390x844.png": "9c386505c90cd0bd75ec1964e0f874c4ba3e8edc2c047b49949227c4dd956d67",
+      "start/1440x900.png": "d3914850934180df44052b62ab445f16b890bc238a770f34ba80c169e2370dcb",
+      "start/390x844.png": "62b2344dfa60de41a26f0a353f43bf77e1ffe0f339a363385a32e847ef712a8f"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "3e7d10da66164206eee6d447993b7557b036ba35f6884c5ea6c9810564bbe4aa",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

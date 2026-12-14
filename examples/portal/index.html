@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Portico · 企業單一登入</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Portico 企業單一登入 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path fill="#1344de" d="M1 2h16v16H1zM19 2l12 12v4H19zM1 20h16v10H1zM19 20h12v10H19z"/></svg>Portico</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">組織入口</a>
+      <a href="#sso">身分確認</a>
+      <a href="#apps">應用程式</a>
+      <a href="#guide">支援中心</a>
+    </nav>
+
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <aside><small>PORTICO　／　WORKPLACE</small><h1>一個入口，<br>連結你的團隊。</h1><div class="tiles" aria-hidden="true"><i style="--a:9%;--r:0deg"></i><i style="--a:18%;--r:270deg"></i><i style="--a:27%;--r:180deg"></i><i style="--a:36%;--r:90deg"></i><i style="--a:45%;--r:0deg"></i><i style="--a:54%;--r:0deg"></i><i style="--a:9%;--r:270deg"></i><i style="--a:18%;--r:180deg"></i><i style="--a:27%;--r:90deg"></i><i style="--a:36%;--r:0deg"></i><i style="--a:45%;--r:0deg"></i><i style="--a:54%;--r:270deg"></i><i style="--a:9%;--r:180deg"></i><i style="--a:18%;--r:90deg"></i><i style="--a:27%;--r:0deg"></i><i style="--a:36%;--r:0deg"></i><i style="--a:45%;--r:270deg"></i><i style="--a:54%;--r:180deg"></i><i style="--a:9%;--r:90deg"></i><i style="--a:18%;--r:0deg"></i><i style="--a:27%;--r:0deg"></i><i style="--a:36%;--r:270deg"></i><i style="--a:45%;--r:180deg"></i><i style="--a:54%;--r:90deg"></i><i style="--a:9%;--r:0deg"></i><i style="--a:18%;--r:0deg"></i><i style="--a:27%;--r:270deg"></i><i style="--a:36%;--r:180deg"></i><i style="--a:45%;--r:90deg"></i><i style="--a:54%;--r:0deg"></i><i style="--a:9%;--r:0deg"></i><i style="--a:18%;--r:270deg"></i><i style="--a:27%;--r:180deg"></i><i style="--a:36%;--r:90deg"></i><i style="--a:45%;--r:0deg"></i><i style="--a:54%;--r:0deg"></i><i style="--a:9%;--r:270deg"></i><i style="--a:18%;--r:180deg"></i><i style="--a:27%;--r:90deg"></i><i style="--a:36%;--r:0deg"></i></div></aside>
+      <div class="step"><ol><li aria-current="step"><b>1</b>選擇組織</li><li><b>2</b>單一登入</li><li><b>3</b>應用程式</li></ol><h2>登入工作區</h2><p>輸入組織代碼，或選擇常用的示範組織。</p>
+      <form id="pick" autocomplete="off"><label for="org">組織代碼</label><div class="name"><input type="text" id="org" maxlength="16" placeholder="north" spellcheck="false" aria-describedby="error"><span>.office.test</span></div>
+      <p id="error" role="alert" aria-live="assertive"></p><button class="cta">繼續 <svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></form>
+      <h3>常用組織</h3><div id="list"></div><a href="#guide">找不到組織？</a></div>
+    </section>
+    <section data-page="sso" data-title="身分確認" hidden>
+      <div class="step"><ol><li><b>1</b>選擇組織</li><li aria-current="step"><b>2</b>單一登入</li><li><b>3</b>應用程式</li></ol><h2 id="tenant"></h2><p id="provider"></p><div class="confirm"><h3>工作身分</h3><select id="who" aria-label="工作身分"></select><p id="role"></p></div>
+      <button id="consent" class="cta"><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 2 3 6v6q1 6 9 10 8-4 9-10V6zM8 12l3 3 5-6"/></svg> 模擬單一登入</button><a href="#home">切換組織</a></div>
+    </section>
+    <section data-page="apps" data-title="應用程式" hidden>
+      <div class="step"><ol><li><b>1</b>選擇組織</li><li><b>2</b>單一登入</li><li aria-current="step"><b>3</b>應用程式</li></ol><h2 id="welcome">請先選擇組織</h2><p id="summary">登入後顯示示範應用程式。</p><div id="allowed" hidden><div id="products"></div><button class="cta" id="exit">登出工作區</button></div><a href="#home">返回入口</a></div>
+    </section>
+    <section data-page="guide" data-title="支援中心" hidden>
+      <div class="step"><small>HELP　／　ORGANIZATION</small><h2>尋找組織</h2><p>此站提供兩個示範團隊，請使用下列組織代碼。無須輸入公司帳號或密碼。</p><div id="directory"></div><details><summary>為何看不到某個應用程式？</summary><p>外部協作者只能檢視共用檔案。可切換至同一組織的內部成員體驗差異。</p></details><a href="#home">返回入口</a></div>
+    </section>
+  </main>
+  <footer>Portico Enterprise　／　離線示範・無外部身分服務<a href="#home">回到組織入口 ↑</a></footer>
+</body>
+</html>

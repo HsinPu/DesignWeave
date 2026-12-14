@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Miette」的「花信」。"
+  },
+  "perfume-notes": {
+    "anchor": "function layer",
+    "how": "遇見三段香氣，選擇中調。"
+  },
+  "perfume-wrap": {
+    "anchor": "function packet",
+    "how": "包成禮物，選 50 ml 和苔綠緞帶。"
+  },
+  "perfume-letter": {
+    "anchor": "$('#words').textContent",
+    "how": "改短句並打開卡片。"
+  }
+}

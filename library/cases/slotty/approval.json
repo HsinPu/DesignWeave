@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 9,
+        "test": "slotty"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "slotty",
+    "images": {
+      "add-meeting/1440x900.png": "d6b558ff78b7ffeaf96a4e14b5ea5d2dd4620da00215302e2aa9204f6108876b",
+      "add-meeting/390x844.png": "7eb0ff869cc9ef185a7971c5f6f211cca9352f75b79526d5204fb621880004e8",
+      "start/1440x900.png": "33efe541eee85140cd798f2bddd73a49448566887f9365569b046c803eb74735",
+      "start/390x844.png": "6ebbc88ecc62da2b6430f99f954a24f5ff198aad9935e415ccb17b6b3aa9db7b",
+      "zone-clock/1440x900.png": "034ac8f4123c87ee44efef0db9559d223b7d508b2e274bc22e0bfe688ec64bfe",
+      "zone-clock/390x844.png": "dc6c0bec07fcfe79f161079a74f1885353626785c60742901355d35c6ea34b0b",
+      "zone-invite/1440x900.png": "a1688d4efeb11eb00a9e730202d5c1c4263fee904171cb3c1d39ec0243b0309c",
+      "zone-invite/390x844.png": "167ca7eef38b659ab1b11deb1f4312cb270266bc6b054f27efe3771654e5ab31"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "30ac2f48c01d926680aeb1273655c7152bf3c3b0fc9796cfb3f1fef4b7813d07",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

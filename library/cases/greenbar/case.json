@@ -1,0 +1,114 @@
+{
+  "avoidWhen": "需要呼叫真實運算資源、配置推論服務或儲存排程。",
+  "check": "check.json",
+  "design": {
+    "layout": "左側成對排列節點，右側列出最近五筆事件。",
+    "motion": "勾選負載與排隊條件取交集，重新派工也會更新事件。",
+    "palette": "墨綠底搭螢光綠段碼，琥珀表示高負載。",
+    "reason": "總等待量包含共用佇列，移出一台主機仍能核對工作數。",
+    "spacing": "手機指標二欄，節點由雙欄改為單欄。",
+    "type": "等寬數字與短指標對齊，中文補充狀態。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "gpu-terminal",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "greenbar",
+  "industry": "compute",
+  "locale": "zh-Hant-TW",
+  "page": "fleet",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "八台節點中七台在線，兩台 GPU 達九成負載，共有七項工作等待。",
+      "id": "start",
+      "patterns": [
+        "gpu-terminal"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "greenbar"
+    },
+    {
+      "actions": [
+        "gpu-load"
+      ],
+      "assert": [
+        "count",
+        ".node",
+        2
+      ],
+      "expect": "篩出兩台 GPU 負載達九成的主機。",
+      "id": "gpu-load",
+      "patterns": [
+        "gpu-load-view"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "greenbar"
+    },
+    {
+      "actions": [
+        "gpu-drain"
+      ],
+      "assert": [
+        "text",
+        "#status",
+        "gpu-a01 移回 3 項"
+      ],
+      "expect": "第一台暫停接單，三項工作回到共用佇列。",
+      "id": "gpu-drain",
+      "patterns": [
+        "gpu-drain-view"
+      ],
+      "source": "app.js",
+      "step": 6,
+      "test": "greenbar"
+    },
+    {
+      "actions": [
+        "gpu-pull"
+      ],
+      "assert": [
+        "text",
+        "#status",
+        "gpu-a02 領取 1 項"
+      ],
+      "expect": "第二台領取一項，共用佇列剩兩項。",
+      "id": "gpu-pull",
+      "patterns": [
+        "gpu-pull-view"
+      ],
+      "source": "app.js",
+      "step": 8,
+      "test": "greenbar"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "neon",
+    "dense",
+    "dark"
+  ],
+  "task": "查看八台 GPU 伺服器的負載、VRAM 與等待量，演練暫停接單和重新分派。",
+  "title": "greenbar・GPU 叢集終端",
+  "useWhen": "要從等寬終端快速找出繁忙的運算節點，確認待辦是否轉移。",
+  "version": "1.0.0"
+}

@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「loopmill」的「材料首頁」。"
+  },
+  "material-view": {
+    "anchor": "$('#dots').onclick",
+    "how": "點第三枚藍色色票。"
+  },
+  "material-kit": {
+    "anchor": "tray.add(i)",
+    "how": "配一盒樣板，選藍調與杏桃。"
+  },
+  "material-remove": {
+    "anchor": "if(!tray.delete(i))",
+    "how": "進入樣盒，移除杏桃。"
+  }
+}

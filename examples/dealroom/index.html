@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dealroom · 銷售漏斗</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Dealroom 銷售漏斗 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path d="M1 4h29l-6 7H8zM9 14h14l-5 7h-5zM13 23h5v6h-5z"/></svg>Dealroom</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">產品介紹</a>
+      <a href="#deals">商機清單</a>
+      <a href="#detail">跟進紀錄</a>
+      <a href="#forecast">預測報表</a>
+    </nav>
+    <a href="#deals" class="start">試用 CRM ↗</a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="hero"><div><small>SALES CRM　/　FOR SMALL TEAMS</small><h1>你的下一筆<br>成交，<i>在哪？</i></h1><p>整理每次跟進，把客戶的回覆、報價和成交進度，放進同一條銷售漏斗。</p><a href="#deals" class="cta">開啟示範商機 →</a></div>
+      <div class="funnel"><div class="row"><b>商機分布</b><small>Q4　／　TWD</small></div><strong id="volume"></strong><div id="steps"></div><p>選擇階段，直接查看相關客戶　↗</p></div></div>
+      <div class="inset sales"><div><small>01　/　LAST TOUCH</small><h2>聊到哪裡了？</h2><p>打開客戶檔案，寫下討論的重點。其他人接手時，就能從上次約好的下一步開始。</p><a href="#detail">跟進第一筆商機 ↗</a></div><div><small>02　/　FORECAST</small><h2>還差多少？</h2><p>依照各個階段的成交機率整理本季預期金額。試著推進一筆商機，觀察預測的變化。</p><a href="#forecast">查看預測報表 ↗</a></div></div>
+    </section>
+    <section data-page="deals" data-title="商機清單" hidden>
+      <div class="inset"><small>SALES　/　PIPELINE</small><h1>商機清單</h1><label>進度　<select id="stage"><option value="-1">所有階段</option></select></label><div id="list"></div></div>
+    </section>
+    <section data-page="detail" data-title="跟進紀錄" hidden>
+      <div class="inset"><small>CUSTOMER NOTES</small><h1 id="client"></h1><div class="editor"><div><h2 id="value"></h2><p id="last"></p><a href="#deals">選擇其他客戶 ↗</a></div>
+      <div><label>目前階段<select id="current"></select></label><label>下次跟進<textarea rows="3" maxlength="100" id="memo"></textarea></label><button class="cta" id="save">更新商機</button><p id="status" aria-live="polite"></p><a href="#forecast">查看預測 →</a></div></div></div>
+    </section>
+    <section data-page="forecast" data-title="預測報表" hidden>
+      <div class="inset"><small>WEIGHTED REVENUE</small><h1>季度預測</h1><p>以每筆商機的金額乘上目前階段的示範成交機率，涵蓋已成交金額。</p><div id="summary"></div><h2 id="estimate"></h2><a href="#deals" class="cta">回商機清單 →</a></div>
+    </section>
+  </main>
+  <footer>Dealroom　／　客戶與銷售金額皆為模擬<a href="#home">回到產品介紹 ↑</a></footer>
+</body>
+</html>

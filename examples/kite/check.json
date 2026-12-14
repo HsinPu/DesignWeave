@@ -1,0 +1,24 @@
+{
+  "files": ["examples/kite/index.html", "examples/kite/style.css", "examples/kite/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "kite",
+      "path": "examples/kite/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#begin"],
+        ["click", "#item-0"],
+        ["click", "#item-1"],
+        ["text", "#msg", "時間重疊，已保留「畫一張天空的臉」。"],
+        ["click", "#item-2"],
+        ["click", "#review"],
+        ["count", "#mine article", 2],
+        ["click", "#mine article:nth-child(2) a"],
+        ["text", "#location", "主草地"]
+      ]
+    }
+  ]
+}

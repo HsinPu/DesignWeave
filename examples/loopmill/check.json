@@ -1,0 +1,24 @@
+{
+  "files": ["examples/loopmill/index.html", "examples/loopmill/style.css", "examples/loopmill/app.js", "examples/loopmill/plates.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "loopmill",
+      "path": "examples/loopmill/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#dots [data-index=\"2\"]"],
+        ["text", "#color", "03　藍調積木"],
+        ["click", ".intro .cta"],
+        ["click", "#stock [data-add=\"2\"]"],
+        ["click", "#stock [data-add=\"1\"]"],
+        ["text", "#count", "已選 2 款"],
+        ["click", "[data-page=\"chips\"] a.cta"],
+        ["click", "#tray [data-add=\"1\"]"],
+        ["text", "#tray b", "03　藍調積木"]
+      ]
+    }
+  ]
+}

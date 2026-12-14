@@ -4,7 +4,15 @@ const data=JSON.parse($('#data').textContent)
 const saved=new URLSearchParams(location.hash.slice(1))
 const catalog=Array.isArray(data)
 const fields=all('.tools select')
-const normalize=text=>text.normalize('NFKC').toLowerCase().trim()
+const normalize=text=>text.normalize('NFKC').toLowerCase().replaceAll('後臺','後台').trim()
+// A Latin prefix must start a word. In particular, SSO must not match "lesson".
+function includesTerm(text, word) {
+  if (!/^[a-z0-9]/.test(word)) return text.includes(word)
+  for (let pos = text.indexOf(word); pos !== -1; pos = text.indexOf(word, pos + 1)) {
+    if (!pos || !/[a-z0-9]/.test(text[pos - 1])) return true
+  }
+  return false
+}
 let device=saved.get('device')==='mobile'?'mobile':'desktop'
 function updateDevice(next){
   device=next
@@ -22,6 +30,7 @@ for(const button of all('button[data-device]'))button.onclick=()=>updateDevice(b
 updateDevice(device)
 if(catalog){
   const cards=all('.card')
+  const tags=data.map(entry=>normalize(entry.tags))
   const query=$('.search input')
   const checks=all('.card input')
   const dialog=$('dialog')
@@ -40,7 +49,7 @@ if(catalog){
     for(const [i,entry] of data.entries()){
       const card=cards[i]
       const frame=entry.states.find(s=>s.id===params.state)
-      const matches=words.every(word=>normalize(entry.tags).includes(word))
+      const matches=words.every(word=>includesTerm(tags[i],word))
         &&(!params.page||entry.page===params.page)&&(!params.industry||entry.industry===params.industry)
         &&(!params.style||entry.style.includes(params.style))&&(!params.state||frame)
         &&(!params.action||entry.states.some(s=>s.actions.includes(params.action)))

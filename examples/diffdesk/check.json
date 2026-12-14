@@ -1,0 +1,29 @@
+{
+  "files": ["examples/diffdesk/index.html", "examples/diffdesk/style.css", "examples/diffdesk/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "diffdesk",
+      "path": "examples/diffdesk/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#accept-0"],
+        ["click", "#keep-1"],
+        ["click", "#pending"],
+        ["count", ".diff", 3],
+        ["click", "#change-2 a"],
+        ["fill", "#comment", "再確認攤位交接的年份。"],
+        ["click", "form button"],
+        ["text", "#comments p", "再確認攤位交接的年份。"],
+        ["click", "#back"],
+        ["click", "#read"],
+        ["text", "#article h2", "潮水與鐘聲之間"],
+        ["click", "#logs"],
+        ["click", "#undo"],
+        ["count", "#records p", 1]
+      ]
+    }
+  ]
+}

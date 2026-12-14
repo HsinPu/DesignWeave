@@ -1,0 +1,22 @@
+{
+  "files": ["examples/lumos/index.html", "examples/lumos/style.css", "examples/lumos/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "lumos",
+      "path": "examples/lumos/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#quick [data-scene=\"1\"]"],
+        ["text", "#live", "琥珀獨白"],
+        ["fill", "[data-fader=\"4\"]", "90"],
+        ["click", "#save"],
+        ["text", "#status", "已存下六軌設定 · 自訂 1"],
+        ["click", "#dark"],
+        ["text", "#level", "0%"]
+      ]
+    }
+  ]
+}

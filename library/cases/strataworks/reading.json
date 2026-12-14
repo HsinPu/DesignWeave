@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「STRATA」的「層野營造」。"
+  },
+  "construction-tour": {
+    "anchor": "function choose(i)",
+    "how": "按主視覺的下一案。"
+  },
+  "civic-work": {
+    "anchor": "$('#choose').onclick",
+    "how": "瀏覽工程，點水岸景觀。"
+  },
+  "civic-brief": {
+    "anchor": "function summary()",
+    "how": "以此案洽詢，進度選維護更新後整理需求。"
+  }
+}

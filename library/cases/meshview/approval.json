@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 7,
+        "test": "meshview"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "meshview",
+    "images": {
+      "path-latency/1440x900.png": "ac8e1b02677e0e7cded784746408ca9fb4de1673c1ae539ed8fedb7b9b37b90e",
+      "path-latency/390x844.png": "f7f2d7b82bbe37160e215ae5d176ae07ada24899e7c02cd921f2500688e3c794",
+      "route-loss/1440x900.png": "d794e7e1f709b41f596bf2ffd313e109b6ab95a43bd691bb8da16acb910c0d64",
+      "route-loss/390x844.png": "78efe3b0446739a6da973c7b6ee1016e657f388f115412d5fa999e8403b9a5f6",
+      "start/1440x900.png": "03fa4a5679aa9a945312eae4b3385af07c48898b230b8d4fe40e468e6514b592",
+      "start/390x844.png": "cff88d27a644e0c98373c0597d794c8c05d605f5f9c71bfa648081329ce9c466",
+      "zone-health/1440x900.png": "9d24cdcfbd73b335f8199c1adc65cfbebe57b9f9faae452c886c6ae0619f7e7d",
+      "zone-health/390x844.png": "2efb78843f459909cce6bf22873565014d763eec138bd4ccae04e24bd704f69c"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "ca3ea53c3f3f95eed1cdda953994329efe36a4d2b75690033a2f3beb4575ab2c",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

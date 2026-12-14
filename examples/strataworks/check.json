@@ -1,0 +1,24 @@
+{
+  "files": ["examples/strataworks/index.html", "examples/strataworks/style.css", "examples/strataworks/app.js", "examples/strataworks/plates.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "strataworks",
+      "path": "examples/strataworks/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#next"],
+        ["text", "#number", "02 / 03　南城轉運站"],
+        ["click", ".headline .cta"],
+        ["click", "#choose button:last-child"],
+        ["text", "#job", "南堤散步道"],
+        ["click", "#include"],
+        ["select", "#phase", "維護更新"],
+        ["click", "#compile"],
+        ["text", "#summary", "水岸景觀 · 維護更新。參考「南堤散步道」，請準備現況照片與維修紀錄。"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 10,
+        "test": "drift"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "drift",
+    "images": {
+      "sole-fit/1440x900.png": "f79caabb244dc1fdb66807c5258d86f9e8db843c822d3ff13be2a24faa46afed",
+      "sole-fit/390x844.png": "7b9f5e74e6f6fd51dc0edd43b101fc2fea28d04170c88f7392d9b904caf0138f",
+      "sole-layer/1440x900.png": "571e96532ad42bc6f5ea3c91a04c07b4ac500abb07fd654f211bee608484d820",
+      "sole-layer/390x844.png": "1a867d5f71e9a0decf0a59abe9e2cb2067d1236250e5f2d809765547fff52250",
+      "sole-list/1440x900.png": "ababb1de2e4f9ae9453e0634402c49084b059a13bd93473b8812e16f56ecb019",
+      "sole-list/390x844.png": "2d5b6767ff6d639e3015c6bff349857cf80aee6ca92ae857b51bae6b78f2ffcb",
+      "start/1440x900.png": "d75e912a0939e55d4a7b1b4bf50b5154bcdbf4f7012010f37dfef69d666f4a30",
+      "start/390x844.png": "1bda1399235dafd4cc4536f89e2dedb6404f0820f0e3127f71731765e14d2e1c"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "fdef2b615980d21d8f9e7cfa68db5bff3d35db8441813bcd0d4eefe7720a6d9f",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

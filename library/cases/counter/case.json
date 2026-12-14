@@ -1,0 +1,116 @@
+{
+  "avoidWhen": "需要實際金流、開立發票或同步門市庫存。",
+  "check": "check.json",
+  "design": {
+    "layout": "商品圖格對照右欄小票，收款、收據與交班各自成頁。",
+    "motion": "點圖立即加購，付現不足時停用確認。",
+    "palette": "奶油底與焦糖棕按鈕，照片使用一致棚拍光線。",
+    "reason": "收據固定保留成交當下的總額，新訂單不影響舊紀錄。",
+    "spacing": "窄版保留雙欄商品，訂單放在下方。",
+    "type": "商品名稱和售價同列，應收以粗襯線數字強調。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "bakery-register",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "plates.webp"
+  ],
+  "id": "counter",
+  "industry": "bakery",
+  "locale": "zh-Hant-TW",
+  "page": "backoffice",
+  "rights": {
+    "credits": [
+      "plates.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "四款麵包照片與兩項預先選取的訂單，應收一百五十五元。",
+      "id": "start",
+      "patterns": [
+        "bakery-register"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "counter"
+    },
+    {
+      "actions": [
+        "pos-add"
+      ],
+      "assert": [
+        "text",
+        "#due",
+        "NT$ 255"
+      ],
+      "expect": "加購巧克力酥與紙袋後應收 255 元。",
+      "id": "pos-add",
+      "patterns": [
+        "pos-add-view"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "counter"
+    },
+    {
+      "actions": [
+        "cash-short"
+      ],
+      "assert": [
+        "text",
+        "#balance",
+        "尚差 NT$ 155"
+      ],
+      "expect": "只收到一百元時，提示尚差 155 元。",
+      "id": "cash-short",
+      "patterns": [
+        "cash-short-view"
+      ],
+      "source": "app.js",
+      "step": 6,
+      "test": "counter"
+    },
+    {
+      "actions": [
+        "pos-receipt"
+      ],
+      "assert": [
+        "text",
+        "#printout p:last-child b",
+        "找零 NT$ 245"
+      ],
+      "expect": "實收 500 元，收據找零 245 元。",
+      "id": "pos-receipt",
+      "patterns": [
+        "pos-receipt-view"
+      ],
+      "source": "app.js",
+      "step": 9,
+      "test": "counter"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "warm",
+    "light"
+  ],
+  "task": "從商品圖加購麵包與紙袋，模擬收款、找零、查看收據與當班銷售。",
+  "title": "麥角・烘焙門市收銀",
+  "useWhen": "需要在門市平板上快速操作商品格與訂單。",
+  "version": "1.0.0"
+}

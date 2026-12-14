@@ -1,0 +1,23 @@
+{
+  "files": ["examples/roastery/index.html", "examples/roastery/style.css", "examples/roastery/app.js", "examples/roastery/plates.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "roastery",
+      "path": "examples/roastery/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", ".hero .cta"],
+        ["click", "[data-blend=\"1\"]"],
+        ["text", "#tasting", "榛果與牛奶巧克力"],
+        ["click", "[data-page=\"beans\"] .cta"],
+        ["fill", "#cups", "75"],
+        ["text", "#need", "每週 8.1 kg　／　整包 9 包"],
+        ["click", "#make"],
+        ["text", "#order h2", "街燈配方 · 9 包"]
+      ]
+    }
+  ]
+}

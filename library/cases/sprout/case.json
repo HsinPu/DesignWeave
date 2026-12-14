@@ -1,0 +1,117 @@
+{
+  "avoidWhen": "需要真實兌換驗證、植物鑑定或庫存資料。",
+  "check": "check.json",
+  "design": {
+    "layout": "仿自然史書頁，雙線書眉下以金蓮花標本開場。",
+    "motion": "切到另一分類仍保留紙袋，超過三包時顯示訊息。",
+    "palette": "森林綠、米白與橘色花朵。",
+    "reason": "領取單依製作當下的品種和包數生成，便於列印。",
+    "spacing": "圖鑑窄版兩欄，紙袋列表用同一幅植物圖。",
+    "type": "疏排明體書名和斜體學名並列。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "seed-engraving",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "plates.webp"
+  ],
+  "id": "sprout",
+  "industry": "seed-swap",
+  "locale": "zh-Hant-TW",
+  "page": "booking",
+  "rights": {
+    "credits": [
+      "plates.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "植物插畫與春季交換日資訊並列。",
+      "id": "start",
+      "patterns": [
+        "seed-engraving"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "sprout"
+    },
+    {
+      "actions": [
+        "seed-types"
+      ],
+      "assert": [
+        "count",
+        "#floraGrid article:not([hidden])",
+        2
+      ],
+      "expect": "香草分類只留下兩個品種。",
+      "id": "seed-types",
+      "patterns": [
+        "seed-types-view"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "sprout"
+    },
+    {
+      "actions": [
+        "seed-pouch"
+      ],
+      "assert": [
+        "count",
+        "#bagList .row",
+        2
+      ],
+      "expect": "紙袋同時有香草與花卉。",
+      "id": "seed-pouch",
+      "patterns": [
+        "seed-pouch-view"
+      ],
+      "source": "app.js",
+      "step": 8,
+      "test": "sprout"
+    },
+    {
+      "actions": [
+        "seed-slip"
+      ],
+      "assert": [
+        "text",
+        "#bring",
+        "請準備 2 包種子，到現場交換。"
+      ],
+      "expect": "兌換單顯示需要帶來兩包。",
+      "id": "seed-slip",
+      "patterns": [
+        "seed-slip-view"
+      ],
+      "source": "app.js",
+      "step": 10,
+      "test": "sprout"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "botanical",
+    "illustrated",
+    "editorial"
+  ],
+  "task": "透過植物圖鑑篩選花卉與香草，選擇三包以內的種子，產生可列印交換存根。",
+  "title": "種子會・交換植物圖譜",
+  "useWhen": "交換活動有數量上限，使用者需依圖確認品種。",
+  "version": "1.0.0"
+}

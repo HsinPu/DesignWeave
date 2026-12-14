@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 11,
+        "test": "arcspan"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "arcspan",
+    "images": {
+      "bridge-detail/1440x900.png": "d9edca64ef99dd214708ad90e803af5d2d175dbb599647bd8240fb23c3915d6c",
+      "bridge-detail/390x844.png": "9a60d4e1ebccdf6255437752f0108a1ebaa65789d6c7ff354df3dc4121332a77",
+      "drawing-layer/1440x900.png": "65019fb66f5fb4ed31575ec69de7cf9e34b880ab6b3327bc48225fe483d5d8ac",
+      "drawing-layer/390x844.png": "628ae5ffebbe7460bbe04aeba25f29c02ec9ce0a14158b3d0a8be6dc81c3c910",
+      "office-walk/1440x900.png": "105e239db1c52c1fff618fd893e0fc3dd0cb9beeb1e6701c963360942b354a8d",
+      "office-walk/390x844.png": "6a95aca7da282d2319fba81a2a9aaffbd0b9b68262aa721bde85abef6291b97b",
+      "start/1440x900.png": "58e0b78da531d7fa9d85793d198eabec48f6e7f8e99f2897d5d8365ed5240f36",
+      "start/390x844.png": "00d02282d6a4fe5624285807e8c31973b1fe305f625929fa0eee85ae02c20c75"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "a44c043c7df51dc163ad97e0b49216b4be1e48c4ce68d232c24e0feb35e10db8",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

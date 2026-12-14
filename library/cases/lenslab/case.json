@@ -1,0 +1,115 @@
+{
+  "avoidWhen": "需要科學光程計算、精確零件資料或送出採購。",
+  "check": "check.json",
+  "design": {
+    "layout": "主標與五枚鏡片分層圖並置，接著連結三種模組。",
+    "motion": "切換鏡片間距，減少動態時直接定位。",
+    "palette": "午夜藍底與電光青的示意光軸。",
+    "reason": "使用情境、技術頁與樣品表共用同一選擇。",
+    "spacing": "小螢幕先呈現文字，再看結構與操作列。",
+    "type": "輕字重標題，圖號使用等寬字。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "lens-selector",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "lenslab",
+  "industry": "optics",
+  "locale": "zh-Hant-TW",
+  "page": "corporate",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "五層鏡片沿著青色光軸展開，下方是模組索引。",
+      "id": "start",
+      "patterns": [
+        "lens-selector"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "lenslab"
+    },
+    {
+      "actions": [
+        "lens-layers"
+      ],
+      "assert": [
+        "attribute",
+        "#expand",
+        "aria-pressed",
+        "false"
+      ],
+      "expect": "收起五層鏡片。",
+      "id": "lens-layers",
+      "patterns": [
+        "lens-layers-view"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "lenslab"
+    },
+    {
+      "actions": [
+        "select-optics"
+      ],
+      "assert": [
+        "text",
+        "#spec h2",
+        "L-35"
+      ],
+      "expect": "近距細節對應 L-35。",
+      "id": "select-optics",
+      "patterns": [
+        "select-optics-view"
+      ],
+      "source": "app.js",
+      "step": 5,
+      "test": "lenslab"
+    },
+    {
+      "actions": [
+        "lens-sample"
+      ],
+      "assert": [
+        "text",
+        "#note",
+        "L-35　×　3 組"
+      ],
+      "expect": "技術資料的 L-35 帶到需求表，調成三組。",
+      "id": "lens-sample",
+      "patterns": [
+        "lens-sample-view"
+      ],
+      "source": "app.js",
+      "step": 9,
+      "test": "lenslab"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "dark",
+    "neon",
+    "minimal"
+  ],
+  "task": "收合鏡片分層圖，從取像環境選擇虛構光學模組，整理樣品需求。",
+  "title": "Lenslab・光學模組選型",
+  "useWhen": "技術型官網需要可互動的結構圖與由需求導向的選型頁。",
+  "version": "1.0.1"
+}

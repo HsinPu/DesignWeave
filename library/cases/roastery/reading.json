@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Ember & Co.」的「烘焙所」。"
+  },
+  "coffee-blend": {
+    "anchor": "function choose(i)",
+    "how": "挑選本季配方，改看街燈。"
+  },
+  "coffee-volume": {
+    "anchor": "function compute()",
+    "how": "以此配方試算，每日改為 75 杯。"
+  },
+  "coffee-stock": {
+    "anchor": "$('#make').onclick",
+    "how": "建立本週備貨單。"
+  }
+}

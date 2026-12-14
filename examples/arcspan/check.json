@@ -1,0 +1,26 @@
+{
+  "files": ["examples/arcspan/index.html", "examples/arcspan/style.css", "examples/arcspan/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "arcspan",
+      "path": "examples/arcspan/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#layer"],
+        ["attribute", "#layer", "aria-pressed", "false"],
+        ["click", ".legend a"],
+        ["click", "#parts button:nth-child(2)"],
+        ["text", "#name", "橋面上的節奏"],
+        ["click", ".zoom a"],
+        ["select", "#size", "3"],
+        ["text", "#status", "名額不足，請改選其他場次。"],
+        ["click", "[data-i=\"1\"]"],
+        ["click", "#make"],
+        ["text", "#title", "12.19　14:00　／　3 人"]
+      ]
+    }
+  ]
+}

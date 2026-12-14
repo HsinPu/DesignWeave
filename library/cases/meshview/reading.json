@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Meshview」的「節點地圖」。"
+  },
+  "route-loss": {
+    "anchor": "loss=e.target.id",
+    "how": "改看封包遺失。"
+  },
+  "zone-health": {
+    "anchor": "current=+zone.dataset",
+    "how": "選東京，開啟區域主機。"
+  },
+  "path-latency": {
+    "anchor": "function paths()",
+    "how": "在東京主機下方選比較路徑。"
+  }
+}

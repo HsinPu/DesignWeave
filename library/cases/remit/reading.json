@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Remit」的「核對款項」。"
+  },
+  "match-party": {
+    "anchor": "const same=",
+    "how": "額外勾選日森的單據。"
+  },
+  "pair-many": {
+    "anchor": "const b=[...picks]",
+    "how": "取消日森單據，改勾青禾的 3,200 元單據。"
+  },
+  "paired-pay": {
+    "anchor": "pairs.push",
+    "how": "按確認配對，再查看紀錄。"
+  }
+}

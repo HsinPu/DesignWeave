@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Subtext」的「字幕編輯」。"
+  },
+  "caption-overlap": {
+    "anchor": "if(![a,b].every",
+    "how": "按下一句，起秒改 3 並套用。"
+  },
+  "dual-caption": {
+    "anchor": "cues[index]=",
+    "how": "將起秒改回 4，輸入新台詞再套用。"
+  },
+  "clip-language": {
+    "anchor": "const shown=",
+    "how": "按外觀，將顯示語言設為英文。"
+  },
+  "webvtt-file": {
+    "anchor": "$('#vtt').textContent=",
+    "how": "回到剪輯，選匯出字幕查看 WebVTT。"
+  }
+}

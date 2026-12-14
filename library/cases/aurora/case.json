@@ -1,0 +1,116 @@
+{
+  "avoidWhen": "需要真實天氣、實體相機控制或精準光學模擬。",
+  "check": "check.json",
+  "design": {
+    "layout": "置中大字落在極光環內，下緣保留木屋和湖面。",
+    "motion": "調整參數即更新示意亮度，收錄後固定當下的畫面。",
+    "palette": "深靛承接夜景，薄荷色指出操作。",
+    "reason": "取景簿以相同構圖並列，便於讀取設定差異。",
+    "spacing": "窄版保持倒影周圍空間，試鏡參數移到圖下。",
+    "type": "拉丁襯線標題搭配疏排的中文旁白。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "northern-camera",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "hero.webp"
+  ],
+  "id": "aurora",
+  "industry": "night-photo",
+  "locale": "zh-Hant-TW",
+  "page": "brand",
+  "rights": {
+    "credits": [
+      "hero.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "極光湖面上有進入三夜觀測的按鈕。",
+      "id": "start",
+      "patterns": [
+        "northern-camera"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "aurora"
+    },
+    {
+      "actions": [
+        "polar-night"
+      ],
+      "assert": [
+        "text",
+        "#hint",
+        "已選第 2 夜 · 星野"
+      ],
+      "expect": "選到第二夜星野。",
+      "id": "polar-night",
+      "patterns": [
+        "polar-night-view"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "aurora"
+    },
+    {
+      "actions": [
+        "polar-exposure"
+      ],
+      "assert": [
+        "text",
+        "#state",
+        "ISO 1600 · 8 s · 適中"
+      ],
+      "expect": "星野以感光度 1600 和八秒快門得到適中模擬亮度。",
+      "id": "polar-exposure",
+      "patterns": [
+        "polar-exposure-view"
+      ],
+      "source": "app.js",
+      "step": 7,
+      "test": "aurora"
+    },
+    {
+      "actions": [
+        "polar-frames"
+      ],
+      "assert": [
+        "count",
+        "#frames article",
+        2
+      ],
+      "expect": "取景簿有兩種設定的快照。",
+      "id": "polar-frames",
+      "patterns": [
+        "polar-frames-view"
+      ],
+      "source": "app.js",
+      "step": 12,
+      "test": "aurora"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "dark",
+    "cinematic"
+  ],
+  "task": "從極光攝影營選一個夜晚，調整模擬曝光，將多組感光度和快門設定留在取景簿。",
+  "title": "Nótt・極夜攝影營",
+  "useWhen": "沉浸式旅遊與攝影體驗，希望直觀比較不同設定的畫面。",
+  "version": "1.0.0"
+}

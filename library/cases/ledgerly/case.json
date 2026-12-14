@@ -1,0 +1,114 @@
+{
+  "avoidWhen": "需要接入支付平台、真實帳本或產生財務建議。",
+  "check": "check.json",
+  "design": {
+    "layout": "薄荷色主視覺嵌入互動柱狀圖，下方另有產品問答。",
+    "motion": "切換半年與全年顯示月份，點柱體進入明細。",
+    "palette": "森林綠主色加淺綠與淡麥色比較欄。",
+    "reason": "期初、變化和期末可相互核對，拆分方案後保留同月份。",
+    "spacing": "手機先看價值說明，再進入滿寬圖表。",
+    "type": "襯線金額配無襯線粗標。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "mrr-analytics",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "ledgerly",
+  "industry": "subscription-billing",
+  "locale": "zh-Hant-TW",
+  "page": "saas",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "首頁展示十二個月的訂閱收入與完整報表入口。",
+      "id": "start",
+      "patterns": [
+        "mrr-analytics"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "ledgerly"
+    },
+    {
+      "actions": [
+        "mrr-window"
+      ],
+      "assert": [
+        "count",
+        "#bars a",
+        6
+      ],
+      "expect": "圖表保留七月至十二月六根柱體。",
+      "id": "mrr-window",
+      "patterns": [
+        "mrr-window-view"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "ledgerly"
+    },
+    {
+      "actions": [
+        "mrr-bridge"
+      ],
+      "assert": [
+        "text",
+        "#heading",
+        "7 月 · 全部"
+      ],
+      "expect": "進入七月所有方案的增減。",
+      "id": "mrr-bridge",
+      "patterns": [
+        "mrr-bridge-view"
+      ],
+      "source": "app.js",
+      "step": 4,
+      "test": "ledgerly"
+    },
+    {
+      "actions": [
+        "tier-split"
+      ],
+      "assert": [
+        "text",
+        "#rows .line:nth-child(3) b",
+        "NT$ 1,200"
+      ],
+      "expect": "一月份團隊方案有升級淨增加 1,200 元。",
+      "id": "tier-split",
+      "patterns": [
+        "tier-split-view"
+      ],
+      "source": "app.js",
+      "step": 8,
+      "test": "ledgerly"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "light",
+    "split",
+    "minimal"
+  ],
+  "task": "從月收入圖走到方案和單月增減明細，比較兩種訂閱的帳戶數。",
+  "title": "Ledgerly・訂閱營收分析",
+  "useWhen": "需要展示訂閱收入如何由新增、升級和取消變化。",
+  "version": "1.0.0"
+}

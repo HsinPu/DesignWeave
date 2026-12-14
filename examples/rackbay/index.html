@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RACKBAY · 機櫃巡檢</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="RACKBAY 機櫃巡檢 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path fill="#db4908" d="M1 2h30v8H1zM1 13h30v8H1zM1 24h30v6H1z"/><path d="M22 5h6v2h-6zM22 16h6v2h-6zM22 26h6v2h-6z"/></svg>RACKBAY</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">機櫃立面</a>
+      <a href="#unit">設備讀值</a>
+      <a href="#power">用電分布</a>
+      <a href="#round">巡檢表</a>
+    </nav>
+    <span class="tag">A 區 / 模擬</span>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="head"><div><small>FLOOR 02　 /　 NORTH</small><h1>北廠機房 <i>02</i></h1></div>
+      <div class="row"><button id="heat" aria-pressed="false">溫度圖層</button><a class="cta" href="#round">開始巡檢 →</a></div></div>
+      <div class="floor"><div id="bays"></div><aside class="stack"><div id="summary"></div><div id="selected"></div><p>正面視圖・每格 2U<br>點選機器查看設備讀值。</p></aside></div>
+    </section>
+    <section data-page="unit" data-title="設備讀值" hidden>
+      <div class="head"><h1>設備讀值</h1><select id="unit" aria-label="設備"></select></div><div id="readings"></div><a class="cta" href="#round">前往巡檢表 →</a>
+    </section>
+    <section data-page="power" data-title="用電分布" hidden>
+      <div class="head"><h1>機櫃用電</h1><label>圖表單位　<select id="scale"><option value="1">W</option><option value="1000">kW</option></select></label></div>
+      <div id="power"></div><p>用電合計僅含有回報的主機。停機維護期間不推估用電。</p>
+    </section>
+    <section data-page="round" data-title="巡檢表" hidden>
+      <div class="head"><h1>本班巡檢</h1><button id="clear">重設記號</button></div><div class="panel"><h2 id="done" aria-live="polite"></h2><div id="checks"></div></div>
+    </section>
+  </main>
+  <footer>RACKBAY　｜　北廠機房・14:35 離線快照<a href="#home">回到機櫃立面 ↑</a></footer>
+</body>
+</html>

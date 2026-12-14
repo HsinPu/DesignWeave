@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「brine」的「海岸」。"
+  },
+  "surf-tide": {
+    "anchor": "$('#reading').textContent",
+    "how": "選個浪日，切換到 06.08。"
+  },
+  "surf-lesson": {
+    "anchor": "$('#detail').textContent =",
+    "how": "選課後切換個人練習。"
+  },
+  "surf-day": {
+    "anchor": "function pack",
+    "how": "進入我的浪日並勾選泳衣。"
+  }
+}

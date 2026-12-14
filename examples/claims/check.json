@@ -1,0 +1,25 @@
+{
+  "files": ["examples/claims/index.html", "examples/claims/style.css", "examples/claims/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "claims",
+      "path": "examples/claims/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#approve"],
+        ["text", "#status", "#1241 已核准"],
+        ["fill", "#memo", "請補收據。"],
+        ["click", "#return"],
+        ["text", "#status", "#1242 已退回"],
+        ["select", "#group", "設計"],
+        ["text", "#flag", "預算不足 · 餘額 NT$ 3,560"],
+        ["click", "[data-page=\"home\"] .head a"],
+        ["click", "[data-undo=\"1241\"]"],
+        ["text", "#subject", "展場輸出"]
+      ]
+    }
+  ]
+}

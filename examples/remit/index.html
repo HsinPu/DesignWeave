@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Remit · 收款對帳</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Remit 收款對帳 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path stroke="#202176" fill="none" stroke-width="4" d="M3 8h16a5 5 0 0 1 0 10H9m20 6H13a5 5 0 0 1 0-10h10"/></svg>Remit</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">核對款項</a>
+      <a href="#matches">配對紀錄</a>
+      <a href="#exceptions">異常款項</a>
+      <a href="#close">結算摘要</a>
+    </nav>
+    <span class="tag">TWD</span>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="head"><div><small>ACCOUNTS　/　12.14</small><h1>收款對帳</h1></div><a href="#matches">查看紀錄 ↗</a></div>
+      <div class="match"><div><small>已選匯款</small><strong id="in"></strong></div><div><small>已選單據</small><strong id="out"></strong></div><div><small>差額</small><strong id="gap"></strong></div><button id="match" class="cta">確認配對</button></div><div id="status" role="status"></div>
+      <div class="books"><div><h2>銀行匯款 <span id="left"></span></h2><div id="bank"></div></div><div><h2>應收單據 <span id="right"></span></h2><div id="invoices"></div></div></div>
+    </section>
+    <section data-page="matches" data-title="配對紀錄" hidden>
+      <div class="head"><h1>配對紀錄</h1><a href="#home">回對帳台</a></div><div id="links"></div>
+    </section>
+    <section data-page="exceptions" data-title="異常款項" hidden>
+      <div class="head"><h1>異常款項</h1><a href="#home">查看全部</a></div><p>顯示尚未配對，且找不到相同客戶、相同金額單張單據的款項。可能需要合併多張單據。</p><div id="review"></div>
+    </section>
+    <section data-page="close" data-title="結算摘要" hidden>
+      <div class="head"><h1>結算摘要</h1><button data-print>列印本班摘要</button></div><div id="balance"></div><a href="#exceptions">檢查異常 ↗</a>
+    </section>
+  </main>
+  <footer>REMIT　 /　 十二月示範帳本・本機資料<a href="#home">回到核對款項 ↑</a></footer>
+</body>
+</html>

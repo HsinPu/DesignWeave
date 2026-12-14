@@ -1,0 +1,25 @@
+{
+  "files": ["examples/drift/index.html", "examples/drift/style.css", "examples/drift/app.js", "examples/drift/hero.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "drift",
+      "path": "examples/drift/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#open"],
+        ["click", "[data-part=\"1\"]"],
+        ["text", "#part", "02　後跟提環"],
+        ["click", "#measure"],
+        ["fill", "#length", "25.3"],
+        ["select", "#width", "寬楦"],
+        ["click", "form button"],
+        ["text", "#size", "26.5 cm · 寬楦"],
+        ["click", "#save"],
+        ["count", "#list .row", 1]
+      ]
+    }
+  ]
+}

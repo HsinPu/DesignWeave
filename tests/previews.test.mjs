@@ -8,10 +8,73 @@ import {lookup} from '../skills/designweave/scripts/cases.mjs'
 
 const url = pathToFileURL(resolve('examples/index.html')).href
 const featured = ['mist-lodge','sunzip','night-wave']
+const groups = {
+  '伺服器監控': ['beacon','hostline','rackbay','meshview','greenbar'],
+  '登入頁面': ['cove','keyring','daypost','portal','hearth'],
+  '影音製作': ['chroma','subtext','aircut','lumos','renderbay','cuecast','cutline','takebook','mixroom'],
+  '後台管理': ['claims','dispatch','counter','shiftbook','remit','stockroom','daymark','gatehouse','pulsegrid'],
+  '企業官網': ['strataworks','lenslab','loopmill','arcspan','roastery','aerfield','hushform','portlane','margin'],
+  'SaaS': ['dealroom','slotty','ledgerly','polyglot','flowkit','relay','signal','sunday','foldform'],
+  '生活風格': ['tea-day','stillwood','clayroom','pedal','sonata','tavola','wild-coast','forma','paper-isle'],
+  '影像主視覺': ['brine','aurora','parfum','drift','orbital','mist-lodge','sunzip','night-wave'],
+  '插畫與海報': ['kite','parade','soundcheck','sprout','moonmail','exhibition','folio','studio','market-cart'],
+  '工作介面': ['noteboard','diffdesk','habitbox','cartograph','inbox','file-desk','assistant','filters','team-setup']
+}
+const recent = Object.values(groups).flatMap(ids=>ids.slice(0,5))
 const linkTo = id => new URL(id + '/index.html', url).href
 
 test('featured sites are searchable by task in Chinese and English',async()=>{
   for (const [id,zh,en] of [
+    ['beacon','伺服器監控 CPU 用量','server fleet host metrics'],
+    ['hostline','主機排序 勾選伺服器','server table pin servers'],
+    ['rackbay','機架監控 設備溫度','rack monitoring inspect hardware'],
+    ['meshview','跨區監控 區域主機','server topology regional servers'],
+    ['greenbar','GPU 監控 暫停接單','GPU server drain queue'],
+    ['cove','登入 顯示密碼','username and password show password'],
+    ['keyring','通行密鑰 取消驗證','passwordless cancel passkey'],
+    ['daypost','驗證碼登入 重新寄送','email otp resend code'],
+    ['portal','工作區登入 企業登入','tenant login single sign-on'],
+    ['hearth','切換帳號 PIN 登入','profile picker profile login'],
+    ['chroma','調色台 儲存色調','color grading save grade'],
+    ['subtext','字幕時碼 雙語字幕','caption timing subtitle editor'],
+    ['aircut','播客剪輯 訪談排序','podcast edit reorder segments'],
+    ['lumos','燈控台 燈光預設','stage lights stage cue'],
+    ['renderbay','渲染佇列 渲染進度','render queue render progress'],
+    ['claims','簽核後台 退回補件','expense approval return expense'],
+    ['dispatch','配送調度 分派車輛','delivery dispatch assign driver'],
+    ['counter','門市收銀 現金收款','cash register cash payment'],
+    ['shiftbook','員工排班 班表','staff schedule work shift'],
+    ['remit','對帳後台 合併收款','reconcile accounts match invoices'],
+    ['strataworks','工程輪播 工程實績','construction carousel civil projects'],
+    ['lenslab','光學官網 模組選型','exploded optics lens selector'],
+    ['loopmill','再生材料官網 板材樣品','material swatches sample kit'],
+    ['arcspan','工程藍圖 建築剖面','blueprint layers bridge detail'],
+    ['roastery','咖啡批發 門市試算','coffee blend coffee volume'],
+    ['dealroom','銷售漏斗 客戶跟進','sales funnel crm notes'],
+    ['slotty','跨時區 跨國會議','timezone planner meeting scheduler'],
+    ['ledgerly','MRR 營收變化','subscription analytics mrr breakdown'],
+    ['polyglot','多語系網站 翻譯變數','switch locale translation placeholders'],
+    ['flowkit','節點編輯器 分流測試','workflow builder workflow test'],
+    ['tea-day','茶單 沖泡','tea list brew timer'],
+    ['stillwood','木色 家具清單','wood finish furniture list'],
+    ['clayroom','陶藝課 捏陶預約','glaze color pottery class'],
+    ['pedal','單車路線 單車配速','cycle route cycling pace'],
+    ['sonata','音樂會節目單 音樂廳選座','concert program seat map'],
+    ['brine','潮汐表 衝浪課','surf tide surf lesson'],
+    ['aurora','極光攝影 模擬曝光','aurora night exposure preview'],
+    ['parfum','香調 緞帶','fragrance notes gift wrapping'],
+    ['drift','跑鞋結構 鞋碼','shoe hotspots shoe size'],
+    ['orbital','耳機試聽 合成音','headphone demo tone editor'],
+    ['kite','風箏節 戶外節目表','festival conflict festival planner'],
+    ['parade','插畫散步 集章','port walk stamp rally'],
+    ['soundcheck','樂團陣容 舞台時鐘','music lineup stage clock'],
+    ['sprout','植物圖鑑 種子紙袋','plant guide seed pouch'],
+    ['moonmail','郵票設計 集郵冊','stamp design stamp album'],
+    ['noteboard','便利貼 腦力激盪','sticky note idea board'],
+    ['diffdesk','雙欄校稿 校稿註記','copy diff paragraph comment'],
+    ['habitbox','習慣打卡 習慣週曆','habit check habit calendar'],
+    ['cartograph','地圖選點 景點排序','map marker reorder stops'],
+    ['inbox','郵件搜尋 郵件規則','mail search inbox rules'],
     ['cuecast','導演台切換鏡位','video switcher switch camera'],
     ['cutline','影片剪片與匯出字幕','video editor export subtitles'],
     ['takebook','分鏡表與通告單','storyboard call sheet'],
@@ -42,7 +105,11 @@ test('featured sites are searchable by task in Chinese and English',async()=>{
       assert.equal(result.items[0].matched.length,2)
     }
   }
-  for(const [text,id] of [['導演台','cuecast'],['影片剪片','cutline'],['分鏡','takebook'],['混音台','mixroom'],
+  for(const [text,id] of [
+    ['管理好幾台 server 可以看到server 的狀況','beacon'],['監控server','beacon'],['server status','beacon'],
+    ['伺服器比較','hostline'],['機櫃巡檢','rackbay'],['跨區延遲','meshview'],['GPU監控','greenbar'],
+    ['登入頁面風格','cove'],['log in','cove'],['通行密鑰','keyring'],['OTP 登入','daypost'],
+    ['SSO 登入','portal'],['PIN 登入','hearth'],['導演台','cuecast'],['影片剪片','cutline'],['分鏡','takebook'],['混音台','mixroom'],
     ['庫存管理','stockroom'],['場地排程','daymark'],['角色權限','gatehouse'],['服務監控','pulsegrid']]){
     assert.equal((await lookup({text})).items[0]?.id,id,text)
   }
@@ -64,7 +131,7 @@ async function browserFor(t) {
   }
 }
 
-test('source gallery, README, mobile and desktop previews match the same 31 examples',async t=>{
+test('source gallery, README, mobile and desktop previews match the same 81 examples',async t=>{
   const open=await browserFor(t)
   const page=await open()
   await page.goto(url)
@@ -72,11 +139,8 @@ test('source gallery, README, mobile and desktop previews match the same 31 exam
   const catalog=JSON.parse(await readFile('skills/designweave/assets/cases.json','utf8'))
   const readme=await readFile('README.md','utf8')
   const ids=await $('article').evaluateAll(cards=>cards.map(el=>el.dataset.case))
-  assert.equal(ids.length,31)
-  assert.deepEqual(ids.slice(0,8),['cuecast','cutline','takebook','mixroom','stockroom','daymark','gatehouse','pulsegrid'])
-  assert.deepEqual(ids.slice(8,16),['aerfield','hushform','portlane','margin','relay','signal','sunday','foldform'])
-  assert.deepEqual(ids.slice(16,20),['tavola','wild-coast','forma','paper-isle'])
-  assert.deepEqual(ids.slice(20,23),featured)
+  assert.equal(ids.length,81)
+  assert.deepEqual(ids,Object.values(groups).flat())
   assert.deepEqual(ids.toSorted(),catalog.entries.map(e=>e.id).toSorted())
   assert.equal(await $('article .swatches circle').count(),ids.length*3)
   for (const id of ids) {
@@ -98,23 +162,23 @@ test('source gallery, README, mobile and desktop previews match the same 31 exam
     await page.setViewportSize({width,height:844})
     for(const mode of ['mobile','desktop']){
       await $('button[data-mode='+mode+']').click()
-      const overflow=await page.evaluate(()=>[...document.querySelectorAll('html,header,article,.groups,.devices,.open')]
+      const overflow=await page.evaluate(()=>[...document.querySelectorAll('html,header,article,.tools,.controls,.groups,.devices,.open')]
         .filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.className||e.tagName))
       assert.deepEqual(overflow,[],width+' '+mode)
     }
   }
   await $('[data-group="生活風格"]').click()
-  assert.equal(await $('article:visible').count(),4)
+  assert.equal(await $('article:visible').count(),9)
   await $('[data-group="影像主視覺"]').click()
-  assert.equal(await $('article:visible').count(),3)
+  assert.equal(await $('article:visible').count(),8)
   const first=$('article[data-case=mist-lodge] .shot')
   await first.focus()
   await page.keyboard.press('Enter')
   assert.ok(await $('dialog').isVisible())
   await page.keyboard.press('ArrowLeft')
-  assert.equal(await $('#visit').evaluate(a=>a.href),linkTo('night-wave'))
+  assert.equal(await $('#visit').evaluate(a=>a.href),linkTo('orbital'))
   await $('#toggle').click()
-  assert.match(await $('#picture').getAttribute('src'),/night-wave-mobile.webp$/)
+  assert.match(await $('#picture').getAttribute('src'),/orbital-mobile.webp$/)
   await page.keyboard.press('ArrowRight')
   await $('#next').click()
   assert.match(await $('#picture').getAttribute('src'),/sunzip-mobile.webp$/)
@@ -123,7 +187,7 @@ test('source gallery, README, mobile and desktop previews match the same 31 exam
   await first.locator('.mobile').waitFor({state:'visible'})
   await page.waitForFunction(()=>document.activeElement.matches('article[data-case="mist-lodge"] .shot'))
   await page.reload()
-  assert.equal(await $('article:visible').count(),3)
+  assert.equal(await $('article:visible').count(),8)
   assert.equal(await $('[data-mode=mobile]').getAttribute('aria-pressed'),'true')
   await page.setViewportSize({width:320,height:740})
   await first.click()
@@ -138,31 +202,71 @@ test('source gallery, README, mobile and desktop previews match the same 31 exam
   assert.ok(await plain.locator('.tools').isHidden())
 })
 
-test('mobile gallery preserves production, admin and business filters and recognizes previous links',async t=>{
+test('mobile gallery remembers all ten series, compares within the filter and recognizes previous links',async t=>{
   const open=await browserFor(t)
   const page=await open({viewport:{width:320,height:740}})
   const cases=()=>page.locator('article:visible').evaluateAll(cards=>cards.map(c=>c.dataset.case))
   await page.goto(url+'#device=mobile&group='+encodeURIComponent('本期新作'))
-  assert.deepEqual(await cases(),['tavola','wild-coast','forma','paper-isle'])
+  assert.deepEqual(await cases(),groups['生活風格'])
   await page.locator('article:visible .shot').first().click()
   await page.goto(url+'#device=mobile&group='+encodeURIComponent('後臺管理'))
   await page.locator('dialog').waitFor({state:'hidden'})
-  assert.deepEqual(await cases(),['stockroom','daymark','gatehouse','pulsegrid'])
-  for(const [group,expected] of [
-    ['影音製作',['cuecast','cutline','takebook','mixroom']],
-    ['後台管理',['stockroom','daymark','gatehouse','pulsegrid']],
-    ['企業官網',['aerfield','hushform','portlane','margin']],
-    ['SaaS',['relay','signal','sunday','foldform']]
-  ]){
+  assert.deepEqual(await cases(),groups['後台管理'])
+  for(const [group,expected] of Object.entries(groups)){
     await page.locator('[data-group="'+group+'"]').click()
     await page.reload()
     assert.deepEqual(await cases(),expected)
-    assert.equal(await page.locator('article .mobile:visible').count(),4)
+    assert.equal(await page.locator('article .mobile:visible').count(),expected.length)
     await page.locator('article:visible .shot').first().click()
     await page.keyboard.press('ArrowLeft')
     assert.equal(await page.locator('#visit').evaluate(a=>a.href),linkTo(expected.at(-1)))
     await page.keyboard.press('Escape')
+    await page.locator('#recent').check()
+    assert.deepEqual(await cases(),expected.slice(0,5))
+    await page.locator('#recent').uncheck()
   }
+})
+
+test('search, new works and group share a URL without leaking unrelated matches',async t=>{
+  const open=await browserFor(t)
+  const page=await open({viewport:{width:390,height:844}})
+  const $=selector=>page.locator(selector)
+  const cases=()=>$('article:visible').evaluateAll(cards=>cards.map(c=>c.dataset.case))
+  await page.goto(url+'#new=1')
+  assert.deepEqual(await cases(),recent)
+  for(const [query,expected] of [['監控server',groups['伺服器監控']],['主機監控',groups['伺服器監控']],['SERVER',groups['伺服器監控']],
+    ['login',groups['登入頁面']],['SSO',['portal']],['OTP',['daypost']],['GPU',['greenbar']],
+    ['PIN 登入',['hearth']],['機櫃',['rackbay']],['後臺管理',groups['後台管理'].slice(0,5)]]){
+    await $('#query').fill(query)
+    assert.deepEqual(await cases(),expected,query)
+  }
+  await page.goto(url+'#group=server&device=mobile')
+  await $('body[data-device=mobile]').waitFor()
+  assert.deepEqual(await cases(),groups['伺服器監控'])
+  await page.goto(url+'#group=login&device=mobile')
+  await $('[data-case=cove]').waitFor()
+  assert.deepEqual(await cases(),groups['登入頁面'])
+  await $('#recent').check()
+  await $('#query').fill(' SSO 登入 ')
+  await page.reload()
+  assert.ok(await $('#recent').isChecked())
+  assert.equal(await $('#query').inputValue(),'SSO 登入')
+  assert.equal(await $('[data-group="登入頁面"]').getAttribute('aria-pressed'),'true')
+  assert.equal(await $('[data-mode=mobile]').getAttribute('aria-pressed'),'true')
+  assert.deepEqual(await cases(),['portal'])
+  await $('article:visible .shot').click()
+  assert.equal(await $('#index').textContent(),'1 / 1')
+  assert.ok(await $('#next').isDisabled() && await $('#previous').isDisabled())
+  await page.keyboard.press('ArrowRight')
+  assert.equal(await $('#visit').evaluate(a=>a.href),linkTo('portal'))
+  await page.keyboard.press('Escape')
+  await $('#query').fill('GPU')
+  assert.ok(await $('#none').isVisible())
+  await $('#reset').click()
+  assert.ok(await $('#query').evaluate(el=>el===document.activeElement))
+  assert.equal(await $('#match').textContent(),'共 81 個案例')
+  assert.deepEqual(await cases(),Object.values(groups).flat())
+  assert.equal(await $('[data-mode=mobile]').getAttribute('aria-pressed'),'true')
 })
 
 test('preview pages fit the image, respect keyboard controls and keep audio local',async t=>{

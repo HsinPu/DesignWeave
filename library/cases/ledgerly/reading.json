@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Ledgerly」的「產品」。"
+  },
+  "mrr-window": {
+    "anchor": "$('#period').onclick",
+    "how": "點半年。"
+  },
+  "mrr-bridge": {
+    "anchor": "$('#heading').textContent",
+    "how": "點選七月的長條。"
+  },
+  "tier-split": {
+    "anchor": "const values=[start",
+    "how": "回到報表看團隊方案，點第一月。"
+  }
+}

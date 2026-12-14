@@ -1,0 +1,23 @@
+{
+  "files": ["examples/dispatch/index.html", "examples/dispatch/style.css", "examples/dispatch/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "dispatch",
+      "path": "examples/dispatch/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", ".marker[data-i=\"0\"]"],
+        ["click", "[data-truck=\"1\"]"],
+        ["text", "#msg", "甲車 容量不足，原分派不變。"],
+        ["click", "[data-truck=\"2\"]"],
+        ["text", "#msg", "春草書局　待派 → 乙車"],
+        ["click", "[data-page=\"load\"] a"],
+        ["click", ".queue a.cta"],
+        ["text", "#manifest article:last-child h2", "乙車　17 箱"]
+      ]
+    }
+  ]
+}

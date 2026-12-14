@@ -1,0 +1,28 @@
+{
+  "files": ["examples/habitbox/index.html", "examples/habitbox/style.css", "examples/habitbox/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "habitbox",
+      "path": "examples/habitbox/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#task-2"],
+        ["text", "#percent", "80%"],
+        ["click", "#calendar"],
+        ["click", "#tick-2-2"],
+        ["attribute", "#tick-2-2", "aria-pressed", "true"],
+        ["click", "#create"],
+        ["fill", "#title", "伸展五分鐘"],
+        ["select", "#slot", "睡前"],
+        ["select", "#goal", "3"],
+        ["click", "form button"],
+        ["count", ".task", 6],
+        ["click", ".progress a"],
+        ["text", ".goal:nth-child(3) span", "5 / 5 天 ✓"]
+      ]
+    }
+  ]
+}

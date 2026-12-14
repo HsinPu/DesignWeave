@@ -1,0 +1,113 @@
+{
+  "avoidWhen": "需要真實導航、路網、GPS 或線上地圖服務。",
+  "check": "check.json",
+  "design": {
+    "layout": "左側向量地圖連接編號，右側列選取地點和行程。",
+    "motion": "選站與排序更新折線，以平面距離估算移動分鐘。",
+    "palette": "淺藍河道、綠地和暖灰街廓襯出深藍路線。",
+    "reason": "地圖之外也有分類和排序按鈕，能用鍵盤安排旅程。",
+    "spacing": "小螢幕改為上圖下列，圖釘依座標縮放。",
+    "type": "白底黑字地名，時間以等寬藍標顯示。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "urban-waypoints",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "cartograph",
+  "industry": "trip-planning",
+  "locale": "zh-Hant-TW",
+  "page": "workspace",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "六個地標與三站預排路線可見。",
+      "id": "start",
+      "patterns": [
+        "urban-waypoints"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "cartograph"
+    },
+    {
+      "actions": [
+        "city-marker"
+      ],
+      "assert": [
+        "text",
+        "#qty",
+        "4 站"
+      ],
+      "expect": "選茶室並加入後有四站。",
+      "id": "city-marker",
+      "patterns": [
+        "city-marker-view"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "cartograph"
+    },
+    {
+      "actions": [
+        "city-route"
+      ],
+      "assert": [
+        "text",
+        "#order .row:first-child b",
+        "10:00　榕樹園"
+      ],
+      "expect": "茶室移到第三站，出發時刻改為十點。",
+      "id": "city-route",
+      "patterns": [
+        "city-route-view"
+      ],
+      "source": "app.js",
+      "step": 7,
+      "test": "cartograph"
+    },
+    {
+      "actions": [
+        "city-card"
+      ],
+      "assert": [
+        "text",
+        "#times li:first-child span",
+        "10:00"
+      ],
+      "expect": "新的行程卡第一站從十點開始。",
+      "id": "city-card",
+      "patterns": [
+        "city-card-view"
+      ],
+      "source": "app.js",
+      "step": 9,
+      "test": "cartograph"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "light",
+    "split"
+  ],
+  "task": "在城市地圖選取停靠點、篩選地點庫、重排走訪次序並按出發時間產生行程表。",
+  "title": "Pathways・城市路線編排",
+  "useWhen": "地圖和行程清單需共用選取、順序和時間。",
+  "version": "1.0.0"
+}

@@ -1,0 +1,116 @@
+{
+  "avoidWhen": "需要驗證真實 PIN、保存帳號或提供家長控制。",
+  "check": "check.json",
+  "design": {
+    "layout": "夜間書房背景，中央半透明面板放三張頭像和數字鍵盤。",
+    "motion": "第四碼自動比對，切換讀者時清空舊碼。",
+    "palette": "夜藍半透明面板與琥珀色選取圈。",
+    "reason": "不同讀者獨立保存本次頁碼，離開書架即鎖定。",
+    "spacing": "小螢幕收窄邊緣，保留三欄數字按鍵。",
+    "type": "襯線書名搭配清晰阿拉伯數字。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "profile-unlock",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "hero.webp"
+  ],
+  "id": "hearth",
+  "industry": "family-reading",
+  "locale": "zh-Hant-TW",
+  "page": "login",
+  "rights": {
+    "credits": [
+      "hero.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "三個家庭頭像、示範碼及數字鍵盤同時可見。",
+      "id": "start",
+      "patterns": [
+        "profile-unlock"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "hearth"
+    },
+    {
+      "actions": [
+        "select-reader"
+      ],
+      "assert": [
+        "text",
+        "#tip",
+        "示範 PIN　4242　·　請勿使用真實資料"
+      ],
+      "expect": "白桃的示範碼為 4242。",
+      "id": "select-reader",
+      "patterns": [
+        "select-reader-view"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "hearth"
+    },
+    {
+      "actions": [
+        "reader-pin"
+      ],
+      "assert": [
+        "text",
+        "#book",
+        "《山徑手札》"
+      ],
+      "expect": "正確 PIN 開啟白桃的山徑手札。",
+      "id": "reader-pin",
+      "patterns": [
+        "reader-pin-view"
+      ],
+      "source": "app.js",
+      "step": 7,
+      "test": "hearth"
+    },
+    {
+      "actions": [
+        "lock-reader"
+      ],
+      "assert": [
+        "visible",
+        "#pad"
+      ],
+      "expect": "翻至第二頁，手動鎖定並回到讀者選擇。",
+      "id": "lock-reader",
+      "patterns": [
+        "lock-reader-view"
+      ],
+      "source": "app.js",
+      "step": 11,
+      "test": "hearth"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "dark",
+    "warm",
+    "illustrated"
+  ],
+  "task": "從家庭成員頭像選擇讀者，按數字鍵盤輸入示範 PIN，開啟對應書架並鎖定。",
+  "title": "Hearth・家庭共讀登入",
+  "useWhen": "需要共用平板或電視上的多使用者入口，搭配數字按鈕與角色頭像。",
+  "version": "1.0.1"
+}

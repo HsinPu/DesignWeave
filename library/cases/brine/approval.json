@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 9,
+        "test": "brine"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "brine",
+    "images": {
+      "start/1440x900.png": "b545a7bf1752a78ae1d3668089613d2de8f8835ffcd36bae560e00b1396e5e3a",
+      "start/390x844.png": "f6d2974672b701a3b776cc84c9c6636b95f4ca11009b38c5516bb09b63a300b7",
+      "surf-day/1440x900.png": "2f12eb33b17c1dbaba9b9cd8427cdc870be81deea9f8a229343d7c8f2314efa0",
+      "surf-day/390x844.png": "7d07397f318067c41e40fbe35772ba36eb3ed14650402221b75ae8bc3d2c5d66",
+      "surf-lesson/1440x900.png": "5ec4f0e821b8c6427aca8d03370eaeb97467ae6f26b7cc9908ad4c6e189b899e",
+      "surf-lesson/390x844.png": "065006b8693fec77a9c3af0824da6a37e87b9ea5bef6de1fccd595652bd09852",
+      "surf-tide/1440x900.png": "eb7462b63937073ea4c1124bc9bb2e6a443dc8d8cd0a0477f79432502e74e0e4",
+      "surf-tide/390x844.png": "6903b64d79065dec3f06c309564b5be379875169913ac8a26e56042d4ac1f272"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "dc0b38f339996b4cb5242dd8c98425c0c2fc202af9c18125658e9480bd4b5c51",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

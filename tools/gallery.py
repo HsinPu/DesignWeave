@@ -3,12 +3,62 @@ from html import escape
 import json
 
 if __package__:
-    from .looks import LOOKS, ordered, shortcuts, swatches
+    from .looks import LOOKS, ordered, search_terms, shortcuts, swatches
 else:
-    from looks import LOOKS, ordered, shortcuts, swatches
+    from looks import LOOKS, ordered, search_terms, shortcuts, swatches
 
 LABELS = {"layout": "版面", "reason": "取捨", "type": "字體", "palette": "配色", "spacing": "間距", "motion": "動效"}
 TITLES = {
+    "fleet-health": "篩出異常主機", "host-trends": "檢查主機用量", "host-ack": "確認警告", "next-sample": "推進監控時間",
+    "sort-hosts": "依磁碟排序", "pin-hosts": "勾選第三台", "compare-hosts": "三機比較", "report-host": "逐時連線",
+    "rack-heat": "溫度分布", "rack-unit": "設備讀值", "rack-check": "記錄巡檢",
+    "route-loss": "切換封包遺失", "zone-health": "區域鑽取", "path-latency": "比較路徑",
+    "gpu-load": "高負載節點", "gpu-drain": "暫停接單", "gpu-pull": "領取工作",
+    "login-error": "帳密錯誤", "show-password": "顯示密碼", "member-home": "會員行程", "reset-password": "重設密碼",
+    "choose-passkey": "確認裝置", "passkey-cancel": "取消裝置驗證", "backup-login": "備用碼登入", "used-code": "拒絕重複使用",
+    "mail-otp": "領取驗證碼", "resend-otp": "舊碼失效", "verify-otp": "登入信箱",
+    "find-tenant": "查找組織", "sso-account": "企業身分", "sso-apps": "合作應用",
+    "select-reader": "切換讀者", "reader-pin": "PIN 開鎖", "lock-reader": "鎖定書架",
+    "color-preset": "電影色調", "save-grade": "收藏色調", "grade-wipe": "畫面前後對照", "grade-all": "整批調色",
+    "caption-overlap": "時碼衝突", "dual-caption": "修訂翻譯", "clip-language": "單語預覽", "webvtt-file": "輸出字幕",
+    "trim-talk": "剪除雜句", "reorder-talk": "調整訪談", "talk-notes": "章節試讀",
+    "light-scene": "切換燈景", "light-cue": "保存推桿", "blackout": "暫時全暗",
+    "render-resume": "恢復算圖", "render-progress": "釋放工作站", "render-frames": "逐格檢查",
+    "approve-expense": "核准費用", "expense-return": "退回補件", "check-funds": "餘額不足", "undo-expense": "撤銷簽核",
+    "delivery-limit": "超出容量", "delivery-assign": "分派乙車", "delivery-run": "出車表",
+    "pos-add": "加購麵包", "cash-short": "收款不足", "pos-receipt": "結帳收據",
+    "draft-shift": "調班預覽", "staff-shift": "套用輪班", "weekly-hours": "核對工時",
+    "match-party": "識別不同客戶", "pair-many": "合併單據", "paired-pay": "確認對帳",
+    "construction-tour": "切換工程", "civic-work": "挑選領域", "civic-brief": "準備合作提綱",
+    "lens-layers": "鏡片結構", "select-optics": "應用選型", "lens-sample": "試作數量",
+    "material-view": "切換樣板", "material-kit": "配對樣品", "material-remove": "調整樣盒",
+    "drawing-layer": "隱藏圖註", "bridge-detail": "閱讀橋面", "office-walk": "調整參訪時段",
+    "coffee-blend": "挑選配方", "coffee-volume": "換算用量", "coffee-stock": "整理備貨單",
+    "deal-phase": "查看提案", "deal-note": "推進商機", "deal-forecast": "加權預測",
+    "zone-clock": "跨日換算", "zone-invite": "確認跨國時段", "add-meeting": "排入行程",
+    "mrr-window": "切換半年", "mrr-bridge": "查看月變化", "tier-split": "拆分方案",
+    "locale-switch": "語系切換", "locale-token": "變數檢查", "locale-check": "翻譯試讀",
+    "flow-gate": "編輯節點", "flow-run": "分流試跑", "flow-history": "執行快照",
+    "tea-menu": "節氣茶單", "tea-brew": "沖泡指南", "tea-notes": "試飲記錄",
+    "wood-tone": "木色選配", "chair-list": "家居清單", "chair-width": "容納試算",
+    "kiln-pick": "釉色預覽", "kiln-time": "找時段", "kiln-ticket": "陶票",
+    "cycle-profile": "路線海拔", "cycle-pace": "配速規劃", "cycle-checklist": "騎乘卡",
+    "chamber-program": "章節導聆", "chamber-seats": "音樂廳選座", "chamber-pass": "預選票",
+    "surf-tide": "潮位曲線", "surf-lesson": "教練課程", "surf-day": "海灘袋",
+    "polar-night": "觀測夜", "polar-exposure": "試鏡設定", "polar-frames": "取景簿",
+    "perfume-notes": "香調層次", "perfume-wrap": "禮盒配色", "perfume-letter": "禮物卡",
+    "sole-layer": "結構熱點", "sole-fit": "鞋碼估算", "sole-list": "試穿清單",
+    "acoustic-demo": "音色試聽", "acoustic-tune": "音量比例", "acoustic-profiles": "音色記憶",
+    "kite-overlap": "場次重疊", "kite-agenda": "自選節目", "kite-map": "集合地圖",
+    "port-walk": "港町散步", "port-stamp": "蓋紀念章", "port-letter": "解鎖來信",
+    "gig-filter": "依曲風", "gig-clock": "舞台時鐘", "gig-follow": "追蹤樂團",
+    "seed-types": "植物圖譜", "seed-pouch": "種子紙袋", "seed-slip": "交換憑單",
+    "stamp-design": "主題套色", "stamp-album": "票冊", "stamp-proof": "向量輸出",
+    "sticky-draft": "便條預覽", "sticky-wall": "加入想法", "sticky-poll": "點點投票", "sticky-rank": "回顧排名",
+    "copy-decide": "逐段決定", "copy-comment": "校稿註記", "copy-merge": "整合稿", "copy-undo": "復原修訂",
+    "habit-day": "每日打卡", "habit-week": "補登週曆", "habit-goal": "目標天數", "habit-review": "週回顧",
+    "city-marker": "選地圖標記", "city-route": "調整順序", "city-card": "行程預覽",
+    "letter-filter": "信件搜尋", "letter-label": "規則預覽", "letter-reply": "回覆草稿", "letter-saved": "草稿夾",
     "camera-ready": "預選機位", "camera-live": "直切播出", "lower-title": "套用字卡", "program-feed": "監看輸出",
     "blade": "分割片段", "clip-title": "編輯字幕", "clip-order": "調整順序", "edit-list": "匯出剪輯單",
     "shot-length": "分鏡秒數", "shot-done": "標記已拍", "shot-open": "只看待拍", "call-sheet": "列印通告",
@@ -143,19 +193,14 @@ def pages(rows, catalog):
             filters[field][row[field]] = meta[field]
         for name in row["style"]:
             filters["style"][name] = tax["style"][name][0]
-        states, tags = [], [key, title, group, style, row["task"], *meta.values()]
+        states, tags = [], [search_terms(row, tax)]
         for state in row["states"]:
             name = state["id"]
             filters["state"][name] = TITLES[name]
             tags.extend([TITLES[name], state["expect"]])
             for action in state["actions"]:
                 filters["action"][action] = tax["actions"][action][0]
-                tags.extend(tax["actions"][action])
             states.append({"id": name, "label": TITLES[name], "expect": state["expect"], "actions": state["actions"]})
-        for category in ("page", "industry", "style"):
-            values = row[category] if category == "style" else [row[category]]
-            for tag in values:
-                tags.extend(tax[category][tag])
         data.append({"id": key, "title": title, "page": row["page"], "industry": row["industry"],
                      "style": row["style"], "states": states, "tags": " ".join(tags),
                      "choice": row["design"]["reason"], "avoid": row["avoidWhen"]})

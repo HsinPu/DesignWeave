@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Daypost」的「收信登入」。"
+  },
+  "mail-otp": {
+    "anchor": "function send()",
+    "how": "選擇取得驗證碼。"
+  },
+  "resend-otp": {
+    "anchor": "if(!match)",
+    "how": "重發後輸入舊碼 413862 並驗證。"
+  },
+  "verify-otp": {
+    "anchor": "active=recipient",
+    "how": "輸入新碼 413863 並驗證。"
+  }
+}

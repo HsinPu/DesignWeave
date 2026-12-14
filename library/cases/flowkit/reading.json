@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Flowkit」的「產品」。"
+  },
+  "flow-gate": {
+    "anchor": "rule={version:rule.version",
+    "how": "點條件節點，輸入 3000 並改為財務覆核後儲存。"
+  },
+  "flow-run": {
+    "anchor": "const path=price",
+    "how": "前往試跑，使用 3600 元執行。"
+  },
+  "flow-history": {
+    "anchor": "runs.unshift",
+    "how": "改用 900 元再跑一次，對照紀錄。"
+  }
+}

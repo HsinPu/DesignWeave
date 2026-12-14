@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DRIFT · 城市跑鞋</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="DRIFT 城市跑鞋 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path d="M2 4h15Q37 4 25 21 19 28 0 28l4-7q18 0 15-9H2l5-4H1Z"/></svg>DRIFT</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">新品</a>
+      <a href="#build">結構</a>
+      <a href="#fit">找鞋碼</a>
+      <a href="#tryon">試穿單</a>
+    </nav>
+    <a href="#fit" class="cta">找鞋碼 ↗</a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="launch"><div class="data"><small>ROAD　／　01　✳　STREET</small><h1>FLOAT<br><i>R1.</i></h1><h3>從第一步，輕一點。</h3><p>城市日常跑鞋　／　雲白・鈷藍</p><a id="open" class="cta" href="#build">拆解鞋身　＋</a></div><img src="hero.webp" alt="鈷藍背景中揚起水花的白色跑鞋"></div>
+      <div class="specs"><span>單腳重量 <b>224 g</b></span><span>前後落差 <b>8 mm</b></span><span>建議售價 <b>NT$ 3,600</b></span></div>
+      <div class="inset"><small>FIND YOUR FIT</small><h2>同一雙鞋，兩種楦寬。</h2><p>以腳長和偏好的包覆感挑選試穿組合，帶著試穿單比較。</p><a href="#fit" class="cta">開始選碼 ↗</a></div>
+    </section>
+    <section data-page="build" data-title="結構" hidden>
+      <div class="inset split"><div id="model"><button aria-label="網布" data-part="0">01</button><button aria-label="後跟" data-part="1">02</button><button aria-label="中底" data-part="2">03</button></div><div><small>LAYERS / 點選鞋上編號</small><h2 id="part" aria-live="polite"></h2><p id="description"></p><a href="#fit" id="measure" class="cta">挑選試穿尺寸 →</a></div></div>
+    </section>
+    <section data-page="fit" data-title="找鞋碼" hidden>
+      <div class="inset"><small>SIZE FINDER　／　CM</small><h2>量一下，挑一雙。</h2><div class="split"><div><p>用較長的一隻腳，量腳跟到最長腳趾的距離。範例鞋碼以腳長加 1 cm 的空間向上取到半碼。</p><form><label for="length">腳長（21 – 29 cm）</label><input id="length" type="number" required min="21" max="29" step=".1" value="24.5"><label for="width">楦寬</label><select id="width"><option>標準楦</option><option>寬楦</option></select><button class="cta">計算鞋碼 ↗</button></form></div><article><small>建議先試</small><h3 id="size" role="status">輸入尺寸</h3><button id="save" class="alt" disabled>放入試穿單　＋</button></article></div></div>
+    </section>
+    <section data-page="tryon" data-title="試穿單" hidden>
+      <div class="inset"><small>TRY LIST</small><h2>我的試穿單</h2><p id="blank">目前沒有選擇。</p><div id="list"></div><p>尺寸僅供範例。兩種楦寬可分別記錄，不會送出訂單。</p><a class="cta" href="#fit">比較另一種尺寸　↗</a></div>
+    </section>
+  </main>
+  <footer>DRIFT　／　試穿模擬 · 無實際商品或庫存<a href="#home">回到新品 ↑</a></footer>
+</body>
+</html>

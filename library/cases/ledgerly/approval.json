@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 8,
+        "test": "ledgerly"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "ledgerly",
+    "images": {
+      "mrr-bridge/1440x900.png": "bf3c5d84417cb176e615038933d38702633d2dc5749250a5278f8f97fe9b497a",
+      "mrr-bridge/390x844.png": "a4e1d11d8d35d5251902540c994276043e5a28c1adba64d63c8f8fa0cafffc26",
+      "mrr-window/1440x900.png": "04ce1b5762a5d76646cf2ad2c2560ea3ef37e68bb86097d7336f07591c19aad0",
+      "mrr-window/390x844.png": "7ded121c37c5601df3df53fe6a025121a0ec773bdddd2888ee786a469dc4a0e9",
+      "start/1440x900.png": "e5af149de1c453a09e42781930aab01d8884509c6078ddf644847e7c2eb1fcde",
+      "start/390x844.png": "dc4cffe8e73d820868748bddac72e3f12682b2f886de3423b617416157bc0f48",
+      "tier-split/1440x900.png": "5949a6bbd711343d34409b7239e9c4b6ab0b9b95459b6825798f9e43da63074d",
+      "tier-split/390x844.png": "7330a8678b1cf903e99df240cd64b21c9a08ce4b1cc6e2f60447866dc5db686c"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "cfa85c473514b972bf3c12f656069e8b96c1867bcf0a4150dc5baaac8a581448",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

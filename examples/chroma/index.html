@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Chroma · 逐鏡調色台</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Chroma 逐鏡調色台 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><circle cx="16" cy="16" r="15" fill="#e98881"/><circle cx="16" cy="16" r="11" fill="#86e6cf"/><circle cx="16" cy="16" r="7" fill="#bac0ff"/><circle cx="16" cy="16" r="4" fill="#181818"/></svg>Chroma</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">調色</a>
+      <a href="#wipe">前後對照</a>
+      <a href="#contact">全片總覽</a>
+      <a href="#looks">色調庫</a>
+    </nav>
+    <span class="tag">雨夜回程　 /　 04</span>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="top row"><h1>雨夜回程</h1><span>REEL 01　/　靜幀</span><a href="#wipe">前後對照 ↗</a></div>
+      <div class="desk"><div class="canvas"><div id="preview" class="plate" role="img" aria-label="目前鏡頭"></div>
+      <div id="clips"><button data-clip="0"><span class="plate a"></span>01　雨夜公車</button><button data-clip="1"><span class="plate b"></span>02　街口</button><button data-clip="2"><span class="plate c"></span>03　一封信</button><button data-clip="3"><span class="plate d"></span>04　回到海邊</button></div></div>
+      <div class="controls"><small>PRIMARY　/　01</small><h2 id="shot"></h2>
+      <label>基礎預設<select id="preset"><option>原始</option><option>午夜藍</option><option>底片暖調</option><option>黑白</option><option disabled>自訂</option></select></label>
+      <div class="wheels"><button data-tone="1"><i></i>冷調</button><button data-tone="2"><i></i>暖調</button><button data-tone="3"><i></i>黑白</button></div>
+      <div id="sliders"></div><div class="row"><button id="reset">還原本鏡</button><button id="store" class="cta">收藏色調</button></div><p id="saved" role="status" aria-live="polite"></p><a href="#contact">套用到其他鏡頭 →</a></div></div>
+    </section>
+    <section data-page="wipe" data-title="前後對照" hidden>
+      <div class="head"><h1>前後對照</h1><a href="#home" class="cta">回到調色</a></div><div class="split"><div class="plate" id="raw"></div><div class="plate" id="after"></div><i id="divider"></i></div>
+      <label class="row">原始<input id="wipe" type="range" value="50" aria-label="原始畫面比例">調色後 <output id="ratio">50%</output></label>
+    </section>
+    <section data-page="contact" data-title="全片總覽" hidden>
+      <div class="head"><h1>全片總覽</h1><button class="cta" id="apply">將本鏡色調套用至全部</button></div><p id="copy" role="status"></p><div id="grid"></div>
+    </section>
+    <section data-page="looks" data-title="色調庫" hidden>
+      <div class="head"><h1>色調庫</h1><a href="#home" class="cta">目前鏡頭</a></div><p>點選色調，套用到目前選取的鏡頭。收藏在重整時清除。</p><div id="library"></div>
+    </section>
+  </main>
+  <footer>CHROMA　／　單幀示意調色　・　僅本次瀏覽<a href="#home">回到調色 ↑</a></footer>
+</body>
+</html>

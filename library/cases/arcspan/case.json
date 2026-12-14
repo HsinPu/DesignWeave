@@ -1,0 +1,114 @@
+{
+  "avoidWhen": "需要實際工程圖、結構驗算或真實場次售票。",
+  "check": "check.json",
+  "design": {
+    "layout": "全寬方格紙上繪製懸索橋，進入局部閱讀頁後切換三區。",
+    "motion": "圖註可隱藏，選取段落會同步更新導覽主題。",
+    "palette": "工程藍、白色線稿和亮黃圖註。",
+    "reason": "讀者可從整體輪廓進入細節，參觀證保留所選主題和場次。",
+    "spacing": "窄版移除重複說明，局部圖與文字上下堆疊。",
+    "type": "等寬圖號搭配簡潔大標。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "bridge-drawing",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "arcspan",
+  "industry": "infrastructure-design",
+  "locale": "zh-Hant-TW",
+  "page": "corporate",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "帶有三組圖註的橋梁立面圖和研究所介紹。",
+      "id": "start",
+      "patterns": [
+        "bridge-drawing"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "arcspan"
+    },
+    {
+      "actions": [
+        "drawing-layer"
+      ],
+      "assert": [
+        "attribute",
+        "#layer",
+        "aria-pressed",
+        "false"
+      ],
+      "expect": "保留線稿並隱藏圖註。",
+      "id": "drawing-layer",
+      "patterns": [
+        "drawing-layer-view"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "arcspan"
+    },
+    {
+      "actions": [
+        "bridge-detail"
+      ],
+      "assert": [
+        "text",
+        "#name",
+        "橋面上的節奏"
+      ],
+      "expect": "查看橋面局部圖和步行視角。",
+      "id": "bridge-detail",
+      "patterns": [
+        "bridge-detail-view"
+      ],
+      "source": "app.js",
+      "step": 5,
+      "test": "arcspan"
+    },
+    {
+      "actions": [
+        "office-walk"
+      ],
+      "assert": [
+        "text",
+        "#title",
+        "12.19　14:00　／　3 人"
+      ],
+      "expect": "改選三人皆可參加的場次，生成示範參觀證。",
+      "id": "office-walk",
+      "patterns": [
+        "office-walk-view"
+      ],
+      "source": "app.js",
+      "step": 11,
+      "test": "arcspan"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "dark",
+    "editorial"
+  ],
+  "task": "切換橋梁立面圖註、探索三個局部視角，依現場導覽餘額製作參觀證。",
+  "title": "ARC / SPAN・橋梁設計研究所",
+  "useWhen": "工程設計公司希望把線稿、文字解說與參訪流程並列。",
+  "version": "1.0.0"
+}

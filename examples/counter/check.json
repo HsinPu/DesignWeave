@@ -1,0 +1,24 @@
+{
+  "files": ["examples/counter/index.html", "examples/counter/style.css", "examples/counter/app.js", "examples/counter/plates.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "counter",
+      "path": "examples/counter/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#bread [data-i=\"3\"]"],
+        ["click", "#bag"],
+        ["text", "#due", "NT$ 255"],
+        ["click", "#bill"],
+        ["click", "#keys button:first-child"],
+        ["text", "#balance", "尚差 NT$ 155"],
+        ["click", "#keys button:nth-child(2)"],
+        ["click", "#confirm"],
+        ["text", "#printout p:last-child b", "找零 NT$ 245"]
+      ]
+    }
+  ]
+}

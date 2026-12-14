@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 15,
+        "test": "subtext"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "subtext",
+    "images": {
+      "caption-overlap/1440x900.png": "3221403f26ff2f8d6389167673b56779a7844b4b10e611804282abe74933a673",
+      "caption-overlap/390x844.png": "44cbf7e7df9267484efcf55c40cccb88ea9b45384f49d0e9afa260a3e49b5fa9",
+      "clip-language/1440x900.png": "57d9744d30bb3cd379601afb81682142c309e6c81279f7848de1162d596c137d",
+      "clip-language/390x844.png": "6ca5c73759d663b36347083a9c2a1aa41ad350ae2d262d724043b221f3e90eff",
+      "dual-caption/1440x900.png": "9a928512d91ffb15ab91f47a54bf4eaa311c973d5b646690f008fc7b6b4d1fac",
+      "dual-caption/390x844.png": "00bd539ab820bf339d0ee6e237740ef038f73fc254991d9912a67da1f735a00f",
+      "start/1440x900.png": "a87172a7de2c00b04ad5785c7f06f8070be4f9b4d1c2c5ca9ca54489490de6d6",
+      "start/390x844.png": "cc66d99f4ab3b524df055ed38738209d0ca41a902e73b891cb8eb941a521cea9",
+      "webvtt-file/1440x900.png": "0a3e6ad8f4a4b9584ada2b8941ba12e552e80e672212f64ee83a7a514e95efbe",
+      "webvtt-file/390x844.png": "1b7b336bdcd111e67ec2bd7c4b184113b95f3a6666bcb8a078f75dcb181d0291"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "9a78ffb0f1d61ed14ff0a3534c6c324661443452a1a3dc99588b5ef8e20fb1ee",
+    "version": "1.0.1"
+  },
+  "reviewer": "Codex - reviewed matching Chromium desktop and mobile screenshots"
+}

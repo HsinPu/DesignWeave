@@ -1,0 +1,28 @@
+{
+  "files": ["examples/cove/index.html", "examples/cove/style.css", "examples/cove/app.js", "examples/cove/hero.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "cove",
+      "path": "examples/cove/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["fill", "#secret", "bad"],
+        ["click", "#sign .primary"],
+        ["text", "#err", "密碼不符，請帶入本頁示範密碼。"],
+        ["click", "#fill"],
+        ["click", "#eye"],
+        ["attribute", "#secret", "type", "text"],
+        ["click", "#sign .primary"],
+        ["visible", "#private"],
+        ["click", "#out"],
+        ["click", "[data-page=\"home\"] a[href=\"#recover\"]"],
+        ["click", "#send"],
+        ["click", "#activate"],
+        ["text", "#notice", "已啟用新示範密碼 tide57，請回到登入頁。"]
+      ]
+    }
+  ]
+}

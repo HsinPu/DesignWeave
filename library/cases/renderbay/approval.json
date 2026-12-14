@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 7,
+        "test": "renderbay"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "renderbay",
+    "images": {
+      "render-frames/1440x900.png": "80a05bdb52e8c20c9cb074a0f2194feb4e10c1a1722956acca3288cd65f54afb",
+      "render-frames/390x844.png": "f40823eaf0ffe606193da2d6e8bf9fe7560de74ffb1e489be43e4793c1288d7d",
+      "render-progress/1440x900.png": "15d27d6ce2e54db3de4751ab66939c9120ab0b2e5b8f9e6e0ea2e8c350a565c1",
+      "render-progress/390x844.png": "27bd3504d6674e5cb87d57639001bb24dd7291c53ef3b18045117ac40260221e",
+      "render-resume/1440x900.png": "83f700c68fbdab92c0bac1c359400878642d670ca442672295c98bffb2537533",
+      "render-resume/390x844.png": "e6a52db9026f482582649e012da49dc1bfcfd83a3fecfb2ede83076c412b0674",
+      "start/1440x900.png": "fb048aaaa0316946332a471d6000c1d6dbc5ca7183b6b39aaa4004ce7008ed22",
+      "start/390x844.png": "c616763ca0400a0854b1b5115715a1d7618fe7dbc5d211aec9d13bd1e85c3d83"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "74a611cc7be03d64ee32098bccaa2454ba2060d398b0e6840d475f074a55ee3a",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

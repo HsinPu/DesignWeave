@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>stillwood · 弧木家居</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="stillwood 弧木家居 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path d="M2 30V3h26v27h-3V13H5v17zm7 0V16h12v14h-3V19h-6v11z"/></svg>stillwood</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">系列</a>
+      <a href="#build">挑選木色</a>
+      <a href="#size">量尺寸</a>
+      <a href="#list">我的清單</a>
+    </nav>
+    <a href="#list">選品 (<b id="badge">0</b>)</a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="title"><h1>Loop <i>01</i></h1><div><b>弧背餐椅</b><br>三種木色　／　實木系列</div></div>
+      <div class="spread"><figure class="plate" role="img" aria-label="陽光映入橡木餐桌與弧背椅"></figure><div><small>01 ・ WHITE OAK</small><figure class="plate b" role="img" aria-label="原色橡木椅"></figure><a href="#build" class="cta" id="start">探索木色　↗</a></div></div>
+      <div class="caption"><h2>圍桌的弧度。</h2><div><p>一道連續的曲線，從靠背延伸成短扶手。把椅子收回桌下，為家中的走動留白。</p><a href="#size">量量家裡的桌子 →</a></div></div>
+    </section>
+    <section data-page="build" data-title="挑選木色" hidden>
+      <div class="grid"><div><figure class="plate b" role="img" id="pic" aria-label="原色橡木椅"></figure><p>Loop 01　/　寬 54 × 深 51 × 高 76 cm</p></div><div><small>FINISHES　/　01–03</small><h2 id="finish"></h2><div class="row" id="set"><button data-tone="0"><i style="background:#d2af82"></i>原色橡木</button><button data-tone="1"><i style="background:#70442f"></i>胡桃木</button><button data-tone="2"><i style="background:#292927"></i>炭黑橡木</button></div><p id="detail"></p><label>張數　<select id="qty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label><p id="sum" aria-live="polite"></p><button class="cta" id="add">放入清單　＋</button><p id="notice" role="status"></p><a id="next" href="#list">查看我的清單 ↗</a></div></div>
+    </section>
+    <section data-page="size" data-title="量尺寸" hidden>
+      <div class="grid"><svg viewBox="0 0 500 340" role="img" aria-label="正面尺寸，寬 54 公分，總高 76 公分，坐高 45 公分"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M151 50h198v36H151zM161 86v205m178-205v205M156 141h188v12H156z"/><path d="M151 30v-12m0 6h198m0 6v-12M380 50h20m-10 0v241m10 0h-20M103 141h16m-8 0v150m8 0h-16M150 291h200" stroke-width="1"/></g><g font-size="17"><text x="240" y="18">54</text><text x="405" y="175">76</text><text x="80" y="220">45</text></g></svg><div><small>DIMENSIONS　/　CM</small><h2>桌下，剛好。</h2><p>量桌腳內側的距離。每張椅子寬 54 公分，左右各預留 5 公分。</p><label>內寬 <b id="cm"></b> 公分<input type="range" min="50" max="300" value="150" id="span"></label><p id="fit" aria-live="polite"></p><a href="#build" class="cta">回到選色 ↗</a></div></div>
+    </section>
+    <section data-page="list" data-title="我的清單" hidden>
+      <div class="collection"><small>YOUR SELECTION</small><h2>我的清單</h2><div id="basket"></div><p id="subtotal" aria-live="polite"></p><a class="alt" href="#build">繼續選色 ↗</a> <a class="alt" href="#size">量尺寸</a></div>
+    </section>
+  </main>
+  <footer>stillwood objects　/　選品示範，不會下單<a href="#home">回到系列 ↑</a></footer>
+</body>
+</html>

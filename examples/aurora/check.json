@@ -1,0 +1,27 @@
+{
+  "files": ["examples/aurora/index.html", "examples/aurora/style.css", "examples/aurora/app.js", "examples/aurora/hero.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "aurora",
+      "path": "examples/aurora/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#first"],
+        ["click", "article:nth-child(2) [data-scene]"],
+        ["text", "#hint", "已選第 2 夜 · 星野"],
+        ["click", "#lens"],
+        ["select", "#iso", "1600"],
+        ["select", "#time", "8"],
+        ["text", "#state", "ISO 1600 · 8 s · 適中"],
+        ["click", "#snap"],
+        ["select", "#time", "2"],
+        ["click", "#snap"],
+        ["click", "#open"],
+        ["count", "#frames article", 2]
+      ]
+    }
+  ]
+}

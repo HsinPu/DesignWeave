@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 14,
+        "test": "diffdesk"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "diffdesk",
+    "images": {
+      "copy-comment/1440x900.png": "f075879fcbd079f174eb1b78e9ccbbc4a53ef443e17647cf0a90277fb26fcbdd",
+      "copy-comment/390x844.png": "31087882fdccb72e932c56796a3b339334610819e79789c4143621c69fc63c68",
+      "copy-decide/1440x900.png": "d91b60792f4028136e2c40484f962267b0fcc6cf543ccf0250f576856dc00046",
+      "copy-decide/390x844.png": "61cf757841d05a221addf585976918aeac99d637465f8f57709009597f51e63c",
+      "copy-merge/1440x900.png": "b147d6f1ea55b1c5d0db77fca7aabcb066ac87ddfe8fecbe0fa249d15aacba90",
+      "copy-merge/390x844.png": "534c1b4660f38a583d55e8aa76e529af485554cf0a2767c9c15bb3c6edf544a3",
+      "copy-undo/1440x900.png": "60876e3733c40bfa80c3c4a6824f7dfa7ba6d1078ce7ad929bba387fb10b6296",
+      "copy-undo/390x844.png": "20e80e1e21504ec975e56f0e8d4dd43473c3188d498b9d7960bb826e8dcd99d2",
+      "start/1440x900.png": "16aac95030591ac3493410092ef1b4f783f7b2056192d360e91eeef70075468c",
+      "start/390x844.png": "0527fe387d968651ab8f0b727966f3e89be7bf9fe6e5708f85d37448c0f0f116"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "72a8c180098ff9b2b28fd95a3013304a4d510e0d70f1819b2b0795269cec20f4",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

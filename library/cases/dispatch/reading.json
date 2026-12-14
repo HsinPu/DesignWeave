@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「街配」的「調度地圖」。"
+  },
+  "delivery-limit": {
+    "anchor": "if(n&&load(n)",
+    "how": "在地圖點 01 站，試派甲車。"
+  },
+  "delivery-assign": {
+    "anchor": "s[5]=n",
+    "how": "改選乙車。"
+  },
+  "delivery-run": {
+    "anchor": "$('#manifest').innerHTML",
+    "how": "回地圖，開啟出車表。"
+  }
+}

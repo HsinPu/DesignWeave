@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 10,
+        "test": "sprout"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "sprout",
+    "images": {
+      "seed-pouch/1440x900.png": "aeb3cd9af54fe019145c91078c404a2f39c576d664c3491748af5f5008bb7a6c",
+      "seed-pouch/390x844.png": "575bf927ec72e5750c6c9317f50f3447ff72797ce010afc9277c8ddbedc10eb6",
+      "seed-slip/1440x900.png": "1e342ae9a77e45682829a78db5c8256b9b4e10dfcd10d2fa0aa196747785b0d4",
+      "seed-slip/390x844.png": "53635eca9d69229eac0b6f3941e0eb759946bbc5c54b09c2706aa4aa1eee62cc",
+      "seed-types/1440x900.png": "e67a6d042296b332f1e40bc893e2d7adeff3305730ca115832bf854611ca6162",
+      "seed-types/390x844.png": "a460c7990a361fed386404e856929295a7bc59215ebf821652f6b3af62190f14",
+      "start/1440x900.png": "f710d91972c9a411eae6784b5994f11b03da8077514136b69542b9b05e3447ee",
+      "start/390x844.png": "93e5a72805cd71b9a9097c39737898ff67ee52586323c879a42cadad13df2487"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "514cb3e60c1206e38c5b09d2519926c6df433b0033f48951eec2fcc9246faf1a",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

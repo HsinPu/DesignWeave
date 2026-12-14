@@ -1,0 +1,132 @@
+{
+  "avoidWhen": "需要登入真實帳號、接收或寄送郵件。",
+  "check": "check.json",
+  "design": {
+    "layout": "資料夾、來信清單與閱讀面板依序排列，回覆和規則另頁。",
+    "motion": "規則先計算相符信件，套用後才更動專案標籤。",
+    "palette": "淡紫側欄、深紫操作和六種姓名底色。",
+    "reason": "草稿和未儲存文字分開保存，切換來信仍能繼續寫。",
+    "spacing": "窄版將信件清單限高，選信後把焦點移至主旨。",
+    "type": "主旨字級明顯高於時間和群組。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "triage-mail",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "inbox",
+  "industry": "mail-desk",
+  "locale": "zh-Hant-TW",
+  "page": "workspace",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "信件列表和目前主旨並列。",
+      "id": "start",
+      "patterns": [
+        "triage-mail"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "inbox"
+    },
+    {
+      "actions": [
+        "letter-filter"
+      ],
+      "assert": [
+        "count",
+        "#messages button",
+        2
+      ],
+      "expect": "搜尋海報後留下兩封信。",
+      "id": "letter-filter",
+      "patterns": [
+        "letter-filter-view"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "inbox"
+    },
+    {
+      "actions": [
+        "letter-label"
+      ],
+      "assert": [
+        "text",
+        "#info",
+        "已套用「海報」"
+      ],
+      "expect": "預覽海報並更新專案標籤。",
+      "id": "letter-label",
+      "patterns": [
+        "letter-label-view"
+      ],
+      "source": "app.js",
+      "step": 6,
+      "test": "inbox"
+    },
+    {
+      "actions": [
+        "letter-reply"
+      ],
+      "assert": [
+        "text",
+        "#state",
+        "未儲存"
+      ],
+      "expect": "正在回覆印刷所，文字已更改尚未儲存。",
+      "id": "letter-reply",
+      "patterns": [
+        "letter-reply-view"
+      ],
+      "source": "app.js",
+      "step": 11,
+      "test": "inbox"
+    },
+    {
+      "actions": [
+        "letter-saved"
+      ],
+      "assert": [
+        "text",
+        "#saved p",
+        "看過打樣了，選米色紙。"
+      ],
+      "expect": "僅儲存本頁的回覆內容。",
+      "id": "letter-saved",
+      "patterns": [
+        "letter-saved-view"
+      ],
+      "source": "app.js",
+      "step": 13,
+      "test": "inbox"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "light",
+    "dense",
+    "split"
+  ],
+  "task": "在三欄信箱中搜尋與加星、按主旨試套標籤規則，為不同來信撰寫獨立回覆草稿。",
+  "title": "Letterly・信件分流工作台",
+  "useWhen": "離線郵件產品要展示分流、已讀狀態與草稿編輯。",
+  "version": "1.0.0"
+}

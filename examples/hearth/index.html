@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hearth · 家庭共讀登入</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Hearth 家庭共讀登入 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path d="M3 7q7-2 13 4 6-6 13-4v19q-8-1-13 3-5-4-13-3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 11v17" stroke="currentColor" stroke-width="2"/></svg>Hearth</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">讀者登入</a>
+      <a href="#profiles">家庭成員</a>
+      <a href="#library">我的書架</a>
+      <a href="#guide">共讀說明</a>
+    </nav>
+
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <img class="backdrop" src="hero.webp" alt="夜雪中的書房，一隻貓在檯燈旁休息">
+      <div class="glass"><small>THE FAMILY LIBRARY</small><h1>今晚，誰想看書？</h1>
+      <div class="profiles"><button data-profile="0" aria-pressed="true"><svg aria-hidden="true" width="62" height="62" viewBox="0 0 48 48" fill="#241718"><circle cx="24" cy="24" r="24" fill="#f8d490"/><path d="M9 33 5 10l19 8 16-8-2 25Q24 47 9 33" fill="#e87837"/><circle cx="17" cy="26" r="1.7"/><circle cx="31" cy="26" r="1.7"/><path d="M21 30h6l-3 4z"/></svg>椪柑</button><button data-profile="1" aria-pressed="false"><svg aria-hidden="true" width="62" height="62" viewBox="0 0 48 48" fill="#241718"><circle cx="24" cy="24" r="24" fill="#e6b6b4"/><path d="M11 24Q-1 6 12 5q8 0 11 16Q29 3 36 5q10 2 1 18Q54 42 25 43T11 24" fill="#fff6e7"/><circle cx="17" cy="26" r="1.7"/><circle cx="31" cy="26" r="1.7"/><path d="M21 30h6l-3 4z"/></svg>白桃</button><button data-profile="2" aria-pressed="false"><svg aria-hidden="true" width="62" height="62" viewBox="0 0 48 48" fill="#241718"><circle cx="24" cy="24" r="24" fill="#9dc9bc"/><path d="M8 25 8 13q12-8 29 0l4 25Q12 51 8 25" fill="#d3a464"/><path d="M11 19q-10 25-9 2L5 9q8-7 10 6m19-1q7-9 9 1l3 12q-5 12-10-3" fill="#7c502c"/><circle cx="17" cy="26" r="1.7"/><circle cx="31" cy="26" r="1.7"/><path d="M21 30h6l-3 4z"/></svg>栗子</button></div>
+      <p id="tip"></p><output id="pin" aria-live="polite"></output>
+      <div id="pad"><button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button data-key="清除">清除</button><button data-key="0">0</button><button data-key="退格">退格</button></div>
+      <p id="error" role="alert" aria-live="assertive"></p><a href="#guide">登入說明</a></div>
+    </section>
+    <section data-page="profiles" data-title="家庭成員" hidden>
+      <div class="glass"><small>READERS　 /　03</small><h1>家庭成員</h1><p>切換讀者後，重新輸入對應的示範 PIN。</p><div id="readers"><button data-profile="0"><svg aria-hidden="true" width="62" height="62" viewBox="0 0 48 48" fill="#241718"><circle cx="24" cy="24" r="24" fill="#f8d490"/><path d="M9 33 5 10l19 8 16-8-2 25Q24 47 9 33" fill="#e87837"/><circle cx="17" cy="26" r="1.7"/><circle cx="31" cy="26" r="1.7"/><path d="M21 30h6l-3 4z"/></svg>椪柑 · 自然誌 →</button><button data-profile="1"><svg aria-hidden="true" width="62" height="62" viewBox="0 0 48 48" fill="#241718"><circle cx="24" cy="24" r="24" fill="#e6b6b4"/><path d="M11 24Q-1 6 12 5q8 0 11 16Q29 3 36 5q10 2 1 18Q54 42 25 43T11 24" fill="#fff6e7"/><circle cx="17" cy="26" r="1.7"/><circle cx="31" cy="26" r="1.7"/><path d="M21 30h6l-3 4z"/></svg>白桃 · 旅行 →</button><button data-profile="2"><svg aria-hidden="true" width="62" height="62" viewBox="0 0 48 48" fill="#241718"><circle cx="24" cy="24" r="24" fill="#9dc9bc"/><path d="M8 25 8 13q12-8 29 0l4 25Q12 51 8 25" fill="#d3a464"/><path d="M11 19q-10 25-9 2L5 9q8-7 10 6m19-1q7-9 9 1l3 12q-5 12-10-3" fill="#7c502c"/><circle cx="17" cy="26" r="1.7"/><circle cx="31" cy="26" r="1.7"/><path d="M21 30h6l-3 4z"/></svg>栗子 · 童話 →</button></div></div>
+    </section>
+    <section data-page="library" data-title="我的書架" hidden>
+      <div class="glass"><small>BOOKSHELF</small><h1 id="title">我的書架</h1><div hidden id="books"><h2 id="book"></h2><p id="excerpt"></p><div class="row"><button id="prev">上一頁</button><span id="page"></span><button id="next">下一頁</button></div><button id="lock">鎖定書架</button></div><p id="locked">書架已鎖定。</p><a href="#home">回到登入</a></div>
+    </section>
+    <section data-page="guide" data-title="共讀說明" hidden>
+      <div class="glass"><small>READ TOGETHER</small><h1>共讀說明</h1><p>使用螢幕按鈕或鍵盤數字輸入頭像下方的四位示範 PIN。輸入滿四位會自動比對。</p><p>每位讀者在本次瀏覽保留各自的閱讀進度。重新整理將重置所有進度。</p><a href="#profiles">選擇家庭成員 →</a></div>
+    </section>
+  </main>
+  <footer>Hearth 家庭圖書館　／　離線示範<a href="#home">回到讀者登入 ↑</a></footer>
+</body>
+</html>

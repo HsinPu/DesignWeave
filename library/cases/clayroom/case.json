@@ -1,0 +1,113 @@
+{
+  "avoidWhen": "要真實收款、鎖定名額或計算窯燒時間。",
+  "check": "check.json",
+  "design": {
+    "layout": "手繪陶杯與歪斜標題並列，下接製作步驟。",
+    "motion": "換器型即重畫，名額不足會切到可選班別。",
+    "palette": "奶油黃和柿紅交錯，用釉色點標明選項。",
+    "reason": "作品名稱會隨預約帶到票根，可回看後再更動。",
+    "spacing": "小螢幕分開預覽和控制，膠囊留出按壓距離。",
+    "type": "圓厚字配短標籤和簡短動詞。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "ceramic-class",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "clayroom",
+  "industry": "culture",
+  "locale": "zh-Hant-TW",
+  "page": "booking",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "陶器插畫旁有試做入口。",
+      "id": "start",
+      "patterns": [
+        "ceramic-class"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "clayroom"
+    },
+    {
+      "actions": [
+        "kiln-pick"
+      ],
+      "assert": [
+        "text",
+        "#piece",
+        "海洋藍 · 小花瓶"
+      ],
+      "expect": "預覽顯示海洋藍小花瓶。",
+      "id": "kiln-pick",
+      "patterns": [
+        "kiln-pick-view"
+      ],
+      "source": "app.js",
+      "step": 4,
+      "test": "clayroom"
+    },
+    {
+      "actions": [
+        "kiln-time"
+      ],
+      "assert": [
+        "text",
+        "#preview",
+        "09.19 · 3 位 · NT$ 3,600"
+      ],
+      "expect": "三人會切到仍可選三位的班次。",
+      "id": "kiln-time",
+      "patterns": [
+        "kiln-time-view"
+      ],
+      "source": "app.js",
+      "step": 7,
+      "test": "clayroom"
+    },
+    {
+      "actions": [
+        "kiln-ticket"
+      ],
+      "assert": [
+        "visible",
+        "#drop"
+      ],
+      "expect": "製作個人陶票並提供取消入口。",
+      "id": "kiln-ticket",
+      "patterns": [
+        "kiln-ticket-view"
+      ],
+      "source": "app.js",
+      "step": 9,
+      "test": "clayroom"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "illustrated",
+    "warm",
+    "pop"
+  ],
+  "task": "在手捏陶教室配器型和釉色，依人數過濾課程，製作或取消陶票。",
+  "title": "土曜日・捏陶俱樂部",
+  "useWhen": "體驗教室希望先玩作品再選時段。",
+  "version": "1.0.0"
+}

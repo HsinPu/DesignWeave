@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Babelly · 介面翻譯平台</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Babelly 介面翻譯平台 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path d="M2 2h20v19H12L7 26v-5H2z" fill="#38205a"/><path d="M13 12h17v14h-4v5l-6-5h-7z" fill="#eb603e"/></svg>Babelly</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">產品</a>
+      <a href="#editor">翻譯工作台</a>
+      <a href="#preview">介面試讀</a>
+      <a href="#bundle">語系檔</a>
+    </nav>
+    <a href="#editor" class="cta">試翻一段 ↗</a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="poster inset"><div class="bubble left">Bonjour<span>!</span></div><div class="bubble right">你好呀</div>
+      <small>LOCALIZATION FOR PRODUCT TEAMS</small><h1>讓產品，<br>說在地的話。</h1><p>在原來的介面裡看譯文。少掉一個變數，儲存前就能發現。</p><a href="#editor" class="cta">打開翻譯工作台 →</a>
+      <div class="sample"><div class="sample-head"><b>Welcome card</b><div class="row" id="langs"><button data-lang="0">EN</button><button data-lang="1">繁中</button><button data-lang="2">日本語</button></div></div>
+      <div class="copy"><div><small>KEY　/　welcome.title</small><code id="string"></code></div><div class="card"><b id="welcome"></b><span id="button"></span></div></div></div></div>
+      <div class="inset bottom"><h2>翻完，再看一眼。</h2><div><p>在工作台切換四個介面字串，確認使用者名字和數量有正確保留，再把完成的語系檔交給開發者。</p><a href="#preview">查看介面試讀 ↗</a></div></div>
+    </section>
+    <section data-page="editor" data-title="翻譯工作台" hidden>
+      <div class="inset"><small>PROJECT　/　PRODUCT TOUR</small><h1>翻譯工作台</h1><div class="row"><label>目標語言　<select id="lang"><option value="1">繁體中文</option><option value="2">日本語</option></select></label><a class="alt" href="#preview">試讀 →</a></div><div class="workspace"><div id="strings"></div><div class="edit"><small id="key"></small><p id="source"></p><label>譯文<textarea id="target" maxlength="100" rows="3" spellcheck="false"></textarea></label><button class="cta" id="save">儲存本句</button><p id="status" role="status"></p></div></div></div>
+    </section>
+    <section data-page="preview" data-title="介面試讀" hidden>
+      <div class="inset"><small>PREVIEW</small><h1>介面試讀</h1><div class="workspace"><div><label>示範姓名<input id="user" value="小佳" maxlength="12"></label><label>檔案數量<select id="files"><option>2</option><option>5</option><option>9</option></select></label><a href="#editor">繼續修改 ↗</a></div><div class="card" id="demo"></div></div><a class="cta" href="#bundle">檢查語系檔 →</a></div>
+    </section>
+    <section data-page="bundle" data-title="語系檔" hidden>
+      <div class="inset"><small>LOCALES　/　JSON</small><h1>語系檔</h1><p>目前已保存的四個字串。變數留給應用程式在顯示時代入。</p><pre id="json"></pre><a href="#editor" class="alt">回到工作台</a></div>
+    </section>
+  </main>
+  <footer>Babelly　／　離線翻譯協作示範・所有翻譯由使用者編輯<a href="#home">回到產品 ↑</a></footer>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 8,
+        "test": "roastery"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "roastery",
+    "images": {
+      "coffee-blend/1440x900.png": "5677a993ed29fa4320349ee3af055faa5196f62b2f3071fdc228606c8f892121",
+      "coffee-blend/390x844.png": "2b8ab1d1854872e1e4e34e05bbccd9f5763912069238b0bc08af3af9a9d027ee",
+      "coffee-stock/1440x900.png": "bfa21d82764120af4ab739aad3538b4e62d01bd14e6ad2c495cbefe32a779588",
+      "coffee-stock/390x844.png": "b72531c35aa38e6728f8979aeb276a2afed0b81abe37fe3d2f8a6ea72e346247",
+      "coffee-volume/1440x900.png": "05ca64ecc744fca3545cb3f6bb3bc4fc60d8b023db665241f9f980248b383841",
+      "coffee-volume/390x844.png": "f02b011f6a6345a5c1d6e0d9c98f8f2c453a9964285ef7100af55ae5f08a7eba",
+      "start/1440x900.png": "e06ffb4cc2936310cbabb42b527c3470a4411544bdda82a06c8ce8f0bb366d3d",
+      "start/390x844.png": "44589e09657ed31720727a5d872c263b96b55a907b8dd783e2e5969a7fe50ab2"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "99fbf92876193bc0c880b4b0d22af1f678fc4a0da103ede0a308f393784ba655",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

@@ -1,0 +1,114 @@
+{
+  "avoidWhen": "需要真實帳戶資料、會計分錄或銀行整合。",
+  "check": "check.json",
+  "design": {
+    "layout": "頂部橫條對照匯入、應收和差額，下面兩本清冊並列。",
+    "motion": "勾選即時計算金額，確認後從清單移除相關記錄。",
+    "palette": "深靛底與金黃差額，選取單據以淺紫色框標示。",
+    "reason": "同客戶且金額相等才可配對，若核對有誤能撤銷回原狀。",
+    "spacing": "手機先看差額和匯款，再勾選應收單據。",
+    "type": "大等寬金額與短編號，客戶名字另起一行。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "receipt-matcher",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "remit",
+  "industry": "bookkeeping",
+  "locale": "zh-Hant-TW",
+  "page": "backoffice",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "青禾匯款 6,800 元，第一張單據 3,600 元，仍差 3,200 元。",
+      "id": "start",
+      "patterns": [
+        "receipt-matcher"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "remit"
+    },
+    {
+      "actions": [
+        "match-party"
+      ],
+      "assert": [
+        "text",
+        "#status",
+        "客戶不符，請選同一客戶的單據。"
+      ],
+      "expect": "勾選其他客戶單據時暫停配對。",
+      "id": "match-party",
+      "patterns": [
+        "match-party-view"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "remit"
+    },
+    {
+      "actions": [
+        "pair-many"
+      ],
+      "assert": [
+        "text",
+        "#gap",
+        "0"
+      ],
+      "expect": "青禾兩張單據合計等於匯款數。",
+      "id": "pair-many",
+      "patterns": [
+        "pair-many-view"
+      ],
+      "source": "app.js",
+      "step": 5,
+      "test": "remit"
+    },
+    {
+      "actions": [
+        "paired-pay"
+      ],
+      "assert": [
+        "text",
+        "#links span",
+        "INV-230 + INV-232"
+      ],
+      "expect": "紀錄列出一筆款項所配對的兩張單據。",
+      "id": "paired-pay",
+      "patterns": [
+        "paired-pay-view"
+      ],
+      "source": "app.js",
+      "step": 8,
+      "test": "remit"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "light",
+    "dense",
+    "split"
+  ],
+  "task": "用一筆匯款配對同一客戶的多張應收單，檢查差額、撤銷及查看未配對項目。",
+  "title": "Remit・收款對帳",
+  "useWhen": "需要左右對照兩份清單，針對合併收款提供金額與歸屬檢查。",
+  "version": "1.0.0"
+}

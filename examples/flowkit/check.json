@@ -1,0 +1,27 @@
+{
+  "files": ["examples/flowkit/index.html", "examples/flowkit/style.css", "examples/flowkit/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "flowkit",
+      "path": "examples/flowkit/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", ".condition"],
+        ["fill", "#threshold", "3000"],
+        ["select", "#ifTrue", "財務覆核"],
+        ["click", "#apply"],
+        ["text", "#msg", "已儲存 v2"],
+        ["click", "[data-page=\"rules\"] .alt"],
+        ["click", "#fire"],
+        ["text", "#result", "試跑完成 → 財務覆核"],
+        ["fill", "#price", "900"],
+        ["click", "#fire"],
+        ["click", "[data-page=\"simulate\"] .alt"],
+        ["text", "#log details:first-child summary", "#2　v2　NT$ 900 → 直接登記"]
+      ]
+    }
+  ]
+}

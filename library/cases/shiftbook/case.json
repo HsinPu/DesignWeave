@@ -1,0 +1,114 @@
+{
+  "avoidWhen": "需要同步真實出勤資料、計薪或進行人事合規判斷。",
+  "check": "check.json",
+  "design": {
+    "layout": "完整週矩陣的七欄固定對齊，日期標記缺班。",
+    "motion": "選擇班別先預覽工時，按套用後才修改班表。",
+    "palette": "暗青底，淡綠早班、紫色晚班與灰色休假。",
+    "reason": "人力檢查可以直接跳至當天可調班人員。",
+    "spacing": "手機只留早晚休單字，語音標籤保留姓名與日期。",
+    "type": "人名用短字，日期用等寬數字。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "staff-roster",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "shiftbook",
+  "industry": "staffing",
+  "locale": "zh-Hant-TW",
+  "page": "backoffice",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "每週班表顯示六人七天，早晚休以不同顏色對照。",
+      "id": "start",
+      "patterns": [
+        "staff-roster"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "shiftbook"
+    },
+    {
+      "actions": [
+        "draft-shift"
+      ],
+      "assert": [
+        "text",
+        "#forecast",
+        "套用後本週 48 小時"
+      ],
+      "expect": "蘇青週四改早班前顯示預計 48 小時。",
+      "id": "draft-shift",
+      "patterns": [
+        "draft-shift-view"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "shiftbook"
+    },
+    {
+      "actions": [
+        "staff-shift"
+      ],
+      "assert": [
+        "attribute",
+        "#week [data-cell=\"0-3\"]",
+        "class",
+        "s1"
+      ],
+      "expect": "本週班表的週四已改成早班。",
+      "id": "staff-shift",
+      "patterns": [
+        "staff-shift-view"
+      ],
+      "source": "app.js",
+      "step": 5,
+      "test": "shiftbook"
+    },
+    {
+      "actions": [
+        "weekly-hours"
+      ],
+      "assert": [
+        "text",
+        "#hours .stat:first-child span",
+        "48 小時"
+      ],
+      "expect": "工時統計中的蘇青為 48 小時。",
+      "id": "weekly-hours",
+      "patterns": [
+        "weekly-hours-view"
+      ],
+      "source": "app.js",
+      "step": 7,
+      "test": "shiftbook"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "dense",
+    "dark"
+  ],
+  "task": "在六人七日班表調整早晚班和休假，核對個人工時及不足人力。",
+  "title": "Shiftbook・員工班表",
+  "useWhen": "需要一眼看完整週的班別矩陣和缺班日期。",
+  "version": "1.0.0"
+}

@@ -1,0 +1,114 @@
+{
+  "avoidWhen": "需要串流演出、實時排程同步或售票。",
+  "check": "check.json",
+  "design": {
+    "layout": "字面撐滿左半，黑黃唱片與粗線切分演出陣容。",
+    "motion": "滑桿每步十五分鐘，自動辨認換場與終場。",
+    "palette": "桃紅、亮硫黃與黑底反相。",
+    "reason": "從陣容和舞台都可追蹤，同一組樂團只記一次。",
+    "spacing": "手機讓唱片靠右上角，演出列表分行保留時間。",
+    "type": "超粗緊排英文海報字搭配等寬數字時鐘。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "gig-type",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "soundcheck",
+  "industry": "music-event",
+  "locale": "zh-Hant-TW",
+  "page": "booking",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "地下音樂夜海報、日期和陣容入口可見。",
+      "id": "start",
+      "patterns": [
+        "gig-type"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "soundcheck"
+    },
+    {
+      "actions": [
+        "gig-filter"
+      ],
+      "assert": [
+        "count",
+        "#acts article",
+        3
+      ],
+      "expect": "電子分類留下三組演出。",
+      "id": "gig-filter",
+      "patterns": [
+        "gig-filter-view"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "soundcheck"
+    },
+    {
+      "actions": [
+        "gig-clock"
+      ],
+      "assert": [
+        "text",
+        "#who",
+        "換場中"
+      ],
+      "expect": "18:45 正在換場。",
+      "id": "gig-clock",
+      "patterns": [
+        "gig-clock-view"
+      ],
+      "source": "app.js",
+      "step": 7,
+      "test": "soundcheck"
+    },
+    {
+      "actions": [
+        "gig-follow"
+      ],
+      "assert": [
+        "count",
+        "#order article",
+        2
+      ],
+      "expect": "在舞台再追蹤一組，夜場有兩組。",
+      "id": "gig-follow",
+      "patterns": [
+        "gig-follow-view"
+      ],
+      "source": "app.js",
+      "step": 11,
+      "test": "soundcheck"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "poster",
+    "pop",
+    "dark"
+  ],
+  "task": "從音樂海報依曲風追蹤樂團，用模擬舞台時鐘查演出與換場，整理個人夜場清單。",
+  "title": "音檢中・地下音樂夜",
+  "useWhen": "單舞台表演需要呈現演出時間與下一組樂團。",
+  "version": "1.0.0"
+}

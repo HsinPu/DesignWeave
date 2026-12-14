@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shiftbook · 員工班表</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Shiftbook 員工班表 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><rect x="2" y="3" width="28" height="27" fill="#b2de53" rx="7"/><path d="M8 12h16M8 18h6m4 0h6M8 23h6" stroke="#1b2c2b" stroke-width="3"/></svg>Shiftbook</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">每週班表</a>
+      <a href="#edit">調整班別</a>
+      <a href="#coverage">人力檢查</a>
+      <a href="#hours">工時統計</a>
+    </nav>
+    <span class="tag">中區店</span>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="head"><div><small>DECEMBER　/　WEEK 51</small><h1>12 月 14 – 20 日</h1></div><a class="cta" href="#coverage">檢查人力 →</a></div>
+      <div class="legend row"><b class="s1">早　08–16</b><b class="s2">晚　14–22</b><b class="s0">休假</b><span id="gaps"></span></div>
+      <div id="week"></div><div class="row tips"><p>點選任一班格可調班。每格 8 小時。</p><a href="#hours">核對個人工時 ↗</a></div>
+    </section>
+    <section data-page="edit" data-title="調整班別" hidden>
+      <div class="head"><h1>調整班別</h1><a href="#home">放棄修改</a></div>
+      <div class="panel stack"><h2 id="label"></h2><p id="original"></p><div id="options" class="row"><button class="s1" data-new="1">早班</button><button class="s2" data-new="2">晚班</button><button class="s0" data-new="0">休假</button></div>
+      <p id="forecast" aria-live="polite"></p><div class="row"><button id="save" class="cta">套用班別</button></div></div>
+    </section>
+    <section data-page="coverage" data-title="人力檢查" hidden>
+      <div class="head"><h1>人力檢查</h1><button id="issues" aria-pressed="false">只看缺班</button></div><p>本店每天至少需兩人早班、兩人晚班。</p><div class="panel" id="checks"></div><a href="#home">回班表調整 ↗</a>
+    </section>
+    <section data-page="hours" data-title="工時統計" hidden>
+      <div class="head"><h1>本週工時</h1><button data-print>列印工時表</button></div><div class="panel" id="hours"></div>
+    </section>
+  </main>
+  <footer>SHIFTBOOK　／　虛構門市・固定週次示範<a href="#home">回到每週班表 ↑</a></footer>
+</body>
+</html>

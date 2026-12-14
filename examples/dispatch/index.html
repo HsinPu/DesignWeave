@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>街配 · 同城調度台</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="街配 同城調度台 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path d="M0 6h22l10 10-10 10H0l9-10z" fill="#f45729"/><circle cx="19" cy="16" r="4" fill="#fff"/></svg>街配</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">調度地圖</a>
+      <a href="#load">配車</a>
+      <a href="#runs">出車表</a>
+      <a href="#log">異動紀錄</a>
+    </nav>
+    <span class="tag">北線　/　午班</span>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="head"><h1>午班配送</h1><div class="row" id="stats"></div></div>
+      <div class="desk"><div class="map"><svg viewBox="0 0 720 520" aria-hidden="true" preserveAspectRatio="none"><defs><pattern id="block" patternTransform="rotate(-14)" width="128" height="90" patternUnits="userSpaceOnUse"><rect width="128" height="90" fill="#fffef9"/><g fill="#dedfda"><rect width="71" height="40" x="4" y="5" rx="4"/><rect width="71" height="33" x="4" y="50" rx="5"/><rect width="39" height="78" x="81" y="5" rx="4"/></g></pattern></defs><rect width="720" height="520" fill="url(#block)"/><path fill="#b5cf9b" d="M72 90l169-42 27 93-176 42zM515 369l142-33 28 82-145 31z"/><g fill="none"><path d="M94 556Q107 342 291 318T508 212 702-28" stroke="#94c6dc" stroke-width="60"/><path d="M-5 293 741 108M405-20 550 545M-10 469 738 274M184-30 321 542" stroke="#fffdf5" stroke-width="22"/><path d="M-7 292 741 108M405-20 550 545" stroke="#ecd59f" stroke-width="8"/></g><g id="lines"></g></svg>
+      <span class="depot">倉</span><div id="markers"></div><span class="key">橘・待派　藍・甲車　綠・乙車</span></div>
+      <div class="queue"><h2>配送站點</h2><div id="stops"></div><a href="#runs" class="cta">檢查出車表 <svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></div>
+    </section>
+    <section data-page="load" data-title="配車" hidden>
+      <div class="head"><h1>選擇車輛</h1><a href="#home">返回地圖</a></div><div class="panel"><select id="stop" aria-label="配送站"></select><h2 id="request"></h2><div id="trucks"></div><p role="status" id="msg"></p><button id="unload">退回待派</button></div>
+    </section>
+    <section data-page="runs" data-title="出車表" hidden>
+      <div class="head"><h1>出車表</h1><a class="cta" href="#home">回到調度台</a></div><div id="manifest"></div><p>每台車最多可裝 20 箱，站點依指定時段排序。</p><button data-print>列印出車表</button>
+    </section>
+    <section data-page="log" data-title="異動紀錄" hidden>
+      <div class="head"><h1>本班異動</h1><a href="#runs">查看出車表</a></div><div id="journal"></div>
+    </section>
+  </main>
+  <footer>街配 CITY DISPATCH　／　虛構街區示意，未使用定位服務<a href="#home">回到調度地圖 ↑</a></footer>
+</body>
+</html>

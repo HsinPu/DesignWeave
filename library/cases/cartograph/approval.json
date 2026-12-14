@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 9,
+        "test": "cartograph"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "cartograph",
+    "images": {
+      "city-card/1440x900.png": "691bba5e9c8cc4f99db32ec1d6282df100eccecda900a1e6ea488d076365bb8c",
+      "city-card/390x844.png": "00fc8ec1828b98b599a1e9cc6a29bf7a85806bc0e297239346f3b641ae1e5721",
+      "city-marker/1440x900.png": "1d44a56fbc5def6f52fd50cb14c15b6051236dbad82aff1d797f4a982e11f232",
+      "city-marker/390x844.png": "242237b5104e833d278ae6494209000d9b902c8f7b737475076ec6f151b466f3",
+      "city-route/1440x900.png": "b4c7afa3eae57d8bea9810cef635a5aa293f4631c5a84967ad1ee80c9018e42b",
+      "city-route/390x844.png": "22d8566e8b7bd5d6231284ddc0d89444fc3ffa96d85b74fc4329dc2414c0870d",
+      "start/1440x900.png": "afb7767515125c3613816f10878a7b9365106c6f71910beed9636a461b7d9764",
+      "start/390x844.png": "8cb1eeb42f92c53bb0d090e004506d675fd7bc9fb4d51f3d65c8900eefe19b31"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "fa3aad3eb09568bf09d4756cb95a271f28aed38b7974035fc54d1c1a363a55f1",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

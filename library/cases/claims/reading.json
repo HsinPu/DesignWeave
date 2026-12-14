@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「簽閱」的「待簽核」。"
+  },
+  "approve-expense": {
+    "anchor": "function decide",
+    "how": "按核准費用。"
+  },
+  "expense-return": {
+    "anchor": "historyRows.unshift",
+    "how": "填寫補件原因後退回。"
+  },
+  "check-funds": {
+    "anchor": "!proof||total>left(group)",
+    "how": "篩選設計部。"
+  },
+  "undo-expense": {
+    "anchor": "delete current.result",
+    "how": "開啟歷程，撤銷展場輸出的審核。"
+  }
+}

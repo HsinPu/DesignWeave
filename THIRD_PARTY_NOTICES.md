@@ -10,9 +10,14 @@ DesignWeave 的原創程式、文件、範例、圖形與設計建議使用 [MIT
 
 [Cuecast 的演出鏡位](examples/cuecast/plates.webp)、[Cutline 的海岸素材](examples/cutline/plates.webp)、[Takebook 的紅傘分鏡](examples/takebook/plates.webp)、[Stockroom 的商品圖](examples/stockroom/plates.webp)均由 OpenAI 內建 imagegen 生成。演出與商品為虛構示意。[影音與後台研究](docs/research/06-production-admin.md)所列的第三方畫面與程式未隨包分發。
 
-全庫共 12 個 hero.webp 與 17 個 plates.webp，來源逐檔記錄在各案的 [case.json（以義式小館為例）](library/cases/tavola/case.json)及網站集的 CREDITS.txt。
+本版新增的八張主圖和十一組分圖均以 OpenAI 內建 imagegen 依文字描述生成，內容為虛構情境。
 
-三段短曲由[播放程式](examples/night-wave/app.js)在瀏覽器內合成，沒有引用音檔。[剪輯台的海浪底音](examples/cutline/app.js)與[混音台的四條音軌](examples/mixroom/app.js)也由本機程式合成。發行包不含使用者匯入的影片。
+- 主圖包括[Cove](examples/cove/hero.webp)、[Hearth](examples/hearth/hero.webp)、[PEDAL](examples/pedal/hero.webp)、[brine](examples/brine/hero.webp)、[Nótt](examples/aurora/hero.webp)、[Miette](examples/parfum/hero.webp)、[DRIFT](examples/drift/hero.webp)、[Orbital](examples/orbital/hero.webp)。
+- 分圖包括[Chroma](examples/chroma/plates.webp)、[Subtext](examples/subtext/plates.webp)、[Renderbay](examples/renderbay/plates.webp)、[麥角](examples/counter/plates.webp)、[STRATA](examples/strataworks/plates.webp)、[loopmill](examples/loopmill/plates.webp)、[Ember & Co.](examples/roastery/plates.webp)、[日茶所](examples/tea-day/plates.webp)、[stillwood](examples/stillwood/plates.webp)、[小港漫遊](examples/parade/plates.webp)、[種子會](examples/sprout/plates.webp)。
+
+全庫共 20 個 hero.webp 與 28 個 plates.webp，來源逐檔記錄在各案的 [case.json（以義式小館為例）](library/cases/tavola/case.json)及網站集的 CREDITS.txt。
+
+三段短曲由[播放程式](examples/night-wave/app.js)在瀏覽器內合成，沒有引用音檔。[剪輯台的海浪底音](examples/cutline/app.js)、[混音台的四條音軌](examples/mixroom/app.js)和[耳機試聽的三層音色](examples/orbital/app.js)也由本機程式合成。發行包不含使用者匯入的影片。
 
 圖鑑的 WebP 來自本專案案例的 Chromium 截圖。每張對應的核准 PNG 和預覽摘要見[預覽清單](examples/previews/shots.json)。FFmpeg 與 libwebp 僅用於本機轉檔，未隨包分發。
 

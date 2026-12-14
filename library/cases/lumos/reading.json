@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「LUMOS」的「燈控」。"
+  },
+  "light-scene": {
+    "anchor": "function change(i)",
+    "how": "選第二個場景琥珀獨白。"
+  },
+  "light-cue": {
+    "anchor": "scenes.push",
+    "how": "調整第五軌為 90 後儲存。"
+  },
+  "blackout": {
+    "anchor": "const power=",
+    "how": "按全暗。"
+  }
+}

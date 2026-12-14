@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 10,
+        "test": "claims"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "claims",
+    "images": {
+      "approve-expense/1440x900.png": "85ce9a11cc2b33b8c099bafa63780500e398c7d2d72c1947bd1c64e83efb8f65",
+      "approve-expense/390x844.png": "c41f2307ca84137be3240a921cf953cced5db8b59ae30efaf83bc82a02b0b327",
+      "check-funds/1440x900.png": "d272216a57019983255834bd9960d199e1f3593aa9a10ee277d49337f135678a",
+      "check-funds/390x844.png": "062463f691725b8bb7c70f1c7470190a1005b1248335644ffa480bebf9257339",
+      "expense-return/1440x900.png": "3e98ebdccc90b76c561b2dd4badf773cd8f0e1542e6456697fbe2f62a1e316f3",
+      "expense-return/390x844.png": "6275656510742fef20321173472936ab84c6937d6850787867c2877127d1004e",
+      "start/1440x900.png": "cb543b08a5bfc70ff6c4e2db17cbce09128e43c2041ae9906bc1f4f6e6c528f4",
+      "start/390x844.png": "9f4ee403cc4dadeb111704eddc7ff1a4f3942ef583820f628edfa53cf0e4c829",
+      "undo-expense/1440x900.png": "81e63d7872fa87b2fc6bf41c1a8584c5d7f6281f378038da4725931f8bfaf589",
+      "undo-expense/390x844.png": "cdbc42b8604cb888b91fcbc5b47b6e9f571d5ee6caed36effb0152029032d97d"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "381b7ba11b6a1c0682ab9a0b8bf7442ad9027519b097ad2af0480b20022e427f",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

@@ -1,0 +1,24 @@
+{
+  "files": ["examples/stillwood/index.html", "examples/stillwood/style.css", "examples/stillwood/app.js", "examples/stillwood/plates.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "stillwood",
+      "path": "examples/stillwood/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#start"],
+        ["click", "[data-tone=\"1\"]"],
+        ["text", "#finish", "胡桃木"],
+        ["select", "#qty", "2"],
+        ["click", "#add"],
+        ["click", "#next"],
+        ["text", "#subtotal", "共 2 張　NT$ 22,400"],
+        ["click", ".collection a[href=\"#size\"]"],
+        ["text", "#fit", "單側可放 2 張"]
+      ]
+    }
+  ]
+}

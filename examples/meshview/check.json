@@ -1,0 +1,22 @@
+{
+  "files": ["examples/meshview/index.html", "examples/meshview/style.css", "examples/meshview/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "meshview",
+      "path": "examples/meshview/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#loss"],
+        ["text", "#focus strong", "2.4%"],
+        ["click", "#locations [data-zone=\"1\"]"],
+        ["click", "aside a"],
+        ["text", "#servers article:first-child h2", "TYO-01"],
+        ["click", "[data-page=\"region\"] .cta"],
+        ["text", "#paths p", "兩條路徑相差 22 ms"]
+      ]
+    }
+  ]
+}

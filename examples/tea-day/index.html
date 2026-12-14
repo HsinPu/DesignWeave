@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>日茶所 · 四時茶帖</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="日茶所 四時茶帖 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path d="M16 1a15 15 0 1 0 .1 0M4 19Q17 19 21 6Q25 20 14 25Z" fill-rule="evenodd"/></svg>日茶所</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">節氣</a>
+      <a href="#leaves">茶單</a>
+      <a href="#steep">沖泡室</a>
+      <a href="#journal">品茶記</a>
+    </nav>
+    <small>茶の歳時記</small>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="row cover"><div class="verse"><small>VOL. 04　／　白 露</small><h1>一壺秋光<br>　慢慢喝。</h1><p>霧散之後，茶湯裡有一點桂花香。<br>給今天的自己，留一盞茶的時間。</p><a href="#leaves" id="browse" class="cta">選一款茶　↗</a></div><div class="photo"><figure class="plate" role="img" aria-label="午後的茶壺正注入白瓷盞"></figure><span>一 期 一 會</span></div></div>
+      <div class="inset story"><figure class="plate b" role="img" aria-label="清晨山間茶園"></figure><div><small>產地來信　／　山城</small><h2>從霧裡捎來</h2><p>露水停在茶梢。山上採葉的日子，為了等葉面乾透，大家會先在工寮裡，分一壺昨天的茶。</p><a href="#journal">翻開我的品茶記 ↗</a></div></div>
+    </section>
+    <section data-page="leaves" data-title="茶單" hidden>
+      <div class="inset"><small>01　／　TEA LIST</small><h2>節氣茶單</h2><div class="teas"><article><figure class="plate b"></figure><h3>梨山烏龍</h3><p>桂花、青梨　／　輕焙</p><a class="alt" href="#steep" data-tea="0">沖泡這款 →</a></article><article><figure class="plate c"></figure><h3>文山包種</h3><p>玉蘭、青草　／　清香</p><a class="alt" href="#steep" data-tea="1">沖泡這款 →</a></article><article><figure class="plate d"></figure><h3>日月潭紅玉</h3><p>薄荷、熟李　／　全發酵</p><a class="alt" href="#steep" data-tea="2">沖泡這款 →</a></article></div></div>
+    </section>
+    <section data-page="steep" data-title="沖泡室" hidden>
+      <div class="inset story"><div><small>02　／　沖泡室</small><h2 id="name"></h2><p>壺容量 150 ml　／　茶葉 4 g</p><label>沖泡次數　<select id="infusion"><option value="0">第一沖</option><option value="1">第二沖</option><option value="2">第三沖</option></select></label><p id="guide" aria-live="polite"></p><a href="#journal" id="write">寫下滋味 ↗</a></div><div class="dial"><small>出湯倒數</small><b id="time" role="timer"></b><div class="row"><button class="cta" id="play">開始</button><button class="alt" id="reset">重設</button></div><span id="status" role="status"></span></div></div>
+    </section>
+    <section data-page="journal" data-title="品茶記" hidden>
+      <div class="inset story"><div><small>03　／　TEA NOTES</small><h2>品茶記</h2><p id="current"></p><form><label for="note">此刻的味道</label><textarea id="note" maxlength="100" required placeholder="入口、回甘、想起的人……"></textarea><button class="cta">記下這杯</button></form></div><article><small>這次的筆記</small><ol id="entries" aria-live="polite"></ol><p id="empty">還沒有記錄，換茶後也可以接著寫。</p><a href="#leaves">再選一款茶 ↗</a></article></div>
+    </section>
+  </main>
+  <footer>日茶所　／　TEA DAY　・　台灣山茶手帖<a href="#home">回到節氣 ↑</a></footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「Sonata」的「樂季」。"
+  },
+  "chamber-program": {
+    "anchor": "class=\"works\"",
+    "how": "讀節目單並展開第二章。"
+  },
+  "chamber-seats": {
+    "anchor": "function paint",
+    "how": "選 10 月 17 日和 A2、D2。"
+  },
+  "chamber-pass": {
+    "anchor": "$('#hold').onclick",
+    "how": "製作預選票。"
+  }
+}

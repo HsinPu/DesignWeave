@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「種子會」的「交換日」。"
+  },
+  "seed-types": {
+    "anchor": "const seeds",
+    "how": "翻開圖譜並選香草。"
+  },
+  "seed-pouch": {
+    "anchor": "function update",
+    "how": "選甜羅勒，換到花卉再選金盞花，打開紙袋。"
+  },
+  "seed-slip": {
+    "anchor": "$('#claim').onclick",
+    "how": "製作交換憑單。"
+  }
+}

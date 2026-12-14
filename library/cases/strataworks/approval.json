@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 9,
+        "test": "strataworks"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "strataworks",
+    "images": {
+      "civic-brief/1440x900.png": "bc9102811a33526161455d63a4f8df3f85771388f2909eda7ed9aa021bc85ce3",
+      "civic-brief/390x844.png": "9f02c88bfdc6014463ad58a7918710620e2325dc025b91a4ccc3d55f60522abf",
+      "civic-work/1440x900.png": "c9d98d18ac452ecaea2106f54df253a050e473afb0a594c13a65fed83a5d78dc",
+      "civic-work/390x844.png": "24150f41566da7714f7d66c267942a5463230340e3eb3764161b96a8e1ecfa26",
+      "construction-tour/1440x900.png": "08f62a51a7b0fa3fa96a7bbaba8b9eb50bb68491f6730236dbe768216d18e0b0",
+      "construction-tour/390x844.png": "0aef57968d38925afb497edc98fc0945a8df28c936e9e9813334f2954711b885",
+      "start/1440x900.png": "fe9456fa9f53a355f6f20eb81a69cc9aeb09ed6a57c9a357faa3ddc875abf2f0",
+      "start/390x844.png": "59ebadbe2af7addb88fcb9f8b87524e335594ae7b8a5c0d2f051c2a5fb712494"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "930593a87e5512a7e6ae756404d064cc2c1881247ffcff9121640dc180d03c82",
+    "version": "1.0.1"
+  },
+  "reviewer": "Codex - reviewed matching Chromium desktop and mobile screenshots"
+}

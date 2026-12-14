@@ -1,0 +1,114 @@
+{
+  "avoidWhen": "需要實際售票、天氣或 GPS 定位。",
+  "check": "check.json",
+  "design": {
+    "layout": "微傾標題和大幅笑臉風箏組成手繪主海報。",
+    "motion": "衝突時保留先選的場次，行程依時間重排。",
+    "palette": "天藍、金黃與深藍呼應草地晴空。",
+    "reason": "從節目進入地圖會標出集合區並顯示文字指引。",
+    "spacing": "手機分開呈現節目時間與名稱，選擇按鈕留在右邊。",
+    "type": "加粗字、硬邊投影和短促動詞。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "kite-festival",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "kite",
+  "industry": "kites",
+  "locale": "zh-Hant-TW",
+  "page": "booking",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "風箏節插圖與行程入口可見。",
+      "id": "start",
+      "patterns": [
+        "kite-festival"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "kite"
+    },
+    {
+      "actions": [
+        "kite-overlap"
+      ],
+      "assert": [
+        "text",
+        "#msg",
+        "時間重疊，已保留「畫一張天空的臉」。"
+      ],
+      "expect": "同時段的第二個節目不會取代第一個。",
+      "id": "kite-overlap",
+      "patterns": [
+        "kite-overlap-view"
+      ],
+      "source": "app.js",
+      "step": 4,
+      "test": "kite"
+    },
+    {
+      "actions": [
+        "kite-agenda"
+      ],
+      "assert": [
+        "count",
+        "#mine article",
+        2
+      ],
+      "expect": "行程列出兩個不衝突的場次。",
+      "id": "kite-agenda",
+      "patterns": [
+        "kite-agenda-view"
+      ],
+      "source": "app.js",
+      "step": 7,
+      "test": "kite"
+    },
+    {
+      "actions": [
+        "kite-map"
+      ],
+      "assert": [
+        "text",
+        "#location",
+        "主草地"
+      ],
+      "expect": "地圖帶到主草地及其入口說明。",
+      "id": "kite-map",
+      "patterns": [
+        "kite-map-view"
+      ],
+      "source": "app.js",
+      "step": 9,
+      "test": "kite"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "illustrated",
+    "poster",
+    "pop"
+  ],
+  "task": "逛風箏節節目表，處理時間重疊，再從自選行程查看活動場地。",
+  "title": "風來啦・草地風箏節",
+  "useWhen": "有多個場地與平行節目的戶外活動。",
+  "version": "1.0.0"
+}

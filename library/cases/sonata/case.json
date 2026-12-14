@@ -1,0 +1,112 @@
+{
+  "avoidWhen": "需要串接真實票務、出示條碼或完成付款。",
+  "check": "check.json",
+  "design": {
+    "layout": "線條繞成弦音軌跡，主視覺下方列場次。",
+    "motion": "場次切換清除選擇，累加兩席後限制第三席。",
+    "palette": "酒紅底襯出細金線，座位用金色實底與已選狀態。",
+    "reason": "預選票獨立保留最近確認的場次、席次與金額。",
+    "spacing": "窄版收小軌跡，座位每排六席完整顯示。",
+    "type": "中文細明體和斜體拉丁字並列。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "chamber-poster",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "sonata",
+  "industry": "chamber",
+  "locale": "zh-Hant-TW",
+  "page": "booking",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "弦樂海報呈現日期和節目單入口。",
+      "id": "start",
+      "patterns": [
+        "chamber-poster"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "sonata"
+    },
+    {
+      "actions": [
+        "chamber-program"
+      ],
+      "assert": [
+        "visible",
+        "details[open] p"
+      ],
+      "expect": "展開中段能閱讀導聆。",
+      "id": "chamber-program",
+      "patterns": [
+        "chamber-program-view"
+      ],
+      "source": "index.html",
+      "step": 3,
+      "test": "sonata"
+    },
+    {
+      "actions": [
+        "chamber-seats"
+      ],
+      "assert": [
+        "text",
+        "#selected",
+        "A2、D2 · NT$ 2,000"
+      ],
+      "expect": "跨票區選兩席，票價為 2,000 元。",
+      "id": "chamber-seats",
+      "patterns": [
+        "chamber-seats-view"
+      ],
+      "source": "app.js",
+      "step": 8,
+      "test": "sonata"
+    },
+    {
+      "actions": [
+        "chamber-pass"
+      ],
+      "assert": [
+        "visible",
+        "#clear"
+      ],
+      "expect": "預選票可取消。",
+      "id": "chamber-pass",
+      "patterns": [
+        "chamber-pass-view"
+      ],
+      "source": "app.js",
+      "step": 10,
+      "test": "sonata"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "dark",
+    "editorial",
+    "poster"
+  ],
+  "task": "用音樂季海報瀏覽節目單、切換場次，從音樂廳座位圖預選兩席並核對票價。",
+  "title": "Sonata・弦樂之夜",
+  "useWhen": "小型音樂會有分排票價和場次差異。",
+  "version": "1.0.0"
+}

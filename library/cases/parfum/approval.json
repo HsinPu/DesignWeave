@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 10,
+        "test": "parfum"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "parfum",
+    "images": {
+      "perfume-letter/1440x900.png": "a27b0c992dc326ac1c5c00732c8931e66725fb0892cb140342de133a3f26aa01",
+      "perfume-letter/390x844.png": "19150f58cf670a93c244f1ac898023473ec2436a430ed71c71b93d01ac1c142d",
+      "perfume-notes/1440x900.png": "9cdd849e46cba8b52e27057e22391e748fe8e6399147d4b88f00bfb5cb06ea66",
+      "perfume-notes/390x844.png": "faef809377efa56fc558c705724910902524211b48b545f3a17ff6d784362409",
+      "perfume-wrap/1440x900.png": "6ac41bb209df792237b573190e775772c55a2ffab99b7eda6e430b27e2fea7fb",
+      "perfume-wrap/390x844.png": "e586908dbb0087dfcf9fd84d8ed92da77ef563cf623d31ec999d4738e0690552",
+      "start/1440x900.png": "aacde4898ce43d981390b271a8ca6c276d3715aaec7085e16cef199cfa1cfc70",
+      "start/390x844.png": "3f62b2fca7960270ad847fc094fb99ca1e6425aca3389cfdecf0a4cc00aa16fb"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "f9acdf1379b8b7f6777e14b103d418b7866496ea370d6cf0eba340b0017c55c5",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

@@ -1,0 +1,25 @@
+{
+  "files": ["examples/parfum/index.html", "examples/parfum/style.css", "examples/parfum/app.js", "examples/parfum/hero.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "parfum",
+      "path": "examples/parfum/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#read"],
+        ["click", "[data-note=\"1\"]"],
+        ["text", "#noteTitle", "玉蘭與玫瑰"],
+        ["click", "#wrap"],
+        ["select", "#volume", "50 ml"],
+        ["click", "[data-band=\"2\"]"],
+        ["text", "#price", "NT$ 3,380 · 含禮盒"],
+        ["fill", "#message", "送妳一場春天。"],
+        ["click", "#view"],
+        ["text", "#words", "送妳一場春天。"]
+      ]
+    }
+  ]
+}

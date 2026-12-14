@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 11,
+        "test": "soundcheck"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "soundcheck",
+    "images": {
+      "gig-clock/1440x900.png": "58038b8a4af6cb61ffeec0ff6b5c5e1e854b454b75fa785dcb82aaf7438968d4",
+      "gig-clock/390x844.png": "b8c507d20f738f71a35dd0266927cb7ce9cb67ec99b1d81cb5992c87d2ebd4aa",
+      "gig-filter/1440x900.png": "d0b7581071c3835d22ffc05bd26758d43b378663ea91dce92df1f3bc5afb1528",
+      "gig-filter/390x844.png": "f6bdf4636e506692797c7d9afa0e484387e44bd30614ed0ab258973b446cb8bc",
+      "gig-follow/1440x900.png": "8acc6475126a7d6dd7560ca053ca287739b1c1da5885f22456195246e6385481",
+      "gig-follow/390x844.png": "bc7c86c81d6e9fa291aa68ba3201b3b837a78a6f34ace32ed49c164b6463fea4",
+      "start/1440x900.png": "97e69d39dcf8a97210b196e63f6cc293f3e841b159b9662e6a5de7b5e26ed53d",
+      "start/390x844.png": "a85c5bb3f90e5e084ece420126d99454ba3ed9c3d0a59599ad2d9f12f1b59422"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "fa91221bb878a03f0aa9d0438bf3998e5cab1439131180e063b62b6da7096078",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

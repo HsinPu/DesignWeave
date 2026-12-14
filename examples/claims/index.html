@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>簽閱 · 費用審核台</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="簽閱 費用審核台 首頁"><svg aria-hidden="true" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg>簽閱</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">待簽核</a>
+      <a href="#archive">簽核歷程</a>
+      <a href="#budget">部門預算</a>
+      <a href="#policy">核銷規則</a>
+    </nav>
+    <span class="tag">會計組 · 羅岑</span>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="head"><h1>費用申請 <sup id="pending"></sup></h1><a href="#archive">歷程 <svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 7v5l4 2M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0"/></svg></a></div>
+      <div class="split"><div><label>部門　<select id="group"><option>全部</option><option>設計</option><option>行政</option><option>營運</option></select></label><div id="queue"></div></div>
+      <div class="panel" id="case"><div class="head"><small id="serial"></small><span>費用核銷單</span></div><h2 id="subject"></h2><div id="items"></div>
+      <div class="row total">申請金額<strong id="sum"></strong></div><div id="flag"></div><label for="memo">審核意見</label><textarea id="memo" rows="2" maxlength="120" placeholder="需要退回時請說明原因"></textarea>
+      <div class="row"><button id="return">退回補件</button><button id="approve" class="cta">核准費用 <svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div></div></div><p id="status" role="status"></p>
+    </section>
+    <section data-page="archive" data-title="簽核歷程" hidden>
+      <div class="head"><h1>簽核歷程</h1><a class="cta" href="#home">待簽核</a></div><p>本次已核准及退回的申請，撤銷後回到待簽核清單。</p><div id="records"></div>
+    </section>
+    <section data-page="budget" data-title="部門預算" hidden>
+      <div class="head"><h1>十二月部門預算</h1><a href="#home">費用申請 ↗</a></div><div class="panel" id="totals"></div><p>用量包含月初已入帳支出和本次核准款項。尚待審核與退回補件不計入。</p>
+    </section>
+    <section data-page="policy" data-title="核銷規則" hidden>
+      <div class="head"><h1>核銷規則</h1><a href="#budget">查看預算</a></div><div class="panel"><h2>核對收據</h2><p>本組所有採購都需要收據，若有缺件，請寫明需要補齊的內容再退回。</p><h2>預算餘額</h2><p>申請總額超過部門剩餘預算時暫停核准，可退回申請或撤銷先前的核准。</p><h2>修正紀錄</h2><p>進入簽核歷程，選擇撤銷。原申請會回到待簽核，對應預算同時更新。</p></div>
+    </section>
+  </main>
+  <footer>簽閱　／　合作社・十二月帳務演練，金額均為新台幣<a href="#home">回到待簽核 ↑</a></footer>
+</body>
+</html>

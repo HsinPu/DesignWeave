@@ -1,0 +1,22 @@
+{
+  "files": ["examples/shiftbook/index.html", "examples/shiftbook/style.css", "examples/shiftbook/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "shiftbook",
+      "path": "examples/shiftbook/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#week [data-cell=\"0-3\"]"],
+        ["click", "[data-new=\"1\"]"],
+        ["text", "#forecast", "套用後本週 48 小時"],
+        ["click", "#save"],
+        ["attribute", "#week [data-cell=\"0-3\"]", "class", "s1"],
+        ["click", ".tips a"],
+        ["text", "#hours .stat:first-child span", "48 小時"]
+      ]
+    }
+  ]
+}

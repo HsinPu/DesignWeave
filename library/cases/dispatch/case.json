@@ -1,0 +1,113 @@
+{
+  "avoidWhen": "需要實際車隊定位、精確導航或動態路徑最佳化。",
+  "check": "check.json",
+  "design": {
+    "layout": "自製街區地圖與右方配送站依編號對應。",
+    "motion": "配車後更新折線和剩餘容量，超載則維持原樣。",
+    "palette": "橘紅代表待派，藍綠線條搭配車號。",
+    "reason": "以地圖或文字清單都能抵達同一站點。",
+    "spacing": "窄版先看地圖，後接站點與出車按鈕。",
+    "type": "粗黑站名搭配等寬標號與小型時段。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "courier-map",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "dispatch",
+  "industry": "local-delivery",
+  "locale": "zh-Hant-TW",
+  "page": "backoffice",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "六個站點中有兩站待派，甲車已裝十七箱，乙車十一箱。",
+      "id": "start",
+      "patterns": [
+        "courier-map"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "dispatch"
+    },
+    {
+      "actions": [
+        "delivery-limit"
+      ],
+      "assert": [
+        "text",
+        "#msg",
+        "甲車 容量不足，原分派不變。"
+      ],
+      "expect": "甲車裝不下春草書局的六箱，拒絕超載。",
+      "id": "delivery-limit",
+      "patterns": [
+        "delivery-limit-view"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "dispatch"
+    },
+    {
+      "actions": [
+        "delivery-assign"
+      ],
+      "assert": [
+        "text",
+        "#msg",
+        "春草書局　待派 → 乙車"
+      ],
+      "expect": "書局配送改由乙車處理。",
+      "id": "delivery-assign",
+      "patterns": [
+        "delivery-assign-view"
+      ],
+      "source": "app.js",
+      "step": 5,
+      "test": "dispatch"
+    },
+    {
+      "actions": [
+        "delivery-run"
+      ],
+      "assert": [
+        "text",
+        "#manifest article:last-child h2",
+        "乙車　17 箱"
+      ],
+      "expect": "出車表中乙車載量變為十七箱。",
+      "id": "delivery-run",
+      "patterns": [
+        "delivery-run-view"
+      ],
+      "source": "app.js",
+      "step": 8,
+      "test": "dispatch"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "light",
+    "split"
+  ],
+  "task": "從地圖或站點清單選擇貨件，檢查剩餘容量並產生依時段排列的出車表。",
+  "title": "街配・同城調度台",
+  "useWhen": "需要把位置、路線、裝載上限與分派紀錄放在同一工作流程。",
+  "version": "1.0.0"
+}

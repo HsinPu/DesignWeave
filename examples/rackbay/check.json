@@ -1,0 +1,22 @@
+{
+  "files": ["examples/rackbay/index.html", "examples/rackbay/style.css", "examples/rackbay/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "rackbay",
+      "path": "examples/rackbay/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#heat"],
+        ["attribute", "#bays", "class", "thermal"],
+        ["click", "[data-idx=\"2\"]"],
+        ["text", "#readings h2", "A01-S3"],
+        ["click", "[data-page=\"unit\"] .cta"],
+        ["click", "#checks label:first-child input"],
+        ["text", "#done", "已記錄 1 / 3 項"]
+      ]
+    }
+  ]
+}

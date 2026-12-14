@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 7,
+        "test": "shiftbook"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "shiftbook",
+    "images": {
+      "draft-shift/1440x900.png": "e2562f30ca1f26327a7013ea79ff98a731c098283806dedbeaadae32cb2134f9",
+      "draft-shift/390x844.png": "b754b5588ab7c9e6649d8cbc8611c80f45772e06d9e1f7b2f0d726396e650573",
+      "staff-shift/1440x900.png": "976634abac3503fb1b374c20a6751f203d98c79c4e67475c204939f5c454fff7",
+      "staff-shift/390x844.png": "8dc295c64fff1c0f62e92a3d6e949a242d22b52f83cd0e253957c7ebc5ae25d9",
+      "start/1440x900.png": "18f12e0813aea93a2d818a27953e85bc9e56ab56e5ec6e90acfd0c5c0d9488b4",
+      "start/390x844.png": "ba963bb6343602e34286f0af4dcc58a003515272f6f1554ad4108e23f4d06512",
+      "weekly-hours/1440x900.png": "ca79789edc2ebd55c763cef7de74bfbcbd74ff7850d0a2bcff4b72d7b5a59d04",
+      "weekly-hours/390x844.png": "2b024bd9714dd22bb85e94e4e300ecc6ba2dfe88ffce2b0b05f3a2c3a70cc4e6"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "4e518955af37082d1324a5f2a3b452cd6f38a1739f76af2da59cbe6736455fd5",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

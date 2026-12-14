@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Keyring · 通行密鑰登入</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Keyring 通行密鑰登入 首頁"><span></span>Keyring</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">登入</a>
+      <a href="#verify">裝置確認</a>
+      <a href="#backup">備用方式</a>
+      <a href="#vault">工作空間</a>
+    </nav>
+
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <div aria-hidden="true" class="rings"></div>
+    <section data-page="home">
+      <div class="orb"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><circle cx="14" cy="14" r="9"/><path d="M21 21l14 14m-9-9 5-5m0 10 5-5"/></svg></div><small>KEYRING　/　PERSONAL</small><h1>歡迎回來</h1><p>使用示範通行密鑰，繼續你的工作。</p>
+      <div class="identity"><b>YL</b><span>游樂<br><small>you@example.test</small></span><svg aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 2 3 6v6q1 6 9 10 8-4 9-10V6zM8 12l3 3 5-6"/></svg></div>
+      <a href="#verify" class="action"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><circle cx="14" cy="14" r="9"/><path d="M21 21l14 14m-9-9 5-5m0 10 5-5"/></svg>使用通行密鑰</a><a href="#backup" class="soft">改用備用碼 <svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      <p class="help">純介面模擬，不需提供真實資料。</p>
+    </section>
+    <section data-page="verify" data-title="裝置確認" hidden>
+      <div class="orb"><svg aria-hidden="true" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 2 3 6v6q1 6 9 10 8-4 9-10V6zM8 12l3 3 5-6"/></svg></div><small>PASSKEY　/　DEMO</small><h1>確認是你本人</h1><p>選擇一部示範裝置完成登入。</p><div id="choices"><button aria-pressed="true">個人筆電</button><button aria-pressed="false">工作手機</button></div>
+      <button class="action" id="confirm">模擬確認</button><button id="cancel" class="soft">取消驗證</button><p id="cancelled" role="status" aria-live="polite"></p><a href="#backup">使用備用碼</a>
+    </section>
+    <section data-page="backup" data-title="備用方式" hidden>
+      <div class="orb"><svg aria-hidden="true" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg></div><small>RECOVERY　/　DEMO</small><h1>備用碼登入</h1><p>從下方選一組示範碼。用過的碼會失效，重整頁面可重置。</p><div id="codes"></div><p id="result" role="status" aria-live="polite"></p><a href="#verify" class="soft">回到通行密鑰</a>
+    </section>
+    <section data-page="vault" data-title="工作空間" hidden>
+      <div class="orb"><svg aria-hidden="true" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5zM2 7v10l10 5 10-5V7M12 12v10M7 4.5l10 5"/></svg></div><small>WORKSPACE　/　01</small><h1>個人空間</h1><p id="session"></p><div id="files" hidden><div class="identity"><svg aria-hidden="true" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg><span>12 月企劃草案<br><small>上次開啟　昨天 15:40</small></span></div><button id="lock" class="action">鎖定工作空間</button></div><a class="soft" href="#home">回到登入</a>
+    </section>
+  </main>
+  <footer>Keyring Labs　/　本機演練，不會呼叫裝置驗證<a href="#home">回到登入 ↑</a></footer>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nótt · 極夜攝影營</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Nótt 極夜攝影營 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path d="M1 16Q15 15 16 1Q17 15 31 16Q17 17 16 31Q15 17 1 16"/></svg>Nótt</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">序章</a>
+      <a href="#nights">觀測夜</a>
+      <a href="#camera">試鏡</a>
+      <a href="#album">取景簿</a>
+    </nav>
+    <small>WINTER　26</small>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="aurora"><img src="hero.webp" alt="紫綠色極光映照雪山與湖邊的三角木屋"><div><small>NÓTT　·　極夜攝影營</small><h1>Aurora</h1><p>走進一夜，等一束光。</p></div><a id="first" class="cta" href="#nights">探索三個夜晚　↓</a></div>
+      <div class="inset intro"><small>THE FROZEN LAKE　／　冬日湖畔</small><h2>守候，構圖，按下快門。</h2><p>在極圈邊緣，透過三段虛構的拍攝條件，練習選擇感光度與快門速度。<br>一張木屋夜景，留下你看到的不同亮度。</p><a href="#camera">直接前往試鏡室 ↗</a></div>
+    </section>
+    <section data-page="nights" data-title="觀測夜" hidden>
+      <div class="inset"><small>NIGHT LOG　／　示意觀測記錄</small><h2>三個夜晚</h2><div class="diary"><article><small>NIGHT 01</small><i class="moon m0"></i><h3>湖岸</h3><p>薄雲 / 逆光<br>沿湖畔移動，試著保留小屋窗內的燈火。</p><button data-scene class="alt">選擇湖岸</button></article><article><small>NIGHT 02</small><i class="moon m1"></i><h3>星野</h3><p>晴朗 / 無月<br>非常暗的夜晚。用慢快門找回星光。</p><button data-scene class="alt">選擇星野</button></article><article><small>NIGHT 03</small><i class="moon m2"></i><h3>銀白</h3><p>雪地 / 滿月<br>月光照亮積雪，把天空的亮部留在畫面裡。</p><button data-scene class="alt">選擇銀白</button></article></div><p id="hint" aria-live="polite"></p><a class="cta" id="lens" href="#camera">開始試鏡 →</a></div>
+    </section>
+    <section data-page="camera" data-title="試鏡" hidden>
+      <div class="inset desk"><div><div class="frame" id="picture" role="img" aria-label="依設定模擬夜景亮度"></div><p>以同一構圖比較亮度，未模擬雜訊、星軌與實際曝光。</p></div><div><small>VIEWFINDER　／　F2.8</small><h2 id="title"></h2><label>感光度<select id="iso"><option>400</option><option selected>800</option><option>1600</option><option>3200</option></select></label><label>快門（秒）<select id="time"><option>2</option><option selected>4</option><option>8</option><option>16</option></select></label><p id="state" aria-live="polite"></p><div class="row"><button class="cta" id="snap">收進取景簿</button><a class="alt" href="#album" id="open">查看取景簿</a></div><p role="status" id="notice"></p></div></div>
+    </section>
+    <section data-page="album" data-title="取景簿" hidden>
+      <div class="inset"><small>CONTACT SHEET</small><h2>取景簿</h2><p id="empty">同次開啟期間，按下「收進取景簿」後即可在此比較。</p><div class="diary" id="frames"></div><a href="#camera" class="cta">再試一次 ↗</a></div>
+    </section>
+  </main>
+  <footer>Nótt Photo Walks　／　合成場景，虛構觀測條件<a href="#home">回到序章 ↑</a></footer>
+</body>
+</html>

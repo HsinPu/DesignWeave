@@ -1,0 +1,63 @@
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 Arial,"Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0}
+button:disabled{opacity:.46;cursor:not-allowed}
+button,a,.row,nav,header,footer{display:flex;align-items:center;gap:8px}
+a,button{display:inline-flex;justify-content:center}
+svg{flex:none;vertical-align:middle}
+input,select,textarea{padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);max-width:100%;min-width:0}
+input[type=range],input[type=checkbox],input[type=radio]{padding:0;accent-color:var(--accent)}
+input[type=range]{cursor:pointer;margin:0}
+h1,h2,h3,p{margin:0}
+[aria-live]:empty{display:none}
+:focus-visible{outline:3px solid var(--focus,var(--accent));outline-offset:3px}
+.brand{font-size:22px;letter-spacing:-.8px;font-weight:800;white-space:nowrap}
+footer{font-size:13px;justify-content:space-between;flex-wrap:wrap;padding:18px var(--pad);color:var(--muted)}
+footer a{text-decoration:underline}
+.row{flex-wrap:wrap}
+@media(max-width:760px){
+  header{padding-inline:var(--pad);gap:10px}
+  .brand{margin-right:auto;font-size:19px}
+  header [data-nav] a{justify-content:flex-start}
+}
+:root{--bg:#f5f6f9;--ink:#171b37;--panel:#ffffff;--line:#d6d9e5;--muted:#565b76;--accent:#202176;--pad:max(4vw,(100vw - 1280px)/2);--menu-bg:var(--panel);--menu-fg:var(--ink);}
+body{font-variant-numeric:tabular-nums}
+header{padding:0 var(--pad);gap:4vw;min-height:66px;border-bottom:1px solid var(--line);background:var(--panel)}
+nav{gap:2.2vw;color:var(--muted)}
+nav a{padding:22px 0;font-size:14px;font-weight:600}
+nav a[aria-current]{box-shadow:inset 0 -3px var(--accent);color:var(--accent)}
+.tag{margin-left:auto;font-size:13px;color:var(--muted)}
+main{padding:32px var(--pad);min-height:80vh}
+.head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:24px}
+h1{font-size:clamp(25px,3vw,34px);letter-spacing:-1px}
+h2{font-size:19px}
+small,.note{font-size:13px;color:var(--muted)}
+button,.cta{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:9px 14px;font-size:14px}
+button:not(:disabled):hover,.cta:hover{border-color:var(--accent)}
+.cta,button[aria-pressed=true]{background:var(--accent);border-color:transparent;color:#ffffff;font-weight:bold}
+.panel{background:var(--panel);border-radius:12px;padding:22px;border:1px solid var(--line)}
+.stack{display:grid;gap:16px}
+@media(max-width:760px){main{padding-block:20px}.head{margin-bottom:16px}.panel{padding:16px}}
+
+.brand{font:bold 28px Georgia,serif}.tag{font:bold 15px Consolas}
+h1{font-size:32px}.head a{color:var(--accent)}
+.match{background:var(--accent);color:white;border-radius:8px;display:grid;grid-template-columns:repeat(3,1fr) auto;align-items:center;gap:15px;padding:26px 34px}
+.match small{color:#c4ccff}
+.match strong{display:block;font:600 clamp(25px,3vw,40px) Consolas}
+#gap{color:#ffda84}.match .cta{background:white;color:var(--accent);padding:14px 22px}
+#status{min-height:44px;color:var(--accent);padding-top:12px}
+.books{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+h2 span{font-size:13px;color:var(--muted)}
+.entry{display:flex;align-items:center;padding:19px 20px;background:var(--panel);border:1px solid var(--line);gap:16px;margin-block:12px;border-radius:6px;cursor:pointer;flex-wrap:wrap}
+.entry:has(:checked){background:#ebedff;border-color:var(--accent);box-shadow:inset 4px 0 var(--accent)}
+.entry b{margin-left:auto;font:700 21px Consolas}
+.entry span{font-weight:bold}
+.entry small{display:block;font:13px Consolas;line-height:1.6}
+.entry input{min-width:19px;height:19px;flex-shrink:0}
+.panel{margin:16px 0}
+.panel button,.panel a{margin-left:auto;color:var(--accent)}
+.panel strong{font:700 19px Consolas}
+p{margin:18px 0;color:var(--muted)}
+@media(max-width:760px){.match{grid-template-columns:repeat(3,1fr);padding:16px;gap:8px}.match strong{font-size:clamp(16px,4.3vw,24px)}.match .cta{grid-column:1/-1;padding:9px}.books{grid-template-columns:1fr;gap:12px}.entry{padding:11px 12px;margin-block:7px;gap:10px}.entry b{font-size:18px}.panel button,.panel a{margin-left:0}.tag{display:none}}

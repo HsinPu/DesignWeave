@@ -1,0 +1,24 @@
+{
+  "files": ["examples/clayroom/index.html", "examples/clayroom/style.css", "examples/clayroom/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "clayroom",
+      "path": "examples/clayroom/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#make"],
+        ["click", "[data-form]:nth-child(2)"],
+        ["click", "[data-glaze]:nth-child(3)"],
+        ["text", "#piece", "海洋藍 · 小花瓶"],
+        ["click", "#choose"],
+        ["select", "#people", "3"],
+        ["text", "#preview", "09.19 · 3 位 · NT$ 3,600"],
+        ["click", "#book"],
+        ["visible", "#drop"]
+      ]
+    }
+  ]
+}

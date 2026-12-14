@@ -1,0 +1,18 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟「日茶所」的「節氣」。"
+  },
+  "tea-menu": {
+    "anchor": "class=\"teas\"",
+    "how": "點選一款茶。"
+  },
+  "tea-brew": {
+    "anchor": "function setup",
+    "how": "選紅玉和第二沖。"
+  },
+  "tea-notes": {
+    "anchor": "entries').prepend",
+    "how": "進入品茶記，填寫後記下這杯。"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "avoidWhen": "需要串接機器翻譯、跨裝置儲存或實際部署語系。",
+  "check": "check.json",
+  "design": {
+    "layout": "彩色對話泡泡圍繞置中標題，下面是可換語言的卡片。",
+    "motion": "切換語系時更新文案，儲存時比對變數。",
+    "palette": "粉紫、鮭紅和青蘋綠標記不同語言。",
+    "reason": "以真實位置試讀姓名與數量，不需把介面資料寫死在翻譯裡。",
+    "spacing": "手機把雙欄轉為上下堆疊，保留編輯區優先順序。",
+    "type": "粗大繁中標題與等寬字串並置。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "locale-editor",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "polyglot",
+  "industry": "translation",
+  "locale": "zh-Hant-TW",
+  "page": "saas",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "歡迎卡片可切換英語、繁體中文與日語。",
+      "id": "start",
+      "patterns": [
+        "locale-editor"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "polyglot"
+    },
+    {
+      "actions": [
+        "locale-switch"
+      ],
+      "assert": [
+        "text",
+        "#welcome",
+        "こんにちは、小佳さん！"
+      ],
+      "expect": "首頁歡迎卡片改為日文。",
+      "id": "locale-switch",
+      "patterns": [
+        "locale-switch-view"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "polyglot"
+    },
+    {
+      "actions": [
+        "locale-token"
+      ],
+      "assert": [
+        "text",
+        "#status",
+        "請填寫譯文並保留原文變數 {name}。"
+      ],
+      "expect": "儲存缺少變數的翻譯時提出提醒。",
+      "id": "locale-token",
+      "patterns": [
+        "locale-token-view"
+      ],
+      "source": "app.js",
+      "step": 6,
+      "test": "polyglot"
+    },
+    {
+      "actions": [
+        "locale-check"
+      ],
+      "assert": [
+        "text",
+        "#demo b",
+        "美月さん、ようこそ！"
+      ],
+      "expect": "儲存後代入新姓名確認文案。",
+      "id": "locale-check",
+      "patterns": [
+        "locale-check-view"
+      ],
+      "source": "app.js",
+      "step": 11,
+      "test": "polyglot"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "pop",
+    "light"
+  ],
+  "task": "切換產品語系，修改介面字串並檢查變數，代入示範資料核對 JSON。",
+  "title": "Babelly・介面翻譯平台",
+  "useWhen": "需要讓介面譯者在編輯與成品之間來回核對。",
+  "version": "1.0.0"
+}

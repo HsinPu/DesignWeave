@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 12,
+        "test": "chroma"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "chroma",
+    "images": {
+      "color-preset/1440x900.png": "97ff3e9b5f56839ab47d5e7b7276fd37b91f1b1ff7c3e4dd5ae41d80d2dcb6d1",
+      "color-preset/390x844.png": "58dcc0456caa6c610bd09353fa860f5c9173c4826daa007bde9cbf5f4ca8eb19",
+      "grade-all/1440x900.png": "2cb2b5e95de7ec9a0bd64b036fdfed1d6b8c5249734d2e6c6bbe7550a362ba36",
+      "grade-all/390x844.png": "45835d964e93aaa65e1bc0326facce63985f1cc7fd27022a3d5acafbd08d98dc",
+      "grade-wipe/1440x900.png": "addd8aa5d8c30f43645cf102c479c3283ec5ddd428f6240bb6df995595abca87",
+      "grade-wipe/390x844.png": "781ddcdd6d74f1c8a5500d13ea7bdb476fc4c5bf4f03f80a38cf8e0f3c78aa6a",
+      "save-grade/1440x900.png": "04b66a3354529409ffbaa3b7891332d8b42c446c12a612e4ebb702aaffc3957a",
+      "save-grade/390x844.png": "d0803b6e495519343c8c68b1342916a23c16a23ce5fb217d7f81e8a1084d3fc9",
+      "start/1440x900.png": "ff79be662627398a117ebb36d60e4c7194016fbe7967faffa23493bc644d8262",
+      "start/390x844.png": "23c22e9a1fc9ab5fae6142048ba1ddf8795a8f496848688b5de6431046f64084"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "4d9405c89a46746606d1fce40e0c3e5fa1f13ea1bc648e7ccec4289b423ffe30",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

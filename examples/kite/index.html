@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>風來啦 · 草地風箏節</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="風來啦 草地風箏節 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path d="M16 0L30 11 16 32 2 11Z"/><path d="M16 1v10H3l13 19V11h13Z" fill="#ffcc19"/></svg>風來啦</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">風箏節</a>
+      <a href="#program">節目表</a>
+      <a href="#schedule">我的一天</a>
+      <a href="#map">找場地</a>
+    </nav>
+    <a href="#schedule" id="badge">已選 0 場</a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="sky"><div><strong>05.24　↗　海線大草地</strong><h1>風來啦<span>！</span></h1><h2>草地風箏節</h2><p>拉長線，抬頭看。<br>一起把笑臉掛上天空！</p><a class="cta" id="begin" href="#program">排我的一天　→</a></div><svg class="kite" viewBox="0 0 620 600" aria-hidden="true">
+      <g fill="#ffefca"><path d="M22 230a32 30 0 0 1 49-25c20-80 124-52 109 5q34-7 36 20Z"/><path d="M382 492a29 28 0 0 1 36-28q17-92 115-41q32-16 45 40q30-4 32 29Z"/></g>
+      <g transform="translate(456 124)"><circle r="81" fill="#ffc91a"/><path d="M-40 14q24 58 82 5" fill="none" stroke="#be4b26" stroke-width="8" stroke-linecap="round"/><ellipse cx="-23" cy="-15" rx="7" ry="14"/><ellipse cx="19" cy="-15" rx="7" ry="14"/></g>
+      <path d="M276 262Q27 297 281 411T17 584" stroke="#183b84" fill="none" stroke-width="3"/>
+      <g transform="rotate(-18 270 241)">
+      <path d="M238 56L43 181L250 420L414 174Z" fill="#fff1ce" stroke="#202243" stroke-width="4"/>
+      <path d="M238 56L43 181L239 192Z" fill="#1356b5"/><path d="M238 56L414 174L239 192Z" fill="#ff642c"/><path d="M43 181L250 420L239 192Z" fill="#fec600"/><path d="M414 174L250 420L239 192Z" fill="#223094"/>
+      <circle cx="239" cy="192" r="95" fill="#fdf5dc"/><circle cx="204" cy="176" r="29"/><circle cx="272" cy="176" r="29"/><circle cx="196" cy="169" r="9" fill="white"/><circle cx="264" cy="169" r="9" fill="white"/>
+      <path d="M208 222q34 48 68-2Z" fill="#e4452b"/><path d="M250 415q68 118 187 64t126 63" fill="none" stroke="#fa522b" stroke-width="19"/>
+      <path d="M245 411q56 88 145 37t150 6" stroke="#253fae" stroke-width="12" fill="none"/>
+      </g><g fill="#223094"><path d="M20 72q20-17 34 0Q70 51 92 65Q60 65 55 91Q39 73 20 72M463 277q21-19 41 0 21-27 55-6Q522 265 506 297Q490 276 463 277"/></g></svg></div>
+      <div class="strip"><span>09:30 開園</span><span>✦</span><span>自由入場</span><span>✦</span><span>17:00 收線</span></div><div class="inset"><small>MEET BY THE SEA</small><h2>從一張紙開始。</h2><p>入口領取圖紙，到棚下畫一張臉，午後帶著它在風裡跑一圈。</p><a class="alt" href="#map">找手作棚 ↗</a></div>
+    </section>
+    <section data-page="program" data-title="節目表" hidden>
+      <div class="inset"><small>05.24　／　單日節目</small><h2>想去哪裡玩？</h2><p>選擇場次加入行程。時間重疊時會保留原本的安排。</p><div id="agenda"></div><p role="status" id="msg"></p><a href="#schedule" class="cta" id="review">打開我的一天 ↗</a></div>
+    </section>
+    <section data-page="schedule" data-title="我的一天" hidden>
+      <div class="inset"><small>MY PICNIC</small><h2>我的一天</h2><div id="mine"></div><p id="empty">還沒有行程。按下節目旁的「加入」開始。</p><a class="cta" href="#program">回節目表 →</a></div>
+    </section>
+    <section data-page="map" data-title="找場地" hidden>
+      <div class="inset grounds"><div class="field"><svg viewBox="0 0 480 345" aria-hidden="true"><path d="M0 0H480V345H0Z" fill="#a4db7e"/><path d="M398 0Q296 182 407 345H480V0Z" fill="#55b5ee"/><path d="M156 345L158 235 105 89 304 148 158 235" stroke="#fff5ce" stroke-width="27" fill="none"/><g fill="#328860"><circle cx="45" cy="217" r="28"/><circle cx="75" cy="230" r="19"/><circle cx="232" cy="48" r="24"/><circle cx="264" cy="277" r="25"/></g></svg><button data-place="0">手作棚</button><button data-place="1">主草地</button><button data-place="2">野餐島</button></div><div><small>MAP　／　點選區域</small><h2 id="location"></h2><p id="guide" aria-live="polite"></p><a class="cta" href="#program">看節目 ↗</a></div></div>
+    </section>
+  </main>
+  <footer>風來啦！　／　海線草地・虛構活動<a href="#home">回到風箏節 ↑</a></footer>
+</body>
+</html>

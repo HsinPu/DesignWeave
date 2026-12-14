@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>種子會 · 交換植物圖譜</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="種子會 交換植物圖譜 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path d="M15 30C17 14 0 26 1 7Q16 8 16 19Q17 2 31 3Q29 19 18 19L17 30Z"/></svg>種子會</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">交換日</a>
+      <a href="#flora">種子圖譜</a>
+      <a href="#pouch">我的紙袋</a>
+      <a href="#slip">交換憑單</a>
+    </nav>
+    <a href="#pouch">紙袋（<b id="qty">0</b>）</a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="mast"><span>COMMUNITY SEED LIBRARY</span><b>SPRING　／　春季號</b></div>
+      <div class="sheet"><div><small>社區種子交換日　04.18</small><h1>一粒種子<br>一座花園</h1><p>帶幾包採收的種子來，交換一個陽台的可能。<br>這一季，從四款花草裡挑三包。</p><a href="#flora" class="cta" id="browse">翻開種子圖譜　↗</a></div><div><figure class="plate" role="img" aria-label="圓葉、橘色金蓮花與蜜蜂的植物插畫"></figure><i>Fig. 01　Tropaeolum majus</i></div></div>
+      <div class="exchange"><h2>河畔溫室</h2><b>上午十點到下午三點</b><p>每包換一包，至多三包。同品種只領一次，以便更多人帶回家。</p></div>
+    </section>
+    <section data-page="flora" data-title="種子圖譜" hidden>
+      <div class="inset"><small>PLATES　／　01 – 04</small><h2>春日花草</h2><div class="row" id="tabs"><button class="alt" data-kind="所有種子">所有種子</button><button class="alt" data-kind="花卉">花卉</button><button class="alt" data-kind="香草">香草</button></div><div id="floraGrid"></div><p id="msg" role="status"></p><a id="bag" class="cta" href="#pouch">核對紙袋 →</a></div>
+    </section>
+    <section data-page="pouch" data-title="我的紙袋" hidden>
+      <div class="inset"><small>SEED EXCHANGE　／　01</small><h2>打開我的紙袋</h2><div id="bagList"></div><p id="balance" role="status"></p><div class="row"><a class="alt" href="#flora">回圖譜</a><button id="claim" class="cta" disabled>製作交換憑單 →</button></div></div>
+    </section>
+    <section data-page="slip" data-title="交換憑單" hidden>
+      <div class="inset"><article class="voucher"><small>SPROUT　／　交換存根</small><h2>春日領取單</h2><p id="bring">還沒有憑單。先挑選要帶回的種子。</p><ol id="receipt"></ol><p>04.18　河畔溫室　／　種子交換桌<br>示範憑單，無兌換效力。</p><a href="#pouch" class="alt">回紙袋</a> <button class="cta" id="print" data-print hidden>列印憑單</button></article></div>
+    </section>
+  </main>
+  <footer>SPROUT　／　社區植物交換會・圖譜示意<a href="#home">回到交換日 ↑</a></footer>
+</body>
+</html>

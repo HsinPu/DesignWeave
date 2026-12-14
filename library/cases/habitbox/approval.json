@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 13,
+        "test": "habitbox"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "habitbox",
+    "images": {
+      "habit-day/1440x900.png": "f42006e4447803118897ba36f023fa2ee55edd78e0bd5eb42f3320640f8e4fa0",
+      "habit-day/390x844.png": "bf4c8f3976b1520e540519c5bee0811bc1baf48cc33caae9e646523c8468c744",
+      "habit-goal/1440x900.png": "f43468b46f3647e43168f15c154e51f712b3399ce552cb0947fb7ca09ce05219",
+      "habit-goal/390x844.png": "adc7d95f574917963def8b9e38b7b5613d75cb9ed011d6721ecf30c8dde456e2",
+      "habit-review/1440x900.png": "bfc4c8343229eb9f17cd25e69991634e881fbd486728e70924bd07bd97f33015",
+      "habit-review/390x844.png": "115707ff543b19a94d142fb624e35a6c60563a18db7a3a9f2ff2a7d0c563d584",
+      "habit-week/1440x900.png": "37268dc56dfc0d8ad80a9b9384384b76babfb9be25419263b4be7ed53387955f",
+      "habit-week/390x844.png": "820c50a1461e4cade5489a2c84a0ebe1ad5f573c592a7b9e7fc2ac0b615746b2",
+      "start/1440x900.png": "38520f5a91e92e2ab7b4db8d3e65fc06e65b3da21528d3600d2c15bfd239b270",
+      "start/390x844.png": "76561d1819ad21cb4b00453ef7136a5818a33e8f37bbf221e3949cacfc7eb887"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "ce84702ab558e386eb42610267f0d72e0faf5af72fd9f35342263621bbfa876a",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

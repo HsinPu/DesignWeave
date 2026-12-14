@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 9,
+        "test": "hostline"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "hostline",
+    "images": {
+      "compare-hosts/1440x900.png": "42d14da816dfd282b3b5d0f69c728c0bbce86c3191e790c385acd8f0c32acd20",
+      "compare-hosts/390x844.png": "f001e8362fd56e1347ccd21ae7f89767bde54acd071302cc04a31a7231ee47c4",
+      "pin-hosts/1440x900.png": "5164ec9a8e158c43ff0c9472a3ed7b57490ec0102fb07cb13368f5e6d16fa2de",
+      "pin-hosts/390x844.png": "cf138fe5e9f0a76ef1c7f05041e9f27b211588234231a1fcf9120f99222938aa",
+      "report-host/1440x900.png": "cdb935e512811659592a4c8dab633ab06617cc5a756d628bdb48b80c847bdbcd",
+      "report-host/390x844.png": "d515384ee82142d2bb8f30dcc6e72edc536b150854efa55e9d405bfad8c3a35b",
+      "sort-hosts/1440x900.png": "05807f506abc06bdd9f6c864418df77b4f74e580f0ca980111065a092f240afd",
+      "sort-hosts/390x844.png": "8cb72cec3dbef4fd40b555010559677b7f067da8227a3718f298ec1d018970bf",
+      "start/1440x900.png": "06e0e70929f24429d66db7e3ba785f5472e91b48c3e30d3d23e09cbd2113c4f4",
+      "start/390x844.png": "8133abb7857af83dec424bbee31783d19050c04c5ec68e1633c66beee1c43cd4"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "c8f418b8ccde6dde6d95c2c1b0b7058340425335b69603fda80f0d3d0d3afdfb",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 11,
+        "test": "polyglot"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "polyglot",
+    "images": {
+      "locale-check/1440x900.png": "d2a685205b13a134aba3235fc27e28e0d07c3b6fe31c0a06b499bbc0d8a7639c",
+      "locale-check/390x844.png": "ad8e0195035cc0e379d868620e980d73148994e4d26929016d27906b1a6e1715",
+      "locale-switch/1440x900.png": "01f94011efa234f60012a8cc19aea1c48f397e1f9a5d24596a7538f1eda54051",
+      "locale-switch/390x844.png": "bdbc43c2ad2df552c8cb03ec4565e550b08e7b05b58242724ee450dc14d80d0f",
+      "locale-token/1440x900.png": "f6ea47e4ba6be23c1b8fae5605f58fcb7f0a52e0e06715f20eade8ae995b24a9",
+      "locale-token/390x844.png": "ed735efc3cd91f1d1a80fc8a041e8d52ebb1e95f237f7ef9c4324303666849bb",
+      "start/1440x900.png": "95d880e4ad4ebcccfd747d30e1c5a537733e40fd23730ad07efc6e055cf47d0b",
+      "start/390x844.png": "7fc29e725130b5b8e6298d8e8bec8f2d8bf11ff6ddeb0cf05706465b7de7cf7a"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "7de56289b7e42589caade52c75447f12ea756d42f10806f2e01303bec32f20e2",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

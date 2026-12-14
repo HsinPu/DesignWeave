@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pathways · 城市路線編排</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Pathways 城市路線編排 首頁"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path d="M1 7l10-5v23L1 30zm12-5 7 5v23l-7-5zm9 5 9-5v23l-9 5z" fill="#2651d4"/></svg>Pathways</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">地圖</a>
+      <a href="#places">地點庫</a>
+      <a href="#route">編排行程</a>
+      <a href="#guide">行程卡</a>
+    </nav>
+    <a class="cta tag" href="#route"><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 22V3l7 2 9-2v12l-9 2-7-2"/></svg> <span id="qty">3 站</span></a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="workspace"><div class="map"><svg viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="blocks" width="114" height="84" patternUnits="userSpaceOnUse" patternTransform="rotate(-16)"><rect width="114" height="84" fill="#fbfbf3"/><rect x="3" y="4" width="108" height="76" rx="6" fill="#dfded6"/><path d="M7 13h28v46H7zm43 0h50v20H50zm0 28h55v28H50z" fill="#ece9de"/><path d="M42 0v84" stroke="#f6f6ee" stroke-width="4"/></pattern></defs>
+      <rect width="800" height="600" fill="url(#blocks)"/>
+      <g fill="#b8d999"><path d="M0 0H245Q173 200 0 200ZM511 0H800V102L661 156L526 81Z"/><rect x="439" y="174" width="152" height="108" rx="20" transform="rotate(-16 515 224)"/><path d="M0 470L255 401 306 600H0Z"/></g>
+      <g fill="none" stroke="#fcfcf5" stroke-width="16"><path d="M0 350L800 118M0 567L800 320M253 0L452 600M104 0L291 600M599 0L795 600M0 109L445 484 690 600"/></g>
+      <path d="M0 239C221 110 315 487 481 398S653 224 800 249" stroke="#a6dedd" stroke-width="100" fill="none"/>
+      <path d="M0 239C221 110 315 487 481 398S653 224 800 249" stroke="#85c8cf" stroke-width="71" fill="none"/>
+      <g fill="none" stroke="#fff" stroke-width="14"><path d="M173 192L223 363M352 319L402 485M546 294L633 402M691 135L748 345"/></g>
+      <g stroke="#ffd998" stroke-width="8" fill="none"><path d="M104 0L291 600M253 0L452 600M0 567L800 320"/></g>
+      <g fill="#92bd79"><circle cx="12" cy="488" r="4"/><circle cx="41" cy="77" r="5"/><circle cx="70" cy="49" r="6"/><circle cx="99" cy="542" r="7"/><circle cx="128" cy="62" r="8"/><circle cx="157" cy="103" r="9"/><circle cx="40" cy="527" r="4"/><circle cx="69" cy="47" r="5"/><circle cx="98" cy="88" r="6"/><circle cx="127" cy="512" r="7"/><circle cx="156" cy="101" r="8"/><circle cx="39" cy="73" r="9"/><circle cx="68" cy="497" r="4"/><circle cx="97" cy="86" r="5"/><circle cx="126" cy="58" r="6"/><circle cx="155" cy="551" r="7"/><circle cx="38" cy="71" r="8"/><circle cx="67" cy="43" r="9"/><circle cx="96" cy="536" r="4"/><circle cx="125" cy="56" r="5"/><circle cx="154" cy="97" r="6"/><circle cx="37" cy="521" r="7"/><circle cx="66" cy="41" r="8"/><circle cx="95" cy="82" r="9"/><circle cx="124" cy="506" r="4"/><circle cx="153" cy="95" r="5"/><circle cx="36" cy="67" r="6"/><circle cx="65" cy="491" r="7"/><circle cx="94" cy="80" r="8"/><circle cx="123" cy="52" r="9"/><circle cx="152" cy="545" r="4"/><circle cx="35" cy="65" r="5"/><circle cx="64" cy="37" r="6"/><circle cx="93" cy="530" r="7"/><circle cx="122" cy="50" r="8"/></g>
+      <polyline id="trail" stroke="#214dca" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="9 9"/></svg><div id="markers"></div><div class="compass" aria-label="北方在上">↑ N</div><div class="legend">● 選取　┄ 已排行程</div></div><aside class="panel"><div class="row"><small>週六計畫　／　河灣區</small><a href="#places" class="more">全部地點</a></div><h1>沿河散步</h1><div id="detail"></div><h2>已選路線</h2><ol id="short"></ol><a href="#route" id="plan" class="cta">調整路線　→</a></aside></div>
+    </section>
+    <section data-page="places" data-title="地點庫" hidden>
+      <div class="head"><div><small>EXPLORE</small><h1>河灣區地點庫</h1></div><a class="cta" href="#home">回地圖 ↗</a></div><div class="row" id="filter"><button data-kind="全部">全部</button><button data-kind="文化">文化</button><button data-kind="餐飲">餐飲</button><button data-kind="戶外">戶外</button></div><div id="cards"></div>
+    </section>
+    <section data-page="route" data-title="編排行程" hidden>
+      <div class="head"><div><small>ROUTE EDITOR</small><h1>編排行程</h1></div><a href="#home">← 回地圖</a></div><div class="panel"><div class="row"><label>出發時刻　<select id="hour"><option>09:00</option><option>10:00</option><option>13:00</option></select></label><b id="total" aria-live="polite"></b></div><div id="order"></div><div class="row"><a href="#places" class="more">再找地點</a><a id="finish" href="#guide" class="cta">預覽行程卡　→</a></div></div>
+    </section>
+    <section data-page="guide" data-title="行程卡" hidden>
+      <div class="head"><h1>週六行程卡</h1><button data-print><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg> 列印</button></div><article class="panel itinerary"><h2>河灣區　／　沿河散步</h2><p>相鄰站點依圖上直線距離與每分鐘 70 公尺估算，另含各站停留時間。</p><ol id="times"></ol><b id="end"></b></article><a class="more" href="#route">修改行程 →</a>
+    </section>
+  </main>
+  <footer>Pathways　／　虛構地點與直線距離示意，無定位功能<a href="#home">回到地圖 ↑</a></footer>
+</body>
+</html>
