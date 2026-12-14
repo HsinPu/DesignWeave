@@ -77,6 +77,10 @@ def css(binding):
     for rule in binding["components"]:
         selector = scope + " :is(" + rule["selector"] + ")"
         lines.append(selector + "{" + declarations(rule["style"]) + "}")
+        if binding["tier"] == "partial" and "color" in rule["style"]:
+            lines.append(selector + "{background-image:none!important;opacity:1!important;text-shadow:none!important}")
+            lines.append(selector + " :is(span,strong,small,b,i,em){color:inherit!important}")
+            lines.append(selector + "{box-shadow:inset 0 0 0 1px currentColor!important}")
     return ("\n".join(lines) + "\n").encode()
 
 
@@ -112,8 +116,6 @@ def preview():
     for name in ["index.html", "studio.js", "studio.css", "bridge.js", "base.css"]:
         output[name] = library.read(UI / name)
     output["engine.js"] = js_bundle()
-    assets = ("engine.js", "bridge.js", "base.css")
-    runtime = sha(b"".join(output[k] for k in assets))
     for key, item in active.items():
         raw = item["example"]
         row = available.get(key)
@@ -127,9 +129,19 @@ def preview():
             continue
         path = f"sites/{key}/"
         original = output[path + "index.html"].decode()
+        # Paper Isle is the sole persistent fixture. Keep its preview shelf in
+        # this frame only, even where file:// documents happen to share storage.
+        if key == "paper-isle":
+            reader = output[path + "app.js"]
+            check(reader.count(b"localStorage.") == 2, "Review reader storage")
+            output[path + "reader.js"] = (b"((localStorage)=>{\n" + reader +
+                                          b"\n})({v:null,getItem(){return this.v},setItem(k,v){this.v=v}})\n")
+            check(original.count('src="app.js"') == 1, "Reader entry")
+            original = original.replace('src="app.js"', 'src="reader.js"')
         check(original.count("</head>") == 1, f"Head marker {key}")
         meta = {"id": key, "source": item["digest"], "hash": entry["bindingHash"],
-                "anchors": row["anchors"], "roles": palette["roles"]}
+                "anchors": row["anchors"], "roles": palette["roles"], "tier": row["tier"],
+                "areas": [c["selector"] for c in row["components"] if "color" in c["style"]]}
         output[path + "binding.js"] = ("window.dwBinding=" + encode(meta) + "\n").encode()
         output[path + "binding.css"] = css(row)
         head = ('<link rel="stylesheet" data-dw href="../../base.css">'
@@ -144,7 +156,11 @@ def preview():
         pos = gallery.index("</h2>", gallery.index(marker)) + len("</h2>")
         gallery = gallery[:pos] + f'<a class="open" href="../index.html#site={key}">選配色 ↗</a>' + gallery[pos:]
     output["sites/index.html"] = gallery.encode()
-    meta = {"lock": lock, "runtime": runtime, "cases": records}
+    # Bind evidence to emitted bytes as well as their authoring records.
+    manifest = {k: sha(output[k]) for k in sorted(output) if "/" not in k or
+                k.endswith(("/preview.html", "/binding.js", "/binding.css", "/reader.js"))}
+    runtime = sha(encode(manifest).encode())
+    meta = {"lock": lock, "runtime": runtime, "cases": records, "manifest": manifest}
     output["catalog.js"] = ("window.dwCatalog=" + encode({"raw": data, **meta}) + "\n").encode()
     output["LICENSE"] = library.read(ROOT / "LICENSE")
     return output

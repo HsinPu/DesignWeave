@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "caseId": "hushform",
+  "caseVersion": "1.0.0",
+  "source": "d4dfbfa79375bd51f8e26ff378fe84b3f0ae971c827cbe126a4dccff1a821eef",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "range",
+    "model",
+    "compare",
+    "quote"
+  ],
+  "tier": "partial",
+  "scope": "辦公艙選購的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "protected": [
+    "img",
+    "video",
+    "canvas",
+    ".plate"
+  ],
+  "anchors": [
+    {
+      "selector": "main",
+      "count": 1
+    }
+  ],
+  "variables": {},
+  "components": [
+    {
+      "selector": ".buy",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ":is(.buy):hover",
+      "style": {
+        "background-color": "action.hover"
+      }
+    },
+    {
+      "selector": ":is(.buy):active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ":is(.buy):disabled",
+      "style": {
+        "background-color": "action.disabled",
+        "color": "action.on-disabled"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.control",
+        "color": "text.body"
+      }
+    }
+  ],
+  "samples": [
+    "stone-garden",
+    "tomato-surf"
+  ]
+}

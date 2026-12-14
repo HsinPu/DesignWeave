@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "caseId": "foldform",
+  "caseVersion": "1.0.0",
+  "source": "0a9ab1d2555099d76ffc082a08d384b8419e7745cbf0da06f6a355ed12e8f8c2",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "templates",
+    "build",
+    "branch",
+    "answers"
+  ],
+  "tier": "partial",
+  "scope": "問卷設計的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "protected": [
+    "img",
+    "video",
+    "canvas",
+    ".plate"
+  ],
+  "anchors": [
+    {
+      "selector": "main",
+      "count": 1
+    }
+  ],
+  "variables": {},
+  "components": [
+    {
+      "selector": ".cta,.entry",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ":is(.cta,.entry):hover",
+      "style": {
+        "background-color": "action.hover"
+      }
+    },
+    {
+      "selector": ":is(.cta,.entry):active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ":is(.cta,.entry):disabled",
+      "style": {
+        "background-color": "action.disabled",
+        "color": "action.on-disabled"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.control",
+        "color": "text.body"
+      }
+    }
+  ],
+  "samples": [
+    "powder-blue",
+    "tomato-surf"
+  ]
+}

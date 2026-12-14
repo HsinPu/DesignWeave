@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "caseId": "portlane",
+  "caseVersion": "1.0.0",
+  "source": "75b90a3192a7f83c0f89dee38da29867effcdfe9aa0fd1051645da26c847f6ae",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "late",
+    "schedule",
+    "sailing-list",
+    "parcel"
+  ],
+  "tier": "partial",
+  "scope": "出貨追蹤的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "protected": [
+    "img",
+    "video",
+    "canvas",
+    ".plate"
+  ],
+  "anchors": [
+    {
+      "selector": "main",
+      "count": 1
+    }
+  ],
+  "variables": {},
+  "components": [
+    {
+      "selector": ".primary,.go",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ":is(.primary,.go):hover",
+      "style": {
+        "background-color": "action.hover"
+      }
+    },
+    {
+      "selector": ":is(.primary,.go):active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ":is(.primary,.go):disabled",
+      "style": {
+        "background-color": "action.disabled",
+        "color": "action.on-disabled"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.control",
+        "color": "text.body"
+      }
+    }
+  ],
+  "samples": [
+    "atlas-blue",
+    "oat-honey"
+  ]
+}

@@ -49,6 +49,7 @@ export function auditBatch({entries,state,protect,tier,inject}){
   const text=elements('body *').filter(el=>!el.closest('script,style,noscript,svg,template,select option')&&
     (el.matches('input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea')||
       [...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))&&visible(el))
+  const areas=tier==='partial'?window.dwBinding.areas.join(','):null
   function cell({id,values:v,mode}){
     const failures=new Set(),manual=new Set(),ignore=new Set()
     let pairs=0,minText=Infinity,minUI=Infinity
@@ -88,12 +89,18 @@ export function auditBatch({entries,state,protect,tier,inject}){
     for(const el of text){
       if(!visible(el)){failures.add('hidden content '+selector(el));continue}
       if(protect.some(sel=>el.closest(sel))){ignore.add(selector(el));continue}
-      if(tier==='partial'&&!el.closest('[data-dw-check]'))continue
+      if(areas&&!el.closest(areas))continue
       const s=getComputedStyle(el),bg=background(el)
       pair(el,'text',s.color,bg,4.5)
       if(el.placeholder)pair(el,'placeholder',getComputedStyle(el,'::placeholder').color,bg,4.5)
       if(el.matches('input,select,textarea')&&parseFloat(s.borderTopWidth)>0){
-        pair(el,'edge',s.borderTopColor,background(el.parentElement),3)
+        pair(el,'edge',s.borderTopColor,areas?bg:background(el.parentElement),3)
+      }
+    }
+    if(areas){
+      for(const button of elements(areas).filter(visible)){
+        const style=getComputedStyle(button)
+        if(button.querySelector('svg')&&!button.textContent.trim())pair(button,'icon',style.color,background(button),3)
       }
     }
     if(key==='cutline'){
@@ -134,7 +141,7 @@ export function auditBatch({entries,state,protect,tier,inject}){
     api.clear()
     if(root.dataset.theme!==native)failures.add('native restore')
     if(was!==original()||snapshot()!==before||focus!==document.activeElement)failures.add('restore')
-    if(tier==='partial')manual.add('partial binding')
+    if(tier==='partial')manual.add(pairs?'partial binding':'no target in this state')
     if(!pairs&&!manual.size)failures.add('no measurements')
     return {id,mode,actual,pairs,minText:Number.isFinite(minText)?minText:null,minUI:Number.isFinite(minUI)?minUI:null,
       failures:[...failures],manual:[...manual],protected:[...ignore]}

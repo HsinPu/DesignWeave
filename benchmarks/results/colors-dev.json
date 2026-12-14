@@ -1,0 +1,20 @@
+{
+  "group": "dev",
+  "version": 1,
+  "questions": "4860a0f6f262d0f12f72fffff6125a244580bd159243406a4ec814cddf44f70c",
+  "catalogVersion": "1.4.0",
+  "index": "bd852cec78c9c65d4c254ee9642cfc6965718200a1edb27b759406f7b7bd292b",
+  "counts": {
+    "word": 24,
+    "exact": 12,
+    "nearest": 12,
+    "guard": 12
+  },
+  "totals": {
+    "word": 24,
+    "exact": 12,
+    "nearest": 12,
+    "guard": 12
+  },
+  "failures": []
+}

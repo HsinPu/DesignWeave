@@ -1,13 +1,49 @@
 import {readFile} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
-import {strictJSON} from './color-core.mjs'
+import {strictJSON,slug,version} from './color-core.mjs'
+import {createHash} from 'node:crypto'
 import {loadIndex,query} from './color-query.mjs'
 
 export async function portableIndex(root=new URL('../assets/',import.meta.url)){
   const load=async name=>new TextDecoder('utf-8',{fatal:true}).decode(await readFile(new URL(name,root)))
   return loadIndex(await load('palettes.json'),strictJSON(await load('palettes-lock.json')))
 }
-export const colors=q=>query(q,portableIndex)
+const hash=v=>createHash('sha256').update(v).digest('hex')
+export async function verifiedScope(scope,root=new URL('../assets/',import.meta.url)){
+  const read=async file=>readFile(new URL(file,root))
+  try{
+    const [raw,lockBytes,sites,siteLock,palette]=await Promise.all(
+      ['color-evidence.json','color-evidence-lock.json','cases.json','cases-lock.json','palettes.json'].map(read))
+    const parse=bytes=>strictJSON(new TextDecoder('utf-8',{fatal:true}).decode(bytes))
+    const lock=parse(lockBytes)
+    if(lock.schemaVersion!==1||lock.bytes!==raw.length||raw.length>131072||hash(raw)!==lock.sha256||
+      hash(sites)!==lock.siteHash||hash(palette)!==lock.paletteHash||parse(siteLock).indexSha256!==lock.siteHash)return null
+    const proof=parse(raw),cases=parse(sites)
+    const identity=cases.entries.find(e=>e.id===scope.caseId&&e.version===scope.caseVersion)
+    const row=proof.eligible.find(e=>e.id===scope.caseId&&e.version===scope.caseVersion)
+    if(proof.schemaVersion!==1||proof.runtime!==lock.runtime||proof.siteHash!==lock.siteHash||
+      proof.paletteHash!==lock.paletteHash||!identity||!row||cases.revoked.includes(row.id)||
+      identity.source!==row.source||!version(row.bindingVersion)||!slug(row.id)||!row.states.includes(scope.state)||
+      !identity.states.some(s=>s.id===scope.state))return null
+    const width=scope.device==='desktop'?1440:390
+    return entry=>{
+      if(!row.palettes.includes(entry.id)||row.exceptions.some(([state,w,id,theme])=>
+        state===scope.state&&w===width&&id===entry.id&&theme===scope.theme))return null
+      return {...scope,width,height:width===1440?900:844,source:row.source,bindingVersion:row.bindingVersion,
+        bindingHash:row.bindingHash,runtime:proof.runtime,chromium:proof.environment.chromium,
+        matrix:proof.digest,scope:row.scope}
+    }
+  }catch{return null}
+}
+export async function colors(q){
+  // Keep evidence optional. Skips and ordinary lookups never require a case package.
+  let proof
+  return query(q,async()=>{
+    const index=await portableIndex()
+    if(q.verifiedOnly)proof=await verifiedScope(q.scope)
+    return index
+  },(row,scope)=>proof?.(row,scope))
+}
 
 async function main(argv){
   let q

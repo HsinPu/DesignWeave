@@ -1,0 +1,81 @@
+{
+  "chromium": "156.0.8078.4",
+  "offline": true,
+  "results": [
+    {
+      "key": "cove",
+      "width": 1440,
+      "state": "fill",
+      "count": 240
+    },
+    {
+      "key": "cove",
+      "width": 1440,
+      "state": "hover",
+      "count": 240
+    },
+    {
+      "key": "cove",
+      "width": 1440,
+      "state": "pressed",
+      "count": 240
+    },
+    {
+      "key": "cove",
+      "width": 390,
+      "state": "fill",
+      "count": 240
+    },
+    {
+      "key": "cove",
+      "width": 390,
+      "state": "hover",
+      "count": 240
+    },
+    {
+      "key": "cove",
+      "width": 390,
+      "state": "pressed",
+      "count": 240
+    },
+    {
+      "key": "beacon",
+      "width": 1440,
+      "state": "fill",
+      "count": 240
+    },
+    {
+      "key": "beacon",
+      "width": 1440,
+      "state": "hover",
+      "count": 240
+    },
+    {
+      "key": "beacon",
+      "width": 1440,
+      "state": "pressed",
+      "count": 240
+    },
+    {
+      "key": "beacon",
+      "width": 390,
+      "state": "fill",
+      "count": 240
+    },
+    {
+      "key": "beacon",
+      "width": 390,
+      "state": "hover",
+      "count": 240
+    },
+    {
+      "key": "beacon",
+      "width": 390,
+      "state": "pressed",
+      "count": 240
+    }
+  ],
+  "sites": 81,
+  "buttonCells": 2880,
+  "errors": []
+}

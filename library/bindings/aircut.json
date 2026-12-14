@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "caseId": "aircut",
+  "caseVersion": "1.0.0",
+  "source": "9f1327097823618119019a777fa948ebc98192a4a5dc8fbcf7587da644f44d40",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "trim-talk",
+    "reorder-talk",
+    "talk-notes"
+  ],
+  "tier": "partial",
+  "scope": "文字剪輯的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "protected": [
+    "img",
+    "video",
+    "canvas",
+    ".plate"
+  ],
+  "anchors": [
+    {
+      "selector": "main",
+      "count": 1
+    }
+  ],
+  "variables": {},
+  "components": [
+    {
+      "selector": ".cta,main a[href=\"#home\"]",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ":is(.cta,main a[href=\"#home\"]):hover",
+      "style": {
+        "background-color": "action.hover"
+      }
+    },
+    {
+      "selector": ":is(.cta,main a[href=\"#home\"]):active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ":is(.cta,main a[href=\"#home\"]):disabled",
+      "style": {
+        "background-color": "action.disabled",
+        "color": "action.on-disabled"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.control",
+        "color": "text.body"
+      }
+    }
+  ],
+  "samples": [
+    "amber-desk",
+    "prism-cloud"
+  ]
+}

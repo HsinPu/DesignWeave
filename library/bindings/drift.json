@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "caseId": "drift",
+  "caseVersion": "1.0.0",
+  "source": "fdef2b615980d21d8f9e7cfa68db5bff3d35db8441813bcd0d4eefe7720a6d9f",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "sole-layer",
+    "sole-fit",
+    "sole-list"
+  ],
+  "tier": "partial",
+  "scope": "鞋碼試算的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "protected": [
+    "img",
+    "video",
+    "canvas",
+    ".plate"
+  ],
+  "anchors": [
+    {
+      "selector": "main",
+      "count": 1
+    }
+  ],
+  "variables": {},
+  "components": [
+    {
+      "selector": ".cta",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ":is(.cta):hover",
+      "style": {
+        "background-color": "action.hover"
+      }
+    },
+    {
+      "selector": ":is(.cta):active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ":is(.cta):disabled",
+      "style": {
+        "background-color": "action.disabled",
+        "color": "action.on-disabled"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.control",
+        "color": "text.body"
+      }
+    }
+  ],
+  "samples": [
+    "citrus-bike",
+    "prism-cloud"
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "caseId": "cuecast",
+  "caseVersion": "1.0.0",
+  "source": "117e5fccd128037d5ac69e0a76a0c1d92eabaf315b2b03e71ad146f760d01001",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "camera-ready",
+    "camera-live",
+    "lower-title",
+    "program-feed"
+  ],
+  "tier": "full",
+  "scope": "導播操作、轉場、節目單與紀錄。保留播出紅、預覽綠、畫面內圖文與來源識別。",
+  "protected": [
+    ".plate",
+    ".frame",
+    "h2 strong",
+    "#sources button i"
+  ],
+  "anchors": [
+    {
+      "selector": "#timer",
+      "count": 1
+    },
+    {
+      "selector": "#pv",
+      "count": 1
+    },
+    {
+      "selector": "#pg",
+      "count": 1
+    },
+    {
+      "selector": "#program",
+      "count": 1
+    },
+    {
+      "selector": "#cut",
+      "count": 1
+    },
+    {
+      "selector": "#mix",
+      "count": 1
+    },
+    {
+      "selector": "#overlay",
+      "count": 1
+    },
+    {
+      "selector": "#cues",
+      "count": 1
+    },
+    {
+      "selector": "#caption",
+      "count": 1
+    }
+  ],
+  "variables": {
+    "--bg": "surface.page",
+    "--panel": "surface.panel",
+    "--ink": "text.body",
+    "--muted": "text.muted",
+    "--accent": "text.link",
+    "--line": "border.subtle",
+    "--focus": "focus.outer",
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body"
+  },
+  "components": [
+    {
+      "selector": "header,.hotkeys",
+      "style": {
+        "background-color": "surface.panel"
+      }
+    },
+    {
+      "selector": ".monitor,#timer,aside",
+      "style": {
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "aside p",
+      "style": {
+        "color": "text.muted"
+      }
+    },
+    {
+      "selector": "aside select,input,textarea,.switches button,#overlay,#load,#cues button",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "#cut,.primary",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": "#cut:hover,.primary:hover",
+      "style": {
+        "background-color": "action.hover",
+        "color": "action.on-fill"
+      }
+    },
+    {
+      "selector": "#cut:active,.primary:active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": "#overlay[aria-pressed=true]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "kbd",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    }
+  ],
+  "samples": [
+    "steel-preview",
+    "oat-honey"
+  ]
+}

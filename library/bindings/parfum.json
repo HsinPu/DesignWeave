@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "caseId": "parfum",
+  "caseVersion": "1.0.0",
+  "source": "f9acdf1379b8b7f6777e14b103d418b7866496ea370d6cf0eba340b0017c55c5",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "perfume-notes",
+    "perfume-wrap",
+    "perfume-letter"
+  ],
+  "tier": "partial",
+  "scope": "香氛選購的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "protected": [
+    "img",
+    "video",
+    "canvas",
+    ".plate"
+  ],
+  "anchors": [
+    {
+      "selector": "main",
+      "count": 1
+    }
+  ],
+  "variables": {},
+  "components": [
+    {
+      "selector": ".cta",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ":is(.cta):hover",
+      "style": {
+        "background-color": "action.hover"
+      }
+    },
+    {
+      "selector": ":is(.cta):active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ":is(.cta):disabled",
+      "style": {
+        "background-color": "action.disabled",
+        "color": "action.on-disabled"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.control",
+        "color": "text.body"
+      }
+    }
+  ],
+  "samples": [
+    "orchid-silk",
+    "tomato-surf"
+  ]
+}

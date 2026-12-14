@@ -16,13 +16,14 @@ node SKILL/scripts/colors.mjs "#1C5144"
 ```jsonl
 {"schemaVersion":1,"op":"search","text":"海松綠 登入","theme":"light","hex":"#1C5144","match":"exact","role":"action.fill","limit":3}
 {"schemaVersion":1,"op":"search","hex":"#5A47CB","match":"nearest","theme":"dark","excludeSeries":["neon"]}
+{"schemaVersion":1,"op":"search","id":"deep-tide","verifiedOnly":true,"scope":{"caseId":"beacon","caseVersion":"1.0.0","state":"start","theme":"dark","device":"desktop"}}
 {"schemaVersion":1,"op":"resolve","id":"cedar-sand","version":"1.0.0","theme":"both"}
 {"schemaVersion":1,"op":"generate","seed":"#F5DE69","baseId":"deep-tide","locks":{"dark":{"action.fill":"#F5DE69"}}}
 {"schemaVersion":1,"op":"check","id":"deep-tide","version":"1.0.0","theme":"light"}
 ```
 
 - `search` 接受 text、id、hex 至少一項。文字限 160 個字元。明確使用 excludeSeries 排除系列。theme 為 light、dark 或 both。命中名稱優先於系列和用途。回傳前三筆，最多五筆。HEX 限三或六位，預設精確主按鈕底色。nearest 依指定角色的 ΔEOK 由小到大，同距先淺色再按 ID。比值與色差用途不同。
-- `verifiedOnly: true` 另需 `scope` 含 caseId、caseVersion、state、theme 和 device（desktop 或 mobile）。缺少符合範圍的證據回 no-match。精簡索引只保證純色色對，不能推論實際畫面、照片或專案通過。
+- `verifiedOnly: true` 另需 `scope` 含 caseId、caseVersion、state、theme 和 device（desktop 或 mobile）。缺少符合範圍的證據回 no-match。獨立的畫面證據清單只列出曾通過的指定範圍，部分對照、保護區、原生主題衝突和未測項目不會取得全站保證。若查詢時沒有清單，仍可做一般查色。
 - `resolve` 需完整版本，回傳 palette。包含標籤、來源、模式、角色值與 digest。未指定模式時取兩版。
 - `generate` 依 seed 選擇或由 baseId 指定基底，回傳未核准草稿。原始標誌色保留為 seed，需固定的角色逐模式寫入 locks。雙鎖或必要對比無解回 conflict，列出實測比值及可以調整的角色。不得解鎖或匯出衝突結果。
 - `check` 可帶 palette 取代 id 和 version。逐對檢查文字、按鈕、焦點、控制邊框、狀態與圖表。實際組件須另驗鍵盤、狀態文字、背景合成與還原。

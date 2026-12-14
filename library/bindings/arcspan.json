@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "caseId": "arcspan",
+  "caseVersion": "1.0.0",
+  "source": "a44c043c7df51dc163ad97e0b49216b4be1e48c4ce68d232c24e0feb35e10db8",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "drawing-layer",
+    "bridge-detail",
+    "office-walk"
+  ],
+  "tier": "partial",
+  "scope": "結構方案的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "protected": [
+    "img",
+    "video",
+    "canvas",
+    ".plate"
+  ],
+  "anchors": [
+    {
+      "selector": "main",
+      "count": 1
+    }
+  ],
+  "variables": {},
+  "components": [
+    {
+      "selector": ".cta,[data-print],main a[href=\"#walk\"]",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ":is(.cta,[data-print],main a[href=\"#walk\"]):hover",
+      "style": {
+        "background-color": "action.hover"
+      }
+    },
+    {
+      "selector": ":is(.cta,[data-print],main a[href=\"#walk\"]):active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ":is(.cta,[data-print],main a[href=\"#walk\"]):disabled",
+      "style": {
+        "background-color": "action.disabled",
+        "color": "action.on-disabled"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.control",
+        "color": "text.body"
+      }
+    }
+  ],
+  "samples": [
+    "city-steel",
+    "tomato-surf"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "caseId": "exhibition",
+  "caseVersion": "1.1.1",
+  "source": "76564b67bae539840b5a828b23c8fa463120aabeee490ba8e78e833c92fa8688",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "full",
+    "chosen",
+    "back",
+    "done",
+    "exhibits",
+    "pass"
+  ],
+  "tier": "partial",
+  "scope": "展覽預約的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "protected": [
+    "img",
+    "video",
+    "canvas",
+    ".plate"
+  ],
+  "anchors": [
+    {
+      "selector": "main",
+      "count": 1
+    }
+  ],
+  "variables": {},
+  "components": [
+    {
+      "selector": "#next,#confirm,#save,.open",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ":is(#next,#confirm,#save,.open):hover",
+      "style": {
+        "background-color": "action.hover"
+      }
+    },
+    {
+      "selector": ":is(#next,#confirm,#save,.open):active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ":is(#next,#confirm,#save,.open):disabled",
+      "style": {
+        "background-color": "action.disabled",
+        "color": "action.on-disabled"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.control",
+        "color": "text.body"
+      }
+    }
+  ],
+  "samples": [
+    "blank-studio",
+    "tomato-surf"
+  ]
+}

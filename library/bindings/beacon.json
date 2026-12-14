@@ -3,7 +3,7 @@
   "caseId": "beacon",
   "caseVersion": "1.0.0",
   "source": "a8579e7c4094c4db89c2d7e1253750075ea028068e8ccb28d6e98ff2a34b4f60",
-  "bindingVersion": "1.0.0",
+  "bindingVersion": "1.1.0",
   "states": [
     "start",
     "fleet-health",
@@ -190,6 +190,6 @@
   ],
   "samples": [
     "deep-tide",
-    "cedar-sand"
+    "tomato-surf"
   ]
 }

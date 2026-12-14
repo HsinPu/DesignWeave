@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "caseId": "market-cart",
+  "caseVersion": "1.1.1",
+  "source": "14e4366e1ba5e5691d0070918cef4845e4470c3d6483545d8fe13ffdeb58fc39",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "quantity",
+    "bill",
+    "back",
+    "done",
+    "limit",
+    "empty",
+    "ceramics"
+  ],
+  "tier": "partial",
+  "scope": "購物結帳的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "protected": [
+    "img",
+    "video",
+    "canvas",
+    ".plate"
+  ],
+  "anchors": [
+    {
+      "selector": "main",
+      "count": 1
+    }
+  ],
+  "variables": {},
+  "components": [
+    {
+      "selector": "#bundle,#next,#bag-link",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ":is(#bundle,#next,#bag-link):hover",
+      "style": {
+        "background-color": "action.hover"
+      }
+    },
+    {
+      "selector": ":is(#bundle,#next,#bag-link):active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ":is(#bundle,#next,#bag-link):disabled",
+      "style": {
+        "background-color": "action.disabled",
+        "color": "action.on-disabled"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.control",
+        "color": "text.body"
+      }
+    }
+  ],
+  "samples": [
+    "rice-ceramic",
+    "tomato-surf"
+  ]
+}

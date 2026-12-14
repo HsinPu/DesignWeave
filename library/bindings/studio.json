@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "caseId": "studio",
+  "caseVersion": "1.1.1",
+  "source": "3e7566134b42a4ac07a37272b022364620ee6137e9299ac3edf5ddfdfb548f80",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "service",
+    "contact",
+    "invalid",
+    "done",
+    "flowers",
+    "estimate"
+  ],
+  "tier": "partial",
+  "scope": "花藝報價的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "protected": [
+    "img",
+    "video",
+    "canvas",
+    ".plate"
+  ],
+  "anchors": [
+    {
+      "selector": "main",
+      "count": 1
+    }
+  ],
+  "variables": {},
+  "components": [
+    {
+      "selector": ".line",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ":is(.line):hover",
+      "style": {
+        "background-color": "action.hover"
+      }
+    },
+    {
+      "selector": ":is(.line):active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ":is(.line):disabled",
+      "style": {
+        "background-color": "action.disabled",
+        "color": "action.on-disabled"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.control",
+        "color": "text.body"
+      }
+    }
+  ],
+  "samples": [
+    "platinum-rose",
+    "tomato-surf"
+  ]
+}

@@ -28,6 +28,11 @@ try{
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
     if([390,1440].includes(width))await shot('catalog-'+width)
   }
+  for(const layout of ['login','video','fleet']){
+    await click('[data-layout='+layout+']')
+    assert.equal(await page.locator('[data-layout='+layout+']').getAttribute('aria-pressed'),'true')
+    await shot('catalog-'+layout)
+  }
   await page.fill('#q','#1C5144')
   assert.ok(await page.isVisible('[data-palette="cedar-sand"]'))
   await page.fill('#q','#1C5145')

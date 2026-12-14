@@ -2,13 +2,22 @@
 
 DesignWeave 是給程式助手使用的前端設計 Skill。它能依現有設計規範建立或修改介面，協助重現操作問題、檢查其他頁面有沒有受到影響，也能只審查、列出證據，或整理專案的 `DESIGN.md`。
 
-**1.16.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html) · [配色系統規劃](docs/planning/colors/index.html)
+**1.17.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html) · [配色系統規劃](docs/planning/colors/index.html)
+
+## 先試配色
+
+配色和網站可以分開挑選。**12 個配色系列各 10 套**，每套都有淺色、深色兩版。圖鑑可切換監控台、登入頁和剪輯台縮圖。16 個網站完成指定範圍的元件對照，另外 65 個可預覽指定操作鍵、表單與焦點。局部預覽會保留其他區域的原色。
+
+1. 在原始碼目錄安裝[開發相依套件](tools/requirements.txt)後，以 Node.js 22 以上及 Python 3.10 以上執行 `npm run colors:preview`。用瀏覽器開啟 `dist/colors/index.html`。
+2. 輸入「海松綠」或 `#1C5144`。精確找不到時可自行選「近似」。選好網站後點卡片，可在原色、淺色和深色間切換。桌面可並排查看原色快照，右側畫面可以操作。
+3. 開啟「色票與匯出」查看各角色、複製 HEX、產生品牌草稿或下載 CSS、JSON、DTCG 顏色檔。若雙鎖無解，畫面會保留前一次有效配色並停用下載。
+4. 也可以從預覽包的「網站風格」進入，點網站下方的「選配色」。原作獨立保留。全部使用虛構示範資料，不要輸入真實密碼或客戶資料。
 
 ## 先看風格
 
 [開啟風格圖鑑](examples/index.html) · [比較操作狀態](#瀏覽和安裝完整案例包) · [開發與驗證](#開發與驗證)
 
-收錄 **10 個系列、81 個網站與工作區、382 個頁面視圖**。1.10.0 為原本八個系列各加五個案例，另增「伺服器監控」和「登入頁面」各五個。本機開啟 `examples/index.html`，或將 `DesignWeave-1.16.0-sites.zip` 完整解壓後，開啟最外層的 `index.html`。不用啟動伺服器或安裝 Skill。GitHub 檔案頁可直接看下方截圖。
+收錄 **10 個系列、81 個網站與工作區、382 個頁面視圖**。1.10.0 為原本八個系列各加五個案例，另增「伺服器監控」和「登入頁面」各五個。本機開啟 `examples/index.html`，或將 `DesignWeave-1.17.0-sites.zip` 完整解壓後，開啟最外層的 `index.html`。不用啟動伺服器或安裝 Skill。GitHub 檔案頁可直接看下方截圖。
 
 | [伺服器監控 · Beacon](examples/beacon/index.html) | [登入頁面 · Cove](examples/cove/index.html) |
 | --- | --- |
@@ -189,7 +198,7 @@ Cuecast 用四張定格圖排練導播，按 `1` 到 `4` 預選，再點「CUT�
 
 ## 快速開始
 
-只想使用 Skill 時，解壓縮 `DesignWeave-1.16.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
+只想使用 Skill 時，解壓縮 `DesignWeave-1.17.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
 
 重新載入宿主或開新對話後，可直接指定技能。文字指令不需要 npm，實際操作能力依宿主工具和權限而定。
 
@@ -203,7 +212,7 @@ Cuecast 用四張定格圖排練導播，按 `1` 到 `4` 預選，再點「CUT�
 
 ## 用原始碼包管理安裝
 
-若需要升級和回退，選用 `DesignWeave-1.16.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
+若需要升級和回退，選用 `DesignWeave-1.17.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
 
 ```sh
 node tools/install.mjs install "../my-project"
@@ -221,6 +230,17 @@ node tools/install.mjs status "../my-project"
 工具在專案的 `.agents/` 內暫存與替換檔案。勿同時修改安裝目錄，並保留其中的 `.designweave.json`。手動副本、修改過的檔案、額外內容、連結或損壞的安裝紀錄會中止操作。
 
 ## 選用工具與範例
+
+### 查詢配色
+
+配色工具為選用功能，沒有自動變更專案的權限。從儲存庫根目錄可直接執行下列命令。安裝後請將技能路徑換成目標專案的安裝位置。
+
+```sh
+node skills/designweave/scripts/colors.mjs "深海薄荷 監控"
+node skills/designweave/scripts/colors.mjs "#1C5144"
+```
+
+[完整查詢、品牌鎖定和匯出合約](skills/designweave/references/colors.md)支援按角色查詢，另可指定驗收範圍。網站只有在指定案例版本、狀態、配色、模式與尺寸都有相符證據時才會通過 `verifiedOnly` 篩選。抽驗及純色結果不能推論所有畫面或外部網站的可讀性。
 
 ### 查詢設計建議
 
@@ -379,11 +399,11 @@ npm run test:bundle -- dist/DesignWeave-cases-1.6.1.zip
 | 查公開專案、原始碼、授權與參考價值 | [研究索引](docs/research/README.md) · [原先四案](docs/research/01-landscape.md) · [設計工具](docs/research/02-design-skills.md) · [評測工具](docs/research/03-verification.md) · [預製案例研究](docs/research/04-case-libraries.md) · [企業與 SaaS](docs/research/05-business-sites.md) · [影音與後台](docs/research/06-production-admin.md) |
 | 檢視系統架構、開發順序與測試計畫 | [規劃總覽](docs/planning/index.html) · [系統架構](docs/planning/architecture.html) · [開發路線](docs/planning/roadmap.html) · [驗收與實驗](docs/planning/evaluation.html) |
 | 閱讀設計案例庫架構與驗收規劃 | [案例庫架構](docs/planning/cases/index.html) · [案例製作與格式](docs/planning/cases/catalog.html) · [AI 選案試算](docs/planning/cases/selection.html#walkthrough) · [分發與驗收](docs/planning/cases/roadmap.html) · [交付決策](docs/planning/cases/roadmap.html#results) |
-| 探索下一階段的配色系統（規劃中） | [配色示意](docs/planning/colors/index.html#preview) · [資料模型](docs/planning/colors/model.html) · [搜尋與套用](docs/planning/colors/workflow.html) · [里程碑與驗收](docs/planning/colors/roadmap.html) · [開源參考](docs/research/07-color-systems.md) |
+| 配色系統的資料、操作與驗收 | [配色示意](docs/planning/colors/index.html#preview) · [資料模型](docs/planning/colors/model.html) · [搜尋與套用](docs/planning/colors/workflow.html) · [里程碑與驗收](docs/planning/colors/roadmap.html) · [開源參考](docs/research/07-color-systems.md) |
 
 **離線閱讀**　保留完整目錄，以瀏覽器開啟 `docs/planning/index.html`。原版、`cases/` 案例庫與 `colors/` 配色規劃各四頁，使用本機樣式，不需要伺服器或安裝套件。若 GitHub 顯示 HTML 原始碼，請下載完整儲存庫後在本機開啟。研究頁是 Markdown，可在 GitHub 或支援 Markdown 的編輯器閱讀。
 
-**配色狀態**　已提供 12 個系列、6 個整站配色預覽。見[1,680 格驗收](benchmarks/results/colors-c5.json)，其中 24 格受原生主題限制，另以 `npm run test:color-special` 驗證剪輯與照片保護。
+**配色狀態**　已收錄 120 套原創配色、240 組明暗設定。[網站抽驗紀錄](benchmarks/results/colors-c6.json)區分完整對照、局部預覽和原生模式限制。
 
 ## 貢獻與支援
 

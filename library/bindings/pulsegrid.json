@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "caseId": "pulsegrid",
+  "caseVersion": "1.0.0",
+  "source": "5b7bd0a53608d4497fc0982111fc8cff05e844554ddf039dd260c7b99d96691c",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "service-window",
+    "alert-detail",
+    "alert-ack",
+    "alert-closed"
+  ],
+  "tier": "full",
+  "scope": "服務指標、門檻、告警和處理表單。保留折線座標、取樣時間與圖形。",
+  "protected": [
+    ".brand svg"
+  ],
+  "anchors": [
+    {
+      "selector": "#period",
+      "count": 1
+    },
+    {
+      "selector": "#metrics",
+      "count": 1
+    },
+    {
+      "selector": "#mainPlot",
+      "count": 1
+    },
+    {
+      "selector": "#detailPlot",
+      "count": 1
+    },
+    {
+      "selector": "#queue",
+      "count": 1
+    },
+    {
+      "selector": "#work",
+      "count": 1
+    },
+    {
+      "selector": "#result",
+      "count": 1
+    }
+  ],
+  "variables": {
+    "--bg": "surface.page",
+    "--panel": "surface.panel",
+    "--ink": "text.body",
+    "--muted": "text.muted",
+    "--accent": "text.link",
+    "--line": "border.subtle",
+    "--focus": "focus.outer",
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body",
+    "--warn": "status.warning.fg",
+    "--bad": "status.danger.fg"
+  },
+  "components": [
+    {
+      "selector": "header,.switch",
+      "style": {
+        "background-color": "surface.panel"
+      }
+    },
+    {
+      "selector": ".mark",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill"
+      }
+    },
+    {
+      "selector": ".counter,.badge",
+      "style": {
+        "background-color": "status.warning.bg",
+        "color": "status.warning.fg"
+      }
+    },
+    {
+      "selector": ".switch button",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".switch [aria-pressed=true],.switch button:hover",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".metric[aria-pressed=true],.metric:hover,.entry:hover,a.measure:hover",
+      "style": {
+        "background-color": "surface.raised",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".metric .row,.plot small",
+      "style": {
+        "color": "text.muted"
+      }
+    },
+    {
+      "selector": "#work select,textarea,select",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".solid",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ".solid:hover",
+      "style": {
+        "background-color": "action.hover",
+        "color": "action.on-fill"
+      }
+    },
+    {
+      "selector": ".solid:active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": "svg line[stroke=\"#d59a4d\"]",
+      "style": {
+        "stroke": "status.warning.mark"
+      }
+    },
+    {
+      "selector": "svg line[stroke=\"#344255\"]",
+      "style": {
+        "stroke": "border.subtle"
+      }
+    }
+  ],
+  "samples": [
+    "deep-tide",
+    "gilt-velvet"
+  ]
+}

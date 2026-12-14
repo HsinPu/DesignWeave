@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "caseId": "sunday",
+  "caseVersion": "1.0.0",
+  "source": "949a43a94f369a37944c1680af81cfaf9688e8c89d66a38bdef875fad7473c2e",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "assign",
+    "note",
+    "reply",
+    "closed"
+  ],
+  "tier": "partial",
+  "scope": "客服回覆的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "protected": [
+    "img",
+    "video",
+    "canvas",
+    ".plate"
+  ],
+  "anchors": [
+    {
+      "selector": "main",
+      "count": 1
+    }
+  ],
+  "variables": {},
+  "components": [
+    {
+      "selector": ".go",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ":is(.go):hover",
+      "style": {
+        "background-color": "action.hover"
+      }
+    },
+    {
+      "selector": ":is(.go):active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ":is(.go):disabled",
+      "style": {
+        "background-color": "action.disabled",
+        "color": "action.on-disabled"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.control",
+        "color": "text.body"
+      }
+    }
+  ],
+  "samples": [
+    "spruce-law",
+    "tomato-surf"
+  ]
+}

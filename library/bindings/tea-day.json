@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "caseId": "tea-day",
+  "caseVersion": "1.0.0",
+  "source": "f90db9e523458b4e48816a762f7105b763cd06c7dfc8f5b5bb66e83ebd6e5267",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "tea-menu",
+    "tea-brew",
+    "tea-notes"
+  ],
+  "tier": "partial",
+  "scope": "茶葉沖泡的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "protected": [
+    "img",
+    "video",
+    "canvas",
+    ".plate"
+  ],
+  "anchors": [
+    {
+      "selector": "main",
+      "count": 1
+    }
+  ],
+  "variables": {},
+  "components": [
+    {
+      "selector": ".cta,[data-tea]",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ":is(.cta,[data-tea]):hover",
+      "style": {
+        "background-color": "action.hover"
+      }
+    },
+    {
+      "selector": ":is(.cta,[data-tea]):active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ":is(.cta,[data-tea]):disabled",
+      "style": {
+        "background-color": "action.disabled",
+        "color": "action.on-disabled"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.control",
+        "color": "text.body"
+      }
+    }
+  ],
+  "samples": [
+    "reed-shadow",
+    "tomato-surf"
+  ]
+}

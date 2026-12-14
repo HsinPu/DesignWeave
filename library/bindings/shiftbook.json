@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "caseId": "shiftbook",
+  "caseVersion": "1.0.0",
+  "source": "4e518955af37082d1324a5f2a3b452cd6f38a1739f76af2da59cbe6736455fd5",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "draft-shift",
+    "staff-shift",
+    "weekly-hours"
+  ],
+  "tier": "partial",
+  "scope": "員工排班的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "protected": [
+    "img",
+    "video",
+    "canvas",
+    ".plate"
+  ],
+  "anchors": [
+    {
+      "selector": "main",
+      "count": 1
+    }
+  ],
+  "variables": {},
+  "components": [
+    {
+      "selector": ".cta,[data-print]",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ":is(.cta,[data-print]):hover",
+      "style": {
+        "background-color": "action.hover"
+      }
+    },
+    {
+      "selector": ":is(.cta,[data-print]):active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ":is(.cta,[data-print]):disabled",
+      "style": {
+        "background-color": "action.disabled",
+        "color": "action.on-disabled"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.control",
+        "color": "text.body"
+      }
+    }
+  ],
+  "samples": [
+    "basalt-sheet",
+    "tomato-surf"
+  ]
+}

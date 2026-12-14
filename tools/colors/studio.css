@@ -122,3 +122,25 @@ input[type=checkbox]{min-height:0;width:17px;height:17px;margin:0}
 @media(max-width:380px){nav span,.fan{display:none}.hero p{max-width:none}.tools .switch button{padding-inline:7px}.tools label{font-size:13px}.tools select{padding-left:7px}.mini .go{padding-inline:9px}.mini .bottom{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.tools,nav,.tally,dialog{display:none}#grid{grid-template-columns:repeat(2,1fr)}.card{break-inside:avoid}*{print-color-adjust:exact}}
+
+#scenario{padding:2px}
+#scenario button{min-height:32px;padding:4px 13px;font-size:13px}
+.tally{margin:21px 0 12px}
+.tally output,.tally .plain{flex:1}
+.tally .plain{text-align:right}
+.login-sample,.edit-sample{display:grid;gap:6px;height:70px;margin:9px 0;position:relative}
+.mock-field{display:block;border:1px solid var(--control);border-radius:5px;padding:5px 10px;background:var(--page);color:var(--muted);font-size:12px}
+.mini .help{color:var(--body);text-underline-offset:3px}
+.clips{display:flex;gap:3px}
+.clips b{flex:1;background:var(--choice);color:var(--choiceInk);border-radius:5px;white-space:nowrap;text-align:center;line-height:30px;font-size:11px}
+.clips b:nth-child(2){color:var(--on);background:var(--action)}
+.edit-sample svg{width:100%;height:30px}
+.edit-sample:after{content:"";position:absolute;border-left:2px solid var(--marker);left:calc(33.333% - 1.5px);inset-block:-2px;box-shadow:0 0 0 1px var(--panel)}
+.transport{color:var(--body)}
+@media(max-width:740px){
+  .tally{margin:9px 0 15px;gap:6px}
+  #scenario{order:3;width:100%}
+  #scenario button{flex:1;min-height:38px}
+  .tally output{flex:2}
+  .tally .plain{white-space:nowrap;flex:0 0 auto}
+}

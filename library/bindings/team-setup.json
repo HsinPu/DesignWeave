@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "caseId": "team-setup",
+  "caseVersion": "1.1.0",
+  "source": "65b74ef7213d6d15f03da7d58ef26742da9ba498f4817f4602a8f4def69609bf",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "review",
+    "back",
+    "role",
+    "invite",
+    "member",
+    "audit"
+  ],
+  "tier": "partial",
+  "scope": "團隊設定的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "protected": [
+    "img",
+    "video",
+    "canvas",
+    ".plate"
+  ],
+  "anchors": [
+    {
+      "selector": "main",
+      "count": 1
+    }
+  ],
+  "variables": {},
+  "components": [
+    {
+      "selector": ".cta,#next,#invite",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ":is(.cta,#next,#invite):hover",
+      "style": {
+        "background-color": "action.hover"
+      }
+    },
+    {
+      "selector": ":is(.cta,#next,#invite):active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ":is(.cta,#next,#invite):disabled",
+      "style": {
+        "background-color": "action.disabled",
+        "color": "action.on-disabled"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.control",
+        "color": "text.body"
+      }
+    }
+  ],
+  "samples": [
+    "harbor-trust",
+    "oat-honey"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "caseId": "paper-isle",
+  "caseVersion": "1.0.0",
+  "source": "c28d5c1419ee0a3628308bb9b60bae6a8fa31742b8702dd88ce97a47212d1bea",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "results",
+    "reading",
+    "shelf",
+    "event"
+  ],
+  "tier": "partial",
+  "scope": "書店活動的指定操作鍵、文字欄位、選單及焦點。其餘內容保留原色。預覽中的收藏只在本頁有效。",
+  "protected": [
+    "img",
+    "video",
+    "canvas",
+    ".plate"
+  ],
+  "anchors": [
+    {
+      "selector": "main",
+      "count": 1
+    }
+  ],
+  "variables": {},
+  "components": [
+    {
+      "selector": ".go,.shelf,.next",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ":is(.go,.shelf,.next):hover",
+      "style": {
+        "background-color": "action.hover"
+      }
+    },
+    {
+      "selector": ":is(.go,.shelf,.next):active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ":is(.go,.shelf,.next):disabled",
+      "style": {
+        "background-color": "action.disabled",
+        "color": "action.on-disabled"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.control",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "#count",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected"
+      }
+    }
+  ],
+  "samples": [
+    "rain-paper",
+    "tomato-surf"
+  ]
+}

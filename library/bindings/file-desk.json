@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "caseId": "file-desk",
+  "caseVersion": "1.1.0",
+  "source": "23fba66bf3e68c65e8de80db40812fba024ad83fea4de8bb438548f882fda78b",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "selected",
+    "trash",
+    "undo",
+    "empty",
+    "file",
+    "bin"
+  ],
+  "tier": "partial",
+  "scope": "素材收藏的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "protected": [
+    "img",
+    "video",
+    "canvas",
+    ".plate"
+  ],
+  "anchors": [
+    {
+      "selector": "main",
+      "count": 1
+    }
+  ],
+  "variables": {},
+  "components": [
+    {
+      "selector": "#star,#undo,[data-folder][aria-pressed=true],#back",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ":is(#star,#undo,[data-folder][aria-pressed=true],#back):hover",
+      "style": {
+        "background-color": "action.hover"
+      }
+    },
+    {
+      "selector": ":is(#star,#undo,[data-folder][aria-pressed=true],#back):active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ":is(#star,#undo,[data-folder][aria-pressed=true],#back):disabled",
+      "style": {
+        "background-color": "action.disabled",
+        "color": "action.on-disabled"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.control",
+        "color": "text.body"
+      }
+    }
+  ],
+  "samples": [
+    "slate-press",
+    "tomato-surf"
+  ]
+}

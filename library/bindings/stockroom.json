@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "caseId": "stockroom",
+  "caseVersion": "1.0.0",
+  "source": "aae6bff96069ec431c785707615b96719fb82f980837ad722479e299815d708f",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "below-stock",
+    "partial-stock",
+    "after-stock",
+    "stock-audit"
+  ],
+  "tier": "partial",
+  "scope": "庫存盤點的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "protected": [
+    "img",
+    "video",
+    "canvas",
+    ".plate"
+  ],
+  "anchors": [
+    {
+      "selector": "main",
+      "count": 1
+    }
+  ],
+  "variables": {},
+  "components": [
+    {
+      "selector": ".primary",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ":is(.primary):hover",
+      "style": {
+        "background-color": "action.hover"
+      }
+    },
+    {
+      "selector": ":is(.primary):active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ":is(.primary):disabled",
+      "style": {
+        "background-color": "action.disabled",
+        "color": "action.on-disabled"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.control",
+        "color": "text.body"
+      }
+    }
+  ],
+  "samples": [
+    "carbon-freight",
+    "tomato-surf"
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "caseId": "meshview",
+  "caseVersion": "1.0.0",
+  "source": "ca3ea53c3f3f95eed1cdda953994329efe36a4d2b75690033a2f3beb4575ab2c",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "route-loss",
+    "zone-health",
+    "path-latency"
+  ],
+  "tier": "full",
+  "scope": "節點、傳輸路徑、離線主機和延遲。保留虛線區別異常，底圖以純色承載。",
+  "protected": [
+    "#dot"
+  ],
+  "anchors": [
+    {
+      "selector": "#speed",
+      "count": 1
+    },
+    {
+      "selector": "#loss",
+      "count": 1
+    },
+    {
+      "selector": "#arcs",
+      "count": 1
+    },
+    {
+      "selector": "#locations",
+      "count": 1
+    },
+    {
+      "selector": "#focus",
+      "count": 1
+    },
+    {
+      "selector": "#summary",
+      "count": 1
+    },
+    {
+      "selector": "#servers",
+      "count": 1
+    }
+  ],
+  "variables": {
+    "--bg": "surface.page",
+    "--panel": "surface.panel",
+    "--ink": "text.body",
+    "--muted": "text.muted",
+    "--accent": "text.link",
+    "--line": "border.subtle",
+    "--focus": "focus.outer",
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body"
+  },
+  "components": [
+    {
+      "selector": "button,input,select,textarea",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button[aria-pressed=true]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".cta",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ".cta:hover",
+      "style": {
+        "background-color": "action.hover",
+        "color": "action.on-fill"
+      }
+    },
+    {
+      "selector": ".cta:active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ".map,.legend",
+      "style": {
+        "background-color": "surface.raised"
+      }
+    },
+    {
+      "selector": ".track",
+      "style": {
+        "background-color": "surface.panel"
+      }
+    },
+    {
+      "selector": ".log b",
+      "style": {
+        "background-color": "status.success.bg",
+        "color": "status.success.fg"
+      }
+    },
+    {
+      "selector": ".log b.bad",
+      "style": {
+        "background-color": "status.warning.bg",
+        "color": "status.warning.fg"
+      }
+    },
+    {
+      "selector": "[style*=\"#af430c\"]",
+      "style": {
+        "--t": "status.warning.fg"
+      }
+    },
+    {
+      "selector": "[style*=\"#086864\"]",
+      "style": {
+        "--t": "status.success.fg"
+      }
+    },
+    {
+      "selector": "#arcs path[stroke=\"#af430c\"]",
+      "style": {
+        "stroke": "status.warning.mark"
+      }
+    },
+    {
+      "selector": "#arcs path[stroke=\"#086864\"]",
+      "style": {
+        "stroke": "status.success.mark"
+      }
+    },
+    {
+      "selector": "#summary [style*=\"#af430c\"]",
+      "style": {
+        "--t": "status.offline.fg"
+      }
+    }
+  ],
+  "samples": [
+    "green-tide",
+    "amethyst-host"
+  ]
+}

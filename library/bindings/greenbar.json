@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "caseId": "greenbar",
+  "caseVersion": "1.0.0",
+  "source": "659aed4111ee932918cd230aaf52b6027ce49c88f85b7f966f33513143f038da",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "gpu-load",
+    "gpu-drain",
+    "gpu-pull"
+  ],
+  "tier": "full",
+  "scope": "叢集列表、使用率、工作佇列與告警。保留缺值及優先權。",
+  "protected": [
+    ".brand svg"
+  ],
+  "anchors": [
+    {
+      "selector": "#hot",
+      "count": 1
+    },
+    {
+      "selector": "#queue",
+      "count": 1
+    },
+    {
+      "selector": "#counters",
+      "count": 1
+    },
+    {
+      "selector": "#board",
+      "count": 1
+    },
+    {
+      "selector": "#feed",
+      "count": 1
+    },
+    {
+      "selector": "#dispatch",
+      "count": 1
+    }
+  ],
+  "variables": {
+    "--bg": "surface.page",
+    "--panel": "surface.panel",
+    "--ink": "text.body",
+    "--muted": "text.muted",
+    "--accent": "text.link",
+    "--line": "border.subtle",
+    "--focus": "focus.outer",
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body"
+  },
+  "components": [
+    {
+      "selector": "button,input,select,textarea",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button[aria-pressed=true]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".cta",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ".cta:hover",
+      "style": {
+        "background-color": "action.hover",
+        "color": "action.on-fill"
+      }
+    },
+    {
+      "selector": ".cta:active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ".node",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".event b",
+      "style": {
+        "color": "status.warning.fg"
+      }
+    },
+    {
+      "selector": "[style*=\"#ffcf67\"]",
+      "style": {
+        "--t": "status.warning.fg"
+      }
+    },
+    {
+      "selector": "[style*=\"#a9ee76\"]",
+      "style": {
+        "--t": "status.success.fg"
+      }
+    },
+    {
+      "selector": "[style*=\"#ff9588\"]",
+      "style": {
+        "--t": "status.offline.fg"
+      }
+    }
+  ],
+  "samples": [
+    "radium-lab",
+    "tomato-surf"
+  ]
+}

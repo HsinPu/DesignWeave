@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "caseId": "aerfield",
+  "caseVersion": "1.0.0",
+  "source": "f184acd8abc0c7f34dfd3a3cfb7236197c68362c9f525924dc30277bce300557",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "sites",
+    "profile",
+    "target",
+    "plan"
+  ],
+  "tier": "partial",
+  "scope": "電力試算的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "protected": [
+    "img",
+    "video",
+    "canvas",
+    ".plate"
+  ],
+  "anchors": [
+    {
+      "selector": "main",
+      "count": 1
+    }
+  ],
+  "variables": {},
+  "components": [
+    {
+      "selector": ".pill,.entry,.more",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ":is(.pill,.entry,.more):hover",
+      "style": {
+        "background-color": "action.hover"
+      }
+    },
+    {
+      "selector": ":is(.pill,.entry,.more):active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ":is(.pill,.entry,.more):disabled",
+      "style": {
+        "background-color": "action.disabled",
+        "color": "action.on-disabled"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.control",
+        "color": "text.body"
+      }
+    }
+  ],
+  "samples": [
+    "spruce-law",
+    "tomato-surf"
+  ]
+}

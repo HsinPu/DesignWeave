@@ -4,7 +4,7 @@
   const all=s=>[...document.querySelectorAll(s)]
   const narrow=matchMedia('(max-width:740px)')
   const stage=$('stage'),frame=$('frame'),mirror=$('mirror'),params=new URLSearchParams(location.hash.slice(1))
-  let index,cases,row,site,theme='light',preview='light',draft=null,compare=false,prepared=false,epoch=0,conflict=false
+  let index,cases,row,site,theme='light',preview='light',layout='fleet',draft=null,compare=false,prepared=false,epoch=0,conflict=false
   const ask=(op,data)=>DW.query({schemaVersion:1,op,...data},()=>index)
   const find=id=>index.entries.find(e=>e.id===id)
   const choose=id=>Object.hasOwn(cases,id)&&cases[id].tier!=='none'?cases[id]:null
@@ -21,7 +21,7 @@
     button.dataset.palette=entry.id
     button.setAttribute('aria-label','預覽 '+entry.name+' · '+modeName(theme))
     const keys={page:'surface.page',body:'text.body',panel:'surface.panel',border:'border.subtle',on:'action.on-fill',
-      action:'action.fill',warning:'status.warning.fg',success:'status.success.fg',muted:'text.muted',chart:'chart.cat.1'}
+      action:'action.fill',warning:'status.warning.fg',success:'status.success.fg',muted:'text.muted',chart:'chart.cat.1',second:'chart.cat.2',control:'border.control',choice:'surface.selected',choiceInk:'text.on-selected',marker:'status.danger.mark'}
     for(const [k,key] of Object.entries(keys))button.style.setProperty('--'+k,v[key])
     button.innerHTML='<span class="demo" aria-hidden="true"><span class="mini">'+
       '<span class="row apart"><strong>Flow / 總覽</strong><span class="row topline"><i class="dot"></i>服務正常</span></span>'+
@@ -35,6 +35,22 @@
       '<span class="stripe" aria-hidden="true"></span><span class="card-text" style="display:block">'+
       '<span class="row apart"><b></b><span class="series-name"></span></span>'+
       '<span class="row apart"><span class="row code"><i class="pip" style="background:var(--action)"></i></span><em>整站預覽 →</em></span></span>'
+    const mini=button.querySelector('.mini')
+    if(layout==='login'){
+      mini.innerHTML='<span class="row apart"><strong>會員登入</strong><span class="topline">MEMBERS　/　01</span></span>'+
+        '<span class="login-sample"><span class="mock-field">mail@example.test</span><span class="mock-field">••••••••••</span></span>'+
+        '<span class="bottom row apart"><u class="help">忘記密碼？</u><span class="go">登入帳號 →</span></span>'
+    }else if(layout==='video'){
+      mini.innerHTML='<span class="row apart"><strong>海岸線 / 粗剪</strong><span class="topline">00:08:22</span></span>'+
+        '<span class="edit-sample"><span class="clips"><b>01　日出</b><b>02　海浪</b><b>03　山徑</b></span>'+
+        '<svg viewBox="0 0 200 30" preserveAspectRatio="none"><path stroke="var(--second)" stroke-width="1.8"/></svg></span>'+
+        '<span class="bottom row apart"><span class="transport">◀　▷　▶</span><span class="go">匯出影片 ↗</span></span>'
+      const lines=Array.from({length:64},(_,i)=>{
+        const d=3+Math.abs(Math.sin(i*.72)*Math.cos(i*.18))*10
+        return 'M'+(i*3.12+1)+' '+(15-d)+'v'+(2*d)
+      })
+      mini.querySelector('path').setAttribute('d',lines.join(''))
+    }
     button.querySelector('.card-text b').textContent=entry.name
     button.querySelector('.series-name').textContent=index.series.find(s=>s.id===entry.series).name
     button.querySelector('.code').append(v['action.fill']+(hit?.needle?'　Δ '+hit.best.delta.toFixed(3):''))
@@ -189,6 +205,7 @@
     $('inspector').hidden=!show
     $('options').setAttribute('aria-expanded',String(show))
     if(stage.open)(show?$('hide'):$('options')).focus()
+    $('canvas').inert=show&&matchMedia('(max-width:950px)').matches
     resize()
   }
   async function exportFiles(){
@@ -236,7 +253,8 @@
     setText('edition','V'+index.catalogVersion)
     const enabled=Object.values(cases).filter(x=>x.tier!=='none').sort((a,b)=>(a.tier===b.tier?0:a.tier==='full'?-1:1))
     const first=choose(params.get('site'))||choose('beacon')||enabled[0]
-    setText('summary',index.entries.length+' 套原創配色，明暗各 49 個角色。選一套試看 '+enabled.length+' 個網站的實際畫面。')
+    const full=enabled.filter(c=>c.tier==='full').length
+    setText('summary',index.entries.length+' 套原創配色，明暗各 49 個角色。'+full+' 個網站提供完整對照，'+(enabled.length-full)+' 個提供局部預覽。')
     for(const el of all('.site')){
       options(el,enabled.map(c=>[c.id,c.title+(c.tier==='full'?'':' · 部分')]))
       el.value=first.id
@@ -244,6 +262,11 @@
     options($('series'),index.series.filter(s=>index.entries.some(e=>e.series===s.id)).map(s=>[s.id,s.name]))
     options($('palette'),index.entries.map(e=>[e.id,e.name]))
     if(DW.modes.includes(params.get('theme')))theme=params.get('theme')
+    for(const b of all('[data-layout]'))b.onclick=()=>{
+      layout=b.dataset.layout
+      press('[data-layout]','layout',layout)
+      draw()
+    }
     for(const b of all('[data-mode]'))b.onclick=()=>{theme=b.dataset.mode;draw()}
     for(const id of ['q','series','match'])$(id).oninput=draw
     $('reset').onclick=()=>{$('series').value=$('q').value='';$('match').value='exact';draw()}

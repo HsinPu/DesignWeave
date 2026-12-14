@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "caseId": "portal",
+  "caseVersion": "1.0.1",
+  "source": "fc83c2fb4f94dadaf2c593affdaa8a6f6c21c5652dd4e4da68fb67c762075192",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "find-tenant",
+    "sso-account",
+    "sso-apps"
+  ],
+  "tier": "full",
+  "scope": "企業登入、組織選擇、授權和應用清單。左側識別圖與文字保留品牌藍。",
+  "protected": [
+    "aside"
+  ],
+  "anchors": [
+    {
+      "selector": "#pick",
+      "count": 1
+    },
+    {
+      "selector": "#org",
+      "count": 1
+    },
+    {
+      "selector": "#list",
+      "count": 1
+    },
+    {
+      "selector": "#consent",
+      "count": 1
+    },
+    {
+      "selector": "#exit",
+      "count": 1
+    },
+    {
+      "selector": "#products",
+      "count": 1
+    }
+  ],
+  "variables": {
+    "--bg": "surface.page",
+    "--panel": "surface.panel",
+    "--ink": "text.body",
+    "--muted": "text.muted",
+    "--accent": "text.link",
+    "--line": "border.subtle",
+    "--focus": "focus.outer",
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body"
+  },
+  "components": [
+    {
+      "selector": "header,section",
+      "style": {
+        "background-color": "surface.panel"
+      }
+    },
+    {
+      "selector": "li[aria-current] b",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill"
+      }
+    },
+    {
+      "selector": ".cta",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ".cta:hover",
+      "style": {
+        "background-color": "action.hover",
+        "color": "action.on-fill"
+      }
+    },
+    {
+      "selector": ".cta:active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": "input,.name,.org",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".org b",
+      "style": {
+        "background-color": "status.info.bg",
+        "color": "status.info.fg"
+      }
+    },
+    {
+      "selector": ".org:nth-child(2) b",
+      "style": {
+        "background-color": "status.warning.bg",
+        "color": "status.warning.fg"
+      }
+    },
+    {
+      "selector": "#error",
+      "style": {
+        "color": "status.danger.fg"
+      }
+    }
+  ],
+  "samples": [
+    "harbor-trust",
+    "chili-ice"
+  ]
+}

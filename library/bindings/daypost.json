@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "caseId": "daypost",
+  "caseVersion": "1.0.1",
+  "source": "0e2cb892a1602fc3b8487fddae34dcf9a51cb8446e04d468db98db89bbce79b1",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "mail-otp",
+    "resend-otp",
+    "verify-otp"
+  ],
+  "tier": "full",
+  "scope": "郵件、驗證碼和錯誤提示。保留郵票圖案，移除原色裝飾底點。",
+  "protected": [
+    ".art svg"
+  ],
+  "anchors": [
+    {
+      "selector": "#recipient",
+      "count": 1
+    },
+    {
+      "selector": "#send",
+      "count": 1
+    },
+    {
+      "selector": "#otp",
+      "count": 1
+    },
+    {
+      "selector": "#verify",
+      "count": 1
+    },
+    {
+      "selector": "#account",
+      "count": 1
+    },
+    {
+      "selector": "#mailbox",
+      "count": 1
+    }
+  ],
+  "variables": {
+    "--bg": "surface.page",
+    "--panel": "surface.panel",
+    "--ink": "text.body",
+    "--muted": "text.muted",
+    "--accent": "text.link",
+    "--line": "border.subtle",
+    "--focus": "focus.outer",
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body"
+  },
+  "components": [
+    {
+      "selector": ".ticket p",
+      "style": {
+        "color": "text.muted"
+      }
+    },
+    {
+      "selector": "input,select",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".action",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ".action:hover",
+      "style": {
+        "background-color": "action.hover",
+        "color": "action.on-fill"
+      }
+    },
+    {
+      "selector": ".action:active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": "#sent",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected"
+      }
+    },
+    {
+      "selector": ".ticket .error",
+      "style": {
+        "color": "status.danger.fg"
+      }
+    }
+  ],
+  "samples": [
+    "tomato-surf",
+    "slate-press"
+  ]
+}

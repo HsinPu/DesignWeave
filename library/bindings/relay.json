@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "caseId": "relay",
+  "caseVersion": "1.0.0",
+  "source": "3614a201206d9daba77549a26160fa0089a957690a48626f465d4ea9f6e976f3",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "board",
+    "new",
+    "list",
+    "activity"
+  ],
+  "tier": "partial",
+  "scope": "專案協作的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "protected": [
+    "img",
+    "video",
+    "canvas",
+    ".plate"
+  ],
+  "anchors": [
+    {
+      "selector": "main",
+      "count": 1
+    }
+  ],
+  "variables": {},
+  "components": [
+    {
+      "selector": ".primary,.entry",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ":is(.primary,.entry):hover",
+      "style": {
+        "background-color": "action.hover"
+      }
+    },
+    {
+      "selector": ":is(.primary,.entry):active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ":is(.primary,.entry):disabled",
+      "style": {
+        "background-color": "action.disabled",
+        "color": "action.on-disabled"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.control",
+        "color": "text.body"
+      }
+    }
+  ],
+  "samples": [
+    "quartz-lab",
+    "tomato-surf"
+  ]
+}

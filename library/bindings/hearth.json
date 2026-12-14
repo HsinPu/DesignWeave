@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "caseId": "hearth",
+  "caseVersion": "1.0.1",
+  "source": "b24b0c1cabc2aff6f60197090adc413f3e4fc9c7eee8182ba00226f273c528d3",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "select-reader",
+    "reader-pin",
+    "lock-reader"
+  ],
+  "tier": "full",
+  "scope": "家庭身分與閱讀面板、數字按鍵及輸入提示。照片、頁首尾與頭像保留原色。",
+  "protected": [
+    "header",
+    "footer",
+    ".profiles svg"
+  ],
+  "anchors": [
+    {
+      "selector": "#pad",
+      "count": 1
+    },
+    {
+      "selector": "#readers",
+      "count": 1
+    },
+    {
+      "selector": "#books",
+      "count": 1
+    },
+    {
+      "selector": "#pin",
+      "count": 1
+    },
+    {
+      "selector": "#error",
+      "count": 1
+    },
+    {
+      "selector": "#lock",
+      "count": 1
+    }
+  ],
+  "variables": {
+    "--bg": "surface.page",
+    "--panel": "surface.panel",
+    "--focus": "focus.outer"
+  },
+  "components": [
+    {
+      "selector": ".glass",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": ".glass small,.glass a,.profiles [aria-pressed=true]",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": ".glass p",
+      "style": {
+        "color": "text.muted"
+      }
+    },
+    {
+      "selector": ".profiles button",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "#pin i",
+      "style": {
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "#pin .filled",
+      "style": {
+        "background-color": "action.fill"
+      }
+    },
+    {
+      "selector": "#pad button,#books button,#readers button",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "#pad button:active",
+      "style": {
+        "background-color": "action.pressed",
+        "color": "action.on-fill"
+      }
+    },
+    {
+      "selector": "#error",
+      "style": {
+        "color": "status.danger.fg"
+      }
+    }
+  ],
+  "samples": [
+    "peach-cloud",
+    "midnight-cut"
+  ]
+}

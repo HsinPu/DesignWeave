@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "caseId": "forma",
+  "caseVersion": "1.0.1",
+  "source": "a010fb32e389ffc1d7e703325bcc36e202f08cb0dc99a24fc1f60b5340d63e9c",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "results",
+    "detail",
+    "invalid",
+    "review"
+  ],
+  "tier": "partial",
+  "scope": "建築規劃的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "protected": [
+    "img",
+    "video",
+    "canvas",
+    ".plate"
+  ],
+  "anchors": [
+    {
+      "selector": "main",
+      "count": 1
+    }
+  ],
+  "variables": {},
+  "components": [
+    {
+      "selector": ".primary,.cta,.hello",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ":is(.primary,.cta,.hello):hover",
+      "style": {
+        "background-color": "action.hover"
+      }
+    },
+    {
+      "selector": ":is(.primary,.cta,.hello):active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ":is(.primary,.cta,.hello):disabled",
+      "style": {
+        "background-color": "action.disabled",
+        "color": "action.on-disabled"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.control",
+        "color": "text.body"
+      }
+    }
+  ],
+  "samples": [
+    "clay-moon",
+    "tomato-surf"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "caseId": "tavola",
+  "caseVersion": "1.0.0",
+  "source": "2bd090a275ffe293cb6e30e0d331002e371f884722f9cf67bde17a85c9311693",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "menu",
+    "seats",
+    "review",
+    "done"
+  ],
+  "tier": "partial",
+  "scope": "餐廳訂位的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "protected": [
+    "img",
+    "video",
+    "canvas",
+    ".plate"
+  ],
+  "anchors": [
+    {
+      "selector": "main",
+      "count": 1
+    }
+  ],
+  "variables": {},
+  "components": [
+    {
+      "selector": ".solid",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ":is(.solid):hover",
+      "style": {
+        "background-color": "action.hover"
+      }
+    },
+    {
+      "selector": ":is(.solid):active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ":is(.solid):disabled",
+      "style": {
+        "background-color": "action.disabled",
+        "color": "action.on-disabled"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.control",
+        "color": "text.body"
+      }
+    }
+  ],
+  "samples": [
+    "truffle-club",
+    "tomato-surf"
+  ]
+}

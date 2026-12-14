@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "caseId": "assistant",
+  "caseVersion": "1.1.0",
+  "source": "aa25436a4d6a32190bed208b5373cc219db43020ab1f8957e9889882db3bcded",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "stopped",
+    "retrying",
+    "done",
+    "reference",
+    "todo",
+    "notebook",
+    "saved"
+  ],
+  "tier": "partial",
+  "scope": "筆記整理的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "protected": [
+    "img",
+    "video",
+    "canvas",
+    ".plate"
+  ],
+  "anchors": [
+    {
+      "selector": "main",
+      "count": 1
+    }
+  ],
+  "variables": {},
+  "components": [
+    {
+      "selector": "#send,#save,#retry,.shortcut",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ":is(#send,#save,#retry,.shortcut):hover",
+      "style": {
+        "background-color": "action.hover"
+      }
+    },
+    {
+      "selector": ":is(#send,#save,#retry,.shortcut):active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ":is(#send,#save,#retry,.shortcut):disabled",
+      "style": {
+        "background-color": "action.disabled",
+        "color": "action.on-disabled"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.control",
+        "color": "text.body"
+      }
+    }
+  ],
+  "samples": [
+    "lilac-garden",
+    "tomato-surf"
+  ]
+}

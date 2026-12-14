@@ -40,7 +40,13 @@
     <label>套用網站<select id="site" class="site"></select></label>
     <div class="switch" role="group" aria-label="卡片模式"><button data-mode="light" aria-pressed="true">淺色</button><button data-mode="dark" aria-pressed="false">深色</button></div>
   </div>
-  <div class="row tally"><output id="count" aria-live="polite"></output><button class="plain" id="reset">重設篩選</button></div>
+  <div class="row tally"><output id="count" aria-live="polite"></output>
+    <div id="scenario" class="switch" role="group" aria-label="卡片使用情境">
+      <button data-layout="fleet" aria-pressed="true">監控台</button>
+      <button data-layout="login" aria-pressed="false">登入頁</button>
+      <button data-layout="video" aria-pressed="false">剪輯台</button>
+    </div>
+    <button class="plain" id="reset">重設篩選</button></div>
   <div id="grid"></div>
   <p id="empty" hidden>找不到符合的配色。請清除篩選，或改用近似色查詢。</p>
   <footer>離線圖鑑　·　只使用示範資料。純色檢查不代表整個網站已通過無障礙驗收。<a href="sites/CREDITS.txt">素材與授權 ↗</a></footer>

@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "caseId": "hostline",
+  "caseVersion": "1.0.0",
+  "source": "c8f418b8ccde6dde6d95c2c1b0b7058340425335b69603fda80f0d3d0d3afdfb",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "sort-hosts",
+    "pin-hosts",
+    "compare-hosts",
+    "report-host"
+  ],
+  "tier": "full",
+  "scope": "主機表格、並排比較、分時紀錄與負載趨勢。狀態文字和斷線記錄維持原值。",
+  "protected": [
+    ".brand svg"
+  ],
+  "anchors": [
+    {
+      "selector": "#compare",
+      "count": 1
+    },
+    {
+      "selector": "#rows",
+      "count": 1
+    },
+    {
+      "selector": "#series",
+      "count": 1
+    },
+    {
+      "selector": "#filter",
+      "count": 1
+    },
+    {
+      "selector": "#hours",
+      "count": 1
+    },
+    {
+      "selector": "#cards",
+      "count": 1
+    }
+  ],
+  "variables": {
+    "--bg": "surface.page",
+    "--panel": "surface.panel",
+    "--ink": "text.body",
+    "--muted": "text.muted",
+    "--accent": "text.link",
+    "--line": "border.subtle",
+    "--focus": "focus.outer",
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body"
+  },
+  "components": [
+    {
+      "selector": "button,input,select,textarea",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button[aria-pressed=true]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".cta",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ".cta:hover",
+      "style": {
+        "background-color": "action.hover",
+        "color": "action.on-fill"
+      }
+    },
+    {
+      "selector": ".cta:active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": "sup",
+      "style": {
+        "background-color": "status.info.bg",
+        "color": "status.info.fg"
+      }
+    },
+    {
+      "selector": ".health,.heading,#filter",
+      "style": {
+        "background-color": "surface.raised"
+      }
+    },
+    {
+      "selector": ".record,.record:has(:checked)",
+      "style": {
+        "background-color": "surface.panel"
+      }
+    },
+    {
+      "selector": "#filter button",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "#filter button[aria-pressed=true]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "#series i",
+      "style": {
+        "background-color": "chart.cat.1"
+      }
+    },
+    {
+      "selector": "#series .low",
+      "style": {
+        "background-color": "status.warning.mark"
+      }
+    },
+    {
+      "selector": "em,#hours span",
+      "style": {
+        "background-color": "status.success.bg",
+        "color": "status.success.fg"
+      }
+    },
+    {
+      "selector": ".warn",
+      "style": {
+        "background-color": "status.warning.bg",
+        "color": "status.warning.fg"
+      }
+    },
+    {
+      "selector": ".lost,#hours .lost",
+      "style": {
+        "background-color": "status.offline.bg",
+        "color": "status.offline.fg"
+      }
+    },
+    {
+      "selector": ".cells i",
+      "style": {
+        "background-color": "status.success.mark"
+      }
+    },
+    {
+      "selector": ".cells .drop",
+      "style": {
+        "background-color": "status.danger.mark"
+      }
+    }
+  ],
+  "samples": [
+    "atlas-blue",
+    "amber-desk"
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "caseId": "keyring",
+  "caseVersion": "1.0.1",
+  "source": "599f07f7edc899ec8162c9c775cbd81c8928f21ba185d49d025b1ffc993b6398",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "choose-passkey",
+    "passkey-cancel",
+    "backup-login",
+    "used-code"
+  ],
+  "tier": "full",
+  "scope": "身分卡、示範通行密鑰與備用碼。保留鑰匙符號的光暈，背景疊色改用純色。",
+  "protected": [
+    ".orb"
+  ],
+  "anchors": [
+    {
+      "selector": "#choices",
+      "count": 1
+    },
+    {
+      "selector": "#confirm",
+      "count": 1
+    },
+    {
+      "selector": "#cancelled",
+      "count": 1
+    },
+    {
+      "selector": "#session",
+      "count": 1
+    },
+    {
+      "selector": "#files",
+      "count": 1
+    },
+    {
+      "selector": "#codes",
+      "count": 1
+    }
+  ],
+  "variables": {
+    "--bg": "surface.page",
+    "--panel": "surface.panel",
+    "--ink": "text.body",
+    "--muted": "text.muted",
+    "--accent": "text.link",
+    "--line": "border.subtle",
+    "--focus": "focus.outer",
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body"
+  },
+  "components": [
+    {
+      "selector": "nav [aria-current]",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": "section",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": ".identity",
+      "style": {
+        "background-color": "surface.raised",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": ".identity b",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".soft,#codes button,#choices button",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "#choices [aria-pressed=true]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".action",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ".action:hover",
+      "style": {
+        "background-color": "action.hover",
+        "color": "action.on-fill"
+      }
+    },
+    {
+      "selector": ".action:active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": "#cancelled,#result",
+      "style": {
+        "color": "status.warning.fg"
+      }
+    }
+  ],
+  "samples": [
+    "dusk-iris",
+    "cedar-sand"
+  ]
+}

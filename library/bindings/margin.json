@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "caseId": "margin",
+  "caseVersion": "1.0.0",
+  "source": "e4e937d053bedd50b265eed41dd00d503a659e197e11488abdba973e7ae01a9a",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "stories",
+    "case-study",
+    "agenda",
+    "brief"
+  ],
+  "tier": "partial",
+  "scope": "策略諮詢的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "protected": [
+    "img",
+    "video",
+    "canvas",
+    ".plate"
+  ],
+  "anchors": [
+    {
+      "selector": "main",
+      "count": 1
+    }
+  ],
+  "variables": {},
+  "components": [
+    {
+      "selector": ".submit,.entry",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ":is(.submit,.entry):hover",
+      "style": {
+        "background-color": "action.hover"
+      }
+    },
+    {
+      "selector": ":is(.submit,.entry):active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ":is(.submit,.entry):disabled",
+      "style": {
+        "background-color": "action.disabled",
+        "color": "action.on-disabled"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.control",
+        "color": "text.body"
+      }
+    }
+  ],
+  "samples": [
+    "graphite-code",
+    "tomato-surf"
+  ]
+}

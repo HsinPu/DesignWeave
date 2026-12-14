@@ -27,7 +27,7 @@
 <header><div class="meta"><span>02 / 04　COLOR MODEL</span><time datetime="2026-12-14">2026.12.14</time></div>
 <h1>從品牌色到元件</h1>
 <p class="intro">保留使用者指定的品牌色，另外定義畫布、文字、操作和狀態要用的顏色。每一個輸出值都要找得到來源、用途、模式與驗證條件。</p>
-<div class="status"><b>已交付 C5 · 十二個系列與六個網站</b><a href="../../../README.md">現有版本 1.16.0</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a></div></header>
+<div class="status"><b>已交付 C6 · 120 套配色與 81 案分級預覽</b><a href="../../../README.md">現有版本 1.17.0</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a></div></header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#sources">資料放在哪裡</a>
 <a href="#roles">兩種模式的 49 個角色</a>
 <a href="#format">配色檔與版本</a>
@@ -38,13 +38,13 @@
 <h2><span>02.1</span>資料放在哪裡</h2>
 <p>由一份作者資料產生可查詢的配色表和離線預覽。<strong>案例 ID 不寫入配色檔，色值不回填到案例目錄。</strong>兩者只在使用者選擇預覽時，透過獨立的對照檔結合。</p>
 <table>
-<caption>下列路徑是開發提案，尚未建立</caption>
+<caption>現行目錄與模組責任</caption>
 <thead><tr><th scope="col">模組與位置</th><th scope="col">輸入與輸出</th><th scope="col">變更邊界</th></tr></thead>
 <tbody>
 <tr><th scope="row">原創配色<br><code>library/palettes/</code></th><td data-label="輸入與輸出"><code>catalog.json</code> 管系列、角色順序、版本及撤回項。<code>items/&lt;id&gt;.json</code> 保留一套配色的明暗版和來源。</td><td data-label="變更邊界">作者只改來源。草稿、審查中、核准及撤回分開。正式目錄只取已核准且未撤回的項目。</td></tr>
 <tr><th scope="row">案例對照<br><code>library/bindings/</code></th><td data-label="輸入與輸出">每案記案例版本、來源摘要、變數與元件用途、操作狀態、排除範圍和已知缺口。</td><td data-label="變更邊界">可讀取現有目錄的 <code>source</code> 比對。對照檔更新不更動原作及既有核准摘要。</td></tr>
 <tr><th scope="row">建置<br><code>tools/palettes.py</code></th><td data-label="輸入與輸出">依結構描述檢查重複鍵、字元、來源及版本，呼叫同一套 Node 色彩計算，再產生索引、摘要與離線預覽資料。</td><td data-label="變更邊界">沿用 Python 建置、Node.js ESM 運算。色差、色域與對比公式只在一處維護，另用獨立測試向量驗證。</td></tr>
-<tr><th scope="row">精簡 Skill<br><code>skills/designweave/</code></th><td data-label="輸入與輸出"><code>assets/palettes.json</code> 供查色。<code>scripts/colors.mjs</code> 負責解析、查詢和匯出，<code>scripts/color-core.mjs</code> 負責色彩運算。</td><td data-label="變更邊界">提案採 Node.js 22 以上、離線執行。沒有 Node 時只讀指引。索引不含圖片、整站程式、測試題或模型資料。</td></tr>
+<tr><th scope="row">精簡 Skill<br><code>skills/designweave/</code></th><td data-label="輸入與輸出"><code>assets/palettes.json</code> 供查色。<code>scripts/colors.mjs</code> 負責解析、查詢和匯出，<code>scripts/color-core.mjs</code> 負責色彩運算。</td><td data-label="變更邊界">採 Node.js 22 以上、離線執行。沒有 Node 時只讀指引。索引不含圖片、整站程式、測試題或模型資料。</td></tr>
 <tr><th scope="row">離線預覽與驗收</th><td data-label="輸入與輸出"><code>tools/</code> 產生預覽頁和對照資料。<code>tests/</code> 放合約與瀏覽器測試。<code>benchmarks/</code> 放獨立題組。</td><td data-label="變更邊界">載入經核對的案例副本。測試產物與原始截圖留在 <code>.artifacts/</code>，發行包只帶必要內容。</td></tr>
 </tbody></table>
 <h3>建置和使用分開進行</h3>
@@ -88,7 +88,7 @@
 }</code></pre>
 <ul>
 <li><strong>可重建。</strong> 每個模式的 <code>base</code> 只收不透明 sRGB <code>#RRGGBB</code>。<code>roles</code> 必須逐一指向同模式的基礎色，不支援任意 CSS、網址、跨檔、跨模式或角色間連鎖引用。缺值、錯字、額外鍵、重複鍵和循環全部拒絕，列出失敗路徑。</li>
-<li><strong>可追溯。</strong> <code>source</code> 記原創或衍生、作者、授權、用途說明與原始色。<code>review</code> 記狀態、審查日、證據摘要和交付版本。臨時品牌輸入留在當次工作，不回寫公用索引。</li>
+<li><strong>可追溯。</strong> <code>source</code> 記原創、作者、授權、用途說明與原始色。<code>review</code> 記狀態、審查日、證據摘要和交付版本。臨時品牌輸入留在當次工作，不回寫公用索引。</li>
 <li><strong>可重跑。</strong> 結構版本管欄位，<code>version</code> 管單套內容，<code>catalogVersion</code> 管目錄，<code>engineVersion</code> 管演算法。每次調色保留舊值及原因。新演算法不能在開啟舊配色時偷偷重算。</li>
 <li><strong>可攜。</strong> 建置按 ID 排序，固定角色順序，將兩模式展平成色碼陣列，另含詞彙、系列、來源摘要和個別版本。UTF-8、LF、固定鍵序，不放執行時間。目錄的角色順序變更視為資料合約變更。</li>
 </ul>
@@ -98,7 +98,7 @@
 <ol class="steps">
 <li><h3>確認哪些值能改</h3><p>解析 3 或 6 位 HEX 為大寫六位。空值、不合法色碼或首版不支援的透明輸入明確退回。原始品牌色保留在 seed。標誌、指定底色和指定文字色可分別鎖定。產色時先指定一套已核准的基底配色，或分別從兩版的 action.fill 依色差找最近的一套，以兩版距離總和、ID 排序。沒有合格基底就回報無候選。</p></li>
 <li><h3>產生明暗候選</h3><p>以 sRGB 解碼後轉 Oklab，再以 OKLCH 控制明度、彩度和色相。以原色及固定明度序列 0.02 至 0.98、間隔 0.01 作候選。近中性色 C 小於 0.001 時保留灰階，不硬指定色相。明暗兩版各自挑表面與文字，不直接反相。</p></li>
-<li><h3>把超出色域的候選帶回來</h3><p>保持明度和有效色相，對彩度由零到原值做 20 輪二分，保留 sRGB 範圍內的結果。回編碼後以最接近的 8 位整數量化，正中間取較大值。這是本提案的固定方法，未宣稱與各瀏覽器映射完全一致。</p></li>
+<li><h3>把超出色域的候選帶回來</h3><p>保持明度和有效色相，對彩度由零到原值做 20 輪二分，保留 sRGB 範圍內的結果。回編碼後以最接近的 8 位整數量化，正中間取較大值。這是目前演算法的固定方法，未宣稱與各瀏覽器映射完全一致。</p></li>
 <li><h3>只對可行組合排名</h3><p>以已核准的基底配色補足其餘角色。先用品牌色作動作底，依序檢查基底的配對文字、黑白與同色系候選。保留通過的品牌底色，必要時才調未鎖定的底色與相關互動狀態。量化後逐對檢查文字和相鄰背景，通過者依改動角色數、Oklab 色差總和、色碼字典序選出結果。保留輸入、推導值與理由。</p></li>
 <li><h3>明確表示無解</h3><p>若兩側皆鎖定或候選耗盡，回傳 conflict，指出角色、模式、實際比值和可調整的一側。可以看原樣與替代建議，保持原狀並停止套用，不降標、不自動解鎖。</p></li>
 </ol>

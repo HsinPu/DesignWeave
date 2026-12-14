@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "caseId": "rackbay",
+  "caseVersion": "1.0.0",
+  "source": "cf08e77b59e1794ad733094b463d9e9050bb2935f898d1670e556804fe112013",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "rack-heat",
+    "rack-unit",
+    "rack-check"
+  ],
+  "tier": "full",
+  "scope": "巡檢設定、讀值、電力和檢查清單。保留機櫃、指示燈和熱力圖的物理色標。",
+  "protected": [
+    ".cabinet"
+  ],
+  "anchors": [
+    {
+      "selector": "#heat",
+      "count": 1
+    },
+    {
+      "selector": "#bays",
+      "count": 1
+    },
+    {
+      "selector": "#summary",
+      "count": 1
+    },
+    {
+      "selector": "#readings",
+      "count": 1
+    },
+    {
+      "selector": "#power",
+      "count": 1
+    },
+    {
+      "selector": "#checks",
+      "count": 1
+    }
+  ],
+  "variables": {
+    "--bg": "surface.page",
+    "--panel": "surface.panel",
+    "--ink": "text.body",
+    "--muted": "text.muted",
+    "--accent": "text.link",
+    "--line": "border.subtle",
+    "--focus": "focus.outer",
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body"
+  },
+  "components": [
+    {
+      "selector": "button,input,select,textarea",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button[aria-pressed=true]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".cta",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ".cta:hover",
+      "style": {
+        "background-color": "action.hover",
+        "color": "action.on-fill"
+      }
+    },
+    {
+      "selector": ".cta:active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": "aside>div,#readings,#power",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.subtle"
+      }
+    }
+  ],
+  "samples": [
+    "kiln-linen",
+    "deep-tide"
+  ]
+}

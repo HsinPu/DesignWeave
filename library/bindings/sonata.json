@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "caseId": "sonata",
+  "caseVersion": "1.0.0",
+  "source": "3e7d10da66164206eee6d447993b7557b036ba35f6884c5ea6c9810564bbe4aa",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "chamber-program",
+    "chamber-seats",
+    "chamber-pass"
+  ],
+  "tier": "partial",
+  "scope": "音樂會選位的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "protected": [
+    "img",
+    "video",
+    "canvas",
+    ".plate"
+  ],
+  "anchors": [
+    {
+      "selector": "main",
+      "count": 1
+    }
+  ],
+  "variables": {},
+  "components": [
+    {
+      "selector": ".cta",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ":is(.cta):hover",
+      "style": {
+        "background-color": "action.hover"
+      }
+    },
+    {
+      "selector": ":is(.cta):active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ":is(.cta):disabled",
+      "style": {
+        "background-color": "action.disabled",
+        "color": "action.on-disabled"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.control",
+        "color": "text.body"
+      }
+    }
+  ],
+  "samples": [
+    "obsidian-gala",
+    "tomato-surf"
+  ]
+}

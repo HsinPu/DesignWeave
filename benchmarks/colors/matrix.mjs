@@ -69,8 +69,14 @@ async function run(key,width,height){
       // cycle all assigned palettes in-place at each recorded state.
       const active=entries[test.id==='theme'||width===1440?0:1]
       for(let i=0;i<=test.steps.length;i++){
-        if(i)await step(page,test.steps[i-1],6000)
+        if(i){
+          try{await step(page,test.steps[i-1],6000)}
+          catch(e){throw Error([key,width,test.id,i,e.message].join(' / '),{cause:e})}
+        }
         for(const state of states.filter(s=>s.step===i)){
+          if(state.assert)await step(page,state.assert,6000)
+          // Hash navigation may finish after an assertion on a hidden element count.
+          await page.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok()))))
           await page.mouse.move(0,0)
           const params={state:state.id,protect:binding.protected,tier:binding.tier}
           const audit=await page.evaluate(auditBatch,{...params,entries})

@@ -8,6 +8,7 @@
   const keys=binding.roles.map(name)
   const originalStyle=root.getAttribute('style')
   root.dataset.dwSite=binding.id
+  root.dataset.dwTier=binding.tier
   const native=binding.id==='filters'?document.getElementById('theme'):null
   let restoreMode=null,switching=false
   function toggleNative(mode){
