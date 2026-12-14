@@ -1,0 +1,90 @@
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 Arial,"Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0}
+button:disabled{opacity:.46;cursor:not-allowed}
+button,a,.row,nav,header,footer{display:flex;align-items:center;gap:8px}
+a,button{display:inline-flex;justify-content:center}
+svg{flex:none;vertical-align:middle}
+input,select,textarea{padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);max-width:100%;min-width:0}
+input[type=range],input[type=checkbox],input[type=radio]{padding:0;accent-color:var(--accent)}
+input[type=range]{cursor:pointer;margin:0}
+h1,h2,h3,p{margin:0}
+[aria-live]:empty{display:none}
+:focus-visible{outline:3px solid var(--focus,var(--accent));outline-offset:3px}
+.brand{font-size:22px;letter-spacing:-.8px;font-weight:800;white-space:nowrap}
+footer{font-size:13px;justify-content:space-between;flex-wrap:wrap;padding:18px var(--pad);color:var(--muted)}
+footer a{text-decoration:underline}
+.row{flex-wrap:wrap}
+@media(max-width:760px){
+  header{padding-inline:var(--pad);gap:10px}
+  .brand{margin-right:auto;font-size:19px}
+  header [data-nav] a{justify-content:flex-start}
+}
+.plate::before{background-image:url('plates.webp')}
+:root{--ink:#261f1a;--bg:#f5f1e7;--panel:#fffdf5;--line:#cfc7b8;--accent:#244fd2;--muted:#685f55;--pad:max(4vw,calc((100vw - 1440px)/2));--serif:Georgia,"PMingLiU",serif}
+body{background-image:radial-gradient(#7957301c .9px,transparent .9px);background-size:13px 13px}
+header,.mast,.controls,aside .row{justify-content:space-between}
+header{background:var(--panel);padding:0 var(--pad);border-bottom:1px solid var(--ink);min-height:71px}
+.brand{font-family:Georgia,serif;font-size:26px;letter-spacing:-1.2px}
+nav{gap:clamp(14px,2.6vw,40px);font-weight:700;font-size:14px}
+nav a{padding:23px 0;position:relative}nav a[aria-current],nav a:hover{color:var(--accent)}
+nav [aria-current]:after{content:"";height:3px;background:currentColor;position:absolute;bottom:14px;transform:rotate(-3deg);left:0;right:0}
+.primary,.actions button,.sort button{border:1px solid var(--ink);border-radius:3px;padding:9px 18px;font-weight:700}
+.primary,.actions .primary{background:var(--accent);color:white;border-color:var(--accent)}
+button:hover:not(:disabled),.primary:hover{box-shadow:2px 3px var(--ink)}
+main{padding:0 var(--pad)}
+.mast{display:flex;align-items:end;gap:12px;margin:clamp(25px,2.6vw,42px) 0 20px}
+h1,h2{font-family:var(--serif);line-height:1.4}
+h1{font-size:clamp(31px,3.3vw,54px);letter-spacing:-.04em;margin-top:7px}
+h1 em{font-weight:400;font-size:.56em;margin-left:10px;letter-spacing:-.03em}
+.tag,small,#code,#time,.meta{font:bold 13px/1.5 Consolas,monospace;color:var(--accent);letter-spacing:.05em}
+.numbers{display:grid;text-align:right;font-size:14px;gap:6px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,24vw,360px);gap:2.3vw;align-items:start}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#cards button{display:block;text-align:left;background:var(--panel);border-radius:2px;border:1px solid #a19886;padding:10px;min-width:0;position:relative}
+#cards [aria-pressed=true]{box-shadow:0 0 0 2px var(--accent);border-color:var(--accent)}
+#cards .row{justify-content:space-between;padding:11px 3px 2px;gap:3px 8px}
+#cards b{font-size:15px;margin-right:auto}
+#cards .meta{font-weight:400;color:var(--muted);letter-spacing:0}
+#cards i{font:700 14px Consolas,monospace;color:var(--accent);margin-right:4px}
+#cards .done:after{content:"已拍";position:absolute;top:6%;right:6%;background:#fffdf5;color:#a62c18;transform:rotate(7deg);border:2px solid;padding:3px 7px;font-weight:bold}
+.plate{aspect-ratio:16/9;background:#ebe4d8}
+aside{background:#fffdf7;border:1px solid var(--ink);box-shadow:4px 5px #2c2713;padding:clamp(18px,1.75vw,30px)}
+aside h2{font-size:26px;margin:6px 0 20px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+form label{display:block;font-size:14px;font-weight:bold;margin-bottom:15px}
+form .row{display:grid;grid-template-columns:1.3fr 1fr}
+form input,form textarea,form select{width:100%;border-radius:2px;background:#fbf8f0;margin-top:6px;display:block;font-weight:400}
+form button{width:100%}
+.sort{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+aside a,.page a{color:var(--accent);font-weight:bold;margin-top:17px}
+#status{font-size:14px;margin-top:10px}
+.page{margin:45px auto;max-width:970px}
+.controls{margin:14px 0}
+.controls a{margin-top:0}
+#tasks article,#paper article{display:grid;grid-template-columns:150px 1fr auto;gap:24px;align-items:center;padding:19px 0;border-top:1px solid var(--line)}
+#tasks label{display:flex;align-items:center;padding:10px;border:1px solid var(--line);background:var(--panel);gap:6px;cursor:pointer}
+input[type=checkbox]{height:18px;width:18px}
+#paper article{grid-template-columns:140px 1fr;break-inside:avoid}
+#tasks h2,#paper h2{font-size:21px;margin-bottom:9px}
+#frame{background:#171615;padding:10px;max-width:850px;margin:auto}
+#scrub{width:100%;height:26px;vertical-align:middle}
+.actions{justify-content:center;margin:12px 0}
+#direction{text-align:center;font-size:18px}
+footer{margin-top:48px;border-top:1px solid var(--line)}
+@media(max-width:1000px){.layout{grid-template-columns:100%;gap:25px}aside{display:grid;align-content:start}.mast{align-items:start}h1 em{display:block;margin:0}}
+@media(max-width:760px){
+ header{min-height:58px}.brand{font-size:21px}.brand svg{width:24px}
+ nav [aria-current]:after{display:none}
+ .primary{font-size:14px;padding:8px 14px}
+ .mast{display:block}.numbers{margin-top:12px;text-align:left;gap:2px}
+ #cards{gap:10px}#cards button{padding:5px}
+ #cards b{font-size:14px}#cards .row{padding:5px 0 0;gap:3px}
+ #cards .meta{width:100%;font-size:12px}#cards i{font-size:12px}
+ #tasks article,#paper article{grid-template-columns:90px minmax(0,1fr);gap:12px}
+ #tasks label{grid-column:1/-1;justify-content:center}
+ #tasks h2,#paper h2{font-size:17px}
+ .actions button{padding:9px;font-size:14px}
+}
+@media print{.page{margin:0}#paper article{grid-template-columns:100px 1fr}#paper .plate{print-color-adjust:exact}}

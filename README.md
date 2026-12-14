@@ -2,15 +2,35 @@
 
 DesignWeave 是給程式助手使用的前端設計 Skill。它能依現有設計規範建立或修改介面，協助重現操作問題、檢查其他頁面有沒有受到影響，也能只審查、列出證據，或整理專案的 `DESIGN.md`。
 
-**1.8.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html)
+**1.9.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html)
 
 ## 先看風格
 
 [開啟風格圖鑑](examples/index.html) · [比較操作狀態](#瀏覽和安裝完整案例包) · [開發與驗證](#開發與驗證)
 
-收錄 **23 個網站與工作區，共 146 個可切換的頁面視圖**。下載原始碼後直接開啟 `examples/index.html`。若已有 `DesignWeave-1.8.0-sites.zip`，請完整解壓再開啟最外層的 `index.html`。不需要伺服器或安裝 Skill。GitHub 檔案頁可看截圖，互動請使用本機瀏覽器。
+收錄 **31 個網站與工作區，共 182 個可切換的頁面視圖**。下載原始碼後直接開啟 `examples/index.html`。若已有 `DesignWeave-1.9.0-sites.zip`，請完整解壓再開啟最外層的 `index.html`。不需要伺服器或安裝 Skill。GitHub 檔案頁可看截圖，互動請使用本機瀏覽器。
 
-先選「企業官網」或「SaaS」，切換桌面與手機。點截圖看整頁，按左右鍵換作品。點「進入網站」或「開啟工作區」從首頁開始，也能用卡片下方共 65 個捷徑直接進入內頁。每站使用獨立 HTML 入口，支援網址片段與瀏覽器上一頁。
+先選「影音製作」或「後台管理」，再切換桌面與手機。保留舊分類的分頁請重新整理，再選新分類或「全部」。點截圖看整頁，按左右鍵換作品。點「進入網站」或「開啟工作區」從首頁開始，也能用卡片下方共 89 個捷徑直接進入內頁。每站使用獨立 HTML 入口，支援網址片段與瀏覽器上一頁。
+
+### 影音製作
+
+| 雙屏導播 | 多軌剪輯 | 手繪分鏡 | 硬體混音 |
+| --- | --- | --- | --- |
+| [![Cuecast・現場導播台的桌面截圖](examples/previews/cuecast-desktop.webp)](examples/previews/cuecast-desktop.webp) | [![Cutline・影片剪輯台的桌面截圖](examples/previews/cutline-desktop.webp)](examples/previews/cutline-desktop.webp) | [![Takebook・導演分鏡本的桌面截圖](examples/previews/takebook-desktop.webp)](examples/previews/takebook-desktop.webp) | [![Mixroom・四軌混音台的桌面截圖](examples/previews/mixroom-desktop.webp)](examples/previews/mixroom-desktop.webp) |
+| [Cuecast・現場導播台](examples/cuecast/index.html) · [手機](examples/previews/cuecast-mobile.webp) | [Cutline・影片剪輯台](examples/cutline/index.html) · [手機](examples/previews/cutline-mobile.webp) | [Takebook・導演分鏡本](examples/takebook/index.html) · [手機](examples/previews/takebook-mobile.webp) | [Mixroom・四軌混音台](examples/mixroom/index.html) · [手機](examples/previews/mixroom-mobile.webp) |
+| 預選四個機位、直切或混合、套用字卡 | 匯入本機短片、切割、裁切與匯出字幕 | 調整鏡次與秒數、預演、列印通告 | 獨聽、調音量與聲像、編曲並輸出 WAV |
+
+Cuecast 用四張定格圖排練導播，按 `1` 到 `4` 預選，再點「CUT」播出。Cutline 內建四張定格圖，也能匯入瀏覽器可解碼、具有時長資訊且最長 10 分鐘的本機短片。移動播放頭按 `S` 分割，修改字幕後按「套用片段」。可下載 SRT 字幕和 JSON 剪輯單，未提供成片轉檔。Mixroom 使用合成聲音，按播放後才會出聲。
+
+### 後台管理
+
+| 倉儲後台 | 柔彩排程 | 權限矩陣 | 深色監控 |
+| --- | --- | --- | --- |
+| [![Stockroom・山集庫存管理的桌面截圖](examples/previews/stockroom-desktop.webp)](examples/previews/stockroom-desktop.webp) | [![Daymark・場地排程的桌面截圖](examples/previews/daymark-desktop.webp)](examples/previews/daymark-desktop.webp) | [![Gatehouse・角色權限管理的桌面截圖](examples/previews/gatehouse-desktop.webp)](examples/previews/gatehouse-desktop.webp) | [![Pulsegrid・服務監控的桌面截圖](examples/previews/pulsegrid-desktop.webp)](examples/previews/pulsegrid-desktop.webp) |
+| [Stockroom・山集庫存管理](examples/stockroom/index.html) · [手機](examples/previews/stockroom-mobile.webp) | [Daymark・場地排程](examples/daymark/index.html) · [手機](examples/previews/daymark-mobile.webp) | [Gatehouse・角色權限管理](examples/gatehouse/index.html) · [手機](examples/previews/gatehouse-mobile.webp) | [Pulsegrid・服務監控](examples/pulsegrid/index.html) · [手機](examples/previews/pulsegrid-mobile.webp) |
+| 低庫存篩選、分批驗收與盤點 | 檢查撞期、改期、核對並發布班表 | 調整角色權限、預覽成員視角與查異動 | 查趨勢與告警、指派負責人並結案 |
+
+後台操作使用分頁內的示範資料，重新整理即可重設。班表發布、角色授權和告警處理均為本機模擬。各案例的參考資料與設計取捨見[影音製作與後台管理研究](docs/research/06-production-admin.md)。
 
 ### 企業官網
 
@@ -49,7 +69,7 @@ DesignWeave 是給程式助手使用的前端設計 Skill。它能依現有設�
 
 ## 快速開始
 
-只想使用 Skill 時，解壓縮 `DesignWeave-1.8.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
+只想使用 Skill 時，解壓縮 `DesignWeave-1.9.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
 
 重新載入宿主或開新對話後，可直接指定技能。文字指令不需要 npm，實際操作能力依宿主工具和權限而定。
 
@@ -62,7 +82,7 @@ DesignWeave 是給程式助手使用的前端設計 Skill。它能依現有設�
 
 ## 用原始碼包管理安裝
 
-若需要升級和回退，選用 `DesignWeave-1.8.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
+若需要升級和回退，選用 `DesignWeave-1.9.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
 
 ```sh
 node tools/install.mjs install "../my-project"
@@ -87,13 +107,15 @@ node tools/install.mjs status "../my-project"
 
 ### 離線找設計案例
 
-案例功能採明確選用。可向助手說「用 DesignWeave 的案例庫比較手機選場，說明打算參考的狀態和如何驗證」。沒有完整包時，Skill 會使用內建的 23 案索引。
+案例功能採明確選用。可向助手說「用 DesignWeave 的案例庫比較手機選場，說明打算參考的狀態和如何驗證」。沒有完整包時，Skill 會使用內建的 31 案索引。
 
 ```sh
 node skills/designweave/scripts/cases.mjs "手機版陶藝工作坊報名，按地點篩選，查詢失敗可重試，選場時辨識額滿，核對材料費，返回保留選擇，淺色"
 ```
 
 輸出為本機 JSON。上例依序選用展覽預約的場次、購物袋的費用明細與訂單篩選的重試。每案提供採用限制、命中理由和可追查的狀態。裝置、動作與排除條件可用 [JSON 格式](skills/designweave/references/cases.md) 指定。工具唯讀，不需要第三方相依套件。只有摘要時不能當成看過原作。
+
+**影音製作與後台管理**　可查「導演台切換鏡位」、「影片剪輯與匯出字幕」、「分鏡表與通告單」、「混音台匯出音訊」、「庫存管理與到貨驗收」、「場地排程與時段衝突」、「角色權限與稽核記錄」或「監控儀表板與告警認領」。單看分類請用風格圖鑑，查詢工具需要辨識到具體任務。
 
 **企業與 SaaS 查詢範例**　試試「辦公艙規格比較與詢價單」、「海運查船期與貨態追蹤」、「SaaS 專案看板與指派任務」或「共享信箱分派信件與內部便條」。可從[設計參考](docs/research/05-business-sites.md)查閱各案的任務由來。
 
@@ -103,13 +125,13 @@ node skills/designweave/scripts/cases.mjs "手機版陶藝工作坊報名，按�
 
 ### 瀏覽和安裝完整案例包
 
-解開 `DesignWeave-cases-1.4.0.zip` 到獨立目錄，直接開啟 `index.html`。收錄 23 案共 140 個狀態、280 張核准畫面。完整包約 85.1 MiB，若只想操作網站，可用約 17.0 MiB 的輕量網站集。可以篩選、比較兩到三個案例、檢視雙尺寸狀態和程式片段，再依「重現方式」操作模擬頁。不需要伺服器。停用 JavaScript 仍可閱讀詳頁和圖片。
+解開 `DesignWeave-cases-1.5.0.zip` 到獨立目錄，直接開啟 `index.html`。收錄 31 案共 180 個狀態、360 張核准畫面。完整包約 102.2 MiB，若只想操作網站，可用約 19.5 MiB 的輕量網站集。可以篩選、比較兩到三個案例、檢視雙尺寸狀態和程式片段，再依「重現方式」操作模擬頁。不需要伺服器。停用 JavaScript 仍可閱讀詳頁和圖片。
 
 要讓助手讀取完整案例，從**可信任且配對的原始碼包**執行下列命令。案例包工具使用 Python 3.10 以上標準函式庫。將範例路徑換成現有專案及 ZIP 位置。
 
 ```sh
-python tools/cases.py preview "../my-project" "dist/DesignWeave-cases-1.4.0.zip"
-python tools/cases.py install "../my-project" "dist/DesignWeave-cases-1.4.0.zip"
+python tools/cases.py preview "../my-project" "dist/DesignWeave-cases-1.5.0.zip"
+python tools/cases.py install "../my-project" "dist/DesignWeave-cases-1.5.0.zip"
 python tools/cases.py status "../my-project"
 node skills/designweave/scripts/cases.mjs --project "../my-project" --state filters/retry "手機訂單篩選與重試"
 ```
@@ -170,7 +192,7 @@ node skills/designweave/scripts/check.mjs verify examples/market-cart/check.json
 
 ## 支援範圍與權限
 
-- 已在 Windows 上驗證 Codex CLI 0.177.1 的發現與明確載入，以及 Chromium 中的 HTML、CSS、JavaScript 範例和一個 React 19.3.1 報表元件。使用固定本機回應測得明確指定 8/8 載入，未指定時首個請求 0/8 含正文。模型後續自然選用未知。
+- 已在 Windows 上驗證 Codex CLI 0.177.3 的發現與明確載入，以及 Chromium 中的 HTML、CSS、JavaScript 範例和一個 React 19.3.1 報表元件。使用固定本機回應測得明確指定 8/8 載入，未指定時首個請求 0/8 含正文。模型後續自然選用未知。
 - 只在可信任的專案中執行工具。檢查腳本會載入目標專案提供的套件及頁面程式，並在指定新目錄寫入報告與截圖。使用隔離資料和模擬動作。請勿提交憑證、私人頁面或未去識別化的紀錄。
 - 驗收限於指定案例。沒有瀏覽器或缺少必要資料時應列為未驗證。缺少必要的樣式、圖片、腳本或字型時，報告會列出未載入的種類。自動化結果不能代表所有裝置、輔助科技或真人偏好。詳見[實測、預試與重跑指南](benchmarks/README.md)。
 
@@ -226,14 +248,14 @@ python tools/release.py --verify
 
 `dist/` 會產生 Skill、輕量網站集、原始碼三個 ZIP 及 `SHA256SUMS.txt`。用同一份來源重建後可直接比較兩份校驗檔。Windows 亦可用 `Get-FileHash -Algorithm SHA256 -Path .\dist\*.zip` 檢查。
 
-完整案例包另外建置，校驗檔為 `DesignWeave-cases-1.4.0.sha256`。從已有的核准截圖目錄重建，或用可信案例包解開後含 `previews/` 的目錄代替 `.artifacts/review-01`。不同環境重新截圖可能無法符合既有核准值。
+完整案例包另外建置，校驗檔為 `DesignWeave-cases-1.5.0.sha256`。從已有的核准截圖目錄重建，或用可信案例包解開後含 `previews/` 的目錄代替 `.artifacts/review-01`。不同環境重新截圖可能無法符合既有核准值。
 
 ```sh
 python tools/build_cases.py build .artifacts/review-01
 python tools/build_cases.py verify .artifacts/review-01
 npm run test:packs
-npm run test:gallery -- dist/DesignWeave-cases-1.4.0
-npm run test:bundle -- dist/DesignWeave-cases-1.4.0.zip
+npm run test:gallery -- dist/DesignWeave-cases-1.5.0
+npm run test:bundle -- dist/DesignWeave-cases-1.5.0.zip
 ```
 
 ## 閱讀文件

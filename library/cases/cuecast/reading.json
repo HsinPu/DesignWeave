@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟導播台，先比對綠色 PVW 與紅色 PGM。"
+  },
+  "camera-ready": {
+    "anchor": "function select(i,slot=null)",
+    "how": "按 3 或選取鼓手，對照兩個監看的機位編號。"
+  },
+  "camera-live": {
+    "anchor": "async function take(fade)",
+    "how": "按直切，確認 PGM 與 PVW 的來源對調。"
+  },
+  "lower-title": {
+    "anchor": "$('#edit').onsubmit",
+    "how": "從字卡控制開啟編輯，修改曲名為「晚場」，套用後檢查字卡摘要。"
+  },
+  "program-feed": {
+    "anchor": "$('#outputLabel').textContent",
+    "how": "開啟播出監看，核對鼓手機位和已開啟的字卡。"
+  }
+}

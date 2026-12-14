@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 10,
+        "test": "gatehouse"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "gatehouse",
+    "images": {
+      "member-policy/1440x900.png": "b0f17bbc0c7180fdd6a263c3e42656109072880c5c17066e23c8f39575b2e280",
+      "member-policy/390x844.png": "b6274908047c52f9abfc45d5616cb03f81c5e2d1ac59122b30de72c04a0a8996",
+      "policy-log/1440x900.png": "22576287cd915ef326ac9bcf331356427bd88a29a36ffff2b2edb4eb8108ee92",
+      "policy-log/390x844.png": "e2630a04f35619f62b43b87eae0e4eedd2cbf81365e4f8f352dc41369f231b66",
+      "role-applied/1440x900.png": "57e74a2afa9141bd9f60ec34acafabff7c46e2ecd3f219fcb2137b36b495eda9",
+      "role-applied/390x844.png": "868e81f4bca40c2c8632a0cb43e7f0877a7c6497b3e71c7e2ea8917c3706b3b7",
+      "role-draft/1440x900.png": "02916477273d8da86b54b5a5d2bdb042a4a855ef3394b7556d8a60bee1fcb195",
+      "role-draft/390x844.png": "674ad62ad5ea1e3b1e3f471cc59470776487ea172ab96f579a72bc5f966f0774",
+      "start/1440x900.png": "f5b644c2eb24c3d5ca369265a3631f48871e2b099d9624b62d050243abd601b0",
+      "start/390x844.png": "a830db7e09d23728431662c4fc4f84a9fbcaa4397043b8b790d872424001cc9a"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "0532d6ce04f28f3ec9e73edb2272fc38b94a3b1ef45ae07b1b000763c449197b",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

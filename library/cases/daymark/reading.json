@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟週曆。電腦顯示五天，手機從 14 日開始逐日查看。"
+  },
+  "time-clash": {
+    "anchor": "function validate()",
+    "how": "新增「冬日試拍」，在 14 日 A 日光棚選 10 點，檢查衝突提示。"
+  },
+  "schedule-draft": {
+    "anchor": "function draw()",
+    "how": "選 11 點、一小時，儲存草稿，週曆右上角顯示一筆變更。"
+  },
+  "schedule-review": {
+    "anchor": "function review()",
+    "how": "開啟核對變更，檢視新增預約明細。"
+  },
+  "schedule-live": {
+    "anchor": "function published()",
+    "how": "按發布班表，核對版次和兩週總筆數，可列印班表。"
+  }
+}

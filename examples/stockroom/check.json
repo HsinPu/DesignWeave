@@ -1,0 +1,30 @@
+{
+  "files": ["examples/stockroom/index.html", "examples/stockroom/style.css", "examples/stockroom/app.js", "examples/stockroom/plates.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "stockroom",
+      "path": "examples/stockroom/index.html",
+      "see": [
+        "[data-page=\"home\"] h1"
+      ],
+      "steps": [
+        ["click", "[data-show=\"low\"]"],
+        ["text", "#matches", "顯示 2 / 4 項商品"],
+        ["click", "#arrival"],
+        ["fill", "[aria-label=\"山徑日用背包實收\"]", "4"],
+        ["fill", "[aria-label=\"山徑日用背包拒收\"]", "1"],
+        ["click", "[data-sku=\"BP-142\"] button"],
+        ["text", "#result", "山徑日用背包　實收 4 件、拒收 1 件，待收 11 件。"],
+        ["click", "[data-page=\"receive\"] .back"],
+        ["text", "#total", "95"],
+        ["text", "#pending", "23"],
+        ["text", "#matches", "顯示 1 / 4 項商品"],
+        ["click", "#items .soft"],
+        ["fill", "#actual", "7"],
+        ["click", "#audit button"],
+        ["text", "#ledger strong", "5 → 7"]
+      ]
+    }
+  ]
+}

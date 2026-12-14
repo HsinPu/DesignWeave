@@ -34,8 +34,14 @@ try{
   if(pack.cases.some(item=>item.id==='night-wave')){
     const ids=await $('.card').evaluateAll(cards=>cards.map(c=>c.dataset.case))
     if(ids.includes('aerfield')){
-      assert.deepEqual(ids.slice(0,8),['aerfield','hushform','portlane','margin','relay','signal','sunday','foldform'])
-      for(const [group,expected] of [['corporate',ids.slice(0,4)],['saas',ids.slice(4,8)]]){
+      const groups=[
+        ['corporate',['aerfield','hushform','portlane','margin']],
+        ['saas',['relay','signal','sunday','foldform']]
+      ]
+      if(ids.includes('cuecast'))groups.unshift(
+        ['production',['cuecast','cutline','takebook','mixroom']],
+        ['backoffice',['stockroom','daymark','gatehouse','pulsegrid']])
+      for(const [group,expected] of groups){
         await $('select[name=page]').selectOption(group)
         assert.deepEqual(await $('.card:visible').evaluateAll(cards=>cards.map(e=>e.dataset.case)),expected)
       }

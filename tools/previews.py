@@ -27,7 +27,7 @@ def render(rows, version):
         key = row["id"]
         group, style, _ = LOOKS[key]
         title = escape(row["title"])
-        visit = "開啟工作區" if group == "工作介面" else "進入網站"
+        visit = "開啟工作區" if group in {"工作介面", "影音製作", "後台管理"} else "進入網站"
         images = []
         for mode, label in NAMES.items():
             src = f'previews/{key}-{mode}.webp'

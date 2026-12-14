@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟剪輯台，比對時間碼和播放頭，素材庫可另選本機短片。"
+  },
+  "blade": {
+    "anchor": "function split()",
+    "how": "在初始位置按切割或 S，確認第二段已選取、總數增到五段。"
+  },
+  "clip-title": {
+    "anchor": "$('#edit').onsubmit",
+    "how": "在片段屬性輸入「向海走」，按套用片段。"
+  },
+  "clip-order": {
+    "anchor": "function move(delta)",
+    "how": "按往後移，在第三段檢查新字幕和總長。"
+  },
+  "edit-list": {
+    "anchor": "function download(extension,text)",
+    "how": "按匯出，檢查段數與片長，分別下載字幕和剪輯資料。"
+  }
+}

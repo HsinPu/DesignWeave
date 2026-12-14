@@ -41,7 +41,7 @@ h2{font-size:clamp(17px,1.4vw,21px);line-height:1.4;letter-spacing:-.025em}
 .shortcuts a{font-size:14px;color:var(--soft);display:flex;align-items:center;min-height:40px}
 .shortcuts a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
 .frame:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
-@media(max-width:1060px){.tools{flex-wrap:wrap;gap:12px}.groups button{padding-inline:10px}}
+@media(max-width:1210px){.tools{flex-wrap:wrap;gap:12px}.groups button{padding-inline:10px}}
 @media(max-width:900px){.open span{font-size:13px}.shortcuts{column-gap:14px}}
 @media(max-width:420px){.open{flex-wrap:wrap;gap:0 8px;padding-block:6px}.info .open span{font-size:13px}}
 .open:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
@@ -93,11 +93,10 @@ dialog::backdrop{background:#0e182ee3}
   [data-device=mobile] .shot{aspect-ratio:1.02}
   .frame{max-height:calc(94dvh - 148px)}
 }
-@media(max-width:560px){
-  .groups{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));border-block:1px solid var(--line);padding:4px 0;gap:2px}
-  .groups button:first-child{grid-row:span 2;padding-inline:11px}
+@media(max-width:680px){
+  .groups{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);padding:4px 0;gap:2px}
 }
-@media(max-width:360px){.groups button{font-size:13px;padding-inline:2px}.groups button:first-child{padding-inline:7px}.bar h2{font-size:15px}#index{font-size:14px}}
+@media(max-width:360px){.groups button{font-size:13px;padding-inline:2px}.bar h2{font-size:15px}#index{font-size:14px}}
 @media print{
   .tools,.open span,dialog{display:none!important}
   .grid{grid-template-columns:1fr 1fr;gap:14px}

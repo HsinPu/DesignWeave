@@ -1,0 +1,25 @@
+{
+  "files": ["examples/gatehouse/index.html", "examples/gatehouse/style.css", "examples/gatehouse/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "gatehouse",
+      "path": "examples/gatehouse/index.html",
+      "see": [
+        "[data-page=\"home\"] h1"
+      ],
+      "steps": [
+        ["click", "#matrix input[value=\"2-2\"]"],
+        ["checked", "#matrix input[value=\"2-1\"]", true],
+        ["text", "#diff", "2 項變更　·　影響 2 位成員"],
+        ["click", "#apply"],
+        ["text", "#diff", "已套用 2 項變更"],
+        ["click", "#as"],
+        ["text", "#allowed article:nth-child(3) strong", "檢視、編輯、發布"],
+        ["click", "header .brand"],
+        ["click", "[data-page=\"home\"] a[href=\"#audit\"]"],
+        ["text", "#history strong", "編輯　·　2 項變更"]
+      ]
+    }
+  ]
+}

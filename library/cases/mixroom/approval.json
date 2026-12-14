@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 13,
+        "test": "mixroom"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "mixroom",
+    "images": {
+      "beat-grid/1440x900.png": "93fa3455fda0b040f64c96ac55f4f29014697beb9fa1e91e1b08cbeb2fd653cf",
+      "beat-grid/390x844.png": "47ab0cf4dd162a2251daa58bfd520cccab582c4ce953bcfd7813e5d46d6201fe",
+      "mix-scene/1440x900.png": "858d627e102886c7bc45478b0f48986850b87a54cea23a9ea812ea2e08903599",
+      "mix-scene/390x844.png": "378f928381eb91f84cdebfc6aba754ea832ccbbfe00f910f57a93a66f38e267b",
+      "mix-wav/1440x900.png": "ee0543e990bf0c014c07abde3d1d502658b088f5a552f3d654dc2bdef39cd902",
+      "mix-wav/390x844.png": "ef6215e44f0a8f558ed192f2aaae8b0bce0fdcf23377e576cfc229391af63eef",
+      "solo-track/1440x900.png": "98acb587f6dcef09ebca5844110bc1bca9cc65656e8bc555001d05ff24df40d9",
+      "solo-track/390x844.png": "58783a26d70e3fd680b3131f1a4ff2582640c4e8b67ca72beedf4bbcffff6a55",
+      "start/1440x900.png": "6d063f485e5362eb2e754e895e09f9266aba03d50fdb6946bf4baee42bc9065e",
+      "start/390x844.png": "badb270178c63eb41903e39b86f3727519ddb648de6d31fd944ecf9e876753d8"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "dc88ed9c289792028f26815ca2f82f860fff0ad5208dbca3b667a71b2f09fea7",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

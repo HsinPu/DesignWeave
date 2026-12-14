@@ -1,0 +1,26 @@
+{
+  "files": ["examples/cutline/index.html", "examples/cutline/style.css", "examples/cutline/app.js", "examples/cutline/plates.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "cutline",
+      "path": "examples/cutline/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#split"],
+        ["value", "#start", "1.68"],
+        ["text", "#editing", "02 / 05"],
+        ["fill", "#caption", "向海走"],
+        ["click", "#edit button.primary"],
+        ["text", "#text", "向海走"],
+        ["click", "#later"],
+        ["text", "#total", "00:00:16:00"],
+        ["text", "#editing", "03 / 05"],
+        ["click", "#deliver"],
+        ["text", "#summary", "海岸線　／　5 段　·　5 條字幕　·　00:00:16:00　／　25 fps"]
+      ]
+    }
+  ]
+}

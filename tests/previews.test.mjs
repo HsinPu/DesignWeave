@@ -12,6 +12,14 @@ const linkTo = id => new URL(id + '/index.html', url).href
 
 test('featured sites are searchable by task in Chinese and English',async()=>{
   for (const [id,zh,en] of [
+    ['cuecast','導演台切換鏡位','video switcher switch camera'],
+    ['cutline','影片剪片與匯出字幕','video editor export subtitles'],
+    ['takebook','分鏡表與通告單','storyboard call sheet'],
+    ['mixroom','混音台匯出音訊','audio mixer export audio'],
+    ['stockroom','後臺管理的庫存管理與到貨驗收','inventory management receive goods'],
+    ['daymark','場地排程與時段衝突','weekly calendar booking conflict'],
+    ['gatehouse','角色權限矩陣和稽核記錄','permission matrix audit trail'],
+    ['pulsegrid','監控儀表板與告警認領','monitoring dashboard acknowledge alert'],
     ['aerfield','能源企業綠電試算與採購提案','electricity target and energy plan'],
     ['hushform','辦公艙規格比較與詢價單','office pods compare products and request quote'],
     ['portlane','海運查船期與貨態追蹤','vessel schedule and track shipment'],
@@ -34,6 +42,11 @@ test('featured sites are searchable by task in Chinese and English',async()=>{
       assert.equal(result.items[0].matched.length,2)
     }
   }
+  for(const [text,id] of [['導演台','cuecast'],['影片剪片','cutline'],['分鏡','takebook'],['混音台','mixroom'],
+    ['庫存管理','stockroom'],['場地排程','daymark'],['角色權限','gatehouse'],['服務監控','pulsegrid']]){
+    assert.equal((await lookup({text})).items[0]?.id,id,text)
+  }
+  assert.equal((await lookup({text:'後臺管理'})).status,'no-match')
   assert.equal((await lookup({text:'霓虹 普普風 山林攝影'})).status,'no-match')
 })
 
@@ -51,7 +64,7 @@ async function browserFor(t) {
   }
 }
 
-test('source gallery, README, mobile and desktop previews match the same 23 examples',async t=>{
+test('source gallery, README, mobile and desktop previews match the same 31 examples',async t=>{
   const open=await browserFor(t)
   const page=await open()
   await page.goto(url)
@@ -59,10 +72,11 @@ test('source gallery, README, mobile and desktop previews match the same 23 exam
   const catalog=JSON.parse(await readFile('skills/designweave/assets/cases.json','utf8'))
   const readme=await readFile('README.md','utf8')
   const ids=await $('article').evaluateAll(cards=>cards.map(el=>el.dataset.case))
-  assert.equal(ids.length,23)
-  assert.deepEqual(ids.slice(0,8),['aerfield','hushform','portlane','margin','relay','signal','sunday','foldform'])
-  assert.deepEqual(ids.slice(8,12),['tavola','wild-coast','forma','paper-isle'])
-  assert.deepEqual(ids.slice(12,15),featured)
+  assert.equal(ids.length,31)
+  assert.deepEqual(ids.slice(0,8),['cuecast','cutline','takebook','mixroom','stockroom','daymark','gatehouse','pulsegrid'])
+  assert.deepEqual(ids.slice(8,16),['aerfield','hushform','portlane','margin','relay','signal','sunday','foldform'])
+  assert.deepEqual(ids.slice(16,20),['tavola','wild-coast','forma','paper-isle'])
+  assert.deepEqual(ids.slice(20,23),featured)
   assert.deepEqual(ids.toSorted(),catalog.entries.map(e=>e.id).toSorted())
   assert.equal(await $('article .swatches circle').count(),ids.length*3)
   for (const id of ids) {
@@ -124,13 +138,19 @@ test('source gallery, README, mobile and desktop previews match the same 23 exam
   assert.ok(await plain.locator('.tools').isHidden())
 })
 
-test('mobile gallery preserves business filters and recognizes previous links',async t=>{
+test('mobile gallery preserves production, admin and business filters and recognizes previous links',async t=>{
   const open=await browserFor(t)
   const page=await open({viewport:{width:320,height:740}})
   const cases=()=>page.locator('article:visible').evaluateAll(cards=>cards.map(c=>c.dataset.case))
   await page.goto(url+'#device=mobile&group='+encodeURIComponent('本期新作'))
   assert.deepEqual(await cases(),['tavola','wild-coast','forma','paper-isle'])
+  await page.locator('article:visible .shot').first().click()
+  await page.goto(url+'#device=mobile&group='+encodeURIComponent('後臺管理'))
+  await page.locator('dialog').waitFor({state:'hidden'})
+  assert.deepEqual(await cases(),['stockroom','daymark','gatehouse','pulsegrid'])
   for(const [group,expected] of [
+    ['影音製作',['cuecast','cutline','takebook','mixroom']],
+    ['後台管理',['stockroom','daymark','gatehouse','pulsegrid']],
     ['企業官網',['aerfield','hushform','portlane','margin']],
     ['SaaS',['relay','signal','sunday','foldform']]
   ]){

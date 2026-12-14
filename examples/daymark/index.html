@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Daymark · 場地排程</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Daymark 場地排程 首頁"><span class="logo"><svg aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM3 10h18M8 3v4m8-4v4"/></svg></span>Daymark</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">場地週曆</a>
+      <a href="#edit">預約編輯</a>
+      <a href="#review">發布前核對</a>
+      <a href="#published">公開班表</a>
+    </nav>
+    <a class="primary" id="new" href="#edit"><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>新增預約</a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="top row"><h1>場地排程</h1><span class="tag">光間攝影棚</span>
+        <a href="#review" class="action" id="review">核對變更</a>
+      </div>
+      <div class="desk">
+        <aside>
+          <h2>2026 年 12 月</h2>
+          <div class="month" id="month" aria-label="十二月，可預約日期為 14 至 18 日、21 至 25 日"></div>
+          <div class="rooms">
+            <h2>攝影空間</h2><div id="rooms"></div>
+          </div>
+          <a class="team" href="#published"><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 21v-2a5 5 0 0 0-10 0v2m9-14a4 4 0 1 1-8 0 4 4 0 1 1 8 0m4-3a4 4 0 0 1 0 7m1 3a5 5 0 0 1 6 5v2"/></svg>查看公開班表 <svg aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        </aside>
+        <div class="board">
+          <div class="row controls"><button id="prev" class="arrow" aria-label="上一週"><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></svg></button>
+            <h2 id="week"></h2><button id="next" class="arrow" aria-label="下一週"><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+            <span id="count"></span>
+          </div>
+          <div class="days" id="days"></div>
+          <div class="plan"><div id="hours"></div><div id="events"></div></div>
+          <p id="hint">點選預約以調整時間，點選空白時段新增預約。</p>
+        </div>
+      </div>
+    </section>
+    <section data-page="edit" data-title="預約編輯" hidden class="narrow">
+      <a class="back" href="#home"><svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></svg>場地週曆</a><h1 id="editTitle">新增預約</h1>
+      <form id="booking">
+        <label class="wide">拍攝名稱<input id="name" required maxlength="24" placeholder="例　咖啡形象照"></label>
+        <label>場地<select id="room"></select></label><label>日期<select id="date"></select></label>
+        <label>開始時間<select id="time"></select></label><label>預約時數<select id="length"></select></label>
+        <p class="wide" role="status" id="availability"></p>
+        <div class="wide row"><button type="submit" class="primary">儲存草稿</button><a href="#home" class="action">返回</a>
+          <button type="button" id="cancel" class="danger">取消預約</button>
+        </div>
+      </form>
+      <p class="note">同一空間不可重疊預約。儲存後，請從場地週曆前往「核對變更」發布。</p>
+    </section>
+    <section data-page="review" data-title="發布前核對" hidden class="narrow">
+      <a class="back" href="#home"><svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></svg>場地週曆</a>
+      <div class="row top"><h1>發布前核對</h1><span id="diff"></span></div>
+      <p>所有空間與兩週的變更將一起更新至本頁的公開班表。</p>
+      <div id="changes"></div>
+      <div class="row"><button id="publish" class="primary">發布班表</button><button class="action" id="restore">還原全部草稿</button><a class="action" href="#published">查看已發布</a></div>
+    </section>
+    <section data-page="published" data-title="公開班表" hidden class="narrow">
+      <a class="back no-print" href="#home"><svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></svg>場地週曆</a>
+      <div class="top row"><h1>光間攝影棚</h1><button class="action" data-print>列印班表</button></div>
+      <p id="edition"></p><div id="bookings"></div>
+    </section>
+  </main>
+  <footer><span>光間攝影棚　／　臺北時間 UTC+8　·　班表只在本頁模擬發布</span><a href="#home">回到場地週曆 ↑</a></footer>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 15,
+        "test": "stockroom"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "stockroom",
+    "images": {
+      "after-stock/1440x900.png": "3ab52073bbaba69c07cbf86627838a5acca8f2bca644c8985e86031a6f6dff78",
+      "after-stock/390x844.png": "62115f08153ca71cb98bd1420d2495f3e06560865f954d2f5b139450690c3bc6",
+      "below-stock/1440x900.png": "3b256adc97f3118c58bbdc4a87fd21f5d50b10e4d4d0dcdd296cb2d5f6cba8ce",
+      "below-stock/390x844.png": "3e8ec15fb84efcd78ff3af9444fcd25b975e6a473b95f3d68cc044c541ad71a2",
+      "partial-stock/1440x900.png": "39e1b8d4635d7264631feb69b4b5d1674e02400fc75c3f4b9b739cf19bc9b41a",
+      "partial-stock/390x844.png": "9b051201e45bf12999485e59c326b46f7bba34ce7d54230b1e09aa3efb3de63d",
+      "start/1440x900.png": "ef176972efe4ac0d5aa18e67fae8e9f72d83ff36f93198a700738a249e4a7bab",
+      "start/390x844.png": "d33c5025727af40bcb08a7b89107fc8234e74bf5e8d2ade4b7d021dfd0a07b66",
+      "stock-audit/1440x900.png": "1c720cfb5941ad3a10d524ca7064de571e4600c9014677bfbb882ba07f178832",
+      "stock-audit/390x844.png": "9cf118c9f50f27eb716b010c20554b237b788c04e7446ccd7dc42fc61e5a32c3"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "aae6bff96069ec431c785707615b96719fb82f980837ad722479e299815d708f",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

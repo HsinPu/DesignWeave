@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 12,
+        "test": "takebook"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "takebook",
+    "images": {
+      "call-sheet/1440x900.png": "accd6730f342cf9df0bedf564045b14c95958d848152667510e43e093a528b36",
+      "call-sheet/390x844.png": "25a859059dd638e576a5f3ff7f9165db51eb2057ece0a2874726593915f726cf",
+      "shot-done/1440x900.png": "345bf1c0f9be49f2a6c0adaf3ef005715f069d3a1d125341a262fe237ad019da",
+      "shot-done/390x844.png": "5dda1e4c3f034b236c05d9a3d44e862076284f4118ffbc5409dc2b11fd55d7b7",
+      "shot-length/1440x900.png": "d2071e86bc6b02018e36693777cbfa63211d68f50bb32d9435ef0a764ffc0999",
+      "shot-length/390x844.png": "22f8174c8859cca5b954dc6da898b02b74edc60c37163834bf01e7fe17b0b221",
+      "shot-open/1440x900.png": "d5f0d056e876122c95192990852cc24e97ec575026650ea8823294ef587707c2",
+      "shot-open/390x844.png": "90d8e94920b454c3c5c6e33c45304cd75ed7073941a0f795ca1ec57bcb354775",
+      "start/1440x900.png": "8b883e5320ac4be1fa358459c410c70dceba8a202b102c455d7a907871188cbc",
+      "start/390x844.png": "a11b7e12206df02b524eb326b7532fb1534ff8ce4b78bd5cbdebee4ac9835bcb"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "112a761481d5365767c93e1600f70c7a1976c1ba990a4c682c28b46185a37fb1",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

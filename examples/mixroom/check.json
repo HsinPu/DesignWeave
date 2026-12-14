@@ -1,0 +1,28 @@
+{
+  "files": ["examples/mixroom/index.html", "examples/mixroom/style.css", "examples/mixroom/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "mixroom",
+      "path": "examples/mixroom/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#ch0 .solo"],
+        ["text", "#heard", "1 軌可聽"],
+        ["click", "aside a[href=\"#pattern\"]"],
+        ["select", "#bpm", "120"],
+        ["click", "#steps article:first-child .pads button:nth-child(2)"],
+        ["attribute", "#steps article:first-child .pads button:nth-child(2)", "aria-pressed", "true"],
+        ["click", "[data-page=\"pattern\"] .accent"],
+        ["click", "aside a[href=\"#scenes\"]"],
+        ["click", "#banks article:first-child button:first-of-type"],
+        ["text", "#recall", "已儲存快照 A"],
+        ["click", "header .export"],
+        ["text", "#tracks", "輸出軌道　鼓組"],
+        ["text", "#settings", "120 BPM　·　8 秒　·　32 kHz　·　16-bit WAV"]
+      ]
+    }
+  ]
+}

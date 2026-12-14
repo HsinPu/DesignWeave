@@ -9,6 +9,14 @@ else:
 
 LABELS = {"layout": "版面", "reason": "取捨", "type": "字體", "palette": "配色", "spacing": "間距", "motion": "動效"}
 TITLES = {
+    "camera-ready": "預選機位", "camera-live": "直切播出", "lower-title": "套用字卡", "program-feed": "監看輸出",
+    "blade": "分割片段", "clip-title": "編輯字幕", "clip-order": "調整順序", "edit-list": "匯出剪輯單",
+    "shot-length": "分鏡秒數", "shot-done": "標記已拍", "shot-open": "只看待拍", "call-sheet": "列印通告",
+    "solo-track": "獨聽鼓組", "beat-grid": "切換節奏", "mix-scene": "混音快照", "mix-wav": "WAV 輸出",
+    "below-stock": "安全量篩選", "partial-stock": "分批驗收", "after-stock": "核對存量", "stock-audit": "盤點異動",
+    "time-clash": "時段衝突", "schedule-draft": "排程草稿", "schedule-review": "核對預約", "schedule-live": "發布班表",
+    "role-draft": "權限連動", "role-applied": "套用權限", "member-policy": "成員視角", "policy-log": "權限稽核",
+    "service-window": "監控時窗", "alert-detail": "告警明細", "alert-ack": "認領告警", "alert-closed": "告警結案",
     "sites": "場址篩選", "profile": "場址介紹", "target": "用電試算", "plan": "綠電提案",
     "range": "產品選型", "model": "型號明細", "compare": "規格比較", "quote": "詢價單",
     "late": "查無航班", "schedule": "船期表", "sailing-list": "我的航程", "parcel": "貨態追蹤",

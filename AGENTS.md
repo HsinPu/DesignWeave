@@ -21,5 +21,7 @@
 - 原作 WebP 限各案的 hero.webp 與 plates.webp，逐檔填來源。以 tools/looks.py 維護兩種圖庫的順序、風格、代表色與可直接開啟的內頁。從已核准的初始截圖執行 `python tools/previews.py build <截圖目錄>` 產生 examples/index.html、桌機和手機 WebP 與清單。同步 README 預覽，執行 `npm run check:previews`。勿將圖檔裝進精簡 Skill。輕量網站集由 tools/release.py 建置，解壓後可設 DESIGNWEAVE_TEST_SITES 為該目錄，再執行 `node --test tests/sites.test.mjs`。
 - `library/catalog.json` 管理目錄版本與撤回清單。發布新內容前升目錄版，執行 `python tools/catalog.py` 編目，再以 `npm run check:catalog` 驗證。切勿手改 Skill 的 cases.json 或鎖檔。
 - 透過 reading.json 指定原始碼片段及重現步驟。案例包先以 tools/build_cases.py preview 產生，通過 tests/gallery.mjs 後再 seal。審查 tools/pack-trust.json 和技能的 cases-lock.json，切勿信任包內自述的來源。build 與 verify 不得改寫信任清單。管理工具測試使用臨時專案。
+- 新增工作區後測試單獨開啟的內頁、手機操作與回到圖鑑的分類。匯出功能須實際讀回檔案，比對時間、內容或聲道。用合成片段測試本機匯入，避免將私有素材放入發布清單。
+- 詞表新增鍵值前比對現有別名與分類。既有詞義不變時保留 semanticVersion。案例包容量由 tools/cases.py 統一定義，新增截圖後先量測封裝前後大小，再以建置和安裝測試核對限制。
 - 以 `npm run bench:cases` 重跑凍結查詢。評測檔、標註和基準不得進入技能或案例包。不按測試題反向調詞。圖庫測試靠案例身分定位，避免依賴展出順序。
 - M10 的模型試驗在 benchmarks/design/。提示、評分和匿名評閱分開，固定條件不按結果修改。只在可用的本機服務明確執行生成。日常驗收執行 `npm run bench:design` 重算已存分數，不需要也不會呼叫模型。憑證、原始對話、逐次圖片及原始產物留在 Git 之外。

@@ -34,6 +34,13 @@
       "indexSha256": "828f6838b1618cb03765b8f3b3efb9585eca00f70c012a8585da031309f6ac6b",
       "manifestSha256": "da0a962212b69d9a532df0bb19f0c1fb168afb74672b4017e7d756d96b3ab2dd",
       "packId": "designweave-core"
+    },
+    {
+      "archiveSha256": "a07770e0ba78568316d57825a5b738a0b3d0d31d0aa7c9d4b30ee6e206c0d9b9",
+      "catalogVersion": "1.5.0",
+      "indexSha256": "c61c5948ad00d98f035fb4374f0d9005fda5845516560f0cc06c47819c35f407",
+      "manifestSha256": "34b8f0665ac80292f99267b6d8a57f1012a6b14951dd93865474f036c9f5813a",
+      "packId": "designweave-core"
     }
   ],
   "revoked": []

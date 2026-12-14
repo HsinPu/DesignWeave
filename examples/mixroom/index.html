@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mixroom · 四軌混音台</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Mixroom 四軌混音台 首頁"><svg aria-hidden="true" width="32" height="28" viewBox="0 0 32 28" stroke="#ff7136" stroke-width="4"><path d="M3 8v12m7-19v26m7-21v16M24 3v22m6-15v8"/></svg>Mixroom</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">混音台</a>
+      <a href="#pattern">步進編曲</a>
+      <a href="#scenes">混音快照</a>
+      <a href="#bounce">輸出</a>
+    </nav>
+    <a class="export" href="#bounce"><svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> WAV</a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <div data-page="home">
+      <div class="top">
+        <div><small>TAPE 04　/　SESSION</small><h1>午夜電台 <i>Midnight FM</i></h1></div>
+        <div id="lcd"><span id="beat">01.01</span><b id="tempo">96 BPM</b><span>4 / 4</span></div>
+        <div class="row">
+          <button id="play"><svg aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/></svg><span>播放</span></button>
+          <button id="stop" aria-label="停止並回到開頭"><i></i> 停止</button>
+        </div>
+      </div>
+      <p role="alert" id="error"></p>
+      <div class="desk">
+        <div id="strips"></div>
+        <aside>
+          <div class="row"><b>主輸出</b><small>MASTER</small></div>
+          <div id="masterScope"></div>
+          <label>總音量　<output id="level"></output><input id="master" aria-label="總音量" type="range" min="0" max="100" value="75"></label>
+          <p id="heard" role="status"></p>
+          <div class="rule"></div>
+          <a href="#pattern">調整步進節奏 <svg aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+          <a href="#scenes">儲存混音快照 <svg aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+          <button id="clear">取消所有獨聽和靜音</button>
+        </aside>
+      </div>
+      <div class="legend"><span><b>M</b>　靜音優先</span><span><b>S</b>　可同時獨聽多軌</span><span>推桿上方為單軌設定，播放時電平燈跟隨聲音。</span></div>
+    </div>
+    <section class="page" data-page="pattern" data-title="步進編曲" hidden>
+      <small>STEP SEQUENCER　／　16 STEPS</small><h1>步進編曲</h1>
+      <p>每格一拍，共四小節。開關音符後，主畫面和輸出會使用新的編排。</p>
+      <label>速度 <select id="bpm"><option>80</option><option selected>96</option><option>120</option></select> BPM</label>
+      <div id="steps"></div>
+      <div class="row"><a class="accent" href="#home">回混音台試聽</a><button id="original">還原節奏</button></div>
+    </section>
+    <section class="page" data-page="scenes" data-title="混音快照" hidden>
+      <small>SNAPSHOTS</small><h1>混音快照</h1>
+      <p>兩組快照分別記住軌道、推桿、聲像、節奏與速度。本機預覽重新整理後會重設。</p>
+      <div id="banks"></div><p id="recall" role="status"></p>
+      <a class="accent" href="#home">回混音台</a>
+    </section>
+    <section class="page" data-page="bounce" data-title="輸出 WAV" hidden>
+      <small>STEREO MIX　／　16 BIT</small><h1>輸出混音</h1>
+      <div id="wave"></div>
+      <p id="settings"></p><p id="tracks"></p>
+      <div class="row"><button class="accent" id="save">下載 WAV <svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></button><a href="#home">繼續調整</a></div>
+      <p>按目前設定輸出一個完整循環。沒有可聽軌道時，先回混音台打開音量或解除靜音。</p>
+    </section>
+  </main>
+  <footer><span>本機合成器　／　四軌原創循環，按播放才會發聲。切換頁面會停止播放。</span><a href="#home">回到混音台 ↑</a></footer>
+</body>
+</html>

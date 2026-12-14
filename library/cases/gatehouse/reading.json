@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟編輯角色，對照四種資源與三種動作。"
+  },
+  "role-draft": {
+    "anchor": "function sync()",
+    "how": "在編輯角色勾選「頁面 · 發布」，檢查同列的編輯勾選和影響人數。"
+  },
+  "role-applied": {
+    "anchor": "$('apply').onclick",
+    "how": "按套用變更，檢查頁尾確認訊息。"
+  },
+  "member-policy": {
+    "anchor": "function preview()",
+    "how": "按預覽權限，核對成員與頁面的可用動作。"
+  },
+  "policy-log": {
+    "anchor": "function history()",
+    "how": "從頁首品牌回到角色與權限，再檢查異動記錄。"
+  }
+}

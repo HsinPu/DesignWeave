@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "對照總覽指標與下方各列的現有量、待收貨和安全量。"
+  },
+  "below-stock": {
+    "anchor": "function list()",
+    "how": "按低庫存，確認搜尋列下方剩兩項。"
+  },
+  "partial-stock": {
+    "anchor": "form.onsubmit=e=>",
+    "how": "進入到貨驗收，將背包的實收填 4、拒收填 1，確認驗收。"
+  },
+  "after-stock": {
+    "anchor": "function sync()",
+    "how": "返回總覽，保留低庫存篩選，核對 95 件現有與 23 件待收。"
+  },
+  "stock-audit": {
+    "anchor": "$('#audit').onsubmit",
+    "how": "點擊霧白營燈的盤點，輸入實際數量 7 後送出。"
+  }
+}

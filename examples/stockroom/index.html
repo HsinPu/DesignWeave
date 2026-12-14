@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Stockroom · 山集庫存管理</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Stockroom 山集庫存管理 首頁"><svg aria-hidden="true" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5zM2 7v10l10 5 10-5V7M12 12v10M7 4.5l10 5"/></svg>Stockroom</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home"><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>庫存總覽</a>
+      <a href="#receive"><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5zM2 7v10l10 5 10-5V7M12 12v10M7 4.5l10 5"/></svg>到貨驗收</a>
+      <a href="#count"><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg>盤點作業</a>
+      <a href="#orders"><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>補貨單</a>
+      <a href="#history"><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 7v5l4 2M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0"/></svg>異動紀錄</a>
+    </nav>
+    <span class="store"><b>山</b> 山集選品<span>台北倉</span></span>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <div class="crumb"><svg aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5zM2 7v10l10 5 10-5V7M12 12v10M7 4.5l10 5"/></svg> 山集選品　/　台北倉　/　<span>庫存管理</span></div>
+    <div data-page="home">
+      <div class="row top"><h1>庫存總覽</h1><a href="#receive" class="primary" id="arrival"><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> 到貨驗收</a></div>
+      <div id="metrics">
+        <a data-view="all" href="#home">現有庫存 <span id="total"></span><small>4 項商品</small></a>
+        <a data-view="in" href="#home">到貨待收 <span id="pending"></span><small id="due"></small></a>
+        <a data-view="low" href="#home">低於安全量 <span id="low"></span><small>查看補貨需求 ↗</small></a>
+        <a href="#history">今日異動 <span id="events"></span><small>查看庫存紀錄 ↗</small></a>
+      </div>
+      <div class="panel">
+        <div class="row toolbar">
+          <div class="row filter"><button data-show="all">全部</button><button data-show="low">低庫存</button><button data-show="in">待收貨</button></div>
+          <label class="search"><svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M17 17l5 5M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 1 1-15 0"/></svg><input type="search" id="q" placeholder="搜尋品名或 SKU" aria-label="搜尋品名或 SKU"></label>
+        </div>
+        <table>
+          <thead><tr><th>商品</th><th>現有量</th><th>待收貨</th><th>安全量</th><th>狀態</th><th>作業</th></tr></thead>
+          <tbody id="items"></tbody>
+        </table>
+        <p id="empty" hidden>沒有符合的商品。 <button id="reset">清除篩選</button></p>
+        <div class="row bottom"><span id="matches" role="status"></span><a href="#orders">建立補貨單 <svg aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+      </div>
+    </div>
+    <section class="page" data-page="receive" data-title="到貨驗收" hidden>
+      <h1>到貨驗收</h1><p>只將實收良品計入庫存。可分批驗收，拒收數量會從待收貨扣除。</p>
+      <div id="receiving"></div>
+      <p id="result" role="status"></p>
+      <a href="#home" class="back">← 返回庫存總覽</a>　<a href="#history">查看異動紀錄</a>
+    </section>
+    <section class="page" data-page="count" data-title="盤點作業" hidden>
+      <h1>盤點作業</h1>
+      <form class="panel form" id="audit">
+        <label>盤點品項<select id="sku"></select></label>
+        <div class="row detail"><div id="product"></div><strong id="book"></strong></div>
+        <label>實際數量<input id="actual" type="number" min="0" max="9999" required></label>
+        <label>盤點原因<select id="reason"><option>例行盤點</option><option>陳列損耗</option><option>退回入庫</option></select></label>
+        <p id="delta"></p><button class="primary">確認調整</button>
+      </form>
+      <a href="#home">← 取消並返回</a>
+    </section>
+    <section class="page" data-page="orders" data-title="補貨單" hidden>
+      <div class="row top"><h1>建立補貨單</h1><button id="suggest">帶入建議量</button></div>
+      <p>每項以安全量的兩倍為目標，扣除現有與待收貨數量。可調整建議值。</p>
+      <form class="panel form" id="order"><div id="lines"></div><p id="orderSum" role="status"></p><button class="primary">建立模擬入庫單</button></form>
+      <a href="#home">← 返回總覽</a>
+    </section>
+    <section class="page" data-page="history" data-title="異動紀錄" hidden>
+      <div class="row top"><h1>異動紀錄</h1><label>商品 <select id="by"><option value="">全部品項</option></select></label></div>
+      <p>依作業順序排列，最新一筆在上方。</p><div id="ledger" class="panel"></div>
+      <a href="#home">← 返回總覽</a>
+    </section>
+  </main>
+  <footer><span>台北倉　·　單倉庫存示範，操作不會送出採購。</span><a href="#home">回到庫存總覽 ↑</a></footer>
+</body>
+</html>

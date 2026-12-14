@@ -1,0 +1,135 @@
+{
+  "avoidWhen": "需要自動生成新分鏡、多人即時同步或發送正式通告。",
+  "check": "check.json",
+  "design": {
+    "layout": "四幅連貫的分鏡圖與鏡頭編輯欄並排，拍攝清單和通告單獨立展開。",
+    "motion": "保存秒數後重算總長，順序預演依個別鏡頭時間換格。",
+    "palette": "奶油紙面上以深墨線條、紅傘和鈷藍選框分出圖像與操作。",
+    "reason": "鏡號固定，移動位置時不改變原鏡號，方便場記追蹤同一鏡。",
+    "spacing": "寬版依序排四個畫格，窄版換列，通告依鏡次保留欄位名稱。",
+    "type": "章節編號用襯線字，景別與秒數用短標籤。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "storyboard-planner",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "plates.webp"
+  ],
+  "id": "takebook",
+  "industry": "film-set",
+  "locale": "zh-Hant-TW",
+  "page": "production",
+  "rights": {
+    "credits": [
+      "plates.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "四張分鏡從月台等候到列車進站，初始總長 17 秒。",
+      "id": "start",
+      "patterns": [
+        "paper-board"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "takebook"
+    },
+    {
+      "actions": [
+        "edit-shot"
+      ],
+      "assert": [
+        "text",
+        "#total",
+        "04 鏡　／　共 20 秒"
+      ],
+      "expect": "將第二鏡改為七秒後，全段預計 20 秒。",
+      "id": "shot-length",
+      "patterns": [
+        "timed-shots"
+      ],
+      "source": "app.js",
+      "step": 5,
+      "test": "takebook"
+    },
+    {
+      "actions": [
+        "track-shots"
+      ],
+      "assert": [
+        "text",
+        "#progress",
+        "1 / 4 鏡已拍"
+      ],
+      "expect": "拍攝進度從零更新為四鏡完成一鏡。",
+      "id": "shot-done",
+      "patterns": [
+        "shot-checklist"
+      ],
+      "source": "app.js",
+      "step": 8,
+      "test": "takebook"
+    },
+    {
+      "actions": [
+        "pending-shots"
+      ],
+      "assert": [
+        "count",
+        "#tasks article",
+        3
+      ],
+      "expect": "開啟只顯示待拍後，剩餘三鏡。",
+      "id": "shot-open",
+      "patterns": [
+        "unfinished-filter"
+      ],
+      "source": "app.js",
+      "step": 10,
+      "test": "takebook"
+    },
+    {
+      "actions": [
+        "print-sheet"
+      ],
+      "assert": [
+        "text",
+        "#summary",
+        "1 / 4 鏡已拍　·　成片預計 20 秒"
+      ],
+      "expect": "通告單含已拍進度、更新後的預計總長與四個鏡頭。",
+      "id": "call-sheet",
+      "patterns": [
+        "printable-call"
+      ],
+      "source": "app.js",
+      "step": 12,
+      "test": "takebook"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "warm",
+    "illustrated",
+    "editorial"
+  ],
+  "task": "調整分鏡秒數、勾選已拍鏡頭，篩出待拍清單，將進度與片長帶入通告單。",
+  "title": "Takebook・導演分鏡本",
+  "useWhen": "導演與場記需要用分鏡圖討論景別、順序、預演節奏和拍攝進度。",
+  "version": "1.0.0"
+}

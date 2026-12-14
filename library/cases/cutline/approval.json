@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 11,
+        "test": "cutline"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "cutline",
+    "images": {
+      "blade/1440x900.png": "b42ba3832691a77e932d5e9d0ed6191c806720419aa3d2590f8886d94e0a6677",
+      "blade/390x844.png": "386b15dae363c7249aff2f456a99f8b0a6752d6380c0cf5d962283018443214a",
+      "clip-order/1440x900.png": "8b8342e7ab52a231906ff2cbd8474d747bbfc47bc1629871b95f0b89a3ef2f1a",
+      "clip-order/390x844.png": "6235db0ecc15a6985bf18aa6db6da1dc0e91a29055ed629ca7b6e99a20738df2",
+      "clip-title/1440x900.png": "a3246cdfe68a495643d9d93d0ea75f1309f5c41f5df96ab922490ca34c3467bd",
+      "clip-title/390x844.png": "658020b44d8df56e9efd086e14fa434b46951137b27061af616d8d8397681c68",
+      "edit-list/1440x900.png": "063099844f1a0033fe1b97901dc755d15ebed7e6654b849a56a08ffc0a5dc536",
+      "edit-list/390x844.png": "6e33c7943c359549877396752163d5ebfa72607d9bdfae52ead92884b6aa9514",
+      "start/1440x900.png": "5e1f9f4f8aeaf088f9bb19e9f851485a120ce10c231cc6da9a7893dd54087b1f",
+      "start/390x844.png": "b6556154da85eb2d40586f4088022105d74a13d3d5dd650a71cc3bc3bc35a90d"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "a9a792743835ca86f29507cc01c56cc3507dbe413a510c2e5dad6e9ad981e07a",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

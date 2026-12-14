@@ -1,0 +1,27 @@
+{
+  "files": ["examples/cuecast/index.html", "examples/cuecast/style.css", "examples/cuecast/app.js", "examples/cuecast/plates.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "cuecast",
+      "path": "examples/cuecast/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#sources button:nth-child(3)"],
+        ["text", "#pg", "CAM 02　全景"],
+        ["text", "#pv", "CAM 03　鼓手"],
+        ["click", "#cut"],
+        ["text", "#pv", "CAM 02　全景"],
+        ["text", "#pg", "CAM 03　鼓手"],
+        ["click", "aside a[href=\"#graphics\"]"],
+        ["fill", "#song", "晚場"],
+        ["click", "#edit button.primary"],
+        ["text", "#caption", "理空樂團 ／ 晚場"],
+        ["click", "header a[href=\"#output\"]"],
+        ["text", "#outputLabel", "CAM 03　鼓手　·　字卡開啟"]
+      ]
+    }
+  ]
+}

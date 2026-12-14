@@ -1,0 +1,135 @@
+{
+  "avoidWhen": "需要擷取攝影機、傳送串流或連接硬體導播機。",
+  "check": "check.json",
+  "design": {
+    "layout": "預覽與播出監看並排，下方四機位，右欄集中轉場、字卡和流程。",
+    "motion": "直切互換兩個監看來源，混合依毫秒設定淡入，減少動態時直接替換。",
+    "palette": "炭黑桌面搭螢光黃，預覽綠、播出紅，補上 PVW 與 PGM。",
+    "reason": "鏡位選錯時仍可先修正，只有執行轉場才影響模擬輸出。",
+    "spacing": "手機保留雙監看，鏡位分兩排，控制鍵移到下方。",
+    "type": "等寬時間碼搭配中英短標，機位有編號和名稱。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "live-switcher",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "plates.webp"
+  ],
+  "id": "cuecast",
+  "industry": "broadcast",
+  "locale": "zh-Hant-TW",
+  "page": "production",
+  "rights": {
+    "credits": [
+      "plates.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "預覽是主唱特寫，播出是全景。",
+      "id": "start",
+      "patterns": [
+        "preview-program"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "cuecast"
+    },
+    {
+      "actions": [
+        "cue-camera"
+      ],
+      "assert": [
+        "text",
+        "#pv",
+        "CAM 03　鼓手"
+      ],
+      "expect": "第三機位進入預覽，播出維持第二機位。",
+      "id": "camera-ready",
+      "patterns": [
+        "source-bus"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "cuecast"
+    },
+    {
+      "actions": [
+        "switch-program"
+      ],
+      "assert": [
+        "text",
+        "#pg",
+        "CAM 03　鼓手"
+      ],
+      "expect": "執行直切之後，原本的全景退回預覽，播出改為鼓手。",
+      "id": "camera-live",
+      "patterns": [
+        "take-transition"
+      ],
+      "source": "app.js",
+      "step": 6,
+      "test": "cuecast"
+    },
+    {
+      "actions": [
+        "lower-third"
+      ],
+      "assert": [
+        "text",
+        "#caption",
+        "理空樂團 ／ 晚場"
+      ],
+      "expect": "將藝人與曲名套用到目前節目，保留原來機位。",
+      "id": "lower-title",
+      "patterns": [
+        "overlay-proof"
+      ],
+      "source": "app.js",
+      "step": 10,
+      "test": "cuecast"
+    },
+    {
+      "actions": [
+        "check-feed"
+      ],
+      "assert": [
+        "text",
+        "#outputLabel",
+        "CAM 03　鼓手　·　字卡開啟"
+      ],
+      "expect": "輸出頁只顯示播出畫面、節目字卡與狀態。",
+      "id": "program-feed",
+      "patterns": [
+        "clean-monitor"
+      ],
+      "source": "app.js",
+      "step": 12,
+      "test": "cuecast"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "dark",
+    "dense",
+    "split"
+  ],
+  "task": "在雙監看視窗選擇機位、直切播出、修改節目字卡，再檢視單獨的輸出畫面。",
+  "title": "Cuecast・現場導播台",
+  "useWhen": "需要分開預覽、播出與下一個節目提示，讓導播能排練切換順序。",
+  "version": "1.0.0"
+}

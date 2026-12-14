@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cuecast · 現場導播台</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Cuecast 現場導播台 首頁"><svg aria-hidden="true" width="29" height="29" viewBox="0 0 30 30"><rect width="30" height="30" rx="7" fill="#e5fa75"/><path fill="#121419" d="M6 10q0-3 3-3h9v16H9q-3 0-3-3zm14 2 5-4v14l-5-4z"/></svg>Cuecast</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">導播台</a>
+      <a href="#rundown">節目流程</a>
+      <a href="#graphics">字卡編輯</a>
+      <a href="#history">切換紀錄</a>
+    </nav>
+    <a class="monitor" href="#output"><svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg> 播出監看</a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <div data-page="home">
+      <div class="strip">
+        <h1>夜航現場 <span>/　Studio A</span></h1>
+        <div class="row"><span class="badge">● 彩排</span><time id="clock">00:00:00</time><button id="timer" aria-pressed="false">開始計時</button></div>
+      </div>
+      <div class="studio">
+        <div class="deck">
+          <div class="pair">
+            <section class="screen pre">
+              <h2><strong>PVW</strong> 預覽 <span id="pv"></span></h2>
+              <div class="frame" id="preview"></div>
+            </section>
+            <section class="screen pgm">
+              <h2><strong>PGM</strong> 播出 <span id="pg"></span></h2>
+              <div class="frame" id="program"></div>
+            </section>
+          </div>
+          <div class="row bar"><h2>訊號來源</h2><small>選取鏡位送往預覽</small></div>
+          <div id="sources"></div>
+          <div class="hotkeys"><kbd>1–4</kbd> 選擇鏡位　<kbd>Space</kbd> 直切　<kbd>Enter</kbd> 混合　<kbd>T</kbd> 字卡</div>
+        </div>
+        <aside>
+          <section>
+            <h2>轉場控制 <small>TRANSITION</small></h2>
+            <div id="bus"><b id="from"></b><span>→</span><b id="to"></b></div>
+            <div class="switches"><button id="cut">CUT <small>直切</small></button><button id="mix">AUTO <small>混合</small></button></div>
+            <label class="row">混合時間<select id="speed"><option value="300">0.3 秒</option><option value="800" selected>0.8 秒</option><option value="1500">1.5 秒</option></select></label>
+            <p id="notice" role="status"></p>
+          </section>
+          <section>
+            <h2>字幕圖層 <a href="#graphics">編輯 <svg aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></a></h2>
+            <p id="caption"></p>
+            <button id="overlay" aria-pressed="true">顯示字卡</button>
+          </section>
+          <section>
+            <h2>下一段 <a href="#rundown">流程表 <svg aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></a></h2>
+            <p id="nextName"></p>
+            <button id="load">載入預覽 <svg aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+          </section>
+        </aside>
+      </div>
+    </div>
+    <section class="page" data-page="rundown" data-title="節目流程" hidden>
+      <p class="eyebrow">RUNDOWN　／　夜航現場</p><h1>節目流程</h1>
+      <p>按段落將鏡位送往預覽。完成切換後才會推進到下一段。</p>
+      <div id="cues"></div><a href="#home">← 返回導播台</a>
+    </section>
+    <section class="page" data-page="graphics" data-title="字卡編輯" hidden>
+      <p class="eyebrow">LOWER THIRD</p><h1>字卡編輯</h1>
+      <div class="pair">
+        <div class="frame" id="test"></div>
+        <form id="edit">
+          <label>演出者<input id="artist" value="理空樂團" maxlength="14" required></label>
+          <label>曲目<input id="song" value="夜航 Night Sail" maxlength="22" required></label>
+          <p>左側試排不會改變播出畫面。套用後可在導播台開關字卡。</p>
+          <button class="primary">套用字卡</button>　<a id="discard" href="#home">放棄變更</a>
+        </form>
+      </div>
+    </section>
+    <section class="page" data-page="history" data-title="切換紀錄" hidden>
+      <p class="eyebrow">SWITCH LOG　／　彩排計時</p><h1>切換紀錄</h1>
+      <p id="count">尚未切換鏡位。</p><ol id="log"></ol><a href="#home">← 返回導播台</a>
+    </section>
+    <section class="page" data-page="output" data-title="播出監看" hidden>
+      <div class="row bar"><h1>播出監看</h1><a href="#home">返回導播台 <svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></a></div>
+      <div class="frame" id="feed"></div><p id="outputLabel"></p>
+    </section>
+  </main>
+  <footer><span>離線彩排　／　四路定格畫面，不連接直播服務</span><a href="#home">回到導播台 ↑</a></footer>
+</body>
+</html>

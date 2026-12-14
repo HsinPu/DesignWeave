@@ -1,0 +1,29 @@
+{
+  "files": ["examples/daymark/index.html", "examples/daymark/style.css", "examples/daymark/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "daymark",
+      "path": "examples/daymark/index.html",
+      "see": [
+        "[data-page=\"home\"] h1"
+      ],
+      "steps": [
+        ["click", "#new"],
+        ["fill", "#name", "冬日試拍"],
+        ["select", "#time", "10"],
+        ["text", "#availability", "時段衝突　冬季型錄 已預約 09:00–11:00。"],
+        ["select", "#time", "11"],
+        ["select", "#length", "1"],
+        ["click", "#booking [type=\"submit\"]"],
+        ["text", "#count", "本週 14 筆"],
+        ["text", "#review", "核對變更 (1)"],
+        ["click", "#review"],
+        ["text", "#changes strong", "新增"],
+        ["text", "#diff", "1 筆待發布"],
+        ["click", "#publish"],
+        ["text", "#edition", "2026 年 12 月　·　第 2 版　·　共 17 筆預約"]
+      ]
+    }
+  ]
+}

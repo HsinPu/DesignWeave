@@ -21,7 +21,9 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 MANAGER = "designweave-cases/v1"
 MB = 1024 * 1024
-MAX_ARCHIVE_BYTES = 96 * MB
+MAX_ARCHIVE_BYTES = 128 * MB
+MAX_CONTENT_BYTES = 128 * MB
+MAX_FILES = 4096
 
 
 def require(ok, reason):
@@ -93,7 +95,8 @@ def inspect_zip(archive, sig, registry, version):
     blob = read(archive, MAX_ARCHIVE_BYTES)
     with ZipFile(io.BytesIO(blob)) as z:
         infos = z.infolist()
-        require(len(infos) <= 4096 and sum(i.file_size for i in infos) <= 100 * MB, "Too much content")
+        require(len(infos) <= MAX_FILES and sum(i.file_size for i in infos) <= MAX_CONTENT_BYTES,
+                "Too much content")
         names = set()
         for item in infos:
             safe_name(item.filename)

@@ -1,0 +1,27 @@
+{
+  "files": ["examples/pulsegrid/index.html", "examples/pulsegrid/style.css", "examples/pulsegrid/app.js", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "pulsegrid",
+      "path": "examples/pulsegrid/index.html",
+      "see": [
+        "[data-page=\"home\"] h1"
+      ],
+      "steps": [
+        ["click", "[data-hours=\"1\"]"],
+        ["text", "#range", "20:00 – 21:00"],
+        ["click", "#alerts a:first-child"],
+        ["text", "#context", "API Gateway　·　20:35　·　714 ms"],
+        ["select", "#owner", "張立可"],
+        ["click", "#ack"],
+        ["text", "#result", "處理中　·　張立可"],
+        ["fill", "#comment", "已核對取樣，列入後續追蹤。"],
+        ["click", "#resolve"],
+        ["text", "#counter", "1 件告警"],
+        ["click", "[data-page=\"incident\"] a[href=\"#log\"]"],
+        ["text", "#records article:first-child p", "已核對取樣，列入後續追蹤。"]
+      ]
+    }
+  ]
+}

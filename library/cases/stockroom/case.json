@@ -1,0 +1,134 @@
+{
+  "avoidWhen": "需要連接真實供應商、多倉同步、條碼設備或財務過帳。",
+  "check": "check.json",
+  "design": {
+    "layout": "深綠側欄與四項庫存指標引導到商品表格，縮圖和 SKU 可交叉辨認。",
+    "motion": "分批驗收會同步更新總量、狀態篩選與異動紀錄。",
+    "palette": "松綠、淺黃綠和灰白搭配，橘色加文字標示低庫存。",
+    "reason": "低庫存不等於到貨待收。並列三種數量有助於辨別是否仍需補貨。",
+    "spacing": "桌機為單列商品，手機把每一列展開為帶標籤的盤點卡。",
+    "type": "品名用粗體，SKU 用等寬字，數量保留欄位名稱。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "warehouse-console",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "plates.webp"
+  ],
+  "id": "stockroom",
+  "industry": "warehousing",
+  "locale": "zh-Hant-TW",
+  "page": "backoffice",
+  "rights": {
+    "credits": [
+      "plates.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        "[data-page=\"home\"] h1"
+      ],
+      "expect": "台北倉有四項商品，現有 91 件、待收 28 件，其中兩項低於安全量。",
+      "id": "start",
+      "patterns": [
+        "inventory-overview"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "stockroom"
+    },
+    {
+      "actions": [
+        "stock-filter"
+      ],
+      "assert": [
+        "text",
+        "#matches",
+        "顯示 2 / 4 項商品"
+      ],
+      "expect": "篩選後剩下背包與營燈兩項低庫存商品。",
+      "id": "below-stock",
+      "patterns": [
+        "threshold-table"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "stockroom"
+    },
+    {
+      "actions": [
+        "receive-goods"
+      ],
+      "assert": [
+        "text",
+        "#result",
+        "山徑日用背包　實收 4 件、拒收 1 件，待收 11 件。"
+      ],
+      "expect": "背包實收四件、拒收一件，待收數從 16 件降到 11 件。",
+      "id": "partial-stock",
+      "patterns": [
+        "partial-receipt"
+      ],
+      "source": "app.js",
+      "step": 7,
+      "test": "stockroom"
+    },
+    {
+      "actions": [
+        "check-stock"
+      ],
+      "assert": [
+        "text",
+        "#matches",
+        "顯示 1 / 4 項商品"
+      ],
+      "expect": "現有量只增加四件，待收減去五件，低庫存只剩營燈。",
+      "id": "after-stock",
+      "patterns": [
+        "rollup-counters"
+      ],
+      "source": "app.js",
+      "step": 11,
+      "test": "stockroom"
+    },
+    {
+      "actions": [
+        "stock-count"
+      ],
+      "assert": [
+        "text",
+        "#ledger strong",
+        "5 → 7"
+      ],
+      "expect": "營燈盤點後由五件改為七件，異動頁只看該品項。",
+      "id": "stock-audit",
+      "patterns": [
+        "item-ledger"
+      ],
+      "source": "app.js",
+      "step": 15,
+      "test": "stockroom"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "light",
+    "dense"
+  ],
+  "task": "從低庫存清單進到分批驗收，區分實收和拒收，核對可用量、待收量並留下盤點紀錄。",
+  "title": "Stockroom・山集庫存管理",
+  "useWhen": "需要把庫存總覽、到貨、補貨單和單品異動串成一套倉管後台。",
+  "version": "1.0.0"
+}

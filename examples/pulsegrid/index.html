@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pulsegrid · 服務監控</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Pulsegrid 服務監控 首頁"><span class="mark"><svg aria-hidden="true" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg></span>Pulsegrid</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">監控總覽</a>
+      <a href="#signals">服務明細</a>
+      <a href="#incidents">告警佇列</a>
+      <a href="#log">處理紀錄</a>
+    </nav>
+    <a class="counter" href="#incidents"><svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 22V3l7 2 9-2v12l-9 2-7-2"/></svg><span id="counter">2 件告警</span></a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <section data-page="home">
+      <div class="row top"><div><p class="eyebrow">PRODUCTION　/　TPE–01</p><h1>服務監控</h1></div>
+        <div class="row scope"><span>12/14　21:00　UTC+8</span><div class="switch" id="period" aria-label="圖表時間範圍">
+          <button data-hours="1">1 小時</button><button data-hours="6" aria-pressed="true">6 小時</button><button data-hours="12">12 小時</button>
+        </div></div>
+      </div>
+      <div id="metrics"></div>
+      <div class="split">
+        <section class="panel">
+          <div class="row title"><h2>回應時間 <span>P95</span></h2><p id="range"></p></div>
+          <div class="plot" id="mainPlot"></div>
+          <div class="row legend"><span id="target"></span><span class="limit">警戒值 400 ms</span>
+            <a class="link" href="#signals">放大檢視 <svg aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+          </div>
+        </section>
+        <section class="panel alerts">
+          <div class="row title"><h2>待處理告警</h2><span class="badge" id="open"></span></div>
+          <div id="alerts"></div>
+          <a class="link" href="#incidents">全部告警 <svg aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        </section>
+      </div>
+      <section class="panel health">
+        <div class="row title"><h2>服務狀態</h2><div class="key row"><span>正常</span><span>偏高</span><span>逾時</span></div></div>
+        <div id="bars"></div>
+      </section>
+    </section>
+    <section data-page="signals" data-title="服務明細" class="narrow" hidden>
+      <a class="back link" href="#home"><svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></svg>監控總覽</a>
+      <div class="row top"><h1>服務明細</h1><select id="service" aria-label="選擇服務"></select></div>
+      <div class="panel">
+        <div class="row title"><h2>回應時間 <span>P95</span></h2><p id="interval"></p></div>
+        <div id="detailPlot" class="plot"></div>
+        <label for="sample">取樣時間　／　每五分鐘一筆</label>
+        <input type="range" id="sample" min="0" max="71" value="71">
+        <div id="detail" role="status"></div>
+      </div>
+      <p class="note">400 ms 起標記為偏高，600 ms 起標記為逾時。此處使用固定的歷史樣本。</p>
+      <a class="link" href="#incidents">查看告警佇列 <svg aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+    </section>
+    <section data-page="incidents" data-title="告警佇列" class="narrow" hidden>
+      <a class="back link" href="#home"><svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></svg>監控總覽</a>
+      <div class="row top"><h1>告警佇列</h1><div class="switch" id="filter"><button data-filter="open" aria-pressed="true">未結案</button><button data-filter="all">全部</button></div></div>
+      <div id="queue"></div>
+      <p id="feedback" role="status"></p>
+      <a class="link" href="#log">查看處理紀錄 <svg aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+    </section>
+    <section data-page="incident" data-title="告警處理" class="narrow" hidden>
+      <a class="back link" href="#incidents"><svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></svg>告警佇列</a>
+      <div class="row top"><h1 id="subject"></h1><strong id="stage" class="badge"></strong></div>
+      <div class="panel">
+        <p id="context"></p><a class="link" id="inspect" href="#signals">查看取樣 <svg aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <form id="work">
+          <label>值班負責人<select id="owner"><option>楊予澄</option><option>張立可</option><option>紀青</option></select></label>
+          <button type="button" id="ack" class="solid">認領告警</button>
+          <label class="wide">處理摘要<textarea id="comment" rows="3" required maxlength="160" placeholder="記錄查核結果與後續處理"></textarea></label>
+          <button type="submit" class="solid" disabled id="resolve">確認結案</button>
+        </form>
+        <p class="note" id="result" role="status"></p>
+      </div>
+      <a class="link" href="#log">查看處理紀錄 <svg aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+    </section>
+    <section data-page="log" data-title="處理紀錄" class="narrow" hidden>
+      <a class="back link" href="#home"><svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></svg>監控總覽</a>
+      <div class="row top"><h1>處理紀錄</h1><a class="link" href="#incidents">告警佇列 <svg aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+      <div id="records"></div>
+    </section>
+  </main>
+  <footer><span>本機演練　·　固定歷史資料　／　處理狀態不會更動原始測量值</span><a href="#home">回到監控總覽 ↑</a></footer>
+</body>
+</html>

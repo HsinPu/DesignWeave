@@ -1,0 +1,131 @@
+{
+  "avoidWhen": "需要連接即時監測資料、真實值班通知或判斷服務是否已恢復。",
+  "check": "check.json",
+  "design": {
+    "layout": "頂部四張指標卡，下方把主折線圖、告警與四列服務歷史格對齊。",
+    "motion": "依時間範圍重繪折線與狀態格，可逐五分鐘查單筆樣本。",
+    "palette": "深藍黑底配薄荷色趨勢線，琥珀與珊瑚紅區分偏高與逾時。",
+    "reason": "將歷史觀測值與處理狀態分開，結案後仍能核對原始尖峰。",
+    "spacing": "桌機在折線圖旁排列告警，手機保留雙欄指標並將告警移到圖下。",
+    "type": "取樣時間和毫秒採等寬數字，標題與狀態保留繁中。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "observability-console",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "pulsegrid",
+  "industry": "observability",
+  "locale": "zh-Hant-TW",
+  "page": "backoffice",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        "[data-page=\"home\"] h1"
+      ],
+      "expect": "顯示四個服務的六小時趨勢，以及兩筆尚未處理的告警。",
+      "id": "start",
+      "patterns": [
+        "monitor-wall"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "pulsegrid"
+    },
+    {
+      "actions": [
+        "observe-service"
+      ],
+      "assert": [
+        "text",
+        "#range",
+        "20:00 – 21:00"
+      ],
+      "expect": "範圍改為一小時，主圖從 20:00 顯示到 21:00。",
+      "id": "service-window",
+      "patterns": [
+        "time-window"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "pulsegrid"
+    },
+    {
+      "actions": [
+        "open-incident"
+      ],
+      "assert": [
+        "text",
+        "#context",
+        "API Gateway　·　20:35　·　714 ms"
+      ],
+      "expect": "開啟第一筆告警，可看到閘道回應逾時與取樣時間。",
+      "id": "alert-detail",
+      "patterns": [
+        "alert-context"
+      ],
+      "source": "app.js",
+      "step": 4,
+      "test": "pulsegrid"
+    },
+    {
+      "actions": [
+        "assign-alert"
+      ],
+      "assert": [
+        "text",
+        "#result",
+        "處理中　·　張立可"
+      ],
+      "expect": "指定張立可並認領告警後，狀態轉為處理中。",
+      "id": "alert-ack",
+      "patterns": [
+        "incident-owner"
+      ],
+      "source": "app.js",
+      "step": 7,
+      "test": "pulsegrid"
+    },
+    {
+      "actions": [
+        "resolve-alert"
+      ],
+      "assert": [
+        "text",
+        "#records article:first-child p",
+        "已核對取樣，列入後續追蹤。"
+      ],
+      "expect": "結案摘要記入處理紀錄，待處理告警減少為一筆。",
+      "id": "alert-closed",
+      "patterns": [
+        "resolution-log"
+      ],
+      "source": "app.js",
+      "step": 12,
+      "test": "pulsegrid"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "dark",
+    "dense"
+  ],
+  "task": "切換 P95 延遲趨勢的時間範圍、檢查告警、選擇負責人，填寫摘要並結案。",
+  "title": "Pulsegrid・服務監控",
+  "useWhen": "營運或維運人員需要在同一工作區檢視服務指標、告警佇列與處理記錄。",
+  "version": "1.0.0"
+}

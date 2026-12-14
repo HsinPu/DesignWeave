@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "從紅傘場景查看鏡號、構圖和鏡頭長度。"
+  },
+  "shot-length": {
+    "anchor": "$('#shot').onsubmit",
+    "how": "選取 01B，將秒數改為 7 後儲存，核對總長。"
+  },
+  "shot-done": {
+    "anchor": "function progress()",
+    "how": "開啟拍攝進度，勾選 01B 已拍。"
+  },
+  "shot-open": {
+    "anchor": "if($('#open').checked",
+    "how": "勾選只顯示待拍，比對目前列數和已拍數。"
+  },
+  "call-sheet": {
+    "anchor": "$('#summary').textContent",
+    "how": "由待拍清單前往通告單，確認片長與進度，再開啟列印。"
+  }
+}

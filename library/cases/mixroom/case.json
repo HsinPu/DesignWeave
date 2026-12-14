@@ -1,0 +1,132 @@
+{
+  "avoidWhen": "需要匯入多軌錄音、麥克風擷取、外掛處理或校準音量計。",
+  "check": "check.json",
+  "design": {
+    "layout": "四條通道從波形、聲像到垂直推桿一一對齊，主控與匯出集中在右側。",
+    "motion": "按下播放才合成出聲，改變聲像與音量時同步更新左右聲道。",
+    "palette": "木炭底搭配象牙色推桿與橘色動作鍵，電平條保留明度差。",
+    "reason": "獨聽、節奏和匯出沿用同一份設定，可用快照重做比較。",
+    "spacing": "桌面讓每軌共用一套刻度，手機壓縮軌寬並把主控移到下方。",
+    "type": "等寬拍號、音量百分比和 M、S 短標搭配中文軌名。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "channel-mixer",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "mixroom",
+  "industry": "audio-production",
+  "locale": "zh-Hant-TW",
+  "page": "production",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "四條通道配有推桿、聲像、獨聽和靜音，初始速度為 96 BPM。",
+      "id": "start",
+      "patterns": [
+        "channel-strips"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "mixroom"
+    },
+    {
+      "actions": [
+        "mix-channel"
+      ],
+      "assert": [
+        "text",
+        "#heard",
+        "1 軌可聽"
+      ],
+      "expect": "啟用鼓組獨聽後，只有一軌可聽。",
+      "id": "solo-track",
+      "patterns": [
+        "solo-bus"
+      ],
+      "source": "app.js",
+      "step": 2,
+      "test": "mixroom"
+    },
+    {
+      "actions": [
+        "sequence-beats"
+      ],
+      "assert": [
+        "attribute",
+        "#steps article:first-child .pads button:nth-child(2)",
+        "aria-pressed",
+        "true"
+      ],
+      "expect": "速度改為 120 BPM，鼓組的第二格由關閉變為開啟。",
+      "id": "beat-grid",
+      "patterns": [
+        "step-grid"
+      ],
+      "source": "app.js",
+      "step": 6,
+      "test": "mixroom"
+    },
+    {
+      "actions": [
+        "store-mix"
+      ],
+      "assert": [
+        "text",
+        "#recall",
+        "已儲存快照 A"
+      ],
+      "expect": "將速度、節奏、音量和獨聽狀態存入快照 A。",
+      "id": "mix-scene",
+      "patterns": [
+        "recall-bank"
+      ],
+      "source": "app.js",
+      "step": 10,
+      "test": "mixroom"
+    },
+    {
+      "actions": [
+        "render-wave"
+      ],
+      "assert": [
+        "text",
+        "#settings",
+        "120 BPM　·　8 秒　·　32 kHz　·　16-bit WAV"
+      ],
+      "expect": "輸出頁保留鼓組獨聽狀態，確認 120 BPM 的四小節共八秒。",
+      "id": "mix-wav",
+      "patterns": [
+        "pcm-export"
+      ],
+      "source": "app.js",
+      "step": 13,
+      "test": "mixroom"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "dark",
+    "dense"
+  ],
+  "task": "獨聽鼓組、調整步進節奏和速度、保存混音快照，輸出雙聲道 WAV。",
+  "title": "Mixroom・四軌混音台",
+  "useWhen": "需要以音軌直條比較推桿、聲像、獨聽、靜音和混音輸出。",
+  "version": "1.0.0"
+}

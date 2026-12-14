@@ -1,0 +1,131 @@
+{
+  "avoidWhen": "需要實際鎖定場地、跨時區同步、處理付款或傳送通知。",
+  "check": "check.json",
+  "design": {
+    "layout": "左側迷你月曆與場地篩選，右側依時間定位一週五日的預約。",
+    "motion": "調整時段會即時檢查衝突，未發布預約保留虛線標記。",
+    "palette": "米白底與珊瑚色動作鍵，杏、薄荷和淡紫分別對應三個空間。",
+    "reason": "管理者能修改草稿而不改動公開班表，先核對新增、修改與取消再發布。",
+    "spacing": "桌機同看五天，手機可選日期並只展開當天的完整時間軸。",
+    "type": "日期比星期醒目，時段採等寬數字，預約名和場地分行。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "resource-calendar",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "daymark",
+  "industry": "space-management",
+  "locale": "zh-Hant-TW",
+  "page": "backoffice",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        "[data-page=\"home\"] h1"
+      ],
+      "expect": "首週共有十三筆預約，三個空間有各自的名稱和底色。",
+      "id": "start",
+      "patterns": [
+        "week-planner"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "daymark"
+    },
+    {
+      "actions": [
+        "booking-conflict"
+      ],
+      "assert": [
+        "text",
+        "#availability",
+        "時段衝突　冬季型錄 已預約 09:00–11:00。"
+      ],
+      "expect": "日光棚上午已排入冬季型錄，重疊的預約無法儲存。",
+      "id": "time-clash",
+      "patterns": [
+        "overlap-check"
+      ],
+      "source": "app.js",
+      "step": 4,
+      "test": "daymark"
+    },
+    {
+      "actions": [
+        "schedule-room"
+      ],
+      "assert": [
+        "text",
+        "#review",
+        "核對變更 (1)"
+      ],
+      "expect": "將開始時間移到 11 點並預約一小時，週曆增加一筆草稿。",
+      "id": "schedule-draft",
+      "patterns": [
+        "draft-calendar"
+      ],
+      "source": "app.js",
+      "step": 9,
+      "test": "daymark"
+    },
+    {
+      "actions": [
+        "check-schedule"
+      ],
+      "assert": [
+        "text",
+        "#diff",
+        "1 筆待發布"
+      ],
+      "expect": "核對頁列出新預約的日期、開始與結束時間及空間。",
+      "id": "schedule-review",
+      "patterns": [
+        "change-review"
+      ],
+      "source": "app.js",
+      "step": 12,
+      "test": "daymark"
+    },
+    {
+      "actions": [
+        "publish-schedule"
+      ],
+      "assert": [
+        "text",
+        "#edition",
+        "2026 年 12 月　·　第 2 版　·　共 17 筆預約"
+      ],
+      "expect": "模擬發布之後，公開班表成為第二版，兩週共十七筆。",
+      "id": "schedule-live",
+      "patterns": [
+        "published-copy"
+      ],
+      "source": "app.js",
+      "step": 14,
+      "test": "daymark"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "light",
+    "warm"
+  ],
+  "task": "在攝影棚週曆檢查時段衝突，儲存新預約，核對草稿並模擬發布整份班表。",
+  "title": "Daymark・場地排程",
+  "useWhen": "營運人員需要在同一份週曆管理多空間、改期和發布前後兩個版本。",
+  "version": "1.0.0"
+}

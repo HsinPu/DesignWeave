@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "semanticVersion": 1,
   "actions": {
     "choose-slot": [
@@ -831,6 +831,282 @@
       "問卷統計",
       "統計回覆",
       "survey results"
+    ],
+    "cue-camera": [
+      "導演台",
+      "導演臺",
+      "導播台",
+      "導播臺",
+      "多機導播",
+      "多機位",
+      "預選機位",
+      "vision mixer",
+      "video switcher",
+      "multicam"
+    ],
+    "switch-program": [
+      "切換鏡位",
+      "直切",
+      "混合轉場",
+      "切換畫面",
+      "切台",
+      "cut transition",
+      "switch camera"
+    ],
+    "lower-third": [
+      "字卡",
+      "字幕條",
+      "節目標題",
+      "下三分之一",
+      "lower third",
+      "title overlay"
+    ],
+    "check-feed": [
+      "播出監看",
+      "輸出監看",
+      "節目輸出",
+      "program monitor",
+      "program output"
+    ],
+    "blade-clip": [
+      "影片剪輯",
+      "影片剪片",
+      "剪片",
+      "剪輯台",
+      "剪接",
+      "時間軸",
+      "切割片段",
+      "分割片段",
+      "video editing",
+      "video editor",
+      "split clip",
+      "timeline"
+    ],
+    "edit-caption": [
+      "字幕編輯",
+      "加字幕",
+      "修改字幕",
+      "剪輯字幕",
+      "edit subtitles",
+      "clip caption"
+    ],
+    "reorder-clips": [
+      "調整片段",
+      "片段換序",
+      "移動片段",
+      "片段排序",
+      "reorder clips",
+      "move clip"
+    ],
+    "export-edit": [
+      "剪輯單",
+      "匯出字幕",
+      "字幕檔",
+      "SRT",
+      "edit decision list",
+      "export subtitles"
+    ],
+    "edit-shot": [
+      "分鏡",
+      "分鏡表",
+      "導演分鏡",
+      "分鏡腳本",
+      "攝影機運鏡",
+      "畫分鏡",
+      "storyboard",
+      "shot duration"
+    ],
+    "track-shots": [
+      "拍攝清單",
+      "拍攝進度",
+      "場記",
+      "標記已拍",
+      "shot list",
+      "mark shot"
+    ],
+    "pending-shots": [
+      "待拍鏡頭",
+      "只顯示待拍",
+      "待拍清單",
+      "remaining shots"
+    ],
+    "print-sheet": [
+      "通告單",
+      "拍攝通告",
+      "列印場記",
+      "call sheet",
+      "shooting schedule"
+    ],
+    "mix-channel": [
+      "混音台",
+      "調音台",
+      "混音器",
+      "推桿",
+      "獨聽",
+      "音軌靜音",
+      "audio mixer",
+      "mixing console",
+      "solo track"
+    ],
+    "sequence-beats": [
+      "步進編曲",
+      "步進音序器",
+      "鼓機",
+      "節奏編輯",
+      "BPM",
+      "step sequencer",
+      "drum machine"
+    ],
+    "store-mix": [
+      "混音快照",
+      "混音預設",
+      "儲存音色",
+      "mix snapshot",
+      "mixer scene"
+    ],
+    "render-wave": [
+      "匯出音訊",
+      "混音輸出",
+      "WAV",
+      "音檔下載",
+      "bounce audio",
+      "export audio"
+    ],
+    "stock-filter": [
+      "庫存管理",
+      "庫存後台",
+      "低庫存",
+      "安全庫存",
+      "商品庫存",
+      "inventory management",
+      "inventory dashboard"
+    ],
+    "receive-goods": [
+      "到貨驗收",
+      "分批收貨",
+      "拒收",
+      "部分收貨",
+      "到貨入庫",
+      "receive goods",
+      "partial receipt"
+    ],
+    "check-stock": [
+      "待收數量",
+      "補貨單",
+      "補貨需求",
+      "庫存總覽",
+      "庫存異動",
+      "inbound stock",
+      "replenishment"
+    ],
+    "stock-count": [
+      "盤點",
+      "盤點差異",
+      "庫存調整",
+      "盤點紀錄",
+      "stocktake",
+      "stock count",
+      "cycle count"
+    ],
+    "booking-conflict": [
+      "撞期",
+      "時段衝突",
+      "預約衝突",
+      "場地檔期",
+      "double booking",
+      "booking conflict"
+    ],
+    "schedule-room": [
+      "週曆",
+      "排程",
+      "場地預約",
+      "場地排程",
+      "排班",
+      "資源日曆",
+      "schedule room",
+      "weekly calendar",
+      "resource scheduling"
+    ],
+    "check-schedule": [
+      "核對變更",
+      "班表核對",
+      "預約草稿",
+      "review schedule"
+    ],
+    "publish-schedule": [
+      "發布班表",
+      "排班表",
+      "公開班表",
+      "列印班表",
+      "publish schedule",
+      "publish roster"
+    ],
+    "policy-grid": [
+      "角色權限",
+      "權限矩陣",
+      "後台權限",
+      "權限管理",
+      "RBAC",
+      "permission matrix",
+      "role permissions"
+    ],
+    "apply-policy": [
+      "套用權限",
+      "套用角色",
+      "變更權限",
+      "apply permissions",
+      "apply policy"
+    ],
+    "preview-rights": [
+      "成員權限",
+      "權限預覽",
+      "角色預覽",
+      "檢查權限",
+      "preview permissions",
+      "effective permissions"
+    ],
+    "policy-audit": [
+      "權限稽核",
+      "稽核記錄",
+      "權限紀錄",
+      "稽核軌跡",
+      "audit log",
+      "audit trail"
+    ],
+    "observe-service": [
+      "監控台",
+      "服務監控",
+      "監控儀表板",
+      "系統監控",
+      "監控後台",
+      "監控面板",
+      "monitoring dashboard",
+      "service monitoring",
+      "P95"
+    ],
+    "open-incident": [
+      "告警佇列",
+      "告警明細",
+      "警報列表",
+      "檢視告警",
+      "alert queue",
+      "incident detail"
+    ],
+    "assign-alert": [
+      "告警指派",
+      "告警認領",
+      "認領告警",
+      "指派值班",
+      "acknowledge alert",
+      "assign incident"
+    ],
+    "resolve-alert": [
+      "告警結案",
+      "事故處理",
+      "告警處理",
+      "結案摘要",
+      "resolve incident",
+      "resolve alert"
     ]
   },
   "page": {
@@ -949,6 +1225,42 @@
       "SaaS",
       "軟體服務",
       "雲端服務"
+    ],
+    "production": [
+      "影音製作",
+      "影像製作",
+      "production studio",
+      "導演台",
+      "導演臺",
+      "導播台",
+      "導播臺",
+      "影片剪輯",
+      "剪輯台",
+      "剪片",
+      "分鏡",
+      "混音台",
+      "調音台",
+      "video switcher",
+      "video editor",
+      "storyboard",
+      "audio mixer"
+    ],
+    "backoffice": [
+      "後台管理",
+      "後臺管理",
+      "管理後台",
+      "後台系統",
+      "後臺",
+      "back office",
+      "backoffice",
+      "庫存管理",
+      "場地排程",
+      "角色權限",
+      "服務監控",
+      "inventory management",
+      "weekly calendar",
+      "permission matrix",
+      "monitoring dashboard"
     ]
   },
   "industry": {
@@ -1120,6 +1432,62 @@
       "調查問卷",
       "survey",
       "form builder"
+    ],
+    "broadcast": [
+      "現場轉播",
+      "直播製作",
+      "演唱會導播",
+      "live production",
+      "broadcasting"
+    ],
+    "post-production": [
+      "影片後製",
+      "影像後期",
+      "影視製作",
+      "post production",
+      "film editing"
+    ],
+    "film-set": [
+      "拍片現場",
+      "電影前期",
+      "拍攝企劃",
+      "film production",
+      "preproduction"
+    ],
+    "audio-production": [
+      "音樂製作",
+      "錄音工程",
+      "聲音設計",
+      "audio production",
+      "music production"
+    ],
+    "warehousing": [
+      "倉儲",
+      "倉庫管理",
+      "進銷存",
+      "warehouse",
+      "stock control"
+    ],
+    "space-management": [
+      "攝影棚管理",
+      "場地管理",
+      "棚租",
+      "studio rental",
+      "resource planning"
+    ],
+    "access-control": [
+      "身分管理",
+      "存取管理",
+      "存取控制",
+      "access management",
+      "identity management"
+    ],
+    "observability": [
+      "維運管理",
+      "系統維運",
+      "可觀測性",
+      "observability",
+      "site reliability"
     ]
   },
   "devices": {

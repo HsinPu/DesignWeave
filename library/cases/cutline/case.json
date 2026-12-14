@@ -1,0 +1,134 @@
+{
+  "avoidWhen": "需要輸出編碼後的成片、雲端協作、無損專業剪接或長片專案儲存。",
+  "check": "check.json",
+  "design": {
+    "layout": "中央放影像，左側素材、右側屬性，底部排列字幕、影片與底音軌。",
+    "motion": "播放頭以 25 fps 換算影格。裁切、換序和復原時重算時間與字幕。",
+    "palette": "暗紫黑底以淡紫標記選取，珊瑚色標示播放頭，薄荷色對應波形。",
+    "reason": "先看切點，再看片段和時間碼，避免把來源時間與成片位置混為一談。",
+    "spacing": "桌機三欄，手機先放預覽和可捲動的時間軸，再放屬性及素材。",
+    "type": "時間碼使用等寬字，入出點以秒輸入，時間尺隨總長縮放。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "timeline-editor",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "plates.webp"
+  ],
+  "id": "cutline",
+  "industry": "post-production",
+  "locale": "zh-Hant-TW",
+  "page": "production",
+  "rights": {
+    "credits": [
+      "plates.webp · OpenAI imagegen 生成示意圖"
+    ],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        ".brand"
+      ],
+      "expect": "四段海岸定格素材共 16 秒，播放頭在第 42 格。",
+      "id": "start",
+      "patterns": [
+        "editing-suite"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "cutline"
+    },
+    {
+      "actions": [
+        "blade-clip"
+      ],
+      "assert": [
+        "text",
+        "#editing",
+        "02 / 05"
+      ],
+      "expect": "在播放頭切開第一段，尾半段的來源入點為 1.68 秒。",
+      "id": "blade",
+      "patterns": [
+        "playhead-cut"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "cutline"
+    },
+    {
+      "actions": [
+        "edit-caption"
+      ],
+      "assert": [
+        "text",
+        "#text",
+        "向海走"
+      ],
+      "expect": "將選取片段的字幕改成「向海走」，監看窗同步更新。",
+      "id": "clip-title",
+      "patterns": [
+        "clip-inspector"
+      ],
+      "source": "app.js",
+      "step": 6,
+      "test": "cutline"
+    },
+    {
+      "actions": [
+        "reorder-clips"
+      ],
+      "assert": [
+        "text",
+        "#editing",
+        "03 / 05"
+      ],
+      "expect": "把已改字幕的片段往後移一格，片段順序變動而總長不變。",
+      "id": "clip-order",
+      "patterns": [
+        "ripple-order"
+      ],
+      "source": "app.js",
+      "step": 9,
+      "test": "cutline"
+    },
+    {
+      "actions": [
+        "export-edit"
+      ],
+      "assert": [
+        "text",
+        "#summary",
+        "海岸線　／　5 段　·　5 條字幕　·　00:00:16:00　／　25 fps"
+      ],
+      "expect": "匯出頁核對五段、五條字幕、16 秒與 25 fps，可下載 SRT 和 JSON。",
+      "id": "edit-list",
+      "patterns": [
+        "sidecar-export"
+      ],
+      "source": "app.js",
+      "step": 11,
+      "test": "cutline"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "dark",
+    "dense"
+  ],
+  "task": "在時間軸分割片段、調整字幕、變更順序，最後核對 SRT 字幕和 JSON 剪輯單。",
+  "title": "Cutline・影片剪輯台",
+  "useWhen": "需要呈現素材庫、預覽窗、播放頭與片段屬性的連動，或用本機短片試剪。",
+  "version": "1.0.0"
+}

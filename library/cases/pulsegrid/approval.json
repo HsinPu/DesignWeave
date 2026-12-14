@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 12,
+        "test": "pulsegrid"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "pulsegrid",
+    "images": {
+      "alert-ack/1440x900.png": "8e9c3bff0d8ae2f36491d59f73bf2f3cf5da77babea5ad70ed94258257e09e88",
+      "alert-ack/390x844.png": "071f9979a0eab2a3bfdae8bae0dde09afaf55904321f536a00d58e21ababbfb8",
+      "alert-closed/1440x900.png": "497e1426adccd6eee1a64416ca6280d74b4bd98f8c7fd804e6cc261f85d19a6e",
+      "alert-closed/390x844.png": "d05e4a34d8843f825f74a92d6cf2a3e63ed3a4e47442947755a459f1a05d6cb7",
+      "alert-detail/1440x900.png": "bdf92a299842cb8b01db5cf552be0709c07f675fe79b296c199a7e2076030c5f",
+      "alert-detail/390x844.png": "4f29328d006bfbc75dcaa8e3ac35f38bb65d554ee0331167a4f9694922bdc2df",
+      "service-window/1440x900.png": "88bb828fe670f440c11ada9931dac079fb3cbbd9ef0533620a6130f7ef24465c",
+      "service-window/390x844.png": "cbf2a7f19bbf73893b955106839f02b9b3716179179ae05a8fdc093882960d82",
+      "start/1440x900.png": "be5840a8a802ce023dffde3641a7ad0b662e49bd1993b9ad53a76b91785de759",
+      "start/390x844.png": "0448ac4974560255f588b39d37abb4dfd1a5cdb61cd496d00d9e99bba8f7192f"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "5b7bd0a53608d4497fc0982111fc8cff05e844554ddf039dd260c7b99d96691c",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

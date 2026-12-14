@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "開啟監控總覽，對照 API Gateway 指標卡與下方歷史格。"
+  },
+  "service-window": {
+    "anchor": "$('period').onclick",
+    "how": "按 1 小時，對照主圖時間刻度和服務歷史格數量。"
+  },
+  "alert-detail": {
+    "anchor": "function incident()",
+    "how": "選擇 PG-104，核對服務和取樣值。"
+  },
+  "alert-ack": {
+    "anchor": "$('ack').onclick",
+    "how": "選擇張立可，按認領告警。"
+  },
+  "alert-closed": {
+    "anchor": "$('work').onsubmit",
+    "how": "填寫摘要並確認結案，前往處理紀錄核對負責人與摘要。"
+  }
+}

@@ -115,6 +115,20 @@ class InstallTests(unittest.TestCase):
             self.action("upgrade")
         self.assertEqual(old, self.active.read_bytes())
 
+    def test_builder_and_installer_bound_archive_and_payload_independently(self):
+        files = {"index.html": b"four"}
+        with patch("tools.build_cases.MAX_CONTENT_BYTES", 4):
+            self.assertTrue(archive(files))
+        for name, limit, message in [("MAX_ARCHIVE_BYTES", 4, "archive size"),
+                                     ("MAX_CONTENT_BYTES", 3, "Too much content"),
+                                     ("MAX_FILES", 0, "Too much content")]:
+            with self.subTest(name=name):
+                with patch("tools.build_cases." + name, limit), self.assertRaisesRegex(ValueError, message):
+                    archive(files)
+                with patch("tools.cases." + name, limit), self.assertRaises(ValueError):
+                    self.action("install")
+                self.assertFalse(self.folder.exists())
+
     def test_unknown_archive_and_unsafe_paths(self):
         for paths in [{"../escape.js": b"x"}, {"C:/escape.js": b"x"}, {"bad.exe": b"x"},
                       {"hero.webp": b"x"}, {"examples/sunzip/unknown.webp": b"x"},

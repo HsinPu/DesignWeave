@@ -1,0 +1,131 @@
+{
+  "avoidWhen": "需要保護真實資料、實作登入驗證或套用伺服器權限。",
+  "check": "check.json",
+  "design": {
+    "layout": "左側角色清單搭配右側資源矩陣，成員、預覽與紀錄各自有入口。",
+    "motion": "勾選發布會帶入編輯和檢視，取消檢視則撤除較高權限。",
+    "palette": "霧白底搭配靛紫選取色，待套用的格子以淡琥珀色標示。",
+    "reason": "變更前確認影響人數，變更後用成員預覽和操作紀錄交叉檢查。",
+    "spacing": "每一列共用三個等寬動作欄，手機把角色改成矩陣上方選項。",
+    "type": "角色名和資源名使用粗體，補充說明採灰藍小字。"
+  },
+  "devices": [
+    "mobile",
+    "desktop"
+  ],
+  "entry": "index.html",
+  "family": "permissions-console",
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js"
+  ],
+  "id": "gatehouse",
+  "industry": "access-control",
+  "locale": "zh-Hant-TW",
+  "page": "backoffice",
+  "rights": {
+    "credits": [],
+    "license": "MIT",
+    "origin": "original"
+  },
+  "schemaVersion": 1,
+  "states": [
+    {
+      "actions": [],
+      "assert": [
+        "visible",
+        "[data-page=\"home\"] h1"
+      ],
+      "expect": "編輯角色預設能檢視頁面，尚無頁面的編輯和發布權限。",
+      "id": "start",
+      "patterns": [
+        "role-matrix"
+      ],
+      "source": "index.html",
+      "step": 0,
+      "test": "gatehouse"
+    },
+    {
+      "actions": [
+        "policy-grid"
+      ],
+      "assert": [
+        "text",
+        "#diff",
+        "2 項變更　·　影響 2 位成員"
+      ],
+      "expect": "勾選頁面發布時，編輯權限同步開啟，共兩項變更、影響兩人。",
+      "id": "role-draft",
+      "patterns": [
+        "permission-dependencies"
+      ],
+      "source": "app.js",
+      "step": 3,
+      "test": "gatehouse"
+    },
+    {
+      "actions": [
+        "apply-policy"
+      ],
+      "assert": [
+        "text",
+        "#diff",
+        "已套用 2 項變更"
+      ],
+      "expect": "套用後清空該角色草稿，兩項變更一同寫入異動記錄。",
+      "id": "role-applied",
+      "patterns": [
+        "batch-grants"
+      ],
+      "source": "app.js",
+      "step": 5,
+      "test": "gatehouse"
+    },
+    {
+      "actions": [
+        "preview-rights"
+      ],
+      "assert": [
+        "text",
+        "#allowed article:nth-child(3) strong",
+        "檢視、編輯、發布"
+      ],
+      "expect": "以編輯成員周澤文預覽，頁面包含檢視、編輯與發布。",
+      "id": "member-policy",
+      "patterns": [
+        "effective-access"
+      ],
+      "source": "app.js",
+      "step": 7,
+      "test": "gatehouse"
+    },
+    {
+      "actions": [
+        "policy-audit"
+      ],
+      "assert": [
+        "text",
+        "#history strong",
+        "編輯　·　2 項變更"
+      ],
+      "expect": "歷史紀錄保留編輯角色的兩項變更與各自開關方向。",
+      "id": "policy-log",
+      "patterns": [
+        "audit-history"
+      ],
+      "source": "app.js",
+      "step": 10,
+      "test": "gatehouse"
+    }
+  ],
+  "status": "published",
+  "style": [
+    "light",
+    "minimal"
+  ],
+  "task": "調整內容角色的權限矩陣，核對受影響人數，套用後從成員視角與異動記錄複查。",
+  "title": "Gatehouse・角色權限管理",
+  "useWhen": "需要讓管理者理解檢視、編輯與發布的包含關係，並確認草稿與套用結果。",
+  "version": "1.0.0"
+}

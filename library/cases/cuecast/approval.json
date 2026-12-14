@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "checks": [
+      {
+        "steps": 12,
+        "test": "cuecast"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.4",
+      "locale": "zh-TW",
+      "platform": "win32",
+      "scale": 1
+    },
+    "id": "cuecast",
+    "images": {
+      "camera-live/1440x900.png": "f842298d980bcd31c3c60b9755ccfe019a7fe3d8ad127bf56998a19cf3c9895b",
+      "camera-live/390x844.png": "6739297a17a67145e45df3412c4caff4625b2e7ac72081fd09b097d51173562a",
+      "camera-ready/1440x900.png": "24d4af34d02c97e37ce6a3652d3ff3fb55cf1cacd7284c1e29e56224c0ce1a27",
+      "camera-ready/390x844.png": "2e69a4b7822330056251cc7a54be18cbed43e61fa09ba9e464b6a9389ed4eac2",
+      "lower-title/1440x900.png": "badeeb0f65b9bbc93358437b2aa5f1709d87fc97baade44aa41edb6684da1658",
+      "lower-title/390x844.png": "72c6892792f9e64877ccfa8ff66f048f13ccbb5f8b3c02d6f76d773556eb0d1a",
+      "program-feed/1440x900.png": "12215e95fe68e94aa7391fa9dad9ae90115b57a0fa7417a684053eb2b8eb2a3c",
+      "program-feed/390x844.png": "0b403f15569da9b1b6ab6607b50514f88ad916d6980c3484680ded4e4d718bec",
+      "start/1440x900.png": "442dc6ab252cf33dab973f6d46f01d54deb42f457ce83d4540d4c1281fb57e57",
+      "start/390x844.png": "c01f9ce5266115e238696b4e92f21cee88b49692c3f24d68f3c081c829cad6cd"
+    },
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "source": "117e5fccd128037d5ac69e0a76a0c1d92eabaf315b2b03e71ad146f760d01001",
+    "version": "1.0.0"
+  },
+  "reviewer": "Codex - local Chromium desktop and mobile review"
+}

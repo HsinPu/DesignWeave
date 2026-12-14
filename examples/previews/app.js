@@ -3,13 +3,22 @@ const cards = [...document.querySelectorAll('[data-case]')]
 const groups = [...document.querySelectorAll('[data-group]')]
 const devices = [...document.querySelectorAll('[data-mode]')]
 const dialog = $('dialog')
-const params = new URLSearchParams(location.hash.slice(1))
-let mode = params.get('device') === 'mobile' ? 'mobile' : 'desktop'
-// Keep 1.7 links to the original four featured sites working.
-const group = params.get('group') === '本期新作' ? '生活風格' : params.get('group')
-let category = groups.find(b => b.dataset.group === group)?.dataset.group || ''
+const aliases = new Map([['本期新作', '生活風格'], ['後臺管理', '後台管理']])
+let category, mode, active
 let visible = []
-let active
+
+function readLocation() {
+  const params = new URLSearchParams(location.hash.slice(1))
+  const name = params.get('group')
+  const group = aliases.get(name) || name
+  if (dialog.open) {
+    active = null
+    dialog.close()
+  }
+  mode = params.get('device') === 'mobile' ? 'mobile' : 'desktop'
+  category = groups.find(b => b.dataset.group === group)?.dataset.group || ''
+  refresh()
+}
 
 function refresh() {
   document.body.dataset.device = mode
@@ -69,5 +78,6 @@ dialog.onkeydown = event => {
   if (event.key === 'ArrowRight') move(1)
 }
 dialog.onclose = () => active?.querySelector('.shot').focus()
-refresh()
+window.addEventListener('hashchange', readLocation)
+readLocation()
 document.documentElement.classList.add('ready')

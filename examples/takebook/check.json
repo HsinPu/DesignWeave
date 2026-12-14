@@ -1,0 +1,27 @@
+{
+  "files": ["examples/takebook/index.html", "examples/takebook/style.css", "examples/takebook/app.js", "examples/takebook/plates.webp", "examples/site.css", "examples/site.js"],
+  "sizes": [[390, 844], [1440, 900]],
+  "cases": [
+    {
+      "id": "takebook",
+      "path": "examples/takebook/index.html",
+      "see": [
+        ".brand"
+      ],
+      "steps": [
+        ["click", "#cards button:nth-child(2)"],
+        ["fill", "#seconds", "7"],
+        ["click", "#shot button.primary"],
+        ["text", "#status", "已儲存 01B"],
+        ["text", "#total", "04 鏡　／　共 20 秒"],
+        ["click", "aside a[href=\"#list\"]"],
+        ["click", "#tasks input[data-id=\"1\"]"],
+        ["text", "#progress", "1 / 4 鏡已拍"],
+        ["click", "#open"],
+        ["count", "#tasks article", 3],
+        ["click", "[data-page=\"list\"] a[href=\"#sheet\"]"],
+        ["text", "#summary", "1 / 4 鏡已拍　·　成片預計 20 秒"]
+      ]
+    }
+  ]
+}

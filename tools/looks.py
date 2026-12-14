@@ -1,6 +1,14 @@
 """Presentation order, visible style names and representative colors for both galleries."""
 # Group, style, three swatches. These labels do not change task ranking.
 LOOKS = {
+    "cuecast": ("影音製作", "雙屏導播", ("e5fa75", "1b1e23", "63e89e")),
+    "cutline": ("影音製作", "多軌剪輯", ("bb9bff", "1b1b22", "64d9bc")),
+    "takebook": ("影音製作", "手繪分鏡", ("244fd2", "f5f1e7", "c44632")),
+    "mixroom": ("影音製作", "硬體混音", ("ff7c40", "2d2d2b", "f6f0e8")),
+    "stockroom": ("後台管理", "倉儲後台", ("123c31", "d3f494", "f5f7f3")),
+    "daymark": ("後台管理", "柔彩排程", ("bd4020", "ffe2d4", "dceee4")),
+    "gatehouse": ("後台管理", "權限矩陣", ("5942ca", "e7dfff", "d6f2ed")),
+    "pulsegrid": ("後台管理", "深色監控", ("59e5d4", "0c111a", "f6b959")),
     "aerfield": ("企業官網", "海上風場", ("083c3d", "b8f6d5", "6193c0")),
     "hushform": ("企業官網", "工業型錄", ("b0351c", "f7f5ee", "251e1c")),
     "portlane": ("企業官網", "海運調度", ("072c49", "ff733d", "dcebf3")),
@@ -29,6 +37,14 @@ LOOKS = {
 
 # Useful entry points that work in a fresh tab without prior session data.
 VISITS = {
+    "cuecast": {"rundown": "節目流程", "graphics": "字卡編輯", "output": "播出監看"},
+    "cutline": {"library": "專案素材庫", "captions": "字幕清單", "export": "匯出剪輯資料"},
+    "takebook": {"list": "拍攝清單", "reel": "順序預演", "sheet": "通告單"},
+    "mixroom": {"pattern": "步進編曲", "scenes": "混音快照", "bounce": "輸出 WAV"},
+    "stockroom": {"receive": "到貨驗收", "count": "盤點作業", "orders": "補貨單"},
+    "daymark": {"edit": "預約編輯", "review": "發布前核對", "published": "公開班表"},
+    "gatehouse": {"members": "成員管理", "preview": "權限預覽", "audit": "異動記錄"},
+    "pulsegrid": {"signals": "服務明細", "incidents": "告警佇列", "log": "處理紀錄"},
     "aerfield": {"projects": "發電場址", "estimate": "綠電試算", "impact": "社區共好"},
     "hushform": {"range": "全系列", "compare": "規格比較", "design": "結構與材質"},
     "portlane": {"schedule": "船期表", "track": "貨態追蹤", "guide": "託運指南"},

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Takebook · 導演分鏡本</title>
+  <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script><script defer src="../site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Takebook 導演分鏡本 首頁"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><path fill="#244fd2" d="M1 8 26 1l2 7L3 15zM3 16h26v14H3z"/><path d="m7 6 5 6m5-9 5 6" stroke="#fffcf3" stroke-width="3"/></svg>Takebook</a>
+    <nav id="nav" data-nav aria-label="主要導覽">
+      <a href="#home">分鏡板</a>
+      <a href="#list">拍攝清單</a>
+      <a href="#reel">順序預演</a>
+      <a href="#sheet">通告單</a>
+    </nav>
+    <a class="primary" href="#reel"><svg aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/></svg> 預演</a>
+    <button data-menu aria-label="導覽選單" aria-controls="nav" aria-expanded="false"></button>
+  </header>
+  <main>
+    <div data-page="home">
+      <div class="mast">
+        <div><p class="tag">STORYBOARD　／　SCENE 01</p><h1>雨停之前 <em>Before the Rain Ends</em></h1></div>
+        <div class="numbers"><span>外景　·　山城車站　／　日</span><strong id="total"></strong></div>
+      </div>
+      <div class="layout">
+        <div id="cards"></div>
+        <aside>
+          <div class="row"><small>SHOT NOTES</small><strong id="code"></strong></div>
+          <h2 id="title"></h2>
+          <form id="shot">
+            <div class="row">
+              <label>景別<select id="scale"><option>遠景</option><option>中景</option><option>近景</option><option>特寫</option></select></label>
+              <label>秒數<input type="number" id="seconds" min="1" max="60" required></label>
+            </div>
+            <label>運鏡方式<select id="move"><option>固定鏡頭</option><option>緩緩推近</option><option>橫向跟拍</option><option>拉遠</option></select></label>
+            <label>導演註記<textarea id="note" rows="3" maxlength="130"></textarea></label>
+            <button class="primary">儲存鏡頭</button>
+          </form>
+          <div class="sort"><button id="earlier"><svg aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></svg> 往前</button><button id="later">往後 <svg aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div>
+          <p id="status" role="status"></p>
+          <a href="#list">核對拍攝進度 <svg aria-hidden="true" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+        </aside>
+      </div>
+    </div>
+    <section class="page" data-page="list" data-title="拍攝清單" hidden>
+      <p class="tag">SHOT LIST　／　SCENE 01</p>
+      <h1>拍攝清單</h1>
+      <div class="row controls"><b id="progress" role="status"></b><label><input id="open" type="checkbox"> 只顯示待拍</label></div>
+      <div id="tasks"></div>
+      <p id="empty">所有鏡頭都已拍完。</p><a href="#sheet">前往通告單 <svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+    </section>
+    <section class="page" data-page="reel" data-title="順序預演" hidden>
+      <div class="row controls"><h1>順序預演</h1><a href="#home">回分鏡板修改 <svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></a></div>
+      <div id="frame"></div>
+      <div class="controls row"><strong id="now"></strong><span id="time"></span></div>
+      <label>全片進度 <input id="scrub" type="range" min="0" value="0"></label>
+      <div class="row actions"><button id="prev">上一鏡</button><button class="primary" id="play">播放分鏡</button><button id="next">下一鏡</button></div>
+      <p id="direction"></p>
+    </section>
+    <section class="page" data-page="sheet" data-title="通告單" hidden>
+      <p class="tag">CALL SHEET　／　SCENE 01</p>
+      <h1>雨停之前　通告單</h1>
+      <p>6 月 17 日　08:30 集合　／　山城車站攝影棚　／　道具組備紅傘與灰色大衣。</p>
+      <div class="row controls"><b id="summary"></b><button class="primary" data-print>列印通告單</button></div>
+      <div id="paper"></div><a class="no-print" href="#home">← 回到分鏡板</a>
+    </section>
+  </main>
+  <footer><span>TAKEBOOK　/　獨立短片製作　·　示範資料僅留在本頁</span><a href="#home">回到分鏡板 ↑</a></footer>
+</body>
+</html>

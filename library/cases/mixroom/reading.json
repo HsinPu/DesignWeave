@@ -1,0 +1,22 @@
+{
+  "start": {
+    "anchor": "data-page=\"home\"",
+    "how": "從鼓組、低音、電琴、旋律確認預設音量和聲像。"
+  },
+  "solo-track": {
+    "anchor": "function volume(i)",
+    "how": "按鼓組的 S 鍵，檢查主控的可聽軌數。"
+  },
+  "beat-grid": {
+    "anchor": "function rebuild()",
+    "how": "前往步進節奏，選擇 120 BPM，開啟鼓組第二格。"
+  },
+  "mix-scene": {
+    "anchor": "banks[i]=structuredClone(mix)",
+    "how": "回到混音台，從儲存混音快照進入 A 槽，保存目前設定。"
+  },
+  "mix-wav": {
+    "anchor": "function wav()",
+    "how": "開啟輸出 WAV，核對可聽軌道與取樣規格後下載。"
+  }
+}
