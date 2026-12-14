@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "caseId": "beacon",
+  "caseVersion": "1.0.0",
+  "source": "a8579e7c4094c4db89c2d7e1253750075ea028068e8ccb28d6e98ff2a34b4f60",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "fleet-health",
+    "host-trends",
+    "host-ack",
+    "next-sample"
+  ],
+  "tier": "full",
+  "scope": "主機、告警、確認、取樣與趨勢。只換圖表色，保留門檻、時間、資料與缺值。",
+  "protected": [
+    ".chart polyline",
+    ".chart polygon"
+  ],
+  "anchors": [
+    {
+      "selector": "#auto",
+      "count": 1
+    },
+    {
+      "selector": "#search",
+      "count": 1
+    },
+    {
+      "selector": "#nodes",
+      "count": 1
+    },
+    {
+      "selector": "#alerts",
+      "count": 1
+    },
+    {
+      "selector": "#history",
+      "count": 1
+    },
+    {
+      "selector": "#profile",
+      "count": 1
+    },
+    {
+      "selector": "#region",
+      "count": 1
+    }
+  ],
+  "variables": {
+    "--bg": "surface.page",
+    "--panel": "surface.panel",
+    "--ink": "text.body",
+    "--muted": "text.muted",
+    "--accent": "text.link",
+    "--line": "border.subtle",
+    "--focus": "focus.outer",
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body"
+  },
+  "components": [
+    {
+      "selector": "header",
+      "style": {
+        "background-color": "surface.panel"
+      }
+    },
+    {
+      "selector": "nav a[aria-current]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": ".sim",
+      "style": {
+        "color": "text.muted"
+      }
+    },
+    {
+      "selector": "button,select,.filters label,.node",
+      "style": {
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button:hover,.node:hover,.surface a:hover",
+      "style": {
+        "border-color": "text.link",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "input[type=search]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": ".rack",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected"
+      }
+    },
+    {
+      "selector": "#auto,.cta",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": "#auto:hover,.cta:hover",
+      "style": {
+        "background-color": "action.hover",
+        "color": "action.on-fill"
+      }
+    },
+    {
+      "selector": "#auto:active,.cta:active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": "#auto[aria-pressed=true]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "[style*=\"#aab4ff\"]",
+      "style": {
+        "--t": "status.info.fg"
+      }
+    },
+    {
+      "selector": "[style*=\"#55dec2\"]",
+      "style": {
+        "--t": "status.success.fg"
+      }
+    },
+    {
+      "selector": "[style*=\"#ffbd65\"]",
+      "style": {
+        "--t": "status.warning.fg"
+      }
+    },
+    {
+      "selector": "[style*=\"#ff8196\"]",
+      "style": {
+        "--t": "status.offline.fg"
+      }
+    },
+    {
+      "selector": ".bar",
+      "style": {
+        "--c": "chart.cat.1"
+      }
+    },
+    {
+      "selector": ".bar[style*=\"#ffbd65\"]",
+      "style": {
+        "--c": "status.warning.mark"
+      }
+    },
+    {
+      "selector": "#history .chart",
+      "style": {
+        "color": "chart.cat.1"
+      }
+    },
+    {
+      "selector": "#history [style*=\"#ffbd65\"] .chart",
+      "style": {
+        "color": "status.warning.mark"
+      }
+    },
+    {
+      "selector": "button:disabled",
+      "style": {
+        "color": "action.on-disabled",
+        "background-color": "action.disabled"
+      }
+    }
+  ],
+  "samples": [
+    "deep-tide",
+    "cedar-sand"
+  ]
+}

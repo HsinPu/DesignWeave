@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "phase": "c4",
+  "catalogVersion": "1.0.0",
+  "paletteHash": "6c5330bc3fedf887f9e153be807003cca1a6926da078e091f8c448b79ef36807",
+  "runtime": "e222c4cbb3489fba07770f54d3e87c841c7125b620d585e0612eae620c5f3bae",
+  "engineVersion": "1.0.0",
+  "environment": {
+    "chromium": "156.0.8078.4",
+    "platform": "win32",
+    "locale": "zh-TW",
+    "timezone": "Asia/Taipei",
+    "scale": 1,
+    "reducedMotion": true,
+    "devices": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        844
+      ]
+    ]
+  },
+  "slices": [
+    {
+      "id": "cove",
+      "width": 1440,
+      "version": "1.0.1",
+      "source": "0107d6910caead2aa52fff54d67e383ba0ffedab42d5fc731942296f0ffc2e67",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "b9de5240838d5b4679b025dd55c67e74331d09c724f9a1e259fe535bfc3b3fe3",
+      "states": [
+        "start",
+        "login-error",
+        "show-password",
+        "member-home",
+        "reset-password"
+      ],
+      "tier": "full",
+      "palettes": [
+        "cedar-sand",
+        "deep-tide",
+        "dusk-iris"
+      ]
+    },
+    {
+      "id": "cove",
+      "width": 390,
+      "version": "1.0.1",
+      "source": "0107d6910caead2aa52fff54d67e383ba0ffedab42d5fc731942296f0ffc2e67",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "b9de5240838d5b4679b025dd55c67e74331d09c724f9a1e259fe535bfc3b3fe3",
+      "states": [
+        "start",
+        "login-error",
+        "show-password",
+        "member-home",
+        "reset-password"
+      ],
+      "tier": "full",
+      "palettes": [
+        "cedar-sand",
+        "deep-tide",
+        "dusk-iris"
+      ]
+    },
+    {
+      "id": "beacon",
+      "width": 1440,
+      "version": "1.0.0",
+      "source": "a8579e7c4094c4db89c2d7e1253750075ea028068e8ccb28d6e98ff2a34b4f60",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "e706579d230810710f56ebf57a8c30402a268b02c74e6628639a2029cb226892",
+      "states": [
+        "start",
+        "fleet-health",
+        "host-trends",
+        "host-ack",
+        "next-sample"
+      ],
+      "tier": "full",
+      "palettes": [
+        "cedar-sand",
+        "deep-tide",
+        "dusk-iris"
+      ]
+    },
+    {
+      "id": "beacon",
+      "width": 390,
+      "version": "1.0.0",
+      "source": "a8579e7c4094c4db89c2d7e1253750075ea028068e8ccb28d6e98ff2a34b4f60",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "e706579d230810710f56ebf57a8c30402a268b02c74e6628639a2029cb226892",
+      "states": [
+        "start",
+        "fleet-health",
+        "host-trends",
+        "host-ack",
+        "next-sample"
+      ],
+      "tier": "full",
+      "palettes": [
+        "cedar-sand",
+        "deep-tide",
+        "dusk-iris"
+      ]
+    }
+  ],
+  "total": 120,
+  "pass": 120,
+  "manual": 0,
+  "fail": 0,
+  "pairs": 4332,
+  "digest": "3b67b045f7c8b5af87519ae1c50f533b2bf6e025b280193dbd9ace0773023d0e",
+  "errors": [],
+  "repairs": [
+    {
+      "scenario": "Cove original fixed white foreground on a light action fill",
+      "role": "action.on-fill",
+      "palette": "deep-tide",
+      "mode": "dark",
+      "failures": [
+        "button.primary text 1.571 < 4.5",
+        ".primary color != action.on-fill"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "caseId": "cove",
+  "caseVersion": "1.0.1",
+  "source": "0107d6910caead2aa52fff54d67e383ba0ffedab42d5fc731942296f0ffc2e67",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "login-error",
+    "show-password",
+    "member-home",
+    "reset-password"
+  ],
+  "tier": "full",
+  "scope": "登入、錯誤、示範帳號與重設流程。海岸照片和疊字保留原色。",
+  "protected": [
+    ".photo",
+    "img"
+  ],
+  "anchors": [
+    {
+      "selector": "#sign .primary",
+      "count": 1
+    },
+    {
+      "selector": "#secret",
+      "count": 1
+    },
+    {
+      "selector": "#notice",
+      "count": 1
+    },
+    {
+      "selector": ".photo img",
+      "count": 1
+    },
+    {
+      "selector": "#err",
+      "count": 1
+    },
+    {
+      "selector": "#activate",
+      "count": 1
+    }
+  ],
+  "variables": {
+    "--bg": "surface.page",
+    "--panel": "surface.panel",
+    "--ink": "text.body",
+    "--muted": "text.muted",
+    "--accent": "text.link",
+    "--line": "border.subtle",
+    "--focus": "focus.outer",
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body"
+  },
+  "components": [
+    {
+      "selector": "small",
+      "style": {
+        "color": "text.muted"
+      }
+    },
+    {
+      "selector": "input",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.control",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "#eye[aria-pressed=true]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected"
+      }
+    },
+    {
+      "selector": ".primary",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill"
+      }
+    },
+    {
+      "selector": ".primary:hover",
+      "style": {
+        "background-color": "action.hover"
+      }
+    },
+    {
+      "selector": ".primary:active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ".tip",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.muted"
+      }
+    },
+    {
+      "selector": ".error",
+      "style": {
+        "color": "status.danger.fg"
+      }
+    },
+    {
+      "selector": "main a, #fill, nav [aria-current]",
+      "style": {
+        "color": "text.link"
+      }
+    }
+  ],
+  "samples": [
+    "cedar-sand",
+    "dusk-iris"
+  ]
+}

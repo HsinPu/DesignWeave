@@ -1,0 +1,78 @@
+'use strict'
+// This is the only code running inside the approved site's preview copy.
+;(()=>{
+  const root=document.documentElement,binding=window.dwBinding
+  const send=msg=>{if(parent!==window)parent.postMessage({from:'dw-site',caseId:binding.id,hash:binding.hash,...msg},'*')}
+  const name=key=>'--dw-'+key.replaceAll('.','-')
+  const intact=()=>binding.anchors.every(x=>document.querySelectorAll(x.selector).length===x.count)
+  const keys=binding.roles.map(name)
+  const originalStyle=root.getAttribute('style')
+  root.dataset.dwSite=binding.id
+  function clear(){
+    if(root.hasAttribute('data-dw-theme')){
+      for(const key of keys)root.style.removeProperty(key)
+      if(!root.style.length&&originalStyle===null)root.removeAttribute('style')
+      root.removeAttribute('data-dw-theme')
+    }
+    return {ok:true,mode:'original'}
+  }
+  function apply(msg){
+    if(!msg||msg.mode==='original')return clear()
+    if(!['light','dark'].includes(msg.mode)||!msg.values||!intact()||Object.keys(msg.values).length!==keys.length||
+      !binding.roles.every(role=>typeof msg.values[role]==='string'&&/^#[A-F0-9]{6}$/.test(msg.values[role]))){
+      clear()
+      return {ok:false,mode:'original'}
+    }
+    root.dataset.dwTheme=msg.mode
+    binding.roles.forEach((role,i)=>root.style.setProperty(keys[i],msg.values[role]))
+    return {ok:true,mode:root.dataset.dwTheme}
+  }
+  // A read-only, script-free copy for comparison. No second submission or event replay.
+  function snapshot(){
+    const body=document.body.cloneNode(true)
+    const fields='input,textarea,select'
+    const live=document.querySelectorAll(fields)
+    body.querySelectorAll(fields).forEach((node,i)=>{
+      const source=live[i]
+      if(node.tagName==='SELECT'){
+        for(const opt of node.options)opt.toggleAttribute('selected',source.options[opt.index].selected)
+      }else if(node.tagName==='TEXTAREA')node.textContent=source.value
+      else{
+        node.toggleAttribute('checked',source.checked)
+        node.setAttribute('value',source.type==='password'||node.id==='secret'?'•'.repeat(Math.min(source.value.length,32)):source.value)
+      }
+    })
+    body.querySelectorAll('script,iframe,object,embed,base,meta,link,style').forEach(el=>el.remove())
+    body.querySelectorAll('*').forEach(el=>{
+      for(const attr of [...el.attributes]){
+        if(/^on|^srcdoc$|^action$|^formaction$/i.test(attr.name))el.removeAttribute(attr.name)
+      }
+    })
+    body.setAttribute('inert','')
+    const styles=[...document.head.querySelectorAll('link[rel=stylesheet]:not([data-dw]),style')].map(el=>el.outerHTML).join('')
+    send({action:'snapshot',body:body.outerHTML,styles,theme:root.getAttribute('data-theme'),scrollY})
+  }
+  let compare=false,timer
+  function request(){
+    if(!compare)return
+    clearTimeout(timer)
+    timer=setTimeout(snapshot,90)
+  }
+  new MutationObserver(request).observe(document.body,{attributes:true,childList:true,characterData:true,subtree:true})
+  for(const ev of ['input','change','scroll','hashchange'])addEventListener(ev,request,true)
+  addEventListener('message',e=>{
+    if(parent===window||e.source!==parent)return
+    const m=e.data
+    if(m?.from!=='dw-studio'||m.hash!==binding.hash||m.caseId!==binding.id)return
+    if(m.action==='paint'){
+      const response=apply(m)
+      compare=!!m.compare
+      if(!compare)clearTimeout(timer)
+      send({action:'painted',...response})
+      request()
+    }
+  })
+  // The standalone local verifier calls the same validated operation synchronously.
+  window.dwPreview=Object.freeze({apply,clear,intact,hash:binding.hash})
+  send({action:'ready',ok:intact()})
+})()

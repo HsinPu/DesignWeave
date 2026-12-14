@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' file: data:; frame-src 'self' file: about:; base-uri 'self' file:; form-action 'none'">
+<title>配色圖鑑 · DesignWeave</title>
+<link rel="stylesheet" href="studio.css">
+<script defer src="engine.js"></script>
+<script defer src="catalog.js"></script>
+<script defer src="studio.js"></script>
+</head>
+<body>
+<header><div class="wrap row mast">
+  <a class="wordmark" href="index.html"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+    <rect width="36" height="36" rx="10" fill="#162b42"/><g stroke-linecap="round" fill="none" stroke-width="3.2">
+    <path stroke="#81e3c4" d="M6 10h4c8 0 8 16 17 16h3M6 17h3c5 0 6 11 12 11"/>
+    <path stroke="#fff" d="M6 26h4c8 0 8-16 17-16h3"/></g></svg>DesignWeave</a>
+  <nav aria-label="圖鑑導覽"><span aria-current="page">配色</span><a href="sites/index.html">網站風格 ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="hero row">
+    <div><div class="over">COLOR LIBRARY　/　<span id="edition">OFFLINE</span></div>
+    <h1>配色圖鑑</h1><p id="summary">正在核對配色目錄…</p></div>
+    <div class="fan" aria-hidden="true">
+     <i style="--n:-4;--a:#73272e;--b:#eb795f;--c:#f8c5a5"></i>
+     <i style="--n:-3;--a:#996421;--b:#f9c854;--c:#ffebae"></i>
+     <i style="--n:-2;--a:#194b45;--b:#619d79;--c:#d9eaad"></i>
+     <i style="--n:-1;--a:#024c63;--b:#2aa898;--c:#8ee3c5"></i>
+     <i style="--n:0;--a:#242d61;--b:#536ab9;--c:#acc3fa"></i>
+     <i style="--n:1;--a:#522c81;--b:#9969bf;--c:#d6bcf9"></i>
+    </div>
+  </div>
+  <p id="error" role="alert" hidden></p>
+  <div class="tools row">
+    <label class="search"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" fill="none"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" id="q" maxlength="160" aria-label="搜尋名稱、用途或 HEX" placeholder="搜尋名稱、用途或 #1C5144"></label>
+    <label id="matchBox" hidden>色碼<select id="match"><option value="exact">精確</option><option value="nearest">近似</option></select></label>
+    <label>系列<select id="series"><option value="">全部系列</option></select></label>
+    <label>套用網站<select id="site" class="site"></select></label>
+    <div class="switch" role="group" aria-label="卡片模式"><button data-mode="light" aria-pressed="true">淺色</button><button data-mode="dark" aria-pressed="false">深色</button></div>
+  </div>
+  <div class="row tally"><output id="count" aria-live="polite"></output><button class="plain" id="reset">重設篩選</button></div>
+  <div id="grid"></div>
+  <p id="empty" hidden>找不到符合的配色。請清除篩選，或改用近似色查詢。</p>
+  <footer>離線圖鑑　·　只使用示範資料。純色檢查不代表整個網站已通過無障礙驗收。<a href="sites/CREDITS.txt">素材與授權 ↗</a></footer>
+</main>
+<dialog id="stage" aria-labelledby="heading">
+  <div class="stage-shell">
+    <div class="top row"><button id="back" autofocus>← 圖鑑</button>
+      <h2 id="heading">預覽配色</h2>
+      <select id="palette" aria-label="切換配色"></select>
+      <select id="target" class="site" aria-label="切換網站"></select>
+      <a id="original" target="_blank" rel="noopener" href="sites/index.html">原作 ↗</a>
+      <button id="options" class="solid" aria-expanded="false" aria-controls="inspector">色票與匯出</button>
+    </div>
+    <div class="controls row">
+      <div class="switch" role="group" aria-label="預覽模式">
+        <button data-view="original">原色</button><button data-view="light">淺色</button><button data-view="dark">深色</button>
+      </div>
+      <button id="compare" aria-pressed="false">並排對照</button>
+      <select aria-label="預覽尺寸" id="size"><option value="fit">適應視窗</option><option value="desktop">桌機 1440</option><option value="mobile">手機 390</option></select>
+      <span id="report" role="status"></span>
+    </div>
+    <div class="work">
+      <div id="canvas">
+        <section id="copy" hidden><div>原色 · 靜態對照</div><div class="viewport"><iframe sandbox="allow-same-origin" tabindex="-1" title="原色對照" id="mirror"></iframe></div></section>
+        <section id="live"><div id="caption">即時預覽</div><div class="viewport"><iframe title="可操作的網站預覽" id="frame" sandbox="allow-same-origin allow-scripts allow-forms allow-modals allow-downloads"></iframe></div></section>
+      </div>
+      <aside id="inspector" hidden>
+        <div class="row apart"><h3>配色設定</h3><button id="hide" aria-label="關閉配色設定">收起 →</button></div>
+        <p id="purpose"></p>
+        <form id="brand">
+          <label for="seed">品牌色 · HEX</label>
+          <div class="row"><input type="color" id="picker" aria-label="選擇品牌色"><input id="seed" maxlength="7" required autocomplete="off"><button type="submit" class="solid">產生草稿</button></div>
+          <label><input id="pin" type="checkbox"> 鎖定目前模式的按鈕底色</label>
+          <label><input id="white" type="checkbox"> 鎖定目前模式的白色按鈕文字</label>
+          <button type="button" class="plain" id="discard">還原目錄配色</button>
+          <p role="alert" id="conflict" hidden></p>
+        </form>
+        <div class="row apart"><label>匯出<select id="format"><option value="css">CSS · 雙模式</option><option value="json">JSON · 雙模式</option><option value="dtcg">DTCG · 當前模式</option></select></label><button id="save">下載</button></div>
+        <p class="fine" id="note" role="status">選取色碼即可複製。</p>
+        <h3 id="roleTitle">角色色票</h3>
+        <div id="swatches"></div>
+      </aside>
+    </div>
+    <div class="foot" id="scope"></div>
+  </div>
+</dialog>
+<noscript>請啟用瀏覽器內的本機 JavaScript，或直接開啟網站風格圖鑑。</noscript>
+</body>
+</html>

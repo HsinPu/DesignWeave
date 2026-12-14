@@ -1,0 +1,16 @@
+html[data-dw-theme="dark"]{color-scheme:dark}
+html[data-dw-theme="light"]{color-scheme:light}
+html[data-dw-theme] :is(button,input,select,a,textarea,summary,[tabindex]):focus-visible {
+  outline:3px solid var(--dw-focus-outer)!important;
+  outline-offset:3px!important;
+  box-shadow:0 0 0 3px var(--dw-surface-page),inset 0 0 0 2px var(--dw-focus-inner)!important
+}
+html[data-dw-theme] input::placeholder,html[data-dw-theme] textarea::placeholder{color:var(--dw-text-muted)!important;opacity:1}
+html[data-dw-theme] button:disabled{opacity:1}
+html[data-dw-theme] button:disabled:not([data-menu]){background:var(--dw-action-disabled)!important;color:var(--dw-action-on-disabled)!important}
+html[data-dw-theme][data-dw-site=beacon] .totals button{background:var(--dw-surface-panel);border-color:var(--dw-border-control)}
+html[data-dw-theme][data-dw-site=beacon] .totals button[aria-pressed=true]{border-color:var(--t)!important;box-shadow:inset 0 0 0 2px var(--t)}
+html[data-dw-theme][data-dw-site=beacon] .bar{background:linear-gradient(90deg,var(--c) var(--w),var(--dw-surface-panel) var(--w))}
+html[data-dw-theme][data-dw-site=beacon] .totals [aria-pressed=true] .state{text-decoration:underline;text-underline-offset:4px}
+html[data-dw-theme][data-dw-site=beacon] #alerts a{text-decoration:underline}
+html[data-dw-theme][data-dw-site=beacon] #auto[aria-pressed=true]{box-shadow:inset 0 -3px var(--dw-text-on-selected)}

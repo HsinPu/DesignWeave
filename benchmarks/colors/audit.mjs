@@ -1,0 +1,125 @@
+// Executed in Chromium. This independent audit measures the rendered DOM after
+// quantization. Unknown backgrounds are returned as manual, never counted as passes.
+export function auditBatch({entries,state,protect,tier,inject}){
+  const root=document.documentElement, api=window.dwPreview, key=root.dataset.dwSite
+  const elements=s=>[...document.querySelectorAll(s)]
+  const visible=e=>!!(e.getClientRects().length&&getComputedStyle(e).visibility==='visible')
+  const rgb=s=>s.match(/[\d.]+/g)?.map(Number)
+  const css=x=>'rgb('+x.slice(1).match(/../g).map(y=>parseInt(y,16)).join(', ')+')'
+  const lum=channels=>channels.slice(0,3).reduce((sum,byte,i)=>{
+    const x=byte/255
+    return sum+[.2126,.7152,.0722][i]*(x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4))
+  },0)
+  function contrast(fg,bg){
+    const a=lum(fg),b=lum(bg)
+    return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)
+  }
+  function blend(front,back){
+    const alpha=front[3]??1
+    return front.slice(0,3).map((c,i)=>c*alpha+back[i]*(1-alpha))
+  }
+  function background(el){
+    const layers=[]
+    for(let e=el;e;e=e.parentElement){
+      const style=getComputedStyle(e)
+      if(style.opacity!=='1'||style.mixBlendMode!=='normal'||style.filter!=='none'||
+        style.maskImage!=='none'||style.backgroundImage!=='none')return null
+      const channels=rgb(style.backgroundColor)
+      if(!channels||!style.backgroundColor.startsWith('rgb'))return null
+      if(channels.length===3||channels[3]===1)return layers.reverse().reduce((bg,v)=>blend(v,bg),channels)
+      if(channels[3]>0)layers.push(channels)
+    }
+    return null
+  }
+  const selector=e=>e.id?'#'+e.id:e.tagName.toLowerCase()+[...e.classList].map(c=>'.'+c).join('')
+  const controls=elements('input,select,textarea,video,audio,[aria-pressed],[aria-checked],dialog')
+  const media=elements('img,picture,video,svg polyline,svg polygon,canvas,.plate')
+  const snapshot=()=>JSON.stringify([location.href,scrollX,scrollY,document.body.textContent,
+    controls.map(e=>[e.value,e.checked,e.disabled,e.open,e.getAttribute('aria-pressed'),e.getAttribute('aria-checked'),e.currentTime]),
+    media.map(e=>[e.getAttribute('src'),e.getAttribute('points'),getComputedStyle(e).filter,getComputedStyle(e,'::before').backgroundImage]),
+    elements('[data-page]').map(e=>[e.hidden,e.scrollTop])])
+  const protectedStyle=()=>JSON.stringify(protect.flatMap(sel=>elements(sel).map(e=>{
+    const s=getComputedStyle(e)
+    return [s.filter,s.opacity,s.backgroundImage,s.objectPosition,s.objectFit,e.getAttribute('src'),e.getAttribute('points')]
+  })))
+  const original=()=>JSON.stringify([getComputedStyle(document.body).color,getComputedStyle(document.body).backgroundColor,
+    elements('button,input,select').filter(visible).map(e=>[getComputedStyle(e).backgroundColor,getComputedStyle(e).color])])
+  api.clear()
+  const before=snapshot(),focus=document.activeElement,was=original(),protectedBefore=protectedStyle()
+  const text=elements('body *').filter(el=>!el.closest('script,style,noscript,svg,template,select option')&&
+    (el.matches('input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea')||
+      [...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))&&visible(el))
+  function cell({id,values:v,mode}){
+    const failures=new Set(),manual=new Set(),ignore=new Set()
+    let pairs=0,minText=Infinity,minUI=Infinity
+    const result=api.apply({mode,values:v})
+    if(!result.ok)failures.add('binding')
+    if(inject==='white')document.querySelector('#sign .primary').style.setProperty('color','white','important')
+    if(snapshot()!==before||focus!==document.activeElement)failures.add('state')
+    if(protectedBefore!==protectedStyle())failures.add('protected')
+    if(root.scrollWidth>innerWidth+1)failures.add('overflow')
+    const actual=result.mode
+    if(actual!==mode)manual.add('native mode '+actual)
+    const expected=(sel,prop,role)=>{
+      for(const el of elements(sel).filter(visible)){
+        if(getComputedStyle(el)[prop]!==css(v[role]))failures.add(sel+' '+prop+' != '+role)
+      }
+    }
+    if(tier==='full')expected('body','backgroundColor','surface.page')
+    const pair=(el,property,fg,bg,min)=>{
+      if(!bg||!fg.startsWith('rgb')){manual.add(selector(el)+' '+property+' complex background');return}
+      const value=contrast(blend(rgb(fg),bg),bg)
+      if(value<min)failures.add(selector(el)+' '+property+' '+value.toFixed(3)+' < '+min)
+      if(min===4.5)minText=Math.min(minText,value)
+      else minUI=Math.min(minUI,value)
+      pairs++
+    }
+    for(const el of text){
+      if(!visible(el)){failures.add('hidden content '+selector(el));continue}
+      if(protect.some(sel=>el.closest(sel))){ignore.add(selector(el));continue}
+      if(tier==='partial'&&!el.closest('[data-dw-check]'))continue
+      const s=getComputedStyle(el),bg=background(el)
+      pair(el,'text',s.color,bg,4.5)
+      if(el.placeholder)pair(el,'placeholder',getComputedStyle(el,'::placeholder').color,bg,4.5)
+      if(el.matches('input,select,textarea')&&parseFloat(s.borderTopWidth)>0){
+        pair(el,'edge',s.borderTopColor,background(el.parentElement),3)
+      }
+    }
+    if(key==='cove'){
+      expected('.primary','color','action.on-fill')
+      expected('.primary:not(:hover)','backgroundColor','action.fill')
+      expected('.error','color','status.danger.fg')
+    }
+    if(key==='beacon'){
+      expected('#auto[aria-pressed=false]:not(:hover)','backgroundColor','action.fill')
+      expected('#auto[aria-pressed=true]','backgroundColor','surface.selected')
+      for(const [j,status] of ['info','success','warning','offline'].entries()){
+        expected('.totals [data-state="'+j+'"] .state','color','status.'+status+'.fg')
+      }
+      for(const chart of elements('svg.chart').filter(visible)){
+        pair(chart,'line',getComputedStyle(chart.querySelector('polyline')).stroke,background(chart),3)
+      }
+      for(const bar of elements('.bar').filter(visible)){
+        const style=getComputedStyle(bar)
+        const role=bar.getAttribute('style').includes('#ffbd65')?'status.warning.mark':'chart.cat.1'
+        if(!style.backgroundImage.includes(css(v[role])))failures.add('bar '+role)
+      }
+      for(const el of elements('.node')){
+        if(el.querySelector('.state').textContent==='離線'&&
+          ([...el.querySelectorAll('.metrics b')].some(e=>e.textContent!=='—')||el.querySelector('.chart')))failures.add('unknown reading')
+      }
+      if(state==='host-ack'&&!document.querySelector('#alerts [data-ack]:disabled'))failures.add('lost acknowledgement')
+    }
+    if(focus?.matches(':focus-visible')&&focus!==document.body&&focus.matches('button,a,input,select,textarea')){
+      const style=getComputedStyle(focus)
+      if(style.outlineStyle==='none'||parseFloat(style.outlineWidth)<2)failures.add('focus outline')
+    }
+    api.clear()
+    if(was!==original()||snapshot()!==before||focus!==document.activeElement)failures.add('restore')
+    if(tier==='partial')manual.add('partial binding')
+    if(!pairs&&!manual.size)failures.add('no measurements')
+    return {id,mode,actual,pairs,minText:Number.isFinite(minText)?minText:null,minUI:Number.isFinite(minUI)?minUI:null,
+      failures:[...failures],manual:[...manual],protected:[...ignore]}
+  }
+  return entries.map(cell)
+}

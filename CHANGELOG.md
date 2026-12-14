@@ -2,6 +2,11 @@
 
 版本依 SemVer 管理。以下日期使用臺北時間，僅記錄本機版本，未上傳套件服務。
 
+## 1.15.0 · 2026-12-14
+
+- C4　登入與多機監控的離線預覽。
+- 執行 `npm run colors:preview` 後開啟 `dist/colors/index.html`，可在 Cove 和 Beacon 切換明暗、還原原色、並排比較及匯出。見[首輪 120 格檢查](benchmarks/results/colors-c4.json)。
+
 ## 1.14.0 · 2026-12-14
 
 - C3　離線查色、品牌草稿與匯出。
