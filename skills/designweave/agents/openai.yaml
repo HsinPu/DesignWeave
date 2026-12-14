@@ -1,4 +1,4 @@
 interface:
   display_name: "DesignWeave"
-  short_description: "設計與修復前端介面，驗證互動、跨頁一致性與設計規則"
+  short_description: "設計與修復前端介面，查找明暗配色，驗證互動、對比與跨頁一致性"
   default_prompt: "請用 $designweave 檢查這個介面的操作和版面，列出證據與待驗證事項。"

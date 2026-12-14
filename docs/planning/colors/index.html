@@ -27,7 +27,7 @@
 <header><div class="meta"><span>01 / 04　COLOR SYSTEM</span><time datetime="2026-12-14">2026.12.14</time></div>
 <h1>配色系統規劃</h1>
 <p class="intro">讓同一個登入頁或監控台能試用多套配色。先保留版型、資料和操作，再檢查文字、按鈕、告警與圖表是否仍然清楚。</p>
-<div class="status"><b>已交付 C6 · 120 套配色與 81 案分級預覽</b><a href="../../../README.md">現有版本 1.17.0</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a></div></header>
+<div class="status"><b>已交付 C7 · 離線配色包與升級驗收</b><a href="../../../README.md">現有版本 1.18.0</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a></div></header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#goals">如何判斷完成</a>
 <a href="#baseline">現況與風險</a>
 <a href="#series">12 個配色系列</a>
@@ -35,7 +35,7 @@
 <a href="#reading">依需求閱讀</a></nav></details>
 <fieldset class="lab" id="preview">
 <legend>同一套配色，兩種介面</legend>
-<p class="lab-intro">切換下方選項，比較主按鈕、次要文字與告警。這是文件內的縮圖示意，資料固定，沒有登入或監控連線。</p>
+<p class="lab-intro">切換下方選項，比較主按鈕、次要文字與告警。這是文件內的縮圖示意，資料固定，沒有登入或監控連線。開啟正式圖鑑請看<a href="../../../README.md">離線包說明</a>，各站覆蓋範圍見<a href="roadmap.html#results">81 案對照表</a>。</p>
 <div class="switches">
 <input id="tide" name="sample" type="radio" checked><label for="tide"><i aria-hidden="true" style="--dot:#69E3C2"></i>深海薄荷</label>
 <input id="cedar" name="sample" type="radio"><label for="cedar"><i aria-hidden="true" style="--dot:#C8DE9C"></i>杉林暖砂</label>
@@ -75,7 +75,7 @@
 <thead><tr><th scope="col">成果</th><th scope="col">使用者能做的事</th><th scope="col">完成依據</th></tr></thead>
 <tbody>
 <tr><th scope="row">配色庫</th><td data-label="使用者能做的事">跨版型依名稱、情境、明暗或 HEX 找色，也能從一個品牌色產生候選。</td><td data-label="完成依據">12 系列各 10 套獨立設計，合計 120 套。每套有明暗兩版，共 240 組、11,760 個角色值。自訂草案不列入目錄。</td></tr>
-<tr><th scope="row">版型預覽</th><td data-label="使用者能做的事">在同一畫面換色、還原、看錯誤和警告狀態，切換桌面與手機。</td><td data-label="完成依據">81 案都有適配紀錄，區分可套用、部分適用和未支援。只對通過指定檢查的組合顯示驗證標記。</td></tr>
+<tr><th scope="row">版型預覽</th><td data-label="使用者能做的事">在同一畫面換色、還原、看錯誤和警告狀態，切換桌面與手機。</td><td data-label="完成依據">81 案都有適配紀錄，區分可套用、部分適用和未支援。圖鑑標示適用範圍。Skill 的 verifiedOnly 只回傳已通過指定檢查的組合。</td></tr>
 <tr><th scope="row">Skill 與匯出</th><td data-label="使用者能做的事">先讀專案規範，再提供理由、差異、CSS 變數和 JSON。</td><td data-label="完成依據">相同版本與輸入得到一致輸出。可追溯來源、回復原值，純查詢不修改檔案。</td></tr>
 </tbody></table>
 <p class="note"><strong>第一個可操作版本</strong>　以三套雙模式配色和兩個真實案例跑通查詢、預覽與匯出。上方縮圖只用來討論設計，正式驗收要在原作副本重跑互動。</p>

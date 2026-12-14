@@ -59,6 +59,8 @@ export async function probe(options,target) {
     ]
     await writeFile(join(options.env.CODEX_HOME,'config.toml'),config.join('\n')+'\n',{flag:'wx'})
     const tasks=JSON.parse(await readFile(new URL('../benchmarks/prompts.json',import.meta.url),'utf8'))
+    // A discovery check only. Keep the original model-selection benchmark unchanged.
+    tasks.push(['colors','想看深色監控台的配色，保留品牌綠，只比較，不套用。'])
     const recorded=[]
     for(const [expected,task] of tasks) for(const explicit of [false,true]){
       const before=seen.length

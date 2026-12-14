@@ -1,0 +1,25 @@
+{
+  "group": "holdout",
+  "version": 1,
+  "questions": "43fc595887b5e3d65989247a50c20e95ef19da7b7c904908bd33c663f012ee8b",
+  "catalogVersion": "1.4.0",
+  "index": "bd852cec78c9c65d4c254ee9642cfc6965718200a1edb27b759406f7b7bd292b",
+  "counts": {
+    "word": 23,
+    "exact": 12,
+    "nearest": 12,
+    "guard": 12
+  },
+  "totals": {
+    "word": 24,
+    "exact": 12,
+    "nearest": 12,
+    "guard": 12
+  },
+  "failures": [
+    {
+      "question": 24,
+      "kind": "word"
+    }
+  ]
+}

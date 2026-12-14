@@ -129,3 +129,8 @@ pre code {background:none; color:inherit; padding:0; font:inherit}
   h2 {margin-bottom:8pt}
   p {orphans:2; widows:2}
 }
+.verification{border-top:1px solid #c9d3df;padding:16px 0}
+.verification summary{color:#254eb8;font-weight:bold;cursor:pointer}
+.verification td:last-child{min-width:11em}
+@media(max-width:720px){.verification td:last-child{min-width:0}}
+@media print{.verification summary{color:#142238}}

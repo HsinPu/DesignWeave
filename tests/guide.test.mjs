@@ -59,6 +59,22 @@ test('offline planning pages: local links, section navigation and responsive tab
         await page.keyboard.press('Space')
         assert.equal(await page.locator('#night').isChecked(),true)
       }
+      if(name==='colors/roadmap'){
+        const sections=page.locator('#results details.verification')
+        assert.equal(await sections.count(),2)
+        for(const section of await sections.all()){
+          await section.locator('summary').focus()
+          await page.keyboard.press('Enter')
+          assert.equal(await section.evaluate(el=>el.open),true)
+        }
+        const ids=await sections.locator('tbody tr th a').evaluateAll(a=>a.map(el=>el.getAttribute('href').split('/').at(-2)))
+        const data=JSON.parse(await readFile('benchmarks/results/colors-c6.json','utf8'))
+        assert.deepEqual(ids.sort(),data.detail.map(row=>row.id).sort())
+        await page.emulateMedia({media:'print'})
+        assert.equal(await sections.locator('tbody tr:visible').count(),81)
+        assert.ok((await page.pdf({format:'A4'})).length>10000)
+        await page.emulateMedia({media:'screen'})
+      }
       const anchors=await page.locator('section').evaluateAll(nodes=>nodes.map(n=>'#'+n.id))
       assert.ok(anchors.length>0)
       for(const selector of ['.toc a','.mobile-toc a']){

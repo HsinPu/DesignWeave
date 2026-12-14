@@ -4,6 +4,9 @@
 - README.md 面向讀者，MEMORY.md 保存經驗與決策依據。docs/research/ 使用 GitHub Flavored Markdown，僅放來源、方法、參考價值與限制，由 README.md 索引。
 - 架構、規劃、優先順序和待執行的評測只在 docs/planning/ 維護為離線 HTML，不另存 Markdown 版。原版、cases/ 案例庫和 colors/ 配色各四頁，入口皆為 index.html。調整跨組導覽時同步三組頁首、研究索引與根目錄 README，分開標示已交付功能和提案。
 - 配色規劃頁的控制項只切換文件示意。修改時檢查三組色票的明暗值、鍵盤焦點與列印結果。勿將示意色寫入 tools/looks.py 或當成已核准的案例配色。
+- 配色作者檔在 library/palettes/，對照放在 library/bindings/。只對預覽副本加上樣式，不改 examples/。檢查版本與撤回後以 `npm run build:colors` 產生索引，執行 `npm run check:colors`。精簡 Skill 不含網站、驗收題或截圖。
+- 修改配色、原作、對照或圖鑑程式後，重建 `npm run colors:preview`，重跑三個介面測試與 `npm run colors:matrix`。核對 .artifacts/colors/c6/ 的未測、人工、原生限制及失敗，再使用 `node tools/color-evidence.mjs --seal` 更新公開摘要。驗收只用 `npm run check:color-evidence`，不自動覆寫。凍結題及未命中結果要保留。
+- 發行時保留既有三個標準 ZIP。另以 `npm run build:color-preview`、`npm run check:color-preview` 和 `npm run test:color-package` 驗證選用的離線圖鑑。新主題與對照限制同步至 README、DESIGN 和規劃頁的驗收表。
 - 分開標示來源陳述、提案與實測。研究記錄查閱日期、原始連結和授權範圍，GitHub 檔案優先固定提交。不得從文件缺漏推論功能不存在。
 - UI 工作先檢查 DESIGN.md 並依實際介面維護。規劃介面的樣式不限制未來產品風格。HTML 檢查窄版、桌面、鍵盤、列印與相對連結。
 - 實質程式變更遵守專案版本規則，預設採 SemVer。純文件不升版。提交前檢查連結、`git diff --cached --check` 與提交範圍，只提交本次變更，不自動推送。

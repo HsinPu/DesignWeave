@@ -2,22 +2,24 @@
 
 DesignWeave 是給程式助手使用的前端設計 Skill。它能依現有設計規範建立或修改介面，協助重現操作問題、檢查其他頁面有沒有受到影響，也能只審查、列出證據，或整理專案的 `DESIGN.md`。
 
-**1.17.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html) · [配色系統規劃](docs/planning/colors/index.html)
+**1.18.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html) · [配色系統規劃](docs/planning/colors/index.html)
 
 ## 先試配色
 
 配色和網站可以分開挑選。**12 個配色系列各 10 套**，每套都有淺色、深色兩版。圖鑑可切換監控台、登入頁和剪輯台縮圖。16 個網站完成指定範圍的元件對照，另外 65 個可預覽指定操作鍵、表單與焦點。局部預覽會保留其他區域的原色。
 
-1. 在原始碼目錄安裝[開發相依套件](tools/requirements.txt)後，以 Node.js 22 以上及 Python 3.10 以上執行 `npm run colors:preview`。用瀏覽器開啟 `dist/colors/index.html`。
+1. 解開 `DesignWeave-1.18.0-colors.zip`，保留同層檔案與 `sites/`，用瀏覽器開啟 `index.html`。不用安裝 Skill 或啟動伺服器。若使用原始碼，請參考[重建配色圖鑑](#重建配色圖鑑)。
 2. 輸入「海松綠」或 `#1C5144`。精確找不到時可自行選「近似」。選好網站後點卡片，可在原色、淺色和深色間切換。桌面可並排查看原色快照，右側畫面可以操作。
 3. 開啟「色票與匯出」查看各角色、複製 HEX、產生品牌草稿或下載 CSS、JSON、DTCG 顏色檔。若雙鎖無解，畫面會保留前一次有效配色並停用下載。
 4. 也可以從預覽包的「網站風格」進入，點網站下方的「選配色」。原作獨立保留。全部使用虛構示範資料，不要輸入真實密碼或客戶資料。
+
+例如可對助手說「用 `$designweave` 幫我比較多機監控台的深色配色，保留品牌綠，先列出按鈕與警告文字對比，不要改檔」。要限定實測組合，請一併指定網站版本、狀態、明暗模式和裝置。
 
 ## 先看風格
 
 [開啟風格圖鑑](examples/index.html) · [比較操作狀態](#瀏覽和安裝完整案例包) · [開發與驗證](#開發與驗證)
 
-收錄 **10 個系列、81 個網站與工作區、382 個頁面視圖**。1.10.0 為原本八個系列各加五個案例，另增「伺服器監控」和「登入頁面」各五個。本機開啟 `examples/index.html`，或將 `DesignWeave-1.17.0-sites.zip` 完整解壓後，開啟最外層的 `index.html`。不用啟動伺服器或安裝 Skill。GitHub 檔案頁可直接看下方截圖。
+收錄 **10 個系列、81 個網站與工作區、382 個頁面視圖**。1.10.0 為原本八個系列各加五個案例，另增「伺服器監控」和「登入頁面」各五個。本機開啟 `examples/index.html`，或將 `DesignWeave-1.18.0-sites.zip` 完整解壓後，開啟最外層的 `index.html`。不用啟動伺服器或安裝 Skill。GitHub 檔案頁可直接看下方截圖。
 
 | [伺服器監控 · Beacon](examples/beacon/index.html) | [登入頁面 · Cove](examples/cove/index.html) |
 | --- | --- |
@@ -198,7 +200,7 @@ Cuecast 用四張定格圖排練導播，按 `1` 到 `4` 預選，再點「CUT�
 
 ## 快速開始
 
-只想使用 Skill 時，解壓縮 `DesignWeave-1.17.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
+只想使用 Skill 時，解壓縮 `DesignWeave-1.18.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
 
 重新載入宿主或開新對話後，可直接指定技能。文字指令不需要 npm，實際操作能力依宿主工具和權限而定。
 
@@ -212,7 +214,7 @@ Cuecast 用四張定格圖排練導播，按 `1` 到 `4` 預選，再點「CUT�
 
 ## 用原始碼包管理安裝
 
-若需要升級和回退，選用 `DesignWeave-1.17.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
+若需要升級和回退，選用 `DesignWeave-1.18.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
 
 ```sh
 node tools/install.mjs install "../my-project"
@@ -344,9 +346,29 @@ npm test
 
 評分工具逐次載入獨立頁面，測試兩頁、三種尺寸及滑鼠與鍵盤。比較按鈕初始位置、焦點、匯出次數、CSV 選取內容，以及客戶頁和桌面版的畫面與位置。每次在相同瀏覽器由只讀正常範例產生對照，不用候選版本更新基準。詳細報告和圖片寫入 `.artifacts/`，不進 Git。沒有瀏覽器時不會判定成功。
 
-- `npm run check:host` 另需 Codex CLI。它在隔離專案使用本機固定回應，不需要登入或付費模型。用安裝後的工具執行 12 組靜態頁操作並驗證移除。
+- `npm run check:host` 另需 Codex CLI。它在隔離專案使用本機固定回應，不需要登入或付費模型。用安裝後的工具核對配色查詢、品牌鎖定和 12 組靜態頁操作，再驗證移除。
 - 可選用 `npm --prefix benchmarks/react ci --ignore-scripts` 後執行 `npm run check:host -- --react`，增加 React 19.3.1 單頁元件的控制項、非同步狀態與重新渲染測試。React 只驗證此案例。其他框架和宿主、實體裝置與螢幕閱讀器不在此項驗收內。
 - `npm run bench:search` 可離線重跑檢索。另以本機模型執行 `npm run bench:advice` 可重跑票券對比實驗。
+
+### 重建配色圖鑑
+
+開發或重新打包需 Node.js 22 以上、Python 3.10 以上與 [Python 相依套件](tools/requirements.txt)。照前段準備 Playwright 後執行以下命令。只想從來源開啟圖鑑，完成前四行即可。
+
+```sh
+python -m pip install -r tools/requirements.txt
+npm run colors:baseline
+npm run check:colors
+npm run colors:preview
+npm run test:colors
+npm run test:color-special
+npm run test:color-interactions
+npm run bench:colors -- dev
+npm run bench:colors -- holdout
+npm run colors:matrix
+npm run check:color-evidence
+```
+
+瀏覽器開啟 `dist/colors/index.html`。離線檢查解壓後的成品時，可設 `DW_COLORS` 為其根目錄，再執行上方 `test:colors`、`test:color-special` 和 `test:color-interactions`。最後兩行重建並比對 8,848 組合的報告，環境與量測內容都需相同。檢視[實測裝置、版本與限制](benchmarks/results/colors-c6.json)，避免用其他平台的結果覆蓋已審查的證據。
 
 ### 維護原創案例
 
@@ -382,6 +404,16 @@ python tools/release.py --verify
 
 `dist/` 會產生 Skill、輕量網站集、原始碼三個 ZIP 及 `SHA256SUMS.txt`。用同一份來源重建後可直接比較兩份校驗檔。Windows 亦可用 `Get-FileHash -Algorithm SHA256 -Path .\dist\*.zip` 檢查。
 
+另選配色圖鑑時，先準備[配色相依套件](#重建配色圖鑑)和前述三個 ZIP，再執行以下命令。配色 ZIP 使用獨立的 `DesignWeave-1.18.0-colors.sha256`，內含的 `verification.json` 僅列符合條件的抽驗範圍。
+
+```sh
+npm run build:color-preview
+npm run check:color-preview
+npm run test:color-package
+```
+
+如已有核對過校驗檔、解壓完成的舊版原始碼，可用 `npm run test:color-upgrade -- "../DesignWeave-1.10.0"` 重跑隔離專案的升級、損毀、回復與移除測試。
+
 完整案例包另外建置，校驗檔為 `DesignWeave-cases-1.6.1.sha256`。從已有的核准截圖目錄重建，或用可信案例包解開後含 `previews/` 的目錄代替 `.artifacts/review-01`。不同環境重新截圖可能無法符合既有核准值。
 
 ```sh
@@ -403,7 +435,7 @@ npm run test:bundle -- dist/DesignWeave-cases-1.6.1.zip
 
 **離線閱讀**　保留完整目錄，以瀏覽器開啟 `docs/planning/index.html`。原版、`cases/` 案例庫與 `colors/` 配色規劃各四頁，使用本機樣式，不需要伺服器或安裝套件。若 GitHub 顯示 HTML 原始碼，請下載完整儲存庫後在本機開啟。研究頁是 Markdown，可在 GitHub 或支援 Markdown 的編輯器閱讀。
 
-**配色狀態**　已收錄 120 套原創配色、240 組明暗設定。[網站抽驗紀錄](benchmarks/results/colors-c6.json)區分完整對照、局部預覽和原生模式限制。
+**配色狀態**　120 套配色均有明暗設定。[81 案對照與驗收結果](docs/planning/colors/roadmap.html#results)列出 16 個完整對照與 65 個局部預覽。開發組 60／60、保留組 59／60。
 
 ## 貢獻與支援
 

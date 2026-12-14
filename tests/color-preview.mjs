@@ -2,7 +2,7 @@ import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 import {resolve,join} from 'node:path'
 import {pathToFileURL} from 'node:url'
-import {mkdir,readFile,writeFile} from 'node:fs/promises'
+import {mkdir,readFile,writeFile,mkdtemp,copyFile} from 'node:fs/promises'
 const base=resolve(process.env.DW_COLORS||'dist/colors')
 const url=s=>pathToFileURL(join(base,s)).href
 const out=resolve('.artifacts/colors/studio')
@@ -99,14 +99,16 @@ try{
   assert.equal(await frame.locator('#auto').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb('+channels.join(', ')+')')
   await frame.locator('#auto').click()
   await frame.locator('#search').fill('db-tpe')
-  await copy.locator('.node').waitFor()
-  await page.waitForFunction(()=>document.querySelector('#mirror').srcdoc.includes('value="db-tpe"'))
+  // The previous snapshot can still contain nine nodes until the new srcdoc loads.
+  await copy.locator('#search[value="db-tpe"]').waitFor()
   assert.equal(await copy.locator('.node').count(),1)
+  assert.match(await copy.locator('.node').innerText(),/db-tpe-01/)
   await click('[data-view=light]')
   assert.equal(await frame.locator('#search').inputValue(),'db-tpe')
   await frame.locator('#search').fill('')
-  await page.waitForFunction(()=>!document.querySelector('#mirror').srcdoc.includes('value="db-tpe"'))
+  await copy.locator('#search[value=""]').waitFor()
   await copy.locator('.node').nth(8).waitFor()
+  assert.equal(await copy.locator('.node').count(),9)
   await shot('beacon-compare')
   await page.setViewportSize({width:390,height:844})
   await click('[data-view=dark]')
@@ -145,8 +147,26 @@ try{
     assert.ok(result,key+' focus')
   }
   assert.deepEqual(errors,[])
+  // Isolate expected failures from both the release archive and the healthy page.
+  const raw=JSON.parse((await readFile(join(base,'catalog.js'),'utf8')).replace(/^window\.dwCatalog=/,''))
+  for(const defect of ['missing','digest','schema']){
+    const dir=await mkdtemp(join(out,defect+'-'))
+    for(const name of ['index.html','engine.js','studio.css','studio.js'])await copyFile(join(base,name),join(dir,name))
+    const bad=structuredClone(raw)
+    if(defect==='digest')bad.lock.sha256='0'.repeat(64)
+    if(defect==='schema')bad.lock.schemaVersion=99
+    if(defect!=='missing')await writeFile(join(dir,'catalog.js'),'window.dwCatalog='+JSON.stringify(bad))
+    const fallback=await ctx.newPage()
+    fallback.setDefaultTimeout(6000)
+    await fallback.goto(pathToFileURL(join(dir,'index.html')).href)
+    await fallback.getByRole('alert').filter({hasText:/核對下載包/}).waitFor()
+    assert.match(await fallback.innerText('#summary'),/無法使用/)
+    assert.equal(await fallback.locator('.card').count(),0)
+    assert.equal(await fallback.locator('nav a').getAttribute('href'),'sites/index.html')
+    await fallback.close()
+  }
   await writeFile(join(out,'result.json'),JSON.stringify({chromium:browser.version(),offline:true,dimensions:[320,390,768,1440],errors}))
-  console.log('Offline diagram, comparison, mobile, lock conflicts, 3 downloads, state, reset, keyboard and gallery links passed')
+  console.log('Offline diagram, comparison, mobile, lock conflicts, 3 downloads, state, reset, keyboard, gallery links and three index fallbacks passed')
 }finally{
   if(errors.length)console.error(errors.slice(0,4))
   await browser.close()

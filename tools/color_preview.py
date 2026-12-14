@@ -40,6 +40,18 @@ def checked_files():
             "sites/" + name: z.read(name) for name in z.namelist()}
 
 
+def read_binding(path):
+    def unique(pairs):
+        obj = {}
+        for key, value in pairs:
+            check(key not in obj and key not in ("__proto__", "prototype", "constructor"),
+                  "Duplicate or unsafe binding field")
+            obj[key] = value
+        return obj
+
+    return json.loads(library.read(path).decode("utf8"), object_pairs_hook=unique)
+
+
 def validate_binding(row, item, roles, ids):
     key = item["example"]["id"]
     expected = {"schemaVersion", "caseId", "caseVersion", "source", "bindingVersion", "states",
@@ -108,7 +120,7 @@ def preview():
     available = {}
     records = {}
     for path in sorted(BINDINGS.glob("*.json")):
-        row = library.load(path)
+        row = read_binding(path)
         key = path.stem
         check(key in active, f"Unknown case {key}")
         validate_binding(row, active[key], set(palette["roles"]), ids)
@@ -166,12 +178,42 @@ def preview():
     return output
 
 
+def verification(files):
+    """Reject a stale pack before publishing any files, even if only its scope changed."""
+    metadata = json.loads(files["catalog.js"].decode().removeprefix("window.dwCatalog="))
+    lock = library.load(ASSETS / "color-evidence-lock.json")
+    raw = library.read(ASSETS / "color-evidence.json")
+    proof = json.loads(raw)
+    report = library.load(ROOT / "benchmarks/results/colors-c6.json")
+    check(proof["schemaVersion"] == lock["schemaVersion"] == report["schemaVersion"] == 1 and
+          sha(raw) == lock["sha256"] and len(raw) == lock["bytes"] and
+          metadata["runtime"] == lock["runtime"] and lock["siteHash"] == sha(library.read(ASSETS / "cases.json")) and
+          metadata["lock"]["sha256"] == lock["paletteHash"], "Stale color evidence, rebuild and review")
+    for k in ("runtime", "siteHash", "paletteHash"):
+        check(proof[k] == report[k] == lock[k], f"Evidence mismatch {k}")
+    for k in ("catalogVersion", "engineVersion", "digest", "environment"):
+        check(proof[k] == report[k], f"Report mismatch {k}")
+    cases = metadata["cases"]
+    check(len(report["detail"]) == len(cases) and {e["id"] for e in report["detail"]} == set(cases),
+          "Incomplete coverage report")
+    complete = {e["id"] for e in report["detail"] if e["tier"] == "full"}
+    check({e["id"] for e in proof["eligible"]} == complete and len(complete) == len(proof["eligible"]),
+          "Eligibility mismatch")
+    for entry in report["detail"] + proof["eligible"]:
+        case = cases[entry["id"]]
+        check(entry["version"] == case["caseVersion"] and entry.get("tier", "full") == case["tier"] and
+              all(entry[k] == case[k] for k in ("bindingHash", "bindingVersion", "source")) and
+              sorted(entry["states"]) == sorted(case["states"]), f"Stale case evidence {case['id']}")
+    return raw
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify", action="store_true")
     parser.add_argument("--zip", action="store_true")
     args = parser.parse_args()
     files = preview()
+    proof = verification(files) if args.zip else None
     check(OUT.resolve() == OUT, "Refuse linked output")
     for name in files:
         target = OUT / name
@@ -181,7 +223,12 @@ def main():
     publish({OUT / name: content for name, content in files.items()}, args.verify)
     if args.zip:
         version = library.load(ROOT / "package.json")["version"]
-        publish({ROOT / "dist" / f"DesignWeave-{version}-colors.zip": archive(files)}, args.verify)
+        files["verification.json"] = proof
+        name = f"DesignWeave-{version}-colors"
+        payload = archive(files)
+        publish({ROOT / "dist" / (name + ".zip"): payload,
+                 ROOT / "dist" / (name + ".sha256"): (sha(payload) + "  " + name + ".zip\n").encode()}, args.verify)
+        print(f"Offline archive {name}.zip {sha(payload)}")
     print(f"{len(files)} files, {sum(k.endswith('/preview.html') for k in files)} overlays. {OUT / 'index.html'}")
 
 

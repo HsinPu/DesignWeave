@@ -38,6 +38,8 @@ async function discover(dest,expected) {
         if(expected) {
           assert.ok(found[0].enabled)
           assert.equal(found[0].scope,'repo')
+          assert.match(found[0].description,/color palettes/)
+          assert.match(found[0].description,/配色查詢/)
           assert.equal(found[0].interface.displayName,'DesignWeave')
         }
         console.log('Codex skills/list:',found.length?'enabled project skill':'removed')
@@ -67,6 +69,18 @@ try {
   const requests=await probe(options,target)
   const suggestions=JSON.parse(execFileSync(process.execPath,[join(target,'scripts','search.mjs'),'額滿'],{...options,encoding:'utf8'}))
   assert.ok(suggestions.results.some(row=>row.id==='unavailable'))
+  const color=input=>JSON.parse(execFileSync(process.execPath,
+    [join(target,'scripts','colors.mjs'),'--json'],
+    {...options,encoding:'utf8',input:JSON.stringify({schemaVersion:1,op:'search',...input})}))
+  const scope={caseId:'beacon',caseVersion:'1.0.0',state:'start',theme:'light',device:'desktop'}
+  const found=color({hex:'#1C5144',scope,verifiedOnly:true}).matches[0]
+  assert.equal(found.id,'cedar-sand')
+  assert.equal(found.exact,true)
+  assert.equal(color({hex:'#1C5144',scope:{...scope,state:'unseen'},verifiedOnly:true}).status,'no-match')
+  assert.equal(color({text:'登入',projectRule:true}).status,'project-rule')
+  const draft=color({op:'generate',seed:'#F5DE69',baseId:'deep-tide',locks:{dark:{'action.fill':'#F5DE69'}}})
+  assert.equal(draft.palette.values.dark['action.fill'],'#F5DE69')
+  assert.equal(await readFile(doc,'utf8'),'# 保留原有規範\n')
   const query=input=>JSON.parse(execFileSync(process.execPath,
     [join(target,'scripts','cases.mjs'),'--project','.','--json'],
     {...options,encoding:'utf8',input:JSON.stringify(input)}))
@@ -104,7 +118,7 @@ try {
   assert.equal(report.cases.length,12)
   const record={version,cli,node:process.version,platform:process.platform,
     scope:'Codex CLI in isolated project. Fixed localhost response, no inference. Verify only the complete Markdown body sent on the first request. Later selection is unknown.',
-    requests,react,search:true,caseLookup:picks.access,preview:true,chromium:report.browser,browserChecks:report.cases.length,
+    requests,react,search:true,colors:{exact:found.id,scope,brandLock:true,missingStateRejected:true},caseLookup:picks.access,preview:true,chromium:report.browser,browserChecks:report.cases.length,
     removed:true,retained:['DESIGN.md','final/report.json']}
   const file=join('.artifacts',basename(home)+'.json')
   await writeFile(file,JSON.stringify(record,null,2)+'\n',{flag:'wx'})
