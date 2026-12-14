@@ -27,7 +27,7 @@
 <header><div class="meta"><span>03 / 04　WORKFLOW</span><time datetime="2026-12-14">2026.12.14</time></div>
 <h1>從一句需求到配色預覽</h1>
 <p class="intro">版型依工作流程挑選，配色依品牌、用途和明暗需求挑選。兩者在預覽時才結合。沒有案例包也能查色，缺少適配資料時明示能驗到哪一步。</p>
-<div class="status"><b>已交付 C2 · 三套原創配色與獨立目錄</b><a href="../../../README.md">現有版本 1.13.0</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a></div></header>
+<div class="status"><b>已交付 C3 · 離線查色、品牌草稿與匯出</b><a href="../../../README.md">現有版本 1.14.0</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a></div></header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#entry">任務與權限</a>
 <a href="#lookup">搜尋和排序</a>
 <a href="#walkthrough">兩個查詢實例</a>
@@ -50,9 +50,9 @@
 </section>
 <section id="lookup">
 <h2><span>03.2</span>搜尋和排序</h2>
-<p>擬以 <code>node SKILL/scripts/colors.mjs --json</code> 從標準輸入讀單一 UTF-8 物件。此指令尚未交付。<code>op</code> 可為 <code>search</code>、<code>resolve</code>、<code>generate</code>、<code>check</code> 或 <code>export</code>。預設輸出至標準輸出，不自動搜尋磁碟、連網或寫入專案。</p>
+<p>以 <code>node SKILL/scripts/colors.mjs --json</code> 從標準輸入讀單一 UTF-8 物件。可在精簡 Skill 獨立執行。<code>op</code> 可為 <code>search</code>、<code>resolve</code>、<code>generate</code>、<code>check</code> 或 <code>export</code>。預設輸出至標準輸出，不自動搜尋磁碟、連網或寫入專案。</p>
 <table>
-<caption>建議的指令合約，所有請求都帶 schemaVersion 和 op</caption>
+<caption>指令合約，所有請求都帶 schemaVersion 和 op</caption>
 <thead><tr><th scope="col">操作</th><th scope="col">主要輸入</th><th scope="col">回應與限制</th></tr></thead>
 <tbody>
 <tr><th scope="row">search</th><td data-label="主要輸入"><code>text</code>、<code>id</code> 或 <code>hex</code> 至少一項。可帶 <code>theme</code>、<code>match</code>、<code>role</code>、<code>excludeSeries</code>、<code>limit</code>。</td><td data-label="回應與限制">回傳候選摘要。<code>verifiedOnly</code> 為真時另需 <code>scope</code> 指定案例版本、狀態、模式和裝置。無可用驗收清單就明示證據不足。</td></tr>
@@ -74,7 +74,7 @@
 <section id="walkthrough">
 <h2><span>03.3</span>兩個查詢實例</h2>
 <h3>實例 A　登入頁想找海松綠</h3>
-<p>保留 Cove 版型，主按鈕必須為 <code>#1C5144</code>。下列示範只查配色，測試目錄假設含「杉林暖砂」草案。正式查詢只讀核准資料。</p>
+<p>保留 Cove 版型，主按鈕必須為 <code>#1C5144</code>。下列示範只查配色，目錄已收錄「杉林暖砂」。正式查詢只讀核准資料。</p>
 <pre aria-label="精確色碼查詢提案"><code>{
   "schemaVersion": 1, "op": "search",
   "text": "海松綠 登入", "theme": "light",
