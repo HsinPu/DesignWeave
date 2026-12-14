@@ -2,13 +2,13 @@
 
 DesignWeave 是給程式助手使用的前端設計 Skill。它能依現有設計規範建立或修改介面，協助重現操作問題、檢查其他頁面有沒有受到影響，也能只審查、列出證據，或整理專案的 `DESIGN.md`。
 
-**1.11.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html) · [配色系統規劃](docs/planning/colors/index.html)
+**1.12.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html) · [配色系統規劃](docs/planning/colors/index.html)
 
 ## 先看風格
 
 [開啟風格圖鑑](examples/index.html) · [比較操作狀態](#瀏覽和安裝完整案例包) · [開發與驗證](#開發與驗證)
 
-收錄 **10 個系列、81 個網站與工作區、382 個頁面視圖**。1.10.0 為原本八個系列各加五個案例，另增「伺服器監控」和「登入頁面」各五個。本機開啟 `examples/index.html`，或將 `DesignWeave-1.11.0-sites.zip` 完整解壓後，開啟最外層的 `index.html`。不用啟動伺服器或安裝 Skill。GitHub 檔案頁可直接看下方截圖。
+收錄 **10 個系列、81 個網站與工作區、382 個頁面視圖**。1.10.0 為原本八個系列各加五個案例，另增「伺服器監控」和「登入頁面」各五個。本機開啟 `examples/index.html`，或將 `DesignWeave-1.12.0-sites.zip` 完整解壓後，開啟最外層的 `index.html`。不用啟動伺服器或安裝 Skill。GitHub 檔案頁可直接看下方截圖。
 
 | [伺服器監控 · Beacon](examples/beacon/index.html) | [登入頁面 · Cove](examples/cove/index.html) |
 | --- | --- |
@@ -189,7 +189,7 @@ Cuecast 用四張定格圖排練導播，按 `1` 到 `4` 預選，再點「CUT�
 
 ## 快速開始
 
-只想使用 Skill 時，解壓縮 `DesignWeave-1.11.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
+只想使用 Skill 時，解壓縮 `DesignWeave-1.12.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
 
 重新載入宿主或開新對話後，可直接指定技能。文字指令不需要 npm，實際操作能力依宿主工具和權限而定。
 
@@ -203,7 +203,7 @@ Cuecast 用四張定格圖排練導播，按 `1` 到 `4` 預選，再點「CUT�
 
 ## 用原始碼包管理安裝
 
-若需要升級和回退，選用 `DesignWeave-1.11.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
+若需要升級和回退，選用 `DesignWeave-1.12.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
 
 ```sh
 node tools/install.mjs install "../my-project"
@@ -383,7 +383,7 @@ npm run test:bundle -- dist/DesignWeave-cases-1.6.1.zip
 
 **離線閱讀**　保留完整目錄，以瀏覽器開啟 `docs/planning/index.html`。原版、`cases/` 案例庫與 `colors/` 配色規劃各四頁，使用本機樣式，不需要伺服器或安裝套件。若 GitHub 顯示 HTML 原始碼，請下載完整儲存庫後在本機開啟。研究頁是 Markdown，可在 GitHub 或支援 Markdown 的編輯器閱讀。
 
-**配色狀態**　新增 `npm run colors:baseline`，盤點 81 案的根層、直接色碼及保護區。配色功能仍在開發中。
+**配色狀態**　[共用色彩模組](skills/designweave/scripts/color-core.mjs) 已支援 49 個角色、明暗對比與品牌鎖定。以 `node --test tests/color-core.test.mjs` 重跑色域、門檻和衝突測試。
 
 ## 貢獻與支援
 
