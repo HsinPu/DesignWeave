@@ -35,7 +35,7 @@ export function auditBatch({entries,state,protect,tier,inject}){
   const controls=elements('input,select,textarea,video,audio,[aria-pressed],[aria-checked],dialog')
   const media=elements('img,picture,video,svg polyline,svg polygon,canvas,.plate')
   const snapshot=()=>JSON.stringify([location.href,scrollX,scrollY,document.body.textContent,
-    controls.map(e=>[e.value,e.checked,e.disabled,e.open,e.getAttribute('aria-pressed'),e.getAttribute('aria-checked'),e.currentTime]),
+    controls.filter(e=>!(key==='filters'&&e.id==='theme')).map(e=>[e.value,e.checked,e.disabled,e.open,e.getAttribute('aria-pressed'),e.getAttribute('aria-checked'),e.currentTime]),
     media.map(e=>[e.getAttribute('src'),e.getAttribute('points'),getComputedStyle(e).filter,getComputedStyle(e,'::before').backgroundImage]),
     elements('[data-page]').map(e=>[e.hidden,e.scrollTop])])
   const protectedStyle=()=>JSON.stringify(protect.flatMap(sel=>elements(sel).map(e=>{
@@ -52,7 +52,18 @@ export function auditBatch({entries,state,protect,tier,inject}){
   function cell({id,values:v,mode}){
     const failures=new Set(),manual=new Set(),ignore=new Set()
     let pairs=0,minText=Infinity,minUI=Infinity
-    const result=api.apply({mode,values:v})
+    const native=root.dataset.theme
+    const result=api.apply({mode,values:v,preserveNative:key==='filters'&&state==='dark'})
+    if(key==='filters'){
+      if(root.dataset.theme!==result.mode||
+        document.querySelector('#theme').getAttribute('aria-pressed')!==String(result.mode==='dark'))failures.add('native')
+      if(result.blocked){
+        api.clear()
+        if(root.dataset.theme!==native||snapshot()!==before)failures.add('native restore')
+        return {id,mode,actual:result.mode,pairs:0,minText:null,minUI:null,failures:[...failures],
+          manual:['native dark state excludes forced light'],protected:[]}
+      }
+    }
     if(!result.ok)failures.add('binding')
     if(inject==='white')document.querySelector('#sign .primary').style.setProperty('color','white','important')
     if(snapshot()!==before||focus!==document.activeElement)failures.add('state')
@@ -85,6 +96,12 @@ export function auditBatch({entries,state,protect,tier,inject}){
         pair(el,'edge',s.borderTopColor,background(el.parentElement),3)
       }
     }
+    if(key==='cutline'){
+      expected('#needle','backgroundColor','status.danger.mark')
+      expected('#split','color','text.on-selected')
+    }
+    if(key==='gatehouse')expected('#roles [aria-pressed=true]','color','text.on-selected')
+    if(key==='mist-lodge')expected('#booking','backgroundColor','surface.panel')
     if(key==='cove'){
       expected('.primary','color','action.on-fill')
       expected('.primary:not(:hover)','backgroundColor','action.fill')
@@ -115,6 +132,7 @@ export function auditBatch({entries,state,protect,tier,inject}){
       if(style.outlineStyle==='none'||parseFloat(style.outlineWidth)<2)failures.add('focus outline')
     }
     api.clear()
+    if(root.dataset.theme!==native)failures.add('native restore')
     if(was!==original()||snapshot()!==before||focus!==document.activeElement)failures.add('restore')
     if(tier==='partial')manual.add('partial binding')
     if(!pairs&&!manual.size)failures.add('no measurements')

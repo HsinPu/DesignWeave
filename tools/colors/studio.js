@@ -118,7 +118,9 @@
   addEventListener('message',e=>{
     const msg=e.data
     if(e.source!==frame.contentWindow||!stage.open||msg?.from!=='dw-site'||msg.caseId!==site.id||msg.hash!==site.bindingHash)return
-    if(msg.action==='ready'){
+    if(msg.action==='native'&&site.id==='filters'&&DW.modes.includes(msg.mode)){
+      if(preview!=='original'){preview=theme=msg.mode;swatches();paint()}
+    }else if(msg.action==='ready'){
       prepared=msg.ok
       if(prepared)paint()
       else setText('report','對照已過期，保留原色。')

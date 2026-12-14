@@ -43,7 +43,7 @@ async function run(key,width,height){
   const binding=all[key],caseData=await load('library/cases/'+key+'/case.json')
   const plan=await load('examples/'+key+'/check.json')
   const paletteRows=index.entries.filter(e=>phase==='c4'?choices.includes(e.id):
-    phase==='c5'?e.reviewRelease==='1.16.0'||firstTwelve.has(e.id):
+    phase==='c5'?firstTwelve.has(e.id):
     pilots.includes(key)||(special.includes(key)&&firstTwelve.has(e.id))||binding.samples.includes(e.id))
   assert.equal(binding.caseVersion,caseData.version)
   assert.equal(binding.tier!=='none',true,key)
@@ -67,7 +67,7 @@ async function run(key,width,height){
       const states=caseData.states.filter(s=>s.test===test.id)
       // Keep a theme active while executing the public interaction plan, and
       // cycle all assigned palettes in-place at each recorded state.
-      const active=entries[width===1440?0:1]
+      const active=entries[test.id==='theme'||width===1440?0:1]
       for(let i=0;i<=test.steps.length;i++){
         if(i)await step(page,test.steps[i-1],6000)
         for(const state of states.filter(s=>s.step===i)){

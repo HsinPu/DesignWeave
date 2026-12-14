@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "caseId": "cutline",
+  "caseVersion": "1.0.0",
+  "source": "a9a792743835ca86f29507cc01c56cc3507dbe413a510c2e5dad6e9ad981e07a",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "blade",
+    "clip-title",
+    "clip-order",
+    "edit-list"
+  ],
+  "tier": "full",
+  "scope": "工具列、時間軸、播放頭與剪輯清單。影片、縮圖、畫面內字幕和音訊波形原樣保留，不檢查任意匯入素材的可讀性。",
+  "protected": [
+    "#monitor",
+    ".plate",
+    ".film",
+    "#bed"
+  ],
+  "anchors": [
+    {
+      "selector": "#monitor",
+      "count": 1
+    },
+    {
+      "selector": "#tc",
+      "count": 1
+    },
+    {
+      "selector": "#clips",
+      "count": 1
+    },
+    {
+      "selector": "#needle",
+      "count": 1
+    },
+    {
+      "selector": "#split",
+      "count": 1
+    },
+    {
+      "selector": "#caption",
+      "count": 1
+    },
+    {
+      "selector": "#bed",
+      "count": 1
+    }
+  ],
+  "variables": {
+    "--bg": "surface.page",
+    "--panel": "surface.panel",
+    "--ink": "text.body",
+    "--muted": "text.muted",
+    "--accent": "text.link",
+    "--line": "border.subtle",
+    "--focus": "focus.outer",
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body"
+  },
+  "components": [
+    {
+      "selector": "header,.workspace>div,aside",
+      "style": {
+        "background-color": "surface.panel",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": ".flat,.order button",
+      "style": {
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".primary",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ".primary:hover",
+      "style": {
+        "background-color": "action.hover",
+        "color": "action.on-fill"
+      }
+    },
+    {
+      "selector": ".primary:active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": "#play,.tools button",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "form input,.tools select",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "#remove,.error,#problem",
+      "style": {
+        "color": "status.danger.fg"
+      }
+    },
+    {
+      "selector": "#split",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected"
+      }
+    },
+    {
+      "selector": "#subs,#clips",
+      "style": {
+        "background-color": "surface.page"
+      }
+    },
+    {
+      "selector": "#subs span:not(:empty)",
+      "style": {
+        "background-color": "status.info.bg",
+        "color": "status.info.fg"
+      }
+    },
+    {
+      "selector": "#clips button",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "#clips button[aria-pressed=true]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "outline-color": "focus.outer"
+      }
+    },
+    {
+      "selector": "#needle",
+      "style": {
+        "background-color": "status.danger.mark"
+      }
+    },
+    {
+      "selector": ".film",
+      "style": {
+        "color": "text.link",
+        "background-color": "surface.raised"
+      }
+    }
+  ],
+  "samples": [
+    "deep-tide",
+    "peach-cloud"
+  ]
+}

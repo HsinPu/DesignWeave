@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "caseId": "gatehouse",
+  "caseVersion": "1.0.0",
+  "source": "0532d6ce04f28f3ec9e73edb2272fc38b94a3b1ef45ae07b1b000763c449197b",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "role-draft",
+    "role-applied",
+    "member-policy",
+    "policy-log"
+  ],
+  "tier": "full",
+  "scope": "角色、權限矩陣、草稿、身分與異動記錄。品牌標記和固定權限行為保留。",
+  "protected": [
+    ".mark"
+  ],
+  "anchors": [
+    {
+      "selector": "#roles",
+      "count": 1
+    },
+    {
+      "selector": "#matrix",
+      "count": 1
+    },
+    {
+      "selector": "#apply",
+      "count": 1
+    },
+    {
+      "selector": "#members",
+      "count": 1
+    },
+    {
+      "selector": "#allowed",
+      "count": 1
+    },
+    {
+      "selector": "#history",
+      "count": 1
+    }
+  ],
+  "variables": {
+    "--bg": "surface.page",
+    "--panel": "surface.panel",
+    "--ink": "text.body",
+    "--muted": "text.muted",
+    "--accent": "text.link",
+    "--line": "border.subtle",
+    "--focus": "focus.outer",
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body"
+  },
+  "components": [
+    {
+      "selector": "header,.panel,.bottom,#roles button,.light,select",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "select,.light,#roles button",
+      "style": {
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".solid",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ".solid:hover",
+      "style": {
+        "background-color": "action.hover",
+        "color": "action.on-fill"
+      }
+    },
+    {
+      "selector": ".solid:active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ".glyph,i,.g3",
+      "style": {
+        "background-color": "status.warning.bg",
+        "color": "status.warning.fg"
+      }
+    },
+    {
+      "selector": ".g0",
+      "style": {
+        "background-color": "status.info.bg",
+        "color": "status.info.fg"
+      }
+    },
+    {
+      "selector": ".g1",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected"
+      }
+    },
+    {
+      "selector": ".g2",
+      "style": {
+        "background-color": "status.success.bg",
+        "color": "status.success.fg"
+      }
+    },
+    {
+      "selector": "#roles button[aria-pressed=true]",
+      "style": {
+        "border-color": "border.control",
+        "background-color": "surface.selected",
+        "color": "text.on-selected"
+      }
+    },
+    {
+      "selector": "#roles em",
+      "style": {
+        "background-color": "status.warning.bg",
+        "color": "status.warning.fg"
+      }
+    },
+    {
+      "selector": ".permission:first-child,.permission:hover:not(:first-child)",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.muted"
+      }
+    },
+    {
+      "selector": "label[data-change]",
+      "style": {
+        "background-color": "status.warning.bg",
+        "color": "status.warning.fg"
+      }
+    },
+    {
+      "selector": ".rule",
+      "style": {
+        "background-color": "status.info.bg",
+        "color": "status.info.fg"
+      }
+    },
+    {
+      "selector": "#diff,#history b",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": "#feedback",
+      "style": {
+        "color": "status.success.fg"
+      }
+    },
+    {
+      "selector": "#allowed strong",
+      "style": {
+        "background-color": "status.success.bg",
+        "color": "status.success.fg"
+      }
+    },
+    {
+      "selector": "#allowed .empty",
+      "style": {
+        "background-color": "status.offline.bg",
+        "color": "status.offline.fg"
+      }
+    },
+    {
+      "selector": "input",
+      "style": {
+        "accent-color": "action.fill"
+      }
+    }
+  ],
+  "samples": [
+    "dusk-iris",
+    "kiln-linen"
+  ]
+}

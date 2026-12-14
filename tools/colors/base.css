@@ -14,3 +14,13 @@ html[data-dw-theme][data-dw-site=beacon] .bar{background:linear-gradient(90deg,v
 html[data-dw-theme][data-dw-site=beacon] .totals [aria-pressed=true] .state{text-decoration:underline;text-underline-offset:4px}
 html[data-dw-theme][data-dw-site=beacon] #alerts a{text-decoration:underline}
 html[data-dw-theme][data-dw-site=beacon] #auto[aria-pressed=true]{box-shadow:inset 0 -3px var(--dw-text-on-selected)}
+
+html[data-dw-theme][data-dw-site=gatehouse] #roles [aria-pressed=true]{box-shadow:inset 4px 0 var(--dw-text-on-selected)}
+html[data-dw-theme][data-dw-site=gatehouse] label[data-change]{box-shadow:inset 0 -2px var(--dw-status-warning-mark)}
+html[data-dw-theme][data-dw-site=filters] :is(td,.line,.branch) a{text-decoration:underline}
+html[data-dw-theme][data-dw-site=cutline] #needle:before{background:var(--dw-status-danger-mark)}
+html[data-dw-theme][data-dw-site=cutline] #needle{box-shadow:0 0 0 1px var(--dw-surface-panel)}
+html[data-dw-theme][data-dw-site=cutline] .ruler{background:none}
+html[data-dw-theme][data-dw-site=cutline] .ruler:before{content:"";position:absolute;inset:auto 0 0;height:8px;background:repeating-linear-gradient(90deg,var(--dw-border-control) 0 1px,transparent 1px 1.25%);pointer-events:none}
+html[data-dw-theme][data-dw-site=mist-lodge] .steps li+li:before{color:var(--dw-text-link)}
+html[data-dw-theme][data-dw-site=mist-lodge] select{box-shadow:0 0 0 1px var(--dw-border-control)}

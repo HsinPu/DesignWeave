@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "caseId": "mist-lodge",
+  "caseVersion": "1.1.0",
+  "source": "0a2d8c806ddde71e8d86ed4b61889ead6bb8c72f269d3f3f93cee8ed410db4ec",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "unavailable",
+    "available",
+    "done",
+    "rooms",
+    "itinerary"
+  ],
+  "tier": "full",
+  "scope": "預訂表單、房型、訊息視窗和行程。首頁照片、遮罩與照片上的字保留原樣，裁切和疊字另需人工確認。",
+  "protected": [
+    ".forest",
+    ".intro",
+    ".plate",
+    "[data-view=home] header"
+  ],
+  "anchors": [
+    {
+      "selector": "#booking",
+      "count": 1
+    },
+    {
+      "selector": "#panel",
+      "count": 1
+    },
+    {
+      "selector": "#date",
+      "count": 1
+    },
+    {
+      "selector": "#check",
+      "count": 1
+    },
+    {
+      "selector": "#itinerary",
+      "count": 1
+    }
+  ],
+  "variables": {
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body",
+    "--ink": "text.body"
+  },
+  "components": [
+    {
+      "selector": "body",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "#booking,dialog",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "#booking label,#note,.wrap p:not(.eyebrow),details p",
+      "style": {
+        "color": "text.muted"
+      }
+    },
+    {
+      "selector": "select",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "input",
+      "style": {
+        "accent-color": "action.fill"
+      }
+    },
+    {
+      "selector": ".primary",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ".primary:hover",
+      "style": {
+        "background-color": "action.hover",
+        "color": "action.on-fill"
+      }
+    },
+    {
+      "selector": ".primary:active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": ".reserve:hover",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": ".more",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": ".band,footer,.steps,#itinerary",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "#cancel",
+      "style": {
+        "color": "status.danger.fg"
+      }
+    },
+    {
+      "selector": "#extras select",
+      "style": {
+        "border-color": "border.control"
+      }
+    }
+  ],
+  "samples": [
+    "cedar-sand",
+    "gilt-velvet"
+  ]
+}

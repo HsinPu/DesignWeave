@@ -8,7 +8,24 @@
   const keys=binding.roles.map(name)
   const originalStyle=root.getAttribute('style')
   root.dataset.dwSite=binding.id
+  const native=binding.id==='filters'?document.getElementById('theme'):null
+  let restoreMode=null,switching=false
+  function toggleNative(mode){
+    if(!native||root.dataset.theme===mode)return
+    switching=true
+    try{native.click()}finally{switching=false}
+  }
+  // Real clicks are owned by the source site. Explicit preview changes use
+  // that same switch, and restoration returns to its last user-chosen state.
+  native?.addEventListener('click',()=>{
+    if(switching)return
+    restoreMode=null
+    clear()
+    send({action:'native',mode:root.dataset.theme})
+  })
   function clear(){
+    if(restoreMode)toggleNative(restoreMode)
+    restoreMode=null
     if(root.hasAttribute('data-dw-theme')){
       for(const key of keys)root.style.removeProperty(key)
       if(!root.style.length&&originalStyle===null)root.removeAttribute('style')
@@ -22,6 +39,14 @@
       !binding.roles.every(role=>typeof msg.values[role]==='string'&&/^#[A-F0-9]{6}$/.test(msg.values[role]))){
       clear()
       return {ok:false,mode:'original'}
+    }
+    if(native){
+      if(msg.preserveNative&&root.dataset.theme!==msg.mode){
+        return {ok:true,mode:root.dataset.theme,blocked:true}
+      }
+      restoreMode??=root.dataset.theme
+      toggleNative(msg.mode)
+      if(root.dataset.theme!==msg.mode){clear();return {ok:false,mode:'original'}}
     }
     root.dataset.dwTheme=msg.mode
     binding.roles.forEach((role,i)=>root.style.setProperty(keys[i],msg.values[role]))

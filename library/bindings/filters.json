@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "caseId": "filters",
+  "caseVersion": "1.1.0",
+  "source": "0a97cfe128333ae2253b5f9764c47dffb7adc8b4c2778064e95f3ceb9efa6e9c",
+  "bindingVersion": "1.0.0",
+  "states": [
+    "start",
+    "results",
+    "error",
+    "retry",
+    "empty",
+    "dark",
+    "cancel",
+    "fulfill",
+    "branches"
+  ],
+  "tier": "full",
+  "scope": "查詢、訂單、錯誤與履約。模式沿用原生開關，固定深色狀態下的淺色要求另列限制。",
+  "protected": [],
+  "anchors": [
+    {
+      "selector": "#theme",
+      "count": 1
+    },
+    {
+      "selector": "#submit",
+      "count": 1
+    },
+    {
+      "selector": "#retry",
+      "count": 1
+    },
+    {
+      "selector": "#ship",
+      "count": 1
+    },
+    {
+      "selector": "#open",
+      "count": 1
+    }
+  ],
+  "variables": {
+    "--paper": "surface.page",
+    "--ink": "text.body",
+    "--panel": "surface.panel",
+    "--edge": "border.subtle",
+    "--label": "text.muted",
+    "--accent": "text.link",
+    "--active": "action.on-fill",
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body"
+  },
+  "components": [
+    {
+      "selector": "input,button,select",
+      "style": {
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "#submit,#retry,#open,#ship",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": "#submit:hover,#retry:hover,#open:hover,#ship:hover",
+      "style": {
+        "background-color": "action.hover",
+        "color": "action.on-fill"
+      }
+    },
+    {
+      "selector": "#submit:active,#retry:active,#open:active,#ship:active",
+      "style": {
+        "background-color": "action.pressed"
+      }
+    },
+    {
+      "selector": "progress",
+      "style": {
+        "accent-color": "action.fill"
+      }
+    },
+    {
+      "selector": "td a,.line a,.actions a,.branch a",
+      "style": {
+        "color": "text.link"
+      }
+    }
+  ],
+  "samples": [
+    "harbor-trust",
+    "tomato-surf"
+  ]
+}

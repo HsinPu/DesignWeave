@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 1,
+  "phase": "c5",
+  "catalogVersion": "1.1.0",
+  "paletteHash": "4fced0e97e34e6a26ab24794be8a521a56e7219dbf631ecb43aeb1b7a0304a3f",
+  "runtime": "666788e48291a34db28d87af0df133e530a8dbc7efd4ea3071b2b9c8437788ab",
+  "engineVersion": "1.0.0",
+  "environment": {
+    "chromium": "156.0.8078.4",
+    "platform": "win32",
+    "locale": "zh-TW",
+    "timezone": "Asia/Taipei",
+    "scale": 1,
+    "reducedMotion": true,
+    "devices": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        844
+      ]
+    ]
+  },
+  "slices": [
+    {
+      "id": "cove",
+      "width": 1440,
+      "version": "1.0.1",
+      "source": "0107d6910caead2aa52fff54d67e383ba0ffedab42d5fc731942296f0ffc2e67",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "b9de5240838d5b4679b025dd55c67e74331d09c724f9a1e259fe535bfc3b3fe3",
+      "states": [
+        "start",
+        "login-error",
+        "show-password",
+        "member-home",
+        "reset-password"
+      ],
+      "tier": "full",
+      "palettes": [
+        "cedar-sand",
+        "deep-tide",
+        "dusk-iris",
+        "gilt-velvet",
+        "harbor-trust",
+        "kiln-linen",
+        "peach-cloud",
+        "rice-ceramic",
+        "slate-press",
+        "tomato-surf",
+        "vinyl-soda",
+        "volt-arena"
+      ]
+    },
+    {
+      "id": "cove",
+      "width": 390,
+      "version": "1.0.1",
+      "source": "0107d6910caead2aa52fff54d67e383ba0ffedab42d5fc731942296f0ffc2e67",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "b9de5240838d5b4679b025dd55c67e74331d09c724f9a1e259fe535bfc3b3fe3",
+      "states": [
+        "start",
+        "login-error",
+        "show-password",
+        "member-home",
+        "reset-password"
+      ],
+      "tier": "full",
+      "palettes": [
+        "cedar-sand",
+        "deep-tide",
+        "dusk-iris",
+        "gilt-velvet",
+        "harbor-trust",
+        "kiln-linen",
+        "peach-cloud",
+        "rice-ceramic",
+        "slate-press",
+        "tomato-surf",
+        "vinyl-soda",
+        "volt-arena"
+      ]
+    },
+    {
+      "id": "beacon",
+      "width": 1440,
+      "version": "1.0.0",
+      "source": "a8579e7c4094c4db89c2d7e1253750075ea028068e8ccb28d6e98ff2a34b4f60",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "e706579d230810710f56ebf57a8c30402a268b02c74e6628639a2029cb226892",
+      "states": [
+        "start",
+        "fleet-health",
+        "host-trends",
+        "host-ack",
+        "next-sample"
+      ],
+      "tier": "full",
+      "palettes": [
+        "cedar-sand",
+        "deep-tide",
+        "dusk-iris",
+        "gilt-velvet",
+        "harbor-trust",
+        "kiln-linen",
+        "peach-cloud",
+        "rice-ceramic",
+        "slate-press",
+        "tomato-surf",
+        "vinyl-soda",
+        "volt-arena"
+      ]
+    },
+    {
+      "id": "beacon",
+      "width": 390,
+      "version": "1.0.0",
+      "source": "a8579e7c4094c4db89c2d7e1253750075ea028068e8ccb28d6e98ff2a34b4f60",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "e706579d230810710f56ebf57a8c30402a268b02c74e6628639a2029cb226892",
+      "states": [
+        "start",
+        "fleet-health",
+        "host-trends",
+        "host-ack",
+        "next-sample"
+      ],
+      "tier": "full",
+      "palettes": [
+        "cedar-sand",
+        "deep-tide",
+        "dusk-iris",
+        "gilt-velvet",
+        "harbor-trust",
+        "kiln-linen",
+        "peach-cloud",
+        "rice-ceramic",
+        "slate-press",
+        "tomato-surf",
+        "vinyl-soda",
+        "volt-arena"
+      ]
+    },
+    {
+      "id": "filters",
+      "width": 1440,
+      "version": "1.1.0",
+      "source": "0a97cfe128333ae2253b5f9764c47dffb7adc8b4c2778064e95f3ceb9efa6e9c",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "f8345c7a9da64732cc06c8c6a89c71781e2bf2d8c744053ac7c996aef5e0738e",
+      "states": [
+        "start",
+        "results",
+        "error",
+        "retry",
+        "empty",
+        "dark",
+        "cancel",
+        "fulfill",
+        "branches"
+      ],
+      "tier": "full",
+      "palettes": [
+        "cedar-sand",
+        "deep-tide",
+        "dusk-iris",
+        "gilt-velvet",
+        "harbor-trust",
+        "kiln-linen",
+        "peach-cloud",
+        "rice-ceramic",
+        "slate-press",
+        "tomato-surf",
+        "vinyl-soda",
+        "volt-arena"
+      ]
+    },
+    {
+      "id": "filters",
+      "width": 390,
+      "version": "1.1.0",
+      "source": "0a97cfe128333ae2253b5f9764c47dffb7adc8b4c2778064e95f3ceb9efa6e9c",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "f8345c7a9da64732cc06c8c6a89c71781e2bf2d8c744053ac7c996aef5e0738e",
+      "states": [
+        "start",
+        "results",
+        "error",
+        "retry",
+        "empty",
+        "dark",
+        "cancel",
+        "fulfill",
+        "branches"
+      ],
+      "tier": "full",
+      "palettes": [
+        "cedar-sand",
+        "deep-tide",
+        "dusk-iris",
+        "gilt-velvet",
+        "harbor-trust",
+        "kiln-linen",
+        "peach-cloud",
+        "rice-ceramic",
+        "slate-press",
+        "tomato-surf",
+        "vinyl-soda",
+        "volt-arena"
+      ]
+    },
+    {
+      "id": "gatehouse",
+      "width": 1440,
+      "version": "1.0.0",
+      "source": "0532d6ce04f28f3ec9e73edb2272fc38b94a3b1ef45ae07b1b000763c449197b",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "72c137439a95baa3cf362bddcae4be6855fa3c0fe8a1dfa4de9c99b0e19723ac",
+      "states": [
+        "start",
+        "role-draft",
+        "role-applied",
+        "member-policy",
+        "policy-log"
+      ],
+      "tier": "full",
+      "palettes": [
+        "cedar-sand",
+        "deep-tide",
+        "dusk-iris",
+        "gilt-velvet",
+        "harbor-trust",
+        "kiln-linen",
+        "peach-cloud",
+        "rice-ceramic",
+        "slate-press",
+        "tomato-surf",
+        "vinyl-soda",
+        "volt-arena"
+      ]
+    },
+    {
+      "id": "gatehouse",
+      "width": 390,
+      "version": "1.0.0",
+      "source": "0532d6ce04f28f3ec9e73edb2272fc38b94a3b1ef45ae07b1b000763c449197b",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "72c137439a95baa3cf362bddcae4be6855fa3c0fe8a1dfa4de9c99b0e19723ac",
+      "states": [
+        "start",
+        "role-draft",
+        "role-applied",
+        "member-policy",
+        "policy-log"
+      ],
+      "tier": "full",
+      "palettes": [
+        "cedar-sand",
+        "deep-tide",
+        "dusk-iris",
+        "gilt-velvet",
+        "harbor-trust",
+        "kiln-linen",
+        "peach-cloud",
+        "rice-ceramic",
+        "slate-press",
+        "tomato-surf",
+        "vinyl-soda",
+        "volt-arena"
+      ]
+    },
+    {
+      "id": "cutline",
+      "width": 1440,
+      "version": "1.0.0",
+      "source": "a9a792743835ca86f29507cc01c56cc3507dbe413a510c2e5dad6e9ad981e07a",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "4641cda3ab32446207a75d111478a03374b3514f6ac03fee31bae11c0beda342",
+      "states": [
+        "start",
+        "blade",
+        "clip-title",
+        "clip-order",
+        "edit-list"
+      ],
+      "tier": "full",
+      "palettes": [
+        "cedar-sand",
+        "deep-tide",
+        "dusk-iris",
+        "gilt-velvet",
+        "harbor-trust",
+        "kiln-linen",
+        "peach-cloud",
+        "rice-ceramic",
+        "slate-press",
+        "tomato-surf",
+        "vinyl-soda",
+        "volt-arena"
+      ]
+    },
+    {
+      "id": "cutline",
+      "width": 390,
+      "version": "1.0.0",
+      "source": "a9a792743835ca86f29507cc01c56cc3507dbe413a510c2e5dad6e9ad981e07a",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "4641cda3ab32446207a75d111478a03374b3514f6ac03fee31bae11c0beda342",
+      "states": [
+        "start",
+        "blade",
+        "clip-title",
+        "clip-order",
+        "edit-list"
+      ],
+      "tier": "full",
+      "palettes": [
+        "cedar-sand",
+        "deep-tide",
+        "dusk-iris",
+        "gilt-velvet",
+        "harbor-trust",
+        "kiln-linen",
+        "peach-cloud",
+        "rice-ceramic",
+        "slate-press",
+        "tomato-surf",
+        "vinyl-soda",
+        "volt-arena"
+      ]
+    },
+    {
+      "id": "mist-lodge",
+      "width": 1440,
+      "version": "1.1.0",
+      "source": "0a2d8c806ddde71e8d86ed4b61889ead6bb8c72f269d3f3f93cee8ed410db4ec",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "c6613d571935bc51ed2779f86417000a339e5bec1c7a01ed421495f5491e09b9",
+      "states": [
+        "start",
+        "unavailable",
+        "available",
+        "done",
+        "rooms",
+        "itinerary"
+      ],
+      "tier": "full",
+      "palettes": [
+        "cedar-sand",
+        "deep-tide",
+        "dusk-iris",
+        "gilt-velvet",
+        "harbor-trust",
+        "kiln-linen",
+        "peach-cloud",
+        "rice-ceramic",
+        "slate-press",
+        "tomato-surf",
+        "vinyl-soda",
+        "volt-arena"
+      ]
+    },
+    {
+      "id": "mist-lodge",
+      "width": 390,
+      "version": "1.1.0",
+      "source": "0a2d8c806ddde71e8d86ed4b61889ead6bb8c72f269d3f3f93cee8ed410db4ec",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "c6613d571935bc51ed2779f86417000a339e5bec1c7a01ed421495f5491e09b9",
+      "states": [
+        "start",
+        "unavailable",
+        "available",
+        "done",
+        "rooms",
+        "itinerary"
+      ],
+      "tier": "full",
+      "palettes": [
+        "cedar-sand",
+        "deep-tide",
+        "dusk-iris",
+        "gilt-velvet",
+        "harbor-trust",
+        "kiln-linen",
+        "peach-cloud",
+        "rice-ceramic",
+        "slate-press",
+        "tomato-surf",
+        "vinyl-soda",
+        "volt-arena"
+      ]
+    }
+  ],
+  "total": 1680,
+  "pass": 1656,
+  "manual": 24,
+  "fail": 0,
+  "pairs": 111312,
+  "digest": "055cf2781e629366e9930c8d3ec7998a0c3532783f4fd2b16eb4f5f0b9f9b653",
+  "errors": [],
+  "repairs": [],
+  "limitations": [
+    "24 requested light cells preserved the native dark Filters state. No light result assigned.",
+    "Protected media pixels are out of scope for the text check."
+  ],
+  "special": [
+    "Filters switch and query preserved",
+    "Gatehouse admin 12 fixed grants plus editor draft",
+    "Cutline interior frame pixels, timeline, JSON and SRT identical",
+    "Mist Lodge intro crops identical at both widths"
+  ]
+}
