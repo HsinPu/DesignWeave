@@ -2,7 +2,7 @@
 
 DesignWeave 是給程式助手使用的前端設計 Skill。它能依現有設計規範建立或修改介面，協助重現操作問題、檢查其他頁面有沒有受到影響，也能只審查、列出證據，或整理專案的 `DESIGN.md`。
 
-**1.10.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html)
+**1.10.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html) · [配色系統規劃](docs/planning/colors/index.html)
 
 ## 先看風格
 
@@ -379,8 +379,11 @@ npm run test:bundle -- dist/DesignWeave-cases-1.6.1.zip
 | 查公開專案、原始碼、授權與參考價值 | [研究索引](docs/research/README.md) · [原先四案](docs/research/01-landscape.md) · [設計工具](docs/research/02-design-skills.md) · [評測工具](docs/research/03-verification.md) · [預製案例研究](docs/research/04-case-libraries.md) · [企業與 SaaS](docs/research/05-business-sites.md) · [影音與後台](docs/research/06-production-admin.md) |
 | 檢視系統架構、開發順序與測試計畫 | [規劃總覽](docs/planning/index.html) · [系統架構](docs/planning/architecture.html) · [開發路線](docs/planning/roadmap.html) · [驗收與實驗](docs/planning/evaluation.html) |
 | 閱讀設計案例庫架構與驗收規劃 | [案例庫架構](docs/planning/cases/index.html) · [案例製作與格式](docs/planning/cases/catalog.html) · [AI 選案試算](docs/planning/cases/selection.html#walkthrough) · [分發與驗收](docs/planning/cases/roadmap.html) · [交付決策](docs/planning/cases/roadmap.html#results) |
+| 探索下一階段的配色系統（規劃中） | [配色示意](docs/planning/colors/index.html#preview) · [資料模型](docs/planning/colors/model.html) · [搜尋與套用](docs/planning/colors/workflow.html) · [里程碑與驗收](docs/planning/colors/roadmap.html) · [開源參考](docs/research/07-color-systems.md) |
 
-**離線閱讀**　保留完整目錄，以瀏覽器開啟 `docs/planning/index.html`。原版規劃和 `cases/` 下的案例庫文件各四頁，使用本機樣式，不需要伺服器或安裝套件。若 GitHub 顯示 HTML 原始碼，請下載完整儲存庫後在本機開啟。研究頁是 Markdown，可在 GitHub 或支援 Markdown 的編輯器閱讀。
+**離線閱讀**　保留完整目錄，以瀏覽器開啟 `docs/planning/index.html`。原版、`cases/` 案例庫與 `colors/` 配色規劃各四頁，使用本機樣式，不需要伺服器或安裝套件。若 GitHub 顯示 HTML 原始碼，請下載完整儲存庫後在本機開啟。研究頁是 Markdown，可在 GitHub 或支援 Markdown 的編輯器閱讀。
+
+**配色狀態**　1.10.0 的 81 個案例已有個別配色與圖鑑代表色。[三套明暗示意](docs/planning/colors/index.html#preview)只供規劃討論。獨立配色庫、查色指令和整站換色尚未發布。
 
 ## 貢獻與支援
 

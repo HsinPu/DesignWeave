@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開發順序與驗收 · DesignWeave 配色</title>
+<meta name="description" content="先證明換色保留原本的操作，再擴充至 120 套。每個階段列出可交付的內容、驗收依據與失敗時要保留的版本。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="colors.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="配色系統規劃"><a href="index.html"><span>01</span>目標與範圍</a>
+<a href="model.html"><span>02</span>顏色與資料</a>
+<a href="workflow.html"><span>03</span>搜尋與套用</a>
+<a href="roadmap.html" aria-current="page"><span>04</span>開發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#phases">C0 至 C7 里程碑</a>
+<a href="#quality">顏色如何驗收</a>
+<a href="#matrix">哪些畫面要重跑</a>
+<a href="#inventory">檢索與原創性</a>
+<a href="#release">版本、發行與回復</a></div>
+<a class="research" href="../../research/07-color-systems.md">配色研究 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header><div class="meta"><span>04 / 04　DELIVERY</span><time datetime="2026-12-14">2026.12.14</time></div>
+<h1>開發順序與驗收</h1>
+<p class="intro">先證明換色保留原本的操作，再擴充至 120 套。每個階段列出可交付的內容、驗收依據與失敗時要保留的版本。</p>
+<div class="status"><b>規劃提案 · 尚未實作</b><a href="../../../README.md">現有版本 1.10.0</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a></div></header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#phases">C0 至 C7 里程碑</a>
+<a href="#quality">顏色如何驗收</a>
+<a href="#matrix">哪些畫面要重跑</a>
+<a href="#inventory">檢索與原創性</a>
+<a href="#release">版本、發行與回復</a></nav></details>
+<figure><figcaption>建議交付順序　／　目前僅完成研究與規劃</figcaption><ol class="flow"><li><b>先做小樣</b><span>3 套 × 登入與監控，驗證整條流程</span></li><li><b>再測特殊介面</b><span>每系列 1 套，檢查 6 案 35 個狀態</span></li><li><b>最後擴充</b><span>12 系列 × 10 套，列出 81 案適用範圍</span></li></ol></figure>
+<section id="phases">
+<h2><span>04.1</span>C0 至 C7 里程碑</h2>
+<p>以下都是待開發工作。<strong>C0 至 C7</strong> 是配色階段編號，與已完成的 M0 至 M10 分開。先固定能重跑的驗收條件，每階段以獨立提交保存成果、失敗原因和回復點。</p>
+<table>
+<caption>順序由上到下，後一階段沿用前一階段通過的合約</caption>
+<thead><tr><th scope="col">階段與交付</th><th scope="col">工作內容</th><th scope="col">進入下一階段前要看到的證據</th></tr></thead>
+<tbody>
+<tr><th scope="row">C0　基線與測試</th><td data-label="工作內容">建立可重跑的盤點程式，記錄 81 案的版本、來源、根層變數、直接色碼、動態繪圖和保護區。凍結查詢及正反樣本。</td><td data-label="進入下一階段前要看到的證據">重現 58／23 的檢查範圍。測試能抓到漏改硬寫色、錯把缺值當零、跨頁污染和不合法索引。原始摘要不變。</td></tr>
+<tr><th scope="row">C1　資料與計算</th><td data-label="工作內容">建立<a href="model.html#roles">49 個角色</a>、結構驗證器、色域轉換、對比檢查、品牌鎖定與錯誤回報。</td><td data-label="進入下一階段前要看到的證據">黑白、灰階、極端彩度、臨界值、缺鍵、重複與錯誤引用全符合凍結答案。相同輸入重建結果逐位元組相同。</td></tr>
+<tr><th scope="row">C2　三套完整配色</th><td data-label="工作內容">製作深海薄荷、杉林暖砂、暮光紫晶。補齊來源、命名、標籤、系列、兩模式及對照資料。</td><td data-label="進入下一階段前要看到的證據">3 × 2 × 49 共有 294 個已解析值。必要配對全數過關。同名異色、撤回和衝突有負例。</td></tr>
+<tr><th scope="row">C3　Skill 與匯出</th><td data-label="工作內容">實作獨立色彩索引、查詢、產生草案、CSS 和 JSON 匯出及離線指引。</td><td data-label="進入下一階段前要看到的證據">精確與近似結果分開，指定品牌不被覆寫。CSS 與 JSON 讀回一致，精簡安裝獨立可用。原有查詢測試與案例排名維持基準。</td></tr>
+<tr><th scope="row">C4　兩個原作預覽</th><td data-label="工作內容">建立本機預覽副本及狀態對照，先支援 Cove 和 Beacon，提供切換、還原、限制說明和原色對照。</td><td data-label="進入下一階段前要看到的證據">下方的首輪 120 格完成檢查，必要項目通過。保留一份修復前的已知故障證據，原作與核准截圖不變。</td></tr>
+<tr><th scope="row">C5　擴到十二套</th><td data-label="工作內容">每系列先有一套，加入 Filters、Gatehouse、Cutline、霧棲山居。完成 6 案的元件對照，檢查既有主題、影像和動態圖表。</td><td data-label="進入下一階段前要看到的證據">核對 1,680 格的結果與例外。缺少可判定背景的項目須人工覆核或限制可用範圍。支援聲明與證據一致。</td></tr>
+<tr><th scope="row">C6　原創目錄與覆蓋</th><td data-label="工作內容">各系列由 1 套分批增加到 4、7、10 套，形成 48、84、120 套檢查點。為 81 案建立適配紀錄。</td><td data-label="進入下一階段前要看到的證據">所有核准配色通過明暗配對與重複檢查，完成<a href="#matrix">抽驗矩陣</a>。每案明列可用、部分或未支援範圍及原因。</td></tr>
+<tr><th scope="row">C7　獨立驗收與本機交付</th><td data-label="工作內容">重跑凍結題組與保護頁面，核對全新安裝、升級、舊版、離線、損壞索引和回復。</td><td data-label="進入下一階段前要看到的證據">檢索與明示排除符合下方門檻，乾淨副本能重建，檔案清單可核對。預設推薦另依比較試驗決定。</td></tr>
+</tbody></table>
+<p class="note"><strong>第一個里程碑的著手點</strong>　從 <a href="../../../tools/looks.py">圖鑑色票</a>、<a href="../../../tools/catalog.py">案例摘要</a> 和 <a href="../../../library/cases/beacon/case.json">Beacon 原作說明</a> 建立基準表，再製作三個會故意失敗的副本。先證明驗收能抓到錯誤，才開始寫產色器。</p>
+</section>
+<section id="quality">
+<h2><span>04.2</span>顏色如何驗收</h2>
+<p>下列比值依<a href="../../research/08-color-standards.md">規格查核</a>判定。純色色對以未捨入數值過門檻，顯示時才縮短小數。畫面層另看實際元件和合成背景。自動檢查不能代替完整的無障礙審查。</p>
+<table>
+<caption>判定標準和反例</caption>
+<thead><tr><th scope="col">對象</th><th scope="col">通過條件</th><th scope="col">必測反例</th></tr></thead>
+<tbody>
+<tr><th scope="row">文字與操作</th><td data-label="通過條件">一般文字至少 4.5∶1。確定符合大型文字定義才用 3∶1。測正文、次要字、連結、選取、提示、錯誤及三種可用按鈕狀態。</td><td data-label="必測反例">白底 <code>#777777</code> 約 4.478 應失敗，<code>#767676</code> 約 4.542 應通過。停用與裝飾例外要記理由。</td></tr>
+<tr><th scope="row">邊界與焦點</th><td data-label="通過條件">辨識控制項、狀態或圖形所必需的線索對相鄰色至少 3∶1。Tab 應能追蹤焦點，元件不被作者內容完全遮住。</td><td data-label="必測反例">只有淡邊線能分辨輸入框、外框被裁切或浮動工具列蓋住焦點。單有 outline 屬性不算通過。</td></tr>
+<tr><th scope="row">資訊與狀態</th><td data-label="通過條件">警告、錯誤、成功、離線另有文字或形狀。順序色檢查明度方向，發散色檢查中點與兩側，分類色有對應標籤及線型。</td><td data-label="必測反例">拿掉顏色後仍能找到異常主機、辨認趨勢。超過六個系列用標記加名稱，不能只循環換色。</td></tr>
+<tr><th scope="row">複雜背景</th><td data-label="通過條件">先找實際疊層、透明度及文字所在區。能確定合成結果才計算。跑桌機和手機的裁切、放大及鍵盤操作。</td><td data-label="必測反例">任意照片、漸層、遮罩、動態影片、透明父層、Canvas 或混合模式缺少穩定背景時標待人工，保留原圖與區域。</td></tr>
+<tr><th scope="row">色域與鎖定</th><td data-label="通過條件">黑白比值 21∶1、同色 1∶1。驗證 sRGB 來回、灰階無色相、超色域壓縮和八位元輸出。雙鎖衝突要保留輸入。</td><td data-label="必測反例">將接近門檻的浮點色量化後再測。封鎖固定白字加亮黃底，禁止偷偷改品牌色。</td></tr>
+<tr><th scope="row">切換與還原</th><td data-label="通過條件">同資料、尺寸、時鐘與字型下，切換前後保留邏輯狀態和內容。清除覆寫後重現原樣。</td><td data-label="必測反例">觸發兩次提交、遺失輸入、重設篩選、未授權修改其他頁、剪輯時間碼改變都應失敗。</td></tr>
+</tbody></table>
+<p>結果只有通過、失敗、待人工、未測四種。無法自動判讀時附頁面、角色、裝置、位置及原因。人工覆核需記錄方法、證據和結論。必要項目未解決時不能把該組合標成已驗證。</p>
+</section>
+<section id="matrix">
+<h2><span>04.3</span>哪些畫面要重跑</h2>
+<p>以 <code>案例版本 × 狀態 × 配色版本 × 模式 × 尺寸</code> 列出檢查單，另綁定來源、對照、運算版本及瀏覽器環境。桌面採 1440 × 900，手機採 390 × 844，與現有案例一致。下列為規劃的檢查數，並非已通過的畫面數。</p>
+<table>
+<caption>每輪按實際狀態計算，重複格只跑一次並保留其適用範圍</caption>
+<thead><tr><th scope="col">層次</th><th scope="col">覆蓋方法</th><th scope="col">判讀</th></tr></thead>
+<tbody>
+<tr><th scope="row">C4　首輪</th><td data-label="覆蓋方法">Cove 5 個狀態加 Beacon 5 個狀態，乘 3 套、2 模式、2 尺寸，共 120 格。</td><td data-label="判讀">核對登入失敗與重設、異常追查與事件確認。從互動前後的操作結果驗證。</td></tr>
+<tr><th scope="row">C5　特殊情況</th><td data-label="覆蓋方法">再加 Filters 9、Gatehouse 5、Cutline 5、霧棲山居 6，合計 35 個狀態。35 × 12 × 2 × 2 ＝ 1,680 格。</td><td data-label="判讀">若原生狀態本身指定深色，記錄實際生效模式和衝突。不可把同一幅深色畫面當作兩種模式通過。</td></tr>
+<tr><th scope="row">C6　所有配色</th><td data-label="覆蓋方法">120 套 × 2 模式全做靜態色對檢查，共 11,760 個必要角色值。以兩個先導案例的全部 10 狀態重跑 120 套，合計 4,800 格。</td><td data-label="判讀">每一套至少在登入與監控實際操作。必要檢查失敗則修復或撤下，不能只留縮圖。</td></tr>
+<tr><th scope="row">C6　所有案例</th><td data-label="覆蓋方法">對 81 案各列一筆適配紀錄。已支援狀態各挑一套同場景配色和一套對比明顯的配色，雙模式、雙尺寸。</td><td data-label="判讀">若 391 個狀態全支援，此輪最多 3,128 格。選色依據和沒有測的項目另列。部分適用及未支援均不能算通過。</td></tr>
+<tr><th scope="row">每次變更</th><td data-label="覆蓋方法">配色改動重跑引用它的組合，對照或原作改動重跑該案。共用計算、主題載入或輸出邏輯改動時重跑上述各層。</td><td data-label="判讀">記舊版對照、原色頁及至少一個未套用的保護頁。輸出按組合失效，不沿用過期的通過標記。</td></tr>
+</tbody></table>
+<p>81 × 120 × 2 有 19,440 個案例與主題組合。若連 391 個狀態和兩種尺寸全部展開，有 187,680 格。抽驗只支援對應條件的結論。報告列出總範圍、入選、未測、失敗、待人工及通過數，不把抽驗寫成全面支援。</p>
+</section>
+<section id="inventory">
+<h2><span>04.4</span>檢索與原創性</h2>
+<h3>每套要有獨立的選色理由</h3>
+<p>對模式與角色按固定順序取正規化色值摘要，完全相同的組合拒絕重收。比較互換明暗後的摘要。對相近候選，比較兩模式的頁面、面板、正文、主要動作、警告及圖表第一色。若 12 個比較點中至少 10 個的 ΔEOK 小於 0.03，列入人工對照，記錄保留或合併的理由。這是初始篩查參數，不能用來判定可讀性或設計品質。</p>
+<h3>先凍結題目，再調查詢</h3>
+<p>首輪建議 60 題。24 題涵蓋各系列的繁中與英文自然語句，12 題測精確 HEX、模式和不存在的色碼，12 題測指定角色的近似排序、灰階和同距，12 題測禁止、既有規範、毀損與衝突。基準答案與評分程式不隨 Skill 發布。</p>
+<ul>
+<li>文字題先標出可接受的系列與用途，前三筆至少一筆合適，目標至少 22／24。其餘 36 題按獨立算出的名次或預期狀態逐題符合。禁止條件違反、靜默改動和把未測標成通過皆須為零。</li>
+<li>另建一組未參與調參的保留題，沿用同樣構成及門檻。公布分子、分母、失敗例與題組版本。若改了詞表或目錄，保留先前結果再重跑。</li>
+<li>若要改為預設推薦，另以相同需求、模型和工具權限，盲比既有流程、只給配色、配色加預覽。檢查任務成功、可讀性、保護頁、成本和人工偏好。試驗前固定題目、樣本、通過條件及停止規則。現有<a href="../cases/roadmap.html#results">案例比較結果</a>不能代替配色試驗。</li>
+</ul>
+</section>
+<section id="release">
+<h2><span>04.5</span>版本、發行與回復</h2>
+<ol class="steps">
+<li><h3>維持舊介面</h3><p>單獨為配色建立索引與鎖檔，首版索引目標不超過 256 KiB，與案例索引分開計算。若超出，先量測欄位，再依系列分檔。舊 Skill 與舊案例包不需讀取新格式。</p></li>
+<li><h3>區分交付物</h3><p>精簡 Skill 含色彩指引、運算和查詢資料。可選離線預覽包另帶對照、核准副本與載入工具，不重寫既有案例包。純文件不升版。相容功能首發按當時版本升 MINOR，修正按 PATCH，破壞相容性先安排遷移。</p></li>
+<li><h3>檢查發布清單</h3><p>在乾淨副本執行既有 npm test、npm run check:host、npm run check:catalog、npm run check:previews、npm run test:release、npm run build 及 python tools/release.py --verify。另加入色彩、匯出、適配與預覽測試，檢查相依授權及實際封裝內容。</p></li>
+<li><h3>保留可回復版本</h3><p>檢查從 1.10.0 升級、回復和移除。缺檔、摘要不符、資料過新或已撤回時停用受影響的查詢或預覽，保留原作、專案設定和未受影響的 Skill 能力。發布新目錄後才以新紀錄取代舊證據。</p></li>
+</ol>
+<p class="note"><strong>本階段的交付邊界</strong>　這四頁與兩份研究文件是規劃成果。120 套正式配色、查詢指令、實際案例換色和上述驗收結果需逐階段另外交付。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="index.html">回到目標與範圍 →</a></footer>
+</main>
+</body>
+</html>

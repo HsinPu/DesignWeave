@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>從品牌色到元件 · DesignWeave 配色</title>
+<meta name="description" content="保留使用者指定的品牌色，另外定義畫布、文字、操作和狀態要用的顏色。每一個輸出值都要找得到來源、用途、模式與驗證條件。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="colors.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="配色系統規劃"><a href="index.html"><span>01</span>目標與範圍</a>
+<a href="model.html" aria-current="page"><span>02</span>顏色與資料</a>
+<a href="workflow.html"><span>03</span>搜尋與套用</a>
+<a href="roadmap.html"><span>04</span>開發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#sources">資料放在哪裡</a>
+<a href="#roles">兩種模式的 49 個角色</a>
+<a href="#format">配色檔與版本</a>
+<a href="#seed">品牌色與衝突</a>
+<a href="#output">CSS 與 JSON 匯出</a></div>
+<a class="research" href="../../research/07-color-systems.md">配色研究 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header><div class="meta"><span>02 / 04　COLOR MODEL</span><time datetime="2026-12-14">2026.12.14</time></div>
+<h1>從品牌色到元件</h1>
+<p class="intro">保留使用者指定的品牌色，另外定義畫布、文字、操作和狀態要用的顏色。每一個輸出值都要找得到來源、用途、模式與驗證條件。</p>
+<div class="status"><b>規劃提案 · 尚未實作</b><a href="../../../README.md">現有版本 1.10.0</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a></div></header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#sources">資料放在哪裡</a>
+<a href="#roles">兩種模式的 49 個角色</a>
+<a href="#format">配色檔與版本</a>
+<a href="#seed">品牌色與衝突</a>
+<a href="#output">CSS 與 JSON 匯出</a></nav></details>
+<figure><figcaption>範例　／　杉林暖砂的淺色主按鈕</figcaption><ol class="flow"><li><b>基礎色</b><span>松綠 #1C5144 和白 #FFFFFF</span></li><li><b>用途</b><span>按鈕底 action.fill，按鈕字 action.on-fill</span></li><li><b>套入元件</b><span>Cove 登入按鈕，純色對比約 9.09∶1</span></li></ol></figure>
+<section id="sources">
+<h2><span>02.1</span>資料放在哪裡</h2>
+<p>由一份作者資料產生可查詢的配色表和離線預覽。<strong>案例 ID 不寫入配色檔，色值不回填到案例目錄。</strong>兩者只在使用者選擇預覽時，透過獨立的對照檔結合。</p>
+<table>
+<caption>下列路徑是開發提案，尚未建立</caption>
+<thead><tr><th scope="col">模組與位置</th><th scope="col">輸入與輸出</th><th scope="col">變更邊界</th></tr></thead>
+<tbody>
+<tr><th scope="row">原創配色<br><code>library/palettes/</code></th><td data-label="輸入與輸出"><code>catalog.json</code> 管系列、角色順序、版本及撤回項。<code>items/&lt;id&gt;.json</code> 保留一套配色的明暗版和來源。</td><td data-label="變更邊界">作者只改來源。草稿、審查中、核准及撤回分開。正式目錄只取已核准且未撤回的項目。</td></tr>
+<tr><th scope="row">案例對照<br><code>library/bindings/</code></th><td data-label="輸入與輸出">每案記案例版本、來源摘要、變數與元件用途、操作狀態、排除範圍和已知缺口。</td><td data-label="變更邊界">可讀取現有目錄的 <code>source</code> 比對。對照檔更新不更動原作及既有核准摘要。</td></tr>
+<tr><th scope="row">建置<br><code>tools/palettes.py</code></th><td data-label="輸入與輸出">依結構描述檢查重複鍵、字元、來源及版本，呼叫同一套 Node 色彩計算，再產生索引、摘要與離線預覽資料。</td><td data-label="變更邊界">沿用 Python 建置、Node.js ESM 運算。色差、色域與對比公式只在一處維護，另用獨立測試向量驗證。</td></tr>
+<tr><th scope="row">精簡 Skill<br><code>skills/designweave/</code></th><td data-label="輸入與輸出"><code>assets/palettes.json</code> 供查色。<code>scripts/colors.mjs</code> 負責解析、查詢和匯出，<code>scripts/color-core.mjs</code> 負責色彩運算。</td><td data-label="變更邊界">提案採 Node.js 22 以上、離線執行。沒有 Node 時只讀指引。索引不含圖片、整站程式、測試題或模型資料。</td></tr>
+<tr><th scope="row">離線預覽與驗收</th><td data-label="輸入與輸出"><code>tools/</code> 產生預覽頁和對照資料。<code>tests/</code> 放合約與瀏覽器測試。<code>benchmarks/</code> 放獨立題組。</td><td data-label="變更邊界">載入經核對的案例副本。測試產物與原始截圖留在 <code>.artifacts/</code>，發行包只帶必要內容。</td></tr>
+</tbody></table>
+<h3>建置和使用分開進行</h3>
+<p><strong>建置時</strong>　讀入配色來源與角色規格，逐模式驗證並凍結色值。核准後，同一筆資料分送精簡索引與完整預覽。案例對照與瀏覽器驗收報告另建一份可選清單，依版本和摘要連結，避免把每個版型的全部組合塞進 Skill。</p>
+<p><strong>使用時</strong>　助手從索引取得配色，預覽工具以配色 ID、模式與案例對照解析元件。匯出直接讀已解析角色，不從截圖吸色。使用者自訂後以新摘要識別草案，不沿用原配色的通過紀錄。</p>
+<p>對應檔案使用各自的版本與雜湊。索引內容和雜湊同出一個檔案不足以驗證來源，安裝時仍應比對已審核的發布清單。<a href="roadmap.html#release">查看安裝與回復 →</a></p>
+</section>
+<section id="roles">
+<h2><span>02.2</span>兩種模式的 49 個角色</h2>
+<p>每個角色代表一種用途，明暗模式共用名稱，分開找值。下表的點號表示內部路徑。一般文字、焦點、危險操作、離線狀態和圖表視為不同需求。</p>
+<table>
+<caption>一套配色提供 49 × 2 個角色值，允許多個角色指向同一個基礎色</caption>
+<thead><tr><th scope="col">群組</th><th scope="col">必要名稱</th><th scope="col">與誰一起檢查</th></tr></thead>
+<tbody>
+<tr><th scope="row">表面 · 4</th><td data-label="必要名稱"><code>surface.page</code>、<code>panel</code>、<code>raised</code>、<code>selected</code></td><td data-label="與誰一起檢查">頁面、面板、浮層與選取底。選取還須文字、符號或指示線。</td></tr>
+<tr><th scope="row">文字 · 4</th><td data-label="必要名稱"><code>text.body</code>、<code>muted</code>、<code>link</code>、<code>on-selected</code></td><td data-label="與誰一起檢查">前三項配前三種表面，末項配選取底。連結另有底線或其他辨識方式。</td></tr>
+<tr><th scope="row">邊界與焦點 · 4</th><td data-label="必要名稱"><code>border.subtle</code>、<code>border.control</code>、<code>focus.inner</code>、<code>focus.outer</code></td><td data-label="與誰一起檢查">裝飾線與辨識控制項的必要邊框分開。焦點內外圈分別對照元件和相鄰表面。</td></tr>
+<tr><th scope="row">操作 · 6</th><td data-label="必要名稱"><code>action.fill</code>、<code>hover</code>、<code>pressed</code>、<code>on-fill</code>、<code>disabled</code>、<code>on-disabled</code></td><td data-label="與誰一起檢查">前三種底共用 on-fill，各自重算。不可用狀態另有文字、程式語意和專案可讀性目標。</td></tr>
+<tr><th scope="row">訊息 · 15</th><td data-label="必要名稱"><code>status.{info,success,warning,danger,offline}.{bg,fg,mark}</code></td><td data-label="與誰一起檢查">五種狀態各有底色、文字與圖示。使用文字與形狀輔助。離線保留缺值，危險操作不沿用品牌色。</td></tr>
+<tr><th scope="row">圖表 · 16</th><td data-label="必要名稱"><code>chart.cat.1…6</code>、<code>chart.seq.1…5</code>、<code>chart.div.1…5</code></td><td data-label="與誰一起檢查">分類色辨認系列，順序色呈現同方向變化，發散色以第 3 階為基準。軸標和網格另接文字、邊線角色。</td></tr>
+</tbody></table>
+<p class="note"><strong>用途相近仍需分開。</strong>「正在播出」和「預覽中」由導播台的狀態決定。若製作規格固定其顏色，在對照檔標示保留，不能拿一般成功或危險色取代。<a href="workflow.html#binding">查看特殊介面對照 →</a></p>
+</section>
+<section id="format">
+<h2><span>02.3</span>配色檔與版本</h2>
+<p>每筆必填 <code>schemaVersion</code>、<code>id</code>、<code>version</code>、<code>series</code>、<code>name</code>、<code>aliases</code>、<code>tags</code>、<code>seed</code>、<code>engineVersion</code>、<code>source</code>、<code>review</code> 和 <code>modes</code>。名稱可翻譯，ID 使用小寫英數與單一連字號分段。下例只展示兩個角色，不能直接通過完整結構檢查。</p>
+<pre aria-label="杉林暖砂作者檔節錄"><code>{
+  "id": "cedar-sand",
+  "series": "forest",
+  "seed": "#1C5144",
+  "modes": {
+    "light": {
+      "base": { "pine": "#1C5144", "snow": "#FFFFFF" },
+      "roles": { "action.fill": "pine", "action.on-fill": "snow" }
+    },
+    "dark": {
+      "base": { "leaf": "#C8DE9C", "shade": "#16311F" },
+      "roles": { "action.fill": "leaf", "action.on-fill": "shade" }
+    }
+  }
+}</code></pre>
+<ul>
+<li><strong>可重建。</strong> 每個模式的 <code>base</code> 只收不透明 sRGB <code>#RRGGBB</code>。<code>roles</code> 必須逐一指向同模式的基礎色，不支援任意 CSS、網址、跨檔、跨模式或角色間連鎖引用。缺值、錯字、額外鍵、重複鍵和循環全部拒絕，列出失敗路徑。</li>
+<li><strong>可追溯。</strong> <code>source</code> 記原創或衍生、作者、授權、用途說明與原始色。<code>review</code> 記狀態、審查日、證據摘要和交付版本。臨時品牌輸入留在當次工作，不回寫公用索引。</li>
+<li><strong>可重跑。</strong> 結構版本管欄位，<code>version</code> 管單套內容，<code>catalogVersion</code> 管目錄，<code>engineVersion</code> 管演算法。每次調色保留舊值及原因。新演算法不能在開啟舊配色時偷偷重算。</li>
+<li><strong>可攜。</strong> 建置按 ID 排序，固定角色順序，將兩模式展平成色碼陣列，另含詞彙、系列、來源摘要和個別版本。UTF-8、LF、固定鍵序，不放執行時間。目錄的角色順序變更視為資料合約變更。</li>
+</ul>
+</section>
+<section id="seed">
+<h2><span>02.4</span>品牌色與衝突</h2>
+<ol class="steps">
+<li><h3>確認哪些值能改</h3><p>解析 3 或 6 位 HEX 為大寫六位。空值、不合法色碼或首版不支援的透明輸入明確退回。原始品牌色保留在 seed。標誌、指定底色和指定文字色可分別鎖定。產色時先指定一套已核准的基底配色，或分別從兩版的 action.fill 依色差找最近的一套，以兩版距離總和、ID 排序。沒有合格基底就回報無候選。</p></li>
+<li><h3>產生明暗候選</h3><p>以 sRGB 解碼後轉 Oklab，再以 OKLCH 控制明度、彩度和色相。以原色及固定明度序列 0.02 至 0.98、間隔 0.01 作候選。近中性色 C 小於 0.001 時保留灰階，不硬指定色相。明暗兩版各自挑表面與文字，不直接反相。</p></li>
+<li><h3>把超出色域的候選帶回來</h3><p>保持明度和有效色相，對彩度由零到原值做 20 輪二分，保留 sRGB 範圍內的結果。回編碼後以最接近的 8 位整數量化，正中間取較大值。這是本提案的固定方法，未宣稱與各瀏覽器映射完全一致。</p></li>
+<li><h3>只對可行組合排名</h3><p>以已核准的基底配色補足其餘角色。先用品牌色作動作底，依序檢查基底的配對文字、黑白與同色系候選。保留通過的品牌底色，必要時才調未鎖定的底色與相關互動狀態。量化後逐對檢查文字和相鄰背景，通過者依改動角色數、Oklab 色差總和、色碼字典序選出結果。保留輸入、推導值與理由。</p></li>
+<li><h3>明確表示無解</h3><p>若兩側皆鎖定或候選耗盡，回傳 conflict，指出角色、模式、實際比值和可調整的一側。可以看原樣與替代建議，保持原狀並停止套用，不降標、不自動解鎖。</p></li>
+</ol>
+<div class="pair-grid">
+<div><b style="--fill:#F5DE69;--fg:#142238">確認預約</b><p><strong>只鎖底色</strong>　保留 <code>#F5DE69</code>，以 <code>#142238</code> 當字色。純色比值約 11.81∶1。</p></div>
+<div><b style="--fill:#142238;--fg:#F5DE69">底色與白字皆鎖定</b><p><strong>衝突示意</strong>　指定黃底與白字僅約 1.35∶1。保留設定並列出問題。這個提示使用可讀的深底呈現。</p></div>
+</div>
+<p>以上明度步距與搜尋順序屬首輪參數。<a href="../../research/08-color-standards.md">色差和對比的適用範圍</a>不同。以固定題組檢查重現性、灰階和極端顏色，不能靠平均分抵銷單一失敗。</p>
+</section>
+<section id="output">
+<h2><span>02.5</span>CSS 與 JSON 匯出</h2>
+<p>同一份已解析資料產生所有格式，保留配色 ID、內容版本、選擇模式、生成器版本與摘要。下例對應上方淺色按鈕，頁面要主動設定作用範圍。</p>
+<pre aria-label="局部 CSS 匯出節錄"><code>[data-dw-palette="cedar-sand"][data-dw-mode="light"] {
+  --dw-action-fill: #1C5144;
+  --dw-action-on-fill: #FFFFFF;
+}</code></pre>
+<table>
+<caption>正式輸出與交換選項</caption>
+<thead><tr><th scope="col">格式</th><th scope="col">用途與內容</th><th scope="col">需要驗證</th></tr></thead>
+<tbody>
+<tr><th scope="row">CSS</th><td data-label="用途與內容">以固定前綴和局部選擇器隔離，角色路徑的點號轉連字號。明暗分組，切換屬性即可選擇。</td><td data-label="需要驗證">拒絕名稱碰撞，對照兩個模式及同頁未選範圍。預設不寫全域 <code>:root</code>。</td></tr>
+<tr><th scope="row">DesignWeave JSON</th><td data-label="用途與內容">輸出版本、標籤、來源、模式及完整角色到 HEX 的對照，另附自訂覆寫及驗證範圍。</td><td data-label="需要驗證">讀回並檢查 98 個已解析值。原始作者資料與匯出檔有不同結構識別，不互相覆蓋。</td></tr>
+<tr><th scope="row">DTCG 顏色子集</th><td data-label="用途與內容">選配。按 2025.10 分淺、深兩份巢狀檔案，以 <code>$type</code> 和 <code>$value</code> 表示色彩，路徑拆成分組。</td><td data-label="需要驗證">sRGB 分量除以 255，保留足夠精度以還原同一色碼。只承諾已解析的色彩子集，不宣稱完整支援 Resolver。</td></tr>
+</tbody></table>
+<pre aria-label="DTCG 2025.10 顏色示例"><code>{
+  "action": {
+    "fill": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.10980392, 0.31764706, 0.26666667],
+        "alpha": 1,
+        "hex": "#1C5144"
+      }
+    }
+  }
+}</code></pre>
+<p>輸出前比對內容摘要和衝突。使用者只要求預覽時不寫檔。要求匯出時，避免覆蓋現有檔案，先產生暫存檔、讀回驗證，再一次發布同一版本。匯出資料不代表已在目標專案驗收。<a href="workflow.html#apply">查看如何套用與還原 →</a></p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="workflow.html">搜尋與套用 →</a></footer>
+</main>
+</body>
+</html>

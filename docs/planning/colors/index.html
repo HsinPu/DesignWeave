@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>配色系統規劃 · DesignWeave 配色</title>
+<meta name="description" content="讓同一個登入頁或監控台能試用多套配色。先保留版型、資料和操作，再檢查文字、按鈕、告警與圖表是否仍然清楚。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="colors.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="配色系統規劃"><a href="index.html" aria-current="page"><span>01</span>目標與範圍</a>
+<a href="model.html"><span>02</span>顏色與資料</a>
+<a href="workflow.html"><span>03</span>搜尋與套用</a>
+<a href="roadmap.html"><span>04</span>開發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#goals">如何判斷完成</a>
+<a href="#baseline">現況與風險</a>
+<a href="#series">12 個配色系列</a>
+<a href="#boundary">現有專案如何接入</a>
+<a href="#reading">依需求閱讀</a></div>
+<a class="research" href="../../research/07-color-systems.md">配色研究 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header><div class="meta"><span>01 / 04　COLOR SYSTEM</span><time datetime="2026-12-14">2026.12.14</time></div>
+<h1>配色系統規劃</h1>
+<p class="intro">讓同一個登入頁或監控台能試用多套配色。先保留版型、資料和操作，再檢查文字、按鈕、告警與圖表是否仍然清楚。</p>
+<div class="status"><b>規劃提案 · 尚未實作</b><a href="../../../README.md">現有版本 1.10.0</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a></div></header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#goals">如何判斷完成</a>
+<a href="#baseline">現況與風險</a>
+<a href="#series">12 個配色系列</a>
+<a href="#boundary">現有專案如何接入</a>
+<a href="#reading">依需求閱讀</a></nav></details>
+<fieldset class="lab" id="preview">
+<legend>同一套配色，兩種介面</legend>
+<p class="lab-intro">切換下方選項，比較主按鈕、次要文字與告警。這是文件內的縮圖示意，資料固定，沒有登入或監控連線。</p>
+<div class="switches">
+<input id="tide" name="sample" type="radio" checked><label for="tide"><i aria-hidden="true" style="--dot:#69E3C2"></i>深海薄荷</label>
+<input id="cedar" name="sample" type="radio"><label for="cedar"><i aria-hidden="true" style="--dot:#C8DE9C"></i>杉林暖砂</label>
+<input id="iris" name="sample" type="radio"><label for="iris"><i aria-hidden="true" style="--dot:#C4B7FF"></i>暮光紫晶</label>
+<input id="night" type="checkbox" checked><label for="night">深色模式</label>
+<div class="samples">
+<div class="twins">
+<div class="scene login" role="img" aria-label="登入頁示意，含帳號和主要動作">
+<div class="mast"><i class="sail"></i> COVE</div>
+<strong>歡迎回來</strong>
+<span class="field">guest@example.test</span>
+<span class="action">登入 <span>→</span></span>
+</div>
+<div class="scene monitor" role="img" aria-label="三台主機，web-01 正常，job-02 警告，db-03 離線且沒有讀值">
+<div class="mast"><i class="signal"></i> BEACON <span>台北區</span></div>
+<strong>主機總覽 <small>CPU 使用率</small></strong>
+<div class="node"><b>web-01</b><svg aria-hidden="true" viewBox="0 0 88 24"><path d="M1 17 10 15 18 18 26 12 35 15 44 9 52 12 60 8 70 13 78 11 87 14"/></svg><span>32%</span><em>正常</em></div>
+<div class="node warn"><b>job-02</b><svg aria-hidden="true" viewBox="0 0 88 24"><path d="M1 20 10 14 18 17 26 13 35 14 44 10 52 7 60 10 70 4 78 8 87 3"/></svg><span>86%</span><em>警告</em></div>
+<div class="node lost"><b>db-03</b><svg aria-hidden="true" viewBox="0 0 88 24"><path d="M1 12H87"/></svg><span>—</span><em>離線</em></div>
+</div>
+</div>
+<div class="role-key">
+<div><i aria-hidden="true" style="--spot:var(--demo-0)"></i><span>頁面</span><code class="tide"><span class="day">#EAF2F6</span><span class="night">#0D1D2B</span></code><code class="cedar"><span class="day">#F5F4E9</span><span class="night">#13251F</span></code><code class="iris"><span class="day">#F1F0FB</span><span class="night">#171726</span></code></div>
+<div><i aria-hidden="true" style="--spot:var(--demo-1)"></i><span>面板</span><code class="tide"><span class="day">#FFFFFF</span><span class="night">#152B3F</span></code><code class="cedar"><span class="day">#FFFEF7</span><span class="night">#1D342D</span></code><code class="iris"><span class="day">#FFFFFF</span><span class="night">#252541</span></code></div>
+<div><i aria-hidden="true" style="--spot:var(--demo-2)"></i><span>文字</span><code class="tide"><span class="day">#132B3D</span><span class="night">#EFF8FF</span></code><code class="cedar"><span class="day">#1C392F</span><span class="night">#F8F6E9</span></code><code class="iris"><span class="day">#222040</span><span class="night">#F8F7FF</span></code></div>
+<div><i aria-hidden="true" style="--spot:var(--demo-5)"></i><span>按鈕</span><code class="tide"><span class="day">#006B59</span><span class="night">#69E3C2</span></code><code class="cedar"><span class="day">#1C5144</span><span class="night">#C8DE9C</span></code><code class="iris"><span class="day">#5941BC</span><span class="night">#C4B7FF</span></code></div>
+<div><i aria-hidden="true" style="--spot:var(--demo-6)"></i><span>按鈕字</span><code class="tide"><span class="day">#FFFFFF</span><span class="night">#0A312D</span></code><code class="cedar"><span class="day">#FFFFFF</span><span class="night">#16311F</span></code><code class="iris"><span class="day">#FFFFFF</span><span class="night">#27194C</span></code></div>
+<div><i aria-hidden="true" style="--spot:var(--demo-7)"></i><span>警告</span><code class="tide"><span class="day">#8A4709</span><span class="night">#FFD28A</span></code><code class="cedar"><span class="day">#9C4806</span><span class="night">#FFBD81</span></code><code class="iris"><span class="day">#9A4307</span><span class="night">#FFBE8F</span></code></div>
+</div></div></div>
+</fieldset>
+<p class="caption">三個設計草案，僅展示部分角色。原作可分別開啟 <a href="../../../examples/cove/index.html">Cove 登入頁</a> 和 <a href="../../../examples/beacon/index.html">Beacon 多機監控牆</a>。</p>
+<section id="goals">
+<h2><span>01.1</span>如何判斷完成</h2>
+<p>使用者要能提出「保留 Beacon 的主機列表，換成深海薄荷，登入頁也用同一套」這種要求。換色後，主機識別、事件狀態與輸入內容都要保留。將結果下載後，另一個專案能讀取同一組角色。</p>
+<table>
+<caption>三種交付結果，各自有可檢查的證據</caption>
+<thead><tr><th scope="col">成果</th><th scope="col">使用者能做的事</th><th scope="col">完成依據</th></tr></thead>
+<tbody>
+<tr><th scope="row">配色庫</th><td data-label="使用者能做的事">跨版型依名稱、情境、明暗或 HEX 找色，也能從一個品牌色產生候選。</td><td data-label="完成依據">12 系列各 10 套獨立設計，合計 120 套。每套有明暗兩版，共 240 組角色值。自訂草案不列入目錄。</td></tr>
+<tr><th scope="row">版型預覽</th><td data-label="使用者能做的事">在同一畫面換色、還原、看錯誤和警告狀態，切換桌面與手機。</td><td data-label="完成依據">81 案都有適配紀錄，區分可套用、部分適用和未支援。只對通過指定檢查的組合顯示驗證標記。</td></tr>
+<tr><th scope="row">Skill 與匯出</th><td data-label="使用者能做的事">先讀專案規範，再提供理由、差異、CSS 變數和 JSON。</td><td data-label="完成依據">相同版本與輸入得到一致輸出。可追溯來源、回復原值，純查詢不修改檔案。</td></tr>
+</tbody></table>
+<p class="note"><strong>第一個可操作版本</strong>　以三套雙模式配色和兩個真實案例跑通查詢、預覽與匯出。上方縮圖只用來討論設計，正式驗收要在原作副本重跑互動。</p>
+</section>
+<section id="baseline">
+<h2><span>01.2</span>現況與風險</h2>
+<p>基準為 <code>dd2be9e</code>，Skill 1.10.0、案例目錄 1.6.1。<a href="../../research/08-color-standards.md">盤點方法與限制</a>記錄了檢查環境與可重算的數值。</p>
+<table>
+<caption>三個需要分別處理的來源</caption>
+<thead><tr><th scope="col">位置</th><th scope="col">目前有什麼</th><th scope="col">設計決定</th></tr></thead>
+<tbody>
+<tr><th scope="row">圖鑑</th><td data-label="目前有什麼">81 案均有配色描述與三枚代表色，合計 243 個不同色碼。</td><td data-label="設計決定">保留<a href="../../../examples/index.html">案例圖鑑</a>原色。展示色沒有固定的前景與背景順序，不自動轉成主題。</td></tr>
+<tr><th scope="row">實作</th><td data-label="目前有什麼">58 案有六個常見根層變數。另 23 案缺至少一個同名變數。</td><td data-label="設計決定">逐一核對變數、直接寫入的顏色、腳本及相片上的文字。已存在的變數只能當線索。</td></tr>
+<tr><th scope="row">助手</th><td data-label="目前有什麼">搜尋「配色」命中明暗建議，案例搜尋單給 <code>#1C5144</code> 會缺少動作條件。</td><td data-label="設計決定">獨立查配色和案例。保留現有建議與選案介面，不向案例排名增加顏色權重。</td></tr>
+</tbody></table>
+<p><strong>實際差異</strong>　<a href="../../../examples/beacon/style.css">Beacon</a> 的 <code>--accent</code> 是 <code>#ACB6FF</code>，但自動更新按鈕另寫 <code>#99A6FF</code> 與深色字。只替換變數會漏掉按鈕。<a href="../../../examples/filters/filters.css">Filters</a> 用 <code>--paper</code> 作底色，雖然缺少同名的 <code>--bg</code>，仍有明暗兩版。</p>
+</section>
+<section id="series">
+<h2><span>01.3</span>12 個配色系列</h2>
+<p>每系列以十種不同的設計意圖和角色組合為目標。深色專業也要有可讀的淺色對應。下列色條只示範方向，尚未列入正式目錄。</p>
+<ul class="families">
+<li><span class="strip" aria-hidden="true"><i style="--spot:#E8E9ED"></i><i style="--spot:#ACB2BC"></i><i style="--spot:#353F51"></i></span><h3>極簡中性</h3><span>文件、表格</span><p>檢查細邊界、選取列與次要文字。</p></li>
+<li><span class="strip" aria-hidden="true"><i style="--spot:#EBF2FF"></i><i style="--spot:#2151AD"></i><i style="--spot:#0E2141"></i></span><h3>企業商務</h3><span>企業、金融</span><p>品牌主色、主要動作與正式資訊層級。</p></li>
+<li><span class="strip" aria-hidden="true"><i style="--spot:#F1F0FB"></i><i style="--spot:#5941BC"></i><i style="--spot:#252541"></i></span><h3>科技藍紫</h3><span>SaaS、AI 工具</span><p>分清操作色與圖表色，包含暮光紫晶草案。</p></li>
+<li><span class="strip" aria-hidden="true"><i style="--spot:#0D1D2B"></i><i style="--spot:#69E3C2"></i><i style="--spot:#FFD28A"></i></span><h3>深色專業</h3><span>監控、剪輯</span><p>保留警告辨識與控制項對比，包含深海薄荷草案。</p></li>
+<li><span class="strip" aria-hidden="true"><i style="--spot:#131121"></i><i style="--spot:#EE83F2"></i><i style="--spot:#9AF451"></i></span><h3>霓虹電競</h3><span>遊戲、直播</span><p>高彩度只用在焦點、選取或主要動作。</p></li>
+<li><span class="strip" aria-hidden="true"><i style="--spot:#F5F4E9"></i><i style="--spot:#1C5144"></i><i style="--spot:#C8DE9C"></i></span><h3>自然森林</h3><span>旅宿、戶外</span><p>考慮照片上的字與遮罩，包含杉林暖砂草案。</p></li>
+<li><span class="strip" aria-hidden="true"><i style="--spot:#FAF0DE"></i><i style="--spot:#B75E3A"></i><i style="--spot:#593629"></i></span><h3>溫暖大地</h3><span>餐飲、生活</span><p>暖底仍要分清價格、提示和錯誤。</p></li>
+<li><span class="strip" aria-hidden="true"><i style="--spot:#191915"></i><i style="--spot:#DAAF63"></i><i style="--spot:#F9F1DF"></i></span><h3>奢華精品</h3><span>精品、建築</span><p>金色做點綴，分開指定可閱讀的字色。</p></li>
+<li><span class="strip" aria-hidden="true"><i style="--spot:#FFF2F8"></i><i style="--spot:#F9C5DA"></i><i style="--spot:#725578"></i></span><h3>柔和粉彩</h3><span>教育、美妝</span><p>保留柔和表面，另給深色字與必要邊框。</p></li>
+<li><span class="strip" aria-hidden="true"><i style="--spot:#FDDD42"></i><i style="--spot:#253BDB"></i><i style="--spot:#FA6C45"></i></span><h3>高彩度撞色</h3><span>活動、創意品牌</span><p>高彩度與行動提示分工，避免多個主按鈕競爭。</p></li>
+<li><span class="strip" aria-hidden="true"><i style="--spot:#EEC68A"></i><i style="--spot:#A53E2E"></i><i style="--spot:#155450"></i></span><h3>復古懷舊</h3><span>音樂、展覽</span><p>把材質、唱片封面和介面按鈕分開處理。</p></li>
+<li><span class="strip" aria-hidden="true"><i style="--spot:#F6F5EF"></i><i style="--spot:#93A89E"></i><i style="--spot:#4E5650"></i></span><h3>日系低飽和</h3><span>作品集、生活誌</span><p>檢查細字、連結與中性色的層次。</p></li>
+</ul>
+<p>每套只歸一個主要系列，跨場景用標籤查找。換名稱、互換深淺、單獨調亮一階或換一張示意圖都不能多算一套。<a href="roadmap.html#inventory">檢查重複與系列差異 →</a></p>
+</section>
+<section id="boundary">
+<h2><span>01.4</span>現有專案如何接入</h2>
+<p>原作、配色和兩者的對應關係各有獨立版本。設計師可新增一套配色而不複製 81 份網站，原作也可更新而不更改核准的顏色。</p>
+<table>
+<caption>採用研究中的哪些做法</caption>
+<thead><tr><th scope="col">層次</th><th scope="col">適合參考</th><th scope="col">採用範圍</th></tr></thead>
+<tbody>
+<tr><th scope="row">角色與模式</th><td data-label="適合參考">Primer、Radix Colors、Ant Design、daisyUI</td><td data-label="採用範圍">借鏡角色分層、明暗對應及按鈕前景組合。以 DesignWeave 的操作需求定義角色。</td></tr>
+<tr><th scope="row">品牌色推導</th><td data-label="適合參考">Material Color Utilities、Adobe Leonardo、Color.js</td><td data-label="採用範圍">保留原始色，按用途找可讀的衍生色。固定運算規則，先不讓 Skill 依賴外部服務。</td></tr>
+<tr><th scope="row">預覽與搜尋</th><td data-label="適合參考">UI UX Pro Max、tweakcn、shadcn/ui</td><td data-label="採用範圍">分開查詢與視覺驗證。使用既有變數或元件入口，不要求目標專案換框架。</td></tr>
+<tr><th scope="row">資料與品管</th><td data-label="適合參考">Grafana、D3、axe-core、Style Dictionary</td><td data-label="採用範圍">保留門檻邏輯、圖表身分與不確定狀態。從同一份已解析資料產生不同輸出。</td></tr>
+</tbody></table>
+<p>本期涵蓋離線配色與 sRGB 輸出。照片重調色、即時遠端服務、編輯器外掛、任意外部主題匯入及廣色域發布留待後續評估。會先驗證品牌保留與可讀性，沒有依據時保留原樣。</p>
+</section>
+<section id="reading">
+<h2><span>01.5</span>依需求閱讀</h2>
+<div class="readers"><a href="model.html"><strong>02　顏色與資料</strong>49 個角色怎麼算？品牌色不合適時怎麼處理？</a><a href="workflow.html"><strong>03　搜尋與套用</strong>追一次「海松綠登入頁」和「深色監控台」的流程。</a><a href="roadmap.html"><strong>04　開發與驗收</strong>從小範例逐步擴充，檢查哪些狀態、如何回退。</a></div>
+<p>查閱<a href="../../research/07-color-systems.md">14 個開源專案的程式與授權</a>或<a href="../../research/08-color-standards.md">規格與盤點證據</a>。研究文件使用 Markdown，規劃文件可離線瀏覽。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="model.html">顏色與資料 →</a></footer>
+</main>
+</body>
+</html>

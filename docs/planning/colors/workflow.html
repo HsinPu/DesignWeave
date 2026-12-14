@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>從一句需求到配色預覽 · DesignWeave 配色</title>
+<meta name="description" content="版型依工作流程挑選，配色依品牌、用途和明暗需求挑選。兩者在預覽時才結合。沒有案例包也能查色，缺少適配資料時明示能驗到哪一步。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="colors.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="配色系統規劃"><a href="index.html"><span>01</span>目標與範圍</a>
+<a href="model.html"><span>02</span>顏色與資料</a>
+<a href="workflow.html" aria-current="page"><span>03</span>搜尋與套用</a>
+<a href="roadmap.html"><span>04</span>開發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#entry">任務與權限</a>
+<a href="#lookup">搜尋和排序</a>
+<a href="#walkthrough">兩個查詢實例</a>
+<a href="#binding">案例與元件對照</a>
+<a href="#apply">預覽、套用與還原</a></div>
+<a class="research" href="../../research/07-color-systems.md">配色研究 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header><div class="meta"><span>03 / 04　WORKFLOW</span><time datetime="2026-12-14">2026.12.14</time></div>
+<h1>從一句需求到配色預覽</h1>
+<p class="intro">版型依工作流程挑選，配色依品牌、用途和明暗需求挑選。兩者在預覽時才結合。沒有案例包也能查色，缺少適配資料時明示能驗到哪一步。</p>
+<div class="status"><b>規劃提案 · 尚未實作</b><a href="../../../README.md">現有版本 1.10.0</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a></div></header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#entry">任務與權限</a>
+<a href="#lookup">搜尋和排序</a>
+<a href="#walkthrough">兩個查詢實例</a>
+<a href="#binding">案例與元件對照</a>
+<a href="#apply">預覽、套用與還原</a></nav></details>
+<figure><figcaption>示意　／　保留原頁操作，找一套深色監控配色</figcaption><ol class="flow"><li><b>讀取需求</b><span>鎖定告警語意與既有品牌規範</span></li><li><b>分開查詢</b><span>版型找 Beacon，配色找深海薄荷</span></li><li><b>驗證再採用</b><span>比較模式與操作狀態，提供局部修改</span></li></ol></figure>
+<section id="entry">
+<h2><span>03.1</span>任務與權限</h2>
+<p>沿用 <a href="../../../skills/designweave/SKILL.md">Skill</a> 目前的建立、修改、審查、整理流程。配色查詢是選用能力。使用者明確要求、專案明確啟用或要求配色比較時才查，不把查詢當成套用授權。</p>
+<table>
+<caption>先判斷使用者需要什麼</caption>
+<thead><tr><th scope="col">情境</th><th scope="col">可以做的事</th><th scope="col">限制或退路</th></tr></thead>
+<tbody>
+<tr><th scope="row">建立、改版</th><td data-label="可以做的事">先看任務範圍、已核准的 <code>DESIGN.md</code>、主題設定和元件實際用法。只有缺口才推薦。</td><td data-label="限制或退路">明示不換色就略過。新要求與鎖定規則衝突，列出相衝角色及最小可調整選項，保留現值。</td></tr>
+<tr><th scope="row">修復、審查</th><td data-label="可以做的事">先列可重現的對比或狀態問題。指定比較時對照候選色。</td><td data-label="限制或退路">修正只改有授權的角色。唯讀審查回傳證據，不能修改專案或寫入設計記憶。</td></tr>
+<tr><th scope="row">整理設計</th><td data-label="可以做的事">將來源、適用範圍、例外和版本整理成候選規則。</td><td data-label="限制或退路">跳過自動推薦。確認後才沿用<a href="../../../skills/designweave/references/memory.md">既有預覽與核准流程</a>寫入。</td></tr>
+<tr><th scope="row">缺少工具或資產</th><td data-label="可以做的事">只有精簡 Skill 也可查色和產出局部樣式。只有案例包仍可瀏覽原作。</td><td data-label="限制或退路">缺少預覽資料就不標示實際畫面。索引毀損時停用推薦，仍按現有專案規範進行原任務。</td></tr>
+</tbody></table>
+<p>既有 <code>search.mjs</code> 找建議，<code>cases.mjs</code> 找操作案例。新入口 <code>colors.mjs</code> 專門查配色，單查色碼不需要捏造登入或監控動作。原有指令的輸出和排名保持不變。</p>
+</section>
+<section id="lookup">
+<h2><span>03.2</span>搜尋和排序</h2>
+<p>擬以 <code>node SKILL/scripts/colors.mjs --json</code> 從標準輸入讀單一 UTF-8 物件。此指令尚未交付。<code>op</code> 可為 <code>search</code>、<code>resolve</code>、<code>generate</code>、<code>check</code> 或 <code>export</code>。預設輸出至標準輸出，不自動搜尋磁碟、連網或寫入專案。</p>
+<table>
+<caption>建議的指令合約，所有請求都帶 schemaVersion 和 op</caption>
+<thead><tr><th scope="col">操作</th><th scope="col">主要輸入</th><th scope="col">回應與限制</th></tr></thead>
+<tbody>
+<tr><th scope="row">search</th><td data-label="主要輸入"><code>text</code>、<code>id</code> 或 <code>hex</code> 至少一項。可帶 <code>theme</code>、<code>match</code>、<code>role</code>、<code>excludeSeries</code>、<code>limit</code>。</td><td data-label="回應與限制">回傳候選摘要。<code>verifiedOnly</code> 為真時另需 <code>scope</code> 指定案例版本、狀態、模式和裝置。無可用驗收清單就明示證據不足。</td></tr>
+<tr><th scope="row">resolve</th><td data-label="主要輸入">配色 <code>id</code>、<code>version</code> 與 <code>theme</code>。</td><td data-label="回應與限制">只取符合版本的已解析值和摘要，找不到不自動升版。</td></tr>
+<tr><th scope="row">generate</th><td data-label="主要輸入"><code>seed</code>、可選的 <code>baseId</code> 及 <code>locks</code>。</td><td data-label="回應與限制">回傳雙模式草案、基底版本、衍生理由與未解衝突。草案只用於本次輸出。</td></tr>
+<tr><th scope="row">check</th><td data-label="主要輸入">已解析配色或可查到的版本與模式。</td><td data-label="回應與限制">逐對輸出用途、色碼、最低與實測比值。不能由此核發整頁通過。</td></tr>
+<tr><th scope="row">export</th><td data-label="主要輸入">已解析資料與摘要、模式、<code>format</code> 和固定作用範圍。</td><td data-label="回應與限制">只接受 CSS、原生 JSON 或已支援的交換子集。衝突或摘要改變時停止匯出。</td></tr>
+</tbody></table>
+<ol class="steps">
+<li><h3>解析條件</h3><p>首版文字最多 160 個 Unicode 碼點、輸入最多 8 KiB。執行 NFKC、英文字母小寫、長詞優先和英文詞界匹配。繁中詞表將「海松綠」連到已審核別名。明示排除與模式欄位比推測優先，互斥條件回報原因。</p></li>
+<li><h3>先排除不合條件的候選</h3><p>排除撤回、未核准、結構不符、違反指定模式或排除條件的項目。若指定案例並要求已驗證，必須有精確版本、模式、裝置和狀態的驗收紀錄。一般查色可在沒有案例時進行。</p></li>
+<li><h3>依查詢種類排序</h3><p>指定 ID 時只找該 ID。色碼預設以指定模式的 action.fill 比較，指定其他角色時只比該角色。exact 僅收正規化後完全相同的色碼。nearest 以 Oklab 歐氏距離由小到大，回報命中角色、色碼、ΔEOK 和是否完全相同。未指定模式則比較兩版，保留較近模式，同距先淺色。</p></li>
+<li><h3>處理文字與混合查詢</h3><p>純文字至少命中一項。依完整名稱或別名命中、系列命中、用途標籤交集數、穩定 ID 依序排序。混合查詢先套明示條件，再以色差、文字命中和 ID 打破平手。只有「深色」屬瀏覽需求，可按系列輪替列出並標示排序依據。</p></li>
+<li><h3>限制結果與說明</h3><p>預設三筆，最多五筆，搜尋回應預算 12 KiB，超出時按排名保留完整項目並標明截短。只回 id、版本、模式、關鍵色、命中理由、限制及證據範圍。完整 49 色另以 resolve 取得。精確搜尋無結果時不自行改成近似，產生新色也須另請 generate。</p></li>
+</ol>
+<p class="note"><strong>分清三種查法。</strong>「找 <code>#1C5144</code>」預設查完全相符的主按鈕底色。「找接近這個色」才啟用色差排序。「以此為品牌色」請求產生草案，先記錄哪些角色可以調整。</p>
+<p>成功結果使用 <code>matched</code> 或 <code>resolved</code>，標明目錄和演算法版本。另分 <code>no-match</code>、<code>skipped</code>、<code>project-rule</code>、<code>conflict</code>、<code>invalid-query</code> 與 <code>index-unavailable</code>。未知欄位、控制字元、過大輸入及不合法角色應拒絕，錯誤只指出欄位與原因。</p>
+</section>
+<section id="walkthrough">
+<h2><span>03.3</span>兩個查詢實例</h2>
+<h3>實例 A　登入頁想找海松綠</h3>
+<p>保留 Cove 版型，主按鈕必須為 <code>#1C5144</code>。下列示範只查配色，測試目錄假設含「杉林暖砂」草案。正式查詢只讀核准資料。</p>
+<pre aria-label="精確色碼查詢提案"><code>{
+  "schemaVersion": 1, "op": "search",
+  "text": "海松綠 登入", "theme": "light",
+  "hex": "#1C5144", "match": "exact",
+  "role": "action.fill", "limit": 3
+}</code></pre>
+<p>預期命中 <code>cedar-sand</code> 的淺色主按鈕，ΔEOK 為 0。對白字約 9.09∶1，僅代表這對純色。原作的登入錯誤訊息、重設密碼、鍵盤焦點與照片區還要另測。要求深色也鎖同一底色時，必須重新解算，不能沿用淺色通過紀錄。</p>
+<h3>實例 B　保留監控台，換深色主題</h3>
+<p>需求為「保留 Beacon，深海薄荷，排除霓虹，離線仍顯示無讀值」。案例已指定，無須再猜版型。先解析名稱與排除條件，取得色票後才讀適配紀錄。</p>
+<pre aria-label="監控配色查詢提案"><code>{
+  "schemaVersion": 1, "op": "search",
+  "text": "深海薄荷 主機監控", "theme": "dark",
+  "excludeSeries": ["neon"], "limit": 3
+}</code></pre>
+<p>測試目錄中的 <code>deep-tide</code> 預期依完整名稱優先。未核對 Beacon 畫面前，只回報配色命中。若再指定只要已驗證的組合，查不到紀錄就回 <code>no-match</code> 和缺少的證據，不改用其他風格代替。</p>
+<div class="pair-grid">
+<div><b style="--fill:#99A6FF;--fg:#0B102A">原作主要動作</b><p>Beacon 以 <code>#0B102A</code> 字配 <code>#99A6FF</code> 底。純色對比約 8.25∶1。若把字統一改白，只剩約 2.27∶1。</p></div>
+<div><b style="--fill:#69E3C2;--fg:#0A312D">深海薄荷草案</b><p>用 <code>#0A312D</code> 字配 <code>#69E3C2</code> 底。純色對比約 8.97∶1。切換前後仍需核對按下狀態與告警。</p></div>
+</div>
+</section>
+<section id="binding">
+<h2><span>03.4</span>案例與元件對照</h2>
+<p>每份對照檔綁定 <code>caseId</code>、<code>caseVersion</code>、<code>source</code>、<code>bindingVersion</code>。按狀態列出元件、用途、允許的樣式屬性、預期匹配數與保護項目。原作摘要或定位數量不符，標示過期並退回原作。</p>
+<p>對照範例為 Beacon 1.0.0 的 <code>start</code> 狀態，<code>#auto</code> 預期只有一個。一般狀態的背景、文字各接 <code>action.fill</code> 和 <code>action.on-fill</code>。按下狀態要保留既有 <code>aria-pressed</code>，另接已驗證的選取底及選取文字。若一項用途找不到對應值，保留原色並列出缺口。</p>
+<table>
+<caption>以六個差異明顯的案例檢查適配方式</caption>
+<thead><tr><th scope="col">案例</th><th scope="col">要改與要保留的部分</th><th scope="col">最容易誤判的地方</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="../../../examples/cove/index.html">Cove · 登入</a></th><td data-label="要改與要保留的部分">登入、找回密碼和錯誤頁的面板、動作與提示各自對照。</td><td data-label="最容易誤判的地方"><code>.primary</code> 的底色用變數，白字另寫。改成淺色按鈕時必須同步改文字。</td></tr>
+<tr><th scope="row"><a href="../../../examples/beacon/index.html">Beacon · 監控</a></th><td data-label="要改與要保留的部分">按鈕、負載曲線、事件狀態、缺值和歷史格分開。保留告警門檻與數值。</td><td data-label="最容易誤判的地方"><code>#auto</code> 按下有獨立底色。確認事件不能消除原本異常，歷史格不能繼承目前告警色。</td></tr>
+<tr><th scope="row"><a href="../../../examples/filters/index.html">Filters · 查詢</a></th><td data-label="要改與要保留的部分">對應 <code>--paper</code>、<code>--edge</code>，沿用原生明暗切換與焦點。</td><td data-label="最容易誤判的地方">不能另加一個互相競爭的模式來源。切換後核對查詢條件、捲動和選取。</td></tr>
+<tr><th scope="row"><a href="../../../examples/gatehouse/index.html">Gatehouse · 後台</a></th><td data-label="要改與要保留的部分">核對權限矩陣的選取、固定權限、連動變更及套用結果。</td><td data-label="最容易誤判的地方">角色身分、停用原因和操作結果須能由文字或結構辨別。</td></tr>
+<tr><th scope="row"><a href="../../../examples/cutline/index.html">Cutline · 剪輯</a></th><td data-label="要改與要保留的部分">工具列、軌道標記和播放頭可調色，保護影像與輸出資料。</td><td data-label="最容易誤判的地方">同一影格配對檢查。不可濾色整個容器或改變影片、時間碼和字幕。</td></tr>
+<tr><th scope="row"><a href="../../../examples/mist-lodge/index.html">霧棲山居 · 攝影</a></th><td data-label="要改與要保留的部分">保留相片。記錄文字所在區域、遮罩與窄版裁切後的背景。</td><td data-label="最容易誤判的地方">只有一個純色比值無法決定照片上的可讀性。證據不足時保留限制。</td></tr>
+</tbody></table>
+<p>可套用範圍先分三類。<strong>完整</strong>表示指定範圍內的必要用途均已對應，保留項目列明理由。<strong>部分</strong>需列出缺少的狀態及不可調區域。<strong>未支援</strong>只提供配色參考。這個分類描述適配範圍，實際畫面另分通過、失敗、待人工或未測。</p>
+</section>
+<section id="apply">
+<h2><span>03.5</span>預覽、套用與還原</h2>
+<p><strong>兩個入口，共用同一筆選擇。</strong> 從風格圖鑑可固定一個版型，再挑配色。從配色庫則先依系列、關鍵字、色碼及模式瀏覽，卡片同時顯示主按鈕、文字、表面和狀態樣本，再選可比較的版型。兩者都能回到原本的搜尋和捲動位置。</p>
+<p>預覽保留「原色」與「候選」兩欄。窄版改用按鈕切換，相同操作狀態可直接比對。選用已核准的公開組合時，網址片段只記已知 ID、版本、模式和狀態。品牌草稿、內部名稱、查詢詞和輸入內容留在記憶體。未能載入候選時仍可開啟原作。</p>
+<ol class="steps">
+<li><h3>開啟可回復的預覽</h3><p>建置端從核准來源產生隔離副本，輸出本機相對資產與資料，無需遠端請求。每個預覽在自己的文件內載入對照資料和樣式，不依賴跨檔讀取父頁。支援回到原色、切換明暗及對照狀態。</p></li>
+<li><h3>把作用範圍縮到元件</h3><p>優先使用原專案既有變數和主題 API。只能套用已審查的變數、選擇器及屬性，不直接執行資料中的腳本。照片、品牌標誌、交易內容與樣本程式的資料邏輯預設保留。動態圖表用獨立介接，無法確認即標部分適用。</p></li>
+<li><h3>在相同狀態下比較</h3><p>固定測試時鐘與模擬資料。切換時只替換樣式或委託原生主題機制，不重建表單。核對焦點、篩選、輸入、歷史讀值、播放位置及輸出。保留初始與變更後的狀態證據。</p></li>
+<li><h3>交付使用者要求的範圍</h3><p>只查色、下載局部 CSS、修改一個元件、調整整個專案分開處理。列出目標檔、受影響畫面、保留規則和預期差異。若已獲准修改，先核對基準摘要，變更後重跑目標與受保護案例。</p></li>
+<li><h3>還原與失敗處理</h3><p>預覽只移除自身覆寫，保留輸入狀態。專案套用另存變更前摘要與最小反向差異。若使用者已經編輯該處，顯示衝突並保留新內容。測試失敗不更新核准圖或假裝已驗收。</p></li>
+</ol>
+<p>不用實際主機、帳號或私人素材。交付紀錄只保留去識別的場景、版本、差異和通過範圍。<a href="roadmap.html#matrix">如何決定哪些組合要重跑 →</a></p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="roadmap.html">開發與驗收 →</a></footer>
+</main>
+</body>
+</html>

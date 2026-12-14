@@ -13,7 +13,8 @@ test('offline planning pages: local links, section navigation and responsive tab
     const network=[]
     await page.route(/^https?:/,route=>{network.push(route.request().url());return route.abort()})
     for(const name of ['index','architecture','roadmap','evaluation',
-                       'cases/index','cases/catalog','cases/selection','cases/roadmap']){
+                       'cases/index','cases/catalog','cases/selection','cases/roadmap',
+                       'colors/index','colors/model','colors/workflow','colors/roadmap']){
       const url=pathToFileURL(resolve('docs/planning/'+name+'.html'))
       await page.goto(url.href)
       if(name==='cases/selection'){
@@ -29,6 +30,34 @@ test('offline planning pages: local links, section navigation and responsive tab
         const draft=JSON.parse(await page.locator('pre').filter({hasText:'schemaVersion'}).textContent())
         const original=JSON.parse(await readFile('library/cases/exhibition/case.json','utf8'))
         assert.deepEqual(draft,{...original,status:'draft'})
+      }
+      if(name==='colors/index'){
+        const sample=page.locator('.samples')
+        const colors=new Set()
+        for(const id of ['tide','cedar','iris']){
+          await page.locator('label[for="'+id+'"]').click()
+          for(const dark of [true,false]){
+            if(await page.locator('#night').isChecked()!==dark)await page.locator('label[for=night]').click()
+            const {labels,rendered}=await sample.evaluate(el=>{
+              const style=selector=>getComputedStyle(el.querySelector(selector))
+              const hex=rgb=>'#'+rgb.match(/\d+/g).map(n=>Number(n).toString(16).padStart(2,'0')).join('').toUpperCase()
+              const labels=[...el.querySelectorAll('.role-key code span')]
+                .filter(n=>n.getClientRects().length).map(n=>n.textContent)
+              const rendered=[style('.twins').backgroundColor,style('.login').backgroundColor,style('.login').color,
+                style('.action').backgroundColor,style('.action').color,style('.warn em').color].map(hex)
+              return {labels,rendered}
+            })
+            assert.deepEqual(labels,rendered,id+' dark='+dark)
+            colors.add(rendered.join(','))
+          }
+        }
+        assert.equal(colors.size,6)
+        await page.focus('#iris')
+        await page.keyboard.press('ArrowLeft')
+        assert.equal(await page.locator('#cedar').isChecked(),true)
+        await page.keyboard.press('Tab')
+        await page.keyboard.press('Space')
+        assert.equal(await page.locator('#night').isChecked(),true)
       }
       const anchors=await page.locator('section').evaluateAll(nodes=>nodes.map(n=>'#'+n.id))
       assert.ok(anchors.length>0)
