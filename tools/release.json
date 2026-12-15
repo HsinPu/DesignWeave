@@ -1,8 +1,8 @@
 {
-  "version": "1.26.0",
+  "version": "1.27.0",
   "skill": {
     "LICENSE": "a8778c5ea5546ad9257ed1f818cc0d52df97a159c9d5ac1492a632f28236eacb",
-    "SKILL.md": "d36f936e3c94337d653f0621b756b5bf8942157e2a768191f98410a9990a3f50",
+    "SKILL.md": "d0e55f2f6bebf00a6075e7f4f17488f49b17c6bee08a6415a6402bb52051ec61",
     "agents/openai.yaml": "8ef76484a5f0d4bcba92e889c4eecbc35961a9895e492fe602f5d85526ec7ac0",
     "assets/cases-lock.json": "f3d7515ecfebb8a14c52e76c5fe1b4fa155f8888d47cca0dee0056f8c755aad9",
     "assets/cases.json": "005e3ebdb28f527fbfdee70864ba576c6810cf3fb010d27800578d281c718787",
@@ -11,6 +11,7 @@
     "assets/color-evidence.json": "166848e720e8402383925a802387a6365a001602b35d8ea3469b0c77d861fe31",
     "assets/palettes-lock.json": "f1087b570b78fd53af2bb4710d84a5760756def168fa6fd0318b460f4ccdcff3",
     "assets/palettes.json": "bd852cec78c9c65d4c254ee9642cfc6965718200a1edb27b759406f7b7bd292b",
+    "assets/spec-examples.json": "e265e499abd6bff3a2b32326cd5da7d99eafddca379b3953dd80d269ced06ff6",
     "references/audit.md": "4d40a02a2add483b6770b705177bae0d1efa6ffa7e9390848985c6ad327d6b96",
     "references/browser.md": "56c64d62a2bdcd6642d4f1d630e8edb462c64275572a89b295f0f809f567eb09",
     "references/cases.md": "3e1c67e51d94d72121e6758248504993f70b346f44934f1098cabb5724595d75",
@@ -25,7 +26,10 @@
     "scripts/color-query.mjs": "4923c36216ffb36046c5cb7ba216305f8ad314b549ea48d89a000a7a5d62fbc5",
     "scripts/colors.mjs": "5f9c73a4c503d4ab4323beef45fd0176958df92794a1103f70c5bb79d4910525",
     "scripts/design.mjs": "9df061ec4738155faa64c6e4a86c1f7ce5c3d41c987a0207cfbca39b5d0f9bae",
-    "scripts/search.mjs": "a72e68ba2c8b90eb9ffb40a379b234e0f89dd8b65954c8f67c6b8fc5e3e9ae1e"
+    "scripts/search.mjs": "a72e68ba2c8b90eb9ffb40a379b234e0f89dd8b65954c8f67c6b8fc5e3e9ae1e",
+    "scripts/spec-model.mjs": "124f71cd8f5954d876948f5109a18aea0f7e630abf32187d6583aec7014fb083",
+    "scripts/spec-style.mjs": "2949400f40c7d5a3da3c172411a786d3c769af881fbe841006656d42dc5e8848",
+    "scripts/spec-view.mjs": "0ebea5128a1fc5544dc8b94ede6367be0d33577c2545564dd27ef8a79f045209"
   },
   "source": [
     ".gitattributes",
@@ -1243,6 +1247,7 @@
     "skills/designweave/assets/color-evidence.json",
     "skills/designweave/assets/palettes-lock.json",
     "skills/designweave/assets/palettes.json",
+    "skills/designweave/assets/spec-examples.json",
     "skills/designweave/references/audit.md",
     "skills/designweave/references/browser.md",
     "skills/designweave/references/cases.md",
@@ -1258,6 +1263,9 @@
     "skills/designweave/scripts/colors.mjs",
     "skills/designweave/scripts/design.mjs",
     "skills/designweave/scripts/search.mjs",
+    "skills/designweave/scripts/spec-model.mjs",
+    "skills/designweave/scripts/spec-style.mjs",
+    "skills/designweave/scripts/spec-view.mjs",
     "tests/browser.test.mjs",
     "tests/bundle.py",
     "tests/case-paths.test.mjs",
@@ -1291,6 +1299,7 @@
     "tests/site-navigation.mjs",
     "tests/sites.test.mjs",
     "tests/skill.test.mjs",
+    "tests/spec.test.mjs",
     "tests/test_library.py",
     "tests/test_packs.py",
     "tests/test_release.py",

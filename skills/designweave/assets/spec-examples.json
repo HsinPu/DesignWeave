@@ -1,0 +1,244 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "harbor",
+    "version": "0.2.0",
+    "layout": "SP-07",
+    "title": "港灣機房 · 告警值班台",
+    "summary": "值班人員先辨識異常主機，再標記已讀或交給下一班。確認通知不改變健康狀態，取樣中斷也保留最後一次有值的時間。",
+    "phase": "review",
+    "theme": "light",
+    "example": true,
+    "audience": [
+      "機房值班人員",
+      "交班主管"
+    ],
+    "goals": [
+      "三座機房的異常主機可由同一頁追查。",
+      "每次交班能依主機名與取樣時間讀回負責人。"
+    ],
+    "exclusions": [
+      "自動重啟主機",
+      "簡訊與外部通知"
+    ],
+    "questions": [
+      "斷線多久需要升級為重大事件？"
+    ],
+    "architecture": [
+      {
+        "title": "取樣來源",
+        "detail": "每台主機分開保存最後收到的時間。缺少讀值時保留缺值標記。"
+      },
+      {
+        "title": "事件清單",
+        "detail": "以主機、規則與取樣時間對應本次異常。"
+      },
+      {
+        "title": "交接紀錄",
+        "detail": "已讀、負責人與健康狀態分開記錄。"
+      }
+    ],
+    "entities": [
+      {
+        "title": "Host",
+        "detail": "id、機房、最近取樣時間、CPU、記憶體與連線狀態。"
+      },
+      {
+        "title": "Incident",
+        "detail": "id、hostId、取樣時間、規則、已讀時間及負責人。"
+      }
+    ],
+    "milestones": [
+      {
+        "id": "M0",
+        "title": "盤點主機與取樣",
+        "status": "done"
+      },
+      {
+        "id": "M1",
+        "title": "事件確認與交班",
+        "status": "active"
+      },
+      {
+        "id": "M2",
+        "title": "歷史查詢",
+        "status": "planned"
+      }
+    ],
+    "screens": [
+      {
+        "id": "UI-01",
+        "title": "機群總覽",
+        "detail": "先依機房篩選，再從異常主機開啟事件。",
+        "regions": [
+          "全部機房 · 9 台主機",
+          "db-tpe-01　警告 · 91%",
+          "nas-khh-01　離線 · —"
+        ]
+      },
+      {
+        "id": "UI-02",
+        "title": "異常事件",
+        "detail": "核對主機、狀態及負責人。",
+        "regions": [
+          "db-tpe-01　確認事件",
+          "jobs-khh-02　確認事件",
+          "值班負責人　尚未指派"
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "id": "FL-01",
+        "title": "事件交接",
+        "steps": [
+          {
+            "from": "待確認",
+            "event": "指定主機並標為已讀",
+            "to": "已確認"
+          },
+          {
+            "from": "已確認",
+            "event": "認領事件",
+            "to": "處理中"
+          },
+          {
+            "from": "處理中",
+            "event": "交給下一班",
+            "to": "新負責人"
+          },
+          {
+            "from": "處理中",
+            "event": "取樣仍異常",
+            "to": "保留警告"
+          }
+        ]
+      }
+    ],
+    "api": [
+      {
+        "id": "API-01",
+        "title": "查詢機群",
+        "method": "GET",
+        "path": "/hosts?site=tpe",
+        "request": "site = tpe",
+        "response": "200 · {\"hosts\":[{\"id\":\"db-tpe-01\",\"memory\":91}]}",
+        "errors": "503 · 顯示取樣暫停和最後更新時間。"
+      },
+      {
+        "id": "API-02",
+        "title": "標記事件已讀",
+        "method": "POST",
+        "path": "/incidents/{id}/read",
+        "request": "{\"hostId\":\"db-tpe-01\"}",
+        "response": "200 · {\"read\":true,\"health\":\"warning\"}",
+        "errors": "409 · 此次取樣已過期，重新讀取事件。"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "FR-01",
+        "title": "只確認指定主機",
+        "priority": "P0",
+        "rule": "該列改為已確認，其他主機仍可操作。",
+        "screen": "UI-02",
+        "region": 1,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-02",
+        "title": "已讀保留警告",
+        "priority": "P0",
+        "rule": "標記已讀不改變該取樣的嚴重度和記憶體讀值。",
+        "screen": "UI-01",
+        "region": 2,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-03",
+        "title": "離線時保留缺值",
+        "priority": "P0",
+        "rule": "離線主機的即時數值顯示破折號，不計入即時平均。",
+        "screen": "UI-01",
+        "region": 3,
+        "milestone": "M0"
+      },
+      {
+        "id": "FR-04",
+        "title": "交班不誤派",
+        "priority": "P1",
+        "rule": "單獨切換候選人時保留原負責人，明確送出才更換。",
+        "screen": "UI-02",
+        "region": 3,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-05",
+        "title": "重複通知",
+        "priority": "P2",
+        "rule": "同一個事件已確認後不能再次送出已讀動作。",
+        "screen": "UI-02",
+        "region": 1,
+        "milestone": "M2"
+      }
+    ],
+    "acceptance": [
+      {
+        "id": "AC-01",
+        "requirements": [
+          "FR-01",
+          "FR-02"
+        ],
+        "given": "三筆待確認，db-tpe-01 的記憶體為 91%。",
+        "when": "確認 db-tpe-01。",
+        "then": "該列顯示已確認與警告，記憶體仍為 91%，剩兩筆待確認。"
+      },
+      {
+        "id": "AC-02",
+        "requirements": [
+          "FR-01"
+        ],
+        "given": "db-tpe-01 與 jobs-khh-02 尚待確認。",
+        "when": "只確認 jobs-khh-02。",
+        "then": "db-tpe-01 仍可操作，只有 jobs-khh-02 的按鈕已停用。"
+      },
+      {
+        "id": "AC-03",
+        "requirements": [
+          "FR-03"
+        ],
+        "given": "nas-khh-01 中斷取樣。",
+        "when": "開啟總覽與該機趨勢。",
+        "then": "當下讀值為 —，平均排除這台，仍可查看取樣時間。"
+      },
+      {
+        "id": "AC-04",
+        "requirements": [
+          "FR-04"
+        ],
+        "given": "甲已認領事件。",
+        "when": "選乙但未送出，再確認變更。",
+        "then": "送出前仍為甲，成功後顯示乙並留下交班紀錄。"
+      },
+      {
+        "id": "AC-05",
+        "requirements": [
+          "FR-05"
+        ],
+        "given": "同一筆通知已確認。",
+        "when": "重新打開該筆並用鍵盤操作。",
+        "then": "確認按鈕不可用，不增加第二筆已讀紀錄。"
+      }
+    ],
+    "changes": [
+      {
+        "version": "0.2.0",
+        "note": "分開核對主機狀態與確認動作，補上交班例外。"
+      },
+      {
+        "version": "0.1.0",
+        "note": "建立三座機房與事件清單的需求。"
+      }
+    ]
+  }
+]
