@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "caseId": "exhibition",
+  "caseVersion": "1.1.1",
+  "source": "76564b67bae539840b5a828b23c8fa463120aabeee490ba8e78e833c92fa8688",
+  "bindingHash": "f42e1cabd1df4ca1f14a020850b9f793f329a560f57e060f36b2db5128d51c67",
+  "phase": "F4",
+  "priority": "back",
+  "routes": [
+    "home",
+    "guide",
+    "visit",
+    "ticket"
+  ],
+  "states": {
+    "start": "home",
+    "full": "home",
+    "chosen": "home",
+    "back": "home",
+    "done": "home",
+    "exhibits": "guide",
+    "pass": "ticket"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"guide\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/guide",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"visit\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/visit",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"ticket\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/ticket",
+      "count": 1
+    },
+    {
+      "selector": "[name=type]:checked",
+      "property": "accentColor",
+      "role": "action.fill",
+      "when": "state/back",
+      "count": 1
+    },
+    {
+      "selector": ".ticket:has(:checked)",
+      "property": "backgroundColor",
+      "role": "surface.selected",
+      "when": "state/back",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    ".poster svg,#piece svg": "展品中的海潮、夕陽和沙洲原色。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "mat": [
+      ".poster .location"
+    ],
+    "surface": [
+      ".poster::after"
+    ],
+    "focus": [
+      "label:has(:focus-visible)"
+    ]
+  }
+}

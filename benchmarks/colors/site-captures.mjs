@@ -89,6 +89,16 @@ async function run([item,width,height]){
       assert.equal(sha(await identity()),sha(before),id+' '+priority+' '+mode+' content or focus changed')
       const file=id+'-'+width+'-'+mode+'.png'
       const bytes=await page.screenshot({path:dest+'/'+file,animations:'disabled',caret:'hide',fullPage:true})
+      // Chromium can move a focused field while it temporarily expands the
+      // viewport for a full-page capture. Only undo the capture's own scroll.
+      // The assertion above still compares each theme before any adjustment.
+      await settle(page)
+      const [,x,y]=JSON.parse(before)
+      await page.evaluate(([x,y])=>{
+        if(scrollX!==x||scrollY!==y)scrollTo({left:x,top:y,behavior:'instant'})
+      },[x,y])
+      await settle(page)
+      assert.equal(sha(await identity()),sha(before),id+' '+mode+' capture changed page')
       shots[mode]={file,sha256:sha(bytes),bytes:bytes.length}
     }
     assert.notEqual(shots.light.sha256,shots.dark.sha256,id+' unchanged')

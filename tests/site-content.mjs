@@ -223,12 +223,177 @@ scenarios.strataworks=async(p,pixels)=>{
   assert.equal(await p.innerText('#number'),before)
 }
 
+scenarios.counter=async(p,pixels)=>{
+  await pixels(p.locator('#bread .plate').first(),'bread',12)
+  await p.click('#bread [data-i="3"]')
+  await p.check('#bag')
+  await p.click('#bill')
+  await p.fill('#paid','100')
+  await paint(p,'dark')
+  assert.match(await p.innerText('#balance'),/尚差.*155/)
+  assert.equal(await p.isDisabled('#confirm'),true)
+  await p.fill('#paid','300')
+  await paint(p,'light')
+  assert.match(await p.innerText('#balance'),/找零.*45/)
+  await p.click('#confirm')
+  await paint(p,'dark')
+  assert.match(await p.innerText('#printout'),/255/)
+  await go(p,'sales')
+  assert.match(await p.innerText('#report'),/1 筆交易.*\s*NT\$ 255/)
+}
+scenarios.remit=async p=>{
+  const option=i=>p.locator('#invoices [value="'+i+'"]')
+  await option(1).check()
+  await paint(p,'dark')
+  assert.ok(await p.isDisabled('#match'))
+  await option(1).uncheck()
+  await option(2).check()
+  await paint(p,'light')
+  assert.equal(await p.locator('#invoices :checked').count(),2)
+  assert.equal(await p.innerText('#gap'),'0')
+  await p.click('#match')
+  await go(p,'matches')
+  await paint(p,'dark')
+  assert.match(await p.innerText('#links'),/6,800/)
+}
+scenarios.polyglot=async p=>{
+  await p.click('[data-lang="2"]')
+  await p.click('.poster a')
+  await p.fill('#target','ようこそ！')
+  await p.click('#save')
+  await paint(p,'dark')
+  assert.match(await p.innerText('#status'),/\{name\}/)
+  const message='{name}さん、ようこそ！'
+  await p.fill('#target',message)
+  await p.click('#save')
+  await paint(p,'light')
+  assert.match(await p.innerText('#status'),/已儲存/)
+  await go(p,'bundle')
+  assert.ok(Object.values(JSON.parse(await p.textContent('#json'))).includes(message))
+}
+scenarios.clayroom=async(p,pixels)=>{
+  await p.click('#make')
+  await p.locator('[data-form]').nth(1).click()
+  await p.locator('[data-glaze]').nth(2).click()
+  const glaze=await p.locator('[data-glaze]').nth(2).getAttribute('data-glaze')
+  const current=()=>p.locator('.stage svg').evaluate(el=>getComputedStyle(el).fill)
+  const color=await current()
+  assert.ok(glaze)
+  const vessel=()=>p.locator('.stage svg').evaluate(svg=>[svg.outerHTML,
+    [...svg.querySelectorAll('path,ellipse,circle,g')].map(e=>{
+      const s=getComputedStyle(e)
+      return [s.fill,s.stroke,s.opacity,s.display]
+    })])
+  const shape=await vessel()
+  // Sample the solid glaze inside the tilted vase, then check the complete
+  // vector and every shape's computed paint, including the outline and shadow.
+  await pixels('.stage svg','glaze',5,[.36,.64,.32,.5])
+  await paint(p,'light')
+  assert.deepEqual(await vessel(),shape)
+  await paint(p,'dark')
+  assert.deepEqual(await vessel(),shape)
+  assert.equal(await current(),color)
+  await p.click('#choose')
+  await p.selectOption('#people','3')
+  assert.equal(await p.locator('#dates button:disabled').count(),2)
+  await p.click('#book')
+  await paint(p,'light')
+  assert.match(await p.innerText('#receipt'),/09\.19.*3.*3,600/)
+  await p.click('#drop')
+  assert.match(await p.innerText('#receipt'),/已取消/)
+}
+scenarios.tavola=async(p,pixels)=>{
+  await pixels('.feature img','meal',10,[.18,.82,.24,.7])
+  await go(p,'reserve')
+  await p.selectOption('#guests','4')
+  await p.check('#slots input:enabled')
+  await paint(p,'dark')
+  assert.equal(await p.locator('#slots input:disabled').count(),2)
+  await p.click('#review')
+  const summary=await p.innerText('#summary')
+  await paint(p,'light')
+  await p.click('#edit')
+  await p.click('#review')
+  assert.equal(await p.innerText('#summary'),summary)
+  await p.click('#finish')
+  await paint(p,'dark')
+  await p.click('#cancel')
+}
+scenarios.exhibition=async p=>{
+  const date=p.locator('.dates label').last()
+  await date.click()
+  await p.locator('.ticket').last().click()
+  await paint(p,'dark')
+  // A custom radio covers the entire label but must stay invisible.
+  assert.equal(await p.locator('.dates input:disabled').evaluate(el=>getComputedStyle(el).opacity),'0')
+  await p.click('#next')
+  await paint(p,'light')
+  await p.click('#edit')
+  assert.ok(await date.locator('input').isChecked())
+  assert.ok(await p.isChecked('[name=type][value=學生票]'))
+  await p.click('#next')
+  const details=await p.innerText('#details')
+  assert.match(details,/學生票/)
+  await p.click('#confirm')
+  await paint(p,'dark')
+  assert.equal(await p.innerText('#summary'),details)
+}
+scenarios['market-cart']=async p=>{
+  await p.click('#bundle')
+  for(let i=0;i<3;i++)await p.click('[aria-label="增加線紋杯"]')
+  await paint(p,'dark')
+  assert.equal(await p.innerText('[data-id=cup] output'),'3')
+  assert.match(await p.innerText('#feedback'),/僅剩/)
+  await p.selectOption('#delivery','0')
+  const total=await p.innerText('#total')
+  await p.click('#next')
+  await paint(p,'light')
+  await p.click('#back')
+  assert.equal(await p.innerText('#total'),total)
+  assert.equal(await p.inputValue('#delivery'),'0')
+}
+scenarios.inbox=async p=>{
+  for(const [i,body] of [[0,'第一封草稿'],[1,'第二封草稿']]){
+    await go(p,'home')
+    await p.click('#mail-'+i)
+    await p.click('#respond')
+    assert.equal(await p.inputValue('#text'),'')
+    await p.fill('#text',body)
+    await paint(p,i?'dark':'light')
+    await p.click('#save')
+  }
+  assert.deepEqual(await p.locator('#saved p').allTextContents(),['第一封草稿','第二封草稿'])
+  await p.locator('#saved a').first().click()
+  assert.equal(await p.inputValue('#text'),'第一封草稿')
+}
+scenarios.diffdesk=async p=>{
+  await p.click('#accept-0')
+  await paint(p,'dark')
+  await p.click('#keep-1')
+  await go(p,'history')
+  assert.equal(await p.locator('#records p').count(),2)
+  await paint(p,'light')
+  await p.click('#undo')
+  assert.equal(await p.locator('#records p').count(),1)
+}
+scenarios['file-desk']=async(p,pixels)=>{
+  await go(p,'search')
+  await p.fill('#search-box','svg')
+  await p.click('#results [data-file=bird]')
+  await pixels('#preview svg','file',8)
+  await paint(p,'dark')
+  await p.click('#star')
+  await go(p,'stars')
+  assert.equal(await p.locator('#starred [data-file=bird]').count(),1)
+}
+
 const group=batch||candidate
 const cases=baseline.inventory.filter(i=>scenarios[i.id]&&(!group||i.phase===group))
 assert.ok(cases.length)
 const browser=await chromium.launch()
 try{
   await mkdir(dest,{recursive:true})
+  const failures=[]
   const rows=await pool(cases.flatMap(i=>devices.map(([w,h])=>[i.id,w,h])),2,async ([id,w,h])=>{
     return openPage(browser,w,h,async p=>{
       await p.goto(pathToFileURL(resolve(base,'sites',id,'preview.html')).href)
@@ -260,10 +425,11 @@ try{
         art[name]=evidence
       }
       try{await scenarios[id](p,pixels)}
-      catch(error){throw Error(id+' '+w+' '+error.message.slice(0,460),{cause:error})}
+      catch(error){failures.push(id+' '+w+' '+error.message.slice(0,215))}
       return {id,w,art}
     })
   })
+  if(failures.length)throw new Error(failures.join('\n'))
   await writeFile(dest+'/'+(group||'all')+'.json',
     JSON.stringify({runtime:catalog.runtime,environment:environment(browser),rows},null,2)+'\n')
   console.log(cases.length,'scenarios in both viewports,',rows.reduce((v,r)=>v+Object.keys(r.art).length,0),'pixel comparisons in four modes')

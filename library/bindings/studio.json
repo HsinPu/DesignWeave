@@ -3,7 +3,7 @@
   "caseId": "studio",
   "caseVersion": "1.1.1",
   "source": "3e7566134b42a4ac07a37272b022364620ee6137e9299ac3edf5ddfdfb548f80",
-  "bindingVersion": "1.0.0",
+  "bindingVersion": "1.1.0",
   "states": [
     "start",
     "service",
@@ -13,24 +13,172 @@
     "flowers",
     "estimate"
   ],
-  "tier": "partial",
-  "scope": "花藝報價的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "tier": "full",
+  "scope": "花作首頁、作品詳情、週花與桌花試算、來訪及合作表單。保留花作插畫和照片。",
   "protected": [
-    "img",
-    "video",
-    "canvas",
-    ".plate"
+    "figure svg,.plate"
   ],
   "anchors": [
     {
       "selector": "main",
       "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "count": 1
     }
   ],
-  "variables": {},
+  "variables": {
+    "--ink": "text.body",
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body",
+    "--cream": "surface.page"
+  },
   "components": [
     {
-      "selector": ".line",
+      "selector": ":root",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "body",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-page]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "header",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "[data-nav]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-nav] a[aria-current],[data-nav] a:hover",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": "button[data-menu]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "footer",
+      "style": {
+        "color": "text.muted",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body",
+        "border-color": "border.control",
+        "caret-color": "text.link"
+      }
+    },
+    {
+      "selector": "input,progress,meter",
+      "style": {
+        "accent-color": "action.fill"
+      }
+    },
+    {
+      "selector": "input[type=checkbox],input[type=radio],input[type=range],input[type=color]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button",
+      "style": {
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button[aria-pressed=\"true\"]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "strong span,a:hover,section:target .tag,.line",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": "section:target h2::before",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": "figcaption",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "form,.estimate",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "#error:not(:empty)",
+      "style": {
+        "background-color": "status.danger.bg",
+        "color": "status.danger.fg",
+        "border-color": "status.danger.mark"
+      }
+    },
+    {
+      "selector": "[aria-invalid=true]",
+      "style": {
+        "border-color": "status.danger.mark"
+      }
+    },
+    {
+      "selector": ".tabs [aria-pressed=false]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "#discover,button:not([data-menu],[aria-pressed=false])",
       "style": {
         "background-color": "action.fill",
         "color": "action.on-fill",
@@ -38,30 +186,19 @@
       }
     },
     {
-      "selector": ":is(.line):hover",
+      "selector": ":is(#discover,button:not([data-menu],[aria-pressed=false])):hover",
       "style": {
-        "background-color": "action.hover"
+        "background-color": "action.hover",
+        "color": "action.on-fill",
+        "border-color": "action.hover"
       }
     },
     {
-      "selector": ":is(.line):active",
+      "selector": ":is(#discover,button:not([data-menu],[aria-pressed=false])):active",
       "style": {
-        "background-color": "action.pressed"
-      }
-    },
-    {
-      "selector": ":is(.line):disabled",
-      "style": {
-        "background-color": "action.disabled",
-        "color": "action.on-disabled"
-      }
-    },
-    {
-      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
-      "style": {
-        "background-color": "surface.panel",
-        "border-color": "border.control",
-        "color": "text.body"
+        "background-color": "action.pressed",
+        "color": "action.on-fill",
+        "border-color": "action.pressed"
       }
     }
   ],

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "caseId": "polyglot",
+  "caseVersion": "1.0.0",
+  "source": "7de56289b7e42589caade52c75447f12ea756d42f10806f2e01303bec32f20e2",
+  "bindingHash": "1c371a644d8be23f40ddf87dd0159c62d790061cc2ec869cfcbff313e38f1d4a",
+  "phase": "F4",
+  "priority": "locale-token",
+  "routes": [
+    "home",
+    "editor",
+    "preview",
+    "bundle"
+  ],
+  "states": {
+    "start": "home",
+    "locale-switch": "home",
+    "locale-token": "editor",
+    "locale-check": "preview"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"editor\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/editor",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"preview\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/preview",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"bundle\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/bundle",
+      "count": 1
+    },
+    {
+      "selector": "#status",
+      "property": "color",
+      "role": "status.warning.fg",
+      "when": "state/locale-token",
+      "count": 1
+    },
+    {
+      "selector": "pre",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "route/bundle",
+      "count": "positive"
+    }
+  ],
+  "preserve": {},
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "surface": [
+      ".poster"
+    ],
+    "elevation": [
+      ".sample"
+    ]
+  }
+}

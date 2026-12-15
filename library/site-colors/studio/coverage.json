@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "caseId": "studio",
+  "caseVersion": "1.1.1",
+  "source": "3e7566134b42a4ac07a37272b022364620ee6137e9299ac3edf5ddfdfb548f80",
+  "bindingHash": "7160c09903fcf629360e07f4e5529e5726e2dc0a8316daa6fb8e2903e1c9efa1",
+  "phase": "F4",
+  "priority": "invalid",
+  "routes": [
+    "home",
+    "gallery",
+    "estimate",
+    "visit"
+  ],
+  "states": {
+    "start": "home",
+    "service": "home",
+    "contact": "home",
+    "invalid": "home",
+    "done": "home",
+    "flowers": "gallery",
+    "estimate": "estimate"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"gallery\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/gallery",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"estimate\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/estimate",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"visit\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/visit",
+      "count": 1
+    },
+    {
+      "selector": "#idea",
+      "property": "backgroundColor",
+      "role": "surface.raised",
+      "when": "state/invalid",
+      "count": 1
+    },
+    {
+      "selector": "#error",
+      "property": "color",
+      "role": "status.danger.fg",
+      "when": "state/invalid",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    "figure svg,.plate": "花朵、葉片插畫與花作攝影原色。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ]
+  }
+}

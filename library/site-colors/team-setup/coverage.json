@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "caseId": "team-setup",
+  "caseVersion": "1.1.0",
+  "source": "65b74ef7213d6d15f03da7d58ef26742da9ba498f4817f4602a8f4def69609bf",
+  "bindingHash": "721db6c1a37ddf65edcd0bcf12b7959b8fbaadc6cc19062c9015f1e6c35fea11",
+  "phase": "F4",
+  "priority": "role",
+  "routes": [
+    "home",
+    "members",
+    "permissions",
+    "activity"
+  ],
+  "states": {
+    "start": "home",
+    "review": "home",
+    "back": "home",
+    "role": "home",
+    "invite": "home",
+    "member": "members",
+    "audit": "activity"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"members\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/members",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"permissions\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/permissions",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"activity\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/activity",
+      "count": 1
+    },
+    {
+      "selector": "#notice",
+      "property": "color",
+      "role": "status.warning.fg",
+      "when": "state/role",
+      "count": 1
+    },
+    {
+      "selector": ".setup",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {},
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "elevation": [
+      ".panel,.setup"
+    ],
+    "keyline": [
+      "fieldset label:has(:checked)"
+    ]
+  }
+}

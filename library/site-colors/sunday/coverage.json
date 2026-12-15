@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "caseId": "sunday",
+  "caseVersion": "1.0.0",
+  "source": "949a43a94f369a37944c1680af81cfaf9688e8c89d66a38bdef875fad7473c2e",
+  "bindingHash": "b2a1a188a4f630ff3b4cb2f64345f4ece461a63f541cdcd3d2a16e1a4d4b5e2b",
+  "phase": "F4",
+  "priority": "note",
+  "routes": [
+    "home",
+    "tour",
+    "inbox",
+    "thread",
+    "snippets",
+    "report",
+    "prices"
+  ],
+  "states": {
+    "start": "home",
+    "assign": "thread",
+    "note": "thread",
+    "reply": "thread",
+    "closed": "thread"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"tour\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/tour",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"inbox\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/inbox",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"thread\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/thread",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"snippets\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/snippets",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"report\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/report",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"prices\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/prices",
+      "count": 1
+    },
+    {
+      "selector": "#messages [data-person=team] p",
+      "property": "color",
+      "role": "status.warning.fg",
+      "when": "state/note",
+      "count": "positive"
+    },
+    {
+      "selector": ".pitch .eyebrow",
+      "property": "color",
+      "role": "text.link",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    "img": "保留信件與燕子主視覺。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "rule": [
+      ".go,.bird span"
+    ]
+  }
+}

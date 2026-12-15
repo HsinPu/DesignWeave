@@ -1,7 +1,7 @@
 @media screen {
 html[data-dw-theme="dark"][data-dw-tier="full"]{color-scheme:dark}
 html[data-dw-theme="light"][data-dw-tier="full"]{color-scheme:light}
-html[data-dw-theme] :is(button,input,select,a,textarea,summary,[tabindex]):focus-visible {
+html[data-dw-theme] :is(button,input,select,a,textarea,summary,[tabindex]:not([data-page])):focus-visible {
   outline:3px solid var(--dw-focus-outer)!important;
   outline-offset:3px!important;
   box-shadow:0 0 0 3px var(--dw-surface-page),inset 0 0 0 2px var(--dw-focus-inner)!important
@@ -51,6 +51,9 @@ html[data-dw-theme][data-dw-site=cuecast] :is(#from,#to){background:#10161b}
 html[data-dw-theme][data-dw-site=cuecast] nav :is([aria-current],a:hover){color:var(--dw-text-link)}
 html[data-dw-theme][data-dw-site=portal] #who{border-color:var(--dw-border-control)}
 html[data-dw-theme][data-dw-tier=full] :is(select,input,textarea):disabled{opacity:1!important;color:var(--dw-action-on-disabled)!important;background-color:var(--dw-action-disabled)!important}
+/* Dates use a transparent native radio filling the label. Its visible label carries the state. */
+html[data-dw-theme][data-dw-site=exhibition][data-dw-tier=full] .dates input:disabled{opacity:0!important}
+html[data-dw-theme][data-dw-site=exhibition] .dates label:has(:focus-visible){outline-color:var(--dw-focus-outer)!important;box-shadow:0 0 0 3px var(--dw-surface-page)!important}
 html[data-dw-theme][data-dw-tier=full].menu-open [data-nav]{background:var(--dw-surface-panel)!important;color:var(--dw-text-body)!important}
 html[data-dw-theme][data-dw-tier=full].menu-open [data-nav] a{color:var(--dw-text-link)!important;background-color:var(--dw-surface-panel)!important;text-shadow:none!important}
 }

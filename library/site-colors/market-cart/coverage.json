@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "caseId": "market-cart",
+  "caseVersion": "1.1.1",
+  "source": "14e4366e1ba5e5691d0070918cef4845e4470c3d6483545d8fe13ffdeb58fc39",
+  "bindingHash": "4d7e4153c95063ab2bbf90dc54fb1b6fd54b0fa4479977b6a96b613976349a48",
+  "phase": "F4",
+  "priority": "limit",
+  "routes": [
+    "home",
+    "cup",
+    "bowl",
+    "dish",
+    "clay",
+    "care",
+    "basket"
+  ],
+  "states": {
+    "start": "home",
+    "quantity": "basket",
+    "bill": "basket",
+    "back": "basket",
+    "done": "basket",
+    "limit": "basket",
+    "empty": "basket",
+    "ceramics": "dish"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"cup\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/cup",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"bowl\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/bowl",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"dish\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/dish",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"clay\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/clay",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"care\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/care",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"basket\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/basket",
+      "count": 1
+    },
+    {
+      "selector": "[data-id=cup] output",
+      "property": "color",
+      "role": "text.body",
+      "when": "state/limit",
+      "count": 1
+    },
+    {
+      "selector": "#feedback",
+      "property": "color",
+      "role": "status.warning.fg",
+      "when": "state/limit",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    ".plate": "器物表面、釉彩和材質攝影。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "legible": [
+      "select:disabled,button:disabled"
+    ]
+  }
+}

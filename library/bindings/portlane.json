@@ -3,7 +3,7 @@
   "caseId": "portlane",
   "caseVersion": "1.0.0",
   "source": "75b90a3192a7f83c0f89dee38da29867effcdfe9aa0fd1051645da26c847f6ae",
-  "bindingVersion": "1.0.0",
+  "bindingVersion": "1.1.0",
   "states": [
     "start",
     "late",
@@ -11,24 +11,196 @@
     "sailing-list",
     "parcel"
   ],
-  "tier": "partial",
-  "scope": "出貨追蹤的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "tier": "full",
+  "scope": "物流服務、航班搜尋與空結果、班次明細、儲存及貨態。保留港口影像、日期和排序。",
   "protected": [
-    "img",
-    "video",
-    "canvas",
-    ".plate"
+    "img,.plate"
   ],
   "anchors": [
     {
       "selector": "main",
       "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "count": 1
     }
   ],
-  "variables": {},
+  "variables": {
+    "--bg": "surface.page",
+    "--ink": "text.body",
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body",
+    "--blue": "text.link",
+    "--orange": "text.link"
+  },
   "components": [
     {
-      "selector": ".primary,.go",
+      "selector": ":root",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "body",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-page]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "header",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "[data-nav]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-nav] a[aria-current],[data-nav] a:hover",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": "button[data-menu]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "footer",
+      "style": {
+        "color": "text.muted",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body",
+        "border-color": "border.control",
+        "caret-color": "text.link"
+      }
+    },
+    {
+      "selector": "input,progress,meter",
+      "style": {
+        "accent-color": "action.fill"
+      }
+    },
+    {
+      "selector": "input[type=checkbox],input[type=radio],input[type=range],input[type=color]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button",
+      "style": {
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button[aria-pressed=\"true\"]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".brand,.go,h1 span",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": "#total",
+      "style": {
+        "background-color": "status.info.bg",
+        "color": "status.info.fg",
+        "border-color": "status.info.mark"
+      }
+    },
+    {
+      "selector": ".splash,.choices>*,aside",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": ".choices b,form",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "label,.sailing small",
+      "style": {
+        "color": "text.muted"
+      }
+    },
+    {
+      "selector": "li::before",
+      "style": {
+        "background-color": "status.info.mark"
+      }
+    },
+    {
+      "selector": "li:last-child::before",
+      "style": {
+        "background-color": "status.success.mark"
+      }
+    },
+    {
+      "selector": "#error:not(:empty)",
+      "style": {
+        "background-color": "status.danger.bg",
+        "color": "status.danger.fg",
+        "border-color": "status.danger.mark"
+      }
+    },
+    {
+      "selector": "#none",
+      "style": {
+        "background-color": "status.offline.bg",
+        "color": "status.offline.fg",
+        "border-color": "status.offline.mark"
+      }
+    },
+    {
+      "selector": "footer",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.muted",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": ".primary",
       "style": {
         "background-color": "action.fill",
         "color": "action.on-fill",
@@ -36,30 +208,19 @@
       }
     },
     {
-      "selector": ":is(.primary,.go):hover",
+      "selector": ":is(.primary):hover",
       "style": {
-        "background-color": "action.hover"
+        "background-color": "action.hover",
+        "color": "action.on-fill",
+        "border-color": "action.hover"
       }
     },
     {
-      "selector": ":is(.primary,.go):active",
+      "selector": ":is(.primary):active",
       "style": {
-        "background-color": "action.pressed"
-      }
-    },
-    {
-      "selector": ":is(.primary,.go):disabled",
-      "style": {
-        "background-color": "action.disabled",
-        "color": "action.on-disabled"
-      }
-    },
-    {
-      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
-      "style": {
-        "background-color": "surface.panel",
-        "border-color": "border.control",
-        "color": "text.body"
+        "background-color": "action.pressed",
+        "color": "action.on-fill",
+        "border-color": "action.pressed"
       }
     }
   ],

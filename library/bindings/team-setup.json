@@ -3,7 +3,7 @@
   "caseId": "team-setup",
   "caseVersion": "1.1.0",
   "source": "65b74ef7213d6d15f03da7d58ef26742da9ba498f4817f4602a8f4def69609bf",
-  "bindingVersion": "1.0.0",
+  "bindingVersion": "1.1.0",
   "states": [
     "start",
     "review",
@@ -13,24 +13,152 @@
     "member",
     "audit"
   ],
-  "tier": "partial",
-  "scope": "團隊設定的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
-  "protected": [
-    "img",
-    "video",
-    "canvas",
-    ".plate"
-  ],
+  "tier": "full",
+  "scope": "建立團隊、指派角色、邀請、成員、權限及活動紀錄。保留唯讀限制與待處理數。",
+  "protected": [],
   "anchors": [
     {
       "selector": "main",
       "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "count": 1
     }
   ],
-  "variables": {},
+  "variables": {
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body"
+  },
   "components": [
     {
-      "selector": ".cta,#next,#invite",
+      "selector": ":root",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "body",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-page]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "header",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "[data-nav]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-nav] a[aria-current],[data-nav] a:hover",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": "button[data-menu]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "footer",
+      "style": {
+        "color": "text.muted",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body",
+        "border-color": "border.control",
+        "caret-color": "text.link"
+      }
+    },
+    {
+      "selector": "input,progress,meter",
+      "style": {
+        "accent-color": "action.fill"
+      }
+    },
+    {
+      "selector": "input[type=checkbox],input[type=radio],input[type=range],input[type=color]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button",
+      "style": {
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button[aria-pressed=\"true\"]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".setup,.panel",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "aside",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "aside p,li,.muted,small,dd,#log p",
+      "style": {
+        "color": "text.muted"
+      }
+    },
+    {
+      "selector": "li[aria-current],header [aria-current],#message",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": "li::before",
+      "style": {
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "li[aria-current]::before",
       "style": {
         "background-color": "action.fill",
         "color": "action.on-fill",
@@ -38,30 +166,73 @@
       }
     },
     {
-      "selector": ":is(.cta,#next,#invite):hover",
+      "selector": "fieldset label",
       "style": {
-        "background-color": "action.hover"
+        "border-color": "border.control"
       }
     },
     {
-      "selector": ":is(.cta,#next,#invite):active",
+      "selector": "fieldset label:has(:checked),.member .soft,#restart,#back",
       "style": {
-        "background-color": "action.pressed"
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
       }
     },
     {
-      "selector": ":is(.cta,#next,#invite):disabled",
+      "selector": ".person",
       "style": {
-        "background-color": "action.disabled",
-        "color": "action.on-disabled"
+        "background-color": "status.warning.bg",
+        "color": "status.warning.fg",
+        "border-color": "status.warning.mark"
       }
     },
     {
-      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
+      "selector": "label+label .person",
       "style": {
-        "background-color": "surface.panel",
-        "border-color": "border.control",
-        "color": "text.body"
+        "background-color": "status.info.bg",
+        "color": "status.info.fg",
+        "border-color": "status.info.mark"
+      }
+    },
+    {
+      "selector": "#notice:not(:empty)",
+      "style": {
+        "background-color": "status.warning.bg",
+        "color": "status.warning.fg",
+        "border-color": "status.warning.mark"
+      }
+    },
+    {
+      "selector": "#receipt",
+      "style": {
+        "background-color": "status.success.bg",
+        "color": "status.success.fg",
+        "border-color": "status.success.mark"
+      }
+    },
+    {
+      "selector": ".cta,#next,#invite,button:not(.soft,[data-menu],#back,#restart)",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ":is(.cta,#next,#invite,button:not(.soft,[data-menu],#back,#restart)):hover",
+      "style": {
+        "background-color": "action.hover",
+        "color": "action.on-fill",
+        "border-color": "action.hover"
+      }
+    },
+    {
+      "selector": ":is(.cta,#next,#invite,button:not(.soft,[data-menu],#back,#restart)):active",
+      "style": {
+        "background-color": "action.pressed",
+        "color": "action.on-fill",
+        "border-color": "action.pressed"
       }
     }
   ],

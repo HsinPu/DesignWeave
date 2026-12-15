@@ -4,9 +4,9 @@
   "paletteHash": "bd852cec78c9c65d4c254ee9642cfc6965718200a1edb27b759406f7b7bd292b",
   "engineVersion": "1.0.0",
   "catalogVersion": "1.4.0",
-  "runtime": "76cfe080467df9416f7c51a22da33da579a6b583ee0c874b75ccc2ec07eee5e1",
+  "runtime": "674a58d268cf83afc260779607eb88d3342016d96c7b3919743eb2dbb6d7349c",
   "runner": "cfbe721f14d2d76d6189a7ee3dd47282bb9181884472b4e337cf8e2b2f9bcd74",
-  "digest": "2773ccfa837cc8215c4f9cce474f82aca9baeef40745e385726b8f7786d7bb04",
+  "digest": "7611e9f54be6e8b9b0ce1e31c1a61d9c10aafa67ef1d0991109d5ed3748e5fea",
   "environment": {
     "chromium": "156.0.8078.4",
     "platform": "win32",
@@ -26,36 +26,36 @@
     ]
   },
   "coverage": {
-    "full": 36,
-    "partial": 45,
-    "routes": 184,
-    "states": 173
+    "full": 52,
+    "partial": 29,
+    "routes": 262,
+    "states": 262
   },
   "possible": 371040,
-  "untested": 199680,
+  "untested": 119520,
   "stats": {
-    "total": 171360,
-    "passed": 171120,
+    "total": 251520,
+    "passed": 251280,
     "blocked": 240,
     "failed": 0,
     "manual": 0,
-    "pairs": 4775520
+    "pairs": 6927600
   },
   "route": {
-    "total": 88320,
-    "passed": 88320,
+    "total": 125760,
+    "passed": 125760,
     "blocked": 0,
     "failed": 0,
     "manual": 0,
-    "pairs": 2019840
+    "pairs": 2885040
   },
   "state": {
-    "total": 83040,
-    "passed": 82800,
+    "total": 125760,
+    "passed": 125520,
     "blocked": 240,
     "failed": 0,
     "manual": 0,
-    "pairs": 2755680
+    "pairs": 4042560
   },
   "detail": [
     {
@@ -224,6 +224,84 @@
       }
     },
     {
+      "id": "clayroom",
+      "version": "1.0.0",
+      "source": "ceb44e5a279a39b0e78c4460285828f34fe32b5d3fbc51d5828f504a3923523b",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "cbb254379484b0c8f9369763d4fadc4356cc4af2fea23f186be3af476368b49e",
+      "coverageHash": "7865d0545f6ec77e9e7786e73e18577c31975524f8915734738dbd4ffbc89e96",
+      "states": [
+        "start",
+        "kiln-pick",
+        "kiln-time",
+        "kiln-ticket"
+      ],
+      "scope": "課程、器型與釉色、日曆、預約和取消。器身、釉彩和色樣保留手選原色。",
+      "routes": [
+        "home",
+        "studio",
+        "calendar",
+        "ticket"
+      ],
+      "phase": "F4",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 31200
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 31680
+      }
+    },
+    {
+      "id": "counter",
+      "version": "1.0.0",
+      "source": "6999e434daf20f1369e2841e0c44569d7fc9dc5911558c91104cbd684521c01e",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "d5f03b32b3c8b1d66a00447eae98b488018c6f2a70c23e0919055db5e2d04fe2",
+      "coverageHash": "57c9139f8a0e234775b47c59a83b2cc6d3e88d5beb33a74e31833abd4b6ef0c7",
+      "states": [
+        "start",
+        "pos-add",
+        "cash-short",
+        "pos-receipt"
+      ],
+      "scope": "麵包選購、現金收款、找零、收據和銷售紀錄。品項照片與金額保留。",
+      "routes": [
+        "home",
+        "cash",
+        "receipt",
+        "sales"
+      ],
+      "phase": "F4",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 37920
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 52800
+      }
+    },
+    {
       "id": "cove",
       "version": "1.0.1",
       "source": "0107d6910caead2aa52fff54d67e383ba0ffedab42d5fc731942296f0ffc2e67",
@@ -385,6 +463,46 @@
       }
     },
     {
+      "id": "diffdesk",
+      "version": "1.0.0",
+      "source": "72a8c180098ff9b2b28fd95a3013304a4d510e0d70f1819b2b0795269cec20f4",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "a9691c4f10139fee26923d83e8164f54e907dc1ce5cb10070f65b3a889bbdfa9",
+      "coverageHash": "181030a9194ceb7fc17acac84b00271d386af7310868b0cfe52f6b6579dbcdb6",
+      "states": [
+        "start",
+        "copy-decide",
+        "copy-comment",
+        "copy-merge",
+        "copy-undo"
+      ],
+      "scope": "段落目錄、雙欄差異、討論、合併稿與復原紀錄。差異保留正負文字標記。",
+      "routes": [
+        "home",
+        "thread",
+        "draft",
+        "history"
+      ],
+      "phase": "F4",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 51840
+      },
+      "state": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 72720
+      }
+    },
+    {
       "id": "drift",
       "version": "1.0.0",
       "source": "fdef2b615980d21d8f9e7cfa68db5bff3d35db8441813bcd0d4eefe7720a6d9f",
@@ -421,6 +539,91 @@
         "failed": 0,
         "manual": 0,
         "pairs": 31680
+      }
+    },
+    {
+      "id": "exhibition",
+      "version": "1.1.1",
+      "source": "76564b67bae539840b5a828b23c8fa463120aabeee490ba8e78e833c92fa8688",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "f42e1cabd1df4ca1f14a020850b9f793f329a560f57e060f36b2db5128d51c67",
+      "coverageHash": "de407464fb5b90cfa7899e8590192bc92d571be27234af41f0748bcd0f957f4a",
+      "states": [
+        "start",
+        "full",
+        "chosen",
+        "back",
+        "done",
+        "exhibits",
+        "pass"
+      ],
+      "scope": "展覽海報、場次、票種、作品與個人參觀清單。保留展品主視覺。",
+      "routes": [
+        "home",
+        "guide",
+        "visit",
+        "ticket"
+      ],
+      "phase": "F4",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 46560
+      },
+      "state": {
+        "total": 3360,
+        "passed": 3360,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 104640
+      }
+    },
+    {
+      "id": "file-desk",
+      "version": "1.1.0",
+      "source": "23fba66bf3e68c65e8de80db40812fba024ad83fea4de8bb438548f882fda78b",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "a547642d1233b4081eaaee0ee2ad196330e6e1d4447028b990b970c80b5ff25c",
+      "coverageHash": "5ecbe112b0bfe57946af4ce5cdffff2e7cd50770fecbded37f5d3266f54b7f11",
+      "states": [
+        "start",
+        "selected",
+        "trash",
+        "undo",
+        "empty",
+        "file",
+        "bin"
+      ],
+      "scope": "素材清單、資料夾、搜尋、原稿預覽、星號與回收區。檔案內容與識別不變。",
+      "routes": [
+        "home",
+        "search",
+        "preview",
+        "stars",
+        "bin"
+      ],
+      "phase": "F4",
+      "excludedModes": [],
+      "route": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 49440
+      },
+      "state": {
+        "total": 3360,
+        "passed": 3360,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 88320
       }
     },
     {
@@ -816,6 +1019,46 @@
       }
     },
     {
+      "id": "inbox",
+      "version": "1.0.0",
+      "source": "36642396a19663163c318f04f7e871f0f5a362e62bc0c9db4f96dcdd248e4d12",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "b4b7956083914443b2682b86d9d7d7b526ceadcd633e7b28611ce3620e6538dc",
+      "coverageHash": "ebe791c9a11886f53e786b3cb3c7676e2ce13fa295406d9257d59ecf3e93e7f2",
+      "states": [
+        "start",
+        "letter-filter",
+        "letter-label",
+        "letter-reply",
+        "letter-saved"
+      ],
+      "scope": "資料夾、來信、星號、回覆、規則與草稿。保留各封信各自的內容與狀態。",
+      "routes": [
+        "home",
+        "reply",
+        "rules",
+        "drafts"
+      ],
+      "phase": "F4",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 48720
+      },
+      "state": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 71040
+      }
+    },
+    {
       "id": "keyring",
       "version": "1.0.1",
       "source": "599f07f7edc899ec8162c9c775cbd81c8928f21ba185d49d025b1ffc993b6398",
@@ -977,6 +1220,52 @@
         "failed": 0,
         "manual": 0,
         "pairs": 45120
+      }
+    },
+    {
+      "id": "market-cart",
+      "version": "1.1.1",
+      "source": "14e4366e1ba5e5691d0070918cef4845e4470c3d6483545d8fe13ffdeb58fc39",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "4d7e4153c95063ab2bbf90dc54fb1b6fd54b0fa4479977b6a96b613976349a48",
+      "coverageHash": "77c81a2948d90f507c467ebb28d41bd0727d346bf17cd176ad40d9f498667c7a",
+      "states": [
+        "start",
+        "quantity",
+        "bill",
+        "back",
+        "done",
+        "limit",
+        "empty",
+        "ceramics"
+      ],
+      "scope": "器物商品、組合、庫存上限、取貨及訂單核對。保留器皿圖、數量與運費條件。",
+      "routes": [
+        "home",
+        "cup",
+        "bowl",
+        "dish",
+        "clay",
+        "care",
+        "basket"
+      ],
+      "phase": "F4",
+      "excludedModes": [],
+      "route": {
+        "total": 3360,
+        "passed": 3360,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 71280
+      },
+      "state": {
+        "total": 3840,
+        "passed": 3840,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 141120
       }
     },
     {
@@ -1145,6 +1434,45 @@
       }
     },
     {
+      "id": "polyglot",
+      "version": "1.0.0",
+      "source": "7de56289b7e42589caade52c75447f12ea756d42f10806f2e01303bec32f20e2",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "1c371a644d8be23f40ddf87dd0159c62d790061cc2ec869cfcbff313e38f1d4a",
+      "coverageHash": "c7a4449503b4210062735164e2163e721390b23fe8e885eaf8e68ffed8e9627e",
+      "states": [
+        "start",
+        "locale-switch",
+        "locale-token",
+        "locale-check"
+      ],
+      "scope": "翻譯首頁、語系切換、逐句編輯、變數提示、插值預覽和語系檔內容。",
+      "routes": [
+        "home",
+        "editor",
+        "preview",
+        "bundle"
+      ],
+      "phase": "F4",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 38880
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 46080
+      }
+    },
+    {
       "id": "portal",
       "version": "1.0.1",
       "source": "fc83c2fb4f94dadaf2c593affdaa8a6f6c21c5652dd4e4da68fb67c762075192",
@@ -1181,6 +1509,49 @@
         "failed": 0,
         "manual": 0,
         "pairs": 43200
+      }
+    },
+    {
+      "id": "portlane",
+      "version": "1.0.0",
+      "source": "75b90a3192a7f83c0f89dee38da29867effcdfe9aa0fd1051645da26c847f6ae",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "13342bc32bde690f7c77621cf62e180e2f6b9941356cd1df3794621d6a1444b7",
+      "coverageHash": "4f75977d1be812c0edcf408108dc66b85a2c6885e7b10f3875eb5c296e62ba00",
+      "states": [
+        "start",
+        "late",
+        "schedule",
+        "sailing-list",
+        "parcel"
+      ],
+      "scope": "物流服務、航班搜尋與空結果、班次明細、儲存及貨態。保留港口影像、日期和排序。",
+      "routes": [
+        "home",
+        "services",
+        "schedule",
+        "voyage",
+        "saved",
+        "track",
+        "guide"
+      ],
+      "phase": "F4",
+      "excludedModes": [],
+      "route": {
+        "total": 3360,
+        "passed": 3360,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 74880
+      },
+      "state": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 61440
       }
     },
     {
@@ -1305,6 +1676,45 @@
         "failed": 0,
         "manual": 0,
         "pairs": 62640
+      }
+    },
+    {
+      "id": "remit",
+      "version": "1.0.0",
+      "source": "5e8806763a91d647dc2b4d365d75a11f9d887de1031486e10ccd6d0f97974ecc",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "e060e367da3f248f8903eb9f6a04ebdc53da0c4faecc40cfc198c13b0f5f1fc3",
+      "coverageHash": "f39895208e430a05311f2f7cbc3369836e6428f09d7af045bc198857e33a132f",
+      "states": [
+        "start",
+        "match-party",
+        "pair-many",
+        "paired-pay"
+      ],
+      "scope": "匯款、單據多選、差額、配對紀錄與結帳。保留戶名、幣別和選取。",
+      "routes": [
+        "home",
+        "matches",
+        "exceptions",
+        "close"
+      ],
+      "phase": "F4",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 43680
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 82560
       }
     },
     {
@@ -1467,6 +1877,47 @@
       }
     },
     {
+      "id": "stockroom",
+      "version": "1.0.0",
+      "source": "aae6bff96069ec431c785707615b96719fb82f980837ad722479e299815d708f",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "e2d95fe3ebea056b4ddae0d3138d33a66f4e319947618035b7d43d8092f417cd",
+      "coverageHash": "9eb7e7b4751a391b9730e8478b8a8925f92fefd3b568bff21318f7143e90abcd",
+      "states": [
+        "start",
+        "below-stock",
+        "partial-stock",
+        "after-stock",
+        "stock-audit"
+      ],
+      "scope": "庫存、搜尋與篩選、收貨、盤點、訂單和異動紀錄。保留商品圖和各項數量。",
+      "routes": [
+        "home",
+        "receive",
+        "count",
+        "orders",
+        "history"
+      ],
+      "phase": "F4",
+      "excludedModes": [],
+      "route": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 81120
+      },
+      "state": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 99360
+      }
+    },
+    {
       "id": "strataworks",
       "version": "1.0.1",
       "source": "930593a87e5512a7e6ae756404d064cc2c1881247ffcff9121640dc180d03c82",
@@ -1506,6 +1957,176 @@
       }
     },
     {
+      "id": "studio",
+      "version": "1.1.1",
+      "source": "3e7566134b42a4ac07a37272b022364620ee6137e9299ac3edf5ddfdfb548f80",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "7160c09903fcf629360e07f4e5529e5726e2dc0a8316daa6fb8e2903e1c9efa1",
+      "coverageHash": "95bc8189e59a653f8bd51eadc35c204d201d448e058cd4e0b574e16a6247d948",
+      "states": [
+        "start",
+        "service",
+        "contact",
+        "invalid",
+        "done",
+        "flowers",
+        "estimate"
+      ],
+      "scope": "花作首頁、作品詳情、週花與桌花試算、來訪及合作表單。保留花作插畫和照片。",
+      "routes": [
+        "home",
+        "gallery",
+        "estimate",
+        "visit"
+      ],
+      "phase": "F4",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 47040
+      },
+      "state": {
+        "total": 3360,
+        "passed": 3360,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 125040
+      }
+    },
+    {
+      "id": "sunday",
+      "version": "1.0.0",
+      "source": "949a43a94f369a37944c1680af81cfaf9688e8c89d66a38bdef875fad7473c2e",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "b2a1a188a4f630ff3b4cb2f64345f4ece461a63f541cdcd3d2a16e1a4d4b5e2b",
+      "coverageHash": "daae9f17f184b69f93817504df01f380b59578b13acde7cf8b1186e49d79a6a4",
+      "states": [
+        "start",
+        "assign",
+        "note",
+        "reply",
+        "closed"
+      ],
+      "scope": "客服信箱、工作分派、對客訊息、內部便條、常用回覆與報表。區分草稿和送出內容。",
+      "routes": [
+        "home",
+        "tour",
+        "inbox",
+        "thread",
+        "snippets",
+        "report",
+        "prices"
+      ],
+      "phase": "F4",
+      "excludedModes": [],
+      "route": {
+        "total": 3360,
+        "passed": 3360,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 77520
+      },
+      "state": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 64080
+      }
+    },
+    {
+      "id": "sunzip",
+      "version": "1.1.0",
+      "source": "8dac6b2a572e6370cd9ebf322bff451e69e936cf2c71d34f74604b08a4e4cd2f",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "cb8b8a2f81c40817cabaa8bf3e0b98328cc2a70cdfbc9217d0b31a2f6f1d9d64",
+      "coverageHash": "d24423061ab4e2f46fe898614155c649a8d9ea319dc162e9287553019bd4aeea",
+      "states": [
+        "start",
+        "pack",
+        "bag",
+        "empty",
+        "recipe",
+        "checkout",
+        "done"
+      ],
+      "scope": "飲品、調飲圖、口味對話框、購物袋、運費與訂單。保留罐身及配方攝影。",
+      "routes": [
+        "home",
+        "mixes",
+        "faq",
+        "checkout",
+        "order"
+      ],
+      "phase": "F4",
+      "excludedModes": [],
+      "route": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 52560
+      },
+      "state": {
+        "total": 3360,
+        "passed": 3360,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 107520
+      }
+    },
+    {
+      "id": "tavola",
+      "version": "1.0.0",
+      "source": "2bd090a275ffe293cb6e30e0d331002e371f884722f9cf67bde17a85c9311693",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "72f92b5783543edb5b03a01858ce4dc7a508ca25671d229cb71841b1aee6087e",
+      "coverageHash": "d44d5e5e72ee902ec735b500ef093e9762281d031b7293c10955ac6a6ae30d94",
+      "states": [
+        "start",
+        "menu",
+        "seats",
+        "review",
+        "done"
+      ],
+      "scope": "餐點介紹、菜單、廚房、用餐資訊、訂位與確認。保留攝影、座位和用餐人數。",
+      "routes": [
+        "home",
+        "menu",
+        "kitchen",
+        "visit",
+        "reserve",
+        "ticket"
+      ],
+      "phase": "F4",
+      "excludedModes": [],
+      "route": {
+        "total": 2880,
+        "passed": 2880,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 76800
+      },
+      "state": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 62640
+      }
+    },
+    {
       "id": "tea-day",
       "version": "1.0.0",
       "source": "f90db9e523458b4e48816a762f7105b763cd06c7dfc8f5b5bb66e83ebd6e5267",
@@ -1542,6 +2163,48 @@
         "failed": 0,
         "manual": 0,
         "pairs": 31680
+      }
+    },
+    {
+      "id": "team-setup",
+      "version": "1.1.0",
+      "source": "65b74ef7213d6d15f03da7d58ef26742da9ba498f4817f4602a8f4def69609bf",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "721db6c1a37ddf65edcd0bcf12b7959b8fbaadc6cc19062c9015f1e6c35fea11",
+      "coverageHash": "502b7af3c90e39dd9cdd85d4bfac269f17b39dcd3e03382fe5e159ff22823dc7",
+      "states": [
+        "start",
+        "review",
+        "back",
+        "role",
+        "invite",
+        "member",
+        "audit"
+      ],
+      "scope": "建立團隊、指派角色、邀請、成員、權限及活動紀錄。保留唯讀限制與待處理數。",
+      "routes": [
+        "home",
+        "members",
+        "permissions",
+        "activity"
+      ],
+      "phase": "F4",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 35760
+      },
+      "state": {
+        "total": 3360,
+        "passed": 3360,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 75840
       }
     }
   ]

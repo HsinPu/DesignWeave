@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "caseId": "counter",
+  "caseVersion": "1.0.0",
+  "source": "6999e434daf20f1369e2841e0c44569d7fc9dc5911558c91104cbd684521c01e",
+  "bindingHash": "d5f03b32b3c8b1d66a00447eae98b488018c6f2a70c23e0919055db5e2d04fe2",
+  "phase": "F4",
+  "priority": "cash-short",
+  "routes": [
+    "home",
+    "cash",
+    "receipt",
+    "sales"
+  ],
+  "states": {
+    "start": "home",
+    "pos-add": "home",
+    "cash-short": "cash",
+    "pos-receipt": "receipt"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"cash\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/cash",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"receipt\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/receipt",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"sales\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/sales",
+      "count": 1
+    },
+    {
+      "selector": "#balance",
+      "property": "color",
+      "role": "status.warning.fg",
+      "when": "state/cash-short",
+      "count": 1
+    },
+    {
+      "selector": ".paper",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "route/cash",
+      "count": "positive"
+    }
+  ],
+  "preserve": {
+    ".plate": "麵包實物攝影與裁切。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "elevation": [
+      "#bread button"
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "caseId": "sunzip",
+  "caseVersion": "1.1.0",
+  "source": "8dac6b2a572e6370cd9ebf322bff451e69e936cf2c71d34f74604b08a4e4cd2f",
+  "bindingHash": "cb8b8a2f81c40817cabaa8bf3e0b98328cc2a70cdfbc9217d0b31a2f6f1d9d64",
+  "phase": "F4",
+  "priority": "empty",
+  "routes": [
+    "home",
+    "mixes",
+    "faq",
+    "checkout",
+    "order"
+  ],
+  "states": {
+    "start": "home",
+    "pack": "home",
+    "bag": "home",
+    "empty": "home",
+    "recipe": "mixes",
+    "checkout": "checkout",
+    "done": "order"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"mixes\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/mixes",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"faq\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/faq",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"checkout\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/checkout",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"order\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/order",
+      "count": 1
+    },
+    {
+      "selector": "#bill",
+      "property": "color",
+      "role": "text.body",
+      "when": "state/empty",
+      "count": 1
+    },
+    {
+      "selector": "#bag",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "state/empty",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    "img,.plate": "飲品原圖、配方和鋁罐包裝。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "rule": [
+      ".options [aria-pressed=true],dialog"
+    ],
+    "backdrop": [
+      "dialog::backdrop"
+    ]
+  }
+}

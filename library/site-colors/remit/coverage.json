@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "caseId": "remit",
+  "caseVersion": "1.0.0",
+  "source": "5e8806763a91d647dc2b4d365d75a11f9d887de1031486e10ccd6d0f97974ecc",
+  "bindingHash": "e060e367da3f248f8903eb9f6a04ebdc53da0c4faecc40cfc198c13b0f5f1fc3",
+  "phase": "F4",
+  "priority": "pair-many",
+  "routes": [
+    "home",
+    "matches",
+    "exceptions",
+    "close"
+  ],
+  "states": {
+    "start": "home",
+    "match-party": "home",
+    "pair-many": "home",
+    "paired-pay": "matches"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"matches\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/matches",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"exceptions\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/exceptions",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"close\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/close",
+      "count": 1
+    },
+    {
+      "selector": "#gap",
+      "property": "color",
+      "role": "text.link",
+      "when": "state/pair-many",
+      "count": 1
+    },
+    {
+      "selector": ".entry:has(:checked)",
+      "property": "backgroundColor",
+      "role": "surface.selected",
+      "when": "state/pair-many",
+      "count": "positive"
+    }
+  ],
+  "preserve": {},
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]",
+      ".entry:has(:checked)"
+    ]
+  }
+}

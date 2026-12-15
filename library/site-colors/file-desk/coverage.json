@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "caseId": "file-desk",
+  "caseVersion": "1.1.0",
+  "source": "23fba66bf3e68c65e8de80db40812fba024ad83fea4de8bb438548f882fda78b",
+  "bindingHash": "a547642d1233b4081eaaee0ee2ad196330e6e1d4447028b990b970c80b5ff25c",
+  "phase": "F4",
+  "priority": "trash",
+  "routes": [
+    "home",
+    "search",
+    "preview",
+    "stars",
+    "bin"
+  ],
+  "states": {
+    "start": "home",
+    "selected": "home",
+    "trash": "home",
+    "undo": "home",
+    "empty": "home",
+    "file": "preview",
+    "bin": "bin"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"search\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/search",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"preview\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/preview",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"stars\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/stars",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"bin\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/bin",
+      "count": 1
+    },
+    {
+      "selector": "#notice",
+      "property": "color",
+      "role": "text.muted",
+      "when": "state/trash",
+      "count": 1
+    },
+    {
+      "selector": ".desk",
+      "property": "backgroundColor",
+      "role": "surface.raised",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    "#preview svg": "向量檔案按原作顯示，預覽框與工具列另行換色。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]",
+      "[aria-pressed=true],label:has(:checked)"
+    ]
+  }
+}

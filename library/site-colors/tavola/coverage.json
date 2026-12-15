@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "caseId": "tavola",
+  "caseVersion": "1.0.0",
+  "source": "2bd090a275ffe293cb6e30e0d331002e371f884722f9cf67bde17a85c9311693",
+  "bindingHash": "72f92b5783543edb5b03a01858ce4dc7a508ca25671d229cb71841b1aee6087e",
+  "phase": "F4",
+  "priority": "seats",
+  "routes": [
+    "home",
+    "menu",
+    "kitchen",
+    "visit",
+    "reserve",
+    "ticket"
+  ],
+  "states": {
+    "start": "home",
+    "menu": "menu",
+    "seats": "reserve",
+    "review": "reserve",
+    "done": "ticket"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"menu\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/menu",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"kitchen\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/kitchen",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"visit\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/visit",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"reserve\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/reserve",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"ticket\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/ticket",
+      "count": 1
+    },
+    {
+      "selector": "#slots input:disabled",
+      "property": "accentColor",
+      "role": "action.fill",
+      "when": "state/seats",
+      "count": "positive"
+    },
+    {
+      "selector": "#slots label:has(:disabled)",
+      "property": "backgroundColor",
+      "role": "action.disabled",
+      "when": "state/seats",
+      "count": "positive"
+    }
+  ],
+  "preserve": {
+    "img,.plate,.pasta": "保留餐點攝影及室內照片。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "rule": [
+      ".feature figcaption"
+    ]
+  }
+}

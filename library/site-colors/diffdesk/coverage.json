@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "caseId": "diffdesk",
+  "caseVersion": "1.0.0",
+  "source": "72a8c180098ff9b2b28fd95a3013304a4d510e0d70f1819b2b0795269cec20f4",
+  "bindingHash": "a9691c4f10139fee26923d83e8164f54e907dc1ce5cb10070f65b3a889bbdfa9",
+  "phase": "F4",
+  "priority": "copy-undo",
+  "routes": [
+    "home",
+    "thread",
+    "draft",
+    "history"
+  ],
+  "states": {
+    "start": "home",
+    "copy-decide": "home",
+    "copy-comment": "thread",
+    "copy-merge": "draft",
+    "copy-undo": "history"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"thread\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/thread",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"draft\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/draft",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"history\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/history",
+      "count": 1
+    },
+    {
+      "selector": "#records p",
+      "property": "color",
+      "role": "text.body",
+      "when": "state/copy-undo",
+      "count": "positive"
+    },
+    {
+      "selector": ".passage p+p",
+      "property": "color",
+      "role": "status.success.fg",
+      "when": "route/home",
+      "count": "positive"
+    }
+  ],
+  "preserve": {},
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ]
+  }
+}

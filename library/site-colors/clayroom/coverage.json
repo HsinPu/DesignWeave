@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "caseId": "clayroom",
+  "caseVersion": "1.0.0",
+  "source": "ceb44e5a279a39b0e78c4460285828f34fe32b5d3fbc51d5828f504a3923523b",
+  "bindingHash": "cbb254379484b0c8f9369763d4fadc4356cc4af2fea23f186be3af476368b49e",
+  "phase": "F4",
+  "priority": "kiln-pick",
+  "routes": [
+    "home",
+    "studio",
+    "calendar",
+    "ticket"
+  ],
+  "states": {
+    "start": "home",
+    "kiln-pick": "studio",
+    "kiln-time": "calendar",
+    "kiln-ticket": "ticket"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"studio\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/studio",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"calendar\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/calendar",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"ticket\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/ticket",
+      "count": 1
+    },
+    {
+      "selector": "#piece",
+      "property": "color",
+      "role": "text.body",
+      "when": "state/kiln-pick",
+      "count": 1
+    },
+    {
+      "selector": "article",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "route/ticket",
+      "count": "positive"
+    }
+  ],
+  "preserve": {
+    ".stage svg": "保留使用者決定的器型、材質與釉色。",
+    "[data-glaze] i": "釉色樣本與器身對應。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "rule": [
+      "article,.cta,.alt,[data-form],[data-glaze]"
+    ]
+  }
+}

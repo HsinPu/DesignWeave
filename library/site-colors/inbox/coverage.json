@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "caseId": "inbox",
+  "caseVersion": "1.0.0",
+  "source": "36642396a19663163c318f04f7e871f0f5a362e62bc0c9db4f96dcdd248e4d12",
+  "bindingHash": "b4b7956083914443b2682b86d9d7d7b526ceadcd633e7b28611ce3620e6538dc",
+  "phase": "F4",
+  "priority": "letter-saved",
+  "routes": [
+    "home",
+    "reply",
+    "rules",
+    "drafts"
+  ],
+  "states": {
+    "start": "home",
+    "letter-filter": "home",
+    "letter-label": "rules",
+    "letter-reply": "reply",
+    "letter-saved": "drafts"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"reply\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/reply",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"rules\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/rules",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"drafts\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/drafts",
+      "count": 1
+    },
+    {
+      "selector": "#saved p",
+      "property": "color",
+      "role": "text.body",
+      "when": "state/letter-saved",
+      "count": "positive"
+    },
+    {
+      "selector": "#kind",
+      "property": "color",
+      "role": "status.info.fg",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {},
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]",
+      "#messages button[aria-pressed=true]"
+    ]
+  }
+}

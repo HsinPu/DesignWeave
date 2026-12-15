@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "caseId": "portlane",
+  "caseVersion": "1.0.0",
+  "source": "75b90a3192a7f83c0f89dee38da29867effcdfe9aa0fd1051645da26c847f6ae",
+  "bindingHash": "13342bc32bde690f7c77621cf62e180e2f6b9941356cd1df3794621d6a1444b7",
+  "phase": "F4",
+  "priority": "late",
+  "routes": [
+    "home",
+    "services",
+    "schedule",
+    "voyage",
+    "saved",
+    "track",
+    "guide"
+  ],
+  "states": {
+    "start": "home",
+    "late": "schedule",
+    "schedule": "schedule",
+    "sailing-list": "saved",
+    "parcel": "track"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"services\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/services",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"schedule\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/schedule",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"voyage\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/voyage",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"saved\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/saved",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"track\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/track",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"guide\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/guide",
+      "count": 1
+    },
+    {
+      "selector": "#none",
+      "property": "color",
+      "role": "status.offline.fg",
+      "when": "state/late",
+      "count": 1
+    },
+    {
+      "selector": "form",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "route/home",
+      "count": "positive"
+    }
+  ],
+  "preserve": {
+    "img,.plate": "港口攝影及貨櫃圖片。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "elevation": [
+      ".dock"
+    ]
+  }
+}

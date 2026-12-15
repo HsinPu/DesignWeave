@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "caseId": "stockroom",
+  "caseVersion": "1.0.0",
+  "source": "aae6bff96069ec431c785707615b96719fb82f980837ad722479e299815d708f",
+  "bindingHash": "e2d95fe3ebea056b4ddae0d3138d33a66f4e319947618035b7d43d8092f417cd",
+  "phase": "F4",
+  "priority": "partial-stock",
+  "routes": [
+    "home",
+    "receive",
+    "count",
+    "orders",
+    "history"
+  ],
+  "states": {
+    "start": "home",
+    "below-stock": "home",
+    "partial-stock": "receive",
+    "after-stock": "home",
+    "stock-audit": "history"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"receive\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/receive",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"count\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/count",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"orders\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/orders",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"history\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/history",
+      "count": 1
+    },
+    {
+      "selector": "#result",
+      "property": "color",
+      "role": "text.link",
+      "when": "state/partial-stock",
+      "count": 1
+    },
+    {
+      "selector": "#metrics",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    ".plate": "商品庫存原圖。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "elevation": [
+      ".panel,#metrics,.shipment"
+    ]
+  }
+}
