@@ -106,6 +106,14 @@ npm run test:comparison -- .artifacts/trial-local/comparison
 
 可從已信任的 1.0.0、1.3.0 來源及兩份案例包重跑 `npm run test:versions -- "../source-1.0.0" "../source-1.3.0" "../DesignWeave-cases-1.0.0.zip" "../DesignWeave-cases-1.2.0.zip"`。測試會在臨時專案執行各版安裝工具，核對舊 Skill、錯配時的摘要、兩種回退順序及移除後專案資料。舊版來源與圖片不隨本版原始碼包附送。
 
+## 整站換色驗證
+
+[1.18.0 原作清冊](fixtures/site-colors.json)分開記錄 382 個直達頁與 391 個核准操作狀態。用 `npm run colors:inventory` 比對原作，勿從換色版重錄。重建方式見[離線圖鑑](../README.zh-TW.md#重建配色圖鑑)。[正式驗證摘要](results/site-colors.json)按案例分列直達和操作結果，不能用圖鑑的完整對照標籤取代量測。
+
+- 在 `npm run colors:preview` 之後執行 `npm run colors:matrix -- --fresh`。每格由案例、頁面或狀態、尺寸、配色和要求模式識別。Filters 原生深色狀態排除強制亮色，仍量測其餘組合。
+- `npm run colors:captures` 為每站拍攝一個優先狀態。截圖只使用深海薄荷。切色與還原比較相同頁面、內容、焦點、捲動與輸入值。原色與還原圖不同時保留兩份原檔，每通道差最多 2，像素數同時受 96 個和畫面 0.01% 限制。作品內部的獨立取樣採完全相同判定。
+- 導覽、作品、深色原作流程及截圖分別保存本機紀錄。以 `npm run check:site-release` 核對建置、測試程式摘要、完整清單、截圖及匯出內容摘要。瀏覽器或量測環境變更後須重新審查。精簡 Skill 只收錄查詢所需的狀態證據。
+
 ## 配色基準
 
 以 `npm run colors:baseline` 比對 [1.10.0 原作](fixtures/color-baseline.json)。不在日常測試重建基準。以 Chromium 在空白文件逐案載入原作 CSS，不執行網站腳本。字面色碼與媒體旗標只標示稽核線索。以 `node --test tests/colors-baseline.test.mjs` 執行正常和故障副本。查詢題組與獨立評分只留在 benchmarks，與 Skill 和案例包隔離。

@@ -27,7 +27,7 @@
 <header><div class="meta"><span>04 / 04　SITE COLORS</span><time datetime="2026-12-15">2026.12.15</time></div>
 <h1>從盤點到交付</h1>
 <p class="intro">先用六個原作驗證換色方法，通過後再分四批完成其餘 59 案。每批有獨立測試、撤回條件與英文提交。</p>
-<div class="status"><b>已完成 F6 · 分批驗收中</b><a href="../../../README.zh-TW.md">現況 1.25.0</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a><a href="../colors/index.html">配色系統</a></div></header>
+<div class="status"><b>已完成 F7 · 本機交付</b><a href="../../../README.zh-TW.md">現況 1.26.0</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a><a href="../colors/index.html">配色系統</a></div></header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#schedule">五批完成 65 案</a>
 <a href="#phases">F0 至 F7 交付順序</a>
 <a href="#matrix">兩條驗收路徑與成本</a>
@@ -35,7 +35,7 @@
 <a href="#handoff">本機交付與回復</a></nav></details>
 <section id="schedule">
 <h2><span>04.1</span>五批完成 65 案</h2>
-<p>F0、F1 先固定基線和驗證方式。F2 至 F6 依較難處理的情境分批，最後 F7 對正式產物總驗收。下表是各批全數通過後的目標。目前有 81 個完整、0 個局部。<a href="../../../benchmarks/results/site-colors.json">實測結果</a> 已測 371,040 格，370,800 格通過，240 格為 Filters 的原生深色限制。</p>
+<p>F0、F1 先固定基線和驗證方式。F2 至 F6 依較難處理的情境分批，最後 F7 對正式產物總驗收。下表列出各批完成後的累計範圍。最終有 81 個完整、0 個局部。<a href="../../../benchmarks/results/site-colors.json">實測結果</a> 已測 371,040 格，370,800 格通過，240 格為 Filters 的原生深色限制。</p>
 <table class="numbers schedule"><caption>補查頁已計入直達頁。每個案例只屬於一批。</caption><thead><tr><th scope="col">開發批次</th><th scope="col">新增案例</th><th scope="col">直達頁</th><th scope="col">操作狀態</th><th scope="col">補查頁</th><th scope="col">累計完整 / 局部</th></tr></thead>
 <tbody>
 <tr><th scope="row"><a href="#f2">F2　六案先導</a></th><td data-label="新增案例">6</td><td data-label="直達頁">34</td><td data-label="操作狀態">33</td><td data-label="補查頁">14</td><td data-label="累計完整 / 局部">22 / 59</td></tr>
@@ -63,60 +63,61 @@
 <h3><span>F0</span>盤點與基線</h3>
 <p>固定 1.18.0 的案例、對照、配色、原作與環境摘要。重跑本次盤點，從執行後的頁面建立正式清冊。先抽查 83 個原操作測點未停留的頁面。</p>
 <p><b>完成條件</b>　來源、核准紀錄及摘要逐案一致。65 案、313 頁、312 個狀態與 16 案回歸名單皆無重複或缺漏。任何差異須有版本和原因。</p>
-<p class="commit">建議提交　<code lang="en">test: freeze the site and state inventory for theme coverage</code></p>
+<p class="commit">本機提交　<code lang="en">test: freeze the full-site color inventory and approved interaction states (F0)</code></p>
 </div>
 <div class="stage" id="f1">
 <h3><span>F1</span>對照規則與驗證工具</h3>
 <p>建立隔離候選建置、逐案清冊、頁面與狀態檢查、錯誤樣本，以及第二版證據檔的讀取和驗證。先測舊版相容和還原。</p>
 <p><b>完成條件</b>　第一版結果不變。植入的漏色、改圖、失焦、過期證據和缺格都會被攔住。第二版能在容量上限內精確還原每個通過組合。</p>
-<p class="commit">建議提交　<code lang="en">feat: validate full-site theme candidates and versioned evidence</code></p>
+<p class="commit">本機提交　<code lang="en">feat: verify full-site themes with versioned coverage evidence (F1)</code></p>
 </div>
 <div class="stage" id="f2">
 <h3><span>F2</span>六案先導</h3>
 <p>實測六案 32,160 格全部通過。三名瀏覽器工作者共耗時 98.1 秒，平均每格約 3.05 毫秒。Node 行程尖峰約 458 MiB，不含瀏覽器。12 份完整分片共 2.79 MiB，48 張操作對照約 4.86 MiB。審查後調整了兩個深色標誌，另取兩尺寸合計 24 組影格、版畫及問卷卡片確認內容。後續批次維持三名工作者，畫面取樣限兩名。</p>
 <p>用六個案例確認多種換色方式能共存。先以各案的兩套樣本快速檢查，再按系列挑選，最後跑滿 120 套。 <a href="coverage.html#f2">查看本批</a></p>
 <p><b>完成條件</b>　先導案例各有一份原色、亮色、深色與還原畫面對照，通過全部頁面及操作驗收。任何一案需擴大保護區才能過關時，回到 F1。</p>
-<p class="commit">建議提交　<code lang="en">feat: support full-site themes in six pilot sites</code></p>
+<p class="commit">本機提交　<code lang="en">feat: support full-site themes across six pilot sites (F2)</code></p>
 </div>
 <div class="stage" id="f3">
 <h3><span>F3</span>內容與影像</h3>
 <p data-batch="F3"><b>驗收紀錄</b>　14 案共 38,880 格直達、29,280 格操作，全部通過。兩種尺寸另核對書架隔離、沖泡計時、集章、材料、鏡片與選材。22 組作品取樣在四種模式下維持相同像素。</p>
 <p>處理企業形象、圖片、作品與閱讀。區分文字襯底、內容圖、導覽與互動層。優先核對動態產生的產品和書籍內頁。 <a href="coverage.html#f3">查看本批</a></p>
 <p><b>完成條件</b>　逐頁檢查文字覆圖、圖說、放大與手機選單。原圖、選頁、收藏與合作表單帶入內容一致。</p>
-<p class="commit">建議提交　<code lang="en">feat: theme editorial sites and media-rich portfolios</code></p>
+<p class="commit">本機提交　<code lang="en">feat: theme editorial sites and preserve original artwork (F3)</code></p>
 </div>
 <div class="stage" id="f4">
 <h3><span>F4</span>表單與交易</h3>
 <p data-batch="F4"><b>驗收紀錄</b>　16 案共 37,440 格直達、42,720 格操作，全部通過。在桌機和手機各操作十個情境，核對收款找零、匯款配對、預約返回、草稿、檔案及校稿紀錄等內容。八組作品內部取樣在四種模式下相同。</p>
 <p>處理金額、庫存、座位、申請、核對及帳號設定。用同一筆資料驗證成功、失敗、修正和回上一步。 <a href="coverage.html#f4">查看本批</a></p>
 <p><b>完成條件</b>　驗證提示、停用和選取狀態可辨識。切色不會重送、改變價格或庫存、清空欄位或使焦點移位。</p>
-<p class="commit">建議提交　<code lang="en">feat: theme forms and transaction workflows</code></p>
+<p class="commit">本機提交　<code lang="en">feat: theme forms and transaction workflows (F4)</code></p>
 </div>
 <div class="stage" id="f5">
 <h3><span>F5</span>圖表與排程</h3>
 <p data-batch="F5"><b>驗收紀錄</b>　17 案共 34,560 格直達、34,080 格操作，全部通過。17 站各以兩種尺寸重播工作流程。檢查排程相鄰與重疊、多選座位、跨日邀請、加權金額、路線和潮位。另核對八組照片取樣，注入消失的路線、錯置的圖釘及無效的比例都能攔下。</p>
 <p>處理圖表、日曆、時段、流程圖、地圖和量測結果。依資料意義對照顏色與圖例。 <a href="coverage.html#f5">查看本批</a></p>
 <p><b>完成條件</b>　同一輸入下核對資料、時間、順序、單位、空值和圖形幾何。重疊、超額與選取都有額外的文字或圖形提示。</p>
-<p class="commit">建議提交　<code lang="en">feat: theme charts, schedules and data workspaces</code></p>
+<p class="commit">本機提交　<code lang="en">feat: theme charts, schedules and data workspaces (F5)</code></p>
 </div>
 <div class="stage" id="f6">
 <h3><span>F6</span>影音與編輯器</h3>
 <p data-batch="F6"><b>驗收紀錄</b>　12 案共 23,040 格直達、27,840 格操作，全部通過。逐站用兩種尺寸檢查編輯內容、模擬串流、影音播放與投票，22 組作品取樣在四種模式下完全一致。字幕 WebVTT、音訊 WAV 與郵票 SVG 的檔名與位元組均和原作相同。</p>
 <p>處理影音、片段、字幕、燈光、筆記與使用者色彩。逐案區分介面、作品與匯出內容。 <a href="coverage.html#f6">查看本批</a></p>
 <p><b>完成條件</b>　固定輸入後讀回可匯出的檔案。比較影格內部、片段時間、音訊聲道、字幕及紙張色。切換模式後能繼續編輯。</p>
-<p class="commit">建議提交　<code lang="en">feat: theme editing tools while preserving authored content</code></p>
+<p class="commit">本機提交　<code lang="en">feat: theme editing tools while preserving authored content (F6)</code></p>
 </div>
 <div class="stage" id="f7">
 <h3><span>F7</span>回歸與交付</h3>
+<p data-batch="F7"><b>驗收紀錄</b>　全新目錄重建後，新增 65 案的 300,000 格全部通過。既有 16 案通過 70,800 格，另 240 格為 Filters 的原生深色限制。失敗、未測和待人工判定皆為 0。逐案保留雙尺寸對照圖，共 648 張。另驗證 25 組深色操作流程與 52 組雙尺寸內容情境。110 組作品取樣包含剪輯台監看畫面、四段半透明縮圖、重新選取的片段及交換紙袋裡的植物版畫。</p>
 <p>在最終預覽上完整重跑 81 案。封存可查證據、產生繁中與英文說明，測試離線、安裝、升級、降回舊版及移除。</p>
 <p><b>完成條件</b>　所有分片與最終建置相符。局部 0、待人工判定 0、失敗 0、漏測 0。已確認的原生限制有明細且查詢排除。乾淨重建與回復都成功後才本機交付。</p>
-<p class="commit">建議提交　<code lang="en">release: verify full-site color support across all 81 sites</code></p>
+<p class="commit">本機提交　<code lang="en">release: verify full-site color support across all 81 sites (F7)</code></p>
 </div>
 </section>
 <section id="matrix">
 <h2><span>04.3</span>兩條驗收路徑與成本</h2>
 <p>固定 Chromium、繁中、台北時區、1 倍像素與減少動態效果。每個測點用 1440 × 900 和 390 × 844，各測亮、暗兩種模式與 120 套配色，共 480 格。原色參考、還原、鍵盤與額外互動另記。</p>
-<table class="numbers"><caption>規劃量，尚未執行。兩種路徑可能落到相同畫面，合計表示檢查工作量。</caption><thead><tr><th scope="col">範圍</th><th scope="col">測點</th><th scope="col">直達頁檢查格</th><th scope="col">操作檢查格</th><th scope="col">合計</th></tr></thead>
+<table class="numbers"><caption>本機實測，共有 370,800 格通過、240 格原生限制。兩種路徑可能落到相同畫面，合計表示檢查工作量。</caption><thead><tr><th scope="col">範圍</th><th scope="col">測點</th><th scope="col">直達頁檢查格</th><th scope="col">操作檢查格</th><th scope="col">合計</th></tr></thead>
 <tbody>
 <tr><th scope="row">新增 65 案</th><td data-label="測點">313 頁 · 312 個狀態</td><td data-label="直達頁檢查格">150,240</td><td data-label="操作檢查格">149,760</td><td data-label="合計">300,000</td></tr>
 <tr><th scope="row">既有 16 案</th><td data-label="測點">69 頁 · 79 個狀態</td><td data-label="直達頁檢查格">33,120</td><td data-label="操作檢查格">37,920</td><td data-label="合計">71,040</td></tr>
@@ -129,7 +130,7 @@
 <li><b>控制執行成本。</b> 以案例和裝置切成 162 組工作，再按頁面或狀態分段。只在能證明還原相同的條件下重用頁面，否則隔離重跑。F2 量測每格時間、尖峰記憶體、磁碟與人工查核量，據此調整並行數。</li>
 <li><b>收齊再結算。</b> 先建預期鍵集合。重跑須比對建置摘要，崩潰或缺片標為未測。拒絕重複、缺漏、跨版與不明測點。失敗、人工和原生例外都保留可追查的環境及證據。</li>
 </ol>
-<p class="note">上一輪 8,848 格是 1.18.0 操作矩陣的抽驗。它與新規劃的 371,040 格口徑不同，不能直接扣掉。<a href="../../research/09-site-colors.md">查舊版數據</a>。</p>
+<p class="note">上一輪 8,848 格是 1.18.0 操作矩陣的抽驗。它與最終的 371,040 格口徑不同，不能直接扣掉。<a href="../../research/09-site-colors.md">查舊版數據</a>。</p>
 </section>
 <section id="gates">
 <h2><span>04.4</span>放行條件與故障測試</h2>
@@ -154,7 +155,8 @@
 <section id="handoff">
 <h2><span>04.5</span>本機交付與回復</h2>
 <p>F1 已加入逐頁矩陣、候選編譯、分片驗證與第二版證據。候選對照留在各案的 <code>library/site-colors</code> 目錄。先以 <code>--candidate</code> 指定批號，依序跑 smoke、series、all 與四張對照。<code>npm run colors:promote -- F2</code> 預設只核對資料，審查後加 <code>--apply</code> 才晉級。下列為正式版重建與比對命令。</p>
-<pre><code>npm run colors:baseline
+<pre><code>npm run colors:inventory
+npm run colors:baseline
 npm run check:catalog
 npm run check:colors
 npm run check:previews
@@ -164,12 +166,17 @@ npm run test:color-special
 npm run test:color-interactions
 npm run colors:matrix -- --fresh
 npm run colors:captures
+npm run test:site-navigation
+npm run test:site-content
+npm run test:site-flows
 npm run test:color-faults
-npm run check:color-evidence</code></pre>
+npm run check:site-report
+npm run check:site-release</code></pre>
 <ul>
 <li>在獨立乾淨目錄重建。核對版本、撤回紀錄、原作、縮圖和 Skill 索引。重跑搜尋固定題，保留原來未命中的題目，驗證錯誤保護條件不會被放寬。</li>
+<li>對照圖位於 <code>.artifacts/colors/sites/&lt;runtime&gt;/screens/index.html</code>。輸入案例、代號或操作狀態，選桌機或手機後點選名稱。<code>--ids</code> 指定的重拍只寫到該組的 <code>selection</code> 目錄。測試程式或預覽版本不符時，交付檢查要求重測。</li>
 <li>核准後再封存和驗證。保留三個標準包與選用的離線配色包，分別核對清單及 SHA-256。精簡 Skill 不含整站、測試答案或原始截圖。</li>
-<li>以 <code>npm test</code>、<code>npm run check:host</code>、<code>npm run test:release</code> 和配色包驗收檢查重新安裝與交付。從可信的 1.18.0 開始升級，驗證舊網址、損壞阻擋、回復及移除後保留使用者檔案。</li>
+<li>以 <code>npm test</code>、<code>npm run check:host</code>、<code>npm run test:release</code> 和配色包驗收檢查重新安裝與交付。分別從可信的 1.10.0 與 1.18.0 升級，驗證舊網址、損壞阻擋、回復及移除後保留使用者檔案。</li>
 <li>依實際功能變更遵守專案版本規則。同步更新兩版 README、DESIGN、變更紀錄、支援範圍和例外。原始截圖與失敗追蹤檔留在本機，只提交去識別摘要。推送與公開發布另行決定。</li>
 </ul>
 <p class="note">F0 已將 <a href="../../../benchmarks/fixtures/site-colors.json">1.18.0 原作基線</a>與<a href="../../../benchmarks/colors/schedule.json">分批優先狀態</a>分開固定。執行 <code>npm run colors:inventory</code> 可重新比對 81 案的核准資料、雙尺寸直達頁、原生操作與落點。只從受審查的原作取值，候選結果無法寫回基線。</p>

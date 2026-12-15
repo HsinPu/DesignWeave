@@ -145,9 +145,14 @@ try{
   assert.equal(await $('.card:visible').count(),1)
   await $('select[name=state]').selectOption('retry')
   await $('.card:visible .cover').click()
-  await $('#view-retry').waitFor({state:'visible'})
+  // Static HTML exposes every state and an empty form before gallery.js
+  // restores the saved selection. Wait for both pages to finish that step.
+  await $('html.ready #view-retry').waitFor({state:'visible'})
   await $('.back').click()
+  await $('html.ready .cards').waitFor({state:'visible'})
+  assert.equal(await $('select[name=industry]').inputValue(),'operations')
   assert.equal(await $('select[name=state]').inputValue(),'retry')
+  assert.equal(await page.evaluate(()=>document.activeElement.closest('[data-case]')?.dataset.case),'filters')
   await $('.card:visible input').check()
   await $('.toggle').click()
   await $('#reset').click()

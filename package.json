@@ -1,6 +1,6 @@
 {
   "name": "designweave",
-  "version": "1.25.0",
+  "version": "1.26.0",
   "private": true,
   "type": "module",
   "description": "Frontend design skill and reproducible browser checks",
@@ -48,6 +48,7 @@
     "test:color-special": "node --max-old-space-size=512 tests/color-special.mjs",
     "bench:colors": "node benchmarks/colors/search.mjs",
     "check:color-evidence": "node tools/color-evidence.mjs",
+    "check:site-release": "python tools/color_preview.py --verify && node tools/color-evidence.mjs && node tools/verify-site-release.mjs",
     "test:color-interactions": "node tests/color-interactions.mjs",
     "build:color-preview": "python tools/color_preview.py --zip",
     "check:color-preview": "python tools/color_preview.py --zip --verify",

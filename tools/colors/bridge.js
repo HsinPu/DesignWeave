@@ -44,6 +44,7 @@
   }
   function clear(){
     if(restoreMode)toggleNative(restoreMode)
+    if(native)delete root.dataset.dwPrintTheme
     restoreMode=null
     if(root.hasAttribute('data-dw-theme')){
       if(habits)meterStops(false)
@@ -65,6 +66,7 @@
         return {ok:true,mode:root.dataset.theme,blocked:true}
       }
       restoreMode??=root.dataset.theme
+      root.dataset.dwPrintTheme=restoreMode
       toggleNative(msg.mode)
       if(root.dataset.theme!==msg.mode){clear();return {ok:false,mode:'original'}}
     }

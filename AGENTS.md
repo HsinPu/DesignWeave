@@ -9,7 +9,9 @@
 - 配色作者檔在 library/palettes/，對照放在 library/bindings/。只對預覽副本加上樣式，不改 examples/。檢查版本與撤回後以 `npm run build:colors` 產生索引，執行 `npm run check:colors`。精簡 Skill 不含網站、驗收題或截圖。
 - 修改配色、原作、對照或圖鑑程式後，重建 `npm run colors:preview`，重跑三個介面測試與 `npm run colors:matrix`。核對 `.artifacts/colors/sites/<runtime>/all/` 的未測、人工、原生限制及失敗，先執行 `node tools/color-evidence.mjs --review`，再使用 `node tools/color-evidence.mjs --seal` 更新公開摘要。驗收只用 `npm run check:color-evidence`，不自動覆寫。凍結題及未命中結果要保留。
 - 每批在 `library/site-colors/<id>/` 維護 coverage.json 與待審的 candidate.json。執行 `npm run colors:preview -- --candidate F2`，同一批號依序跑 `npm run colors:matrix -- --candidate F2 --mode smoke`、`series`、`all` 和 `npm run colors:captures -- --candidate F2`。同一候選執行 `test:site-navigation`、`test:site-content` 和 `test:site-flows`，分別驗證導覽、作品、原操作。表單流程要在輸入資料後換色，核對錯誤、焦點、返回後的值及停用條件。檢視後執行 `npm run colors:promote -- F2`，通過後加 `--apply` 才更新對照。正式重建需重查全部完整案例。審查並更新證據後，執行 `npm run colors:report` 產生逐案 HTML 的通過數，以 `npm run check:site-report` 核對。
-- 媒體工具用獨立的離線瀏覽器環境核對原作與四種顯示模式。只在需要的匯出案例允許測試下載，比對檔名、長度與內容摘要。播放器在靜音下驗證開始次數，切換配色不得觸發播放。截圖使用完整重繪，模擬串流只在拍照時固定進度。
+- 舊版對照與逐案規則都必須限制在 `@media screen`，列印依核准原作。原生明暗切換案例另核對「原生亮色、預覽深色」與反向列印，驗證還原後的開關和輸入內容。
+- 媒體工具用獨立的離線瀏覽器環境核對原作與四種顯示模式。作品有透明度或混色時，同時查核承載它的底色，取樣未選取與選取後的實際畫面。只在需要的匯出案例允許測試下載，比對檔名、長度與內容摘要。播放器在靜音下驗證開始次數，切換配色不得觸發播放。截圖使用完整重繪，模擬串流只在拍照時固定進度。
+- 正式交付先在乾淨原始碼包執行 `npm run colors:preview` 和 `npm run colors:matrix -- --fresh`。在同一建置跑 `colors:captures`、`test:site-navigation`、`test:site-flows`、`test:site-content` 後執行 `npm run check:site-release`，核對完整矩陣、檔案、內容與目錄。單案、分批和候選重測使用獨立目錄，不得替換正式結果。以已核對來源的 1.10.0 與 1.18.0 分別執行 `test:color-upgrade`。
 - 發行時保留既有三個標準 ZIP。另以 `npm run build:color-preview`、`npm run check:color-preview` 和 `npm run test:color-package` 驗證選用的離線圖鑑。新主題與對照限制同步至 README、DESIGN 和規劃頁的驗收表。
 - 分開標示來源陳述、提案與實測。研究記錄查閱日期、原始連結和授權範圍，GitHub 檔案優先固定提交。不得從文件缺漏推論功能不存在。
 - UI 工作先檢查 DESIGN.md 並依實際介面維護。規劃介面的樣式不限制未來產品風格。HTML 檢查窄版、桌面、鍵盤、列印與相對連結。

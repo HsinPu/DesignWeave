@@ -63,6 +63,39 @@ try{
   assert.equal(await page.inputValue('form input'),'南港')
   await apply('dark')
   await shot('filters')
+  await apply('original')
+  // Use the user's own paper colors even when the preview switched the
+  // native theme. Opening the print dialog must not change screen state.
+  const printStyles=()=>page.evaluate(()=>[...document.querySelectorAll('body,form,button,td,input')].map(el=>{
+    const s=getComputedStyle(el)
+    return [s.colorScheme,s.color,s.backgroundColor,s.borderColor]
+  }))
+  for(const [native,preview] of [['light','dark'],['dark','light']]){
+    if(native==='dark')await page.click('#theme')
+    // Print media can clear :hover between frames. Check the native hover
+    // separately, then take both paper samples with the pointer off buttons.
+    await page.hover('#theme')
+    const switchBorder=()=>page.locator('#theme').evaluate(el=>getComputedStyle(el).borderColor)
+    const hovered=await switchBorder()
+    await page.mouse.move(0,0)
+    await page.waitForFunction(()=>!document.querySelector('button:hover'))
+    assert.notEqual(await switchBorder(),hovered)
+    await page.emulateMedia({media:'print'})
+    const paper=await printStyles()
+    await page.emulateMedia({media:'screen'})
+    await apply(preview)
+    const screen=await printStyles()
+    await page.emulateMedia({media:'print'})
+    assert.deepEqual(await printStyles(),paper)
+    await page.emulateMedia({media:'screen'})
+    assert.deepEqual(await printStyles(),screen)
+    await apply('original')
+    assert.equal(await page.locator('html').getAttribute('data-theme'),native)
+    assert.equal(await page.locator('html').getAttribute('data-dw-print-theme'),null)
+    await page.hover('#theme')
+    assert.equal(await switchBorder(),hovered)
+    assert.equal(await page.inputValue('form input'),'南港')
+  }
   await open('gatehouse')
   await page.click('#matrix input[value="2-2"]')
   await apply('dark')

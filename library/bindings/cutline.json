@@ -3,7 +3,7 @@
   "caseId": "cutline",
   "caseVersion": "1.0.0",
   "source": "a9a792743835ca86f29507cc01c56cc3507dbe413a510c2e5dad6e9ad981e07a",
-  "bindingVersion": "1.0.0",
+  "bindingVersion": "1.0.1",
   "states": [
     "start",
     "blade",
@@ -137,17 +137,22 @@
       }
     },
     {
-      "selector": "#clips button",
+      "selector": "#clips button > span",
       "style": {
         "background-color": "surface.raised",
         "color": "text.body"
       }
     },
     {
-      "selector": "#clips button[aria-pressed=true]",
+      "selector": "#clips button[aria-pressed=true] > span",
       "style": {
         "background-color": "surface.selected",
-        "color": "text.on-selected",
+        "color": "text.on-selected"
+      }
+    },
+    {
+      "selector": "#clips button[aria-pressed=true]",
+      "style": {
         "outline-color": "focus.outer"
       }
     },

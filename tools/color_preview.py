@@ -94,7 +94,20 @@ def css(binding):
             lines.append(selector + "{background-image:none!important;opacity:1!important;text-shadow:none!important}")
             lines.append(selector + " :is(span,strong,small,b,i,em){color:inherit!important}")
             lines.append(selector + "{box-shadow:inset 0 0 0 1px currentColor!important}")
-    return ("\n".join(lines) + "\n").encode()
+    # Older bindings and partial previews use the same media boundary as profiles.
+    return ("@media screen{\n" + "\n".join(lines) + "\n}\n").encode()
+
+
+def native_print(source):
+    # Filters switches its native theme for a screen preview. Reuse the two
+    # approved native palettes on paper without replaying the theme button.
+    text = source.decode()
+    rules = []
+    for theme, selector in (("light", ":root"), ("dark", ":root[data-theme=dark]")):
+        values = re.findall(r"^" + re.escape(selector) + r"\s*(\{[^{}]*\})", text, re.MULTILINE)
+        check(len(values) == 1 and f"color-scheme:{theme}" in values[0], "Review native print palette")
+        rules.append(f":root[data-dw-print-theme={theme}]" + values[0])
+    return ("@media print{\n" + "\n".join(rules) + "\n}\n").encode()
 
 
 def js_bundle():
@@ -177,6 +190,8 @@ def preview(candidate=None):
                 layer = b''
             layer += compile_profile(row, profile)
         output[path + "binding.js"] = ("window.dwBinding=" + encode(meta) + "\n").encode()
+        if key == "filters":
+            layer += native_print(output[path + "filters.css"])
         output[path + "binding.css"] = layer
         head = ('<link rel="stylesheet" data-dw href="../../base.css">'
                 '<link rel="stylesheet" data-dw href="binding.css">'

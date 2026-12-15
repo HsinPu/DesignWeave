@@ -69,6 +69,24 @@ try {
       document.querySelectorAll('[style*="--dw-portion"]').length]
   },one)
   assert.deepEqual(reset,[false,false,0])
+  const clips=await json('library/site-colors/cutline/coverage.json')
+  const editor=await b.newPage(contextOptions)
+  await editor.goto(pathToFileURL(resolve(base,'sites/cutline/preview.html')).href)
+  const footage={...params,profile:clips,protect:Object.keys(clips.preserve)}
+  const [normal]=await editor.evaluate(auditBatch,footage)
+  assert.deepEqual([...normal.failures,...normal.manual],[])
+  await editor.evaluate(()=>{
+    const preview=window.dwPreview
+    window.dwPreview={...preview,apply(msg){
+      const result=preview.apply(msg)
+      document.querySelector('#clips button').style.setProperty('background-color',msg.values['surface.selected'],'important')
+      return result
+    }}
+  })
+  const [tinted]=await editor.evaluate(auditBatch,footage)
+  assert.ok(tinted.failures.includes('protected pixels'))
+  await editor.close()
+  console.log('Changed backing under translucent filmstrip rejected.')
   const notes=await json('library/site-colors/noteboard/coverage.json')
   const board=await b.newPage(contextOptions)
   await board.goto(pathToFileURL(resolve(base,'sites/noteboard/preview.html')).href)

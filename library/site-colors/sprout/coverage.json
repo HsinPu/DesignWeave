@@ -3,7 +3,7 @@
   "caseId": "sprout",
   "caseVersion": "1.0.0",
   "source": "514cb3e60c1206e38c5b09d2519926c6df433b0033f48951eec2fcc9246faf1a",
-  "bindingHash": "bec884b5552de9a3aa073d0fc7fc67f76bae1715b27015fcc1e60426470fcba2",
+  "bindingHash": "5c18ec834ddb005fe8997a45ccdca80e5676a82295e17fe38ef9a58e1d7f5280",
   "phase": "F3",
   "priority": "seed-pouch",
   "routes": [
@@ -70,7 +70,7 @@
     }
   ],
   "preserve": {
-    ".plate": "種子和植物版畫。"
+    ".plate": "首頁、圖譜與交換紙袋中的植物版畫保留原本紙色，分別核對縮放後的圖樣。"
   },
   "effects": {
     "active": [

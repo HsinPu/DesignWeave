@@ -110,16 +110,20 @@ export function auditBatch({entries,state,protect,tier,inject,profile,target}){
   const dataShape=()=>dataNodes.map(e=>[...['d','transform','cx','cy','x','y'].map(k=>e.getAttribute(k)),
     e.style.width,e.style.height,e.style.left,e.style.top,e.style.getPropertyValue('--pct'),
     e.style.getPropertyValue('--level')].join('|')).join(';')
-  const sourcePaint=profile?.phase==='F6'?elements(({
+  // The clip strips are translucent. Their original backing color is part
+  // of the rendered footage, even when the underlying image has not changed.
+  const workSelector={
+    cutline:'#clips button,#clips .strip',
     lumos:'.stage [data-lamp],.swatch i,#fixtures i',
     subtext:'.caption',
     moonmail:'.desk svg *,[data-ink] i',
     parfum:'[data-band] i',
     'night-wave':'figure img'
-  })[key]||'[data-dw-asset]').filter(visible):[]
+  }[key]
+  const sourcePaint=workSelector?elements(workSelector).filter(visible):[]
   const workColors=()=>sourcePaint.map(el=>{
     const s=getComputedStyle(el)
-    return [s.backgroundColor,s.fill,s.stroke,s.opacity,s.filter,
+    return [s.backgroundColor,s.backgroundImage,s.fill,s.stroke,s.opacity,s.filter,s.mixBlendMode,
       el.matches('.caption')?s.color:'',el.getAttribute('d')].join('|')
   }).join(';')
   const originalWork=workColors(),shape=dataShape(),beforeArt=appearance()
@@ -238,6 +242,8 @@ export function auditBatch({entries,state,protect,tier,inject,profile,target}){
     if(key==='cutline'){
       expected('#needle','backgroundColor','status.danger.mark')
       expected('#split','color','text.on-selected')
+      expected('#clips button[aria-pressed=true] > span','backgroundColor','surface.selected')
+      expected('#clips button[aria-pressed=false] > span','backgroundColor','surface.raised')
     }
     if(key==='gatehouse')expected('#roles [aria-pressed=true]','color','text.on-selected')
     if(key==='mist-lodge')expected('#booking','backgroundColor','surface.panel')
@@ -271,7 +277,7 @@ export function auditBatch({entries,state,protect,tier,inject,profile,target}){
       if(style.outlineStyle==='none'||parseFloat(style.outlineWidth)<2)failures.add('focus outline')
     }
     api.clear()
-    if(profile&&(beforeArt!==appearance()||geometry()!==baseGeometry||root.hasAttribute('data-dw-theme')))failures.add('restore geometry or artwork')
+    if(profile&&(beforeArt!==appearance()||originalWork!==workColors()||geometry()!==baseGeometry||root.hasAttribute('data-dw-theme')))failures.add('restore geometry or artwork')
     if(root.dataset.theme!==native)failures.add('native restore')
     if(was!==original()||snapshot()!==before||focus!==document.activeElement)failures.add('restore')
     if(tier==='partial')manual.add(pairs?'partial binding':'no target in this state')

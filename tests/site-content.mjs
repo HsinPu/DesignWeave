@@ -8,14 +8,15 @@ import {mkdir,writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {resolveEntry} from '../skills/designweave/scripts/color-query.mjs'
 import {openPage,pool,settle,sha,environment,devices} from '../benchmarks/colors/replay.mjs'
-import {artifactDir,sources} from '../benchmarks/colors/site-sources.mjs'
+import {sources} from '../benchmarks/colors/site-sources.mjs'
+import {reviewHash,reviewPath} from '../benchmarks/colors/site-review.mjs'
 
 const {values:{candidate,batch}}=parseArgs({options:{candidate:{type:'string'},batch:{type:'string'}}})
 if(candidate)assert.match(candidate,/^F[2-6]$/)
 const base=process.env.DW_COLORS||(candidate?'.artifacts/colors/'+candidate+'/preview':'dist/colors')
-const {catalog,palette,baseline}=await sources(base)
+const {catalog,palette,baseline,build}=await sources(base)
 const colors=resolveEntry(palette.entries.find(e=>e.id==='deep-tide'))
-const dest=artifactDir(catalog.runtime,'content')
+const dest=reviewPath(catalog.runtime,'content',{candidate,batch})
 const paint=async(page,mode)=>{
   const result=await page.evaluate(({mode,values})=>values?dwPreview.apply({mode,values}):dwPreview.clear(),{mode,values:colors[mode]})
   assert.equal(result.ok,true)
@@ -28,6 +29,28 @@ const go=async(page,key)=>{
 const scenarios={}
 const swatch=(p,s)=>p.locator(s).evaluate(el=>[el.dataset.theme,getComputedStyle(el).backgroundColor,getComputedStyle(el).color])
 
+scenarios.cutline=async(p,pixels)=>{
+  // The strip is translucent. A token on the button behind it can tint
+  // every frame despite leaving the image files and their filters intact.
+  if(p.viewportSize().width<760)await p.selectOption('#zoom','2')
+  const clips=p.locator('#clips button')
+  assert.equal(await clips.count(),4)
+  await pixels('#monitor','monitor',6,[0,1,0,.65])
+  for(let i=0;i<4;i++){
+    const button=clips.nth(i)
+    const strip=button.locator('.strip')
+    await strip.scrollIntoViewIfNeeded()
+    const b=await button.boundingBox(),s=await strip.boundingBox()
+    assert.ok(s.y+s.height*.6<b.y+b.height,'Strip sample clipped')
+    // The time cursor is 42% into clip one. Stay clear of it and the rim.
+    await pixels(strip,'strip'+i,5,[i===0 ? .52 : 0,1,0,.6])
+  }
+  await paint(p,'dark')
+  await clips.nth(1).click()
+  assert.equal(await clips.nth(1).getAttribute('aria-pressed'),'true')
+  await pixels(clips.nth(1).locator('.strip'),'selected',6,[0,1,0,.6])
+  assert.equal(await p.innerText('#tc'),'00:00:04:00')
+}
 scenarios.chroma=async(p,pixels)=>{
   await p.selectOption('#preset','午夜藍')
   await p.fill('[data-param="2"]','42')
@@ -183,8 +206,13 @@ scenarios.parade=async(p,pixels)=>{
   assert.equal(await p.locator('#seals .taken').count(),3)
 }
 scenarios.sprout=async(p,pixels)=>{
+  // Sprites blend with the original paper. The bag redraws them at a
+  // different scale and position from the seed catalogue.
+  await pixels('[data-page="home"] .plate','front',6)
   await go(p,'flora')
-  await pixels(p.locator('#floraGrid .plate').first(),'plant',22)
+  for(let i=0;i<4;i++){
+    await pixels(p.locator('#floraGrid .plate').nth(i),i?'plant'+i:'plant',6)
+  }
   for(let i=0;i<3;i++)await p.click('#pack-'+i)
   await paint(p,'dark')
   if(await p.isEnabled('#pack-3')){
@@ -192,6 +220,9 @@ scenarios.sprout=async(p,pixels)=>{
     assert.match(await p.innerText('#msg'),/已滿/)
   }
   assert.equal(await p.locator('#floraGrid [aria-pressed=true]').count(),3)
+  await go(p,'pouch')
+  for(let i=0;i<3;i++)await pixels(p.locator('#bagList .plate').nth(i),'bag'+i,6)
+  await go(p,'flora')
   await p.click('#pack-1')
   await paint(p,'light')
   await p.click('#pack-3')
@@ -1098,7 +1129,7 @@ try{
   })
   if(failures.length)throw new Error(failures.join('\n'))
   await writeFile(dest+'/'+(group||'all')+'.json',
-    JSON.stringify({runtime:catalog.runtime,environment:environment(browser),rows},null,2)+'\n')
-  console.log(cases.length,'scenarios in both viewports,',rows.reduce((v,r)=>v+Object.keys(r.art).length,0),'pixel comparisons in four modes,',
+    JSON.stringify({runtime:catalog.runtime,review:await reviewHash(build),environment:environment(browser),rows},null,2)+'\n')
+  console.log(cases.length,cases.length===1?'scenario in both viewports,':'scenarios in both viewports,',rows.reduce((v,r)=>v+Object.keys(r.art).length,0),'pixel comparisons in four modes,',
     rows.filter(r=>r.files.source).length,'exports checked against the approved source')
 }finally{await browser.close()}

@@ -8,18 +8,19 @@ import {mkdir,writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {resolveEntry} from '../skills/designweave/scripts/color-query.mjs'
 import {openPage,pool,settle,sha,environment} from '../benchmarks/colors/replay.mjs'
-import {artifactDir,sources} from '../benchmarks/colors/site-sources.mjs'
+import {sources} from '../benchmarks/colors/site-sources.mjs'
+import {reviewHash,reviewPath} from '../benchmarks/colors/site-review.mjs'
 
 const {values:{candidate,batch,ids}}=parseArgs({options:{
   candidate:{type:'string'},batch:{type:'string'},ids:{type:'string'}}})
 if(candidate)assert.match(candidate,/^F[2-6]$/)
 const base=process.env.DW_COLORS||(candidate?'.artifacts/colors/'+candidate+'/preview':'dist/colors')
-const {catalog,palette,baseline}=await sources(base)
+const {catalog,palette,baseline,build}=await sources(base)
 const choice=palette.entries.find(e=>e.id==='deep-tide')
 const paints=resolveEntry(choice)
 const items=baseline.inventory.filter(i=>catalog.cases[i.id].tier==='full'&&
   (!(batch||candidate)||i.phase===(batch||candidate))&&(!ids||ids.split(',').includes(i.id)))
-assert.ok(items.length)
+assert.ok(items.length&&(!ids||items.length===ids.split(',').length))
 const rgb=hex=>'rgb('+hex.slice(1).match(/../g).map(h=>parseInt(h,16)).join(', ')+')'
 const browser=await chromium.launch()
 async function test({id,version,routes}){
@@ -66,9 +67,16 @@ async function test({id,version,routes}){
     await frame.evaluate(()=>history.back())
     await frame.waitForFunction(()=>document.documentElement.dataset.view==='home')
     await wait('dark')
-    await frame.evaluate(()=>location.reload())
-    await frame.waitForLoadState('load')
-    await frame.waitForFunction(id=>window.dwBinding?.id===id&&document.documentElement.dataset.dwTheme==='dark',id)
+    // The previous document is already loaded and dark. Wait for a new
+    // document before checking that the gallery sent the theme again.
+    const origin=await frame.evaluate(()=>performance.timeOrigin)
+    await Promise.all([
+      page.waitForEvent('framenavigated',child=>child===frame),
+      frame.evaluate(()=>location.reload())
+    ])
+    await frame.waitForFunction(({id,origin})=>performance.timeOrigin!==origin&&
+      document.readyState==='complete'&&window.dwBinding?.id===id&&
+      document.documentElement.dataset.dwTheme==='dark',{id,origin})
     assert.equal(await frame.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor),rgb(paints.dark['surface.page']))
     await page.selectOption('#size','desktop')
     await frame.waitForFunction(()=>innerWidth===1440)
@@ -89,9 +97,9 @@ try{
     try{return await test(site)}
     catch(error){throw Error(site.id+' '+error.message.slice(0,430),{cause:error})}
   })
-  const dest=artifactDir(catalog.runtime,'navigation')
+  const dest=reviewPath(catalog.runtime,'navigation',{candidate,batch,ids})
   await mkdir(dest,{recursive:true})
   await writeFile(dest+'/'+(batch||candidate||'all')+'.json',
-    JSON.stringify({runtime:catalog.runtime,environment:environment(browser),rows},null,2)+'\n')
+    JSON.stringify({runtime:catalog.runtime,review:await reviewHash(build),environment:environment(browser),rows},null,2)+'\n')
   console.log(rows.length,'gallery reloads, history and print comparisons,',rows.filter(r=>r.hasMenu).length,'keyboard menus')
 }finally{await browser.close()}

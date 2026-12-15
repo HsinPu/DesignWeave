@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>讓 65 個案例整站換色 · DesignWeave 整站換色</title>
-<meta name="description" content="從首頁換到內頁、打開選單、送出表單，介面都要沿用選定的配色。原作、使用者內容和操作進度應保持原樣。">
+<meta name="description" content="從首頁走到內頁、打開選單、送出表單，介面沿用選定的配色。可以隨時切回原色並繼續操作。">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="sites.css">
 </head>
@@ -26,14 +26,14 @@
 <main id="main">
 <header><div class="meta"><span>01 / 04　SITE COLORS</span><time datetime="2026-12-15">2026.12.15</time></div>
 <h1>讓 65 個案例整站換色</h1>
-<p class="intro">從首頁換到內頁、打開選單、送出表單，介面都要沿用選定的配色。原作、使用者內容和操作進度應保持原樣。</p>
-<div class="status"><b>已完成 F6 · 分批驗收中</b><a href="../../../README.zh-TW.md">現況 1.25.0</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a><a href="../colors/index.html">配色系統</a></div></header>
+<p class="intro">從首頁走到內頁、打開選單、送出表單，介面沿用選定的配色。可以隨時切回原色並繼續操作。</p>
+<div class="status"><b>已完成 F7 · 本機交付</b><a href="../../../README.zh-TW.md">現況 1.26.0</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a><a href="../colors/index.html">配色系統</a></div></header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#preview">局部和整站差在哪裡</a>
 <a href="#target">怎麼算整站完成</a>
 <a href="#inventory">八個系列的實際缺口</a>
 <a href="#scope">原作、對照和驗證的界線</a>
 <a href="#reading">下一步從哪裡開始</a></nav></details>
-<div class="stats" aria-label="原版支援與本期目標"><div><b>16 → 81</b><span>完整對照目標</span></div><div><b>65</b><span>本期遷移案例</span></div><div><b>313</b><span>直達頁面</span></div><div><b>312</b><span>操作狀態</span></div></div>
+<div class="stats" aria-label="原版與本期遷移成果"><div><b>16 → 81</b><span>整站對照</span></div><div><b>65</b><span>本期遷移案例</span></div><div><b>313</b><span>直達頁面</span></div><div><b>312</b><span>操作狀態</span></div></div>
 <section id="preview">
 <h2><span>01.1</span>局部和整站差在哪裡</h2>
 <fieldset class="compare">
@@ -50,7 +50,7 @@
 <div><i>02</i><b>更新首頁文案</b><span>已完成</span></div>
 </div></div></div>
 </div>
-<div class="demo-pane whole"><div class="demo-header"><span>目標整站換色</span><small>整個工作區</small></div>
+<div class="demo-pane whole"><div class="demo-header"><span>整站換色</span><small>整個工作區</small></div>
 <div class="mock">
 <div class="mock-bar"><b><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 2h7v7H2zM11 2h7v7h-7zM2 11h7v7H2zM11 11h7v7h-7z"/></svg> 團隊專案</b><span class="mock-button">＋ 新增任務</span></div>
 <div class="mock-body"><div><b>春季改版</b><span>工作清單　/　2 筆</span></div>
@@ -73,7 +73,7 @@
 <li><b>內容和資料保持原樣。</b> 圖像、影片、原創插畫、使用者選定的顏色，以及音訊和字幕輸出保留。工具列和提示仍需換色。數值、座標、時間、選取、焦點與操作進度不得因改色而改變。</li>
 <li><b>能回原色，也能查證。</b> 切回原色後比較相同步驟下的原作，核對資料和畫面。每個案例都能查到已覆蓋的區域、未通過的條件與實測組合。</li>
 </ol>
-<p class="note">目標是新增 65 案整站對照，保住 16 案既有能力，最後共 81 案、局部 0 案。本期沿用 120 套配色與明暗模式。原生模式限制、未測組合和人工待查項持續單列。</p>
+<p class="note">這次完成 65 案，連同先前 16 案，全部 81 案都能整站換色。120 套配色各有亮、暗兩種模式。Filters 的原生深色狀態不能強制切到亮色，該情境的 240 組要求另外列為限制。</p>
 </section>
 <section id="inventory">
 <h2><span>01.3</span>八個系列的實際缺口</h2>
@@ -92,7 +92,7 @@
 </tbody></table>
 <h3>為什麼有 312 個狀態，還會漏 83 頁？</h3>
 <p>一頁可以有多個狀態。以 <a href="coverage.html#case-relay">Relay</a> 為例，看板和清單共用同一頁。五個操作檢查點分布在四頁，另四頁需要補查。<a href="coverage.html#case-paper-isle">紙上島</a> 的三本書則由腳本各自建立內頁，只掃 HTML 會漏掉。</p>
-<p>因此全案分兩條路驗收。先直接開啟全部 313 頁，再按原作腳本走完 312 個操作狀態。83 頁分布在 41 個案例，<a href="coverage.html#find">逐案清單</a>已標明每個連結。</p>
+<p>因此這 65 案分兩條路驗收。先直接開啟全部 313 頁，再按原作腳本走完 312 個操作狀態。83 頁分布在 41 個案例，<a href="coverage.html#find">逐案清單</a>已標明每個連結。</p>
 </section>
 <section id="scope">
 <h2><span>01.4</span>原作、對照和驗證的界線</h2>
@@ -103,7 +103,7 @@
 <tr><th scope="row">已驗證</th><td data-label="本次規劃">每個結論對應確切的案例版本、操作狀態、裝置、配色與要求模式。</td><td data-label="保留的界線">原生模式衝突、未測、待人工判讀及自訂色草稿，均不得展示為已驗證。</td></tr>
 <tr><th scope="row">交付範圍</th><td data-label="本次規劃">沿用本機圖鑑、可選配色包和 Skill。提供失效說明與回原色操作。</td><td data-label="保留的界線">不額外收錄新案例、增加色盤、重做版面或替任意外部網站自動套色。</td></tr>
 </tbody></table>
-<p>目前的正式狀態仍以 <a href="../colors/roadmap.html#results">C7 結果</a>和<a href="../../../README.zh-TW.md">版本說明</a>為準。頁首進度顯示目前的開發階段，C7 報告保留原有的歷史範圍。</p>
+<p>包含既有案例的<a href="roadmap.html#matrix">最終檢查</a>涵蓋 382 頁和 391 個操作狀態。<a href="coverage.html">逐案清單</a>呈現通過數與限制，<a href="../colors/roadmap.html#results">C7 結果</a>只反映 1.18.0 的抽驗。</p>
 </section>
 <section id="reading">
 <h2><span>01.5</span>下一步從哪裡開始</h2>

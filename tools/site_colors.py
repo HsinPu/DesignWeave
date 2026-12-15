@@ -124,5 +124,9 @@ def compile_profile(binding, profile):
         target = prefix + ' :where(' + sel + ')'
         lines.append(target + '{mix-blend-mode:normal!important;background-color:' + paper + '!important}')
         lines.append(target + '::before{mix-blend-mode:multiply!important}')
+        if key == 'sprout':
+            # Keep the three small bag prints on separate blend layers.
+            # Otherwise a fractional row origin can shift a raster column.
+            lines.append(prefix + ' :where(#bagList .plate){will-change:mix-blend-mode}')
     lines.append('}')
     return ('\n'.join(lines)+'\n').encode()

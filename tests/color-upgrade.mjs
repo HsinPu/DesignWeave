@@ -1,11 +1,13 @@
-// Pass the path to an unpacked, checksum-verified 1.10.0 source package.
+// Pass a verified source package from before colors or before full-site migration.
 import {readFile,writeFile,mkdir,mkdtemp,access,rename} from 'node:fs/promises'
 import {join,resolve} from 'node:path'
 import {spawnSync} from 'node:child_process'
 import assert from 'node:assert/strict'
 import {manage} from '../tools/install.mjs'
 const old=resolve(process.argv[2])
-assert.equal(JSON.parse(await readFile(join(old,'package.json'))).version,'1.10.0')
+const oldVersion=JSON.parse(await readFile(join(old,'package.json'))).version
+assert.ok(['1.10.0','1.18.0'].includes(oldVersion))
+const previouslyColored=oldVersion==='1.18.0'
 await mkdir('.artifacts',{recursive:true})
 const temp=await mkdtemp(resolve('.artifacts/upgrade-'))
 const project=join(temp,'旅宿網站')
@@ -24,11 +26,28 @@ const command=(script,arg,input)=>{
 const lookup=(args={})=>command('colors','--json',{schemaVersion:1,op:'search',hex:'#1C5144',...args})
 const legacy=()=>command('search','營運台')
 const before=legacy()
-assert.equal(installed.version,'1.10.0')
-await assert.rejects(access(join(target,'scripts/colors.mjs')))
+assert.equal(installed.version,oldVersion)
+const priorProof=()=>readFile(join(target,'assets/color-evidence.json'))
+const initial=previouslyColored?await priorProof():null
+const lookupCase=(caseId,caseVersion,state='start',theme='light')=>lookup({
+  id:'deep-tide',hex:undefined,verifiedOnly:true,scope:{caseId,caseVersion,state,theme,device:'desktop'}})
+async function checkPrior(){
+  if(previouslyColored){
+    assert.equal(JSON.parse(await priorProof()).schemaVersion,1)
+    assert.ok((await priorProof()).equals(initial))
+    assert.equal(lookupCase('beacon','1.0.0').status,'matched')
+    assert.equal(lookupCase('chroma','1.0.0').status,'no-match')
+    assert.equal(lookup().matches[0].id,'cedar-sand')
+  }else await assert.rejects(access(join(target,'scripts/colors.mjs')))
+}
+await checkPrior()
 const upgraded=await manage('upgrade',project)
 assert.equal(upgraded.status,'upgraded')
-assert.equal(upgraded.rollback,'1.10.0')
+assert.equal(upgraded.rollback,oldVersion)
+assert.equal(JSON.parse(await priorProof()).schemaVersion,2)
+assert.equal(lookupCase('chroma','1.0.0','grade-wipe','dark').status,'matched')
+assert.equal(lookupCase('filters','1.1.0','dark','light').status,'no-match')
+assert.equal(lookupCase('filters','1.1.0','dark','dark').status,'matched')
 assert.deepEqual(legacy(),before)
 assert.equal(lookup().matches[0].id,'cedar-sand')
 const scope={caseId:'beacon',caseVersion:'1.0.0',state:'start',theme:'light',device:'desktop'}
@@ -57,10 +76,10 @@ for(const name of ['palettes','palettes-lock','color-evidence','color-evidence-l
   assert.equal(verified().status,'matched')
 }
 const prior=await manage('rollback',project)
-assert.equal(prior.version,'1.10.0')
+assert.equal(prior.version,oldVersion)
 assert.deepEqual(legacy(),before)
-await assert.rejects(access(join(target,'scripts/colors.mjs')))
+await checkPrior()
 assert.equal((await manage('remove',project)).status,'removed')
 assert.equal((await manage('status',project)).status,'absent')
 for(const f of files)assert.equal(await readFile(join(project,f),'utf8'),'preserve '+f)
-console.log('1.10.0 -> '+upgraded.version+' -> '+prior.version+' -> absent. Four missing and four corrupt resources rejected, project data retained.')
+console.log(oldVersion+' -> '+upgraded.version+' -> '+prior.version+' -> absent. Four missing and four corrupt resources rejected, project data retained.')

@@ -1,14 +1,14 @@
 {
-  "version": "1.25.0",
+  "version": "1.26.0",
   "skill": {
     "LICENSE": "a8778c5ea5546ad9257ed1f818cc0d52df97a159c9d5ac1492a632f28236eacb",
-    "SKILL.md": "ec5826917ea2ac91420ffda67312fa56f0035178f0519948fb56918ea21c4fa9",
+    "SKILL.md": "d36f936e3c94337d653f0621b756b5bf8942157e2a768191f98410a9990a3f50",
     "agents/openai.yaml": "8ef76484a5f0d4bcba92e889c4eecbc35961a9895e492fe602f5d85526ec7ac0",
     "assets/cases-lock.json": "f3d7515ecfebb8a14c52e76c5fe1b4fa155f8888d47cca0dee0056f8c755aad9",
     "assets/cases.json": "005e3ebdb28f527fbfdee70864ba576c6810cf3fb010d27800578d281c718787",
     "assets/catalog.json": "6ea9a85256a63d5c1e71cd9390af1d0e4ac9766d903ccf1ed70ace5ba0f23401",
-    "assets/color-evidence-lock.json": "d537994083fa60e5dc73fe4c0a994b1c111228ed8cb1861364ded3464868f8cf",
-    "assets/color-evidence.json": "2923c289cd89f130fc0825169052cedfeffea7ae63ff8652c59faed698a1efcc",
+    "assets/color-evidence-lock.json": "29f290ea988215bd5553615c335d2782b18b701e72367a1a28792de615ea55d5",
+    "assets/color-evidence.json": "166848e720e8402383925a802387a6365a001602b35d8ea3469b0c77d861fe31",
     "assets/palettes-lock.json": "f1087b570b78fd53af2bb4710d84a5760756def168fa6fd0318b460f4ccdcff3",
     "assets/palettes.json": "bd852cec78c9c65d4c254ee9642cfc6965718200a1edb27b759406f7b7bd292b",
     "references/audit.md": "4d40a02a2add483b6770b705177bae0d1efa6ffa7e9390848985c6ad327d6b96",
@@ -51,7 +51,9 @@
     "benchmarks/colors/search.mjs",
     "benchmarks/colors/site-captures.mjs",
     "benchmarks/colors/site-cells.mjs",
+    "benchmarks/colors/site-comparisons.mjs",
     "benchmarks/colors/site-matrix.mjs",
+    "benchmarks/colors/site-review.mjs",
     "benchmarks/colors/site-sources.mjs",
     "benchmarks/compare.mjs",
     "benchmarks/design/assess.mjs",
@@ -1314,8 +1316,10 @@
     "tools/release.py",
     "tools/render-cases.mjs",
     "tools/requirements.txt",
+    "tools/site-observations.mjs",
     "tools/site_colors.py",
     "tools/site_report.py",
+    "tools/verify-site-release.mjs",
     "tools/web_image.py"
   ]
 }

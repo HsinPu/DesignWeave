@@ -28,7 +28,7 @@
 <header><div class="meta"><span>02 / 04　SITE COLORS</span><time datetime="2026-12-15">2026.12.15</time></div>
 <h1>整站配色如何套用</h1>
 <p class="intro">以現有 49 個色彩角色為基礎，逐案找出要換色的介面和要保留的內容。切換配色時留在同一個畫面，隨時能回到原色。</p>
-<div class="status"><b>已完成 F6 · 分批驗收中</b><a href="../../../README.zh-TW.md">現況 1.25.0</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a><a href="../colors/index.html">配色系統</a></div></header>
+<div class="status"><b>已完成 F7 · 本機交付</b><a href="../../../README.zh-TW.md">現況 1.26.0</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a><a href="../colors/index.html">配色系統</a></div></header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#layers">四層責任與資料流</a>
 <a href="#contract">逐案對照與頁面清冊</a>
 <a href="#mapping">從用途找到實際顏色</a>
@@ -50,7 +50,7 @@
 <tr><th scope="row">預覽和還原</th><td data-label="沿用的來源"><a href="../../../tools/color_preview.py">建置程式</a>、<a href="../../../tools/colors/base.css">共用樣式</a>、<a href="../../../tools/colors/bridge.js">預覽橋接</a></td><td data-label="本期工作">共用層只放跨案成立的規則。各案例外綁定案例 ID 與預覽根層。候選產物與核准包分開，原作保持唯讀。</td></tr>
 <tr><th scope="row">驗收和查詢</th><td data-label="沿用的來源"><a href="../../../benchmarks/colors/audit.mjs">瀏覽器檢查</a>、<a href="../../../tools/color-evidence.mjs">證據封存</a>、<a href="../../../skills/designweave/scripts/colors.mjs">Skill 查詢</a></td><td data-label="本期工作">同時檢查頁面、狀態與保護區。查詢只承認指定版本、狀態、裝置、明暗與配色的有效證據。</td></tr>
 </tbody></table>
-<p class="note">以下路徑與欄位標為「擬增」者尚不存在。<a href="../../research/09-site-colors.md">現況與盤點方法</a>另列在研究目錄。</p>
+<p class="note">下列路徑對應已實作的流程。候選檔只在待審期間存在。<a href="../../research/09-site-colors.md">1.18.0 盤點方法</a>和<a href="../../../benchmarks/results/site-colors.json">最新量測</a>分開保存。</p>
 </section>
 <section id="contract">
 <h2><span>02.2</span>逐案對照與頁面清冊</h2>
@@ -58,26 +58,20 @@
 <table><thead><tr><th scope="col">資料</th><th scope="col">識別與欄位</th><th scope="col">拒絕條件</th></tr></thead>
 <tbody>
 <tr><th scope="row">已發布對照<br><code>library/bindings/</code></th><td data-label="識別與欄位">沿用 caseId、caseVersion、source、bindingVersion、states、anchors、variables、components、protected、samples、tier 和 scope 等欄位。</td><td data-label="拒絕條件">原作摘要、版號或狀態順序不同，重複鍵、未知角色、非法選擇器、樣本不恰為兩套或永久定位數量不符，均停止建置。</td></tr>
-<tr><th scope="row">候選對照<br><small>擬增</small></th><td data-label="識別與欄位"><code>library/site-colors/&lt;id&gt;/candidate.json</code> 使用同一格式。目標版號遞增，用完整模式編譯。是否為候選由目錄與建置參數決定。</td><td data-label="拒絕條件">禁止加入新的公開支援層級。未通過前正式編譯器、圖鑑及 Skill 一律讀取原本的對照。通過後才把審查過的內容移入正式路徑。</td></tr>
-<tr><th scope="row">頁面與區域<br><small>擬增</small></th><td data-label="識別與欄位">同目錄 <code>coverage.json</code> 保存格式版號、來源與對照摘要、頁面、操作狀態、裝置、選擇器、出現條件、數量、預期角色、保護理由及比對法。</td><td data-label="拒絕條件">實際頁面必須與清冊集合相等。每個可見介面區域必須有對照或具體的保護理由。未分類、重複歸屬、空集合與跨案規則均退回。</td></tr>
-<tr><th scope="row">測試步驟<br><small>擬增</small></th><td data-label="識別與欄位"><code>benchmarks/colors/sites/&lt;id&gt;.json</code> 只列現有檢查未停留的路徑、互動與斷言。按頁面與狀態分開命名，沿用核准案例的操作語彙。</td><td data-label="拒絕條件">禁止把驗收答案寫入使用者包。新增測點不可冒用原始狀態 ID 或改寫核准截圖。缺少重現步驟、測試環境與判定依據時不予晉級。</td></tr>
+<tr><th scope="row">候選對照<br><small>待審期間</small></th><td data-label="識別與欄位"><code>library/site-colors/&lt;id&gt;/candidate.json</code> 使用同一格式。目標版號遞增，用完整模式編譯。是否為候選由目錄與建置參數決定。</td><td data-label="拒絕條件">禁止加入新的公開支援層級。未通過前正式編譯器、圖鑑及 Skill 一律讀取原本的對照。通過後才把審查過的內容移入正式路徑。</td></tr>
+<tr><th scope="row">頁面與區域<br><small>正式清冊</small></th><td data-label="識別與欄位">同目錄 <code>coverage.json</code> 保存格式版號、來源與對照摘要、頁面、操作狀態、選擇器、出現條件、數量、預期角色、保護理由及樣式範本名稱。</td><td data-label="拒絕條件">實際頁面必須與清冊集合相等。檢查條件、角色、選擇器或命中數不符即退回。禁止把整個主內容區列為保護區。</td></tr>
+<tr><th scope="row">測試步驟<br><small>重播與比對</small></th><td data-label="識別與欄位"><a href="../../../benchmarks/fixtures/site-colors.json">固定清冊</a>列出直達路徑與核准狀態。<a href="../../../benchmarks/colors/replay.mjs">重播器</a>使用獨立瀏覽環境，<a href="../../../tests/site-content.mjs">內容測試</a>另驗證編輯、作品與匯出。</td><td data-label="拒絕條件">禁止把驗收答案寫入使用者包。新增測點不可冒用原始狀態 ID 或改寫核准截圖。缺少重現步驟、測試環境與判定依據時不予晉級。</td></tr>
 </tbody></table>
 <h3>Relay 的一筆示範規則</h3>
-<p>從 <a href="../../../examples/relay/index.html#board">看板</a> 建立任務，切到清單後再改色。這筆提案核對清單中的兩張卡片，其他頁面另列。這是驗收資料的示意片段，不能直接寫進版本一對照檔。</p>
+<p>從 <a href="../../../examples/relay/index.html#board">看板</a> 建立任務，切到清單後再改色。以下摘自 <a href="../../../library/site-colors/relay/coverage.json">Relay 驗收清冊</a> 的 <code>checks</code>。此時網址仍是 <code>#board</code>，對應的操作狀態為 <code>list</code>。</p>
 <pre><code>{
-  "caseId": "relay",
-  "view": "board",
-  "state": "list",
-  "devices": ["desktop", "mobile"],
   "selector": "#items .card",
-  "count": 2,
-  "roles": {
-    "background-color": "surface.panel",
-    "color": "text.body"
-  },
-  "preserve": ["taskId", "owner", "status", "focus"]
+  "property": "backgroundColor",
+  "role": "surface.panel",
+  "when": "state/list",
+  "count": "positive"
 }</code></pre>
-<p>每頁都有固定的外框檢查。清單只有在指定狀態才要求兩筆。筆數可變的區域要對照相同步驟的原作，並在新增和刪除後重查。不存在的節點不能靠空迴圈通過。</p>
+<p><code>positive</code> 要求至少一張可見卡片，逐張核對實際背景色。固定數量可用正整數。另以原作操作斷言檢查任務內容及狀態，避免把空清單算作通過。</p>
 </section>
 <section id="mapping">
 <h2><span>02.3</span>從用途找到實際顏色</h2>
@@ -106,7 +100,7 @@
 <tr><th scope="row">原生模式與內容編輯</th><td data-label="預覽行為">沿用 Filters 已有的原生切換權。Foldform 問卷和 Noteboard 紙色歸使用者，Chroma 調色參數歸作品。</td><td data-label="必須維持的資料">使用者在原生介面重新選色後以最後一次選擇為準。模式衝突須回報實際模式和原因。</td></tr>
 <tr><th scope="row">取消或失效</th><td data-label="預覽行為">清除主題屬性、預覽擁有的行內變數及臨時事件。錨點不符、模式矛盾或對照壞掉時停止套用，說明原因並保留可操作的原色。</td><td data-label="必須維持的資料">比對同一操作序列在原作中的結果。無使用者動作時才與切色前直接比對。兩次清除應有相同結果。</td></tr>
 </tbody></table>
-<p>原作若有本機儲存，預覽使用獨立資料，不污染原站。特別檢查<a href="../../../examples/paper-isle/index.html#shelf">書店書架</a>。下載檔在隔離目錄讀回，列印依原作的紙面需求檢查，避免把深色工具列印進文件。</p>
+<p>原作若有本機儲存，預覽使用獨立資料，不污染原站。特別檢查<a href="../../../examples/paper-isle/index.html#shelf">書店書架</a>。下載檔在隔離目錄讀回。共用樣式、舊對照和新規則都限定螢幕媒體。Filters 以原作的兩組原生宣告產生列印規則，依套用預覽前的模式列印。還原後移除預覽專用屬性。</p>
 </section>
 <section id="proof">
 <h2><span>02.5</span>逐頁和逐狀態的證據</h2>
@@ -120,16 +114,16 @@
 <h3>先處理證據檔容量</h3>
 <p>現行查詢限制為 131,072 位元組。用 81 案各重複 120 個配色 ID 試算，即使例外為空也有 169,839 位元組。若全案共用一份配色清單，同條件下約為 36,399 位元組。<a href="../../research/09-site-colors.md">試算方法與限制</a>保留在研究資料。</p>
 <ol class="steps">
-<li><b>擬增證據格式第二版。</b> 共用已核准配色集合，以集合識別碼連結各案。只有所有格皆已執行且已核對的情況可用「完整集合減例外」。有缺漏就排除該案，不能把未測補成通過。</li>
-<li><b>雙讀與實測。</b> 先讓新版讀取器接受第一版和第二版，再切換封存器和鎖檔。舊讀取器遇到不認識的版本須回傳無驗證結果。重跑第一版固定查詢，逐格核對第二版解碼後的命中集合。</li>
-<li><b>保留硬上限。</b> 啟用前檢查精簡證據、鎖檔、索引及 Skill 包容量。若例外過多，改用有界的逐案通過位元表並驗證排序、長度與摘要。任何溢位、未知 ID、重複鍵、撤回或摘要不合均停止發布。</li>
+<li><b>第二版證據。</b> 配色 ID 共用 <code>paletteSet</code>，每案保存核准狀態和 <code>excludedModes</code>。所有頁面與狀態都要有實測結果。只有已核對的原生限制可以排除，缺漏或失敗會阻止封存。</li>
+<li><b>相容性。</b> 新版讀取器接受第一版和第二版。從 1.18.0 安裝、升級、回復，核對舊證據還原與新案例的查詢結果。只在指定裝置、主題與狀態符合時回報已驗證。</li>
+<li><b>硬上限。</b> 精簡證據仍受 128 KiB 限制。未知版本、超出大小、遺漏檔案或摘要不符時不得回傳已驗證結果。一般配色搜尋可使用仍有效的配色索引。</li>
 </ol>
-<p>目前 <a href="../../../tools/color-evidence.mjs">封存器</a>固定檢查 C6 階段與兩個先導案例。新階段需另設經審查的預期清單，讀取實際角色與有效案例。保留 C6 歷史報告，提供新版封存、驗證和預覽建置共用的資料來源，不以手改數字強行通過。</p>
+<p><a href="../../../tools/color-evidence.mjs">封存器</a>核對建置、瀏覽器環境和所有分片。<a href="../../../tools/verify-site-release.mjs">交付檢查</a>另核對同一份預覽的截圖、導覽、操作與作品摘要。這些本機資料與精簡 Skill 分開保存。歷史 <a href="../../../benchmarks/results/colors-c6.json">C6 報告</a>不會跟著更新。</p>
 </section>
 <section id="release">
 <h2><span>02.6</span>晉級、失效與回復</h2>
 <ol class="steps">
-<li><b>候選期間。</b> 正式圖鑑仍顯示原有「局部」。另建獨立候選目錄，使用完整模式評分，關閉局部區域過濾。先確認測試會攔下錯誤，再檢查候選。</li>
+<li><b>候選期間。</b> 正式圖鑑仍顯示上次核准的範圍。另建獨立候選目錄，使用完整模式評分，關閉局部區域過濾。先確認測試會攔下錯誤，再檢查候選。</li>
 <li><b>批次晉級。</b> <a href="roadmap.html#gates">驗收條件</a>全數成立後，逐案核對對照、版本、說明、限制與清冊摘要。用正式路徑重建，核對輸出與已測候選逐位元組相符。若有差異，重測正式產物。</li>
 <li><b>建置變更。</b> 現行 runtime 是整份預覽清單的摘要。即使只改一案，新舊執行環境也不可混用。階段內的分片可在同一建置下續跑。正式發行須在最終產物上完整執行，所有摘要與公開證據一致。</li>
 <li><b>撤回。</b> 若發現誤染、操作退步或過期證據，停止該版發布，從最近可信的整組對照、預覽和鎖檔還原。個案暫降為局部或停用時，清掉它的驗證資格，重建並重新驗收受影響的發布組合。</li>
