@@ -40,7 +40,7 @@ export const modes={audit:'audit',create:'create',fix:'change',spec:'spec',previ
 export function scope(brief){
   fields(brief,'schemaVersion id mode goal roles files preserve environment recovery directions chooser cases colors','brief')
   ensure(brief.schemaVersion===1,'Unsupported brief schemaVersion')
-  ensure(typeof brief.id==='string'&&/^[a-z][a-z0-9-]{0,39}$/.test(brief.id),'Expected a lowercase project id')
+  ensure(typeof brief.id==='string'&&brief.id.length<=40&&/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(brief.id),'Expected a lowercase project id')
   const mode=one(brief.mode,Object.keys(modes),'mode')
   text(brief.goal,'goal',500)
   const staged=modes[mode]==='redesign'

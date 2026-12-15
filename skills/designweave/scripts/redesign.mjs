@@ -1,13 +1,18 @@
 import {pathToFileURL} from 'node:url'
 import {ensure,json} from './spec-model.mjs'
 import {input,scope} from './redesign-core.mjs'
+import {inspect,start} from './redesign-inventory.mjs'
 
 const usage=`node SKILL/scripts/redesign.mjs
   scope BRIEF.json                  classify intent, no writes
+  inventory [PROBE.json]            inspect the current project, no output files
+  init RUN BRIEF.json [PROBE.json]  save an inventory in a new work directory
 Use - for a JSON request on stdin.`
 export async function main(args){
   const [cmd,...rest]=args
   if(!cmd||cmd==='--help')return usage
+  if(cmd==='inventory'&&rest.length<=1)return inspect(process.cwd(),rest[0])
+  if(cmd==='init'&&[2,3].includes(rest.length))return start(rest[0],await input(rest[1]),rest[2])
   if(cmd==='scope'){
     ensure(rest.length===1,usage)
     return scope(await input(rest[0]))

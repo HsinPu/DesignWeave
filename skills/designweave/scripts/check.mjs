@@ -32,7 +32,8 @@ export function validate(plan) {
   check(Array.isArray(plan.cases)&&plan.cases.length,'No cases')
   const names = new Set()
   for (const c of plan.cases) {
-    fields(c,['id','path','query','protect','protectWidths','ready','see','steps','events'])
+    fields(c,['id','path','query','fragment','protect','protectWidths','ready','see','steps','events'])
+    if(c.fragment!==undefined)check(text(c.fragment)&&!c.fragment.startsWith('#')&&!/[\x00-\x1f]/.test(c.fragment),'Invalid fragment')
     check(name(c.id)&&!names.has(c.id),'Invalid or duplicate case id')
     names.add(c.id)
     check((plan.origin && c.path==='/') || (localPath(c.path) &&
@@ -235,11 +236,23 @@ async function scenario(browser,plan,c,[width,height],files,dir,base,baseline) {
     }
     const target=new URL(c.path==='/'?origin:origin+'/'+c.path)
     if(c.query)target.search=new URLSearchParams(c.query).toString()
+    if(c.fragment)target.hash=c.fragment
     check(target.origin===origin,'Unexpected page origin')
     const response=await page.goto(target.href,{waitUntil:'load'})
     check(response?.ok(),'Page did not load')
     if (c.ready) await page.locator(c.ready).waitFor({state:'visible'})
     await page.evaluate(()=>document.fonts.ready)
+    // Inventory probes load a trusted local entry and only observe it. Never dispatch steps.
+    if(!dir){
+      await checkAssets()
+      record.pages=await page.locator('[data-page]').evaluateAll(nodes=>nodes
+        .filter(n=>n.getClientRects().length).map(n=>n.getAttribute('data-page'))
+        .filter(id=>/^[\w-]{1,60}$/.test(id)).slice(0,100))
+      record.controls=await page.locator('button:visible,input:visible,select:visible,textarea:visible').count()
+      for(const selector of c.see)if(!await page.locator(selector).isVisible())fail('not-visible',selector)
+      record.status=missing.size?'unverified':record.issues.length?'failed':'passed'
+      return record
+    }
     if (await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)) fail('horizontal-overflow')
     for (const selector of c.see) {
       const loc=page.locator(selector)
@@ -293,6 +306,21 @@ async function scenario(browser,plan,c,[width,height],files,dir,base,baseline) {
     record.detail=e.message.split('\n')[0].slice(0,150)
   } finally { await context.close() }
   return record
+}
+
+export async function probe(plan,root=process.cwd()){
+  validate(plan)
+  const files=await readFiles(plan,root)
+  const {chromium}=createRequire(resolve(root,'package.json'))('playwright')
+  const browser=await chromium.launch({headless:true})
+  try{
+    const rows=[]
+    for(const c of plan.cases)for(const size of plan.sizes){
+      const data=await scenario(browser,plan,{...c,events:undefined},size,files)
+      rows.push({id:c.id,size,status:data.status,pages:data.pages||[],controls:data.controls??null})
+    }
+    return {browser:browser.version(),platform:process.platform,rows}
+  }finally{await browser.close()}
 }
 
 export async function run(plan,{root=process.cwd(),out,baseline,mode='verify',launch={}}={}) {

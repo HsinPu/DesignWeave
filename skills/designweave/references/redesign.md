@@ -21,3 +21,11 @@
 - `audit`、`spec`、`fix`、`create` 只需版本、id、mode、goal，依各自指南執行。唯讀審查不能建立目錄、修改來源或安裝套件。
 - `preview` 只在獲准的獨立資料夾產生比較與規格。`implement` 需已獲授權。兩者都要填明來源檔、角色、環境、保護事項和回復方式。改動範圍限定個別前端檔案。保留未提交工作，不要將私有證據放入 Git。
 - 預設比較三案並由使用者選擇。已指定方向用 `single`。僅在明示授權代選時用 `chooser: "assistant"`。可選案例與配色沿用原本的啟用條件。
+
+## 盤點
+
+`node SKILL/scripts/redesign.mjs inventory` 讀取目前目錄，輸出 JSON。`node SKILL/scripts/redesign.mjs init RUN brief.json` 在新目錄保存範圍、來源摘要與 `inventory.json`。RUN 建議放在已排除版本控制的獨立位置。工作紀錄綁定原目錄，後續命令從同一專案執行。
+
+- 先看設計檔與框架，從 `files[].dependencies` 反查共用元件。掃描限 4,000 個檔案、單檔 2 MiB，略過隱藏目錄、依賴及建置輸出。只取路由、檔名、元件、狀態、資料來源種類和樣式變數等線索。動態路由、別名、權限、遠端資料和未知範圍需再核對。
+- 需要實測時，兩個命令最後可加 `probe.json`。例如 `{"files":["site/index.html","site/ui.css"],"sizes":[[390,844]],"entries":[{"id":"events","role":"operator","path":"site/index.html","fragment":"events","see":["main"]}]}`。也可用本機 `origin` 取代 `files`，格式同[瀏覽器檢查](browser.md)。只載入獲准的本機測試頁，必要時用 `ready` 等待元件。
+- 檢查以新瀏覽器環境開啟，角色名稱只標識測試資料，不會登入。判讀 `runtime.observations` 時需用能辨認該頁面的選擇器。只證明指定尺寸可看到預期內容，互動和真實權限另測。
