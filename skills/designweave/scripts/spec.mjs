@@ -4,7 +4,7 @@ import {ensure,json} from './spec-model.mjs'
 import {initSpec} from './spec-context.mjs'
 import {findLayouts,gallery} from './spec-gallery.mjs'
 import {examples} from './spec-render.mjs'
-import {createProject,checkProject,fromFile,build,update,verify} from './spec-project.mjs'
+import {createProject,checkProject,fromFile,build,update,verify,compare} from './spec-project.mjs'
 
 const usage=`Usage: node spec.mjs
   list [search terms]
@@ -16,6 +16,7 @@ const usage=`Usage: node spec.mjs
   build DIR [--detach-evidence]
   check DIR [--plan PLAN.json]
   verify DIR PLAN.json [--baseline CAPTURE-DIR]
+  diff BEFORE.json AFTER.json
   update DIR SOURCE.json [--apply]`
 
 function options(args){
@@ -35,6 +36,7 @@ export async function main([op,...args]){
   if(op==='list')return findLayouts(args.join(' '))
   if(op==='init'&&args.length)return createProject(args[0],await initSpec(options(args.slice(1))))
   if(op==='create'&&args.length===2)return createProject(args[1],await fromFile(args[0]))
+  if(op==='diff'&&args.length===2)return compare(await fromFile(args[0]),await fromFile(args[1]))
   if(op==='build'&&(args.length===1||args.length===2&&args[1]==='--detach-evidence'))return build(args[0],args.length===2)
   if(op==='check'&&(args.length===1||args.length===3&&args[1]==='--plan'))return checkProject(args[0],args[2])
   if(op==='verify'&&(args.length===2||args.length===4&&args[2]==='--baseline'))return verify(args[0],args[1],args[3])

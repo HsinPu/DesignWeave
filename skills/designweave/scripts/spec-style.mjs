@@ -110,6 +110,9 @@ dd{white-space:pre-wrap}
 .copy{white-space:pre-wrap}
 .proof{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:.91rem}
 .proof li{margin-block:12px}.proof ul{padding-left:1.2rem}
+.revision{padding:16px 0;border-top:1px solid var(--line)}
+.revision summary{cursor:pointer;font-weight:650}
+.revision .facts{grid-template-columns:minmax(96px,24%) 1fr}
 code,pre{font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere}
 pre{padding:16px;background:var(--soft);border-radius:7px;line-height:1.6}
 .tail{margin-top:32px;border-top:1px solid var(--line);padding-top:18px;font-size:.9rem}

@@ -98,7 +98,7 @@ export function browser(){
   document.querySelector('[data-theme-switch]').onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light'}
   const area=document.querySelector('[data-filter]')
   const filters=area?.querySelector('input')
-  const records=[...document.querySelectorAll('.record')]
+  const records=[...document.querySelectorAll('[data-filter] details[data-result]')]
   function showTarget(){
     const el=document.getElementById(location.hash.slice(1))
     if(el?.matches('details')){

@@ -66,6 +66,7 @@ node SKILL/scripts/spec.mjs create source.json docs/spec
 
 - 已有管理檔 `data/build.json` 時先 `check DIR`。來源有未建置修改要先比對，在授權範圍保留或合併。可編輯 `data/spec.json` 後 `build DIR`。其餘 HTML、樣式、索引和管理檔由工具維護。遇手改生成物時先保留內容，必要時用新目錄重建，勿刪除或覆蓋原件。
 - 比較匯出草稿用 `update DIR DRAFT.json`，確定要套用才加 `--apply`。專案 ID 要相同，版本不可倒退。修改已核准規格要升版，待審內容回到 draft 或 review。
+- 兩份來源可用 `diff BEFORE.json AFTER.json` 唯讀比較。依固定 ID 檢查新增、修改、移除和排序，留意已移除條件是否仍有覆蓋。內容變更後，`changelog.html` 會連到 `data/history/` 中的舊來源。只改 JSON 排版不產生新紀錄。同格式的舊專案可先用 `build DIR` 重建，保留使用者編寫的來源。交付公開版前，另以已去識別的來源建立新目錄以避免帶出私有歷史。
 - 僅在使用者要求或專案啟用時，依[案例](cases.md)和[配色](colors.md)查詢。一次找一個動作，複合條件查無結果時拆開核對，保留未命中的部分。不要用類似案例替代未知狀態。`init` 可附 `--case beacon:host-ack --palette deep-tide --theme dark`。`--case` 可重複。既有文件用 `references` 清單（`caseId, version, state, reason`）與 `palette`（`id, version`），核對實際版本、狀態、參考理由與不適用情境。色票只改文件，案例和配色均不構成驗收。
 
 ## 實測與限制

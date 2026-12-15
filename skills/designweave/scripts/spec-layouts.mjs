@@ -121,13 +121,19 @@ export function interact(){
   const download=editor.querySelector('[data-export]')
   const current=()=>draft.requirements.find(r=>r.id===choose.value)
   const summary=editor.querySelector('[data-dirty]')
+  const next=original.version.split('.').map(Number)
+  let carry=true
+  for(let i=2;i>=0&&carry;i--){
+    if(next[i]<99999999){next[i]++;carry=false}else next[i]=0
+  }
   function sync(){
     const r=current()
     for(const out of editor.querySelectorAll('[data-out]'))out.textContent=r[out.dataset.out]
     const dirty=draft.requirements.filter((item,i)=>JSON.stringify(item)!==JSON.stringify(original.requirements[i]))
     const invalid=draft.requirements.filter(item=>!item.title.trim()||!item.rule.trim())
     summary.textContent=invalid.length?'請填寫 '+invalid.map(r=>r.id).join('、')+' 的名稱與行為。':'已修改 '+dirty.length+' 條，尚未套用至原始文件。'
-    download.disabled=!!invalid.length||!dirty.length
+    if(carry)summary.textContent='版本已達上限，請先建立新的文件系列。'
+    download.disabled=carry||!!invalid.length||!dirty.length
     const preview=editor.querySelector('[data-edits]')
     preview.replaceChildren()
     for(const item of draft.requirements){
@@ -163,9 +169,7 @@ export function interact(){
     load()
   }
   download.onclick=()=>{
-    const numbers=original.version.split('.').map(Number)
-    numbers[2]++
-    const output={...draft,phase:'draft',version:numbers.join('.')}
+    const output={...draft,phase:'draft',version:next.join('.')}
     const url=URL.createObjectURL(new Blob([JSON.stringify(output,null,2)+'\n'],{type:'application/json'}))
     const link=document.createElement('a')
     link.download=original.id+'-draft.json'
