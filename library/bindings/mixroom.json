@@ -3,7 +3,7 @@
   "caseId": "mixroom",
   "caseVersion": "1.0.0",
   "source": "dc88ed9c289792028f26815ca2f82f860fff0ad5208dbca3b667a71b2f09fea7",
-  "bindingVersion": "1.0.0",
+  "bindingVersion": "1.1.0",
   "states": [
     "start",
     "solo-track",
@@ -11,24 +11,298 @@
     "mix-scene",
     "mix-wav"
   ],
-  "tier": "partial",
-  "scope": "混音匯出的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
-  "protected": [
-    "img",
-    "video",
-    "canvas",
-    ".plate"
-  ],
+  "tier": "full",
+  "scope": "四軌混音、聲像、推桿、電平、獨聽、步進節拍、快照及輸出。保留音訊資料和取樣設定。",
+  "protected": [],
   "anchors": [
     {
       "selector": "main",
       "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "count": 1
     }
   ],
-  "variables": {},
+  "variables": {
+    "--bg": "surface.page",
+    "--panel": "surface.panel",
+    "--ink": "text.body",
+    "--muted": "text.muted",
+    "--line": "border.subtle",
+    "--accent": "text.link",
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body"
+  },
   "components": [
     {
-      "selector": ".accent,.export",
+      "selector": ":root",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "body",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-page]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "header",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "[data-nav]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-nav] a[aria-current],[data-nav] a:hover",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": "button[data-menu]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "footer",
+      "style": {
+        "color": "text.muted",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body",
+        "border-color": "border.control",
+        "caret-color": "text.link"
+      }
+    },
+    {
+      "selector": "input,progress,meter",
+      "style": {
+        "accent-color": "action.fill"
+      }
+    },
+    {
+      "selector": "input[type=checkbox],input[type=radio],input[type=range],input[type=color]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button",
+      "style": {
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button[aria-pressed=\"true\"]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".desk,aside,#banks article,button:not([data-menu])",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": ".channel",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "#lcd",
+      "style": {
+        "background-color": "status.success.bg",
+        "color": "status.success.fg",
+        "border-color": "status.success.mark"
+      }
+    },
+    {
+      "selector": "#heard,.page small,.legend b",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": ".legend,.ticks,h1 i",
+      "style": {
+        "color": "text.muted"
+      }
+    },
+    {
+      "selector": "#stop i",
+      "style": {
+        "background-color": "text.body"
+      }
+    },
+    {
+      "selector": ".knob",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".knob::before",
+      "style": {
+        "background-color": "text.body"
+      }
+    },
+    {
+      "selector": ".trace,#masterScope,#wave",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "chart.cat.1",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "#ch0 .trace",
+      "style": {
+        "color": "chart.cat.1"
+      }
+    },
+    {
+      "selector": "#ch0 h2",
+      "style": {
+        "border-color": "chart.cat.1"
+      }
+    },
+    {
+      "selector": "#steps article:nth-child(1) button[aria-pressed=true]",
+      "style": {
+        "border-color": "chart.cat.1"
+      }
+    },
+    {
+      "selector": "#ch1 .trace",
+      "style": {
+        "color": "chart.cat.2"
+      }
+    },
+    {
+      "selector": "#ch1 h2",
+      "style": {
+        "border-color": "chart.cat.2"
+      }
+    },
+    {
+      "selector": "#steps article:nth-child(2) button[aria-pressed=true]",
+      "style": {
+        "border-color": "chart.cat.2"
+      }
+    },
+    {
+      "selector": "#ch2 .trace",
+      "style": {
+        "color": "chart.cat.3"
+      }
+    },
+    {
+      "selector": "#ch2 h2",
+      "style": {
+        "border-color": "chart.cat.3"
+      }
+    },
+    {
+      "selector": "#steps article:nth-child(3) button[aria-pressed=true]",
+      "style": {
+        "border-color": "chart.cat.3"
+      }
+    },
+    {
+      "selector": "#ch3 .trace",
+      "style": {
+        "color": "chart.cat.4"
+      }
+    },
+    {
+      "selector": "#ch3 h2",
+      "style": {
+        "border-color": "chart.cat.4"
+      }
+    },
+    {
+      "selector": "#steps article:nth-child(4) button[aria-pressed=true]",
+      "style": {
+        "border-color": "chart.cat.4"
+      }
+    },
+    {
+      "selector": ".meter",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".keys .solo[aria-pressed=true]",
+      "style": {
+        "background-color": "status.warning.bg",
+        "color": "status.warning.fg",
+        "border-color": "status.warning.mark"
+      }
+    },
+    {
+      "selector": ".keys .mute[aria-pressed=true]",
+      "style": {
+        "background-color": "status.danger.bg",
+        "color": "status.danger.fg",
+        "border-color": "status.danger.mark"
+      }
+    },
+    {
+      "selector": "#steps button[aria-pressed=true]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "#settings",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "#play,.accent,.export",
       "style": {
         "background-color": "action.fill",
         "color": "action.on-fill",
@@ -36,30 +310,19 @@
       }
     },
     {
-      "selector": ":is(.accent,.export):hover",
+      "selector": ":is(#play,.accent,.export):hover",
       "style": {
-        "background-color": "action.hover"
+        "background-color": "action.hover",
+        "color": "action.on-fill",
+        "border-color": "action.hover"
       }
     },
     {
-      "selector": ":is(.accent,.export):active",
+      "selector": ":is(#play,.accent,.export):active",
       "style": {
-        "background-color": "action.pressed"
-      }
-    },
-    {
-      "selector": ":is(.accent,.export):disabled",
-      "style": {
-        "background-color": "action.disabled",
-        "color": "action.on-disabled"
-      }
-    },
-    {
-      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
-      "style": {
-        "background-color": "surface.panel",
-        "border-color": "border.control",
-        "color": "text.body"
+        "background-color": "action.pressed",
+        "color": "action.on-fill",
+        "border-color": "action.pressed"
       }
     }
   ],

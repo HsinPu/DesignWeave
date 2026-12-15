@@ -69,6 +69,21 @@ try {
       document.querySelectorAll('[style*="--dw-portion"]').length]
   },one)
   assert.deepEqual(reset,[false,false,0])
+  const notes=await json('library/site-colors/noteboard/coverage.json')
+  const board=await b.newPage(contextOptions)
+  await board.goto(pathToFileURL(resolve(base,'sites/noteboard/preview.html')).href)
+  await board.evaluate(()=>{
+    const preview=window.dwPreview
+    window.dwPreview={...preview,apply(msg){
+      const result=preview.apply(msg)
+      // Even a valid token is wrong when the user chose the paper.
+      document.querySelector('.note').style.setProperty('background-color',msg.values['surface.panel'],'important')
+      return result
+    }}
+  })
+  const [note]=await board.evaluate(auditBatch,{...params,profile:notes,protect:[],target:'route/home'})
+  assert.ok(note.failures.some(s=>s.includes('changed authored ink or paper')))
+  console.log('Theme overwriting user-selected paper rejected.')
   console.log('Invisible route, moved pin and invalid chart data rejected.')
   console.log('Control passed. Incorrect page color, changed art, lost focus, missing components and removed route rejected.')
 }finally{await b.close()}

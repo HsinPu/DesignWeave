@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "caseId": "lumos",
+  "caseVersion": "1.0.0",
+  "source": "a25d3c7b6adaee282324a58db5473815c9895764df77c1c76c944d01c3b14168",
+  "bindingHash": "5c70ca40756ad700cf9cfb4dad82ac739d1650d604c3dc73abe59d8beed627db",
+  "phase": "F6",
+  "priority": "blackout",
+  "routes": [
+    "home",
+    "cues",
+    "run",
+    "patch"
+  ],
+  "states": {
+    "start": "home",
+    "light-scene": "home",
+    "light-cue": "home",
+    "blackout": "home"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"cues\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/cues",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"run\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/run",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"patch\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/patch",
+      "count": 1
+    },
+    {
+      "selector": "#level",
+      "property": "color",
+      "role": "text.link",
+      "when": "state/blackout",
+      "count": 1
+    },
+    {
+      "selector": "#dark",
+      "property": "backgroundColor",
+      "role": "status.danger.bg",
+      "when": "state/blackout",
+      "count": 1
+    },
+    {
+      "selector": "#faders label",
+      "property": "backgroundColor",
+      "role": "surface.raised",
+      "when": "route/home",
+      "count": 6
+    }
+  ],
+  "preserve": {
+    ".stage svg,.swatch i,#fixtures i": "實際燈束、混光及場景和燈具的色樣。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]",
+      ".scene[aria-pressed=true]"
+    ],
+    "surface": [
+      "#faders label"
+    ],
+    "channel": [
+      "#faders label"
+    ]
+  }
+}

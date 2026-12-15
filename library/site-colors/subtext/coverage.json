@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "caseId": "subtext",
+  "caseVersion": "1.0.1",
+  "source": "9a78ffb0f1d61ed14ff0a3534c6c324661443452a1a3dc99588b5ef8e20fb1ee",
+  "bindingHash": "4290a20d472cde76d365b9fca6472a5b05876e12a55b032bd3cf74c3cc10e928",
+  "phase": "F6",
+  "priority": "caption-overlap",
+  "routes": [
+    "home",
+    "style",
+    "proof",
+    "export"
+  ],
+  "states": {
+    "start": "home",
+    "caption-overlap": "home",
+    "dual-caption": "home",
+    "clip-language": "style",
+    "webvtt-file": "export"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"style\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/style",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"proof\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/proof",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"export\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/export",
+      "count": 1
+    },
+    {
+      "selector": "#message",
+      "property": "color",
+      "role": "status.info.fg",
+      "when": "state/caption-overlap",
+      "count": 1
+    },
+    {
+      "selector": "#track [aria-pressed=true]",
+      "property": "backgroundColor",
+      "role": "surface.selected",
+      "when": "state/caption-overlap",
+      "count": 1
+    },
+    {
+      "selector": "pre",
+      "property": "backgroundColor",
+      "role": "surface.raised",
+      "when": "route/export",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    ".plate": "玻璃影格和作者選取的字幕文字、墨色、字幕襯底與位置。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "keyline": [
+      "#lines [aria-pressed=true],#track [aria-pressed=true]"
+    ]
+  }
+}

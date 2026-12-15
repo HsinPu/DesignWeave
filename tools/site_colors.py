@@ -54,6 +54,18 @@ EFFECTS = {
     'capacity': 'background-image:linear-gradient(90deg,var(--c) var(--pct),var(--dw-surface-page) var(--pct))!important',
     'levels': 'background-image:repeating-linear-gradient(to top,var(--dw-border-subtle) 0 1px,transparent 1px 20%)!important',
     'narrow': 'align-self:flex-start',
+    'unfiltered': 'filter:none!important',
+    'channel': 'border-top-color:var(--hue)!important',
+    'level-meter': ('background-image:repeating-linear-gradient(transparent 0 5px,var(--dw-surface-page) 5px 8px),'
+                    'linear-gradient(var(--dw-status-danger-mark) 10%,var(--dw-status-warning-mark) 10% 32%,'
+                    'var(--dw-status-success-mark) 32%)!important'),
+    'slider': ('background:linear-gradient(var(--dw-text-body) 0 0) center/6px 100% no-repeat,'
+               'repeating-linear-gradient(0deg,var(--dw-border-control) 0 1px,transparent 1px 8px) center/32px 92% no-repeat!important'),
+    # Sticky notes and their ink are authored content. Only the vote counters,
+    # selection, disabled cue and focus rings belong to the surrounding UI.
+    'paper': '--ink:#222522!important',
+    'hue-sample': 'background-color:var(--paper)!important',
+    'vote': 'box-shadow:0 0 0 3px var(--dw-text-body),0 0 0 7px var(--dw-surface-page)!important',
     'slant': 'box-shadow:0 0 0 clamp(10px,1.6vw,24px) var(--dw-surface-panel),3vw 0 0 clamp(10px,1.6vw,24px) var(--dw-surface-panel)!important',
     'daily': 'background-image:linear-gradient(90deg,var(--dw-chart-cat-1) var(--dw-portion),var(--dw-surface-page) 0)!important',
     'goal': 'background-image:linear-gradient(90deg,var(--c) var(--dw-portion),var(--dw-surface-page) 0)!important',

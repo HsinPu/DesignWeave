@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "caseId": "assistant",
+  "caseVersion": "1.1.0",
+  "source": "aa25436a4d6a32190bed208b5373cc219db43020ab1f8957e9889882db3bcded",
+  "bindingHash": "da59daa1038e8a4ef82387d8a89d7d0b75445718b236b60f602f02749a878412",
+  "phase": "F6",
+  "priority": "retrying",
+  "routes": [
+    "home",
+    "library",
+    "tasks",
+    "saved"
+  ],
+  "states": {
+    "start": "home",
+    "stopped": "home",
+    "retrying": "home",
+    "done": "home",
+    "reference": "home",
+    "todo": "tasks",
+    "notebook": "library",
+    "saved": "saved"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"library\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/library",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"tasks\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/tasks",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"saved\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/saved",
+      "count": 1
+    },
+    {
+      "selector": "#status",
+      "property": "color",
+      "role": "status.info.fg",
+      "when": "state/retrying",
+      "count": 1
+    },
+    {
+      "selector": "#stop",
+      "property": "backgroundColor",
+      "role": "status.danger.bg",
+      "when": "state/retrying",
+      "count": 1
+    },
+    {
+      "selector": "form",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "route/home",
+      "count": "positive"
+    }
+  ],
+  "preserve": {},
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "elevation": [
+      "form"
+    ],
+    "keyline": [
+      "button:hover"
+    ]
+  }
+}

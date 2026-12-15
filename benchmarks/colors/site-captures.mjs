@@ -24,7 +24,9 @@ const items=baseline.inventory.filter(i=>catalog.cases[i.id].tier==='full'&&
 assert.ok(items.length&&(!selected||items.length===selected.length))
 const colors=resolveEntry(palette.entries.find(e=>e.id==='deep-tide'))
 const labels={original:'原色',light:'亮色',dark:'深色',restored:'還原'}
-const browser=await chromium.launch()
+// Use complete raster tiles for pixel comparisons. Partial repaints of the
+// same SVG filter can otherwise differ at the edges of unchanged tiles.
+const browser=await chromium.launch({args:['--disable-partial-raster']})
 const tasks=items.flatMap(i=>devices.map(([w,h])=>[i,w,h]))
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 // Native control corners occasionally differ by 1–2 channel levels after
@@ -70,10 +72,18 @@ async function run([item,width,height]){
     await page.goto(url.href)
     await page.evaluate(()=>document.fonts.ready)
     for(const sel of test.see)await step(page,['visible',sel],12000)
+    // Hold the pending retry on its first chunk while saving all four shots.
+    // Normal replay and completion use the original timers in the matrix.
+    const streaming=id==='assistant'&&priority==='retrying'
+    if(streaming){
+      await page.clock.install({time:new Date('2026-04-01T00:00:00Z')})
+      await page.clock.pauseAt(new Date('2026-04-01T00:01:00Z'))
+    }
+    const ready=()=>streaming?page.clock.runFor(38):settle(page)
     for(const action of test.steps.slice(0,state.step))await step(page,action,12000)
     if(state.assert)await step(page,state.assert,12000)
     await page.mouse.move(0,0)
-    await settle(page)
+    await ready()
     const identity=()=>page.evaluate(()=>JSON.stringify([location.hash,scrollX,scrollY,
       [...document.querySelectorAll('*')].indexOf(document.activeElement),document.body.textContent,
       [...document.querySelectorAll('input,select,textarea')].map(e=>[e.value,e.checked,e.disabled]),
@@ -85,19 +95,19 @@ async function run([item,width,height]){
       const val=colors[mode]
       const result=await page.evaluate(({mode,val})=>val?dwPreview.apply({mode,values:val}):dwPreview.clear(),{mode,val})
       assert.ok(result.ok)
-      await settle(page)
+      await ready()
       assert.equal(sha(await identity()),sha(before),id+' '+priority+' '+mode+' content or focus changed')
       const file=id+'-'+width+'-'+mode+'.png'
       const bytes=await page.screenshot({path:dest+'/'+file,animations:'disabled',caret:'hide',fullPage:true})
       // Chromium can move a focused field while it temporarily expands the
       // viewport for a full-page capture. Only undo the capture's own scroll.
       // The assertion above still compares each theme before any adjustment.
-      await settle(page)
+      await ready()
       const [,x,y]=JSON.parse(before)
       await page.evaluate(([x,y])=>{
         if(scrollX!==x||scrollY!==y)scrollTo({left:x,top:y,behavior:'instant'})
       },[x,y])
-      await settle(page)
+      await ready()
       assert.equal(sha(await identity()),sha(before),id+' '+mode+' capture changed page')
       shots[mode]={file,sha256:sha(bytes),bytes:bytes.length}
     }

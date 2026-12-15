@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "caseId": "aurora",
+  "caseVersion": "1.0.0",
+  "source": "2447c20a73c890f269b6e82d6590eab9f941048041256052533f109407079e0c",
+  "bindingHash": "81d6ae1d30436602676b1526f14bab7d42d574df8c0c9457799bea0fdf575c6c",
+  "phase": "F6",
+  "priority": "polar-exposure",
+  "routes": [
+    "home",
+    "nights",
+    "camera",
+    "album"
+  ],
+  "states": {
+    "start": "home",
+    "polar-night": "nights",
+    "polar-exposure": "camera",
+    "polar-frames": "album"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"nights\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/nights",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"camera\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/camera",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"album\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/album",
+      "count": 1
+    },
+    {
+      "selector": "#state",
+      "property": "color",
+      "role": "text.link",
+      "when": "state/polar-exposure",
+      "count": 1
+    },
+    {
+      "selector": ".aurora div",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    "img,.frame,.moon": "夜景影像、記錄曝光的原始濾鏡，以及各夜月相圖。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]",
+      ".alt[aria-pressed=true]"
+    ],
+    "surface": [
+      "header,.aurora div,article"
+    ],
+    "caption": [
+      ".aurora div"
+    ]
+  }
+}

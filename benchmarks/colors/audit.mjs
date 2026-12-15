@@ -72,14 +72,27 @@ export function auditBatch({entries,state,protect,tier,inject,profile,target}){
   }))
   // A form author owns the paper and its printed ink. Still audit contrast
   // and every interactive control. Never silently accept a different value.
-  const authored=new Map((profile?.effects['author-ink']||[]).flatMap(sel=>
-    elements(sel).filter(visible).map(e=>[e,[getComputedStyle(e).backgroundColor,getComputedStyle(e).color]])))
+  const authored=new Map([...(profile?.effects['author-ink']||[]),...(profile?.effects.paper||[])].flatMap(sel=>
+    elements(sel).filter(visible).map(e=>{
+      // The native pressed style masks the current swatch with the UI accent.
+      // Match the editor's actual paper value, including the selected swatch.
+      const paint=getComputedStyle(e)
+      const paper=key==='noteboard'&&e.matches('[data-hue]')?
+        css(e.style.getPropertyValue('--paper').trim()):paint.backgroundColor
+      return [e,[paper,paint.color]]
+    })))
   const swatches=new Map((profile?.effects.swatch||[]).flatMap(sel=>
     elements(sel).filter(visible).map(e=>[e,getComputedStyle(e).backgroundColor])))
   // The path, the plotted region and the data value must stay in sync.
   // Test actual marks on their backing surfaces, independently of text.
-  const chart=profile?.phase==='F5'
+  const wave=profile?.phase==='F6'&&['aircut','mixroom','night-wave'].includes(key)
+  const chart=profile?.phase==='F5'||wave
   const marks=chart?({
+    aircut:[['#tape button:not(.muted) i','backgroundColor','surface.panel'],
+      ['#tape button.muted i','backgroundColor','surface.page'],
+      ['#tape button:hover i,#tape button:focus i','backgroundColor','surface.raised']],
+    mixroom:[['.trace path,#masterScope path,#wave path','stroke','surface.panel']],
+    'night-wave':[['#bars i','backgroundColor','surface.page']],
     renderbay:[['.progress i,#pixels .ok','backgroundColor','surface.page']],
     dispatch:[['#lines polyline','stroke','surface.page'],['#lines polyline','stroke','surface.raised']],
     shiftbook:[['.stat em','backgroundColor','surface.page']],
@@ -93,11 +106,23 @@ export function auditBatch({entries,state,protect,tier,inject,profile,target}){
     habitbox:[['#bars i','backgroundColor','surface.page']],
     cartograph:[['#trail','stroke','surface.page'],['#trail','stroke','surface.panel']]
   }[key]||[]).map(([sel,property,bg,min=3])=>[elements(sel).filter(visible),property,bg,min]):[]
-  const dataNodes=chart?elements('svg [d],svg [transform],svg [cx],svg [x],.progress i,.stat em,.event,#bars a,#bars i,.marker,.pin,.truck,#circle'):[]
+  const dataNodes=wave?elements('#tape button i,.trace path,#masterScope path,#wave path,#bars i'):chart?elements('svg [d],svg [transform],svg [cx],svg [x],.progress i,.stat em,.event,#bars a,#bars i,.marker,.pin,.truck,#circle'):[]
   const dataShape=()=>dataNodes.map(e=>[...['d','transform','cx','cy','x','y'].map(k=>e.getAttribute(k)),
     e.style.width,e.style.height,e.style.left,e.style.top,e.style.getPropertyValue('--pct'),
     e.style.getPropertyValue('--level')].join('|')).join(';')
-  const shape=dataShape(),beforeArt=appearance()
+  const sourcePaint=profile?.phase==='F6'?elements(({
+    lumos:'.stage [data-lamp],.swatch i,#fixtures i',
+    subtext:'.caption',
+    moonmail:'.desk svg *,[data-ink] i',
+    parfum:'[data-band] i',
+    'night-wave':'figure img'
+  })[key]||'[data-dw-asset]').filter(visible):[]
+  const workColors=()=>sourcePaint.map(el=>{
+    const s=getComputedStyle(el)
+    return [s.backgroundColor,s.fill,s.stroke,s.opacity,s.filter,
+      el.matches('.caption')?s.color:'',el.getAttribute('d')].join('|')
+  }).join(';')
+  const originalWork=workColors(),shape=dataShape(),beforeArt=appearance()
   function cell({id,values:v,mode}){
     const failures=new Set(),manual=new Set(),ignore=new Set()
     let pairs=0,minText=Infinity,minUI=Infinity
@@ -130,7 +155,7 @@ export function auditBatch({entries,state,protect,tier,inject,profile,target}){
       if(inject==='art'&&protectedPixels.length)protectedPixels[0].style.filter='invert(1)'
       if(inject==='focus')document.querySelector('a,button')?.focus()
       if(focus!==document.activeElement||baseGeometry!==geometry())failures.add('geometry or focus')
-      if(beforeArt!==appearance())failures.add('protected pixels')
+      if(beforeArt!==appearance()||originalWork!==workColors())failures.add('protected pixels')
       const palette=new Set(Object.values(v).map(css))
       for(const [rule,els] of targets){
         if(!els.length||rule.count!=='positive'&&els.length!==rule.count)failures.add(rule.selector+' expected '+rule.count+' visible')

@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "caseId": "noteboard",
+  "caseVersion": "1.0.0",
+  "source": "e01ef54f8eab6cade266e236316b809b2c8799a2a571fae8b828ac7ee8ad2920",
+  "bindingHash": "d57be376547f3ad9f4888ae711d45206b6c4cb486655f3df201a0223b2a7b260",
+  "phase": "F6",
+  "priority": "sticky-poll",
+  "routes": [
+    "home",
+    "edit",
+    "vote",
+    "summary"
+  ],
+  "states": {
+    "start": "home",
+    "sticky-draft": "edit",
+    "sticky-wall": "home",
+    "sticky-poll": "vote",
+    "sticky-rank": "summary"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"edit\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/edit",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"vote\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/vote",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"summary\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/summary",
+      "count": 1
+    },
+    {
+      "selector": "#balance",
+      "property": "color",
+      "role": "text.link",
+      "when": "state/sticky-poll",
+      "count": 1
+    },
+    {
+      "selector": ".tiles .note[aria-pressed=true] i",
+      "property": "backgroundColor",
+      "role": "action.fill",
+      "when": "state/sticky-poll",
+      "count": 2
+    },
+    {
+      "selector": ".bar",
+      "property": "backgroundColor",
+      "role": "surface.raised",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {},
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "surface": [
+      "body"
+    ],
+    "elevation": [
+      ".bar"
+    ],
+    "paper": [
+      ".note,.note strong,.note span,[data-hue]"
+    ],
+    "author-ink": [
+      "[data-hue]:not([aria-pressed=true])"
+    ],
+    "focus": [
+      "[data-hue][aria-pressed=true]"
+    ],
+    "hue-sample": [
+      "[data-hue]"
+    ],
+    "vote": [
+      ".tiles [aria-pressed=true]"
+    ]
+  }
+}

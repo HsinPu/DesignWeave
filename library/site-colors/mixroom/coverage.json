@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "caseId": "mixroom",
+  "caseVersion": "1.0.0",
+  "source": "dc88ed9c289792028f26815ca2f82f860fff0ad5208dbca3b667a71b2f09fea7",
+  "bindingHash": "f0dccf49f1b1410107ccae4f057bfb34f640fd93f242c1ccd14fbf3b713fba9b",
+  "phase": "F6",
+  "priority": "mix-wav",
+  "routes": [
+    "home",
+    "pattern",
+    "scenes",
+    "bounce"
+  ],
+  "states": {
+    "start": "home",
+    "solo-track": "home",
+    "beat-grid": "pattern",
+    "mix-scene": "scenes",
+    "mix-wav": "bounce"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"pattern\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/pattern",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"scenes\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/scenes",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"bounce\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/bounce",
+      "count": 1
+    },
+    {
+      "selector": "#settings",
+      "property": "color",
+      "role": "text.body",
+      "when": "state/mix-wav",
+      "count": 1
+    },
+    {
+      "selector": "#wave svg path",
+      "property": "stroke",
+      "role": "chart.cat.1",
+      "when": "state/mix-wav",
+      "count": 1
+    },
+    {
+      "selector": "#lcd",
+      "property": "backgroundColor",
+      "role": "status.success.bg",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {},
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]",
+      ".keys [aria-pressed=true],#steps [aria-pressed=true]"
+    ],
+    "surface": [
+      "body,.channel,.knob"
+    ],
+    "unfiltered": [
+      "button,.accent,.export"
+    ],
+    "elevation": [
+      ".desk,.channel"
+    ],
+    "keyline": [
+      ".knob"
+    ],
+    "levels": [
+      "#masterScope,#wave"
+    ],
+    "level-meter": [
+      ".meter i"
+    ],
+    "slider": [
+      ".volume"
+    ]
+  }
+}

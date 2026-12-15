@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "caseId": "takebook",
+  "caseVersion": "1.0.0",
+  "source": "112a761481d5365767c93e1600f70c7a1976c1ba990a4c682c28b46185a37fb1",
+  "bindingHash": "109478e941980d7497883b4a677f7d566dc5d052739c9ce8dc1e5877a9b1fbda",
+  "phase": "F6",
+  "priority": "call-sheet",
+  "routes": [
+    "home",
+    "list",
+    "reel",
+    "sheet"
+  ],
+  "states": {
+    "start": "home",
+    "shot-length": "home",
+    "shot-done": "list",
+    "shot-open": "list",
+    "call-sheet": "sheet"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"list\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/list",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"reel\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/reel",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"sheet\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/sheet",
+      "count": 1
+    },
+    {
+      "selector": "#summary",
+      "property": "color",
+      "role": "text.link",
+      "when": "state/call-sheet",
+      "count": 1
+    },
+    {
+      "selector": "#cards [aria-pressed=true]",
+      "property": "backgroundColor",
+      "role": "surface.selected",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    ".plate": "分鏡原圖和鏡頭裁切。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "surface": [
+      "body"
+    ],
+    "keyline": [
+      "#cards button[aria-pressed=true],#tasks label:has(:checked)"
+    ],
+    "rule": [
+      "aside"
+    ]
+  }
+}

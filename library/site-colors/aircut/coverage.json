@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "caseId": "aircut",
+  "caseVersion": "1.0.0",
+  "source": "9f1327097823618119019a777fa948ebc98192a4a5dc8fbcf7587da644f44d40",
+  "bindingHash": "082333b08a68371906e2088b68a258da9bf089a53098f8bb9986f6fac7478a29",
+  "phase": "F6",
+  "priority": "reorder-talk",
+  "routes": [
+    "home",
+    "order",
+    "notes",
+    "proof"
+  ],
+  "states": {
+    "start": "home",
+    "trim-talk": "home",
+    "reorder-talk": "order",
+    "talk-notes": "proof"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"order\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/order",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"notes\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/notes",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"proof\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/proof",
+      "count": 1
+    },
+    {
+      "selector": "#sequence .item:first-child b",
+      "property": "color",
+      "role": "text.body",
+      "when": "state/reorder-talk",
+      "count": 1
+    },
+    {
+      "selector": "#tape button:first-child i",
+      "property": "backgroundColor",
+      "role": "chart.cat.1",
+      "when": "route/home",
+      "count": "positive"
+    }
+  ],
+  "preserve": {},
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "legible": [
+      "#tape button.muted"
+    ]
+  }
+}

@@ -698,16 +698,364 @@ scenarios.cartograph=async p=>{
   assert.equal(await p.getAttribute('#trail','points'),'144,90 289,199 546,196 650,397')
 }
 
+// Read actual downloads back. The same actions run first against the approved
+// original, then against all four states of the copy. No private media is used.
+async function readExport(p,button,file){
+  const [download]=await Promise.all([p.waitForEvent('download'),p.click(button)])
+  assert.equal(download.suggestedFilename(),file)
+  const pieces=[]
+  for await(const bytes of await download.createReadStream())pieces.push(bytes)
+  assert.equal(await download.failure(),null)
+  await download.delete()
+  return Buffer.concat(pieces)
+}
+const exportsBySite={
+  async subtext(p){
+    await p.click('#next')
+    await p.fill('#start','3')
+    await p.click('#save')
+    assert.match(await p.innerText('#message'),/重疊/)
+    await p.fill('#start','4')
+    await p.fill('#en','Light & glass <2>')
+    await p.fill('#zh','光線沿著玻璃流動。')
+    await p.click('#save')
+    await go(p,'style')
+    await p.selectOption('#lang','en')
+    await p.selectOption('#ink','#ffdf66')
+    await p.selectOption('#place','top')
+    await go(p,'export')
+    return ['#download','glass.vtt',bytes=>{
+      const vtt=bytes.toString('utf8')
+      assert.equal(vtt,'WEBVTT\n\n'+[
+        'Each piece of glass has its own time.','Light &amp; glass &lt;2&gt;',
+        'The workshop falls quiet in the afternoon.','It is only finished when it cools.'
+      ].map((line,i)=>{
+        const stamp=s=>'00:00:'+String(s).padStart(2,'0')+'.000'
+        return stamp(i*4)+' --> '+stamp(i*4+4)+'\n'+line
+      }).join('\n\n')+'\n')
+    }]
+  },
+  async mixroom(p){
+    await p.click('#ch0 .solo')
+    await chartInput(p,'#ch0 .balance',-100)
+    await go(p,'pattern')
+    await p.selectOption('#bpm','120')
+    await p.click('#steps article:first-child .pads button:nth-child(2)')
+    await go(p,'bounce')
+    assert.match(await p.innerText('#tracks'),/鼓組/)
+    return ['#save','midnight-120.wav',bytes=>{
+      assert.equal(bytes.toString('ascii',0,4),'RIFF')
+      assert.equal(bytes.toString('ascii',8,16),'WAVEfmt ')
+      assert.equal(bytes.readUInt16LE(22),2)
+      assert.equal(bytes.readUInt32LE(24),32000)
+      assert.equal(bytes.readUInt16LE(34),16)
+      assert.equal(bytes.length,44+8*32000*4)
+      assert.equal(bytes.readUInt32LE(40),bytes.length-44)
+      let left=0,right=0
+      for(let i=44;i<bytes.length;i+=4){
+        left+=Math.abs(bytes.readInt16LE(i))
+        right+=Math.abs(bytes.readInt16LE(i+2))
+      }
+      assert.ok(left>0)
+      assert.equal(right,0)
+    }]
+  },
+  async moonmail(p){
+    await p.click('#new')
+    await p.click('[data-motif="2"]')
+    await p.click('[data-ink="2"]')
+    await p.click('#keep')
+    await p.click('#book a')
+    assert.equal(await p.innerText('#chosen'),'月兔 · 藍調')
+    const original=await p.locator('#proof svg').evaluate(svg=>new XMLSerializer().serializeToString(svg))
+    return ['#download','moonmail-11.svg',bytes=>{
+      const svg=bytes.toString('utf8')
+      assert.equal(svg,original)
+      for(const text of ['#77d7fb','#081958','#8d72ff','M11','LUNAR POST'])assert.ok(svg.includes(text))
+    }]
+  }
+}
+async function verifyExports(id,p,original=false){
+  const [button,file,check]=await exportsBySite[id](p)
+  const records={}
+  for(const mode of original?['source']:['original','light','dark','restored']){
+    if(!original)await paint(p,mode)
+    const data=await readExport(p,button,file)
+    check(data)
+    records[mode]={file,bytes:data.length,hash:sha(data)}
+  }
+  return records
+}
+scenarios.subtext=async(p,pixels)=>{
+  await p.click('#next')
+  await p.fill('#start','3')
+  await p.click('#save')
+  await paint(p,'dark')
+  assert.match(await p.innerText('#message'),/重疊/)
+  await p.fill('#start','4')
+  await p.fill('#en','Light & glass <2>')
+  await p.click('#save')
+  await go(p,'style')
+  await p.selectOption('#ink','#ffdf66')
+  await p.selectOption('#place','top')
+  await p.selectOption('#lang','en')
+  await pixels('#demo','caption',8)
+  await paint(p,'light')
+  assert.equal(await p.innerText('#demo .caption'),'Light & glass <2>')
+  assert.equal(await p.locator('#demo .caption').evaluate(e=>getComputedStyle(e).color),'rgb(255, 223, 102)')
+  await go(p,'home')
+  await chartData(p,'#track button,#time,#lines span')
+}
+scenarios.aircut=async p=>{
+  await p.click('[data-id="1"]')
+  await paint(p,'dark')
+  assert.equal(await p.innerText('#duration'),'02:06')
+  assert.ok(await p.isVisible('.speech.cut button'))
+  await chartData(p,'#tape button,#tape i,#amount')
+  await go(p,'order')
+  await p.click('#sequence .item:nth-child(2) [data-step="-1"]')
+  await go(p,'notes')
+  await p.locator('#titles input').first().fill('從聲音開始')
+  await paint(p,'light')
+  await go(p,'proof')
+  await chartData(p,'#article h2,#article p')
+  assert.match(await p.innerText('#article'),/^00:00\s*從聲音開始.*00:21/s)
+  assert.doesNotMatch(await p.innerText('#article'),/麥克風/)
+}
+scenarios.lumos=async(p,pixels)=>{
+  await p.click('#quick [data-scene="1"]')
+  await chartInput(p,'[data-fader="4"]',90)
+  await p.click('#save')
+  const beams=()=>p.locator('[data-lamp]').evaluateAll(lights=>lights.map(e=>
+    [getComputedStyle(e).fill,Number(getComputedStyle(e).opacity)]))
+  const levels=()=>p.locator('[data-fader]').evaluateAll(faders=>faders.map(e=>e.valueAsNumber))
+  const lit=await beams(),stops=await levels()
+  assert.equal(lit.length,6)
+  assert.equal(stops[4],90)
+  await pixels('.stage svg','lights',6)
+  await paint(p,'dark')
+  assert.deepEqual(await beams(),lit)
+  await p.click('#dark')
+  await pixels('.stage svg','blackout',6)
+  await paint(p,'light')
+  assert.deepEqual(await levels(),stops)
+  assert.deepEqual(await beams(),lit.map(([color])=>[color,0]))
+  await p.click('#dark')
+  assert.deepEqual(await beams(),lit)
+  await p.click('#quick [data-scene="2"]')
+  assert.deepEqual(await levels(),[0,0,92,98,30,66])
+}
+scenarios.takebook=async(p,pixels)=>{
+  await p.click('#cards button:nth-child(2)')
+  await p.fill('#seconds','7')
+  await p.fill('#note','收起雨傘再進場')
+  await paint(p,'light')
+  await p.click('#shot button.primary')
+  await p.click('aside a[href="#list"]')
+  await p.click('#tasks input[data-id="1"]')
+  await paint(p,'dark')
+  await p.click('#open')
+  assert.equal(await p.locator('#tasks article').count(),3)
+  await go(p,'sheet')
+  assert.match(await p.innerText('#summary'),/1 \/ 4 鏡已拍.*20 秒/)
+  await chartData(p,'#summary,#paper')
+  await go(p,'reel')
+  await chartInput(p,'#scrub',6)
+  await pixels('#frame .plate','storyboard',9)
+  await go(p,'home')
+  await p.click('#cards button:nth-child(2)')
+  assert.equal(await p.inputValue('#note'),'收起雨傘再進場')
+}
+scenarios.mixroom=async p=>{
+  await p.click('#ch0 .solo')
+  await chartInput(p,'#ch0 .balance',-100)
+  await chartInput(p,'#ch2 .volume',29)
+  await chartData(p,'.channel input,.trace path,#masterScope path,#heard')
+  await go(p,'pattern')
+  await p.selectOption('#bpm','120')
+  await p.click('#steps article:first-child .pads button:nth-child(2)')
+  await chartData(p,'.pads button')
+  await go(p,'bounce')
+  await chartData(p,'#tracks,#settings,#wave path')
+  assert.match(await p.innerText('#settings'),/120 BPM.*8 秒.*32 kHz/)
+}
+scenarios.aurora=async(p,pixels)=>{
+  await p.click('#first')
+  await p.click('article:nth-child(2) [data-scene]')
+  await p.click('#lens')
+  await p.selectOption('#iso','1600')
+  for(const t of ['8','2']){
+    await p.selectOption('#time',t)
+    await pixels('#picture','exposure-'+t,9)
+    await paint(p,'dark')
+    assert.equal(await p.innerText('#state'),'ISO 1600 · '+t+' s · '+(t==='8'?'適中':'偏暗'))
+    await p.click('#snap')
+  }
+  await p.click('#open')
+  await paint(p,'light')
+  assert.equal(await p.locator('#frames article').count(),2)
+  const brightness=await p.locator('#frames .frame').evaluateAll(frames=>frames.map(f=>getComputedStyle(f).filter))
+  assert.deepEqual(brightness.sort(),['brightness(0.5)','brightness(1)'])
+}
+scenarios.parfum=async(p,pixels)=>{
+  await pixels('img','perfume',12,[.26,.75,.23,.73])
+  await go(p,'gift')
+  await p.selectOption('#volume','50 ml')
+  await p.click('[data-band="2"]')
+  const ribbon=()=>p.locator('.box').evaluate(e=>getComputedStyle(e,'::before').backgroundColor)
+  assert.equal(await ribbon(),'rgb(64, 93, 78)')
+  await p.fill('#message','送妳一場春天。')
+  await paint(p,'dark')
+  assert.equal(await ribbon(),'rgb(64, 93, 78)')
+  assert.match(await p.innerText('#price'),/3,380/)
+  await p.click('#view')
+  await paint(p,'light')
+  assert.equal(await p.innerText('#words'),'送妳一場春天。')
+  assert.match(await p.innerText('#summary'),/50 ml.*苔綠/)
+}
+scenarios.orbital=async(p,pixels)=>{
+  await pixels('.cover img','headphones',6,[.72,.91,.15,.55])
+  await p.click('#demo')
+  await p.click('[data-profile="1"]')
+  await p.click('#adjust')
+  await chartInput(p,'[data-channel="2"]',65)
+  await chartData(p,'#values,#sliders input')
+  assert.equal(await p.innerText('#sound'),'播放合成音')
+  await p.click('#save')
+  await paint(p,'light')
+  assert.equal(await p.innerText('#memory b'),'90 / 45 / 65 %')
+  assert.equal(await p.evaluate(()=>window.audioStarts),0)
+}
+scenarios['night-wave']=async(p,pixels)=>{
+  await chartInput(p,'#seek',12)
+  await pixels('figure img','cover',9)
+  await paint(p,'dark')
+  assert.equal(await p.getAttribute('#seek','aria-valuetext'),'0:12 / 0:24')
+  await p.click('#next')
+  await chartInput(p,'#volume',0)
+  await pixels('figure img','second-cover',9)
+  assert.equal(await p.evaluate(()=>window.audioStarts),0)
+  await p.click('#play')
+  assert.equal(await p.getAttribute('#play','aria-label'),'暫停')
+  for(const mode of ['dark','light','original']){
+    await paint(p,mode)
+    assert.equal(await p.inputValue('#volume'),'0')
+    assert.equal(await p.innerText('#title'),'Orbit')
+    assert.equal(await p.evaluate(()=>window.audioStarts),1)
+    assert.equal(await p.getAttribute('#play','aria-label'),'暫停')
+  }
+  await p.click('#play')
+  await go(p,'catalog')
+  await p.click('[data-add="0"]')
+  await p.click('[data-add="2"]')
+  await go(p,'queue')
+  await p.click('[data-up="1"]')
+  await paint(p,'dark')
+  assert.match(await p.innerText('#left'),/2 首，共 60 秒/)
+  await p.click('#run')
+  assert.equal(await p.innerText('#dock-title'),'Vesper')
+  const starts=await p.evaluate(()=>window.audioStarts)
+  await paint(p,'light')
+  assert.equal(await p.evaluate(()=>window.audioStarts),starts)
+  await p.click('#skip')
+  assert.equal(await p.innerText('#dock-title'),'Afterglow')
+  await p.click('#mini')
+}
+scenarios.moonmail=async(p,pixels)=>{
+  await p.click('#new')
+  await p.click('[data-motif="2"]')
+  await paint(p,'dark')
+  await p.click('[data-ink="2"]')
+  await pixels('#live svg','stamp',9,[.12,.88,.08,.89])
+  await p.click('#keep')
+  await paint(p,'light')
+  await p.click('#book a')
+  assert.equal(await p.innerText('#chosen'),'月兔 · 藍調')
+}
+scenarios.noteboard=async p=>{
+  await p.click('#add')
+  await p.fill('#idea','開一間靜音放映室')
+  await p.click('[data-hue="1"]')
+  const paper=sel=>p.locator(sel).evaluate(e=>getComputedStyle(e).backgroundColor)
+  const pink='rgb(255, 187, 201)'
+  assert.equal(await paper('#sample .note'),pink)
+  await paint(p,'dark')
+  assert.equal(await paper('#sample .note'),pink)
+  assert.equal(await paper('[data-hue][aria-pressed=true]'),pink)
+  await p.click('#save')
+  await go(p,'vote')
+  for(const i of [3,9,2])await p.click('[data-vote="'+i+'"]')
+  for(const mode of ['light','dark','original']){
+    await paint(p,mode)
+    assert.equal(await paper('[data-vote="9"]'),pink)
+    assert.equal(await p.innerText('#balance'),'剩 0 票')
+    assert.equal(await p.locator('[data-vote]:disabled').count(),7)
+    assert.equal(await paper('[data-vote="0"]'),'rgb(255, 230, 132)')
+  }
+  await paint(p,'dark')
+  await p.click('[data-vote="2"]')
+  assert.equal(await p.innerText('#balance'),'剩 1 票')
+  await p.click('#result')
+  assert.equal(await p.innerText('#rank div:first-child b'),'4 票')
+  assert.match(await p.innerText('#rank'),/開一間靜音放映室/)
+}
+scenarios.assistant=async p=>{
+  await p.clock.install()
+  await p.click('#send')
+  await p.fill('#draft','明天要帶什麼？')
+  await paint(p,'dark')
+  await p.click('#stop')
+  const first=await p.innerText('#reply')
+  await p.clock.runFor(3500)
+  assert.equal(await p.innerText('#reply'),first)
+  assert.equal(await p.isHidden('#source'),true)
+  await p.click('#retry')
+  await paint(p,'light')
+  assert.equal(await p.innerText('#status'),'重新生成中…')
+  await p.clock.runFor(3000)
+  assert.equal(await p.innerText('#status'),'已完成')
+  assert.equal(await p.locator('article').count(),1)
+  assert.equal(await p.inputValue('#draft'),'明天要帶什麼？')
+  await p.click('#source summary')
+  await paint(p,'dark')
+  assert.equal(await p.isVisible('#citation'),true)
+  await p.click('#save')
+  await paint(p,'original')
+  assert.equal(await p.locator('.memo').count(),1)
+  await go(p,'tasks')
+  assert.equal(await p.locator('.task input').count(),2)
+}
+
 const group=batch||candidate
 const cases=baseline.inventory.filter(i=>scenarios[i.id]&&(!group||i.phase===group))
 assert.ok(cases.length)
-const browser=await chromium.launch()
+// Use complete raster tiles for pixel comparisons. Partial repaints of the
+// same SVG filter can otherwise differ at the edges of unchanged tiles.
+const browser=await chromium.launch({args:['--disable-partial-raster']})
 try{
   await mkdir(dest,{recursive:true})
   const failures=[]
   const rows=await pool(cases.flatMap(i=>devices.map(([w,h])=>[i.id,w,h])),2,async ([id,w,h])=>{
+    const url=pathToFileURL(resolve(base,'sites',id,'preview.html')).href
+    const downloads=Object.hasOwn(exportsBySite,id)
+    const files=downloads?await openPage(browser,w,h,async source=>{
+      await source.goto(pathToFileURL(resolve('examples',id,'index.html')).href)
+      return verifyExports(id,source,true)
+    },{acceptDownloads:true}):{}
     return openPage(browser,w,h,async p=>{
-      await p.goto(pathToFileURL(resolve(base,'sites',id,'preview.html')).href)
+      if(['night-wave','orbital'].includes(id)){
+        await p.addInitScript(()=>{
+          window.audioStarts=0
+          for(const type of [AudioBufferSourceNode,OscillatorNode]){
+            const start=type.prototype.start
+            type.prototype.start=function(...args){
+              window.audioStarts++
+              return start.apply(this,args)
+            }
+          }
+        })
+      }
+      await p.goto(url)
       await p.evaluate(()=>document.fonts.ready)
       const art={}
       // Inset excludes UI selection rings, borders and clipping at rounded corners.
@@ -735,13 +1083,22 @@ try{
         }
         art[name]=evidence
       }
-      try{await scenarios[id](p,pixels)}
+      try{
+        await scenarios[id](p,pixels)
+        if(downloads){
+          await p.goto('about:blank')
+          await p.goto(url)
+          Object.assign(files,await verifyExports(id,p))
+          for(const record of Object.values(files))assert.deepEqual(record,files.source)
+        }
+      }
       catch(error){failures.push(id+' '+w+' '+error.message.slice(0,215))}
-      return {id,w,art}
-    })
+      return {id,w,art,files}
+    },{acceptDownloads:downloads})
   })
   if(failures.length)throw new Error(failures.join('\n'))
   await writeFile(dest+'/'+(group||'all')+'.json',
     JSON.stringify({runtime:catalog.runtime,environment:environment(browser),rows},null,2)+'\n')
-  console.log(cases.length,'scenarios in both viewports,',rows.reduce((v,r)=>v+Object.keys(r.art).length,0),'pixel comparisons in four modes')
+  console.log(cases.length,'scenarios in both viewports,',rows.reduce((v,r)=>v+Object.keys(r.art).length,0),'pixel comparisons in four modes,',
+    rows.filter(r=>r.files.source).length,'exports checked against the approved source')
 }finally{await browser.close()}

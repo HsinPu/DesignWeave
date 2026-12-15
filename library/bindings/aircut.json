@@ -3,29 +3,207 @@
   "caseId": "aircut",
   "caseVersion": "1.0.0",
   "source": "9f1327097823618119019a777fa948ebc98192a4a5dc8fbcf7587da644f44d40",
-  "bindingVersion": "1.0.0",
+  "bindingVersion": "1.1.0",
   "states": [
     "start",
     "trim-talk",
     "reorder-talk",
     "talk-notes"
   ],
-  "tier": "partial",
-  "scope": "文字剪輯的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
-  "protected": [
-    "img",
-    "video",
-    "canvas",
-    ".plate"
-  ],
+  "tier": "full",
+  "scope": "音訊波形、逐字稿、剪除、復原、段落編排與試讀。保留發言者、秒數與章節。",
+  "protected": [],
   "anchors": [
     {
       "selector": "main",
       "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "count": 1
     }
   ],
-  "variables": {},
+  "variables": {
+    "--bg": "surface.page",
+    "--panel": "surface.panel",
+    "--ink": "text.body",
+    "--muted": "text.muted",
+    "--line": "border.subtle",
+    "--accent": "text.link",
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body"
+  },
   "components": [
+    {
+      "selector": ":root",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "body",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-page]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "header",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "[data-nav]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-nav] a[aria-current],[data-nav] a:hover",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": "button[data-menu]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "footer",
+      "style": {
+        "color": "text.muted",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body",
+        "border-color": "border.control",
+        "caret-color": "text.link"
+      }
+    },
+    {
+      "selector": "input,progress,meter",
+      "style": {
+        "accent-color": "action.fill"
+      }
+    },
+    {
+      "selector": "input[type=checkbox],input[type=radio],input[type=range],input[type=color]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button",
+      "style": {
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button[aria-pressed=\"true\"]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "#tape,aside",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "#tape button[style*=\"#bc370d\"] i",
+      "style": {
+        "background-color": "chart.cat.1"
+      }
+    },
+    {
+      "selector": ".speech[style*=\"#bc370d\"] b",
+      "style": {
+        "color": "status.info.fg"
+      }
+    },
+    {
+      "selector": "#tape button[style*=\"#2c6354\"] i",
+      "style": {
+        "background-color": "chart.cat.2"
+      }
+    },
+    {
+      "selector": ".speech[style*=\"#2c6354\"] b",
+      "style": {
+        "color": "status.success.fg"
+      }
+    },
+    {
+      "selector": "#tape button.muted i",
+      "style": {
+        "background-color": "border.control"
+      }
+    },
+    {
+      "selector": "#tape button.muted",
+      "style": {
+        "background-color": "surface.page"
+      }
+    },
+    {
+      "selector": "#tape button:hover,#tape button:focus,.speech:focus",
+      "style": {
+        "background-color": "surface.raised"
+      }
+    },
+    {
+      "selector": ".speech.cut button",
+      "style": {
+        "background-color": "status.offline.bg",
+        "color": "status.offline.fg",
+        "border-color": "status.offline.mark"
+      }
+    },
+    {
+      "selector": "#cover",
+      "style": {
+        "background-color": "status.warning.bg",
+        "color": "status.warning.fg",
+        "border-color": "status.warning.mark"
+      }
+    },
+    {
+      "selector": "#cover span",
+      "style": {
+        "color": "status.warning.fg"
+      }
+    },
+    {
+      "selector": "#sequence .item b",
+      "style": {
+        "color": "text.body"
+      }
+    },
     {
       "selector": ".cta,main a[href=\"#home\"]",
       "style": {
@@ -37,28 +215,17 @@
     {
       "selector": ":is(.cta,main a[href=\"#home\"]):hover",
       "style": {
-        "background-color": "action.hover"
+        "background-color": "action.hover",
+        "color": "action.on-fill",
+        "border-color": "action.hover"
       }
     },
     {
       "selector": ":is(.cta,main a[href=\"#home\"]):active",
       "style": {
-        "background-color": "action.pressed"
-      }
-    },
-    {
-      "selector": ":is(.cta,main a[href=\"#home\"]):disabled",
-      "style": {
-        "background-color": "action.disabled",
-        "color": "action.on-disabled"
-      }
-    },
-    {
-      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
-      "style": {
-        "background-color": "surface.panel",
-        "border-color": "border.control",
-        "color": "text.body"
+        "background-color": "action.pressed",
+        "color": "action.on-fill",
+        "border-color": "action.pressed"
       }
     }
   ],

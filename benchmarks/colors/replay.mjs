@@ -30,8 +30,8 @@ export async function pool(items,jobs,run){
   return results
 }
 
-export async function openPage(browser,width,height,callback){
-  const ctx=await browser.newContext({...contextOptions,viewport:{width,height}})
+export async function openPage(browser,width,height,callback,{acceptDownloads=false}={}){
+  const ctx=await browser.newContext({...contextOptions,acceptDownloads,viewport:{width,height}})
   const page=await ctx.newPage()
   page.setDefaultTimeout(12000)
   const errors=[]

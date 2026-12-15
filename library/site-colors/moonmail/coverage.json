@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "caseId": "moonmail",
+  "caseVersion": "1.0.0",
+  "source": "2f3d17f7764e2f635f1ae4b39c5c76598a35c0bb1ba679b08110c0de2e950e11",
+  "bindingHash": "ff62c71c78d0b8b3f3b963df9942e047ff03646fd0673031c3560248616f0730",
+  "phase": "F6",
+  "priority": "stamp-proof",
+  "routes": [
+    "home",
+    "draw",
+    "album",
+    "preview"
+  ],
+  "states": {
+    "start": "home",
+    "stamp-design": "draw",
+    "stamp-album": "album",
+    "stamp-proof": "preview"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"draw\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/draw",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"album\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/album",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"preview\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/preview",
+      "count": 1
+    },
+    {
+      "selector": "#chosen",
+      "property": "color",
+      "role": "text.link",
+      "when": "state/stamp-proof",
+      "count": 1
+    },
+    {
+      "selector": "#proof",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "state/stamp-proof",
+      "count": 1
+    },
+    {
+      "selector": ".cosmos",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    "#cascade svg,.desk svg,#book svg,[data-ink] i": "郵票構圖、油墨色樣以及圖形、文字和售價。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]",
+      ".row button[aria-pressed=true]"
+    ],
+    "surface": [
+      ".cosmos,h1,.tape"
+    ],
+    "grid": [
+      ".desk"
+    ],
+    "rule": [
+      ".cta"
+    ]
+  }
+}

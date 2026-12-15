@@ -3,7 +3,7 @@
   "caseId": "night-wave",
   "caseVersion": "1.1.0",
   "source": "4817eb32389a9282a6622ad3eff10c806872e94844e54fcca73eb8c3a289bb7b",
-  "bindingVersion": "1.0.0",
+  "bindingVersion": "1.1.0",
   "states": [
     "start",
     "seek",
@@ -12,24 +12,201 @@
     "liked",
     "queue"
   ],
-  "tier": "partial",
-  "scope": "試聽播放的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "tier": "full",
+  "scope": "播放台、波形、音量、收藏、曲庫、播放佇列與製作手記。保留封面混色、播放位置和靜音。",
   "protected": [
-    "img",
-    "video",
-    "canvas",
-    ".plate"
+    "figure,.plate"
   ],
   "anchors": [
     {
       "selector": "main",
       "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "count": 1
     }
   ],
-  "variables": {},
+  "variables": {
+    "--muted": "text.muted",
+    "--line": "border.subtle",
+    "--accent": "text.link",
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body"
+  },
   "components": [
     {
-      "selector": "#play,#run,#mini,#heart",
+      "selector": ":root",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "body",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-page]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "header",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "[data-nav]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-nav] a[aria-current],[data-nav] a:hover",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": "button[data-menu]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "footer",
+      "style": {
+        "color": "text.muted",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body",
+        "border-color": "border.control",
+        "caret-color": "text.link"
+      }
+    },
+    {
+      "selector": "input,progress,meter",
+      "style": {
+        "accent-color": "action.fill"
+      }
+    },
+    {
+      "selector": "input[type=checkbox],input[type=radio],input[type=range],input[type=color]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button",
+      "style": {
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button[aria-pressed=\"true\"]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "body",
+      "style": {
+        "--muted": "text.muted"
+      }
+    },
+    {
+      "selector": "body",
+      "style": {
+        "--line": "border.subtle"
+      }
+    },
+    {
+      "selector": "body",
+      "style": {
+        "--accent": "text.link"
+      }
+    },
+    {
+      "selector": ".artist,.room p,.time",
+      "style": {
+        "color": "text.muted"
+      }
+    },
+    {
+      "selector": ".kicker,.link,#dock a,.transport button:not(#play):hover,a:hover",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": "#bars i",
+      "style": {
+        "background-color": "chart.seq.3"
+      }
+    },
+    {
+      "selector": "#bars i.on",
+      "style": {
+        "background-color": "chart.seq.5"
+      }
+    },
+    {
+      "selector": "#dock,.filters button,.record button,#heart",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "#tracks [aria-pressed=true],.filters [aria-pressed=true],.record [aria-pressed=true],#heart[aria-pressed=true]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "#tracks button:not([aria-pressed=true]):hover",
+      "style": {
+        "background-color": "surface.raised"
+      }
+    },
+    {
+      "selector": "#tracks [aria-pressed=true] :is(span,time)",
+      "style": {
+        "color": "text.on-selected"
+      }
+    },
+    {
+      "selector": "#error:not(:empty)",
+      "style": {
+        "background-color": "status.warning.bg",
+        "color": "status.warning.fg",
+        "border-color": "status.warning.mark"
+      }
+    },
+    {
+      "selector": "#play,#run,#mini",
       "style": {
         "background-color": "action.fill",
         "color": "action.on-fill",
@@ -37,30 +214,19 @@
       }
     },
     {
-      "selector": ":is(#play,#run,#mini,#heart):hover",
+      "selector": ":is(#play,#run,#mini):hover",
       "style": {
-        "background-color": "action.hover"
+        "background-color": "action.hover",
+        "color": "action.on-fill",
+        "border-color": "action.hover"
       }
     },
     {
-      "selector": ":is(#play,#run,#mini,#heart):active",
+      "selector": ":is(#play,#run,#mini):active",
       "style": {
-        "background-color": "action.pressed"
-      }
-    },
-    {
-      "selector": ":is(#play,#run,#mini,#heart):disabled",
-      "style": {
-        "background-color": "action.disabled",
-        "color": "action.on-disabled"
-      }
-    },
-    {
-      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
-      "style": {
-        "background-color": "surface.panel",
-        "border-color": "border.control",
-        "color": "text.body"
+        "background-color": "action.pressed",
+        "color": "action.on-fill",
+        "border-color": "action.pressed"
       }
     }
   ],

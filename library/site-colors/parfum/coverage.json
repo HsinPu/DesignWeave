@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "caseId": "parfum",
+  "caseVersion": "1.0.0",
+  "source": "f9acdf1379b8b7f6777e14b103d418b7866496ea370d6cf0eba340b0017c55c5",
+  "bindingHash": "52b671f6f43842d0d904dc2c408c3e5f65455ae9a941a10a5f2e87678c0ec578",
+  "phase": "F6",
+  "priority": "perfume-wrap",
+  "routes": [
+    "home",
+    "notes",
+    "gift",
+    "card"
+  ],
+  "states": {
+    "start": "home",
+    "perfume-notes": "notes",
+    "perfume-wrap": "gift",
+    "perfume-letter": "card"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"notes\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/notes",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"gift\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/gift",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"card\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/card",
+      "count": 1
+    },
+    {
+      "selector": "#price",
+      "property": "color",
+      "role": "text.link",
+      "when": "state/perfume-wrap",
+      "count": 1
+    },
+    {
+      "selector": "[data-band=\"2\"]",
+      "property": "backgroundColor",
+      "role": "surface.selected",
+      "when": "state/perfume-wrap",
+      "count": 1
+    },
+    {
+      "selector": ".story",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "route/home",
+      "count": "positive"
+    }
+  ],
+  "preserve": {
+    "img,[data-band] i": "香水實物和可選的三種緞帶色樣。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]",
+      "[aria-pressed=true]"
+    ],
+    "elevation": [
+      ".box"
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "caseId": "orbital",
+  "caseVersion": "1.0.0",
+  "source": "6753b03ad07a73547157320c047ce32be2b84933fac1d7231b41d570f6e27991",
+  "bindingHash": "ea7fba233c468b9dbf25ccef4283e2fede7067fb210c3cd364418a0e40d82dd5",
+  "phase": "F6",
+  "priority": "acoustic-profiles",
+  "routes": [
+    "home",
+    "listen",
+    "tune",
+    "profiles"
+  ],
+  "states": {
+    "start": "home",
+    "acoustic-demo": "listen",
+    "acoustic-tune": "tune",
+    "acoustic-profiles": "profiles"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"listen\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/listen",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"tune\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/tune",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"profiles\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/profiles",
+      "count": 1
+    },
+    {
+      "selector": "#memory b",
+      "property": "color",
+      "role": "text.body",
+      "when": "state/acoustic-profiles",
+      "count": "positive"
+    },
+    {
+      "selector": ".specs",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    "img": "耳罩金屬表面、指示燈與手機版遮罩。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]",
+      "#tones [aria-pressed=true]"
+    ],
+    "caption": [
+      ".cover>div"
+    ]
+  }
+}

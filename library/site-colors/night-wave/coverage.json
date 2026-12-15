@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "caseId": "night-wave",
+  "caseVersion": "1.1.0",
+  "source": "4817eb32389a9282a6622ad3eff10c806872e94844e54fcca73eb8c3a289bb7b",
+  "bindingHash": "a5b3a6f96283cf4577023090f6ba80f3ff28861325a1ba7b2a2dd67cb3cdf50f",
+  "phase": "F6",
+  "priority": "seek",
+  "routes": [
+    "home",
+    "catalog",
+    "queue",
+    "studio"
+  ],
+  "states": {
+    "start": "home",
+    "seek": "home",
+    "track": "home",
+    "mute": "home",
+    "liked": "catalog",
+    "queue": "queue"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"catalog\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/catalog",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"queue\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/queue",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"studio\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/studio",
+      "count": 1
+    },
+    {
+      "selector": "#seek",
+      "property": "accentColor",
+      "role": "action.fill",
+      "when": "state/seek",
+      "count": 1
+    },
+    {
+      "selector": "#bars .on",
+      "property": "backgroundColor",
+      "role": "chart.seq.5",
+      "when": "state/seek",
+      "count": "positive"
+    },
+    {
+      "selector": "#play",
+      "property": "backgroundColor",
+      "role": "action.fill",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    "figure,.plate": "唱片封面、歌曲色相與 screen 混色底板。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]",
+      "#heart[aria-pressed=true],.filters [aria-pressed=true]"
+    ],
+    "no-shadow": [
+      ".kicker::before"
+    ],
+    "focus": [
+      ".wave:has(:focus-visible)"
+    ]
+  }
+}
