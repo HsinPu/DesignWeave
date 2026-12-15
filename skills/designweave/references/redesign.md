@@ -44,3 +44,12 @@
 `node SKILL/scripts/redesign.mjs baseline RUN` 在 `baseline/執行編號/` 擷取各尺寸的前後畫面，重跑同一計畫核對保護頁，按指定的錯誤動作驗證反例。只有正確版本通過，且每個反例都在預定斷言失敗，才會建立 `baseline.json`。每輪保存獨立紀錄，不覆蓋基準。
 
 若頁面原有缺陷會妨礙必要操作，先記錄現況，把修復和保護流程分開，避免放寬保護條件。`variable` 列出原始像素摘要有變動的格子，須查核字型、時鐘、動畫等差異。檢查 `reference/report.json`、`repeat/report.json` 和 `counter-流程編號/report.json` 的原始結果。缺少目標專案的 Playwright、Chromium 或載入資源時，標出未驗證原因。輸入或版本改變時另建 RUN。
+
+## 設計與比較
+
+從實際使用問題選擇資訊層級、排版、狀態與操作回饋。各案用同一任務、文案、資料及尺寸，提出在版面或操作方式上有意義的差異。先檢查既有共用元件，再處理設計缺口。
+
+1. 按需使用 `node SKILL/scripts/redesign.mjs suggest RUN query.json`。傳入 `{"cases":{"text":"監控 告警"},"colors":{"id":"deep-tide"}}`，只保留已啟用的欄位。遵循[案例](cases.md)與[色彩](colors.md)指引，先去識別，記錄未採用原因。搜尋不到可繼續依原站設計。
+2. 在獲准的獨立目錄寫 `designs.json`。版本 `schemaVersion` 為 1，`findings` 每項填 `problem、basis、target、measure`。`options` 各項填 `id、name、approach、tradeoff、files`。一般為 A、B、C 三案，已指定方向只寫一案。`references` 與 `palette` 選用[規格書](spec.md)相同的版本和狀態欄位。色票只記錄參考，原站元件仍由助手實作。
+3. 將每個已改動檔案的完整內容放在 `designs.json` 同層的 `A/原相對路徑` 等目錄。檔名必須在請求範圍內。靜態站只複製測試清單中的檔案。需編譯時，為原站及每案各開一個已獲准的本機測試服務，在方案填該案獨立的 `origin`。由助手確認服務確實由該案建置，工具不能證明原始碼與執行中的服務相同。
+4. 執行 `node SKILL/scripts/redesign.mjs propose RUN 路徑/designs.json`。檢視輸出的 `index.html`，核對前後、尺寸、受保護頁與未測項。靜態檔只在內容可信時開啟副本。比較頁和副本只供本機使用。產生提案不會自動選定或授權修改。

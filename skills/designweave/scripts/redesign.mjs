@@ -4,6 +4,7 @@ import {input,scope} from './redesign-core.mjs'
 import {inspect,start,openRun} from './redesign-inventory.mjs'
 import {guard} from './redesign-contract.mjs'
 import {baseline} from './redesign-evidence.mjs'
+import {propose,suggest} from './redesign-proposals.mjs'
 
 const usage=`node SKILL/scripts/redesign.mjs
   scope BRIEF.json                  classify intent, no writes
@@ -11,6 +12,8 @@ const usage=`node SKILL/scripts/redesign.mjs
   init RUN BRIEF.json [PROBE.json]  save an inventory in a new work directory
   guard RUN CONTRACT.json          freeze tests, protected outcomes and exclusions
   baseline RUN                     capture, repeat and exercise counterexamples
+  suggest RUN QUERY.json           search enabled local indexes
+  propose RUN DESIGNS.json         compare isolated designs against the baseline
 Use - for a JSON request on stdin.`
 export async function main(args){
   const [cmd,...rest]=args
@@ -18,6 +21,8 @@ export async function main(args){
   if(cmd==='inventory'&&rest.length<=1)return inspect(process.cwd(),rest[0])
   if(cmd==='guard'&&rest.length===2)return guard(await openRun(rest[0]),await input(rest[1]))
   if(cmd==='baseline'&&rest.length===1)return baseline(await openRun(rest[0]))
+  if(cmd==='suggest'&&rest.length===2)return suggest(await openRun(rest[0]),await input(rest[1]))
+  if(cmd==='propose'&&rest.length===2)return propose(await openRun(rest[0]),rest[1])
   if(cmd==='init'&&[2,3].includes(rest.length))return start(rest[0],await input(rest[1]),rest[2])
   if(cmd==='scope'){
     ensure(rest.length===1,usage)

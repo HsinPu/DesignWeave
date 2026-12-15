@@ -59,3 +59,18 @@ export async function captured(t,request=brief,contract=sample()){
   const base=await env.run('baseline',env.work)
   return {...env,base}
 }
+
+export const findings=[{target:'First row',problem:'Ambiguous action',basis:'Same counts',measure:'Check both objects'}]
+export const option=(id='A',files=brief.files)=>({id,files,name:'Layout '+id,approach:'Align by task',tradeoff:'More space'})
+export async function proposals(t,settings={},contract=sample()){
+  const request={...brief,directions:'single',...settings}
+  const env=await captured(t,request,contract)
+  const ids=request.directions==='single'?['A']:['A','B','C']
+  const options=ids.map(id=>option(id,request.files))
+  for(const [i,o] of options.entries()){
+    for(const file of o.files)await env.put('ideas/'+o.id+'/'+file,'button{padding:'+(15+i*4)+'px}')
+  }
+  await env.put('ideas/options.json',{schemaVersion:1,findings,options})
+  const set=await env.run('propose',env.work,'ideas/options.json')
+  return {...env,options,set}
+}
