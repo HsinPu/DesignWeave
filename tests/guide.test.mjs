@@ -8,6 +8,49 @@ import {lookup} from '../skills/designweave/scripts/cases.mjs'
 import {portableIndex} from '../skills/designweave/scripts/colors.mjs'
 import {resolveEntry} from '../skills/designweave/scripts/color-query.mjs'
 
+async function checkRedesignPreview(page){
+  const lab=page.locator('.lab')
+  await page.focus('#view-list')
+  await page.keyboard.press('ArrowRight')
+  assert.ok(await page.locator('#view-tiles').isChecked())
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('ArrowRight')
+  assert.ok(await page.locator('#state-other').isChecked())
+  const visible=async()=>lab.evaluate(el=>{
+    const shown=(node,selector)=>[...node.querySelectorAll(selector)].filter(n=>n.getClientRects().length)
+    return {
+      views:shown(el,'.scene').map(n=>n.dataset.view),
+      cases:shown(el,'.verdict p').map(n=>n.dataset.case),
+      count:shown(el,'.total strong').map(n=>n.innerText),
+      rows:shown(el,'.unit').map(row=>['.machine strong','.measure strong','.condition','.receipt']
+        .map(selector=>row.querySelector(selector).innerText)),
+      overflow:shown(el,'fieldset,label,.scene,.unit,.measure,.machine,.receipt').some(n=>n.scrollWidth>n.clientWidth+2)
+    }
+  })
+  for(const width of [320,390,1440]){
+    await page.setViewportSize({width,height:900})
+    for(const state of ['start','ack','other','healthy']){
+      await page.check('#state-'+state)
+      for(const view of ['list','tiles','focus']){
+        await page.check('#view-'+view)
+        assert.deepEqual(await visible(),{
+          views:[view],cases:[state],count:[state==='start'?'3':'2'],
+          rows:[
+            ['db-tpe-01','91%',state==='healthy'?'正常':'警告',['ack','healthy'].includes(state)?'已確認':'待確認'],
+            ['jobs-khh-02','93%','警告',state==='other'?'已確認':'待確認'],
+            ['nas-khh-01','—','離線','待確認']
+          ],overflow:false
+        },[width,view,state].join(' '))
+      }
+    }
+  }
+  const selected=await visible()
+  await page.emulateMedia({media:'print'})
+  assert.equal(await lab.locator('.choices').isVisible(),false)
+  assert.deepEqual(await visible(),selected)
+  await page.emulateMedia({media:'screen'})
+}
+
 test('offline planning pages: local links, section navigation and responsive tables',async()=>{
   const browser=await chromium.launch()
   try {
@@ -18,9 +61,17 @@ test('offline planning pages: local links, section navigation and responsive tab
                        'cases/index','cases/catalog','cases/selection','cases/roadmap',
                        'colors/index','colors/model','colors/workflow','colors/roadmap',
                        'site-colors/index','site-colors/architecture','site-colors/coverage','site-colors/roadmap',
-                       'spec/index','spec/architecture','spec/layouts','spec/roadmap']){
+                       'spec/index','spec/architecture','spec/layouts','spec/roadmap',
+                       'redesign/index','redesign/architecture','redesign/preview','redesign/roadmap']){
       const url=pathToFileURL(resolve('docs/planning/'+name+'.html'))
       await page.goto(url.href)
+      if(name.startsWith('redesign/')){
+        assert.equal(await page.locator('aside nav [aria-current=page]').getAttribute('href'),name.split('/')[1]+'.html')
+        assert.match(await page.locator('.status b').innerText(),/開發提案/)
+        if(name==='redesign/preview')await checkRedesignPreview(page)
+      }else{
+        assert.equal(await page.locator('.status a[href$="redesign/index.html"]').count(),1,name)
+      }
       if(name==='cases/selection'){
         const [input,shown]=(await page.locator('pre').allTextContents()).map(v=>JSON.parse(v))
         const out=await lookup(input)

@@ -4,7 +4,7 @@
 
 DesignWeave 是給程式助手使用的前端設計 Skill。它能撰寫離線 HTML 規格書、依現有設計規範建立或修改介面，協助重現操作問題、檢查其他頁面有沒有受到影響，也能只審查、列出證據，或整理專案的 `DESIGN.md`。
 
-**1.35.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html) · [配色系統規劃](docs/planning/colors/index.html) · [整站換色規劃](docs/planning/site-colors/index.html) · [逐案結果](docs/planning/site-colors/coverage.html) · [網頁規格書規劃](docs/planning/spec/index.html)
+**1.35.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html) · [配色系統規劃](docs/planning/colors/index.html) · [整站換色規劃](docs/planning/site-colors/index.html) · [逐案結果](docs/planning/site-colors/coverage.html) · [網頁規格書規劃](docs/planning/spec/index.html) · [既有網站重構提案](docs/planning/redesign/index.html)
 
 [安裝 Skill](#快速開始) · [網頁規格書](#網頁規格書) · [瀏覽網站](#先看風格) · [離線查案例](#離線找設計案例) · [開發與驗證](#開發與驗證)
 
@@ -496,8 +496,10 @@ npm run test:bundle -- dist/DesignWeave-cases-1.6.1.zip
 | 閱讀設計案例庫架構與驗收規劃 | [案例庫架構](docs/planning/cases/index.html) · [案例製作與格式](docs/planning/cases/catalog.html) · [AI 選案試算](docs/planning/cases/selection.html#walkthrough) · [分發與驗收](docs/planning/cases/roadmap.html) · [交付決策](docs/planning/cases/roadmap.html#results) |
 | 配色系統的資料、操作與驗收 | [配色示意](docs/planning/colors/index.html#preview) · [資料模型](docs/planning/colors/model.html) · [搜尋與套用](docs/planning/colors/workflow.html) · [里程碑與驗收](docs/planning/colors/roadmap.html) · [開源參考](docs/research/07-color-systems.md) |
 | 整站換色 | [目標與互動示意](docs/planning/site-colors/index.html) · [換色架構](docs/planning/site-colors/architecture.html) · [65 案移轉結果](docs/planning/site-colors/coverage.html) · [F0 至 F7 驗收](docs/planning/site-colors/roadmap.html) · [1.18.0 基線實測](docs/research/09-site-colors.md) |
+| 網頁規格書 | [目標](docs/planning/spec/index.html) · [架構](docs/planning/spec/architecture.html) · [八種版型](docs/planning/spec/layouts.html) · [開發與驗收](docs/planning/spec/roadmap.html) |
+| 既有網站重構提案 | [目標與範圍](docs/planning/redesign/index.html) · [功能保護條件](docs/planning/redesign/architecture.html#contract) · [比較三案](docs/planning/redesign/preview.html#try) · [R0 至 R9 開發規劃](docs/planning/redesign/roadmap.html#milestones) |
 
-**離線閱讀**　保留完整目錄，以瀏覽器開啟 `docs/planning/index.html`。原版、`cases/` 案例庫、`colors/` 配色及 `site-colors/` 整站換色規劃各四頁，使用本機樣式，不需要伺服器或安裝套件。若 GitHub 顯示 HTML 原始碼，請下載完整儲存庫後在本機開啟。研究頁是 Markdown，可在 GitHub 或支援 Markdown 的編輯器閱讀。
+**離線閱讀**　保留完整目錄，以瀏覽器開啟 `docs/planning/index.html`。六組規劃各四頁，使用本機樣式，不需要伺服器或安裝套件。既有網站重構流程仍在規劃中，切換方案只影響文件示意。若 GitHub 顯示 HTML 原始碼，請下載完整儲存庫後在本機開啟。研究頁是 Markdown，可在 GitHub 或支援 Markdown 的編輯器閱讀。
 
 **配色狀態**　[瀏覽器報告](benchmarks/results/site-colors.json)涵蓋 81 站、382 頁及 391 個操作狀態，逐一測試 120 套配色、兩種明暗模式及兩種尺寸。370,800 格通過，另有 240 格受限於 Filters 原生深色狀態，不能強制切到亮色。配色搜尋開發組 60／60、保留組 59／60。
 

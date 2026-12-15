@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>先保住一條流程，再擴到全站 · DesignWeave 既有網站重構</title>
+<meta name="description" content="第一輪就要能抓出「畫面變了，按鈕也按得動，卻改錯資料」的問題。每批設好驗收與回復點，再決定能否擴大範圍。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="redesign.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="既有網站重構規劃"><a href="index.html"><span>01</span>目標與範圍</a>
+<a href="architecture.html"><span>02</span>架構與保護</a>
+<a href="preview.html"><span>03</span>三種改版提案</a>
+<a href="roadmap.html" aria-current="page"><span>04</span>開發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#milestones">R0 至 R9 開發順序</a>
+<a href="#proof">兩個版本，四張畫面</a>
+<a href="#gates">交付判定</a>
+<a href="#pilot">第一輪如何找出漏測</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header>
+<div class="meta"><span>04 / 04　REDESIGN</span><time datetime="2026-12-15">2026.12.15</time></div>
+<h1>先保住一條流程，再擴到全站</h1>
+<p class="intro">第一輪就要能抓出「畫面變了，按鈕也按得動，卻改錯資料」的問題。每批設好驗收與回復點，再決定能否擴大範圍。</p>
+<div class="status"><b>R0–R9 · 開發提案</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#milestones">R0 至 R9 開發順序</a>
+<a href="#proof">兩個版本，四張畫面</a>
+<a href="#gates">交付判定</a>
+<a href="#pilot">第一輪如何找出漏測</a></nav></details>
+<section id="milestones">
+<h2><span>04.1</span>R0 至 R9 開發順序</h2>
+<p><strong>狀態 · 待開發。</strong> 這份路線規劃以 DesignWeave 1.35.0 為起點。第一輪用 Beacon 的本機副本，驗證同一條告警流程在兩種尺寸的結果。開發時每一階段獨立測試，以英文提交，保留驗收紀錄。</p>
+<table>
+<thead><tr><th scope="col">階段</th><th scope="col">交付內容</th><th scope="col">進到下一階段的條件</th></tr></thead>
+<tbody>
+<tr><th scope="row">R0　界定範圍</th><td data-label="交付內容">確認改版目標、允許改動、受保護項目、角色、可用環境和復原方式。</td><td data-label="進到下一階段的條件">以純審查、只要提案、直接改版和局部修正四種請求測試分流。未授權的路徑與操作保持不動。</td></tr>
+<tr><th scope="row">R1　盤點原站</th><td data-label="交付內容">列出技術框架、路由、元件、頁面狀態、資料來源、相依頁、設計規則和可達性。</td><td data-label="進到下一階段的條件">先核對 Beacon 的四個頁面與直接進入方式。另用具備登入分支與動態路由的測試專案，核對已知清單和未知項。交代哪些只看過程式。</td></tr>
+<tr><th scope="row">R2　建立保護清單</th><td data-label="交付內容">為關鍵任務建立穩定 ID、輸入、操作、完成訊號、結果與不可改動項目。</td><td data-label="進到下一階段的條件">每個關鍵操作都能回到需求和觀察點。確認錯誤主機的反例必須被攔下，即使總數相同。</td></tr>
+<tr><th scope="row">R3　保存基準</th><td data-label="交付內容">在隔離環境記錄同一批資料、畫面、互動結果和執行環境。保留原本正常的相鄰流程。</td><td data-label="進到下一階段的條件">以 390 × 844 和 1440 × 900 重播。基準重跑結果不穩、缺資源或受保護頁既有失敗時，先標明限制並隔離原因。</td></tr>
+<tr><th scope="row">R4　製作可比較的三案</th><td data-label="交付內容">先<a href="architecture.html#diagnosis">診斷設計問題</a>，按授權查案例與配色。每案提供桌面和手機預覽，相同內容可操作。</td><td data-label="進到下一階段的條件">三案都能在隔離副本走完指定任務。列出差異、成本與未測項，沒有關鍵操作錯誤。指定方向的任務可直接製作該案。</td></tr>
+<tr><th scope="row">R5　選案與規格</th><td data-label="交付內容">記錄方案依據、設計規則、允許的差異和仍待確認項，產生 SP-07 規格與分批計畫。</td><td data-label="進到下一階段的條件">每個必要條件連到測試或人工步驟。變更提案後舊選擇會失效。預覽結束仍不改站。</td></tr>
+<tr><th scope="row">R6　小範圍實作</th><td data-label="交付內容">先做一條完整流程。範例從警告篩選、查看主機、確認事件到返回總覽。</td><td data-label="進到下一階段的條件">操作結果符合要求，其他主機與受保護頁無退步。實際演練回復本批，再套回修改並重測。</td></tr>
+<tr><th scope="row">R7　分批擴大</th><td data-label="交付內容">依元件使用範圍分批處理共用導覽、表單、資料表及剩餘路由。逐批比對相依頁。</td><td data-label="進到下一階段的條件">清單內各頁有批次歸屬。不允許漏掉動態入口。模擬中斷、重複執行及其他人同時修改，不得覆寫他人工作。</td></tr>
+<tr><th scope="row">R8　前後驗收報告</th><td data-label="交付內容">配對原站與候選截圖，列出動作差異、例外、功能缺口、測試狀態及回復點。</td><td data-label="進到下一階段的條件">注入錯列、權限差異、重複提交、缺圖與過期證據。報告須正確分類，能離線回查。</td></tr>
+<tr><th scope="row">R9　Skill 整合與交付</th><td data-label="交付內容">整合工作模式、按需載入的指南與工具，更新英繁兩版說明，驗證安裝、升級、回復和移除。</td><td data-label="進到下一階段的條件">從乾淨安裝重現靜態站與既有元件專案。新站、修復、審查、規格書仍可用。交付包不含受測網站、私有素材或原始測試證據。</td></tr>
+</tbody></table>
+<p class="note">R0–R9 是 DesignWeave 的開發順序。使用者重構網站時，依請求採用必要步驟。小修不必經過全站盤點或三案選擇。</p>
+</section>
+<section id="proof">
+<h2><span>04.2</span>兩個版本，四張畫面</h2>
+<p>先固定任務、資料、角色、主題、尺寸與完成訊號。同一個動作在原站和候選各取得操作前、操作後兩張圖。每個尺寸各留一組，不能拿原站手機版與候選桌面版比較。</p>
+<table><caption>預期的報告格式，尚無重構候選的實測成績。</caption>
+<thead><tr><th scope="col">版本</th><th scope="col">操作前</th><th scope="col">操作後</th></tr></thead>
+<tbody>
+<tr><th scope="row">原站基準</th><td data-label="操作前">A0 · 三筆待確認，資料庫與排程主機皆為警告。</td><td data-label="操作後">A1 · 確認資料庫，該列停用，另一列可用。保留訊息和狀態記錄。</td></tr>
+<tr><th scope="row">重構候選</th><td data-label="操作前">B0 · 載入相同資料。與 A0 比對預定的排版改動與未改內容。</td><td data-label="操作後">B1 · 重播同一操作。與 A1 比對目標、讀值、健康、焦點和事件次數。</td></tr>
+</tbody></table>
+<p>報告中每項證據都帶版本、測試計畫摘要、輸入摘要、角色、裝置、瀏覽器版本、步驟與檔案雜湊。由需求連到情境，再開啟對應圖片和可重現步驟。截圖可以指出畫面位置，資料正確性仍要靠斷言與相應的整合測試。</p>
+</section>
+<section id="gates">
+<h2><span>04.3</span>交付判定</h2>
+<h3>怎麼計算通過數</h3>
+<p>盤點後先列出本次承諾的組合。以路由、任務、角色、資料狀態、主題與視窗尺寸識別每格，若約定多種瀏覽器就分開計數。重跑只更新該格本輪的結論，保留舊紀錄。測不到的路由和無法得知總數的部分另列，不能宣稱全站覆蓋。</p>
+<table>
+<thead><tr><th scope="col">狀態</th><th scope="col">判定依據</th><th scope="col">計算方式</th></tr></thead>
+<tbody>
+<tr><th scope="row">通過</th><td data-label="判定依據">同一計畫與有效版本下，所有必要斷言和指定人工檢查均符合，有原始證據。</td><td data-label="計算方式">計入通過數及分母。</td></tr>
+<tr><th scope="row">失敗</th><td data-label="判定依據">動作或資料不符，或受保護畫面退步。註明原有問題或本批新增。</td><td data-label="計算方式">只計入分母。</td></tr>
+<tr><th scope="row">未執行</th><td data-label="判定依據">已排定但尚未開始，例如上游批次失敗。</td><td data-label="計算方式">只計入分母，記錄相依項。</td></tr>
+<tr><th scope="row">未驗證</th><td data-label="判定依據">缺帳號、服務或必要證據，或無法比對兩版。</td><td data-label="計算方式">只計入分母，列出缺少的條件。</td></tr>
+<tr><th scope="row">待重驗</th><td data-label="判定依據">版本、資料、測試或環境已改變，舊紀錄不足以判斷目前的結果。</td><td data-label="計算方式">只計入分母，重跑後才更新。</td></tr>
+<tr><th scope="row">不適用</th><td data-label="判定依據">由需求明確排除，註明原因與依據。例如只支援單一主題。</td><td data-label="計算方式">獨立列出，排除於分母。</td></tr>
+</tbody></table>
+<p>例如承諾兩條流程各測兩個尺寸，共四格。三格通過、一格缺圖，應列為「3 / 4 通過，1 未驗證」。沒有適用項時顯示無適用項。這些是重構報告的判定，不改寫既有規格工具的原始狀態。</p>
+<h3>何時可以繼續</h3>
+<ul>
+<li><strong>立即停止受影響批次。</strong> 操作錯誤對象、權限放寬、資料損失、重複提交或私人內容外洩時，保留去識別證據，隔離影響並依<a href="architecture.html#resume">回復程序</a>處理。</li>
+<li><strong>暫緩擴大。</strong> 主流程無法完成、鍵盤操作受阻、相鄰頁退步或必要結果不明時，先補驗或修復。其他獨立批次仍可進行。</li>
+<li><strong>交付已驗範圍。</strong> 必要組合逐一通過、受保護流程無退步、指定視覺差異已核對，且可還原本批。列出可接受的差異與尚未驗證的站外依賴。僅完成試點時，結論限於試點。</li>
+</ul>
+</section>
+<section id="pilot">
+<h2><span>04.4</span>第一輪如何找出漏測</h2>
+<p>從<a href="architecture.html#contract">逐列保護條件</a>出發，加上故意出錯的副本。原站與核准案例保留原檔，錯誤只放在隔離的測試資料。第一輪要讓正確版本通過，也要證明能辨認指定錯誤。</p>
+<table>
+<thead><tr><th scope="col">測試對象</th><th scope="col">做一次改動</th><th scope="col">預期抓到什麼</th></tr></thead>
+<tbody>
+<tr><th scope="row">靜態監控台</th><td data-label="做一次改動">指定資料庫，改為確認排程主機。另試同一取樣下誤將警告顯示為正常。</td><td data-label="預期抓到什麼">分別回報目標不符、健康狀態不符。兩個反例都剩兩筆。<a href="preview.html#try">查看三案示意</a>。</td></tr>
+<tr><th scope="row">相鄰頁與尺寸</th><td data-label="做一次改動">共用樣式故意改動未授權的趨勢頁或桌面版。</td><td data-label="預期抓到什麼">在指定保護組合看到視窗或幾何差異。手機允許的重排仍要另驗可操作性。</td></tr>
+<tr><th scope="row">既有元件專案</th><td data-label="做一次改動">準備可控資料服務，模擬切換目標後才收到舊回應、連按與失敗重試。</td><td data-label="預期抓到什麼">不覆蓋新目標，失敗可恢復，同一操作不產生重複結果。以專案整合測試核對請求與資料。</td></tr>
+<tr><th scope="row">角色與深層連結</th><td data-label="做一次改動">以不同角色直達受限頁，核對返回、重新整理和原有權限。</td><td data-label="預期抓到什麼">畫面與實際資料存取符合原有合約。只有模擬回應時，正式權限仍標未驗證。</td></tr>
+<tr><th scope="row">交付與重跑</th><td data-label="做一次改動">漏放一張圖、換掉計畫或帶入舊版結果。匯出時加入未授權的來源檔。</td><td data-label="預期抓到什麼">缺圖列未驗證，過期結果列待重驗。匯出拒絕夾帶原始資料，原站及先前紀錄不變。</td></tr>
+</tbody></table>
+<p class="note">整合完成前，以同一份原有測試計畫重跑 <code>check.mjs capture</code> 與 <code>spec.mjs verify</code>，確認舊規格、原有保護條件和證據仍可讀。重新安裝後再跑新站建立及局部修復，避免小任務被迫走完改版流程。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="index.html">目標與範圍 →</a></footer>
+</main>
+</body>
+</html>

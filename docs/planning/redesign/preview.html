@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三種版面，確認同一筆告警 · DesignWeave 既有網站重構</title>
+<meta name="description" content="值班人員要確認 db-tpe-01，並保留其他兩筆。切換版面與情境，觀察相同的待辦數字下，哪一列改變了。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="redesign.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="既有網站重構規劃"><a href="index.html"><span>01</span>目標與範圍</a>
+<a href="architecture.html"><span>02</span>架構與保護</a>
+<a href="preview.html" aria-current="page"><span>03</span>三種改版提案</a>
+<a href="roadmap.html"><span>04</span>開發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#try">比較設計方向</a>
+<a href="#decision">用相同條件挑選方案</a>
+<a href="#reference">核對原站與反例</a>
+<a href="#handoff">選定之後交給誰</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header>
+<div class="meta"><span>03 / 04　REDESIGN</span><time datetime="2026-12-15">2026.12.15</time></div>
+<h1>三種版面，確認同一筆告警</h1>
+<p class="intro">值班人員要確認 db-tpe-01，並保留其他兩筆。切換版面與情境，觀察相同的待辦數字下，哪一列改變了。</p>
+<div class="status"><b>R0–R9 · 開發提案</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#try">比較設計方向</a>
+<a href="#decision">用相同條件挑選方案</a>
+<a href="#reference">核對原站與反例</a>
+<a href="#handoff">選定之後交給誰</a></nav></details>
+<section id="try">
+<h2><span>03.1</span>比較設計方向</h2>
+<div class="lab">
+<div class="choices">
+<fieldset class="directions"><legend>比較版面</legend>
+<label><input type="radio" name="view" id="view-list" checked><span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 4h18v6H3z M3 14h18v6H3z"/><path d="M7 7h1m-1 10h1"/></svg>A　密集清單</span></label>
+<label><input type="radio" name="view" id="view-tiles"><span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v5H3z M14 15h7v5h-7z"/></svg>B　狀態分區</span></label>
+<label><input type="radio" name="view" id="view-focus"><span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 4h18v16H3z M12 5v14 M15 9h3m-3 5h3"/></svg>C　主從檢視</span></label>
+</fieldset>
+<fieldset class="examples"><legend>檢查情境</legend>
+<label><input type="radio" name="scenario" id="state-start"><span>操作前</span></label>
+<label><input type="radio" name="scenario" id="state-ack" checked><span>確認資料庫</span></label>
+<label><input type="radio" name="scenario" id="state-other"><span>誤按排程</span></label>
+<label><input type="radio" name="scenario" id="state-healthy"><span>誤顯示正常</span></label>
+</fieldset>
+</div>
+<p class="fallback">這個瀏覽器會顯示三個版面的起始畫面。下方的判讀表列出全部操作結果。</p>
+<div class="stage">
+<article class="scene list" data-view="list" aria-label="密集清單">
+<div class="barhead"><div><span class="time">17:15 取樣　/　文件示意</span><h3>A　密集清單<small>快速逐列掃描</small></h3></div><div class="total">待確認 <strong><span class="three">3</span><span class="two">2</span></strong> / 3</div></div>
+<div class="units"><div class="unit unit-0" data-host="db-tpe-01">
+<div class="machine"><span class="place">台北　/　資料庫</span><strong>db-tpe-01</strong></div>
+<div class="condition"><span class="normal">正常</span><span class="warn">警告</span></div>
+<div class="measure"><span>記憶體</span><strong>91%</strong><i aria-hidden="true"></i></div>
+<div class="receipt"><span class="pending">待確認</span><span class="done">已確認</span></div>
+</div>
+<div class="unit unit-1" data-host="jobs-khh-02">
+<div class="machine"><span class="place">高雄　/　排程</span><strong>jobs-khh-02</strong></div>
+<div class="condition"><span class="warn">警告</span></div>
+<div class="measure"><span>CPU</span><strong>93%</strong><i aria-hidden="true"></i></div>
+<div class="receipt"><span class="pending">待確認</span><span class="done">已確認</span></div>
+</div>
+<div class="unit unit-2" data-host="nas-khh-01">
+<div class="machine"><span class="place">高雄　/　儲存</span><strong>nas-khh-01</strong></div>
+<div class="condition"><span class="down">離線</span></div>
+<div class="measure"><span>心跳</span><strong>—</strong><i aria-hidden="true"></i></div>
+<div class="receipt"><span class="pending">待確認</span></div>
+</div></div>
+</article>
+<article class="scene tiles" data-view="tiles" aria-label="狀態分區">
+<div class="barhead"><div><span class="time">17:15 取樣　/　文件示意</span><h3>B　狀態分區<small>同時看三台</small></h3></div><div class="total">待確認 <strong><span class="three">3</span><span class="two">2</span></strong> / 3</div></div>
+<div class="units"><div class="unit unit-0" data-host="db-tpe-01">
+<div class="machine"><span class="place">台北　/　資料庫</span><strong>db-tpe-01</strong></div>
+<div class="condition"><span class="normal">正常</span><span class="warn">警告</span></div>
+<div class="measure"><span>記憶體</span><strong>91%</strong><i aria-hidden="true"></i></div>
+<div class="receipt"><span class="pending">待確認</span><span class="done">已確認</span></div>
+</div>
+<div class="unit unit-1" data-host="jobs-khh-02">
+<div class="machine"><span class="place">高雄　/　排程</span><strong>jobs-khh-02</strong></div>
+<div class="condition"><span class="warn">警告</span></div>
+<div class="measure"><span>CPU</span><strong>93%</strong><i aria-hidden="true"></i></div>
+<div class="receipt"><span class="pending">待確認</span><span class="done">已確認</span></div>
+</div>
+<div class="unit unit-2" data-host="nas-khh-01">
+<div class="machine"><span class="place">高雄　/　儲存</span><strong>nas-khh-01</strong></div>
+<div class="condition"><span class="down">離線</span></div>
+<div class="measure"><span>心跳</span><strong>—</strong><i aria-hidden="true"></i></div>
+<div class="receipt"><span class="pending">待確認</span></div>
+</div></div>
+</article>
+<article class="scene focus" data-view="focus" aria-label="主從檢視">
+<div class="barhead"><div><span class="time">17:15 取樣　/　文件示意</span><h3>C　主從檢視<small>核對單一目標</small></h3></div><div class="total">待確認 <strong><span class="three">3</span><span class="two">2</span></strong> / 3</div></div>
+<div class="units"><div class="target"><b>正在核對</b><div class="unit unit-0" data-host="db-tpe-01">
+<div class="machine"><span class="place">台北　/　資料庫</span><strong>db-tpe-01</strong></div>
+<div class="condition"><span class="normal">正常</span><span class="warn">警告</span></div>
+<div class="measure"><span>記憶體</span><strong>91%</strong><i aria-hidden="true"></i></div>
+<div class="receipt"><span class="pending">待確認</span><span class="done">已確認</span></div>
+</div><span class="explain">確認僅標示已讀，健康狀態由取樣決定。</span></div><div class="nearby"><b>其他主機</b><div class="unit unit-1" data-host="jobs-khh-02">
+<div class="machine"><span class="place">高雄　/　排程</span><strong>jobs-khh-02</strong></div>
+<div class="condition"><span class="warn">警告</span></div>
+<div class="measure"><span>CPU</span><strong>93%</strong><i aria-hidden="true"></i></div>
+<div class="receipt"><span class="pending">待確認</span><span class="done">已確認</span></div>
+</div>
+<div class="unit unit-2" data-host="nas-khh-01">
+<div class="machine"><span class="place">高雄　/　儲存</span><strong>nas-khh-01</strong></div>
+<div class="condition"><span class="down">離線</span></div>
+<div class="measure"><span>心跳</span><strong>—</strong><i aria-hidden="true"></i></div>
+<div class="receipt"><span class="pending">待確認</span></div>
+</div></div></div>
+</article>
+</div>
+<div class="verdict">
+<p data-case="start"><b>起點 · 尚未操作</b>三台主機都待確認。試選「確認資料庫」，再改選「誤按排程」。</p>
+<p data-case="ack"><b>符合預期 · 正確對象</b>只有 db-tpe-01 已確認。記憶體 91% 的警告仍在，另兩筆仍待處理。</p>
+<p data-case="other"><b>應攔下 · 確認錯列</b>同樣剩兩筆，已確認的卻是 jobs-khh-02。檢查目標 ID 和另一列的按鈕。</p>
+<p data-case="healthy"><b>應攔下 · 誤改健康狀態</b>資料庫仍在 91%，卻被誤標正常。已讀與健康狀態要分開驗證。</p>
+</div>
+</div>
+<p class="caption">切換只影響這份文件。三個畫面使用相同的示範資料，顯示的是預期與刻意放入的錯誤情境，沒有執行改站、送出告警或核准方案。鍵盤可用 Tab 移到各組，再用方向鍵切換。</p>
+</section>
+<section id="decision">
+<h2><span>03.2</span>用相同條件挑選方案</h2>
+<table>
+<thead><tr><th scope="col">設計方向</th><th scope="col">適合的任務</th><th scope="col">要驗證的代價</th></tr></thead>
+<tbody>
+<tr><th scope="row">A　密集清單</th><td data-label="適合的任務">需要快速掃過多列。主機、告警原因與已讀狀態對齊，方便逐筆比較。</td><td data-label="要驗證的代價">手機重排時，操作是否仍對應同一列？長主機名能否讀完？</td></tr>
+<tr><th scope="row">B　狀態分區</th><td data-label="適合的任務">同時觀察少量重要主機，讓數值與單位貼近主機名稱。</td><td data-label="要驗證的代價">主機增加時會拉長頁面。檢查排序、捲動後的定位和跨區比較成本。</td></tr>
+<tr><th scope="row">C　主從檢視</th><td data-label="適合的任務">先確認目標，再處理單筆事件。主區保留資料庫狀態，旁邊仍可查其餘主機。</td><td data-label="要驗證的代價">切換對象時檢查晚到資料、焦點與返回位置。窄版不可讓其他主機失去入口。</td></tr>
+</tbody></table>
+<p><strong>本例優先試 C。</strong> 若首要問題是錯認目標，先驗證放大當前主機能否降低錯按。若實際工作以巡查大量主機為主，先試 A。這是待驗假設，尚未量測操作時間、偏好或錯誤率。</p>
+<p>正式比較時三案使用同一份內容、同一角色、同一尺寸與同一任務。先排除改錯對象、重複提交、鍵盤無法完成、隱藏必要資訊的方案。其餘比較完成率、步數、錯誤恢復、可讀性和維護成本。沒有實測資料的項目標記待測，不填想像的分數。</p>
+</section>
+<section id="reference">
+<h2><span>03.3</span>核對原站與反例</h2>
+<p>開啟 <a href="../../../examples/beacon/index.html#alerts">Beacon 的異常事件</a>。保持初始取樣，確認資料庫，重新整理後再確認排程主機。觀察主機名稱、警告、按鈕、回饋訊息及數量。<a href="../../../examples/previews/beacon-desktop.webp">桌面</a>和<a href="../../../examples/previews/beacon-mobile.webp">手機</a>預覽是總覽首頁，事件列表需另行開啟。</p>
+<table><caption>原站以 beacon 1.0.0、host-ack 為參考。誤顯示正常是另加的反例。</caption>
+<thead><tr><th scope="col">操作或情境</th><th scope="col">資料庫／排程</th><th scope="col">應如何判讀</th></tr></thead>
+<tbody>
+<tr><th scope="row">原站 · 起點</th><td data-label="資料庫／排程">兩台都可確認。資料庫記憶體 91%，排程 CPU 93%。</td><td data-label="應如何判讀">三筆待確認。兩台有警告，儲存主機離線。</td></tr>
+<tr><th scope="row">原站 · 確認資料庫</th><td data-label="資料庫／排程">只有資料庫按鈕停用，訊息指向 db-tpe-01。</td><td data-label="應如何判讀">剩兩筆。若健康和其他主機保持原值，符合這項需求。</td></tr>
+<tr><th scope="row">原站 · 改按排程</th><td data-label="資料庫／排程">只有排程按鈕停用，訊息指向 jobs-khh-02。</td><td data-label="應如何判讀">同樣剩兩筆。若任務指定資料庫，應判為目標不符。</td></tr>
+<tr><th scope="row">假設故障 · 誤顯示正常</th><td data-label="資料庫／排程">確認的是資料庫，但取樣未變，健康狀態卻被改了。</td><td data-label="應如何判讀">即使主機和筆數都正確，健康狀態仍違反保護條件。</td></tr>
+</tbody></table>
+<p>詳見<a href="../../research/13-spec-case-study.md">兩個監控台的對照實驗</a>和<a href="../../../examples/beacon/app.js">原站判斷邏輯</a>。既有測點只代表示範資料，不能作為重構候選的通過證明。</p>
+</section>
+<section id="handoff">
+<h2><span>03.4</span>選定之後交給誰</h2>
+<p>設計提案需記錄採用方向、內容版本、取捨、保留的原站操作與排除項。使用者已指定或授權代選時，按既定範圍前進。若只要求預覽，停在提案交付。所有方案都違反保護條件時，先修正提案再比較。</p>
+<p>實作後的報告要能依「原站／候選」和「操作前／操作後」查四張同條件畫面，連回測試、規格與批次。這一頁的示意不能充作那四張截圖。詳見<a href="roadmap.html#proof">證據配對規則</a>。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="roadmap.html">開發與驗收 →</a></footer>
+</main>
+</body>
+</html>

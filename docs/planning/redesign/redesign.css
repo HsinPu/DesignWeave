@@ -1,0 +1,138 @@
+/* The planning guide is self-contained. Only the illustrations change. */
+.status b {background:#fff0d1;color:#784706}
+section[id],.trace,.trace div,.lab * {min-width:0}
+.trace {border-block:1px solid var(--line);background:white}
+.trace div {display:grid;grid-template-columns:23% 1fr;gap:16px;padding:14px 18px}
+.trace div+div {border-top:1px solid var(--line)}
+.trace dt {font-weight:700;color:var(--blue)}
+.trace dd {margin:0}
+.caption {color:var(--muted);font-size:15px}
+.lab {padding:clamp(12px,2vw,24px);background:white;border:1px solid #ccd8e6;border-radius:14px;container-type:inline-size}
+.choices {display:none}
+.choices fieldset {margin:0;border:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.choices legend {font-size:14px;font-weight:700;padding:0 0 7px}
+.choices label {display:flex;align-items:center;gap:9px;flex:1;padding:8px 12px;min-height:45px;cursor:pointer;background:#fff;border:1px solid #8196ad;border-radius:7px}
+.choices label:hover {border-color:var(--blue);background:#f1f6fc}
+.choices label:has(:checked) {box-shadow:inset 0 0 0 1px var(--blue);color:#153d9b;background:#e9f0ff;border-color:var(--blue)}
+.choices label:focus-within {outline:3px solid #ae4b04;outline-offset:2px}
+.choices input {margin:0;width:16px;height:16px;flex:none;accent-color:var(--blue)}
+.choices label span {display:flex;align-items:center;gap:8px;line-height:1.45;font-size:15px}
+.choices svg {flex:none}
+.directions label {font-weight:700}
+.stage {display:grid;gap:16px;margin-block:20px 0}
+.scene {--main:#152b42;--sub:#53657d;--border:#d7e1eb;--surface:#fff;--line-bg:#ecf1f8;
+ --warn-bg:#ffe6af;--warn-fg:#724500;--urgent-bg:#fce0e3;--urgent-fg:#932635;
+ --done-fg:#006654;--filled:#b57900;--red:#b13b4c;
+ padding:clamp(14px,3cqi,26px);border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--main);line-height:1.55}
+.scene .barhead {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.scene h3 {display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap;font-size:21px;margin:4px 0 0}
+.scene h3 small {font-size:14px;color:var(--sub);font-weight:400}
+.time {font:600 13px/1.5 var(--mono);color:var(--sub);letter-spacing:.04em}
+.total {font-size:15px;white-space:nowrap;color:var(--sub)}
+.total strong {font:700 30px/1.2 var(--mono);color:var(--main)}
+.unit {display:grid;align-items:center;gap:10px}
+.place,.measure>span {font-size:13px;color:var(--sub);display:block}
+.machine strong {display:block;font:700 17px/1.45 var(--mono);margin-top:3px}
+.condition span {display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:14px;font-weight:700}
+.condition span:before {content:"";display:block;width:6px;height:6px;border-radius:100%;background:currentColor}
+.warn {color:var(--warn-fg);background:var(--warn-bg)}
+.down {color:var(--urgent-fg);background:var(--urgent-bg)}
+.normal {background:#c7f6df;color:#00513b}
+.measure {display:grid;align-items:center;grid-template-columns:auto 1fr;gap:4px 8px}
+.measure strong {justify-self:end;font:700 17px/1.5 var(--mono)}
+.measure i {height:5px;border-radius:4px;grid-column:1/-1;overflow:hidden;background:var(--line-bg)}
+.measure i:before {content:"";display:block;width:91%;height:100%;background:var(--filled)}
+.unit-1 i:before {width:93%}
+.unit-2 i {background:repeating-linear-gradient(105deg,var(--line-bg) 0 5px,transparent 5px 8px)}
+.unit-2 i:before {content:none}
+.receipt {font-size:15px;text-align:right;font-weight:600}
+.done {color:var(--done-fg)}
+.done:before {content:"✓ ";font-weight:700}
+.list {--main:#f6f9ff;--sub:#bacde3;--surface:#152840;--border:#36516f;--line-bg:#405875;
+ --warn-bg:#493913;--warn-fg:#ffda85;--urgent-bg:#542c3d;--urgent-fg:#ffbdc4;--done-fg:#86ebcb;--filled:#ffc55c}
+.list .unit {grid-template-columns:1.2fr .75fr 1fr .72fr;border-top:1px solid var(--border);padding:15px 0}
+.list .unit:last-child {padding-bottom:0}
+.tiles {background:#f2f5fb}
+.tiles .units {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tiles .unit {padding:16px;background:white;border-radius:8px;border:1px solid var(--border);border-top:4px solid var(--filled);grid-template-columns:1fr}
+.tiles .unit-2 {border-top-color:var(--red)}
+.tiles .measure strong {font-size:28px}
+.tiles .receipt {border-top:1px solid var(--border);padding-top:12px;text-align:left}
+.focus .units {display:grid;grid-template-columns:1.08fr 1fr;gap:20px}
+.focus .target {padding:18px;background:#e3f6f0;border-left:4px solid #107160;border-radius:0 8px 8px 0}
+.focus .units b {font-size:14px;color:#126558}
+.focus .target .unit {grid-template-columns:1fr auto;margin:14px 0}
+.focus .target .measure {grid-column:1/-1}
+.focus .target strong {font-size:21px}
+.focus .target .measure strong {font-size:32px}
+.focus .receipt {text-align:left}
+.focus .explain {font-size:14px;color:#32564e}
+.focus .nearby .unit {grid-template-columns:minmax(0,1fr) auto;align-items:end;border-top:1px solid var(--border);padding-top:10px;margin-top:10px}
+.focus .nearby .receipt {text-align:right}
+.verdict p {margin-top:14px;padding:12px 16px;border-left:4px solid var(--blue);background:#edf3fd;font-size:15px}
+.verdict b {display:block;font-size:16px}
+.verdict [data-case=ack] {border-color:#12816c;background:#e3f5f1;color:#154d45}
+.verdict :is([data-case=other],[data-case=healthy]) {border-color:#ac3e2c;color:#7d3020;background:#fff0e9}
+.scene :is(.normal,.done,.two),.verdict p {display:none}
+@supports selector(.lab:has(input:checked)){
+  .choices {display:grid;gap:12px}
+  .fallback,.scene {display:none}
+  .lab:has(#view-list:checked) .list,.lab:has(#view-tiles:checked) .tiles,.lab:has(#view-focus:checked) .focus {display:block}
+  .lab:has(#state-start:checked) [data-case=start],
+  .lab:has(#state-ack:checked) [data-case=ack],
+  .lab:has(#state-other:checked) [data-case=other],
+  .lab:has(#state-healthy:checked) [data-case=healthy] {display:block}
+  .lab:has(#state-healthy:checked) .normal {display:inline-flex}
+  .lab:has(#state-healthy:checked) .unit-0 .warn,
+  .lab:has(#state-other:checked) .unit-1 .pending,
+  .lab:has(:is(#state-ack,#state-healthy):checked) .unit-0 .pending,
+  .lab:has(.examples input:checked:not(#state-start)) .three {display:none}
+  .lab:has(.examples input:checked:not(#state-start)) .two,
+  .lab:has(#state-other:checked) .unit-1 .done,
+  .lab:has(:is(#state-ack,#state-healthy):checked) .unit-0 .done {display:inline}
+}
+@container (max-width:670px){
+  .choices .examples label {flex:1 1 calc(50% - 6px)}
+  .choices .directions label {padding-inline:9px}
+  .directions svg {display:none}
+  .tiles .units,.focus .units {grid-template-columns:1fr}
+  .tiles .unit {grid-template-columns:1fr auto}
+  .tiles .measure,.tiles .receipt {grid-column:1/-1}
+  .tiles .receipt {padding-top:6px}
+  .list .unit {grid-template-columns:1fr auto;gap:8px}
+  .scene .machine strong {font-size:16px}
+  .scene h3 small {flex:1 1 100%}
+}
+@container (max-width:475px){
+  .choices fieldset {gap:7px}
+  .choices label {min-height:43px;padding:7px 9px;gap:6px}
+  .choices .directions label {flex:1 1 100%}
+  .directions svg {display:block}
+  .choices label span {font-size:14px}
+  .scene .barhead {display:grid;gap:7px}
+  .scene .total strong {font-size:21px}
+  .focus .target {padding:12px}
+  .condition span {padding:3px 7px}
+  .scene .measure {gap:2px 6px}
+  .focus .target .measure strong,.tiles .measure strong {font-size:24px}
+  .tiles .unit {padding:10px}
+}
+@container (max-width:242px){
+  .choices .examples label {flex-basis:100%}
+  .focus .target .unit,.focus .nearby .unit,.list .unit,.tiles .unit {grid-template-columns:1fr}
+  .list .receipt,.focus .nearby .receipt {text-align:left}
+}
+@media screen and (max-width:720px){
+  .trace div {grid-template-columns:1fr;gap:4px;padding:12px 14px}
+}
+@media print{
+  #available,#handoff,.lab {break-inside:avoid}
+  .lab {padding:0;border:0}
+  .choices {display:none}
+  .stage {margin:0}
+  .lab .scene {--main:black;--sub:#222;--surface:white;--border:#999;--done-fg:black;border:1px solid #777;background:white;break-inside:avoid}
+  .scene .condition span,.scene .units b,.scene .explain {color:black;background:white}
+  .scene .measure i {display:none}
+  .verdict p,.trace div {break-inside:avoid}
+  .scene .unit {gap:6px}
+}

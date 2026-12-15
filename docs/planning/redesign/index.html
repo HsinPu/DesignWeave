@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>改版後，原本的工作還能完成嗎？ · DesignWeave 既有網站重構</title>
+<meta name="description" content="從一個真實操作出發，先記下哪些結果必須相同，再讓使用者比較版面。每次只替換一段流程，交付能回查的前後證據。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="redesign.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="既有網站重構規劃"><a href="index.html" aria-current="page"><span>01</span>目標與範圍</a>
+<a href="architecture.html"><span>02</span>架構與保護</a>
+<a href="preview.html"><span>03</span>三種改版提案</a>
+<a href="roadmap.html"><span>04</span>開發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#goal">從確認一筆告警開始</a>
+<a href="#scope">先說清楚要改到哪裡</a>
+<a href="#routing">依照請求選擇工作方式</a>
+<a href="#available">1.35.0 已有能力與本次目標</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header>
+<div class="meta"><span>01 / 04　REDESIGN</span><time datetime="2026-12-15">2026.12.15</time></div>
+<h1>改版後，原本的工作還能完成嗎？</h1>
+<p class="intro">從一個真實操作出發，先記下哪些結果必須相同，再讓使用者比較版面。每次只替換一段流程，交付能回查的前後證據。</p>
+<div class="status"><b>R0–R9 · 開發提案</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#goal">從確認一筆告警開始</a>
+<a href="#scope">先說清楚要改到哪裡</a>
+<a href="#routing">依照請求選擇工作方式</a>
+<a href="#available">1.35.0 已有能力與本次目標</a></nav></details>
+<section id="goal">
+<h2><span>01.1</span>從確認一筆告警開始</h2>
+<figure><figcaption>Beacon 示範站　／　已讀與健康狀態分開記錄</figcaption>
+<ol class="flow">
+<li><b>改版前</b><span>三筆待確認。資料庫記憶體 91%，排程主機 CPU 93%，儲存主機離線。</span></li>
+<li><b>指定要改的地方</b><span>讓手機值班人員看清主機與按鈕的關係。只確認資料庫那一筆。</span></li>
+<li><b>比對操作結果</b><span>剩兩筆。資料庫仍有警告，排程主機仍可確認。離線資料維持未知。</span></li>
+</ol></figure>
+<p>只看「剩兩筆」會漏掉按錯主機的情況。<a href="preview.html#try">切換三種改版示意，試一次確認錯列</a>，再看哪一條保護條件會抓到錯誤。</p>
+<div class="readers">
+<a href="architecture.html#contract"><strong>先盤點</strong>記下原站行為、允許變更和必須保留的結果。</a>
+<a href="preview.html#try"><strong>比較方案</strong>同一組資料，試看清單、分區與主從三種版面。</a>
+<a href="roadmap.html#milestones"><strong>安排開發</strong>從 R0 到 R9，查每階段要交什麼、怎麼驗。</a>
+</div>
+</section>
+<section id="scope">
+<h2><span>01.2</span>先說清楚要改到哪裡</h2>
+<p>「幫我重新設計這個專案，保留所有功能」是這次規劃要處理的請求。助手先讀現況，整理可驗證的範圍，列出無法進入的角色和頁面。未指定框架遷移時沿用原技術，缺少原始碼時只交付能查到的現況與提案。</p>
+<table>
+<thead><tr><th scope="col">重構類型</th><th scope="col">允許調整</th><th scope="col">應保留並重測</th></tr></thead>
+<tbody>
+<tr><th scope="row">視覺更新</th><td data-label="允許調整">配色、字體、圖示、間距、明暗樣式。</td><td data-label="應保留並重測">原有文字含義、控制項狀態、提示和焦點。</td></tr>
+<tr><th scope="row">版面重排</th><td data-label="允許調整">導覽、資訊層級、欄位位置與密度。</td><td data-label="應保留並重測">網址、深層連結、瀏覽器返回、已輸入資料。</td></tr>
+<tr><th scope="row">操作流程</th><td data-label="允許調整">表單步驟與操作回饋。先列明允許改變的步數或順序。</td><td data-label="應保留並重測">業務規則、取消、錯誤重試、提交對象與次數。</td></tr>
+<tr><th scope="row">元件整理</th><td data-label="允許調整">拆分重複視圖、統一元件與樣式來源。</td><td data-label="應保留並重測">對外參數、事件及所有已知呼叫處，含未改版頁。</td></tr>
+<tr><th scope="row">響應式修正</th><td data-label="允許調整">只改指定尺寸、容器或縮放時的排版。</td><td data-label="應保留並重測">其他尺寸、鍵盤操作、內容可讀性及長資料。</td></tr>
+<tr><th scope="row">全站改版</th><td data-label="允許調整">依共用元件與關鍵流程分批改造。每批可獨立驗收和撤回。</td><td data-label="應保留並重測">既有 API、權限、資料格式、匯出結果與未納入批次的頁面。</td></tr>
+</tbody></table>
+<p class="note"><strong>範圍界線</strong>　更換框架、移轉資料庫、變更權限、連到正式服務和發布上線均須有對應需求。對已知缺陷記錄原始現象，另外定義修正後的預期，避免把錯誤當成必須保留的行為。</p>
+</section>
+<section id="routing">
+<h2><span>01.3</span>依照請求選擇工作方式</h2>
+<table>
+<thead><tr><th scope="col">使用者的意思</th><th scope="col">第一步</th><th scope="col">停在哪裡</th></tr></thead>
+<tbody>
+<tr><th scope="row">只審查，不改檔</th><td data-label="第一步">檢查會影響任務的問題，附畫面位置、證據與未測範圍。</td><td data-label="停在哪裡">在對話中交付報告。沒有另行授權時不寫入專案或安裝依賴。</td></tr>
+<tr><th scope="row">先做規格或提案</th><td data-label="第一步">將現況、建議、疑問分開，依需求製作離線規格或比較稿。</td><td data-label="停在哪裡">只寫指定文件或預覽。選了方案也不會自動開始改站。</td></tr>
+<tr><th scope="row">直接改版</th><td data-label="第一步">檢查授權範圍和基準。已有明確方案就沿用，獲准代選時按相同條件比較並記下理由。</td><td data-label="停在哪裡">完成已授權的批次並交付證據。若選擇牽涉未決的業務規則，只停下相依部分。</td></tr>
+<tr><th scope="row">只修一個問題</th><td data-label="第一步">重現最早出錯的步驟，定位實際影響範圍。</td><td data-label="停在哪裡">修正並重跑目標和相鄰流程。無須額外製作三份整站設計。</td></tr>
+<tr><th scope="row">建立全新網站</th><td data-label="第一步">沿用建立模式。釐清受眾、內容、操作與風格，按需求查案例與色票。</td><td data-label="停在哪裡">與改版共用設計、規格與驗收方法。新站沒有原站行為可供比對。</td></tr>
+</tbody></table>
+<h3>需求範例</h3>
+<blockquote>用 $designweave 重構目前的監控台。先保留路由、權限、告警確認和資料更新方式，使用案例庫與配色系統比較三種版面。先做預覽，等我選定後再改程式。</blockquote>
+</section>
+<section id="available">
+<h2><span>01.4</span>1.35.0 已有能力與本次目標</h2>
+<p>目前可以<a href="../../../skills/designweave/references/audit.md">唯讀審查</a>、<a href="../../../skills/designweave/references/change.md">局部改版與修復</a>、按需查詢<a href="../../../skills/designweave/references/cases.md">案例</a>和<a href="../../../skills/designweave/references/colors.md">色票</a>，也能產生<a href="../spec/layouts.html">網頁規格書</a>及執行已提供的<a href="../../../skills/designweave/references/browser.md">本機瀏覽器測試</a>。</p>
+<p><strong>這次要補上</strong>　把既有網站盤點、功能保護清單、三案預覽、方案選擇、逐批修改及成對證據串成可中斷與接續的流程。這四頁是開發規劃，尚未加入自動改版指令。</p>
+<p>第一個交付目標是完成「一段改版流程與一段未改流程」的前後比較。後續以逐批清單擴展至全站，交付時列出覆蓋分母、未知範圍、失敗與復原步驟。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="architecture.html">架構與保護 →</a></footer>
+</main>
+</body>
+</html>
