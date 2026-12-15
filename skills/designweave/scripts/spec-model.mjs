@@ -49,7 +49,7 @@ export function validateSpec(s){
   text(s.summary,'summary')
   if(s.owner!==undefined)text(s.owner,'owner',140)
   for(const k of ['goals','audience','exclusions','questions'])list(s[k],k,80).forEach(v=>text(v,k))
-  const ids=new Set()
+  const ids=new Set(['top','main','sections'])
   function rows(key,names,handler){
     return list(s[key],key).map((r,i)=>{
       const at=key+'['+i+']'

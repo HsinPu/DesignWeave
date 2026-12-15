@@ -1,0 +1,117 @@
+// Own only known generated files. data/spec.json is the sole author-editable source.
+import {writeFile,rename,unlink} from 'node:fs/promises'
+import {join,dirname} from 'node:path'
+import {randomUUID} from 'node:crypto'
+import {directory,fresh,readBytes,readJSON,writeNew} from './spec-io.mjs'
+import {ensure,digest,sha,parse,json,validateSpec,gaps} from './spec-model.mjs'
+import {renderSpec} from './spec-render.mjs'
+import {pages} from './spec-view.mjs'
+
+const source='data/spec.json'
+const receipt='data/build.json'
+const outputs=[...Object.keys(pages).map(k=>k+'.html'),'assets/spec.css','assets/spec.js','data/requirements.json','data/acceptance.json']
+const readOutput=path=>readBytes(path,24*1024*1024)
+const hashes=files=>Object.fromEntries(outputs.map(k=>[k,sha(files[k])]))
+const revision=s=>s.version.split('.').reduce((n,v)=>n*100000000n+BigInt(v),0n)
+
+async function produce(s){
+  const files=renderSpec(validateSpec(s))
+  for(const name of outputs)ensure(Buffer.byteLength(files[name])<=24*1024*1024,'Output too large: '+name)
+  const build={schemaVersion:1,source:s,hash:digest(s),files:hashes(files)}
+  files[receipt]=json(build)
+  return files
+}
+export async function openProject(folder){
+  const root=await directory(folder)
+  const previous={}
+  previous[receipt]=await readBytes(join(root,receipt),2*1024*1024)
+  const meta=parse(previous[receipt])
+  ensure(meta?.schemaVersion===1&&meta.hash===digest(validateSpec(meta.source)),'Invalid stored source')
+  previous[source]=await readBytes(join(root,source))
+  const data=validateSpec(parse(previous[source]))
+  ensure(data.id===meta.source.id,'Project ID changed. Create a new project for a different ID.')
+  for(const path of outputs){
+    const bytes=await readOutput(join(root,path))
+    ensure(sha(bytes)===meta.files?.[path],'Edited generated file: '+path+' (preserve it before rebuilding)')
+    previous[path]=bytes
+  }
+  return {root,previous,data,meta}
+}
+function summary(root,s){
+  return {index:join(root,'index.html'),id:s.id,version:s.version,layout:s.layout,example:!!s.example,
+    requirements:s.requirements.length,acceptance:s.acceptance.length,uncovered:gaps(s)}
+}
+export async function createProject(folder,doc){
+  const files=await produce(doc)
+  const root=await fresh(folder)
+  await writeNew(root,files)
+  return summary(root,doc)
+}
+export async function checkProject(folder){
+  const {data,root,meta}=await openProject(folder)
+  ensure(digest(data)===meta.hash,'Source changed. Run build before checking.')
+  const files=await produce(data)
+  ensure(digest(hashes(files))===digest(meta.files),'Output is stale. Run build to refresh.')
+  return {...summary(root,data),consistent:true}
+}
+export async function fromFile(path){return validateSpec(await readJSON(path))}
+async function unchanged(root,name,expected){
+  ensure((await readOutput(join(root,name))).equals(expected),'Concurrent edit: '+name)
+}
+// Validate the whole set before a write. Use exclusive siblings and swap the receipt last.
+// On an ordinary write/rename failure only roll back bytes we still own.
+async function commit({root,previous},files){
+  const changes=Object.keys(files).filter(name=>!previous[name].equals(Buffer.from(files[name])))
+  const pending=new Map(),done=[]
+  try{
+    for(const name of changes){
+      const path=join(root,name+'.'+randomUUID()+'.tmp')
+      await directory(dirname(path))
+      await writeFile(path,files[name],{flag:'wx'})
+      pending.set(name,path)
+    }
+    for(const [name,before] of Object.entries(previous))await unchanged(root,name,before)
+    for(const [name,path] of pending){
+      await unchanged(root,name,previous[name])
+      await rename(path,join(root,name))
+      pending.delete(name)
+      done.push(name)
+    }
+  }catch(error){
+    for(const name of done.reverse()){
+      await unchanged(root,name,Buffer.from(files[name]))
+      const path=join(root,name+'.'+randomUUID()+'.tmp')
+      await writeFile(path,previous[name],{flag:'wx'})
+      await rename(path,join(root,name))
+    }
+    throw error
+  }finally{for(const path of pending.values())await unlink(path)}
+}
+export function compare(before,after){
+  ensure(before.id===after.id,'Different project IDs')
+  const changed=Object.keys({...before,...after}).filter(k=>digest([before[k]])!==digest([after[k]]))
+  return {from:before.version,to:after.version,changed}
+}
+export async function saveProject(open,doc,{replaceSource=false}={}){
+  const {root,meta}=open
+  const delta=compare(meta.source,doc)
+  ensure(revision(doc)>=revision(meta.source),'Version cannot go backwards')
+  if(meta.source.phase==='approved'&&delta.changed.length)
+    ensure(revision(doc)>revision(meta.source),'Change the version of an approved spec')
+  const files=await produce(doc)
+  if(!replaceSource)delete files[source] // retain the author's formatting
+  await commit(open,files)
+  return {...summary(root,doc),delta}
+}
+export async function build(folder){
+  const open=await openProject(folder)
+  return saveProject(open,open.data)
+}
+export async function update(folder,path,apply){
+  const open=await openProject(folder)
+  const doc=await fromFile(path)
+  ensure(digest(open.data)===open.meta.hash,'Unbuilt author edits. Build or reconcile before importing.')
+  const delta=compare(open.data,doc)
+  if(!apply)return {applied:false,delta}
+  return {...await saveProject(open,doc,{replaceSource:true}),applied:true}
+}

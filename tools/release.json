@@ -1,8 +1,8 @@
 {
-  "version": "1.29.0",
+  "version": "1.30.0",
   "skill": {
     "LICENSE": "a8778c5ea5546ad9257ed1f818cc0d52df97a159c9d5ac1492a632f28236eacb",
-    "SKILL.md": "c8044bd8567655b9224093ba24591a36cecce2e71caa51f4f40fdc5f59fee850",
+    "SKILL.md": "764c1a1df853aa62fdfe241f4a7b226f520d28a77fbe8f43c65e32ea4e25f4d4",
     "agents/openai.yaml": "8ef76484a5f0d4bcba92e889c4eecbc35961a9895e492fe602f5d85526ec7ac0",
     "assets/cases-lock.json": "f3d7515ecfebb8a14c52e76c5fe1b4fa155f8888d47cca0dee0056f8c755aad9",
     "assets/cases.json": "005e3ebdb28f527fbfdee70864ba576c6810cf3fb010d27800578d281c718787",
@@ -30,11 +30,12 @@
     "scripts/spec-gallery.mjs": "bbe2b88e4c22e0a6bd6d25b2b3e4af4616a87bb576cce37c0e9083290224720f",
     "scripts/spec-io.mjs": "ca4fe1c20a41a74427b0b6c931fda2b7a8ec7181d551683954ade97b09233a82",
     "scripts/spec-layouts.mjs": "d1147ed1b45a6a46c7cd0f803e062085ceb309aeed02f5c47120fb2de1971049",
-    "scripts/spec-model.mjs": "124f71cd8f5954d876948f5109a18aea0f7e630abf32187d6583aec7014fb083",
+    "scripts/spec-model.mjs": "117787fc3204215f41294a12be2538c046f701ab3c18a4b0357bbfe761f3c831",
+    "scripts/spec-project.mjs": "6b2c1dc3349f8ff3bebc838c8c254b34b35b263e82c24b2abee12834f314e08e",
     "scripts/spec-render.mjs": "ba9c69fd96c98d8742ac6c8f414c2d4970e4d2c3b9a7b4ae7943adecb18e3973",
     "scripts/spec-style.mjs": "2a6db1f16296704328d3fa1812329b7bba0874a0287555c806a424e2f573e3cd",
     "scripts/spec-view.mjs": "4307d79c7babf891c19e76b9dc71055cbd630efdd17c57dd43db3a0994654ae5",
-    "scripts/spec.mjs": "5e11f82350caf4da8f596e0a0c2b8f5c1fa2818e39122fd1ceacf863e18fe232"
+    "scripts/spec.mjs": "95892b4aaddc2a4c6581b9d277ada444c17bd5ad23576ae98dcc52d847114baa"
   },
   "source": [
     ".gitattributes",
@@ -1289,6 +1290,7 @@
     "skills/designweave/scripts/spec-io.mjs",
     "skills/designweave/scripts/spec-layouts.mjs",
     "skills/designweave/scripts/spec-model.mjs",
+    "skills/designweave/scripts/spec-project.mjs",
     "skills/designweave/scripts/spec-render.mjs",
     "skills/designweave/scripts/spec-style.mjs",
     "skills/designweave/scripts/spec-view.mjs",
@@ -1328,6 +1330,7 @@
     "tests/skill.test.mjs",
     "tests/spec-gallery.test.mjs",
     "tests/spec-layouts.test.mjs",
+    "tests/spec-project.test.mjs",
     "tests/spec.test.mjs",
     "tests/test_library.py",
     "tests/test_packs.py",
