@@ -68,12 +68,12 @@ export async function review(ctx,ref,plan=ctx.plan,mode='verify',{tolerant=false
   return {status:summarize(rows.map(r=>r.status)),browser:report.browser??null,platform:report.platform,
     files:report.files||{},rows,ref}
 }
-export async function measure(ctx,path,{plan=ctx.plan,root=ctx.root,baseline,origin}={}){
+export async function measure(ctx,path,{plan=ctx.plan,root=ctx.root,baseline,origin,repeat=false}={}){
   const mode=baseline?'verify':'capture'
   const out=join(ctx.dir,local(path))
   await directory(dirname(out),true)
   const inputs=await fingerprints(ctx,plan.files||[],root)
-  await run(plan,{mode,out,root,driverRoot:ctx.root,origin,baseline})
+  await run(plan,{mode,out,root,driverRoot:ctx.root,origin,baseline,repeat})
   const ref={path,hash:sha(await readBytes(join(out,'report.json'),recordLimit))}
   const checked=await review(ctx,ref,plan,mode)
   await unchanged(ctx,inputs,root)
@@ -97,7 +97,7 @@ export async function baseline(ctx){
   const states=[primary.status]
   let repeat,variable=[]
   if(primary.status==='passed'){
-    repeat=await measure(ctx,folder+'/repeat',{baseline:join(ctx.dir,primary.ref.path)})
+    repeat=await measure(ctx,folder+'/repeat',{baseline:join(ctx.dir,primary.ref.path),repeat:true})
     states.push(repeat.status)
     variable=repeat.rows.filter((r,i)=>phases.some(phase=>primary.rows[i][phase]!==r[phase])).map(r=>r.key)
     for(const flow of ctx.flows.filter(f=>f.counter)){

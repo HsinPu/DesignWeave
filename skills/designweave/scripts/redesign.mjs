@@ -7,6 +7,7 @@ import {baseline} from './redesign-evidence.mjs'
 import {propose,suggest} from './redesign-proposals.mjs'
 import {select} from './redesign-selection.mjs'
 import {edit,authorize,verify,status,recover,annotate} from './redesign-edit.mjs'
+import {report} from './redesign-report.mjs'
 
 const usage=`node SKILL/scripts/redesign.mjs
   scope BRIEF.json                  classify intent, no writes
@@ -23,6 +24,7 @@ const usage=`node SKILL/scripts/redesign.mjs
   review RUN REVIEW.json           record manual outcomes for this verification
   status RUN                       inspect batches, blockers and review coverage
   recover RUN [--write]            inspect or revert an interrupted file change
+  report RUN [--share NEW-FOLDER]  private comparison or anonymous counts only
 Use - for a JSON request on stdin.`
 export async function main(args){
   const [cmd,...rest]=args
@@ -39,6 +41,8 @@ export async function main(args){
   if(cmd==='verify'&&rest.length===1)return verify(await openRun(rest[0]))
   if(cmd==='review'&&rest.length===2)return annotate(await openRun(rest[0]),await input(rest[1]))
   if(cmd==='status'&&rest.length===1)return status(await openRun(rest[0]))
+  if(cmd==='report'&&(rest.length===1||rest.length===3&&rest[1]==='--share'))
+    return report(await openRun(rest[0]),rest[2])
   if(cmd==='recover'&&(rest.length===1||rest.length===2&&rest[1]==='--write'))
     return recover(await openRun(rest[0]),rest[1]==='--write')
   if(cmd==='init'&&[2,3].includes(rest.length))return start(rest[0],await input(rest[1]),rest[2])
@@ -53,7 +57,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
     const result=await main(process.argv.slice(2))
     process.stdout.write(typeof result==='string'?result+'\n':json(result))
     if(result?.status==='failed')process.exitCode=1
-    if(result?.status==='unverified'||result?.status==='stale')process.exitCode=2
+    if(['unverified','stale','pending'].includes(result?.status))process.exitCode=2
   }catch(error){
     console.error('redesign:',error.message)
     process.exitCode=2

@@ -59,6 +59,17 @@ select{width:100%;text-overflow:ellipsis}
 footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);font-size:14px}
 section[id]{scroll-margin-top:12px}
 summary .badge{margin-right:8px}
+#results{margin-top:30px}
+.filters{justify-content:flex-start;gap:12px;margin-bottom:16px}
+.filters label{display:flex;align-items:center;gap:8px;max-width:100%;white-space:nowrap}
+.filters input,.filters button{border:1px solid #82969c;background:white;color:var(--ink);border-radius:7px;min-width:0;padding:8px 12px}
+.filters button{color:#fff;background:var(--green);border-color:var(--green);cursor:pointer}
+.trace{font:14px/1.6 ui-monospace,Consolas,monospace;color:#37576a;margin-top:12px}
+.trace span{font-weight:bold}
+.warn{border-left:3px solid #bc5809;background:#fff3df;padding:10px;color:#774100}
+.evidence h3,.steps{margin:18px 0 10px}
+.steps{background:#f4f7f8}
+main>section+details{margin-top:18px}
 @media(max-width:1120px){.switch{grid-template-columns:1fr auto}.switch fieldset:first-child{grid-column:1/-1}}
 @media(max-width:720px){
   .wrap{width:94%}.cols,.switch{grid-template-columns:1fr}.panel,details{padding:14px}
@@ -67,7 +78,7 @@ summary .badge{margin-right:8px}
 }
 @media print{
   :root{font-size:11pt;background:white}header,.wrap,header p,time,.brand .kind{background:white;color:black}
-  .wrap{width:100%}.switch,footer,.link{display:none}.panel,details{padding:10px}
+  .wrap{width:100%}.switch,footer,.link,.filters{display:none}.panel,details{padding:10px}
   .cols{grid-template-columns:1fr 1fr}figure,summary{break-inside:avoid}h1,h2,h3{break-after:avoid}
   figure img{max-height:155mm;object-fit:contain}
 }

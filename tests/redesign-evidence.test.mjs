@@ -5,6 +5,7 @@ import {readFile,readdir,writeFile} from 'node:fs/promises'
 import {captured,sample,site,brief} from './redesign-helper.mjs'
 import {openRun} from '../skills/designweave/scripts/redesign-inventory.mjs'
 import {baseline,based} from '../skills/designweave/scripts/redesign-evidence.mjs'
+import {run as browserRun} from '../skills/designweave/scripts/check.mjs'
 
 test('baseline captures two sizes twice and proves the same-total counterexample fails at the intended check',async t=>{
   const {base,work,root,run}=await captured(t)
@@ -47,4 +48,17 @@ test('changed fixtures stop capture and a missing resource stays unverified',asy
   await put('site/index.html','changed')
   await assert.rejects(baseline(ctx),/Source changed/)
   assert.ok(!(await readdir(work)).includes('baseline.json'))
+})
+test('a target may change in a candidate but cannot drift during the original repeat',async t=>{
+  const {root,put}=await site(t)
+  const {plan}=sample()
+  plan.sizes=[[390,844]]
+  const out=join(root,'original')
+  assert.equal((await browserRun(plan,{mode:'capture',root,out})).status,'passed')
+  await put('site/ui.css','button{padding:18px}')
+  const repeat=await browserRun(plan,{root,out:join(root,'repeat'),baseline:out,repeat:true})
+  assert.equal(repeat.status,'failed')
+  assert.equal(repeat.cases[0].protected,false)
+  assert.ok(repeat.cases[0].issues.some(i=>i.reason==='protected-image'))
+  assert.equal((await browserRun(plan,{root,out:join(root,'candidate'),baseline:out})).status,'passed')
 })

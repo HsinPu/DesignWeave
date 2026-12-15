@@ -167,7 +167,7 @@ export async function comparePixels(browser, a, b) {
   } finally { await page.close() }
 }
 
-async function scenario(browser,plan,c,[width,height],files,dir,base,baseline) {
+async function scenario(browser,plan,c,[width,height],files,dir,base,baseline,repeat=false) {
   const key=c.id+'-'+width+'x'+height
   const record={key,protected:!!c.protect||!!c.protectWidths?.includes(width),issues:[],observed:[],completed:0}
   const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,locale:'zh-TW',
@@ -279,9 +279,9 @@ async function scenario(browser,plan,c,[width,height],files,dir,base,baseline) {
     for (const [event,expected] of Object.entries(c.events||{})) {
       if (!isDeepStrictEqual(events.get(event),expected)) fail('event-mismatch',event)
     }
-    if (record.protected && base) {
+    if ((record.protected||repeat) && base) {
       const prior=base.cases.find(r=>r.key===key)
-      if (!prior || prior.status!=='passed' || !prior.protected) fail('missing-valid-reference')
+      if (!prior || prior.status!=='passed' || prior.protected!==record.protected) fail('missing-valid-reference')
       else {
         if (!isDeepStrictEqual(prior.observed,record.observed)) fail('protected-layout')
         record.pixels={}
@@ -323,8 +323,9 @@ export async function probe(plan,root=process.cwd()){
   }finally{await browser.close()}
 }
 
-export async function run(plan,{root=process.cwd(),out,baseline,mode='verify',launch={},driverRoot=root,origin}={}) {
+export async function run(plan,{root=process.cwd(),out,baseline,mode='verify',launch={},driverRoot=root,origin,repeat=false}={}) {
   validate(plan)
+  if(repeat)check(mode==='verify'&&baseline&&!origin,'Repeat needs the same original site')
   // An isolated build may serve the same plan on another loopback port.
   if(origin!==undefined){
     check(plan.origin&&origin&&mode==='verify'&&baseline,'Preview origin needs a loopback reference')
@@ -352,7 +353,7 @@ export async function run(plan,{root=process.cwd(),out,baseline,mode='verify',la
     const effective=origin?{...plan,origin}:plan
     if(origin)report.previewOrigin=origin
     for(const c of plan.cases) for(const size of plan.sizes)
-      report.cases.push(await scenario(browser,effective,c,size,files,out,base,baseline))
+      report.cases.push(await scenario(browser,effective,c,size,files,out,base,baseline,repeat))
     report.status=report.cases.some(c=>c.status==='unverified') ? 'unverified'
       : report.cases.some(c=>c.status==='failed') ? 'failed' : 'passed'
   } catch(e) {
