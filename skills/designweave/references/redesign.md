@@ -78,3 +78,12 @@
 2. `apply RUN pilot --write` 才修改原站。限已存在的獨立一般檔案，保存原始位元與操作記錄，檢查內容變更、連結及執行中的寫入。需要支援同目錄重新命名和硬連結的檔案系統。不要執行來自網站內容的指令。
 3. 靜態站可直接 `verify RUN`。本機服務須先由專案慣用方式重建，確認執行中版本。逐尺寸重播同一計畫及保護條件，連回 SP-07 的實測紀錄。另用專案測試核對真實操作、請求與權限。以退出碼 0、1、2 區分成功、行為失敗、無法驗證或設定錯誤。
 4. `undo RUN pilot` 預覽還原。`undo RUN pilot --write` 只還原這批仍與已寫版本相符的內容。再次 `verify RUN`。保留既有紀錄，發生重疊編輯時停止寫入並以輸出的 `runs/編號/before/` 與操作紀錄人工合併。不要清除工作目錄或回退整個版本庫。
+
+## 分批與接續
+
+在決策檔加入 `batches` 可取代預設的 pilot。每批指定 `id、title、files、flows、depends`，例如 `{"id":"list","title":"成員清單","files":["site/ui.css"],"flows":["ack"],"depends":[]}`。相依項只能指向前面的批次。每個檔案和流程恰好歸屬一批，共用元件先核對 `batches.json` 的呼叫處。每批仍重播整份測試。
+
+- 只改一部分預設為 `scope: "partial"`。整站指定 `scope: "site"`，每一個靜態盤點路由都要出現在流程的 route 或 `exceptions` 的 `{"route":"…","reason":"…"}`。動態樣式的網址要補具體參數、角色和操作。未知範圍另列。不可由已知路由推論整站通過。
+- `status RUN` 查目前批次、阻礙、未分配路由和待核對項。相依批須先套用，前一輪自動檢查與要求的人工項目都通過才能擴大。已套用批次重複執行不會改寫。先還原相依端，再還原共用元件。
+- `visual: true` 要求所有啟用中的自動測試另做視覺覆核。`manual` 流程一律另驗。從 `verify RUN` 的 id 和 reviewKeys 填寫 `{"schemaVersion":1,"verification":"本輪編號","rows":[{"key":"ack-390x844","status":"passed","method":"鍵盤逐項操作","evidence":"核對過的對象與結果"}]}`。只記錄實際做過的驗證，狀態可用 passed、failed、unverified。用 `review RUN review.json` 保存。每次重新驗證或改檔後需重新覆核。
+- 若執行中斷，先檢查 `recover RUN`。核對獨立備份並確認原程序已結束後，用 `recover RUN --write` 復原本次未完成的操作，重跑驗收再繼續。未知的內容與仍在工作的程序會阻止復原。已完成的先前批次不會被一起回退。

@@ -48,6 +48,12 @@ export async function site(t,request=brief,contract=sample()){
     <script>if(location.hash==='#other'){document.querySelector('main').hidden=true;document.querySelector('h1').hidden=false}
     for(const b of document.querySelectorAll('button'))b.onclick=()=>{b.disabled=true;b.textContent='Done'}</script>`)
   await env.put('site/ui.css','button{padding:12px}')
+  if(request.files.includes('site/second.css')){
+    const {readFile}=await import('node:fs/promises')
+    const src=await readFile(join(env.root,'site/index.html'),'utf8')
+    await env.put('site/second.css','button{border-width:1px}')
+    await env.put('site/index.html','<link rel="stylesheet" href="second.css">'+src)
+  }
   await env.put('contract.json',contract)
   await env.run('init',env.work,'brief.json')
   return env

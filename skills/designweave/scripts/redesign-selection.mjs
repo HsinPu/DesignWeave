@@ -6,9 +6,11 @@ import {one,words} from './redesign-core.mjs'
 import {record,save,trace,planHash} from './redesign-contract.mjs'
 import {based,original} from './redesign-evidence.mjs'
 import {loadChoice} from './redesign-proposals.mjs'
+import {scheduleFor} from './redesign-batches.mjs'
 
 function validateDecision(ctx,d){
-  fields(d,'schemaVersion proposal hash choice by reason rules questions','selection')
+  fields(d,'schemaVersion proposal hash choice by reason rules questions batches scope exceptions visual','selection')
+  ensure(d.visual===undefined||typeof d.visual==='boolean','visual must be a boolean')
   ensure(d.schemaVersion===1&&d.proposal===ctx.proposals.id&&d.hash===ctx.proposals.hash&&d.choice===ctx.option.design.id,
     'The decision must match the reviewed proposal and hash')
   one(d.by,ctx.policy.chooser==='assistant'?['assistant','user']:['user'],'decision authority')
@@ -18,9 +20,6 @@ function validateDecision(ctx,d){
 }
 function short(title){
   return title.length<=180?title:title.slice(0,175)+'…'
-}
-export function pilot(ctx){
-  return [{id:'pilot',title:'試點改版',files:ctx.option.design.files,flows:ctx.flows.map(f=>f.id),depends:[]}]
 }
 export function specification(ctx,d,batches){
   const {brief,option:{design},proposals}=ctx
@@ -60,13 +59,13 @@ export async function select(ctx,d){
   ctx=await loadChoice(await based(ctx),d.proposal,d.choice)
   await original(ctx)
   validateDecision(ctx,d)
-  const batches=pilot(ctx)
+  const {batches,coverage}=scheduleFor(ctx,d)
   const doc=specification(ctx,d,batches)
   for(const file of ['selection.json','spec','checks.json','batches.json'])
     ensure(!await stat(join(ctx.dir,file)),'Selection is frozen. Use a new run after revising a decision.')
   const spec=await createProject(join(ctx.dir,'spec'),doc)
   await writeNew(ctx.dir,{'checks.json':json(ctx.plan)})
-  const schedule=await save(ctx,'batches.json',{proposal:ctx.proposals.hash,choice:d.choice,batches})
+  const schedule=await save(ctx,'batches.json',{proposal:ctx.proposals.hash,choice:d.choice,batches,coverage})
   const selection=await save(ctx,'selection.json',{at:new Date().toISOString(),decision:d,
     spec:digest(doc),schedule:schedule.hash,checks:ctx.guard.plan})
   return {hash:selection.hash,choice:d.choice,mode:ctx.policy.mode,batches:batches.map(b=>b.id),spec}
@@ -80,6 +79,9 @@ export async function selected(ctx,options={}){
   validateDecision(ctx,d)
   const schedule=await record(ctx,'batches.json')
   const checks=join(ctx.dir,'checks.json')
+  const verified=scheduleFor(ctx,d)
+  ensure(digest(schedule.batches)===digest(verified.batches)&&(!schedule.coverage||
+    digest(schedule.coverage)===digest(verified.coverage)),'Changed batch scope')
   ensure(schedule.hash===selection.schedule&&schedule.proposal===d.hash&&schedule.choice===d.choice&&
     planHash(await readJSON(checks))===selection.checks&&selection.checks===ctx.guard.plan,'Changed schedule or checks')
   const specDir=join(ctx.dir,'spec')
@@ -87,5 +89,5 @@ export async function selected(ctx,options={}){
   ensure(digest(data)===selection.spec&&digest(specification(ctx,d,schedule.batches))===selection.spec,
     'The specification no longer matches the decision')
   if(!options.tolerant)await checkProject(specDir)
-  return {...ctx,selection,batches:schedule.batches,specDir,checks}
+  return {...ctx,selection,batches:schedule.batches,coverage:verified.coverage,specDir,checks}
 }

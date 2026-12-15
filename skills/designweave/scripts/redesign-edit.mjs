@@ -8,6 +8,7 @@ import {permit,identity,local} from './redesign-core.mjs'
 import {record,save,seal,recordLimit} from './redesign-contract.mjs'
 import {unchanged,original,review} from './redesign-evidence.mjs'
 import {selected} from './redesign-selection.mjs'
+import {manualKeys,nextBlock,reviewRows,sameSet} from './redesign-batches.mjs'
 import {verify as verifySpec,openProject,saveProject} from './spec-project.mjs'
 
 const sourceLimit=2*1024*1024
@@ -43,11 +44,13 @@ export async function history(ctx){
       events.push(item)
     }
   }
-  const active=new Map()
+  const active=new Map(),reviews=new Map()
   let pending=null,validation=null
   for(const e of events){
     if(e.kind==='begin'){
       ensure(!pending&&['apply','undo'].includes(e.op)&&ctx.batches.some(b=>b.id===e.batch),'Invalid operation sequence')
+      validateIntent(ctx,e)
+      ensure((e.op==='apply')!==active.has(e.batch),'Repeated change in journal')
       pending=e
     }else if(e.kind==='done'||e.kind==='reverted'){
       ensure(pending&&pending.id===e.id,'Unmatched operation')
@@ -57,12 +60,17 @@ export async function history(ctx){
       }
       pending=null
       validation=null
+      reviews.clear()
     }else if(e.kind==='verify'){
-      ensure(!pending,'Verification during a file change')
+      ensure(!pending&&sameSet(e.active,active.keys())&&e.selection===ctx.selection.hash,'Invalid verification scope')
       validation=e
+      reviews.clear()
+    }else if(e.kind==='review'){
+      ensure(!pending&&validation&&e.verification===validation.id,'Stale review')
+      for(const row of e.rows)reviews.set(row.key,row)
     }else throw Error('Unknown journal entry')
   }
-  return {events,active,pending,validation}
+  return {events,active,pending,validation,reviews}
 }
 export async function append(ctx,state,event){
   const index=state.events.length+1
@@ -163,7 +171,7 @@ async function revert(ctx,state,task){
     const current=sha(await readBytes(path,sourceLimit))
     if(current===file.before)continue
     ensure(current===file.after,'Refusing to overwrite another edit. Review '+backup(ctx,task.id,i))
-    await replace(path,file.after,bytes,randomUUID())
+    await replace(path,file.after,bytes,task.id+'-undo')
   }
   await append(ctx,state,{kind:'reverted',id:task.id})
 }
@@ -179,7 +187,12 @@ export async function edit(raw,batchId,op,write=false){
     const prior=state.active.get(batchId)
     if(op==='apply')await unchanged(ctx,expected(ctx,state))
     if((op==='apply')===!!prior)return {batch:batchId,op,changed:false,already:true}
-    if(write)await authorized(ctx,batch.files)
+    const blocked=nextBlock(ctx,state,batch,op)
+    if(write){
+      ensure(!blocked,blocked)
+      await authorized(ctx,batch.files)
+      if(op==='apply'&&state.active.size)await verifyReceipt(ctx,state)
+    }
     const id=randomUUID()
     const changes=[],values=[]
     for(const [i,name] of batch.files.entries()){
@@ -191,7 +204,7 @@ export async function edit(raw,batchId,op,write=false){
       changes.push({path:name,before,after})
       values.push({path,old,next})
     }
-    if(!write)return {op,batch:batchId,changed:false,preview:true,changes}
+    if(!write)return {op,batch:batchId,changed:false,preview:true,changes,blocked}
     const task={kind:'begin',id,op,batch:batchId,changes}
     validateIntent(ctx,task)
     // Detach the current receipt without deleting its files. A damaged spec
@@ -237,7 +250,110 @@ export async function verify(raw){
       ensure(hashes[file]===reviewResult.files['/'+file],'Input changed during verification: '+file)
     const entry=await append(ctx,state,{kind:'verify',id:randomUUID(),active:[...state.active.keys()],
       sourceFiles:digest(hashes),ref,status:reviewResult.status,selection:ctx.selection.hash})
-    return {id:entry.id,status:entry.status,active:entry.active,checks:reviewResult.rows.length,
+    return {id:entry.id,status:entry.status,active:entry.active,checks:reviewResult.rows.length,reviewKeys:manualKeys(ctx,state),
       report:result.report,spec:join(ctx.specDir,'index.html')}
   })
+}
+
+export async function verifyReceipt(ctx,state){
+  const v=state.validation
+  ensure(v&&v.sourceFiles===digest(expected(ctx,state)),'Stale verification input')
+  const result=await review(ctx,v.ref)
+  ensure(result.status===v.status,'Inconsistent verification')
+  return result
+}
+export async function annotate(raw,input){
+  return locked(raw,async()=>{
+    const ctx=await selected(raw),state=await history(ctx)
+    ensure(!state.pending,'Recover before review')
+    const rows=reviewRows(ctx,state,input)
+    await unchanged(ctx,expected(ctx,state))
+    await verifyReceipt(ctx,state)
+    const saved=await append(ctx,state,{kind:'review',id:randomUUID(),verification:input.verification,rows})
+    return {id:saved.id,checked:rows.length,verification:input.verification}
+  })
+}
+export async function status(raw){
+  const basics=await undoContext(raw)
+  const state=await history(basics)
+  if(state.pending)return {status:'unverified',recover:state.pending.id,batch:state.pending.batch}
+  const ctx=await selected(raw)
+  await unchanged(ctx,expected(ctx,state))
+  if(state.validation)await verifyReceipt(ctx,state)
+  return {selection:ctx.selection.hash,scope:ctx.coverage.scope,active:[...state.active.keys()],
+    verification:state.validation?.id||null,verified:state.validation?.status||'pending',
+    review:manualKeys(ctx,state).map(key=>({key,status:state.reviews.get(key)?.status||'pending'})),
+    unassigned:ctx.coverage.routes.filter(r=>!r.batches.length),unknown:ctx.coverage.unknown,
+    batches:ctx.batches.map(b=>{
+      const op=state.active.has(b.id)?'undo':'apply'
+      return {id:b.id,op,blocked:nextBlock(ctx,state,b,op)}
+    })}
+}
+
+// Recover only the exact temporary siblings of a recorded in-flight operation.
+// A missing source is restored only if its displaced copy is still intact.
+async function reconcile(path,id,before,after,apply){
+  const temp=path+'.dw-'+id+'.tmp',old=path+'.dw-'+id+'.old'
+  await directory(dirname(path))
+  const inspect=async name=>{
+    const info=await stat(name)
+    if(!info)return null
+    ensure(info.isFile()&&!info.isSymbolicLink()&&info.nlink<=2&&info.size<=sourceLimit,'Unrecognized recovery file')
+    return {hash:sha(await readFile(name)),links:info.nlink,inode:info.ino}
+  }
+  const [staged,moved,current]=await Promise.all([temp,old,path].map(inspect))
+  if(!moved&&!staged)return false
+  if(staged)ensure(staged.hash===after,'Changed temporary file. Preserve for manual review.')
+  if(moved&&staged&&moved.inode===staged.inode&&moved.links===2&&staged.links===2){
+    ensure(current?.hash===before,'Concurrent change during link check')
+    if(!apply)return true
+    await unlink(old)
+    await unlink(temp)
+    return true
+  }
+  if(moved)ensure(moved.hash===before,'Changed displaced source')
+  if(!current){
+    ensure(moved&&moved.links===1,'Missing displaced source')
+    if(apply)await link(old,path)
+  }else{
+    ensure(current.hash===before||current.hash===after,'Preserve concurrent edits during recovery')
+    if(current.links>1)ensure(current.inode===staged?.inode||current.inode===moved?.inode,'Unrelated hard link')
+  }
+  if(apply&&staged)await unlink(temp)
+  if(apply&&moved)await unlink(old)
+  return true
+}
+export async function recover(raw,write=false){
+  const ctx=await undoContext(raw)
+  const lock=join(ctx.dir,'mutation.lock')
+  if(await stat(lock)){
+    const bytes=await readBytes(lock)
+    const owner=JSON.parse(bytes)
+    ensure(Number.isSafeInteger(owner.pid)&&owner.pid>0&&typeof owner.token==='string','Invalid writer lock')
+    try{
+      process.kill(owner.pid,0)
+      throw Error('The writer is still active')
+    }catch(e){if(e.code!=='ESRCH')throw e}
+    if(!write)return {abandonedLock:true,preview:true,pid:owner.pid}
+    ensure((await readBytes(lock)).equals(bytes),'Writer changed during recovery')
+    await rename(lock,join(ctx.dir,'abandoned-'+randomUUID()+'.json'))
+  }
+  const execute=async()=>{
+    const state=await history(ctx)
+    const task=state.pending
+    if(!task)return {pending:false}
+    if(!write)return {preview:true,batch:task.batch,op:task.op,files:task.changes.map(c=>c.path)}
+    await authorized(ctx,task.changes.map(c=>c.path))
+    for(const apply of [false,true])for(const [i,f] of task.changes.entries()){
+      await checked(backup(ctx,task.id,i),f.before)
+      const path=join(ctx.root,local(f.path))
+      if(await reconcile(path,task.id,f.before,f.after,apply))continue
+      if(await reconcile(path,task.id+'-undo',f.after,f.before,apply))continue
+      const hash=sha(await readBytes(path,sourceLimit))
+      ensure(hash===f.before||hash===f.after,'Refusing to overwrite another edit. Review '+backup(ctx,task.id,i))
+    }
+    await revert(ctx,state,task)
+    return {recovered:true,batch:task.batch,op:task.op,verify:true}
+  }
+  return write?locked(ctx,execute):execute()
 }

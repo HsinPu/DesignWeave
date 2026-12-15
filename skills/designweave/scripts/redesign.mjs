@@ -6,7 +6,7 @@ import {guard} from './redesign-contract.mjs'
 import {baseline} from './redesign-evidence.mjs'
 import {propose,suggest} from './redesign-proposals.mjs'
 import {select} from './redesign-selection.mjs'
-import {edit,authorize,verify} from './redesign-edit.mjs'
+import {edit,authorize,verify,status,recover,annotate} from './redesign-edit.mjs'
 
 const usage=`node SKILL/scripts/redesign.mjs
   scope BRIEF.json                  classify intent, no writes
@@ -20,6 +20,9 @@ const usage=`node SKILL/scripts/redesign.mjs
   authorize RUN APPROVAL.json      allow an explicitly approved preview to proceed
   apply|undo RUN BATCH [--write]   show the changes or perform a guarded edit
   verify RUN                      rerun the checks and attach real evidence
+  review RUN REVIEW.json           record manual outcomes for this verification
+  status RUN                       inspect batches, blockers and review coverage
+  recover RUN [--write]            inspect or revert an interrupted file change
 Use - for a JSON request on stdin.`
 export async function main(args){
   const [cmd,...rest]=args
@@ -34,6 +37,10 @@ export async function main(args){
   if(['apply','undo'].includes(cmd)&&(rest.length===2||rest.length===3&&rest[2]==='--write'))
     return edit(await openRun(rest[0]),rest[1],cmd,rest[2]==='--write')
   if(cmd==='verify'&&rest.length===1)return verify(await openRun(rest[0]))
+  if(cmd==='review'&&rest.length===2)return annotate(await openRun(rest[0]),await input(rest[1]))
+  if(cmd==='status'&&rest.length===1)return status(await openRun(rest[0]))
+  if(cmd==='recover'&&(rest.length===1||rest.length===2&&rest[1]==='--write'))
+    return recover(await openRun(rest[0]),rest[1]==='--write')
   if(cmd==='init'&&[2,3].includes(rest.length))return start(rest[0],await input(rest[1]),rest[2])
   if(cmd==='scope'){
     ensure(rest.length===1,usage)
