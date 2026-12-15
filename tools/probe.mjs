@@ -61,6 +61,7 @@ export async function probe(options,target) {
     const tasks=JSON.parse(await readFile(new URL('../benchmarks/prompts.json',import.meta.url),'utf8'))
     // A discovery check only. Keep the original model-selection benchmark unchanged.
     tasks.push(['colors','想看深色監控台的配色，保留品牌綠，只比較，不套用。'])
+    tasks.push(['spec','把值班台確認單筆告警的需求與驗收條件整理成離線網頁規格書，只做文件。'])
     const recorded=[]
     for(const [expected,task] of tasks) for(const explicit of [false,true]){
       const before=seen.length

@@ -40,6 +40,8 @@ async function discover(dest,expected) {
           assert.equal(found[0].scope,'repo')
           assert.match(found[0].description,/color palettes/)
           assert.match(found[0].description,/配色查詢/)
+          assert.match(found[0].description,/HTML web specs/)
+          assert.match(found[0].description,/網頁規格書/)
           assert.equal(found[0].interface.displayName,'DesignWeave')
         }
         console.log('Codex skills/list:',found.length?'enabled project skill':'removed')
@@ -67,6 +69,20 @@ try {
   }
   await discover(target,true)
   const requests=await probe(options,target)
+  const spec=(...args)=>JSON.parse(execFileSync(process.execPath,[join(target,'scripts','spec.mjs'),...args],{...options,encoding:'utf8'}))
+  assert.equal(spec('list').length,8)
+  assert.equal(spec('list','驗收')[0].id,'SP-07')
+  const specFolder='docs/spec'
+  assert.equal(spec('init',specFolder,'--id','duty','--title','值班台','--case','beacon:host-ack','--palette','deep-tide').layout,'SP-07')
+  const source=join(project,specFolder,'data/spec.json')
+  const authored=JSON.parse(await readFile(source,'utf8'))
+  authored.requirements.push({id:'FR-1',title:'確認',priority:'P0',rule:'確認後保留告警等級。'})
+  await writeFile(source,JSON.stringify(authored))
+  assert.deepEqual(spec('build',specFolder).uncovered,['FR-1'])
+  assert.ok(spec('check',specFolder).consistent)
+  assert.match(await readFile(join(project,specFolder,'index.html'),'utf8'),/host-ack/)
+  assert.equal(spec('gallery','offline-specs').layouts,8)
+  console.log('Installed web specs: 8 layouts, authoring, pinned design and uncovered requirements')
   const suggestions=JSON.parse(execFileSync(process.execPath,[join(target,'scripts','search.mjs'),'額滿'],{...options,encoding:'utf8'}))
   assert.ok(suggestions.results.some(row=>row.id==='unavailable'))
   const color=input=>JSON.parse(execFileSync(process.execPath,
@@ -113,13 +129,15 @@ try {
   await manage('remove',project)
   await discover(target,false)
   assert.equal(await readFile(doc,'utf8'),'# 保留原有規範\n')
+  assert.equal(await readFile(source,'utf8'),JSON.stringify(authored))
   const report=JSON.parse(await readFile(join(project,'final','report.json'),'utf8'))
   assert.equal(report.status,'passed')
   assert.equal(report.cases.length,12)
   const record={version,cli,node:process.version,platform:process.platform,
     scope:'Codex CLI in isolated project. Fixed localhost response, no inference. Verify only the complete Markdown body sent on the first request. Later selection is unknown.',
     requests,react,search:true,colors:{exact:found.id,scope,brandLock:true,missingStateRejected:true},caseLookup:picks.access,preview:true,chromium:report.browser,browserChecks:report.cases.length,
-    removed:true,retained:['DESIGN.md','final/report.json']}
+    specs:{layouts:8,authoring:true,pinnedState:'beacon:host-ack',detectedGap:'FR-1'},
+    removed:true,retained:['DESIGN.md','final/report.json','docs/spec/data/spec.json']}
   const file=join('.artifacts',basename(home)+'.json')
   await writeFile(file,JSON.stringify(record,null,2)+'\n',{flag:'wx'})
   console.log('Installed helpers and retained project files verified',file)
