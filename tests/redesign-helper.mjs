@@ -24,3 +24,31 @@ export async function fixture(t,request=brief){
   }
   return {root,run,work:join(root,'.artifacts','redesign'),put:(...args)=>write(root,...args)}
 }
+
+export function sample(){
+  const shared={role:'operator',data:'fixed',theme:'light',priority:'P0',given:'Two alarms',allow:'position only'}
+  return {schemaVersion:1,plan:{files:['site/index.html','site/ui.css'],sizes:[[390,844],[1440,900]],timeoutMs:900,
+    cases:[
+      {id:'ack',path:'site/index.html',see:['#one'],steps:[
+        ['click','#one'],['count','button:disabled',1],['text','#one','Done'],['text','#two','Second']]},
+      {id:'other',path:'site/index.html',fragment:'other',see:['h1'],protect:true,
+        steps:[['text','h1','Unchanged']]}
+    ]},flows:[
+      {...shared,id:'ack',test:'ack',route:'site/index.html#home',when:'Choose first',then:'Only first marked',
+        avoid:'Marking second',proof:[3,4],counter:{step:1,instead:['click','#two'],failsAt:3}},
+      {...shared,id:'other',test:'other',route:'site/index.html#other',when:'Open sibling',
+        then:'Title unchanged',avoid:'Global styles',proof:[1]}
+    ]}
+}
+export async function site(t,request=brief,contract=sample()){
+  const env=await fixture(t,request)
+  await env.put('site/index.html',`<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="ui.css">
+    <main data-page="home"><button id="one">First</button><button id="two">Second</button></main>
+    <h1 hidden data-page="other">Unchanged</h1>
+    <script>if(location.hash==='#other'){document.querySelector('main').hidden=true;document.querySelector('h1').hidden=false}
+    for(const b of document.querySelectorAll('button'))b.onclick=()=>{b.disabled=true;b.textContent='Done'}</script>`)
+  await env.put('site/ui.css','button{padding:12px}')
+  await env.put('contract.json',contract)
+  await env.run('init',env.work,'brief.json')
+  return env
+}

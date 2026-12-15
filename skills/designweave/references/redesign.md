@@ -29,3 +29,12 @@
 - 先看設計檔與框架，從 `files[].dependencies` 反查共用元件。掃描限 4,000 個檔案、單檔 2 MiB，略過隱藏目錄、依賴及建置輸出。只取路由、檔名、元件、狀態、資料來源種類和樣式變數等線索。動態路由、別名、權限、遠端資料和未知範圍需再核對。
 - 需要實測時，兩個命令最後可加 `probe.json`。例如 `{"files":["site/index.html","site/ui.css"],"sizes":[[390,844]],"entries":[{"id":"events","role":"operator","path":"site/index.html","fragment":"events","see":["main"]}]}`。也可用本機 `origin` 取代 `files`，格式同[瀏覽器檢查](browser.md)。只載入獲准的本機測試頁，必要時用 `ready` 等待元件。
 - 檢查以新瀏覽器環境開啟，角色名稱只標識測試資料，不會登入。判讀 `runtime.observations` 時需用能辨認該頁面的選擇器。只證明指定尺寸可看到預期內容，互動和真實權限另測。
+
+## 定義保護條件
+
+`node SKILL/scripts/redesign.mjs guard RUN contract.json` 只建立一次 `protection.json`。保留原始測試資料、語系、時間、主題及權限設定。每份合約以 `{"schemaVersion":1,"plan":{…},"flows":[…]}` 組成。
+
+- `plan` 內嵌[瀏覽器計畫](browser.md)。直達畫面的 `fragment` 不含開頭的 #。至少一格可重排、一格以 `protect` 或 `protectWidths` 保護整個視窗。更動與不更動區位於同一畫面時，分開測操作和相鄰頁。讓直接網址、返回、取消與重試各有測點。
+- 每個測試恰好對應一條流程。`id` 是穩定識別碼，衍生 FLOW、UI、FR、AC 四組關聯。`route` 是任務畫面，`role` 須在請求中，`data`、`theme` 指測試實際準備的資料與主題。測試本身要建立這些條件。`priority` 為 P0、P1、P2。`given`、`when`、`then`、`allow`、`avoid` 描述前提、操作、完成訊號、允許差異與禁止差異。
+- `test` 指向測試 ID。`proof` 是從 1 起算的結果斷言步號，需在最後操作之後。另驗回饋、資料識別碼、未改對象與送出次數。重要流程可用 `"counter":{"step":1,"instead":["click","#other"],"failsAt":3}` 只替換指定動作，要求在指定斷言失敗。只在隔離測試資料執行。
+- 人工檢查用 `manual`，明確不適用用 `exclude` 填理由，兩種均省略 test、proof、counter。無法存取的項目仍須保留，不能用排除湊足通過率。
