@@ -25,6 +25,21 @@ test('baseline captures two sizes twice and proves the same-total counterexample
   const damaged=await based(ctx,{tolerant:true})
   assert.deepEqual(damaged.reference.rows.map(r=>r.status),['unverified','passed','passed','passed'])
 })
+test('a wrong object can fail the intended assertion and its event payload together',async t=>{
+  const s=sample()
+  s.plan.cases[0].events={saved:['one']}
+  const {root,work,put,run}=await site(t,brief,s)
+  const page='site/index.html'
+  const src=await readFile(join(root,page),'utf8')
+  await put(page,src.replace("b.disabled=true","document.dispatchEvent(new CustomEvent('saved',{detail:b.id}));b.disabled=true"))
+  await run('guard',work,'contract.json')
+  const result=await run('baseline',work)
+  assert.equal(result.status,'passed')
+  const ctx=await based(await openRun(work,root))
+  const file=join(work,ctx.base.negatives[0].ref.path,'report.json')
+  const actual=JSON.parse(await readFile(file,'utf8'))
+  for(const row of actual.cases)assert.deepEqual(row.issues.map(x=>x.reason),['step-3-text','event-mismatch'])
+})
 test('an unrunnable counterexample cannot certify an outcome check',async t=>{
   const s=sample()
   s.plan.sizes=[[390,844]]

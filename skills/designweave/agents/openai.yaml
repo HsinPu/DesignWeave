@@ -1,4 +1,4 @@
 interface:
   display_name: "DesignWeave"
-  short_description: "設計與修復前端介面、查找配色、撰寫網頁規格書並追蹤驗收結果"
-  default_prompt: "請用 $designweave 整理這個介面的需求與驗收條件，寫成離線 HTML 規格書，列出待確認事項。"
+  short_description: "設計與重構網站、比較改版與配色、撰寫網頁規格書並驗證操作"
+  default_prompt: "請用 $designweave 盤點這個網站的操作與設計，保留既有功能，比較三種改版方向，先給我預覽。"

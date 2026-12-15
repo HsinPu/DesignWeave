@@ -29,7 +29,7 @@
 <div class="meta"><span>02 / 04　REDESIGN</span><time datetime="2026-12-15">2026.12.15</time></div>
 <h1>把每次改動連回原站行為</h1>
 <p class="intro">路由能找到頁面，操作紀錄才能說明這一頁要保留什麼。以固定的需求和驗收編號，連接原站、設計提案、重構批次與證據。</p>
-<div class="status"><b>R0–R9 · 開發提案</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a></div>
+<div class="status"><b>R0–R9 · 1.45.0 本機交付</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a></div>
 </header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#pipeline">從入口追到實際結果</a>
 <a href="#contract">每一條保護條件怎麼寫</a>
@@ -58,16 +58,16 @@
 </section>
 <section id="contract">
 <h2><span>02.2</span>每一條保護條件怎麼寫</h2>
-<p>以 <a href="../../../examples/beacon/index.html#alerts">Beacon 1.0.0 的異常事件</a>為例。以下是擬議的保護紀錄，欄位用來串接盤點、規格及測試。示範代號與原始案例 ID 分開。</p>
+<p>以 <a href="../../../examples/beacon/index.html#alerts">Beacon 1.0.0 的異常事件</a>為例。以下是<a href="../../../benchmarks/redesign/monitor.mjs">本機試點的保護紀錄</a>，欄位用來串接盤點、規格及測試。示範代號與原始案例 ID 分開。</p>
 <dl class="trace">
-<div><dt>追蹤路徑</dt><dd><code>FLOW-ACK</code> → <code>UI-ALERTS</code> → <code>FR-01</code> → <code>AC-01</code> → <code>ack-db</code>。最後一項是擬新增的測試 ID。</dd></div>
+<div><dt>追蹤路徑</dt><dd><code>FLOW-ack-db</code> → <code>UI-ack-db</code> → <code>FR-ack-db</code> → <code>AC-ack-db</code> → <code>ack-db</code>。最後一項是對應的瀏覽器測試 ID。</dd></div>
 <div><dt>操作起點</dt><dd>固定 17:15 取樣，未確認三筆。由主機識別碼找到目標列，再定位列內的「確認事件」，不依賴排序。</dd></div>
-<div><dt>允許變更</dt><dd>手機欄位排列、留白、按鈕和文字位置。可見名稱和鍵盤操作仍須清楚。</dd></div>
+<div><dt>允許變更</dt><dd>異常事件頁的欄位排列、留白、按鈕和文字位置。可見名稱和鍵盤操作仍須清楚。</dd></div>
 <div><dt>預期結果</dt><dd>只有 <code>db-tpe-01</code> 的按鈕變為已確認並停用。訊息包含該主機，剩餘兩筆，警告與記憶體 91% 持續顯示。</dd></div>
-<div><dt>不可連帶改動</dt><dd><code>jobs-khh-02</code> 保持警告、CPU 93% 且可確認。<code>nas-khh-01</code> 保持離線，不補成零。連按不得重複送出。</dd></div>
+<div><dt>不可連帶改動</dt><dd><code>jobs-khh-02</code> 保持警告、CPU 93% 且可確認。<code>nas-khh-01</code> 保持離線，不補成零。真實系統另驗重複送出。</dd></div>
 <div><dt>相鄰頁與對照</dt><dd>返回總覽檢查原篩選結果，另測未改的趨勢頁。若只改手機版，將桌面納入保護對照。</dd></div>
 </dl>
-<p>既有 <a href="../../../examples/beacon/check.json">beacon 測試</a>驗證待確認筆數，尚未涵蓋這些逐列條件。重構前應先補測，使用<a href="../../research/13-spec-case-study.md">確認另一台也剩兩筆的反例</a>檢查測試是否真的能抓到錯誤。</p>
+<p>既有 <a href="../../../examples/beacon/check.json">beacon 測試</a>驗證待確認筆數，尚未涵蓋這些逐列條件。重構試點在隔離副本補測，使用<a href="../../research/13-spec-case-study.md">確認另一台也剩兩筆的反例</a>檢查測試是否真的能抓到錯誤。</p>
 <p class="note">有多筆同主機告警時，另以業務事件 ID 與事件版本核對。Beacon 是本機示範，不能由它推論正式系統的認領、重試、併發或儲存方式。</p>
 </section>
 <section id="diagnosis">
@@ -86,30 +86,30 @@
 </section>
 <section id="records">
 <h2><span>02.4</span>保存哪些資料</h2>
-<p>以下為擬議格式。以 <code>RUN/</code> 指代使用者允許的獨立工作目錄，每次產生新識別碼。可寫入檔案時才落盤。唯讀審查可把清單留在回覆中。</p>
+<p>以 <code>RUN/</code> 指代使用者允許的獨立工作目錄，每次產生新識別碼。可寫入檔案時才落盤。唯讀審查可把清單留在回覆中。</p>
 <table>
 <thead><tr><th scope="col">相對位置</th><th scope="col">最少內容</th><th scope="col">檢查方式</th></tr></thead>
 <tbody>
-<tr><th scope="row"><code>inventory.json</code></th><td data-label="最少內容">專案版本、來源摘要、路由、角色、狀態、畫面、相依元件和未盤點原因。</td><td data-label="檢查方式">路由與執行畫面分欄。未知數量要明寫，不能填成零。</td></tr>
-<tr><th scope="row"><code>protection.json</code></th><td data-label="最少內容">需求與驗收 ID、步驟、對象、允許差異、禁止差異、保護頁、嚴重度、完成訊號。</td><td data-label="檢查方式">每個關鍵操作至少一個預期結果和一個反例。重複 ID 及懸空引用停止建置。</td></tr>
-<tr><th scope="row"><code>baseline/</code></th><td data-label="最少內容">檢查計畫、測試資料摘要、原站版本、環境、原始結果、操作前後的畫面。</td><td data-label="檢查方式">原站先跑一次。保護項先通過，已知缺陷另列，基準不可覆寫。</td></tr>
+<tr><th scope="row"><code>inventory.json</code></th><td data-label="最少內容">來源摘要、路由、狀態、相依檔案和未知項。選用本機探測時另記角色與畫面觀察。</td><td data-label="檢查方式">路由與執行畫面分欄。未知數量要明寫，不能填成零。</td></tr>
+<tr><th scope="row"><code>protection.json</code></th><td data-label="最少內容">需求與驗收 ID、步驟、對象、允許差異、禁止差異、保護頁、嚴重度、完成訊號。</td><td data-label="檢查方式">自動檢查須有結果斷言，重要操作可另附反例。重複 ID 及懸空引用停止建置。</td></tr>
+<tr><th scope="row"><code>baseline/</code></th><td data-label="最少內容">檢查計畫、測試資料摘要、原站版本、環境、原始結果、操作前後的畫面。</td><td data-label="檢查方式">原站跑兩次。各個尺寸都要穩定通過，已知缺陷另列，基準不可覆寫。</td></tr>
 <tr><th scope="row"><code>proposals/</code> 與 <code>selection.json</code></th><td data-label="最少內容">各方案版面及限制、引用版本、選擇依據、核准範圍與日期。</td><td data-label="檢查方式">選擇紀錄對應方案內容摘要，預覽選項不直接授權改檔。</td></tr>
 <tr><th scope="row"><code>spec/</code></th><td data-label="最少內容">由既有規格工具維護 <code>data/spec.json</code>、需求、驗收與修訂歷史。</td><td data-label="檢查方式">保留現有 schemaVersion 1，重構專屬欄位另放保護清單，用 ID 交叉引用。</td></tr>
 <tr><th scope="row"><code>batches.json</code> 與 <code>runs/</code></th><td data-label="最少內容">批次相依、允許變更檔案、前後版本、回復點、計畫摘要與每輪證據。</td><td data-label="檢查方式">保留前一輪。每個結果能回到版本、條件、尺寸和原始紀錄。</td></tr>
-<tr><th scope="row"><code>report.html</code></th><td data-label="最少內容">本次改動、覆蓋清單、成對截圖、失敗原因、未測項與復原指引。</td><td data-label="檢查方式">分享版只帶審核過的相對連結與去識別資料，檢查缺圖、越界和外部請求。</td></tr>
+<tr><th scope="row"><code>report.html</code></th><td data-label="最少內容">本次改動、覆蓋清單、成對截圖、失敗原因、未測項與復原指引。</td><td data-label="檢查方式">私人版核對檔案、尺寸及摘要。分享版只包含統計與匿名尺寸結果。</td></tr>
 </tbody></table>
-<p>每份新清單帶格式版號、專案 ID 和執行 ID。讀寫時檢查資料型別、相對路徑與檔案摘要。遇符號連結、外部路徑、未知格式或同時編輯就停止相關寫入。不得把帳密、真實客戶資料、瀏覽器狀態與私人截圖放入 Skill 或版本庫。</p>
+<p><code>brief.json</code> 和 <code>run.json</code> 固定工作範圍與來源摘要。<code>events/</code> 保存逐次操作，<code>reports/</code> 保存每次私人報告。讀寫時檢查資料型別、相對路徑與檔案摘要。遇符號連結、外部路徑、未知格式或同時編輯就停止相關寫入。不得把帳密、真實客戶資料、瀏覽器狀態與私人截圖放入 Skill 或版本庫。</p>
 </section>
 <section id="integrations">
 <h2><span>02.5</span>沿用哪些工具</h2>
-<p>規劃在 <code>skills/designweave/SKILL.md</code> 增加分流提示。既有網站需要盤點與分批改版時，才讀取擬新增的 <code>references/redesign.md</code>。清單驗證、批次相依與離線報告由獨立的本機工具處理，目標專案自己的框架與測試仍由程式助手操作。</p>
+<p><a href="../../../skills/designweave/SKILL.md">Skill 入口</a>區分預覽、實作、修復和唯讀任務。跨頁改版才載入<a href="../../../skills/designweave/references/redesign.md">重構指南</a>。助手用原框架準備副本和測試，<a href="../../../skills/designweave/scripts/redesign.mjs">redesign.mjs</a> 管理檢查、批次與報告。靜態站按清單讀取檔案，需編譯的專案要為原站和各案準備不同的本機服務。</p>
 <table>
-<thead><tr><th scope="col">現成工具</th><th scope="col">這次可沿用</th><th scope="col">仍需補足</th></tr></thead>
+<thead><tr><th scope="col">現成工具</th><th scope="col">使用方式</th><th scope="col">使用時核對</th></tr></thead>
 <tbody>
-<tr><th scope="row"><a href="../../../skills/designweave/references/cases.md">案例查詢</a></th><td data-label="這次可沿用">既有站查詢使用 <code>redesign</code>，按缺口拆分任務。只有索引時標示僅讀摘要。</td><td data-label="仍需補足">將採用與捨棄理由連到指定元件。查無結果就保留原站依據，不硬套相似功能。</td></tr>
-<tr><th scope="row"><a href="../../../skills/designweave/references/colors.md">配色系統</a></th><td data-label="這次可沿用">選用時尊重品牌色、鎖定、排除項和既有明暗主題。</td><td data-label="仍需補足">在目標站重測背景、焦點、圖表、選取及錯誤提示。原案例通過不能直接套給目標站。</td></tr>
-<tr><th scope="row"><a href="../../../skills/designweave/references/spec.md">規格書</a></th><td data-label="這次可沿用">用 <code>spec.mjs</code> 建立、比較和重建，將驗收條件的 <code>test</code> 對到測試 ID。</td><td data-label="仍需補足">同一份計畫對應本輪自動化條件。跨批、跨工具結果由外層報告彙整，保留未連結條件。</td></tr>
-<tr><th scope="row"><a href="../../../skills/designweave/references/browser.md">瀏覽器檢查</a></th><td data-label="這次可沿用"><code>check.mjs capture</code> 保存基準，<code>verify</code> 複測。用 <code>protect</code> 或 <code>protectWidths</code> 保護未更動頁面或尺寸。</td><td data-label="仍需補足">改版區以操作斷言和人工前後比對判讀。現有保護以整個視窗為單位，混合情境拆成不同測試，不能只靠裁圖豁免差異。</td></tr>
+<tr><th scope="row"><a href="../../../skills/designweave/references/cases.md">案例查詢</a></th><td data-label="使用方式">既有站查詢使用 <code>redesign</code>，按缺口拆分任務。只有索引時標示僅讀摘要。</td><td data-label="使用時核對">將採用與捨棄理由連到指定元件。查無結果就保留原站依據，不硬套相似功能。</td></tr>
+<tr><th scope="row"><a href="../../../skills/designweave/references/colors.md">配色系統</a></th><td data-label="使用方式">選用時尊重品牌色、鎖定、排除項和既有明暗主題。</td><td data-label="使用時核對">在目標站重測背景、焦點、圖表、選取及錯誤提示。原案例通過不能直接套給目標站。</td></tr>
+<tr><th scope="row"><a href="../../../skills/designweave/references/spec.md">規格書</a></th><td data-label="使用方式">用 <code>spec.mjs</code> 建立、比較和重建，將驗收條件的 <code>test</code> 對到測試 ID。</td><td data-label="使用時核對">同一份計畫對應本輪自動化條件。跨批、跨工具結果由外層報告彙整，保留未連結條件。</td></tr>
+<tr><th scope="row"><a href="../../../skills/designweave/references/browser.md">瀏覽器檢查</a></th><td data-label="使用方式"><code>check.mjs capture</code> 保存基準，<code>verify</code> 複測。用 <code>protect</code> 或 <code>protectWidths</code> 保護未更動頁面或尺寸。</td><td data-label="使用時核對">改版區以操作斷言和人工前後比對判讀。現有保護以整個視窗為單位，混合情境拆成不同測試，不能只靠裁圖豁免差異。</td></tr>
 </tbody></table>
 <p>瀏覽器工具使用可信的本機靜態檔或本機開發站。僅允許同來源 GET、HEAD。登入寫入、真實送單、WebSocket、跨來源回應、權限和伺服器資料一致性，另用專案整合測試與隔離資料驗證。缺少依賴時仍可交付盤點與規格，將缺口標為未驗證。</p>
 </section>
@@ -120,7 +120,7 @@
 <li><h3>只重做受影響的步驟</h3>需求或提案改變就重查關聯條件與選擇。測試步驟改變時，回到原站版本重新採集同一份新計畫，保留舊基準。瀏覽器、固定資料或尺寸不同，先標記不可比較。</li>
 <li><h3>失敗時停止擴大範圍</h3>把失敗批次和相依批次停下。保存輸入、差異和失敗證據，僅在已授權範圍回復本批的修改。以原測試重驗，若工作區有重疊變更則改交付可審查的反向差異。</li>
 </ol>
-<p>從最後一個已驗證的批次接續。<a href="roadmap.html#gates">交付判定</a>會分開顯示已知缺陷、本次退步、待重驗和無法驗證的項目。</p>
+<p>先用 <code>status RUN</code> 核對阻礙。寫入中斷時，先用 <code>recover RUN</code> 確認程序和備份。復原後重跑 <code>verify RUN</code>，從最後一個已驗證的批次接續。<a href="roadmap.html#gates">交付判定</a>會分開顯示已知缺陷、本次退步、待重驗和無法驗證的項目。</p>
 </section>
 <footer><a href="#top">↑ 回頁首</a><a href="preview.html">三種改版提案 →</a></footer>
 </main>

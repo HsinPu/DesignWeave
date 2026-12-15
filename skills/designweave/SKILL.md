@@ -1,9 +1,9 @@
 ---
 name: designweave
-description: "Design, implement, repair, or review web interfaces, responsive layouts, UI accessibility and project design systems. Write or update offline HTML web specs, PRDs, UI annotations, flows and acceptance tracking. Find and compare color palettes, check contrast, or export light and dark theme tokens on request. 適用於前端設計、網頁規格書、畫面標註、需求與驗收追蹤、配色查詢、品牌色與明暗主題、手機排版修復、介面審查與 DESIGN.md 整理。Skip translation-only tasks and backend-only changes."
+description: "Design, implement, repair, or review web interfaces, responsive layouts, UI accessibility and project design systems. Redesign existing sites with side-by-side previews, staged edits, regression checks and rollback. Write or update offline HTML web specs, PRDs, UI annotations, flows and acceptance tracking. Find and compare color palettes, check contrast, or export light and dark theme tokens on request. 適用於既有網站重構、改版提案、前端設計、網頁規格書、畫面標註、需求與驗收追蹤、配色查詢、品牌色與明暗主題、手機排版修復、介面審查與 DESIGN.md 整理。Skip translation-only tasks and backend-only changes."
 license: MIT
 metadata:
-  version: "1.44.0"
+  version: "1.45.0"
 ---
 
 # DesignWeave
@@ -16,7 +16,7 @@ metadata:
 
 - **[網頁規格書](references/spec.md)**　寫 Spec、PRD、畫面或元件規格、操作流程、驗收追蹤時，用 [spec.mjs](scripts/spec.mjs) 把專案需求整理成可離線開啟的 HTML。依需求選版型，預設 SP-07。只有文件需求時保留產品程式。只要求解說或比較時維持唯讀。
 - **[建立](references/create.md)**　依受眾、內容和主要任務決定資訊層級、字體、色彩與操作狀態。從真實內容出發，讓手機和桌面都能完成核心流程。
-- **[既有網站重構](references/redesign.md)**　要保留既有功能、先比較改版方向或分批重構時，區分預覽與實作範圍。可用 [redesign.mjs](scripts/redesign.mjs) 檢查請求。單一錯誤或唯讀審查沿用各自模式。
+- **[既有網站重構](references/redesign.md)**　為現有網站改版、比較方向或分批重構時，先盤點原站，依真實操作寫保護條件，用 [redesign.mjs](scripts/redesign.mjs) 保存基準。自行設計並實作隔離副本，預設交付三案等使用者選擇。選案後產生 SP-07。獲准修改原站才可套用，逐批驗證並交付前後對照與復原方式。
 - **[修改或修復](references/change.md)**　先找出首個失敗的操作或排版約束。沿用現有元件，優先解除造成問題的局部限制。考慮窄容器、長文案與放大文字，保留內容、焦點與可點擊區。避免用裁切、隱藏、任意縮字掩蓋溢出。
 - **[只審查](references/audit.md)**　只讀專案，不改程式、設計文件或基準圖。列出受影響的使用者、嚴重度、位置、重現方式與改善建議。區分已觀察缺陷及偏好。
 - **[整理設計](references/memory.md)**　追溯規則至文件、變數與使用位置。區分共用規則、局部例外和待確認推論。只在任務允許時回寫，保留人工註解、未知欄位與原格式。

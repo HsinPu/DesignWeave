@@ -158,6 +158,8 @@ async function publish(ctx,model){
   return {path,archive:join(dir,'report.html')}
 }
 export async function report(raw,destination){
+  ensure(await stat(join(raw.dir,'selection.json')),
+    'No selection yet. For preview only, open the comparison index.html returned by propose. Use report after select.')
   return locked(raw,async()=>{
     const model=await assess(raw)
     const summary={status:model.status,counts:model.counts,total:model.total,verification:model.latest}

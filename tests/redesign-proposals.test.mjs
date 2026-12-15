@@ -14,6 +14,7 @@ test('three live, isolated previews share data, keyboard navigation and exact be
   const contract=sample()
   const {root,work,set,run,put,options}=await proposals(t,{mode:'preview',directions:'compare',goal:'A <button> & "B"'},contract)
   assert.equal(set.status,'passed')
+  await assert.rejects(run('report',work),/For preview only, open the comparison/)
   assert.equal(await readFile(join(root,brief.files[0]),'utf8'),'button{padding:12px}')
   const ctx=await based(await openRun(work,root))
   const choice=await loadChoice(ctx,set.id,'B')
@@ -63,6 +64,7 @@ test('three live, isolated previews share data, keyboard navigation and exact be
   await put('ideas/options.json',{schemaVersion:1,findings,options})
   const bad=await run('propose',work,'ideas/options.json').catch(e=>JSON.parse(e.stdout))
   assert.equal(bad.options[0].status,'failed')
+  assert.match(await readFile(bad.index,'utf8'),/A 案 · other-390x844[^<]*protected-/)
   await assert.rejects(loadChoice(ctx,bad.id,'A'),/passed/)
 })
 test('case and palette queries are optional, versioned and bounded to explicit consent',async()=>{

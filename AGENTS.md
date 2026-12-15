@@ -3,12 +3,13 @@
 - 開始與結束任務時檢查本檔、MEMORY.md、英文 README.md 與繁體中文 README.zh-TW.md。兩版相互連結，同步版本、功能、案例、操作指令與驗收限制。其餘開發文件沿用繁體中文。檔案使用 UTF-8 與相對內部連結。
 - 兩版 README 面向讀者，MEMORY.md 保存經驗與決策依據。docs/research/ 使用 GitHub Flavored Markdown，僅放來源、方法、參考價值與限制，由 README.md 索引。
 - 架構、規劃、優先順序和待執行的評測只在 docs/planning/ 維護為離線 HTML，不另存 Markdown 版。原版、cases/ 案例庫、colors/ 配色、site-colors/ 整站換色、spec/ 網頁規格書與 redesign/ 既有網站重構各四頁，入口皆為 index.html。調整跨組導覽時同步六組頁首、研究索引與兩版 README，分開標示已交付功能和提案。
-- 維護重構提案時，以相同主機和取樣比較三種版面。用 `tests/guide.test.mjs` 檢查情境切換、操作目標與健康狀態。示意與故障反例留在文件內，不改核准原作或測試基準。
+- 既有站重構從 `skills/designweave/references/redesign.md` 和 `scripts/redesign.mjs` 進入。維護時跑 `node --test tests/redesign-*.test.mjs`。用 `tests/guide.test.mjs` 檢查文件示意的情境切換、操作目標與健康狀態。故障只注入副本，不改核准原作或測試基準。
+- 更新發布清單後跑 `npm run demo:redesign`，核對三案、同筆數反例、SP-07、復原前後位元和匿名報告。用 `npm run check:host -- --react` 驗證編譯版。原站與候選各自建置在不同的本機連接埠。區分測試來源目錄與載入專案 Playwright 的位置，勿把私人副本、網站備份或實測檔案裝入 Skill。
 - 配色規劃頁的控制項只切換文件示意。修改時檢查三組色票的明暗值、鍵盤焦點與列印結果。勿將示意色寫入 tools/looks.py 或當成已核准的案例配色。
 - 整站換色的規劃清單以 1.18.0 為基準。維護時分開核對腳本執行後的 `data-page`、案例操作狀態和實際驗證結果。執行 `node --test tests/guide.test.mjs` 核對導覽、示意色值、原作頁面、狀態與列印。保留研究基準，勿把提案寫成已發布支援。
 - `npm run colors:inventory` 直接開啟原作，在兩個尺寸重播所有核准測點。F0 基線 `benchmarks/fixtures/site-colors.json` 和 `benchmarks/results/colors-c6.json` 是歷史資料，勿以候選重寫。各批與優先測點見 `benchmarks/colors/schedule.json`。
 - 配色作者檔在 library/palettes/，對照放在 library/bindings/。只對預覽副本加上樣式，不改 examples/。檢查版本與撤回後以 `npm run build:colors` 產生索引，執行 `npm run check:colors`。精簡 Skill 不含網站、驗收題或截圖。
-- 修改配色、原作、對照或圖鑑程式後，重建 `npm run colors:preview`，重跑三個介面測試與 `npm run colors:matrix`。核對 `.artifacts/colors/sites/<runtime>/all/` 的未測、人工、原生限制及失敗，先執行 `node tools/color-evidence.mjs --review`，再使用 `node tools/color-evidence.mjs --seal` 更新公開摘要。驗收只用 `npm run check:color-evidence`，不自動覆寫。凍結題及未命中結果要保留。
+- 修改配色、原作、對照、圖鑑程式或量測程式（含共用的 `skills/designweave/scripts/check.mjs`）後，重建 `npm run colors:preview`，重跑三個介面測試與 `npm run colors:matrix -- --fresh`。核對 `.artifacts/colors/sites/<runtime>/all/` 的未測、人工、原生限制及失敗，先執行 `node tools/color-evidence.mjs --review`，再使用 `node tools/color-evidence.mjs --seal` 更新公開摘要。驗收只用 `npm run check:color-evidence`，不自動覆寫。凍結題及未命中結果要保留。
 - 每批在 `library/site-colors/<id>/` 維護 coverage.json 與待審的 candidate.json。執行 `npm run colors:preview -- --candidate F2`，同一批號依序跑 `npm run colors:matrix -- --candidate F2 --mode smoke`、`series`、`all` 和 `npm run colors:captures -- --candidate F2`。同一候選執行 `test:site-navigation`、`test:site-content` 和 `test:site-flows`，分別驗證導覽、作品、原操作。表單流程要在輸入資料後換色，核對錯誤、焦點、返回後的值及停用條件。檢視後執行 `npm run colors:promote -- F2`，通過後加 `--apply` 才更新對照。正式重建需重查全部完整案例。審查並更新證據後，執行 `npm run colors:report` 產生逐案 HTML 的通過數，以 `npm run check:site-report` 核對。
 - 舊版對照與逐案規則都必須限制在 `@media screen`，列印依核准原作。原生明暗切換案例另核對「原生亮色、預覽深色」與反向列印，驗證還原後的開關和輸入內容。
 - 媒體工具用獨立的離線瀏覽器環境核對原作與四種顯示模式。作品有透明度或混色時，同時查核承載它的底色，取樣未選取與選取後的實際畫面。只在需要的匯出案例允許測試下載，比對檔名、長度與內容摘要。播放器在靜音下驗證開始次數，切換配色不得觸發播放。截圖使用完整重繪，模擬串流只在拍照時固定進度。

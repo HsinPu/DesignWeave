@@ -84,8 +84,12 @@ export async function measure(ctx,path,{plan=ctx.plan,root=ctx.root,baseline,ori
 function rejected(measurement,flow,plan){
   const at=flow.counter.failsAt
   const op=plan.cases[0].steps[at-1][0]
+  // The wrong action may also emit the wrong ID. This is additional evidence,
+  // never a substitute for the required step failure. Keep both in the raw report.
+  const events=Object.keys(plan.cases[0].events??{}).length
   return measurement.rows.every(row=>row.status==='failed'&&row.completed===at-1&&
-    row.issues.length===1&&row.issues[0]==='step-'+at+'-'+op)
+    row.issues[0]==='step-'+at+'-'+op&&row.issues.length<=1+events&&
+    row.issues.slice(1).every(issue=>issue==='event-mismatch'))
 }
 export async function baseline(ctx){
   ctx=await protectedRun(ctx)
@@ -130,7 +134,7 @@ export async function based(ctx,{tolerant=false}={}){
     const result=await review(ctx,test.ref,plan,'capture',{tolerant})
     ensure(test.flow===flow.id&&test.status==='passed'&&(tolerant||rejected(result,flow,plan)),'Invalid counterexample')
     if(tolerant&&!rejected(result,flow,plan))for(const r of reference.rows)
-      if(r.key.startsWith(flow.test+'-'))r.status='unverified'
+      if(result.rows.some(row=>row.key===r.key))r.status='unverified'
   }
   if(!tolerant)ensure(reference.status==='passed'&&repeat.status==='passed','Incomplete baseline')
   for(const [i,r] of reference.rows.entries())if(repeat.rows[i].status!=='passed'){

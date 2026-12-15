@@ -106,6 +106,13 @@ npm run test:comparison -- .artifacts/trial-local/comparison
 
 可從已信任的 1.0.0、1.3.0 來源及兩份案例包重跑 `npm run test:versions -- "../source-1.0.0" "../source-1.3.0" "../DesignWeave-cases-1.0.0.zip" "../DesignWeave-cases-1.2.0.zip"`。測試會在臨時專案執行各版安裝工具，核對舊 Skill、錯配時的摘要、兩種回退順序及移除後專案資料。舊版來源與圖片不隨本版原始碼包附送。
 
+## 既有網站重構
+
+- `npm run demo:redesign` 在新的 `.artifacts/beacon-redesign-…` 專案安裝 Skill 並複製五份核准檔案。查看控制台列出的 comparison、spec、report 和 summary。示範中的選案授權只適用這個副本。確認第一筆取樣保留其他主機狀態，檢查錯誤主機的反例，以及套用、復原、再次套用的三輪紀錄。
+- `node --test tests/redesign-*.test.mjs` 涵蓋範圍、盤點、保護條件、提案、規格、變更、證據和復原。`redesign-pilot.test.mjs` 在副本注入警告誤標正常及相鄰頁偏移。保護條件的事件檢查與指定失敗步驟可同時回報。
+- `npm run check:host -- --react` 使用 [React 測試專案](react/redesign.mjs) 單獨建置原始 JSX 和改版 JSX，兩個本機服務只回應固定資料。先跑有效版，再注入回應次序、事件與唯讀顯示錯誤，最後還原。另核對連按、重試、返回及重新整理。正式帳號和後端資料權限另驗。
+- [本機實測與限制](../docs/planning/redesign/roadmap.html#results)區分固定示範、編譯後測試與安裝驗證。只有主程式接收的首次請求能由固定回應確認，無法從這項檢查推論助手會自行產生正確提案。
+
 ## 整站換色驗證
 
 [1.18.0 原作清冊](fixtures/site-colors.json)分開記錄 382 個直達頁與 391 個核准操作狀態。用 `npm run colors:inventory` 比對原作，勿從換色版重錄。重建方式見[離線圖鑑](../README.zh-TW.md#重建配色圖鑑)。[正式驗證摘要](results/site-colors.json)按案例分列直達和操作結果，不能用圖鑑的完整對照標籤取代量測。

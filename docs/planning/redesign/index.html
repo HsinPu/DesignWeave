@@ -19,7 +19,7 @@
 <div class="toc"><b>本頁內容</b><a href="#goal">從確認一筆告警開始</a>
 <a href="#scope">先說清楚要改到哪裡</a>
 <a href="#routing">依照請求選擇工作方式</a>
-<a href="#available">1.35.0 已有能力與本次目標</a></div>
+<a href="#available">使用方式與交付範圍</a></div>
 <a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
 </aside>
 <main id="main">
@@ -27,12 +27,12 @@
 <div class="meta"><span>01 / 04　REDESIGN</span><time datetime="2026-12-15">2026.12.15</time></div>
 <h1>改版後，原本的工作還能完成嗎？</h1>
 <p class="intro">從一個真實操作出發，先記下哪些結果必須相同，再讓使用者比較版面。每次只替換一段流程，交付能回查的前後證據。</p>
-<div class="status"><b>R0–R9 · 開發提案</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a></div>
+<div class="status"><b>R0–R9 · 1.45.0 本機交付</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a></div>
 </header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#goal">從確認一筆告警開始</a>
 <a href="#scope">先說清楚要改到哪裡</a>
 <a href="#routing">依照請求選擇工作方式</a>
-<a href="#available">1.35.0 已有能力與本次目標</a></nav></details>
+<a href="#available">使用方式與交付範圍</a></nav></details>
 <section id="goal">
 <h2><span>01.1</span>從確認一筆告警開始</h2>
 <figure><figcaption>Beacon 示範站　／　已讀與健康狀態分開記錄</figcaption>
@@ -50,7 +50,7 @@
 </section>
 <section id="scope">
 <h2><span>01.2</span>先說清楚要改到哪裡</h2>
-<p>「幫我重新設計這個專案，保留所有功能」是這次規劃要處理的請求。助手先讀現況，整理可驗證的範圍，列出無法進入的角色和頁面。未指定框架遷移時沿用原技術，缺少原始碼時只交付能查到的現況與提案。</p>
+<p>「幫我重新設計這個專案，保留所有功能」是常見的改版請求。助手先讀現況，整理可驗證的範圍，列出無法進入的角色和頁面。未指定框架遷移時沿用原技術，缺少原始碼時只交付能查到的現況與提案。</p>
 <table>
 <thead><tr><th scope="col">重構類型</th><th scope="col">允許調整</th><th scope="col">應保留並重測</th></tr></thead>
 <tbody>
@@ -78,10 +78,11 @@
 <blockquote>用 $designweave 重構目前的監控台。先保留路由、權限、告警確認和資料更新方式，使用案例庫與配色系統比較三種版面。先做預覽，等我選定後再改程式。</blockquote>
 </section>
 <section id="available">
-<h2><span>01.4</span>1.35.0 已有能力與本次目標</h2>
-<p>目前可以<a href="../../../skills/designweave/references/audit.md">唯讀審查</a>、<a href="../../../skills/designweave/references/change.md">局部改版與修復</a>、按需查詢<a href="../../../skills/designweave/references/cases.md">案例</a>和<a href="../../../skills/designweave/references/colors.md">色票</a>，也能產生<a href="../spec/layouts.html">網頁規格書</a>及執行已提供的<a href="../../../skills/designweave/references/browser.md">本機瀏覽器測試</a>。</p>
-<p><strong>這次要補上</strong>　把既有網站盤點、功能保護清單、三案預覽、方案選擇、逐批修改及成對證據串成可中斷與接續的流程。這四頁是開發規劃，尚未加入自動改版指令。</p>
-<p>第一個交付目標是完成「一段改版流程與一段未改流程」的前後比較。後續以逐批清單擴展至全站，交付時列出覆蓋分母、未知範圍、失敗與復原步驟。</p>
+<h2><span>01.4</span>使用方式與交付範圍</h2>
+<p>除了重構，也可以<a href="../../../skills/designweave/references/audit.md">唯讀審查</a>、<a href="../../../skills/designweave/references/change.md">局部改版與修復</a>、按需查詢<a href="../../../skills/designweave/references/cases.md">案例</a>和<a href="../../../skills/designweave/references/colors.md">色票</a>，也能產生<a href="../spec/layouts.html">網頁規格書</a>及執行已提供的<a href="../../../skills/designweave/references/browser.md">本機瀏覽器測試</a>。</p>
+<p><strong>從可操作的預覽開始。</strong> 安裝後可請助手「用 <code>$designweave</code> 為這個網站做三個手機版改版提案，保持桌面、原資料和操作。先讓我比較。」助手會依現有專案撰寫檢查與副本，在同一組資料上重播操作。</p>
+<p>只想試用時，在原始碼專案備妥 Playwright 和 Chromium 後執行 <code>npm run demo:redesign</code>。它在新目錄內複製監控台，輸出可操作三案、規格書與報告的路徑。</p>
+<p>重構實際網站時，先看<a href="../../../skills/designweave/references/redesign.md">操作指南與完整輸入範例</a>。選案和授權改檔分開記錄。完整交付需列出覆蓋分母、未知範圍、失敗與復原步驟。<a href="roadmap.html#results">查看這一版的驗證範圍</a>。</p>
 </section>
 <footer><a href="#top">↑ 回頁首</a><a href="architecture.html">架構與保護 →</a></footer>
 </main>

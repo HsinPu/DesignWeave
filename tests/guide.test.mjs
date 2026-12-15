@@ -67,7 +67,8 @@ test('offline planning pages: local links, section navigation and responsive tab
       await page.goto(url.href)
       if(name.startsWith('redesign/')){
         assert.equal(await page.locator('aside nav [aria-current=page]').getAttribute('href'),name.split('/')[1]+'.html')
-        assert.match(await page.locator('.status b').innerText(),/開發提案/)
+        assert.match(await page.locator('.status b').innerText(),/R0–R9 · 1\.45\.0 本機交付/)
+        assert.doesNotMatch(await page.locator('head meta[name=description]').getAttribute('content'),/[<>]/)
         if(name==='redesign/preview')await checkRedesignPreview(page)
       }else{
         assert.equal(await page.locator('.status a[href$="redesign/index.html"]').count(),1,name)

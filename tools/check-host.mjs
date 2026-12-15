@@ -42,6 +42,8 @@ async function discover(dest,expected) {
           assert.match(found[0].description,/配色查詢/)
           assert.match(found[0].description,/HTML web specs/)
           assert.match(found[0].description,/網頁規格書/)
+          assert.match(found[0].description,/Redesign existing sites/)
+          assert.match(found[0].description,/既有網站重構/)
           assert.equal(found[0].interface.displayName,'DesignWeave')
         }
         console.log('Codex skills/list:',found.length?'enabled project skill':'removed')
@@ -83,6 +85,17 @@ try {
   assert.match(await readFile(join(project,specFolder,'index.html'),'utf8'),/host-ack/)
   assert.equal(spec('gallery','offline-specs').layouts,8)
   console.log('Installed web specs: 8 layouts, authoring, pinned design and uncovered requirements')
+  const modes=['audit','fix','create','spec','preview','implement']
+  for(const mode of modes){
+    const brief={schemaVersion:1,mode,id:'existing',goal:'Review the client'}
+    const staged=['preview','implement'].includes(mode)
+    if(staged)Object.assign(brief,{roles:['editor'],files:['site.css'],preserve:['Read only view'],
+      environment:'Local fixture',recovery:'Restore CSS'})
+    const result=JSON.parse(execFileSync(process.execPath,[join(target,'scripts','redesign.mjs'),'scope','-'],
+      {...options,encoding:'utf8',input:JSON.stringify(brief)}))
+    assert.equal(result.guide,staged?'redesign':mode==='fix'?'change':mode)
+    assert.deepEqual(result.sourceWrites,mode==='implement'?brief.files:[])
+  }
   const suggestions=JSON.parse(execFileSync(process.execPath,[join(target,'scripts','search.mjs'),'額滿'],{...options,encoding:'utf8'}))
   assert.ok(suggestions.results.some(row=>row.id==='unavailable'))
   const color=input=>JSON.parse(execFileSync(process.execPath,
@@ -124,7 +137,10 @@ try {
     const client=JSON.parse(await readFile(join(project,'client-final/report.json'),'utf8'))
     assert.equal(client.status,'passed')
     assert.equal(client.cases.length,4)
-    react={...react,checks:client.cases.map(({key,status})=>({key,status}))}
+    const {trial}=await import('../benchmarks/react/redesign.mjs')
+    const redesign=await trial(project,target)
+    console.log('Installed React redesign:',redesign)
+    react={...react,redesign,checks:client.cases.map(({key,status})=>({key,status}))}
   }
   await manage('remove',project)
   await discover(target,false)
@@ -135,7 +151,7 @@ try {
   assert.equal(report.cases.length,12)
   const record={version,cli,node:process.version,platform:process.platform,
     scope:'Codex CLI in isolated project. Fixed localhost response, no inference. Verify only the complete Markdown body sent on the first request. Later selection is unknown.',
-    requests,react,search:true,colors:{exact:found.id,scope,brandLock:true,missingStateRejected:true},caseLookup:picks.access,preview:true,chromium:report.browser,browserChecks:report.cases.length,
+    requests,react,modes,search:true,colors:{exact:found.id,scope,brandLock:true,missingStateRejected:true},caseLookup:picks.access,preview:true,chromium:report.browser,browserChecks:report.cases.length,
     specs:{layouts:8,authoring:true,pinnedState:'beacon:host-ack',detectedGap:'FR-1'},
     removed:true,retained:['DESIGN.md','final/report.json','docs/spec/data/spec.json']}
   const file=join('.artifacts',basename(home)+'.json')

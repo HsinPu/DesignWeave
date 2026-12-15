@@ -74,7 +74,7 @@ function outcome(r,model,root,open){
   const link=model.spec?`<a href="${root}spec/requirements.html#${ids.FR}">${ids.FR}</a>`:esc(ids.FR)
   const note=r.manual?`<p>人工覆核　${badge(r.manual.status)}　${esc(r.manual.method+' · '+r.manual.evidence)}</p>`:''
   return `<details data-state="${r.status}" id="row-${r.key}" ${open?'open':''}>
-    <summary>${badge(r.status)}${esc(f.when)}　<span class="small">${r.size.join(' × ')}　${r.protected?'保護畫面':f.test?'操作驗收':f.exclude?'排除':'人工核對'}</span></summary>
+    <summary>${badge(r.status)}${esc(f.when)}　<span class="small context">${r.size.join(' × ')}　${r.protected?'保護畫面':f.test?'操作驗收':f.exclude?'排除':'人工核對'}</span></summary>
     <div class="trace"><span>${esc(r.batch)}</span> / ${ids.FLOW} → ${ids.UI} → ${link} → ${ids.AC} → ${esc(f.test||'人工')}</div>
     <p class="dim">${esc([f.route,f.role,f.data,f.theme].join('　/　'))}</p>
     <p><strong>前提</strong>　${esc(f.given)}</p><p><strong>應看見</strong>　${esc(f.then)}</p>

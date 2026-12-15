@@ -66,6 +66,8 @@ summary .badge{margin-right:8px}
 .filters button{color:#fff;background:var(--green);border-color:var(--green);cursor:pointer}
 .trace{font:14px/1.6 ui-monospace,Consolas,monospace;color:#37576a;margin-top:12px}
 .trace span{font-weight:bold}
+summary .context{display:inline-block;max-width:100%;white-space:normal}
+@media(max-width:540px){summary .context{display:block;margin:4px 0 0 16px}}
 .warn{border-left:3px solid #bc5809;background:#fff3df;padding:10px;color:#774100}
 .evidence h3,.steps{margin:18px 0 10px}
 .steps{background:#f4f7f8}
@@ -132,11 +134,21 @@ export function comparePage(ctx,{at,id,findings,options}){
     const f=ctx.flows.find(flow=>flow.test===c.test.id)
     const attrs=`data-key="${c.key}" ${c!==focus?'hidden':''}`
     const links=options.map(({design:d},i)=>{
-      if(!ctx.plan.files)return '<span class="small">獨立本機服務 · 重新開啟前請核對版本</span>'
-      const href=d.id+'/site/'+url(c.test.path)+(c.test.query?'?'+new URLSearchParams(c.test.query):'')+
+      // Only an explicit click may leave the offline comparison. Each origin
+      // is a separate validated loopback build. Never embed or prefetch it.
+      const path=c.test.path==='/'?'':url(c.test.path)
+      const prefix=ctx.plan.files?d.id+'/site/':d.origin+'/'
+      const href=prefix+path+(c.test.query?'?'+new URLSearchParams(c.test.query):'')+
         (c.test.fragment?'#'+encodeURI(c.test.fragment):'')
-      return `<a class="link" data-option="${d.id}" ${i?'hidden':''} target="_blank" rel="noopener" href="${esc(href)}">開啟 ${d.id} 案副本 ↗</a>`
+      const label=ctx.plan.files?'案副本':'案本機服務'
+      return `<a class="link" data-option="${d.id}" ${i?'hidden':''} target="_blank" rel="noopener noreferrer" href="${esc(href)}">開啟 ${d.id} ${label} ↗</a>`
     })
+    const issues=options.map(({design:d,rows},i)=>{
+      const row=rows[index]
+      if(row.status==='passed')return ''
+      const detail=row.issues.length?row.issues.join('、'):'無法取得完整測試紀錄'
+      return `<p class="warn" data-option="${d.id}" ${i?'hidden':''}>${d.id} 案 · ${esc(row.key)}　${esc(detail)}</p>`
+    }).join('')
     const shots=['before','after'].map(phase=>{
       const attrs=`data-phase="${phase}" data-key="${c.key}" ${c!==focus||phase==='after'?'hidden':''}`
       const side=phase==='before'?'操作前':'操作後'
@@ -147,7 +159,8 @@ export function comparePage(ctx,{at,id,findings,options}){
           return picture(d.id+' · '+d.name+' · '+side,src,rows[index].status,`data-option="${d.id}" ${i?'hidden':''}`)
         }).join('')+'</div>'
     }).join('')
-    return `<section class="panel" ${attrs}><div class="line"><h2>${esc(title(c))}</h2>${ctx.plan.files?links.join(''):links[0]}</div>
+    return `<section class="panel" ${attrs}><div class="line"><h2>${esc(title(c))}</h2>${links.join('')}</div>
+      ${ctx.plan.origin?'<p class="small">僅在確認該案仍在相同連接埠執行時開啟。本機服務會從測試入口開始。</p>':''}${issues}
       <p class="dim">${esc(f.role+' / '+f.data+' / '+f.theme+'　'+f.then)}</p><br>${shots}</section>`
   }).join('')
   const notes=findings.map(f=>`<p><strong>${esc(f.target+' · '+f.problem)}</strong></p><p>${esc(f.basis)}</p><p class="dim">驗證方法　${esc(f.measure)}</p>`).join('')

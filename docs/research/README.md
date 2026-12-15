@@ -36,7 +36,7 @@
 | 每條規則都連到測試就算通過嗎？ | [12 · 驗收追蹤](12-spec-acceptance.md)逐列解讀公開報表，將告警接手拆成五個示意情境。 |
 | 真實案例要連到哪一步？ | [13 · Beacon 與 Pulsegrid 實測](13-spec-case-study.md)包含桌面與手機預覽、操作對照、81 案統計與重現方法。 |
 
-第 13 篇的同筆數反例也用於[既有網站重構提案](../planning/redesign/index.html)。[三案比較](../planning/redesign/preview.html#try)為設計示意，原站的實測步驟與結果保留在研究頁。
+第 13 篇的同筆數反例也用於[既有網站重構指南](../planning/redesign/index.html)。[三案比較](../planning/redesign/preview.html#try)為設計示意，原站的實測步驟與結果保留在研究頁。
 
 ## 如何解讀
 

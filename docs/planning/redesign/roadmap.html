@@ -19,7 +19,8 @@
 <div class="toc"><b>本頁內容</b><a href="#milestones">R0 至 R9 開發順序</a>
 <a href="#proof">兩個版本，四張畫面</a>
 <a href="#gates">交付判定</a>
-<a href="#pilot">第一輪如何找出漏測</a></div>
+<a href="#pilot">第一輪如何找出漏測</a>
+<a href="#results">1.45.0 實測與重跑</a></div>
 <a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
 </aside>
 <main id="main">
@@ -27,15 +28,16 @@
 <div class="meta"><span>04 / 04　REDESIGN</span><time datetime="2026-12-15">2026.12.15</time></div>
 <h1>先保住一條流程，再擴到全站</h1>
 <p class="intro">第一輪就要能抓出「畫面變了，按鈕也按得動，卻改錯資料」的問題。每批設好驗收與回復點，再決定能否擴大範圍。</p>
-<div class="status"><b>R0–R9 · 開發提案</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a></div>
+<div class="status"><b>R0–R9 · 1.45.0 本機交付</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a></div>
 </header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#milestones">R0 至 R9 開發順序</a>
 <a href="#proof">兩個版本，四張畫面</a>
 <a href="#gates">交付判定</a>
-<a href="#pilot">第一輪如何找出漏測</a></nav></details>
+<a href="#pilot">第一輪如何找出漏測</a>
+<a href="#results">1.45.0 實測與重跑</a></nav></details>
 <section id="milestones">
 <h2><span>04.1</span>R0 至 R9 開發順序</h2>
-<p><strong>狀態 · 待開發。</strong> 這份路線規劃以 DesignWeave 1.35.0 為起點。第一輪用 Beacon 的本機副本，驗證同一條告警流程在兩種尺寸的結果。開發時每一階段獨立測試，以英文提交，保留驗收紀錄。</p>
+<p>從 1.35.0 的審查、案例、配色與規格工具開始，R0 至 R9 依序加入改版流程。每階段各自測試並以英文提交。<a href="#results">查看本機驗收和重跑方式</a>。</p>
 <table>
 <thead><tr><th scope="col">階段</th><th scope="col">交付內容</th><th scope="col">進到下一階段的條件</th></tr></thead>
 <tbody>
@@ -55,13 +57,13 @@
 <section id="proof">
 <h2><span>04.2</span>兩個版本，四張畫面</h2>
 <p>先固定任務、資料、角色、主題、尺寸與完成訊號。同一個動作在原站和候選各取得操作前、操作後兩張圖。每個尺寸各留一組，不能拿原站手機版與候選桌面版比較。</p>
-<table><caption>預期的報告格式，尚無重構候選的實測成績。</caption>
+<table><caption>監控台確認事件的四張對照畫面與判讀方法。</caption>
 <thead><tr><th scope="col">版本</th><th scope="col">操作前</th><th scope="col">操作後</th></tr></thead>
 <tbody>
 <tr><th scope="row">原站基準</th><td data-label="操作前">A0 · 三筆待確認，資料庫與排程主機皆為警告。</td><td data-label="操作後">A1 · 確認資料庫，該列停用，另一列可用。保留訊息和狀態記錄。</td></tr>
-<tr><th scope="row">重構候選</th><td data-label="操作前">B0 · 載入相同資料。與 A0 比對預定的排版改動與未改內容。</td><td data-label="操作後">B1 · 重播同一操作。與 A1 比對目標、讀值、健康、焦點和事件次數。</td></tr>
+<tr><th scope="row">重構候選</th><td data-label="操作前">B0 · 載入相同資料。與 A0 比對預定的排版改動與未改內容。</td><td data-label="操作後">B1 · 重播同一操作。與 A1 比對目標、讀值、健康和停用狀態。鍵盤與事件次數需另設檢查。</td></tr>
 </tbody></table>
-<p>報告中每項證據都帶版本、測試計畫摘要、輸入摘要、角色、裝置、瀏覽器版本、步驟與檔案雜湊。由需求連到情境，再開啟對應圖片和可重現步驟。截圖可以指出畫面位置，資料正確性仍要靠斷言與相應的整合測試。</p>
+<p>工作目錄保留測試計畫、輸入摘要、角色、尺寸、瀏覽器版本、步驟與檔案雜湊。由需求連到情境，再開啟對應圖片和可重現步驟。截圖可以指出畫面位置，資料正確性仍要靠斷言與相應的整合測試。</p>
 </section>
 <section id="gates">
 <h2><span>04.3</span>交付判定</h2>
@@ -97,7 +99,20 @@
 <tr><th scope="row">角色與深層連結</th><td data-label="做一次改動">以不同角色直達受限頁，核對返回、重新整理和原有權限。</td><td data-label="預期抓到什麼">畫面與實際資料存取符合原有合約。只有模擬回應時，正式權限仍標未驗證。</td></tr>
 <tr><th scope="row">交付與重跑</th><td data-label="做一次改動">漏放一張圖、換掉計畫或帶入舊版結果。匯出時加入未授權的來源檔。</td><td data-label="預期抓到什麼">缺圖列未驗證，過期結果列待重驗。匯出拒絕夾帶原始資料，原站及先前紀錄不變。</td></tr>
 </tbody></table>
-<p class="note">整合完成前，以同一份原有測試計畫重跑 <code>check.mjs capture</code> 與 <code>spec.mjs verify</code>，確認舊規格、原有保護條件和證據仍可讀。重新安裝後再跑新站建立及局部修復，避免小任務被迫走完改版流程。</p>
+<p class="note">每次更動原站後都要用相同計畫重新驗證。建置服務的內容可能變動，交付前須先確認來源、重建再重播，最後重新產生報告。</p>
+</section>
+<section id="results">
+<h2><span>04.5</span>1.45.0 實測與重跑</h2>
+<p>在 Windows 上以 Node.js 24、Playwright 和 Chromium 驗收。以下是本機測試專案的結果。真實網站的頁面、權限、介接服務及測試條件需另行盤點。</p>
+<table>
+<thead><tr><th scope="col">驗收對象</th><th scope="col">實測結果</th><th scope="col">重跑方式</th></tr></thead>
+<tbody>
+<tr><th scope="row">Beacon 靜態站</th><td data-label="實測結果">三案 × 四條流程 × 兩個尺寸共 24 格通過。示範選 C 後，套用、復原、再套用各 8 格通過，復原時原檔內容相符。</td><td data-label="重跑方式"><code>npm run demo:redesign</code> 使用新副本，列出比較、SP-07、私人報告及匿名統計的路徑。</td></tr>
+<tr><th scope="row">告警與相鄰頁</th><td data-label="實測結果">選錯主機即使也剩兩筆，仍在比對指定列時失敗。誤標正常、趨勢頁位置改動各在兩個尺寸被攔下。</td><td data-label="重跑方式"><code>node --test tests/redesign-pilot.test.mjs</code> 測試輸入範例和故障副本。選錯主機的反例由前一列示範重播。</td></tr>
+<tr><th scope="row">React 元件</th><td data-label="實測結果">以兩個本機服務驗證 JSX 變更。注入舊回應覆蓋新選擇、唯讀操作外露及重複通知，8 格如預期失敗。正確版本與復原後各通過 8 格。</td><td data-label="重跑方式">準備獨立的 React 依賴，執行 <code>npm run check:host -- --react</code>。另測連按、重試、重新整理及返回。</td></tr>
+<tr><th scope="row">版本切換</th><td data-label="實測結果">從 1.35.0 升級到 1.45.0、退回、再升級和移除，保留測試專案的設計文件、JSX 和規格來源。</td><td data-label="重跑方式">用兩份已驗證的原始碼包及空白測試專案，依<a href="../../../README.zh-TW.md">使用說明的「用原始碼包管理安裝」</a>操作。</td></tr>
+</tbody></table>
+<p>環境準備見<a href="../../../README.zh-TW.md">使用說明的「開發與驗證」</a>。Beacon C 案固定突出這次核對的資料庫主機，未評估切換優先主機的策略或真實誤按率。React 以受控資料和唯讀畫面測試，尚未驗證正式登入、後端授權與資料寫入。</p>
 </section>
 <footer><a href="#top">↑ 回頁首</a><a href="index.html">目標與範圍 →</a></footer>
 </main>
