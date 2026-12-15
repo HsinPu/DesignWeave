@@ -14,7 +14,7 @@
 - 正式交付先在乾淨原始碼包執行 `npm run colors:preview` 和 `npm run colors:matrix -- --fresh`。在同一建置跑 `colors:captures`、`test:site-navigation`、`test:site-flows`、`test:site-content` 後執行 `npm run check:site-release`，核對完整矩陣、檔案、內容與目錄。單案、分批和候選重測使用獨立目錄，不得替換正式結果。以已核對來源的 1.10.0 與 1.18.0 分別執行 `test:color-upgrade`。
 - 發行時保留既有三個標準 ZIP。另以 `npm run build:color-preview`、`npm run check:color-preview` 和 `npm run test:color-package` 驗證選用的離線圖鑑。新主題與對照限制同步至 README、DESIGN 和規劃頁的驗收表。
 - 分開標示來源陳述、提案與實測。研究記錄查閱日期、原始連結和授權範圍，GitHub 檔案優先固定提交。不得從文件缺漏推論功能不存在。
-- 查閱網頁規格書時，標明連結指向作者截圖、可操作示例、編輯器或原始碼。若只閱讀上游說明，保留查核範圍，勿把展示資料列為專案驗收結果。
+- 查閱網頁規格書時，標明連結指向作者截圖、可操作示例、編輯器或原始碼。分開記錄示意條件、測試關聯與實際結果。引用本機測點時附案例、版本、狀態和重現步驟，說明另外做的對照與原有測試的差別。
 - UI 工作先檢查 DESIGN.md 並依實際介面維護。規劃介面的樣式不限制未來產品風格。HTML 檢查窄版、桌面、鍵盤、列印與相對連結。
 - 實質程式變更遵守專案版本規則，預設採 SemVer。純文件不升版。提交前檢查連結、`git diff --cached --check` 與提交範圍，只提交本次變更，不自動推送。後續 Git commit 的標題與內文均使用英文。
 - Node.js ESM 以 package.json 與 package-lock.json 鎖定版本。執行 npm test 檢查獨立評分。examples/ledger 為人工查核的正常範例，benchmarks/ 在記憶體建立故障副本。不得用候選結果更新參考畫面。
