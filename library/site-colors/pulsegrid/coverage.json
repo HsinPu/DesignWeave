@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "caseId": "pulsegrid",
+  "caseVersion": "1.0.0",
+  "source": "5b7bd0a53608d4497fc0982111fc8cff05e844554ddf039dd260c7b99d96691c",
+  "bindingHash": "fc20fb54fee98fcb210d2014bd11e7d18f7afd585351032a763924351e2412b1",
+  "phase": "regression",
+  "priority": "start",
+  "routes": [
+    "home",
+    "signals",
+    "incidents",
+    "incident",
+    "log"
+  ],
+  "states": {
+    "start": "home",
+    "service-window": "home",
+    "alert-detail": "incident",
+    "alert-ack": "incident",
+    "alert-closed": "log"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    ".brand svg": "保留監控品牌記號。"
+  },
+  "effects": {}
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "caseId": "cuecast",
+  "caseVersion": "1.0.0",
+  "source": "117e5fccd128037d5ac69e0a76a0c1d92eabaf315b2b03e71ad146f760d01001",
+  "bindingHash": "8e6520a1474fd2171217b060cad1452ccde47366b130944b341260c7c22df2e5",
+  "phase": "regression",
+  "priority": "start",
+  "routes": [
+    "home",
+    "rundown",
+    "graphics",
+    "history",
+    "output"
+  ],
+  "states": {
+    "start": "home",
+    "camera-ready": "home",
+    "camera-live": "home",
+    "lower-title": "home",
+    "program-feed": "output"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    ".plate": "節目和預覽影像、播出字卡與來源指示不變。",
+    ".frame": "節目和預覽影像、播出字卡與來源指示不變。",
+    "h2 strong": "節目和預覽影像、播出字卡與來源指示不變。",
+    "#sources button i": "節目和預覽影像、播出字卡與來源指示不變。"
+  },
+  "effects": {}
+}

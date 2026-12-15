@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "caseId": "cove",
+  "caseVersion": "1.0.1",
+  "source": "0107d6910caead2aa52fff54d67e383ba0ffedab42d5fc731942296f0ffc2e67",
+  "bindingHash": "b9de5240838d5b4679b025dd55c67e74331d09c724f9a1e259fe535bfc3b3fe3",
+  "phase": "regression",
+  "priority": "start",
+  "routes": [
+    "home",
+    "recover",
+    "post",
+    "stay"
+  ],
+  "states": {
+    "start": "home",
+    "login-error": "home",
+    "show-password": "home",
+    "member-home": "stay",
+    "reset-password": "post"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "#sign .primary",
+      "property": "color",
+      "role": "action.on-fill",
+      "when": "state/start",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    ".photo": "原作攝影的亮度、裁切與內容。",
+    "img": "原作攝影的亮度、裁切與內容。"
+  },
+  "effects": {}
+}

@@ -7,6 +7,7 @@ import re
 from zipfile import ZipFile
 
 import library
+from site_colors import BASE, COVER, checked_scope, compile_profile
 from palettes import ROOT, ASSETS, compile_index, publish
 from release import archive, check, sha, sites_archive
 
@@ -109,7 +110,7 @@ def js_bundle():
     return "\n".join(parts).encode()
 
 
-def preview():
+def preview(candidate=None):
     files, _ = compile_index()
     publish(files, True)
     data = files[ASSETS / "palettes.json"].decode()
@@ -117,14 +118,27 @@ def preview():
     palette = json.loads(data)
     ids = {e["id"] for e in palette["entries"]}
     active, output = checked_files()
+    inventory = {item['id']: item for item in library.load(BASE)['inventory']}
+    check(set(inventory) == set(active), 'Inventory mismatch')
+    selected = {key for key, item in inventory.items() if candidate and item['phase'] == candidate}
+    if candidate:
+        check(selected, 'Unknown candidate phase')
+    profiles = {}
     available = {}
     records = {}
     for path in sorted(BINDINGS.glob("*.json")):
-        row = read_binding(path)
         key = path.stem
+        row = read_binding(COVER / key / 'candidate.json' if key in selected else path)
         check(key in active, f"Unknown case {key}")
         validate_binding(row, active[key], set(palette["roles"]), ids)
+        if row['tier'] == 'full':
+            profile = read_binding(COVER / key / 'coverage.json')
+            checked_scope(row, profile, inventory[key], set(palette['roles']))
+            profiles[key] = profile
+        elif key in selected:
+            raise ValueError(f'Incomplete candidate {key}')
         available[key] = row
+    check(selected <= set(profiles), 'Missing candidate')
     for name in ["index.html", "studio.js", "studio.css", "bridge.js", "base.css"]:
         output[name] = library.read(UI / name)
     output["engine.js"] = js_bundle()
@@ -154,8 +168,16 @@ def preview():
         meta = {"id": key, "source": item["digest"], "hash": entry["bindingHash"],
                 "anchors": row["anchors"], "roles": palette["roles"], "tier": row["tier"],
                 "areas": [c["selector"] for c in row["components"] if "color" in c["style"]]}
+        layer = css(row)
+        if key in profiles:
+            profile = profiles[key]
+            entry["coverageHash"] = meta["coverageHash"] = sha(encode(profile).encode())
+            entry["routes"] = meta["routes"] = profile["routes"]
+            if profile["phase"] != 'regression':
+                layer = b''
+            layer += compile_profile(row, profile)
         output[path + "binding.js"] = ("window.dwBinding=" + encode(meta) + "\n").encode()
-        output[path + "binding.css"] = css(row)
+        output[path + "binding.css"] = layer
         head = ('<link rel="stylesheet" data-dw href="../../base.css">'
                 '<link rel="stylesheet" data-dw href="binding.css">'
                 '<script defer src="binding.js"></script><script defer src="../../bridge.js"></script>')
@@ -169,7 +191,7 @@ def preview():
         gallery = gallery[:pos] + f'<a class="open" href="../index.html#site={key}">選配色 ↗</a>' + gallery[pos:]
     output["sites/index.html"] = gallery.encode()
     # Bind evidence to emitted bytes as well as their authoring records.
-    manifest = {k: sha(output[k]) for k in sorted(output) if "/" not in k or
+    manifest = {k: sha(output[k]) for k in sorted(output) if "/" not in k or k == "sites/index.html" or
                 k.endswith(("/preview.html", "/binding.js", "/binding.css", "/reader.js"))}
     runtime = sha(encode(manifest).encode())
     meta = {"lock": lock, "runtime": runtime, "cases": records, "manifest": manifest}
@@ -179,31 +201,49 @@ def preview():
 
 
 def verification(files):
-    """Reject a stale pack before publishing any files, even if only its scope changed."""
+    """Only a complete, reviewed matrix may accompany the offline bundle."""
     metadata = json.loads(files["catalog.js"].decode().removeprefix("window.dwCatalog="))
     lock = library.load(ASSETS / "color-evidence-lock.json")
     raw = library.read(ASSETS / "color-evidence.json")
     proof = json.loads(raw)
-    report = library.load(ROOT / "benchmarks/results/colors-c6.json")
-    check(proof["schemaVersion"] == lock["schemaVersion"] == report["schemaVersion"] == 1 and
-          sha(raw) == lock["sha256"] and len(raw) == lock["bytes"] and
-          metadata["runtime"] == lock["runtime"] and lock["siteHash"] == sha(library.read(ASSETS / "cases.json")) and
-          metadata["lock"]["sha256"] == lock["paletteHash"], "Stale color evidence, rebuild and review")
+    report = library.load(ROOT / "benchmarks/results/site-colors.json")
+    check(proof["schemaVersion"] == lock["schemaVersion"] == report["schemaVersion"] == 2 and
+          sha(raw) == lock["sha256"] and len(raw) == lock["bytes"] <= 131072 and
+          metadata["runtime"] == sha(encode(metadata["manifest"]).encode()) == lock["runtime"] and
+          lock["siteHash"] == sha(library.read(ASSETS / "cases.json")) and
+          metadata["lock"]["sha256"] == sha(metadata["raw"].encode()) == lock["paletteHash"],
+          "Stale color evidence, rebuild and review")
     for k in ("runtime", "siteHash", "paletteHash"):
         check(proof[k] == report[k] == lock[k], f"Evidence mismatch {k}")
-    for k in ("catalogVersion", "engineVersion", "digest", "environment"):
+    for k in ("catalogVersion", "engineVersion", "digest", "environment", "runner"):
         check(proof[k] == report[k], f"Report mismatch {k}")
     cases = metadata["cases"]
-    check(len(report["detail"]) == len(cases) and {e["id"] for e in report["detail"]} == set(cases),
-          "Incomplete coverage report")
-    complete = {e["id"] for e in report["detail"] if e["tier"] == "full"}
-    check({e["id"] for e in proof["eligible"]} == complete and len(complete) == len(proof["eligible"]),
-          "Eligibility mismatch")
-    for entry in report["detail"] + proof["eligible"]:
+    ids = [item["id"] for item in json.loads(metadata["raw"])["entries"]]
+    check(proof["paletteSet"] == ids and len(ids) == len(set(ids)) > 0, "Invalid palette set")
+    approved = {e["id"]: e for e in proof["eligible"]}
+    check(len(report["detail"]) == len(approved) == len(proof["eligible"]) == report["coverage"]["full"]
+          and {e["id"] for e in report["detail"]} == set(approved), "Incomplete coverage report")
+    check({k for k, v in cases.items() if v["tier"] == "full"} == set(approved), "Stale case evidence")
+    baseline = {v["id"] for v in library.load(BASE)["inventory"]}
+    check(set(cases) == baseline, "Incomplete evidence inventory")
+    for key, case in cases.items():
+        binding = read_binding(BINDINGS / (key + ".json"))
+        check(case["bindingHash"] == sha(encode(binding).encode()) and case["tier"] == binding["tier"] and
+              case["id"] == key and case["source"] == binding["source"], "Stale case evidence " + key)
+    for entry in report["detail"]:
         case = cases[entry["id"]]
-        check(entry["version"] == case["caseVersion"] and entry.get("tier", "full") == case["tier"] and
-              all(entry[k] == case[k] for k in ("bindingHash", "bindingVersion", "source")) and
-              sorted(entry["states"]) == sorted(case["states"]), f"Stale case evidence {case['id']}")
+        record = approved[entry["id"]]
+        check(entry["version"] == case["caseVersion"] and entry["routes"] == case["routes"] and
+              all(entry[k] == case[k] for k in ("bindingHash", "bindingVersion", "source", "scope", "coverageHash", "states"))
+              and all(entry[k] == v for k, v in record.items()), f"Stale case evidence {case['id']}")
+        expected = [["dark", width, "light", "dark"] for width in (1440, 390)] if case["id"] == "filters" else []
+        check(record["excludedModes"] == expected, "Unrecognized mode exclusions")
+        for kind, keys in (("route", case["routes"]), ("state", case["states"])):
+            counts = entry[kind]
+            blocked = len(ids) * len(expected) if kind == "state" else 0
+            check(counts["failed"] == counts["manual"] == 0 and counts["blocked"] == blocked and
+                  counts["passed"] + blocked == counts["total"] == len(keys) * len(ids) * 4,
+                  f"Incomplete {kind} proof {case['id']}")
     return raw
 
 
@@ -211,16 +251,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify", action="store_true")
     parser.add_argument("--zip", action="store_true")
+    parser.add_argument("--candidate", choices=['F2', 'F3', 'F4', 'F5', 'F6'])
     args = parser.parse_args()
-    files = preview()
+    check(not (args.candidate and args.zip), 'Candidates cannot be released')
+    dest = ROOT / '.artifacts' / 'colors' / args.candidate / 'preview' if args.candidate else OUT
+    files = preview(args.candidate)
     proof = verification(files) if args.zip else None
-    check(OUT.resolve() == OUT, "Refuse linked output")
+    check(dest.resolve() == dest, "Refuse linked output")
     for name in files:
-        target = OUT / name
-        check(target.resolve() == target and target.is_relative_to(OUT), "Unsafe preview output")
+        target = dest / name
+        check(target.resolve() == target and target.is_relative_to(dest), "Unsafe preview output")
         if not args.verify:
             target.parent.mkdir(parents=True, exist_ok=True)
-    publish({OUT / name: content for name, content in files.items()}, args.verify)
+    publish({dest / name: content for name, content in files.items()}, args.verify)
     if args.zip:
         version = library.load(ROOT / "package.json")["version"]
         files["verification.json"] = proof
@@ -229,7 +272,7 @@ def main():
         publish({ROOT / "dist" / (name + ".zip"): payload,
                  ROOT / "dist" / (name + ".sha256"): (sha(payload) + "  " + name + ".zip\n").encode()}, args.verify)
         print(f"Offline archive {name}.zip {sha(payload)}")
-    print(f"{len(files)} files, {sum(k.endswith('/preview.html') for k in files)} overlays. {OUT / 'index.html'}")
+    print(f"{len(files)} files, {sum(k.endswith('/preview.html') for k in files)} overlays. {dest / 'index.html'}")
 
 
 if __name__ == "__main__":

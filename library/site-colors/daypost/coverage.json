@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "caseId": "daypost",
+  "caseVersion": "1.0.1",
+  "source": "0e2cb892a1602fc3b8487fddae34dcf9a51cb8446e04d468db98db89bbce79b1",
+  "bindingHash": "4ae21af6e4a058dc505ffd0f06dae997b69b11bc253bc5cbaea1c3144c21b749",
+  "phase": "regression",
+  "priority": "start",
+  "routes": [
+    "home",
+    "code",
+    "letters",
+    "help"
+  ],
+  "states": {
+    "start": "home",
+    "mail-otp": "code",
+    "resend-otp": "code",
+    "verify-otp": "letters"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    ".art svg": "原作信件插畫。"
+  },
+  "effects": {}
+}

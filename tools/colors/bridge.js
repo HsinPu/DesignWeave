@@ -4,7 +4,9 @@
   const root=document.documentElement,binding=window.dwBinding
   const send=msg=>{if(parent!==window)parent.postMessage({from:'dw-site',caseId:binding.id,hash:binding.hash,...msg},'*')}
   const name=key=>'--dw-'+key.replaceAll('.','-')
-  const intact=()=>binding.anchors.every(x=>document.querySelectorAll(x.selector).length===x.count)
+  const intact=()=>binding.anchors.every(x=>document.querySelectorAll(x.selector).length===x.count)&&
+    (!binding.routes||binding.routes.length===document.querySelectorAll('[data-page]').length&&
+      binding.routes.every(key=>document.querySelectorAll('[data-page="'+key+'"]').length===1))
   const keys=binding.roles.map(name)
   const originalStyle=root.getAttribute('style')
   root.dataset.dwSite=binding.id
@@ -76,7 +78,7 @@
     })
     body.setAttribute('inert','')
     const styles=[...document.head.querySelectorAll('link[rel=stylesheet]:not([data-dw]),style')].map(el=>el.outerHTML).join('')
-    send({action:'snapshot',body:body.outerHTML,styles,theme:root.getAttribute('data-theme'),scrollY})
+    send({action:'snapshot',body:body.outerHTML,styles,theme:root.getAttribute('data-theme'),view:root.dataset.view,menu:root.classList.contains('menu-open'),scrollY})
   }
   let compare=false,timer
   function request(){
@@ -84,7 +86,13 @@
     clearTimeout(timer)
     timer=setTimeout(snapshot,90)
   }
-  new MutationObserver(request).observe(document.body,{attributes:true,childList:true,characterData:true,subtree:true})
+  new MutationObserver(changes=>{
+    if(root.hasAttribute('data-dw-theme')&&changes.some(c=>c.type==='childList'||c.attributeName==='data-page')&&!intact()){
+      clear()
+      send({action:'painted',ok:false,mode:'original'})
+    }
+    request()
+  }).observe(document.body,{attributes:true,childList:true,characterData:true,subtree:true})
   for(const ev of ['input','change','scroll','hashchange'])addEventListener(ev,request,true)
   addEventListener('message',e=>{
     if(parent===window||e.source!==parent)return

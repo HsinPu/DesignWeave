@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "caseId": "hearth",
+  "caseVersion": "1.0.1",
+  "source": "b24b0c1cabc2aff6f60197090adc413f3e4fc9c7eee8182ba00226f273c528d3",
+  "bindingHash": "1adc4593ab79149897886cbdabd6531fad975ccd74b09659fad9bbcb66130d34",
+  "phase": "regression",
+  "priority": "start",
+  "routes": [
+    "home",
+    "profiles",
+    "library",
+    "guide"
+  ],
+  "states": {
+    "start": "home",
+    "select-reader": "home",
+    "reader-pin": "library",
+    "lock-reader": "home"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    "header": "保留插畫場景、角色圖示及作品標識。",
+    "footer": "保留插畫場景、角色圖示及作品標識。",
+    ".profiles svg": "保留插畫場景、角色圖示及作品標識。"
+  },
+  "effects": {}
+}

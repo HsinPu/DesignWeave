@@ -122,7 +122,9 @@
     if(!site)return
     prepared=false
     $('site').value=$('target').value=site.id
-    setText('scope',(site.tier==='full'?'指定範圍完整對照':'部分適用')+'　·　'+site.scope+'　僅供本機示範，請勿輸入真實資料。')
+    const limit=site.id==='filters'?'原生深色狀態不計為淺色驗證。':''
+    const coverage=site.tier==='full'?'整站對照 · '+site.routes.length+' 頁 / '+site.states.length+' 個狀態':'部分適用'
+    setText('scope',coverage+'　·　'+site.scope+limit+'　僅供本機示範，請勿輸入真實資料。')
     $('original').href='sites/'+site.id+'/index.html'
     setText('report','正在載入原作…')
     mirror.removeAttribute('srcdoc')
@@ -141,10 +143,12 @@
       if(prepared)paint()
       else setText('report','對照已過期，保留原色。')
     }else if(msg.action==='painted'){
+      if(!msg.ok){preview='original';press('[data-view]','view',preview);setText('caption','原色　/　可操作')}
       setText('report',msg.ok?(msg.mode==='original'?'已還原原色':(draft?'草稿':'目錄')+' · '+modeName(msg.mode)+' · '+site.id):'對照不符，已還原原色。')
     }else if(msg.action==='snapshot'&&!$('copy').hidden){
       const base=new URL('sites/'+site.id+'/',location.href).href.replaceAll('"','%22')
-      const attr=['light','dark'].includes(msg.theme)?' data-theme="'+msg.theme+'"':''
+      const attr=(['light','dark'].includes(msg.theme)?' data-theme="'+msg.theme+'"':'')+
+        (/^[a-z0-9-]+$/.test(msg.view||'')?' data-view="'+msg.view+'"':'')+(msg.menu?' class="menu-open"':'')
       // Only a script-disabled, non-interactive frame receives the snapshot. Never execute its contents.
       mirror.srcdoc='<!doctype html><html lang="zh-Hant-TW"'+attr+'><head><meta charset="utf-8">'+
         '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src \'self\' file: data:; style-src \'self\' \'unsafe-inline\' file:">'+
@@ -254,7 +258,10 @@
     const enabled=Object.values(cases).filter(x=>x.tier!=='none').sort((a,b)=>(a.tier===b.tier?0:a.tier==='full'?-1:1))
     const first=choose(params.get('site'))||choose('beacon')||enabled[0]
     const full=enabled.filter(c=>c.tier==='full').length
-    setText('summary',index.entries.length+' 套原創配色，明暗各 49 個角色。'+full+' 個網站提供完整對照，'+(enabled.length-full)+' 個提供局部預覽。')
+    const pages=enabled.reduce((n,s)=>n+(s.routes?.length||0),0)
+    const status=full===enabled.length?full+' 個網站、'+pages+' 個頁面可整站換色。':
+      full+' 個網站提供完整對照，'+(enabled.length-full)+' 個提供局部預覽。'
+    setText('summary',index.entries.length+' 套原創配色，明暗各 49 個角色。'+status)
     for(const el of all('.site')){
       options(el,enabled.map(c=>[c.id,c.title+(c.tier==='full'?'':' · 部分')]))
       el.value=first.id

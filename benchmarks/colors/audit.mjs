@@ -1,6 +1,6 @@
 // Executed in Chromium. This independent audit measures the rendered DOM after
 // quantization. Unknown backgrounds are returned as manual, never counted as passes.
-export function auditBatch({entries,state,protect,tier,inject}){
+export function auditBatch({entries,state,protect,tier,inject,profile,target}){
   const root=document.documentElement, api=window.dwPreview, key=root.dataset.dwSite
   const elements=s=>[...document.querySelectorAll(s)]
   const visible=e=>!!(e.getClientRects().length&&getComputedStyle(e).visibility==='visible')
@@ -50,6 +50,27 @@ export function auditBatch({entries,state,protect,tier,inject}){
     (el.matches('input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea')||
       [...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))&&visible(el))
   const areas=tier==='partial'?window.dwBinding.areas.join(','):null
+  const targets=profile?profile.checks.filter(c=>c.when==='always'||c.when===target)
+    .map(rule=>[rule,elements(rule.selector).filter(visible)]):[]
+  const layout=profile?elements('header,main,nav,footer,[data-page],dialog,button,input,textarea,select,svg,img,.plate').filter(visible):[]
+  const geometry=()=>layout.map(e=>{
+    const r=e.getBoundingClientRect()
+    return [r.x,r.y,r.width,r.height,e.scrollLeft,e.scrollTop].join(',')
+  }).join(';')
+  const baseGeometry=geometry()
+  const direct=profile&&profile.phase!=='regression'
+  const paintNodes=direct?elements('body,header,nav,aside,footer,main,[data-page],section,article,dialog,button,a,input,textarea,select,[role=alert],[role=status],label,th,td').filter(el=>visible(el)&&!protect.some(s=>el.closest(s))):[]
+  if(profile){
+    if(!targets.length||!document.querySelector('[data-page]:not([hidden])'))throw Error('Missing coverage conditions')
+    if(text.some(el=>el.matches('button,input,select,textarea')&&protect.some(s=>el.closest(s))))throw Error('Control incorrectly protected')
+  }
+  const protectedPixels=profile?elements('img,video,canvas,.plate,'+(protect.length?protect.join(','):'[data-dw-asset]')).filter(visible):[]
+  const appearance=()=>JSON.stringify(protectedPixels.map(e=>{
+    const s=getComputedStyle(e)
+    return [e.getAttribute('src'),s.filter,s.opacity,s.transform,s.backgroundImage,s.objectFit,s.objectPosition,
+      getComputedStyle(e,'::before').backgroundImage,e.getAttribute('style')]
+  }))
+  const beforeArt=appearance()
   function cell({id,values:v,mode}){
     const failures=new Set(),manual=new Set(),ignore=new Set()
     let pairs=0,minText=Infinity,minUI=Infinity
@@ -75,6 +96,29 @@ export function auditBatch({entries,state,protect,tier,inject}){
     const expected=(sel,prop,role)=>{
       for(const el of elements(sel).filter(visible)){
         if(getComputedStyle(el)[prop]!==css(v[role]))failures.add(sel+' '+prop+' != '+role)
+      }
+    }
+    if(profile){
+      if(inject==='leak')document.body.style.setProperty('background-color','#FE01AB','important')
+      if(inject==='art'&&protectedPixels.length)protectedPixels[0].style.filter='invert(1)'
+      if(inject==='focus')document.querySelector('a,button')?.focus()
+      if(focus!==document.activeElement||baseGeometry!==geometry())failures.add('geometry or focus')
+      if(beforeArt!==appearance())failures.add('protected pixels')
+      const palette=new Set(Object.values(v).map(css))
+      for(const [rule,els] of targets){
+        if(!els.length||rule.count!=='positive'&&els.length!==rule.count)failures.add(rule.selector+' expected '+rule.count+' visible')
+        for(const el of els)if(!visible(el)||getComputedStyle(el)[rule.property]!==css(v[rule.role])){
+          failures.add(rule.selector+' '+rule.property+' != '+rule.role)
+        }
+      }
+      for(const el of paintNodes){
+        const s=getComputedStyle(el)
+        if(s.backgroundColor!=='rgba(0, 0, 0, 0)'&&!palette.has(s.backgroundColor))failures.add(selector(el)+' unmapped background '+s.backgroundColor)
+      }
+      if(direct)for(const el of text){
+        if(!protect.some(sel=>el.closest(sel))&&!palette.has(getComputedStyle(el).color)){
+          failures.add(selector(el)+' unmapped text '+getComputedStyle(el).color)
+        }
       }
     }
     if(tier==='full')expected('body','backgroundColor','surface.page')
@@ -139,11 +183,12 @@ export function auditBatch({entries,state,protect,tier,inject}){
       if(style.outlineStyle==='none'||parseFloat(style.outlineWidth)<2)failures.add('focus outline')
     }
     api.clear()
+    if(profile&&(beforeArt!==appearance()||geometry()!==baseGeometry||root.hasAttribute('data-dw-theme')))failures.add('restore geometry or artwork')
     if(root.dataset.theme!==native)failures.add('native restore')
     if(was!==original()||snapshot()!==before||focus!==document.activeElement)failures.add('restore')
     if(tier==='partial')manual.add(pairs?'partial binding':'no target in this state')
     if(!pairs&&!manual.size)failures.add('no measurements')
-    return {id,mode,actual,pairs,minText:Number.isFinite(minText)?minText:null,minUI:Number.isFinite(minUI)?minUI:null,
+    return {id,mode,actual,regions:targets.length,pairs,minText:Number.isFinite(minText)?minText:null,minUI:Number.isFinite(minUI)?minUI:null,
       failures:[...failures],manual:[...manual],protected:[...ignore]}
   }
   return entries.map(cell)

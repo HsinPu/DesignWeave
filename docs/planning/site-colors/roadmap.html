@@ -27,7 +27,7 @@
 <header><div class="meta"><span>04 / 04　SITE COLORS</span><time datetime="2026-12-15">2026.12.15</time></div>
 <h1>從盤點到交付</h1>
 <p class="intro">先用六個原作驗證換色方法，通過後再分四批完成其餘 59 案。每批有獨立測試、撤回條件與英文提交。</p>
-<div class="status"><b>已完成 F0 · 分批驗收中</b><a href="../../../README.zh-TW.md">現況 1.19.0</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a><a href="../colors/index.html">配色系統</a></div></header>
+<div class="status"><b>已完成 F1 · 分批驗收中</b><a href="../../../README.zh-TW.md">現況 1.20.0</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a><a href="../colors/index.html">配色系統</a></div></header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#schedule">五批完成 65 案</a>
 <a href="#phases">F0 至 F7 交付順序</a>
 <a href="#matrix">兩條驗收路徑與成本</a>
@@ -35,7 +35,7 @@
 <a href="#handoff">本機交付與回復</a></nav></details>
 <section id="schedule">
 <h2><span>04.1</span>五批完成 65 案</h2>
-<p>F0、F1 先固定基線和驗證方式。F2 至 F6 依較難處理的情境分批，最後 F7 對正式產物總驗收。下表是各批全數通過後的目標，現在維持 16 個完整、65 個局部。</p>
+<p>F0、F1 先固定基線和驗證方式。F2 至 F6 依較難處理的情境分批，最後 F7 對正式產物總驗收。下表是各批全數通過後的目標。目前有 16 個完整、65 個局部。<a href="../../../benchmarks/results/site-colors.json">實測結果</a> 已測 71,040 格，70,800 格通過，240 格為 Filters 的原生深色限制。</p>
 <table class="numbers schedule"><caption>補查頁已計入直達頁。每個案例只屬於一批。</caption><thead><tr><th scope="col">開發批次</th><th scope="col">新增案例</th><th scope="col">直達頁</th><th scope="col">操作狀態</th><th scope="col">補查頁</th><th scope="col">累計完整 / 局部</th></tr></thead>
 <tbody>
 <tr><th scope="row"><a href="#f2">F2　六案先導</a></th><td data-label="新增案例">6</td><td data-label="直達頁">34</td><td data-label="操作狀態">33</td><td data-label="補查頁">14</td><td data-label="累計完整 / 局部">22 / 59</td></tr>
@@ -148,7 +148,7 @@
 </section>
 <section id="handoff">
 <h2><span>04.5</span>本機交付與回復</h2>
-<p>自動化命令分兩類。下列為目前可用的基線檢查。完整逐頁矩陣、候選編譯、分片合併與新版證據檔仍待 F1 開發，現有 C6 命令只涵蓋原先的抽驗。</p>
+<p>F1 已加入逐頁矩陣、候選編譯、分片驗證與第二版證據。候選對照留在各案的 <code>library/site-colors</code> 目錄。先以 <code>--candidate</code> 指定批號，依序跑 smoke、series、all 與四張對照。<code>npm run colors:promote -- F2</code> 預設只核對資料，審查後加 <code>--apply</code> 才晉級。下列為正式版重建與比對命令。</p>
 <pre><code>npm run colors:baseline
 npm run check:catalog
 npm run check:colors
@@ -157,7 +157,9 @@ npm run colors:preview
 npm run test:colors
 npm run test:color-special
 npm run test:color-interactions
-npm run colors:matrix
+npm run colors:matrix -- --fresh
+npm run colors:captures
+npm run test:color-faults
 npm run check:color-evidence</code></pre>
 <ul>
 <li>在獨立乾淨目錄重建。核對版本、撤回紀錄、原作、縮圖和 Skill 索引。重跑搜尋固定題，保留原來未命中的題目，驗證錯誤保護條件不會被放寬。</li>

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "caseId": "keyring",
+  "caseVersion": "1.0.1",
+  "source": "599f07f7edc899ec8162c9c775cbd81c8928f21ba185d49d025b1ffc993b6398",
+  "bindingHash": "5520b8d7fc7ad0b4817ad4d440546e9329213da18a43d34015acb09e857ff0ae",
+  "phase": "regression",
+  "priority": "start",
+  "routes": [
+    "home",
+    "verify",
+    "backup",
+    "vault"
+  ],
+  "states": {
+    "start": "home",
+    "choose-passkey": "verify",
+    "passkey-cancel": "verify",
+    "backup-login": "vault",
+    "used-code": "backup"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    ".orb": "通行密鑰的示範光球。"
+  },
+  "effects": {}
+}

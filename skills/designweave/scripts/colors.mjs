@@ -16,19 +16,36 @@ export async function verifiedScope(scope,root=new URL('../assets/',import.meta.
       ['color-evidence.json','color-evidence-lock.json','cases.json','cases-lock.json','palettes.json'].map(read))
     const parse=bytes=>strictJSON(new TextDecoder('utf-8',{fatal:true}).decode(bytes))
     const lock=parse(lockBytes)
-    if(lock.schemaVersion!==1||lock.bytes!==raw.length||raw.length>131072||hash(raw)!==lock.sha256||
+    if(![1,2].includes(lock.schemaVersion)||lock.bytes!==raw.length||raw.length>131072||hash(raw)!==lock.sha256||
       hash(sites)!==lock.siteHash||hash(palette)!==lock.paletteHash||parse(siteLock).indexSha256!==lock.siteHash)return null
     const proof=parse(raw),cases=parse(sites)
     const identity=cases.entries.find(e=>e.id===scope.caseId&&e.version===scope.caseVersion)
     const row=proof.eligible.find(e=>e.id===scope.caseId&&e.version===scope.caseVersion)
-    if(proof.schemaVersion!==1||proof.runtime!==lock.runtime||proof.siteHash!==lock.siteHash||
+    if(proof.schemaVersion!==lock.schemaVersion||proof.runtime!==lock.runtime||proof.siteHash!==lock.siteHash||
       proof.paletteHash!==lock.paletteHash||!identity||!row||cases.revoked.includes(row.id)||
       identity.source!==row.source||!version(row.bindingVersion)||!slug(row.id)||!row.states.includes(scope.state)||
-      !identity.states.some(s=>s.id===scope.state))return null
+      !identity.states.some(s=>s.id===scope.state)||!['mobile','desktop'].includes(scope.device)||
+      !['light','dark'].includes(scope.theme))return null
     const width=scope.device==='desktop'?1440:390
+    let permits
+    if(proof.schemaVersion===2){
+      const ids=parse(palette).entries.map(e=>e.id)
+      const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+      const hex=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s)
+      if(![proof.runtime,proof.digest,proof.runner,row.coverageHash,row.bindingHash].every(hex)||
+        !same(ids,proof.paletteSet)||!ids.length||new Set(ids).size!==ids.length||
+        new Set(proof.eligible.map(e=>e.id)).size!==proof.eligible.length||
+        !same([...row.states].sort(),identity.states.map(s=>s.id).sort())||
+        !same(proof.environment.devices,[[1440,900],[390,844]])||
+        !same(row.excludedModes,row.id==='filters'?[['dark',1440,'light','dark'],['dark',390,'light','dark']]:[]))return null
+      permits=entry=>ids.includes(entry.id)&&!row.excludedModes.some(([s,w,t])=>
+        s===scope.state&&w===width&&t===scope.theme)
+    }else{
+      permits=entry=>row.palettes.includes(entry.id)&&!row.exceptions.some(([state,w,id,theme])=>
+        state===scope.state&&w===width&&id===entry.id&&theme===scope.theme)
+    }
     return entry=>{
-      if(!row.palettes.includes(entry.id)||row.exceptions.some(([state,w,id,theme])=>
-        state===scope.state&&w===width&&id===entry.id&&theme===scope.theme))return null
+      if(!permits(entry))return null
       return {...scope,width,height:width===1440?900:844,source:row.source,bindingVersion:row.bindingVersion,
         bindingHash:row.bindingHash,runtime:proof.runtime,chromium:proof.environment.chromium,
         matrix:proof.digest,scope:row.scope}

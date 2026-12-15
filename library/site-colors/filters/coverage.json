@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "caseId": "filters",
+  "caseVersion": "1.1.0",
+  "source": "0a97cfe128333ae2253b5f9764c47dffb7adc8b4c2778064e95f3ceb9efa6e9c",
+  "bindingHash": "f8345c7a9da64732cc06c8c6a89c71781e2bf2d8c744053ac7c996aef5e0738e",
+  "phase": "regression",
+  "priority": "start",
+  "routes": [
+    "home",
+    "detail",
+    "stores",
+    "activity"
+  ],
+  "states": {
+    "start": "home",
+    "results": "home",
+    "error": "home",
+    "retry": "home",
+    "empty": "home",
+    "dark": "home",
+    "cancel": "home",
+    "fulfill": "detail",
+    "branches": "stores"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    }
+  ],
+  "preserve": {},
+  "effects": {}
+}

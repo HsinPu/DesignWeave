@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "caseId": "meshview",
+  "caseVersion": "1.0.0",
+  "source": "ca3ea53c3f3f95eed1cdda953994329efe36a4d2b75690033a2f3beb4575ab2c",
+  "bindingHash": "ad2cee84674050b1d671cfb58ecce8711497309f54b7d3a3beb112814fe9548b",
+  "phase": "regression",
+  "priority": "start",
+  "routes": [
+    "home",
+    "region",
+    "routes",
+    "history"
+  ],
+  "states": {
+    "start": "home",
+    "route-loss": "home",
+    "zone-health": "region",
+    "path-latency": "routes"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    "#dot": "地圖的定位記號。"
+  },
+  "effects": {}
+}

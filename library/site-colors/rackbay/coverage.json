@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "caseId": "rackbay",
+  "caseVersion": "1.0.0",
+  "source": "cf08e77b59e1794ad733094b463d9e9050bb2935f898d1670e556804fe112013",
+  "bindingHash": "4dd46ab44e766354d15f14d7aafef9d02ce852b7736a1636ee6335138b3b8ae9",
+  "phase": "regression",
+  "priority": "start",
+  "routes": [
+    "home",
+    "unit",
+    "power",
+    "round"
+  ],
+  "states": {
+    "start": "home",
+    "rack-heat": "home",
+    "rack-unit": "unit",
+    "rack-check": "round"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    ".cabinet": "機櫃模型保留實體面板與裝置識別，狀態另驗。"
+  },
+  "effects": {}
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "caseId": "greenbar",
+  "caseVersion": "1.0.0",
+  "source": "659aed4111ee932918cd230aaf52b6027ce49c88f85b7f966f33513143f038da",
+  "bindingHash": "85430acd977c72cc97fdee4756abf553d0b0a9d338ce7368556deb36ec2d5cb2",
+  "phase": "regression",
+  "priority": "start",
+  "routes": [
+    "home",
+    "gpu",
+    "jobs",
+    "log"
+  ],
+  "states": {
+    "start": "home",
+    "gpu-load": "home",
+    "gpu-drain": "jobs",
+    "gpu-pull": "jobs"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    ".brand svg": "GPU 終端識別圖形。"
+  },
+  "effects": {}
+}

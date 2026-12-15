@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "caseId": "beacon",
+  "caseVersion": "1.0.0",
+  "source": "a8579e7c4094c4db89c2d7e1253750075ea028068e8ccb28d6e98ff2a34b4f60",
+  "bindingHash": "197141efa2c169f08c2596ef2d9bce6c5f4e1f3d66f0114091868a37eec34967",
+  "phase": "regression",
+  "priority": "start",
+  "routes": [
+    "home",
+    "node",
+    "alerts",
+    "rules"
+  ],
+  "states": {
+    "start": "home",
+    "fleet-health": "home",
+    "host-trends": "node",
+    "host-ack": "alerts",
+    "next-sample": "home"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "#auto",
+      "property": "backgroundColor",
+      "role": "action.fill",
+      "when": "state/start",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    ".chart polyline": "保留主機讀值折線的資料點和幾何，線色另驗。",
+    ".chart polygon": "保留主機讀值折線的資料點和幾何，線色另驗。"
+  },
+  "effects": {}
+}

@@ -1,0 +1,89 @@
+"""Validate the authoring-only site inventory and compile a scoped, reversible layer."""
+import json
+import re
+from pathlib import Path
+from release import check, sha
+
+ROOT = Path(__file__).resolve().parents[1]
+COVER = ROOT / 'library/site-colors'
+BASE = ROOT / 'benchmarks/fixtures/site-colors.json'
+SELECTOR = re.compile(r"""[a-zA-Z0-9\.#_\-: ,\[\]\(\)="'~\*\+\^$>]+""")
+
+
+def checked_scope(binding, profile, inventory, roles):
+    key = binding['caseId']
+    fields = {'schemaVersion', 'caseId', 'caseVersion', 'source', 'phase', 'priority', 'routes', 'states',
+              'bindingHash', 'checks', 'preserve', 'effects'}
+    check(set(profile) == fields and profile['schemaVersion'] == 1, f'Unexpected coverage format {key}')
+    check(binding['tier'] == 'full' and binding['caseVersion'] == profile['caseVersion'] == inventory['version'] and
+          binding['source'] == profile['source'] == inventory['source'] and key == profile['caseId'] == inventory['id']
+          and profile['bindingHash'] == sha(json.dumps(binding, ensure_ascii=False, separators=(',', ':')).encode()),
+          f'Stale coverage {key}')
+    check(all(profile[f] == inventory[f] for f in ('routes', 'states', 'priority', 'phase')) and
+          set(profile['states']) == set(binding['states']), f'Incomplete route/state coverage {key}')
+    check(profile['checks'] and profile['preserve'].keys() == set(binding['protected']), f'Incomplete checks {key}')
+    for sel, reason in profile['preserve'].items():
+        check(SELECTOR.fullmatch(sel) and reason.strip() and sel not in ('*', 'body', 'html', 'main', '[data-page]'),
+              f'Invalid protection {key}')
+    seen = set()
+    for rule in profile['checks']:
+        check(set(rule) == {'selector', 'when', 'property', 'role', 'count'} and
+              SELECTOR.fullmatch(rule['selector']) and rule['role'] in roles and
+              rule['property'] in {'color', 'backgroundColor', 'borderTopColor', 'fill', 'stroke', 'accentColor'}
+              and (rule['count'] == 'positive' or type(rule['count']) is int and rule['count'] > 0),
+              f'Invalid component check {key}')
+        where = rule['when']
+        allowed = {'always', *('route/' + r for r in profile['routes']), *('state/' + s for s in profile['states'])}
+        token = (where, rule['selector'], rule['property'])
+        check(where in allowed and token not in seen, f'Ambiguous component check {key}')
+        seen.add(token)
+    check(('always', 'body', 'backgroundColor') in seen, f'Page color not checked {key}')
+    for name, selectors in profile['effects'].items():
+        check(name in EFFECTS and selectors and all(SELECTOR.fullmatch(s) for s in selectors),
+              f'Invalid effect {key}')
+
+
+# The allowed templates contain no author-provided property values or URLs.
+EFFECTS = {
+    'surface': 'background-image:none!important;text-shadow:none!important',
+    'legible': 'opacity:1!important;text-shadow:none!important;mix-blend-mode:normal!important',
+    'grid': 'background-image:linear-gradient(var(--dw-border-subtle) 1px,transparent 1px),linear-gradient(90deg,var(--dw-border-subtle) 1px,transparent 1px)!important',
+    'elevation': 'box-shadow:0 4px 18px color-mix(in srgb,var(--dw-text-body) 10%,transparent),inset 0 0 0 1px var(--dw-border-subtle)!important',
+    'keyline': 'box-shadow:inset 0 0 0 1px var(--dw-border-control)!important',
+    'active': 'box-shadow:inset 0 -3px var(--dw-text-link)!important;text-decoration:underline!important;text-underline-offset:.27em',
+    'focus': 'outline-color:var(--dw-focus-outer)!important',
+    'rule': 'box-shadow:4px 4px var(--dw-text-body)!important'
+}
+
+def compile_profile(binding, profile):
+    """Emit screen-only rules. Protected objects retain their own style and user-selected colors."""
+    key = binding['caseId']
+    prefix = f'html[data-dw-theme][data-dw-site="{key}"][data-dw-tier="full"]'
+    protected = ','.join(binding['protected'])
+    exclude = f':not(:where(:is({protected}),:is({protected}) *))' if protected else ''
+    lines = ['@media screen{']
+
+    def emit(selector, style):
+        pseudo = re.search(r'::?(before|after|backdrop|marker|placeholder)$', selector)
+        suffix = ''
+        if pseudo:
+            suffix = '::' + pseudo.group(1)
+            selector = selector[:pseudo.start()]
+        if selector == ':root':
+            target = prefix
+        else:
+            target = prefix + ' :where(' + selector + ')' + exclude
+        lines.append(target + suffix + '{' + style + '}')
+
+    def declarations(values):
+        return ''.join(f"{k}:var(--dw-{v.replace('.', '-')})!important;" for k, v in values.items())
+
+    if profile['phase'] != 'regression':
+        emit(':root', declarations(binding['variables']))
+        for rule in binding['components']:
+            emit(rule['selector'], declarations(rule['style']))
+    for name, selectors in profile['effects'].items():
+        for sel in selectors:
+            emit(sel, EFFECTS[name])
+    lines.append('}')
+    return ('\n'.join(lines)+'\n').encode()

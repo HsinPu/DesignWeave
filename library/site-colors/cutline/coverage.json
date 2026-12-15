@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "caseId": "cutline",
+  "caseVersion": "1.0.0",
+  "source": "a9a792743835ca86f29507cc01c56cc3507dbe413a510c2e5dad6e9ad981e07a",
+  "bindingHash": "4641cda3ab32446207a75d111478a03374b3514f6ac03fee31bae11c0beda342",
+  "phase": "regression",
+  "priority": "start",
+  "routes": [
+    "home",
+    "library",
+    "captions",
+    "export",
+    "keys"
+  ],
+  "states": {
+    "start": "home",
+    "blade": "home",
+    "clip-title": "home",
+    "clip-order": "home",
+    "edit-list": "export"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "#needle",
+      "property": "backgroundColor",
+      "role": "status.danger.mark",
+      "when": "state/start",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    "#monitor": "保留素材影格、音軌、裁切及時間軸內容。",
+    ".plate": "保留素材影格、音軌、裁切及時間軸內容。",
+    ".film": "保留素材影格、音軌、裁切及時間軸內容。",
+    "#bed": "保留素材影格、音軌、裁切及時間軸內容。"
+  },
+  "effects": {}
+}

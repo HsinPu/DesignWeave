@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "caseId": "hostline",
+  "caseVersion": "1.0.0",
+  "source": "c8f418b8ccde6dde6d95c2c1b0b7058340425335b69603fda80f0d3d0d3afdfb",
+  "bindingHash": "098650a7098ace944b7e8929f278a12cb5a88b56fcee0fd3e3444761ea5d9453",
+  "phase": "regression",
+  "priority": "start",
+  "routes": [
+    "home",
+    "compare",
+    "capacity",
+    "daily"
+  ],
+  "states": {
+    "start": "home",
+    "sort-hosts": "home",
+    "pin-hosts": "home",
+    "compare-hosts": "compare",
+    "report-host": "daily"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    ".brand svg": "原始品牌圖形。"
+  },
+  "effects": {}
+}

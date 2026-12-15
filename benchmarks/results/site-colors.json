@@ -1,0 +1,719 @@
+{
+  "schemaVersion": 2,
+  "siteHash": "005e3ebdb28f527fbfdee70864ba576c6810cf3fb010d27800578d281c718787",
+  "paletteHash": "bd852cec78c9c65d4c254ee9642cfc6965718200a1edb27b759406f7b7bd292b",
+  "engineVersion": "1.0.0",
+  "catalogVersion": "1.4.0",
+  "runtime": "9135db386ade36e3b389c294ceeef0d8301f6e9972032efd4a5b8510dfcadc0d",
+  "runner": "7bb0c113e52eccd01eddb3111299b6a4f63efbb1f0a1b26550f0b4b0253b7b3e",
+  "digest": "f6510495b434beb7ca1f253e2f542961ab36c12d4c528c5f5331de240efb63aa",
+  "environment": {
+    "chromium": "156.0.8078.4",
+    "platform": "win32",
+    "locale": "zh-TW",
+    "timezone": "Asia/Taipei",
+    "scale": 1,
+    "reducedMotion": true,
+    "devices": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        844
+      ]
+    ]
+  },
+  "coverage": {
+    "full": 16,
+    "partial": 65,
+    "routes": 69,
+    "states": 79
+  },
+  "possible": 371040,
+  "untested": 300000,
+  "stats": {
+    "total": 71040,
+    "passed": 70800,
+    "blocked": 240,
+    "failed": 0,
+    "manual": 0,
+    "pairs": 2748000
+  },
+  "route": {
+    "total": 33120,
+    "passed": 33120,
+    "blocked": 0,
+    "failed": 0,
+    "manual": 0,
+    "pairs": 975840
+  },
+  "state": {
+    "total": 37920,
+    "passed": 37680,
+    "blocked": 240,
+    "failed": 0,
+    "manual": 0,
+    "pairs": 1772160
+  },
+  "detail": [
+    {
+      "id": "beacon",
+      "version": "1.0.0",
+      "source": "a8579e7c4094c4db89c2d7e1253750075ea028068e8ccb28d6e98ff2a34b4f60",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "197141efa2c169f08c2596ef2d9bce6c5f4e1f3d66f0114091868a37eec34967",
+      "coverageHash": "a58a1dc5223310fcdd3bdfa5f03df9c1fef39b53e959c87a49701d2fed2f9fc6",
+      "states": [
+        "start",
+        "fleet-health",
+        "host-trends",
+        "host-ack",
+        "next-sample"
+      ],
+      "scope": "主機、告警、確認、取樣與趨勢。只換圖表色，保留門檻、時間、資料與缺值。",
+      "routes": [
+        "home",
+        "node",
+        "alerts",
+        "rules"
+      ],
+      "phase": "regression",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 94560
+      },
+      "state": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 133440
+      }
+    },
+    {
+      "id": "cove",
+      "version": "1.0.1",
+      "source": "0107d6910caead2aa52fff54d67e383ba0ffedab42d5fc731942296f0ffc2e67",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "b9de5240838d5b4679b025dd55c67e74331d09c724f9a1e259fe535bfc3b3fe3",
+      "coverageHash": "fbae02aebce12add882a13dd413cee07a65d8abd7ad9109b6038b97b42115ee4",
+      "states": [
+        "start",
+        "login-error",
+        "show-password",
+        "member-home",
+        "reset-password"
+      ],
+      "scope": "登入、錯誤、示範帳號與重設流程。海岸照片和疊字保留原色。",
+      "routes": [
+        "home",
+        "recover",
+        "post",
+        "stay"
+      ],
+      "phase": "regression",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 24960
+      },
+      "state": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 39840
+      }
+    },
+    {
+      "id": "cuecast",
+      "version": "1.0.0",
+      "source": "117e5fccd128037d5ac69e0a76a0c1d92eabaf315b2b03e71ad146f760d01001",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "8e6520a1474fd2171217b060cad1452ccde47366b130944b341260c7c22df2e5",
+      "coverageHash": "78d5596b59e7eb1433d1598603c49e77476b2d84274e686d331cff5a5d4b692d",
+      "states": [
+        "start",
+        "camera-ready",
+        "camera-live",
+        "lower-title",
+        "program-feed"
+      ],
+      "scope": "導播操作、轉場、節目單與紀錄。保留播出紅、預覽綠、畫面內圖文與來源識別。",
+      "routes": [
+        "home",
+        "rundown",
+        "graphics",
+        "history",
+        "output"
+      ],
+      "phase": "regression",
+      "excludedModes": [],
+      "route": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 52560
+      },
+      "state": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 96480
+      }
+    },
+    {
+      "id": "cutline",
+      "version": "1.0.0",
+      "source": "a9a792743835ca86f29507cc01c56cc3507dbe413a510c2e5dad6e9ad981e07a",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "4641cda3ab32446207a75d111478a03374b3514f6ac03fee31bae11c0beda342",
+      "coverageHash": "12b6d616e4377fa852bcb17b98fa5d1400b4647b1cc5f0a44f6c840790381c77",
+      "states": [
+        "start",
+        "blade",
+        "clip-title",
+        "clip-order",
+        "edit-list"
+      ],
+      "scope": "工具列、時間軸、播放頭與剪輯清單。影片、縮圖、畫面內字幕和音訊波形原樣保留，不檢查任意匯入素材的可讀性。",
+      "routes": [
+        "home",
+        "library",
+        "captions",
+        "export",
+        "keys"
+      ],
+      "phase": "regression",
+      "excludedModes": [],
+      "route": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 63840
+      },
+      "state": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 124320
+      }
+    },
+    {
+      "id": "daypost",
+      "version": "1.0.1",
+      "source": "0e2cb892a1602fc3b8487fddae34dcf9a51cb8446e04d468db98db89bbce79b1",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "4ae21af6e4a058dc505ffd0f06dae997b69b11bc253bc5cbaea1c3144c21b749",
+      "coverageHash": "eb9bdbba8c26a69a2b9de7abc95d6739e1f31340ae933c788a8af8880de5f40b",
+      "states": [
+        "start",
+        "mail-otp",
+        "resend-otp",
+        "verify-otp"
+      ],
+      "scope": "郵件、驗證碼和錯誤提示。保留郵票圖案，移除原色裝飾底點。",
+      "routes": [
+        "home",
+        "code",
+        "letters",
+        "help"
+      ],
+      "phase": "regression",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 21600
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 27840
+      }
+    },
+    {
+      "id": "filters",
+      "version": "1.1.0",
+      "source": "0a97cfe128333ae2253b5f9764c47dffb7adc8b4c2778064e95f3ceb9efa6e9c",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "f8345c7a9da64732cc06c8c6a89c71781e2bf2d8c744053ac7c996aef5e0738e",
+      "coverageHash": "c0e9f0a112e16600c0ded8cea26595e0701e1f257bd15b60a6048c48d8617793",
+      "states": [
+        "start",
+        "results",
+        "error",
+        "retry",
+        "empty",
+        "dark",
+        "cancel",
+        "fulfill",
+        "branches"
+      ],
+      "scope": "查詢、訂單、錯誤與履約。模式沿用原生開關，固定深色狀態下的淺色要求另列限制。",
+      "routes": [
+        "home",
+        "detail",
+        "stores",
+        "activity"
+      ],
+      "phase": "regression",
+      "excludedModes": [
+        [
+          "dark",
+          1440,
+          "light",
+          "dark"
+        ],
+        [
+          "dark",
+          390,
+          "light",
+          "dark"
+        ]
+      ],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 192960
+      },
+      "state": {
+        "total": 4320,
+        "passed": 4080,
+        "blocked": 240,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 662640
+      }
+    },
+    {
+      "id": "gatehouse",
+      "version": "1.0.0",
+      "source": "0532d6ce04f28f3ec9e73edb2272fc38b94a3b1ef45ae07b1b000763c449197b",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "72c137439a95baa3cf362bddcae4be6855fa3c0fe8a1dfa4de9c99b0e19723ac",
+      "coverageHash": "d8257dbf39bb30bba26ef773921763d1e9172332b909715dccd46b82dafdb35c",
+      "states": [
+        "start",
+        "role-draft",
+        "role-applied",
+        "member-policy",
+        "policy-log"
+      ],
+      "scope": "角色、權限矩陣、草稿、身分與異動記錄。品牌標記和固定權限行為保留。",
+      "routes": [
+        "home",
+        "members",
+        "preview",
+        "audit"
+      ],
+      "phase": "regression",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 54000
+      },
+      "state": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 70320
+      }
+    },
+    {
+      "id": "greenbar",
+      "version": "1.0.0",
+      "source": "659aed4111ee932918cd230aaf52b6027ce49c88f85b7f966f33513143f038da",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "85430acd977c72cc97fdee4756abf553d0b0a9d338ce7368556deb36ec2d5cb2",
+      "coverageHash": "619dc805af0b75386ef29d9ac51b7e51443140d5f3fea1f5530c52abbf2e1f42",
+      "states": [
+        "start",
+        "gpu-load",
+        "gpu-drain",
+        "gpu-pull"
+      ],
+      "scope": "叢集列表、使用率、工作佇列與告警。保留缺值及優先權。",
+      "routes": [
+        "home",
+        "gpu",
+        "jobs",
+        "log"
+      ],
+      "phase": "regression",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 76800
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 96000
+      }
+    },
+    {
+      "id": "hearth",
+      "version": "1.0.1",
+      "source": "b24b0c1cabc2aff6f60197090adc413f3e4fc9c7eee8182ba00226f273c528d3",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "1adc4593ab79149897886cbdabd6531fad975ccd74b09659fad9bbcb66130d34",
+      "coverageHash": "c75581cdc1658787dfeb5362314e6475b506e697db82f6a675e7ae222b208503",
+      "states": [
+        "start",
+        "select-reader",
+        "reader-pin",
+        "lock-reader"
+      ],
+      "scope": "家庭身分與閱讀面板、數字按鍵及輸入提示。照片、頁首尾與頭像保留原色。",
+      "routes": [
+        "home",
+        "profiles",
+        "library",
+        "guide"
+      ],
+      "phase": "regression",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 16320
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 31680
+      }
+    },
+    {
+      "id": "hostline",
+      "version": "1.0.0",
+      "source": "c8f418b8ccde6dde6d95c2c1b0b7058340425335b69603fda80f0d3d0d3afdfb",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "098650a7098ace944b7e8929f278a12cb5a88b56fcee0fd3e3444761ea5d9453",
+      "coverageHash": "0c2a938db4f7bc0eabc33320d325b7a7f03f4d15a0536cb249079cc40af02ef1",
+      "states": [
+        "start",
+        "sort-hosts",
+        "pin-hosts",
+        "compare-hosts",
+        "report-host"
+      ],
+      "scope": "主機表格、並排比較、分時紀錄與負載趨勢。狀態文字和斷線記錄維持原值。",
+      "routes": [
+        "home",
+        "compare",
+        "capacity",
+        "daily"
+      ],
+      "phase": "regression",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 89280
+      },
+      "state": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 152160
+      }
+    },
+    {
+      "id": "keyring",
+      "version": "1.0.1",
+      "source": "599f07f7edc899ec8162c9c775cbd81c8928f21ba185d49d025b1ffc993b6398",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "5520b8d7fc7ad0b4817ad4d440546e9329213da18a43d34015acb09e857ff0ae",
+      "coverageHash": "72f5e4c9097520100ffe61b81ec4398a164e6ff14e415fbb32d0eee4a9d68a42",
+      "states": [
+        "start",
+        "choose-passkey",
+        "passkey-cancel",
+        "backup-login",
+        "used-code"
+      ],
+      "scope": "身分卡、示範通行密鑰與備用碼。保留鑰匙符號的光暈，背景疊色改用純色。",
+      "routes": [
+        "home",
+        "verify",
+        "backup",
+        "vault"
+      ],
+      "phase": "regression",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 23040
+      },
+      "state": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 31680
+      }
+    },
+    {
+      "id": "meshview",
+      "version": "1.0.0",
+      "source": "ca3ea53c3f3f95eed1cdda953994329efe36a4d2b75690033a2f3beb4575ab2c",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "ad2cee84674050b1d671cfb58ecce8711497309f54b7d3a3beb112814fe9548b",
+      "coverageHash": "b60a5d962409832c08ce77f5b4d995ea5b27177d41243696a6f121d3bb87e043",
+      "states": [
+        "start",
+        "route-loss",
+        "zone-health",
+        "path-latency"
+      ],
+      "scope": "節點、傳輸路徑、離線主機和延遲。保留虛線區別異常，底圖以純色承載。",
+      "routes": [
+        "home",
+        "region",
+        "routes",
+        "history"
+      ],
+      "phase": "regression",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 57120
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 60000
+      }
+    },
+    {
+      "id": "mist-lodge",
+      "version": "1.1.0",
+      "source": "0a2d8c806ddde71e8d86ed4b61889ead6bb8c72f269d3f3f93cee8ed410db4ec",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "c6613d571935bc51ed2779f86417000a339e5bec1c7a01ed421495f5491e09b9",
+      "coverageHash": "70604ac7ae4502b8f5be6816d780a53ae2e271015670b9adfcbeaa070d2e1de4",
+      "states": [
+        "start",
+        "unavailable",
+        "available",
+        "done",
+        "rooms",
+        "itinerary"
+      ],
+      "scope": "預訂表單、房型、訊息視窗和行程。首頁照片、遮罩與照片上的字保留原樣，裁切和疊字另需人工確認。",
+      "routes": [
+        "home",
+        "rooms",
+        "table",
+        "walk",
+        "visit",
+        "trip"
+      ],
+      "phase": "regression",
+      "excludedModes": [],
+      "route": {
+        "total": 2880,
+        "passed": 2880,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 68160
+      },
+      "state": {
+        "total": 2880,
+        "passed": 2880,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 82560
+      }
+    },
+    {
+      "id": "portal",
+      "version": "1.0.1",
+      "source": "fc83c2fb4f94dadaf2c593affdaa8a6f6c21c5652dd4e4da68fb67c762075192",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "cfa0183f9457c3a2705e6d9c4b2d04c4ae5b764e19ca18c4b295b931cf63907d",
+      "coverageHash": "1bc67e87d9b68d9fda4b3feb4d59172f8b4868c808493426d23ccb67deb1b9e7",
+      "states": [
+        "start",
+        "find-tenant",
+        "sso-account",
+        "sso-apps"
+      ],
+      "scope": "企業登入、組織選擇、授權和應用清單。左側識別圖與文字保留品牌藍。",
+      "routes": [
+        "home",
+        "sso",
+        "apps",
+        "guide"
+      ],
+      "phase": "regression",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 36480
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 42720
+      }
+    },
+    {
+      "id": "pulsegrid",
+      "version": "1.0.0",
+      "source": "5b7bd0a53608d4497fc0982111fc8cff05e844554ddf039dd260c7b99d96691c",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "fc20fb54fee98fcb210d2014bd11e7d18f7afd585351032a763924351e2412b1",
+      "coverageHash": "ea808f3a3c84c0210b61ebf943d0fc448cd955d0c494ef8a3e2d9d6a675461a9",
+      "states": [
+        "start",
+        "service-window",
+        "alert-detail",
+        "alert-ack",
+        "alert-closed"
+      ],
+      "scope": "服務指標、門檻、告警和處理表單。保留折線座標、取樣時間與圖形。",
+      "routes": [
+        "home",
+        "signals",
+        "incidents",
+        "incident",
+        "log"
+      ],
+      "phase": "regression",
+      "excludedModes": [],
+      "route": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 66720
+      },
+      "state": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 85440
+      }
+    },
+    {
+      "id": "rackbay",
+      "version": "1.0.0",
+      "source": "cf08e77b59e1794ad733094b463d9e9050bb2935f898d1670e556804fe112013",
+      "bindingVersion": "1.0.0",
+      "bindingHash": "4dd46ab44e766354d15f14d7aafef9d02ce852b7736a1636ee6335138b3b8ae9",
+      "coverageHash": "fc9149960c8619cffb4adf725d051569f69da1fee48021f3fccb694fd540094b",
+      "states": [
+        "start",
+        "rack-heat",
+        "rack-unit",
+        "rack-check"
+      ],
+      "scope": "巡檢設定、讀值、電力和檢查清單。保留機櫃、指示燈和熱力圖的物理色標。",
+      "routes": [
+        "home",
+        "unit",
+        "power",
+        "round"
+      ],
+      "phase": "regression",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 37440
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 35040
+      }
+    }
+  ]
+}

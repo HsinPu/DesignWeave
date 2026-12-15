@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "caseId": "portal",
+  "caseVersion": "1.0.1",
+  "source": "fc83c2fb4f94dadaf2c593affdaa8a6f6c21c5652dd4e4da68fb67c762075192",
+  "bindingHash": "cfa0183f9457c3a2705e6d9c4b2d04c4ae5b764e19ca18c4b295b931cf63907d",
+  "phase": "regression",
+  "priority": "start",
+  "routes": [
+    "home",
+    "sso",
+    "apps",
+    "guide"
+  ],
+  "states": {
+    "start": "home",
+    "find-tenant": "home",
+    "sso-account": "sso",
+    "sso-apps": "apps"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    "aside": "保留企業品牌展示。"
+  },
+  "effects": {}
+}

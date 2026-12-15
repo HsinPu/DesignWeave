@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "caseId": "mist-lodge",
+  "caseVersion": "1.1.0",
+  "source": "0a2d8c806ddde71e8d86ed4b61889ead6bb8c72f269d3f3f93cee8ed410db4ec",
+  "bindingHash": "c6613d571935bc51ed2779f86417000a339e5bec1c7a01ed421495f5491e09b9",
+  "phase": "regression",
+  "priority": "start",
+  "routes": [
+    "home",
+    "rooms",
+    "table",
+    "walk",
+    "visit",
+    "trip"
+  ],
+  "states": {
+    "start": "home",
+    "unavailable": "home",
+    "available": "home",
+    "done": "home",
+    "rooms": "rooms",
+    "itinerary": "trip"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "#booking",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "state/start",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    ".forest": "保留森林攝影與照片上的原生文字襯底。",
+    ".intro": "保留森林攝影與照片上的原生文字襯底。",
+    ".plate": "保留森林攝影與照片上的原生文字襯底。",
+    "[data-view=home] header": "保留森林攝影與照片上的原生文字襯底。"
+  },
+  "effects": {}
+}

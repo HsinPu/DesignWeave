@@ -7,7 +7,8 @@
 - 整站換色的規劃清單以 1.18.0 為基準。維護時分開核對腳本執行後的 `data-page`、案例操作狀態和實際驗證結果。執行 `node --test tests/guide.test.mjs` 核對導覽、示意色值、原作頁面、狀態與列印。保留研究基準，勿把提案寫成已發布支援。
 - `npm run colors:inventory` 直接開啟原作，在兩個尺寸重播所有核准測點。F0 基線 `benchmarks/fixtures/site-colors.json` 和 `benchmarks/results/colors-c6.json` 是歷史資料，勿以候選重寫。各批與優先測點見 `benchmarks/colors/schedule.json`。
 - 配色作者檔在 library/palettes/，對照放在 library/bindings/。只對預覽副本加上樣式，不改 examples/。檢查版本與撤回後以 `npm run build:colors` 產生索引，執行 `npm run check:colors`。精簡 Skill 不含網站、驗收題或截圖。
-- 修改配色、原作、對照或圖鑑程式後，重建 `npm run colors:preview`，重跑三個介面測試與 `npm run colors:matrix`。核對 .artifacts/colors/c6/ 的未測、人工、原生限制及失敗，再使用 `node tools/color-evidence.mjs --seal` 更新公開摘要。驗收只用 `npm run check:color-evidence`，不自動覆寫。凍結題及未命中結果要保留。
+- 修改配色、原作、對照或圖鑑程式後，重建 `npm run colors:preview`，重跑三個介面測試與 `npm run colors:matrix`。核對 `.artifacts/colors/sites/<runtime>/all/` 的未測、人工、原生限制及失敗，先執行 `node tools/color-evidence.mjs --review`，再使用 `node tools/color-evidence.mjs --seal` 更新公開摘要。驗收只用 `npm run check:color-evidence`，不自動覆寫。凍結題及未命中結果要保留。
+- 每批在 `library/site-colors/<id>/` 維護 coverage.json 與待審的 candidate.json。執行 `npm run colors:preview -- --candidate F2`，同一批號依序跑 `npm run colors:matrix -- --candidate F2 --mode smoke`、`series`、`all` 和 `npm run colors:captures -- --candidate F2`。檢視後執行 `npm run colors:promote -- F2`，通過後加 `--apply` 才更新對照。正式重建需重查全部完整案例。
 - 發行時保留既有三個標準 ZIP。另以 `npm run build:color-preview`、`npm run check:color-preview` 和 `npm run test:color-package` 驗證選用的離線圖鑑。新主題與對照限制同步至 README、DESIGN 和規劃頁的驗收表。
 - 分開標示來源陳述、提案與實測。研究記錄查閱日期、原始連結和授權範圍，GitHub 檔案優先固定提交。不得從文件缺漏推論功能不存在。
 - UI 工作先檢查 DESIGN.md 並依實際介面維護。規劃介面的樣式不限制未來產品風格。HTML 檢查窄版、桌面、鍵盤、列印與相對連結。

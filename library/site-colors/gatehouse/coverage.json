@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "caseId": "gatehouse",
+  "caseVersion": "1.0.0",
+  "source": "0532d6ce04f28f3ec9e73edb2272fc38b94a3b1ef45ae07b1b000763c449197b",
+  "bindingHash": "72c137439a95baa3cf362bddcae4be6855fa3c0fe8a1dfa4de9c99b0e19723ac",
+  "phase": "regression",
+  "priority": "start",
+  "routes": [
+    "home",
+    "members",
+    "preview",
+    "audit"
+  ],
+  "states": {
+    "start": "home",
+    "role-draft": "home",
+    "role-applied": "home",
+    "member-policy": "preview",
+    "policy-log": "audit"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    ".mark": "角色系統識別標誌。"
+  },
+  "effects": {}
+}
