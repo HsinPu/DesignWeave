@@ -1,0 +1,262 @@
+{
+  "aerfield": {
+    "phase": "F3",
+    "priority": "plan"
+  },
+  "aircut": {
+    "phase": "F6",
+    "priority": "reorder-talk"
+  },
+  "arcspan": {
+    "phase": "F5",
+    "priority": "drawing-layer"
+  },
+  "assistant": {
+    "phase": "F6",
+    "priority": "retrying"
+  },
+  "aurora": {
+    "phase": "F6",
+    "priority": "polar-exposure"
+  },
+  "brine": {
+    "phase": "F5",
+    "priority": "surf-tide"
+  },
+  "cartograph": {
+    "phase": "F5",
+    "priority": "city-route"
+  },
+  "chroma": {
+    "phase": "F2",
+    "priority": "grade-wipe"
+  },
+  "claims": {
+    "phase": "F2",
+    "priority": "expense-return"
+  },
+  "clayroom": {
+    "phase": "F4",
+    "priority": "kiln-pick"
+  },
+  "counter": {
+    "phase": "F4",
+    "priority": "cash-short"
+  },
+  "daymark": {
+    "phase": "F5",
+    "priority": "time-clash"
+  },
+  "dealroom": {
+    "phase": "F5",
+    "priority": "deal-forecast"
+  },
+  "diffdesk": {
+    "phase": "F4",
+    "priority": "copy-undo"
+  },
+  "dispatch": {
+    "phase": "F5",
+    "priority": "delivery-limit"
+  },
+  "drift": {
+    "phase": "F3",
+    "priority": "sole-fit"
+  },
+  "exhibition": {
+    "phase": "F4",
+    "priority": "back"
+  },
+  "file-desk": {
+    "phase": "F4",
+    "priority": "trash"
+  },
+  "flowkit": {
+    "phase": "F5",
+    "priority": "flow-history"
+  },
+  "foldform": {
+    "phase": "F2",
+    "priority": "build"
+  },
+  "folio": {
+    "phase": "F2",
+    "priority": "fallback"
+  },
+  "forma": {
+    "phase": "F3",
+    "priority": "invalid"
+  },
+  "habitbox": {
+    "phase": "F5",
+    "priority": "habit-review"
+  },
+  "hushform": {
+    "phase": "F3",
+    "priority": "compare"
+  },
+  "inbox": {
+    "phase": "F4",
+    "priority": "letter-saved"
+  },
+  "kite": {
+    "phase": "F5",
+    "priority": "kite-overlap"
+  },
+  "ledgerly": {
+    "phase": "F5",
+    "priority": "mrr-bridge"
+  },
+  "lenslab": {
+    "phase": "F3",
+    "priority": "lens-layers"
+  },
+  "loopmill": {
+    "phase": "F3",
+    "priority": "material-kit"
+  },
+  "lumos": {
+    "phase": "F6",
+    "priority": "blackout"
+  },
+  "margin": {
+    "phase": "F3",
+    "priority": "agenda"
+  },
+  "market-cart": {
+    "phase": "F4",
+    "priority": "limit"
+  },
+  "mixroom": {
+    "phase": "F6",
+    "priority": "mix-wav"
+  },
+  "moonmail": {
+    "phase": "F6",
+    "priority": "stamp-proof"
+  },
+  "night-wave": {
+    "phase": "F6",
+    "priority": "seek"
+  },
+  "noteboard": {
+    "phase": "F6",
+    "priority": "sticky-poll"
+  },
+  "orbital": {
+    "phase": "F6",
+    "priority": "acoustic-profiles"
+  },
+  "paper-isle": {
+    "phase": "F3",
+    "priority": "shelf"
+  },
+  "parade": {
+    "phase": "F3",
+    "priority": "port-letter"
+  },
+  "parfum": {
+    "phase": "F6",
+    "priority": "perfume-wrap"
+  },
+  "pedal": {
+    "phase": "F5",
+    "priority": "cycle-profile"
+  },
+  "polyglot": {
+    "phase": "F4",
+    "priority": "locale-token"
+  },
+  "portlane": {
+    "phase": "F4",
+    "priority": "late"
+  },
+  "relay": {
+    "phase": "F2",
+    "priority": "list"
+  },
+  "remit": {
+    "phase": "F4",
+    "priority": "pair-many"
+  },
+  "renderbay": {
+    "phase": "F5",
+    "priority": "render-progress"
+  },
+  "roastery": {
+    "phase": "F3",
+    "priority": "coffee-stock"
+  },
+  "shiftbook": {
+    "phase": "F5",
+    "priority": "staff-shift"
+  },
+  "signal": {
+    "phase": "F2",
+    "priority": "previous"
+  },
+  "slotty": {
+    "phase": "F5",
+    "priority": "zone-invite"
+  },
+  "sonata": {
+    "phase": "F5",
+    "priority": "chamber-seats"
+  },
+  "soundcheck": {
+    "phase": "F5",
+    "priority": "gig-clock"
+  },
+  "sprout": {
+    "phase": "F3",
+    "priority": "seed-pouch"
+  },
+  "stillwood": {
+    "phase": "F3",
+    "priority": "wood-tone"
+  },
+  "stockroom": {
+    "phase": "F4",
+    "priority": "partial-stock"
+  },
+  "strataworks": {
+    "phase": "F3",
+    "priority": "civic-brief"
+  },
+  "studio": {
+    "phase": "F4",
+    "priority": "invalid"
+  },
+  "subtext": {
+    "phase": "F6",
+    "priority": "caption-overlap"
+  },
+  "sunday": {
+    "phase": "F4",
+    "priority": "note"
+  },
+  "sunzip": {
+    "phase": "F4",
+    "priority": "empty"
+  },
+  "takebook": {
+    "phase": "F6",
+    "priority": "call-sheet"
+  },
+  "tavola": {
+    "phase": "F4",
+    "priority": "seats"
+  },
+  "tea-day": {
+    "phase": "F3",
+    "priority": "tea-brew"
+  },
+  "team-setup": {
+    "phase": "F4",
+    "priority": "role"
+  },
+  "wild-coast": {
+    "phase": "F5",
+    "priority": "elevation"
+  }
+}

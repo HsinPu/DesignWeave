@@ -27,7 +27,7 @@
 <header><div class="meta"><span>04 / 04　SITE COLORS</span><time datetime="2026-12-15">2026.12.15</time></div>
 <h1>從盤點到交付</h1>
 <p class="intro">先用六個原作驗證換色方法，通過後再分四批完成其餘 59 案。每批有獨立測試、撤回條件與英文提交。</p>
-<div class="status"><b>規劃中 · 尚未實作</b><a href="../../../README.zh-TW.md">現況 1.18.0</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a><a href="../colors/index.html">配色系統</a></div></header>
+<div class="status"><b>已完成 F0 · 分批驗收中</b><a href="../../../README.zh-TW.md">現況 1.19.0</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a><a href="../colors/index.html">配色系統</a></div></header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#schedule">五批完成 65 案</a>
 <a href="#phases">F0 至 F7 交付順序</a>
 <a href="#matrix">兩條驗收路徑與成本</a>
@@ -58,7 +58,7 @@
 </section>
 <section id="phases">
 <h2><span>04.2</span>F0 至 F7 交付順序</h2>
-<p>以下各階段都還沒開始。每一階段驗收後獨立在本機提交，標題和內文使用英文。未通過時先修正本階段，保持上一批可用的對照和證據。</p>
+<p>各階段的實際進度見頁首與版本紀錄。每一階段驗收後獨立在本機提交，標題和內文使用英文。未通過時先修正本階段，保持上一批可用的對照和證據。</p>
 <div class="stage" id="f0">
 <h3><span>F0</span>盤點與基線</h3>
 <p>固定 1.18.0 的案例、對照、配色、原作與環境摘要。重跑本次盤點，從執行後的頁面建立正式清冊。先抽查 83 個原操作測點未停留的頁面。</p>
@@ -136,6 +136,12 @@
 <tr><th scope="row">作品保護</th><td data-label="必須成立">固定相同素材與時間點，先核對位置尺寸，再比較影像範圍內的像素或內容摘要。必要時遮掉已說明的介面疊層。</td><td data-label="故意製造的錯誤">把影片區或原圖整片染色，改變字幕時間或音訊聲道，以及用保護整個 main 的方式跳過檢查。</td></tr>
 <tr><th scope="row">證據可靠性</th><td data-label="必須成立">通過、失敗、未測、待人工、確認限制分開計。每個通過格要有命中、角色、比值及實際模式。</td><td data-label="故意製造的錯誤">漏一格、重複一格、變更摘要、交換明暗、把未測或人工例外塞進已驗證結果。</td></tr>
 </tbody></table>
+<h3>開發前複核</h3>
+<ul>
+<li>將初次開啟、使用中切色、保留主題導覽和還原分開。只在同一份文件內切色，檢查後載入的選單、對話框、圖層與列印媒體。重新載入由圖鑑重送主題，保留原作自己的資料存續規則。</li>
+<li>既有 16 案也要執行直達檢查。原生模式衝突按實際狀態和裝置逐格記錄。對照級別與可查驗證分開，候選不能讀取舊的核准結果。</li>
+<li>同一版本內可續跑通過完整性檢查的分片。變更共用程式、配色、作者資料、測試檔或環境後失效。正式交付重建後核對最終摘要，升級測試另加入 1.18.0 的第一版證據。</li>
+</ul>
 <h3>人工審查與已知例外</h3>
 <p>每案至少選逐案清單標示的優先狀態。固定一套代表配色，在兩個尺寸檢查原色、亮色、深色和還原，新增案例至少保留 520 張對照圖。所有失敗、複雜背景、原生衝突和保護邊界另留局部證據。正常格保留數值與摘要，避免產生數十萬張無法審閱的圖片。</p>
 <p>人工審查記錄條件、理由與判定。可修正者修正後重跑，不明者阻擋晉級。若是原生狀態強制深色，例如 Filters 的 dark 狀態，記下實際模式和受限組合，不能算亮色通過。人工說明與原生限制不自動進入已驗證查詢。</p>
@@ -159,7 +165,7 @@ npm run check:color-evidence</code></pre>
 <li>以 <code>npm test</code>、<code>npm run check:host</code>、<code>npm run test:release</code> 和配色包驗收檢查重新安裝與交付。從可信的 1.18.0 開始升級，驗證舊網址、損壞阻擋、回復及移除後保留使用者檔案。</li>
 <li>依實際功能變更遵守專案版本規則。同步更新兩版 README、DESIGN、變更紀錄、支援範圍和例外。原始截圖與失敗追蹤檔留在本機，只提交去識別摘要。推送與公開發布另行決定。</li>
 </ul>
-<p class="note">目前交付到規劃為止。開發的第一步是 F0 固定可重跑的正式基線，請從<a href="#f0">第一階段</a>對照<a href="coverage.html">全案清單</a>。</p>
+<p class="note">F0 已將 <a href="../../../benchmarks/fixtures/site-colors.json">1.18.0 原作基線</a>與<a href="../../../benchmarks/colors/schedule.json">分批優先狀態</a>分開固定。執行 <code>npm run colors:inventory</code> 可重新比對 81 案的核准資料、雙尺寸直達頁、原生操作與落點。只從受審查的原作取值，候選結果無法寫回基線。</p>
 </section>
 <footer><a href="#top">↑ 回頁首</a><a href="index.html">目標與範圍 →</a></footer>
 </main>
