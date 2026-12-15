@@ -53,3 +53,19 @@
 2. 在獲准的獨立目錄寫 `designs.json`。版本 `schemaVersion` 為 1，`findings` 每項填 `problem、basis、target、measure`。`options` 各項填 `id、name、approach、tradeoff、files`。一般為 A、B、C 三案，已指定方向只寫一案。`references` 與 `palette` 選用[規格書](spec.md)相同的版本和狀態欄位。色票只記錄參考，原站元件仍由助手實作。
 3. 將每個已改動檔案的完整內容放在 `designs.json` 同層的 `A/原相對路徑` 等目錄。檔名必須在請求範圍內。靜態站只複製測試清單中的檔案。需編譯時，為原站及每案各開一個已獲准的本機測試服務，在方案填該案獨立的 `origin`。由助手確認服務確實由該案建置，工具不能證明原始碼與執行中的服務相同。
 4. 執行 `node SKILL/scripts/redesign.mjs propose RUN 路徑/designs.json`。檢視輸出的 `index.html`，核對前後、尺寸、受保護頁與未測項。靜態檔只在內容可信時開啟副本。比較頁和副本只供本機使用。產生提案不會自動選定或授權修改。
+
+## 選案與規格
+
+依相同任務比較能否完成、操作步數、錯誤恢復、資訊可讀性與維護成本。優先排除功能退步或無法驗證的方案。沒有使用者測試時不要聲稱已改善操作時間或誤按率。
+
+`node SKILL/scripts/redesign.mjs select RUN decision.json` 讀取以下決定。將 proposal 和 hash 換成 `propose` 實際傳回的 id 與 hash。by 記錄決定來源，不能用填寫檔案代替取得使用者指示。代選須已獲授權且 brief 允許。只要預覽時停在這裡。
+
+```json
+{
+  "schemaVersion": 1, "proposal": "方案組編號", "hash": "方案組摘要",
+  "choice": "A", "by": "user", "reason": "優先支援逐列巡查",
+  "rules": ["主機與動作放在同一列"], "questions": ["長名稱要顯示幾行？"]
+}
+```
+
+選擇和測試計畫、批次、獨立的 `spec/index.html` 連動。`spec/data/spec.json` 維持第 1 版來源格式，`checks.json` 可供原有的 `spec.mjs verify` 使用。選案後規格與候選檔案固定。要更改規則或改選方案時，保留原紀錄並用新 RUN 重驗。

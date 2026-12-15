@@ -4,7 +4,7 @@ import {writeFile} from 'node:fs/promises'
 import {lookup} from './cases.mjs'
 import {colors} from './colors.mjs'
 import {digest,ensure,fields,text,sha,validateSpec,emptySpec} from './spec-model.mjs'
-import {readBytes,readJSON,directory,fresh,writeNew} from './spec-io.mjs'
+import {readBytes,readJSON,directory,stat,fresh,writeNew} from './spec-io.mjs'
 import {resolveContext} from './spec-context.mjs'
 import {one,many,fold,local} from './redesign-core.mjs'
 import {record,save} from './redesign-contract.mjs'
@@ -81,6 +81,7 @@ async function copySite(ctx,option,source,site){
   return changed
 }
 export async function propose(ctx,input){
+  ensure(!await stat(join(ctx.dir,'selection.json')),'Selection is frozen. Start a new run to change it.')
   ctx=await based(ctx)
   await original(ctx)
   const source=await validateDesigns(ctx,await readJSON(input))

@@ -74,3 +74,14 @@ export async function proposals(t,settings={},contract=sample()){
   const set=await env.run('propose',env.work,'ideas/options.json')
   return {...env,options,set}
 }
+
+export function decision(set,patch={}){
+  return {schemaVersion:1,proposal:set.id,hash:set.hash,choice:'A',by:'user',
+    reason:'Keep object labels next to actions',rules:['Preserve IDs'],...patch}
+}
+export async function chosen(t,settings={},contract=sample(),patch={}){
+  const env=await proposals(t,settings,contract)
+  await env.put('choice.json',decision(env.set,patch))
+  const picked=await env.run('select',env.work,'choice.json')
+  return {...env,picked}
+}

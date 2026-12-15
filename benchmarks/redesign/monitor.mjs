@@ -15,7 +15,7 @@ export async function monitor(root,mode='implement'){
     await mkdir(dirname(path),{recursive:true})
     await copyFile(join(repo,file),path,1)
   }
-  const brief={schemaVersion:1,id:'beacon',mode,roles:['值班人員'],files:[css],
+  const brief={schemaVersion:1,id:'beacon',mode,chooser:'assistant',roles:['值班人員'],files:[css],
     goal:'讓值班人員看清要確認的主機，保留總覽與趨勢。',
     preserve:['同一次取樣，正常與離線不可互換','確認事件不更改讀值或其他主機','保留主機篩選與直接進入方式'],
     environment:'Beacon 1.0.0 本機範例，固定第一筆取樣',recovery:'只復原本批樣式檔',cases:true,colors:false}
