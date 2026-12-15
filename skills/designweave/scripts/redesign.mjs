@@ -6,6 +6,7 @@ import {guard} from './redesign-contract.mjs'
 import {baseline} from './redesign-evidence.mjs'
 import {propose,suggest} from './redesign-proposals.mjs'
 import {select} from './redesign-selection.mjs'
+import {edit,authorize,verify} from './redesign-edit.mjs'
 
 const usage=`node SKILL/scripts/redesign.mjs
   scope BRIEF.json                  classify intent, no writes
@@ -16,6 +17,9 @@ const usage=`node SKILL/scripts/redesign.mjs
   suggest RUN QUERY.json           search enabled local indexes
   propose RUN DESIGNS.json         compare isolated designs against the baseline
   select RUN DECISION.json         freeze a decision and create a tracked SP-07 spec
+  authorize RUN APPROVAL.json      allow an explicitly approved preview to proceed
+  apply|undo RUN BATCH [--write]   show the changes or perform a guarded edit
+  verify RUN                      rerun the checks and attach real evidence
 Use - for a JSON request on stdin.`
 export async function main(args){
   const [cmd,...rest]=args
@@ -26,6 +30,10 @@ export async function main(args){
   if(cmd==='suggest'&&rest.length===2)return suggest(await openRun(rest[0]),await input(rest[1]))
   if(cmd==='propose'&&rest.length===2)return propose(await openRun(rest[0]),rest[1])
   if(cmd==='select'&&rest.length===2)return select(await openRun(rest[0]),await input(rest[1]))
+  if(cmd==='authorize'&&rest.length===2)return authorize(await openRun(rest[0]),await input(rest[1]))
+  if(['apply','undo'].includes(cmd)&&(rest.length===2||rest.length===3&&rest[2]==='--write'))
+    return edit(await openRun(rest[0]),rest[1],cmd,rest[2]==='--write')
+  if(cmd==='verify'&&rest.length===1)return verify(await openRun(rest[0]))
   if(cmd==='init'&&[2,3].includes(rest.length))return start(rest[0],await input(rest[1]),rest[2])
   if(cmd==='scope'){
     ensure(rest.length===1,usage)
