@@ -2,8 +2,9 @@
 
 - 開始與結束任務時檢查本檔、MEMORY.md、英文 README.md 與繁體中文 README.zh-TW.md。兩版相互連結，同步版本、功能、案例、操作指令與驗收限制。其餘開發文件沿用繁體中文。檔案使用 UTF-8 與相對內部連結。
 - 兩版 README 面向讀者，MEMORY.md 保存經驗與決策依據。docs/research/ 使用 GitHub Flavored Markdown，僅放來源、方法、參考價值與限制，由 README.md 索引。
-- 架構、規劃、優先順序和待執行的評測只在 docs/planning/ 維護為離線 HTML，不另存 Markdown 版。原版、cases/ 案例庫和 colors/ 配色各四頁，入口皆為 index.html。調整跨組導覽時同步三組頁首、研究索引與根目錄 README，分開標示已交付功能和提案。
+- 架構、規劃、優先順序和待執行的評測只在 docs/planning/ 維護為離線 HTML，不另存 Markdown 版。原版、cases/ 案例庫、colors/ 配色和 site-colors/ 整站換色各四頁，入口皆為 index.html。調整跨組導覽時同步四組頁首、研究索引與兩版 README，分開標示已交付功能和提案。
 - 配色規劃頁的控制項只切換文件示意。修改時檢查三組色票的明暗值、鍵盤焦點與列印結果。勿將示意色寫入 tools/looks.py 或當成已核准的案例配色。
+- 整站換色的規劃清單以 1.18.0 為基準。維護時分開核對腳本執行後的 `data-page`、案例操作狀態和實際驗證結果。執行 `node --test tests/guide.test.mjs` 核對導覽、示意色值、原作頁面、狀態與列印。保留研究基準，勿把提案寫成已發布支援。
 - 配色作者檔在 library/palettes/，對照放在 library/bindings/。只對預覽副本加上樣式，不改 examples/。檢查版本與撤回後以 `npm run build:colors` 產生索引，執行 `npm run check:colors`。精簡 Skill 不含網站、驗收題或截圖。
 - 修改配色、原作、對照或圖鑑程式後，重建 `npm run colors:preview`，重跑三個介面測試與 `npm run colors:matrix`。核對 .artifacts/colors/c6/ 的未測、人工、原生限制及失敗，再使用 `node tools/color-evidence.mjs --seal` 更新公開摘要。驗收只用 `npm run check:color-evidence`，不自動覆寫。凍結題及未命中結果要保留。
 - 發行時保留既有三個標準 ZIP。另以 `npm run build:color-preview`、`npm run check:color-preview` 和 `npm run test:color-package` 驗證選用的離線圖鑑。新主題與對照限制同步至 README、DESIGN 和規劃頁的驗收表。

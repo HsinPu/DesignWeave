@@ -4,7 +4,7 @@
 
 DesignWeave 是給程式助手使用的前端設計 Skill。它能依現有設計規範建立或修改介面，協助重現操作問題、檢查其他頁面有沒有受到影響，也能只審查、列出證據，或整理專案的 `DESIGN.md`。
 
-**1.18.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html) · [配色系統規劃](docs/planning/colors/index.html)
+**1.18.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html) · [配色系統規劃](docs/planning/colors/index.html) · [整站換色規劃](docs/planning/site-colors/index.html)
 
 [安裝 Skill](#快速開始) · [瀏覽網站](#先看風格) · [離線查案例](#離線找設計案例) · [開發與驗證](#開發與驗證)
 
@@ -436,8 +436,9 @@ npm run test:bundle -- dist/DesignWeave-cases-1.6.1.zip
 | 檢視系統架構、開發順序與測試計畫 | [規劃總覽](docs/planning/index.html) · [系統架構](docs/planning/architecture.html) · [開發路線](docs/planning/roadmap.html) · [驗收與實驗](docs/planning/evaluation.html) |
 | 閱讀設計案例庫架構與驗收規劃 | [案例庫架構](docs/planning/cases/index.html) · [案例製作與格式](docs/planning/cases/catalog.html) · [AI 選案試算](docs/planning/cases/selection.html#walkthrough) · [分發與驗收](docs/planning/cases/roadmap.html) · [交付決策](docs/planning/cases/roadmap.html#results) |
 | 配色系統的資料、操作與驗收 | [配色示意](docs/planning/colors/index.html#preview) · [資料模型](docs/planning/colors/model.html) · [搜尋與套用](docs/planning/colors/workflow.html) · [里程碑與驗收](docs/planning/colors/roadmap.html) · [開源參考](docs/research/07-color-systems.md) |
+| 整站換色提案 · 尚未實作 | [目標與互動示意](docs/planning/site-colors/index.html) · [換色架構](docs/planning/site-colors/architecture.html) · [65 案清單](docs/planning/site-colors/coverage.html) · [F0 至 F7 驗收](docs/planning/site-colors/roadmap.html) · [現況實測](docs/research/09-site-colors.md) |
 
-**離線閱讀**　保留完整目錄，以瀏覽器開啟 `docs/planning/index.html`。原版、`cases/` 案例庫與 `colors/` 配色規劃各四頁，使用本機樣式，不需要伺服器或安裝套件。若 GitHub 顯示 HTML 原始碼，請下載完整儲存庫後在本機開啟。研究頁是 Markdown，可在 GitHub 或支援 Markdown 的編輯器閱讀。
+**離線閱讀**　保留完整目錄，以瀏覽器開啟 `docs/planning/index.html`。原版、`cases/` 案例庫、`colors/` 配色及 `site-colors/` 整站換色規劃各四頁，使用本機樣式，不需要伺服器或安裝套件。若 GitHub 顯示 HTML 原始碼，請下載完整儲存庫後在本機開啟。研究頁是 Markdown，可在 GitHub 或支援 Markdown 的編輯器閱讀。
 
 **配色狀態**　120 套配色均有明暗設定。[81 案對照與驗收結果](docs/planning/colors/roadmap.html#results)列出 16 個完整對照與 65 個局部預覽。開發組 60／60、保留組 59／60。
 

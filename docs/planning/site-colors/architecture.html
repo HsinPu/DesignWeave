@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>整站配色如何套用 · DesignWeave 整站換色</title>
+<meta name="description" content="以現有 49 個色彩角色為基礎，逐案找出要換色的介面和要保留的內容。切換配色時留在同一個畫面，隨時能回到原色。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="sites.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="整站換色規劃"><a href="index.html"><span>01</span>目標與範圍</a>
+<a href="architecture.html" aria-current="page"><span>02</span>換色架構</a>
+<a href="coverage.html"><span>03</span>逐案清單</a>
+<a href="roadmap.html"><span>04</span>開發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#layers">四層責任與資料流</a>
+<a href="#contract">逐案對照與頁面清冊</a>
+<a href="#mapping">從用途找到實際顏色</a>
+<a href="#session">操作中的換色與還原</a>
+<a href="#proof">逐頁和逐狀態的證據</a>
+<a href="#release">晉級、失效與回復</a></div>
+<a class="research" href="../../research/09-site-colors.md">實測盤點 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header><div class="meta"><span>02 / 04　SITE COLORS</span><time datetime="2026-12-15">2026.12.15</time></div>
+<h1>整站配色如何套用</h1>
+<p class="intro">以現有 49 個色彩角色為基礎，逐案找出要換色的介面和要保留的內容。切換配色時留在同一個畫面，隨時能回到原色。</p>
+<div class="status"><b>規劃中 · 尚未實作</b><a href="../../../README.zh-TW.md">現況 1.18.0</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a><a href="../colors/index.html">配色系統</a></div></header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#layers">四層責任與資料流</a>
+<a href="#contract">逐案對照與頁面清冊</a>
+<a href="#mapping">從用途找到實際顏色</a>
+<a href="#session">操作中的換色與還原</a>
+<a href="#proof">逐頁和逐狀態的證據</a>
+<a href="#release">晉級、失效與回復</a></nav></details>
+<section id="layers">
+<h2><span>02.1</span>四層責任與資料流</h2>
+<figure>
+<figcaption>一份原作，兩個隔離環境。只有驗收過的結果可對外使用。</figcaption>
+<ol class="flow"><li><b>讀原作與角色</b><span>核准檔案、版本、頁面、狀態與 49 個配色角色。</span></li>
+<li><b>編譯預覽副本</b><span>在候選目錄中套用單案對照，逐頁驗證實際生效的樣式。</span></li>
+<li><b>核對並封存</b><span>分別紀錄對照範圍和通過的組合。正式建置只採已核准版本。</span></li></ol>
+</figure>
+<table><thead><tr><th scope="col">責任</th><th scope="col">沿用的來源</th><th scope="col">本期工作</th></tr></thead>
+<tbody>
+<tr><th scope="row">原作和頁面</th><td data-label="沿用的來源"><a href="../../../library/catalog.json">案例目錄</a>、<a href="../../../examples/site.js">網站導覽</a>、個案的 case.json、approval.json 和 check.json</td><td data-label="本期工作">讀取未撤回版本及原作摘要。執行原作後列舉實際頁面、入口與操作檢查點，記錄動態產生的節點。</td></tr>
+<tr><th scope="row">色彩語意</th><td data-label="沿用的來源"><a href="../../../skills/designweave/assets/palettes.json">配色索引</a>和<a href="../../../skills/designweave/scripts/color-query.mjs">明暗解析</a></td><td data-label="本期工作">維持 120 套、各兩種模式。依功能對照頁面、文字、邊框、焦點、動作、狀態及圖表，保留品牌鎖與語意鎖。</td></tr>
+<tr><th scope="row">預覽和還原</th><td data-label="沿用的來源"><a href="../../../tools/color_preview.py">建置程式</a>、<a href="../../../tools/colors/base.css">共用樣式</a>、<a href="../../../tools/colors/bridge.js">預覽橋接</a></td><td data-label="本期工作">共用層只放跨案成立的規則。各案例外綁定案例 ID 與預覽根層。候選產物與核准包分開，原作保持唯讀。</td></tr>
+<tr><th scope="row">驗收和查詢</th><td data-label="沿用的來源"><a href="../../../benchmarks/colors/audit.mjs">瀏覽器檢查</a>、<a href="../../../tools/color-evidence.mjs">證據封存</a>、<a href="../../../skills/designweave/scripts/colors.mjs">Skill 查詢</a></td><td data-label="本期工作">同時檢查頁面、狀態與保護區。查詢只承認指定版本、狀態、裝置、明暗與配色的有效證據。</td></tr>
+</tbody></table>
+<p class="note">以下路徑與欄位標為「擬增」者尚不存在。<a href="../../research/09-site-colors.md">現況與盤點方法</a>另列在研究目錄。</p>
+</section>
+<section id="contract">
+<h2><span>02.2</span>逐案對照與頁面清冊</h2>
+<p>沿用 <a href="../../../library/bindings/relay.json">Relay 現有對照格式</a>。版本一會精確核對欄位和允許的屬性。將新資料放在獨立的作者檔和驗收檔，可保留既有讀取方式。</p>
+<table><thead><tr><th scope="col">資料</th><th scope="col">識別與欄位</th><th scope="col">拒絕條件</th></tr></thead>
+<tbody>
+<tr><th scope="row">已發布對照<br><code>library/bindings/</code></th><td data-label="識別與欄位">沿用 caseId、caseVersion、source、bindingVersion、states、anchors、variables、components、protected、samples、tier 和 scope 等欄位。</td><td data-label="拒絕條件">原作摘要、版號或狀態順序不同，重複鍵、未知角色、非法選擇器、樣本不恰為兩套或永久定位數量不符，均停止建置。</td></tr>
+<tr><th scope="row">候選對照<br><small>擬增</small></th><td data-label="識別與欄位"><code>library/site-colors/&lt;id&gt;/candidate.json</code> 使用同一格式。目標版號遞增，用完整模式編譯。是否為候選由目錄與建置參數決定。</td><td data-label="拒絕條件">禁止加入新的公開支援層級。未通過前正式編譯器、圖鑑及 Skill 一律讀取原本的對照。通過後才把審查過的內容移入正式路徑。</td></tr>
+<tr><th scope="row">頁面與區域<br><small>擬增</small></th><td data-label="識別與欄位">同目錄 <code>coverage.json</code> 保存格式版號、來源與對照摘要、頁面、操作狀態、裝置、選擇器、出現條件、數量、預期角色、保護理由及比對法。</td><td data-label="拒絕條件">實際頁面必須與清冊集合相等。每個可見介面區域必須有對照或具體的保護理由。未分類、重複歸屬、空集合與跨案規則均退回。</td></tr>
+<tr><th scope="row">測試步驟<br><small>擬增</small></th><td data-label="識別與欄位"><code>benchmarks/colors/sites/&lt;id&gt;.json</code> 只列現有檢查未停留的路徑、互動與斷言。按頁面與狀態分開命名，沿用核准案例的操作語彙。</td><td data-label="拒絕條件">禁止把驗收答案寫入使用者包。新增測點不可冒用原始狀態 ID 或改寫核准截圖。缺少重現步驟、測試環境與判定依據時不予晉級。</td></tr>
+</tbody></table>
+<h3>Relay 的一筆示範規則</h3>
+<p>從 <a href="../../../examples/relay/index.html#board">看板</a> 建立任務，切到清單後再改色。這筆提案核對清單中的兩張卡片，其他頁面另列。這是驗收資料的示意片段，不能直接寫進版本一對照檔。</p>
+<pre><code>{
+  "caseId": "relay",
+  "view": "board",
+  "state": "list",
+  "devices": ["desktop", "mobile"],
+  "selector": "#items .card",
+  "count": 2,
+  "roles": {
+    "background-color": "surface.panel",
+    "color": "text.body"
+  },
+  "preserve": ["taskId", "owner", "status", "focus"]
+}</code></pre>
+<p>每頁都有固定的外框檢查。清單只有在指定狀態才要求兩筆。筆數可變的區域要對照相同步驟的原作，並在新增和刪除後重查。不存在的節點不能靠空迴圈通過。</p>
+</section>
+<section id="mapping">
+<h2><span>02.3</span>從用途找到實際顏色</h2>
+<ol class="steps">
+<li><b>先依用途分類。</b> 44 案的六個根變數齊備，先追蹤各變數的使用點。12 案缺部分、9 案全缺，從頁面和元件逐一對照。遇到同一原色兼作裝飾、文字和警示時，拆成不同角色。</li>
+<li><b>按層套用。</b> 原作樣式之後，依序處理共用角色、個案變數、元件及互動狀態。限定於 <code>html[data-dw-theme]</code> 和對應 <code>data-dw-site</code>。先檢查原生模式與使用者內容，保護規則有優先權。避免全域覆寫所有文字或 SVG。</li>
+<li><b>處理變數以外的顏色。</b> 檢查寫死色、行內樣式、偽元素、漸層、遮罩、圖示和透明疊色。版本一可表達的屬性沿用原格式。偽元素與多層背景使用受限的樣式範本，驗證前不得放寬成任意 CSS 或腳本。</li>
+<li><b>重新驗證原本的局部修正。</b> <a href="../../../tools/color_preview.py">現行運算</a>會在局部對照時清除部分背景圖、文字陰影並覆寫透明度、子元素文字和內框。改成完整模式後這些規則會消失。應逐一檢查原漸層、巢狀文字和邊界，保留設計意圖。</li>
+<li><b>按顯示結果判定。</b> 比對計算後的角色、有效前景和背景，包含實際底層。透明容器允許沿用父層，需標明來源。原生顏色碰巧等於某套配色時，用明暗值不同的對照組確認依賴。</li>
+</ol>
+<table><thead><tr><th scope="col">區域</th><th scope="col">角色或處理方式</th><th scope="col">需要補測的情境</th></tr></thead>
+<tbody>
+<tr><th scope="row">頁面與導覽</th><td data-label="角色或處理方式">surface.page、surface.panel、surface.raised、text.body、text.muted、text.link</td><td data-label="需要補測的情境">頁首、頁尾、固定工具列、側欄、手機展開、浮層及空白頁底。</td></tr>
+<tr><th scope="row">動作與表單</th><td data-label="角色或處理方式">action.fill 與 action.on-fill 成對，另用 hover、pressed、disabled、border.control 和內外焦點色。</td><td data-label="需要補測的情境">鍵盤、滑鼠與觸控。輸入值、提示字、錯誤、唯讀、展開與鎖定分開驗。</td></tr>
+<tr><th scope="row">狀態與圖表</th><td data-label="角色或處理方式">狀態背景、文字和標記各自取值。類別、順序、發散圖表分開使用 chart.cat、chart.seq、chart.div。</td><td data-label="需要補測的情境">圖例、座標、折線和工具提示同步。以圖形、標籤或順序輔助辨識，保留缺值、零值與警示的差異。</td></tr>
+<tr><th scope="row">內容和真實色</th><td data-label="角色或處理方式">相片、版畫、影音影格、材質、作者品牌圖記與使用者自行選定的色彩依理由保留。</td><td data-label="需要補測的情境">外圍標籤、選取框和控制列仍須換色。若圖面文字難讀，先處理文字襯底，不對整張圖套濾鏡。</td></tr>
+</tbody></table>
+</section>
+<section id="session">
+<h2><span>02.4</span>操作中的換色與還原</h2>
+<p>讓同一份預覽依序經過「原色 → 亮色 → 暗色 → 換另一套 → 原色」。套色時禁止重新載入、重建整棵頁面或模擬重新送出。原色按鈕只撤回主題，保留使用者在預覽內的後續操作。</p>
+<table><thead><tr><th scope="col">事件</th><th scope="col">預覽行為</th><th scope="col">必須維持的資料</th></tr></thead>
+<tbody>
+<tr><th scope="row">首次套用</th><td data-label="預覽行為">核對來源、案例 ID、對照摘要、49 個角色與模式。先在記憶體檢查完，再一次寫入主題變數與根層屬性。</td><td data-label="必須維持的資料">使用現有預覽副本。記錄焦點、選取區、頁面片段、捲動、輸入值與持有的樣式。</td></tr>
+<tr><th scope="row">導覽或重繪</th><td data-label="預覽行為">切換 hash、瀏覽器返回、開啟選單與對話框，讓新節點自然繼承。針對行內樣式或延遲圖形，在既有事件後重新檢查。</td><td data-label="必須維持的資料">操作後採用新資料。不得回填舊表單、增加一筆訂單、重設播放頭或清除選取。</td></tr>
+<tr><th scope="row">原生模式與內容編輯</th><td data-label="預覽行為">沿用 Filters 已有的原生切換權。Foldform 問卷和 Noteboard 紙色歸使用者，Chroma 調色參數歸作品。</td><td data-label="必須維持的資料">使用者在原生介面重新選色後以最後一次選擇為準。模式衝突須回報實際模式和原因。</td></tr>
+<tr><th scope="row">取消或失效</th><td data-label="預覽行為">清除主題屬性、預覽擁有的行內變數及臨時事件。錨點不符、模式矛盾或對照壞掉時停止套用，說明原因並保留可操作的原色。</td><td data-label="必須維持的資料">比對同一操作序列在原作中的結果。無使用者動作時才與切色前直接比對。兩次清除應有相同結果。</td></tr>
+</tbody></table>
+<p>原作若有本機儲存，預覽使用獨立資料，不污染原站。特別檢查<a href="../../../examples/paper-isle/index.html#shelf">書店書架</a>。下載檔在隔離目錄讀回，列印依原作的紙面需求檢查，避免把深色工具列印進文件。</p>
+</section>
+<section id="proof">
+<h2><span>02.5</span>逐頁和逐狀態的證據</h2>
+<p>同一個頁面可停留在多個操作狀態。直接開啟頁面與逐步操作使用不同的測試識別，避免把看過首頁當成看過所有內頁。每一格先綁定建置資訊，再記錄條件和結果。</p>
+<pre><code>建置   案例版號 + 來源摘要 + 對照版號與摘要 + 清冊摘要
+       + 配色索引摘要 + 引擎版本 + 預覽 runtime + 環境
+測點   案例 ID / route 或 state / 頁面或狀態 ID / 寬度 / 配色 / 要求模式
+結果   實際頁面和模式、元件命中數、色彩角色、最小比值、
+       保護區與還原結果、例外原因、報告與截圖索引</code></pre>
+<p>逐頁清冊保存在開發端。原有的 <code>verifiedOnly</code> 僅有狀態查詢，不能憑頁面紀錄自動增加可查狀態。核准對照時需查齊該案所有頁面及操作狀態，通過後只把精簡的狀態證據交給 Skill。</p>
+<h3>先處理證據檔容量</h3>
+<p>現行查詢限制為 131,072 位元組。用 81 案各重複 120 個配色 ID 試算，即使例外為空也有 169,839 位元組。若全案共用一份配色清單，同條件下約為 36,399 位元組。<a href="../../research/09-site-colors.md">試算方法與限制</a>保留在研究資料。</p>
+<ol class="steps">
+<li><b>擬增證據格式第二版。</b> 共用已核准配色集合，以集合識別碼連結各案。只有所有格皆已執行且已核對的情況可用「完整集合減例外」。有缺漏就排除該案，不能把未測補成通過。</li>
+<li><b>雙讀與實測。</b> 先讓新版讀取器接受第一版和第二版，再切換封存器和鎖檔。舊讀取器遇到不認識的版本須回傳無驗證結果。重跑第一版固定查詢，逐格核對第二版解碼後的命中集合。</li>
+<li><b>保留硬上限。</b> 啟用前檢查精簡證據、鎖檔、索引及 Skill 包容量。若例外過多，改用有界的逐案通過位元表並驗證排序、長度與摘要。任何溢位、未知 ID、重複鍵、撤回或摘要不合均停止發布。</li>
+</ol>
+<p>目前 <a href="../../../tools/color-evidence.mjs">封存器</a>固定檢查 C6 階段與兩個先導案例。新階段需另設經審查的預期清單，讀取實際角色與有效案例。保留 C6 歷史報告，提供新版封存、驗證和預覽建置共用的資料來源，不以手改數字強行通過。</p>
+</section>
+<section id="release">
+<h2><span>02.6</span>晉級、失效與回復</h2>
+<ol class="steps">
+<li><b>候選期間。</b> 正式圖鑑仍顯示原有「局部」。另建獨立候選目錄，使用完整模式評分，關閉局部區域過濾。先確認測試會攔下錯誤，再檢查候選。</li>
+<li><b>批次晉級。</b> <a href="roadmap.html#gates">驗收條件</a>全數成立後，逐案核對對照、版本、說明、限制與清冊摘要。用正式路徑重建，核對輸出與已測候選逐位元組相符。若有差異，重測正式產物。</li>
+<li><b>建置變更。</b> 現行 runtime 是整份預覽清單的摘要。即使只改一案，新舊執行環境也不可混用。階段內的分片可在同一建置下續跑。正式發行須在最終產物上完整執行，所有摘要與公開證據一致。</li>
+<li><b>撤回。</b> 若發現誤染、操作退步或過期證據，停止該版發布，從最近可信的整組對照、預覽和鎖檔還原。個案暫降為局部或停用時，清掉它的驗證資格，重建並重新驗收受影響的發布組合。</li>
+</ol>
+<p class="note">完成對照描述可換色的範圍。驗證結果只描述實際通過的組合。圖鑑需同時列出範圍、例外和還原入口。使用者調出的自訂色彩屬於草稿，不能沿用預設配色的證明。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="coverage.html">逐案清單 →</a></footer>
+</main>
+</body>
+</html>

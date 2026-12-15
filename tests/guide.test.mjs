@@ -5,16 +5,19 @@ import {readFile,stat} from 'node:fs/promises'
 import {pathToFileURL,fileURLToPath} from 'node:url'
 import {resolve} from 'node:path'
 import {lookup} from '../skills/designweave/scripts/cases.mjs'
+import {portableIndex} from '../skills/designweave/scripts/colors.mjs'
+import {resolveEntry} from '../skills/designweave/scripts/color-query.mjs'
 
 test('offline planning pages: local links, section navigation and responsive tables',async()=>{
   const browser=await chromium.launch()
   try {
     const page=await browser.newPage({locale:'zh-TW'})
-    const network=[]
+    const network=[],siteLinks=new Set(),pageLinks=new Set()
     await page.route(/^https?:/,route=>{network.push(route.request().url());return route.abort()})
     for(const name of ['index','architecture','roadmap','evaluation',
                        'cases/index','cases/catalog','cases/selection','cases/roadmap',
-                       'colors/index','colors/model','colors/workflow','colors/roadmap']){
+                       'colors/index','colors/model','colors/workflow','colors/roadmap',
+                       'site-colors/index','site-colors/architecture','site-colors/coverage','site-colors/roadmap']){
       const url=pathToFileURL(resolve('docs/planning/'+name+'.html'))
       await page.goto(url.href)
       if(name==='cases/selection'){
@@ -75,24 +78,97 @@ test('offline planning pages: local links, section navigation and responsive tab
         assert.ok((await page.pdf({format:'A4'})).length>10000)
         await page.emulateMedia({media:'screen'})
       }
+      if(name==='site-colors/index'){
+        const palette=resolveEntry((await portableIndex()).entries.find(e=>e.id==='deep-tide'))
+        const sample=page.locator('.compare')
+        await sample.locator('#dark').focus()
+        for(const [mode,key] of [['light','ArrowLeft'],['dark','ArrowRight']]){
+          await page.keyboard.press(key)
+          assert.equal(await sample.locator('#'+mode).isChecked(),true)
+          const actual=await sample.evaluate(el=>{
+            const value=(sel,prop='backgroundColor')=>getComputedStyle(el.querySelector(sel))[prop]
+            const hex=rgb=>'#'+rgb.match(/\d+/g).map(n=>Number(n).toString(16).padStart(2,'0')).join('').toUpperCase()
+            return [value('.whole .mock'),value('.whole .mock-list'),value('.whole .mock','color'),
+              value('.whole .mock-button'),value('.partial .mock-button'),value('.whole .mock-button','color'),
+              value('.whole .mock-list span','color'),value('.whole .mock-list div+div span','color')].map(hex)
+          })
+          const expected=['surface.page','surface.panel','text.body','action.fill','action.fill','action.on-fill',
+            'status.warning.fg','status.success.fg'].map(role=>palette[mode][role])
+          assert.deepEqual(actual,expected)
+          assert.deepEqual(await sample.locator('.chips:visible b').allTextContents(),expected.slice(0,4))
+        }
+      }
+      if(name==='site-colors/coverage'){
+        const {detail}=JSON.parse(await readFile('benchmarks/results/colors-c6.json','utf8'))
+        const ids=tier=>detail.filter(row=>row.tier===tier).map(row=>row.id).sort()
+        const entries=await page.locator('article[data-case]').evaluateAll(cards=>cards.map(card=>({
+          id:card.dataset.case,key:card.dataset.key,
+          views:[...card.querySelectorAll('[data-view]')].map(e=>[e.dataset.view,e.dataset.gap,e.querySelector('a').hash]),
+          states:[...card.querySelectorAll('[data-state]')].map(e=>[e.dataset.state,e.dataset.on,e.querySelector('span').textContent])
+        })))
+        assert.deepEqual(entries.map(e=>e.id).sort(),ids('partial'))
+        assert.deepEqual(await page.locator('[data-keep]').evaluateAll(a=>a.map(e=>e.dataset.keep).sort()),ids('full'))
+        const source=await browser.newPage({locale:'zh-TW',offline:true})
+        try {
+          for(const {id,key,views,states} of entries){
+            const meta=JSON.parse(await readFile('library/cases/'+id+'/case.json','utf8'))
+            assert.deepEqual(states.map(([name,,text])=>[name,text]),meta.states.map(s=>[s.id,s.expect]),id)
+            assert.ok(states.some(([name])=>name===key))
+            const original=pathToFileURL(resolve('examples/'+id+'/index.html'))
+            await source.goto(original.href)
+            const routes=await source.locator('[data-page]').evaluateAll(nodes=>nodes.map(n=>n.dataset.page))
+            assert.deepEqual(views.map(([view])=>view),routes,id)
+            assert.ok(states.every(([,view])=>routes.includes(view)),id)
+            for(const [view,gap,hash] of views){
+              assert.equal(hash,'#'+view)
+              assert.equal(gap,states.some(([,v])=>v===view)?'no':'yes')
+              siteLinks.add(original.href+hash)
+            }
+          }
+        } finally {await source.close()}
+        assert.equal(siteLinks.size,313)
+        assert.equal(await page.locator('[data-state]').count(),312)
+        assert.equal(await page.locator('[data-gap=yes]').count(),83)
+        const first=page.locator('.inventory').first()
+        await first.locator('summary').focus()
+        await page.keyboard.press('Enter')
+        assert.ok(await first.evaluate(el=>el.open))
+        await page.keyboard.press('Enter')
+        await page.locator('.thumb img').evaluateAll(images=>Promise.all(images.map(img=>{
+          img.loading='eager'
+          return img.decode()
+        })))
+        assert.equal(await page.locator('.thumb img').count(),65)
+        await page.emulateMedia({media:'print'})
+        assert.equal(await page.locator('[data-state]:visible').count(),312)
+        await page.emulateMedia({media:'screen'})
+      }
       const anchors=await page.locator('section').evaluateAll(nodes=>nodes.map(n=>'#'+n.id))
       assert.ok(anchors.length>0)
       for(const selector of ['.toc a','.mobile-toc a']){
         assert.deepEqual(await page.locator(selector).evaluateAll(links=>links.map(l=>l.hash)),anchors)
       }
-      const links=await page.locator('[href]').evaluateAll(nodes=>nodes.map(a=>a.href))
-      for(const href of links){
+      const links=await page.locator('[href],img[src]').evaluateAll(nodes=>nodes.map(a=>a.href||a.src))
+      for(const href of new Set(links)){
         const target=new URL(href)
         assert.equal(target.protocol,'file:')
         const file=fileURLToPath(target)
         assert.ok((await stat(file)).isFile())
-        if(target.hash)assert.ok((await readFile(file,'utf8')).includes('id="'+target.hash.slice(1)+'"'),href)
+        if(target.hash)pageLinks.add(href)
       }
       for(const width of [320,390,720,721,1000,1001,1440]){
         await page.setViewportSize({width,height:900})
-        const overflow=await page.evaluate(()=>[...document.querySelectorAll('body,main,section,td,pre,aside a,h1,h2')]
+        const overflow=await page.evaluate(()=>[...document.querySelectorAll('body,main,section,td,pre,aside a,h1,h2,.compare,.mock,.work,.inventory')]
           .filter(el=>el.offsetWidth&&el.scrollWidth>el.clientWidth+2).map(el=>el.tagName))
         assert.deepEqual(overflow,[],name+' at '+width)
+        if(name.startsWith('site-colors/')&&width<=720){
+          const overlap=await page.locator('.steps li').evaluateAll(items=>items.some(item=>{
+            const marker=getComputedStyle(item,'::before')
+            const available=parseFloat(getComputedStyle(item).paddingLeft)-parseFloat(marker.left)
+            return marker.position==='absolute'&&available<parseFloat(marker.width)+4
+          }))
+          assert.equal(overlap,false,name+' step marker at '+width)
+        }
       }
       await page.setViewportSize({width:320,height:820})
       await page.focus('.mobile-toc summary')
@@ -100,6 +176,12 @@ test('offline planning pages: local links, section navigation and responsive tab
       await page.keyboard.press('Tab')
       await page.keyboard.press('Enter')
       await page.waitForURL(url.href+anchors[0],{timeout:2500})
+    }
+    // The catalogue also points to routes created by site scripts after load.
+    for(const href of pageLinks){
+      if(siteLinks.has(href))continue
+      const target=new URL(href)
+      assert.ok((await readFile(fileURLToPath(target),'utf8')).includes('id="'+target.hash.slice(1)+'"'),href)
     }
     assert.deepEqual(network,[])
   } finally {await browser.close()}

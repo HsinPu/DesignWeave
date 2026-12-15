@@ -4,7 +4,7 @@
 
 DesignWeave is a frontend design skill for coding assistants. It helps an assistant build or change interfaces within your design system, reproduce interaction bugs, check other pages for regressions, review an interface without editing it, and maintain project rules in `DESIGN.md`.
 
-**1.18.0** · [MIT](LICENSE) · [Changelog](CHANGELOG.md) · [Research](docs/research/README.md) · [Architecture](docs/planning/index.html) · [Case library](docs/planning/cases/index.html) · [Color system](docs/planning/colors/index.html)
+**1.18.0** · [MIT](LICENSE) · [Changelog](CHANGELOG.md) · [Research](docs/research/README.md) · [Architecture](docs/planning/index.html) · [Case library](docs/planning/cases/index.html) · [Color system](docs/planning/colors/index.html) · [Full-site color plan](docs/planning/site-colors/index.html)
 
 [Install the skill](#quick-start) · [Browse the sites](#browse-the-sites) · [Search offline](#find-design-cases-offline) · [Build and test](#development-and-verification)
 
@@ -436,8 +436,9 @@ npm run test:bundle -- dist/DesignWeave-cases-1.6.1.zip
 | Architecture and verification | [Overview](docs/planning/index.html) · [System design](docs/planning/architecture.html) · [Roadmap](docs/planning/roadmap.html) · [Experiments](docs/planning/evaluation.html) |
 | Case library | [Overview](docs/planning/cases/index.html) · [Authoring and format](docs/planning/cases/catalog.html) · [Selection example](docs/planning/cases/selection.html#walkthrough) · [Distribution](docs/planning/cases/roadmap.html) · [Adoption decision](docs/planning/cases/roadmap.html#results) |
 | Color system | [Interactive sample](docs/planning/colors/index.html#preview) · [Data model](docs/planning/colors/model.html) · [Lookup and application](docs/planning/colors/workflow.html) · [Milestones](docs/planning/colors/roadmap.html) · [Open-source references](docs/research/07-color-systems.md) |
+| Full-site colors · planned | [Scope and interactive comparison](docs/planning/site-colors/index.html) · [Architecture](docs/planning/site-colors/architecture.html) · [65-site checklist](docs/planning/site-colors/coverage.html) · [F0–F7 acceptance plan](docs/planning/site-colors/roadmap.html) · [Baseline measurements](docs/research/09-site-colors.md) |
 
-**Read offline.** Keep the full directory structure and open `docs/planning/index.html` locally. Each guide has four pages and uses local styles. No server or dependencies are needed. If GitHub displays HTML source, download the repository and open it locally. Read the Markdown research notes on GitHub or in your editor.
+**Read offline.** Keep the full directory structure and open `docs/planning/index.html` locally. Each of the four guides has four pages and uses local styles. Planning and research documents are in Traditional Chinese. No server or dependencies are needed. If GitHub displays HTML source, download the repository and open it locally. Read the Markdown research notes on GitHub or in your editor.
 
 **Current color support.** All 120 palettes have light and dark modes. The [81-site report](docs/planning/colors/roadmap.html#results) distinguishes 16 sites with full mappings in their declared scope and 65 partial previews. Palette search scored 60/60 on development queries and 59/60 on held-out queries.
 

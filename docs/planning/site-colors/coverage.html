@@ -1,0 +1,2356 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>65 案的換色與驗收清單 · DesignWeave 整站換色</title>
+<meta name="description" content="按開發批次展開每個網站的原作、內頁與操作狀態。縮圖來自現有網站，改色範圍和保護檢查是本次提案。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="sites.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="整站換色規劃"><a href="index.html"><span>01</span>目標與範圍</a>
+<a href="architecture.html"><span>02</span>換色架構</a>
+<a href="coverage.html" aria-current="page"><span>03</span>逐案清單</a>
+<a href="roadmap.html"><span>04</span>開發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#find">按系列找案例</a>
+<a href="#f2">F2　六案先導 · 6 案</a>
+<a href="#f3">F3　內容與影像 · 14 案</a>
+<a href="#f4">F4　表單與交易 · 16 案</a>
+<a href="#f5">F5　圖表與排程 · 17 案</a>
+<a href="#f6">F6　影音與編輯器 · 12 案</a>
+<a href="#existing">既有 16 案回歸</a></div>
+<a class="research" href="../../research/09-site-colors.md">實測盤點 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header><div class="meta"><span>03 / 04　SITE COLORS</span><time datetime="2026-12-15">2026.12.15</time></div>
+<h1>65 案的換色與驗收清單</h1>
+<p class="intro">按開發批次展開每個網站的原作、內頁與操作狀態。縮圖來自現有網站，改色範圍和保護檢查是本次提案。</p>
+<div class="status"><b>規劃中 · 尚未實作</b><a href="../../../README.zh-TW.md">現況 1.18.0</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a><a href="../colors/index.html">配色系統</a></div></header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#find">按系列找案例</a>
+<a href="#f2">F2　六案先導 · 6 案</a>
+<a href="#f3">F3　內容與影像 · 14 案</a>
+<a href="#f4">F4　表單與交易 · 16 案</a>
+<a href="#f5">F5　圖表與排程 · 17 案</a>
+<a href="#f6">F6　影音與編輯器 · 12 案</a>
+<a href="#existing">既有 16 案回歸</a></nav></details>
+<section id="find">
+<h2><span>03.1</span>按系列找案例</h2>
+<p>在下方選作品即可定位。每張卡列出要換色的區域、不能改變的內容與需補查的頁面。選擇縮圖可放大原色桌機畫面。展開可看每個操作停在哪一頁，以及如何重現。</p>
+<div class="series-index"><div><b>影音製作 · 7</b><div><a href="#case-chroma">Chroma</a> <a href="#case-subtext">Subtext</a> <a href="#case-aircut">Aircut</a> <a href="#case-lumos">LUMOS</a> <a href="#case-renderbay">Renderbay</a> <a href="#case-takebook">Takebook</a> <a href="#case-mixroom">Mixroom</a></div></div>
+<div><b>後台管理 · 7</b><div><a href="#case-claims">簽閱</a> <a href="#case-dispatch">街配</a> <a href="#case-counter">麥角</a> <a href="#case-shiftbook">Shiftbook</a> <a href="#case-remit">Remit</a> <a href="#case-stockroom">Stockroom</a> <a href="#case-daymark">Daymark</a></div></div>
+<div><b>企業官網 · 9</b><div><a href="#case-strataworks">STRATA</a> <a href="#case-lenslab">Lenslab</a> <a href="#case-loopmill">loopmill</a> <a href="#case-arcspan">ARC / SPAN</a> <a href="#case-roastery">Ember &amp; Co.</a> <a href="#case-aerfield">Aerfield</a> <a href="#case-hushform">Hushform</a> <a href="#case-portlane">Portlane</a> <a href="#case-margin">Margin</a></div></div>
+<div><b>SaaS · 9</b><div><a href="#case-dealroom">Dealroom</a> <a href="#case-slotty">Slotty</a> <a href="#case-ledgerly">Ledgerly</a> <a href="#case-polyglot">Babelly</a> <a href="#case-flowkit">Flowkit</a> <a href="#case-relay">Relay</a> <a href="#case-signal">Signal</a> <a href="#case-sunday">Sunday</a> <a href="#case-foldform">Foldform</a></div></div>
+<div><b>生活風格 · 9</b><div><a href="#case-tea-day">日茶所</a> <a href="#case-stillwood">stillwood</a> <a href="#case-clayroom">土曜日</a> <a href="#case-pedal">PEDAL</a> <a href="#case-sonata">Sonata</a> <a href="#case-tavola">Tavola</a> <a href="#case-wild-coast">野岸</a> <a href="#case-forma">FORMA</a> <a href="#case-paper-isle">紙上島</a></div></div>
+<div><b>影像主視覺 · 7</b><div><a href="#case-brine">brine</a> <a href="#case-aurora">Nótt</a> <a href="#case-parfum">Miette</a> <a href="#case-drift">DRIFT</a> <a href="#case-orbital">Orbital</a> <a href="#case-sunzip">SUNZIP</a> <a href="#case-night-wave">Nightwave</a></div></div>
+<div><b>插畫與海報 · 9</b><div><a href="#case-kite">風來啦</a> <a href="#case-parade">小港漫遊</a> <a href="#case-soundcheck">音檢中</a> <a href="#case-sprout">種子會</a> <a href="#case-moonmail">Moonmail</a> <a href="#case-exhibition">海岸美術館</a> <a href="#case-folio">島的側影</a> <a href="#case-studio">小暑花房</a> <a href="#case-market-cart">日常土器</a></div></div>
+<div><b>工作介面 · 8</b><div><a href="#case-noteboard">Sticky</a> <a href="#case-diffdesk">Diffdesk</a> <a href="#case-habitbox">Mellow</a> <a href="#case-cartograph">Pathways</a> <a href="#case-inbox">Letterly</a> <a href="#case-file-desk">分格</a> <a href="#case-assistant">流光筆記</a> <a href="#case-team-setup">輕舟</a></div></div></div>
+<p class="note">65 案共有 313 個可直達頁面和 312 個操作狀態。原本的操作檢查停留在 230 頁。標記「補查」的 83 頁可直接開啟，原先的檢查點未停在這些頁面。直達連結不會自動重現輸入、篩選或交易。<a href="../../research/09-site-colors.md">查閱盤點依據</a>。</p>
+</section>
+<section id="f2">
+<h2><span>03.2</span>F2　六案先導 · 6 案</h2>
+<p>涵蓋影像、退件、協作、圖表、內嵌問卷與彈窗。</p>
+<p class="rollup">34 頁　·　33 個操作狀態　·　補查 14 頁　·　<a href="roadmap.html#f2">本批驗收</a></p>
+<article class="work" id="case-chroma" data-case="chroma" data-phase="F2" data-key="grade-wipe">
+<div class="visual"><a class="thumb" href="../../../examples/previews/chroma-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/chroma-desktop.webp" alt="放大Chroma・逐鏡調色台的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/chroma/index.html">開啟原作</a><a href="../../../examples/previews/chroma-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F2 · 01　影音製作　4 頁 / 5 狀態</div>
+<h3><a href="#case-chroma">Chroma・逐鏡調色台</a></h3>
+<p>把外框、調色滑桿、數值、預設清單與比較分隔線分開對照。</p>
+<p><b>驗收</b>　切到深色再拖動比較線。保留四張靜幀、使用者調色參數及分割比例，逐張比對影像內部。</p>
+<p class="missing"><b>補查 1 頁</b>　<a href="../../../examples/chroma/index.html#looks">色調庫</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>grade-wipe</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 保留 plates.webp</p>
+<p><a href="../../../library/bindings/chroma.json">目前對照</a> · <a href="../../../library/cases/chroma/case.json">狀態定義</a> · <a href="../../../examples/chroma/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/chroma/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="wipe" data-gap="no"><a href="../../../examples/chroma/index.html#wipe">前後對照</a> <code>#wipe</code></li>
+<li data-view="contact" data-gap="no"><a href="../../../examples/chroma/index.html#contact">全片總覽</a> <code>#contact</code></li>
+<li data-view="looks" data-gap="yes"><a href="../../../examples/chroma/index.html#looks">色調庫</a> <code>#looks</code> <strong>補查</strong></li>
+</ul>
+<h4>操作後核對 · 5 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>雨夜公車所在的電影靜幀，下方可切換四個鏡頭。</span> <small>在<a href="../../../examples/chroma/index.html#home">首頁</a></small></li>
+<li data-state="color-preset" data-on="home"><code>color-preset</code> <span>選取午夜藍預設後，對比更新為 120%。</span> <small>在<a href="../../../examples/chroma/index.html#home">首頁</a></small></li>
+<li data-state="save-grade" data-on="home"><code>save-grade</code> <span>飽和度降為 42%，收藏第一組。</span> <small>在<a href="../../../examples/chroma/index.html#home">首頁</a></small></li>
+<li data-state="grade-wipe" data-on="wipe"><code>grade-wipe</code> <span>原始佔四成，調色畫面佔六成。</span> <small>在<a href="../../../examples/chroma/index.html#wipe">前後對照</a></small></li>
+<li data-state="grade-all" data-on="contact"><code>grade-all</code> <span>相同色調套用至全片四鏡。</span> <small>在<a href="../../../examples/chroma/index.html#contact">全片總覽</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-claims" data-case="claims" data-phase="F2" data-key="expense-return">
+<div class="visual"><a class="thumb" href="../../../examples/previews/claims-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/claims-desktop.webp" alt="放大簽閱・費用審核台的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/claims/index.html">開啟原作</a><a href="../../../examples/previews/claims-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F2 · 02　後台管理　4 頁 / 5 狀態</div>
+<h3><a href="#case-claims">簽閱・費用審核台</a></h3>
+<p>補費用清單、收據、預算餘額、核准和退回標籤，檢查連續操作後的新節點。</p>
+<p><b>驗收</b>　退回再撤銷。核對原因、狀態文字、金額、部門與預算，不用顏色單獨表示退件。</p>
+<p class="missing"><b>補查 3 頁</b>　<a href="../../../examples/claims/index.html#archive">簽核歷程</a>、<a href="../../../examples/claims/index.html#budget">部門預算</a>、<a href="../../../examples/claims/index.html#policy">核銷規則</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>expense-return</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/claims.json">目前對照</a> · <a href="../../../library/cases/claims/case.json">狀態定義</a> · <a href="../../../examples/claims/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/claims/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="archive" data-gap="yes"><a href="../../../examples/claims/index.html#archive">簽核歷程</a> <code>#archive</code> <strong>補查</strong></li>
+<li data-view="budget" data-gap="yes"><a href="../../../examples/claims/index.html#budget">部門預算</a> <code>#budget</code> <strong>補查</strong></li>
+<li data-view="policy" data-gap="yes"><a href="../../../examples/claims/index.html#policy">核銷規則</a> <code>#policy</code> <strong>補查</strong></li>
+</ul>
+<h4>操作後核對 · 5 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>待簽清單四筆，首筆有兩個費用明細。</span> <small>在<a href="../../../examples/claims/index.html#home">首頁</a></small></li>
+<li data-state="approve-expense" data-on="home"><code>approve-expense</code> <span>首筆核准並移到缺收據的申請。</span> <small>在<a href="../../../examples/claims/index.html#home">首頁</a></small></li>
+<li data-state="expense-return" data-on="home"><code>expense-return</code> <span>申請因缺收據退回。</span> <small>在<a href="../../../examples/claims/index.html#home">首頁</a></small></li>
+<li data-state="check-funds" data-on="home"><code>check-funds</code> <span>設計部餘額不足，無法再核准樣品打版。</span> <small>在<a href="../../../examples/claims/index.html#home">首頁</a></small></li>
+<li data-state="undo-expense" data-on="home"><code>undo-expense</code> <span>撤回展場輸出的簽核紀錄，回到原申請。</span> <small>在<a href="../../../examples/claims/index.html#home">首頁</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-relay" data-case="relay" data-phase="F2" data-key="list">
+<div class="visual"><a class="thumb" href="../../../examples/previews/relay-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/relay-desktop.webp" alt="放大Relay・專案協作的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/relay/index.html">開啟原作</a><a href="../../../examples/previews/relay-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F2 · 03　SaaS　8 頁 / 5 狀態</div>
+<h3><a href="#case-relay">Relay・專案協作</a></h3>
+<p>補產品首頁、工作區導覽、看板卡片、清單、建立表單與活動紀錄。</p>
+<p><b>驗收</b>　建任務後改色、切清單再返回。核對標題、負責人、狀態和新增次數。</p>
+<p class="missing"><b>補查 4 頁</b>　<a href="../../../examples/relay/index.html#tour">工作方式</a>、<a href="../../../examples/relay/index.html#pricing">方案費用</a>、<a href="../../../examples/relay/index.html#guide">使用指南</a>、<a href="../../../examples/relay/index.html#create">新增任務</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>list</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 缺 panel、muted、accent · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/relay.json">目前對照</a> · <a href="../../../library/cases/relay/case.json">狀態定義</a> · <a href="../../../examples/relay/check.json">重現步驟</a></p>
+<h4>直接開啟 · 8 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/relay/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="tour" data-gap="yes"><a href="../../../examples/relay/index.html#tour">工作方式</a> <code>#tour</code> <strong>補查</strong></li>
+<li data-view="pricing" data-gap="yes"><a href="../../../examples/relay/index.html#pricing">方案費用</a> <code>#pricing</code> <strong>補查</strong></li>
+<li data-view="guide" data-gap="yes"><a href="../../../examples/relay/index.html#guide">使用指南</a> <code>#guide</code> <strong>補查</strong></li>
+<li data-view="board" data-gap="no"><a href="../../../examples/relay/index.html#board">春季改版</a> <code>#board</code></li>
+<li data-view="create" data-gap="yes"><a href="../../../examples/relay/index.html#create">新增任務</a> <code>#create</code> <strong>補查</strong></li>
+<li data-view="task" data-gap="no"><a href="../../../examples/relay/index.html#task">任務明細</a> <code>#task</code></li>
+<li data-view="activity" data-gap="no"><a href="../../../examples/relay/index.html#activity">活動紀錄</a> <code>#activity</code></li>
+</ul>
+<h4>操作後核對 · 5 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>產品首頁顯示三個狀態，各取一張任務。</span> <small>在<a href="../../../examples/relay/index.html#home">首頁</a></small></li>
+<li data-state="board" data-on="board"><code>board</code> <span>工作區三欄合計六張任務。</span> <small>在<a href="../../../examples/relay/index.html#board">春季改版</a></small></li>
+<li data-state="new" data-on="task"><code>new</code> <span>新任務交給小瑜，明細可調整狀態。</span> <small>在<a href="../../../examples/relay/index.html#task">任務明細</a></small></li>
+<li data-state="list" data-on="board"><code>list</code> <span>任務轉入進行中，清單依小瑜留下兩筆。</span> <small>在<a href="../../../examples/relay/index.html#board">春季改版</a></small></li>
+<li data-state="activity" data-on="activity"><code>activity</code> <span>活動包括建立和修改，可回到同一筆明細。</span> <small>在<a href="../../../examples/relay/index.html#activity">活動紀錄</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-signal" data-case="signal" data-phase="F2" data-key="previous">
+<div class="visual"><a class="thumb" href="../../../examples/previews/signal-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/signal-desktop.webp" alt="放大Signal・產品分析的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/signal/index.html">開啟原作</a><a href="../../../examples/previews/signal-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F2 · 04　SaaS　6 頁 / 5 狀態</div>
+<h3><a href="#case-signal">Signal・產品分析</a></h3>
+<p>補首頁、指標卡、趨勢、漏斗、圖例與收藏報表，覆蓋腳本重繪。</p>
+<p><b>驗收</b>　切換比較基準後核對計算、方向、標籤和圖形座標，重開報表仍套用所選主題。</p>
+<p class="missing"><b>補查 2 頁</b>　<a href="../../../examples/signal/index.html#guide">指標字典</a>、<a href="../../../examples/signal/index.html#pricing">方案與用量</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>previous</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 缺 panel、accent · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/signal.json">目前對照</a> · <a href="../../../library/cases/signal/case.json">狀態定義</a> · <a href="../../../examples/signal/check.json">重現步驟</a></p>
+<h4>直接開啟 · 6 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/signal/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="overview" data-gap="no"><a href="../../../examples/signal/index.html#overview">分析總覽</a> <code>#overview</code></li>
+<li data-view="funnel" data-gap="no"><a href="../../../examples/signal/index.html#funnel">轉換漏斗</a> <code>#funnel</code></li>
+<li data-view="saved" data-gap="no"><a href="../../../examples/signal/index.html#saved">已存報表</a> <code>#saved</code></li>
+<li data-view="guide" data-gap="yes"><a href="../../../examples/signal/index.html#guide">指標字典</a> <code>#guide</code> <strong>補查</strong></li>
+<li data-view="pricing" data-gap="yes"><a href="../../../examples/signal/index.html#pricing">方案與用量</a> <code>#pricing</code> <strong>補查</strong></li>
+</ul>
+<h4>操作後核對 · 5 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>首屏可切換裝置，趨勢圖和統計一起更新。</span> <small>在<a href="../../../examples/signal/index.html#home">首頁</a></small></li>
+<li data-state="traffic" data-on="overview"><code>traffic</code> <span>手機第二週的七日到站人次合計 5,710。</span> <small>在<a href="../../../examples/signal/index.html#overview">分析總覽</a></small></li>
+<li data-state="rate" data-on="funnel"><code>rate</code> <span>發佈約占手機到站人次的百分之十二。</span> <small>在<a href="../../../examples/signal/index.html#funnel">轉換漏斗</a></small></li>
+<li data-state="previous" data-on="funnel"><code>previous</code> <span>切換占上一步，發佈約占註冊的三成。</span> <small>在<a href="../../../examples/signal/index.html#funnel">轉換漏斗</a></small></li>
+<li data-state="report" data-on="saved"><code>report</code> <span>同裝置和期間重存會更新，沒有重複收藏。</span> <small>在<a href="../../../examples/signal/index.html#saved">已存報表</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-foldform" data-case="foldform" data-phase="F2" data-key="build">
+<div class="visual"><a class="thumb" href="../../../examples/previews/foldform-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/foldform-desktop.webp" alt="放大Foldform・表單工房的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/foldform/index.html">開啟原作</a><a href="../../../examples/previews/foldform-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F2 · 05　SaaS　8 頁 / 5 狀態</div>
+<h3><a href="#case-foldform">Foldform・表單工房</a></h3>
+<p>拆開編輯器外框、範本、分支問題、回覆統計與使用者設定的問卷主題。</p>
+<p><b>驗收</b>　固定問卷配色後切平台主題。預覽和試填沿用自訂色，保留分支選擇與分版統計。</p>
+<p class="missing"><b>補查 3 頁</b>　<a href="../../../examples/foldform/index.html#thanks">試填結果</a>、<a href="../../../examples/foldform/index.html#guide">操作手冊</a>、<a href="../../../examples/foldform/index.html#pricing">方案</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>build</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 缺 panel、muted、line、accent · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/foldform.json">目前對照</a> · <a href="../../../library/cases/foldform/case.json">狀態定義</a> · <a href="../../../examples/foldform/check.json">重現步驟</a></p>
+<h4>直接開啟 · 8 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/foldform/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="templates" data-gap="no"><a href="../../../examples/foldform/index.html#templates">範本庫</a> <code>#templates</code></li>
+<li data-view="build" data-gap="no"><a href="../../../examples/foldform/index.html#build">編輯表單</a> <code>#build</code></li>
+<li data-view="fill" data-gap="no"><a href="../../../examples/foldform/index.html#fill">試填</a> <code>#fill</code></li>
+<li data-view="thanks" data-gap="yes"><a href="../../../examples/foldform/index.html#thanks">試填結果</a> <code>#thanks</code> <strong>補查</strong></li>
+<li data-view="answers" data-gap="no"><a href="../../../examples/foldform/index.html#answers">回覆分析</a> <code>#answers</code></li>
+<li data-view="guide" data-gap="yes"><a href="../../../examples/foldform/index.html#guide">操作手冊</a> <code>#guide</code> <strong>補查</strong></li>
+<li data-view="pricing" data-gap="yes"><a href="../../../examples/foldform/index.html#pricing">方案</a> <code>#pricing</code> <strong>補查</strong></li>
+</ul>
+<h4>操作後核對 · 5 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>首頁示例可進入問卷或挑選範本。</span> <small>在<a href="../../../examples/foldform/index.html#home">首頁</a></small></li>
+<li data-state="templates" data-on="templates"><code>templates</code> <span>三個範本可分別編輯與統計。</span> <small>在<a href="../../../examples/foldform/index.html#templates">範本庫</a></small></li>
+<li data-state="build" data-on="build"><code>build</code> <span>改動問卷題目時同步預覽。</span> <small>在<a href="../../../examples/foldform/index.html#build">編輯表單</a></small></li>
+<li data-state="branch" data-on="fill"><code>branch</code> <span>選 C 顯示補充欄位並要求填寫。</span> <small>在<a href="../../../examples/foldform/index.html#fill">試填</a></small></li>
+<li data-state="answers" data-on="answers"><code>answers</code> <span>新題目在第二版累計一票及補充內容。</span> <small>在<a href="../../../examples/foldform/index.html#answers">回覆分析</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-folio" data-case="folio" data-phase="F2" data-key="fallback">
+<div class="visual"><a class="thumb" href="../../../examples/previews/folio-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/folio-desktop.webp" alt="放大島的側影・作品集的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/folio/index.html">開啟原作</a><a href="../../../examples/previews/folio-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F2 · 06　插畫與海報　4 頁 / 8 狀態</div>
+<h3><a href="#case-folio">島的側影・作品集</a></h3>
+<p>補作品牆、詳情、故事、缺圖替代、委託表單及列印預覽。</p>
+<p><b>驗收</b>　保留原作版畫。以缺圖參數驗證替代文字，關閉詳情後鍵盤焦點回到原縮圖。</p>
+<p class="missing"><b>補查 1 頁</b>　<a href="../../../examples/folio/index.html#about">創作者</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>fallback</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.1.1</b> · 缺六個根變數 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/folio.json">目前對照</a> · <a href="../../../library/cases/folio/case.json">狀態定義</a> · <a href="../../../examples/folio/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/folio/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="about" data-gap="yes"><a href="../../../examples/folio/index.html#about">創作者</a> <code>#about</code> <strong>補查</strong></li>
+<li data-view="edition" data-gap="no"><a href="../../../examples/folio/index.html#edition">版畫選集</a> <code>#edition</code></li>
+<li data-view="brief" data-gap="no"><a href="../../../examples/folio/index.html#brief">委託創作</a> <code>#brief</code></li>
+</ul>
+<h4>操作後核對 · 8 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>三幅作品以清晨、午後、夜間排列。</span> <small>在<a href="../../../examples/folio/index.html#home">首頁</a></small></li>
+<li data-state="detail" data-on="home"><code>detail</code> <span>用鍵盤進入大圖與作品說明。</span> <small>在<a href="../../../examples/folio/index.html#home">首頁</a></small></li>
+<li data-state="story" data-on="home"><code>story</code> <span>下一幅同步更新作品、編號與故事。</span> <small>在<a href="../../../examples/folio/index.html#home">首頁</a></small></li>
+<li data-state="return" data-on="home"><code>return</code> <span>關閉詳情，焦點回到開啟它的縮圖。</span> <small>在<a href="../../../examples/folio/index.html#home">首頁</a></small></li>
+<li data-state="contact" data-on="home"><code>contact</code> <span>從頁首直接跳至創作合作與示範信箱。</span> <small>在<a href="../../../examples/folio/index.html#home">首頁</a></small></li>
+<li data-state="fallback" data-on="home"><code>fallback</code> <span>作品圖缺失時仍能讀到構圖描述和故事。</span> <small>在<a href="../../../examples/folio/index.html#home">首頁</a></small></li>
+<li data-state="edition" data-on="edition"><code>edition</code> <span>從作品帶入版畫，選擇大幅後價格同步調整。</span> <small>在<a href="../../../examples/folio/index.html#edition">版畫選集</a></small></li>
+<li data-state="commission" data-on="brief"><code>commission</code> <span>委託單保留作品、尺寸、費用與取件需求。</span> <small>在<a href="../../../examples/folio/index.html#brief">委託創作</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<p class="back"><a href="#find">↑ 按系列找案例</a></p>
+</section>
+<section id="f3">
+<h2><span>03.3</span>F3　內容與影像 · 14 案</h2>
+<p>先分清原圖、作品和介面。檢查疊字、材質、圖說和跨頁導覽。</p>
+<p class="rollup">81 頁　·　61 個操作狀態　·　補查 23 頁　·　<a href="roadmap.html#f3">本批驗收</a></p>
+<article class="work" id="case-strataworks" data-case="strataworks" data-phase="F3" data-key="civic-brief">
+<div class="visual"><a class="thumb" href="../../../examples/previews/strataworks-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/strataworks-desktop.webp" alt="放大STRATA・層野營造的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/strataworks/index.html">開啟原作</a><a href="../../../examples/previews/strataworks-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F3 · 07　企業官網　4 頁 / 4 狀態</div>
+<h3><a href="#case-strataworks">STRATA・層野營造</a></h3>
+<p>補攝影首屏的文字襯底、工程分類、專案編號和洽談摘要。</p>
+<p><b>驗收</b>　保留攝影原色與裁切，切換領域再檢查摘要帶入的案名和進度。</p>
+<p class="missing"><b>補查 1 頁</b>　<a href="../../../examples/strataworks/index.html#field">施工筆記</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>civic-brief</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.1</b> · 六個根變數齊備 · 保留 plates.webp</p>
+<p><a href="../../../library/bindings/strataworks.json">目前對照</a> · <a href="../../../library/cases/strataworks/case.json">狀態定義</a> · <a href="../../../examples/strataworks/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/strataworks/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="projects" data-gap="no"><a href="../../../examples/strataworks/index.html#projects">工程實績</a> <code>#projects</code></li>
+<li data-view="field" data-gap="yes"><a href="../../../examples/strataworks/index.html#field">施工筆記</a> <code>#field</code> <strong>補查</strong></li>
+<li data-view="brief" data-gap="no"><a href="../../../examples/strataworks/index.html#brief">合作需求</a> <code>#brief</code></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>石岸文化中心的實景風格照片搭配企業簡介和工程領域。</span> <small>在<a href="../../../examples/strataworks/index.html#home">首頁</a></small></li>
+<li data-state="construction-tour" data-on="home"><code>construction-tour</code> <span>第二張展示南城轉運站。</span> <small>在<a href="../../../examples/strataworks/index.html#home">首頁</a></small></li>
+<li data-state="civic-work" data-on="projects"><code>civic-work</code> <span>進入水岸景觀的散步道介紹。</span> <small>在<a href="../../../examples/strataworks/index.html#projects">工程實績</a></small></li>
+<li data-state="civic-brief" data-on="brief"><code>civic-brief</code> <span>摘要連結參考作品和維護資料。</span> <small>在<a href="../../../examples/strataworks/index.html#brief">合作需求</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-lenslab" data-case="lenslab" data-phase="F3" data-key="lens-layers">
+<div class="visual"><a class="thumb" href="../../../examples/previews/lenslab-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/lenslab-desktop.webp" alt="放大Lenslab・光學模組選型的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/lenslab/index.html">開啟原作</a><a href="../../../examples/previews/lenslab-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F3 · 08　企業官網　4 頁 / 4 狀態</div>
+<h3><a href="#case-lenslab">Lenslab・光學模組選型</a></h3>
+<p>補分層圖的標註、展開鍵、環境選擇、規格表與需求單。</p>
+<p><b>驗收</b>　檢查鏡片幾何和選型不變。說明線與文字須在兩種底色上清楚可讀。</p>
+<p class="missing"><b>補查 1 頁</b>　<a href="../../../examples/lenslab/index.html#sheet">技術資料</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>lens-layers</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.1</b> · 六個根變數齊備 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/lenslab.json">目前對照</a> · <a href="../../../library/cases/lenslab/case.json">狀態定義</a> · <a href="../../../examples/lenslab/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/lenslab/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="selector" data-gap="no"><a href="../../../examples/lenslab/index.html#selector">模組選型</a> <code>#selector</code></li>
+<li data-view="sheet" data-gap="yes"><a href="../../../examples/lenslab/index.html#sheet">技術資料</a> <code>#sheet</code> <strong>補查</strong></li>
+<li data-view="sample" data-gap="no"><a href="../../../examples/lenslab/index.html#sample">樣品需求</a> <code>#sample</code></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>五層鏡片沿著青色光軸展開，下方是模組索引。</span> <small>在<a href="../../../examples/lenslab/index.html#home">首頁</a></small></li>
+<li data-state="lens-layers" data-on="home"><code>lens-layers</code> <span>收起五層鏡片。</span> <small>在<a href="../../../examples/lenslab/index.html#home">首頁</a></small></li>
+<li data-state="select-optics" data-on="selector"><code>select-optics</code> <span>近距細節對應 L-35。</span> <small>在<a href="../../../examples/lenslab/index.html#selector">模組選型</a></small></li>
+<li data-state="lens-sample" data-on="sample"><code>lens-sample</code> <span>技術資料的 L-35 帶到需求表，調成三組。</span> <small>在<a href="../../../examples/lenslab/index.html#sample">樣品需求</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-loopmill" data-case="loopmill" data-phase="F3" data-key="material-kit">
+<div class="visual"><a class="thumb" href="../../../examples/previews/loopmill-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/loopmill-desktop.webp" alt="放大loopmill・再生材料樣板室的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/loopmill/index.html">開啟原作</a><a href="../../../examples/previews/loopmill-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F3 · 09　企業官網　4 頁 / 4 狀態</div>
+<h3><a href="#case-loopmill">loopmill・再生材料樣板室</a></h3>
+<p>對照材質說明、選取框、樣盒數量和列印頁的文字與表格。</p>
+<p><b>驗收</b>　保留三種板材近照與樣本本色。移除樣品後核對名稱、張數與列印內容。</p>
+<p class="missing"><b>補查 1 頁</b>　<a href="../../../examples/loopmill/index.html#process">再製故事</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>material-kit</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 保留 plates.webp</p>
+<p><a href="../../../library/bindings/loopmill.json">目前對照</a> · <a href="../../../library/cases/loopmill/case.json">狀態定義</a> · <a href="../../../examples/loopmill/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/loopmill/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="chips" data-gap="no"><a href="../../../examples/loopmill/index.html#chips">樣板牆</a> <code>#chips</code></li>
+<li data-view="process" data-gap="yes"><a href="../../../examples/loopmill/index.html#process">再製故事</a> <code>#process</code> <strong>補查</strong></li>
+<li data-view="kit" data-gap="no"><a href="../../../examples/loopmill/index.html#kit">我的樣盒</a> <code>#kit</code></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>首頁展示果綠板材、成品家具與三色選擇。</span> <small>在<a href="../../../examples/loopmill/index.html#home">首頁</a></small></li>
+<li data-state="material-view" data-on="home"><code>material-view</code> <span>藍調積木成為首頁主圖。</span> <small>在<a href="../../../examples/loopmill/index.html#home">首頁</a></small></li>
+<li data-state="material-kit" data-on="chips"><code>material-kit</code> <span>藍調和杏桃都進入樣盒。</span> <small>在<a href="../../../examples/loopmill/index.html#chips">樣板牆</a></small></li>
+<li data-state="material-remove" data-on="kit"><code>material-remove</code> <span>整理樣盒後只保留藍調。</span> <small>在<a href="../../../examples/loopmill/index.html#kit">我的樣盒</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-roastery" data-case="roastery" data-phase="F3" data-key="coffee-stock">
+<div class="visual"><a class="thumb" href="../../../examples/previews/roastery-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/roastery-desktop.webp" alt="放大Ember &amp; Co.・餘燼咖啡供應的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/roastery/index.html">開啟原作</a><a href="../../../examples/previews/roastery-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F3 · 10　企業官網　4 頁 / 4 狀態</div>
+<h3><a href="#case-roastery">Ember &amp; Co.・餘燼咖啡供應</a></h3>
+<p>補配方卡、烘焙標籤、用量試算與整包訂購摘要。</p>
+<p><b>驗收</b>　保留產品相片。改杯數後核對換算和向上取整的整包數。</p>
+<p class="missing">所有頁面均有狀態停留，仍須逐頁驗證換色。</p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>coffee-stock</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 保留 plates.webp</p>
+<p><a href="../../../library/bindings/roastery.json">目前對照</a> · <a href="../../../library/cases/roastery/case.json">狀態定義</a> · <a href="../../../examples/roastery/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/roastery/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="beans" data-gap="no"><a href="../../../examples/roastery/index.html#beans">本季配方</a> <code>#beans</code></li>
+<li data-view="supply" data-gap="no"><a href="../../../examples/roastery/index.html#supply">供應試算</a> <code>#supply</code></li>
+<li data-view="sheet" data-gap="no"><a href="../../../examples/roastery/index.html#sheet">備貨單</a> <code>#sheet</code></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>深色首屏顯示烘豆機與配方入口，下方展開杯測與供應服務。</span> <small>在<a href="../../../examples/roastery/index.html#home">首頁</a></small></li>
+<li data-state="coffee-blend" data-on="beans"><code>coffee-blend</code> <span>街燈配方帶榛果與牛奶巧克力風味。</span> <small>在<a href="../../../examples/roastery/index.html#beans">本季配方</a></small></li>
+<li data-state="coffee-volume" data-on="supply"><code>coffee-volume</code> <span>每週用量 8.1 公斤，整包數為九包。</span> <small>在<a href="../../../examples/roastery/index.html#supply">供應試算</a></small></li>
+<li data-state="coffee-stock" data-on="sheet"><code>coffee-stock</code> <span>備貨單顯示街燈配方九包。</span> <small>在<a href="../../../examples/roastery/index.html#sheet">備貨單</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-aerfield" data-case="aerfield" data-phase="F3" data-key="plan">
+<div class="visual"><a class="thumb" href="../../../examples/previews/aerfield-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/aerfield-desktop.webp" alt="放大Aerfield・沿風能源的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/aerfield/index.html">開啟原作</a><a href="../../../examples/previews/aerfield-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F3 · 11　企業官網　9 頁 / 5 狀態</div>
+<h3><a href="#case-aerfield">Aerfield・沿風能源</a></h3>
+<p>對照風場首圖文字、場址卡、來源選擇、比例輸入和試算輸出。</p>
+<p><b>驗收</b>　檢查圖像裁切。更換場址再重開提案，年用量、比例和換算結果不應重設。</p>
+<p class="missing"><b>補查 4 頁</b>　<a href="../../../examples/aerfield/index.html#solutions">企業綠電</a>、<a href="../../../examples/aerfield/index.html#sea">澄海離岸風場</a>、<a href="../../../examples/aerfield/index.html#sun">南野光電站</a>、<a href="../../../examples/aerfield/index.html#impact">社區共好</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>plan</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 缺 panel、muted、line、accent · 保留 hero.webp、plates.webp</p>
+<p><a href="../../../library/bindings/aerfield.json">目前對照</a> · <a href="../../../library/cases/aerfield/case.json">狀態定義</a> · <a href="../../../examples/aerfield/check.json">重現步驟</a></p>
+<h4>直接開啟 · 9 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/aerfield/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="solutions" data-gap="yes"><a href="../../../examples/aerfield/index.html#solutions">企業綠電</a> <code>#solutions</code> <strong>補查</strong></li>
+<li data-view="projects" data-gap="no"><a href="../../../examples/aerfield/index.html#projects">發電場址</a> <code>#projects</code></li>
+<li data-view="sea" data-gap="yes"><a href="../../../examples/aerfield/index.html#sea">澄海離岸風場</a> <code>#sea</code> <small>動態建立</small> <strong>補查</strong></li>
+<li data-view="hill" data-gap="no"><a href="../../../examples/aerfield/index.html#hill">青丘陸域風場</a> <code>#hill</code> <small>動態建立</small></li>
+<li data-view="sun" data-gap="yes"><a href="../../../examples/aerfield/index.html#sun">南野光電站</a> <code>#sun</code> <small>動態建立</small> <strong>補查</strong></li>
+<li data-view="impact" data-gap="yes"><a href="../../../examples/aerfield/index.html#impact">社區共好</a> <code>#impact</code> <strong>補查</strong></li>
+<li data-view="estimate" data-gap="no"><a href="../../../examples/aerfield/index.html#estimate">綠電試算</a> <code>#estimate</code></li>
+<li data-view="plan" data-gap="no"><a href="../../../examples/aerfield/index.html#plan">我的提案</a> <code>#plan</code></li>
+</ul>
+<h4>操作後核對 · 5 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>首頁以風場攝影連接場址與企業方案。</span> <small>在<a href="../../../examples/aerfield/index.html#home">首頁</a></small></li>
+<li data-state="sites" data-on="projects"><code>sites</code> <span>風力只顯示兩座風場。</span> <small>在<a href="../../../examples/aerfield/index.html#projects">發電場址</a></small></li>
+<li data-state="profile" data-on="hill"><code>profile</code> <span>陸域風場列出容量與試算入口。</span> <small>在<a href="../../../examples/aerfield/index.html#hill">青丘陸域風場</a></small></li>
+<li data-state="target" data-on="estimate"><code>target</code> <span>沿用青丘風電，二十五萬度的四成為十萬度。</span> <small>在<a href="../../../examples/aerfield/index.html#estimate">綠電試算</a></small></li>
+<li data-state="plan" data-on="plan"><code>plan</code> <span>風光搭配拆成六萬度風力與四萬度光電。</span> <small>在<a href="../../../examples/aerfield/index.html#plan">我的提案</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-hushform" data-case="hushform" data-phase="F3" data-key="compare">
+<div class="visual"><a class="thumb" href="../../../examples/previews/hushform-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/hushform-desktop.webp" alt="放大Hushform・序作辦公艙的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/hushform/index.html">開啟原作</a><a href="../../../examples/previews/hushform-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F3 · 12　企業官網　9 頁 / 5 狀態</div>
+<h3><a href="#case-hushform">Hushform・序作辦公艙</a></h3>
+<p>補系列索引、篩選、入選標記、型號比較表、報價與列印文字。</p>
+<p><b>驗收</b>　保留產品相片、尺寸、入選數量與報價金額，對照窄版比較欄。</p>
+<p class="missing"><b>補查 4 頁</b>　<a href="../../../examples/hushform/index.html#solo">Solo</a>、<a href="../../../examples/hushform/index.html#team">Team</a>、<a href="../../../examples/hushform/index.html#design">結構與材質</a>、<a href="../../../examples/hushform/index.html#service">交付服務</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>compare</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 缺 panel、muted、accent · 保留 hero.webp、plates.webp</p>
+<p><a href="../../../library/bindings/hushform.json">目前對照</a> · <a href="../../../library/cases/hushform/case.json">狀態定義</a> · <a href="../../../examples/hushform/check.json">重現步驟</a></p>
+<h4>直接開啟 · 9 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/hushform/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="range" data-gap="no"><a href="../../../examples/hushform/index.html#range">全系列</a> <code>#range</code></li>
+<li data-view="solo" data-gap="yes"><a href="../../../examples/hushform/index.html#solo">Solo</a> <code>#solo</code> <small>動態建立</small> <strong>補查</strong></li>
+<li data-view="duo" data-gap="no"><a href="../../../examples/hushform/index.html#duo">Duo</a> <code>#duo</code> <small>動態建立</small></li>
+<li data-view="team" data-gap="yes"><a href="../../../examples/hushform/index.html#team">Team</a> <code>#team</code> <small>動態建立</small> <strong>補查</strong></li>
+<li data-view="compare" data-gap="no"><a href="../../../examples/hushform/index.html#compare">規格比較</a> <code>#compare</code></li>
+<li data-view="design" data-gap="yes"><a href="../../../examples/hushform/index.html#design">結構與材質</a> <code>#design</code> <strong>補查</strong></li>
+<li data-view="service" data-gap="yes"><a href="../../../examples/hushform/index.html#service">交付服務</a> <code>#service</code> <strong>補查</strong></li>
+<li data-view="quote" data-gap="no"><a href="../../../examples/hushform/index.html#quote">詢價單</a> <code>#quote</code></li>
+</ul>
+<h4>操作後核對 · 5 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>單人辦公艙產品照引導至系列與比較。</span> <small>在<a href="../../../examples/hushform/index.html#home">首頁</a></small></li>
+<li data-state="range" data-on="range"><code>range</code> <span>選擇至少兩人，只顯示 Duo 和 Team。</span> <small>在<a href="../../../examples/hushform/index.html#range">全系列</a></small></li>
+<li data-state="model" data-on="duo"><code>model</code> <span>雙人艙已加入，詢價單顯示一台。</span> <small>在<a href="../../../examples/hushform/index.html#duo">Duo</a></small></li>
+<li data-state="compare" data-on="compare"><code>compare</code> <span>三款規格並列，加入單人艙後合計兩台。</span> <small>在<a href="../../../examples/hushform/index.html#compare">規格比較</a></small></li>
+<li data-state="quote" data-on="quote"><code>quote</code> <span>三台共計三十七萬元，家具移位只收取一次。</span> <small>在<a href="../../../examples/hushform/index.html#quote">詢價單</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-margin" data-case="margin" data-phase="F3" data-key="agenda">
+<div class="visual"><a class="thumb" href="../../../examples/previews/margin-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/margin-desktop.webp" alt="放大Margin・餘白策略的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/margin/index.html">開啟原作</a><a href="../../../examples/previews/margin-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F3 · 13　企業官網　10 頁 / 5 狀態</div>
+<h3><a href="#case-margin">Margin・餘白策略</a></h3>
+<p>補編輯頁、案例索引、產業篩選、不可選時段和議程清單。</p>
+<p><b>驗收</b>　不動文章配圖。檢查人數限制仍停用對應時段，編輯後沿用服務與議程。</p>
+<p class="missing"><b>補查 5 頁</b>　<a href="../../../examples/margin/index.html#market">早市商行</a>、<a href="../../../examples/margin/index.html#hotel">木下旅店</a>、<a href="../../../examples/margin/index.html#practice">顧問服務</a>、<a href="../../../examples/margin/index.html#notes">田野手記</a>、<a href="../../../examples/margin/index.html#about">關於餘白</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>agenda</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 缺 panel、muted、line、accent · 保留 hero.webp、plates.webp</p>
+<p><a href="../../../library/bindings/margin.json">目前對照</a> · <a href="../../../library/cases/margin/case.json">狀態定義</a> · <a href="../../../examples/margin/check.json">重現步驟</a></p>
+<h4>直接開啟 · 10 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/margin/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="work" data-gap="no"><a href="../../../examples/margin/index.html#work">合作故事</a> <code>#work</code></li>
+<li data-view="market" data-gap="yes"><a href="../../../examples/margin/index.html#market">早市商行</a> <code>#market</code> <small>動態建立</small> <strong>補查</strong></li>
+<li data-view="mill" data-gap="no"><a href="../../../examples/margin/index.html#mill">北巷織造</a> <code>#mill</code> <small>動態建立</small></li>
+<li data-view="hotel" data-gap="yes"><a href="../../../examples/margin/index.html#hotel">木下旅店</a> <code>#hotel</code> <small>動態建立</small> <strong>補查</strong></li>
+<li data-view="practice" data-gap="yes"><a href="../../../examples/margin/index.html#practice">顧問服務</a> <code>#practice</code> <strong>補查</strong></li>
+<li data-view="notes" data-gap="yes"><a href="../../../examples/margin/index.html#notes">田野手記</a> <code>#notes</code> <strong>補查</strong></li>
+<li data-view="about" data-gap="yes"><a href="../../../examples/margin/index.html#about">關於餘白</a> <code>#about</code> <strong>補查</strong></li>
+<li data-view="workshop" data-gap="no"><a href="../../../examples/margin/index.html#workshop">工作坊規劃</a> <code>#workshop</code></li>
+<li data-view="brief" data-gap="no"><a href="../../../examples/margin/index.html#brief">議程確認</a> <code>#brief</code></li>
+</ul>
+<h4>操作後核對 · 5 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>訪談人物照旁可前往三則企業案例。</span> <small>在<a href="../../../examples/margin/index.html#home">首頁</a></small></li>
+<li data-state="stories" data-on="work"><code>stories</code> <span>製造類別留下織造業的故事。</span> <small>在<a href="../../../examples/margin/index.html#work">合作故事</a></small></li>
+<li data-state="case-study" data-on="mill"><code>case-study</code> <span>案例說明觀察與改動，並提供適合的工作坊。</span> <small>在<a href="../../../examples/margin/index.html#mill">北巷織造</a></small></li>
+<li data-state="agenda" data-on="workshop"><code>agenda</code> <span>流程設計已帶入。超出首場容量會改選十五日。</span> <small>在<a href="../../../examples/margin/index.html#workshop">工作坊規劃</a></small></li>
+<li data-state="brief" data-on="brief"><code>brief</code> <span>已確認的議程可列印、修改或取消。</span> <small>在<a href="../../../examples/margin/index.html#brief">議程確認</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-tea-day" data-case="tea-day" data-phase="F3" data-key="tea-brew">
+<div class="visual"><a class="thumb" href="../../../examples/previews/tea-day-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/tea-day-desktop.webp" alt="放大日茶所・四時茶帖的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/tea-day/index.html">開啟原作</a><a href="../../../examples/previews/tea-day-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F3 · 14　生活風格　4 頁 / 4 狀態</div>
+<h3><a href="#case-tea-day">日茶所・四時茶帖</a></h3>
+<p>對照節氣茶單、選取茶種、計時提示、沖泡指引與筆記。</p>
+<p><b>驗收</b>　保留茶品圖像及沖次。計時中切換主題不重啟倒數，筆記保留。</p>
+<p class="missing">所有頁面均有狀態停留，仍須逐頁驗證換色。</p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>tea-brew</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 保留 plates.webp</p>
+<p><a href="../../../library/bindings/tea-day.json">目前對照</a> · <a href="../../../library/cases/tea-day/case.json">狀態定義</a> · <a href="../../../examples/tea-day/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/tea-day/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="leaves" data-gap="no"><a href="../../../examples/tea-day/index.html#leaves">茶單</a> <code>#leaves</code></li>
+<li data-view="steep" data-gap="no"><a href="../../../examples/tea-day/index.html#steep">沖泡室</a> <code>#steep</code></li>
+<li data-view="journal" data-gap="no"><a href="../../../examples/tea-day/index.html#journal">品茶記</a> <code>#journal</code></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>茶壺拱照和選茶入口可見。</span> <small>在<a href="../../../examples/tea-day/index.html#home">首頁</a></small></li>
+<li data-state="tea-menu" data-on="leaves"><code>tea-menu</code> <span>三款茶各有香氣和入口。</span> <small>在<a href="../../../examples/tea-day/index.html#leaves">茶單</a></small></li>
+<li data-state="tea-brew" data-on="steep"><code>tea-brew</code> <span>紅玉第二沖變成 90 度、35 秒。</span> <small>在<a href="../../../examples/tea-day/index.html#steep">沖泡室</a></small></li>
+<li data-state="tea-notes" data-on="journal"><code>tea-notes</code> <span>加入一則有茶名和沖次的筆記。</span> <small>在<a href="../../../examples/tea-day/index.html#journal">品茶記</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-stillwood" data-case="stillwood" data-phase="F3" data-key="wood-tone">
+<div class="visual"><a class="thumb" href="../../../examples/previews/stillwood-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/stillwood-desktop.webp" alt="放大stillwood・弧木家居的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/stillwood/index.html">開啟原作</a><a href="../../../examples/previews/stillwood-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F3 · 15　生活風格　4 頁 / 4 狀態</div>
+<h3><a href="#case-stillwood">stillwood・弧木家居</a></h3>
+<p>補型錄、木色選擇框、寬度量測、合計及適配結果。</p>
+<p><b>驗收</b>　木色示意保留原選材。核對椅子數量、桌腳淨寬、小計與是否放得下。</p>
+<p class="missing">所有頁面均有狀態停留，仍須逐頁驗證換色。</p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>wood-tone</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 保留 plates.webp</p>
+<p><a href="../../../library/bindings/stillwood.json">目前對照</a> · <a href="../../../library/cases/stillwood/case.json">狀態定義</a> · <a href="../../../examples/stillwood/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/stillwood/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="build" data-gap="no"><a href="../../../examples/stillwood/index.html#build">挑選木色</a> <code>#build</code></li>
+<li data-view="size" data-gap="no"><a href="../../../examples/stillwood/index.html#size">量尺寸</a> <code>#size</code></li>
+<li data-view="list" data-gap="no"><a href="../../../examples/stillwood/index.html#list">我的清單</a> <code>#list</code></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>弧背椅情境圖旁有單品選色入口。</span> <small>在<a href="../../../examples/stillwood/index.html#home">首頁</a></small></li>
+<li data-state="wood-tone" data-on="build"><code>wood-tone</code> <span>切換胡桃木後可見對應圖片和木色名。</span> <small>在<a href="../../../examples/stillwood/index.html#build">挑選木色</a></small></li>
+<li data-state="chair-list" data-on="list"><code>chair-list</code> <span>兩張胡桃木椅的合計為 22,400 元。</span> <small>在<a href="../../../examples/stillwood/index.html#list">我的清單</a></small></li>
+<li data-state="chair-width" data-on="size"><code>chair-width</code> <span>以 150 公分內寬測得單側能放兩張。</span> <small>在<a href="../../../examples/stillwood/index.html#size">量尺寸</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-forma" data-case="forma" data-phase="F3" data-key="invalid">
+<div class="visual"><a class="thumb" href="../../../examples/previews/forma-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/forma-desktop.webp" alt="放大FORMA・方序建築的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/forma/index.html">開啟原作</a><a href="../../../examples/previews/forma-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F3 · 16　生活風格　9 頁 / 5 狀態</div>
+<h3><a href="#case-forma">FORMA・方序建築</a></h3>
+<p>對照作品分類、照片上文字、規格列、洽談表單與列印頁。</p>
+<p><b>驗收</b>　切換主題保留參考作品和焦點。空欄仍提示並定位，攝影內容不濾色。</p>
+<p class="missing"><b>補查 4 頁</b>　<a href="../../../examples/forma/index.html#house">海光宅</a>、<a href="../../../examples/forma/index.html#roastery">磚弧烘焙所</a>、<a href="../../../examples/forma/index.html#practice">事務所</a>、<a href="../../../examples/forma/index.html#process">設計流程</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>invalid</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.1</b> · 缺 bg、panel、muted、line · 保留 hero.webp、plates.webp</p>
+<p><a href="../../../library/bindings/forma.json">目前對照</a> · <a href="../../../library/cases/forma/case.json">狀態定義</a> · <a href="../../../examples/forma/check.json">重現步驟</a></p>
+<h4>直接開啟 · 9 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/forma/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="works" data-gap="no"><a href="../../../examples/forma/index.html#works">作品索引</a> <code>#works</code></li>
+<li data-view="house" data-gap="yes"><a href="../../../examples/forma/index.html#house">海光宅</a> <code>#house</code> <small>動態建立</small> <strong>補查</strong></li>
+<li data-view="library" data-gap="no"><a href="../../../examples/forma/index.html#library">樹下閱覽室</a> <code>#library</code> <small>動態建立</small></li>
+<li data-view="roastery" data-gap="yes"><a href="../../../examples/forma/index.html#roastery">磚弧烘焙所</a> <code>#roastery</code> <small>動態建立</small> <strong>補查</strong></li>
+<li data-view="practice" data-gap="yes"><a href="../../../examples/forma/index.html#practice">事務所</a> <code>#practice</code> <strong>補查</strong></li>
+<li data-view="process" data-gap="yes"><a href="../../../examples/forma/index.html#process">設計流程</a> <code>#process</code> <strong>補查</strong></li>
+<li data-view="brief" data-gap="no"><a href="../../../examples/forma/index.html#brief">洽談專案</a> <code>#brief</code></li>
+<li data-view="summary" data-gap="no"><a href="../../../examples/forma/index.html#summary">需求單</a> <code>#summary</code></li>
+</ul>
+<h4>操作後核對 · 5 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>標準字、橫幅照片和作品導覽共用一組邊界。</span> <small>在<a href="../../../examples/forma/index.html#home">首頁</a></small></li>
+<li data-state="results" data-on="works"><code>results</code> <span>選擇公共空間只留下樹下閱覽室。</span> <small>在<a href="../../../examples/forma/index.html#works">作品索引</a></small></li>
+<li data-state="detail" data-on="library"><code>detail</code> <span>檢視建築細節、材料與以此洽談的連結。</span> <small>在<a href="../../../examples/forma/index.html#library">樹下閱覽室</a></small></li>
+<li data-state="invalid" data-on="brief"><code>invalid</code> <span>需求單保留參考作品與坪數，焦點移至缺少的文字。</span> <small>在<a href="../../../examples/forma/index.html#brief">洽談專案</a></small></li>
+<li data-state="review" data-on="summary"><code>review</code> <span>本機需求單含類別、坪數與需求，可列印或返回修改。</span> <small>在<a href="../../../examples/forma/index.html#summary">需求單</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-paper-isle" data-case="paper-isle" data-phase="F3" data-key="shelf">
+<div class="visual"><a class="thumb" href="../../../examples/previews/paper-isle-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/paper-isle-desktop.webp" alt="放大紙上島・海邊書店的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/paper-isle/index.html">開啟原作</a><a href="../../../examples/previews/paper-isle-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F3 · 17　生活風格　8 頁 / 5 狀態</div>
+<h3><a href="#case-paper-isle">紙上島・海邊書店</a></h3>
+<p>補書單、試讀正文、翻頁、書架收藏、活動表單與訊息。</p>
+<p><b>驗收</b>　保留封面與頁碼。在預覽副本內接續閱讀，不能寫入原作書架或外部儲存。</p>
+<p class="missing"><b>補查 3 頁</b>　<a href="../../../examples/paper-isle/index.html#cat">貓的早餐時間</a>、<a href="../../../examples/paper-isle/index.html#bike">巷口以南</a>、<a href="../../../examples/paper-isle/index.html#about">來書店</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>shelf</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 缺 bg、panel、muted、line、accent · 保留 hero.webp、plates.webp</p>
+<p><a href="../../../library/bindings/paper-isle.json">目前對照</a> · <a href="../../../library/cases/paper-isle/case.json">狀態定義</a> · <a href="../../../examples/paper-isle/check.json">重現步驟</a></p>
+<h4>直接開啟 · 8 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/paper-isle/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="books" data-gap="no"><a href="../../../examples/paper-isle/index.html#books">本月選書</a> <code>#books</code></li>
+<li data-view="ferry" data-gap="no"><a href="../../../examples/paper-isle/index.html#ferry">末班船的郵差</a> <code>#ferry</code> <small>動態建立</small></li>
+<li data-view="cat" data-gap="yes"><a href="../../../examples/paper-isle/index.html#cat">貓的早餐時間</a> <code>#cat</code> <small>動態建立</small> <strong>補查</strong></li>
+<li data-view="bike" data-gap="yes"><a href="../../../examples/paper-isle/index.html#bike">巷口以南</a> <code>#bike</code> <small>動態建立</small> <strong>補查</strong></li>
+<li data-view="shelf" data-gap="no"><a href="../../../examples/paper-isle/index.html#shelf">我的書架</a> <code>#shelf</code></li>
+<li data-view="events" data-gap="no"><a href="../../../examples/paper-isle/index.html#events">島上活動</a> <code>#events</code></li>
+<li data-view="about" data-gap="yes"><a href="../../../examples/paper-isle/index.html#about">來書店</a> <code>#about</code> <strong>補查</strong></li>
+</ul>
+<h4>操作後核對 · 5 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>首頁提供三本原創短篇與週末共讀入口。</span> <small>在<a href="../../../examples/paper-isle/index.html#home">首頁</a></small></li>
+<li data-state="results" data-on="books"><code>results</code> <span>輸入郵差後只顯示對應短篇。</span> <small>在<a href="../../../examples/paper-isle/index.html#books">本月選書</a></small></li>
+<li data-state="reading" data-on="ferry"><code>reading</code> <span>收藏後翻到第三頁前，頁碼顯示第二頁。</span> <small>在<a href="../../../examples/paper-isle/index.html#ferry">末班船的郵差</a></small></li>
+<li data-state="shelf" data-on="shelf"><code>shelf</code> <span>書架顯示收藏的短篇與接續頁碼。</span> <small>在<a href="../../../examples/paper-isle/index.html#shelf">我的書架</a></small></li>
+<li data-state="event" data-on="events"><code>event</code> <span>共讀會票券顯示場次，保留取消按鈕。</span> <small>在<a href="../../../examples/paper-isle/index.html#events">島上活動</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-drift" data-case="drift" data-phase="F3" data-key="sole-fit">
+<div class="visual"><a class="thumb" href="../../../examples/previews/drift-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/drift-desktop.webp" alt="放大DRIFT・城市跑鞋的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/drift/index.html">開啟原作</a><a href="../../../examples/previews/drift-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F3 · 18　影像主視覺　4 頁 / 4 狀態</div>
+<h3><a href="#case-drift">DRIFT・城市跑鞋</a></h3>
+<p>補鞋面標記、結構註解、尺碼輸入、推薦與試穿清單。</p>
+<p><b>驗收</b>　標記隨版面縮放仍對準鞋圖。保留鞋色、量測數值與推薦尺碼。</p>
+<p class="missing">所有頁面均有狀態停留，仍須逐頁驗證換色。</p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>sole-fit</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 保留 hero.webp</p>
+<p><a href="../../../library/bindings/drift.json">目前對照</a> · <a href="../../../library/cases/drift/case.json">狀態定義</a> · <a href="../../../examples/drift/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/drift/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="build" data-gap="no"><a href="../../../examples/drift/index.html#build">結構</a> <code>#build</code></li>
+<li data-view="fit" data-gap="no"><a href="../../../examples/drift/index.html#fit">找鞋碼</a> <code>#fit</code></li>
+<li data-view="tryon" data-gap="no"><a href="../../../examples/drift/index.html#tryon">試穿單</a> <code>#tryon</code></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>飛馳跑鞋照片、型號和結構入口可見。</span> <small>在<a href="../../../examples/drift/index.html#home">首頁</a></small></li>
+<li data-state="sole-layer" data-on="build"><code>sole-layer</code> <span>後跟熱點揭示提環說明。</span> <small>在<a href="../../../examples/drift/index.html#build">結構</a></small></li>
+<li data-state="sole-fit" data-on="fit"><code>sole-fit</code> <span>25.3 cm 加預留空間，試穿碼為 26.5 cm 寬楦。</span> <small>在<a href="../../../examples/drift/index.html#fit">找鞋碼</a></small></li>
+<li data-state="sole-list" data-on="tryon"><code>sole-list</code> <span>試穿單有一組可移除的尺寸。</span> <small>在<a href="../../../examples/drift/index.html#tryon">試穿單</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-parade" data-case="parade" data-phase="F3" data-key="port-letter">
+<div class="visual"><a class="thumb" href="../../../examples/previews/parade-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/parade-desktop.webp" alt="放大小港漫遊・夏日集章散步的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/parade/index.html">開啟原作</a><a href="../../../examples/previews/parade-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F3 · 19　插畫與海報　4 頁 / 4 狀態</div>
+<h3><a href="#case-parade">小港漫遊・夏日集章散步</a></h3>
+<p>調整地點索引、故事文字、集章進度、解鎖提示與信件。</p>
+<p><b>驗收</b>　保留插畫與紀念章圖案，前後核對蓋章次數和解鎖條件。</p>
+<p class="missing">所有頁面均有狀態停留，仍須逐頁驗證換色。</p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>port-letter</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 保留 plates.webp</p>
+<p><a href="../../../library/bindings/parade.json">目前對照</a> · <a href="../../../library/cases/parade/case.json">狀態定義</a> · <a href="../../../examples/parade/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/parade/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="spots" data-gap="no"><a href="../../../examples/parade/index.html#spots">三個停靠點</a> <code>#spots</code></li>
+<li data-view="visit" data-gap="no"><a href="../../../examples/parade/index.html#visit">讀故事</a> <code>#visit</code></li>
+<li data-view="book" data-gap="no"><a href="../../../examples/parade/index.html#book">集章本</a> <code>#book</code></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>港景明信片和散步入口可見。</span> <small>在<a href="../../../examples/parade/index.html#home">首頁</a></small></li>
+<li data-state="port-walk" data-on="spots"><code>port-walk</code> <span>三個停靠點各有插畫。</span> <small>在<a href="../../../examples/parade/index.html#spots">三個停靠點</a></small></li>
+<li data-state="port-stamp" data-on="visit"><code>port-stamp</code> <span>書房紀念章蓋下後出現回饋。</span> <small>在<a href="../../../examples/parade/index.html#visit">讀故事</a></small></li>
+<li data-state="port-letter" data-on="book"><code>port-letter</code> <span>收齊三枚後能讀信。</span> <small>在<a href="../../../examples/parade/index.html#book">集章本</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-sprout" data-case="sprout" data-phase="F3" data-key="seed-pouch">
+<div class="visual"><a class="thumb" href="../../../examples/previews/sprout-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/sprout-desktop.webp" alt="放大種子會・交換植物圖譜的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/sprout/index.html">開啟原作</a><a href="../../../examples/previews/sprout-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F3 · 20　插畫與海報　4 頁 / 4 狀態</div>
+<h3><a href="#case-sprout">種子會・交換植物圖譜</a></h3>
+<p>補圖譜標籤、花草篩選、已選與上限提示、交換憑單。</p>
+<p><b>驗收</b>　保留植物版畫。第四包仍受限，移除後檢查數量、品種與列印內容。</p>
+<p class="missing">所有頁面均有狀態停留，仍須逐頁驗證換色。</p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>seed-pouch</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 保留 plates.webp</p>
+<p><a href="../../../library/bindings/sprout.json">目前對照</a> · <a href="../../../library/cases/sprout/case.json">狀態定義</a> · <a href="../../../examples/sprout/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/sprout/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="flora" data-gap="no"><a href="../../../examples/sprout/index.html#flora">種子圖譜</a> <code>#flora</code></li>
+<li data-view="pouch" data-gap="no"><a href="../../../examples/sprout/index.html#pouch">我的紙袋</a> <code>#pouch</code></li>
+<li data-view="slip" data-gap="no"><a href="../../../examples/sprout/index.html#slip">交換憑單</a> <code>#slip</code></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>植物插畫與春季交換日資訊並列。</span> <small>在<a href="../../../examples/sprout/index.html#home">首頁</a></small></li>
+<li data-state="seed-types" data-on="flora"><code>seed-types</code> <span>香草分類只留下兩個品種。</span> <small>在<a href="../../../examples/sprout/index.html#flora">種子圖譜</a></small></li>
+<li data-state="seed-pouch" data-on="pouch"><code>seed-pouch</code> <span>紙袋同時有香草與花卉。</span> <small>在<a href="../../../examples/sprout/index.html#pouch">我的紙袋</a></small></li>
+<li data-state="seed-slip" data-on="slip"><code>seed-slip</code> <span>兌換單顯示需要帶來兩包。</span> <small>在<a href="../../../examples/sprout/index.html#slip">交換憑單</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<p class="back"><a href="#find">↑ 按系列找案例</a></p>
+</section>
+<section id="f4">
+<h2><span>03.4</span>F4　表單與交易 · 16 案</h2>
+<p>跟著表單或交易走完一次成功及一次失敗，檢查修正、撤銷和確認。</p>
+<p class="rollup">78 頁　·　89 個操作狀態　·　補查 26 頁　·　<a href="roadmap.html#f4">本批驗收</a></p>
+<article class="work" id="case-counter" data-case="counter" data-phase="F4" data-key="cash-short">
+<div class="visual"><a class="thumb" href="../../../examples/previews/counter-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/counter-desktop.webp" alt="放大麥角・烘焙門市收銀的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/counter/index.html">開啟原作</a><a href="../../../examples/previews/counter-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F4 · 21　後台管理　4 頁 / 4 狀態</div>
+<h3><a href="#case-counter">麥角・烘焙門市收銀</a></h3>
+<p>對照商品卡、加減鍵、收款面板、找零警告、收據與當班報表。</p>
+<p><b>驗收</b>　少付時不可完成。補足後核對找零、收款次數和總額，保留商品照片。</p>
+<p class="missing"><b>補查 1 頁</b>　<a href="../../../examples/counter/index.html#sales">交班</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>cash-short</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 保留 plates.webp</p>
+<p><a href="../../../library/bindings/counter.json">目前對照</a> · <a href="../../../library/cases/counter/case.json">狀態定義</a> · <a href="../../../examples/counter/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/counter/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="cash" data-gap="no"><a href="../../../examples/counter/index.html#cash">現金收款</a> <code>#cash</code></li>
+<li data-view="receipt" data-gap="no"><a href="../../../examples/counter/index.html#receipt">收據</a> <code>#receipt</code></li>
+<li data-view="sales" data-gap="yes"><a href="../../../examples/counter/index.html#sales">交班</a> <code>#sales</code> <strong>補查</strong></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>四款麵包照片與兩項預先選取的訂單，應收一百五十五元。</span> <small>在<a href="../../../examples/counter/index.html#home">首頁</a></small></li>
+<li data-state="pos-add" data-on="home"><code>pos-add</code> <span>加購巧克力酥與紙袋後應收 255 元。</span> <small>在<a href="../../../examples/counter/index.html#home">首頁</a></small></li>
+<li data-state="cash-short" data-on="cash"><code>cash-short</code> <span>只收到一百元時，提示尚差 155 元。</span> <small>在<a href="../../../examples/counter/index.html#cash">現金收款</a></small></li>
+<li data-state="pos-receipt" data-on="receipt"><code>pos-receipt</code> <span>實收 500 元，收據找零 245 元。</span> <small>在<a href="../../../examples/counter/index.html#receipt">收據</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-remit" data-case="remit" data-phase="F4" data-key="pair-many">
+<div class="visual"><a class="thumb" href="../../../examples/previews/remit-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/remit-desktop.webp" alt="放大Remit・收款對帳的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/remit/index.html">開啟原作</a><a href="../../../examples/previews/remit-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F4 · 22　後台管理　4 頁 / 4 狀態</div>
+<h3><a href="#case-remit">Remit・收款對帳</a></h3>
+<p>補雙欄帳單、選取列、差額、配對結果與撤銷紀錄。</p>
+<p><b>驗收</b>　不同客戶不得混配。切色前後核對多筆勾選、差額與未配對清單。</p>
+<p class="missing"><b>補查 2 頁</b>　<a href="../../../examples/remit/index.html#exceptions">異常款項</a>、<a href="../../../examples/remit/index.html#close">結算摘要</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>pair-many</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/remit.json">目前對照</a> · <a href="../../../library/cases/remit/case.json">狀態定義</a> · <a href="../../../examples/remit/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/remit/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="matches" data-gap="no"><a href="../../../examples/remit/index.html#matches">配對紀錄</a> <code>#matches</code></li>
+<li data-view="exceptions" data-gap="yes"><a href="../../../examples/remit/index.html#exceptions">異常款項</a> <code>#exceptions</code> <strong>補查</strong></li>
+<li data-view="close" data-gap="yes"><a href="../../../examples/remit/index.html#close">結算摘要</a> <code>#close</code> <strong>補查</strong></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>青禾匯款 6,800 元，第一張單據 3,600 元，仍差 3,200 元。</span> <small>在<a href="../../../examples/remit/index.html#home">首頁</a></small></li>
+<li data-state="match-party" data-on="home"><code>match-party</code> <span>勾選其他客戶單據時暫停配對。</span> <small>在<a href="../../../examples/remit/index.html#home">首頁</a></small></li>
+<li data-state="pair-many" data-on="home"><code>pair-many</code> <span>青禾兩張單據合計等於匯款數。</span> <small>在<a href="../../../examples/remit/index.html#home">首頁</a></small></li>
+<li data-state="paired-pay" data-on="matches"><code>paired-pay</code> <span>紀錄列出一筆款項所配對的兩張單據。</span> <small>在<a href="../../../examples/remit/index.html#matches">配對紀錄</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-stockroom" data-case="stockroom" data-phase="F4" data-key="partial-stock">
+<div class="visual"><a class="thumb" href="../../../examples/previews/stockroom-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/stockroom-desktop.webp" alt="放大Stockroom・山集庫存管理的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/stockroom/index.html">開啟原作</a><a href="../../../examples/previews/stockroom-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F4 · 23　後台管理　5 頁 / 5 狀態</div>
+<h3><a href="#case-stockroom">Stockroom・山集庫存管理</a></h3>
+<p>補低庫存列表、驗收表、拒收註記、可用量和盤點時間線。</p>
+<p><b>驗收</b>　部分到貨後檢查待收與拒收量，切色不可重送驗收，盤點紀錄只增加一次。</p>
+<p class="missing"><b>補查 2 頁</b>　<a href="../../../examples/stockroom/index.html#count">盤點作業</a>、<a href="../../../examples/stockroom/index.html#orders">補貨單</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>partial-stock</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 保留 plates.webp</p>
+<p><a href="../../../library/bindings/stockroom.json">目前對照</a> · <a href="../../../library/cases/stockroom/case.json">狀態定義</a> · <a href="../../../examples/stockroom/check.json">重現步驟</a></p>
+<h4>直接開啟 · 5 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/stockroom/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="receive" data-gap="no"><a href="../../../examples/stockroom/index.html#receive">到貨驗收</a> <code>#receive</code></li>
+<li data-view="count" data-gap="yes"><a href="../../../examples/stockroom/index.html#count">盤點作業</a> <code>#count</code> <strong>補查</strong></li>
+<li data-view="orders" data-gap="yes"><a href="../../../examples/stockroom/index.html#orders">補貨單</a> <code>#orders</code> <strong>補查</strong></li>
+<li data-view="history" data-gap="no"><a href="../../../examples/stockroom/index.html#history">異動紀錄</a> <code>#history</code></li>
+</ul>
+<h4>操作後核對 · 5 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>台北倉有四項商品，現有 91 件、待收 28 件，其中兩項低於安全量。</span> <small>在<a href="../../../examples/stockroom/index.html#home">首頁</a></small></li>
+<li data-state="below-stock" data-on="home"><code>below-stock</code> <span>篩選後剩下背包與營燈兩項低庫存商品。</span> <small>在<a href="../../../examples/stockroom/index.html#home">首頁</a></small></li>
+<li data-state="partial-stock" data-on="receive"><code>partial-stock</code> <span>背包實收四件、拒收一件，待收數從 16 件降到 11 件。</span> <small>在<a href="../../../examples/stockroom/index.html#receive">到貨驗收</a></small></li>
+<li data-state="after-stock" data-on="home"><code>after-stock</code> <span>現有量只增加四件，待收減去五件，低庫存只剩營燈。</span> <small>在<a href="../../../examples/stockroom/index.html#home">首頁</a></small></li>
+<li data-state="stock-audit" data-on="history"><code>stock-audit</code> <span>營燈盤點後由五件改為七件，異動頁只看該品項。</span> <small>在<a href="../../../examples/stockroom/index.html#history">異動紀錄</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-portlane" data-case="portlane" data-phase="F4" data-key="late">
+<div class="visual"><a class="thumb" href="../../../examples/previews/portlane-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/portlane-desktop.webp" alt="放大Portlane・泊程物流的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/portlane/index.html">開啟原作</a><a href="../../../examples/previews/portlane-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F4 · 24　企業官網　7 頁 / 5 狀態</div>
+<h3><a href="#case-portlane">Portlane・泊程物流</a></h3>
+<p>補船期表、無結果、暫存班次、進度節點與貨態標籤。</p>
+<p><b>驗收</b>　查不到時保留起訖港和日期。重新搜尋後確認班次排序、暫存清單和貨態順序。</p>
+<p class="missing"><b>補查 3 頁</b>　<a href="../../../examples/portlane/index.html#services">物流服務</a>、<a href="../../../examples/portlane/index.html#voyage">航程明細</a>、<a href="../../../examples/portlane/index.html#guide">託運指南</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>late</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 缺 panel、muted、line、accent · 保留 hero.webp、plates.webp</p>
+<p><a href="../../../library/bindings/portlane.json">目前對照</a> · <a href="../../../library/cases/portlane/case.json">狀態定義</a> · <a href="../../../examples/portlane/check.json">重現步驟</a></p>
+<h4>直接開啟 · 7 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/portlane/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="services" data-gap="yes"><a href="../../../examples/portlane/index.html#services">物流服務</a> <code>#services</code> <strong>補查</strong></li>
+<li data-view="schedule" data-gap="no"><a href="../../../examples/portlane/index.html#schedule">船期表</a> <code>#schedule</code></li>
+<li data-view="voyage" data-gap="yes"><a href="../../../examples/portlane/index.html#voyage">航程明細</a> <code>#voyage</code> <strong>補查</strong></li>
+<li data-view="saved" data-gap="no"><a href="../../../examples/portlane/index.html#saved">我的航程</a> <code>#saved</code></li>
+<li data-view="track" data-gap="no"><a href="../../../examples/portlane/index.html#track">貨態追蹤</a> <code>#track</code></li>
+<li data-view="guide" data-gap="yes"><a href="../../../examples/portlane/index.html#guide">託運指南</a> <code>#guide</code> <strong>補查</strong></li>
+</ul>
+<h4>操作後核對 · 5 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>首頁從港口和日期開始查出航班次。</span> <small>在<a href="../../../examples/portlane/index.html#home">首頁</a></small></li>
+<li data-state="late" data-on="schedule"><code>late</code> <span>沒有班次時可保留兩港並改從月初查詢。</span> <small>在<a href="../../../examples/portlane/index.html#schedule">船期表</a></small></li>
+<li data-state="schedule" data-on="schedule"><code>schedule</code> <span>最短航程三天的船排在最上方。</span> <small>在<a href="../../../examples/portlane/index.html#schedule">船期表</a></small></li>
+<li data-state="sailing-list" data-on="saved"><code>sailing-list</code> <span>可在我的航程對照日期與天數。</span> <small>在<a href="../../../examples/portlane/index.html#saved">我的航程</a></small></li>
+<li data-state="parcel" data-on="track"><code>parcel</code> <span>從查無貨件改選示範編號，可見簽收進度。</span> <small>在<a href="../../../examples/portlane/index.html#track">貨態追蹤</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-polyglot" data-case="polyglot" data-phase="F4" data-key="locale-token">
+<div class="visual"><a class="thumb" href="../../../examples/previews/polyglot-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/polyglot-desktop.webp" alt="放大Babelly・介面翻譯平台的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/polyglot/index.html">開啟原作</a><a href="../../../examples/previews/polyglot-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F4 · 25　SaaS　4 頁 / 4 狀態</div>
+<h3><a href="#case-polyglot">Babelly・介面翻譯平台</a></h3>
+<p>補語系列、輸入欄、占位符錯誤、範例預覽與 JSON 區。</p>
+<p><b>驗收</b>　保留各語系原文及占位符。錯誤可辨、插值結果與 JSON 內容一致。</p>
+<p class="missing"><b>補查 1 頁</b>　<a href="../../../examples/polyglot/index.html#bundle">語系檔</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>locale-token</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/polyglot.json">目前對照</a> · <a href="../../../library/cases/polyglot/case.json">狀態定義</a> · <a href="../../../examples/polyglot/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/polyglot/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="editor" data-gap="no"><a href="../../../examples/polyglot/index.html#editor">翻譯工作台</a> <code>#editor</code></li>
+<li data-view="preview" data-gap="no"><a href="../../../examples/polyglot/index.html#preview">介面試讀</a> <code>#preview</code></li>
+<li data-view="bundle" data-gap="yes"><a href="../../../examples/polyglot/index.html#bundle">語系檔</a> <code>#bundle</code> <strong>補查</strong></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>歡迎卡片可切換英語、繁體中文與日語。</span> <small>在<a href="../../../examples/polyglot/index.html#home">首頁</a></small></li>
+<li data-state="locale-switch" data-on="home"><code>locale-switch</code> <span>首頁歡迎卡片改為日文。</span> <small>在<a href="../../../examples/polyglot/index.html#home">首頁</a></small></li>
+<li data-state="locale-token" data-on="editor"><code>locale-token</code> <span>儲存缺少變數的翻譯時提出提醒。</span> <small>在<a href="../../../examples/polyglot/index.html#editor">翻譯工作台</a></small></li>
+<li data-state="locale-check" data-on="preview"><code>locale-check</code> <span>儲存後代入新姓名確認文案。</span> <small>在<a href="../../../examples/polyglot/index.html#preview">介面試讀</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-sunday" data-case="sunday" data-phase="F4" data-key="note">
+<div class="visual"><a class="thumb" href="../../../examples/previews/sunday-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/sunday-desktop.webp" alt="放大Sunday・共享客服信箱的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/sunday/index.html">開啟原作</a><a href="../../../examples/previews/sunday-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F4 · 26　SaaS　7 頁 / 5 狀態</div>
+<h3><a href="#case-sunday">Sunday・共享客服信箱</a></h3>
+<p>對照插畫首頁、分派欄、訊息泡泡、內部便條、結案與重開提示。</p>
+<p><b>驗收</b>　區別內部與對客內容。更換負責人再返回，保留草稿、結案數與訊息歸屬。</p>
+<p class="missing"><b>補查 5 頁</b>　<a href="../../../examples/sunday/index.html#tour">團隊分工</a>、<a href="../../../examples/sunday/index.html#inbox">收件匣</a>、<a href="../../../examples/sunday/index.html#snippets">回覆範本</a>、<a href="../../../examples/sunday/index.html#report">服務週報</a>、<a href="../../../examples/sunday/index.html#prices">方案費用</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>note</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 缺 panel、muted、line、accent · 保留 hero.webp</p>
+<p><a href="../../../library/bindings/sunday.json">目前對照</a> · <a href="../../../library/cases/sunday/case.json">狀態定義</a> · <a href="../../../examples/sunday/check.json">重現步驟</a></p>
+<h4>直接開啟 · 7 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/sunday/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="tour" data-gap="yes"><a href="../../../examples/sunday/index.html#tour">團隊分工</a> <code>#tour</code> <strong>補查</strong></li>
+<li data-view="inbox" data-gap="yes"><a href="../../../examples/sunday/index.html#inbox">收件匣</a> <code>#inbox</code> <strong>補查</strong></li>
+<li data-view="thread" data-gap="no"><a href="../../../examples/sunday/index.html#thread">對話</a> <code>#thread</code></li>
+<li data-view="snippets" data-gap="yes"><a href="../../../examples/sunday/index.html#snippets">回覆範本</a> <code>#snippets</code> <strong>補查</strong></li>
+<li data-view="report" data-gap="yes"><a href="../../../examples/sunday/index.html#report">服務週報</a> <code>#report</code> <strong>補查</strong></li>
+<li data-view="prices" data-gap="yes"><a href="../../../examples/sunday/index.html#prices">方案費用</a> <code>#prices</code> <strong>補查</strong></li>
+</ul>
+<h4>操作後核對 · 5 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>主視覺以燕子銜信帶入共享信箱。</span> <small>在<a href="../../../examples/sunday/index.html#home">首頁</a></small></li>
+<li data-state="assign" data-on="thread"><code>assign</code> <span>將未分派的取貨問題交給小岑。</span> <small>在<a href="../../../examples/sunday/index.html#thread">對話</a></small></li>
+<li data-state="note" data-on="thread"><code>note</code> <span>內部便條以獨立底色與文字標注。</span> <small>在<a href="../../../examples/sunday/index.html#thread">對話</a></small></li>
+<li data-state="reply" data-on="thread"><code>reply</code> <span>範本接在原有草稿後，回覆進入本機對話。</span> <small>在<a href="../../../examples/sunday/index.html#thread">對話</a></small></li>
+<li data-state="closed" data-on="thread"><code>closed</code> <span>結案後可重新開啟，處理中的信件減為兩封。</span> <small>在<a href="../../../examples/sunday/index.html#thread">對話</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-clayroom" data-case="clayroom" data-phase="F4" data-key="kiln-pick">
+<div class="visual"><a class="thumb" href="../../../examples/previews/clayroom-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/clayroom-desktop.webp" alt="放大土曜日・捏陶俱樂部的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/clayroom/index.html">開啟原作</a><a href="../../../examples/previews/clayroom-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F4 · 27　生活風格　4 頁 / 4 狀態</div>
+<h3><a href="#case-clayroom">土曜日・捏陶俱樂部</a></h3>
+<p>補器形選擇、釉色外框、名額過濾、陶票與取消提示。</p>
+<p><b>驗收</b>　保留器身與釉色示意。人數、場次、製票和取消結果不能因換色改變。</p>
+<p class="missing">所有頁面均有狀態停留，仍須逐頁驗證換色。</p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>kiln-pick</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/clayroom.json">目前對照</a> · <a href="../../../library/cases/clayroom/case.json">狀態定義</a> · <a href="../../../examples/clayroom/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/clayroom/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="studio" data-gap="no"><a href="../../../examples/clayroom/index.html#studio">捏一個</a> <code>#studio</code></li>
+<li data-view="calendar" data-gap="no"><a href="../../../examples/clayroom/index.html#calendar">課表</a> <code>#calendar</code></li>
+<li data-view="ticket" data-gap="no"><a href="../../../examples/clayroom/index.html#ticket">我的陶票</a> <code>#ticket</code></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>陶器插畫旁有試做入口。</span> <small>在<a href="../../../examples/clayroom/index.html#home">首頁</a></small></li>
+<li data-state="kiln-pick" data-on="studio"><code>kiln-pick</code> <span>預覽顯示海洋藍小花瓶。</span> <small>在<a href="../../../examples/clayroom/index.html#studio">捏一個</a></small></li>
+<li data-state="kiln-time" data-on="calendar"><code>kiln-time</code> <span>三人會切到仍可選三位的班次。</span> <small>在<a href="../../../examples/clayroom/index.html#calendar">課表</a></small></li>
+<li data-state="kiln-ticket" data-on="ticket"><code>kiln-ticket</code> <span>製作個人陶票並提供取消入口。</span> <small>在<a href="../../../examples/clayroom/index.html#ticket">我的陶票</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-tavola" data-case="tavola" data-phase="F4" data-key="seats">
+<div class="visual"><a class="thumb" href="../../../examples/previews/tavola-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/tavola-desktop.webp" alt="放大Tavola・大桌義式小館的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/tavola/index.html">開啟原作</a><a href="../../../examples/previews/tavola-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F4 · 28　生活風格　6 頁 / 5 狀態</div>
+<h3><a href="#case-tavola">Tavola・大桌義式小館</a></h3>
+<p>補菜單小計、不可選時段、訂位檢查、修改與完成頁。</p>
+<p><b>驗收</b>　保留餐點相片和人數。滿席時不可選，返回修改後重新核對費用與訂位。</p>
+<p class="missing"><b>補查 2 頁</b>　<a href="../../../examples/tavola/index.html#kitchen">關於小館</a>、<a href="../../../examples/tavola/index.html#visit">來店資訊</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>seats</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 缺六個根變數 · 保留 hero.webp、plates.webp</p>
+<p><a href="../../../library/bindings/tavola.json">目前對照</a> · <a href="../../../library/cases/tavola/case.json">狀態定義</a> · <a href="../../../examples/tavola/check.json">重現步驟</a></p>
+<h4>直接開啟 · 6 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/tavola/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="menu" data-gap="no"><a href="../../../examples/tavola/index.html#menu">今日菜單</a> <code>#menu</code></li>
+<li data-view="kitchen" data-gap="yes"><a href="../../../examples/tavola/index.html#kitchen">關於小館</a> <code>#kitchen</code> <strong>補查</strong></li>
+<li data-view="visit" data-gap="yes"><a href="../../../examples/tavola/index.html#visit">來店資訊</a> <code>#visit</code> <strong>補查</strong></li>
+<li data-view="reserve" data-gap="no"><a href="../../../examples/tavola/index.html#reserve">預約座位</a> <code>#reserve</code></li>
+<li data-view="ticket" data-gap="no"><a href="../../../examples/tavola/index.html#ticket">我的餐桌</a> <code>#ticket</code></li>
+</ul>
+<h4>操作後核對 · 5 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>小館首頁可前往菜單、餐廳故事與訂位。</span> <small>在<a href="../../../examples/tavola/index.html#home">首頁</a></small></li>
+<li data-state="menu" data-on="menu"><code>menu</code> <span>只看主菜與麵，加入手工麵，保留一份餐費。</span> <small>在<a href="../../../examples/tavola/index.html#menu">今日菜單</a></small></li>
+<li data-state="seats" data-on="reserve"><code>seats</code> <span>四人只剩中午可選，另外兩個時段分別顯示額滿與僅剩兩位。</span> <small>在<a href="../../../examples/tavola/index.html#reserve">預約座位</a></small></li>
+<li data-state="review" data-on="reserve"><code>review</code> <span>核對日期、時間、人數及座位，同時看到清單金額。</span> <small>在<a href="../../../examples/tavola/index.html#reserve">預約座位</a></small></li>
+<li data-state="done" data-on="ticket"><code>done</code> <span>我的餐桌分開顯示模擬訂位與想吃清單。</span> <small>在<a href="../../../examples/tavola/index.html#ticket">我的餐桌</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-sunzip" data-case="sunzip" data-phase="F4" data-key="empty">
+<div class="visual"><a class="thumb" href="../../../examples/previews/sunzip-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/sunzip-desktop.webp" alt="放大SUNZIP・甜橙商店的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/sunzip/index.html">開啟原作</a><a href="../../../examples/previews/sunzip-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F4 · 29　影像主視覺　5 頁 / 7 狀態</div>
+<h3><a href="#case-sunzip">SUNZIP・甜橙商店</a></h3>
+<p>對照規格、購物袋、空袋提示、調飲頁、運費與結帳結果。</p>
+<p><b>驗收</b>　保留罐身與配方圖。變更箱數後核對原料、運費和合計，清空後不可誤結帳。</p>
+<p class="missing"><b>補查 1 頁</b>　<a href="../../../examples/sunzip/index.html#faq">配送問答</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>empty</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.1.0</b> · 缺 bg、panel、muted、line、accent · 保留 hero.webp、plates.webp</p>
+<p><a href="../../../library/bindings/sunzip.json">目前對照</a> · <a href="../../../library/cases/sunzip/case.json">狀態定義</a> · <a href="../../../examples/sunzip/check.json">重現步驟</a></p>
+<h4>直接開啟 · 5 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/sunzip/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="mixes" data-gap="no"><a href="../../../examples/sunzip/index.html#mixes">調飲實驗室</a> <code>#mixes</code></li>
+<li data-view="faq" data-gap="yes"><a href="../../../examples/sunzip/index.html#faq">配送問答</a> <code>#faq</code> <strong>補查</strong></li>
+<li data-view="checkout" data-gap="no"><a href="../../../examples/sunzip/index.html#checkout">結帳</a> <code>#checkout</code></li>
+<li data-view="order" data-gap="no"><a href="../../../examples/sunzip/index.html#order">訂單紀錄</a> <code>#order</code></li>
+</ul>
+<h4>操作後核對 · 7 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>商品圖、兩種包裝和 6 罐售價 NT$ 330 同頁呈現。</span> <small>在<a href="../../../examples/sunzip/index.html#home">首頁</a></small></li>
+<li data-state="pack" data-on="home"><code>pack</code> <span>選取 12 罐裝後，按鈕同步更新為 NT$ 600。</span> <small>在<a href="../../../examples/sunzip/index.html#home">首頁</a></small></li>
+<li data-state="bag" data-on="home"><code>bag</code> <span>顯示 12 罐裝一箱，小計與合計均為 NT$ 600。</span> <small>在<a href="../../../examples/sunzip/index.html#home">首頁</a></small></li>
+<li data-state="empty" data-on="home"><code>empty</code> <span>移除最後一項後提示空袋，焦點落在繼續選購。</span> <small>在<a href="../../../examples/sunzip/index.html#home">首頁</a></small></li>
+<li data-state="recipe" data-on="mixes"><code>recipe</code> <span>選四杯後顯示 660 mL 飲料和四球冰淇淋。</span> <small>在<a href="../../../examples/sunzip/index.html#mixes">調飲實驗室</a></small></li>
+<li data-state="checkout" data-on="checkout"><code>checkout</code> <span>兩箱 12 罐裝達免運，合計 1,200 元。</span> <small>在<a href="../../../examples/sunzip/index.html#checkout">結帳</a></small></li>
+<li data-state="done" data-on="order"><code>done</code> <span>訂單留下箱數、取貨和金額，可再買一次。</span> <small>在<a href="../../../examples/sunzip/index.html#order">訂單紀錄</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-exhibition" data-case="exhibition" data-phase="F4" data-key="back">
+<div class="visual"><a class="thumb" href="../../../examples/previews/exhibition-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/exhibition-desktop.webp" alt="放大海岸美術館・潮間帶的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/exhibition/index.html">開啟原作</a><a href="../../../examples/previews/exhibition-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F4 · 30　插畫與海報　4 頁 / 7 狀態</div>
+<h3><a href="#case-exhibition">海岸美術館・潮間帶</a></h3>
+<p>補場次、客滿、票種、返回編輯、展品與電子票面。</p>
+<p><b>驗收</b>　保留展品圖形、選取清單與票種。客滿時不可選，返回後資料完整。</p>
+<p class="missing"><b>補查 1 頁</b>　<a href="../../../examples/exhibition/index.html#visit">參觀資訊</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>back</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.1.1</b> · 缺 bg、panel、ink、muted、accent · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/exhibition.json">目前對照</a> · <a href="../../../library/cases/exhibition/case.json">狀態定義</a> · <a href="../../../examples/exhibition/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/exhibition/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="guide" data-gap="no"><a href="../../../examples/exhibition/index.html#guide">展間導覽</a> <code>#guide</code></li>
+<li data-view="visit" data-gap="yes"><a href="../../../examples/exhibition/index.html#visit">參觀資訊</a> <code>#visit</code> <strong>補查</strong></li>
+<li data-view="ticket" data-gap="no"><a href="../../../examples/exhibition/index.html#ticket">我的票券</a> <code>#ticket</code></li>
+</ul>
+<h4>操作後核對 · 7 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>先讀展覽資訊，再選擇場次與票種。</span> <small>在<a href="../../../examples/exhibition/index.html#home">首頁</a></small></li>
+<li data-state="full" data-on="home"><code>full</code> <span>第二場停用，同時顯示額滿文字。</span> <small>在<a href="../../../examples/exhibition/index.html#home">首頁</a></small></li>
+<li data-state="chosen" data-on="home"><code>chosen</code> <span>選取第三場後可辨識選取狀態。</span> <small>在<a href="../../../examples/exhibition/index.html#home">首頁</a></small></li>
+<li data-state="back" data-on="home"><code>back</code> <span>返回時保留原場次與學生票。</span> <small>在<a href="../../../examples/exhibition/index.html#home">首頁</a></small></li>
+<li data-state="done" data-on="home"><code>done</code> <span>確認單列出場次、票種、張數與金額。</span> <small>在<a href="../../../examples/exhibition/index.html#home">首頁</a></small></li>
+<li data-state="exhibits" data-on="guide"><code>exhibits</code> <span>第二幅作品顯示漂流的說明與參觀清單入口。</span> <small>在<a href="../../../examples/exhibition/index.html#guide">展間導覽</a></small></li>
+<li data-state="pass" data-on="ticket"><code>pass</code> <span>模擬票券與想看的作品成為同一張參觀單。</span> <small>在<a href="../../../examples/exhibition/index.html#ticket">我的票券</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-studio" data-case="studio" data-phase="F4" data-key="invalid">
+<div class="visual"><a class="thumb" href="../../../examples/previews/studio-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/studio-desktop.webp" alt="放大小暑花房・花藝服務的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/studio/index.html">開啟原作</a><a href="../../../examples/previews/studio-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F4 · 31　插畫與海報　4 頁 / 7 狀態</div>
+<h3><a href="#case-studio">小暑花房・花藝服務</a></h3>
+<p>對照服務索引、方案卡、估算、詢問欄位、錯誤和送出結果。</p>
+<p><b>驗收</b>　保留花作插畫、週數與桌數。錯誤焦點清楚，估價及帶入方案相同。</p>
+<p class="missing"><b>補查 1 頁</b>　<a href="../../../examples/studio/index.html#visit">走進花房</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>invalid</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.1.1</b> · 缺六個根變數 · 保留 plates.webp</p>
+<p><a href="../../../library/bindings/studio.json">目前對照</a> · <a href="../../../library/cases/studio/case.json">狀態定義</a> · <a href="../../../examples/studio/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/studio/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="gallery" data-gap="no"><a href="../../../examples/studio/index.html#gallery">花作選集</a> <code>#gallery</code></li>
+<li data-view="estimate" data-gap="no"><a href="../../../examples/studio/index.html#estimate">費用試算</a> <code>#estimate</code></li>
+<li data-view="visit" data-gap="yes"><a href="../../../examples/studio/index.html#visit">走進花房</a> <code>#visit</code> <strong>補查</strong></li>
+</ul>
+<h4>操作後核對 · 7 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>先讀短介紹，可直達花藝服務與詢問入口。</span> <small>在<a href="../../../examples/studio/index.html#home">首頁</a></small></li>
+<li data-state="service" data-on="home"><code>service</code> <span>鍵盤跳轉到兩項服務的介紹。</span> <small>在<a href="../../../examples/studio/index.html#home">首頁</a></small></li>
+<li data-state="contact" data-on="home"><code>contact</code> <span>點餐桌服務直接帶入詢問表單。</span> <small>在<a href="../../../examples/studio/index.html#home">首頁</a></small></li>
+<li data-state="invalid" data-on="home"><code>invalid</code> <span>欄位出錯後聚焦空欄，保留場地及方案。</span> <small>在<a href="../../../examples/studio/index.html#home">首頁</a></small></li>
+<li data-state="done" data-on="home"><code>done</code> <span>補上需求後顯示模擬結果，沒有寄信。</span> <small>在<a href="../../../examples/studio/index.html#home">首頁</a></small></li>
+<li data-state="flowers" data-on="gallery"><code>flowers</code> <span>從餐桌照片查看本次佈置的想法和照顧方式。</span> <small>在<a href="../../../examples/studio/index.html#gallery">花作選集</a></small></li>
+<li data-state="estimate" data-on="estimate"><code>estimate</code> <span>三桌佈置費用為 10,800 元，能帶入詢問表單。</span> <small>在<a href="../../../examples/studio/index.html#estimate">費用試算</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-market-cart" data-case="market-cart" data-phase="F4" data-key="limit">
+<div class="visual"><a class="thumb" href="../../../examples/previews/market-cart-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/market-cart-desktop.webp" alt="放大日常土器・器物商店的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/market-cart/index.html">開啟原作</a><a href="../../../examples/previews/market-cart-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F4 · 32　插畫與海報　7 頁 / 8 狀態</div>
+<h3><a href="#case-market-cart">日常土器・器物商店</a></h3>
+<p>補商品列、套組、加減鍵、庫存、空車、取貨與核對頁。</p>
+<p><b>驗收</b>　保留器物圖。超量與空車仍阻止下一步，運費、取貨與返回數量一致。</p>
+<p class="missing"><b>補查 4 頁</b>　<a href="../../../examples/market-cart/index.html#cup">赤土線紋杯</a>、<a href="../../../examples/market-cart/index.html#bowl">青灰淺缽</a>、<a href="../../../examples/market-cart/index.html#clay">製作日誌</a>、<a href="../../../examples/market-cart/index.html#care">保養與取貨</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>limit</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.1.1</b> · 缺六個根變數 · 保留 plates.webp</p>
+<p><a href="../../../library/bindings/market-cart.json">目前對照</a> · <a href="../../../library/cases/market-cart/case.json">狀態定義</a> · <a href="../../../examples/market-cart/check.json">重現步驟</a></p>
+<h4>直接開啟 · 7 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/market-cart/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="cup" data-gap="yes"><a href="../../../examples/market-cart/index.html#cup">赤土線紋杯</a> <code>#cup</code> <small>動態建立</small> <strong>補查</strong></li>
+<li data-view="bowl" data-gap="yes"><a href="../../../examples/market-cart/index.html#bowl">青灰淺缽</a> <code>#bowl</code> <small>動態建立</small> <strong>補查</strong></li>
+<li data-view="dish" data-gap="no"><a href="../../../examples/market-cart/index.html#dish">米釉圓盤</a> <code>#dish</code> <small>動態建立</small></li>
+<li data-view="clay" data-gap="yes"><a href="../../../examples/market-cart/index.html#clay">製作日誌</a> <code>#clay</code> <strong>補查</strong></li>
+<li data-view="care" data-gap="yes"><a href="../../../examples/market-cart/index.html#care">保養與取貨</a> <code>#care</code> <strong>補查</strong></li>
+<li data-view="basket" data-gap="no"><a href="../../../examples/market-cart/index.html#basket">購物袋</a> <code>#basket</code></li>
+</ul>
+<h4>操作後核對 · 8 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>商店首頁展示三款器物，可選單品或早餐組合。</span> <small>在<a href="../../../examples/market-cart/index.html#home">首頁</a></small></li>
+<li data-state="quantity" data-on="basket"><code>quantity</code> <span>增加杯子後含運合計 2,400 元。</span> <small>在<a href="../../../examples/market-cart/index.html#basket">購物袋</a></small></li>
+<li data-state="bill" data-on="basket"><code>bill</code> <span>自取免運，三件合計 2,280 元。</span> <small>在<a href="../../../examples/market-cart/index.html#basket">購物袋</a></small></li>
+<li data-state="back" data-on="basket"><code>back</code> <span>返回修改保留自取和數量。</span> <small>在<a href="../../../examples/market-cart/index.html#basket">購物袋</a></small></li>
+<li data-state="done" data-on="basket"><code>done</code> <span>模擬下單完成，金額不變。</span> <small>在<a href="../../../examples/market-cart/index.html#basket">購物袋</a></small></li>
+<li data-state="limit" data-on="basket"><code>limit</code> <span>超過庫存時保留三件並說明原因。</span> <small>在<a href="../../../examples/market-cart/index.html#basket">購物袋</a></small></li>
+<li data-state="empty" data-on="basket"><code>empty</code> <span>清空後免收運費並停用核對。</span> <small>在<a href="../../../examples/market-cart/index.html#basket">購物袋</a></small></li>
+<li data-state="ceramics" data-on="dish"><code>ceramics</code> <span>商品頁有尺寸、釉色、定價和加入購物袋入口。</span> <small>在<a href="../../../examples/market-cart/index.html#dish">米釉圓盤</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-diffdesk" data-case="diffdesk" data-phase="F4" data-key="copy-undo">
+<div class="visual"><a class="thumb" href="../../../examples/previews/diffdesk-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/diffdesk-desktop.webp" alt="放大Diffdesk・雙欄校稿的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/diffdesk/index.html">開啟原作</a><a href="../../../examples/previews/diffdesk-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F4 · 33　工作介面　4 頁 / 5 狀態</div>
+<h3><a href="#case-diffdesk">Diffdesk・雙欄校稿</a></h3>
+<p>補雙欄稿、增刪標記、段落決定、註記與合併稿。</p>
+<p><b>驗收</b>　差異保留符號或文字。比對採用段落、合併內容與復原後的決定。</p>
+<p class="missing">所有頁面均有狀態停留，仍須逐頁驗證換色。</p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>copy-undo</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/diffdesk.json">目前對照</a> · <a href="../../../library/cases/diffdesk/case.json">狀態定義</a> · <a href="../../../examples/diffdesk/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/diffdesk/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="thread" data-gap="no"><a href="../../../examples/diffdesk/index.html#thread">註記</a> <code>#thread</code></li>
+<li data-view="draft" data-gap="no"><a href="../../../examples/diffdesk/index.html#draft">整合稿</a> <code>#draft</code></li>
+<li data-view="history" data-gap="no"><a href="../../../examples/diffdesk/index.html#history">修訂紀錄</a> <code>#history</code></li>
+</ul>
+<h4>操作後核對 · 5 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>專欄的五組修改建議可以逐段比對。</span> <small>在<a href="../../../examples/diffdesk/index.html#home">首頁</a></small></li>
+<li data-state="copy-decide" data-on="home"><code>copy-decide</code> <span>接受標題、保留開場並只看三筆未決修改。</span> <small>在<a href="../../../examples/diffdesk/index.html#home">首頁</a></small></li>
+<li data-state="copy-comment" data-on="thread"><code>copy-comment</code> <span>人物段落下有一筆編輯意見。</span> <small>在<a href="../../../examples/diffdesk/index.html#thread">註記</a></small></li>
+<li data-state="copy-merge" data-on="draft"><code>copy-merge</code> <span>整合稿採用新標題。</span> <small>在<a href="../../../examples/diffdesk/index.html#draft">整合稿</a></small></li>
+<li data-state="copy-undo" data-on="history"><code>copy-undo</code> <span>復原最後一次決定後剩一筆紀錄。</span> <small>在<a href="../../../examples/diffdesk/index.html#history">修訂紀錄</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-inbox" data-case="inbox" data-phase="F4" data-key="letter-saved">
+<div class="visual"><a class="thumb" href="../../../examples/previews/inbox-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/inbox-desktop.webp" alt="放大Letterly・信件分流工作台的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/inbox/index.html">開啟原作</a><a href="../../../examples/previews/inbox-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F4 · 34　工作介面　4 頁 / 5 狀態</div>
+<h3><a href="#case-inbox">Letterly・信件分流工作台</a></h3>
+<p>補三欄清單、已讀、星號、規則標籤、閱讀面板與回覆草稿。</p>
+<p><b>驗收</b>　保留各封信及規則對應。換色後切換兩封信，草稿、星號和選取不能串到別封。</p>
+<p class="missing">所有頁面均有狀態停留，仍須逐頁驗證換色。</p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>letter-saved</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/inbox.json">目前對照</a> · <a href="../../../library/cases/inbox/case.json">狀態定義</a> · <a href="../../../examples/inbox/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/inbox/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="reply" data-gap="no"><a href="../../../examples/inbox/index.html#reply">撰寫回覆</a> <code>#reply</code></li>
+<li data-view="rules" data-gap="no"><a href="../../../examples/inbox/index.html#rules">自動標籤</a> <code>#rules</code></li>
+<li data-view="drafts" data-gap="no"><a href="../../../examples/inbox/index.html#drafts">草稿夾</a> <code>#drafts</code></li>
+</ul>
+<h4>操作後核對 · 5 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>信件列表和目前主旨並列。</span> <small>在<a href="../../../examples/inbox/index.html#home">首頁</a></small></li>
+<li data-state="letter-filter" data-on="home"><code>letter-filter</code> <span>搜尋海報後留下兩封信。</span> <small>在<a href="../../../examples/inbox/index.html#home">首頁</a></small></li>
+<li data-state="letter-label" data-on="rules"><code>letter-label</code> <span>預覽海報並更新專案標籤。</span> <small>在<a href="../../../examples/inbox/index.html#rules">自動標籤</a></small></li>
+<li data-state="letter-reply" data-on="reply"><code>letter-reply</code> <span>正在回覆印刷所，文字已更改尚未儲存。</span> <small>在<a href="../../../examples/inbox/index.html#reply">撰寫回覆</a></small></li>
+<li data-state="letter-saved" data-on="drafts"><code>letter-saved</code> <span>僅儲存本頁的回覆內容。</span> <small>在<a href="../../../examples/inbox/index.html#drafts">草稿夾</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-file-desk" data-case="file-desk" data-phase="F4" data-key="trash">
+<div class="visual"><a class="thumb" href="../../../examples/previews/file-desk-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/file-desk-desktop.webp" alt="放大分格・素材庫的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/file-desk/index.html">開啟原作</a><a href="../../../examples/previews/file-desk-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F4 · 35　工作介面　5 頁 / 7 狀態</div>
+<h3><a href="#case-file-desk">分格・素材庫</a></h3>
+<p>補資料夾樹、素材格、星號、多選、預覽、垃圾桶與復原訊息。</p>
+<p><b>驗收</b>　保留素材原色與識別。跨資料夾核對選取數，批次移除和單項還原不能重播。</p>
+<p class="missing"><b>補查 2 頁</b>　<a href="../../../examples/file-desk/index.html#search">搜尋素材</a>、<a href="../../../examples/file-desk/index.html#stars">星號清單</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>trash</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.1.0</b> · 缺六個根變數 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/file-desk.json">目前對照</a> · <a href="../../../library/cases/file-desk/case.json">狀態定義</a> · <a href="../../../examples/file-desk/check.json">重現步驟</a></p>
+<h4>直接開啟 · 5 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/file-desk/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="search" data-gap="yes"><a href="../../../examples/file-desk/index.html#search">搜尋素材</a> <code>#search</code> <strong>補查</strong></li>
+<li data-view="preview" data-gap="no"><a href="../../../examples/file-desk/index.html#preview">預覽檔案</a> <code>#preview</code></li>
+<li data-view="stars" data-gap="yes"><a href="../../../examples/file-desk/index.html#stars">星號清單</a> <code>#stars</code> <strong>補查</strong></li>
+<li data-view="bin" data-gap="no"><a href="../../../examples/file-desk/index.html#bin">回收區</a> <code>#bin</code></li>
+</ul>
+<h4>操作後核對 · 7 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>先選資料夾再勾選，沒有選取時無法移除。</span> <small>在<a href="../../../examples/file-desk/index.html#home">首頁</a></small></li>
+<li data-state="selected" data-on="home"><code>selected</code> <span>切至視覺素材再勾一項，清單保留另一個資料夾的選擇。</span> <small>在<a href="../../../examples/file-desk/index.html#home">首頁</a></small></li>
+<li data-state="trash" data-on="home"><code>trash</code> <span>兩個檔案一起移除，回收區提示可復原。</span> <small>在<a href="../../../examples/file-desk/index.html#home">首頁</a></small></li>
+<li data-state="undo" data-on="home"><code>undo</code> <span>一次恢復整批，選取狀態保留。</span> <small>在<a href="../../../examples/file-desk/index.html#home">首頁</a></small></li>
+<li data-state="empty" data-on="home"><code>empty</code> <span>移除目前資料夾內的全部檔案時顯示空白說明。</span> <small>在<a href="../../../examples/file-desk/index.html#home">首頁</a></small></li>
+<li data-state="file" data-on="preview"><code>file</code> <span>預覽燕鷗插畫並標為星號。</span> <small>在<a href="../../../examples/file-desk/index.html#preview">預覽檔案</a></small></li>
+<li data-state="bin" data-on="bin"><code>bin</code> <span>還原文章目錄後，回收區只餘夏季提案。</span> <small>在<a href="../../../examples/file-desk/index.html#bin">回收區</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-team-setup" data-case="team-setup" data-phase="F4" data-key="role">
+<div class="visual"><a class="thumb" href="../../../examples/previews/team-setup-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/team-setup-desktop.webp" alt="放大輕舟・團隊管理的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/team-setup/index.html">開啟原作</a><a href="../../../examples/previews/team-setup-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F4 · 36　工作介面　4 頁 / 7 狀態</div>
+<h3><a href="#case-team-setup">輕舟・團隊管理</a></h3>
+<p>對照導覽、角色、唯讀欄、邀請摘要、成員數與活動紀錄。</p>
+<p><b>驗收</b>　返回仍保留角色與姓名。唯讀限制、撤回、接受結果與紀錄條數不變。</p>
+<p class="missing"><b>補查 1 頁</b>　<a href="../../../examples/team-setup/index.html#permissions">權限說明</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>role</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.1.0</b> · 缺六個根變數 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/team-setup.json">目前對照</a> · <a href="../../../library/cases/team-setup/case.json">狀態定義</a> · <a href="../../../examples/team-setup/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/team-setup/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="members" data-gap="no"><a href="../../../examples/team-setup/index.html#members">團隊名單</a> <code>#members</code></li>
+<li data-view="permissions" data-gap="yes"><a href="../../../examples/team-setup/index.html#permissions">權限說明</a> <code>#permissions</code> <strong>補查</strong></li>
+<li data-view="activity" data-gap="no"><a href="../../../examples/team-setup/index.html#activity">活動紀錄</a> <code>#activity</code></li>
+</ul>
+<h4>操作後核對 · 7 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>空團隊顯示示範名單和進入下一步的指引。</span> <small>在<a href="../../../examples/team-setup/index.html#home">首頁</a></small></li>
+<li data-state="review" data-on="home"><code>review</code> <span>再次進入權限步驟，保留先前勾選的編輯者。</span> <small>在<a href="../../../examples/team-setup/index.html#home">首頁</a></small></li>
+<li data-state="back" data-on="home"><code>back</code> <span>從指派角色回到名單，原成員仍為勾選狀態。</span> <small>在<a href="../../../examples/team-setup/index.html#home">首頁</a></small></li>
+<li data-state="role" data-on="home"><code>role</code> <span>示範身分改成唯讀，說明限制並阻擋邀請。</span> <small>在<a href="../../../examples/team-setup/index.html#home">首頁</a></small></li>
+<li data-state="invite" data-on="home"><code>invite</code> <span>管理員送出後顯示受邀者與角色，狀態待接受。</span> <small>在<a href="../../../examples/team-setup/index.html#home">首頁</a></small></li>
+<li data-state="member" data-on="members"><code>member</code> <span>成員從待接受移到已加入，管理員也列入統計。</span> <small>在<a href="../../../examples/team-setup/index.html#members">團隊名單</a></small></li>
+<li data-state="audit" data-on="activity"><code>audit</code> <span>邀請、接受和編輯者變更皆有紀錄。</span> <small>在<a href="../../../examples/team-setup/index.html#activity">活動紀錄</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<p class="back"><a href="#find">↑ 按系列找案例</a></p>
+</section>
+<section id="f5">
+<h2><span>03.5</span>F5　圖表與排程 · 17 案</h2>
+<p>比對數值、時間、路線和圖例。換色時保留編排及選取。</p>
+<p class="rollup">72 頁　·　71 個操作狀態　·　補查 13 頁　·　<a href="roadmap.html#f5">本批驗收</a></p>
+<article class="work" id="case-renderbay" data-case="renderbay" data-phase="F5" data-key="render-progress">
+<div class="visual"><a class="thumb" href="../../../examples/previews/renderbay-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/renderbay-desktop.webp" alt="放大Renderbay・算圖佇列的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/renderbay/index.html">開啟原作</a><a href="../../../examples/previews/renderbay-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F5 · 37　影音製作　4 頁 / 4 狀態</div>
+<h3><a href="#case-renderbay">Renderbay・算圖佇列</a></h3>
+<p>補佇列、進度條、工作站、暫停標籤、影格追蹤與狀態說明。</p>
+<p><b>驗收</b>　暫停再恢復分派。影格數、工作站負載、縮圖與排程順序須與相同步驟的原作一致。</p>
+<p class="missing"><b>補查 2 頁</b>　<a href="../../../examples/renderbay/index.html#nodes">工作站</a>、<a href="../../../examples/renderbay/index.html#done">完成清單</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>render-progress</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 保留 plates.webp</p>
+<p><a href="../../../library/bindings/renderbay.json">目前對照</a> · <a href="../../../library/cases/renderbay/case.json">狀態定義</a> · <a href="../../../examples/renderbay/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/renderbay/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="frames" data-gap="no"><a href="../../../examples/renderbay/index.html#frames">影格分布</a> <code>#frames</code></li>
+<li data-view="nodes" data-gap="yes"><a href="../../../examples/renderbay/index.html#nodes">工作站</a> <code>#nodes</code> <strong>補查</strong></li>
+<li data-view="done" data-gap="yes"><a href="../../../examples/renderbay/index.html#done">完成清單</a> <code>#done</code> <strong>補查</strong></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>四個作品分別處於渲染、暫停、等待與完成。</span> <small>在<a href="../../../examples/renderbay/index.html#home">首頁</a></small></li>
+<li data-state="render-resume" data-on="home"><code>render-resume</code> <span>暫停的絨球專案接上第二台工作站。</span> <small>在<a href="../../../examples/renderbay/index.html#home">首頁</a></small></li>
+<li data-state="render-progress" data-on="home"><code>render-progress</code> <span>結完成後由晶接手第一台工作站。</span> <small>在<a href="../../../examples/renderbay/index.html#home">首頁</a></small></li>
+<li data-state="render-frames" data-on="frames"><code>render-frames</code> <span>絨球有 76 格完成、4 格待算。</span> <small>在<a href="../../../examples/renderbay/index.html#frames">影格分布</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-dispatch" data-case="dispatch" data-phase="F5" data-key="delivery-limit">
+<div class="visual"><a class="thumb" href="../../../examples/previews/dispatch-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/dispatch-desktop.webp" alt="放大街配・同城調度台的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/dispatch/index.html">開啟原作</a><a href="../../../examples/previews/dispatch-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F5 · 38　後台管理　4 頁 / 4 狀態</div>
+<h3><a href="#case-dispatch">街配・同城調度台</a></h3>
+<p>補站點、可選與已派標記、容量警示、路線圖例及出車表。</p>
+<p><b>驗收</b>　容量不足需同時出現原因。路線幾何、貨件、指派與出車順序保持不變。</p>
+<p class="missing"><b>補查 1 頁</b>　<a href="../../../examples/dispatch/index.html#log">異動紀錄</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>delivery-limit</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/dispatch.json">目前對照</a> · <a href="../../../library/cases/dispatch/case.json">狀態定義</a> · <a href="../../../examples/dispatch/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/dispatch/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="load" data-gap="no"><a href="../../../examples/dispatch/index.html#load">配車</a> <code>#load</code></li>
+<li data-view="runs" data-gap="no"><a href="../../../examples/dispatch/index.html#runs">出車表</a> <code>#runs</code></li>
+<li data-view="log" data-gap="yes"><a href="../../../examples/dispatch/index.html#log">異動紀錄</a> <code>#log</code> <strong>補查</strong></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>六個站點中有兩站待派，甲車已裝十七箱，乙車十一箱。</span> <small>在<a href="../../../examples/dispatch/index.html#home">首頁</a></small></li>
+<li data-state="delivery-limit" data-on="load"><code>delivery-limit</code> <span>甲車裝不下春草書局的六箱，拒絕超載。</span> <small>在<a href="../../../examples/dispatch/index.html#load">配車</a></small></li>
+<li data-state="delivery-assign" data-on="load"><code>delivery-assign</code> <span>書局配送改由乙車處理。</span> <small>在<a href="../../../examples/dispatch/index.html#load">配車</a></small></li>
+<li data-state="delivery-run" data-on="runs"><code>delivery-run</code> <span>出車表中乙車載量變為十七箱。</span> <small>在<a href="../../../examples/dispatch/index.html#runs">出車表</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-shiftbook" data-case="shiftbook" data-phase="F5" data-key="staff-shift">
+<div class="visual"><a class="thumb" href="../../../examples/previews/shiftbook-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/shiftbook-desktop.webp" alt="放大Shiftbook・員工班表的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/shiftbook/index.html">開啟原作</a><a href="../../../examples/previews/shiftbook-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F5 · 39　後台管理　4 頁 / 4 狀態</div>
+<h3><a href="#case-shiftbook">Shiftbook・員工班表</a></h3>
+<p>對照七日格、班別標籤、選取格、缺員警示與個人工時。</p>
+<p><b>驗收</b>　切換早晚班、休假後，用文字及框線核對每格，工時合計和缺額不能變。</p>
+<p class="missing"><b>補查 1 頁</b>　<a href="../../../examples/shiftbook/index.html#coverage">人力檢查</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>staff-shift</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/shiftbook.json">目前對照</a> · <a href="../../../library/cases/shiftbook/case.json">狀態定義</a> · <a href="../../../examples/shiftbook/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/shiftbook/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="edit" data-gap="no"><a href="../../../examples/shiftbook/index.html#edit">調整班別</a> <code>#edit</code></li>
+<li data-view="coverage" data-gap="yes"><a href="../../../examples/shiftbook/index.html#coverage">人力檢查</a> <code>#coverage</code> <strong>補查</strong></li>
+<li data-view="hours" data-gap="no"><a href="../../../examples/shiftbook/index.html#hours">工時統計</a> <code>#hours</code></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>每週班表顯示六人七天，早晚休以不同顏色對照。</span> <small>在<a href="../../../examples/shiftbook/index.html#home">首頁</a></small></li>
+<li data-state="draft-shift" data-on="edit"><code>draft-shift</code> <span>蘇青週四改早班前顯示預計 48 小時。</span> <small>在<a href="../../../examples/shiftbook/index.html#edit">調整班別</a></small></li>
+<li data-state="staff-shift" data-on="home"><code>staff-shift</code> <span>本週班表的週四已改成早班。</span> <small>在<a href="../../../examples/shiftbook/index.html#home">首頁</a></small></li>
+<li data-state="weekly-hours" data-on="hours"><code>weekly-hours</code> <span>工時統計中的蘇青為 48 小時。</span> <small>在<a href="../../../examples/shiftbook/index.html#hours">工時統計</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-daymark" data-case="daymark" data-phase="F5" data-key="time-clash">
+<div class="visual"><a class="thumb" href="../../../examples/previews/daymark-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/daymark-desktop.webp" alt="放大Daymark・場地排程的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/daymark/index.html">開啟原作</a><a href="../../../examples/previews/daymark-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F5 · 40　後台管理　4 頁 / 5 狀態</div>
+<h3><a href="#case-daymark">Daymark・場地排程</a></h3>
+<p>補週曆格、事件塊、時段衝突、草稿、差異表與發布狀態。</p>
+<p><b>驗收</b>　固定起訖時間，檢查連續重疊的寬度與相鄰邊界，保留錯誤提示和草稿版本。</p>
+<p class="missing">所有頁面均有狀態停留，仍須逐頁驗證換色。</p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>time-clash</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/daymark.json">目前對照</a> · <a href="../../../library/cases/daymark/case.json">狀態定義</a> · <a href="../../../examples/daymark/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/daymark/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="edit" data-gap="no"><a href="../../../examples/daymark/index.html#edit">預約編輯</a> <code>#edit</code></li>
+<li data-view="review" data-gap="no"><a href="../../../examples/daymark/index.html#review">發布前核對</a> <code>#review</code></li>
+<li data-view="published" data-gap="no"><a href="../../../examples/daymark/index.html#published">公開班表</a> <code>#published</code></li>
+</ul>
+<h4>操作後核對 · 5 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>首週共有十三筆預約，三個空間有各自的名稱和底色。</span> <small>在<a href="../../../examples/daymark/index.html#home">首頁</a></small></li>
+<li data-state="time-clash" data-on="edit"><code>time-clash</code> <span>日光棚上午已排入冬季型錄，重疊的預約無法儲存。</span> <small>在<a href="../../../examples/daymark/index.html#edit">預約編輯</a></small></li>
+<li data-state="schedule-draft" data-on="home"><code>schedule-draft</code> <span>將開始時間移到 11 點並預約一小時，週曆增加一筆草稿。</span> <small>在<a href="../../../examples/daymark/index.html#home">首頁</a></small></li>
+<li data-state="schedule-review" data-on="review"><code>schedule-review</code> <span>核對頁列出新預約的日期、開始與結束時間及空間。</span> <small>在<a href="../../../examples/daymark/index.html#review">發布前核對</a></small></li>
+<li data-state="schedule-live" data-on="published"><code>schedule-live</code> <span>模擬發布之後，公開班表成為第二版，兩週共十七筆。</span> <small>在<a href="../../../examples/daymark/index.html#published">公開班表</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-arcspan" data-case="arcspan" data-phase="F5" data-key="drawing-layer">
+<div class="visual"><a class="thumb" href="../../../examples/previews/arcspan-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/arcspan-desktop.webp" alt="放大ARC / SPAN・橋梁設計研究所的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/arcspan/index.html">開啟原作</a><a href="../../../examples/previews/arcspan-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F5 · 41　企業官網　4 頁 / 4 狀態</div>
+<h3><a href="#case-arcspan">ARC / SPAN・橋梁設計研究所</a></h3>
+<p>將圖紙底、結構線、圖註、局部選取和參觀證拆開。</p>
+<p><b>驗收</b>　標註開關、圖形座標、參觀名額和票面保持一致，選取線加文字或形狀。</p>
+<p class="missing"><b>補查 1 頁</b>　<a href="../../../examples/arcspan/index.html#walk">導覽場次</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>drawing-layer</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/arcspan.json">目前對照</a> · <a href="../../../library/cases/arcspan/case.json">狀態定義</a> · <a href="../../../examples/arcspan/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/arcspan/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="study" data-gap="no"><a href="../../../examples/arcspan/index.html#study">剖面研究</a> <code>#study</code></li>
+<li data-view="walk" data-gap="yes"><a href="../../../examples/arcspan/index.html#walk">導覽場次</a> <code>#walk</code> <strong>補查</strong></li>
+<li data-view="pass" data-gap="no"><a href="../../../examples/arcspan/index.html#pass">參觀證</a> <code>#pass</code></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>帶有三組圖註的橋梁立面圖和研究所介紹。</span> <small>在<a href="../../../examples/arcspan/index.html#home">首頁</a></small></li>
+<li data-state="drawing-layer" data-on="home"><code>drawing-layer</code> <span>保留線稿並隱藏圖註。</span> <small>在<a href="../../../examples/arcspan/index.html#home">首頁</a></small></li>
+<li data-state="bridge-detail" data-on="study"><code>bridge-detail</code> <span>查看橋面局部圖和步行視角。</span> <small>在<a href="../../../examples/arcspan/index.html#study">剖面研究</a></small></li>
+<li data-state="office-walk" data-on="pass"><code>office-walk</code> <span>改選三人皆可參加的場次，生成示範參觀證。</span> <small>在<a href="../../../examples/arcspan/index.html#pass">參觀證</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-dealroom" data-case="dealroom" data-phase="F5" data-key="deal-forecast">
+<div class="visual"><a class="thumb" href="../../../examples/previews/dealroom-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/dealroom-desktop.webp" alt="放大Dealroom・銷售漏斗的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/dealroom/index.html">開啟原作</a><a href="../../../examples/previews/dealroom-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F5 · 42　SaaS　4 頁 / 4 狀態</div>
+<h3><a href="#case-dealroom">Dealroom・銷售漏斗</a></h3>
+<p>將漏斗分區、商機清單、選取階段與預測數值分色。</p>
+<p><b>驗收</b>　調整客戶階段後重繪，金額、權重、註記和排序一致，保留數字標籤。</p>
+<p class="missing">所有頁面均有狀態停留，仍須逐頁驗證換色。</p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>deal-forecast</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/dealroom.json">目前對照</a> · <a href="../../../library/cases/dealroom/case.json">狀態定義</a> · <a href="../../../examples/dealroom/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/dealroom/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="deals" data-gap="no"><a href="../../../examples/dealroom/index.html#deals">商機清單</a> <code>#deals</code></li>
+<li data-view="detail" data-gap="no"><a href="../../../examples/dealroom/index.html#detail">跟進紀錄</a> <code>#detail</code></li>
+<li data-view="forecast" data-gap="no"><a href="../../../examples/dealroom/index.html#forecast">預測報表</a> <code>#forecast</code></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>首頁提供八筆商機的入口，依四個階段顯示件數。</span> <small>在<a href="../../../examples/dealroom/index.html#home">首頁</a></small></li>
+<li data-state="deal-phase" data-on="deals"><code>deal-phase</code> <span>提案清單只列出兩家公司。</span> <small>在<a href="../../../examples/dealroom/index.html#deals">商機清單</a></small></li>
+<li data-state="deal-note" data-on="detail"><code>deal-note</code> <span>一月花藝更新至議價並保存下一步。</span> <small>在<a href="../../../examples/dealroom/index.html#detail">跟進紀錄</a></small></li>
+<li data-state="deal-forecast" data-on="forecast"><code>deal-forecast</code> <span>議價商機合計十一萬五千元，加權為九萬二千元。</span> <small>在<a href="../../../examples/dealroom/index.html#forecast">預測報表</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-slotty" data-case="slotty" data-phase="F5" data-key="zone-invite">
+<div class="visual"><a class="thumb" href="../../../examples/previews/slotty-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/slotty-desktop.webp" alt="放大Slotty・跨時區會議的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/slotty/index.html">開啟原作</a><a href="../../../examples/previews/slotty-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F5 · 43　SaaS　4 頁 / 4 狀態</div>
+<h3><a href="#case-slotty">Slotty・跨時區會議</a></h3>
+<p>補各地時鐘、日期差、時段格、邀請摘要與取消狀態。</p>
+<p><b>驗收</b>　跨日換算和半小時長度不變。取消後釋出的時段仍可選。</p>
+<p class="missing"><b>補查 1 頁</b>　<a href="../../../examples/slotty/index.html#times">挑時間</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>zone-invite</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/slotty.json">目前對照</a> · <a href="../../../library/cases/slotty/case.json">狀態定義</a> · <a href="../../../examples/slotty/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/slotty/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="times" data-gap="yes"><a href="../../../examples/slotty/index.html#times">挑時間</a> <code>#times</code> <strong>補查</strong></li>
+<li data-view="invite" data-gap="no"><a href="../../../examples/slotty/index.html#invite">會議邀請</a> <code>#invite</code></li>
+<li data-view="agenda" data-gap="no"><a href="../../../examples/slotty/index.html#agenda">我的行程</a> <code>#agenda</code></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>台北、東京及倫敦時鐘顯示同一時刻。</span> <small>在<a href="../../../examples/slotty/index.html#home">首頁</a></small></li>
+<li data-state="zone-clock" data-on="home"><code>zone-clock</code> <span>台北 23 時，東京是次日零時。</span> <small>在<a href="../../../examples/slotty/index.html#home">首頁</a></small></li>
+<li data-state="zone-invite" data-on="invite"><code>zone-invite</code> <span>換到十八日後，東京會議時間為十九日零時。</span> <small>在<a href="../../../examples/slotty/index.html#invite">會議邀請</a></small></li>
+<li data-state="add-meeting" data-on="agenda"><code>add-meeting</code> <span>行程中顯示新的設計討論。</span> <small>在<a href="../../../examples/slotty/index.html#agenda">我的行程</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-ledgerly" data-case="ledgerly" data-phase="F5" data-key="mrr-bridge">
+<div class="visual"><a class="thumb" href="../../../examples/previews/ledgerly-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/ledgerly-desktop.webp" alt="放大Ledgerly・訂閱營收分析的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/ledgerly/index.html">開啟原作</a><a href="../../../examples/previews/ledgerly-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F5 · 44　SaaS　4 頁 / 4 狀態</div>
+<h3><a href="#case-ledgerly">Ledgerly・訂閱營收分析</a></h3>
+<p>補月收入圖、選取期間、正負調節明細、方案表與圖例。</p>
+<p><b>驗收</b>　固定同一月份與方案。比較長度、正負號、加總與帳戶數，正負需有文字。</p>
+<p class="missing"><b>補查 2 頁</b>　<a href="../../../examples/ledgerly/index.html#report">營收報表</a>、<a href="../../../examples/ledgerly/index.html#plan">方案比較</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>mrr-bridge</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/ledgerly.json">目前對照</a> · <a href="../../../library/cases/ledgerly/case.json">狀態定義</a> · <a href="../../../examples/ledgerly/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/ledgerly/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="report" data-gap="yes"><a href="../../../examples/ledgerly/index.html#report">營收報表</a> <code>#report</code> <strong>補查</strong></li>
+<li data-view="movement" data-gap="no"><a href="../../../examples/ledgerly/index.html#movement">增減明細</a> <code>#movement</code></li>
+<li data-view="plan" data-gap="yes"><a href="../../../examples/ledgerly/index.html#plan">方案比較</a> <code>#plan</code> <strong>補查</strong></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>首頁展示十二個月的訂閱收入與完整報表入口。</span> <small>在<a href="../../../examples/ledgerly/index.html#home">首頁</a></small></li>
+<li data-state="mrr-window" data-on="home"><code>mrr-window</code> <span>圖表保留七月至十二月六根柱體。</span> <small>在<a href="../../../examples/ledgerly/index.html#home">首頁</a></small></li>
+<li data-state="mrr-bridge" data-on="movement"><code>mrr-bridge</code> <span>進入七月所有方案的增減。</span> <small>在<a href="../../../examples/ledgerly/index.html#movement">增減明細</a></small></li>
+<li data-state="tier-split" data-on="movement"><code>tier-split</code> <span>一月份團隊方案有升級淨增加 1,200 元。</span> <small>在<a href="../../../examples/ledgerly/index.html#movement">增減明細</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-flowkit" data-case="flowkit" data-phase="F5" data-key="flow-history">
+<div class="visual"><a class="thumb" href="../../../examples/previews/flowkit-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/flowkit-desktop.webp" alt="放大Flowkit・節點流程編輯器的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/flowkit/index.html">開啟原作</a><a href="../../../examples/previews/flowkit-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F5 · 45　SaaS　4 頁 / 4 狀態</div>
+<h3><a href="#case-flowkit">Flowkit・節點流程編輯器</a></h3>
+<p>對照節點、連線、分支路徑、條件錯誤及可展開歷史。</p>
+<p><b>驗收</b>　跨過門檻後重畫路徑。連線端點、判定、歷史版本與展開狀態不變。</p>
+<p class="missing">所有頁面均有狀態停留，仍須逐頁驗證換色。</p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>flow-history</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/flowkit.json">目前對照</a> · <a href="../../../library/cases/flowkit/case.json">狀態定義</a> · <a href="../../../examples/flowkit/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/flowkit/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="rules" data-gap="no"><a href="../../../examples/flowkit/index.html#rules">編輯規則</a> <code>#rules</code></li>
+<li data-view="simulate" data-gap="no"><a href="../../../examples/flowkit/index.html#simulate">試跑</a> <code>#simulate</code></li>
+<li data-view="runs" data-gap="no"><a href="../../../examples/flowkit/index.html#runs">執行紀錄</a> <code>#runs</code></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>請購單以五千元為門檻，分成主管審核和直接登記。</span> <small>在<a href="../../../examples/flowkit/index.html#home">首頁</a></small></li>
+<li data-state="flow-gate" data-on="rules"><code>flow-gate</code> <span>門檻降至三千元並將達標路徑改為財務覆核。</span> <small>在<a href="../../../examples/flowkit/index.html#rules">編輯規則</a></small></li>
+<li data-state="flow-run" data-on="simulate"><code>flow-run</code> <span>三千六百元達到新版門檻。</span> <small>在<a href="../../../examples/flowkit/index.html#simulate">試跑</a></small></li>
+<li data-state="flow-history" data-on="runs"><code>flow-history</code> <span>紀錄包含第二筆較低金額的路徑與既有試跑。</span> <small>在<a href="../../../examples/flowkit/index.html#runs">執行紀錄</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-pedal" data-case="pedal" data-phase="F5" data-key="cycle-profile">
+<div class="visual"><a class="thumb" href="../../../examples/previews/pedal-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/pedal-desktop.webp" alt="放大PEDAL・週日自由車隊的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/pedal/index.html">開啟原作</a><a href="../../../examples/previews/pedal-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F5 · 46　生活風格　4 頁 / 4 狀態</div>
+<h3><a href="#case-pedal">PEDAL・週日自由車隊</a></h3>
+<p>補路線、海拔折線、里程標註、抵達時間和騎乘卡勾選。</p>
+<p><b>驗收</b>　保留高度資料和曲線。調整休息時長後比較估時，核對清單完成數。</p>
+<p class="missing">所有頁面均有狀態停留，仍須逐頁驗證換色。</p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>cycle-profile</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 保留 hero.webp</p>
+<p><a href="../../../library/bindings/pedal.json">目前對照</a> · <a href="../../../library/cases/pedal/case.json">狀態定義</a> · <a href="../../../examples/pedal/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/pedal/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="routes" data-gap="no"><a href="../../../examples/pedal/index.html#routes">選路線</a> <code>#routes</code></li>
+<li data-view="pace" data-gap="no"><a href="../../../examples/pedal/index.html#pace">配速計畫</a> <code>#pace</code></li>
+<li data-view="ride" data-gap="no"><a href="../../../examples/pedal/index.html#ride">騎乘卡</a> <code>#ride</code></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>週日騎乘入口和集合摘要可見。</span> <small>在<a href="../../../examples/pedal/index.html#home">首頁</a></small></li>
+<li data-state="cycle-profile" data-on="routes"><code>cycle-profile</code> <span>山線環道中段 36 公里為 235 公尺。</span> <small>在<a href="../../../examples/pedal/index.html#routes">選路線</a></small></li>
+<li data-state="cycle-pace" data-on="pace"><code>cycle-pace</code> <span>以 24 公里時速騎 72 公里並休息半小時，抵達時間為 10:30。</span> <small>在<a href="../../../examples/pedal/index.html#pace">配速計畫</a></small></li>
+<li data-state="cycle-checklist" data-on="ride"><code>cycle-checklist</code> <span>騎乘卡記下勾選數。</span> <small>在<a href="../../../examples/pedal/index.html#ride">騎乘卡</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-sonata" data-case="sonata" data-phase="F5" data-key="chamber-seats">
+<div class="visual"><a class="thumb" href="../../../examples/previews/sonata-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/sonata-desktop.webp" alt="放大Sonata・弦樂之夜的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/sonata/index.html">開啟原作</a><a href="../../../examples/previews/sonata-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F5 · 47　生活風格　4 頁 / 4 狀態</div>
+<h3><a href="#case-sonata">Sonata・弦樂之夜</a></h3>
+<p>對照節目表、場次、座位圖、選取及不可售圖例、票價摘要。</p>
+<p><b>驗收</b>　核對座號、不可售位置與兩席合計，已選座位以符號和文字區別。</p>
+<p class="missing">所有頁面均有狀態停留，仍須逐頁驗證換色。</p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>chamber-seats</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/sonata.json">目前對照</a> · <a href="../../../library/cases/sonata/case.json">狀態定義</a> · <a href="../../../examples/sonata/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/sonata/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="program" data-gap="no"><a href="../../../examples/sonata/index.html#program">節目單</a> <code>#program</code></li>
+<li data-view="seats" data-gap="no"><a href="../../../examples/sonata/index.html#seats">選座</a> <code>#seats</code></li>
+<li data-view="pass" data-gap="no"><a href="../../../examples/sonata/index.html#pass">我的票券</a> <code>#pass</code></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>弦樂海報呈現日期和節目單入口。</span> <small>在<a href="../../../examples/sonata/index.html#home">首頁</a></small></li>
+<li data-state="chamber-program" data-on="program"><code>chamber-program</code> <span>展開中段能閱讀導聆。</span> <small>在<a href="../../../examples/sonata/index.html#program">節目單</a></small></li>
+<li data-state="chamber-seats" data-on="seats"><code>chamber-seats</code> <span>跨票區選兩席，票價為 2,000 元。</span> <small>在<a href="../../../examples/sonata/index.html#seats">選座</a></small></li>
+<li data-state="chamber-pass" data-on="pass"><code>chamber-pass</code> <span>預選票可取消。</span> <small>在<a href="../../../examples/sonata/index.html#pass">我的票券</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-wild-coast" data-case="wild-coast" data-phase="F5" data-key="elevation">
+<div class="visual"><a class="thumb" href="../../../examples/previews/wild-coast-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/wild-coast-desktop.webp" alt="放大野岸・步道計畫的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/wild-coast/index.html">開啟原作</a><a href="../../../examples/previews/wild-coast-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F5 · 48　生活風格　8 頁 / 5 狀態</div>
+<h3><a href="#case-wild-coast">野岸・步道計畫</a></h3>
+<p>補步道卡、空結果、高度圖、行程與裝備清單。</p>
+<p><b>驗收</b>　照片保持原色，線形及數值一致。清除篩選重排行程後，檢查里程與已打包數。</p>
+<p class="missing"><b>補查 3 頁</b>　<a href="../../../examples/wild-coast/index.html#rail">蕨林舊線</a>、<a href="../../../examples/wild-coast/index.html#light">燈塔夕徑</a>、<a href="../../../examples/wild-coast/index.html#journal">野岸手記</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>elevation</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 缺六個根變數 · 保留 hero.webp、plates.webp</p>
+<p><a href="../../../library/bindings/wild-coast.json">目前對照</a> · <a href="../../../library/cases/wild-coast/case.json">狀態定義</a> · <a href="../../../examples/wild-coast/check.json">重現步驟</a></p>
+<h4>直接開啟 · 8 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/wild-coast/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="routes" data-gap="no"><a href="../../../examples/wild-coast/index.html#routes">探索路線</a> <code>#routes</code></li>
+<li data-view="bluff" data-gap="no"><a href="../../../examples/wild-coast/index.html#bluff">青岬稜線</a> <code>#bluff</code> <small>動態建立</small></li>
+<li data-view="rail" data-gap="yes"><a href="../../../examples/wild-coast/index.html#rail">蕨林舊線</a> <code>#rail</code> <small>動態建立</small> <strong>補查</strong></li>
+<li data-view="light" data-gap="yes"><a href="../../../examples/wild-coast/index.html#light">燈塔夕徑</a> <code>#light</code> <small>動態建立</small> <strong>補查</strong></li>
+<li data-view="plan" data-gap="no"><a href="../../../examples/wild-coast/index.html#plan">我的計畫</a> <code>#plan</code></li>
+<li data-view="gear" data-gap="no"><a href="../../../examples/wild-coast/index.html#gear">裝備清單</a> <code>#gear</code></li>
+<li data-view="journal" data-gap="yes"><a href="../../../examples/wild-coast/index.html#journal">野岸手記</a> <code>#journal</code> <strong>補查</strong></li>
+</ul>
+<h4>操作後核對 · 5 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>海岸攝影、步道和打包入口組成首頁。</span> <small>在<a href="../../../examples/wild-coast/index.html#home">首頁</a></small></li>
+<li data-state="empty" data-on="routes"><code>empty</code> <span>窄化至一小時稜線時顯示無結果和重設按鈕。</span> <small>在<a href="../../../examples/wild-coast/index.html#routes">探索路線</a></small></li>
+<li data-state="elevation" data-on="bluff"><code>elevation</code> <span>路線頁同時提供高度圖、海拔與里程文字。</span> <small>在<a href="../../../examples/wild-coast/index.html#bluff">青岬稜線</a></small></li>
+<li data-state="itinerary" data-on="plan"><code>itinerary</code> <span>移動路線後總里程仍為 10.2 公里，合計五小時二十分。</span> <small>在<a href="../../../examples/wild-coast/index.html#plan">我的計畫</a></small></li>
+<li data-state="kit" data-on="gear"><code>kit</code> <span>勾一項再新增相機，進度改為一件完成、共七件。</span> <small>在<a href="../../../examples/wild-coast/index.html#gear">裝備清單</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-brine" data-case="brine" data-phase="F5" data-key="surf-tide">
+<div class="visual"><a class="thumb" href="../../../examples/previews/brine-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/brine-desktop.webp" alt="放大brine・潮汐浪校的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/brine/index.html">開啟原作</a><a href="../../../examples/previews/brine-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F5 · 49　影像主視覺　4 頁 / 4 狀態</div>
+<h3><a href="#case-brine">brine・潮汐浪校</a></h3>
+<p>補日期、潮位線、讀值標籤、課程卡和出發清單。</p>
+<p><b>驗收</b>　保留海浪攝影。核對曲線點位、潮位、教練課和日期聯動。</p>
+<p class="missing">所有頁面均有狀態停留，仍須逐頁驗證換色。</p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>surf-tide</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 保留 hero.webp</p>
+<p><a href="../../../library/bindings/brine.json">目前對照</a> · <a href="../../../library/cases/brine/case.json">狀態定義</a> · <a href="../../../examples/brine/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/brine/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="conditions" data-gap="no"><a href="../../../examples/brine/index.html#conditions">潮汐表</a> <code>#conditions</code></li>
+<li data-view="lessons" data-gap="no"><a href="../../../examples/brine/index.html#lessons">課程</a> <code>#lessons</code></li>
+<li data-view="plan" data-gap="no"><a href="../../../examples/brine/index.html#plan">我的浪日</a> <code>#plan</code></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>浪管中的人物和選浪日入口同時可見。</span> <small>在<a href="../../../examples/brine/index.html#home">首頁</a></small></li>
+<li data-state="surf-tide" data-on="conditions"><code>surf-tide</code> <span>第三天示範浪高為 0.6 公尺。</span> <small>在<a href="../../../examples/brine/index.html#conditions">潮汐表</a></small></li>
+<li data-state="surf-lesson" data-on="lessons"><code>surf-lesson</code> <span>個人課顯示日期和單價。</span> <small>在<a href="../../../examples/brine/index.html#lessons">課程</a></small></li>
+<li data-state="surf-day" data-on="plan"><code>surf-day</code> <span>勾選泳衣後還有三件。</span> <small>在<a href="../../../examples/brine/index.html#plan">我的浪日</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-kite" data-case="kite" data-phase="F5" data-key="kite-overlap">
+<div class="visual"><a class="thumb" href="../../../examples/previews/kite-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/kite-desktop.webp" alt="放大風來啦・草地風箏節的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/kite/index.html">開啟原作</a><a href="../../../examples/previews/kite-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F5 · 50　插畫與海報　4 頁 / 4 狀態</div>
+<h3><a href="#case-kite">風來啦・草地風箏節</a></h3>
+<p>補節目時間、衝突訊息、自選行程和場地定位圖。</p>
+<p><b>驗收</b>　保留風箏插畫。時段重疊須有文字，點選後核對事件及場地對應。</p>
+<p class="missing">所有頁面均有狀態停留，仍須逐頁驗證換色。</p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>kite-overlap</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/kite.json">目前對照</a> · <a href="../../../library/cases/kite/case.json">狀態定義</a> · <a href="../../../examples/kite/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/kite/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="program" data-gap="no"><a href="../../../examples/kite/index.html#program">節目表</a> <code>#program</code></li>
+<li data-view="schedule" data-gap="no"><a href="../../../examples/kite/index.html#schedule">我的一天</a> <code>#schedule</code></li>
+<li data-view="map" data-gap="no"><a href="../../../examples/kite/index.html#map">找場地</a> <code>#map</code></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>風箏節插圖與行程入口可見。</span> <small>在<a href="../../../examples/kite/index.html#home">首頁</a></small></li>
+<li data-state="kite-overlap" data-on="program"><code>kite-overlap</code> <span>同時段的第二個節目不會取代第一個。</span> <small>在<a href="../../../examples/kite/index.html#program">節目表</a></small></li>
+<li data-state="kite-agenda" data-on="schedule"><code>kite-agenda</code> <span>行程列出兩個不衝突的場次。</span> <small>在<a href="../../../examples/kite/index.html#schedule">我的一天</a></small></li>
+<li data-state="kite-map" data-on="map"><code>kite-map</code> <span>地圖帶到主草地及其入口說明。</span> <small>在<a href="../../../examples/kite/index.html#map">找場地</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-soundcheck" data-case="soundcheck" data-phase="F5" data-key="gig-clock">
+<div class="visual"><a class="thumb" href="../../../examples/previews/soundcheck-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/soundcheck-desktop.webp" alt="放大音檢中・地下音樂夜的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/soundcheck/index.html">開啟原作</a><a href="../../../examples/previews/soundcheck-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F5 · 51　插畫與海報　4 頁 / 4 狀態</div>
+<h3><a href="#case-soundcheck">音檢中・地下音樂夜</a></h3>
+<p>補曲風篩選、場次追蹤、演出時鐘、換場提示與個人清單。</p>
+<p><b>驗收</b>　固定時鐘核對樂團及換場，切色後追蹤清單和排序相同。</p>
+<p class="missing">所有頁面均有狀態停留，仍須逐頁驗證換色。</p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>gig-clock</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/soundcheck.json">目前對照</a> · <a href="../../../library/cases/soundcheck/case.json">狀態定義</a> · <a href="../../../examples/soundcheck/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/soundcheck/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="artists" data-gap="no"><a href="../../../examples/soundcheck/index.html#artists">演出陣容</a> <code>#artists</code></li>
+<li data-view="stage" data-gap="no"><a href="../../../examples/soundcheck/index.html#stage">舞台時間</a> <code>#stage</code></li>
+<li data-view="playlist" data-gap="no"><a href="../../../examples/soundcheck/index.html#playlist">我的夜場</a> <code>#playlist</code></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>地下音樂夜海報、日期和陣容入口可見。</span> <small>在<a href="../../../examples/soundcheck/index.html#home">首頁</a></small></li>
+<li data-state="gig-filter" data-on="artists"><code>gig-filter</code> <span>電子分類留下三組演出。</span> <small>在<a href="../../../examples/soundcheck/index.html#artists">演出陣容</a></small></li>
+<li data-state="gig-clock" data-on="stage"><code>gig-clock</code> <span>18:45 正在換場。</span> <small>在<a href="../../../examples/soundcheck/index.html#stage">舞台時間</a></small></li>
+<li data-state="gig-follow" data-on="playlist"><code>gig-follow</code> <span>在舞台再追蹤一組，夜場有兩組。</span> <small>在<a href="../../../examples/soundcheck/index.html#playlist">我的夜場</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-habitbox" data-case="habitbox" data-phase="F5" data-key="habit-review">
+<div class="visual"><a class="thumb" href="../../../examples/previews/habitbox-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/habitbox-desktop.webp" alt="放大Mellow・一週習慣手帳的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/habitbox/index.html">開啟原作</a><a href="../../../examples/previews/habitbox-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F5 · 52　工作介面　4 頁 / 5 狀態</div>
+<h3><a href="#case-habitbox">Mellow・一週習慣手帳</a></h3>
+<p>對照習慣分類、進度環、七日格、選取日期與目標達成。</p>
+<p><b>驗收</b>　使用明確標籤識別分類。修改目標後核對打卡日、百分比與環形刻度。</p>
+<p class="missing"><b>補查 1 頁</b>　<a href="../../../examples/habitbox/index.html#add">新習慣</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>habit-review</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/habitbox.json">目前對照</a> · <a href="../../../library/cases/habitbox/case.json">狀態定義</a> · <a href="../../../examples/habitbox/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/habitbox/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="week" data-gap="no"><a href="../../../examples/habitbox/index.html#week">整週記錄</a> <code>#week</code></li>
+<li data-view="add" data-gap="yes"><a href="../../../examples/habitbox/index.html#add">新習慣</a> <code>#add</code> <strong>補查</strong></li>
+<li data-view="review" data-gap="no"><a href="../../../examples/habitbox/index.html#review">週回顧</a> <code>#review</code></li>
+</ul>
+<h4>操作後核對 · 5 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>五項生活習慣與週五的完成圓環可見。</span> <small>在<a href="../../../examples/habitbox/index.html#home">首頁</a></small></li>
+<li data-state="habit-day" data-on="home"><code>habit-day</code> <span>勾選讀書後達到八成。</span> <small>在<a href="../../../examples/habitbox/index.html#home">首頁</a></small></li>
+<li data-state="habit-week" data-on="week"><code>habit-week</code> <span>補登週三讀書。</span> <small>在<a href="../../../examples/habitbox/index.html#week">整週記錄</a></small></li>
+<li data-state="habit-goal" data-on="home"><code>habit-goal</code> <span>新增一項睡前目標，總項目六項。</span> <small>在<a href="../../../examples/habitbox/index.html#home">首頁</a></small></li>
+<li data-state="habit-review" data-on="review"><code>habit-review</code> <span>讀書五天已達目標。</span> <small>在<a href="../../../examples/habitbox/index.html#review">週回顧</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-cartograph" data-case="cartograph" data-phase="F5" data-key="city-route">
+<div class="visual"><a class="thumb" href="../../../examples/previews/cartograph-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/cartograph-desktop.webp" alt="放大Pathways・城市路線編排的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/cartograph/index.html">開啟原作</a><a href="../../../examples/previews/cartograph-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F5 · 53　工作介面　4 頁 / 4 狀態</div>
+<h3><a href="#case-cartograph">Pathways・城市路線編排</a></h3>
+<p>對照街圖底、編號點位、選取標記、路線、順序列與時刻表。</p>
+<p><b>驗收</b>　保留街道座標。重排後點號、清單、到達時間與站數同步，選取需有形狀提示。</p>
+<p class="missing"><b>補查 1 頁</b>　<a href="../../../examples/cartograph/index.html#places">地點庫</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>city-route</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/cartograph.json">目前對照</a> · <a href="../../../library/cases/cartograph/case.json">狀態定義</a> · <a href="../../../examples/cartograph/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/cartograph/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="places" data-gap="yes"><a href="../../../examples/cartograph/index.html#places">地點庫</a> <code>#places</code> <strong>補查</strong></li>
+<li data-view="route" data-gap="no"><a href="../../../examples/cartograph/index.html#route">編排行程</a> <code>#route</code></li>
+<li data-view="guide" data-gap="no"><a href="../../../examples/cartograph/index.html#guide">行程卡</a> <code>#guide</code></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>六個地標與三站預排路線可見。</span> <small>在<a href="../../../examples/cartograph/index.html#home">首頁</a></small></li>
+<li data-state="city-marker" data-on="home"><code>city-marker</code> <span>選茶室並加入後有四站。</span> <small>在<a href="../../../examples/cartograph/index.html#home">首頁</a></small></li>
+<li data-state="city-route" data-on="route"><code>city-route</code> <span>茶室移到第三站，出發時刻改為十點。</span> <small>在<a href="../../../examples/cartograph/index.html#route">編排行程</a></small></li>
+<li data-state="city-card" data-on="guide"><code>city-card</code> <span>新的行程卡第一站從十點開始。</span> <small>在<a href="../../../examples/cartograph/index.html#guide">行程卡</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<p class="back"><a href="#find">↑ 按系列找案例</a></p>
+</section>
+<section id="f6">
+<h2><span>03.6</span>F6　影音與編輯器 · 12 案</h2>
+<p>逐一處理使用者創作、時間軸和輸出。工具列跟隨主題，作品保有原色。</p>
+<p class="rollup">48 頁　·　58 個操作狀態　·　補查 7 頁　·　<a href="roadmap.html#f6">本批驗收</a></p>
+<article class="work" id="case-subtext" data-case="subtext" data-phase="F6" data-key="caption-overlap">
+<div class="visual"><a class="thumb" href="../../../examples/previews/subtext-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/subtext-desktop.webp" alt="放大Subtext・雙語字幕室的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/subtext/index.html">開啟原作</a><a href="../../../examples/previews/subtext-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F6 · 54　影音製作　4 頁 / 5 狀態</div>
+<h3><a href="#case-subtext">Subtext・雙語字幕室</a></h3>
+<p>對照時間碼、字幕列、重疊警告及語言切換。區分編輯器與片內字幕。</p>
+<p><b>驗收</b>　修正重疊再切換語言。保留預覽影格與字軌設定，逐行比對下載的 WebVTT。</p>
+<p class="missing"><b>補查 1 頁</b>　<a href="../../../examples/subtext/index.html#proof">逐句校對</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>caption-overlap</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.1</b> · 六個根變數齊備 · 保留 plates.webp</p>
+<p><a href="../../../library/bindings/subtext.json">目前對照</a> · <a href="../../../library/cases/subtext/case.json">狀態定義</a> · <a href="../../../examples/subtext/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/subtext/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="style" data-gap="no"><a href="../../../examples/subtext/index.html#style">字幕外觀</a> <code>#style</code></li>
+<li data-view="proof" data-gap="yes"><a href="../../../examples/subtext/index.html#proof">逐句校對</a> <code>#proof</code> <strong>補查</strong></li>
+<li data-view="export" data-gap="no"><a href="../../../examples/subtext/index.html#export">匯出</a> <code>#export</code></li>
+</ul>
+<h4>操作後核對 · 5 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>四段玻璃工房靜幀配有完整中英字幕與十六秒時間軸。</span> <small>在<a href="../../../examples/subtext/index.html#home">首頁</a></small></li>
+<li data-state="caption-overlap" data-on="home"><code>caption-overlap</code> <span>第二句的起點早於第一句的終點，提示時碼重疊。</span> <small>在<a href="../../../examples/subtext/index.html#home">首頁</a></small></li>
+<li data-state="dual-caption" data-on="home"><code>dual-caption</code> <span>第二句修改後同步預覽。</span> <small>在<a href="../../../examples/subtext/index.html#home">首頁</a></small></li>
+<li data-state="clip-language" data-on="style"><code>clip-language</code> <span>只顯示修訂後的英文字幕。</span> <small>在<a href="../../../examples/subtext/index.html#style">字幕外觀</a></small></li>
+<li data-state="webvtt-file" data-on="export"><code>webvtt-file</code> <span>匯出頁顯示四句英文字軌。</span> <small>在<a href="../../../examples/subtext/index.html#export">匯出</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-aircut" data-case="aircut" data-phase="F6" data-key="reorder-talk">
+<div class="visual"><a class="thumb" href="../../../examples/previews/aircut-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/aircut-desktop.webp" alt="放大Aircut・播客文字剪輯的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/aircut/index.html">開啟原作</a><a href="../../../examples/previews/aircut-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F6 · 55　影音製作　4 頁 / 4 狀態</div>
+<h3><a href="#case-aircut">Aircut・播客文字剪輯</a></h3>
+<p>補逐字稿、刪除段落、選取波形、章節清單與試讀頁。</p>
+<p><b>驗收</b>　剪除雜句後重排。總長、段落順序、正文與章節時間須一致，已剪段落需保留文字提示。</p>
+<p class="missing"><b>補查 1 頁</b>　<a href="../../../examples/aircut/index.html#notes">章節筆記</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>reorder-talk</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/aircut.json">目前對照</a> · <a href="../../../library/cases/aircut/case.json">狀態定義</a> · <a href="../../../examples/aircut/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/aircut/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="order" data-gap="no"><a href="../../../examples/aircut/index.html#order">編排</a> <code>#order</code></li>
+<li data-view="notes" data-gap="yes"><a href="../../../examples/aircut/index.html#notes">章節筆記</a> <code>#notes</code> <strong>補查</strong></li>
+<li data-view="proof" data-gap="no"><a href="../../../examples/aircut/index.html#proof">試讀</a> <code>#proof</code></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>訪談原稿共有六段、兩分十八秒。</span> <small>在<a href="../../../examples/aircut/index.html#home">首頁</a></small></li>
+<li data-state="trim-talk" data-on="home"><code>trim-talk</code> <span>剪除第二段收音調整，剩兩分六秒。</span> <small>在<a href="../../../examples/aircut/index.html#home">首頁</a></small></li>
+<li data-state="reorder-talk" data-on="order"><code>reorder-talk</code> <span>把第三段的提問移到片頭。</span> <small>在<a href="../../../examples/aircut/index.html#order">編排</a></small></li>
+<li data-state="talk-notes" data-on="proof"><code>talk-notes</code> <span>試讀頁第一段標示自訂章節。</span> <small>在<a href="../../../examples/aircut/index.html#proof">試讀</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-lumos" data-case="lumos" data-phase="F6" data-key="blackout">
+<div class="visual"><a class="thumb" href="../../../examples/previews/lumos-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/lumos-desktop.webp" alt="放大LUMOS・舞台燈控台的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/lumos/index.html">開啟原作</a><a href="../../../examples/previews/lumos-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F6 · 56　影音製作　4 頁 / 4 狀態</div>
+<h3><a href="#case-lumos">LUMOS・舞台燈控台</a></h3>
+<p>分開推桿、場景庫、級數、全暗鍵和舞台輸出。</p>
+<p><b>驗收</b>　全暗後還原並切場。六路亮度、光束顏色與實際演出畫面不隨介面改色。</p>
+<p class="missing"><b>補查 3 頁</b>　<a href="../../../examples/lumos/index.html#cues">場景庫</a>、<a href="../../../examples/lumos/index.html#run">演出順序</a>、<a href="../../../examples/lumos/index.html#patch">燈具表</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>blackout</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/lumos.json">目前對照</a> · <a href="../../../library/cases/lumos/case.json">狀態定義</a> · <a href="../../../examples/lumos/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/lumos/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="cues" data-gap="yes"><a href="../../../examples/lumos/index.html#cues">場景庫</a> <code>#cues</code> <strong>補查</strong></li>
+<li data-view="run" data-gap="yes"><a href="../../../examples/lumos/index.html#run">演出順序</a> <code>#run</code> <strong>補查</strong></li>
+<li data-view="patch" data-gap="yes"><a href="../../../examples/lumos/index.html#patch">燈具表</a> <code>#patch</code> <strong>補查</strong></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>六道燈束從舞台上方照下，總亮度九成。</span> <small>在<a href="../../../examples/lumos/index.html#home">首頁</a></small></li>
+<li data-state="light-scene" data-on="home"><code>light-scene</code> <span>琥珀獨白只保留少量冷色燈束。</span> <small>在<a href="../../../examples/lumos/index.html#home">首頁</a></small></li>
+<li data-state="light-cue" data-on="home"><code>light-cue</code> <span>將第五盞燈改至九成，保存自訂場景。</span> <small>在<a href="../../../examples/lumos/index.html#home">首頁</a></small></li>
+<li data-state="blackout" data-on="home"><code>blackout</code> <span>全暗後輸出為零，保留推桿設定。</span> <small>在<a href="../../../examples/lumos/index.html#home">首頁</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-takebook" data-case="takebook" data-phase="F6" data-key="call-sheet">
+<div class="visual"><a class="thumb" href="../../../examples/previews/takebook-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/takebook-desktop.webp" alt="放大Takebook・導演分鏡本的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/takebook/index.html">開啟原作</a><a href="../../../examples/previews/takebook-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F6 · 57　影音製作　4 頁 / 5 狀態</div>
+<h3><a href="#case-takebook">Takebook・導演分鏡本</a></h3>
+<p>補分鏡外框、秒數欄、完成註記、待拍篩選與通告單。</p>
+<p><b>驗收</b>　修改片長和完成狀態後核對通告單。保留手繪圖、鏡號、總時長及勾選。</p>
+<p class="missing"><b>補查 1 頁</b>　<a href="../../../examples/takebook/index.html#reel">順序預演</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>call-sheet</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 保留 plates.webp</p>
+<p><a href="../../../library/bindings/takebook.json">目前對照</a> · <a href="../../../library/cases/takebook/case.json">狀態定義</a> · <a href="../../../examples/takebook/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/takebook/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="list" data-gap="no"><a href="../../../examples/takebook/index.html#list">拍攝清單</a> <code>#list</code></li>
+<li data-view="reel" data-gap="yes"><a href="../../../examples/takebook/index.html#reel">順序預演</a> <code>#reel</code> <strong>補查</strong></li>
+<li data-view="sheet" data-gap="no"><a href="../../../examples/takebook/index.html#sheet">通告單</a> <code>#sheet</code></li>
+</ul>
+<h4>操作後核對 · 5 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>四張分鏡從月台等候到列車進站，初始總長 17 秒。</span> <small>在<a href="../../../examples/takebook/index.html#home">首頁</a></small></li>
+<li data-state="shot-length" data-on="home"><code>shot-length</code> <span>將第二鏡改為七秒後，全段預計 20 秒。</span> <small>在<a href="../../../examples/takebook/index.html#home">首頁</a></small></li>
+<li data-state="shot-done" data-on="list"><code>shot-done</code> <span>拍攝進度從零更新為四鏡完成一鏡。</span> <small>在<a href="../../../examples/takebook/index.html#list">拍攝清單</a></small></li>
+<li data-state="shot-open" data-on="list"><code>shot-open</code> <span>開啟只顯示待拍後，剩餘三鏡。</span> <small>在<a href="../../../examples/takebook/index.html#list">拍攝清單</a></small></li>
+<li data-state="call-sheet" data-on="sheet"><code>call-sheet</code> <span>通告單含已拍進度、更新後的預計總長與四個鏡頭。</span> <small>在<a href="../../../examples/takebook/index.html#sheet">通告單</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-mixroom" data-case="mixroom" data-phase="F6" data-key="mix-wav">
+<div class="visual"><a class="thumb" href="../../../examples/previews/mixroom-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/mixroom-desktop.webp" alt="放大Mixroom・四軌混音台的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/mixroom/index.html">開啟原作</a><a href="../../../examples/previews/mixroom-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F6 · 58　影音製作　4 頁 / 5 狀態</div>
+<h3><a href="#case-mixroom">Mixroom・四軌混音台</a></h3>
+<p>補軌道、推桿、獨聽、節拍格、快照清單和輸出設定。</p>
+<p><b>驗收</b>　保留聲道、速度、節拍與音量。以相同輸入讀回 WAV 的聲道、樣本及長度。</p>
+<p class="missing">所有頁面均有狀態停留，仍須逐頁驗證換色。</p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>mix-wav</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/mixroom.json">目前對照</a> · <a href="../../../library/cases/mixroom/case.json">狀態定義</a> · <a href="../../../examples/mixroom/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/mixroom/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="pattern" data-gap="no"><a href="../../../examples/mixroom/index.html#pattern">步進編曲</a> <code>#pattern</code></li>
+<li data-view="scenes" data-gap="no"><a href="../../../examples/mixroom/index.html#scenes">混音快照</a> <code>#scenes</code></li>
+<li data-view="bounce" data-gap="no"><a href="../../../examples/mixroom/index.html#bounce">輸出 WAV</a> <code>#bounce</code></li>
+</ul>
+<h4>操作後核對 · 5 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>四條通道配有推桿、聲像、獨聽和靜音，初始速度為 96 BPM。</span> <small>在<a href="../../../examples/mixroom/index.html#home">首頁</a></small></li>
+<li data-state="solo-track" data-on="home"><code>solo-track</code> <span>啟用鼓組獨聽後，只有一軌可聽。</span> <small>在<a href="../../../examples/mixroom/index.html#home">首頁</a></small></li>
+<li data-state="beat-grid" data-on="pattern"><code>beat-grid</code> <span>速度改為 120 BPM，鼓組的第二格由關閉變為開啟。</span> <small>在<a href="../../../examples/mixroom/index.html#pattern">步進編曲</a></small></li>
+<li data-state="mix-scene" data-on="scenes"><code>mix-scene</code> <span>將速度、節奏、音量和獨聽狀態存入快照 A。</span> <small>在<a href="../../../examples/mixroom/index.html#scenes">混音快照</a></small></li>
+<li data-state="mix-wav" data-on="bounce"><code>mix-wav</code> <span>輸出頁保留鼓組獨聽狀態，確認 120 BPM 的四小節共八秒。</span> <small>在<a href="../../../examples/mixroom/index.html#bounce">輸出 WAV</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-aurora" data-case="aurora" data-phase="F6" data-key="polar-exposure">
+<div class="visual"><a class="thumb" href="../../../examples/previews/aurora-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/aurora-desktop.webp" alt="放大Nótt・極夜攝影營的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/aurora/index.html">開啟原作</a><a href="../../../examples/previews/aurora-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F6 · 59　影像主視覺　4 頁 / 4 狀態</div>
+<h3><a href="#case-aurora">Nótt・極夜攝影營</a></h3>
+<p>補夜晚選擇、感光度與快門控制、對焦提示和取景簿。</p>
+<p><b>驗收</b>　介面不改曝光效果。對照同一組參數的照片像素和取景簿數值。</p>
+<p class="missing">所有頁面均有狀態停留，仍須逐頁驗證換色。</p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>polar-exposure</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 保留 hero.webp</p>
+<p><a href="../../../library/bindings/aurora.json">目前對照</a> · <a href="../../../library/cases/aurora/case.json">狀態定義</a> · <a href="../../../examples/aurora/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/aurora/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="nights" data-gap="no"><a href="../../../examples/aurora/index.html#nights">觀測夜</a> <code>#nights</code></li>
+<li data-view="camera" data-gap="no"><a href="../../../examples/aurora/index.html#camera">試鏡</a> <code>#camera</code></li>
+<li data-view="album" data-gap="no"><a href="../../../examples/aurora/index.html#album">取景簿</a> <code>#album</code></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>極光湖面上有進入三夜觀測的按鈕。</span> <small>在<a href="../../../examples/aurora/index.html#home">首頁</a></small></li>
+<li data-state="polar-night" data-on="nights"><code>polar-night</code> <span>選到第二夜星野。</span> <small>在<a href="../../../examples/aurora/index.html#nights">觀測夜</a></small></li>
+<li data-state="polar-exposure" data-on="camera"><code>polar-exposure</code> <span>星野以感光度 1600 和八秒快門得到適中模擬亮度。</span> <small>在<a href="../../../examples/aurora/index.html#camera">試鏡</a></small></li>
+<li data-state="polar-frames" data-on="album"><code>polar-frames</code> <span>取景簿有兩種設定的快照。</span> <small>在<a href="../../../examples/aurora/index.html#album">取景簿</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-parfum" data-case="parfum" data-phase="F6" data-key="perfume-wrap">
+<div class="visual"><a class="thumb" href="../../../examples/previews/parfum-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/parfum-desktop.webp" alt="放大Miette・花信香水的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/parfum/index.html">開啟原作</a><a href="../../../examples/previews/parfum-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F6 · 60　影像主視覺　4 頁 / 4 狀態</div>
+<h3><a href="#case-parfum">Miette・花信香水</a></h3>
+<p>對照香調標籤、包裝選色框、價格、卡片編輯與列印控制。</p>
+<p><b>驗收</b>　香水照片、緞帶本色與自訂禮卡內容需保留，檢查同一選項的報價。</p>
+<p class="missing">所有頁面均有狀態停留，仍須逐頁驗證換色。</p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>perfume-wrap</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 保留 hero.webp</p>
+<p><a href="../../../library/bindings/parfum.json">目前對照</a> · <a href="../../../library/cases/parfum/case.json">狀態定義</a> · <a href="../../../examples/parfum/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/parfum/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="notes" data-gap="no"><a href="../../../examples/parfum/index.html#notes">香調</a> <code>#notes</code></li>
+<li data-view="gift" data-gap="no"><a href="../../../examples/parfum/index.html#gift">禮物包裝</a> <code>#gift</code></li>
+<li data-view="card" data-gap="no"><a href="../../../examples/parfum/index.html#card">我的卡片</a> <code>#card</code></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>靜物主圖和香調入口並列。</span> <small>在<a href="../../../examples/parfum/index.html#home">首頁</a></small></li>
+<li data-state="perfume-notes" data-on="notes"><code>perfume-notes</code> <span>中調說明為玉蘭與玫瑰。</span> <small>在<a href="../../../examples/parfum/index.html#notes">香調</a></small></li>
+<li data-state="perfume-wrap" data-on="gift"><code>perfume-wrap</code> <span>切換苔綠和 50 ml，金額隨容量更新。</span> <small>在<a href="../../../examples/parfum/index.html#gift">禮物包裝</a></small></li>
+<li data-state="perfume-letter" data-on="card"><code>perfume-letter</code> <span>顯示剛填入的短句。</span> <small>在<a href="../../../examples/parfum/index.html#card">我的卡片</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-orbital" data-case="orbital" data-phase="F6" data-key="acoustic-profiles">
+<div class="visual"><a class="thumb" href="../../../examples/previews/orbital-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/orbital-desktop.webp" alt="放大Orbital・環耳聲學的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/orbital/index.html">開啟原作</a><a href="../../../examples/previews/orbital-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F6 · 61　影像主視覺　4 頁 / 4 狀態</div>
+<h3><a href="#case-orbital">Orbital・環耳聲學</a></h3>
+<p>補試音按鈕、頻段滑桿、比例文字、音色快照與套用狀態。</p>
+<p><b>驗收</b>　耳機照片維持原色。切換主題不可啟動播放，保留音量、比例和已存音色。</p>
+<p class="missing">所有頁面均有狀態停留，仍須逐頁驗證換色。</p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>acoustic-profiles</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 保留 hero.webp</p>
+<p><a href="../../../library/bindings/orbital.json">目前對照</a> · <a href="../../../library/cases/orbital/case.json">狀態定義</a> · <a href="../../../examples/orbital/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/orbital/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="listen" data-gap="no"><a href="../../../examples/orbital/index.html#listen">試聽</a> <code>#listen</code></li>
+<li data-view="tune" data-gap="no"><a href="../../../examples/orbital/index.html#tune">調音室</a> <code>#tune</code></li>
+<li data-view="profiles" data-gap="no"><a href="../../../examples/orbital/index.html#profiles">我的音色</a> <code>#profiles</code></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>鈦色耳罩和試聽入口清楚可見。</span> <small>在<a href="../../../examples/orbital/index.html#home">首頁</a></small></li>
+<li data-state="acoustic-demo" data-on="listen"><code>acoustic-demo</code> <span>深沉預設顯示三層音量比例。</span> <small>在<a href="../../../examples/orbital/index.html#listen">試聽</a></small></li>
+<li data-state="acoustic-tune" data-on="tune"><code>acoustic-tune</code> <span>調整高音至 65，低音和中音保持不變。</span> <small>在<a href="../../../examples/orbital/index.html#tune">調音室</a></small></li>
+<li data-state="acoustic-profiles" data-on="profiles"><code>acoustic-profiles</code> <span>音色清單保留剛調整的比例。</span> <small>在<a href="../../../examples/orbital/index.html#profiles">我的音色</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-night-wave" data-case="night-wave" data-phase="F6" data-key="seek">
+<div class="visual"><a class="thumb" href="../../../examples/previews/night-wave-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/night-wave-desktop.webp" alt="放大Nightwave・深夜試聽室的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/night-wave/index.html">開啟原作</a><a href="../../../examples/previews/night-wave-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F6 · 62　影像主視覺　4 頁 / 6 狀態</div>
+<h3><a href="#case-night-wave">Nightwave・深夜試聽室</a></h3>
+<p>對照播放器、進度條、音量、收藏、曲列和浮動控制。</p>
+<p><b>驗收</b>　保存封面、當前曲、靜音、播放位置及佇列。切色不能新增播放實例。</p>
+<p class="missing"><b>補查 1 頁</b>　<a href="../../../examples/night-wave/index.html#studio">製作手記</a></p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>seek</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.1.0</b> · 缺六個根變數 · 保留 hero.webp、plates.webp</p>
+<p><a href="../../../library/bindings/night-wave.json">目前對照</a> · <a href="../../../library/cases/night-wave/case.json">狀態定義</a> · <a href="../../../examples/night-wave/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/night-wave/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="catalog" data-gap="no"><a href="../../../examples/night-wave/index.html#catalog">曲庫</a> <code>#catalog</code></li>
+<li data-view="queue" data-gap="no"><a href="../../../examples/night-wave/index.html#queue">播放佇列</a> <code>#queue</code></li>
+<li data-view="studio" data-gap="yes"><a href="../../../examples/night-wave/index.html#studio">製作手記</a> <code>#studio</code> <strong>補查</strong></li>
+</ul>
+<h4>操作後核對 · 6 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>載入第一首與合成波形，按播放後才輸出聲音。</span> <small>在<a href="../../../examples/night-wave/index.html#home">首頁</a></small></li>
+<li data-state="seek" data-on="home"><code>seek</code> <span>波形顯示第一首短曲的第 12 秒。</span> <small>在<a href="../../../examples/night-wave/index.html#home">首頁</a></small></li>
+<li data-state="track" data-on="home"><code>track</code> <span>切到 Orbit，曲名、亮起的曲序和時長同步更新。</span> <small>在<a href="../../../examples/night-wave/index.html#home">首頁</a></small></li>
+<li data-state="mute" data-on="home"><code>mute</code> <span>音量歸零時仍保留目前曲目。</span> <small>在<a href="../../../examples/night-wave/index.html#home">首頁</a></small></li>
+<li data-state="liked" data-on="catalog"><code>liked</code> <span>只看收藏時只顯示第一首。</span> <small>在<a href="../../../examples/night-wave/index.html#catalog">曲庫</a></small></li>
+<li data-state="queue" data-on="queue"><code>queue</code> <span>調整曲序後，第三首成為下一首，共兩首六十秒。</span> <small>在<a href="../../../examples/night-wave/index.html#queue">播放佇列</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-moonmail" data-case="moonmail" data-phase="F6" data-key="stamp-proof">
+<div class="visual"><a class="thumb" href="../../../examples/previews/moonmail-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/moonmail-desktop.webp" alt="放大Moonmail・月球郵便局的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/moonmail/index.html">開啟原作</a><a href="../../../examples/previews/moonmail-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F6 · 63　插畫與海報　4 頁 / 4 狀態</div>
+<h3><a href="#case-moonmail">Moonmail・月球郵便局</a></h3>
+<p>分開設計工具列、套色框、相簿、輸出校樣與作品 SVG。</p>
+<p><b>驗收</b>　鎖定郵票圖形及油墨。比較同一設計下載的 SVG 元素、色碼及文字。</p>
+<p class="missing">所有頁面均有狀態停留，仍須逐頁驗證換色。</p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>stamp-proof</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/moonmail.json">目前對照</a> · <a href="../../../library/cases/moonmail/case.json">狀態定義</a> · <a href="../../../examples/moonmail/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/moonmail/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="draw" data-gap="no"><a href="../../../examples/moonmail/index.html#draw">製票</a> <code>#draw</code></li>
+<li data-view="album" data-gap="no"><a href="../../../examples/moonmail/index.html#album">票冊</a> <code>#album</code></li>
+<li data-view="preview" data-gap="no"><a href="../../../examples/moonmail/index.html#preview">輸出</a> <code>#preview</code></li>
+</ul>
+<h4>操作後核對 · 4 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>三枚郵票與設計入口呈現月球郵便局風格。</span> <small>在<a href="../../../examples/moonmail/index.html#home">首頁</a></small></li>
+<li data-state="stamp-design" data-on="draw"><code>stamp-design</code> <span>設計改成藍調月兔。</span> <small>在<a href="../../../examples/moonmail/index.html#draw">製票</a></small></li>
+<li data-state="stamp-album" data-on="album"><code>stamp-album</code> <span>收藏的組合出現在票冊。</span> <small>在<a href="../../../examples/moonmail/index.html#album">票冊</a></small></li>
+<li data-state="stamp-proof" data-on="preview"><code>stamp-proof</code> <span>輸出頁保有選中的圖案與套色。</span> <small>在<a href="../../../examples/moonmail/index.html#preview">輸出</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-noteboard" data-case="noteboard" data-phase="F6" data-key="sticky-poll">
+<div class="visual"><a class="thumb" href="../../../examples/previews/noteboard-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/noteboard-desktop.webp" alt="放大Sticky・靈感牆的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/noteboard/index.html">開啟原作</a><a href="../../../examples/previews/noteboard-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F6 · 64　工作介面　4 頁 / 5 狀態</div>
+<h3><a href="#case-noteboard">Sticky・靈感牆</a></h3>
+<p>補點陣牆、三區標題、編輯面板、投票餘額和排名列表。</p>
+<p><b>驗收</b>　保留便條分類與自選顏色。選票去向、三票上限、文字與排名維持一致。</p>
+<p class="missing">所有頁面均有狀態停留，仍須逐頁驗證換色。</p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>sticky-poll</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.0.0</b> · 六個根變數齊備 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/noteboard.json">目前對照</a> · <a href="../../../library/cases/noteboard/case.json">狀態定義</a> · <a href="../../../examples/noteboard/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/noteboard/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="edit" data-gap="no"><a href="../../../examples/noteboard/index.html#edit">寫一張</a> <code>#edit</code></li>
+<li data-view="vote" data-gap="no"><a href="../../../examples/noteboard/index.html#vote">點點投票</a> <code>#vote</code></li>
+<li data-view="summary" data-gap="no"><a href="../../../examples/noteboard/index.html#summary">回顧</a> <code>#summary</code></li>
+</ul>
+<h4>操作後核對 · 5 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>三個問題區和便利貼牆可見。</span> <small>在<a href="../../../examples/noteboard/index.html#home">首頁</a></small></li>
+<li data-state="sticky-draft" data-on="edit"><code>sticky-draft</code> <span>粉紅便條同步顯示輸入文字。</span> <small>在<a href="../../../examples/noteboard/index.html#edit">寫一張</a></small></li>
+<li data-state="sticky-wall" data-on="home"><code>sticky-wall</code> <span>加入便條後整面牆有十張。</span> <small>在<a href="../../../examples/noteboard/index.html#home">首頁</a></small></li>
+<li data-state="sticky-poll" data-on="vote"><code>sticky-poll</code> <span>選兩張後還剩一票。</span> <small>在<a href="../../../examples/noteboard/index.html#vote">點點投票</a></small></li>
+<li data-state="sticky-rank" data-on="summary"><code>sticky-rank</code> <span>朗讀會以四票排到第一。</span> <small>在<a href="../../../examples/noteboard/index.html#summary">回顧</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<article class="work" id="case-assistant" data-case="assistant" data-phase="F6" data-key="retrying">
+<div class="visual"><a class="thumb" href="../../../examples/previews/assistant-desktop.webp"><img loading="lazy" width="1440" height="900" src="../../../examples/previews/assistant-desktop.webp" alt="放大流光筆記・整理助手的原色桌機截圖"></a>
+<div class="work-links"><a href="../../../examples/assistant/index.html">開啟原作</a><a href="../../../examples/previews/assistant-mobile.webp">手機截圖</a></div>
+</div>
+<div class="description">
+<div class="eyeline">F6 · 65　工作介面　4 頁 / 8 狀態</div>
+<h3><a href="#case-assistant">流光筆記・整理助手</a></h3>
+<p>補訊息串、輸入區、停止與重試、來源引文、收藏和待辦。</p>
+<p><b>驗收</b>　在模擬串流中換色。保留草稿、停止狀態及來源，重試不得新增重複回答或待辦。</p>
+<p class="missing">所有頁面均有狀態停留，仍須逐頁驗證換色。</p>
+<details class="inventory">
+<summary>查看內頁與狀態 · 優先檢查 <code>retrying</code></summary>
+<div class="inventory-body">
+<p><b>原作 1.1.0</b> · 缺六個根變數 · 另查圖形與內容色</p>
+<p><a href="../../../library/bindings/assistant.json">目前對照</a> · <a href="../../../library/cases/assistant/case.json">狀態定義</a> · <a href="../../../examples/assistant/check.json">重現步驟</a></p>
+<h4>直接開啟 · 4 頁</h4>
+<ul class="view-list">
+<li data-view="home" data-gap="no"><a href="../../../examples/assistant/index.html#home">首頁</a> <code>#home</code></li>
+<li data-view="library" data-gap="no"><a href="../../../examples/assistant/index.html#library">筆記本</a> <code>#library</code></li>
+<li data-view="tasks" data-gap="no"><a href="../../../examples/assistant/index.html#tasks">待辦清單</a> <code>#tasks</code></li>
+<li data-view="saved" data-gap="no"><a href="../../../examples/assistant/index.html#saved">整理紀錄</a> <code>#saved</code></li>
+</ul>
+<h4>操作後核對 · 8 個狀態</h4>
+<ol class="state-list">
+<li data-state="start" data-on="home"><code>start</code> <span>可先看筆記，再送出已提供的示範提問。</span> <small>在<a href="../../../examples/assistant/index.html#home">首頁</a></small></li>
+<li data-state="stopped" data-on="home"><code>stopped</code> <span>停止後保留已顯示的片段與新草稿。</span> <small>在<a href="../../../examples/assistant/index.html#home">首頁</a></small></li>
+<li data-state="retrying" data-on="home"><code>retrying</code> <span>重送時重用同一則回覆，維持新草稿。</span> <small>在<a href="../../../examples/assistant/index.html#home">首頁</a></small></li>
+<li data-state="done" data-on="home"><code>done</code> <span>生成完畢只保留一則回覆，草稿不變。</span> <small>在<a href="../../../examples/assistant/index.html#home">首頁</a></small></li>
+<li data-state="reference" data-on="home"><code>reference</code> <span>展開兩個對應的示範資料來源。</span> <small>在<a href="../../../examples/assistant/index.html#home">首頁</a></small></li>
+<li data-state="todo" data-on="tasks"><code>todo</code> <span>勾選一項後進度與完成數同步。</span> <small>在<a href="../../../examples/assistant/index.html#tasks">待辦清單</a></small></li>
+<li data-state="notebook" data-on="library"><code>notebook</code> <span>只顯示符合關鍵字的私人便條，不改動示範來源。</span> <small>在<a href="../../../examples/assistant/index.html#library">筆記本</a></small></li>
+<li data-state="saved" data-on="saved"><code>saved</code> <span>保存一份包含問題與回覆的整理。</span> <small>在<a href="../../../examples/assistant/index.html#saved">整理紀錄</a></small></li>
+</ol>
+</div>
+</details>
+</div>
+</article>
+<p class="back"><a href="#find">↑ 按系列找案例</a></p>
+</section>
+<section id="existing">
+<h2><span>03.7</span>既有 16 案回歸</h2>
+<p>以下 16 案在原宣告範圍已有完整對照。沿用原驗收路徑，另檢查 69 個可直達頁面和 79 個操作狀態。任何退步都會阻擋發布。<a href="../colors/roadmap.html#results">查看 1.18.0 的抽驗和例外</a>。</p>
+<div class="reference-list"><a data-keep="beacon" href="../../../examples/beacon/index.html">Beacon・多機監控牆<small>4 頁 · 5 狀態</small></a>
+<a data-keep="hostline" href="../../../examples/hostline/index.html">Hostline・主機對照表<small>4 頁 · 5 狀態</small></a>
+<a data-keep="rackbay" href="../../../examples/rackbay/index.html">RACKBAY・機櫃巡檢<small>4 頁 · 4 狀態</small></a>
+<a data-keep="meshview" href="../../../examples/meshview/index.html">Meshview・區域連線地圖<small>4 頁 · 4 狀態</small></a>
+<a data-keep="greenbar" href="../../../examples/greenbar/index.html">greenbar・GPU 叢集終端<small>4 頁 · 4 狀態</small></a>
+<a data-keep="cove" href="../../../examples/cove/index.html">Cove・旅人會員登入<small>4 頁 · 5 狀態</small></a>
+<a data-keep="keyring" href="../../../examples/keyring/index.html">Keyring・通行密鑰登入<small>4 頁 · 5 狀態</small></a>
+<a data-keep="daypost" href="../../../examples/daypost/index.html">Daypost・郵件驗證碼<small>4 頁 · 4 狀態</small></a>
+<a data-keep="portal" href="../../../examples/portal/index.html">Portico・企業單一登入<small>4 頁 · 4 狀態</small></a>
+<a data-keep="hearth" href="../../../examples/hearth/index.html">Hearth・家庭共讀登入<small>4 頁 · 4 狀態</small></a>
+<a data-keep="cuecast" href="../../../examples/cuecast/index.html">Cuecast・現場導播台<small>5 頁 · 5 狀態</small></a>
+<a data-keep="cutline" href="../../../examples/cutline/index.html">Cutline・影片剪輯台<small>5 頁 · 5 狀態</small></a>
+<a data-keep="gatehouse" href="../../../examples/gatehouse/index.html">Gatehouse・角色權限管理<small>4 頁 · 5 狀態</small></a>
+<a data-keep="pulsegrid" href="../../../examples/pulsegrid/index.html">Pulsegrid・服務監控<small>5 頁 · 5 狀態</small></a>
+<a data-keep="mist-lodge" href="../../../examples/mist-lodge/index.html">霧棲山居・森林旅宿<small>6 頁 · 6 狀態</small></a>
+<a data-keep="filters" href="../../../examples/filters/index.html">潮汐商行・訂單管理<small>4 頁 · 9 狀態</small></a></div>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="roadmap.html">開發與驗收 →</a></footer>
+</main>
+</body>
+</html>

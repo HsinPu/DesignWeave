@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>從盤點到交付 · DesignWeave 整站換色</title>
+<meta name="description" content="先用六個原作驗證換色方法，通過後再分四批完成其餘 59 案。每批有獨立測試、撤回條件與英文提交。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="sites.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="整站換色規劃"><a href="index.html"><span>01</span>目標與範圍</a>
+<a href="architecture.html"><span>02</span>換色架構</a>
+<a href="coverage.html"><span>03</span>逐案清單</a>
+<a href="roadmap.html" aria-current="page"><span>04</span>開發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#schedule">五批完成 65 案</a>
+<a href="#phases">F0 至 F7 交付順序</a>
+<a href="#matrix">兩條驗收路徑與成本</a>
+<a href="#gates">放行條件與故障測試</a>
+<a href="#handoff">本機交付與回復</a></div>
+<a class="research" href="../../research/09-site-colors.md">實測盤點 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header><div class="meta"><span>04 / 04　SITE COLORS</span><time datetime="2026-12-15">2026.12.15</time></div>
+<h1>從盤點到交付</h1>
+<p class="intro">先用六個原作驗證換色方法，通過後再分四批完成其餘 59 案。每批有獨立測試、撤回條件與英文提交。</p>
+<div class="status"><b>規劃中 · 尚未實作</b><a href="../../../README.zh-TW.md">現況 1.18.0</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a><a href="../colors/index.html">配色系統</a></div></header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#schedule">五批完成 65 案</a>
+<a href="#phases">F0 至 F7 交付順序</a>
+<a href="#matrix">兩條驗收路徑與成本</a>
+<a href="#gates">放行條件與故障測試</a>
+<a href="#handoff">本機交付與回復</a></nav></details>
+<section id="schedule">
+<h2><span>04.1</span>五批完成 65 案</h2>
+<p>F0、F1 先固定基線和驗證方式。F2 至 F6 依較難處理的情境分批，最後 F7 對正式產物總驗收。下表是各批全數通過後的目標，現在維持 16 個完整、65 個局部。</p>
+<table class="numbers schedule"><caption>補查頁已計入直達頁。每個案例只屬於一批。</caption><thead><tr><th scope="col">開發批次</th><th scope="col">新增案例</th><th scope="col">直達頁</th><th scope="col">操作狀態</th><th scope="col">補查頁</th><th scope="col">累計完整 / 局部</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="#f2">F2　六案先導</a></th><td data-label="新增案例">6</td><td data-label="直達頁">34</td><td data-label="操作狀態">33</td><td data-label="補查頁">14</td><td data-label="累計完整 / 局部">22 / 59</td></tr>
+<tr><th scope="row"><a href="#f3">F3　內容與影像</a></th><td data-label="新增案例">14</td><td data-label="直達頁">81</td><td data-label="操作狀態">61</td><td data-label="補查頁">23</td><td data-label="累計完整 / 局部">36 / 45</td></tr>
+<tr><th scope="row"><a href="#f4">F4　表單與交易</a></th><td data-label="新增案例">16</td><td data-label="直達頁">78</td><td data-label="操作狀態">89</td><td data-label="補查頁">26</td><td data-label="累計完整 / 局部">52 / 29</td></tr>
+<tr><th scope="row"><a href="#f5">F5　圖表與排程</a></th><td data-label="新增案例">17</td><td data-label="直達頁">72</td><td data-label="操作狀態">71</td><td data-label="補查頁">13</td><td data-label="累計完整 / 局部">69 / 12</td></tr>
+<tr><th scope="row"><a href="#f6">F6　影音與編輯器</a></th><td data-label="新增案例">12</td><td data-label="直達頁">48</td><td data-label="操作狀態">58</td><td data-label="補查頁">7</td><td data-label="累計完整 / 局部">81 / 0</td></tr>
+<tr><th scope="row">合計</th><td data-label="新增案例">65</td><td data-label="直達頁">313</td><td data-label="操作狀態">312</td><td data-label="補查頁">83</td><td data-label="累計完整 / 局部">81 / 0</td></tr>
+</tbody></table>
+<h3>為什麼先做這六案</h3>
+<table><thead><tr><th scope="col">先導案例</th><th scope="col">最容易漏掉的地方</th><th scope="col">通過後可沿用的做法</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="coverage.html#case-chroma">Chroma</a></th><td data-label="最容易漏掉的地方">調色滑桿與畫面內容同時出現在工作區。</td><td data-label="通過後可沿用的做法">把介面與畫面分區，比對影格內部和比較線兩側。</td></tr>
+<tr><th scope="row"><a href="coverage.html#case-claims">簽閱</a></th><td data-label="最容易漏掉的地方">退件、撤銷後新建的標記，及歷程、預算與規則頁。</td><td data-label="通過後可沿用的做法">以文字和角色雙重驗證狀態，檢查重繪後的新節點。</td></tr>
+<tr><th scope="row"><a href="coverage.html#case-relay">Relay</a></th><td data-label="最容易漏掉的地方">從官網進入工作區後，導覽、表單、卡片及清單共用部分樣式。</td><td data-label="通過後可沿用的做法">分別核對路由與操作，確認新任務沒有被覆寫。</td></tr>
+<tr><th scope="row"><a href="coverage.html#case-signal">Signal</a></th><td data-label="最容易漏掉的地方">趨勢、漏斗和圖例會隨資料切換。</td><td data-label="通過後可沿用的做法">檢查圖表配色和資料對應。切色不能改變統計口徑。</td></tr>
+<tr><th scope="row"><a href="coverage.html#case-foldform">Foldform</a></th><td data-label="最容易漏掉的地方">問卷預覽有自己的主題。</td><td data-label="通過後可沿用的做法">編輯器與使用者內容各自保留色彩控制權。</td></tr>
+<tr><th scope="row"><a href="coverage.html#case-folio">島的側影</a></th><td data-label="最容易漏掉的地方">缺圖替代文字、彈窗、版畫及列印委託單。</td><td data-label="通過後可沿用的做法">根層六個常用變數全缺時逐區對照，驗證關閉後的焦點和紙面。</td></tr>
+</tbody></table>
+</section>
+<section id="phases">
+<h2><span>04.2</span>F0 至 F7 交付順序</h2>
+<p>以下各階段都還沒開始。每一階段驗收後獨立在本機提交，標題和內文使用英文。未通過時先修正本階段，保持上一批可用的對照和證據。</p>
+<div class="stage" id="f0">
+<h3><span>F0</span>盤點與基線</h3>
+<p>固定 1.18.0 的案例、對照、配色、原作與環境摘要。重跑本次盤點，從執行後的頁面建立正式清冊。先抽查 83 個原操作測點未停留的頁面。</p>
+<p><b>完成條件</b>　來源、核准紀錄及摘要逐案一致。65 案、313 頁、312 個狀態與 16 案回歸名單皆無重複或缺漏。任何差異須有版本和原因。</p>
+<p class="commit">建議提交　<code lang="en">test: freeze the site and state inventory for theme coverage</code></p>
+</div>
+<div class="stage" id="f1">
+<h3><span>F1</span>對照規則與驗證工具</h3>
+<p>建立隔離候選建置、逐案清冊、頁面與狀態檢查、錯誤樣本，以及第二版證據檔的讀取和驗證。先測舊版相容和還原。</p>
+<p><b>完成條件</b>　第一版結果不變。植入的漏色、改圖、失焦、過期證據和缺格都會被攔住。第二版能在容量上限內精確還原每個通過組合。</p>
+<p class="commit">建議提交　<code lang="en">feat: validate full-site theme candidates and versioned evidence</code></p>
+</div>
+<div class="stage" id="f2">
+<h3><span>F2</span>六案先導</h3>
+<p>用六個案例確認多種換色方式能共存。先以各案的兩套樣本快速檢查，再按系列挑選，最後跑滿 120 套。 <a href="coverage.html#f2">查看本批</a></p>
+<p><b>完成條件</b>　先導案例各有一份原色、亮色、深色與還原畫面對照，通過全部頁面及操作驗收。任何一案需擴大保護區才能過關時，回到 F1。</p>
+<p class="commit">建議提交　<code lang="en">feat: support full-site themes in six pilot sites</code></p>
+</div>
+<div class="stage" id="f3">
+<h3><span>F3</span>內容與影像</h3>
+<p>處理企業形象、圖片、作品與閱讀。區分文字襯底、內容圖、導覽與互動層。優先核對動態產生的產品和書籍內頁。 <a href="coverage.html#f3">查看本批</a></p>
+<p><b>完成條件</b>　逐頁檢查文字覆圖、圖說、放大與手機選單。原圖、選頁、收藏與合作表單帶入內容一致。</p>
+<p class="commit">建議提交　<code lang="en">feat: theme editorial sites and media-rich portfolios</code></p>
+</div>
+<div class="stage" id="f4">
+<h3><span>F4</span>表單與交易</h3>
+<p>處理金額、庫存、座位、申請、核對及帳號設定。用同一筆資料驗證成功、失敗、修正和回上一步。 <a href="coverage.html#f4">查看本批</a></p>
+<p><b>完成條件</b>　驗證提示、停用和選取狀態可辨識。切色不會重送、改變價格或庫存、清空欄位或使焦點移位。</p>
+<p class="commit">建議提交　<code lang="en">feat: theme forms and transaction workflows</code></p>
+</div>
+<div class="stage" id="f5">
+<h3><span>F5</span>圖表與排程</h3>
+<p>處理圖表、日曆、時段、流程圖、地圖和量測結果。依資料意義對照顏色與圖例。 <a href="coverage.html#f5">查看本批</a></p>
+<p><b>完成條件</b>　同一輸入下核對資料、時間、順序、單位、空值和圖形幾何。重疊、超額與選取都有額外的文字或圖形提示。</p>
+<p class="commit">建議提交　<code lang="en">feat: theme charts, schedules and data workspaces</code></p>
+</div>
+<div class="stage" id="f6">
+<h3><span>F6</span>影音與編輯器</h3>
+<p>處理影音、片段、字幕、燈光、筆記與使用者色彩。逐案區分介面、作品與匯出內容。 <a href="coverage.html#f6">查看本批</a></p>
+<p><b>完成條件</b>　固定輸入後讀回可匯出的檔案。比較影格內部、片段時間、音訊聲道、字幕及紙張色。切換模式後能繼續編輯。</p>
+<p class="commit">建議提交　<code lang="en">feat: theme editing tools while preserving authored content</code></p>
+</div>
+<div class="stage" id="f7">
+<h3><span>F7</span>回歸與交付</h3>
+<p>在最終預覽上完整重跑 81 案。封存可查證據、產生繁中與英文說明，測試離線、安裝、升級、降回舊版及移除。</p>
+<p><b>完成條件</b>　所有分片與最終建置相符。局部 0、待人工判定 0、失敗 0、漏測 0。已確認的原生限制有明細且查詢排除。乾淨重建與回復都成功後才本機交付。</p>
+<p class="commit">建議提交　<code lang="en">release: verify full-site color support across all 81 sites</code></p>
+</div>
+</section>
+<section id="matrix">
+<h2><span>04.3</span>兩條驗收路徑與成本</h2>
+<p>固定 Chromium、繁中、台北時區、1 倍像素與減少動態效果。每個測點用 1440 × 900 和 390 × 844，各測亮、暗兩種模式與 120 套配色，共 480 格。原色參考、還原、鍵盤與額外互動另記。</p>
+<table class="numbers"><caption>規劃量，尚未執行。兩種路徑可能落到相同畫面，合計表示檢查工作量。</caption><thead><tr><th scope="col">範圍</th><th scope="col">測點</th><th scope="col">直達頁檢查格</th><th scope="col">操作檢查格</th><th scope="col">合計</th></tr></thead>
+<tbody>
+<tr><th scope="row">新增 65 案</th><td data-label="測點">313 頁 · 312 個狀態</td><td data-label="直達頁檢查格">150,240</td><td data-label="操作檢查格">149,760</td><td data-label="合計">300,000</td></tr>
+<tr><th scope="row">既有 16 案</th><td data-label="測點">69 頁 · 79 個狀態</td><td data-label="直達頁檢查格">33,120</td><td data-label="操作檢查格">37,920</td><td data-label="合計">71,040</td></tr>
+<tr><th scope="row">全部 81 案</th><td data-label="測點">382 頁 · 391 個狀態</td><td data-label="直達頁檢查格">183,360</td><td data-label="操作檢查格">187,680</td><td data-label="合計">371,040</td></tr>
+</tbody></table>
+<ol class="steps">
+<li><b>先小後大。</b> 先用對照檔指定的兩套跑所有測點，再按固定規則挑每系列一套。前兩輪用來早點發現缺漏，最後一輪仍跑全部 120 套。重疊的格只計一次。</li>
+<li><b>逐頁直達。</b> 從乾淨狀態開啟網址片段，確認唯一可見頁面。檢查導覽、背景、主區、頁尾、文字與組件。對每案的手機選單另做開啟、鍵盤移動、關閉和焦點返回。</li>
+<li><b>逐步操作。</b> 按照原案例步驟，在每個狀態先通過原斷言，再測套色與還原。另以已套色的狀態進入下一頁、建立新內容、開關浮層、返回並重新整理，檢查重繪後的外觀與資料。</li>
+<li><b>控制執行成本。</b> 以案例和裝置切成 162 組工作，再按頁面或狀態分段。只在能證明還原相同的條件下重用頁面，否則隔離重跑。F2 量測每格時間、尖峰記憶體、磁碟與人工查核量，據此調整並行數。</li>
+<li><b>收齊再結算。</b> 先建預期鍵集合。重跑須比對建置摘要，崩潰或缺片標為未測。拒絕重複、缺漏、跨版與不明測點。失敗、人工和原生例外都保留可追查的環境及證據。</li>
+</ol>
+<p class="note">上一輪 8,848 格是 1.18.0 操作矩陣的抽驗。它與新規劃的 371,040 格口徑不同，不能直接扣掉。<a href="../../research/09-site-colors.md">查舊版數據</a>。</p>
+</section>
+<section id="gates">
+<h2><span>04.4</span>放行條件與故障測試</h2>
+<table><thead><tr><th scope="col">檢查</th><th scope="col">必須成立</th><th scope="col">故意製造的錯誤</th></tr></thead>
+<tbody>
+<tr><th scope="row">覆蓋</th><td data-label="必須成立">逐頁、逐狀態都有可見測點，命中數和預期角色吻合。保護區有對象、理由和證據。</td><td data-label="故意製造的錯誤">移除內頁、保留原色背景、改掉選擇器、讓動態卡片回復硬編碼顏色，均須攔下。</td></tr>
+<tr><th scope="row">可讀性</th><td data-label="必須成立">沿用<a href="../colors/roadmap.html#quality">配色判定</a>，一般文字與提示至少 4.5∶1，符合大型文字定義才可用 3∶1。必要圖形、控制邊界和焦點依相鄰底色檢查 3∶1。以未捨入數值判斷。</td><td data-label="故意製造的錯誤">植入白底淺灰字、同色焦點、看不見的圖示、只靠顏色表示錯誤。透明、覆圖或漸層無法可靠取樣時轉人工。</td></tr>
+<tr><th scope="row">操作與版面</th><td data-label="必須成立">重播原斷言，核對網址、捲動、選取、焦點、內容、幾何、截斷與新增水平溢出。功能正常，且可回原色。</td><td data-label="故意製造的錯誤">切色時重載頁面、重複新增、重設選取、誤關閉彈窗、使選單失焦或在還原後留下樣式。</td></tr>
+<tr><th scope="row">作品保護</th><td data-label="必須成立">固定相同素材與時間點，先核對位置尺寸，再比較影像範圍內的像素或內容摘要。必要時遮掉已說明的介面疊層。</td><td data-label="故意製造的錯誤">把影片區或原圖整片染色，改變字幕時間或音訊聲道，以及用保護整個 main 的方式跳過檢查。</td></tr>
+<tr><th scope="row">證據可靠性</th><td data-label="必須成立">通過、失敗、未測、待人工、確認限制分開計。每個通過格要有命中、角色、比值及實際模式。</td><td data-label="故意製造的錯誤">漏一格、重複一格、變更摘要、交換明暗、把未測或人工例外塞進已驗證結果。</td></tr>
+</tbody></table>
+<h3>人工審查與已知例外</h3>
+<p>每案至少選逐案清單標示的優先狀態。固定一套代表配色，在兩個尺寸檢查原色、亮色、深色和還原，新增案例至少保留 520 張對照圖。所有失敗、複雜背景、原生衝突和保護邊界另留局部證據。正常格保留數值與摘要，避免產生數十萬張無法審閱的圖片。</p>
+<p>人工審查記錄條件、理由與判定。可修正者修正後重跑，不明者阻擋晉級。若是原生狀態強制深色，例如 Filters 的 dark 狀態，記下實際模式和受限組合，不能算亮色通過。人工說明與原生限制不自動進入已驗證查詢。</p>
+</section>
+<section id="handoff">
+<h2><span>04.5</span>本機交付與回復</h2>
+<p>自動化命令分兩類。下列為目前可用的基線檢查。完整逐頁矩陣、候選編譯、分片合併與新版證據檔仍待 F1 開發，現有 C6 命令只涵蓋原先的抽驗。</p>
+<pre><code>npm run colors:baseline
+npm run check:catalog
+npm run check:colors
+npm run check:previews
+npm run colors:preview
+npm run test:colors
+npm run test:color-special
+npm run test:color-interactions
+npm run colors:matrix
+npm run check:color-evidence</code></pre>
+<ul>
+<li>在獨立乾淨目錄重建。核對版本、撤回紀錄、原作、縮圖和 Skill 索引。重跑搜尋固定題，保留原來未命中的題目，驗證錯誤保護條件不會被放寬。</li>
+<li>核准後再封存和驗證。保留三個標準包與選用的離線配色包，分別核對清單及 SHA-256。精簡 Skill 不含整站、測試答案或原始截圖。</li>
+<li>以 <code>npm test</code>、<code>npm run check:host</code>、<code>npm run test:release</code> 和配色包驗收檢查重新安裝與交付。從可信的 1.18.0 開始升級，驗證舊網址、損壞阻擋、回復及移除後保留使用者檔案。</li>
+<li>依實際功能變更遵守專案版本規則。同步更新兩版 README、DESIGN、變更紀錄、支援範圍和例外。原始截圖與失敗追蹤檔留在本機，只提交去識別摘要。推送與公開發布另行決定。</li>
+</ul>
+<p class="note">目前交付到規劃為止。開發的第一步是 F0 固定可重跑的正式基線，請從<a href="#f0">第一階段</a>對照<a href="coverage.html">全案清單</a>。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="index.html">目標與範圍 →</a></footer>
+</main>
+</body>
+</html>
