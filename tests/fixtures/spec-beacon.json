@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "id": "beacon-replay",
+  "title": "Beacon · 多機監控操作實測",
+  "version": "0.1.0",
+  "phase": "review",
+  "layout": "SP-07",
+  "theme": "light",
+  "summary": "查驗本機示範站的主機篩選、趨勢、確認筆數與下次取樣。使用模擬資料，沒有連接實際主機。",
+  "goals": [
+    "逐項查驗篩選和更新後的文字與數量。"
+  ],
+  "audience": [
+    "測試人員",
+    "介面開發者"
+  ],
+  "exclusions": [
+    "真實事件送達、主機指標與多人交班均未涵蓋。"
+  ],
+  "questions": [],
+  "architecture": [],
+  "entities": [],
+  "milestones": [],
+  "changes": [
+    {
+      "version": "0.1.0",
+      "note": "以既有 Beacon 測試腳本建立兩種寬度的操作證據。"
+    }
+  ],
+  "screens": [
+    {
+      "id": "UI-01",
+      "title": "監控牆",
+      "detail": "使用本機固定樣本。",
+      "regions": [
+        "主機清單",
+        "趨勢與事件",
+        "取樣時間"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "FL-01",
+      "title": "異常排查",
+      "steps": [
+        {
+          "from": "總覽",
+          "event": "篩選主機",
+          "to": "兩筆主機"
+        },
+        {
+          "from": "兩筆主機",
+          "event": "開啟 db-tpe-01",
+          "to": "趨勢"
+        },
+        {
+          "from": "趨勢",
+          "event": "前往事件並確認一筆",
+          "to": "待確認兩筆"
+        },
+        {
+          "from": "事件",
+          "event": "回總覽切換下筆取樣",
+          "to": "17:20 取樣"
+        }
+      ]
+    }
+  ],
+  "api": [],
+  "requirements": [
+    {
+      "id": "FR-01",
+      "title": "依序查驗主機與事件",
+      "rule": "篩選後應有兩台主機，開啟指定主機須顯示四張圖。確認一筆後待確認剩下兩筆，下一次取樣顯示 17:20。",
+      "priority": "P0",
+      "screen": "UI-01",
+      "basis": "examples/beacon/check.json 的 beacon 情境與斷言。"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC-01",
+      "requirements": [
+        "FR-01"
+      ],
+      "given": "載入 Beacon 的本機範例。",
+      "when": "篩選、開啟 db-tpe-01、前往事件確認一筆，回首頁切到下次取樣。",
+      "then": "依序確認兩台主機、db-tpe-01 標題、四張圖、待確認 2 筆及 17:20 取樣。",
+      "test": "beacon"
+    }
+  ],
+  "references": [
+    {
+      "caseId": "beacon",
+      "state": "host-ack",
+      "version": "1.0.0",
+      "reason": "識別確認一筆事件的畫面。實際測點以隨附測試腳本為準。"
+    }
+  ],
+  "palette": {
+    "id": "deep-tide",
+    "version": "1.0.0"
+  }
+}

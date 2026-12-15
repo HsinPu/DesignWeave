@@ -4,7 +4,7 @@ import {ensure,json} from './spec-model.mjs'
 import {initSpec} from './spec-context.mjs'
 import {findLayouts,gallery} from './spec-gallery.mjs'
 import {examples} from './spec-render.mjs'
-import {createProject,checkProject,fromFile,build,update} from './spec-project.mjs'
+import {createProject,checkProject,fromFile,build,update,verify} from './spec-project.mjs'
 
 const usage=`Usage: node spec.mjs
   list [search terms]
@@ -13,8 +13,9 @@ const usage=`Usage: node spec.mjs
   init NEW-DIR [--id SLUG] [--title TITLE] [--layout SP-07] [--theme light|dark]
        [--case CASE:STATE ...] [--palette PALETTE]
   create SOURCE.json NEW-DIR
-  build DIR
-  check DIR
+  build DIR [--detach-evidence]
+  check DIR [--plan PLAN.json]
+  verify DIR PLAN.json [--baseline CAPTURE-DIR]
   update DIR SOURCE.json [--apply]`
 
 function options(args){
@@ -34,8 +35,9 @@ export async function main([op,...args]){
   if(op==='list')return findLayouts(args.join(' '))
   if(op==='init'&&args.length)return createProject(args[0],await initSpec(options(args.slice(1))))
   if(op==='create'&&args.length===2)return createProject(args[1],await fromFile(args[0]))
-  if(op==='build'&&args.length===1)return build(args[0])
-  if(op==='check'&&args.length===1)return checkProject(args[0])
+  if(op==='build'&&(args.length===1||args.length===2&&args[1]==='--detach-evidence'))return build(args[0],args.length===2)
+  if(op==='check'&&(args.length===1||args.length===3&&args[1]==='--plan'))return checkProject(args[0],args[2])
+  if(op==='verify'&&(args.length===2||args.length===4&&args[2]==='--baseline'))return verify(args[0],args[1],args[3])
   if(op==='update'&&(args.length===2||args.length===3&&args[2]==='--apply'))
     return update(args[0],args[1],args.length===3)
   if(op==='gallery'&&(args.length===1||args.length===2&&args[1]==='--screenshots'))
@@ -50,6 +52,7 @@ export async function main([op,...args]){
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
   try{
     const result=await main(process.argv.slice(2))
+    if(result.status)process.exitCode={passed:0,failed:1,unverified:2}[result.status]
     process.stdout.write(result.usage?result.usage+'\n':json(result))
   }catch(e){console.error('Spec: '+e.message);process.exitCode=2}
 }
