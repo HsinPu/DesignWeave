@@ -51,6 +51,11 @@ html[data-dw-theme][data-dw-site=cuecast] :is(#from,#to){background:#10161b}
 html[data-dw-theme][data-dw-site=cuecast] nav :is([aria-current],a:hover){color:var(--dw-text-link)}
 html[data-dw-theme][data-dw-site=portal] #who{border-color:var(--dw-border-control)}
 html[data-dw-theme][data-dw-tier=full] :is(select,input,textarea):disabled{opacity:1!important;color:var(--dw-action-on-disabled)!important;background-color:var(--dw-action-disabled)!important}
+/* The mobile photo ends at 72%. Preserve the entire image and mask above
+   this edge, then fade the remaining space into the selected page color. */
+@media (max-width:760px){
+  html[data-dw-theme][data-dw-site=brine][data-dw-tier=full] .wave::after{content:"";position:absolute;inset:72% 0 0;z-index:-1;background:linear-gradient(transparent,var(--dw-surface-page) 90%)}
+}
 /* Dates use a transparent native radio filling the label. Its visible label carries the state. */
 html[data-dw-theme][data-dw-site=exhibition][data-dw-tier=full] .dates input:disabled{opacity:0!important}
 html[data-dw-theme][data-dw-site=exhibition] .dates label:has(:focus-visible){outline-color:var(--dw-focus-outer)!important;box-shadow:0 0 0 3px var(--dw-surface-page)!important}

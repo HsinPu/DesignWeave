@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "caseId": "daymark",
+  "caseVersion": "1.0.0",
+  "source": "331250f89d1ec71cadb476e7f5f4701feae6586367103bfb406de6bcb56b9959",
+  "bindingHash": "e05125a7625335bb9bde135b8ec04de5e79363c974f8146b02257bc287285848",
+  "phase": "F5",
+  "priority": "time-clash",
+  "routes": [
+    "home",
+    "edit",
+    "review",
+    "published"
+  ],
+  "states": {
+    "start": "home",
+    "time-clash": "edit",
+    "schedule-draft": "home",
+    "schedule-review": "review",
+    "schedule-live": "published"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"edit\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/edit",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"review\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/review",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"published\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/published",
+      "count": 1
+    },
+    {
+      "selector": "#availability.bad",
+      "property": "color",
+      "role": "status.danger.fg",
+      "when": "state/time-clash",
+      "count": 1
+    },
+    {
+      "selector": ".event.r0",
+      "property": "color",
+      "role": "status.warning.fg",
+      "when": "route/home",
+      "count": "positive"
+    },
+    {
+      "selector": ".board",
+      "property": "backgroundColor",
+      "role": "surface.raised",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {},
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "elevation": [
+      ".board"
+    ]
+  }
+}

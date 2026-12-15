@@ -3,7 +3,7 @@
   "caseId": "wild-coast",
   "caseVersion": "1.0.0",
   "source": "c19bb97035fa452868fb987928bbef835d53f4a11d990dc7eab5d5a453f8bb93",
-  "bindingVersion": "1.0.0",
+  "bindingVersion": "1.1.0",
   "states": [
     "start",
     "empty",
@@ -11,24 +11,186 @@
     "itinerary",
     "kit"
   ],
-  "tier": "partial",
-  "scope": "健行安排的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "tier": "full",
+  "scope": "步道索引、篩選、三條高度剖面、行程排序、裝備與手記。保留海岸與旅行照片。",
   "protected": [
-    "img",
-    "video",
-    "canvas",
-    ".plate"
+    "img,.plate"
   ],
   "anchors": [
     {
       "selector": "main",
       "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "count": 1
     }
   ],
-  "variables": {},
+  "variables": {
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body"
+  },
   "components": [
     {
-      "selector": ".go",
+      "selector": ":root",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "body",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-page]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "header",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "[data-nav]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-nav] a[aria-current],[data-nav] a:hover",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": "button[data-menu]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "footer",
+      "style": {
+        "color": "text.muted",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body",
+        "border-color": "border.control",
+        "caret-color": "text.link"
+      }
+    },
+    {
+      "selector": "input,progress,meter",
+      "style": {
+        "accent-color": "action.fill"
+      }
+    },
+    {
+      "selector": "input[type=checkbox],input[type=radio],input[type=range],input[type=color]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button",
+      "style": {
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button[aria-pressed=\"true\"]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".brand svg,h1 span,nav a:hover,footer a:first-child,.route b",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": ".planner span,.go[aria-pressed=true],#kit label:has(:checked)",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".lead,.low,.field,#totals",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": ".lead i",
+      "style": {
+        "background-color": "chart.cat.1"
+      }
+    },
+    {
+      "selector": "footer",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.muted",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": ".card .caps,.note",
+      "style": {
+        "color": "text.muted"
+      }
+    },
+    {
+      "selector": ".card:hover h3 span",
+      "style": {
+        "background-color": "surface.selected"
+      }
+    },
+    {
+      "selector": ".profile path",
+      "style": {
+        "stroke": "border.control"
+      }
+    },
+    {
+      "selector": ".profile polygon",
+      "style": {
+        "fill": "surface.selected"
+      }
+    },
+    {
+      "selector": ".profile polyline",
+      "style": {
+        "stroke": "chart.cat.1"
+      }
+    },
+    {
+      "selector": ".go:not([aria-pressed=true])",
       "style": {
         "background-color": "action.fill",
         "color": "action.on-fill",
@@ -36,30 +198,19 @@
       }
     },
     {
-      "selector": ":is(.go):hover",
+      "selector": ":is(.go:not([aria-pressed=true])):hover",
       "style": {
-        "background-color": "action.hover"
+        "background-color": "action.hover",
+        "color": "action.on-fill",
+        "border-color": "action.hover"
       }
     },
     {
-      "selector": ":is(.go):active",
+      "selector": ":is(.go:not([aria-pressed=true])):active",
       "style": {
-        "background-color": "action.pressed"
-      }
-    },
-    {
-      "selector": ":is(.go):disabled",
-      "style": {
-        "background-color": "action.disabled",
-        "color": "action.on-disabled"
-      }
-    },
-    {
-      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
-      "style": {
-        "background-color": "surface.panel",
-        "border-color": "border.control",
-        "color": "text.body"
+        "background-color": "action.pressed",
+        "color": "action.on-fill",
+        "border-color": "action.pressed"
       }
     }
   ],

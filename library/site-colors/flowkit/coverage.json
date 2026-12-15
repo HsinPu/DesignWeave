@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "caseId": "flowkit",
+  "caseVersion": "1.0.0",
+  "source": "9fb2fe4ca2e8e941445afba43d47202e00a8f05aa47315d4d3fa69cfe22baa42",
+  "bindingHash": "c3cf029a87c17c3b0fd08e9db8080f62867055118b6ae549605935a3ae098406",
+  "phase": "F5",
+  "priority": "flow-history",
+  "routes": [
+    "home",
+    "rules",
+    "simulate",
+    "runs"
+  ],
+  "states": {
+    "start": "home",
+    "flow-gate": "rules",
+    "flow-run": "simulate",
+    "flow-history": "runs"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"rules\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/rules",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"simulate\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/simulate",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"runs\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/runs",
+      "count": 1
+    },
+    {
+      "selector": "#log details:first-child summary",
+      "property": "color",
+      "role": "text.link",
+      "when": "state/flow-history",
+      "count": 1
+    },
+    {
+      "selector": ".graph",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {},
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "surface": [
+      ".graph"
+    ],
+    "elevation": [
+      ".graph"
+    ]
+  }
+}

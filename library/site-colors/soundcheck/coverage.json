@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "caseId": "soundcheck",
+  "caseVersion": "1.0.0",
+  "source": "fa91221bb878a03f0aa9d0438bf3998e5cab1439131180e063b62b6da7096078",
+  "bindingHash": "bd24835b25de2a3144b8a6c959b78c6e95122283565d1cf03a910050a6ef34ea",
+  "phase": "F5",
+  "priority": "gig-clock",
+  "routes": [
+    "home",
+    "artists",
+    "stage",
+    "playlist"
+  ],
+  "states": {
+    "start": "home",
+    "gig-filter": "artists",
+    "gig-clock": "stage",
+    "gig-follow": "playlist"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"artists\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/artists",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"stage\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/stage",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"playlist\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/playlist",
+      "count": 1
+    },
+    {
+      "selector": "#who",
+      "property": "color",
+      "role": "text.link",
+      "when": "state/gig-clock",
+      "count": 1
+    },
+    {
+      "selector": ".screen",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "state/gig-clock",
+      "count": 1
+    },
+    {
+      "selector": ".poster",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    ".fan": "音樂夜扇形印刷圖案的顏色和旋轉角度。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]",
+      "[aria-pressed=true]:not(.cta)"
+    ],
+    "surface": [
+      "h1"
+    ]
+  }
+}

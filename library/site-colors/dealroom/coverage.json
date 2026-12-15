@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "caseId": "dealroom",
+  "caseVersion": "1.0.0",
+  "source": "c6ee02980084264348536cab40db48cc86652241705f1da3d32535566d0a7d8b",
+  "bindingHash": "93e565ee2cc14a9ebd5482b9439d3bc971c015fc9735944755b4fce15d06f148",
+  "phase": "F5",
+  "priority": "deal-forecast",
+  "routes": [
+    "home",
+    "deals",
+    "detail",
+    "forecast"
+  ],
+  "states": {
+    "start": "home",
+    "deal-phase": "deals",
+    "deal-note": "detail",
+    "deal-forecast": "forecast"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"deals\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/deals",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"detail\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/detail",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"forecast\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/forecast",
+      "count": 1
+    },
+    {
+      "selector": "#summary .record:nth-child(3) strong",
+      "property": "color",
+      "role": "text.link",
+      "when": "state/deal-forecast",
+      "count": 1
+    },
+    {
+      "selector": "#steps a:last-child",
+      "property": "backgroundColor",
+      "role": "status.success.bg",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {},
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "surface": [
+      ".hero"
+    ],
+    "elevation": [
+      ".funnel"
+    ]
+  }
+}

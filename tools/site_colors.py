@@ -48,6 +48,16 @@ EFFECTS = {
     'caption': 'justify-self:start;box-shadow:0 0 0 clamp(10px,1.6vw,24px) var(--dw-surface-panel)!important',
     'mat': 'box-shadow:0 0 0 6px var(--dw-surface-panel)!important',
     'swatch': 'background-color:var(--t)!important',
+    # Dispatch labels name three fixed colors. Keep that code on the rim of
+    # each numbered pin, independently of its themed foreground and surface.
+    'route-code': 'border-color:var(--t)!important;box-shadow:0 0 0 2px var(--dw-surface-raised)!important',
+    'capacity': 'background-image:linear-gradient(90deg,var(--c) var(--pct),var(--dw-surface-page) var(--pct))!important',
+    'levels': 'background-image:repeating-linear-gradient(to top,var(--dw-border-subtle) 0 1px,transparent 1px 20%)!important',
+    'narrow': 'align-self:flex-start',
+    'slant': 'box-shadow:0 0 0 clamp(10px,1.6vw,24px) var(--dw-surface-panel),3vw 0 0 clamp(10px,1.6vw,24px) var(--dw-surface-panel)!important',
+    'daily': 'background-image:linear-gradient(90deg,var(--dw-chart-cat-1) var(--dw-portion),var(--dw-surface-page) 0)!important',
+    'goal': 'background-image:linear-gradient(90deg,var(--c) var(--dw-portion),var(--dw-surface-page) 0)!important',
+    'completion': 'background-image:conic-gradient(var(--dw-chart-cat-1) var(--level),var(--dw-surface-page) 0)!important',
     'ring': 'background-image:radial-gradient(circle closest-side,var(--dw-surface-panel) 86%,transparent 87%),conic-gradient(var(--dw-chart-cat-1) var(--amount),var(--dw-border-subtle) 0)!important',
     'divider': 'box-shadow:0 0 0 1px var(--dw-focus-outer)!important',
     'author-ink': 'color:var(--ink)!important',

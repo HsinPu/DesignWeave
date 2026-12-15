@@ -3,31 +3,183 @@
   "caseId": "arcspan",
   "caseVersion": "1.0.0",
   "source": "a44c043c7df51dc163ad97e0b49216b4be1e48c4ce68d232c24e0feb35e10db8",
-  "bindingVersion": "1.0.0",
+  "bindingVersion": "1.1.0",
   "states": [
     "start",
     "drawing-layer",
     "bridge-detail",
     "office-walk"
   ],
-  "tier": "partial",
-  "scope": "結構方案的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
-  "protected": [
-    "img",
-    "video",
-    "canvas",
-    ".plate"
-  ],
+  "tier": "full",
+  "scope": "橋梁立面、標註、剖面、導覽場次與參觀證。保留座標、縮放倍率與名額。",
+  "protected": [],
   "anchors": [
     {
       "selector": "main",
       "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "count": 1
     }
   ],
-  "variables": {},
+  "variables": {
+    "--bg": "surface.page",
+    "--panel": "surface.panel",
+    "--ink": "text.body",
+    "--muted": "text.muted",
+    "--line": "border.subtle",
+    "--accent": "text.link",
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body"
+  },
   "components": [
     {
-      "selector": ".cta,[data-print],main a[href=\"#walk\"]",
+      "selector": ":root",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "body",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-page]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "header",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "[data-nav]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-nav] a[aria-current],[data-nav] a:hover",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": "button[data-menu]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "footer",
+      "style": {
+        "color": "text.muted",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body",
+        "border-color": "border.control",
+        "caret-color": "text.link"
+      }
+    },
+    {
+      "selector": "input,progress,meter",
+      "style": {
+        "accent-color": "action.fill"
+      }
+    },
+    {
+      "selector": "input[type=checkbox],input[type=radio],input[type=range],input[type=color]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button",
+      "style": {
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button[aria-pressed=\"true\"]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".reading a",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": ".reading,.ticket,.zoom svg",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": ".reading p,.ticket p",
+      "style": {
+        "color": "text.muted"
+      }
+    },
+    {
+      "selector": ".drawing svg,#detail",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": ".drawing svg>g,#detail>g",
+      "style": {
+        "stroke": "text.body"
+      }
+    },
+    {
+      "selector": "#annotations",
+      "style": {
+        "stroke": "chart.cat.2"
+      }
+    },
+    {
+      "selector": "#annotations g",
+      "style": {
+        "fill": "text.link"
+      }
+    },
+    {
+      "selector": "#layer[aria-pressed=false],#parts [aria-pressed=false],#slots [aria-pressed=false]",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": ".cta,[data-print]",
       "style": {
         "background-color": "action.fill",
         "color": "action.on-fill",
@@ -35,30 +187,19 @@
       }
     },
     {
-      "selector": ":is(.cta,[data-print],main a[href=\"#walk\"]):hover",
+      "selector": ":is(.cta,[data-print]):hover",
       "style": {
-        "background-color": "action.hover"
+        "background-color": "action.hover",
+        "color": "action.on-fill",
+        "border-color": "action.hover"
       }
     },
     {
-      "selector": ":is(.cta,[data-print],main a[href=\"#walk\"]):active",
+      "selector": ":is(.cta,[data-print]):active",
       "style": {
-        "background-color": "action.pressed"
-      }
-    },
-    {
-      "selector": ":is(.cta,[data-print],main a[href=\"#walk\"]):disabled",
-      "style": {
-        "background-color": "action.disabled",
-        "color": "action.on-disabled"
-      }
-    },
-    {
-      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
-      "style": {
-        "background-color": "surface.panel",
-        "border-color": "border.control",
-        "color": "text.body"
+        "background-color": "action.pressed",
+        "color": "action.on-fill",
+        "border-color": "action.pressed"
       }
     }
   ],

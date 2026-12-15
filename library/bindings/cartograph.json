@@ -3,29 +3,235 @@
   "caseId": "cartograph",
   "caseVersion": "1.0.0",
   "source": "fa3aad3eb09568bf09d4756cb95a271f28aed38b7974035fc54d1c1a363a55f1",
-  "bindingVersion": "1.0.0",
+  "bindingVersion": "1.1.0",
   "states": [
     "start",
     "city-marker",
     "city-route",
     "city-card"
   ],
-  "tier": "partial",
-  "scope": "路線規劃的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
-  "protected": [
-    "img",
-    "video",
-    "canvas",
-    ".plate"
-  ],
+  "tier": "full",
+  "scope": "街區底圖、圖釘、路線、地點庫、停留時間和行程卡。保留點位、先後和步行時間。",
+  "protected": [],
   "anchors": [
     {
       "selector": "main",
       "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "count": 1
     }
   ],
-  "variables": {},
+  "variables": {
+    "--bg": "surface.page",
+    "--panel": "surface.panel",
+    "--ink": "text.body",
+    "--muted": "text.muted",
+    "--line": "border.subtle",
+    "--accent": "text.link",
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body"
+  },
   "components": [
+    {
+      "selector": ":root",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "body",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-page]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "header",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "[data-nav]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-nav] a[aria-current],[data-nav] a:hover",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": "button[data-menu]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "footer",
+      "style": {
+        "color": "text.muted",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body",
+        "border-color": "border.control",
+        "caret-color": "text.link"
+      }
+    },
+    {
+      "selector": "input,progress,meter",
+      "style": {
+        "accent-color": "action.fill"
+      }
+    },
+    {
+      "selector": "input[type=checkbox],input[type=radio],input[type=range],input[type=color]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button",
+      "style": {
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button[aria-pressed=\"true\"]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".map,.pin,#detail",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": ".compass,.legend",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": ".pin b,li span",
+      "style": {
+        "background-color": "status.info.bg",
+        "color": "status.info.fg",
+        "border-color": "status.info.mark"
+      }
+    },
+    {
+      "selector": ".pin.listed b",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": ".pin[aria-pressed=true]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "#blocks rect:first-child",
+      "style": {
+        "fill": "surface.raised"
+      }
+    },
+    {
+      "selector": "#blocks rect:nth-child(2)",
+      "style": {
+        "fill": "surface.page"
+      }
+    },
+    {
+      "selector": "#blocks path",
+      "style": {
+        "fill": "surface.panel"
+      }
+    },
+    {
+      "selector": ".map svg>g:first-of-type",
+      "style": {
+        "fill": "status.success.bg"
+      }
+    },
+    {
+      "selector": ".map svg>g:last-of-type",
+      "style": {
+        "fill": "status.success.mark"
+      }
+    },
+    {
+      "selector": ".map svg>g[stroke-width=\"16\"],.map svg>g[stroke-width=\"14\"]",
+      "style": {
+        "stroke": "surface.raised"
+      }
+    },
+    {
+      "selector": ".map svg>g[stroke-width=\"8\"]",
+      "style": {
+        "stroke": "status.warning.bg"
+      }
+    },
+    {
+      "selector": ".map svg>path[stroke-width=\"100\"]",
+      "style": {
+        "stroke": "status.offline.bg"
+      }
+    },
+    {
+      "selector": ".map svg>path[stroke-width=\"71\"]",
+      "style": {
+        "stroke": "status.info.bg"
+      }
+    },
+    {
+      "selector": "#trail",
+      "style": {
+        "stroke": "chart.cat.1"
+      }
+    },
+    {
+      "selector": "#order .row b",
+      "style": {
+        "color": "text.body"
+      }
+    },
     {
       "selector": ".cta",
       "style": {
@@ -37,28 +243,17 @@
     {
       "selector": ":is(.cta):hover",
       "style": {
-        "background-color": "action.hover"
+        "background-color": "action.hover",
+        "color": "action.on-fill",
+        "border-color": "action.hover"
       }
     },
     {
       "selector": ":is(.cta):active",
       "style": {
-        "background-color": "action.pressed"
-      }
-    },
-    {
-      "selector": ":is(.cta):disabled",
-      "style": {
-        "background-color": "action.disabled",
-        "color": "action.on-disabled"
-      }
-    },
-    {
-      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
-      "style": {
-        "background-color": "surface.panel",
-        "border-color": "border.control",
-        "color": "text.body"
+        "background-color": "action.pressed",
+        "color": "action.on-fill",
+        "border-color": "action.pressed"
       }
     }
   ],

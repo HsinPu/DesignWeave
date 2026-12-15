@@ -4,9 +4,9 @@
   "paletteHash": "bd852cec78c9c65d4c254ee9642cfc6965718200a1edb27b759406f7b7bd292b",
   "engineVersion": "1.0.0",
   "catalogVersion": "1.4.0",
-  "runtime": "674a58d268cf83afc260779607eb88d3342016d96c7b3919743eb2dbb6d7349c",
-  "runner": "cfbe721f14d2d76d6189a7ee3dd47282bb9181884472b4e337cf8e2b2f9bcd74",
-  "digest": "7611e9f54be6e8b9b0ce1e31c1a61d9c10aafa67ef1d0991109d5ed3748e5fea",
+  "runtime": "fa10d512c63679405d71af32e7076277e81f8ae2451e72d03676820836dee23d",
+  "runner": "7dd0104991869a0a9014e2a3fd521ecfeedb6feca3c785589ffc563e0f0c1c50",
+  "digest": "ab7a4bad0948a2c607794bfd6acd3ae1ff988ee8f2434c87798c33cfab7a9357",
   "environment": {
     "chromium": "156.0.8078.4",
     "platform": "win32",
@@ -26,36 +26,36 @@
     ]
   },
   "coverage": {
-    "full": 52,
-    "partial": 29,
-    "routes": 262,
-    "states": 262
+    "full": 69,
+    "partial": 12,
+    "routes": 334,
+    "states": 333
   },
   "possible": 371040,
-  "untested": 119520,
+  "untested": 50880,
   "stats": {
-    "total": 251520,
-    "passed": 251280,
+    "total": 320160,
+    "passed": 319920,
     "blocked": 240,
     "failed": 0,
     "manual": 0,
-    "pairs": 6927600
+    "pairs": 8907840
   },
   "route": {
-    "total": 125760,
-    "passed": 125760,
+    "total": 160320,
+    "passed": 160320,
     "blocked": 0,
     "failed": 0,
     "manual": 0,
-    "pairs": 2885040
+    "pairs": 3818880
   },
   "state": {
-    "total": 125760,
-    "passed": 125520,
+    "total": 159840,
+    "passed": 159600,
     "blocked": 240,
     "failed": 0,
     "manual": 0,
-    "pairs": 4042560
+    "pairs": 5088960
   },
   "detail": [
     {
@@ -104,6 +104,45 @@
       }
     },
     {
+      "id": "arcspan",
+      "version": "1.0.0",
+      "source": "a44c043c7df51dc163ad97e0b49216b4be1e48c4ce68d232c24e0feb35e10db8",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "f4580791d6b9120cdc59b038a11b9b96a4b0a047a101669063a27331c853d382",
+      "coverageHash": "22893789932e142e64e2ed1bf1cac59c78cb95354738b01eabc121ad6eadf2df",
+      "states": [
+        "start",
+        "drawing-layer",
+        "bridge-detail",
+        "office-walk"
+      ],
+      "scope": "橋梁立面、標註、剖面、導覽場次與參觀證。保留座標、縮放倍率與名額。",
+      "routes": [
+        "home",
+        "study",
+        "walk",
+        "pass"
+      ],
+      "phase": "F5",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 30480
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 29280
+      }
+    },
+    {
       "id": "beacon",
       "version": "1.0.0",
       "source": "a8579e7c4094c4db89c2d7e1253750075ea028068e8ccb28d6e98ff2a34b4f60",
@@ -141,6 +180,84 @@
         "failed": 0,
         "manual": 0,
         "pairs": 133440
+      }
+    },
+    {
+      "id": "brine",
+      "version": "1.0.0",
+      "source": "dc0b38f339996b4cb5242dd8c98425c0c2fc202af9c18125658e9480bd4b5c51",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "b8e78b922c4b65b2352b1c76c65573c883cc6048734402a41f31d12ea74f1da1",
+      "coverageHash": "ba94cabf7779382c7bb70eca5c40b55dc4ab1a0e56a6cb4ba5c0a7304a0c5350",
+      "states": [
+        "start",
+        "surf-tide",
+        "surf-lesson",
+        "surf-day"
+      ],
+      "scope": "海岸封面、潮位曲線、日期、課程與行前清單。保留衝浪攝影與原始浪高資料。",
+      "routes": [
+        "home",
+        "conditions",
+        "lessons",
+        "plan"
+      ],
+      "phase": "F5",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 33120
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 33120
+      }
+    },
+    {
+      "id": "cartograph",
+      "version": "1.0.0",
+      "source": "fa3aad3eb09568bf09d4756cb95a271f28aed38b7974035fc54d1c1a363a55f1",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "39f741d94c343b1b3fce3776f18afc1f31bdf6698c801c41296cb6e20457b4f9",
+      "coverageHash": "bba234aaf3ddde8718ae94eb5ccd84b6a28cf856c42fb7458c8fa0dbf58994d3",
+      "states": [
+        "start",
+        "city-marker",
+        "city-route",
+        "city-card"
+      ],
+      "scope": "街區底圖、圖釘、路線、地點庫、停留時間和行程卡。保留點位、先後和步行時間。",
+      "routes": [
+        "home",
+        "places",
+        "route",
+        "guide"
+      ],
+      "phase": "F5",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 57120
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 60960
       }
     },
     {
@@ -424,6 +541,46 @@
       }
     },
     {
+      "id": "daymark",
+      "version": "1.0.0",
+      "source": "331250f89d1ec71cadb476e7f5f4701feae6586367103bfb406de6bcb56b9959",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "e05125a7625335bb9bde135b8ec04de5e79363c974f8146b02257bc287285848",
+      "coverageHash": "b9b19dcd9c8166aa9cf3c6084c45f136537cd0f8f6f903f1d731084403ce5efe",
+      "states": [
+        "start",
+        "time-clash",
+        "schedule-draft",
+        "schedule-review",
+        "schedule-live"
+      ],
+      "scope": "月曆、五日欄、場地色條、衝突提示、預約編輯與發布版本。保留同時段分欄及草稿虛線。",
+      "routes": [
+        "home",
+        "edit",
+        "review",
+        "published"
+      ],
+      "phase": "F5",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 74400
+      },
+      "state": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 120000
+      }
+    },
+    {
       "id": "daypost",
       "version": "1.0.1",
       "source": "0e2cb892a1602fc3b8487fddae34dcf9a51cb8446e04d468db98db89bbce79b1",
@@ -460,6 +617,45 @@
         "failed": 0,
         "manual": 0,
         "pairs": 28320
+      }
+    },
+    {
+      "id": "dealroom",
+      "version": "1.0.0",
+      "source": "c6ee02980084264348536cab40db48cc86652241705f1da3d32535566d0a7d8b",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "93e565ee2cc14a9ebd5482b9439d3bc971c015fc9735944755b4fce15d06f148",
+      "coverageHash": "4caafabac99d2f8cb326ce4b50c493c48b872dea132403c84d04b3842486adb5",
+      "states": [
+        "start",
+        "deal-phase",
+        "deal-note",
+        "deal-forecast"
+      ],
+      "scope": "商機漏斗、篩選、紀錄編輯及分階段加權預測。金額、機率與標籤保持一致。",
+      "routes": [
+        "home",
+        "deals",
+        "detail",
+        "forecast"
+      ],
+      "phase": "F5",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 55680
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 44640
       }
     },
     {
@@ -500,6 +696,45 @@
         "failed": 0,
         "manual": 0,
         "pairs": 72720
+      }
+    },
+    {
+      "id": "dispatch",
+      "version": "1.0.0",
+      "source": "df2f8b954922051b9b9cb3187dda5f3c53f540d3b77417f19d43daeb3961c9f6",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "e83f44b55578d7ac937e35029e8e2c5e10150e4105849ae88943203d37402feb",
+      "coverageHash": "f6a40808a776502b4cbb4ba8d9e7951b5a60bdc2e79b9594db74e2f4b72d4ac9",
+      "states": [
+        "start",
+        "delivery-limit",
+        "delivery-assign",
+        "delivery-run"
+      ],
+      "scope": "街區、站點、車輛負載和出車表。車號、貨量及站點外圈的橘藍綠識別與圖例一致。",
+      "routes": [
+        "home",
+        "load",
+        "runs",
+        "log"
+      ],
+      "phase": "F5",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 48480
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 54720
       }
     },
     {
@@ -681,6 +916,45 @@
         "failed": 0,
         "manual": 0,
         "pairs": 662880
+      }
+    },
+    {
+      "id": "flowkit",
+      "version": "1.0.0",
+      "source": "9fb2fe4ca2e8e941445afba43d47202e00a8f05aa47315d4d3fa69cfe22baa42",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "c3cf029a87c17c3b0fd08e9db8080f62867055118b6ae549605935a3ae098406",
+      "coverageHash": "cd22937d03da9f9c9c5c91bc7f17215d793d0da5f12b000341429acca82cbbd1",
+      "states": [
+        "start",
+        "flow-gate",
+        "flow-run",
+        "flow-history"
+      ],
+      "scope": "自動化節點、分支路徑、條件編輯、試跑結果及歷史展開內容。",
+      "routes": [
+        "home",
+        "rules",
+        "simulate",
+        "runs"
+      ],
+      "phase": "F5",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 32640
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 35040
       }
     },
     {
@@ -895,6 +1169,46 @@
       }
     },
     {
+      "id": "habitbox",
+      "version": "1.0.0",
+      "source": "ce84702ab558e386eb42610267f0d72e0faf5af72fd9f35342263621bbfa876a",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "51cf17e52fbd7776a1069f98e0fa6ce6f7fe156c35b773e98402c1b8eebf49d1",
+      "coverageHash": "2b0d6326012253821fe61718b94eb4b82b4d4a51e9513bc8ebd092639b676261",
+      "states": [
+        "start",
+        "habit-day",
+        "habit-week",
+        "habit-goal",
+        "habit-review"
+      ],
+      "scope": "七日完成率、打卡、整週矩陣、目標與新增習慣。保留勾記、原始比例和項目對應。",
+      "routes": [
+        "home",
+        "week",
+        "add",
+        "review"
+      ],
+      "phase": "F5",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 76320
+      },
+      "state": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 115440
+      }
+    },
+    {
       "id": "hearth",
       "version": "1.0.1",
       "source": "b24b0c1cabc2aff6f60197090adc413f3e4fc9c7eee8182ba00226f273c528d3",
@@ -1096,6 +1410,84 @@
         "failed": 0,
         "manual": 0,
         "pairs": 31680
+      }
+    },
+    {
+      "id": "kite",
+      "version": "1.0.0",
+      "source": "eae4d5024f86d8f9861f5fb230f15a03a660bf0dc78013b183e28ce6e7ec5819",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "e1471c937903adcbfb56e2210c53419e2f4cfbb411dc15b8732aaadbe2b19cac",
+      "coverageHash": "e8f78ef02c068bd11fa67db63697e24100d564005acb2cb9c7068ca20e7dcd45",
+      "states": [
+        "start",
+        "kite-overlap",
+        "kite-agenda",
+        "kite-map"
+      ],
+      "scope": "風箏節入口、節目、時段衝突、我的一天與場地定位。保留風箏原畫及尋路地標。",
+      "routes": [
+        "home",
+        "program",
+        "schedule",
+        "map"
+      ],
+      "phase": "F5",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 35520
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 39360
+      }
+    },
+    {
+      "id": "ledgerly",
+      "version": "1.0.0",
+      "source": "cfa85c473514b972bf3c12f656069e8b96c1867bcf0a4150dc5baaac8a581448",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "cb488a578d346d17d1453df7ec6c29aa8c93e2e4091d03bf4ea66fecd4d3f688",
+      "coverageHash": "03ff0aee0976cb40be73b1b3ab237188b74d28a151b946da4be1e86122911fdf",
+      "states": [
+        "start",
+        "mrr-window",
+        "mrr-bridge",
+        "tier-split"
+      ],
+      "scope": "月份營收、方案拆分、選取長條、增減報表和帳戶比較。保留正負號、金額和比例。",
+      "routes": [
+        "home",
+        "report",
+        "movement",
+        "plan"
+      ],
+      "phase": "F5",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 63840
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 69120
       }
     },
     {
@@ -1434,6 +1826,45 @@
       }
     },
     {
+      "id": "pedal",
+      "version": "1.0.0",
+      "source": "dd2154d115b804fd868c8cd959eee3a44272dea0693ffdfbe8d6dd3327da072d",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "4ac1ea5ea8a67268082b106a03468632843ee6cf5953ad8fcfd068ec00a053b9",
+      "coverageHash": "afb60cb3869ea7a0501135b403051da879b3453a97ae9c42870ed276def88520",
+      "states": [
+        "start",
+        "cycle-profile",
+        "cycle-pace",
+        "cycle-checklist"
+      ],
+      "scope": "騎乘封面、里程、爬升曲線、速度、休息與騎乘卡。保留車隊照片、里程點與時間換算。",
+      "routes": [
+        "home",
+        "routes",
+        "pace",
+        "ride"
+      ],
+      "phase": "F5",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 34560
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 34560
+      }
+    },
+    {
       "id": "polyglot",
       "version": "1.0.0",
       "source": "7de56289b7e42589caade52c75447f12ea756d42f10806f2e01303bec32f20e2",
@@ -1718,6 +2149,45 @@
       }
     },
     {
+      "id": "renderbay",
+      "version": "1.0.0",
+      "source": "74a611cc7be03d64ee32098bccaa2454ba2060d398b0e6840d475f074a55ee3a",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "6ce1fb113ab17f4cd8bb5d103807fda33876104f0902b74b27631f60a3e1e445",
+      "coverageHash": "74956693499539f41fa8c7f420cd46023fec4b01b6a45cd0290a5c8275c5ef2e",
+      "states": [
+        "start",
+        "render-resume",
+        "render-progress",
+        "render-frames"
+      ],
+      "scope": "渲染佇列、進度條、工作站分派、影格分布及完成清單。保留作品縮圖。",
+      "routes": [
+        "home",
+        "frames",
+        "nodes",
+        "done"
+      ],
+      "phase": "F5",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 80160
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 112800
+      }
+    },
+    {
       "id": "roastery",
       "version": "1.0.0",
       "source": "99fbf92876193bc0c880b4b0d22af1f678fc4a0da103ede0a308f393784ba655",
@@ -1754,6 +2224,45 @@
         "failed": 0,
         "manual": 0,
         "pairs": 30720
+      }
+    },
+    {
+      "id": "shiftbook",
+      "version": "1.0.0",
+      "source": "4e518955af37082d1324a5f2a3b452cd6f38a1739f76af2da59cbe6736455fd5",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "0ae4464b7a4a0ac0e75aef7f58886e528ff98e37fd78a91a80b7fbc9cfb1fd13",
+      "coverageHash": "5c0d68f659175b8e5fb83b5c423ebbad10824454dccb59e0d673ec2471b1f88e",
+      "states": [
+        "start",
+        "draft-shift",
+        "staff-shift",
+        "weekly-hours"
+      ],
+      "scope": "週班表、早晚休班圖例、缺額、調班草稿、工時與列印。保留人名和時段。",
+      "routes": [
+        "home",
+        "edit",
+        "coverage",
+        "hours"
+      ],
+      "phase": "F5",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 82560
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 109920
       }
     },
     {
@@ -1796,6 +2305,123 @@
         "failed": 0,
         "manual": 0,
         "pairs": 61440
+      }
+    },
+    {
+      "id": "slotty",
+      "version": "1.0.0",
+      "source": "30ac2f48c01d926680aeb1273655c7152bf3c3b0fc9796cfb3f1fef4b7813d07",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "e6c40e768daf4147f54c824ff86f454b3b0073f9e20d67bc49a57e4c4bd593c3",
+      "coverageHash": "91b7761d1dc38e56989745f55fd4552f1390d9507ddc57d26f41c36a2b06f977",
+      "states": [
+        "start",
+        "zone-clock",
+        "zone-invite",
+        "add-meeting"
+      ],
+      "scope": "世界鐘、跨日換算、時段、會議邀請與取消。保留指針角度、半小時時長及已排定提示。",
+      "routes": [
+        "home",
+        "times",
+        "invite",
+        "agenda"
+      ],
+      "phase": "F5",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 46560
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 42240
+      }
+    },
+    {
+      "id": "sonata",
+      "version": "1.0.0",
+      "source": "3e7d10da66164206eee6d447993b7557b036ba35f6884c5ea6c9810564bbe4aa",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "f74e966fa1c4fce83921a26b28dee6a33e3ac2ba8722419b4275a3049ecd2cde",
+      "coverageHash": "511324fdc2a2b3681323248f2fd45517cb167fa9992ef45a650e1e5d3c74dece",
+      "states": [
+        "start",
+        "chamber-program",
+        "chamber-seats",
+        "chamber-pass"
+      ],
+      "scope": "弦樂海報、曲目、場次、座位區和票券。保留售出狀態、座號與跨區票價。",
+      "routes": [
+        "home",
+        "program",
+        "seats",
+        "pass"
+      ],
+      "phase": "F5",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 42240
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 42720
+      }
+    },
+    {
+      "id": "soundcheck",
+      "version": "1.0.0",
+      "source": "fa91221bb878a03f0aa9d0438bf3998e5cab1439131180e063b62b6da7096078",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "bd24835b25de2a3144b8a6c959b78c6e95122283565d1cf03a910050a6ef34ea",
+      "coverageHash": "06b005ccfc9b7428fd99c1dea784097eb68f20bcac8b50eb219c848fbafc2203",
+      "states": [
+        "start",
+        "gig-filter",
+        "gig-clock",
+        "gig-follow"
+      ],
+      "scope": "演出主視覺、曲風篩選、舞台時鐘、換場狀態與收藏。保留樂團、出場時序及海報圖形。",
+      "routes": [
+        "home",
+        "artists",
+        "stage",
+        "playlist"
+      ],
+      "phase": "F5",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 37440
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 36480
       }
     },
     {
@@ -2205,6 +2831,50 @@
         "failed": 0,
         "manual": 0,
         "pairs": 75840
+      }
+    },
+    {
+      "id": "wild-coast",
+      "version": "1.0.0",
+      "source": "c19bb97035fa452868fb987928bbef835d53f4a11d990dc7eab5d5a453f8bb93",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "853c1ba1bc3d2c077ebdef11bfa02a57b7104048193ed41bfd753b1906d0c4a4",
+      "coverageHash": "92b0655debb1ce7b99ea4f290d45a2fc350c7a9e6586455bf6701204ded359ec",
+      "states": [
+        "start",
+        "empty",
+        "elevation",
+        "itinerary",
+        "kit"
+      ],
+      "scope": "步道索引、篩選、三條高度剖面、行程排序、裝備與手記。保留海岸與旅行照片。",
+      "routes": [
+        "home",
+        "routes",
+        "bluff",
+        "rail",
+        "light",
+        "plan",
+        "gear",
+        "journal"
+      ],
+      "phase": "F5",
+      "excludedModes": [],
+      "route": {
+        "total": 3840,
+        "passed": 3840,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 102720
+      },
+      "state": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 66000
       }
     }
   ]

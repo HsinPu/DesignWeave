@@ -76,7 +76,28 @@ export function auditBatch({entries,state,protect,tier,inject,profile,target}){
     elements(sel).filter(visible).map(e=>[e,[getComputedStyle(e).backgroundColor,getComputedStyle(e).color]])))
   const swatches=new Map((profile?.effects.swatch||[]).flatMap(sel=>
     elements(sel).filter(visible).map(e=>[e,getComputedStyle(e).backgroundColor])))
-  const beforeArt=appearance()
+  // The path, the plotted region and the data value must stay in sync.
+  // Test actual marks on their backing surfaces, independently of text.
+  const chart=profile?.phase==='F5'
+  const marks=chart?({
+    renderbay:[['.progress i,#pixels .ok','backgroundColor','surface.page']],
+    dispatch:[['#lines polyline','stroke','surface.page'],['#lines polyline','stroke','surface.raised']],
+    shiftbook:[['.stat em','backgroundColor','surface.page']],
+    daymark:[['.event','borderLeftColor','surface.raised']],
+    arcspan:[['.drawing svg>g,#detail>g','stroke','surface.page'],['#annotations text','fill','surface.page',4.5]],
+    slotty:[['.clock g','stroke','surface.panel']],
+    ledgerly:[['#bars a','backgroundColor','surface.raised'],['#bars a','backgroundColor','border.subtle']],
+    pedal:[['#profile','fill','surface.panel']],
+    'wild-coast':[['.profile polyline','stroke','surface.selected'],['.profile polyline','stroke','surface.page']],
+    brine:[['#curve','fill','surface.raised']],
+    habitbox:[['#bars i','backgroundColor','surface.page']],
+    cartograph:[['#trail','stroke','surface.page'],['#trail','stroke','surface.panel']]
+  }[key]||[]).map(([sel,property,bg,min=3])=>[elements(sel).filter(visible),property,bg,min]):[]
+  const dataNodes=chart?elements('svg [d],svg [transform],svg [cx],svg [x],.progress i,.stat em,.event,#bars a,#bars i,.marker,.pin,.truck,#circle'):[]
+  const dataShape=()=>dataNodes.map(e=>[...['d','transform','cx','cy','x','y'].map(k=>e.getAttribute(k)),
+    e.style.width,e.style.height,e.style.left,e.style.top,e.style.getPropertyValue('--pct'),
+    e.style.getPropertyValue('--level')].join('|')).join(';')
+  const shape=dataShape(),beforeArt=appearance()
   function cell({id,values:v,mode}){
     const failures=new Set(),manual=new Set(),ignore=new Set()
     let pairs=0,minText=Infinity,minUI=Infinity
@@ -162,6 +183,10 @@ export function auditBatch({entries,state,protect,tier,inject,profile,target}){
         const s=getComputedStyle(el)
         if(s.outlineStyle==='none'||parseFloat(s.outlineWidth)<2||s.outlineColor!==css(v['focus.outer']))failures.add('focus outline')
         pair(el,'focus',s.outlineColor,rgb(css(v['surface.page'])),3)
+      }
+      if(chart&&shape!==dataShape())failures.add('changed chart or schedule data')
+      for(const [nodes,prop,bg,min] of marks){
+        for(const el of nodes)pair(el,'mark '+prop,getComputedStyle(el)[prop],rgb(css(v[bg])),min)
       }
       if(key==='signal'){
         for(const el of elements('.track div').filter(visible))pair(el,'bar',getComputedStyle(el).backgroundColor,background(el.parentElement),3)

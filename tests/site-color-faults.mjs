@@ -39,5 +39,36 @@ try {
     return [root.hasAttribute('data-dw-theme'),api.intact(),api.apply(paint).ok,original===getComputedStyle(document.body).backgroundColor]
   },one)
   assert.deepEqual(outcome,[false,false,false,true])
+  const map=await json('library/site-colors/cartograph/coverage.json')
+  for(const fault of ['valid','missing line','moved pin']){
+    const page=await b.newPage(contextOptions)
+    await page.goto(pathToFileURL(resolve(base,'sites/cartograph/preview.html')).href)
+    await page.mouse.move(0,0)
+    // Inject at the real application boundary after the original is sampled.
+    await page.evaluate(fault=>{
+      const preview=window.dwPreview
+      window.dwPreview={...preview,apply(msg){
+        const result=preview.apply(msg)
+        if(fault==='missing line')document.querySelector('#trail').style.setProperty('stroke',msg.values['surface.page'],'important')
+        if(fault==='moved pin')document.querySelector('#pin-0').style.left='72%'
+        return result
+      }}
+    },fault)
+    const [row]=await page.evaluate(auditBatch,{...params,profile:map,protect:[],target:'route/home'})
+    if(fault==='valid')assert.deepEqual([...row.failures,...row.manual],[])
+    else assert.ok(row.failures.some(s=>s.includes(fault==='missing line'?'mark stroke':'changed chart')),fault)
+    await page.close()
+  }
+  const habit=await b.newPage(contextOptions)
+  await habit.goto(pathToFileURL(resolve(base,'sites/habitbox/preview.html')).href)
+  const reset=await habit.evaluate(async paint=>{
+    const api=window.dwPreview
+    if(!api.apply(paint).ok)throw Error('Expected a valid weekly chart')
+    document.querySelector('.day').style.setProperty('--meter','none')
+    return [api.apply(paint).ok,document.documentElement.hasAttribute('data-dw-theme'),
+      document.querySelectorAll('[style*="--dw-portion"]').length]
+  },one)
+  assert.deepEqual(reset,[false,false,0])
+  console.log('Invisible route, moved pin and invalid chart data rejected.')
   console.log('Control passed. Incorrect page color, changed art, lost focus, missing components and removed route rejected.')
 }finally{await b.close()}

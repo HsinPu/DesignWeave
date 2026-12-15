@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "caseId": "kite",
+  "caseVersion": "1.0.0",
+  "source": "eae4d5024f86d8f9861f5fb230f15a03a660bf0dc78013b183e28ce6e7ec5819",
+  "bindingHash": "e1471c937903adcbfb56e2210c53419e2f4cfbb411dc15b8732aaadbe2b19cac",
+  "phase": "F5",
+  "priority": "kite-overlap",
+  "routes": [
+    "home",
+    "program",
+    "schedule",
+    "map"
+  ],
+  "states": {
+    "start": "home",
+    "kite-overlap": "program",
+    "kite-agenda": "schedule",
+    "kite-map": "map"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"program\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/program",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"schedule\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/schedule",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"map\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/map",
+      "count": 1
+    },
+    {
+      "selector": "#msg",
+      "property": "color",
+      "role": "status.warning.fg",
+      "when": "state/kite-overlap",
+      "count": 1
+    },
+    {
+      "selector": "#item-0",
+      "property": "backgroundColor",
+      "role": "surface.selected",
+      "when": "state/kite-overlap",
+      "count": 1
+    },
+    {
+      "selector": ".sky",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    ".kite,.field svg": "風箏、草地與場地圖原畫。指路文字所說的旗幟顏色不變。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]",
+      "article button[aria-pressed=true],.field button[aria-pressed=true]"
+    ],
+    "surface": [
+      "h1"
+    ]
+  }
+}

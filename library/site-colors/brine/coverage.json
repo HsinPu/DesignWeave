@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "caseId": "brine",
+  "caseVersion": "1.0.0",
+  "source": "dc0b38f339996b4cb5242dd8c98425c0c2fc202af9c18125658e9480bd4b5c51",
+  "bindingHash": "b8e78b922c4b65b2352b1c76c65573c883cc6048734402a41f31d12ea74f1da1",
+  "phase": "F5",
+  "priority": "surf-tide",
+  "routes": [
+    "home",
+    "conditions",
+    "lessons",
+    "plan"
+  ],
+  "states": {
+    "start": "home",
+    "surf-tide": "conditions",
+    "surf-lesson": "lessons",
+    "surf-day": "plan"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"conditions\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/conditions",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"lessons\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/lessons",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"plan\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/plan",
+      "count": 1
+    },
+    {
+      "selector": "#curve",
+      "property": "fill",
+      "role": "chart.cat.1",
+      "when": "state/surf-tide",
+      "count": 1
+    },
+    {
+      "selector": "#reading",
+      "property": "color",
+      "role": "text.body",
+      "when": "state/surf-tide",
+      "count": 1
+    },
+    {
+      "selector": ".wave>div",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    ".wave img": "浪壁實景與手機遮罩。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]",
+      "button[aria-pressed=true]"
+    ],
+    "surface": [
+      "header"
+    ],
+    "caption": [
+      ".wave>div"
+    ],
+    "mat": [
+      ".wave span"
+    ]
+  }
+}

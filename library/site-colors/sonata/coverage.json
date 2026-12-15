@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "caseId": "sonata",
+  "caseVersion": "1.0.0",
+  "source": "3e7d10da66164206eee6d447993b7557b036ba35f6884c5ea6c9810564bbe4aa",
+  "bindingHash": "f74e966fa1c4fce83921a26b28dee6a33e3ac2ba8722419b4275a3049ecd2cde",
+  "phase": "F5",
+  "priority": "chamber-seats",
+  "routes": [
+    "home",
+    "program",
+    "seats",
+    "pass"
+  ],
+  "states": {
+    "start": "home",
+    "chamber-program": "program",
+    "chamber-seats": "seats",
+    "chamber-pass": "pass"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"program\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/program",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"seats\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/seats",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"pass\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/pass",
+      "count": 1
+    },
+    {
+      "selector": "#selected",
+      "property": "color",
+      "role": "text.link",
+      "when": "state/chamber-seats",
+      "count": 1
+    },
+    {
+      "selector": "#plan button[aria-pressed=true]",
+      "property": "backgroundColor",
+      "role": "surface.selected",
+      "when": "state/chamber-seats",
+      "count": 2
+    },
+    {
+      "selector": ".poster",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {},
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]",
+      "#plan button[aria-pressed=true]"
+    ],
+    "surface": [
+      ".poster"
+    ],
+    "keyline": [
+      "article"
+    ]
+  }
+}

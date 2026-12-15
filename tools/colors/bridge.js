@@ -26,10 +26,27 @@
     clear()
     send({action:'native',mode:root.dataset.theme})
   })
+  // Habitbox encodes two live percentages inside gradients. Carry only the
+  // existing stop across, including fractional/zero stops after a redraw.
+  const habits=binding.id==='habitbox'&&binding.tier==='full'
+  function meterStops(active){
+    const meters=document.querySelectorAll('#days .day,#goals .goal i')
+    const stops=[...meters].map(el=>{
+      const source=el.style.getPropertyValue('--meter')||el.style.backgroundImage
+      return /(?:^|\s)(\d+(?:\.\d+)?|\.\d+)%/.exec(source)?.[1]
+    })
+    if(active&&(!meters.length||stops.some(n=>!n||Number(n)>100)))return false
+    meters.forEach((el,i)=>{
+      if(!active)el.style.removeProperty('--dw-portion')
+      else if(el.style.getPropertyValue('--dw-portion')!==stops[i]+'%')el.style.setProperty('--dw-portion',stops[i]+'%')
+    })
+    return true
+  }
   function clear(){
     if(restoreMode)toggleNative(restoreMode)
     restoreMode=null
     if(root.hasAttribute('data-dw-theme')){
+      if(habits)meterStops(false)
       for(const key of keys)root.style.removeProperty(key)
       if(!root.style.length&&originalStyle===null)root.removeAttribute('style')
       root.removeAttribute('data-dw-theme')
@@ -51,6 +68,7 @@
       toggleNative(msg.mode)
       if(root.dataset.theme!==msg.mode){clear();return {ok:false,mode:'original'}}
     }
+    if(habits&&!meterStops(true)){clear();return {ok:false,mode:'original'}}
     root.dataset.dwTheme=msg.mode
     binding.roles.forEach((role,i)=>root.style.setProperty(keys[i],msg.values[role]))
     return {ok:true,mode:root.dataset.dwTheme}
@@ -87,7 +105,8 @@
     timer=setTimeout(snapshot,90)
   }
   new MutationObserver(changes=>{
-    if(root.hasAttribute('data-dw-theme')&&changes.some(c=>c.type==='childList'||c.attributeName==='data-page')&&!intact()){
+    if(root.hasAttribute('data-dw-theme')&&changes.some(c=>c.type==='childList'||c.attributeName==='data-page')&&
+      (!intact()||(habits&&!meterStops(true)))){
       clear()
       send({action:'painted',ok:false,mode:'original'})
     }

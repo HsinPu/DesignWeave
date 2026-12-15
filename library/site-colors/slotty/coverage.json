@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "caseId": "slotty",
+  "caseVersion": "1.0.0",
+  "source": "30ac2f48c01d926680aeb1273655c7152bf3c3b0fc9796cfb3f1fef4b7813d07",
+  "bindingHash": "e6c40e768daf4147f54c824ff86f454b3b0073f9e20d67bc49a57e4c4bd593c3",
+  "phase": "F5",
+  "priority": "zone-invite",
+  "routes": [
+    "home",
+    "times",
+    "invite",
+    "agenda"
+  ],
+  "states": {
+    "start": "home",
+    "zone-clock": "home",
+    "zone-invite": "invite",
+    "add-meeting": "agenda"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"times\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/times",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"invite\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/invite",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"agenda\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/agenda",
+      "count": 1
+    },
+    {
+      "selector": "#zones .item:nth-child(2) span",
+      "property": "color",
+      "role": "text.body",
+      "when": "state/zone-invite",
+      "count": 1
+    },
+    {
+      "selector": ".clock g",
+      "property": "stroke",
+      "role": "text.body",
+      "when": "route/home",
+      "count": "positive"
+    }
+  ],
+  "preserve": {},
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]",
+      "#days [aria-pressed=true],#choices [aria-pressed=true]"
+    ],
+    "surface": [
+      ".sky"
+    ],
+    "elevation": [
+      "#clocks article"
+    ]
+  }
+}

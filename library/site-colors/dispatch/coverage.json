@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "caseId": "dispatch",
+  "caseVersion": "1.0.0",
+  "source": "df2f8b954922051b9b9cb3187dda5f3c53f540d3b77417f19d43daeb3961c9f6",
+  "bindingHash": "e83f44b55578d7ac937e35029e8e2c5e10150e4105849ae88943203d37402feb",
+  "phase": "F5",
+  "priority": "delivery-limit",
+  "routes": [
+    "home",
+    "load",
+    "runs",
+    "log"
+  ],
+  "states": {
+    "start": "home",
+    "delivery-limit": "load",
+    "delivery-assign": "load",
+    "delivery-run": "runs"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"load\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/load",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"runs\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/runs",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"log\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/log",
+      "count": 1
+    },
+    {
+      "selector": "#msg",
+      "property": "color",
+      "role": "status.warning.fg",
+      "when": "state/delivery-limit",
+      "count": 1
+    },
+    {
+      "selector": "#lines polyline:first-child",
+      "property": "stroke",
+      "role": "chart.cat.1",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": ".key",
+      "property": "backgroundColor",
+      "role": "surface.raised",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {},
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "route-code": [
+      ".marker"
+    ],
+    "capacity": [
+      ".truck i"
+    ]
+  }
+}

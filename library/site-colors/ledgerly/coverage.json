@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "caseId": "ledgerly",
+  "caseVersion": "1.0.0",
+  "source": "cfa85c473514b972bf3c12f656069e8b96c1867bcf0a4150dc5baaac8a581448",
+  "bindingHash": "cb488a578d346d17d1453df7ec6c29aa8c93e2e4091d03bf4ea66fecd4d3f688",
+  "phase": "F5",
+  "priority": "mrr-bridge",
+  "routes": [
+    "home",
+    "report",
+    "movement",
+    "plan"
+  ],
+  "states": {
+    "start": "home",
+    "mrr-window": "home",
+    "mrr-bridge": "movement",
+    "tier-split": "movement"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"report\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/report",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"movement\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/movement",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"plan\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/plan",
+      "count": 1
+    },
+    {
+      "selector": "#heading",
+      "property": "color",
+      "role": "text.body",
+      "when": "state/mrr-bridge",
+      "count": 1
+    },
+    {
+      "selector": "#bars a.chosen",
+      "property": "backgroundColor",
+      "role": "chart.seq.5",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {},
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]",
+      "#period [aria-pressed=true]",
+      "#bars .chosen span"
+    ],
+    "rule": [
+      ".dashboard"
+    ],
+    "levels": [
+      "#bars"
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "caseId": "renderbay",
+  "caseVersion": "1.0.0",
+  "source": "74a611cc7be03d64ee32098bccaa2454ba2060d398b0e6840d475f074a55ee3a",
+  "bindingHash": "6ce1fb113ab17f4cd8bb5d103807fda33876104f0902b74b27631f60a3e1e445",
+  "phase": "F5",
+  "priority": "render-progress",
+  "routes": [
+    "home",
+    "frames",
+    "nodes",
+    "done"
+  ],
+  "states": {
+    "start": "home",
+    "render-resume": "home",
+    "render-progress": "home",
+    "render-frames": "frames"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"frames\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/frames",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"nodes\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/nodes",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"done\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/done",
+      "count": 1
+    },
+    {
+      "selector": "#allocation .machine:first-child span",
+      "property": "color",
+      "role": "status.info.fg",
+      "when": "state/render-progress",
+      "count": 1
+    },
+    {
+      "selector": "#pixels i:last-child",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "route/frames",
+      "count": 1
+    },
+    {
+      "selector": ".progress i",
+      "property": "backgroundColor",
+      "role": "chart.cat.1",
+      "when": "route/home",
+      "count": "positive"
+    }
+  ],
+  "preserve": {
+    ".plate": "每個工作對應的作品縮圖、順序與裁切。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ]
+  }
+}

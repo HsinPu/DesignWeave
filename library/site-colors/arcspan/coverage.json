@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "caseId": "arcspan",
+  "caseVersion": "1.0.0",
+  "source": "a44c043c7df51dc163ad97e0b49216b4be1e48c4ce68d232c24e0feb35e10db8",
+  "bindingHash": "f4580791d6b9120cdc59b038a11b9b96a4b0a047a101669063a27331c853d382",
+  "phase": "F5",
+  "priority": "drawing-layer",
+  "routes": [
+    "home",
+    "study",
+    "walk",
+    "pass"
+  ],
+  "states": {
+    "start": "home",
+    "drawing-layer": "home",
+    "bridge-detail": "study",
+    "office-walk": "pass"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"study\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/study",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"walk\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/walk",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"pass\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/pass",
+      "count": 1
+    },
+    {
+      "selector": "#layer",
+      "property": "backgroundColor",
+      "role": "surface.raised",
+      "when": "state/drawing-layer",
+      "count": 1
+    },
+    {
+      "selector": ".drawing svg>g",
+      "property": "stroke",
+      "role": "text.body",
+      "when": "state/drawing-layer",
+      "count": 1
+    },
+    {
+      "selector": "#annotations text",
+      "property": "fill",
+      "role": "text.link",
+      "when": "route/home",
+      "count": 3
+    }
+  ],
+  "preserve": {},
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]",
+      "#layer[aria-pressed=true],#parts [aria-pressed=true],#slots [aria-pressed=true]"
+    ],
+    "surface": [
+      ".drawing"
+    ],
+    "grid": [
+      ".drawing svg"
+    ]
+  }
+}

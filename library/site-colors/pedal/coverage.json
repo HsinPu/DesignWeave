@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "caseId": "pedal",
+  "caseVersion": "1.0.0",
+  "source": "dd2154d115b804fd868c8cd959eee3a44272dea0693ffdfbe8d6dd3327da072d",
+  "bindingHash": "4ac1ea5ea8a67268082b106a03468632843ee6cf5953ad8fcfd068ec00a053b9",
+  "phase": "F5",
+  "priority": "cycle-profile",
+  "routes": [
+    "home",
+    "routes",
+    "pace",
+    "ride"
+  ],
+  "states": {
+    "start": "home",
+    "cycle-profile": "routes",
+    "cycle-pace": "pace",
+    "cycle-checklist": "ride"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"routes\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/routes",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"pace\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/pace",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"ride\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/ride",
+      "count": 1
+    },
+    {
+      "selector": "#profile",
+      "property": "fill",
+      "role": "chart.cat.1",
+      "when": "state/cycle-profile",
+      "count": 1
+    },
+    {
+      "selector": "#marker",
+      "property": "stroke",
+      "role": "text.body",
+      "when": "state/cycle-profile",
+      "count": 1
+    },
+    {
+      "selector": ".cover>div",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    ".cover img": "海岸單車攝影與原始構圖。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]",
+      ".alt[aria-pressed=true]"
+    ],
+    "slant": [
+      ".cover>div"
+    ]
+  }
+}

@@ -3,7 +3,7 @@
   "caseId": "daymark",
   "caseVersion": "1.0.0",
   "source": "331250f89d1ec71cadb476e7f5f4701feae6586367103bfb406de6bcb56b9959",
-  "bindingVersion": "1.0.0",
+  "bindingVersion": "1.1.0",
   "states": [
     "start",
     "time-clash",
@@ -11,22 +11,306 @@
     "schedule-review",
     "schedule-live"
   ],
-  "tier": "partial",
-  "scope": "場地預約的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
-  "protected": [
-    "img",
-    "video",
-    "canvas",
-    ".plate"
-  ],
+  "tier": "full",
+  "scope": "月曆、五日欄、場地色條、衝突提示、預約編輯與發布版本。保留同時段分欄及草稿虛線。",
+  "protected": [],
   "anchors": [
     {
       "selector": "main",
       "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "count": 1
     }
   ],
-  "variables": {},
+  "variables": {
+    "--bg": "surface.page",
+    "--panel": "surface.panel",
+    "--ink": "text.body",
+    "--muted": "text.muted",
+    "--line": "border.subtle",
+    "--accent": "text.link",
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body"
+  },
   "components": [
+    {
+      "selector": ":root",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "body",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-page]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "header",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "[data-nav]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-nav] a[aria-current],[data-nav] a:hover",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": "button[data-menu]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "footer",
+      "style": {
+        "color": "text.muted",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body",
+        "border-color": "border.control",
+        "caret-color": "text.link"
+      }
+    },
+    {
+      "selector": "input,progress,meter",
+      "style": {
+        "accent-color": "action.fill"
+      }
+    },
+    {
+      "selector": "input[type=checkbox],input[type=radio],input[type=range],input[type=color]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button",
+      "style": {
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button[aria-pressed=\"true\"]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".board,form,.action,.arrow",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": ".danger",
+      "style": {
+        "background-color": "status.danger.bg",
+        "color": "status.danger.fg",
+        "border-color": "status.danger.mark"
+      }
+    },
+    {
+      "selector": "#hours,.month,.days button",
+      "style": {
+        "color": "text.muted"
+      }
+    },
+    {
+      "selector": ".column.active",
+      "style": {
+        "background-color": "surface.panel"
+      }
+    },
+    {
+      "selector": "button.slot",
+      "style": {
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": ".days button[aria-pressed=true]",
+      "style": {
+        "color": "text.on-selected"
+      }
+    },
+    {
+      "selector": ".tag",
+      "style": {
+        "background-color": "status.info.bg",
+        "color": "status.info.fg",
+        "border-color": "status.info.mark"
+      }
+    },
+    {
+      "selector": ".month button.on,.month button:hover,#rooms button:hover,.slot:hover,.slot:focus-visible",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".month button[aria-pressed=true],.days button[aria-pressed=true] b",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill",
+        "border-color": "action.fill"
+      }
+    },
+    {
+      "selector": "button.slot:hover::after",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": "button.slot:focus-visible::after",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": "#rooms i",
+      "style": {
+        "background-color": "border.control"
+      }
+    },
+    {
+      "selector": ".event.r0,article.r0",
+      "style": {
+        "background-color": "status.warning.bg",
+        "color": "status.warning.fg",
+        "border-color": "status.warning.mark"
+      }
+    },
+    {
+      "selector": ".r0",
+      "style": {
+        "--stripe": "status.warning.mark"
+      }
+    },
+    {
+      "selector": ".event.r0",
+      "style": {
+        "border-color": "status.warning.mark"
+      }
+    },
+    {
+      "selector": "#rooms .r0 i",
+      "style": {
+        "background-color": "status.warning.mark"
+      }
+    },
+    {
+      "selector": ".event.r1,article.r1",
+      "style": {
+        "background-color": "status.success.bg",
+        "color": "status.success.fg",
+        "border-color": "status.success.mark"
+      }
+    },
+    {
+      "selector": ".r1",
+      "style": {
+        "--stripe": "status.success.mark"
+      }
+    },
+    {
+      "selector": ".event.r1",
+      "style": {
+        "border-color": "status.success.mark"
+      }
+    },
+    {
+      "selector": "#rooms .r1 i",
+      "style": {
+        "background-color": "status.success.mark"
+      }
+    },
+    {
+      "selector": ".event.r2,article.r2",
+      "style": {
+        "background-color": "status.info.bg",
+        "color": "status.info.fg",
+        "border-color": "status.info.mark"
+      }
+    },
+    {
+      "selector": ".r2",
+      "style": {
+        "--stripe": "status.info.mark"
+      }
+    },
+    {
+      "selector": ".event.r2",
+      "style": {
+        "border-color": "status.info.mark"
+      }
+    },
+    {
+      "selector": "#rooms .r2 i",
+      "style": {
+        "background-color": "status.info.mark"
+      }
+    },
+    {
+      "selector": "#changes article",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "#availability",
+      "style": {
+        "background-color": "status.success.bg",
+        "color": "status.success.fg",
+        "border-color": "status.success.mark"
+      }
+    },
+    {
+      "selector": "#availability.bad",
+      "style": {
+        "background-color": "status.danger.bg",
+        "color": "status.danger.fg",
+        "border-color": "status.danger.mark"
+      }
+    },
     {
       "selector": ".primary",
       "style": {
@@ -38,28 +322,17 @@
     {
       "selector": ":is(.primary):hover",
       "style": {
-        "background-color": "action.hover"
+        "background-color": "action.hover",
+        "color": "action.on-fill",
+        "border-color": "action.hover"
       }
     },
     {
       "selector": ":is(.primary):active",
       "style": {
-        "background-color": "action.pressed"
-      }
-    },
-    {
-      "selector": ":is(.primary):disabled",
-      "style": {
-        "background-color": "action.disabled",
-        "color": "action.on-disabled"
-      }
-    },
-    {
-      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
-      "style": {
-        "background-color": "surface.panel",
-        "border-color": "border.control",
-        "color": "text.body"
+        "background-color": "action.pressed",
+        "color": "action.on-fill",
+        "border-color": "action.pressed"
       }
     }
   ],

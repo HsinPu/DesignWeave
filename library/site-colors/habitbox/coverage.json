@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "caseId": "habitbox",
+  "caseVersion": "1.0.0",
+  "source": "ce84702ab558e386eb42610267f0d72e0faf5af72fd9f35342263621bbfa876a",
+  "bindingHash": "51cf17e52fbd7776a1069f98e0fa6ce6f7fe156c35b773e98402c1b8eebf49d1",
+  "phase": "F5",
+  "priority": "habit-review",
+  "routes": [
+    "home",
+    "week",
+    "add",
+    "review"
+  ],
+  "states": {
+    "start": "home",
+    "habit-day": "home",
+    "habit-week": "week",
+    "habit-goal": "home",
+    "habit-review": "review"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"week\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/week",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"add\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/add",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"review\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/review",
+      "count": 1
+    },
+    {
+      "selector": ".goal:nth-child(3) span",
+      "property": "color",
+      "role": "text.body",
+      "when": "state/habit-review",
+      "count": 1
+    },
+    {
+      "selector": "#bars i",
+      "property": "backgroundColor",
+      "role": "chart.cat.1",
+      "when": "state/habit-review",
+      "count": 7
+    },
+    {
+      "selector": "#circle>div",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {},
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]",
+      "nav a[aria-current],.day[aria-pressed=true]"
+    ],
+    "completion": [
+      "#circle"
+    ],
+    "daily": [
+      ".day::after"
+    ],
+    "goal": [
+      ".goal i"
+    ],
+    "keyline": [
+      ".task[aria-pressed=true]"
+    ]
+  }
+}

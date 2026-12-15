@@ -27,7 +27,7 @@
 <header><div class="meta"><span>04 / 04　SITE COLORS</span><time datetime="2026-12-15">2026.12.15</time></div>
 <h1>從盤點到交付</h1>
 <p class="intro">先用六個原作驗證換色方法，通過後再分四批完成其餘 59 案。每批有獨立測試、撤回條件與英文提交。</p>
-<div class="status"><b>已完成 F4 · 分批驗收中</b><a href="../../../README.zh-TW.md">現況 1.23.0</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a><a href="../colors/index.html">配色系統</a></div></header>
+<div class="status"><b>已完成 F5 · 分批驗收中</b><a href="../../../README.zh-TW.md">現況 1.24.0</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a><a href="../colors/index.html">配色系統</a></div></header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#schedule">五批完成 65 案</a>
 <a href="#phases">F0 至 F7 交付順序</a>
 <a href="#matrix">兩條驗收路徑與成本</a>
@@ -35,7 +35,7 @@
 <a href="#handoff">本機交付與回復</a></nav></details>
 <section id="schedule">
 <h2><span>04.1</span>五批完成 65 案</h2>
-<p>F0、F1 先固定基線和驗證方式。F2 至 F6 依較難處理的情境分批，最後 F7 對正式產物總驗收。下表是各批全數通過後的目標。目前有 52 個完整、29 個局部。<a href="../../../benchmarks/results/site-colors.json">實測結果</a> 已測 251,520 格，251,280 格通過，240 格為 Filters 的原生深色限制。</p>
+<p>F0、F1 先固定基線和驗證方式。F2 至 F6 依較難處理的情境分批，最後 F7 對正式產物總驗收。下表是各批全數通過後的目標。目前有 69 個完整、12 個局部。<a href="../../../benchmarks/results/site-colors.json">實測結果</a> 已測 320,160 格，319,920 格通過，240 格為 Filters 的原生深色限制。</p>
 <table class="numbers schedule"><caption>補查頁已計入直達頁。每個案例只屬於一批。</caption><thead><tr><th scope="col">開發批次</th><th scope="col">新增案例</th><th scope="col">直達頁</th><th scope="col">操作狀態</th><th scope="col">補查頁</th><th scope="col">累計完整 / 局部</th></tr></thead>
 <tbody>
 <tr><th scope="row"><a href="#f2">F2　六案先導</a></th><td data-label="新增案例">6</td><td data-label="直達頁">34</td><td data-label="操作狀態">33</td><td data-label="補查頁">14</td><td data-label="累計完整 / 局部">22 / 59</td></tr>
@@ -94,6 +94,7 @@
 </div>
 <div class="stage" id="f5">
 <h3><span>F5</span>圖表與排程</h3>
+<p data-batch="F5"><b>驗收紀錄</b>　17 案共 34,560 格直達、34,080 格操作，全部通過。17 站各以兩種尺寸重播工作流程。檢查排程相鄰與重疊、多選座位、跨日邀請、加權金額、路線和潮位。另核對八組照片取樣，注入消失的路線、錯置的圖釘及無效的比例都能攔下。</p>
 <p>處理圖表、日曆、時段、流程圖、地圖和量測結果。依資料意義對照顏色與圖例。 <a href="coverage.html#f5">查看本批</a></p>
 <p><b>完成條件</b>　同一輸入下核對資料、時間、順序、單位、空值和圖形幾何。重疊、超額與選取都有額外的文字或圖形提示。</p>
 <p class="commit">建議提交　<code lang="en">feat: theme charts, schedules and data workspaces</code></p>

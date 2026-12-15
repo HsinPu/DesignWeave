@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "caseId": "cartograph",
+  "caseVersion": "1.0.0",
+  "source": "fa3aad3eb09568bf09d4756cb95a271f28aed38b7974035fc54d1c1a363a55f1",
+  "bindingHash": "39f741d94c343b1b3fce3776f18afc1f31bdf6698c801c41296cb6e20457b4f9",
+  "phase": "F5",
+  "priority": "city-route",
+  "routes": [
+    "home",
+    "places",
+    "route",
+    "guide"
+  ],
+  "states": {
+    "start": "home",
+    "city-marker": "home",
+    "city-route": "route",
+    "city-card": "guide"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"places\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/places",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"route\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/route",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"guide\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/guide",
+      "count": 1
+    },
+    {
+      "selector": "#order .row:first-child b",
+      "property": "color",
+      "role": "text.body",
+      "when": "state/city-route",
+      "count": 1
+    },
+    {
+      "selector": "#trail",
+      "property": "stroke",
+      "role": "chart.cat.1",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": ".pin[aria-pressed=true]",
+      "property": "backgroundColor",
+      "role": "surface.selected",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {},
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]",
+      ".pin[aria-pressed=true],[data-kind][aria-pressed=true]"
+    ],
+    "elevation": [
+      ".compass,.legend,.pin"
+    ]
+  }
+}

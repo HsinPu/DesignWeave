@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "caseId": "shiftbook",
+  "caseVersion": "1.0.0",
+  "source": "4e518955af37082d1324a5f2a3b452cd6f38a1739f76af2da59cbe6736455fd5",
+  "bindingHash": "0ae4464b7a4a0ac0e75aef7f58886e528ff98e37fd78a91a80b7fbc9cfb1fd13",
+  "phase": "F5",
+  "priority": "staff-shift",
+  "routes": [
+    "home",
+    "edit",
+    "coverage",
+    "hours"
+  ],
+  "states": {
+    "start": "home",
+    "draft-shift": "edit",
+    "staff-shift": "home",
+    "weekly-hours": "hours"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"edit\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/edit",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"coverage\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/coverage",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"hours\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/hours",
+      "count": 1
+    },
+    {
+      "selector": "#week [data-cell=\"0-3\"]",
+      "property": "color",
+      "role": "status.success.fg",
+      "when": "state/staff-shift",
+      "count": 1
+    },
+    {
+      "selector": ".stat em",
+      "property": "backgroundColor",
+      "role": "chart.cat.1",
+      "when": "route/hours",
+      "count": "positive"
+    }
+  ],
+  "preserve": {},
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "keyline": [
+      ".weekrow b.warn"
+    ]
+  }
+}

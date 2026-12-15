@@ -387,6 +387,317 @@ scenarios['file-desk']=async(p,pixels)=>{
   assert.equal(await p.locator('#starred [data-file=bird]').count(),1)
 }
 
+// These are stateful checks. A theme must leave computed quantities, routes,
+// labelled chart values, coordinates and tab stops unchanged in the live page.
+const chartInput=async(p,selector,value)=>{
+  await p.locator(selector).evaluate((el,x)=>{
+    el.value=String(x)
+    el.dispatchEvent(new Event('input',{bubbles:true}))
+  },value)
+}
+async function chartData(p,selector){
+  const read=()=>p.locator(selector).evaluateAll(nodes=>nodes.map(el=>{
+    const {x,y,width,height}=el.getBoundingClientRect()
+    return [el.textContent,el.value,el.disabled,el.checked,el.open,
+      ...['data-i','aria-label','aria-pressed','d','points','transform','cx','cy','title'].map(n=>el.getAttribute(n)),
+      ...['--level','--pct','--start','--span','--n','--at'].map(n=>el.style.getPropertyValue(n)),
+      x,y,width,height]
+  }))
+  await paint(p,'original')
+  const sample=await read()
+  assert.ok(sample.length,selector)
+  for(const mode of ['light','dark','original']){
+    await paint(p,mode)
+    assert.deepEqual(await read(),sample,selector+' changed under '+mode)
+  }
+}
+scenarios.renderbay=async(p,pixels)=>{
+  await pixels(p.locator('#jobs .plate').first(),'project',14)
+  await p.click('[data-job="1"]')
+  await paint(p,'dark')
+  await p.click('#advance')
+  await chartData(p,'#allocation .machine,#jobs .progress i,#jobs .meta')
+  await p.click('#advance')
+  assert.match(await p.innerText('#allocation .machine:first-child'),/Mint/)
+  await p.click('#jobs [data-open="1"]')
+  await paint(p,'light')
+  assert.equal(await p.locator('#pixels .ok').count(),76)
+  assert.equal(await p.locator('#pixels i').count(),80)
+}
+scenarios.dispatch=async p=>{
+  const route=()=>p.locator('#lines polyline').evaluateAll(lines=>lines.map(e=>e.getAttribute('points')))
+  const before=await route()
+  await p.click('.marker[data-i="0"]')
+  await p.click('[data-truck="1"]')
+  assert.match(await p.innerText('#msg'),/容量不足/)
+  await paint(p,'light')
+  assert.deepEqual(await route(),before)
+  await p.click('[data-truck="2"]')
+  assert.equal((await route())[0],before[0])
+  assert.notEqual((await route())[1],before[1])
+  await chartData(p,'.truck,.truck i,#request,#msg')
+  await go(p,'home')
+  await chartData(p,'#lines polyline,.marker,#stats b')
+  await paint(p,'dark')
+  const rings=await p.locator('.marker').evaluateAll(nodes=>nodes.map(e=>{
+    const sample=document.createElement('span')
+    sample.style.color=e.style.getPropertyValue('--t')
+    return [getComputedStyle(e).borderTopColor,sample.style.color]
+  }))
+  for(const [rim,original] of rings)assert.equal(rim,original)
+}
+scenarios.shiftbook=async p=>{
+  for(const [shift,label,hours] of [[1,'早',48],[2,'晚',48],[0,'休',40]]){
+    const cell='#week [data-cell="0-3"]'
+    await p.click(cell)
+    await p.click('[data-new="'+shift+'"]')
+    await paint(p,'light')
+    assert.ok((await p.innerText('#forecast')).includes(hours+' 小時'))
+    await p.click('#save')
+    await paint(p,'dark')
+    assert.ok((await p.innerText(cell)).startsWith(label))
+    await chartData(p,'#week a,#gaps,#week b.warn')
+    await go(p,'hours')
+    assert.equal(await p.innerText('#hours .stat:first-child span'),hours+' 小時')
+    await go(p,'home')
+  }
+}
+scenarios.daymark=async p=>{
+  for(const [name,room,start,hours] of [['第二棚','1','9','3'],['錄音','2','10','2'],['下一組','0','11','1']]){
+    await p.click('#new')
+    await p.fill('#name',name)
+    await p.selectOption('#room',room)
+    await p.selectOption('#time',start)
+    await p.selectOption('#length',hours)
+    await paint(p,'dark')
+    await p.click('#booking [type=submit]')
+    await p.waitForSelector('#review')
+    await chartData(p,'.column.active .event')
+  }
+  assert.equal(await p.innerText('#review'),'核對變更 (3)')
+  await p.click('#review')
+  await paint(p,'light')
+  await p.click('#restore')
+  assert.ok(await p.isDisabled('#publish'))
+}
+scenarios.arcspan=async p=>{
+  await chartData(p,'.drawing svg path,#annotations text')
+  await p.click('#layer')
+  await paint(p,'light')
+  assert.equal(await p.isVisible('#annotations text'),false)
+  await p.click('.legend a')
+  await p.click('#parts button:nth-child(2)')
+  await chartData(p,'#detail,#detail path,#name')
+  await p.click('.zoom a')
+  await p.selectOption('#size','3')
+  await paint(p,'dark')
+  await p.click('[data-i="1"]')
+  await p.click('#make')
+  assert.match(await p.innerText('#title'),/12\.19.*3 人/)
+}
+scenarios.dealroom=async p=>{
+  await p.click('[data-phase="1"]')
+  await p.click('[data-lead="1"]')
+  await p.selectOption('#current','2')
+  await p.fill('#memo','保留原始註記')
+  await paint(p,'light')
+  await p.click('#save')
+  await paint(p,'dark')
+  assert.match(await p.innerText('#last'),/保留原始註記/)
+  await go(p,'forecast')
+  await chartData(p,'#summary .record,#estimate')
+  assert.match(await p.innerText('#summary .record:nth-child(3)'),/115,000.*80%.*92,000/s)
+}
+scenarios.slotty=async p=>{
+  await chartInput(p,'#hour',23)
+  await chartData(p,'.clock path,.clock circle,#clocks b')
+  await go(p,'times')
+  await p.click('[data-day="18"]')
+  await p.click('#prepare')
+  await paint(p,'light')
+  assert.match(await p.innerText('#zones .item:nth-child(2)'),/12\/19.*0:00/s)
+  await p.selectOption('#topic','設計討論')
+  await p.click('#add')
+  await paint(p,'dark')
+  await p.locator('#events .item').filter({hasText:'設計討論'}).locator('button').click()
+  await go(p,'times')
+  assert.equal(await p.isEnabled('[data-hour="23"]'),true)
+}
+scenarios.ledgerly=async p=>{
+  await p.click('[data-months="6"]')
+  await chartData(p,'#bars a,#metric')
+  await p.click('#bars a:first-child')
+  await paint(p,'dark')
+  const values=await p.locator('#rows b,#result').evaluateAll(nodes=>nodes.map(e=>Number(e.textContent.replace(/[^\d-]/g,''))))
+  assert.equal(values.length,5)
+  assert.ok(values[3]<0)
+  assert.equal(values.slice(0,4).reduce((a,b)=>a+b),values[4])
+  await go(p,'plan')
+  await chartData(p,'#split article')
+}
+scenarios.flowkit=async p=>{
+  await chartData(p,'.nodes .node,.fork')
+  await p.click('.condition')
+  await p.fill('#threshold','3000')
+  await p.selectOption('#ifTrue','財務覆核')
+  await p.click('#apply')
+  await go(p,'simulate')
+  for(const [amount,expected] of [['3000','財務覆核'],['2999','直接登記']]){
+    await p.fill('#price',amount)
+    await paint(p,'dark')
+    await p.click('#fire')
+    assert.ok((await p.innerText('#result')).endsWith(expected))
+  }
+  await go(p,'runs')
+  await p.locator('#log summary').last().click()
+  await chartData(p,'#log details')
+  assert.equal(await p.locator('#log details[open]').count(),2)
+}
+scenarios.pedal=async(p,pixels)=>{
+  await pixels('.cover img','ride',8,[.7,.92,.04,.23])
+  await p.click('#start')
+  await p.click('[data-route="2"]')
+  await chartData(p,'#height,#profile,#marker')
+  assert.match(await p.innerText('#height'),/36 km.*235 m/)
+  await chartInput(p,'#km',54)
+  await paint(p,'dark')
+  assert.match(await p.innerText('#height'),/54 km.*320 m/)
+  await go(p,'pace')
+  await p.click('[data-speed="24"]')
+  await p.selectOption('#rest','30')
+  await paint(p,'light')
+  assert.equal(await p.innerText('#eta'),'10:30')
+  await p.click('#card')
+  await p.locator('article label input').first().check()
+  await paint(p,'dark')
+  assert.match(await p.innerText('#packed'),/1 \/ 3/)
+}
+scenarios.sonata=async p=>{
+  await go(p,'seats')
+  await p.selectOption('#event','10.17　15:00')
+  await p.click('#seat-A2')
+  await paint(p,'light')
+  await p.click('#seat-D2')
+  await chartData(p,'#plan button,#selected')
+  assert.equal(await p.locator('#plan button:disabled').count(),7)
+  assert.match(await p.innerText('#selected'),/A2、D2.*2,000/)
+  await p.click('#hold')
+  await paint(p,'dark')
+  assert.match(await p.innerText('#ticket'),/A2、D2.*2,000/)
+  await p.click('#clear')
+  assert.equal(await p.locator('#plan [aria-pressed=true]').count(),0)
+}
+scenarios['wild-coast']=async(p,pixels)=>{
+  await pixels('.coast img','trail',5,[.84,.95,.32,.64])
+  await go(p,'routes')
+  await p.selectOption('#land','稜線')
+  await p.selectOption('#hours','60')
+  await paint(p,'dark')
+  assert.match(await p.innerText('#matches'),/沒有符合/)
+  await p.click('#reset')
+  for(const id of ['bluff','rail']){
+    await go(p,id)
+    await chartData(p,'[data-page="'+id+'"] .profile polyline,[data-page="'+id+'"] .stats')
+    await p.click('[data-trail="'+id+'"]')
+  }
+  await go(p,'plan')
+  const total=await p.innerText('#totals')
+  await p.click('[data-up="1"]')
+  await paint(p,'light')
+  assert.equal(await p.innerText('#totals'),total)
+  await go(p,'gear')
+  await p.click('#kit label:first-child')
+  await paint(p,'dark')
+  assert.match(await p.innerText('#packed'),/已整理 1/)
+}
+scenarios.brine=async(p,pixels)=>{
+  await pixels('.wave img','wave',8,[.58,.9,.32,.5])
+  await p.click('#go')
+  await p.click('[data-day]:nth-child(3)')
+  await chartData(p,'#reading,#curve,.dates button')
+  assert.match(await p.innerText('#reading'),/0\.6 m/)
+  await p.click('#pick')
+  await p.click('article:nth-child(2) [data-surf]')
+  await paint(p,'light')
+  await p.click('#view')
+  assert.match(await p.innerText('#detail'),/06\.08.*個人練習.*2,400/)
+}
+scenarios.kite=async p=>{
+  await chartData(p,'.kite path,.kite circle')
+  await p.click('#begin')
+  await p.click('#item-0')
+  await paint(p,'light')
+  await p.click('#item-1')
+  assert.match(await p.innerText('#msg'),/重疊|衝突/)
+  assert.equal(await p.getAttribute('#item-0','aria-pressed'),'true')
+  assert.equal(await p.getAttribute('#item-1','aria-pressed'),'false')
+  await p.click('#item-2')
+  await paint(p,'dark')
+  await p.click('#review')
+  await p.click('#mine article:nth-child(2) a')
+  const selected=p.locator('[data-place][aria-pressed=true]')
+  assert.equal(await p.innerText('#location'),await selected.innerText())
+}
+scenarios.soundcheck=async p=>{
+  await go(p,'stage')
+  for(const [n,title] of [[45,'換場中'],[180,'合成樹'],[300,'演出結束']]){
+    await chartInput(p,'#minute',n)
+    await chartData(p,'#time,#who,#later,#star')
+    assert.equal(await p.innerText('#who'),title)
+    if(n===180)await p.click('#star')
+    else assert.equal(await p.isHidden('#star'),true)
+  }
+  await paint(p,'dark')
+  await p.click('#saved')
+  assert.match(await p.innerText('[data-page=playlist]'),/合成樹/)
+}
+scenarios.habitbox=async p=>{
+  const stops=()=>p.evaluate(()=>[...document.querySelectorAll('.day,.goal i')].map(e=>{
+    const original=e.style.getPropertyValue('--meter')||e.style.backgroundImage
+    const actual=getComputedStyle(e,e.classList.contains('day')?'::after':null).backgroundImage
+    const n=s=>Number(/([\d.]+)%/.exec(s)?.[1])
+    return [n(original),n(actual)]
+  }))
+  for(const [id,level] of [['#task-2','80%'],['#task-0','60%']]){
+    await paint(p,'dark')
+    await p.click(id)
+    await settle(p)
+    assert.equal(await p.innerText('#percent'),level)
+    for(const [a,b] of await stops())assert.ok(Math.abs(a-b)<.001)
+  }
+  await p.click('#calendar')
+  await p.click('#tick-2-2')
+  await paint(p,'light')
+  await go(p,'review')
+  await chartData(p,'.goal span,#bars i,#total')
+  assert.match(await p.innerText('.goal:nth-child(3) span'),/5 \/ 5.*✓/)
+  await go(p,'add')
+  await p.fill('#title','晚間散步')
+  await p.selectOption('#goal','3')
+  await paint(p,'dark')
+  await p.click('form button')
+  await p.waitForSelector('#task-5')
+  const percentages=await stops()
+  assert.equal(percentages.length,13)
+  for(const [a,b] of percentages)assert.ok(Math.abs(a-b)<.001)
+  await paint(p,'original')
+  assert.equal(await p.locator('[style*="--dw-portion"]').count(),0)
+}
+scenarios.cartograph=async p=>{
+  await p.click('#pin-2')
+  await paint(p,'light')
+  await p.click('#detail button')
+  await chartData(p,'#trail,.pin,#short li')
+  await p.click('#plan')
+  await p.click('#action-2-0')
+  await p.selectOption('#hour','10:00')
+  await paint(p,'dark')
+  assert.match(await p.innerText('#order .row:first-child b'),/10:00/)
+  await go(p,'home')
+  assert.equal(await p.innerText('#pin-2 b'),'3')
+  assert.equal(await p.getAttribute('#trail','points'),'144,90 289,199 546,196 650,397')
+}
+
 const group=batch||candidate
 const cases=baseline.inventory.filter(i=>scenarios[i.id]&&(!group||i.phase===group))
 assert.ok(cases.length)
