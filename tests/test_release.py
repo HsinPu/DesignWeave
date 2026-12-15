@@ -90,7 +90,8 @@ class ReleaseTests(unittest.TestCase):
     def test_source_only_webp_paths_round_trip_without_text_normalization(self):
         root = self.fresh()
         assets = [p for p in self.manifest["source"] if p.endswith(".webp")]
-        expected = set()
+        expected = {f"docs/planning/spec/previews/SP-0{i}-{device}.webp" for i in range(1, 9)
+                    for device in ("desktop", "mobile")}
         for path in (ROOT / "library/cases").glob("*/case.json"):
             record = json.loads(path.read_bytes())
             key = record["id"]
@@ -100,6 +101,7 @@ class ReleaseTests(unittest.TestCase):
         for name in assets:
             self.assertEqual((ROOT / name).read_bytes(), (root / name).read_bytes())
         for name in ("examples/extra.webp", "examples/sunzip/unreviewed.webp", "docs/file.webp",
+                     "docs/planning/spec/previews/SP-09-desktop.webp",
                      "skills/designweave/assets/hero.webp", "examples/previews/other.webp"):
             with self.assertRaisesRegex(ValueError, "Not a release file"):
                 load(root, name)

@@ -38,14 +38,18 @@ def load(root, name):
     parts = name.split("/")
     check(all(re.fullmatch(r"[a-zA-Z0-9_.-]+", p) and p not in (".", "..", "node_modules", "__pycache__")
               and (not p.startswith(".") or name in ROOT_FILES) for p in parts), f"Unsafe path {name}")
-    binary = artwork(name) or preview(name)
+    spec_preview = re.fullmatch(r"docs/planning/spec/previews/SP-0[1-8]-(desktop|mobile)\.webp", name)
+    binary = artwork(name) or preview(name) or spec_preview
     check(binary or name in ROOT_FILES or (parts[0] in DIRS and
           (Path(name).suffix in FORMATS or name == SKILL + "LICENSE")), f"Not a release file {name}")
     path = root.joinpath(*parts)
     check(path.resolve() == path and path.is_file() and path.stat().st_nlink == 1, f"Not an independent file {name}")
     raw = path.read_bytes()
     if binary:
-        inspect_webp(raw)
+        size = inspect_webp(raw)
+        if spec_preview:
+            expected = (1440, 900) if spec_preview[1] == "desktop" else (390, 844)
+            check(size == expected, f"Unexpected spec preview size {name}")
         return raw
     check(b"\0" not in raw, f"Expected text {name}")
     raw.decode("utf-8")
