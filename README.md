@@ -253,6 +253,8 @@ Extract `DesignWeave-1.35.0-skill.zip` and place the entire `designweave` direct
 
 Reload your host or start a new conversation. Explicitly invoke the skill using a prompt below. Text instructions work without npm. The actions available depend on your host’s tools and permissions.
 
+With a coding assistant that can write project files, the skill alone is enough to start a new frontend. Ask it to **implement a working page** and name the interactions you need. The full case pack is optional. Ask for case and palette recommendations explicitly if you want them.
+
 | Goal | Example prompt |
 | --- | --- |
 | Explore | `$designweave Compare multi-server dashboards in the case library. Check how mobile users can tell offline hosts from overloaded ones.` |
@@ -376,7 +378,7 @@ Save an approved rule as `rule.json` using the [DESIGN.md guide](skills/designwe
 
 ## Scope and permissions
 
-- On Windows, Codex CLI 0.178.0-alpha.5 discovered and loaded the skill. A local fixture found its full body in 9/9 explicit initial requests and 0/9 unprompted initial requests, including one color request in each set. It did not test later model choices. Browser checks used Chromium, HTML, CSS, JavaScript and one React 19.3.1 report component.
+- On Windows, Codex CLI 0.178.0-alpha.5 discovered and loaded the skill. A local fixture found its full body in 10/10 initial requests that named `$designweave` and 0/10 that omitted it. Each set included a palette request and a web spec request. The fixture did not test later model choices. Browser checks used Chromium, HTML, CSS, JavaScript and one React 19.3.1 report component.
 - Run tools only in projects you trust. The browser checker loads project packages and page scripts, then writes reports and screenshots to a new directory you specify. Use isolated fixtures. Exclude credentials, private pages and identifying traces.
 - Findings apply to the tested cases. If the browser or required data is missing, leave the result unverified. The checker reports missing styles, images, scripts and fonts. Automation cannot establish support for every device, assistive technology or human preference. See the [benchmark guide](benchmarks/README.md).
 
