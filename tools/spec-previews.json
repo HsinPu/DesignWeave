@@ -1,0 +1,113 @@
+{
+  "capture": {
+    "browser": "156.0.8078.4",
+    "images": {
+      "previews/SP-01-desktop.webp": {
+        "height": 900,
+        "sha256": "961cc245de5607a6ec9977117382f707ed8269a4cef0702a46e889b0760c3a80",
+        "width": 1440
+      },
+      "previews/SP-01-mobile.webp": {
+        "height": 844,
+        "sha256": "e35289b92e751769cadeedf78e76ed83d9fdee9b5582d5ef2a63716d7b2dd14a",
+        "width": 390
+      },
+      "previews/SP-02-desktop.webp": {
+        "height": 900,
+        "sha256": "ed8c5e01d62265f62c38dd4ef951911cf98f99df55d622d7314ac5cf6d027328",
+        "width": 1440
+      },
+      "previews/SP-02-mobile.webp": {
+        "height": 844,
+        "sha256": "041d46681eafc3d181b05d58b9749216dc9a07296028d81886ca3ece8d407842",
+        "width": 390
+      },
+      "previews/SP-03-desktop.webp": {
+        "height": 900,
+        "sha256": "0531e3b97a09d70853d0b54f54db7c5c0bc8cd159dd0fa010903602ee66519d2",
+        "width": 1440
+      },
+      "previews/SP-03-mobile.webp": {
+        "height": 844,
+        "sha256": "8119325c48e5e881a5fe1a1cbc701dc2f00c44dc166011b8ffde0b485a2f4b18",
+        "width": 390
+      },
+      "previews/SP-04-desktop.webp": {
+        "height": 900,
+        "sha256": "6c385d3e18befd6dbdad5c4d47d72bb186819f868c74bfd2e8b6816114ea686a",
+        "width": 1440
+      },
+      "previews/SP-04-mobile.webp": {
+        "height": 844,
+        "sha256": "c1de118681083fb675e6024f10a90d9923bbc6d6cedb3752ef27b8f1b4066edc",
+        "width": 390
+      },
+      "previews/SP-05-desktop.webp": {
+        "height": 900,
+        "sha256": "1bca481064f364d154814e42d61dd83a8cf4ded48ec2a9c590751077a6b0b68c",
+        "width": 1440
+      },
+      "previews/SP-05-mobile.webp": {
+        "height": 844,
+        "sha256": "fbffdbe22253d9e508f08fdb9fef3613bbd1a74c1c707f8436d092a5d212e8ae",
+        "width": 390
+      },
+      "previews/SP-06-desktop.webp": {
+        "height": 900,
+        "sha256": "6476957efa1f80a93eb17204d9345d26627d351bcff7ed1d8ec3f8566b7e18fd",
+        "width": 1440
+      },
+      "previews/SP-06-mobile.webp": {
+        "height": 844,
+        "sha256": "be55d3ca29d903aae813af67e0b96eee330a7eb801f1acb9668c0efc8b2fdca1",
+        "width": 390
+      },
+      "previews/SP-07-desktop.webp": {
+        "height": 900,
+        "sha256": "a0d3a1fb97557356a56f13099434889cf29e644c308cd99e84133eace40c1964",
+        "width": 1440
+      },
+      "previews/SP-07-mobile.webp": {
+        "height": 844,
+        "sha256": "7cb8371b42b0224eb179c7c7cbc62645a3ac7659ae8c44858e0d9b4789fc757c",
+        "width": 390
+      },
+      "previews/SP-08-desktop.webp": {
+        "height": 900,
+        "sha256": "f207a55041651c36293b97d300b5ff0ed1bceb52a0295f86b1ef0e94ff50ceba",
+        "width": 1440
+      },
+      "previews/SP-08-mobile.webp": {
+        "height": 844,
+        "sha256": "9c1d0eb1e11bbd142e52448425c023e65a6a4c2218db6b269f77f7dcc83f018e",
+        "width": 390
+      }
+    }
+  },
+  "views": {
+    "SP-01/assets/spec.css": "575114660cb4b2bbe6e30ea449f487de0cbcd40286ea6a22fda069bc798efa8b",
+    "SP-01/assets/spec.js": "9af1e4ff66be0e544689ea6658a3ca2f6bf46f6ab3ee4f5ba3f9b4c7edb8c61b",
+    "SP-01/index.html": "80b3dcf885f3cd3afea1799a60a15017aba5f96a4fafcf9ecb2582692bf60409",
+    "SP-02/assets/spec.css": "575114660cb4b2bbe6e30ea449f487de0cbcd40286ea6a22fda069bc798efa8b",
+    "SP-02/assets/spec.js": "9af1e4ff66be0e544689ea6658a3ca2f6bf46f6ab3ee4f5ba3f9b4c7edb8c61b",
+    "SP-02/index.html": "1cbde09fea148282771d44105943414293e6bf6229d8eb9a77bed71638d376f6",
+    "SP-03/assets/spec.css": "575114660cb4b2bbe6e30ea449f487de0cbcd40286ea6a22fda069bc798efa8b",
+    "SP-03/assets/spec.js": "9af1e4ff66be0e544689ea6658a3ca2f6bf46f6ab3ee4f5ba3f9b4c7edb8c61b",
+    "SP-03/index.html": "e7fbc6c5550e6cb8036a262a782660deca0b306865b548010f1c41ee8aac8e19",
+    "SP-04/assets/spec.css": "575114660cb4b2bbe6e30ea449f487de0cbcd40286ea6a22fda069bc798efa8b",
+    "SP-04/assets/spec.js": "9af1e4ff66be0e544689ea6658a3ca2f6bf46f6ab3ee4f5ba3f9b4c7edb8c61b",
+    "SP-04/index.html": "dc8972ffa74228f4e2f7cfe3ccac867f823bf3768170d83f6dc345f07e346e63",
+    "SP-05/assets/spec.css": "575114660cb4b2bbe6e30ea449f487de0cbcd40286ea6a22fda069bc798efa8b",
+    "SP-05/assets/spec.js": "9af1e4ff66be0e544689ea6658a3ca2f6bf46f6ab3ee4f5ba3f9b4c7edb8c61b",
+    "SP-05/index.html": "44b95949dc5be86de16d131dd50d4c4240b84e05e08ffc5adea4316c2ac30226",
+    "SP-06/assets/spec.css": "575114660cb4b2bbe6e30ea449f487de0cbcd40286ea6a22fda069bc798efa8b",
+    "SP-06/assets/spec.js": "9af1e4ff66be0e544689ea6658a3ca2f6bf46f6ab3ee4f5ba3f9b4c7edb8c61b",
+    "SP-06/index.html": "eb880b54ebef98b9094a5106a806b1faadfe979a1f47d89ce032b1f741e1f2ba",
+    "SP-07/assets/spec.css": "4c118be8c5f42ea55f7077a2df3354d1c915518798678192f103b28746889393",
+    "SP-07/assets/spec.js": "9af1e4ff66be0e544689ea6658a3ca2f6bf46f6ab3ee4f5ba3f9b4c7edb8c61b",
+    "SP-07/index.html": "b7cf9b38baec9a2c35ca1ffb4da42c8a8f5651ad14fc2907f89c2b60ded4afb4",
+    "SP-08/assets/spec.css": "575114660cb4b2bbe6e30ea449f487de0cbcd40286ea6a22fda069bc798efa8b",
+    "SP-08/assets/spec.js": "9af1e4ff66be0e544689ea6658a3ca2f6bf46f6ab3ee4f5ba3f9b4c7edb8c61b",
+    "SP-08/index.html": "38fb5fabf5b5b6186f08fcbfdea32bb13598452cfe77069ddb16ca7b8423e703"
+  }
+}

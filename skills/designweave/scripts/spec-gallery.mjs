@@ -154,7 +154,8 @@ async function capture(root,items,chromium){
     return {browser:browser.version(),images}
   }finally{await browser.close()}
 }
-export async function gallery(folder,{screenshots=false}={}){
+// The release packager supplies reviewed thumbnails separately and verifies their source hashes.
+export async function gallery(folder,{screenshots=false,prepared=null}={}){
   const playwright=screenshots?createRequire(resolve('package.json'))('playwright'):null
   const items=await findLayouts()
   const root=await fresh(folder)
@@ -162,8 +163,8 @@ export async function gallery(folder,{screenshots=false}={}){
     const location=await fresh(join(root,s.layout))
     await writeNew(location,renderSpec(s,{back:true,...await resolveContext(s)}))
   }
-  const captureInfo=screenshots?await capture(root,items,playwright.chromium):null
-  await writeNew(root,{'index.html':galleryPage(items,screenshots),'gallery.css':css,
+  const captureInfo=screenshots?await capture(root,items,playwright.chromium):prepared
+  await writeNew(root,{'index.html':galleryPage(items,!!captureInfo),'gallery.css':css,
     'gallery.js':'('+browse.toString()+')()\n','gallery.json':json({schemaVersion:1,items,capture:captureInfo})})
-  return {index:join(root,'index.html'),layouts:items.length,previews:screenshots?'webp':'live'}
+  return {index:join(root,'index.html'),layouts:items.length,previews:captureInfo?'webp':'live'}
 }

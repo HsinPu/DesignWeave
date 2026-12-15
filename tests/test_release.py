@@ -6,6 +6,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from tools.release import ROOT, SKILL, MANIFEST, build, output, sha, load
+from tools import spec_package
 
 
 class ReleaseTests(unittest.TestCase):
@@ -49,6 +50,27 @@ class ReleaseTests(unittest.TestCase):
             for name in archive.namelist():
                 self.assertRegex(name, r"^designweave/(SKILL\.md|LICENSE|(?:agents|assets|references|scripts)/[\w.-]+)$")
                 self.assertEqual(sha(archive.read(name)), expected[name.split("/", 1)[1]])
+
+    def test_optional_specs_archive_is_portable_and_bound_to_approved_views(self):
+        root = self.fresh()
+        result = spec_package.build(root)
+        name = self.prefix + "-specs.zip"
+        self.assertEqual(result[name + ".sha256"], (sha(result[name]) + "  " + name + "\n").encode())
+        with ZipFile(io.BytesIO(result[name])) as archive:
+            self.assertEqual(set(archive.namelist()), spec_package.EXPECTED | set(spec_package.IMAGES) | {"LICENSE"})
+            self.assertEqual(archive.read("index.html").count(b"<img "), 8)
+            self.assertNotIn(b"<iframe", archive.read("index.html"))
+            for item in json.loads(archive.read("gallery.json"))["items"]:
+                prefix = item["id"] + "/"
+                self.assertTrue(json.loads(archive.read(prefix + "data/spec.json"))["example"])
+                rows = json.loads(archive.read(prefix + "data/acceptance.json"))
+                self.assertTrue(rows and not any(row["status"] == "passed" for row in rows))
+        lock = root / "tools/spec-previews.json"
+        data = json.loads(lock.read_bytes())
+        data["views"]["SP-07/index.html"] = "0" * 64
+        lock.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Review screenshots"):
+            spec_package.build(root)
 
     def test_sites_zip_is_portable_without_build_or_evaluation_files(self):
         root = self.fresh()

@@ -25,7 +25,7 @@
 <header><div class="meta"><span>03 / 04　WEB SPEC</span><time datetime="2026-12-15">2026.12.15</time></div>
 <h1>依照讀者的工作選版型</h1>
 <p class="intro">從驗收追蹤開始。使用相同的資料結構，每個版型都有自己的閱讀重點和範例。</p>
-<div class="status"><b>規格書規劃 S0–S9</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a></div></header>
+<div class="status"><b>S0–S9 · 已實作</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a></div></header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#catalog">閱讀與編寫情境</a>
 <a href="#devices">不同螢幕的閱讀方式</a>
 <a href="#examples">示例與實測</a></nav></details>
@@ -48,6 +48,7 @@
 <h2><span>03.3</span>示例與實測</h2>
 <p>下方為八份原創範例的首頁截圖。點選可看原尺寸。從原始碼根目錄執行以下命令，在新資料夾中開啟 <code>index.html</code> 即可試用搜尋、編輯和各章節。</p>
 <pre>node skills/designweave/scripts/spec.mjs gallery spec-library</pre>
+<p>若要分送含截圖的離線圖鑑，從原始碼執行 <code>npm run build:specs</code>，再以 <code>npm run check:specs</code> 核對。解壓獨立圖鑑包即可使用。</p>
 <div class="spec-shots">
 <article><h3>SP-07　港灣機房 · 告警值班台</h3><div><a href="previews/SP-07-desktop.webp"><img src="previews/SP-07-desktop.webp" width="1440" height="900" alt="港灣機房 · 告警值班台，桌面首頁"></a><a href="previews/SP-07-mobile.webp"><img src="previews/SP-07-mobile.webp" width="390" height="844" alt="港灣機房 · 告警值班台，手機首頁"></a></div></article>
 <article><h3>SP-01　拾件 · 退貨工作台</h3><div><a href="previews/SP-01-desktop.webp"><img src="previews/SP-01-desktop.webp" width="1440" height="900" alt="拾件 · 退貨工作台，桌面首頁"></a><a href="previews/SP-01-mobile.webp"><img src="previews/SP-01-mobile.webp" width="390" height="844" alt="拾件 · 退貨工作台，手機首頁"></a></div></article>

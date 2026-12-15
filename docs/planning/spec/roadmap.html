@@ -24,7 +24,7 @@
 <header><div class="meta"><span>04 / 04　WEB SPEC</span><time datetime="2026-12-15">2026.12.15</time></div>
 <h1>從範例驗證到獨立安裝</h1>
 <p class="intro">每個階段使用本機資料測試，確認行為後獨立提交。</p>
-<div class="status"><b>規格書規劃 S0–S9</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a></div></header>
+<div class="status"><b>S0–S9 · 已實作</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a></div></header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#stages">S0 至 S9</a>
 <a href="#limits">驗收條件</a>
 <a href="#handoff">交付界線</a></nav></details>
@@ -43,6 +43,8 @@
 </section>
 <section id="limits">
 <h2><span>04.2</span>驗收條件</h2>
+<p>以 <a href="../../../skills/designweave/references/spec.md">Skill 操作指南</a>和 <a href="../../../tests/fixtures/spec-beacon.json">Beacon 驗收來源</a>重現。安裝後可由空白專案建立草稿，或匯入既有來源。變更紀錄列出新增、移除、修改與排序。未填入產品證據的八份範例不計為通過。</p>
+<p>Beacon 本機示範站以 390 × 844 與 1440 × 900 查驗篩選、趨勢圖數量、待確認筆數與取樣時間。這組測試沒有連接實際主機，也沒有查驗每台主機的健康狀態。另以失敗、缺少資源、錯版與毀損截圖檢查驗收狀態。</p>
 <p>每個範例都要能從首頁進入個別需求，再查驗收或變更歷史。全程離線。至少檢查 320、390 與 1440 像素寬度、鍵盤操作、深色畫面及列印。以有意製造的錯誤檢查失敗判定。</p>
 </section>
 <section id="handoff">
