@@ -18,7 +18,7 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "tools/release.json"
 SKILL = "skills/designweave/"
-ROOT_FILES = {".gitattributes", ".gitignore", "LICENSE", "CHANGELOG.md", "README.md",
+ROOT_FILES = {".gitattributes", ".gitignore", "LICENSE", "CHANGELOG.md", "README.md", "README.zh-TW.md",
               "AGENTS.md", "MEMORY.md", "DESIGN.md", "THIRD_PARTY_NOTICES.md",
               "package.json", "package-lock.json"}
 DIRS = {"skills", "benchmarks", "docs", "examples", "tests", "tools", "library"}

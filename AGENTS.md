@@ -1,7 +1,7 @@
 # DesignWeave 維護規範
 
-- 開始與結束任務時檢查本檔、MEMORY.md 和根目錄 README.md。使用繁體中文、UTF-8 與相對內部連結。
-- README.md 面向讀者，MEMORY.md 保存經驗與決策依據。docs/research/ 使用 GitHub Flavored Markdown，僅放來源、方法、參考價值與限制，由 README.md 索引。
+- 開始與結束任務時檢查本檔、MEMORY.md、英文 README.md 與繁體中文 README.zh-TW.md。兩版相互連結，同步版本、功能、案例、操作指令與驗收限制。其餘開發文件沿用繁體中文。檔案使用 UTF-8 與相對內部連結。
+- 兩版 README 面向讀者，MEMORY.md 保存經驗與決策依據。docs/research/ 使用 GitHub Flavored Markdown，僅放來源、方法、參考價值與限制，由 README.md 索引。
 - 架構、規劃、優先順序和待執行的評測只在 docs/planning/ 維護為離線 HTML，不另存 Markdown 版。原版、cases/ 案例庫和 colors/ 配色各四頁，入口皆為 index.html。調整跨組導覽時同步三組頁首、研究索引與根目錄 README，分開標示已交付功能和提案。
 - 配色規劃頁的控制項只切換文件示意。修改時檢查三組色票的明暗值、鍵盤焦點與列印結果。勿將示意色寫入 tools/looks.py 或當成已核准的案例配色。
 - 配色作者檔在 library/palettes/，對照放在 library/bindings/。只對預覽副本加上樣式，不改 examples/。檢查版本與撤回後以 `npm run build:colors` 產生索引，執行 `npm run check:colors`。精簡 Skill 不含網站、驗收題或截圖。
@@ -9,7 +9,7 @@
 - 發行時保留既有三個標準 ZIP。另以 `npm run build:color-preview`、`npm run check:color-preview` 和 `npm run test:color-package` 驗證選用的離線圖鑑。新主題與對照限制同步至 README、DESIGN 和規劃頁的驗收表。
 - 分開標示來源陳述、提案與實測。研究記錄查閱日期、原始連結和授權範圍，GitHub 檔案優先固定提交。不得從文件缺漏推論功能不存在。
 - UI 工作先檢查 DESIGN.md 並依實際介面維護。規劃介面的樣式不限制未來產品風格。HTML 檢查窄版、桌面、鍵盤、列印與相對連結。
-- 實質程式變更遵守專案版本規則，預設採 SemVer。純文件不升版。提交前檢查連結、`git diff --cached --check` 與提交範圍，只提交本次變更，不自動推送。
+- 實質程式變更遵守專案版本規則，預設採 SemVer。純文件不升版。提交前檢查連結、`git diff --cached --check` 與提交範圍，只提交本次變更，不自動推送。後續 Git commit 的標題與內文均使用英文。
 - Node.js ESM 以 package.json 與 package-lock.json 鎖定版本。執行 npm test 檢查獨立評分。examples/ledger 為人工查核的正常範例，benchmarks/ 在記憶體建立故障副本。不得用候選結果更新參考畫面。
 - 每階段獨立驗收與本機提交。僅提交去識別的測試摘要，不提交 .artifacts、模型設定或原始追蹤資料。
 - 技能只打包 skills/designweave/，不得混入評分答案。改動後執行 npm run check:host 驗證 Codex 發現能力。模型實驗需另外提供本機服務，禁止提交驗證值。
@@ -22,7 +22,7 @@
 
 - library/cases/<id>/case.json 引用 examples/<id>/ 唯一原作。先以 review 狀態跑 tools/library.py capture 並用 tests/examples.test.mjs 驗證公開操作計畫，檢查每張狀態圖與權利後才 approve。修改核准內容要升案例版本。原始狀態 PNG 留在 .artifacts/，核准摘要入 Git。詞表語意變更要同步重審。只新增案例時可用 `--ids` 限定擷取與核准，和未變動案例的可信截圖合併後，對完整目錄執行 `python tools/library.py verify <截圖目錄>`。
 - 網站共用 examples/site.css 與 site.js，內頁由 data-page 和網址片段切換。只在各案目錄定義品牌、內容與業務操作。共用檔變更會使所有依賴案例的核准失效，須同步升版、重跑和重審。
-- 原作 WebP 限各案的 hero.webp 與 plates.webp，逐檔填來源。以 tools/looks.py 維護兩種圖庫的順序、風格、代表色與可直接開啟的內頁。從已核准的初始截圖執行 `python tools/previews.py build <截圖目錄>` 產生 examples/index.html、桌機和手機 WebP 與清單。以 NEW 標記本期新增作品，分類和新增條件分開處理。同步 README 的雙尺寸預覽，執行 `npm run check:previews`。勿將圖檔裝進精簡 Skill。輕量網站集由 tools/release.py 建置，解壓後可設 DESIGNWEAVE_TEST_SITES 為該目錄，再執行 `node --test tests/sites.test.mjs`。
+- 原作 WebP 限各案的 hero.webp 與 plates.webp，逐檔填來源。以 tools/looks.py 維護兩種圖庫的順序、風格、代表色與可直接開啟的內頁。從已核准的初始截圖執行 `python tools/previews.py build <截圖目錄>` 產生 examples/index.html、桌機和手機 WebP 與清單。以 NEW 標記本期新增作品，分類和新增條件分開處理。同步兩版 README 的雙尺寸預覽與指令，執行 `npm run check:previews`。勿將圖檔裝進精簡 Skill。輕量網站集由 tools/release.py 建置，解壓後可設 DESIGNWEAVE_TEST_SITES 為該目錄，再執行 `node --test tests/sites.test.mjs`。
 - `library/catalog.json` 管理目錄版本與撤回清單。發布新內容前升目錄版，執行 `python tools/catalog.py` 編目，再以 `npm run check:catalog` 驗證。切勿手改 Skill 的 cases.json 或鎖檔。
 - 透過 reading.json 指定原始碼片段及重現步驟。案例包先以 tools/build_cases.py preview 產生，通過 tests/gallery.mjs 後再 seal。審查 tools/pack-trust.json 和技能的 cases-lock.json，切勿信任包內自述的來源。build 與 verify 不得改寫信任清單。管理工具測試使用臨時專案。
 - 擷取前先檢查新檔與已追蹤檔的尾端空白。核准後即使只變更一行空白，仍需更新該案版本並重新擷取。

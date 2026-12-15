@@ -1,280 +1,284 @@
 # DesignWeave
 
-DesignWeave 是給程式助手使用的前端設計 Skill。它能依現有設計規範建立或修改介面，協助重現操作問題、檢查其他頁面有沒有受到影響，也能只審查、列出證據，或整理專案的 `DESIGN.md`。
+**English** · [繁體中文](README.zh-TW.md)
 
-**1.18.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html) · [配色系統規劃](docs/planning/colors/index.html)
+DesignWeave is a frontend design skill for coding assistants. It helps an assistant build or change interfaces within your design system, reproduce interaction bugs, check other pages for regressions, review an interface without editing it, and maintain project rules in `DESIGN.md`.
 
-## 先試配色
+**1.18.0** · [MIT](LICENSE) · [Changelog](CHANGELOG.md) · [Research](docs/research/README.md) · [Architecture](docs/planning/index.html) · [Case library](docs/planning/cases/index.html) · [Color system](docs/planning/colors/index.html)
 
-配色和網站可以分開挑選。**12 個配色系列各 10 套**，每套都有淺色、深色兩版。圖鑑可切換監控台、登入頁和剪輯台縮圖。16 個網站完成指定範圍的元件對照，另外 65 個可預覽指定操作鍵、表單與焦點。局部預覽會保留其他區域的原色。
+[Install the skill](#quick-start) · [Browse the sites](#browse-the-sites) · [Search offline](#find-design-cases-offline) · [Build and test](#development-and-verification)
 
-1. 解開 `DesignWeave-1.18.0-colors.zip`，保留同層檔案與 `sites/`，用瀏覽器開啟 `index.html`。不用安裝 Skill 或啟動伺服器。若使用原始碼，請參考[重建配色圖鑑](#重建配色圖鑑)。
-2. 輸入「海松綠」或 `#1C5144`。精確找不到時可自行選「近似」。選好網站後點卡片，可在原色、淺色和深色間切換。桌面可並排查看原色快照，右側畫面可以操作。
-3. 開啟「色票與匯出」查看各角色、複製 HEX、產生品牌草稿或下載 CSS、JSON、DTCG 顏色檔。若雙鎖無解，畫面會保留前一次有效配色並停用下載。
-4. 也可以從預覽包的「網站風格」進入，點網站下方的「選配色」。原作獨立保留。全部使用虛構示範資料，不要輸入真實密碼或客戶資料。
+## Try a palette
 
-例如可對助手說「用 `$designweave` 幫我比較多機監控台的深色配色，保留品牌綠，先列出按鈕與警告文字對比，不要改檔」。要限定實測組合，請一併指定網站版本、狀態、明暗模式和裝置。
+Choose a site and a palette independently. There are **12 color families with 10 palettes each**, all in light and dark modes. Compare the same colors on monitoring, login and video editing layouts. Sixteen sites map the full set of components in their declared scope. On the other 65, previews currently cover selected actions, fields and focus indicators. Other surfaces keep their original colors.
 
-## 先看風格
+1. Extract `DesignWeave-1.18.0-colors.zip`. Keep the files and the `sites/` directory together and open `index.html` in a browser. You can use it without installing the skill or starting a server. To work from source, [build the color gallery](#build-the-color-gallery).
+2. Search for `#1C5144` or 海松綠. Choose 近似 for nearby colors. Pick a site and open a palette card to switch between original, light and dark. On desktop, compare the original snapshot with the interactive preview on the right.
+3. Open 色票與匯出 to inspect the roles, copy hex codes, create a brand-color draft or download CSS, JSON and DTCG color files. Incompatible locks leave the last valid preview in place and disable downloads.
+4. From the site gallery (網站風格), use 選配色 under a site to open its preview. The originals stay separate. Only use fictional data in the demos.
 
-[開啟風格圖鑑](examples/index.html) · [比較操作狀態](#瀏覽和安裝完整案例包) · [開發與驗證](#開發與驗證)
+Try asking `$designweave` to compare dark palettes for a server fleet, keep the brand green and report button and warning text contrast without changing files. For verified matches, specify the site version, state, mode and device.
 
-收錄 **10 個系列、81 個網站與工作區、382 個頁面視圖**。1.10.0 為原本八個系列各加五個案例，另增「伺服器監控」和「登入頁面」各五個。本機開啟 `examples/index.html`，或將 `DesignWeave-1.18.0-sites.zip` 完整解壓後，開啟最外層的 `index.html`。不用啟動伺服器或安裝 Skill。GitHub 檔案頁可直接看下方截圖。
+## Browse the sites
 
-| [伺服器監控 · Beacon](examples/beacon/index.html) | [登入頁面 · Cove](examples/cove/index.html) |
+[Open the gallery](examples/index.html) · [Compare interaction states](#browse-and-install-the-full-case-pack) · [Development and verification](#development-and-verification)
+
+Explore **81 sites and workspaces across 10 collections and 382 page views**. Version 1.10.0 added five examples to each of the eight original collections and introduced five monitoring dashboards and five login pages. Open `examples/index.html` locally or extract `DesignWeave-1.18.0-sites.zip` and open the top-level `index.html`. No server or skill installation is required. The screenshots below also work on GitHub.
+
+| [Server monitoring · Beacon](examples/beacon/index.html) | [Login · Cove](examples/cove/index.html) |
 | --- | --- |
-| [![九台主機的狀態、用量和趨勢](examples/previews/beacon-desktop.webp)](examples/previews/beacon-desktop.webp) | [![海灣攝影與旅宿會員登入表單](examples/previews/cove-desktop.webp)](examples/previews/cove-desktop.webp) |
+| [![Health, usage and trends for nine servers](examples/previews/beacon-desktop.webp)](examples/previews/beacon-desktop.webp) | [![A coastal photograph beside a guest login form](examples/previews/cove-desktop.webp)](examples/previews/cove-desktop.webp) |
 
-- 在圖鑑選系列，或搜尋 `server`、`login`、`GPU`、`OTP`、`SSO`。勾「只看新增」看這次的 50 個，選定系列後即剩該系列新增的 5 個。系列、裝置、關鍵字和新增條件會保留在網址。舊分頁可重新整理後切換分類。
-- 點截圖可放大整頁、切換手機和桌面。左右鍵只切換符合條件的案例，Esc 關閉。點名稱進入網站，也可以從卡片下方共 239 個捷徑進入內頁，再用瀏覽器回上一頁。每站有獨立 HTML 入口。
-- 網站互動需要 JavaScript。截圖由 Chromium 實際擷取，[部分影像](THIRD_PARTY_NOTICES.md)由 AI 生成。資料、預訂、交易和表單皆為本機示範，請使用虛構資料。書店會嘗試在瀏覽器保存書架和頁碼。
+- Pick a collection or search for `server`, `login`, `GPU`, `OTP` or `SSO`. The 只看新增 filter shows the 50 additions from 1.10.0, five per collection. The URL retains collection, device, search and filter settings.
+- Open a screenshot to inspect the full page and switch between desktop and mobile. The arrow keys cycle through matching examples and Esc closes the viewer. Select a title to enter a site or use one of 239 shortcuts to inner pages. Browser history works inside each site.
+- Interactive sites need JavaScript. The gallery uses actual Chromium captures. [Some artwork](THIRD_PARTY_NOTICES.md) was generated with AI. All transactions, bookings and accounts are local simulations. The bookstore tries to save the shelf and reading position in your browser.
+- The demos, skill references and planning documents primarily use Traditional Chinese. This guide includes the original interface labels and some sample queries so you can reproduce the steps.
 
-### 伺服器監控
+### Server monitoring
 
-想同時看多台主機，可先開 Beacon，點「離線」或「警告」，再選一台查看讀值和事件。所有主機和取樣都在瀏覽器模擬，不會連線、下指令或送出通知。
+Start with Beacon. Select 離線 (offline) or 警告 (warning), then open a server to inspect metrics and incidents. All hosts and samples run in the browser. The demo does not connect to servers, send commands or deliver notifications.
 
-| 網站 | 風格 | 可以試的操作 | 截圖 |
+| Site | Style | What to try | Screenshots |
 | --- | --- | --- | --- |
-| [Beacon・多機監控牆](examples/beacon/index.html) | 深色多機牆 | 在三座機房的九台伺服器間檢視 CPU、RAM、磁碟和網路，直接追查異常與確認事件 | [桌面](examples/previews/beacon-desktop.webp) · [手機](examples/previews/beacon-mobile.webp) |
-| [Hostline・主機對照表](examples/hostline/index.html) | 白底對照表 | 在主機清冊篩選環境、排序資源，將三台伺服器並排，逐時檢查回報狀況 | [桌面](examples/previews/hostline-desktop.webp) · [手機](examples/previews/hostline-mobile.webp) |
-| [RACKBAY・機櫃巡檢](examples/rackbay/index.html) | 機櫃立面 | 按實體位置核對兩櫃十二台伺服器的溫度、風扇與用電量，記錄本班待辦 | [桌面](examples/previews/rackbay-desktop.webp) · [手機](examples/previews/rackbay-mobile.webp) |
-| [Meshview・區域連線地圖](examples/meshview/index.html) | 跨區拓撲 | 從五個區域檢查十五台主機的在線比例、封包遺失與延遲，對照備援路徑 | [桌面](examples/previews/meshview-desktop.webp) · [手機](examples/previews/meshview-mobile.webp) |
-| [greenbar・GPU 叢集終端](examples/greenbar/index.html) | GPU終端 | 查看八台 GPU 伺服器的負載、VRAM 與等待量，演練暫停接單和重新分派 | [桌面](examples/previews/greenbar-desktop.webp) · [手機](examples/previews/greenbar-mobile.webp) |
+| [Beacon · Server fleet](examples/beacon/index.html) | Dark monitoring wall | Inspect CPU, RAM, disk and network usage on nine hosts in three locations. Investigate and acknowledge incidents. | [Desktop](examples/previews/beacon-desktop.webp) · [Mobile](examples/previews/beacon-mobile.webp) |
+| [Hostline · Host comparison](examples/hostline/index.html) | Light inventory table | Filter environments, sort resource usage and compare three servers hour by hour. | [Desktop](examples/previews/hostline-desktop.webp) · [Mobile](examples/previews/hostline-mobile.webp) |
+| [RACKBAY · Rack inspection](examples/rackbay/index.html) | Rack elevation | Check heat, fan speed and power on 12 servers in two racks. Record work for the current shift. | [Desktop](examples/previews/rackbay-desktop.webp) · [Mobile](examples/previews/rackbay-mobile.webp) |
+| [Meshview · Network map](examples/meshview/index.html) | Regional topology | Review uptime, packet loss and latency for 15 hosts in five regions. Compare backup routes. | [Desktop](examples/previews/meshview-desktop.webp) · [Mobile](examples/previews/meshview-mobile.webp) |
+| [greenbar · GPU cluster](examples/greenbar/index.html) | Terminal | Inspect load, VRAM and queued jobs on eight GPU servers. Simulate pausing intake and reassigning jobs. | [Desktop](examples/previews/greenbar-desktop.webp) · [Mobile](examples/previews/greenbar-mobile.webp) |
 
-### 登入頁面
+### Login screens
 
-五種入口都能操作成功與返回流程。請依畫面提供的示範資料試用，勿輸入真實密碼。沒有寄信、呼叫裝置驗證、連接企業身分服務或建立真實帳戶。
+Each demo includes a successful path and a way back. Use the example values in the UI. These flows simulate email, device authentication, enterprise identity and account creation locally. Never enter a real password.
 
-| 網站 | 風格 | 可以試的操作 | 截圖 |
+| Site | Style | What to try | Screenshots |
 | --- | --- | --- | --- |
-| [Cove・旅人會員登入](examples/cove/index.html) | 海灣帳密 | 從旅宿會員的帳密登入頁顯示密碼、修正錯誤並開啟行程，也可演練重設 | [桌面](examples/previews/cove-desktop.webp) · [手機](examples/previews/cove-mobile.webp) |
-| [Keyring・通行密鑰登入](examples/keyring/index.html) | 星環密鑰 | 體驗通行密鑰登入、取消與改用一次性備用碼，再鎖定個人空間 | [桌面](examples/previews/keyring-desktop.webp) · [手機](examples/previews/keyring-mobile.webp) |
-| [Daypost・郵件驗證碼](examples/daypost/index.html) | 插畫驗證碼 | 領取信箱驗證碼，重發後嘗試舊碼，再用最新的一組登入 | [桌面](examples/previews/daypost-desktop.webp) · [手機](examples/previews/daypost-mobile.webp) |
-| [Portico・企業單一登入](examples/portal/index.html) | 企業分步登入 | 尋找工作區，確認組織與企業身分，再檢查面向內部成員和協作夥伴的應用清單 | [桌面](examples/previews/portal-desktop.webp) · [手機](examples/previews/portal-mobile.webp) |
-| [Hearth・家庭共讀登入](examples/hearth/index.html) | 玻璃面板PIN | 從家庭成員頭像選擇讀者，按數字鍵盤輸入示範 PIN，開啟對應書架並鎖定 | [桌面](examples/previews/hearth-desktop.webp) · [手機](examples/previews/hearth-mobile.webp) |
+| [Cove · Member login](examples/cove/index.html) | Coastal photography | Reveal a demo password, correct an error and open a trip. Try the reset flow. | [Desktop](examples/previews/cove-desktop.webp) · [Mobile](examples/previews/cove-mobile.webp) |
+| [Keyring · Passkeys](examples/keyring/index.html) | Orbital graphics | Try a passkey, cancel, sign in with a backup code and lock the workspace again. | [Desktop](examples/previews/keyring-desktop.webp) · [Mobile](examples/previews/keyring-mobile.webp) |
+| [Daypost · Email codes](examples/daypost/index.html) | Illustrated postcard | Request a new code, try the expired one and sign in with the latest code. | [Desktop](examples/previews/daypost-desktop.webp) · [Mobile](examples/previews/daypost-mobile.webp) |
+| [Portico · Company sign-in](examples/portal/index.html) | Step-by-step SSO | Find a workspace, confirm the organization and compare apps for staff and partners. | [Desktop](examples/previews/portal-desktop.webp) · [Mobile](examples/previews/portal-mobile.webp) |
+| [Hearth · Family reading](examples/hearth/index.html) | Glass panel and PIN pad | Choose a reader, enter a demo PIN, open the right bookshelf and lock it. | [Desktop](examples/previews/hearth-desktop.webp) · [Mobile](examples/previews/hearth-mobile.webp) |
 
-### 其他八個系列
+### Eight more collections
 
-展開系列可直接看桌機與手機截圖。每組最前面五項是本次新增。
+Expand a collection to see both desktop and mobile screenshots. The first five entries in each section were added in 1.10.0.
 
 <details>
-<summary>影音製作 · 9 個</summary>
+<summary>Production tools · 9</summary>
 
-| 網站 | 風格 | 可以試的操作 | 截圖 |
+| Site | Style | What to try | Screenshots |
 | --- | --- | --- | --- |
-| [Chroma・逐鏡調色台](examples/chroma/index.html) | 逐鏡調色 | 為四個電影靜幀逐鏡調整色彩、收藏參數，滑動分割線比較前後效果 | [桌面](examples/previews/chroma-desktop.webp) · [手機](examples/previews/chroma-mobile.webp) |
-| [Subtext・雙語字幕室](examples/subtext/index.html) | 雙語字幕 | 校對中英字幕、修正時碼重疊、設定預覽語言，下載 WebVTT | [桌面](examples/previews/subtext-desktop.webp) · [手機](examples/previews/subtext-mobile.webp) |
-| [Aircut・播客文字剪輯](examples/aircut/index.html) | 播客文字剪輯 | 用逐字稿剪除訪談雜句、改變敘事順序，重計章節時碼並試讀 | [桌面](examples/previews/aircut-desktop.webp) · [手機](examples/previews/aircut-mobile.webp) |
-| [LUMOS・舞台燈控台](examples/lumos/index.html) | 劇場燈控 | 操作六軌舞台光束、總亮度與全暗鍵，儲存並切換演出場景 | [桌面](examples/previews/lumos-desktop.webp) · [手機](examples/previews/lumos-mobile.webp) |
-| [Renderbay・算圖佇列](examples/renderbay/index.html) | 算圖佇列 | 管理四個三維作品的影格進度、暫停與恢復分派，查看兩台工作站的負載 | [桌面](examples/previews/renderbay-desktop.webp) · [手機](examples/previews/renderbay-mobile.webp) |
-| [Cuecast・現場導播台](examples/cuecast/index.html) | 雙屏導播 | 在雙監看視窗選擇機位、直切播出、修改節目字卡，再檢視單獨的輸出畫面 | [桌面](examples/previews/cuecast-desktop.webp) · [手機](examples/previews/cuecast-mobile.webp) |
-| [Cutline・影片剪輯台](examples/cutline/index.html) | 多軌剪輯 | 在時間軸分割片段、調整字幕、變更順序，最後核對 SRT 字幕和 JSON 剪輯單 | [桌面](examples/previews/cutline-desktop.webp) · [手機](examples/previews/cutline-mobile.webp) |
-| [Takebook・導演分鏡本](examples/takebook/index.html) | 手繪分鏡 | 調整分鏡秒數、勾選已拍鏡頭，篩出待拍清單，將進度與片長帶入通告單 | [桌面](examples/previews/takebook-desktop.webp) · [手機](examples/previews/takebook-mobile.webp) |
-| [Mixroom・四軌混音台](examples/mixroom/index.html) | 硬體混音 | 獨聽鼓組、調整步進節奏和速度、保存混音快照，輸出雙聲道 WAV | [桌面](examples/previews/mixroom-desktop.webp) · [手機](examples/previews/mixroom-mobile.webp) |
+| [Chroma · Color grading](examples/chroma/index.html) | Shot-by-shot editor | Grade four film stills, save settings and drag the wipe to compare results. | [Desktop](examples/previews/chroma-desktop.webp) · [Mobile](examples/previews/chroma-mobile.webp) |
+| [Subtext · Bilingual subtitles](examples/subtext/index.html) | Caption editor | Edit Chinese and English captions, fix overlapping cues, switch the preview language and export WebVTT. | [Desktop](examples/previews/subtext-desktop.webp) · [Mobile](examples/previews/subtext-mobile.webp) |
+| [Aircut · Podcast editing](examples/aircut/index.html) | Transcript editor | Cut a line from an interview, reorder it, recalculate chapter times and preview the resulting transcript. | [Desktop](examples/previews/aircut-desktop.webp) · [Mobile](examples/previews/aircut-mobile.webp) |
+| [LUMOS · Stage lighting](examples/lumos/index.html) | Lighting console | Adjust six beams and the master dimmer, use blackout and recall saved scenes. | [Desktop](examples/previews/lumos-desktop.webp) · [Mobile](examples/previews/lumos-mobile.webp) |
+| [Renderbay · Render queue](examples/renderbay/index.html) | Render dashboard | Pause and resume four 3D jobs. Check frame counts and the load on two workstations. | [Desktop](examples/previews/renderbay-desktop.webp) · [Mobile](examples/previews/renderbay-mobile.webp) |
+| [Cuecast · Live production](examples/cuecast/index.html) | Preview and program monitors | Choose a camera, cut to it, edit a lower third and inspect the program output. | [Desktop](examples/previews/cuecast-desktop.webp) · [Mobile](examples/previews/cuecast-mobile.webp) |
+| [Cutline · Video editing](examples/cutline/index.html) | Multitrack timeline | Split a clip, edit subtitles and change the sequence. Inspect the SRT captions and JSON edit list. | [Desktop](examples/previews/cutline-desktop.webp) · [Mobile](examples/previews/cutline-mobile.webp) |
+| [Takebook · Storyboards](examples/takebook/index.html) | Hand-drawn shot list | Edit durations, mark shots complete and send the remaining work and running time to a call sheet. | [Desktop](examples/previews/takebook-desktop.webp) · [Mobile](examples/previews/takebook-mobile.webp) |
+| [Mixroom · Four-track mixer](examples/mixroom/index.html) | Hardware console | Solo drums, edit the step sequencer and tempo, save a snapshot and export stereo WAV. | [Desktop](examples/previews/mixroom-desktop.webp) · [Mobile](examples/previews/mixroom-mobile.webp) |
 
-Cuecast 用四張定格圖排練導播，按 `1` 到 `4` 預選，再點「CUT」播出。Cutline 內建四張定格圖，也能匯入瀏覽器可解碼、具有時長資訊且最長 10 分鐘的本機短片。移動播放頭按 `S` 分割，修改字幕後按「套用片段」。可下載 SRT 字幕和 JSON 剪輯單，未提供成片轉檔。Mixroom 使用合成聲音，按播放後才會出聲。
+Cuecast uses four stills to rehearse live switching. Press `1` to `4` to preview a source, then CUT to take it live. Cutline includes four stills and can import a local browser-decodable clip with a known duration of up to 10 minutes. Position the playhead and press `S` to split. Edit subtitles and choose 套用片段. The exports are SRT captions and a JSON edit list. Final video rendering is outside the demo. Mixroom plays synthetic audio only after you press play.
 
 </details>
 
 <details>
-<summary>後台管理 · 9 個</summary>
+<summary>Administration · 9</summary>
 
-| 網站 | 風格 | 可以試的操作 | 截圖 |
+| Site | Style | What to try | Screenshots |
 | --- | --- | --- | --- |
-| [簽閱・費用審核台](examples/claims/index.html) | 紙本簽核 | 逐筆核對部門費用、預算和收據，核准或退回補件並撤銷 | [桌面](examples/previews/claims-desktop.webp) · [手機](examples/previews/claims-mobile.webp) |
-| [街配・同城調度台](examples/dispatch/index.html) | 街區調度 | 從地圖或站點清單選擇貨件，檢查剩餘容量並產生依時段排列的出車表 | [桌面](examples/previews/dispatch-desktop.webp) · [手機](examples/previews/dispatch-mobile.webp) |
-| [麥角・烘焙門市收銀](examples/counter/index.html) | 烘焙收銀 | 從商品圖加購麵包與紙袋，模擬收款、找零、查看收據與當班銷售 | [桌面](examples/previews/counter-desktop.webp) · [手機](examples/previews/counter-mobile.webp) |
-| [Shiftbook・員工班表](examples/shiftbook/index.html) | 深色輪班 | 在六人七日班表調整早晚班和休假，核對個人工時及不足人力 | [桌面](examples/previews/shiftbook-desktop.webp) · [手機](examples/previews/shiftbook-mobile.webp) |
-| [Remit・收款對帳](examples/remit/index.html) | 雙欄對帳 | 用一筆匯款配對同一客戶的多張應收單，檢查差額、撤銷及查看未配對項目 | [桌面](examples/previews/remit-desktop.webp) · [手機](examples/previews/remit-mobile.webp) |
-| [Stockroom・山集庫存管理](examples/stockroom/index.html) | 倉儲後台 | 從低庫存清單進到分批驗收，區分實收和拒收，核對可用量、待收量並留下盤點紀錄 | [桌面](examples/previews/stockroom-desktop.webp) · [手機](examples/previews/stockroom-mobile.webp) |
-| [Daymark・場地排程](examples/daymark/index.html) | 柔彩排程 | 在攝影棚週曆檢查時段衝突，儲存新預約，核對草稿並模擬發布整份班表 | [桌面](examples/previews/daymark-desktop.webp) · [手機](examples/previews/daymark-mobile.webp) |
-| [Gatehouse・角色權限管理](examples/gatehouse/index.html) | 權限矩陣 | 調整內容角色的權限矩陣，核對受影響人數，套用後從成員視角與異動記錄複查 | [桌面](examples/previews/gatehouse-desktop.webp) · [手機](examples/previews/gatehouse-mobile.webp) |
-| [Pulsegrid・服務監控](examples/pulsegrid/index.html) | 深色監控 | 切換 P95 延遲趨勢的時間範圍、檢查告警、選擇負責人，填寫摘要並結案 | [桌面](examples/previews/pulsegrid-desktop.webp) · [手機](examples/previews/pulsegrid-mobile.webp) |
+| [Expense review](examples/claims/index.html) | Paper approval slips | Check budgets and receipts by department. Approve, return or undo an expense. | [Desktop](examples/previews/claims-desktop.webp) · [Mobile](examples/previews/claims-mobile.webp) |
+| [City dispatch](examples/dispatch/index.html) | Street map | Pick shipments from a map or list, check capacity and build a time-ordered route manifest. | [Desktop](examples/previews/dispatch-desktop.webp) · [Mobile](examples/previews/dispatch-mobile.webp) |
+| [Bakery point of sale](examples/counter/index.html) | Photo menu | Add bread and bags, simulate payment, make change and inspect the receipt and shift totals. | [Desktop](examples/previews/counter-desktop.webp) · [Mobile](examples/previews/counter-mobile.webp) |
+| [Shiftbook · Staff rota](examples/shiftbook/index.html) | Dark shift grid | Edit early, late and off days for six people over a week. Check hours and coverage gaps. | [Desktop](examples/previews/shiftbook-desktop.webp) · [Mobile](examples/previews/shiftbook-mobile.webp) |
+| [Remit · Reconciliation](examples/remit/index.html) | Side-by-side ledgers | Match one transfer to several invoices, check the difference, undo and review unmatched items. | [Desktop](examples/previews/remit-desktop.webp) · [Mobile](examples/previews/remit-mobile.webp) |
+| [Stockroom · Inventory](examples/stockroom/index.html) | Warehouse console | Receive a partial delivery, separate accepted and rejected units and review stock levels and the audit log. | [Desktop](examples/previews/stockroom-desktop.webp) · [Mobile](examples/previews/stockroom-mobile.webp) |
+| [Daymark · Venue scheduling](examples/daymark/index.html) | Pastel calendar | Check studio booking conflicts, save a draft, review changes and simulate publishing the schedule. | [Desktop](examples/previews/daymark-desktop.webp) · [Mobile](examples/previews/daymark-mobile.webp) |
+| [Gatehouse · Access control](examples/gatehouse/index.html) | Permission matrix | Adjust a role, review who is affected and verify the result as a member and in the audit log. | [Desktop](examples/previews/gatehouse-desktop.webp) · [Mobile](examples/previews/gatehouse-mobile.webp) |
+| [Pulsegrid · Service health](examples/pulsegrid/index.html) | Dark monitoring dashboard | Change the P95 window, inspect alerts, assign an owner, summarize and close an incident. | [Desktop](examples/previews/pulsegrid-desktop.webp) · [Mobile](examples/previews/pulsegrid-mobile.webp) |
 
-後台操作使用分頁內的示範資料，重新整理即可重設。班表發布、角色授權和告警處理均為本機模擬。各案例的參考資料與設計取捨見[影音製作與後台管理研究](docs/research/06-production-admin.md)。
+Reload to reset the local admin data. Publishing schedules, changing roles and handling alerts are simulations. The [production and administration notes](docs/research/06-production-admin.md) explain the references and design choices.
 
 </details>
 
 <details>
-<summary>企業官網 · 9 個</summary>
+<summary>Corporate sites · 9</summary>
 
-| 網站 | 風格 | 可以試的操作 | 截圖 |
+| Site | Style | What to try | Screenshots |
 | --- | --- | --- | --- |
-| [STRATA・層野營造](examples/strataworks/index.html) | 公共工程 | 瀏覽公共工程攝影、切換工程領域，依參考專案和進度整理合作摘要 | [桌面](examples/previews/strataworks-desktop.webp) · [手機](examples/previews/strataworks-mobile.webp) |
-| [Lenslab・光學模組選型](examples/lenslab/index.html) | 精密光學 | 收合鏡片分層圖，從取像環境選擇虛構光學模組，整理樣品需求 | [桌面](examples/previews/lenslab-desktop.webp) · [手機](examples/previews/lenslab-mobile.webp) |
-| [loopmill・再生材料樣板室](examples/loopmill/index.html) | 再生材料 | 在三款再生板材中切換近照，挑選樣品並整理可列印的樣盒 | [桌面](examples/previews/loopmill-desktop.webp) · [手機](examples/previews/loopmill-mobile.webp) |
-| [ARC / SPAN・橋梁設計研究所](examples/arcspan/index.html) | 工程藍圖 | 切換橋梁立面圖註、探索三個局部視角，依現場導覽餘額製作參觀證 | [桌面](examples/previews/arcspan-desktop.webp) · [手機](examples/previews/arcspan-mobile.webp) |
-| [Ember & Co.・餘燼咖啡供應](examples/roastery/index.html) | 烘焙供應 | 挑選咖啡配方，從門市杯數、營業天數與單杯用量換算每週整包需求 | [桌面](examples/previews/roastery-desktop.webp) · [手機](examples/previews/roastery-mobile.webp) |
-| [Aerfield・沿風能源](examples/aerfield/index.html) | 海上風場 | 從能源場址帶入電源，依年用電量和目標比例試算、儲存及修改綠電提案 | [桌面](examples/previews/aerfield-desktop.webp) · [手機](examples/previews/aerfield-mobile.webp) |
-| [Hushform・序作辦公艙](examples/hushform/index.html) | 工業型錄 | 按人數篩選辦公艙，比較容量與外徑，建立多款產品的列印詢價單 | [桌面](examples/previews/hushform-desktop.webp) · [手機](examples/previews/hushform-mobile.webp) |
-| [Portlane・泊程物流](examples/portlane/index.html) | 海運調度 | 按起訖港和日期查船期，排列航程、暫存班次並查示範貨態 | [桌面](examples/previews/portlane-desktop.webp) · [手機](examples/previews/portlane-mobile.webp) |
-| [Margin・餘白策略](examples/margin/index.html) | 顧問誌 | 依產業閱讀顧問案例，帶入服務主題和人數，安排或調整工作坊議程 | [桌面](examples/previews/margin-desktop.webp) · [手機](examples/previews/margin-mobile.webp) |
+| [STRATA · Construction](examples/strataworks/index.html) | Public works photography | Browse project sectors and use a reference project and its stage to prepare a brief. | [Desktop](examples/previews/strataworks-desktop.webp) · [Mobile](examples/previews/strataworks-mobile.webp) |
+| [Lenslab · Optical modules](examples/lenslab/index.html) | Technical illustration | Collapse the lens diagram, choose a module by environment and prepare a sample request. | [Desktop](examples/previews/lenslab-desktop.webp) · [Mobile](examples/previews/lenslab-mobile.webp) |
+| [loopmill · Recycled materials](examples/loopmill/index.html) | Sample library | Examine three finishes, select samples and prepare a printable kit. | [Desktop](examples/previews/loopmill-desktop.webp) · [Mobile](examples/previews/loopmill-mobile.webp) |
+| [ARC / SPAN · Bridge design](examples/arcspan/index.html) | Structural blueprint | Toggle elevation notes, explore three details and use available tour places to make a pass. | [Desktop](examples/previews/arcspan-desktop.webp) · [Mobile](examples/previews/arcspan-mobile.webp) |
+| [Ember & Co. · Coffee supply](examples/roastery/index.html) | Wholesale catalog | Choose a blend and calculate whole bags per week from sales volume, opening days and dose. | [Desktop](examples/previews/roastery-desktop.webp) · [Mobile](examples/previews/roastery-mobile.webp) |
+| [Aerfield · Wind power](examples/aerfield/index.html) | Offshore wind | Choose a site and estimate, save and revise a plan from annual usage and target share. | [Desktop](examples/previews/aerfield-desktop.webp) · [Mobile](examples/previews/aerfield-mobile.webp) |
+| [Hushform · Office pods](examples/hushform/index.html) | Industrial catalog | Filter by group size, compare capacity and dimensions and print a multi-model quote. | [Desktop](examples/previews/hushform-desktop.webp) · [Mobile](examples/previews/hushform-mobile.webp) |
+| [Portlane · Freight](examples/portlane/index.html) | Ocean logistics | Look up sailings by port and date, sort and save departures and track a sample shipment. | [Desktop](examples/previews/portlane-desktop.webp) · [Mobile](examples/previews/portlane-mobile.webp) |
+| [Margin · Consulting](examples/margin/index.html) | Editorial case studies | Filter client stories by industry, choose a topic and group size and edit a workshop agenda. | [Desktop](examples/previews/margin-desktop.webp) · [Mobile](examples/previews/margin-mobile.webp) |
 
 </details>
 
 <details>
-<summary>SaaS · 9 個</summary>
+<summary>SaaS · 9</summary>
 
-| 網站 | 風格 | 可以試的操作 | 截圖 |
+| Site | Style | What to try | Screenshots |
 | --- | --- | --- | --- |
-| [Dealroom・銷售漏斗](examples/dealroom/index.html) | 珊瑚漏斗 | 從銷售漏斗選取商機，更新客戶階段和備註，確認季度加權預測 | [桌面](examples/previews/dealroom-desktop.webp) · [手機](examples/previews/dealroom-mobile.webp) |
-| [Slotty・跨時區會議](examples/slotty/index.html) | 天空時鐘 | 從台北時間同步檢視東京與倫敦日期，建立半小時的本機會議，再取消釋出時段 | [桌面](examples/previews/slotty-desktop.webp) · [手機](examples/previews/slotty-mobile.webp) |
-| [Ledgerly・訂閱營收分析](examples/ledgerly/index.html) | 薄荷營收 | 從月收入圖走到方案和單月增減明細，比較兩種訂閱的帳戶數 | [桌面](examples/previews/ledgerly-desktop.webp) · [手機](examples/previews/ledgerly-mobile.webp) |
-| [Babelly・介面翻譯平台](examples/polyglot/index.html) | 語言泡泡 | 切換產品語系，修改介面字串並檢查變數，代入示範資料核對 JSON | [桌面](examples/previews/polyglot-desktop.webp) · [手機](examples/previews/polyglot-mobile.webp) |
-| [Flowkit・節點流程編輯器](examples/flowkit/index.html) | 節點流程 | 用節點圖編輯請購分流條件，輸入金額試跑，保留當下的規則版本與路徑 | [桌面](examples/previews/flowkit-desktop.webp) · [手機](examples/previews/flowkit-mobile.webp) |
-| [Relay・專案協作](examples/relay/index.html) | 協作看板 | 從產品首頁進入專案工作區，新增任務、指派負責人、切換看板與清單並檢視活動 | [桌面](examples/previews/relay-desktop.webp) · [手機](examples/previews/relay-mobile.webp) |
-| [Signal・產品分析](examples/signal/index.html) | 深色數據 | 按裝置與期間檢視用戶趨勢，切換漏斗比較基準，收藏可以重開的報表 | [桌面](examples/previews/signal-desktop.webp) · [手機](examples/previews/signal-mobile.webp) |
-| [Sunday・共享客服信箱](examples/sunday/index.html) | 插畫客服 | 從共享信箱指派來信，分別保留回覆與內部便條，套用範本再結案、重開 | [桌面](examples/previews/sunday-desktop.webp) · [手機](examples/previews/sunday-mobile.webp) |
-| [Foldform・表單工房](examples/foldform/index.html) | 撞色表單 | 挑選問卷範本、自訂問題與配色，試填條件追問，再分版統計回覆 | [桌面](examples/previews/foldform-desktop.webp) · [手機](examples/previews/foldform-mobile.webp) |
+| [Dealroom · Sales funnel](examples/dealroom/index.html) | Coral pipeline | Pick an opportunity, update its stage and notes and check the weighted quarterly forecast. | [Desktop](examples/previews/dealroom-desktop.webp) · [Mobile](examples/previews/dealroom-mobile.webp) |
+| [Slotty · Time zones](examples/slotty/index.html) | World clocks | Compare dates across Taipei, Tokyo and London. Book or cancel a local half-hour meeting. | [Desktop](examples/previews/slotty-desktop.webp) · [Mobile](examples/previews/slotty-mobile.webp) |
+| [Ledgerly · Recurring revenue](examples/ledgerly/index.html) | Mint analytics | Drill into monthly changes by plan and compare the account counts for two subscriptions. | [Desktop](examples/previews/ledgerly-desktop.webp) · [Mobile](examples/previews/ledgerly-mobile.webp) |
+| [Babelly · Localization](examples/polyglot/index.html) | Speech bubbles | Switch locales, edit interface text, check placeholders and inspect JSON with sample data. | [Desktop](examples/previews/polyglot-desktop.webp) · [Mobile](examples/previews/polyglot-mobile.webp) |
+| [Flowkit · Rule designer](examples/flowkit/index.html) | Node graph | Edit a purchase rule, run a test amount and inspect the saved rule version and route. | [Desktop](examples/previews/flowkit-desktop.webp) · [Mobile](examples/previews/flowkit-mobile.webp) |
+| [Relay · Project workspace](examples/relay/index.html) | Kanban board | Create and assign tasks, switch between board and list and review activity. | [Desktop](examples/previews/relay-desktop.webp) · [Mobile](examples/previews/relay-mobile.webp) |
+| [Signal · Product analytics](examples/signal/index.html) | Dark dashboard | Filter by device and period, switch funnel baselines and reopen saved reports. | [Desktop](examples/previews/signal-desktop.webp) · [Mobile](examples/previews/signal-mobile.webp) |
+| [Sunday · Shared support inbox](examples/sunday/index.html) | Illustrated help desk | Assign mail, separate replies from internal notes, apply a template and close or reopen a case. | [Desktop](examples/previews/sunday-desktop.webp) · [Mobile](examples/previews/sunday-mobile.webp) |
+| [Foldform · Survey builder](examples/foldform/index.html) | Bold color blocks | Choose a template, customize questions and colors, try a conditional follow-up and compare response versions. | [Desktop](examples/previews/foldform-desktop.webp) · [Mobile](examples/previews/foldform-mobile.webp) |
 
 </details>
 
 <details>
-<summary>生活風格 · 9 個</summary>
+<summary>Lifestyle · 9</summary>
 
-| 網站 | 風格 | 可以試的操作 | 截圖 |
+| Site | Style | What to try | Screenshots |
 | --- | --- | --- | --- |
-| [日茶所・四時茶帖](examples/tea-day/index.html) | 節氣茶帖 | 以台灣山茶品牌導覽節氣茶單，依茶種與沖次計時並寫下試飲記錄 | [桌面](examples/previews/tea-day-desktop.webp) · [手機](examples/previews/tea-day-mobile.webp) |
-| [stillwood・弧木家居](examples/stillwood/index.html) | 北歐選品 | 在弧背椅型錄切換木色示意圖，量桌腳間距並彙整不同張數和價格 | [桌面](examples/previews/stillwood-desktop.webp) · [手機](examples/previews/stillwood-mobile.webp) |
-| [土曜日・捏陶俱樂部](examples/clayroom/index.html) | 陶藝手作 | 在手捏陶教室配器型和釉色，依人數過濾課程，製作或取消陶票 | [桌面](examples/previews/clayroom-desktop.webp) · [手機](examples/previews/clayroom-mobile.webp) |
-| [PEDAL・週日自由車隊](examples/pedal/index.html) | 公路車隊 | 挑單車路線、查剖面海拔、依時速和休息估抵達時間，再勾選騎乘卡 | [桌面](examples/previews/pedal-desktop.webp) · [手機](examples/previews/pedal-mobile.webp) |
-| [Sonata・弦樂之夜](examples/sonata/index.html) | 弦樂夜曲 | 用音樂季海報瀏覽節目單、切換場次，從音樂廳座位圖預選兩席並核對票價 | [桌面](examples/previews/sonata-desktop.webp) · [手機](examples/previews/sonata-mobile.webp) |
-| [Tavola・大桌義式小館](examples/tavola/index.html) | 義式餐桌 | 挑選餐點、估算餐費，依人數檢查剩餘座位，核對或修改訂位 | [桌面](examples/previews/tavola-desktop.webp) · [手機](examples/previews/tavola-mobile.webp) |
-| [野岸・步道計畫](examples/wild-coast/index.html) | 戶外紀實 | 篩選虛構步道、查看高度圖、編排行程並核對行李 | [桌面](examples/previews/wild-coast-desktop.webp) · [手機](examples/previews/wild-coast-mobile.webp) |
-| [FORMA・方序建築](examples/forma/index.html) | 建築編輯 | 按空間類別找建築作品，帶入參考設計，再列印洽談需求單 | [桌面](examples/previews/forma-desktop.webp) · [手機](examples/previews/forma-mobile.webp) |
-| [紙上島・海邊書店](examples/paper-isle/index.html) | 紙本拼貼 | 搜尋書名、翻頁試讀，收藏後從書架接續閱讀，也能報名共讀 | [桌面](examples/previews/paper-isle-desktop.webp) · [手機](examples/previews/paper-isle-mobile.webp) |
+| [Seasonal tea journal](examples/tea-day/index.html) | Tea almanac | Browse Taiwanese teas, time each infusion and keep tasting notes. | [Desktop](examples/previews/tea-day-desktop.webp) · [Mobile](examples/previews/tea-day-mobile.webp) |
+| [stillwood · Furniture](examples/stillwood/index.html) | Nordic catalog | Switch chair finishes, check table clearance and compare prices by quantity. | [Desktop](examples/previews/stillwood-desktop.webp) · [Mobile](examples/previews/stillwood-mobile.webp) |
+| [Weekend pottery club](examples/clayroom/index.html) | Ceramic workshop | Choose a shape and glaze, filter by group size and issue or cancel a workshop ticket. | [Desktop](examples/previews/clayroom-desktop.webp) · [Mobile](examples/previews/clayroom-mobile.webp) |
+| [PEDAL · Sunday cycling](examples/pedal/index.html) | Road cycling | Choose a route, inspect elevation, estimate arrival with breaks and tick off a ride card. | [Desktop](examples/previews/pedal-desktop.webp) · [Mobile](examples/previews/pedal-mobile.webp) |
+| [Sonata · Chamber concert](examples/sonata/index.html) | Concert poster | Read the program, switch performances, reserve two seats and check the total. | [Desktop](examples/previews/sonata-desktop.webp) · [Mobile](examples/previews/sonata-mobile.webp) |
+| [Tavola · Italian dining](examples/tavola/index.html) | Restaurant photography | Choose dishes, estimate the bill, check availability by party size and revise a reservation. | [Desktop](examples/previews/tavola-desktop.webp) · [Mobile](examples/previews/tavola-mobile.webp) |
+| [Coastal trail planner](examples/wild-coast/index.html) | Outdoor photography | Filter fictional trails, inspect elevation, plan an itinerary and check packing lists. | [Desktop](examples/previews/wild-coast-desktop.webp) · [Mobile](examples/previews/wild-coast-mobile.webp) |
+| [FORMA · Architecture](examples/forma/index.html) | Architectural editorial | Filter projects by space, carry a reference into a project brief and print the inquiry. | [Desktop](examples/previews/forma-desktop.webp) · [Mobile](examples/previews/forma-mobile.webp) |
+| [Island bookshop](examples/paper-isle/index.html) | Paper collage | Search books, turn sample pages, resume from the shelf and join a reading group. | [Desktop](examples/previews/paper-isle-desktop.webp) · [Mobile](examples/previews/paper-isle-mobile.webp) |
 
 </details>
 
 <details>
-<summary>影像主視覺 · 8 個</summary>
+<summary>Photography and product imagery · 8</summary>
 
-| 網站 | 風格 | 可以試的操作 | 截圖 |
+| Site | Style | What to try | Screenshots |
 | --- | --- | --- | --- |
-| [brine・潮汐浪校](examples/brine/index.html) | 海浪光影 | 衝浪學校以浪管攝影引導選日期、看潮位曲線，搭配教練課和出發清單 | [桌面](examples/previews/brine-desktop.webp) · [手機](examples/previews/brine-mobile.webp) |
-| [Nótt・極夜攝影營](examples/aurora/index.html) | 極夜星空 | 從極光攝影營選一個夜晚，調整模擬曝光，將多組感光度和快門設定留在取景簿 | [桌面](examples/previews/aurora-desktop.webp) · [手機](examples/previews/aurora-mobile.webp) |
-| [Miette・花信香水](examples/parfum/index.html) | 香氛靜物 | 透過香水靜物、三段香調與緞帶配色，組出可列印的個人禮物卡 | [桌面](examples/previews/parfum-desktop.webp) · [手機](examples/previews/parfum-mobile.webp) |
-| [DRIFT・城市跑鞋](examples/drift/index.html) | 飛速跑鞋 | 以跑鞋大圖的標記探索結構，透過腳長和楦寬找鞋碼並加入試穿清單 | [桌面](examples/previews/drift-desktop.webp) · [手機](examples/previews/drift-mobile.webp) |
-| [Orbital・環耳聲學](examples/orbital/index.html) | 鈦金聲學 | 從耳罩式耳機形象頁試聽三層合成音，自訂低中高頻的音量比例，儲存與套用音色 | [桌面](examples/previews/orbital-desktop.webp) · [手機](examples/previews/orbital-mobile.webp) |
-| [霧棲山居・森林旅宿](examples/mist-lodge/index.html) | 山林攝影 | 比較客房、確認連住空房，遇到客滿時換日期，保留人數、餐食和接駁 | [桌面](examples/previews/mist-lodge-desktop.webp) · [手機](examples/previews/mist-lodge-mobile.webp) |
-| [SUNZIP・甜橙商店](examples/sunzip/index.html) | 普普撞色 | 挑規格、換算調飲、混搭購物袋，依箱數和配送方式試算運費並模擬結帳 | [桌面](examples/previews/sunzip-desktop.webp) · [手機](examples/previews/sunzip-mobile.webp) |
-| [Nightwave・深夜試聽室](examples/night-wave/index.html) | 霓虹光影 | 試聽合成短曲、拖移進度、調整音量、收藏和排序播放佇列 | [桌面](examples/previews/night-wave-desktop.webp) · [手機](examples/previews/night-wave-mobile.webp) |
+| [brine · Surf school](examples/brine/index.html) | Wave photography | Read the tide curve, choose a lesson and build a departure checklist. | [Desktop](examples/previews/brine-desktop.webp) · [Mobile](examples/previews/brine-mobile.webp) |
+| [Nótt · Aurora workshop](examples/aurora/index.html) | Night photography | Choose a night, simulate exposure and save ISO and shutter settings in a shot log. | [Desktop](examples/previews/aurora-desktop.webp) · [Mobile](examples/previews/aurora-mobile.webp) |
+| [Miette · Fragrance](examples/parfum/index.html) | Still life | Combine three fragrance notes and a ribbon color to print a personalized gift card. | [Desktop](examples/previews/parfum-desktop.webp) · [Mobile](examples/previews/parfum-mobile.webp) |
+| [DRIFT · Running shoes](examples/drift/index.html) | Motion photography | Explore construction markers, find a size from foot length and width and save shoes to try. | [Desktop](examples/previews/drift-desktop.webp) · [Mobile](examples/previews/drift-mobile.webp) |
+| [Orbital · Headphones](examples/orbital/index.html) | Brushed metal | Audition three synthetic layers, balance low, mid and high frequencies and recall a stored preset. | [Desktop](examples/previews/orbital-desktop.webp) · [Mobile](examples/previews/orbital-mobile.webp) |
+| [Forest lodge](examples/mist-lodge/index.html) | Mountain photography | Compare rooms and check consecutive nights. Change dates without losing guests, meals or transfers. | [Desktop](examples/previews/mist-lodge-desktop.webp) · [Mobile](examples/previews/mist-lodge-mobile.webp) |
+| [SUNZIP · Citrus soda](examples/sunzip/index.html) | Pop art | Select packs, scale a recipe, mix a cart, estimate shipping and simulate checkout. | [Desktop](examples/previews/sunzip-desktop.webp) · [Mobile](examples/previews/sunzip-mobile.webp) |
+| [Nightwave · Listening room](examples/night-wave/index.html) | Neon player | Play generated music, seek, change volume, save favorites and reorder the queue. | [Desktop](examples/previews/night-wave-desktop.webp) · [Mobile](examples/previews/night-wave-mobile.webp) |
 
-霧棲山居可選客房、查空房、安排早餐接駁和散步。SUNZIP 可調整飲料配方、混搭包裝、試算運費及模擬結帳。Nightwave 提供三段本機合成的短曲、收藏和佇列排序。另有[插畫、服務網站與工作介面](#範例與設計規則)。
+The forest lodge lets you select rooms, check availability and plan breakfast, transfers and walks. SUNZIP supports custom recipes, mixed packs, shipping estimates and simulated checkout. Nightwave offers three short synthesized tracks, favorites and queue controls. See [more examples and design rules](#examples-and-design-rules).
 
 </details>
 
 <details>
-<summary>插畫與海報 · 9 個</summary>
+<summary>Illustration and posters · 9</summary>
 
-| 網站 | 風格 | 可以試的操作 | 截圖 |
+| Site | Style | What to try | Screenshots |
 | --- | --- | --- | --- |
-| [風來啦・草地風箏節](examples/kite/index.html) | 風箏慶典 | 逛風箏節節目表，處理時間重疊，再從自選行程查看活動場地 | [桌面](examples/previews/kite-desktop.webp) · [手機](examples/previews/kite-mobile.webp) |
-| [小港漫遊・夏日集章散步](examples/parade/index.html) | 港町手帖 | 沿海港小鎮漫遊三個插畫地點，讀短篇、蓋紀念章並解鎖來信 | [桌面](examples/previews/parade-desktop.webp) · [手機](examples/previews/parade-mobile.webp) |
-| [音檢中・地下音樂夜](examples/soundcheck/index.html) | 地下音樂 | 從音樂海報依曲風追蹤樂團，用模擬舞台時鐘查演出與換場，整理個人夜場清單 | [桌面](examples/previews/soundcheck-desktop.webp) · [手機](examples/previews/soundcheck-mobile.webp) |
-| [種子會・交換植物圖譜](examples/sprout/index.html) | 植物銅版 | 透過植物圖鑑篩選花卉與香草，選擇三包以內的種子，產生可列印交換存根 | [桌面](examples/previews/sprout-desktop.webp) · [手機](examples/previews/sprout-mobile.webp) |
-| [Moonmail・月球郵便局](examples/moonmail/index.html) | 太空郵便 | 在月球郵便局混搭主題和套色、收藏設計，將選中的郵票下載為獨立 SVG | [桌面](examples/previews/moonmail-desktop.webp) · [手機](examples/previews/moonmail-mobile.webp) |
-| [海岸美術館・潮間帶](examples/exhibition/index.html) | 幾何海報 | 瀏覽展間作品、選票與場次，返回修改，將觀展清單和模擬票券放在一起 | [桌面](examples/previews/exhibition-desktop.webp) · [手機](examples/previews/exhibition-mobile.webp) |
-| [島的側影・作品集](examples/folio/index.html) | 復古版畫 | 放大三幅版畫，閱讀創作過程與故事，選定尺寸後整理並列印委託單 | [桌面](examples/previews/folio-desktop.webp) · [手機](examples/previews/folio-mobile.webp) |
-| [小暑花房・花藝服務](examples/studio/index.html) | 植物插畫 | 查看花作、按週數或桌數試算，將方案帶進詢問表單並修正內容 | [桌面](examples/previews/studio-desktop.webp) · [手機](examples/previews/studio-mobile.webp) |
-| [日常土器・器物商店](examples/market-cart/index.html) | 暖色器物 | 從單件器物或早餐組合選購，調整數量與取貨方式，核對運費與庫存 | [桌面](examples/previews/market-cart-desktop.webp) · [手機](examples/previews/market-cart-mobile.webp) |
+| [Kite festival](examples/kite/index.html) | Field poster | Browse the program, resolve schedule conflicts and find events on a map. | [Desktop](examples/previews/kite-desktop.webp) · [Mobile](examples/previews/kite-mobile.webp) |
+| [Summer harbor walk](examples/parade/index.html) | Illustrated travel journal | Visit three illustrated stops, collect stamps and unlock a letter. | [Desktop](examples/previews/parade-desktop.webp) · [Mobile](examples/previews/parade-mobile.webp) |
+| [Underground music night](examples/soundcheck/index.html) | Gig poster | Filter bands, follow a simulated stage clock through changeovers and build a personal lineup. | [Desktop](examples/previews/soundcheck-desktop.webp) · [Mobile](examples/previews/soundcheck-mobile.webp) |
+| [Seed exchange](examples/sprout/index.html) | Botanical engraving | Filter flowers and herbs, select up to three seed packets and print an exchange slip. | [Desktop](examples/previews/sprout-desktop.webp) · [Mobile](examples/previews/sprout-mobile.webp) |
+| [Moonmail · Lunar post](examples/moonmail/index.html) | Space mail | Mix stamp themes and inks, save designs and download the chosen stamp as SVG. | [Desktop](examples/previews/moonmail-desktop.webp) · [Mobile](examples/previews/moonmail-mobile.webp) |
+| [Coastal museum · Tidal zone](examples/exhibition/index.html) | Geometric poster | Browse exhibits, choose tickets and times, revise a booking and add saved works to a demo ticket. | [Desktop](examples/previews/exhibition-desktop.webp) · [Mobile](examples/previews/exhibition-mobile.webp) |
+| [Island silhouettes · Portfolio](examples/folio/index.html) | Vintage prints | Enlarge three prints, explore the stories, pick a size and print a commission request. | [Desktop](examples/previews/folio-desktop.webp) · [Mobile](examples/previews/folio-mobile.webp) |
+| [Summer florist](examples/studio/index.html) | Botanical illustration | Estimate arrangements by week or table, carry a selection into an inquiry and correct errors. | [Desktop](examples/previews/studio-desktop.webp) · [Mobile](examples/previews/studio-mobile.webp) |
+| [Everyday ceramics](examples/market-cart/index.html) | Warm tableware | Shop individual pieces or breakfast sets. Adjust quantities and pickup and check shipping and stock. | [Desktop](examples/previews/market-cart-desktop.webp) · [Mobile](examples/previews/market-cart-mobile.webp) |
 
 </details>
 
 <details>
-<summary>工作介面 · 9 個</summary>
+<summary>Workspaces · 9</summary>
 
-| 網站 | 風格 | 可以試的操作 | 截圖 |
+| Site | Style | What to try | Screenshots |
 | --- | --- | --- | --- |
-| [Sticky・靈感牆](examples/noteboard/index.html) | 共創便條 | 在三區便利貼牆新增和編輯想法，搜尋文字，進行三票點選並按結果排序 | [桌面](examples/previews/noteboard-desktop.webp) · [手機](examples/previews/noteboard-mobile.webp) |
-| [Diffdesk・雙欄校稿](examples/diffdesk/index.html) | 並排校稿 | 並排比對專欄兩版文字，逐段接受或保留、留下校稿註記、讀整合稿和復原決定 | [桌面](examples/previews/diffdesk-desktop.webp) · [手機](examples/previews/diffdesk-mobile.webp) |
-| [Mellow・一週習慣手帳](examples/habitbox/index.html) | 柔彩打卡 | 切換日期記錄習慣，到週曆補登，自訂每週目標天數並查看各天進度 | [桌面](examples/previews/habitbox-desktop.webp) · [手機](examples/previews/habitbox-mobile.webp) |
-| [Pathways・城市路線編排](examples/cartograph/index.html) | 街區地圖 | 在城市地圖選取停靠點、篩選地點庫、重排走訪次序並按出發時間產生行程表 | [桌面](examples/previews/cartograph-desktop.webp) · [手機](examples/previews/cartograph-mobile.webp) |
-| [Letterly・信件分流工作台](examples/inbox/index.html) | 紫藤信箱 | 在三欄信箱中搜尋與加星、按主旨試套標籤規則，為不同來信撰寫獨立回覆草稿 | [桌面](examples/previews/inbox-desktop.webp) · [手機](examples/previews/inbox-mobile.webp) |
-| [分格・素材庫](examples/file-desk/index.html) | 深色多欄 | 從兩個資料夾搜尋與預覽素材，標記星號，跨資料夾批次移除後逐筆或整批還原 | [桌面](examples/previews/file-desk-desktop.webp) · [手機](examples/previews/file-desk-mobile.webp) |
-| [流光筆記・整理助手](examples/assistant/index.html) | 柔和留白 | 從活動筆記帶入提問，停止或重送示範回覆，查閱來源、保存整理並追蹤待辦 | [桌面](examples/previews/assistant-desktop.webp) · [手機](examples/previews/assistant-mobile.webp) |
-| [潮汐商行・訂單管理](examples/filters/index.html) | 密集表格 | 查詢訂單、重試失敗的搜尋並在明細調整出貨，核對各店進度和異動紀錄 | [桌面](examples/previews/filters-desktop.webp) · [手機](examples/previews/filters-mobile.webp) |
-| [輕舟・團隊管理](examples/team-setup/index.html) | 分步導覽 | 邀請夥伴加入工作區，核對身分限制、調整成員角色並回查活動紀錄 | [桌面](examples/previews/team-setup-desktop.webp) · [手機](examples/previews/team-setup-mobile.webp) |
+| [Sticky · Ideas wall](examples/noteboard/index.html) | Collaborative notes | Add and edit notes in three areas, search and use three votes to rank ideas. | [Desktop](examples/previews/noteboard-desktop.webp) · [Mobile](examples/previews/noteboard-mobile.webp) |
+| [Diffdesk · Copy review](examples/diffdesk/index.html) | Parallel text | Compare two drafts, resolve each paragraph, leave notes, review the merged version and undo decisions. | [Desktop](examples/previews/diffdesk-desktop.webp) · [Mobile](examples/previews/diffdesk-mobile.webp) |
+| [Mellow · Weekly habits](examples/habitbox/index.html) | Pastel tracker | Log a habit, backfill dates, set weekly targets and inspect daily progress. | [Desktop](examples/previews/habitbox-desktop.webp) · [Mobile](examples/previews/habitbox-mobile.webp) |
+| [Pathways · City itinerary](examples/cartograph/index.html) | Street map | Choose stops on a map, filter places, reorder visits and generate a timed itinerary. | [Desktop](examples/previews/cartograph-desktop.webp) · [Mobile](examples/previews/cartograph-mobile.webp) |
+| [Letterly · Mail rules](examples/inbox/index.html) | Wisteria inbox | Search and star mail, preview subject rules and save separate drafts for each message. | [Desktop](examples/previews/inbox-desktop.webp) · [Mobile](examples/previews/inbox-mobile.webp) |
+| [Asset library](examples/file-desk/index.html) | Dark multi-pane workspace | Search two folders, preview and star files and restore a batch of removed files together or individually. | [Desktop](examples/previews/file-desk-desktop.webp) · [Mobile](examples/previews/file-desk-mobile.webp) |
+| [Activity notebook](examples/assistant/index.html) | Quiet writing space | Ask about notes, stop or retry a simulated response, inspect sources, save text and track tasks. | [Desktop](examples/previews/assistant-desktop.webp) · [Mobile](examples/previews/assistant-mobile.webp) |
+| [Order management](examples/filters/index.html) | Dense data table | Search and retry orders, edit fulfillment and review branch progress and change history. | [Desktop](examples/previews/filters-desktop.webp) · [Mobile](examples/previews/filters-mobile.webp) |
+| [Workspace onboarding](examples/team-setup/index.html) | Guided steps | Invite members, check access restrictions, change roles and inspect activity history. | [Desktop](examples/previews/team-setup-desktop.webp) · [Mobile](examples/previews/team-setup-mobile.webp) |
 
 </details>
 
-## 快速開始
+## Quick start
 
-只想使用 Skill 時，解壓縮 `DesignWeave-1.18.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
+Extract `DesignWeave-1.18.0-skill.zip` and place the entire `designweave` directory under `.agents/skills/` in the target project. Confirm that `.agents/skills/designweave/SKILL.md` exists. Avoid overwriting a directory with the same name. If you copy the skill by hand, keep your own backup and remove the copy manually.
 
-重新載入宿主或開新對話後，可直接指定技能。文字指令不需要 npm，實際操作能力依宿主工具和權限而定。
+Reload your host or start a new conversation. Explicitly invoke the skill using a prompt below. Text instructions work without npm. The actions available depend on your host’s tools and permissions.
 
-| 用途 | 請求範例 |
+| Goal | Example prompt |
 | --- | --- |
-| 找設計 | `$designweave 請用案例庫比較多台伺服器的監控介面，特別檢查手機怎麼辨認離線和超載。` |
-| 建立 | `$designweave 設計展覽預約頁，讓訪客選場、選票、返回修改及確認模擬預約。` |
-| 修復 | `$designweave 修正手機版操作列溢出，保留桌面與其他頁面的匯出行為。` |
-| 審查 | `$designweave 只審查結帳流程的鍵盤可用性，列出位置和依據，不改檔案。` |
-| 設計整理 | `$designweave 核對操作列的共用規則與頁面例外，先給我 DESIGN.md 差異預覽。` |
+| Explore | `$designweave Compare multi-server dashboards in the case library. Check how mobile users can tell offline hosts from overloaded ones.` |
+| Create | `$designweave Design a demo exhibition booking page. Let visitors choose a session and tickets, go back to edit, then confirm.` |
+| Fix | `$designweave Fix the toolbar overflow on mobile. Keep export behavior on desktop and other pages intact.` |
+| Review | `$designweave Review keyboard access in checkout. Report locations and evidence without editing files.` |
+| Document | `$designweave Check toolbar conventions and page exceptions, then preview the DESIGN.md diff.` |
 
-## 用原始碼包管理安裝
+## Manage installation from source
 
-若需要升級和回退，選用 `DesignWeave-1.18.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
+For managed upgrades and rollback, use this repository or `DesignWeave-1.18.0-source.zip`. Run these commands from the source root, substituting an existing project directory. The installer requires Node.js 22 or later and no extra packages.
 
 ```sh
 node tools/install.mjs install "../my-project"
 node tools/install.mjs status "../my-project"
 ```
 
-安裝前會檢查技能來源清單及雜湊。請選用可信的來源，核對下載檔和 `SHA256SUMS.txt`。清單用於檢查完整性，未提供發布者數位簽章。
+The installer checks the skill manifest and hashes. Obtain a trusted copy and compare the download with `SHA256SUMS.txt`. The checksums verify integrity. There is no publisher signature.
 
-| 後續操作 | 行為 |
+| Command | Effect |
 | --- | --- |
-| `node tools/install.mjs upgrade "../my-project"` | 從較新版本的來源執行，保留上一版 |
-| `node tools/install.mjs rollback "../my-project"` | 回到上一版，使用一次後清除回退資料 |
-| `node tools/install.mjs remove "../my-project"` | 移除管理工具安裝的 Skill 及備份，保留專案文件和驗收資料 |
+| `node tools/install.mjs upgrade "../my-project"` | Run from a newer source tree. Retains one previous version. |
+| `node tools/install.mjs rollback "../my-project"` | Restores that version and clears the rollback data. |
+| `node tools/install.mjs remove "../my-project"` | Removes the managed skill and backup. Preserves project documents and test evidence. |
 
-工具在專案的 `.agents/` 內暫存與替換檔案。勿同時修改安裝目錄，並保留其中的 `.designweave.json`。手動副本、修改過的檔案、額外內容、連結或損壞的安裝紀錄會中止操作。
+The installer stages and replaces files under the project’s `.agents/` directory. Keep `.designweave.json` in place and avoid concurrent edits. Manual copies, modified or unexpected files, links and damaged receipts stop the operation.
 
-## 選用工具與範例
+## Optional tools
 
-### 查詢配色
+### Look up colors
 
-配色工具為選用功能，沒有自動變更專案的權限。從儲存庫根目錄可直接執行下列命令。安裝後請將技能路徑換成目標專案的安裝位置。
+Use the color tool when you want a palette. A query grants no permission to edit a project. Run the following from the source root. For an installed copy, use the path to that skill instead.
 
 ```sh
 node skills/designweave/scripts/colors.mjs "深海薄荷 監控"
 node skills/designweave/scripts/colors.mjs "#1C5144"
 ```
 
-[完整查詢、品牌鎖定和匯出合約](skills/designweave/references/colors.md)支援按角色查詢，另可指定驗收範圍。網站只有在指定案例版本、狀態、配色、模式與尺寸都有相符證據時才會通過 `verifiedOnly` 篩選。抽驗及純色結果不能推論所有畫面或外部網站的可讀性。
+The [query, brand lock and export guide](skills/designweave/references/colors.md) describes role-specific matches. The `verifiedOnly` filter requires evidence for the exact case version, state, palette, mode and device size. Samples and solid-color ratios say nothing about untested views or other sites.
 
-### 查詢設計建議
+### Find design advice
 
-在來源根目錄試用 `node skills/designweave/scripts/search.mjs "售罄票券顏色太淡"`。安裝後從目標專案執行時，把 `skills/designweave` 換成 `.agents/skills/designweave`。文字上限 160 字，離線回傳最多三筆建議、來源及限制。若專案已有明確規則，優先遵守該規則。傳入 `--project-rule` 可跳過建議。
+Try `node skills/designweave/scripts/search.mjs "售罄票券顏色太淡"` for low-contrast sold-out tickets. In the target project, replace `skills/designweave` with `.agents/skills/designweave`. Queries accept up to 160 characters. The offline lookup returns at most three suggestions, their sources and their limits. Follow an existing project rule first. Use `--project-rule` to skip suggestions.
 
-### 離線找設計案例
+### Find design cases offline
 
-案例功能採明確選用。可向助手說「用 DesignWeave 的案例庫比較手機選場，說明打算參考的狀態和如何驗證」。沒有完整包時，Skill 會使用內建的 81 案索引。
+Ask the assistant to use the case library explicitly. For example, ask it to compare mobile session pickers and explain which states it would reuse and test. The skill includes an index of all 81 cases and can run without the full pack.
 
 ```sh
 node skills/designweave/scripts/cases.mjs "手機版陶藝工作坊報名，按地點篩選，查詢失敗可重試，選場時辨識額滿，核對材料費，返回保留選擇，淺色"
 ```
 
-輸出為本機 JSON。上例依序選用展覽預約的場次、購物袋的費用明細與訂單篩選的重試。每案提供採用限制、命中理由和可追查的狀態。裝置、動作與排除條件可用 [JSON 格式](skills/designweave/references/cases.md) 指定。工具唯讀，不需要第三方相依套件。只有摘要時不能當成看過原作。
+This example asks about mobile pottery workshop bookings, including location, retry, capacity and fees. The local JSON response selects exhibition sessions, the cart breakdown and an order-filter retry. Each match includes reasons, limitations and state references. Use the [JSON interface](skills/designweave/references/cases.md) for device, action and exclusion constraints. Lookup is read-only with no third-party packages. A summary alone cannot establish how the original looks or behaves.
 
-**伺服器與登入**　試試「管理好幾台 server，查看 server 的狀況」、「伺服器比較」、「機櫃巡檢」、「跨區延遲」、「GPU 監控」、「登入頁面」、「通行密鑰」、「OTP 登入」、「SSO 登入」或「PIN 登入」。[風格圖鑑](examples/index.html)可看整組，Skill 會依任務選案。
+The following phrases are ready to paste into the Traditional Chinese search index. The [gallery](examples/index.html) lists whole collections. The skill ranks cases by the task you describe.
 
-**影音製作與後台管理**　可查「導演台切換鏡位」、「影片剪輯與匯出字幕」、「分鏡表與通告單」、「混音台匯出音訊」、「庫存管理與到貨驗收」、「場地排程與時段衝突」、「角色權限與稽核記錄」或「監控儀表板與告警認領」。單看分類請用風格圖鑑，查詢工具需要辨識到具體任務。
+- **Servers and login** — Try `管理好幾台 server，查看 server 的狀況` for a fleet, `機櫃巡檢` for rack checks, `跨區延遲` for regional latency, `GPU 監控` or `伺服器比較`. For sign-in, try `登入頁面`, `通行密鑰`, `OTP 登入`, `SSO 登入` or `PIN 登入`.
+- **Production and administration** — Try `導演台切換鏡位` for camera switching, `影片剪輯與匯出字幕` for captions, `分鏡表與通告單` for shot planning, `混音台匯出音訊` for audio, `庫存管理與到貨驗收` for receiving, `場地排程與時段衝突` for booking conflicts, `角色權限與稽核記錄` for role audits or `監控儀表板與告警認領` for incident ownership.
+- **Corporate and SaaS** — Try `辦公艙規格比較與詢價單`, `海運查船期與貨態追蹤`, `SaaS 專案看板與指派任務` or `共享信箱分派信件與內部便條`. The [business site notes](docs/research/05-business-sites.md) cover product comparisons, shipment tracking and collaboration.
+- **Image-led examples** — Run `node skills/designweave/scripts/cases.mjs "手機旅宿查詢空房，客滿改查日期"` for room availability. Other examples include `氣泡飲商品頁切換規格，加入購物袋`, `音樂播放器切換曲目，調整播放進度`, `餐廳訂位剩餘座位`, `步道篩選與裝備清單`, `建築作品集篩選作品、洽談專案` and `書店搜尋書名與收藏頁碼`. To compare styles visually, open the [site gallery](examples/index.html).
 
-**企業與 SaaS 查詢範例**　試試「辦公艙規格比較與詢價單」、「海運查船期與貨態追蹤」、「SaaS 專案看板與指派任務」或「共享信箱分派信件與內部便條」。可從[設計參考](docs/research/05-business-sites.md)查閱各案的任務由來。
+**Search results.** With case catalog 1.6.1 the [fixed queries](benchmarks/README.md) produced 23/24 top-one matches, 24/24 top-three matches and 12/12 correct skips. One mixed-language pottery query ranked the newer pottery club above the labeled exhibition and cart.
 
-**圖片案例的查詢範例**　可試 `node skills/designweave/scripts/cases.mjs "手機旅宿查詢空房，客滿改查日期"`、`"氣泡飲商品頁切換規格，加入購物袋"` 或 `"音樂播放器切換曲目，調整播放進度"`。也能查「餐廳訂位剩餘座位」、「步道篩選與裝備清單」、「建築作品集篩選作品、洽談專案」或「書店搜尋書名與收藏頁碼」。純看風格時，直接開[圖鑑](examples/index.html)。
+**When to use the library.** In an [earlier local comparison](docs/planning/cases/roadmap.html#results) using catalog 1.1.0, the original workflow, summaries and full cases passed 20, 21 and 20 of 24 trials respectively. The experiment covered fixed components and one model. It fell short of the threshold for enabling the library by default. You can opt in for specific tasks.
 
-**本版檢索**　用案例庫 1.6.1 重跑[固定題組](benchmarks/README.md)，第一名命中 23/24，前三名命中 24/24，正確略過 12/12。混合語言的陶藝課題目會先找到新加入的土曜日，原標註中的展覽和購物車排在後面。
+### Browse and install the full case pack
 
-**採用範圍**　目錄 1.1.0 的[本機比較](docs/planning/cases/roadmap.html#results)中，原流程、只讀摘要、完整案例分別通過 20、21、20 次，各組 24 次。未達預設啟用門檻。這是固定元件與單一模型的結果。使用者可按需啟用案例，原有設計、建議、修復和審查流程不依賴圖庫。
+Extract `DesignWeave-cases-1.6.1.zip` into a separate directory and open `index.html`. It includes 81 cases, 391 states and 782 approved screenshots. The pack is about 184.4 MiB. If you only need the interactive sites, the lightweight site archive is about 33.8 MiB. Filter cases, compare two or three, inspect code and screenshots at two sizes and follow the reproduction steps. Detail pages and screenshots remain readable without JavaScript. No server is required.
 
-### 瀏覽和安裝完整案例包
-
-解開 `DesignWeave-cases-1.6.1.zip` 到獨立目錄，直接開啟 `index.html`。收錄 81 案共 391 個狀態、782 張核准畫面。完整包約 184.4 MiB，若只想操作網站，可用約 33.8 MiB 的輕量網站集。可以篩選、比較兩到三個案例、檢視雙尺寸狀態和程式片段，再依「重現方式」操作模擬頁。不需要伺服器。停用 JavaScript 仍可閱讀詳頁和圖片。
-
-要讓助手讀取完整案例，從**可信任且配對的原始碼包**執行下列命令。案例包工具使用 Python 3.10 以上標準函式庫。將範例路徑換成現有專案及 ZIP 位置。
+To let an assistant read full cases, use the **matching trusted source package** and Python 3.10 or later. The tool only needs the standard library. Substitute the target project and local ZIP paths.
 
 ```sh
 python tools/cases.py preview "../my-project" "dist/DesignWeave-cases-1.6.1.zip"
@@ -283,40 +287,40 @@ python tools/cases.py status "../my-project"
 node skills/designweave/scripts/cases.mjs --project "../my-project" --state filters/retry "手機訂單篩選與重試"
 ```
 
-`preview` 唯讀。安裝在目標的 `.designweave/cases/`，獨立於 Skill。先看預覽中的版本與摘要，確認來源及 `.sha256`。工具比對發行清單，沒有發布者數位簽章。手動解開的網頁不由管理工具接管。`status` 顯示與**目前執行工具的來源索引**是否相符，實際讀取仍依助手使用的 Skill 版本校驗。
+`preview` is read-only. Check the version, digest, source and `.sha256` file first. Cases install separately in `.designweave/cases/`. The tool checks the release manifest. Packages have no publisher signature. The tool leaves manually extracted pages alone. The `status` command compares against the index from the source running the command. At query time the installed skill checks its own version.
 
-| 動作 | 用法 |
+| Action | Command |
 | --- | --- |
-| 使用新版來源升級 | `python tools/cases.py upgrade "../my-project" "新版案例包.zip"` |
-| 與前一版互換 | `python tools/cases.py rollback "../my-project"` |
-| 只移除未修改的受管案例 | `python tools/cases.py remove "../my-project"` |
+| Upgrade from newer sources | `python tools/cases.py upgrade "../my-project" "new-case-pack.zip"` |
+| Swap with the previous version | `python tools/cases.py rollback "../my-project"` |
+| Remove managed, unmodified cases | `python tools/cases.py remove "../my-project"` |
 
-升級中斷時先檢查狀態，勿自行覆蓋已修改或被鎖定的目錄。撤回資訊需隨可信來源更新，舊離線副本無法自動得知撤回。錯版或缺包仍可使用完整性檢查通過的摘要。未提供 `--project` 時不會查找專案的案例包。
+After an interruption, check status first and preserve edited or locked directories. Update revocations from a trusted source. Offline copies cannot discover them automatically. Valid summaries remain available when the pack is missing or incompatible. Without `--project` the lookup does not inspect a project’s case pack.
 
-### 重跑前端驗收
+### Run browser checks
 
-先依下方開發步驟準備 Playwright 及 Chromium，從來源根目錄執行下列命令。範例已是正常版本，可直接重跑。實際修復時，在兩次量測之間修改目標程式。每次使用新的證據目錄。
+Prepare Playwright and Chromium using the instructions below. Run the commands from the source root with fresh evidence directories. This example already works. For an actual fix, edit the target between capture and verification.
 
 ```sh
 node skills/designweave/scripts/check.mjs capture examples/ledger/check.json .artifacts/before
 node skills/designweave/scripts/check.mjs verify examples/ledger/check.json .artifacts/after .artifacts/before
 ```
 
-[瀏覽器檢查說明](skills/designweave/references/browser.md)包含 JSON 格式、斷言、保護範圍和網路限制。可指定本機靜態檔案或隔離的本機測試站。工具只做量測，修改程式與是否繼續修復由使用 Skill 的 Agent 按證據決定。證據目錄含截圖，不要上傳私人資料。
+The [browser guide](skills/designweave/references/browser.md) describes the JSON format, assertions, protected areas and network restrictions. Use local files or an isolated local test site. The tool measures behavior. The assistant uses that evidence to decide what to fix. Keep private screenshots out of published evidence.
 
-### 範例與設計規則
+### Examples and design rules
 
-[潮間帶](examples/exhibition/index.html)可將展間作品加入觀展清單，預約完成後併入票券頁。[潮汐商行](examples/filters/index.html)支援深色模式、訂單篩選、出貨與門市報表。在後台網址加上 `?original` 可對照舊流程，`?failure` 會模擬一次失敗。另可從[日常土器](examples/market-cart/index.html)逛商品、選早餐兩件組，驗證數量、庫存限制、取貨方式、核對與返回。所有資料均為本機示例。
+At the [museum](examples/exhibition/index.html), save works and add them to your ticket after booking. The [order dashboard](examples/filters/index.html) supports dark mode, filtering, shipping and branch reports. Add `?original` to inspect the earlier workflow or `?failure` to simulate a failed request. In the [ceramics shop](examples/market-cart/index.html), adjust quantities, check stock and pickup options, review the order and go back. All data is local.
 
-| 其他原創案例 | 可試的操作 |
+| Example | Try it |
 | --- | --- |
-| [島的側影](examples/folio/index.html) | 鍵盤讀作品故事、關閉回到縮圖、選尺寸和整理委託單、[缺圖示範](examples/folio/index.html?missing=1) |
-| [小暑花房](examples/studio/index.html) | 從花作試算費用、帶入方案、補填錯誤欄位 |
-| [輕舟](examples/team-setup/index.html) | 切換唯讀、保留角色、接受或撤回邀請、檢視活動紀錄 |
-| [流光筆記](examples/assistant/index.html) | 停止模擬串流、保留草稿、重送、查來源、保存回覆與追蹤待辦 |
-| [分格](examples/file-desk/index.html) | 搜尋預覽、加星號、跨資料夾多選、批次移除、逐筆還原與復原 |
+| [Island silhouettes](examples/folio/index.html) | Use the keyboard to read a story, return focus to the thumbnail, select a size or try a [missing image](examples/folio/index.html?missing=1). |
+| [Summer florist](examples/studio/index.html) | Estimate costs, carry the plan into a form and correct invalid fields. |
+| [Workspace onboarding](examples/team-setup/index.html) | Check read-only access, roles, invitation changes and activity history. |
+| [Activity notebook](examples/assistant/index.html) | Stop a simulated stream, keep the draft, retry, read sources, save answers and follow up. |
+| [Asset library](examples/file-desk/index.html) | Search, preview, star, select across folders, remove and restore individual items or batches. |
 
-每案都有自己的 `check.json`，共用 `examples/site.css` 和 `examples/site.js`，請保留上層目錄。以下三份可直接試跑。
+Keep the parent directory. Each case has its own `check.json` and shares `examples/site.css` and `examples/site.js`. Try these three checks.
 
 ```sh
 node skills/designweave/scripts/check.mjs verify examples/exhibition/check.json .artifacts/booking
@@ -324,17 +328,17 @@ node skills/designweave/scripts/check.mjs verify examples/filters/check.json .ar
 node skills/designweave/scripts/check.mjs verify examples/market-cart/check.json .artifacts/cart
 ```
 
-用 [DESIGN.md 指南](skills/designweave/references/memory.md)的 JSON 範例，把已核准的規則存成 `rule.json`。執行 `node skills/designweave/scripts/design.mjs DESIGN.md rule.json` 預覽。確認範圍後才附加 `--apply 預覽識別碼`。更新含 YAML 檔首的文件需要專案提供 yaml 2.x。手動改過的受管區塊、預覽後的來源變更與不支援的 YAML 會中止寫入。
+Save an approved rule as `rule.json` using the [DESIGN.md guide](skills/designweave/references/memory.md). Preview it with `node skills/designweave/scripts/design.mjs DESIGN.md rule.json`. After confirming the scope, append `--apply PREVIEW_ID`. Projects with YAML front matter need yaml 2.x. Changes to a managed section or to the source after preview, and unsupported YAML, stop the write.
 
-## 支援範圍與權限
+## Scope and permissions
 
-- 已在 Windows 上驗證 Codex CLI 0.177.3 的發現與明確載入，以及 Chromium 中的 HTML、CSS、JavaScript 範例和一個 React 19.3.1 報表元件。使用固定本機回應測得明確指定 8/8 載入，未指定時首個請求 0/8 含正文。模型後續自然選用未知。
-- 只在可信任的專案中執行工具。檢查腳本會載入目標專案提供的套件及頁面程式，並在指定新目錄寫入報告與截圖。使用隔離資料和模擬動作。請勿提交憑證、私人頁面或未去識別化的紀錄。
-- 驗收限於指定案例。沒有瀏覽器或缺少必要資料時應列為未驗證。缺少必要的樣式、圖片、腳本或字型時，報告會列出未載入的種類。自動化結果不能代表所有裝置、輔助科技或真人偏好。詳見[實測、預試與重跑指南](benchmarks/README.md)。
+- On Windows, Codex CLI 0.177.3 discovered and loaded the skill. A local fixture found its full body in 9/9 explicit initial requests and 0/9 unprompted initial requests, including one color request in each set. It did not test later model choices. Browser checks used Chromium, HTML, CSS, JavaScript and one React 19.3.1 report component.
+- Run tools only in projects you trust. The browser checker loads project packages and page scripts, then writes reports and screenshots to a new directory you specify. Use isolated fixtures. Exclude credentials, private pages and identifying traces.
+- Findings apply to the tested cases. If the browser or required data is missing, leave the result unverified. The checker reports missing styles, images, scripts and fonts. Automation cannot establish support for every device, assistive technology or human preference. See the [benchmark guide](benchmarks/README.md).
 
-## 開發與驗證
+## Development and verification
 
-在專案根目錄使用 Node.js 22 以上及 npm。本機已測 Windows 10、Node.js 24、Playwright 1.64.1。首次取得依賴和 Chromium 需要網路或已有快取。
+Use Node.js 22 or later and npm in the project root. The local setup used Windows 10, Node.js 24 and Playwright 1.64.1. Initial setup needs network access or a populated cache.
 
 ```sh
 npm ci --ignore-scripts
@@ -342,17 +346,17 @@ npx playwright install chromium
 npm test
 ```
 
-`npm run calibrate` 單獨執行案例 A。開啟[訂單頁](examples/ledger/orders.html)或[客戶頁](examples/ledger/customers.html)可操作正常版。所有匯出只發出本機模擬事件。
+Use `npm run calibrate` to run case A separately. Open the working [orders](examples/ledger/orders.html) and [customers](examples/ledger/customers.html) pages. Exports emit simulated local events.
 
-評分工具逐次載入獨立頁面，測試兩頁、三種尺寸及滑鼠與鍵盤。比較按鈕初始位置、焦點、匯出次數、CSV 選取內容，以及客戶頁和桌面版的畫面與位置。每次在相同瀏覽器由只讀正常範例產生對照，不用候選版本更新基準。詳細報告和圖片寫入 `.artifacts/`，不進 Git。沒有瀏覽器時不會判定成功。
+The evaluator loads each page independently and checks two pages at three sizes with mouse and keyboard. It measures initial button position, focus, export counts, CSV selections and the positions and screenshots of protected views. Each run obtains references from the read-only working example in the same browser. Candidate output never replaces those references. Reports and images stay in `.artifacts/` outside Git. Checks cannot pass without a browser.
 
-- `npm run check:host` 另需 Codex CLI。它在隔離專案使用本機固定回應，不需要登入或付費模型。用安裝後的工具核對配色查詢、品牌鎖定和 12 組靜態頁操作，再驗證移除。
-- 可選用 `npm --prefix benchmarks/react ci --ignore-scripts` 後執行 `npm run check:host -- --react`，增加 React 19.3.1 單頁元件的控制項、非同步狀態與重新渲染測試。React 只驗證此案例。其他框架和宿主、實體裝置與螢幕閱讀器不在此項驗收內。
-- `npm run bench:search` 可離線重跑檢索。另以本機模型執行 `npm run bench:advice` 可重跑票券對比實驗。
+- `npm run check:host` needs the Codex CLI. It uses fixed local responses in an isolated project without a login or paid model. It checks palette lookup, brand locks, 12 static browser scenarios and removal.
+- For the React 19.3.1 report, run `npm --prefix benchmarks/react ci --ignore-scripts` followed by `npm run check:host -- --react`. This adds controls, asynchronous states and rerendering for that example. It does not cover other frameworks, hosts, physical devices or screen readers.
+- `npm run bench:search` repeats the offline search benchmark. `npm run bench:advice` uses a local model to repeat the ticket comparison.
 
-### 重建配色圖鑑
+### Build the color gallery
 
-開發或重新打包需 Node.js 22 以上、Python 3.10 以上與 [Python 相依套件](tools/requirements.txt)。照前段準備 Playwright 後執行以下命令。只想從來源開啟圖鑑，完成前四行即可。
+Use Node.js 22 or later, Python 3.10 or later and the [Python dependencies](tools/requirements.txt). Set up Playwright as above. To browse from source, run the first four lines and open `dist/colors/index.html`.
 
 ```sh
 python -m pip install -r tools/requirements.txt
@@ -368,11 +372,11 @@ npm run colors:matrix
 npm run check:color-evidence
 ```
 
-瀏覽器開啟 `dist/colors/index.html`。離線檢查解壓後的成品時，可設 `DW_COLORS` 為其根目錄，再執行上方 `test:colors`、`test:color-special` 和 `test:color-interactions`。最後兩行重建並比對 8,848 組合的報告，環境與量測內容都需相同。檢視[實測裝置、版本與限制](benchmarks/results/colors-c6.json)，避免用其他平台的結果覆蓋已審查的證據。
+To test an extracted package offline, set `DW_COLORS` to its root and run `test:colors`, `test:color-special` and `test:color-interactions`. The last two lines rebuild and compare the 8,848 sampled combinations. Reproduction needs the same environment and measurements. Check the [recorded devices, versions and limitations](benchmarks/results/colors-c6.json) and preserve the reviewed evidence when testing on another platform.
 
-### 維護原創案例
+### Maintain original cases
 
-案例描述位於 `library/cases/`，實作與驗收計畫在 `examples/`。檢查案例需要 Python 3.10 以上、[開發相依套件](tools/requirements.txt)與前述 Playwright 環境。安裝 Skill 無需這些套件。
+Descriptions live in `library/cases/`. Implementations and checks live in `examples/`. Maintaining the collection requires Python 3.10 or later, [development dependencies](tools/requirements.txt) and Playwright. A skill installation does not require these packages.
 
 ```sh
 python -m pip install -r tools/requirements.txt
@@ -386,15 +390,15 @@ python tools/library.py capture .artifacts/review-01
 python tools/library.py verify .artifacts/review-01
 ```
 
-`npm run bench:design` 僅重算已存的比較結果。使用本機模型重新抽樣和產生比較頁，請參考[試驗說明](benchmarks/README.md)。
+`npm run bench:design` recalculates recorded scores. The [experiment guide](benchmarks/README.md) explains how to run a new sample on a local model and rebuild the comparison page.
 
-每次擷取請用新目錄。先比對輸出、畫面、授權、來源和版本。瀏覽器或字型不同可能改變 PNG 的位元組，校驗失敗請分開保留結果。新增或改版時，將對應描述設為 `review`、調整案例版本，以 `--ids` 限定重跑的案例。人工或工具審查者確認後才執行 `python tools/library.py approve .artifacts/review-01 --ids market-cart --reviewer 名稱`。已核准版本不會就地重寫。
+Capture into a new directory each time. Review output, screenshots, rights, sources and versions. Browser and font differences can change PNG bytes, so keep mismatched results separately. For new or revised cases, change the status to `review`, update the case version and limit reruns with `--ids`. After review, run `python tools/library.py approve .artifacts/review-01 --ids market-cart --reviewer NAME`. The tool preserves previously approved versions.
 
-**維護預覽圖**　核准畫面後，`python tools/previews.py build .artifacts/review-01` 使用本機 FFmpeg 的 libwebp 編碼初始畫面。再執行 `npm run check:previews` 檢查預覽、來源與圖鑑是否成套。不同的既有圖片會中止建置，改版時先審查並備份要更換的圖檔。一般瀏覽與校驗不需要 FFmpeg。
+**Preview images.** After approval, `python tools/previews.py build .artifacts/review-01` uses FFmpeg with libwebp to encode the initial screenshots. Run `npm run check:previews` to match previews, source files and the gallery. Conflicting images stop the build. Review and back up images before replacement. Browsing and verification do not need FFmpeg.
 
-### 重建壓縮包
+### Rebuild archives
 
-打包另需 Python 3.10 以上的標準函式庫。解壓完整原始碼包，在乾淨目錄依上方步驟安裝及測試，再執行以下命令。
+For standard archives use Python 3.10 or later with the standard library. Install and test a clean source tree as described above, then run the following commands.
 
 ```sh
 npm run test:release
@@ -402,9 +406,9 @@ npm run build
 python tools/release.py --verify
 ```
 
-`dist/` 會產生 Skill、輕量網站集、原始碼三個 ZIP 及 `SHA256SUMS.txt`。用同一份來源重建後可直接比較兩份校驗檔。Windows 亦可用 `Get-FileHash -Algorithm SHA256 -Path .\dist\*.zip` 檢查。
+The `dist/` directory receives the skill, sites and source ZIPs with `SHA256SUMS.txt`. Compare checksum files after rebuilding from the same sources. In Windows PowerShell use `Get-FileHash -Algorithm SHA256 -Path .\dist\*.zip`.
 
-另選配色圖鑑時，先準備[配色相依套件](#重建配色圖鑑)和前述三個 ZIP，再執行以下命令。配色 ZIP 使用獨立的 `DesignWeave-1.18.0-colors.sha256`，內含的 `verification.json` 僅列符合條件的抽驗範圍。
+For the optional color gallery, prepare the [color dependencies](#build-the-color-gallery) and the three standard ZIPs first. The color archive has a separate `DesignWeave-1.18.0-colors.sha256`. Its `verification.json` records only the eligible sample scopes.
 
 ```sh
 npm run build:color-preview
@@ -412,9 +416,9 @@ npm run check:color-preview
 npm run test:color-package
 ```
 
-如已有核對過校驗檔、解壓完成的舊版原始碼，可用 `npm run test:color-upgrade -- "../DesignWeave-1.10.0"` 重跑隔離專案的升級、損毀、回復與移除測試。
+With a verified, extracted copy of the older source archive, run `npm run test:color-upgrade -- "../DesignWeave-1.10.0"` to check upgrades, damaged resources, rollback and removal in an isolated project.
 
-完整案例包另外建置，校驗檔為 `DesignWeave-cases-1.6.1.sha256`。從已有的核准截圖目錄重建，或用可信案例包解開後含 `previews/` 的目錄代替 `.artifacts/review-01`。不同環境重新截圖可能無法符合既有核准值。
+The full case pack has its own build and `DesignWeave-cases-1.6.1.sha256`. Use the approved screenshot directory, or replace `.artifacts/review-01` with the extracted root of a trusted case pack containing `previews/`. New screenshots on another system may differ from the approved hashes.
 
 ```sh
 python tools/build_cases.py build .artifacts/review-01
@@ -424,25 +428,25 @@ npm run test:gallery -- dist/DesignWeave-cases-1.6.1
 npm run test:bundle -- dist/DesignWeave-cases-1.6.1.zip
 ```
 
-## 閱讀文件
+## Documentation
 
-| 目的 | 入口 |
+| Topic | Links |
 | --- | --- |
-| 查公開專案、原始碼、授權與參考價值 | [研究索引](docs/research/README.md) · [原先四案](docs/research/01-landscape.md) · [設計工具](docs/research/02-design-skills.md) · [評測工具](docs/research/03-verification.md) · [預製案例研究](docs/research/04-case-libraries.md) · [企業與 SaaS](docs/research/05-business-sites.md) · [影音與後台](docs/research/06-production-admin.md) |
-| 檢視系統架構、開發順序與測試計畫 | [規劃總覽](docs/planning/index.html) · [系統架構](docs/planning/architecture.html) · [開發路線](docs/planning/roadmap.html) · [驗收與實驗](docs/planning/evaluation.html) |
-| 閱讀設計案例庫架構與驗收規劃 | [案例庫架構](docs/planning/cases/index.html) · [案例製作與格式](docs/planning/cases/catalog.html) · [AI 選案試算](docs/planning/cases/selection.html#walkthrough) · [分發與驗收](docs/planning/cases/roadmap.html) · [交付決策](docs/planning/cases/roadmap.html#results) |
-| 配色系統的資料、操作與驗收 | [配色示意](docs/planning/colors/index.html#preview) · [資料模型](docs/planning/colors/model.html) · [搜尋與套用](docs/planning/colors/workflow.html) · [里程碑與驗收](docs/planning/colors/roadmap.html) · [開源參考](docs/research/07-color-systems.md) |
+| Sources, licensing and lessons | [Research index](docs/research/README.md) · [Initial four projects](docs/research/01-landscape.md) · [Design tools](docs/research/02-design-skills.md) · [Evaluation tools](docs/research/03-verification.md) · [Case libraries](docs/research/04-case-libraries.md) · [Corporate and SaaS sites](docs/research/05-business-sites.md) · [Production and admin](docs/research/06-production-admin.md) |
+| Architecture and verification | [Overview](docs/planning/index.html) · [System design](docs/planning/architecture.html) · [Roadmap](docs/planning/roadmap.html) · [Experiments](docs/planning/evaluation.html) |
+| Case library | [Overview](docs/planning/cases/index.html) · [Authoring and format](docs/planning/cases/catalog.html) · [Selection example](docs/planning/cases/selection.html#walkthrough) · [Distribution](docs/planning/cases/roadmap.html) · [Adoption decision](docs/planning/cases/roadmap.html#results) |
+| Color system | [Interactive sample](docs/planning/colors/index.html#preview) · [Data model](docs/planning/colors/model.html) · [Lookup and application](docs/planning/colors/workflow.html) · [Milestones](docs/planning/colors/roadmap.html) · [Open-source references](docs/research/07-color-systems.md) |
 
-**離線閱讀**　保留完整目錄，以瀏覽器開啟 `docs/planning/index.html`。原版、`cases/` 案例庫與 `colors/` 配色規劃各四頁，使用本機樣式，不需要伺服器或安裝套件。若 GitHub 顯示 HTML 原始碼，請下載完整儲存庫後在本機開啟。研究頁是 Markdown，可在 GitHub 或支援 Markdown 的編輯器閱讀。
+**Read offline.** Keep the full directory structure and open `docs/planning/index.html` locally. Each guide has four pages and uses local styles. No server or dependencies are needed. If GitHub displays HTML source, download the repository and open it locally. Read the Markdown research notes on GitHub or in your editor.
 
-**配色狀態**　120 套配色均有明暗設定。[81 案對照與驗收結果](docs/planning/colors/roadmap.html#results)列出 16 個完整對照與 65 個局部預覽。開發組 60／60、保留組 59／60。
+**Current color support.** All 120 palettes have light and dark modes. The [81-site report](docs/planning/colors/roadmap.html#results) distinguishes 16 sites with full mappings in their declared scope and 65 partial previews. Palette search scored 60/60 on development queries and 59/60 on held-out queries.
 
-## 貢獻與支援
+## Contributing and support
 
-新增資料時請附原始來源、查閱日期、版本與適用範圍。若有實測，請附重現步驟、環境、失敗案例與限制，並移除敏感資訊。開發提案與研究證據分開維護。
+Include original sources, dates checked, versions and scope. When reporting tests, provide reproduction steps, environment, failures and limitations. Remove sensitive details. Keep proposals separate from research evidence.
 
-回報問題時請附版本、作業系統、宿主、最小重現步驟、預期與實際結果。若儲存庫開放 Issues，可在該處附上去識別的報告。修改技能時請閱讀[維護規範](AGENTS.md)，並保留正常案例與已知故障的測試。
+For issue reports, include the version, operating system, host, minimal steps, expected result and observed behavior. Use the repository’s Issues page if enabled. Before changing the skill, read the [maintenance guidelines](AGENTS.md). Preserve tests for both working and known-broken examples.
 
-## 授權
+## License
 
-DesignWeave 的原創內容採用 [MIT](LICENSE)。第三方依賴及外部研究來源見[授權與來源清單](THIRD_PARTY_NOTICES.md)。
+Original DesignWeave material is available under the [MIT License](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for dependencies and external research sources.

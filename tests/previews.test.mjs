@@ -131,13 +131,20 @@ async function browserFor(t) {
   }
 }
 
-test('source gallery, README, mobile and desktop previews match the same 81 examples',async t=>{
+test('source gallery, both READMEs and both preview sizes match the same 81 examples',async t=>{
   const open=await browserFor(t)
   const page=await open()
   await page.goto(url)
   const $=selector=>page.locator(selector)
   const catalog=JSON.parse(await readFile('skills/designweave/assets/cases.json','utf8'))
-  const readme=await readFile('README.md','utf8')
+  const languages=['README.md','README.zh-TW.md']
+  const guides=await Promise.all(languages.map(file=>readFile(file,'utf8')))
+  for(const [index,guide] of guides.entries()){
+    assert.ok(guide.includes(']('+languages[1-index]+')'))
+  }
+  const commands=guide=>guide.match(/^```sh\n[\s\S]*?^```/gm)
+  assert.ok(commands(guides[0])?.length)
+  assert.deepEqual(commands(guides[0]),commands(guides[1]))
   const ids=await $('article').evaluateAll(cards=>cards.map(el=>el.dataset.case))
   assert.equal(ids.length,81)
   assert.deepEqual(ids,Object.values(groups).flat())
@@ -146,11 +153,12 @@ test('source gallery, README, mobile and desktop previews match the same 81 exam
   for (const id of ids) {
     const item=$('article[data-case="'+id+'"]')
     assert.equal(await item.locator('.open').getAttribute('href'),id+'/index.html')
+    for(const guide of guides)assert.ok(guide.includes('](examples/'+id+'/index.html)'))
     for(const [mode,w] of [['desktop',1440],['mobile',390]]) {
       const src='previews/'+id+'-'+mode+'.webp'
       const img=item.locator('.'+mode)
       assert.equal(await img.getAttribute('src'),src)
-      assert.ok(readme.includes('](examples/'+src+')'))
+      for(const guide of guides)assert.ok(guide.includes('](examples/'+src+')'))
       assert.equal(await img.evaluate(async el=>{
         el.loading='eager'
         await el.decode()
