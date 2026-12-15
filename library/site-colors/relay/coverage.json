@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "caseId": "relay",
+  "caseVersion": "1.0.0",
+  "source": "3614a201206d9daba77549a26160fa0089a957690a48626f465d4ea9f6e976f3",
+  "bindingHash": "c5356af9428f542f62f13e515ffdb276047431b9c12d6960e2d81024005800ea",
+  "phase": "F2",
+  "priority": "list",
+  "routes": [
+    "home",
+    "tour",
+    "pricing",
+    "guide",
+    "board",
+    "create",
+    "task",
+    "activity"
+  ],
+  "states": {
+    "start": "home",
+    "board": "board",
+    "new": "task",
+    "list": "board",
+    "activity": "activity"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"tour\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/tour",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"pricing\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/pricing",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"guide\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/guide",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"board\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/board",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"create\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/create",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"task\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/task",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"activity\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/activity",
+      "count": 1
+    },
+    {
+      "selector": ".brand svg path",
+      "property": "fill",
+      "role": "text.link",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "#items .card",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "state/list",
+      "count": "positive"
+    },
+    {
+      "selector": "#preview .card",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "route/home",
+      "count": "positive"
+    },
+    {
+      "selector": "#subject",
+      "property": "color",
+      "role": "text.body",
+      "when": "state/new",
+      "count": 1
+    }
+  ],
+  "preserve": {},
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]",
+      ".actions button[aria-pressed=true]"
+    ],
+    "surface": [
+      ".sky"
+    ],
+    "grid": [
+      ".sky::before"
+    ],
+    "elevation": [
+      ".demo,.card,.soft,.primary,.entry"
+    ]
+  }
+}

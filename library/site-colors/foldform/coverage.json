@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "caseId": "foldform",
+  "caseVersion": "1.0.0",
+  "source": "0a9ab1d2555099d76ffc082a08d384b8419e7745cbf0da06f6a355ed12e8f8c2",
+  "bindingHash": "1fae743d44f367149fcc574eca3bcf66cebf2d9b781421b87c06c8c440350889",
+  "phase": "F2",
+  "priority": "build",
+  "routes": [
+    "home",
+    "templates",
+    "build",
+    "fill",
+    "thanks",
+    "answers",
+    "guide",
+    "pricing"
+  ],
+  "states": {
+    "start": "home",
+    "templates": "templates",
+    "build": "build",
+    "branch": "fill",
+    "answers": "answers"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"templates\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/templates",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"build\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/build",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"fill\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/fill",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"thanks\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/thanks",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"answers\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/answers",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"guide\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/guide",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"pricing\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/pricing",
+      "count": 1
+    },
+    {
+      "selector": ".brand svg path",
+      "property": "fill",
+      "role": "text.body",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "#question",
+      "property": "color",
+      "role": "text.body",
+      "when": "state/build",
+      "count": 1
+    },
+    {
+      "selector": "#analysis",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "route/answers",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    ".spark": "原作插圖，保留各自的色彩。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]",
+      "#choices label:has(:checked)"
+    ],
+    "author-ink": [
+      "#preview,#preview h3,#preview div,#poll,#edition,#prompt"
+    ],
+    "rule": [
+      ".cta,.stage .poster,#analysis"
+    ]
+  }
+}

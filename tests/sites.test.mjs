@@ -6,19 +6,32 @@ import {pathToFileURL} from 'node:url'
 import {chromium} from 'playwright'
 import {step} from '../skills/designweave/scripts/check.mjs'
 
-const source=resolve(process.env.DESIGNWEAVE_TEST_SITES || 'examples')
-const home=key=>pathToFileURL(resolve(source,key,'index.html')).href
+const themed=process.env.DESIGNWEAVE_THEMED_SITES
+const source=resolve(themed||process.env.DESIGNWEAVE_TEST_SITES||'examples')
+const home=key=>pathToFileURL(resolve(source,key,themed?'preview.html':'index.html')).href
+let overlay
+if(themed){
+  const {portableIndex}=await import('../skills/designweave/scripts/colors.mjs')
+  const {resolveEntry}=await import('../skills/designweave/scripts/color-query.mjs')
+  overlay=resolveEntry((await portableIndex()).entries.find(e=>e.id==='deep-tide'))
+}
 const viewport=width=>({width,height:width<760?844:900})
 const sites=await readdir('library/cases')
 const go=async(page,key,view)=>{
   await page.goto(home(key)+'#'+view)
   await page.locator('html[data-view="'+view+'"]').waitFor()
+  if(themed)assert.equal(await page.locator('html').getAttribute('data-dw-theme'),'dark',key+' '+view)
 }
 async function offline(t,width=390) {
   const browser=await chromium.launch()
   const errors=[]
   t.after(async()=>{await browser.close();assert.deepEqual(errors,[])})
   const page=await browser.newPage({offline:true,locale:'zh-TW',viewport:viewport(width),reducedMotion:'reduce'})
+  if(themed)await page.addInitScript(values=>{
+    window.addEventListener('DOMContentLoaded',()=>{
+      if(!window.dwPreview?.apply({mode:'dark',values}).ok)throw Error('Missing preview overlay')
+    },{once:true})
+  },overlay.dark)
   page.on('request',request=>{if(!request.url().startsWith('file:'))errors.push(request.url())})
   page.on('requestfailed',request=>errors.push(request.url()))
   page.on('pageerror',error=>errors.push(page.url()+': '+error.message))

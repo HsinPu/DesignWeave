@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "caseId": "claims",
+  "caseVersion": "1.0.0",
+  "source": "381b7ba11b6a1c0682ab9a0b8bf7442ad9027519b097ad2af0480b20022e427f",
+  "bindingHash": "c92e6c6452e9bfbf4e31748b2ffa0e87c25149e92e7b68c9aa82e6100c982b11",
+  "phase": "F2",
+  "priority": "expense-return",
+  "routes": [
+    "home",
+    "archive",
+    "budget",
+    "policy"
+  ],
+  "states": {
+    "start": "home",
+    "approve-expense": "home",
+    "expense-return": "home",
+    "check-funds": "home",
+    "undo-expense": "home"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"archive\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/archive",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"budget\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/budget",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"policy\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/policy",
+      "count": 1
+    },
+    {
+      "selector": "#status",
+      "property": "color",
+      "role": "status.warning.fg",
+      "when": "state/expense-return",
+      "count": 1
+    },
+    {
+      "selector": "#totals .meter i",
+      "property": "backgroundColor",
+      "role": "chart.cat.1",
+      "when": "route/budget",
+      "count": "positive"
+    },
+    {
+      "selector": "#case",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {},
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "surface": [
+      "#case"
+    ],
+    "elevation": [
+      ".panel"
+    ]
+  }
+}

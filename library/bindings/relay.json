@@ -3,7 +3,7 @@
   "caseId": "relay",
   "caseVersion": "1.0.0",
   "source": "3614a201206d9daba77549a26160fa0089a957690a48626f465d4ea9f6e976f3",
-  "bindingVersion": "1.0.0",
+  "bindingVersion": "1.1.0",
   "states": [
     "start",
     "board",
@@ -11,22 +11,217 @@
     "list",
     "activity"
   ],
-  "tier": "partial",
-  "scope": "專案協作的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
-  "protected": [
-    "img",
-    "video",
-    "canvas",
-    ".plate"
-  ],
+  "tier": "full",
+  "scope": "產品、方案、指南與任務工作區。看板、建立、明細、清單、活動共用任務狀態。",
+  "protected": [],
   "anchors": [
     {
       "selector": "main",
       "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "count": 1
     }
   ],
-  "variables": {},
+  "variables": {
+    "--bg": "surface.page",
+    "--ink": "text.body",
+    "--line": "border.subtle",
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body",
+    "--purple": "text.link"
+  },
   "components": [
+    {
+      "selector": ":root",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "body",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-page]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "header",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "[data-nav]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-nav] a[aria-current],[data-nav] a:hover",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": "button[data-menu]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "footer",
+      "style": {
+        "color": "text.muted",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body",
+        "border-color": "border.control",
+        "caret-color": "text.link"
+      }
+    },
+    {
+      "selector": "input,progress,meter",
+      "style": {
+        "accent-color": "action.fill"
+      }
+    },
+    {
+      "selector": "input[type=checkbox],input[type=radio],input[type=range],input[type=color]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button",
+      "style": {
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button[aria-pressed=\"true\"]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".brand svg path",
+      "style": {
+        "fill": "text.link"
+      }
+    },
+    {
+      "selector": ".sky,.demo,.card,.soft,.actions button",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": ".flag,.card span",
+      "style": {
+        "background-color": "status.info.bg",
+        "color": "status.info.fg",
+        "border-color": "status.info.mark"
+      }
+    },
+    {
+      "selector": "h1 span,.demo-bar a,.eyebrow,.link,#log a:hover",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": "h1 span svg path",
+      "style": {
+        "fill": "text.link"
+      }
+    },
+    {
+      "selector": ".sky>p:not(.flag),.card small,#summary",
+      "style": {
+        "color": "text.muted"
+      }
+    },
+    {
+      "selector": ".appmark",
+      "style": {
+        "background-color": "action.fill",
+        "color": "action.on-fill"
+      }
+    },
+    {
+      "selector": ".lanes section,article",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": ".lanes section:nth-child(2)",
+      "style": {
+        "background-color": "status.warning.bg",
+        "color": "status.warning.fg",
+        "border-color": "status.warning.mark"
+      }
+    },
+    {
+      "selector": ".lanes section:nth-child(3),article:nth-child(2)",
+      "style": {
+        "background-color": "status.success.bg",
+        "color": "status.success.fg",
+        "border-color": "status.success.mark"
+      }
+    },
+    {
+      "selector": ".lanes h3::before",
+      "style": {
+        "background-color": "status.info.mark"
+      }
+    },
+    {
+      "selector": ".lanes section:nth-child(2) h3::before",
+      "style": {
+        "background-color": "status.warning.mark"
+      }
+    },
+    {
+      "selector": ".lanes section:nth-child(3) h3::before",
+      "style": {
+        "background-color": "status.success.mark"
+      }
+    },
+    {
+      "selector": ".actions button[aria-pressed=true],.soft:hover",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
     {
       "selector": ".primary,.entry",
       "style": {
@@ -38,28 +233,17 @@
     {
       "selector": ":is(.primary,.entry):hover",
       "style": {
-        "background-color": "action.hover"
+        "background-color": "action.hover",
+        "color": "action.on-fill",
+        "border-color": "action.hover"
       }
     },
     {
       "selector": ":is(.primary,.entry):active",
       "style": {
-        "background-color": "action.pressed"
-      }
-    },
-    {
-      "selector": ":is(.primary,.entry):disabled",
-      "style": {
-        "background-color": "action.disabled",
-        "color": "action.on-disabled"
-      }
-    },
-    {
-      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
-      "style": {
-        "background-color": "surface.panel",
-        "border-color": "border.control",
-        "color": "text.body"
+        "background-color": "action.pressed",
+        "color": "action.on-fill",
+        "border-color": "action.pressed"
       }
     }
   ],

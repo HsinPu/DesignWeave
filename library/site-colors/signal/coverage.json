@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "caseId": "signal",
+  "caseVersion": "1.0.0",
+  "source": "55bc672684b25353999dd4b7a38b0ca8309143eb49bbfbfc86e88ffbc32d2399",
+  "bindingHash": "a9ad9eaa89ec1e0b0292a549c1d70bce07f64d687972a40f2c80f7781869593c",
+  "phase": "F2",
+  "priority": "previous",
+  "routes": [
+    "home",
+    "overview",
+    "funnel",
+    "saved",
+    "guide",
+    "pricing"
+  ],
+  "states": {
+    "start": "home",
+    "traffic": "overview",
+    "rate": "funnel",
+    "previous": "funnel",
+    "report": "saved"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"overview\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/overview",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"funnel\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/funnel",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"saved\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/saved",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"guide\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/guide",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"pricing\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/pricing",
+      "count": 1
+    },
+    {
+      "selector": "#bands section:last-child .track div",
+      "property": "backgroundColor",
+      "role": "chart.cat.2",
+      "when": "state/previous",
+      "count": 1
+    },
+    {
+      "selector": "#chart polyline",
+      "property": "stroke",
+      "role": "chart.cat.1",
+      "when": "route/overview",
+      "count": 1
+    },
+    {
+      "selector": "#cover-chart polyline",
+      "property": "stroke",
+      "role": "chart.cat.1",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {},
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]",
+      ".buttons button[aria-pressed=true]"
+    ],
+    "surface": [
+      ".hero,.live"
+    ],
+    "elevation": [
+      ".live"
+    ],
+    "no-shadow": [
+      ".tag span"
+    ],
+    "grid": [
+      ".graph"
+    ]
+  }
+}

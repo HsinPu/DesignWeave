@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "caseId": "chroma",
+  "caseVersion": "1.0.0",
+  "source": "4d9405c89a46746606d1fce40e0c3e5fa1f13ea1bc648e7ccec4289b423ffe30",
+  "bindingHash": "b71adb0c1ae6e657361b67c2615f8d864ca50b43bfc6873025ab37ef4c0692c4",
+  "phase": "F2",
+  "priority": "grade-wipe",
+  "routes": [
+    "home",
+    "wipe",
+    "contact",
+    "looks"
+  ],
+  "states": {
+    "start": "home",
+    "color-preset": "home",
+    "save-grade": "home",
+    "grade-wipe": "wipe",
+    "grade-all": "contact"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"wipe\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/wipe",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"contact\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/contact",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"looks\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/looks",
+      "count": 1
+    },
+    {
+      "selector": "#ratio",
+      "property": "color",
+      "role": "text.link",
+      "when": "state/grade-wipe",
+      "count": 1
+    },
+    {
+      "selector": "#wipe",
+      "property": "accentColor",
+      "role": "action.fill",
+      "when": "route/wipe",
+      "count": 1
+    },
+    {
+      "selector": ".controls",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    "header .brand svg": "原作四色調色標誌。",
+    ".plate": "保留四張靜幀、原始與調色兩層的裁切及濾鏡。",
+    ".wheels i": "色輪顯示冷暖色調與灰階，沿用作品色。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "divider": [
+      "#divider"
+    ]
+  }
+}

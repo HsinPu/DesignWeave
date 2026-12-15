@@ -4,9 +4,9 @@
   "paletteHash": "bd852cec78c9c65d4c254ee9642cfc6965718200a1edb27b759406f7b7bd292b",
   "engineVersion": "1.0.0",
   "catalogVersion": "1.4.0",
-  "runtime": "9135db386ade36e3b389c294ceeef0d8301f6e9972032efd4a5b8510dfcadc0d",
-  "runner": "7bb0c113e52eccd01eddb3111299b6a4f63efbb1f0a1b26550f0b4b0253b7b3e",
-  "digest": "f6510495b434beb7ca1f253e2f542961ab36c12d4c528c5f5331de240efb63aa",
+  "runtime": "8dcf52dffb5b22a6b23a00e7bc0c55b6166f739371c98fd42b8041612065456f",
+  "runner": "4b943d671e9dc6dc73c26102f21d5257805d4edd7691cb7fe9b715f1ae9eeb71",
+  "digest": "c2aba1685c44fed0785ebe5318b6d9f63b138cf0646ef44b83f9c5ab5ecd12e4",
   "environment": {
     "chromium": "156.0.8078.4",
     "platform": "win32",
@@ -26,36 +26,36 @@
     ]
   },
   "coverage": {
-    "full": 16,
-    "partial": 65,
-    "routes": 69,
-    "states": 79
+    "full": 22,
+    "partial": 59,
+    "routes": 103,
+    "states": 112
   },
   "possible": 371040,
-  "untested": 300000,
+  "untested": 267840,
   "stats": {
-    "total": 71040,
-    "passed": 70800,
+    "total": 103200,
+    "passed": 102960,
     "blocked": 240,
     "failed": 0,
     "manual": 0,
-    "pairs": 2748000
+    "pairs": 3520080
   },
   "route": {
-    "total": 33120,
-    "passed": 33120,
+    "total": 49440,
+    "passed": 49440,
     "blocked": 0,
     "failed": 0,
     "manual": 0,
-    "pairs": 975840
+    "pairs": 1313280
   },
   "state": {
-    "total": 37920,
-    "passed": 37680,
+    "total": 53760,
+    "passed": 53520,
     "blocked": 240,
     "failed": 0,
     "manual": 0,
-    "pairs": 1772160
+    "pairs": 2206800
   },
   "detail": [
     {
@@ -99,6 +99,86 @@
       }
     },
     {
+      "id": "chroma",
+      "version": "1.0.0",
+      "source": "4d9405c89a46746606d1fce40e0c3e5fa1f13ea1bc648e7ccec4289b423ffe30",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "b71adb0c1ae6e657361b67c2615f8d864ca50b43bfc6873025ab37ef4c0692c4",
+      "coverageHash": "0464d2816deec1297c2040d4d02126c3c762bac81328e4b4d82bd9322d506c97",
+      "states": [
+        "start",
+        "color-preset",
+        "save-grade",
+        "grade-wipe",
+        "grade-all"
+      ],
+      "scope": "調色台、前後對照、全片總覽與色調庫。影格、使用者濾鏡與色輪保留。",
+      "routes": [
+        "home",
+        "wipe",
+        "contact",
+        "looks"
+      ],
+      "phase": "F2",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 32160
+      },
+      "state": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 56160
+      }
+    },
+    {
+      "id": "claims",
+      "version": "1.0.0",
+      "source": "381b7ba11b6a1c0682ab9a0b8bf7442ad9027519b097ad2af0480b20022e427f",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "c92e6c6452e9bfbf4e31748b2ffa0e87c25149e92e7b68c9aa82e6100c982b11",
+      "coverageHash": "c96750ffc4c731f4de6726b747ab55dfede8d15b909d13b7556963923ddbf28b",
+      "states": [
+        "start",
+        "approve-expense",
+        "expense-return",
+        "check-funds",
+        "undo-expense"
+      ],
+      "scope": "待簽核、收據與退回原因、撤銷歷程、部門預算和核銷規則。",
+      "routes": [
+        "home",
+        "archive",
+        "budget",
+        "policy"
+      ],
+      "phase": "F2",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 37920
+      },
+      "state": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 87360
+      }
+    },
+    {
       "id": "cove",
       "version": "1.0.1",
       "source": "0107d6910caead2aa52fff54d67e383ba0ffedab42d5fc731942296f0ffc2e67",
@@ -127,7 +207,7 @@
         "blocked": 0,
         "failed": 0,
         "manual": 0,
-        "pairs": 24960
+        "pairs": 25440
       },
       "state": {
         "total": 2400,
@@ -135,7 +215,7 @@
         "blocked": 0,
         "failed": 0,
         "manual": 0,
-        "pairs": 39840
+        "pairs": 41760
       }
     },
     {
@@ -209,7 +289,7 @@
         "blocked": 0,
         "failed": 0,
         "manual": 0,
-        "pairs": 63840
+        "pairs": 65760
       },
       "state": {
         "total": 2400,
@@ -217,7 +297,7 @@
         "blocked": 0,
         "failed": 0,
         "manual": 0,
-        "pairs": 124320
+        "pairs": 133440
       }
     },
     {
@@ -256,7 +336,7 @@
         "blocked": 0,
         "failed": 0,
         "manual": 0,
-        "pairs": 27840
+        "pairs": 28320
       }
     },
     {
@@ -313,7 +393,94 @@
         "blocked": 240,
         "failed": 0,
         "manual": 0,
-        "pairs": 662640
+        "pairs": 662880
+      }
+    },
+    {
+      "id": "foldform",
+      "version": "1.0.0",
+      "source": "0a9ab1d2555099d76ffc082a08d384b8419e7745cbf0da06f6a355ed12e8f8c2",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "1fae743d44f367149fcc574eca3bcf66cebf2d9b781421b87c06c8c440350889",
+      "coverageHash": "8e30ceeb81c24908d0706a465f2cce92c3c814d0f33ed0e9a07ecab9583fe369",
+      "states": [
+        "start",
+        "templates",
+        "build",
+        "branch",
+        "answers"
+      ],
+      "scope": "產品頁、範本、編輯、試填、分支、回覆與指南。編輯者選用的問卷卡片底色保留。",
+      "routes": [
+        "home",
+        "templates",
+        "build",
+        "fill",
+        "thanks",
+        "answers",
+        "guide",
+        "pricing"
+      ],
+      "phase": "F2",
+      "excludedModes": [],
+      "route": {
+        "total": 3840,
+        "passed": 3840,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 77280
+      },
+      "state": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 60240
+      }
+    },
+    {
+      "id": "folio",
+      "version": "1.1.1",
+      "source": "8f7b6d2e8e0324019ad3f3fe3fb9468b2c428e02ca7eadee252bec1a3d4fbc9e",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "d7b9e066e255e375aa451c33868189995c96cc3209c23a2aadcecb482710efc5",
+      "coverageHash": "48df2c743813bfc5b1ee2da6a23b77e185c6c951613c0fd45de949b53edf1e31",
+      "states": [
+        "start",
+        "detail",
+        "story",
+        "return",
+        "contact",
+        "fallback",
+        "edition",
+        "commission"
+      ],
+      "scope": "版畫清單、圖片替代說明、放大對話框、作者、版次與委託表。保留原作與紙面。",
+      "routes": [
+        "home",
+        "about",
+        "edition",
+        "brief"
+      ],
+      "phase": "F2",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 35040
+      },
+      "state": {
+        "total": 3840,
+        "passed": 3840,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 94560
       }
     },
     {
@@ -632,7 +799,7 @@
         "blocked": 0,
         "failed": 0,
         "manual": 0,
-        "pairs": 42720
+        "pairs": 43200
       }
     },
     {
@@ -704,7 +871,7 @@
         "blocked": 0,
         "failed": 0,
         "manual": 0,
-        "pairs": 37440
+        "pairs": 37920
       },
       "state": {
         "total": 1920,
@@ -713,6 +880,92 @@
         "failed": 0,
         "manual": 0,
         "pairs": 35040
+      }
+    },
+    {
+      "id": "relay",
+      "version": "1.0.0",
+      "source": "3614a201206d9daba77549a26160fa0089a957690a48626f465d4ea9f6e976f3",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "c5356af9428f542f62f13e515ffdb276047431b9c12d6960e2d81024005800ea",
+      "coverageHash": "ca92d30c99cb53abcd4569d86d9a150ddb565053613e65b10ade3b19104ee4f9",
+      "states": [
+        "start",
+        "board",
+        "new",
+        "list",
+        "activity"
+      ],
+      "scope": "產品、方案、指南與任務工作區。看板、建立、明細、清單、活動共用任務狀態。",
+      "routes": [
+        "home",
+        "tour",
+        "pricing",
+        "guide",
+        "board",
+        "create",
+        "task",
+        "activity"
+      ],
+      "phase": "F2",
+      "excludedModes": [],
+      "route": {
+        "total": 3840,
+        "passed": 3840,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 85680
+      },
+      "state": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 62640
+      }
+    },
+    {
+      "id": "signal",
+      "version": "1.0.0",
+      "source": "55bc672684b25353999dd4b7a38b0ca8309143eb49bbfbfc86e88ffbc32d2399",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "a9ad9eaa89ec1e0b0292a549c1d70bce07f64d687972a40f2c80f7781869593c",
+      "coverageHash": "9d28ae4bc12f4f20c7f4a36410fbf1e131009fe8384b06b55d4e2231142eb19f",
+      "states": [
+        "start",
+        "traffic",
+        "rate",
+        "previous",
+        "report"
+      ],
+      "scope": "產品頁、到站趨勢、轉換漏斗、儲存清單、字典與方案。折線和讀值點沿用原資料及位置。",
+      "routes": [
+        "home",
+        "overview",
+        "funnel",
+        "saved",
+        "guide",
+        "pricing"
+      ],
+      "phase": "F2",
+      "excludedModes": [],
+      "route": {
+        "total": 2880,
+        "passed": 2880,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 66480
+      },
+      "state": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 61440
       }
     }
   ]

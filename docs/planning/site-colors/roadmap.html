@@ -27,7 +27,7 @@
 <header><div class="meta"><span>04 / 04　SITE COLORS</span><time datetime="2026-12-15">2026.12.15</time></div>
 <h1>從盤點到交付</h1>
 <p class="intro">先用六個原作驗證換色方法，通過後再分四批完成其餘 59 案。每批有獨立測試、撤回條件與英文提交。</p>
-<div class="status"><b>已完成 F1 · 分批驗收中</b><a href="../../../README.zh-TW.md">現況 1.20.0</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a><a href="../colors/index.html">配色系統</a></div></header>
+<div class="status"><b>已完成 F2 · 分批驗收中</b><a href="../../../README.zh-TW.md">現況 1.21.0</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a><a href="../colors/index.html">配色系統</a></div></header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#schedule">五批完成 65 案</a>
 <a href="#phases">F0 至 F7 交付順序</a>
 <a href="#matrix">兩條驗收路徑與成本</a>
@@ -35,7 +35,7 @@
 <a href="#handoff">本機交付與回復</a></nav></details>
 <section id="schedule">
 <h2><span>04.1</span>五批完成 65 案</h2>
-<p>F0、F1 先固定基線和驗證方式。F2 至 F6 依較難處理的情境分批，最後 F7 對正式產物總驗收。下表是各批全數通過後的目標。目前有 16 個完整、65 個局部。<a href="../../../benchmarks/results/site-colors.json">實測結果</a> 已測 71,040 格，70,800 格通過，240 格為 Filters 的原生深色限制。</p>
+<p>F0、F1 先固定基線和驗證方式。F2 至 F6 依較難處理的情境分批，最後 F7 對正式產物總驗收。下表是各批全數通過後的目標。目前有 22 個完整、59 個局部。<a href="../../../benchmarks/results/site-colors.json">實測結果</a> 已測 103,200 格，102,960 格通過，240 格為 Filters 的原生深色限制。</p>
 <table class="numbers schedule"><caption>補查頁已計入直達頁。每個案例只屬於一批。</caption><thead><tr><th scope="col">開發批次</th><th scope="col">新增案例</th><th scope="col">直達頁</th><th scope="col">操作狀態</th><th scope="col">補查頁</th><th scope="col">累計完整 / 局部</th></tr></thead>
 <tbody>
 <tr><th scope="row"><a href="#f2">F2　六案先導</a></th><td data-label="新增案例">6</td><td data-label="直達頁">34</td><td data-label="操作狀態">33</td><td data-label="補查頁">14</td><td data-label="累計完整 / 局部">22 / 59</td></tr>
@@ -73,6 +73,7 @@
 </div>
 <div class="stage" id="f2">
 <h3><span>F2</span>六案先導</h3>
+<p>實測六案 32,160 格全部通過。三名瀏覽器工作者共耗時 98.1 秒，平均每格約 3.05 毫秒。Node 行程尖峰約 458 MiB，不含瀏覽器。12 份完整分片共 2.79 MiB，48 張操作對照約 4.86 MiB。審查後調整了兩個深色標誌，另取兩尺寸合計 24 組影格、版畫及問卷卡片確認內容。後續批次維持三名工作者，畫面取樣限兩名。</p>
 <p>用六個案例確認多種換色方式能共存。先以各案的兩套樣本快速檢查，再按系列挑選，最後跑滿 120 套。 <a href="coverage.html#f2">查看本批</a></p>
 <p><b>完成條件</b>　先導案例各有一份原色、亮色、深色與還原畫面對照，通過全部頁面及操作驗收。任何一案需擴大保護區才能過關時，回到 F1。</p>
 <p class="commit">建議提交　<code lang="en">feat: support full-site themes in six pilot sites</code></p>

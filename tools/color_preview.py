@@ -16,7 +16,7 @@ OUT = ROOT / "dist/colors"
 BINDINGS = ROOT / "library/bindings"
 SKILL = ROOT / "skills/designweave"
 PROPS = {"color", "background-color", "border-color", "fill", "stroke", "accent-color", "outline-color",
-         "text-decoration-color", "caret-color", "--t", "--c"}
+         "stop-color", "text-decoration-color", "caret-color", "--t", "--c"}
 
 
 def encode(value):

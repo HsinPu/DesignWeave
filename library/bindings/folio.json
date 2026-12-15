@@ -3,7 +3,7 @@
   "caseId": "folio",
   "caseVersion": "1.1.1",
   "source": "8f7b6d2e8e0324019ad3f3fe3fb9468b2c428e02ca7eadee252bec1a3d4fbc9e",
-  "bindingVersion": "1.0.0",
+  "bindingVersion": "1.1.0",
   "states": [
     "start",
     "detail",
@@ -14,55 +14,149 @@
     "edition",
     "commission"
   ],
-  "tier": "partial",
-  "scope": "洽詢表單的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "tier": "full",
+  "scope": "版畫清單、圖片替代說明、放大對話框、作者、版次與委託表。保留原作與紙面。",
   "protected": [
-    "img",
-    "video",
-    "canvas",
-    ".plate"
+    ".print svg,#large svg",
+    ".logo i"
   ],
   "anchors": [
     {
       "selector": "main",
       "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "count": 1
     }
   ],
-  "variables": {},
+  "variables": {
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body"
+  },
   "components": [
     {
-      "selector": ".line",
+      "selector": ":root",
       "style": {
-        "background-color": "action.fill",
-        "color": "action.on-fill",
-        "border-color": "action.fill"
+        "background-color": "surface.page",
+        "color": "text.body"
       }
     },
     {
-      "selector": ":is(.line):hover",
+      "selector": "body",
       "style": {
-        "background-color": "action.hover"
+        "background-color": "surface.page",
+        "color": "text.body"
       }
     },
     {
-      "selector": ":is(.line):active",
+      "selector": "[data-page]",
       "style": {
-        "background-color": "action.pressed"
+        "color": "text.body"
       }
     },
     {
-      "selector": ":is(.line):disabled",
-      "style": {
-        "background-color": "action.disabled",
-        "color": "action.on-disabled"
-      }
-    },
-    {
-      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
+      "selector": "header",
       "style": {
         "background-color": "surface.panel",
-        "border-color": "border.control",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "[data-nav]",
+      "style": {
         "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-nav] a[aria-current],[data-nav] a:hover",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": "button[data-menu]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "footer",
+      "style": {
+        "color": "text.muted",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body",
+        "border-color": "border.control",
+        "caret-color": "text.link"
+      }
+    },
+    {
+      "selector": "input,progress,meter",
+      "style": {
+        "accent-color": "action.fill"
+      }
+    },
+    {
+      "selector": "input[type=checkbox],input[type=radio],input[type=range],input[type=color]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button",
+      "style": {
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button[aria-pressed=\"true\"]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "h1 span,a:hover,button:hover,.line",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": ".title p,.label span,small,#counter",
+      "style": {
+        "color": "text.muted"
+      }
+    },
+    {
+      "selector": "dialog,.print",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "header,.notes,.inside,.works,#contact,dialog,footer",
+      "style": {
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "nav a[aria-current],.line",
+      "style": {
+        "border-color": "text.link"
       }
     }
   ],

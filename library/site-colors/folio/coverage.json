@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "caseId": "folio",
+  "caseVersion": "1.1.1",
+  "source": "8f7b6d2e8e0324019ad3f3fe3fb9468b2c428e02ca7eadee252bec1a3d4fbc9e",
+  "bindingHash": "d7b9e066e255e375aa451c33868189995c96cc3209c23a2aadcecb482710efc5",
+  "phase": "F2",
+  "priority": "fallback",
+  "routes": [
+    "home",
+    "about",
+    "edition",
+    "brief"
+  ],
+  "states": {
+    "start": "home",
+    "detail": "home",
+    "story": "home",
+    "return": "home",
+    "contact": "home",
+    "fallback": "home",
+    "edition": "edition",
+    "commission": "brief"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"about\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/about",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"edition\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/edition",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"brief\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/brief",
+      "count": 1
+    },
+    {
+      "selector": "#title",
+      "property": "color",
+      "role": "text.body",
+      "when": "state/fallback",
+      "count": 1
+    },
+    {
+      "selector": "dialog",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "state/fallback",
+      "count": 1
+    },
+    {
+      "selector": "select",
+      "property": "backgroundColor",
+      "role": "surface.raised",
+      "when": "route/brief",
+      "count": "positive"
+    }
+  ],
+  "preserve": {
+    ".print svg,#large svg": "原作版畫及放大圖的圖層和色塊不換色。",
+    ".logo i": "藝術家雙色印記。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "backdrop": [
+      "dialog::backdrop"
+    ]
+  }
+}

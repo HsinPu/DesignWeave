@@ -45,6 +45,10 @@ def checked_scope(binding, profile, inventory, roles):
 
 # The allowed templates contain no author-provided property values or URLs.
 EFFECTS = {
+    'divider': 'box-shadow:0 0 0 1px var(--dw-focus-outer)!important',
+    'author-ink': 'color:var(--ink)!important',
+    'no-shadow': 'box-shadow:none!important',
+    'backdrop': 'background-color:color-mix(in srgb,var(--dw-surface-page) 33%,#050b13 67%)!important;opacity:.76!important',
     'surface': 'background-image:none!important;text-shadow:none!important',
     'legible': 'opacity:1!important;text-shadow:none!important;mix-blend-mode:normal!important',
     'grid': 'background-image:linear-gradient(var(--dw-border-subtle) 1px,transparent 1px),linear-gradient(90deg,var(--dw-border-subtle) 1px,transparent 1px)!important',

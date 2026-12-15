@@ -29,6 +29,14 @@ assert.deepEqual(data.environment,env)
 assert.equal(data.rows.length,sites.length*devices.length)
 const families=new Map()
 for(const row of palette.entries)if(!families.has(row.series))families.set(row.series,row.id)
+const navigation=await json(artifactDir(build.runtime,'navigation')+'/'+phase+'.json')
+assert.equal(navigation.runtime,build.runtime)
+assert.deepEqual(navigation.environment,env)
+assert.deepEqual(navigation.rows.map(row=>row.id),sites.map(site=>site.id))
+for(const row of navigation.rows){
+  assert.ok(row.history!=='home'&&catalog.cases[row.id].routes.includes(row.history))
+  assert.match(row.print,/^[a-f0-9]{64}$/)
+}
 const files=[]
 let cells=0
 for(const item of sites){

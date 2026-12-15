@@ -67,9 +67,13 @@ export function auditBatch({entries,state,protect,tier,inject,profile,target}){
   const protectedPixels=profile?elements('img,video,canvas,.plate,'+(protect.length?protect.join(','):'[data-dw-asset]')).filter(visible):[]
   const appearance=()=>JSON.stringify(protectedPixels.map(e=>{
     const s=getComputedStyle(e)
-    return [e.getAttribute('src'),s.filter,s.opacity,s.transform,s.backgroundImage,s.objectFit,s.objectPosition,
+    return [e.getAttribute('src'),s.filter,s.opacity,s.transform,s.clipPath,s.backgroundImage,s.backgroundPosition,s.backgroundSize,s.objectFit,s.objectPosition,
       getComputedStyle(e,'::before').backgroundImage,e.getAttribute('style')]
   }))
+  // A form author owns the paper and its printed ink. Still audit contrast
+  // and every interactive control. Never silently accept a different value.
+  const authored=new Map((profile?.effects['author-ink']||[]).flatMap(sel=>
+    elements(sel).filter(visible).map(e=>[e,[getComputedStyle(e).backgroundColor,getComputedStyle(e).color]])))
   const beforeArt=appearance()
   function cell({id,values:v,mode}){
     const failures=new Set(),manual=new Set(),ignore=new Set()
@@ -111,12 +115,17 @@ export function auditBatch({entries,state,protect,tier,inject,profile,target}){
           failures.add(rule.selector+' '+rule.property+' != '+rule.role)
         }
       }
+      for(const [el,[paper,ink]] of authored){
+        const s=getComputedStyle(el)
+        if(s.backgroundColor!==paper||s.color!==ink)failures.add(selector(el)+' changed authored ink or paper')
+      }
       for(const el of paintNodes){
+        if(authored.has(el))continue
         const s=getComputedStyle(el)
         if(s.backgroundColor!=='rgba(0, 0, 0, 0)'&&!palette.has(s.backgroundColor))failures.add(selector(el)+' unmapped background '+s.backgroundColor)
       }
       if(direct)for(const el of text){
-        if(!protect.some(sel=>el.closest(sel))&&!palette.has(getComputedStyle(el).color)){
+        if(!authored.has(el)&&!protect.some(sel=>el.closest(sel))&&!palette.has(getComputedStyle(el).color)){
           failures.add(selector(el)+' unmapped text '+getComputedStyle(el).color)
         }
       }
@@ -139,6 +148,29 @@ export function auditBatch({entries,state,protect,tier,inject,profile,target}){
       if(el.placeholder)pair(el,'placeholder',getComputedStyle(el,'::placeholder').color,bg,4.5)
       if(el.matches('input,select,textarea')&&parseFloat(s.borderTopWidth)>0){
         pair(el,'edge',s.borderTopColor,areas?bg:background(el.parentElement),3)
+      }
+    }
+    if(profile){
+      // Outline sits on the 3px page-colored ring from base.css.
+      for(const el of elements('a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible').filter(visible)){
+        const s=getComputedStyle(el)
+        if(s.outlineStyle==='none'||parseFloat(s.outlineWidth)<2||s.outlineColor!==css(v['focus.outer']))failures.add('focus outline')
+        pair(el,'focus',s.outlineColor,rgb(css(v['surface.page'])),3)
+      }
+      if(key==='signal'){
+        for(const el of elements('.track div').filter(visible))pair(el,'bar',getComputedStyle(el).backgroundColor,background(el.parentElement),3)
+        for(const el of elements('.graph polyline').filter(visible)){
+          const bg=background(el.closest('.graph').parentElement)
+          pair(el,'trend',getComputedStyle(el).stroke,bg,3)
+        }
+      }
+      for(const el of elements('button:enabled,a[href]').filter(visible)){
+        if(el.textContent.trim()||!el.querySelector('svg')||protect.some(sel=>el.closest(sel)))continue
+        const icon=el.querySelector('svg')
+        if(!visible(icon))continue
+        const shade=getComputedStyle(icon)
+        const current=shade.stroke==='none'?shade.fill:shade.stroke
+        if(current!=='none')pair(el,'icon',current,background(el),3)
       }
     }
     if(areas){
