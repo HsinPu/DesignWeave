@@ -4,7 +4,7 @@
 
 DesignWeave is a frontend design skill for coding assistants. It helps an assistant build or change interfaces within your design system, reproduce interaction bugs, check other pages for regressions, review an interface without editing it, and maintain project rules in `DESIGN.md`.
 
-**1.27.0** · [MIT](LICENSE) · [Changelog](CHANGELOG.md) · [Research](docs/research/README.md) · [Architecture](docs/planning/index.html) · [Case library](docs/planning/cases/index.html) · [Color system](docs/planning/colors/index.html) · [Full-site color plan](docs/planning/site-colors/index.html) · [Coverage by site](docs/planning/site-colors/coverage.html) · [Web spec plan](docs/planning/spec/index.html)
+**1.28.0** · [MIT](LICENSE) · [Changelog](CHANGELOG.md) · [Research](docs/research/README.md) · [Architecture](docs/planning/index.html) · [Case library](docs/planning/cases/index.html) · [Color system](docs/planning/colors/index.html) · [Full-site color plan](docs/planning/site-colors/index.html) · [Coverage by site](docs/planning/site-colors/coverage.html) · [Web spec plan](docs/planning/spec/index.html)
 
 [Install the skill](#quick-start) · [Browse the sites](#browse-the-sites) · [Search offline](#find-design-cases-offline) · [Build and test](#development-and-verification)
 
@@ -14,7 +14,7 @@ DesignWeave is a frontend design skill for coding assistants. It helps an assist
 
 Choose a site and a palette independently. There are **12 color families with 10 palettes each**, all in light and dark modes. Compare the same colors on monitoring, login and video editing layouts. Full-site previews cover **81 sites**, including navigation, content and controls. Photos, video frames and user-selected artwork colors keep their original appearance. Print uses the original site styles.
 
-1. Extract `DesignWeave-1.27.0-colors.zip`. Keep the files and the `sites/` directory together and open `index.html` in a browser. You can use it without installing the skill or starting a server. To work from source, [build the color gallery](#build-the-color-gallery).
+1. Extract `DesignWeave-1.28.0-colors.zip`. Keep the files and the `sites/` directory together and open `index.html` in a browser. You can use it without installing the skill or starting a server. To work from source, [build the color gallery](#build-the-color-gallery).
 2. Search for `#1C5144` or 海松綠. Choose 近似 for nearby colors. Pick a site and open a palette card to switch between original, light and dark. On desktop, compare the original snapshot with the interactive preview on the right.
 3. Open 色票與匯出 to inspect the roles, copy hex codes, create a brand-color draft or download CSS, JSON and DTCG color files. Incompatible locks leave the last valid preview in place and disable downloads.
 4. From the site gallery (網站風格), use 選配色 under a site to open its preview. The originals stay separate. Only use fictional data in the demos.
@@ -25,7 +25,7 @@ Try asking `$designweave` to compare dark palettes for a server fleet, keep the 
 
 [Open the gallery](examples/index.html) · [Compare interaction states](#browse-and-install-the-full-case-pack) · [Development and verification](#development-and-verification)
 
-Explore **81 sites and workspaces across 10 collections and 382 page views**. Version 1.10.0 added five examples to each of the eight original collections and introduced five monitoring dashboards and five login pages. Open `examples/index.html` locally or extract `DesignWeave-1.27.0-sites.zip` and open the top-level `index.html`. No server or skill installation is required. The screenshots below also work on GitHub.
+Explore **81 sites and workspaces across 10 collections and 382 page views**. Version 1.10.0 added five examples to each of the eight original collections and introduced five monitoring dashboards and five login pages. Open `examples/index.html` locally or extract `DesignWeave-1.28.0-sites.zip` and open the top-level `index.html`. No server or skill installation is required. The screenshots below also work on GitHub.
 
 | [Server monitoring · Beacon](examples/beacon/index.html) | [Login · Cove](examples/cove/index.html) |
 | --- | --- |
@@ -207,7 +207,7 @@ The forest lodge lets you select rooms, check availability and plan breakfast, t
 
 ## Quick start
 
-Extract `DesignWeave-1.27.0-skill.zip` and place the entire `designweave` directory under `.agents/skills/` in the target project. Confirm that `.agents/skills/designweave/SKILL.md` exists. Avoid overwriting a directory with the same name. If you copy the skill by hand, keep your own backup and remove the copy manually.
+Extract `DesignWeave-1.28.0-skill.zip` and place the entire `designweave` directory under `.agents/skills/` in the target project. Confirm that `.agents/skills/designweave/SKILL.md` exists. Avoid overwriting a directory with the same name. If you copy the skill by hand, keep your own backup and remove the copy manually.
 
 Reload your host or start a new conversation. Explicitly invoke the skill using a prompt below. Text instructions work without npm. The actions available depend on your host’s tools and permissions.
 
@@ -221,7 +221,7 @@ Reload your host or start a new conversation. Explicitly invoke the skill using 
 
 ## Manage installation from source
 
-For managed upgrades and rollback, use this repository or `DesignWeave-1.27.0-source.zip`. Run these commands from the source root, substituting an existing project directory. The installer requires Node.js 22 or later and no extra packages.
+For managed upgrades and rollback, use this repository or `DesignWeave-1.28.0-source.zip`. Run these commands from the source root, substituting an existing project directory. The installer requires Node.js 22 or later and no extra packages.
 
 ```sh
 node tools/install.mjs install "../my-project"
@@ -421,7 +421,7 @@ python tools/release.py --verify
 
 The `dist/` directory receives the skill, sites and source ZIPs with `SHA256SUMS.txt`. Compare checksum files after rebuilding from the same sources. In Windows PowerShell use `Get-FileHash -Algorithm SHA256 -Path .\dist\*.zip`.
 
-For the optional color gallery, prepare the [color dependencies](#build-the-color-gallery) and the three standard ZIPs first. The color archive has a separate `DesignWeave-1.27.0-colors.sha256`. Its `verification.json` lists the verified state combinations and native mode exclusions.
+For the optional color gallery, prepare the [color dependencies](#build-the-color-gallery) and the three standard ZIPs first. The color archive has a separate `DesignWeave-1.28.0-colors.sha256`. Its `verification.json` lists the verified state combinations and native mode exclusions.
 
 ```sh
 npm run build:color-preview

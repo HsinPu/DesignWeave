@@ -70,8 +70,9 @@ export function shell({s,key,content,back=false,heading,lead}){
 <body id="top">
 <a class="skip" href="#main">跳到正文</a>
 <aside class="rail"><a class="brand" href="index.html">${logo}DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
 <div class="project"><strong>${esc(s.title)}</strong><small>v${s.version}　/　${phase[s.phase]}</small></div>
-<nav aria-label="規格章節">${Object.entries(pages).map(([id,title],i)=>`<a href="${id}.html"${id===key?' aria-current="page"':''}><span class="num">0${i+1}</span>${title}</a>`).join('')}</nav>
+<nav id="sections" aria-label="規格章節">${Object.entries(pages).map(([id,title],i)=>`<a href="${id}.html"${id===key?' aria-current="page"':''}><span class="num">0${i+1}</span>${title}</a>`).join('')}</nav>
 <footer>${back?'<a href="../index.html">← 版型圖鑑</a>':''}<a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
 <main id="main"><div class="top"><span class="inline">${s.example?'<span class="pill demo">示例資料</span>':''}${esc(s.id)}　/　${label}</span>
 <div class="actions"><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
@@ -83,6 +84,16 @@ ${content}
 // This function runs only in the generated, offline document.
 export function browser(){
   const root=document.documentElement
+  const chapters=document.querySelector('.chapters')
+  const fold=show=>{
+    chapters.setAttribute('aria-expanded',String(show))
+    chapters.textContent=show?'收合　−':'目錄　＋'
+    document.querySelector('.rail').classList.toggle('expanded',show)
+  }
+  chapters.onclick=()=>fold(chapters.getAttribute('aria-expanded')!=='true')
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&chapters.getAttribute('aria-expanded')==='true'){fold(false);chapters.focus()}
+  })
   document.querySelector('[data-print]').onclick=()=>window.print()
   document.querySelector('[data-theme-switch]').onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light'}
   const area=document.querySelector('[data-filter]')

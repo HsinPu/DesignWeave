@@ -36,6 +36,7 @@ article:target,details:target,li:target,div:target.rline{outline:2px solid var(-
 .mono,code,.kicker,.id,.num,.tag,.project small{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .muted,small,.meta{color:var(--muted)}
 .rail nav{display:grid;gap:4px}
+.chapters{display:none}
 .rail nav a{display:flex;align-items:center;gap:14px;padding:10px 12px;border-radius:7px;font-size:.94rem;text-decoration:none;color:var(--muted);font-weight:600}
 .rail nav a:hover{background:var(--soft);color:var(--ink)}
 .rail nav a[aria-current]{background:var(--tint);color:var(--accent)}
@@ -113,7 +114,10 @@ pre{padding:16px;background:var(--soft);border-radius:7px;line-height:1.6}
 img{max-width:100%;height:auto}
 @media(max-width:1090px){:root{--rail:204px}.rail{padding:22px 12px}.brand{font-size:18px}.cols,.record summary{gap:9px;padding-inline:14px;grid-template-columns:66px minmax(0,1fr) minmax(92px,17%) 87px 12px}.record summary strong{font-size:.92rem}}
 @media(max-width:880px){
- .rail{position:static;width:auto;display:grid;gap:14px;border:0;border-bottom:1px solid var(--line);padding:15px 20px;overflow:visible}
+ .rail{position:static;width:auto;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;border:0;border-bottom:1px solid var(--line);padding:15px 20px;overflow:visible}
+ .chapters{display:inline-flex}
+ .rail :is(.project,nav,footer){grid-column:1/-1}
+ .rail:not(.expanded) :is(.project,nav,footer){display:none}
  .project{border:0;padding:0}.project strong{display:inline;margin:0 9px 0 0}
  .rail nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
  .rail nav a{justify-content:center;font-size:.85rem;padding:8px 3px}
@@ -133,7 +137,9 @@ img{max-width:100%;height:auto}
  .record .body{padding:14px}
  .toolbar input{flex-basis:100%}.toolbar select{flex:1}
  .facts{display:block}.facts dt{font-weight:600;margin:10px 0 2px}
- .top{gap:8px}.hero h1{font-size:1.7rem}
+ .top{gap:8px}.hero h1{font-size:1.7rem}.hero{padding:18px 0}
+ .top .inline{gap:6px}.top button{padding:5px 8px;font-size:.8rem}.top{font-size:.8rem}
+ .top .pill{padding:3px 6px}.hero .lead{font-size:.94rem}
 }
 @media(max-width:400px){
  .rail nav{grid-template-columns:repeat(2,minmax(0,1fr))}.rail nav a{padding-block:5px}

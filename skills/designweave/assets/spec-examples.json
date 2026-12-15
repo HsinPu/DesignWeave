@@ -1,6 +1,1104 @@
 [
   {
     "schemaVersion": 1,
+    "id": "parcel",
+    "version": "0.2.0",
+    "layout": "SP-01",
+    "title": "拾件 · 退貨工作台",
+    "summary": "客服人員查核訂單、退貨品項及理由，在同一頁建立退件。庫存和退款必須等倉庫驗收。",
+    "phase": "review",
+    "theme": "light",
+    "example": true,
+    "audience": [
+      "門市客服人員"
+    ],
+    "goals": [
+      "同筆訂單合併送出退件。",
+      "每次退件保存所選數量。"
+    ],
+    "exclusions": [
+      "退款入帳與物流收費"
+    ],
+    "questions": [
+      "部分退件的運費由誰負擔？"
+    ],
+    "architecture": [
+      {
+        "title": "訂單卡片",
+        "detail": "查出原始交易，再逐行填入退件數量。"
+      },
+      {
+        "title": "退件服務",
+        "detail": "依本次可退數量再次檢查，返回單據編號。"
+      }
+    ],
+    "entities": [
+      {
+        "title": "ReturnLine",
+        "detail": "orderId、itemId、quantity、reason、可退上限。"
+      }
+    ],
+    "milestones": [
+      {
+        "id": "M0",
+        "title": "確認可退清單",
+        "status": "done"
+      },
+      {
+        "id": "M1",
+        "title": "登記退件",
+        "status": "active"
+      },
+      {
+        "id": "M2",
+        "title": "處理數量衝突",
+        "status": "planned"
+      }
+    ],
+    "screens": [
+      {
+        "id": "UI-01",
+        "title": "退件登記",
+        "detail": "查出原始交易，再逐行填入退件數量。",
+        "regions": [
+          "訂單 #TW-1048 · 已簽收",
+          "陶製濾杯 × 2 · 可退 1 件",
+          "退貨原因 · 外觀破損",
+          "送出退件申請"
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "id": "FL-01",
+        "title": "登記退件",
+        "steps": [
+          {
+            "from": "待查詢",
+            "event": "輸入訂單號",
+            "to": "已載入"
+          },
+          {
+            "from": "已載入",
+            "event": "填入品項與理由",
+            "to": "待提交"
+          },
+          {
+            "from": "待提交",
+            "event": "庫存異動",
+            "to": "重新確認數量"
+          },
+          {
+            "from": "待提交",
+            "event": "建立成功",
+            "to": "等待倉庫驗收"
+          }
+        ]
+      }
+    ],
+    "api": [
+      {
+        "id": "API-01",
+        "title": "建立退件",
+        "method": "POST",
+        "path": "/returns",
+        "request": "{\"orderId\":\"TW-1048\",\"quantity\":1,\"reason\":\"外觀破損\"}",
+        "response": "201 · {\"returnId\":\"RT-330\"}",
+        "errors": "409 · 同筆商品已退件，請重新核對。"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "FR-01",
+        "title": "只顯示本筆交易",
+        "priority": "P0",
+        "rule": "訂單號與簽收狀態固定在品項前。",
+        "screen": "UI-01",
+        "region": 1,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-02",
+        "title": "限制可退數量",
+        "priority": "P0",
+        "rule": "輸入不可大於剩餘可退件數。",
+        "screen": "UI-01",
+        "region": 2,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-03",
+        "title": "保留理由",
+        "priority": "P1",
+        "rule": "數量變動後仍保留客服填入的說明。",
+        "screen": "UI-01",
+        "region": 3,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-04",
+        "title": "等待倉庫驗收",
+        "priority": "P0",
+        "rule": "建立成功只顯示退件號，不得標為退款成功。",
+        "screen": "UI-01",
+        "region": 4,
+        "milestone": "M2"
+      }
+    ],
+    "acceptance": [
+      {
+        "id": "AC-01",
+        "requirements": [
+          "FR-01"
+        ],
+        "given": "已簽收訂單可查。",
+        "when": "輸入 TW-1048。",
+        "then": "只顯示此單及簽收狀態。"
+      },
+      {
+        "id": "AC-02",
+        "requirements": [
+          "FR-02"
+        ],
+        "given": "買兩件且已退一件。",
+        "when": "輸入 2。",
+        "then": "顯示上限為 1 並阻擋送出。"
+      },
+      {
+        "id": "AC-03",
+        "requirements": [
+          "FR-03"
+        ],
+        "given": "已填破損理由。",
+        "when": "改動數量。",
+        "then": "理由仍在原欄位。"
+      },
+      {
+        "id": "AC-04",
+        "requirements": [
+          "FR-04"
+        ],
+        "given": "可退一件。",
+        "when": "送出。",
+        "then": "取得 RT-330，狀態等待驗收。"
+      }
+    ],
+    "changes": [
+      {
+        "version": "0.2.0",
+        "note": "補上部分退件與已退數量的限制。"
+      },
+      {
+        "version": "0.1.0",
+        "note": "整理「退件登記」的使用情境與範圍。"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "moss",
+    "version": "0.2.0",
+    "layout": "SP-02",
+    "title": "苔光 · 工作坊候補",
+    "summary": "課程額滿時，學員可以排入候補。名額釋出後依序通知，學員有四小時決定是否接受。",
+    "phase": "review",
+    "theme": "light",
+    "example": true,
+    "audience": [
+      "學員與課程管理者"
+    ],
+    "goals": [
+      "同一人同一場只保留一個候補位置。",
+      "讓學員能查詢接受期限。"
+    ],
+    "exclusions": [
+      "自動扣款"
+    ],
+    "questions": [
+      "夜間通知是否延長保留期？"
+    ],
+    "architecture": [
+      {
+        "title": "場次頁",
+        "detail": "先讀取座位及候補狀態，再選擇登記或退出。"
+      },
+      {
+        "title": "通知清單",
+        "detail": "每次釋出只通知隊首，逾時才輪到下一位。"
+      }
+    ],
+    "entities": [
+      {
+        "title": "Waitlist",
+        "detail": "場次、順序、保留期限及接受時間。"
+      }
+    ],
+    "milestones": [
+      {
+        "id": "M0",
+        "title": "列出候補",
+        "status": "done"
+      },
+      {
+        "id": "M1",
+        "title": "開放遞補",
+        "status": "active"
+      },
+      {
+        "id": "M2",
+        "title": "驗證逾時",
+        "status": "planned"
+      }
+    ],
+    "screens": [
+      {
+        "id": "UI-01",
+        "title": "候補管理",
+        "detail": "先讀取座位及候補狀態，再選擇登記或退出。",
+        "regions": [
+          "週末木作 · 額滿",
+          "加入候補",
+          "確認遞補"
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "id": "FL-01",
+        "title": "開放遞補",
+        "steps": [
+          {
+            "from": "額滿",
+            "event": "同意加入",
+            "to": "候補中"
+          },
+          {
+            "from": "候補中",
+            "event": "釋出席位",
+            "to": "保留四小時"
+          },
+          {
+            "from": "保留四小時",
+            "event": "接受",
+            "to": "報名成功"
+          },
+          {
+            "from": "保留四小時",
+            "event": "逾期",
+            "to": "交給下一位"
+          }
+        ]
+      }
+    ],
+    "api": [
+      {
+        "id": "API-01",
+        "title": "登記候補",
+        "method": "POST",
+        "path": "/sessions/{id}/queue",
+        "request": "{\"member\":\"student-13\"}",
+        "response": "201 · {\"position\":3}",
+        "errors": "409 · 已在名單，回傳原位置。"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "FR-01",
+        "title": "辨別額滿",
+        "priority": "P0",
+        "rule": "剩餘座位為零時顯示場次名稱和候補入口。",
+        "screen": "UI-01",
+        "region": 1,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-02",
+        "title": "避免重複",
+        "priority": "P0",
+        "rule": "已加入的學員再次開啟時顯示目前順位。",
+        "screen": "UI-01",
+        "region": 2,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-03",
+        "title": "保留期限",
+        "priority": "P0",
+        "rule": "釋出席位後以通知時間計算四小時，逾時無法接受。",
+        "screen": "UI-01",
+        "region": 3,
+        "milestone": "M2"
+      }
+    ],
+    "acceptance": [
+      {
+        "id": "AC-01",
+        "requirements": [
+          "FR-01"
+        ],
+        "given": "剩餘 0 位。",
+        "when": "開啟週末木作。",
+        "then": "顯示額滿並可候補。"
+      },
+      {
+        "id": "AC-02",
+        "requirements": [
+          "FR-02"
+        ],
+        "given": "已排在第 3 位。",
+        "when": "重開場次。",
+        "then": "仍為第 3 位且沒有加入按鈕。"
+      },
+      {
+        "id": "AC-03",
+        "requirements": [
+          "FR-03"
+        ],
+        "given": "13:00 發出通知。",
+        "when": "17:01 開啟邀請。",
+        "then": "邀請已失效，原順位不會恢復。"
+      }
+    ],
+    "changes": [
+      {
+        "version": "0.2.0",
+        "note": "新增逾時後的結果與重複登記檢查。"
+      },
+      {
+        "version": "0.1.0",
+        "note": "整理「候補管理」的使用情境與範圍。"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "noon",
+    "version": "0.2.0",
+    "layout": "SP-03",
+    "title": "午日 · 午餐預訂",
+    "summary": "辦公區的午餐尖峰只有四十分鐘。把選餐與領餐分開，讓每個時段的可接單量和取餐時間都看得見。",
+    "phase": "review",
+    "theme": "light",
+    "example": true,
+    "audience": [
+      "預先訂餐的上班族、門市備餐人員"
+    ],
+    "goals": [
+      "試營運四週，九成預訂餐點在取餐時段內交付。",
+      "尖峰排隊中位時間低於五分鐘。"
+    ],
+    "exclusions": [
+      "外送、會員點數與跨店轉單"
+    ],
+    "questions": [
+      "未到店餐點要保留多久？"
+    ],
+    "architecture": [
+      {
+        "title": "每日菜單",
+        "detail": "僅顯示本門市仍可製作的餐點與取餐時段。"
+      },
+      {
+        "title": "產能分配",
+        "detail": "建立訂單時核對門市、時段與剩餘份數。"
+      }
+    ],
+    "entities": [
+      {
+        "title": "Pickup",
+        "detail": "門市、餐點、數量、取餐時段與取餐碼。"
+      }
+    ],
+    "milestones": [
+      {
+        "id": "M0",
+        "title": "門市試吃",
+        "status": "done"
+      },
+      {
+        "id": "M1",
+        "title": "預訂到店取餐",
+        "status": "active"
+      },
+      {
+        "id": "M2",
+        "title": "檢查交付時間",
+        "status": "planned"
+      }
+    ],
+    "screens": [
+      {
+        "id": "UI-01",
+        "title": "預訂午餐",
+        "detail": "僅顯示本門市仍可製作的餐點與取餐時段。",
+        "regions": [
+          "今日便當 · 剩 8 份",
+          "12:10–12:20 · 尚有 2 位",
+          "確認預訂"
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "id": "FL-01",
+        "title": "預訂到店取餐",
+        "steps": [
+          {
+            "from": "選餐",
+            "event": "挑選時段",
+            "to": "待送出"
+          },
+          {
+            "from": "待送出",
+            "event": "額滿",
+            "to": "重選時段"
+          },
+          {
+            "from": "待送出",
+            "event": "預約完成",
+            "to": "待取餐"
+          },
+          {
+            "from": "待取餐",
+            "event": "門市核對取餐碼",
+            "to": "已交付"
+          }
+        ]
+      }
+    ],
+    "api": [
+      {
+        "id": "API-01",
+        "title": "建立預訂",
+        "method": "POST",
+        "path": "/pickups",
+        "request": "{\"slot\":\"12:10\",\"count\":1}",
+        "response": "201 · {\"code\":\"B12\"}",
+        "errors": "409 · 時段已滿，保留餐點。"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "FR-01",
+        "title": "標出剩餘餐量",
+        "priority": "P0",
+        "rule": "可訂數量依當天供應量計算。",
+        "screen": "UI-01",
+        "region": 1,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-02",
+        "title": "額滿可重選",
+        "priority": "P0",
+        "rule": "同時下單導致額滿時，保留原餐點並提供其他時段。",
+        "screen": "UI-01",
+        "region": 2,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-03",
+        "title": "一單一碼",
+        "priority": "P1",
+        "rule": "建立成功後顯示取餐碼、門市和時段，供現場核對。",
+        "screen": "UI-01",
+        "region": 3,
+        "milestone": "M2"
+      }
+    ],
+    "acceptance": [
+      {
+        "id": "AC-01",
+        "requirements": [
+          "FR-01"
+        ],
+        "given": "剩八份。",
+        "when": "開啟菜單。",
+        "then": "顯示可訂上限 8 份。"
+      },
+      {
+        "id": "AC-02",
+        "requirements": [
+          "FR-02"
+        ],
+        "given": "12:10 已滿。",
+        "when": "送出先前選擇。",
+        "then": "返回時段列表，原餐點仍在。"
+      },
+      {
+        "id": "AC-03",
+        "requirements": [
+          "FR-03"
+        ],
+        "given": "已預訂一份。",
+        "when": "開啟完成頁。",
+        "then": "可讀回 B12 和所選時段。"
+      }
+    ],
+    "changes": [
+      {
+        "version": "0.2.0",
+        "note": "限定單店試辦並補上取餐指標。"
+      },
+      {
+        "version": "0.1.0",
+        "note": "整理「預訂午餐」的使用情境與範圍。"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "shore",
+    "version": "0.2.0",
+    "layout": "SP-04",
+    "title": "北岸 · 票種選擇器",
+    "summary": "展覽報名頁要讓鍵盤、觸控和讀屏使用者分辨可選、已選與售罄三種票券狀態。",
+    "phase": "review",
+    "theme": "light",
+    "example": true,
+    "audience": [
+      "展覽訪客與介面開發者"
+    ],
+    "goals": [
+      "單次只選一種票。",
+      "額滿原因可透過文字辨識。"
+    ],
+    "exclusions": [
+      "結帳及座位保留"
+    ],
+    "questions": [
+      "售罄後是否開放候補？"
+    ],
+    "architecture": [
+      {
+        "title": "票種欄位",
+        "detail": "票名、價格和可售狀態同時呈現，選取只在確認前生效。"
+      },
+      {
+        "title": "價格摘要",
+        "detail": "由目前可選票種計算預估金額。"
+      }
+    ],
+    "entities": [
+      {
+        "title": "TicketType",
+        "detail": "票券代號、名稱、價格、剩餘數、選取狀態。"
+      }
+    ],
+    "milestones": [
+      {
+        "id": "M0",
+        "title": "定義票種",
+        "status": "done"
+      },
+      {
+        "id": "M1",
+        "title": "鍵盤選取",
+        "status": "active"
+      },
+      {
+        "id": "M2",
+        "title": "驗證售罄",
+        "status": "planned"
+      }
+    ],
+    "screens": [
+      {
+        "id": "UI-01",
+        "title": "票種選擇",
+        "detail": "票名、價格和可售狀態同時呈現，選取只在確認前生效。",
+        "regions": [
+          "一般票 · NT$ 320",
+          "學生票 · NT$ 180",
+          "雙人套票 · 已售罄"
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "id": "FL-01",
+        "title": "鍵盤選取",
+        "steps": [
+          {
+            "from": "未選票",
+            "event": "選擇一般票",
+            "to": "已選一般票"
+          },
+          {
+            "from": "已選一般票",
+            "event": "切換學生票",
+            "to": "已選學生票"
+          },
+          {
+            "from": "已選學生票",
+            "event": "庫存歸零",
+            "to": "清除選擇"
+          }
+        ]
+      }
+    ],
+    "api": [
+      {
+        "id": "API-01",
+        "title": "讀取票種",
+        "method": "GET",
+        "path": "/shows/{id}/tickets",
+        "request": "show = N14",
+        "response": "200 · {\"available\":2,\"soldOut\":1}",
+        "errors": "503 · 保留名稱，停用選擇並提供重試。"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "FR-01",
+        "title": "可選",
+        "priority": "P0",
+        "rule": "可用鍵盤聚焦，讀出票名與價格。",
+        "screen": "UI-01",
+        "region": 1,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-02",
+        "title": "已選",
+        "priority": "P0",
+        "rule": "選取後顯示勾選記號，先前票種還原。",
+        "screen": "UI-01",
+        "region": 2,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-03",
+        "title": "售罄",
+        "priority": "P0",
+        "rule": "保留售罄文字，停用選項且不可計價。",
+        "screen": "UI-01",
+        "region": 3,
+        "milestone": "M2"
+      }
+    ],
+    "acceptance": [
+      {
+        "id": "AC-01",
+        "requirements": [
+          "FR-01"
+        ],
+        "given": "焦點在票種組。",
+        "when": "按方向鍵。",
+        "then": "可依序移動到可選項。"
+      },
+      {
+        "id": "AC-02",
+        "requirements": [
+          "FR-02"
+        ],
+        "given": "已選一般票。",
+        "when": "選學生票。",
+        "then": "只選中學生票，摘要為 180 元。"
+      },
+      {
+        "id": "AC-03",
+        "requirements": [
+          "FR-03"
+        ],
+        "given": "雙人票無庫存。",
+        "when": "嘗試選取。",
+        "then": "無法選取且售罄原因可見。"
+      }
+    ],
+    "changes": [
+      {
+        "version": "0.2.0",
+        "note": "補上庫存變動及鍵盤使用方式。"
+      },
+      {
+        "version": "0.1.0",
+        "note": "整理「票種選擇」的使用情境與範圍。"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "trail",
+    "version": "0.2.0",
+    "layout": "SP-05",
+    "title": "行旅 · 請假簽核",
+    "summary": "員工提交休假申請，主管可核准、要求補件或退回。補件後沿用原單號，方便追查前一次決定。",
+    "phase": "review",
+    "theme": "light",
+    "example": true,
+    "audience": [
+      "員工與部門主管"
+    ],
+    "goals": [
+      "每次狀態變更保留決定與原因。",
+      "避免同一張申請扣假兩次。"
+    ],
+    "exclusions": [
+      "薪資及跨年度結算"
+    ],
+    "questions": [
+      "主管請假時改派給哪位代理人？"
+    ],
+    "architecture": [
+      {
+        "title": "申請單",
+        "detail": "以同一份申請追蹤送審與補件，顯示目前可以採取的動作。"
+      },
+      {
+        "title": "簽核紀錄",
+        "detail": "記錄原狀態、事件與新狀態。"
+      }
+    ],
+    "entities": [
+      {
+        "title": "LeaveRequest",
+        "detail": "單號、日期、時數、狀態、決定與原因。"
+      }
+    ],
+    "milestones": [
+      {
+        "id": "M0",
+        "title": "核對假別",
+        "status": "done"
+      },
+      {
+        "id": "M1",
+        "title": "送審與補件",
+        "status": "active"
+      },
+      {
+        "id": "M2",
+        "title": "結案核對",
+        "status": "planned"
+      }
+    ],
+    "screens": [
+      {
+        "id": "UI-01",
+        "title": "申請歷程",
+        "detail": "以同一份申請追蹤送審與補件，顯示目前可以採取的動作。",
+        "regions": [
+          "草稿 · 8 小時",
+          "待審 · 主管意見",
+          "核准 · 已扣假"
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "id": "FL-01",
+        "title": "送審與補件",
+        "steps": [
+          {
+            "from": "草稿",
+            "event": "提交申請",
+            "to": "待審"
+          },
+          {
+            "from": "待審",
+            "event": "缺少證明",
+            "to": "待補件"
+          },
+          {
+            "from": "待補件",
+            "event": "補齊資料",
+            "to": "待審"
+          },
+          {
+            "from": "待審",
+            "event": "核准",
+            "to": "已核准"
+          },
+          {
+            "from": "待審",
+            "event": "填寫退回理由",
+            "to": "已退回"
+          },
+          {
+            "from": "待審",
+            "event": "員工撤回",
+            "to": "已撤回"
+          }
+        ]
+      }
+    ],
+    "api": [
+      {
+        "id": "API-01",
+        "title": "提交決定",
+        "method": "POST",
+        "path": "/leave/{id}/decision",
+        "request": "{\"decision\":\"revise\",\"reason\":\"缺少證明\"}",
+        "response": "200 · {\"state\":\"revision\"}",
+        "errors": "409 · 此申請已有決定，請重讀歷程。"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "FR-01",
+        "title": "送審",
+        "priority": "P0",
+        "rule": "日期、假別和時數完整才可以送審。",
+        "screen": "UI-01",
+        "region": 1,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-02",
+        "title": "補件",
+        "priority": "P0",
+        "rule": "缺件時明示原因，補齊後重新回到待審。",
+        "screen": "UI-01",
+        "region": 2,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-03",
+        "title": "完成",
+        "priority": "P0",
+        "rule": "核准後再次送達相同決定不重複扣假。",
+        "screen": "UI-01",
+        "region": 3,
+        "milestone": "M2"
+      }
+    ],
+    "acceptance": [
+      {
+        "id": "AC-01",
+        "requirements": [
+          "FR-01"
+        ],
+        "given": "時數空白。",
+        "when": "送審。",
+        "then": "停在草稿並聚焦時數。"
+      },
+      {
+        "id": "AC-02",
+        "requirements": [
+          "FR-02"
+        ],
+        "given": "單號 L4 待補件。",
+        "when": "補件再送。",
+        "then": "仍為 L4，狀態恢復待審。"
+      },
+      {
+        "id": "AC-03",
+        "requirements": [
+          "FR-03"
+        ],
+        "given": "已核准八小時。",
+        "when": "重新讀取。",
+        "then": "只扣除一次且不可再次簽核。"
+      }
+    ],
+    "changes": [
+      {
+        "version": "0.2.0",
+        "note": "將補件與退回拆成不同結果。"
+      },
+      {
+        "version": "0.1.0",
+        "note": "整理「申請歷程」的使用情境與範圍。"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ink",
+    "version": "0.2.0",
+    "layout": "SP-06",
+    "title": "墨層 · 素材搜尋 API",
+    "summary": "剪輯工作區查詢已授權的素材。前端能依檔案類型取得縮圖、續查下一頁，或在素材已下架時保留搜尋條件。",
+    "phase": "review",
+    "theme": "dark",
+    "example": true,
+    "audience": [
+      "媒體編輯與前端工程師"
+    ],
+    "goals": [
+      "分頁載入不重複素材。",
+      "失敗時保留查詢與可用結果。"
+    ],
+    "exclusions": [
+      "傳輸原始影片與實際配額設定"
+    ],
+    "questions": [
+      "離線素材是否納入搜尋？"
+    ],
+    "architecture": [
+      {
+        "title": "搜尋欄",
+        "detail": "以關鍵字與類型縮小範圍，直到使用者更改條件前都沿用同一個游標序列。"
+      },
+      {
+        "title": "結果清單",
+        "detail": "依素材代號去重，下一頁失敗時保留前頁。"
+      }
+    ],
+    "entities": [
+      {
+        "title": "Asset",
+        "detail": "id、顯示名稱、類型、秒數、授權摘要。"
+      }
+    ],
+    "milestones": [
+      {
+        "id": "M0",
+        "title": "資料欄位",
+        "status": "done"
+      },
+      {
+        "id": "M1",
+        "title": "搜尋與續查",
+        "status": "active"
+      },
+      {
+        "id": "M2",
+        "title": "例外與重試",
+        "status": "planned"
+      }
+    ],
+    "screens": [
+      {
+        "id": "UI-01",
+        "title": "素材檢索",
+        "detail": "以關鍵字與類型縮小範圍，直到使用者更改條件前都沿用同一個游標序列。",
+        "regions": [
+          "搜尋 · 海面",
+          "下一頁 · 24 筆",
+          "授權 · 有效"
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "id": "FL-01",
+        "title": "搜尋與續查",
+        "steps": [
+          {
+            "from": "尚未搜尋",
+            "event": "送出條件",
+            "to": "載入中"
+          },
+          {
+            "from": "載入中",
+            "event": "找到資料",
+            "to": "可續查"
+          },
+          {
+            "from": "載入中",
+            "event": "零筆",
+            "to": "調整查詢"
+          },
+          {
+            "from": "可續查",
+            "event": "連線中斷",
+            "to": "可重試"
+          }
+        ]
+      }
+    ],
+    "api": [
+      {
+        "id": "API-01",
+        "title": "按條件搜尋",
+        "method": "GET",
+        "path": "/v1/assets",
+        "request": "q=海面&type=video&limit=24",
+        "response": "{\n  \"items\": [{\"id\":\"A17\",\"duration\":12}],\n  \"next\": \"P2\"\n}",
+        "errors": "400 · 類型不支援，保留輸入並標出欄位。"
+      },
+      {
+        "id": "API-02",
+        "title": "素材詳情",
+        "method": "GET",
+        "path": "/v1/assets/{id}",
+        "request": "id = A17",
+        "response": "{\"id\":\"A17\",\"rights\":\"cleared\"}",
+        "errors": "410 · 素材已下架。"
+      },
+      {
+        "id": "API-03",
+        "title": "建立收藏",
+        "method": "POST",
+        "path": "/v1/collections/{id}/items",
+        "request": "{\"assetId\":\"A17\"}",
+        "response": "201 · {\"added\":true}",
+        "errors": "409 · 素材已在收藏內，保留目前清單。"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "FR-01",
+        "title": "搜尋條件",
+        "priority": "P0",
+        "rule": "變更類型時清空舊游標，從第一頁取得結果。",
+        "screen": "UI-01",
+        "region": 1,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-02",
+        "title": "分頁載入",
+        "priority": "P0",
+        "rule": "使用回應的下一頁游標續查，依代號去重。",
+        "screen": "UI-01",
+        "region": 2,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-03",
+        "title": "已下架",
+        "priority": "P1",
+        "rule": "已下架素材停用匯入並保留清單位置。",
+        "screen": "UI-01",
+        "region": 3,
+        "milestone": "M2"
+      }
+    ],
+    "acceptance": [
+      {
+        "id": "AC-01",
+        "requirements": [
+          "FR-01"
+        ],
+        "given": "已翻到第二頁。",
+        "when": "改為圖片。",
+        "then": "清單重設且不帶舊游標。"
+      },
+      {
+        "id": "AC-02",
+        "requirements": [
+          "FR-02"
+        ],
+        "given": "A17 已在第一頁。",
+        "when": "載入重疊的第二頁。",
+        "then": "只出現一次 A17。"
+      },
+      {
+        "id": "AC-03",
+        "requirements": [
+          "FR-03"
+        ],
+        "given": "選中 A17。",
+        "when": "詳情回報下架。",
+        "then": "匯入停用並顯示下架提示。"
+      }
+    ],
+    "changes": [
+      {
+        "version": "0.2.0",
+        "note": "加入游標失效與下架回應。"
+      },
+      {
+        "version": "0.1.0",
+        "note": "整理「素材檢索」的使用情境與範圍。"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
     "id": "harbor",
     "version": "0.2.0",
     "layout": "SP-07",
@@ -238,6 +1336,177 @@
       {
         "version": "0.1.0",
         "note": "建立三座機房與事件清單的需求。"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "plain",
+    "version": "0.2.0",
+    "layout": "SP-08",
+    "title": "晴空 · 表單文字規範",
+    "summary": "跨產品表單採用一致的欄位名稱、修正指引與完成訊息。每段條文都能獨立引用，供文案審閱與介面驗收使用。",
+    "phase": "review",
+    "theme": "light",
+    "example": true,
+    "audience": [
+      "產品設計師、內容編輯與開發者"
+    ],
+    "goals": [
+      "輸入前能辨識各欄用途。",
+      "送出失敗後可理解修正方式。"
+    ],
+    "exclusions": [
+      "後台審核流程與翻譯詞庫"
+    ],
+    "questions": [
+      "地址範例如何配合不同地區？"
+    ],
+    "architecture": [
+      {
+        "title": "表單語意",
+        "detail": "以固定名稱辨識控制項，必要提示靠近欄位。"
+      },
+      {
+        "title": "訊息區域",
+        "detail": "區分欄位錯誤與整份表單的完成通知。"
+      }
+    ],
+    "entities": [
+      {
+        "title": "FieldMessage",
+        "detail": "fieldId、訊息種類、顯示文字與關聯控制項。"
+      }
+    ],
+    "milestones": [
+      {
+        "id": "M0",
+        "title": "命名規則",
+        "status": "done"
+      },
+      {
+        "id": "M1",
+        "title": "送出與修正",
+        "status": "active"
+      },
+      {
+        "id": "M2",
+        "title": "無障礙複核",
+        "status": "planned"
+      }
+    ],
+    "screens": [
+      {
+        "id": "UI-01",
+        "title": "寄送地址",
+        "detail": "以固定名稱辨識控制項，必要提示靠近欄位。",
+        "regions": [
+          "收件地區 · 必填",
+          "郵遞區號 · 格式錯誤",
+          "地址已儲存"
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "id": "FL-01",
+        "title": "送出與修正",
+        "steps": [
+          {
+            "from": "編輯中",
+            "event": "送出不完整內容",
+            "to": "待修正"
+          },
+          {
+            "from": "待修正",
+            "event": "修正後送出",
+            "to": "已儲存"
+          },
+          {
+            "from": "編輯中",
+            "event": "服務暫停",
+            "to": "保留草稿"
+          }
+        ]
+      }
+    ],
+    "api": [
+      {
+        "id": "API-01",
+        "title": "儲存地址",
+        "method": "PUT",
+        "path": "/delivery/address",
+        "request": "{\"postalCode\":\"100\"}",
+        "response": "200 · {\"saved\":true}",
+        "errors": "422 · 在對應欄位顯示郵遞區號提示。"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "FR-01",
+        "title": "固定標籤",
+        "priority": "P0",
+        "rule": "輸入後標籤仍須可見。範例文字不得取代欄位名稱。",
+        "screen": "UI-01",
+        "region": 1,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-02",
+        "title": "錯誤指引",
+        "priority": "P0",
+        "rule": "錯誤訊息需指出哪個欄位及如何修正，並保留已填內容。",
+        "screen": "UI-01",
+        "region": 2,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-03",
+        "title": "成功通知",
+        "priority": "P1",
+        "rule": "儲存完成後通知結果，鍵盤焦點留在原操作位置。",
+        "screen": "UI-01",
+        "region": 3,
+        "milestone": "M2"
+      }
+    ],
+    "acceptance": [
+      {
+        "id": "AC-01",
+        "requirements": [
+          "FR-01"
+        ],
+        "given": "欄位未填。",
+        "when": "輸入地區。",
+        "then": "地區標籤仍在。"
+      },
+      {
+        "id": "AC-02",
+        "requirements": [
+          "FR-02"
+        ],
+        "given": "郵遞區號格式有誤。",
+        "when": "送出。",
+        "then": "地區保留且錯誤訊息指出格式。"
+      },
+      {
+        "id": "AC-03",
+        "requirements": [
+          "FR-03"
+        ],
+        "given": "儲存成功。",
+        "when": "檢查狀態訊息。",
+        "then": "可讀到完成通知且焦點未移走。"
+      }
+    ],
+    "changes": [
+      {
+        "version": "0.2.0",
+        "note": "明訂完成通知與焦點位置。"
+      },
+      {
+        "version": "0.1.0",
+        "note": "整理「寄送地址」的使用情境與範圍。"
       }
     ]
   }
