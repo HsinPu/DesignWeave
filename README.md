@@ -4,7 +4,7 @@
 
 DesignWeave is a frontend design skill for coding assistants. It helps an assistant build or change interfaces within your design system, reproduce interaction bugs, check other pages for regressions, review an interface without editing it, and maintain project rules in `DESIGN.md`.
 
-**1.26.0** · [MIT](LICENSE) · [Changelog](CHANGELOG.md) · [Research](docs/research/README.md) · [Architecture](docs/planning/index.html) · [Case library](docs/planning/cases/index.html) · [Color system](docs/planning/colors/index.html) · [Full-site color plan](docs/planning/site-colors/index.html) · [Coverage by site](docs/planning/site-colors/coverage.html)
+**1.26.0** · [MIT](LICENSE) · [Changelog](CHANGELOG.md) · [Research](docs/research/README.md) · [Architecture](docs/planning/index.html) · [Case library](docs/planning/cases/index.html) · [Color system](docs/planning/colors/index.html) · [Full-site color plan](docs/planning/site-colors/index.html) · [Coverage by site](docs/planning/site-colors/coverage.html) · [Web spec plan](docs/planning/spec/index.html)
 
 [Install the skill](#quick-start) · [Browse the sites](#browse-the-sites) · [Search offline](#find-design-cases-offline) · [Build and test](#development-and-verification)
 

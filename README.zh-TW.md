@@ -4,7 +4,7 @@
 
 DesignWeave 是給程式助手使用的前端設計 Skill。它能依現有設計規範建立或修改介面，協助重現操作問題、檢查其他頁面有沒有受到影響，也能只審查、列出證據，或整理專案的 `DESIGN.md`。
 
-**1.26.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html) · [配色系統規劃](docs/planning/colors/index.html) · [整站換色規劃](docs/planning/site-colors/index.html) · [逐案結果](docs/planning/site-colors/coverage.html)
+**1.26.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html) · [配色系統規劃](docs/planning/colors/index.html) · [整站換色規劃](docs/planning/site-colors/index.html) · [逐案結果](docs/planning/site-colors/coverage.html) · [網頁規格書規劃](docs/planning/spec/index.html)
 
 [安裝 Skill](#快速開始) · [瀏覽網站](#先看風格) · [離線查案例](#離線找設計案例) · [開發與驗證](#開發與驗證)
 

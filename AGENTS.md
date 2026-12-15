@@ -2,7 +2,7 @@
 
 - 開始與結束任務時檢查本檔、MEMORY.md、英文 README.md 與繁體中文 README.zh-TW.md。兩版相互連結，同步版本、功能、案例、操作指令與驗收限制。其餘開發文件沿用繁體中文。檔案使用 UTF-8 與相對內部連結。
 - 兩版 README 面向讀者，MEMORY.md 保存經驗與決策依據。docs/research/ 使用 GitHub Flavored Markdown，僅放來源、方法、參考價值與限制，由 README.md 索引。
-- 架構、規劃、優先順序和待執行的評測只在 docs/planning/ 維護為離線 HTML，不另存 Markdown 版。原版、cases/ 案例庫、colors/ 配色和 site-colors/ 整站換色各四頁，入口皆為 index.html。調整跨組導覽時同步四組頁首、研究索引與兩版 README，分開標示已交付功能和提案。
+- 架構、規劃、優先順序和待執行的評測只在 docs/planning/ 維護為離線 HTML，不另存 Markdown 版。原版、cases/ 案例庫、colors/ 配色、site-colors/ 整站換色與 spec/ 網頁規格書各四頁，入口皆為 index.html。調整跨組導覽時同步五組頁首、研究索引與兩版 README，分開標示已交付功能和提案。
 - 配色規劃頁的控制項只切換文件示意。修改時檢查三組色票的明暗值、鍵盤焦點與列印結果。勿將示意色寫入 tools/looks.py 或當成已核准的案例配色。
 - 整站換色的規劃清單以 1.18.0 為基準。維護時分開核對腳本執行後的 `data-page`、案例操作狀態和實際驗證結果。執行 `node --test tests/guide.test.mjs` 核對導覽、示意色值、原作頁面、狀態與列印。保留研究基準，勿把提案寫成已發布支援。
 - `npm run colors:inventory` 直接開啟原作，在兩個尺寸重播所有核准測點。F0 基線 `benchmarks/fixtures/site-colors.json` 和 `benchmarks/results/colors-c6.json` 是歷史資料，勿以候選重寫。各批與優先測點見 `benchmarks/colors/schedule.json`。

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一份來源，多種閱讀方式 · DesignWeave 網頁規格書</title>
+<meta name="description" content="讓人與助手都能讀回同一份規格。改變頁面呈現時，保留規則本身的識別碼。">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="網頁規格書規劃"><a href="index.html"><span>01</span>目標與範圍</a>
+<a href="architecture.html" aria-current="page"><span>02</span>資料與更新</a>
+<a href="layouts.html"><span>03</span>八種版型</a>
+<a href="roadmap.html"><span>04</span>開發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#data">資料的歸屬</a>
+<a href="#update">更新與保護</a>
+<a href="#proof">證據的可信範圍</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header><div class="meta"><span>02 / 04　WEB SPEC</span><time datetime="2026-12-15">2026.12.15</time></div>
+<h1>一份來源，多種閱讀方式</h1>
+<p class="intro">讓人與助手都能讀回同一份規格。改變頁面呈現時，保留規則本身的識別碼。</p>
+<div class="status"><b>規格書規劃 S0–S9</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a></div></header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#data">資料的歸屬</a>
+<a href="#update">更新與保護</a>
+<a href="#proof">證據的可信範圍</a></nav></details>
+<section id="data">
+<h2><span>02.1</span>資料的歸屬</h2>
+<table><thead><tr><th scope="col">位置</th><th scope="col">存放內容</th><th scope="col">更新方式</th></tr></thead><tbody><tr><th scope="row">data/spec.json</th><td data-label="存放內容">產品範圍、角色、需求、驗收、畫面、流程、介面與里程碑。</td><td data-label="更新方式">由作者編寫或由助手依需求產生。</td></tr>
+<tr><th scope="row">HTML 與索引</th><td data-label="存放內容">首頁及分頁，另含需求與驗收的 JSON 清單。</td><td data-label="更新方式">由已驗證的來源產生，避免直接改生成物。</td></tr>
+<tr><th scope="row">驗收證據</th><td data-label="存放內容">本機測試、裝置、實際結果及前後截圖。</td><td data-label="更新方式">分次保存，核對來源版本，避免混用。</td></tr>
+<tr><th scope="row">案例與配色</th><td data-label="存放內容">既有案例 ID、狀態、主題與色票。</td><td data-label="更新方式">使用精簡 Skill 的本機索引。保留參考與測試的區別。</td></tr></tbody></table>
+</section>
+<section id="update">
+<h2><span>02.2</span>更新與保護</h2>
+<ol class="steps"><li>檢查版本、編號、關聯與必要欄位。多個情境可連同一條需求，情境也能驗證多條需求。</li><li>比較原始資料、更新內容與舊的生成檔。拒絕意外覆寫、路徑越界與不明格式。</li><li>依穩定編號列出新增、修改及移除。保留可供回查的資料，標示需要重新驗證的條件。</li></ol>
+</section>
+<section id="proof">
+<h2><span>02.3</span>證據的可信範圍</h2>
+<p>把查詢命中、測試關聯和實際通過分開。缺依賴、缺圖、過期結果與錯誤環境要明示。示意資料不計入專案通過率。原始紀錄可能含私人畫面，分享前需另行審查。</p><p>參考<a href="../../research/11-web-spec-authoring.md">編寫與標註</a>、<a href="../../research/12-spec-acceptance.md">驗收追蹤</a>。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="layouts.html">八種版型 →</a></footer>
+</main>
+</body>
+</html>

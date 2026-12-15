@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>從範例驗證到獨立安裝 · DesignWeave 網頁規格書</title>
+<meta name="description" content="每個階段使用本機資料測試，確認行為後獨立提交。">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="網頁規格書規劃"><a href="index.html"><span>01</span>目標與範圍</a>
+<a href="architecture.html"><span>02</span>資料與更新</a>
+<a href="layouts.html"><span>03</span>八種版型</a>
+<a href="roadmap.html" aria-current="page"><span>04</span>開發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#stages">S0 至 S9</a>
+<a href="#limits">驗收條件</a>
+<a href="#handoff">交付界線</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header><div class="meta"><span>04 / 04　WEB SPEC</span><time datetime="2026-12-15">2026.12.15</time></div>
+<h1>從範例驗證到獨立安裝</h1>
+<p class="intro">每個階段使用本機資料測試，確認行為後獨立提交。</p>
+<div class="status"><b>規格書規劃 S0–S9</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a></div></header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#stages">S0 至 S9</a>
+<a href="#limits">驗收條件</a>
+<a href="#handoff">交付界線</a></nav></details>
+<section id="stages">
+<h2><span>04.1</span>S0 至 S9</h2>
+<table><thead><tr><th scope="col">階段</th><th scope="col">交付項目</th><th scope="col">檢查重點</th></tr></thead><tbody><tr><th scope="row">S0</th><td data-label="交付項目">目標、資料界線、八種版型、交付條件。</td><td data-label="檢查重點">導覽可達、手機重排。</td></tr>
+<tr><th scope="row">S1</th><td data-label="交付項目">共用資料、驗證、版面與第一份驗收範例。</td><td data-label="檢查重點">檢查編號、無效關聯與空狀態。</td></tr>
+<tr><th scope="row">S2</th><td data-label="交付項目">八種可開啟的原創範例。</td><td data-label="檢查重點">各版型具備對應操作。</td></tr>
+<tr><th scope="row">S3</th><td data-label="交付項目">離線圖鑑、搜尋及雙尺寸預覽。</td><td data-label="檢查重點">比對每個入口、空結果及畫面尺寸。</td></tr>
+<tr><th scope="row">S4</th><td data-label="交付項目">建立、生成、檢查、更新規格書。</td><td data-label="檢查重點">不覆寫既有檔案，確認反覆生成的一致性。</td></tr>
+<tr><th scope="row">S5</th><td data-label="交付項目">案例與配色連結。</td><td data-label="檢查重點">處理找不到的狀態、明暗模式和不適用項。</td></tr>
+<tr><th scope="row">S6</th><td data-label="交付項目">測試對應、結果與截圖。</td><td data-label="檢查重點">確認多尺寸、失敗、未驗證與過期。</td></tr>
+<tr><th scope="row">S7</th><td data-label="交付項目">Skill 分流及安裝發現。</td><td data-label="檢查重點">從新的專案生成規格，不依賴開發目錄。</td></tr>
+<tr><th scope="row">S8</th><td data-label="交付項目">版本比較、歷史和相容性。</td><td data-label="檢查重點">核對排序、修改、移除和舊資料。</td></tr>
+<tr><th scope="row">S9</th><td data-label="交付項目">回歸、打包、交付。</td><td data-label="檢查重點">乾淨原始碼包、實際安裝與兩版說明。</td></tr></tbody></table>
+</section>
+<section id="limits">
+<h2><span>04.2</span>驗收條件</h2>
+<p>每個範例都要能從首頁進入個別需求，再查驗收或變更歷史。全程離線。至少檢查 320、390 與 1440 像素寬度、鍵盤操作、深色畫面及列印。以有意製造的錯誤檢查失敗判定。</p>
+</section>
+<section id="handoff">
+<h2><span>04.3</span>交付界線</h2>
+<p>使用安裝後的工具，從空資料夾及既有專案分別重現。測試停留在隔離環境。自動化測試只代表涵蓋範圍內的結果，仍須人工核對規則與業務意圖。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="index.html">目標與範圍 →</a></footer>
+</main>
+</body>
+</html>

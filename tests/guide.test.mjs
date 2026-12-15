@@ -17,7 +17,8 @@ test('offline planning pages: local links, section navigation and responsive tab
     for(const name of ['index','architecture','roadmap','evaluation',
                        'cases/index','cases/catalog','cases/selection','cases/roadmap',
                        'colors/index','colors/model','colors/workflow','colors/roadmap',
-                       'site-colors/index','site-colors/architecture','site-colors/coverage','site-colors/roadmap']){
+                       'site-colors/index','site-colors/architecture','site-colors/coverage','site-colors/roadmap',
+                       'spec/index','spec/architecture','spec/layouts','spec/roadmap']){
       const url=pathToFileURL(resolve('docs/planning/'+name+'.html'))
       await page.goto(url.href)
       if(name==='cases/selection'){
