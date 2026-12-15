@@ -1103,6 +1103,18 @@
     "version": "0.2.0",
     "layout": "SP-07",
     "title": "港灣機房 · 告警值班台",
+    "references": [
+      {
+        "caseId": "beacon",
+        "version": "1.0.0",
+        "state": "host-ack",
+        "reason": "比對單台主機確認前後的通知與健康狀態。交班流程另行設計。"
+      }
+    ],
+    "palette": {
+      "id": "deep-tide",
+      "version": "1.0.0"
+    },
     "summary": "值班人員先辨識異常主機，再標記已讀或交給下一班。確認通知不改變健康狀態，取樣中斷也保留最後一次有值的時間。",
     "phase": "review",
     "theme": "light",

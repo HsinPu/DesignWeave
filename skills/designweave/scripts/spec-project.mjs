@@ -5,6 +5,7 @@ import {randomUUID} from 'node:crypto'
 import {directory,fresh,readBytes,readJSON,writeNew} from './spec-io.mjs'
 import {ensure,digest,sha,parse,json,validateSpec,gaps} from './spec-model.mjs'
 import {renderSpec} from './spec-render.mjs'
+import {resolveContext} from './spec-context.mjs'
 import {pages} from './spec-view.mjs'
 
 const source='data/spec.json'
@@ -15,7 +16,7 @@ const hashes=files=>Object.fromEntries(outputs.map(k=>[k,sha(files[k])]))
 const revision=s=>s.version.split('.').reduce((n,v)=>n*100000000n+BigInt(v),0n)
 
 async function produce(s){
-  const files=renderSpec(validateSpec(s))
+  const files=renderSpec(validateSpec(s),await resolveContext(s))
   for(const name of outputs)ensure(Buffer.byteLength(files[name])<=24*1024*1024,'Output too large: '+name)
   const build={schemaVersion:1,source:s,hash:digest(s),files:hashes(files)}
   files[receipt]=json(build)

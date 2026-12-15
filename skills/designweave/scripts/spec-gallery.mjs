@@ -4,6 +4,7 @@ import {pathToFileURL} from 'node:url'
 import {esc,logo} from './spec-view.mjs'
 import {layouts,ensure,sha,json} from './spec-model.mjs'
 import {examples,renderSpec} from './spec-render.mjs'
+import {resolveContext} from './spec-context.mjs'
 import {fresh,writeNew} from './spec-io.mjs'
 
 export async function findLayouts(query=''){
@@ -159,7 +160,7 @@ export async function gallery(folder,{screenshots=false}={}){
   const root=await fresh(folder)
   for(const s of await examples()){
     const location=await fresh(join(root,s.layout))
-    await writeNew(location,renderSpec(s,{back:true}))
+    await writeNew(location,renderSpec(s,{back:true,...await resolveContext(s)}))
   }
   const captureInfo=screenshots?await capture(root,items,playwright.chromium):null
   await writeNew(root,{'index.html':galleryPage(items,screenshots),'gallery.css':css,

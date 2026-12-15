@@ -1,6 +1,7 @@
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
-import {ensure,json,emptySpec} from './spec-model.mjs'
+import {ensure,json} from './spec-model.mjs'
+import {initSpec} from './spec-context.mjs'
 import {findLayouts,gallery} from './spec-gallery.mjs'
 import {examples} from './spec-render.mjs'
 import {createProject,checkProject,fromFile,build,update} from './spec-project.mjs'
@@ -10,17 +11,19 @@ const usage=`Usage: node spec.mjs
   gallery NEW-DIR [--screenshots]
   example SP-07 NEW-DIR
   init NEW-DIR [--id SLUG] [--title TITLE] [--layout SP-07] [--theme light|dark]
+       [--case CASE:STATE ...] [--palette PALETTE]
   create SOURCE.json NEW-DIR
   build DIR
   check DIR
   update DIR SOURCE.json [--apply]`
 
 function options(args){
-  const opts={}
+  const opts={refs:[]}
   ensure(args.length%2===0,usage)
   for(let i=0;i<args.length;i+=2){
     const key=args[i].slice(2)
-    ensure(/^--(id|title|layout|theme)$/.test(args[i])&&!Object.hasOwn(opts,key),usage)
+    if(args[i]==='--case'){opts.refs.push(args[i+1]);continue}
+    ensure(/^--(id|title|layout|theme|palette)$/.test(args[i])&&!Object.hasOwn(opts,key),usage)
     opts[key]=args[i+1]
   }
   return opts
@@ -29,7 +32,7 @@ function options(args){
 export async function main([op,...args]){
   if(!op||op==='--help')return {usage}
   if(op==='list')return findLayouts(args.join(' '))
-  if(op==='init'&&args.length)return createProject(args[0],emptySpec(options(args.slice(1))))
+  if(op==='init'&&args.length)return createProject(args[0],await initSpec(options(args.slice(1))))
   if(op==='create'&&args.length===2)return createProject(args[1],await fromFile(args[0]))
   if(op==='build'&&args.length===1)return build(args[0])
   if(op==='check'&&args.length===1)return checkProject(args[0])
