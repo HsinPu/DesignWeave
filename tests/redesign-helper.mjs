@@ -52,3 +52,10 @@ export async function site(t,request=brief,contract=sample()){
   await env.run('init',env.work,'brief.json')
   return env
 }
+
+export async function captured(t,request=brief,contract=sample()){
+  const env=await site(t,request,contract)
+  await env.run('guard',env.work,'contract.json')
+  const base=await env.run('baseline',env.work)
+  return {...env,base}
+}

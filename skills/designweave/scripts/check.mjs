@@ -323,8 +323,13 @@ export async function probe(plan,root=process.cwd()){
   }finally{await browser.close()}
 }
 
-export async function run(plan,{root=process.cwd(),out,baseline,mode='verify',launch={}}={}) {
+export async function run(plan,{root=process.cwd(),out,baseline,mode='verify',launch={},driverRoot=root,origin}={}) {
   validate(plan)
+  // An isolated build may serve the same plan on another loopback port.
+  if(origin!==undefined){
+    check(plan.origin&&origin&&mode==='verify'&&baseline,'Preview origin needs a loopback reference')
+    validate({...plan,origin})
+  }
   check(mode==='capture'||mode==='verify','Invalid mode')
   check(mode!=='capture'||!baseline,'Do not replace an existing reference')
   check(mode!=='verify'||!plan.cases.some(c=>c.protect||c.protectWidths)||baseline,'Protected cases require a baseline')
@@ -339,13 +344,15 @@ export async function run(plan,{root=process.cwd(),out,baseline,mode='verify',la
   try {
     const files=await readFiles(plan,root)
     report.files=Object.fromEntries([...files].map(([p,data])=>[p,hash(data)]))
-    const require=createRequire(resolve(root,'package.json'))
+    const require=createRequire(resolve(driverRoot,'package.json'))
     const {chromium}=require('playwright')
     browser=await chromium.launch({headless:true,...launch})
     report.browser=browser.version()
     if (base) check(base.platform===report.platform&&base.browser===report.browser,'Capture environment mismatch')
+    const effective=origin?{...plan,origin}:plan
+    if(origin)report.previewOrigin=origin
     for(const c of plan.cases) for(const size of plan.sizes)
-      report.cases.push(await scenario(browser,plan,c,size,files,out,base,baseline))
+      report.cases.push(await scenario(browser,effective,c,size,files,out,base,baseline))
     report.status=report.cases.some(c=>c.status==='unverified') ? 'unverified'
       : report.cases.some(c=>c.status==='failed') ? 'failed' : 'passed'
   } catch(e) {

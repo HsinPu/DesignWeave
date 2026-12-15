@@ -38,3 +38,9 @@
 - 每個測試恰好對應一條流程。`id` 是穩定識別碼，衍生 FLOW、UI、FR、AC 四組關聯。`route` 是任務畫面，`role` 須在請求中，`data`、`theme` 指測試實際準備的資料與主題。測試本身要建立這些條件。`priority` 為 P0、P1、P2。`given`、`when`、`then`、`allow`、`avoid` 描述前提、操作、完成訊號、允許差異與禁止差異。
 - `test` 指向測試 ID。`proof` 是從 1 起算的結果斷言步號，需在最後操作之後。另驗回饋、資料識別碼、未改對象與送出次數。重要流程可用 `"counter":{"step":1,"instead":["click","#other"],"failsAt":3}` 只替換指定動作，要求在指定斷言失敗。只在隔離測試資料執行。
 - 人工檢查用 `manual`，明確不適用用 `exclude` 填理由，兩種均省略 test、proof、counter。無法存取的項目仍須保留，不能用排除湊足通過率。
+
+## 保存基準
+
+`node SKILL/scripts/redesign.mjs baseline RUN` 在 `baseline/執行編號/` 擷取各尺寸的前後畫面，重跑同一計畫核對保護頁，按指定的錯誤動作驗證反例。只有正確版本通過，且每個反例都在預定斷言失敗，才會建立 `baseline.json`。每輪保存獨立紀錄，不覆蓋基準。
+
+若頁面原有缺陷會妨礙必要操作，先記錄現況，把修復和保護流程分開，避免放寬保護條件。`variable` 列出原始像素摘要有變動的格子，須查核字型、時鐘、動畫等差異。檢查 `reference/report.json`、`repeat/report.json` 和 `counter-流程編號/report.json` 的原始結果。缺少目標專案的 Playwright、Chromium 或載入資源時，標出未驗證原因。輸入或版本改變時另建 RUN。

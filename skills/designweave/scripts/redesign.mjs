@@ -3,18 +3,21 @@ import {ensure,json} from './spec-model.mjs'
 import {input,scope} from './redesign-core.mjs'
 import {inspect,start,openRun} from './redesign-inventory.mjs'
 import {guard} from './redesign-contract.mjs'
+import {baseline} from './redesign-evidence.mjs'
 
 const usage=`node SKILL/scripts/redesign.mjs
   scope BRIEF.json                  classify intent, no writes
   inventory [PROBE.json]            inspect the current project, no output files
   init RUN BRIEF.json [PROBE.json]  save an inventory in a new work directory
   guard RUN CONTRACT.json          freeze tests, protected outcomes and exclusions
+  baseline RUN                     capture, repeat and exercise counterexamples
 Use - for a JSON request on stdin.`
 export async function main(args){
   const [cmd,...rest]=args
   if(!cmd||cmd==='--help')return usage
   if(cmd==='inventory'&&rest.length<=1)return inspect(process.cwd(),rest[0])
   if(cmd==='guard'&&rest.length===2)return guard(await openRun(rest[0]),await input(rest[1]))
+  if(cmd==='baseline'&&rest.length===1)return baseline(await openRun(rest[0]))
   if(cmd==='init'&&[2,3].includes(rest.length))return start(rest[0],await input(rest[1]),rest[2])
   if(cmd==='scope'){
     ensure(rest.length===1,usage)

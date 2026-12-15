@@ -3,7 +3,7 @@ name: designweave
 description: "Design, implement, repair, or review web interfaces, responsive layouts, UI accessibility and project design systems. Write or update offline HTML web specs, PRDs, UI annotations, flows and acceptance tracking. Find and compare color palettes, check contrast, or export light and dark theme tokens on request. 適用於前端設計、網頁規格書、畫面標註、需求與驗收追蹤、配色查詢、品牌色與明暗主題、手機排版修復、介面審查與 DESIGN.md 整理。Skip translation-only tasks and backend-only changes."
 license: MIT
 metadata:
-  version: "1.38.0"
+  version: "1.39.0"
 ---
 
 # DesignWeave
