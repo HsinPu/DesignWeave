@@ -3,31 +3,173 @@
   "caseId": "stillwood",
   "caseVersion": "1.0.0",
   "source": "9ec23b0a86b90d6459cc4f462041669cc7a51bd564c08c7af849ee492bbd1a19",
-  "bindingVersion": "1.0.0",
+  "bindingVersion": "1.1.0",
   "states": [
     "start",
     "wood-tone",
     "chair-list",
     "chair-width"
   ],
-  "tier": "partial",
-  "scope": "家具選購的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "tier": "full",
+  "scope": "木作目錄、選材、尺寸圖、淨寬量測及清單。保留所選木色與木紋。",
   "protected": [
-    "img",
-    "video",
-    "canvas",
     ".plate"
   ],
   "anchors": [
     {
       "selector": "main",
       "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "count": 1
     }
   ],
-  "variables": {},
+  "variables": {
+    "--bg": "surface.page",
+    "--panel": "surface.panel",
+    "--ink": "text.body",
+    "--muted": "text.muted",
+    "--line": "border.subtle",
+    "--accent": "text.link",
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body"
+  },
   "components": [
     {
-      "selector": ".cta,.alt",
+      "selector": ":root",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "body",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-page]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "header",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "[data-nav]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-nav] a[aria-current],[data-nav] a:hover",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": "button[data-menu]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "footer",
+      "style": {
+        "color": "text.muted",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body",
+        "border-color": "border.control",
+        "caret-color": "text.link"
+      }
+    },
+    {
+      "selector": "input,progress,meter",
+      "style": {
+        "accent-color": "action.fill"
+      }
+    },
+    {
+      "selector": "input[type=checkbox],input[type=radio],input[type=range],input[type=color]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button",
+      "style": {
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button[aria-pressed=\"true\"]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "h1 i,small",
+      "style": {
+        "color": "text.muted"
+      }
+    },
+    {
+      "selector": ".spread>div,.grid svg",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": ".alt",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".grid svg text",
+      "style": {
+        "fill": "text.body"
+      }
+    },
+    {
+      "selector": ".grid svg g[stroke]",
+      "style": {
+        "stroke": "text.link"
+      }
+    },
+    {
+      "selector": "#finish,#sum,#fit,#subtotal",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": ".cta",
       "style": {
         "background-color": "action.fill",
         "color": "action.on-fill",
@@ -35,30 +177,19 @@
       }
     },
     {
-      "selector": ":is(.cta,.alt):hover",
+      "selector": ":is(.cta):hover",
       "style": {
-        "background-color": "action.hover"
+        "background-color": "action.hover",
+        "color": "action.on-fill",
+        "border-color": "action.hover"
       }
     },
     {
-      "selector": ":is(.cta,.alt):active",
+      "selector": ":is(.cta):active",
       "style": {
-        "background-color": "action.pressed"
-      }
-    },
-    {
-      "selector": ":is(.cta,.alt):disabled",
-      "style": {
-        "background-color": "action.disabled",
-        "color": "action.on-disabled"
-      }
-    },
-    {
-      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
-      "style": {
-        "background-color": "surface.panel",
-        "border-color": "border.control",
-        "color": "text.body"
+        "background-color": "action.pressed",
+        "color": "action.on-fill",
+        "border-color": "action.pressed"
       }
     }
   ],

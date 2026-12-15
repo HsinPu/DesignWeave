@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "caseId": "paper-isle",
+  "caseVersion": "1.0.0",
+  "source": "c28d5c1419ee0a3628308bb9b60bae6a8fa31742b8702dd88ce97a47212d1bea",
+  "bindingHash": "1f8454369cdab238515222559d6ccb41ecc380c6b6806cea51887ccd571127e9",
+  "phase": "F3",
+  "priority": "shelf",
+  "routes": [
+    "home",
+    "books",
+    "ferry",
+    "cat",
+    "bike",
+    "shelf",
+    "events",
+    "about"
+  ],
+  "states": {
+    "start": "home",
+    "results": "books",
+    "reading": "ferry",
+    "shelf": "shelf",
+    "event": "events"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"books\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/books",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"ferry\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/ferry",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"cat\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/cat",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"bike\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/bike",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"shelf\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/shelf",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"events\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/events",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"about\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/about",
+      "count": 1
+    },
+    {
+      "selector": "#message",
+      "property": "color",
+      "role": "text.link",
+      "when": "state/shelf",
+      "count": 1
+    },
+    {
+      "selector": ".jacket:not(:has(.b,.c)) .band",
+      "property": "color",
+      "role": "action.on-fill",
+      "when": "route/books",
+      "count": "positive"
+    }
+  ],
+  "preserve": {
+    "img,.plate": "紙上島插畫和短篇封面。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "rule": [
+      ".go,.jacket,.reader"
+    ],
+    "legible": [
+      ".turns :disabled"
+    ]
+  }
+}

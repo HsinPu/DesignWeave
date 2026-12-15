@@ -3,7 +3,7 @@
   "caseId": "aerfield",
   "caseVersion": "1.0.0",
   "source": "f184acd8abc0c7f34dfd3a3cfb7236197c68362c9f525924dc30277bce300557",
-  "bindingVersion": "1.0.0",
+  "bindingVersion": "1.1.0",
   "states": [
     "start",
     "sites",
@@ -11,24 +11,194 @@
     "target",
     "plan"
   ],
-  "tier": "partial",
-  "scope": "電力試算的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "tier": "full",
+  "scope": "企業首頁、發電案場、社區、用電試算與已儲存提案。攝影原貌及比例資料固定。",
   "protected": [
-    "img",
-    "video",
-    "canvas",
-    ".plate"
+    "img,.plate"
   ],
   "anchors": [
     {
       "selector": "main",
       "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "count": 1
     }
   ],
-  "variables": {},
+  "variables": {
+    "--bg": "surface.page",
+    "--ink": "text.body",
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body",
+    "--mint": "text.link"
+  },
   "components": [
     {
-      "selector": ".pill,.entry,.more",
+      "selector": ":root",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "body",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-page]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "header",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "[data-nav]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-nav] a[aria-current],[data-nav] a:hover",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": "button[data-menu]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "footer",
+      "style": {
+        "color": "text.muted",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body",
+        "border-color": "border.control",
+        "caret-color": "text.link"
+      }
+    },
+    {
+      "selector": "input,progress,meter",
+      "style": {
+        "accent-color": "action.fill"
+      }
+    },
+    {
+      "selector": "input[type=checkbox],input[type=radio],input[type=range],input[type=color]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button",
+      "style": {
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button[aria-pressed=\"true\"]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "footer",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.muted",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": ".more,h1 span,.tag,.metrics b",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": ".horizon",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": ".lead,.hNote,article",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": ".metrics,.stripe,.tabs button",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": ".metrics div",
+      "style": {
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": ".tag::before",
+      "style": {
+        "background-color": "status.success.mark"
+      }
+    },
+    {
+      "selector": ".tabs button[aria-pressed=true]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".ring b,.ring small",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "#energy",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": ".pill,.entry",
       "style": {
         "background-color": "action.fill",
         "color": "action.on-fill",
@@ -36,30 +206,19 @@
       }
     },
     {
-      "selector": ":is(.pill,.entry,.more):hover",
+      "selector": ":is(.pill,.entry):hover",
       "style": {
-        "background-color": "action.hover"
+        "background-color": "action.hover",
+        "color": "action.on-fill",
+        "border-color": "action.hover"
       }
     },
     {
-      "selector": ":is(.pill,.entry,.more):active",
+      "selector": ":is(.pill,.entry):active",
       "style": {
-        "background-color": "action.pressed"
-      }
-    },
-    {
-      "selector": ":is(.pill,.entry,.more):disabled",
-      "style": {
-        "background-color": "action.disabled",
-        "color": "action.on-disabled"
-      }
-    },
-    {
-      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
-      "style": {
-        "background-color": "surface.panel",
-        "border-color": "border.control",
-        "color": "text.body"
+        "background-color": "action.pressed",
+        "color": "action.on-fill",
+        "border-color": "action.pressed"
       }
     }
   ],

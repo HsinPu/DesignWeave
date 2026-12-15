@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "caseId": "drift",
+  "caseVersion": "1.0.0",
+  "source": "fdef2b615980d21d8f9e7cfa68db5bff3d35db8441813bcd0d4eefe7720a6d9f",
+  "bindingHash": "ab4931dbb7c2bd7e2a6bc0d1d55e349cd5a4706dccd5ba1250867aa41a54dd11",
+  "phase": "F3",
+  "priority": "sole-fit",
+  "routes": [
+    "home",
+    "build",
+    "fit",
+    "tryon"
+  ],
+  "states": {
+    "start": "home",
+    "sole-layer": "build",
+    "sole-fit": "fit",
+    "sole-list": "tryon"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"build\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/build",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"fit\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/fit",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"tryon\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/tryon",
+      "count": 1
+    },
+    {
+      "selector": "#size",
+      "property": "color",
+      "role": "text.link",
+      "when": "state/sole-fit",
+      "count": 1
+    },
+    {
+      "selector": "#model button[aria-pressed=true]",
+      "property": "backgroundColor",
+      "role": "surface.selected",
+      "when": "route/build",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    "img": "原始跑鞋相片。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "keyline": [
+      "#model button"
+    ]
+  }
+}

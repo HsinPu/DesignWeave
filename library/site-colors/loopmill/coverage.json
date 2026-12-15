@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "caseId": "loopmill",
+  "caseVersion": "1.0.0",
+  "source": "abd5c201f0c5df586baad1f5d532aace07ee9a15388f90790a120f1ff4c0f0ef",
+  "bindingHash": "36363c19b916a2ee8570eb25a488d398ca42674c81453f902d53d0470138d1a2",
+  "phase": "F3",
+  "priority": "material-kit",
+  "routes": [
+    "home",
+    "chips",
+    "process",
+    "kit"
+  ],
+  "states": {
+    "start": "home",
+    "material-view": "home",
+    "material-kit": "chips",
+    "material-remove": "kit"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"chips\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/chips",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"process\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/process",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"kit\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/kit",
+      "count": 1
+    },
+    {
+      "selector": "#count",
+      "property": "color",
+      "role": "text.link",
+      "when": "state/material-kit",
+      "count": 1
+    },
+    {
+      "selector": "#badge",
+      "property": "color",
+      "role": "status.success.fg",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    ".plate": "原作材料近照及紋理。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "swatch": [
+      "#dots button"
+    ]
+  }
+}

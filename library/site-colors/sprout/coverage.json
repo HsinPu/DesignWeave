@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "caseId": "sprout",
+  "caseVersion": "1.0.0",
+  "source": "514cb3e60c1206e38c5b09d2519926c6df433b0033f48951eec2fcc9246faf1a",
+  "bindingHash": "bec884b5552de9a3aa073d0fc7fc67f76bae1715b27015fcc1e60426470fcba2",
+  "phase": "F3",
+  "priority": "seed-pouch",
+  "routes": [
+    "home",
+    "flora",
+    "pouch",
+    "slip"
+  ],
+  "states": {
+    "start": "home",
+    "seed-types": "flora",
+    "seed-pouch": "pouch",
+    "seed-slip": "slip"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"flora\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/flora",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"pouch\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/pouch",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"slip\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/slip",
+      "count": 1
+    },
+    {
+      "selector": "#bagList .row",
+      "property": "backgroundColor",
+      "role": "surface.raised",
+      "when": "state/seed-pouch",
+      "count": "positive"
+    },
+    {
+      "selector": ".voucher",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/slip",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    ".plate": "種子和植物版畫。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ]
+  }
+}

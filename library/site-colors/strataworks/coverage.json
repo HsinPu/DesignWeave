@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "caseId": "strataworks",
+  "caseVersion": "1.0.1",
+  "source": "930593a87e5512a7e6ae756404d064cc2c1881247ffcff9121640dc180d03c82",
+  "bindingHash": "e80de4de3628c075f8e31e14c7f99bfdd87a6bc7b772e84ad41fe3cf6ddf9cae",
+  "phase": "F3",
+  "priority": "civic-brief",
+  "routes": [
+    "home",
+    "projects",
+    "field",
+    "brief"
+  ],
+  "states": {
+    "start": "home",
+    "construction-tour": "home",
+    "civic-work": "projects",
+    "civic-brief": "brief"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"projects\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/projects",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"field\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/field",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"brief\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/brief",
+      "count": 1
+    },
+    {
+      "selector": "#summary",
+      "property": "color",
+      "role": "text.body",
+      "when": "state/civic-brief",
+      "count": 1
+    },
+    {
+      "selector": "#number",
+      "property": "color",
+      "role": "text.link",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    ".plate": "工程攝影及裁切位置。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]",
+      "#choose [aria-pressed=true]"
+    ]
+  }
+}

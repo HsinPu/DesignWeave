@@ -99,6 +99,14 @@ test('offline planning pages: local links, section navigation and responsive tab
         }
       }
       if(name==='site-colors/coverage'){
+        const published=JSON.parse(await readFile('benchmarks/results/site-colors.json','utf8'))
+        const scores=await page.locator('[data-score]').evaluateAll(nodes=>nodes.map(n=>[n.dataset.score,n.textContent]))
+        assert.deepEqual(scores.map(([id])=>id).sort(),published.detail.map(c=>c.id).sort())
+        for(const c of published.detail){
+          const text=scores.find(([id])=>id===c.id)[1]
+          assert.ok(text.includes((c.route.passed+c.state.passed).toLocaleString('en-US')+' 格通過'))
+          assert.equal(text.includes('240 格原生限制'),c.id==='filters')
+        }
         const {detail}=JSON.parse(await readFile('benchmarks/results/colors-c6.json','utf8'))
         const ids=tier=>detail.filter(row=>row.tier===tier).map(row=>row.id).sort()
         const entries=await page.locator('article[data-case]').evaluateAll(cards=>cards.map(card=>({

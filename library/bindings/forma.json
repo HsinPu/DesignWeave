@@ -3,7 +3,7 @@
   "caseId": "forma",
   "caseVersion": "1.0.1",
   "source": "a010fb32e389ffc1d7e703325bcc36e202f08cb0dc99a24fc1f60b5340d63e9c",
-  "bindingVersion": "1.0.0",
+  "bindingVersion": "1.1.0",
   "states": [
     "start",
     "results",
@@ -11,24 +11,159 @@
     "invalid",
     "review"
   ],
-  "tier": "partial",
-  "scope": "建築規劃的指定操作鍵、文字欄位、選單及焦點。其餘內容與未對照的狀態保留原色。",
+  "tier": "full",
+  "scope": "首頁作品、分類、專案內頁、事務所、流程與委託需求單。保留作品參考及攝影。",
   "protected": [
-    "img",
-    "video",
-    "canvas",
-    ".plate"
+    "img,.plate"
   ],
   "anchors": [
     {
       "selector": "main",
       "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "count": 1
     }
   ],
-  "variables": {},
+  "variables": {
+    "--ink": "text.body",
+    "--accent": "text.link",
+    "--menu-bg": "surface.raised",
+    "--menu-fg": "text.body",
+    "--paper": "surface.page"
+  },
   "components": [
     {
-      "selector": ".primary,.cta,.hello",
+      "selector": ":root",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "body",
+      "style": {
+        "background-color": "surface.page",
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-page]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "header",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "[data-nav]",
+      "style": {
+        "color": "text.body"
+      }
+    },
+    {
+      "selector": "[data-nav] a[aria-current],[data-nav] a:hover",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": "button[data-menu]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "footer",
+      "style": {
+        "color": "text.muted",
+        "border-color": "border.subtle"
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea",
+      "style": {
+        "background-color": "surface.raised",
+        "color": "text.body",
+        "border-color": "border.control",
+        "caret-color": "text.link"
+      }
+    },
+    {
+      "selector": "input,progress,meter",
+      "style": {
+        "accent-color": "action.fill"
+      }
+    },
+    {
+      "selector": "input[type=checkbox],input[type=radio],input[type=range],input[type=color]",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button",
+      "style": {
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "button[aria-pressed=\"true\"]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": ".statement p,.inside p",
+      "style": {
+        "color": "text.muted"
+      }
+    },
+    {
+      "selector": ".cta,.hello",
+      "style": {
+        "color": "text.link"
+      }
+    },
+    {
+      "selector": ".filters [aria-pressed=true]",
+      "style": {
+        "background-color": "surface.selected",
+        "color": "text.on-selected",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "form :is(input,select,textarea)",
+      "style": {
+        "background-color": "surface.panel",
+        "color": "text.body",
+        "border-color": "border.control"
+      }
+    },
+    {
+      "selector": "form #hint:not(:empty)",
+      "style": {
+        "background-color": "status.danger.bg",
+        "color": "status.danger.fg",
+        "border-color": "status.danger.mark"
+      }
+    },
+    {
+      "selector": ".primary",
       "style": {
         "background-color": "action.fill",
         "color": "action.on-fill",
@@ -36,30 +171,19 @@
       }
     },
     {
-      "selector": ":is(.primary,.cta,.hello):hover",
+      "selector": ":is(.primary):hover",
       "style": {
-        "background-color": "action.hover"
+        "background-color": "action.hover",
+        "color": "action.on-fill",
+        "border-color": "action.hover"
       }
     },
     {
-      "selector": ":is(.primary,.cta,.hello):active",
+      "selector": ":is(.primary):active",
       "style": {
-        "background-color": "action.pressed"
-      }
-    },
-    {
-      "selector": ":is(.primary,.cta,.hello):disabled",
-      "style": {
-        "background-color": "action.disabled",
-        "color": "action.on-disabled"
-      }
-    },
-    {
-      "selector": "input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file],[type=submit]),textarea,select",
-      "style": {
-        "background-color": "surface.panel",
-        "border-color": "border.control",
-        "color": "text.body"
+        "background-color": "action.pressed",
+        "color": "action.on-fill",
+        "border-color": "action.pressed"
       }
     }
   ],

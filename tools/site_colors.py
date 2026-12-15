@@ -45,6 +45,10 @@ def checked_scope(binding, profile, inventory, roles):
 
 # The allowed templates contain no author-provided property values or URLs.
 EFFECTS = {
+    'caption': 'justify-self:start;box-shadow:0 0 0 clamp(10px,1.6vw,24px) var(--dw-surface-panel)!important',
+    'mat': 'box-shadow:0 0 0 6px var(--dw-surface-panel)!important',
+    'swatch': 'background-color:var(--t)!important',
+    'ring': 'background-image:radial-gradient(circle closest-side,var(--dw-surface-panel) 86%,transparent 87%),conic-gradient(var(--dw-chart-cat-1) var(--amount),var(--dw-border-subtle) 0)!important',
     'divider': 'box-shadow:0 0 0 1px var(--dw-focus-outer)!important',
     'author-ink': 'color:var(--ink)!important',
     'no-shadow': 'box-shadow:none!important',
@@ -89,5 +93,14 @@ def compile_profile(binding, profile):
     for name, selectors in profile['effects'].items():
         for sel in selectors:
             emit(sel, EFFECTS[name])
+    # Two original sprites are printed with multiply blending. Recreate the
+    # original paper *inside* the sprite so the changing page cannot tint it.
+    backings = {'sprout': ('.plate', '#fbf8e9'), 'stillwood': ('.spread .b', '#eae5dd')}
+    if key in backings:
+        sel, paper = backings[key]
+        check('.plate' in profile['preserve'], f'Missing artwork protection {key}')
+        target = prefix + ' :where(' + sel + ')'
+        lines.append(target + '{mix-blend-mode:normal!important;background-color:' + paper + '!important}')
+        lines.append(target + '::before{mix-blend-mode:multiply!important}')
     lines.append('}')
     return ('\n'.join(lines)+'\n').encode()

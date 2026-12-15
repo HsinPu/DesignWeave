@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "caseId": "tea-day",
+  "caseVersion": "1.0.0",
+  "source": "f90db9e523458b4e48816a762f7105b763cd06c7dfc8f5b5bb66e83ebd6e5267",
+  "bindingHash": "3dfe8356f0915d6ff7d4a9e14f35ed53a7c16fd99cce56dbb074b73d830f41e2",
+  "phase": "F3",
+  "priority": "tea-brew",
+  "routes": [
+    "home",
+    "leaves",
+    "steep",
+    "journal"
+  ],
+  "states": {
+    "start": "home",
+    "tea-menu": "leaves",
+    "tea-brew": "steep",
+    "tea-notes": "journal"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"leaves\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/leaves",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"steep\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/steep",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"journal\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/journal",
+      "count": 1
+    },
+    {
+      "selector": "#guide",
+      "property": "color",
+      "role": "text.link",
+      "when": "state/tea-brew",
+      "count": 1
+    },
+    {
+      "selector": "#time",
+      "property": "color",
+      "role": "text.link",
+      "when": "route/steep",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    ".plate": "茶園、茶葉及茶器的原作攝影。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ]
+  }
+}

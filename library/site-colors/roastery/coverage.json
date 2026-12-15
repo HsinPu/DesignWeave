@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "caseId": "roastery",
+  "caseVersion": "1.0.0",
+  "source": "99fbf92876193bc0c880b4b0d22af1f678fc4a0da103ede0a308f393784ba655",
+  "bindingHash": "934511c0c1c832b755a15e4fab24f9074032123aa23136d3c361c89fc9520128",
+  "phase": "F3",
+  "priority": "coffee-stock",
+  "routes": [
+    "home",
+    "beans",
+    "supply",
+    "sheet"
+  ],
+  "states": {
+    "start": "home",
+    "coffee-blend": "beans",
+    "coffee-volume": "supply",
+    "coffee-stock": "sheet"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"beans\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/beans",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"supply\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/supply",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"sheet\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/sheet",
+      "count": 1
+    },
+    {
+      "selector": "#order h2",
+      "property": "color",
+      "role": "text.body",
+      "when": "state/coffee-stock",
+      "count": 1
+    },
+    {
+      "selector": "#need",
+      "property": "color",
+      "role": "text.link",
+      "when": "route/supply",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    ".plate": "烘焙與包裝攝影。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]",
+      "#blends [aria-pressed=true]"
+    ]
+  }
+}

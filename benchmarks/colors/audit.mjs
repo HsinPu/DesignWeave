@@ -74,6 +74,8 @@ export function auditBatch({entries,state,protect,tier,inject,profile,target}){
   // and every interactive control. Never silently accept a different value.
   const authored=new Map((profile?.effects['author-ink']||[]).flatMap(sel=>
     elements(sel).filter(visible).map(e=>[e,[getComputedStyle(e).backgroundColor,getComputedStyle(e).color]])))
+  const swatches=new Map((profile?.effects.swatch||[]).flatMap(sel=>
+    elements(sel).filter(visible).map(e=>[e,getComputedStyle(e).backgroundColor])))
   const beforeArt=appearance()
   function cell({id,values:v,mode}){
     const failures=new Set(),manual=new Set(),ignore=new Set()
@@ -120,6 +122,10 @@ export function auditBatch({entries,state,protect,tier,inject,profile,target}){
         if(s.backgroundColor!==paper||s.color!==ink)failures.add(selector(el)+' changed authored ink or paper')
       }
       for(const el of paintNodes){
+        if(swatches.has(el)){
+          if(getComputedStyle(el).backgroundColor!==swatches.get(el)||!el.getAttribute('aria-label'))failures.add('changed color sample or missing name')
+          continue
+        }
         if(authored.has(el))continue
         const s=getComputedStyle(el)
         if(s.backgroundColor!=='rgba(0, 0, 0, 0)'&&!palette.has(s.backgroundColor))failures.add(selector(el)+' unmapped background '+s.backgroundColor)

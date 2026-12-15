@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "caseId": "aerfield",
+  "caseVersion": "1.0.0",
+  "source": "f184acd8abc0c7f34dfd3a3cfb7236197c68362c9f525924dc30277bce300557",
+  "bindingHash": "f518669bd974521e7362a21dee7c060374f532bb673921daab916c999643bb4a",
+  "phase": "F3",
+  "priority": "plan",
+  "routes": [
+    "home",
+    "solutions",
+    "projects",
+    "sea",
+    "hill",
+    "sun",
+    "impact",
+    "estimate",
+    "plan"
+  ],
+  "states": {
+    "start": "home",
+    "sites": "projects",
+    "profile": "hill",
+    "target": "estimate",
+    "plan": "plan"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"solutions\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/solutions",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"projects\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/projects",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"sea\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/sea",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"hill\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/hill",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"sun\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/sun",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"impact\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/impact",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"estimate\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/estimate",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"plan\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/plan",
+      "count": 1
+    },
+    {
+      "selector": "#energy",
+      "property": "color",
+      "role": "text.body",
+      "when": "state/plan",
+      "count": 1
+    },
+    {
+      "selector": ".lead .tag",
+      "property": "color",
+      "role": "text.link",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "#kwh",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "route/estimate",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    "img,.plate": "風機、社區及場址照片的原始影像與裁切。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]",
+      ".tabs button[aria-pressed=true]"
+    ],
+    "caption": [
+      ".lead"
+    ],
+    "mat": [
+      ".hNote"
+    ],
+    "surface": [
+      ".horizon::before"
+    ],
+    "ring": [
+      ".ring"
+    ]
+  }
+}

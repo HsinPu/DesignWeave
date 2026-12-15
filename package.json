@@ -1,6 +1,6 @@
 {
   "name": "designweave",
-  "version": "1.21.0",
+  "version": "1.22.0",
   "private": true,
   "type": "module",
   "description": "Frontend design skill and reproducible browser checks",
@@ -37,6 +37,8 @@
     "colors:preview": "python tools/color_preview.py",
     "test:colors": "node tests/color-preview.mjs",
     "colors:matrix": "node benchmarks/colors/site-matrix.mjs",
+    "colors:report": "python tools/site_report.py --write",
+    "check:site-report": "python tools/site_report.py",
     "colors:captures": "node benchmarks/colors/site-captures.mjs",
     "colors:promote": "node tools/promote-sites.mjs",
     "test:site-navigation": "node tests/site-navigation.mjs",

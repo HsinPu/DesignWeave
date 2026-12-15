@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "caseId": "parade",
+  "caseVersion": "1.0.0",
+  "source": "822495e3df9407de70db5e91260b4fcf848abb14c6f448f3108fa3c96a77f6a3",
+  "bindingHash": "52bd42dad70c56a334541cce64da56a9811d5c766d9d06c25bfd7e41b019805e",
+  "phase": "F3",
+  "priority": "port-letter",
+  "routes": [
+    "home",
+    "spots",
+    "visit",
+    "book"
+  ],
+  "states": {
+    "start": "home",
+    "port-walk": "spots",
+    "port-stamp": "visit",
+    "port-letter": "book"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"spots\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/spots",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"visit\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/visit",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"book\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/book",
+      "count": 1
+    },
+    {
+      "selector": "#letter",
+      "property": "color",
+      "role": "text.link",
+      "when": "state/port-letter",
+      "count": 1
+    },
+    {
+      "selector": "#seals b",
+      "property": "color",
+      "role": "text.muted",
+      "when": "route/book",
+      "count": "positive"
+    }
+  ],
+  "preserve": {
+    ".plate": "港口插畫與明信片。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "surface": [
+      "body"
+    ],
+    "elevation": [
+      ".paper,.post"
+    ],
+    "legible": [
+      "#seals b"
+    ]
+  }
+}

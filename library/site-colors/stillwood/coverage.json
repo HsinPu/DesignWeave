@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "caseId": "stillwood",
+  "caseVersion": "1.0.0",
+  "source": "9ec23b0a86b90d6459cc4f462041669cc7a51bd564c08c7af849ee492bbd1a19",
+  "bindingHash": "81b85f3fc8cd13691b3cf640789e218092b7ec5c288c592fd25335ad876c1986",
+  "phase": "F3",
+  "priority": "wood-tone",
+  "routes": [
+    "home",
+    "build",
+    "size",
+    "list"
+  ],
+  "states": {
+    "start": "home",
+    "wood-tone": "build",
+    "chair-list": "list",
+    "chair-width": "size"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"build\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/build",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"size\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/size",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"list\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/list",
+      "count": 1
+    },
+    {
+      "selector": "#finish",
+      "property": "color",
+      "role": "text.link",
+      "when": "state/wood-tone",
+      "count": 1
+    },
+    {
+      "selector": ".grid svg text",
+      "property": "fill",
+      "role": "text.body",
+      "when": "route/size",
+      "count": "positive"
+    }
+  ],
+  "preserve": {
+    ".plate": "弧木椅及選用材質原色。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "keyline": [
+      "#set button[aria-pressed=true]"
+    ]
+  }
+}

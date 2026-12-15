@@ -4,9 +4,9 @@
   "paletteHash": "bd852cec78c9c65d4c254ee9642cfc6965718200a1edb27b759406f7b7bd292b",
   "engineVersion": "1.0.0",
   "catalogVersion": "1.4.0",
-  "runtime": "8dcf52dffb5b22a6b23a00e7bc0c55b6166f739371c98fd42b8041612065456f",
-  "runner": "4b943d671e9dc6dc73c26102f21d5257805d4edd7691cb7fe9b715f1ae9eeb71",
-  "digest": "c2aba1685c44fed0785ebe5318b6d9f63b138cf0646ef44b83f9c5ab5ecd12e4",
+  "runtime": "76cfe080467df9416f7c51a22da33da579a6b583ee0c874b75ccc2ec07eee5e1",
+  "runner": "cfbe721f14d2d76d6189a7ee3dd47282bb9181884472b4e337cf8e2b2f9bcd74",
+  "digest": "2773ccfa837cc8215c4f9cce474f82aca9baeef40745e385726b8f7786d7bb04",
   "environment": {
     "chromium": "156.0.8078.4",
     "platform": "win32",
@@ -26,38 +26,83 @@
     ]
   },
   "coverage": {
-    "full": 22,
-    "partial": 59,
-    "routes": 103,
-    "states": 112
+    "full": 36,
+    "partial": 45,
+    "routes": 184,
+    "states": 173
   },
   "possible": 371040,
-  "untested": 267840,
+  "untested": 199680,
   "stats": {
-    "total": 103200,
-    "passed": 102960,
+    "total": 171360,
+    "passed": 171120,
     "blocked": 240,
     "failed": 0,
     "manual": 0,
-    "pairs": 3520080
+    "pairs": 4775520
   },
   "route": {
-    "total": 49440,
-    "passed": 49440,
+    "total": 88320,
+    "passed": 88320,
     "blocked": 0,
     "failed": 0,
     "manual": 0,
-    "pairs": 1313280
+    "pairs": 2019840
   },
   "state": {
-    "total": 53760,
-    "passed": 53520,
+    "total": 83040,
+    "passed": 82800,
     "blocked": 240,
     "failed": 0,
     "manual": 0,
-    "pairs": 2206800
+    "pairs": 2755680
   },
   "detail": [
+    {
+      "id": "aerfield",
+      "version": "1.0.0",
+      "source": "f184acd8abc0c7f34dfd3a3cfb7236197c68362c9f525924dc30277bce300557",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "f518669bd974521e7362a21dee7c060374f532bb673921daab916c999643bb4a",
+      "coverageHash": "a4d0ab417140de739119ee6579a01e8938d6b54f29e6c84649019cb13a01fcf2",
+      "states": [
+        "start",
+        "sites",
+        "profile",
+        "target",
+        "plan"
+      ],
+      "scope": "企業首頁、發電案場、社區、用電試算與已儲存提案。攝影原貌及比例資料固定。",
+      "routes": [
+        "home",
+        "solutions",
+        "projects",
+        "sea",
+        "hill",
+        "sun",
+        "impact",
+        "estimate",
+        "plan"
+      ],
+      "phase": "F3",
+      "excludedModes": [],
+      "route": {
+        "total": 4320,
+        "passed": 4320,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 75840
+      },
+      "state": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 48000
+      }
+    },
     {
       "id": "beacon",
       "version": "1.0.0",
@@ -340,6 +385,45 @@
       }
     },
     {
+      "id": "drift",
+      "version": "1.0.0",
+      "source": "fdef2b615980d21d8f9e7cfa68db5bff3d35db8441813bcd0d4eefe7720a6d9f",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "ab4931dbb7c2bd7e2a6bc0d1d55e349cd5a4706dccd5ba1250867aa41a54dd11",
+      "coverageHash": "f4247b5ee18342990f25dd0157204e1cbfa744934152cce5bf0ab5b71f42a248",
+      "states": [
+        "start",
+        "sole-layer",
+        "sole-fit",
+        "sole-list"
+      ],
+      "scope": "跑鞋首頁、結構標記、試穿量測與推薦清單。鞋款與註記位置不改動。",
+      "routes": [
+        "home",
+        "build",
+        "fit",
+        "tryon"
+      ],
+      "phase": "F3",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 31200
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 31680
+      }
+    },
+    {
       "id": "filters",
       "version": "1.1.0",
       "source": "0a97cfe128333ae2253b5f9764c47dffb7adc8b4c2778064e95f3ceb9efa6e9c",
@@ -481,6 +565,51 @@
         "failed": 0,
         "manual": 0,
         "pairs": 94560
+      }
+    },
+    {
+      "id": "forma",
+      "version": "1.0.1",
+      "source": "a010fb32e389ffc1d7e703325bcc36e202f08cb0dc99a24fc1f60b5340d63e9c",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "3b6c8a5497665be2bdfa51a4b2b1a436b75b4710ada183a6793406f38e4f7ca4",
+      "coverageHash": "9afa9a8b739feadc6ed4569a06a59d51ade2c7f35ebf74c1dd31470762a750ed",
+      "states": [
+        "start",
+        "results",
+        "detail",
+        "invalid",
+        "review"
+      ],
+      "scope": "首頁作品、分類、專案內頁、事務所、流程與委託需求單。保留作品參考及攝影。",
+      "routes": [
+        "home",
+        "works",
+        "house",
+        "library",
+        "roastery",
+        "practice",
+        "process",
+        "brief",
+        "summary"
+      ],
+      "phase": "F3",
+      "excludedModes": [],
+      "route": {
+        "total": 4320,
+        "passed": 4320,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 88560
+      },
+      "state": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 49680
       }
     },
     {
@@ -642,6 +771,51 @@
       }
     },
     {
+      "id": "hushform",
+      "version": "1.0.0",
+      "source": "d4dfbfa79375bd51f8e26ff378fe84b3f0ae971c827cbe126a4dccff1a821eef",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "378111a330f33ac50dceecf4e81e29ee7aa451bb9040493b0a64e06d202de685",
+      "coverageHash": "a215b971a8f76ef94d5ec110021c7732013048e41b2c4bc119f0f8e75bf93e18",
+      "states": [
+        "start",
+        "range",
+        "model",
+        "compare",
+        "quote"
+      ],
+      "scope": "工作艙型錄、選購、動態產品頁、並排比較、服務與報價。圖片、尺寸和計價方式保留。",
+      "routes": [
+        "home",
+        "range",
+        "solo",
+        "duo",
+        "team",
+        "compare",
+        "design",
+        "service",
+        "quote"
+      ],
+      "phase": "F3",
+      "excludedModes": [],
+      "route": {
+        "total": 4320,
+        "passed": 4320,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 92880
+      },
+      "state": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 62640
+      }
+    },
+    {
       "id": "keyring",
       "version": "1.0.1",
       "source": "599f07f7edc899ec8162c9c775cbd81c8928f21ba185d49d025b1ffc993b6398",
@@ -679,6 +853,130 @@
         "failed": 0,
         "manual": 0,
         "pairs": 31680
+      }
+    },
+    {
+      "id": "lenslab",
+      "version": "1.0.1",
+      "source": "e80bb22b8011789a6fc5ac79a01d12d22ac9c1f2bea55eeb60dd696c3710f8d7",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "bdb4516c83fd483dc4f747124efd29197e5d3e2f4d568aa4a46d6cddb6596a95",
+      "coverageHash": "43cfea5e262ecf2fa3f8165424ed479963251fa2ad8533f27212dbcef09e27b4",
+      "states": [
+        "start",
+        "lens-layers",
+        "select-optics",
+        "lens-sample"
+      ],
+      "scope": "企業首頁、互動鏡片、設備選型、規格表和索樣。五層鏡片沿用原作，光路與說明另外對照。",
+      "routes": [
+        "home",
+        "selector",
+        "sheet",
+        "sample"
+      ],
+      "phase": "F3",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 33120
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 36000
+      }
+    },
+    {
+      "id": "loopmill",
+      "version": "1.0.0",
+      "source": "abd5c201f0c5df586baad1f5d532aace07ee9a15388f90790a120f1ff4c0f0ef",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "36363c19b916a2ee8570eb25a488d398ca42674c81453f902d53d0470138d1a2",
+      "coverageHash": "a6a7a9d57409b676c93096cf9f80716f52e2772ab27311bd97bfdb0b0a6889ed",
+      "states": [
+        "start",
+        "material-view",
+        "material-kit",
+        "material-remove"
+      ],
+      "scope": "材料品牌、板材色卡、製程與樣盒。保留選材圓點和三種材質樣本。",
+      "routes": [
+        "home",
+        "chips",
+        "process",
+        "kit"
+      ],
+      "phase": "F3",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 30720
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 32640
+      }
+    },
+    {
+      "id": "margin",
+      "version": "1.0.0",
+      "source": "e4e937d053bedd50b265eed41dd00d503a659e197e11488abdba973e7ae01a9a",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "50ee085109e96e1d14799396394b92cb6d0868f2cf1b2cc8c2201452d1471562",
+      "coverageHash": "b00593d0993c4f45bb447d14daf5ccf25e114bff9b4ccde5ab2d7207cd2c506a",
+      "states": [
+        "start",
+        "stories",
+        "case-study",
+        "agenda",
+        "brief"
+      ],
+      "scope": "文章封面、案例、方法、活動報名與議程。以文字和控制狀態保留容量限制。",
+      "routes": [
+        "home",
+        "work",
+        "market",
+        "mill",
+        "hotel",
+        "practice",
+        "notes",
+        "about",
+        "workshop",
+        "brief"
+      ],
+      "phase": "F3",
+      "excludedModes": [],
+      "route": {
+        "total": 4800,
+        "passed": 4800,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 83040
+      },
+      "state": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 45120
       }
     },
     {
@@ -761,6 +1059,89 @@
         "failed": 0,
         "manual": 0,
         "pairs": 82560
+      }
+    },
+    {
+      "id": "paper-isle",
+      "version": "1.0.0",
+      "source": "c28d5c1419ee0a3628308bb9b60bae6a8fa31742b8702dd88ce97a47212d1bea",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "1f8454369cdab238515222559d6ccb41ecc380c6b6806cea51887ccd571127e9",
+      "coverageHash": "37e9fc58fd1903b4c6225f6f209489965083f2da13803fa6d97decf4d7926128",
+      "states": [
+        "start",
+        "results",
+        "reading",
+        "shelf",
+        "event"
+      ],
+      "scope": "選書、搜尋、短篇閱讀、書架與活動。書封插畫和頁碼保留，預覽不寫入原作書架。",
+      "routes": [
+        "home",
+        "books",
+        "ferry",
+        "cat",
+        "bike",
+        "shelf",
+        "events",
+        "about"
+      ],
+      "phase": "F3",
+      "excludedModes": [],
+      "route": {
+        "total": 3840,
+        "passed": 3840,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 90240
+      },
+      "state": {
+        "total": 2400,
+        "passed": 2400,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 54960
+      }
+    },
+    {
+      "id": "parade",
+      "version": "1.0.0",
+      "source": "822495e3df9407de70db5e91260b4fcf848abb14c6f448f3108fa3c96a77f6a3",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "52bd42dad70c56a334541cce64da56a9811d5c766d9d06c25bfd7e41b019805e",
+      "coverageHash": "568b5fb2f8c87d31582ff6a039237172e2a772e8dda9ceb45c36f7054d83ee8b",
+      "states": [
+        "start",
+        "port-walk",
+        "port-stamp",
+        "port-letter"
+      ],
+      "scope": "小鎮地圖、景點、遊記和集章。保留地方插畫、集章圖案與解鎖紀錄。",
+      "routes": [
+        "home",
+        "spots",
+        "visit",
+        "book"
+      ],
+      "phase": "F3",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 26880
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 27840
       }
     },
     {
@@ -927,6 +1308,45 @@
       }
     },
     {
+      "id": "roastery",
+      "version": "1.0.0",
+      "source": "99fbf92876193bc0c880b4b0d22af1f678fc4a0da103ede0a308f393784ba655",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "934511c0c1c832b755a15e4fab24f9074032123aa23136d3c361c89fc9520128",
+      "coverageHash": "0ead6c3587f8737a32f3300e14b549ad1fa5fe7d4c897d441543056ae469edfb",
+      "states": [
+        "start",
+        "coffee-blend",
+        "coffee-volume",
+        "coffee-stock"
+      ],
+      "scope": "烘焙首頁、配方、杯數換算與備貨單。產品影像及份量不變。",
+      "routes": [
+        "home",
+        "beans",
+        "supply",
+        "sheet"
+      ],
+      "phase": "F3",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 29280
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 30720
+      }
+    },
+    {
       "id": "signal",
       "version": "1.0.0",
       "source": "55bc672684b25353999dd4b7a38b0ca8309143eb49bbfbfc86e88ffbc32d2399",
@@ -966,6 +1386,162 @@
         "failed": 0,
         "manual": 0,
         "pairs": 61440
+      }
+    },
+    {
+      "id": "sprout",
+      "version": "1.0.0",
+      "source": "514cb3e60c1206e38c5b09d2519926c6df433b0033f48951eec2fcc9246faf1a",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "bec884b5552de9a3aa073d0fc7fc67f76bae1715b27015fcc1e60426470fcba2",
+      "coverageHash": "7a869dca2eb5c79609c7af439f076fd1577bcfd6f9774dd9fc85251a2a416fa7",
+      "states": [
+        "start",
+        "seed-types",
+        "seed-pouch",
+        "seed-slip"
+      ],
+      "scope": "種子社、品種篩選、交換紙袋與列印憑條。保留植物版畫與選用品種。",
+      "routes": [
+        "home",
+        "flora",
+        "pouch",
+        "slip"
+      ],
+      "phase": "F3",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 34080
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 33600
+      }
+    },
+    {
+      "id": "stillwood",
+      "version": "1.0.0",
+      "source": "9ec23b0a86b90d6459cc4f462041669cc7a51bd564c08c7af849ee492bbd1a19",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "81b85f3fc8cd13691b3cf640789e218092b7ec5c288c592fd25335ad876c1986",
+      "coverageHash": "cfa7379c07d408da743ac92973d3961160da8cfb5e77dee7d05e100efe81a458",
+      "states": [
+        "start",
+        "wood-tone",
+        "chair-list",
+        "chair-width"
+      ],
+      "scope": "木作目錄、選材、尺寸圖、淨寬量測及清單。保留所選木色與木紋。",
+      "routes": [
+        "home",
+        "build",
+        "size",
+        "list"
+      ],
+      "phase": "F3",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 29760
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 30720
+      }
+    },
+    {
+      "id": "strataworks",
+      "version": "1.0.1",
+      "source": "930593a87e5512a7e6ae756404d064cc2c1881247ffcff9121640dc180d03c82",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "e80de4de3628c075f8e31e14c7f99bfdd87a6bc7b772e84ad41fe3cf6ddf9cae",
+      "coverageHash": "6c68a5713f987c0334330825a3ca8f56288a09ba96670efecdb34b5e4d2d0cd1",
+      "states": [
+        "start",
+        "construction-tour",
+        "civic-work",
+        "civic-brief"
+      ],
+      "scope": "工程首頁、領域篩選、作品與合作摘要。保留建築圖像和取景。",
+      "routes": [
+        "home",
+        "projects",
+        "field",
+        "brief"
+      ],
+      "phase": "F3",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 29280
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 33600
+      }
+    },
+    {
+      "id": "tea-day",
+      "version": "1.0.0",
+      "source": "f90db9e523458b4e48816a762f7105b763cd06c7dfc8f5b5bb66e83ebd6e5267",
+      "bindingVersion": "1.1.0",
+      "bindingHash": "3dfe8356f0915d6ff7d4a9e14f35ed53a7c16fd99cce56dbb074b73d830f41e2",
+      "coverageHash": "82896b4717d1054696937ce2e978fb6f757b2387179c7d36a6bb1376a308aa4e",
+      "states": [
+        "start",
+        "tea-menu",
+        "tea-brew",
+        "tea-notes"
+      ],
+      "scope": "茶園、茶品、各沖次計時與筆記。茶葉攝影和目前進度不變。",
+      "routes": [
+        "home",
+        "leaves",
+        "steep",
+        "journal"
+      ],
+      "phase": "F3",
+      "excludedModes": [],
+      "route": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 31680
+      },
+      "state": {
+        "total": 1920,
+        "passed": 1920,
+        "blocked": 0,
+        "failed": 0,
+        "manual": 0,
+        "pairs": 31680
       }
     }
   ]

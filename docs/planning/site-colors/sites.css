@@ -58,6 +58,9 @@
 .description h3 a {text-decoration:none; color:var(--ink)}
 .description h3 a:hover {text-decoration:underline}
 .description p+p {margin-top:7px}
+.description .score {background:#ecfaf6; color:#124c41; border-left:3px solid #247864; padding:9px 13px; font-size:15px; margin:9px 0}
+.description .score a {white-space:nowrap}
+.reference-list [data-score] {color:#155a4d}
 .description .missing {color:#155a4d; font-size:15px}
 .inventory {margin-top:14px; border-top:1px solid var(--line)}
 .inventory summary {padding:10px 0 2px; cursor:pointer; font-weight:bold; color:var(--blue)}

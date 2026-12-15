@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "caseId": "hushform",
+  "caseVersion": "1.0.0",
+  "source": "d4dfbfa79375bd51f8e26ff378fe84b3f0ae971c827cbe126a4dccff1a821eef",
+  "bindingHash": "378111a330f33ac50dceecf4e81e29ee7aa451bb9040493b0a64e06d202de685",
+  "phase": "F3",
+  "priority": "compare",
+  "routes": [
+    "home",
+    "range",
+    "solo",
+    "duo",
+    "team",
+    "compare",
+    "design",
+    "service",
+    "quote"
+  ],
+  "states": {
+    "start": "home",
+    "range": "range",
+    "model": "duo",
+    "compare": "compare",
+    "quote": "quote"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"range\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/range",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"solo\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/solo",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"duo\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/duo",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"team\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/team",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"compare\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/compare",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"design\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/design",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"service\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/service",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"quote\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/quote",
+      "count": 1
+    },
+    {
+      "selector": "#badge",
+      "property": "color",
+      "role": "action.on-fill",
+      "when": "state/compare",
+      "count": 1
+    },
+    {
+      "selector": "#due",
+      "property": "color",
+      "role": "text.body",
+      "when": "state/quote",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    "img,.plate": "工作艙成品照、內部細節與角度。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ]
+  }
+}

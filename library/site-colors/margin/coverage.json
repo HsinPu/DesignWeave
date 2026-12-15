@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "caseId": "margin",
+  "caseVersion": "1.0.0",
+  "source": "e4e937d053bedd50b265eed41dd00d503a659e197e11488abdba973e7ae01a9a",
+  "bindingHash": "50ee085109e96e1d14799396394b92cb6d0868f2cf1b2cc8c2201452d1471562",
+  "phase": "F3",
+  "priority": "agenda",
+  "routes": [
+    "home",
+    "work",
+    "market",
+    "mill",
+    "hotel",
+    "practice",
+    "notes",
+    "about",
+    "workshop",
+    "brief"
+  ],
+  "states": {
+    "start": "home",
+    "stories": "work",
+    "case-study": "mill",
+    "agenda": "workshop",
+    "brief": "brief"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"work\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/work",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"market\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/market",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"mill\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/mill",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"hotel\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/hotel",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"practice\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/practice",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"notes\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/notes",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"about\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/about",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"workshop\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/workshop",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"brief\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/brief",
+      "count": 1
+    },
+    {
+      "selector": "[name=slot]:disabled",
+      "property": "accentColor",
+      "role": "action.fill",
+      "when": "state/agenda",
+      "count": "positive"
+    },
+    {
+      "selector": ".cover .label",
+      "property": "color",
+      "role": "text.link",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    "img,.plate": "原作工作坊攝影、案例配圖。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ]
+  }
+}

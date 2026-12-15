@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "caseId": "lenslab",
+  "caseVersion": "1.0.1",
+  "source": "e80bb22b8011789a6fc5ac79a01d12d22ac9c1f2bea55eeb60dd696c3710f8d7",
+  "bindingHash": "bdb4516c83fd483dc4f747124efd29197e5d3e2f4d568aa4a46d6cddb6596a95",
+  "phase": "F3",
+  "priority": "lens-layers",
+  "routes": [
+    "home",
+    "selector",
+    "sheet",
+    "sample"
+  ],
+  "states": {
+    "start": "home",
+    "lens-layers": "home",
+    "select-optics": "selector",
+    "lens-sample": "sample"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"selector\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/selector",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"sheet\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/sheet",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"sample\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/sample",
+      "count": 1
+    },
+    {
+      "selector": "#expand",
+      "property": "color",
+      "role": "text.link",
+      "when": "state/lens-layers",
+      "count": 1
+    },
+    {
+      "selector": "#lens > g > path:last-of-type",
+      "property": "stroke",
+      "role": "text.link",
+      "when": "route/home",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    "#lens [data-layer]": "保留鏡片各層的玻璃材質、反光和幾何。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ],
+    "surface": [
+      ".hero"
+    ]
+  }
+}

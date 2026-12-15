@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "caseId": "forma",
+  "caseVersion": "1.0.1",
+  "source": "a010fb32e389ffc1d7e703325bcc36e202f08cb0dc99a24fc1f60b5340d63e9c",
+  "bindingHash": "3b6c8a5497665be2bdfa51a4b2b1a436b75b4710ada183a6793406f38e4f7ca4",
+  "phase": "F3",
+  "priority": "invalid",
+  "routes": [
+    "home",
+    "works",
+    "house",
+    "library",
+    "roastery",
+    "practice",
+    "process",
+    "brief",
+    "summary"
+  ],
+  "states": {
+    "start": "home",
+    "results": "works",
+    "detail": "library",
+    "invalid": "brief",
+    "review": "summary"
+  },
+  "checks": [
+    {
+      "selector": "body",
+      "property": "backgroundColor",
+      "role": "surface.page",
+      "when": "always",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"home\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/home",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"works\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/works",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"house\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/house",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"library\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/library",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"roastery\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/roastery",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"practice\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/practice",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"process\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/process",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"brief\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/brief",
+      "count": 1
+    },
+    {
+      "selector": "[data-page=\"summary\"]",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/summary",
+      "count": 1
+    },
+    {
+      "selector": "#request",
+      "property": "backgroundColor",
+      "role": "surface.panel",
+      "when": "state/invalid",
+      "count": 1
+    },
+    {
+      "selector": "#request",
+      "property": "color",
+      "role": "text.body",
+      "when": "route/brief",
+      "count": 1
+    }
+  ],
+  "preserve": {
+    "img,.plate": "建築及室內作品原圖和裁切。"
+  },
+  "effects": {
+    "active": [
+      "[data-nav] a[aria-current]"
+    ]
+  }
+}
