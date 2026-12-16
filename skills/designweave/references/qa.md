@@ -26,3 +26,11 @@
 - 量測可見文字，依[大型文字定義與未捨入比值](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)判斷。約定必辨識的圖形，在 design.graphics 列出 id、selector、property，如 borderTopColor 或 backgroundColor，需核對真正的相鄰顏色。漸層、圖像、混色與重疊不明時檢視原圖，不憑抗鋸齒邊緣判定。輸入值、預留字、Canvas、圖表與影片另驗。
 - design.locked 列出不能改色的選擇器。遇到衝突先找可改的背景或文字角色。design.fonts 只列需由網頁載入的字型，design.lineHeight 是預先同意的行高倍數。
 - design.components 每項指定 id、selector 及 properties，例如 `["borderRadius","borderTopWidth","fontWeight"]`。只比較同主題、尺寸、狀態及裝置條件的元件。沒有對照物時列未驗證。規格例外要有核准來源。
+
+## 實測與重播
+
+`node SKILL/scripts/qa.mjs run RUN/plan.json RUN/baseline --root SITE --driver PROJECT` 只寫入全新證據目錄。另測副本時換輸出、root，附加 `--baseline RUN/baseline`。編譯副本另給 `--origin http://127.0.0.1:PORT`，不能重用原站連接埠。檢查 receipt、inputs、observations、images 與 checks。0 表示本次觀察未見失敗或缺項，1 有失敗，2 缺測或輸入錯誤。
+
+- 指定真實目標時，在 task 加上 `"target":{"group":"section","label":"db-02","role":"button","name":"接手","at":1}`。at 是從 1 起算的 click 步驟。用完整可見識別文字和角色名稱唯一定位，另跑 Tab 加 Enter（可指定 keys 為 Space）。分散在多個文字節點或特殊繪製的標記需人工確認。無法辨識即停止該路徑，不按列序猜。
+- 在 check.steps 查核結果和不應變更的對象，check.cases 中該案的 events 列出自訂事件的完整預期序列。task.feedback 用 selector、text 比對畫面回饋。交換資料、重複提交、取消及重試各設案例，測試中要等到應用程式明確完成。跨頁持久化需另查儲存結果。保護頁用 protect 或 protectWidths，從原站基準保留各階段畫面與控制項量測。
+- 無法提供去識別頁面時，優先改用合成資料。`data: "masked"` 要列 masks 選擇器，僅供受限本機觀察，不執行會保留無遮蔽截圖的原檢查器，也不能完成驗收。限制保留期間、逐張檢查遮蔽是否完整。任何後端都要先確保測試 GET 無副作用。

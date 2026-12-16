@@ -91,7 +91,8 @@ export async function inspectLayout(page,plan){
 export async function inspectPoint(env,collect){
   return withPage(env,async ctx=>{
     const {page}=ctx,{point,plan}=env
-    await advance(ctx,point.stage.after)
+    try{await advance(ctx,point.stage.after)}
+    catch{ctx.gaps.add('incomplete-step')}
     await ctx.ready(point.stage.ready)
     const record=await inspectLayout(page,plan)
     if(collect)await collect(record,ctx)
