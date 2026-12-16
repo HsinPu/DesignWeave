@@ -20,3 +20,9 @@
 - 在 `design.gap` 指定已同意的同組淨距。未指定時 8 CSS px 只是建議，44 px 增強目標也不單獨阻擋。量的是控制項與鄰近目標，包含斜角，詳見 [W3C 目標大小](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)。
 - `design.exceptions` 可逐項列出 id、rule、selector、reason、reference，記錄等效操作、行內連結等有依據的例外。裁切、代理點擊、複雜形狀、特殊焦點或嵌入內容無法確認就人工檢查。九點取樣無法證明整個形狀皆可按。
 - zoom 對當前文字設兩倍計算字級，spacing 一起覆寫[文字間距](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html)。另用真實瀏覽器縮放及輔助技術查核。Tab 觀察可能引發失焦驗證，使用隔離重播。不要用縮字、隱藏或裁切修正。
+
+## 色彩與共用元件
+
+- 量測可見文字，依[大型文字定義與未捨入比值](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)判斷。約定必辨識的圖形，在 design.graphics 列出 id、selector、property，如 borderTopColor 或 backgroundColor，需核對真正的相鄰顏色。漸層、圖像、混色與重疊不明時檢視原圖，不憑抗鋸齒邊緣判定。輸入值、預留字、Canvas、圖表與影片另驗。
+- design.locked 列出不能改色的選擇器。遇到衝突先找可改的背景或文字角色。design.fonts 只列需由網頁載入的字型，design.lineHeight 是預先同意的行高倍數。
+- design.components 每項指定 id、selector 及 properties，例如 `["borderRadius","borderTopWidth","fontWeight"]`。只比較同主題、尺寸、狀態及裝置條件的元件。沒有對照物時列未驗證。規格例外要有核准來源。
