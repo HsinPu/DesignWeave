@@ -19,7 +19,7 @@ async function directory(path,create=false) {
   requireOk(info?.isDirectory()&&!info.isSymbolicLink(),'Expected a real directory: '+path)
 }
 function fileAllowed(name) {
-  return /^(SKILL\.md|LICENSE|agents\/openai\.yaml|scripts\/[a-z0-9-]+\.mjs|references\/[a-z0-9-]+\.md|assets\/[a-z0-9-]+\.json)$/.test(name)
+  return name==='assets/qa-report.css'||/^(SKILL\.md|LICENSE|agents\/openai\.yaml|scripts\/[a-z0-9-]+\.mjs|references\/[a-z0-9-]+\.md|assets\/[a-z0-9-]+\.json)$/.test(name)
 }
 async function readText(file) {
   const info=await stat(file)

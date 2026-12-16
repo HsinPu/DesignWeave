@@ -117,7 +117,7 @@ test('offline planning pages: local links, section navigation and responsive tab
       await page.goto(url.href)
       if(name.startsWith('qa/')){
         assert.equal(await page.locator('aside nav [aria-current=page]').getAttribute('href'),name.split('/')[1]+'.html')
-        assert.equal(await page.locator('.status b').innerText(),'Q0–Q9 · 規劃中')
+        assert.equal(await page.locator('.status b').innerText(),'Q0–Q9 · 已實作')
         assert.equal(await page.locator('script').count(),0)
         if(name==='qa/index')await checkQualityPreview(page)
         if(name==='qa/rules'){

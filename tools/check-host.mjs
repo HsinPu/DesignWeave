@@ -38,6 +38,8 @@ async function discover(dest,expected) {
         if(expected) {
           assert.ok(found[0].enabled)
           assert.equal(found[0].scope,'repo')
+          assert.match(found[0].description,/Design QA/)
+          assert.match(found[0].description,/設計品質檢查/)
           assert.match(found[0].description,/color palettes/)
           assert.match(found[0].description,/配色查詢/)
           assert.match(found[0].description,/HTML web specs/)
@@ -71,6 +73,10 @@ try {
   }
   await discover(target,true)
   const requests=await probe(options,target)
+  const {staticTrial,compiledTrial}=await import('../benchmarks/qa/installed.mjs')
+  const qa={static:await staticTrial(project,target)}
+  if(react)qa.compiled=await compiledTrial(project,target)
+  console.log('Installed Design QA:',qa)
   const spec=(...args)=>JSON.parse(execFileSync(process.execPath,[join(target,'scripts','spec.mjs'),...args],{...options,encoding:'utf8'}))
   assert.equal(spec('list').length,8)
   assert.equal(spec('list','驗收')[0].id,'SP-07')
@@ -151,7 +157,7 @@ try {
   assert.equal(report.cases.length,12)
   const record={version,cli,node:process.version,platform:process.platform,
     scope:'Codex CLI in isolated project. Fixed localhost response, no inference. Verify only the complete Markdown body sent on the first request. Later selection is unknown.',
-    requests,react,modes,search:true,colors:{exact:found.id,scope,brandLock:true,missingStateRejected:true},caseLookup:picks.access,preview:true,chromium:report.browser,browserChecks:report.cases.length,
+    requests,qa,react,modes,search:true,colors:{exact:found.id,scope,brandLock:true,missingStateRejected:true},caseLookup:picks.access,preview:true,chromium:report.browser,browserChecks:report.cases.length,
     specs:{layouts:8,authoring:true,pinnedState:'beacon:host-ack',detectedGap:'FR-1'},
     removed:true,retained:['DESIGN.md','final/report.json','docs/spec/data/spec.json']}
   const file=join('.artifacts',basename(home)+'.json')

@@ -1,0 +1,83 @@
+[
+  {
+    "id": "beacon",
+    "source": "6aa6bcb3c1253735149cb82c0c979dc43ab0b27024cbc8c8dd87fa5e430f6d71",
+    "browser": "156.0.8078.4",
+    "replay": "passed",
+    "required": 2,
+    "passed": 2,
+    "status": "unverified",
+    "counts": {
+      "passed": 22,
+      "failed": 0,
+      "pending": 0,
+      "unverified": 4,
+      "stale": 0,
+      "excluded": 0
+    },
+    "rules": [
+      "COL-01"
+    ]
+  },
+  {
+    "id": "keyring",
+    "source": "d414788d69bc4cdcbf37f7e8bbdd537527e345ac6484bcaf2bea5d2ded226928",
+    "browser": "156.0.8078.4",
+    "replay": "passed",
+    "required": 2,
+    "passed": 2,
+    "status": "unverified",
+    "counts": {
+      "passed": 22,
+      "failed": 0,
+      "pending": 0,
+      "unverified": 4,
+      "stale": 0,
+      "excluded": 0
+    },
+    "rules": [
+      "COL-01"
+    ]
+  },
+  {
+    "id": "claims",
+    "source": "1b2826b033c68127e6d965280ab56fdf95e7919e6d8b5741bc89d6ebfd84f2f1",
+    "browser": "156.0.8078.4",
+    "replay": "passed",
+    "required": 2,
+    "passed": 2,
+    "status": "unverified",
+    "counts": {
+      "passed": 22,
+      "failed": 0,
+      "pending": 0,
+      "unverified": 4,
+      "stale": 0,
+      "excluded": 0
+    },
+    "rules": [
+      "COL-01"
+    ]
+  },
+  {
+    "id": "cutline",
+    "source": "5a2d40613718c25b4a632c98950ae059124222eb886a15df77533cd3e6034604",
+    "browser": "156.0.8078.4",
+    "replay": "passed",
+    "required": 2,
+    "passed": 2,
+    "status": "unverified",
+    "counts": {
+      "passed": 21,
+      "failed": 0,
+      "pending": 0,
+      "unverified": 5,
+      "stale": 0,
+      "excluded": 0
+    },
+    "rules": [
+      "COL-01",
+      "TYP-01"
+    ]
+  }
+]

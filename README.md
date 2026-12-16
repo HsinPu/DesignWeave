@@ -4,13 +4,25 @@
 
 DesignWeave is a frontend design skill for coding assistants. Use it to redesign existing sites, write offline HTML specs, build interfaces within your design system, reproduce interaction bugs, check for regressions, review an interface without editing it, and maintain project rules in `DESIGN.md`.
 
-**1.54.0** · [MIT](LICENSE) · [Changelog](CHANGELOG.md) · [Research](docs/research/README.md) · [Architecture](docs/planning/index.html) · [Case library](docs/planning/cases/index.html) · [Color system](docs/planning/colors/index.html) · [Full-site color plan](docs/planning/site-colors/index.html) · [Coverage by site](docs/planning/site-colors/coverage.html) · [Web spec plan](docs/planning/spec/index.html) · [Existing-site redesign](docs/planning/redesign/index.html) · [Design QA proposal](docs/planning/qa/index.html)
+**1.55.0** · [MIT](LICENSE) · [Changelog](CHANGELOG.md) · [Research](docs/research/README.md) · [Architecture](docs/planning/index.html) · [Case library](docs/planning/cases/index.html) · [Color system](docs/planning/colors/index.html) · [Full-site color plan](docs/planning/site-colors/index.html) · [Coverage by site](docs/planning/site-colors/coverage.html) · [Web spec plan](docs/planning/spec/index.html) · [Existing-site redesign](docs/planning/redesign/index.html) · [Design QA](docs/planning/qa/index.html)
 
 [Install the skill](#quick-start) · [Redesign a site](#redesign-an-existing-site) · [Web specs](#web-specs) · [Browse the sites](#browse-the-sites) · [Search offline](#find-design-cases-offline) · [Build and test](#development-and-verification)
 
 ## Design QA
 
-[Design QA](skills/designweave/references/qa.md) checks layout, color, controls, keyboard access and task outcomes. Start with `node skills/designweave/scripts/qa.mjs init CHECK.json`, confirm the external plan, then run `node skills/designweave/scripts/qa.mjs run PLAN NEW --root SITE --driver PROJECT` with synthetic data. `report NEW REPORT --root SITE` creates a private offline report. Only use `--share` for an authorized aggregate export.
+Use the installed skill to [check a site](skills/designweave/references/qa.md) after creating, fixing, redesigning or recoloring it. For a read-only review, try this prompt.
+
+> $designweave Check my existing dashboard on mobile and desktop. Look for low contrast, cramped controls, clipped text and keyboard problems. Verify that acknowledging db-02 leaves db-01 alone. Give me a local report and leave the site unchanged.
+
+From the source root with Playwright and Chromium installed, try the synthetic dashboard and its before and after reports.
+
+```sh
+npm run demo:qa
+```
+
+For your own site, start with `node skills/designweave/scripts/qa.mjs draft index.html --root SITE` or `init CHECK.json`. Save the JSON outside the site, add task assertions and confirm synthetic data. [Run the checks and create a private HTML report](skills/designweave/references/qa.md). The tool records missing evidence and requires a capable host for visual review. Automatic fixes on copies cover selected static CSS changes. Writing to originals requires authorization and a separate step.
+
+[Reproduce the trials](benchmarks/qa/README.md) with `npm run bench:qa` and `npm run test:qa-sites`. The first replays 24 synthetic pairs. The second runs four existing examples and reports unresolved checks.
 
 ## Redesign an existing site
 
@@ -78,7 +90,7 @@ Open `beacon-spec/acceptance.html#AC-01` for before and after images. Match each
 
 Choose a site and a palette independently. There are **12 color families with 10 palettes each**, all in light and dark modes. Compare the same colors on monitoring, login and video editing layouts. Full-site previews cover **81 sites**, including navigation, content and controls. Photos, video frames and user-selected artwork colors keep their original appearance. Print uses the original site styles.
 
-1. Extract `DesignWeave-1.54.0-colors.zip`. Keep the files and the `sites/` directory together and open `index.html` in a browser. You can use it without installing the skill or starting a server. To work from source, [build the color gallery](#build-the-color-gallery).
+1. Extract `DesignWeave-1.55.0-colors.zip`. Keep the files and the `sites/` directory together and open `index.html` in a browser. You can use it without installing the skill or starting a server. To work from source, [build the color gallery](#build-the-color-gallery).
 2. Search for `#1C5144` or 海松綠. Choose 近似 for nearby colors. Pick a site and open a palette card to switch between original, light and dark. On desktop, compare the original snapshot with the interactive preview on the right.
 3. Open 色票與匯出 to inspect the roles, copy hex codes, create a brand-color draft or download CSS, JSON and DTCG color files. Incompatible locks leave the last valid preview in place and disable downloads.
 4. From the site gallery (網站風格), use 選配色 under a site to open its preview. The originals stay separate. Only use fictional data in the demos.
@@ -89,7 +101,7 @@ Try asking `$designweave` to compare dark palettes for a server fleet, keep the 
 
 [Open the gallery](examples/index.html) · [Compare interaction states](#browse-and-install-the-full-case-pack) · [Development and verification](#development-and-verification)
 
-Explore **81 sites and workspaces across 10 collections and 382 page views**. Version 1.10.0 added five examples to each of the eight original collections and introduced five monitoring dashboards and five login pages. Open `examples/index.html` locally or extract `DesignWeave-1.54.0-sites.zip` and open the top-level `index.html`. No server or skill installation is required. The screenshots below also work on GitHub.
+Explore **81 sites and workspaces across 10 collections and 382 page views**. Version 1.10.0 added five examples to each of the eight original collections and introduced five monitoring dashboards and five login pages. Open `examples/index.html` locally or extract `DesignWeave-1.55.0-sites.zip` and open the top-level `index.html`. No server or skill installation is required. The screenshots below also work on GitHub.
 
 | [Server monitoring · Beacon](examples/beacon/index.html) | [Login · Cove](examples/cove/index.html) |
 | --- | --- |
@@ -271,7 +283,7 @@ The forest lodge lets you select rooms, check availability and plan breakfast, t
 
 ## Quick start
 
-Extract `DesignWeave-1.54.0-skill.zip` and place the entire `designweave` directory under `.agents/skills/` in the target project. Confirm that `.agents/skills/designweave/SKILL.md` exists. Avoid overwriting a directory with the same name. If you copy the skill by hand, keep your own backup and remove the copy manually.
+Extract `DesignWeave-1.55.0-skill.zip` and place the entire `designweave` directory under `.agents/skills/` in the target project. Confirm that `.agents/skills/designweave/SKILL.md` exists. Avoid overwriting a directory with the same name. If you copy the skill by hand, keep your own backup and remove the copy manually.
 
 Reload your host or start a new conversation. Explicitly invoke the skill using a prompt below. Text instructions work without npm. The actions available depend on your host’s tools and permissions.
 
@@ -288,7 +300,7 @@ With a coding assistant that can write project files, the skill alone is enough 
 
 ## Manage installation from source
 
-For managed upgrades and rollback, use this repository or `DesignWeave-1.54.0-source.zip`. Run these commands from the source root, substituting an existing project directory. The installer requires Node.js 22 or later and no extra packages.
+For managed upgrades and rollback, use this repository or `DesignWeave-1.55.0-source.zip`. Run these commands from the source root, substituting an existing project directory. The installer requires Node.js 22 or later and no extra packages.
 
 ```sh
 node tools/install.mjs install "../my-project"
@@ -401,7 +413,7 @@ Save an approved rule as `rule.json` using the [DESIGN.md guide](skills/designwe
 
 ## Scope and permissions
 
-- On Windows, Codex CLI 0.178.0-alpha.5 discovered and loaded the skill. A local fixture found its full body in 11/11 initial requests that named `$designweave` and 0/11 that omitted it. Each set included palette, spec and redesign requests. The fixture did not test later model choices. Browser checks used Chromium, HTML, CSS, JavaScript and two React 19.3.1 fixtures.
+- On Windows, Codex CLI 0.178.0-alpha.5 discovered and loaded the skill. A local fixture found its full body in 12/12 initial requests that named `$designweave` and 0/12 that omitted it. Each set included palette, spec, redesign and Design QA requests. The fixture did not test later model choices. Browser checks used Chromium, HTML, CSS, JavaScript and two React 19.3.1 fixtures.
 - Run tools only in projects you trust. The browser checker loads project packages and page scripts, then writes reports and screenshots to a new directory you specify. Use isolated fixtures. Exclude credentials, private pages and identifying traces.
 - Findings apply to the tested cases. If the browser or required data is missing, leave the result unverified. The checker reports missing styles, images, scripts and fonts. Automation cannot establish support for every device, assistive technology or human preference. See the [benchmark guide](benchmarks/README.md).
 
@@ -488,9 +500,9 @@ python tools/release.py --verify
 
 The `dist/` directory receives the skill, sites and source ZIPs with `SHA256SUMS.txt`. Compare checksum files after rebuilding from the same sources. In Windows PowerShell use `Get-FileHash -Algorithm SHA256 -Path .\dist\*.zip`.
 
-Use `npm run build:specs` and `npm run check:specs` for the optional `dist/DesignWeave-1.54.0-specs.zip` and its separate `.zip.sha256` file. The packager uses Node.js and Python with the 16 reviewed images in the source tree. Extract the entire archive and open `index.html`. No server, browser driver or installation is needed for reading.
+Use `npm run build:specs` and `npm run check:specs` for the optional `dist/DesignWeave-1.55.0-specs.zip` and its separate `.zip.sha256` file. The packager uses Node.js and Python with the 16 reviewed images in the source tree. Extract the entire archive and open `index.html`. No server, browser driver or installation is needed for reading.
 
-For the optional color gallery, prepare the [color dependencies](#build-the-color-gallery) and the three standard ZIPs first. The color archive has a separate `DesignWeave-1.54.0-colors.sha256`. Its `verification.json` lists the verified state combinations and native mode exclusions.
+For the optional color gallery, prepare the [color dependencies](#build-the-color-gallery) and the three standard ZIPs first. The color archive has a separate `DesignWeave-1.55.0-colors.sha256`. Its `verification.json` lists the verified state combinations and native mode exclusions.
 
 ```sh
 npm run build:color-preview
@@ -521,9 +533,9 @@ npm run test:bundle -- dist/DesignWeave-cases-1.6.1.zip
 | Full-site colors | [Scope and interactive comparison](docs/planning/site-colors/index.html) · [Architecture](docs/planning/site-colors/architecture.html) · [65-site migration results](docs/planning/site-colors/coverage.html) · [F0–F7 milestones](docs/planning/site-colors/roadmap.html) · [Baseline measurements](docs/research/09-site-colors.md) |
 | Web specs | [Overview](docs/planning/spec/index.html) · [Architecture](docs/planning/spec/architecture.html) · [Eight layouts](docs/planning/spec/layouts.html) · [Development and verification](docs/planning/spec/roadmap.html) |
 | Existing-site redesign | [Scope](docs/planning/redesign/index.html) · [Behavior to preserve](docs/planning/redesign/architecture.html#contract) · [Compare three layouts](docs/planning/redesign/preview.html#try) · [Milestones and results](docs/planning/redesign/roadmap.html#results) |
-| Design QA (proposed) | [Five alert examples](docs/planning/qa/index.html#try) · [12 check categories and 8 profiles](docs/planning/qa/rules.html) · [Architecture and repairs](docs/planning/qa/architecture.html) · [Q0–Q9 acceptance](docs/planning/qa/roadmap.html) · [1.45.0 baseline](docs/research/14-design-qa.md) |
+| Design QA | [Five alert examples](docs/planning/qa/index.html#try) · [12 check categories and 8 profiles](docs/planning/qa/rules.html) · [Architecture and repairs](docs/planning/qa/architecture.html) · [Q0–Q9 acceptance](docs/planning/qa/roadmap.html) · [1.45.0 baseline](docs/research/14-design-qa.md) |
 
-**Read offline.** Keep the full directory structure and open `docs/planning/index.html` locally. Each of the seven guides has four pages and uses local styles. The redesign and Design QA comparisons illustrate examples only. The Q0–Q9 plan proposes a shared scoring and repair workflow for a future version. [Run the demo](#redesign-an-existing-site) to try the actual site copies. Planning and research documents are in Traditional Chinese. No server or dependencies are needed. If GitHub displays HTML source, download the repository and open it locally. Read the Markdown research notes on GitHub or in your editor.
+**Read offline.** Keep the full directory structure and open `docs/planning/index.html` locally. Each of the seven guides has four pages and uses local styles. The redesign and Design QA comparisons illustrate examples only. [Run Design QA](#design-qa) to measure a site and review a repair. [Run the demo](#redesign-an-existing-site) to try the actual site copies. Planning and research documents are in Traditional Chinese. No server or dependencies are needed. If GitHub displays HTML source, download the repository and open it locally. Read the Markdown research notes on GitHub or in your editor.
 
 **Current color support.** The [browser report](benchmarks/results/site-colors.json) covers 382 pages and 391 interaction states on 81 sites, with 120 palettes in two modes at two viewport sizes. 370,800 combinations passed. Filters keeps its native dark state when asked to switch to light in 240 combinations. Palette search scored 60/60 on development queries and 59/60 on held-out queries.
 

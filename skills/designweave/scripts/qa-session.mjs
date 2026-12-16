@@ -46,8 +46,9 @@ export async function session(dir,{root=process.cwd(),driverRoot=root,recovery=f
   return {root,dir,meta,events,plan,driverRoot,limits:{...defaults,...plan.budget}}
 }
 export async function mutate(dir,options,fn){
-  dir=await directory(dir)
-  return locked({dir},async()=>fn(await session(dir,options)))
+  // Validate ownership and scope before even creating a lock. Re-read after acquiring it.
+  const initial=await session(dir,options)
+  return locked(initial,async()=>fn(await session(initial.dir,options)))
 }
 export function usage(ctx){
   const charges=ctx.events.filter(e=>e.kind==='reserve')
@@ -73,15 +74,20 @@ export async function note(ctx,run,name,extra={}){
   return append(ctx,{kind:'measured',name,receipt:run.receipt.id,source:run.inputs.source,
     screens:run.inputs.screens,elapsedMs:run.inputs.elapsedMs,...extra})
 }
+export async function sessionReviews(ctx,name,run){
+  const review=ctx.events.findLast(e=>e.kind==='review'&&e.name===name)
+  if(!review)return []
+  const pairs=await readReviews(run,join(ctx.dir,'reviews',review.id+'.json'))
+  ensure(digest(pairs)===review.digest,'Changed human or model evidence')
+  return pairs
+}
 export async function resultFor(ctx,item,{verifySource=false}={}){
   ensure(item&&/^(baseline|control|round-[1-3])$/.test(item.name),'Unknown round')
   const root=item.name==='baseline'?ctx.root:join(ctx.dir,item.name,'site')
   const run=await loadRun(join(ctx.dir,item.name,'qa'),{expected:item.receipt,currentPlan:ctx.plan,
     root:verifySource?root:undefined})
   ensure(!run.errors.length,'Stale measurement or changed site')
-  const review=ctx.events.findLast(e=>e.kind==='review'&&e.name===item.name)
-  const pairs=review?await readReviews(run,join(ctx.dir,'reviews',review.id+'.json')):[]
-  if(review)ensure(digest(pairs)===review.digest,'Changed human or model evidence')
+  const pairs=await sessionReviews(ctx,item.name,run)
   return {item,root,run,decision:decide(run,pairs),pairs}
 }
 export async function copyInputs(root,assets){
@@ -159,8 +165,9 @@ export async function attachReview(dir,options,name,file,reservation){
   })
 }
 // No automatic lock stealing. Confirm a dead process and compare the exact lock before removal.
-export async function clearDeadLock(dir,write){
-  const file=join(await directory(dir),'mutation.lock')
+export async function clearDeadLock(dir,write,options){
+  const ctx=await session(dir,{...options,recovery:true})
+  const file=join(ctx.dir,'mutation.lock')
   const lock=await readJSON(file)
   ensure(Number.isSafeInteger(lock.pid)&&lock.pid>0&&typeof lock.token==='string','Invalid lock')
   let dead=false

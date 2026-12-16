@@ -1,11 +1,11 @@
 import {join,relative,resolve,sep,isAbsolute} from 'node:path'
-import {sha,json,ensure,digest} from './spec-model.mjs'
+import {sha,json,ensure} from './spec-model.mjs'
 import {fresh,writeNew,readBytes} from './spec-io.mjs'
 import {openProject,checkProject} from './spec-project.mjs'
 import {loadRun} from './qa-evidence.mjs'
 import {readReviews} from './qa-review.mjs'
 import {decide,compare} from './qa-decision.mjs'
-import {session,summary,attempts} from './qa-session.mjs'
+import {session,summary,attempts,sessionReviews} from './qa-session.mjs'
 import {separate} from './qa-plan.mjs'
 import {render,aggregatePage,stylesheet,documentPage} from './qa-view.mjs'
 
@@ -39,7 +39,7 @@ async function specLinks(path,out,run){
 async function assets(run,images,files){
   for(const record of run.records)for(const i of record.images){
     if(run.errors.some(e=>e.file===i.file)||images.has(i.sha))continue
-    ensure(/^images\/[a-f0-9]{24}-(full|detail)\.png$/.test(i.file),'Invalid screenshot reference')
+    ensure(/^images\/[a-f0-9]{24}-(full|detail|background)\.png$/.test(i.file),'Invalid screenshot reference')
     const bytes=await readBytes(join(run.out,i.file),80*1024*1024)
     ensure(sha(bytes)===i.sha&&bytes.readUInt32BE(16)===i.width&&bytes.readUInt32BE(20)===i.height,'Screenshot changed during export')
     const target='images/'+i.sha+'.png'
@@ -47,7 +47,9 @@ async function assets(run,images,files){
     files[target]=bytes
   }
 }
-export async function report(input,output,{root=process.cwd(),baseline,reviews,work,spec,share=false}={}){
+export async function report(input,output,{root=process.cwd(),baseline,reviews,baselineReviews,work,spec,share=false}={}){
+  ensure(!work||!reviews&&!baselineReviews,'Use only recorded reviews with a session')
+  ensure(!baselineReviews||baseline,'Baseline reviews require baseline evidence')
   separate(root,output);separate(input,output)
   let ctx,history,source=root,expected,item
   if(work){
@@ -60,8 +62,6 @@ export async function report(input,output,{root=process.cwd(),baseline,reviews,w
       source=join(ctx.dir,item.name,'site')
       baseline=join(ctx.dir,'baseline','qa')
     }
-    const review=ctx.events.findLast(e=>e.kind==='review'&&e.name===item.name)
-    if(review)reviews=join(ctx.dir,'reviews',review.id+'.json')
     separate(source,output)
   }
   let run
@@ -72,13 +72,16 @@ export async function report(input,output,{root=process.cwd(),baseline,reviews,w
     await writeNew(dir,{'report.html':html,'status.json':json(status)})
     return {...status,exit:2,path:join(dir,'report.html')}
   }
-  let base,comparison=[]
+  let base,baseDecision,comparison=[]
   if(baseline){
     separate(baseline,output)
     try{
       base=await loadRun(baseline,{currentPlan:run.plan,expected:run.inputs.baseline})
       if(base.errors.length||base.inputs.plan!==run.inputs.plan||base.receipt.id!==run.inputs.baseline)throw Error()
-      comparison=compare(decide(base),decide(run))
+      const votes=ctx?await sessionReviews(ctx,'baseline',base):baselineReviews?await readReviews(base,baselineReviews):[]
+      baseDecision=decide(base,votes)
+      if(baseDecision.cells.some(c=>c.rule==='VIS-01'&&!['passed','failed'].includes(c.status)))
+        run.errors.push({file:'baseline-reviews',status:'unverified'})
     }catch{
       base=null
       run.errors.push({file:'baseline',status:'stale'})
@@ -86,12 +89,9 @@ export async function report(input,output,{root=process.cwd(),baseline,reviews,w
   }else if(run.inputs.baseline)run.errors.push({file:'baseline',status:'unverified'})
   const links=await specLinks(spec,output,run)
   let pairs=[]
-  if(reviews&&!run.errors.length){
-    try{
-      pairs=await readReviews(run,reviews)
-      const approved=ctx?.events.findLast(e=>e.kind==='review'&&e.name===item.name)
-      if(approved)ensure(digest(pairs)===approved.digest,'Changed reviews')
-    }catch{run.errors.push({file:'reviews',status:'unverified'})}
+  if((ctx||reviews)&&!run.errors.length){
+    try{pairs=ctx?await sessionReviews(ctx,item.name,run):await readReviews(run,reviews)}
+    catch{run.errors.push({file:'reviews',status:'unverified'})}
   }
   const d=decide(run,pairs)
   const images=new Map(),files={}
@@ -102,7 +102,7 @@ export async function report(input,output,{root=process.cwd(),baseline,reviews,w
   }else{
     if(base){
       await assets(base,images,files)
-      comparison=compare(decide(base),d)
+      comparison=compare(baseDecision,d)
     }
     await assets(run,images,files)
     files['report.html']=await render(run,d,{base,history,images,links,comparison})

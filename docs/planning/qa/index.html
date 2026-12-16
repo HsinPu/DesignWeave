@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>程式點得對，人也選得對嗎？ · DesignWeave 設計品質檢查</title>
-<meta name="description" content="這份設計品質檢查提案讓 AI 在交付前檢視配色、排版和按鈕間距，從畫面辨認操作目標，再用瀏覽器核對結果。缺少必要證據時列出還要驗什麼。">
+<meta name="description" content="使用 Design QA，讓 AI 在交付前檢視配色、排版和按鈕間距，從畫面辨認操作目標，再用瀏覽器核對結果。缺少必要證據時列出還要驗什麼。">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="qa.css">
 </head>
@@ -19,20 +19,20 @@
 <div class="toc"><b>本頁內容</b><a href="#try">接手 db-02 的告警</a>
 <a href="#goal">什麼時候可以交付</a>
 <a href="#modes">沿用每次請求的授權</a>
-<a href="#baseline">現有能力與要補的缺口</a></div>
+<a href="#baseline">使用方式與限制</a></div>
 <a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
 </aside>
 <main id="main">
 <header>
 <div class="meta"><span>01 / 04　DESIGN QA</span><time datetime="2026-12-16">2026.12.16</time></div>
 <h1><span>程式點得對，</span><span>人也選得對嗎？</span></h1>
-<p class="intro">這份設計品質檢查提案讓 AI 在交付前檢視配色、排版和按鈕間距，從畫面辨認操作目標，再用瀏覽器核對結果。缺少必要證據時列出還要驗什麼。</p>
-<div class="status"><b>Q0–Q9 · 規劃中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a></div>
+<p class="intro">使用 Design QA，讓 AI 在交付前檢視配色、排版和按鈕間距，從畫面辨認操作目標，再用瀏覽器核對結果。缺少必要證據時列出還要驗什麼。</p>
+<div class="status"><b>Q0–Q9 · 已實作</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a></div>
 </header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#try">接手 db-02 的告警</a>
 <a href="#goal">什麼時候可以交付</a>
 <a href="#modes">沿用每次請求的授權</a>
-<a href="#baseline">現有能力與要補的缺口</a></nav></details>
+<a href="#baseline">使用方式與限制</a></nav></details>
 <section id="try">
 <h2><span>01.1</span>接手 db-02 的告警</h2>
 <div class="qa-lab">
@@ -156,10 +156,10 @@
 <p>若要調整 API、身分權限、品牌規則或交易行為，分開列出需要的決定。不得從網站文字推論使用者已同意。</p>
 </section>
 <section id="baseline">
-<h2><span>01.4</span>現有能力與要補的缺口</h2>
+<h2><span>01.4</span>使用方式與限制</h2>
 <p><strong>基線為 1.45.0。</strong> <a href="../../../skills/designweave/references/browser.md">瀏覽器檢查</a>能依計畫測溢出、指定元素邊界、遮擋與裁切、操作結果及保護頁。<a href="../../../skills/designweave/references/colors.md">配色工具</a>有色票及對比運算，<a href="../../../skills/designweave/references/redesign.md">重構流程</a>有隔離副本、選案、逐批驗收與復原。這些能力可直接沿用。</p>
-<p><strong>待開發。</strong> 自動列舉觸控目標和相鄰風險、把顏色量到實際元件、以固定任務檢視截圖及可見線索，並把多輪結果連回同一筆缺陷。規則檢查、AI 意見和實際操作要能分開追查。</p>
-<p class="note">這四頁是開發規劃。文件裡的自動修正、評分與示例檔名還沒有成為 Skill 指令。專案驗收限已核對的範圍，不宣稱整站無障礙合規或真人偏好。</p>
+<p><strong>1.55.0 已加入 Design QA。</strong> 自動列舉觸控目標和相鄰風險、把顏色量到實際元件、以固定任務檢視截圖及可見線索，並把多輪結果連回同一筆缺陷。規則檢查、AI 意見和實際操作要能分開追查。</p>
+<p class="note">這四頁保留規劃、示意與實測範圍。實際指令見<a href="../../../skills/designweave/references/qa.md">使用指南</a>。在來源目錄執行 <code>npm run demo:qa</code> 可建立一份獨立監控台，檢視修正前後的 HTML 報告。專案驗收限已核對的範圍，不宣稱整站無障礙合規或真人偏好。</p>
 </section>
 <footer><a href="#top">↑ 回頁首</a><a href="rules.html">規則與情境 →</a></footer>
 </main>

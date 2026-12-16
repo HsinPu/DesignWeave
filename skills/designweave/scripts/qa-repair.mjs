@@ -55,8 +55,11 @@ export function improve(before,after){
   return false
 }
 export function regression(before,after){
-  const worsening=compare(before,after).filter(c=>c.old==='passed'&&c.status!=='passed')
-  return worsening.some(c=>c.rule==='REG-02'||after.blocks.some(i=>i.point===c.point&&i.rule===c.rule))
+  // A candidate cannot erase an applicable check by removing all text or controls.
+  return compare(before,after).some(c=>
+    c.old!=='excluded'&&c.status==='excluded'||
+    c.old==='passed'&&c.status!=='passed'&&
+      (c.rule==='REG-02'||after.blocks.some(i=>i.point===c.point&&i.rule===c.rule)))
 }
 async function existing(ctx,verifyOriginal=true){
   const items=attempts(ctx)
@@ -69,7 +72,8 @@ async function existing(ctx,verifyOriginal=true){
 export async function choices(ctx,verifyOriginal=true){
   const all=await existing(ctx,verifyOriginal)
   const baseline=all[0]
-  const eligible=all.filter(v=>v.item.name.startsWith('round-')&&v.decision.exit===0&&
+  const reviewed=baseline.decision.cells.every(c=>c.rule!=='VIS-01'||['passed','failed'].includes(c.status))
+  const eligible=all.filter(v=>reviewed&&v.item.name.startsWith('round-')&&v.decision.exit===0&&
     !regression(baseline.decision,v.decision)&&v.run.inputs.baseline===baseline.run.receipt.id)
   eligible.sort((a,b)=>b.decision.coverage-a.decision.coverage||b.decision.score-a.decision.score||
     a.item.changed.length-b.item.changed.length)

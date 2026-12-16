@@ -27,7 +27,7 @@
 <div class="meta"><span>02 / 04　DESIGN QA</span><time datetime="2026-12-16">2026.12.16</time></div>
 <h1><span>哪些問題要修，</span><span>哪些要先確認？</span></h1>
 <p class="intro">先判斷使用者能否辨認與完成任務，再看設計是否一致。依標準量測的結果、專案規範和視覺偏好要分開，才知道哪些能安全自動修正。</p>
-<div class="status"><b>Q0–Q9 · 規劃中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a></div>
+<div class="status"><b>Q0–Q9 · 已實作</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a></div>
 </header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#catalog">12 類問題各自需要的證據</a>
 <a href="#measure">量到實際畫面，不只讀 CSS</a>
@@ -36,7 +36,7 @@
 <section id="catalog">
 <h2><span>02.1</span>12 類問題各自需要的證據</h2>
 <p>每條規則有固定編號、版本、適用條件、必要證據、門檻、例外、嚴重度及重測方式。例如 <code>COL-01</code> 檢查文字對比，<code>TAP-01</code> 檢查有效點擊目標，<code>TXT-01</code> 檢查重名資料的辨識線索。發現可以跨類引用，同一問題只在主責條件計分一次。</p>
-<table><caption>以下為初始權重提案。功能風險與必要證據另有獨立的交付條件。</caption>
+<table><caption>下表為規則 1.0.0 的權重及檢查方向。實作依測點啟用，未涵蓋的操作須另加測試或人工確認。功能風險與必要證據另有獨立的交付條件。</caption>
 <thead><tr><th scope="col">類別與配分</th><th scope="col">如何檢查</th><th scope="col">常見問題及例外</th></tr></thead>
 <tbody>
 <tr data-rule="COL" data-weight="15"><th scope="row"><code>COL</code>配色 · 15</th><td data-label="如何檢查">量合成後的字色、底色、必要圖形和狀態。AI 另看主色是否搶過主要動作，警告色有沒有被當裝飾。</td><td data-label="常見問題及例外">灰字在白底難讀。影像與漸層的襯底取不到時標未驗證。品牌色已鎖定就找其他可改角色。</td></tr>
@@ -101,10 +101,10 @@
 <ol class="qa-math">
 <li>分開列出通過、失敗、未執行、未驗證、待重驗及不適用。不適用需有可核對的原因，只有這一類可自分母排除。覆蓋率為有效通過與有效失敗的格數合計，除以適用格數。</li>
 <li>計分格或必要覆核缺結果時只報覆蓋與缺口，不出總分。每類得分率為通過格數除以適用格數。將各類得分率乘其權重加總，除以有適用格的總權重，再乘 100。全無適用格時不評分，也不能判通過。</li>
-<li>必要的文字、功能與已要求的視覺覆核全部完成，沒有 P0、P1 或受保護退步，才可比較品質目標。初擬 90 分為改善目標，須在執行前確定是否列為必要條件。不同範圍或規則版本不排名。</li>
+<li>必要的文字、功能與已要求的視覺覆核全部完成，沒有 P0、P1 或受保護退步，才可比較品質目標。可在執行前以 <code>minimum</code> 設定分數門檻，例如 90。預設不強制最低分數。不同範圍或規則版本不排名。</li>
 </ol>
 <p class="note"><strong>98 分仍要阻擋。</strong> 假設其他 90 分全得，REG 的 5 格僅 4 格通過，總分為 90 ＋ 10 × 4／5 ＝ 98。若失敗的是 E 改錯主機，必須阻擋。若該格缺證據，這次連 98 分都不能報。</p>
-<p>權重沿用原提案，排版與間距合計 15，點擊與互動合計 15，視覺與內容合計 10。正式採用前先按<a href="roadmap.html#calibration">獨立題組</a>校準。偏好不轉換成看似精準的美感分數。</p>
+<p>權重沿用原提案，排版與間距合計 15，點擊與互動合計 15，視覺與內容合計 10。<a href="roadmap.html#calibration">獨立題組</a>測的是缺陷辨識，無法證明權重符合所有使用者的偏好。偏好不轉換成看似精準的美感分數。</p>
 </section>
 <footer><a href="#top">↑ 回頁首</a><a href="architecture.html">架構與修正 →</a></footer>
 </main>

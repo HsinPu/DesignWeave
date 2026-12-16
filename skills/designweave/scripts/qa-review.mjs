@@ -9,7 +9,7 @@ export const promptVersion='screen-2'
 const key=(run,img)=>digest([promptVersion,run.receipt.id,img.id,img.sha]).slice(0,16)
 function eligible(run){
   ensure(run.plan.data==='synthetic'&&!run.errors.length,'Only verified, de-identified evidence can be reviewed')
-  const entries=run.records.filter(r=>r.point.checks.includes('VIS-01')&&r.images.length===2&&!r.gaps.length)
+  const entries=run.records.filter(r=>r.point.checks.includes('VIS-01')&&r.images.some(i=>i.kind==='full')&&r.images.some(i=>i.kind==='detail')&&!r.gaps.length)
   ensure(entries.length,'No reviewable screenshots')
   return entries
 }
@@ -111,7 +111,9 @@ export function visualRows(run,pairs=[]){
       const {reviewer,kind,model}=pair.first
       votes.push({reviewer,kind,model,result,first:a,detail:b})
     }
-    const consensus=new Set(votes.map(v=>v.result))
+    // Two wrong but different choices do not independently confirm one another.
+    const consensus=new Set(votes.map(v=>JSON.stringify([v.result,v.first.verdict,
+      v.first.choice?.normalize('NFKC').toLowerCase()])))
     const verdict=consensus.size===1?votes[0].result:'unverified'
     const status=verdict==='failed'&&!votes.some(v=>v.kind==='human')&&votes.length<2?'unverified':verdict
     const why=!votes.length?'visual-review-required':consensus.size>1?'review-disagreement':

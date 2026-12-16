@@ -3,7 +3,8 @@
 - 開始與結束任務時檢查本檔、MEMORY.md、英文 README.md 與繁體中文 README.zh-TW.md。兩版相互連結，同步版本、功能、案例、操作指令與驗收限制。其餘開發文件沿用繁體中文。檔案使用 UTF-8 與相對內部連結。
 - 兩版 README 面向讀者，MEMORY.md 保存經驗與決策依據。docs/research/ 使用 GitHub Flavored Markdown，僅放來源、方法、參考價值與限制，由 README.md 索引。
 - 架構、規劃、優先順序和待執行的評測只在 docs/planning/ 維護為離線 HTML，不另存 Markdown 版。原版、cases/ 案例庫、colors/ 配色、site-colors/ 整站換色、spec/ 網頁規格書、redesign/ 既有網站重構與 qa/ 設計品質檢查各四頁，入口皆為 index.html。調整跨組導覽時同步七組頁首、研究索引與兩版 README，分開標示已交付功能和提案。
-- 設計品質檢查規劃的五組示意取自 docs/research/14-design-qa.md 的合成頁。測試示意請用 node --test tests/guide.test.mjs，核對對比、點擊區、間距、可見主機、結果、鍵盤和列印。示意切換與實際重播分開，規劃中的評分不能當成已交付功能。
+- 設計品質檢查的五組示意取自 docs/research/14-design-qa.md 的合成頁。用 `node --test tests/guide.test.mjs` 查導覽、鍵盤、列印及示意。實際驗收讀 skills/designweave/references/qa.md，執行 `npm run demo:qa`、`npm run test:qa-sites`、`npm run bench:qa` 與 `npm run check:host -- --react`。
+- QA 計畫、基準、候選、鎖檔和復原紀錄都放在受測站以外的私人目錄。保留題及舊結果不能覆寫。實際看圖與重算記錄分開，測試及去識別摘要只收入來源包的 benchmarks/qa/。更動引擎後重建證據，勿沿用舊截圖作當前結果。
 - 既有站重構從 `skills/designweave/references/redesign.md` 和 `scripts/redesign.mjs` 進入。維護時跑 `node --test tests/redesign-*.test.mjs`。用 `tests/guide.test.mjs` 檢查文件示意的情境切換、操作目標與健康狀態。故障只注入副本，不改核准原作或測試基準。
 - 更新發布清單後跑 `npm run demo:redesign`，核對三案、同筆數反例、SP-07、復原前後位元和匿名報告。用 `npm run check:host -- --react` 驗證編譯版。原站與候選各自建置在不同的本機連接埠。區分測試來源目錄與載入專案 Playwright 的位置，勿把私人副本、網站備份或實測檔案裝入 Skill。
 - 配色規劃頁的控制項只切換文件示意。修改時檢查三組色票的明暗值、鍵盤焦點與列印結果。勿將示意色寫入 tools/looks.py 或當成已核准的案例配色。
@@ -22,7 +23,7 @@
 - 更動規格書首頁、樣式或互動後，用 `node skills/designweave/scripts/spec.mjs gallery NEW-DIR --screenshots` 在新目錄拍攝八例。先檢視桌機與手機，再以 `python tools/spec_package.py --review NEW-DIR` 比對 `tools/spec-previews.json`。同步核准的清單和 `docs/planning/spec/previews/`，不自動改寫參考圖。三個標準 ZIP 之外用 `npm run build:specs`、`npm run check:specs` 查驗離線圖鑑。
 - UI 工作先檢查 DESIGN.md 並依實際介面維護。規劃介面的樣式不限制未來產品風格。HTML 檢查窄版、桌面、鍵盤、列印與相對連結。
 - 實質程式變更遵守專案版本規則，預設採 SemVer。純文件不升版。提交前檢查連結、`git diff --cached --check` 與提交範圍，只提交本次變更，不自動推送。後續 Git commit 的標題與內文均使用英文。
-- Node.js ESM 以 package.json 與 package-lock.json 鎖定版本。執行 npm test 檢查獨立評分。examples/ledger 為人工查核的正常範例，benchmarks/ 在記憶體建立故障副本。不得用候選結果更新參考畫面。
+- Node.js ESM 以 package.json 與 package-lock.json 鎖定版本。執行 npm test 檢查獨立評分。測試檔最多六份並行，避免大量瀏覽器同時啟動影響操作時限。examples/ledger 為人工查核的正常範例，benchmarks/ 在記憶體建立故障副本。不得用候選結果更新參考畫面。
 - 每階段獨立驗收與本機提交。僅提交去識別的測試摘要，不提交 .artifacts、模型設定或原始追蹤資料。
 - 技能只打包 skills/designweave/，不得混入評分答案。改動後執行 npm run check:host 驗證 Codex 發現能力。模型實驗需另外提供本機服務，禁止提交驗證值。
 - skills/designweave/scripts/check.mjs 為可攜式公開檢查，依使用者專案提供的 Playwright 執行。benchmarks 的瀏覽器斷言與結果不得回傳給參賽模型。

@@ -59,7 +59,11 @@ export function colorFacts({design={},masks=[]}={}){
     let opaque=false
     for(let a=e;a;a=a.parentElement){
       const s=getComputedStyle(a),bg=adjacent&&a===e?'rgba(0, 0, 0, 0)':s.backgroundColor
-      const pseudo=['::before','::after'].some(p=>!['none','normal'].includes(getComputedStyle(a,p).content))
+      const pseudo=['::before','::after'].some(p=>{
+        const v=getComputedStyle(a,p)
+        return !['none','normal'].includes(v.content)&&(v.position!=='static'||v.transform!=='none'||
+          parseFloat(v.marginLeft)<0||parseFloat(v.marginRight)<0||v.mixBlendMode!=='normal')
+      })
       const unknown=s.backgroundImage!=='none'||s.filter!=='none'||s.backdropFilter!=='none'||s.mixBlendMode!=='normal'||
         s.backgroundBlendMode!=='normal'||s.maskImage!=='none'||s.backgroundClip==='text'||pseudo
       stack.push({background:bg,opacity:Number(s.opacity),unknown})
@@ -184,4 +188,42 @@ export async function inspectColors(page,plan,record){
   for(const k of ['rows','advice','except'])record[k].push(...results[k])
   record.components=facts.components
   record.palette={text:facts.text,graphics:facts.graphics,missing:facts.missing}
+}
+
+// Supplemental only. Suppress glyphs on a throwaway replay. Never promote a pixel hint to a pass.
+export async function sampleBackground(browser,bytes,record){
+  const todo=record.rows.filter(r=>r.rule==='COL-01'&&r.why==='unknown-backdrop'&&r.rect)
+  if(!todo.length)return
+  const data=todo.map(row=>{
+    const t=record.palette.text.find(t=>t.target===row.target)
+    return {ink:t&&t.layers.every(l=>l.opacity===1)?rgba(t.ink):null,rect:row.rect}
+  })
+  const blank=await browser.newPage()
+  try{
+    const samples=await blank.evaluate(async({base64,data})=>{
+      const bytes=Uint8Array.from(atob(base64),c=>c.charCodeAt(0))
+      const image=await createImageBitmap(new Blob([bytes],{type:'image/png'}))
+      const ctx=new OffscreenCanvas(image.width,image.height).getContext('2d',{willReadFrequently:true})
+      ctx.drawImage(image,0,0)
+      const light=([r,g,b])=>{
+        const channel=c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4
+        return .2126*channel(r/255)+.7152*channel(g/255)+.0722*channel(b/255)
+      }
+      return data.map(({ink,rect:[x,y,w,h]})=>{
+        if(!ink||ink[3]!==1||w*h>1000000)return null
+        const rgb=light(ink),left=Math.max(0,Math.floor(x)),top=Math.max(0,Math.floor(y))
+        const width=Math.min(image.width-left,Math.ceil(w)),height=Math.min(image.height-top,Math.ceil(h))
+        if(width<1||height<1)return null
+        const pixels=ctx.getImageData(left,top,width,height).data
+        let worst
+        for(let i=0;i<width*height;i+=Math.max(1,Math.floor(width*height/32000))){
+          const bg=[pixels[i*4],pixels[i*4+1],pixels[i*4+2]],l=light(bg)
+          const ratio=(Math.max(rgb,l)+.05)/(Math.min(rgb,l)+.05)
+          if(!worst||worst.ratio>ratio)worst={x:left+i%width,y:top+Math.floor(i/width),bg,ratio}
+        }
+        return worst
+      })
+    },{base64:bytes.toString('base64'),data})
+    for(const [i,row] of todo.entries())if(samples[i])row.actual={hintOnly:true,sample:samples[i]}
+  }finally{await blank.close()}
 }

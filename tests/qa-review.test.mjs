@@ -45,6 +45,8 @@ test('Q5 | offline protocol fixtures validate real screenshot identity, regions,
   const other=structuredClone(bad)
   other.first.reviewer=other.detail.reviewer='gamma'
   assert.equal(visualRows(run,[other,bad])[0].status,'failed')
+  for(const k of ['first','detail'])other[k].answers[0].choice='row-three'
+  assert.equal(visualRows(run,[other,bad])[0].why,'review-disagreement')
   const old=structuredClone(run)
   old.receipt.id='other'
   assert.throws(()=>validateAnswers(old,first),/stale/)

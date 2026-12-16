@@ -61,3 +61,15 @@ test('Q1 | CLI capability check and unassigned coverage, including a missing dri
   assert.equal(missing.status,'unverified')
   assert.deepEqual(missing.coverage.missing.map(m=>m.kind),['route','role','role-proof','data','browser'])
 })
+
+test('Q9 | no prior browser plan, draft only declared static assets and require data confirmation',async()=>{
+  const {draft}=await import('../skills/designweave/scripts/qa-plan.mjs')
+  const {root}=await site({'index.html':'<head><link href="a.css" rel="stylesheet"></head><body><h1>Title</h1><a href="other.html">Other</a></body>',
+    'other.html':'<h1>Private</h1>','a.css':'h1{background:url(sample.png)}','sample.png':'fixture'})
+  const p=await draft('index.html',root)
+  assert.deepEqual(p.check.files,['index.html','a.css','sample.png'])
+  assert.equal(p.data,'confirm')
+  assert.equal(p.mode,'audit')
+  assert.equal(matrix(p).points.length,6)
+  await assert.rejects(draft('../index.html',root))
+})

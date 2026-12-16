@@ -30,7 +30,8 @@ export function layoutFacts({exceptions=[],masks=[]}={}){
   const before=[scrollX,scrollY],saved=new Map()
   const items=controls.slice(0,250).map(e=>{
     const rect=box(e),s=getComputedStyle(e),target=locator(e),masked=hidden(e)
-    const unrelated=e.parentElement?.closest(selector)
+    let labelRect
+    const unrelated=e.parentElement?.closest(interactive)
     const proxy=e.labels?[...e.labels].filter(l=>visible(l)&&!l.contains(e)):[]
     const name=[e.getAttribute('aria-label'),e.getAttribute('aria-labelledby')?.split(/\s+/).map(id=>document.getElementById(id)?.innerText).join(' '),
       e.innerText,...[...e.labels||[]].map(l=>l.innerText),...Array.from(e.querySelectorAll('img'),img=>img.alt),
@@ -44,13 +45,22 @@ export function layoutFacts({exceptions=[],masks=[]}={}){
       const hit=document.elementFromPoint(r.left+r.width*fx,r.top+r.height*fy)
       hits.push(!!hit&&(e.contains(hit)||hit.closest('label')?.control===e))
     }
+    const parent=e.closest('label')
+    if(parent?.control===e&&parent.getClientRects().length===1&&parent.querySelectorAll(interactive).length===1&&
+      getComputedStyle(parent).clipPath==='none'){
+      const b=parent.getBoundingClientRect()
+      if(b.width>=24&&b.height>=24&&!clip(parent,b)&&[.15,.5,.85].every(u=>[.15,.5,.85].every(v=>{
+        const hit=document.elementFromPoint(b.x+b.width*u,b.y+b.height*v)
+        return hit?.closest('label')===parent
+      })))labelRect=[b.x+scrollX,b.y+scrollY,b.width,b.height]
+    }
     for(const [a,[x,y]] of saved)a.scrollTo({left:x,top:y,behavior:'instant'})
     saved.clear()
     window.scrollTo({left:before[0],top:before[1],behavior:'instant'})
     const complex=!!(s.clipPath!=='none'||s.maskImage!=='none'||s.transform!=='none'||e.getClientRects().length!==1||
       e.closest('svg')||unrelated||e.matches('area')||s.pointerEvents==='none')
     const smallProxy=proxy.length>0||e.closest('label')!==null
-    return {target,rect,hits:hits.filter(Boolean).length,center:hits[4],name,clipped,complex,smallProxy,
+    return {target,rect:labelRect||rect,...labelRect?{controlRect:rect}:{},hits:hits.filter(Boolean).length,center:hits[4],name,clipped,complex,smallProxy,
       masked,exceptions:exceptionsFor(e),tab:e.tabIndex,group:locator(e.parentElement),inline:e.matches('a')&&s.display==='inline'&&!!e.closest('p,li,article')}
   })
   const textCuts=[],scrollers=[]
@@ -85,7 +95,7 @@ export function overlap(a,b){
   const [x,y]=center(a)
   if(small(b)){
     const [u,v]=center(b)
-    return Math.hypot(x-u,y-v)<24
+    return Math.hypot(x-u,y-v)<24||distance([x,y,0,0],b).gap<12||distance([u,v,0,0],a).gap<12
   }
   return distance([x,y,0,0],b).gap<12
 }

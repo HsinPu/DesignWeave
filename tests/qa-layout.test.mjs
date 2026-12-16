@@ -67,3 +67,14 @@ test('Q2 | isolated local rendering, text zoom, spacing and blocked external res
     assert.equal(result.rows.some(r=>r.why==='text-clipped'),point.stress!=='normal',point.stress)
   }
 })
+
+test('Q9 | an associated label expands a checkbox only when the sampled label actually receives input',async()=>{
+  const html='<label style="padding:16px;display:flex;align-items:center;gap:16px"><input type=checkbox>Reports</label>'
+  const good=await inspect(html)
+  assert.ok(good.facts.items[0].controlRect[2]<24)
+  assert.ok(good.facts.items[0].rect[3]>=44)
+  assert.ok(good.rows.some(i=>i.rule==='TAP-01'&&i.status==='passed'))
+  const partial=await inspect(html+'<aside style="position:absolute;top:0;right:0;background:#fff;width:80px;height:80px"></aside>')
+  assert.equal(partial.facts.items[0].controlRect,undefined)
+  assert.ok(partial.rows.some(i=>i.rule==='TAP-01'&&i.status==='unverified'))
+})

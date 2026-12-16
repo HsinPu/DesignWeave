@@ -9,17 +9,17 @@ import {fresh,readBytes,writeNew,directory} from './spec-io.mjs'
 import {driver,matrix,separate,gaps,snapshot,defaults} from './qa-plan.mjs'
 import {finding} from './qa-layout.mjs'
 import {inspectPoint} from './qa-browser.mjs'
-import {inspectColors,compareComponents} from './qa-color.mjs'
+import {inspectColors,compareComponents,sampleBackground} from './qa-color.mjs'
 import {replay} from './qa-task.mjs'
 import {engine,loadRun,sealRun} from './qa-evidence.mjs'
 
 const idOf=r=>r.point.id
 export function allowance(plan){
   const {points}=matrix(plan)
-  return points.length+points.filter(p=>p.checks.includes('VIS-01')).length+
+  return points.length*(plan.design?.sampleBackground?2:1)+points.filter(p=>p.checks.includes('VIS-01')).length+
     (plan.data==='synthetic'?2*plan.check.sizes.length*plan.check.cases.length:0)
 }
-async function shoot(out,plan,record,{page,task}){
+async function shoot(out,plan,record,{page,task},data,browser){
   const {point}=record
   const options={animations:'disabled',scale:'css',mask:[],maskColor:'#101318',timeout:10000}
   for(const selector of plan.masks||[]){
@@ -35,6 +35,11 @@ async function shoot(out,plan,record,{page,task}){
     record.images.push({file,kind,sha:sha(bytes),id:randomUUID(),width:bytes.readUInt32BE(16),height:bytes.readUInt32BE(20),offset})
   }
   await save('full',await page.screenshot({...options,fullPage:true}))
+  if(plan.design?.sampleBackground){
+    const bytes=await page.screenshot({...options,fullPage:true,style:'*,*::before,*::after{-webkit-text-fill-color:transparent!important;text-shadow:none!important}'})
+    await save('background',bytes)
+    await sampleBackground(browser,bytes,data)
+  }
   if(point.checks.includes('VIS-01')){
     const loc=page.locator(task.review.selector)
     if(await loc.count()!==1||!await loc.isVisible()){record.gaps.push('review-region');return}
@@ -116,13 +121,13 @@ export async function measure(plan,{root=process.cwd(),out,driverRoot=root,basel
       const env={browser,plan,assets:source.assets,origin}
       for(const r of records){
         const point=r.point
-        const cost=1+Number(point.checks.includes('VIS-01'))
+        const cost=1+Number(point.checks.includes('VIS-01'))+Number(!!plan.design?.sampleBackground)
         if(Date.now()>=deadline||inputs.screens+cost>cap){r.gaps.push('budget');continue}
         inputs.screens+=cost
         try{
           const observed=await inspectPoint({...env,point},async(data,ctx)=>{
             await inspectColors(ctx.page,plan,data)
-            await shoot(out,plan,r,ctx)
+            await shoot(out,plan,r,ctx,data,browser)
           })
           Object.assign(r,observed.result,{loaded:observed.loaded})
           r.gaps.push(...observed.gaps)

@@ -79,8 +79,8 @@ function metric(i){
 }
 function gallery(r,images,caption,issues=[]){
   const p=r.point
-  return r.images.filter(i=>i.kind==='full'||p.checks.includes('VIS-01')).map(i=>{
-    const path=images.get(i.sha),description=caption+' · '+(label[p.stage.id]||p.stage.id)+(i.kind==='detail'?' · 局部':'')
+  return r.images.map(i=>{
+    const path=images.get(i.sha),description=caption+' · '+(label[p.stage.id]||p.stage.id)+(i.kind==='detail'?' · 局部':i.kind==='background'?' · 背景取樣':'')
     const marks=issues.filter(v=>v.point===p.id&&v.rect?.length===4&&v.rect.every(Number.isFinite)&&v.status==='failed').slice(0,40)
     const marker=i.kind!=='full'||!marks.length?'':'<svg class="markers" aria-hidden="true" viewBox="0 0 '+i.width+' '+i.height+
       '" preserveAspectRatio="xMidYMin meet">'+marks.map(({rect:[x,y,w,h]})=>

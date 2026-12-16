@@ -29,7 +29,8 @@ export function starter(check,build){
     tasks:check.cases.map(c=>({id:c.id,role:'visitor',seed:'fixture',goal:c.id}))}
 }
 function design(d){
-  fields(d,'gap lineHeight fonts components graphics locked exceptions','design')
+  fields(d,'gap lineHeight fonts components graphics locked exceptions sampleBackground','design')
+  if(d.sampleBackground!==undefined)ensure(typeof d.sampleBackground==='boolean','Invalid background sampling flag')
   if(d.gap!==undefined)numeric(d.gap,0,128,'gap')
   if(d.lineHeight!==undefined)numeric(d.lineHeight,1,4,'lineHeight')
   if(d.fonts!==undefined)selectors(d.fonts,'fonts')
@@ -231,4 +232,34 @@ export async function capabilities(plan,root,driverRoot=root){
   finally{await browser?.close()}
   result.status=coverage.missing.length?'unverified':'ready'
   return result
+}
+
+// Draft only. Do not launch pages or infer transactions from application code.
+export async function draft(entry,root){
+  ensure(/\.html?$/i.test(local(entry)),'Choose a static HTML entry')
+  const scan=await inventory(root)
+  const files=new Set(),queue=[entry]
+  const {posix}=await import('node:path')
+  while(queue.length){
+    const name=queue.shift()
+    if(files.has(name))continue
+    const bytes=await readBytes(join(root,local(name)),24*1024*1024)
+    files.add(name)
+    ensure(files.size<=500,'Limit the fixture file list')
+    if(!/\.(html?|css|[cm]?js)$/i.test(name))continue
+    const source=bytes.toString('utf8')
+    for(const path of scan.files.find(f=>f.file===name)?.dependencies||[])if(!/\.html?$/i.test(path))queue.push(path)
+    for(const [,ref] of source.matchAll(/(?:\b(?:src|href)\s*=\s*["']|url\(\s*["']?)([^"'()\s?#]+)/ig)){
+      if(!/\.(?:[cm]?js|css|svg|png|jpe?g|woff2?|avif|webp)$/i.test(ref)||/^(?:[a-z]+:|\/\/)/i.test(ref))continue
+      const asset=ref.startsWith('/')?ref.slice(1):posix.join(posix.dirname(name),ref)
+      local(asset)
+      queue.push(asset)
+    }
+  }
+  const html=(await readBytes(join(root,entry),24*1024*1024)).toString('utf8')
+  const selector=(html.match(/<h1\b/gi)||[]).length===1?'h1':'body > :visible >> nth=0'
+  const p=starter({files:[...files],sizes:[[390,844],[768,1024],[1440,900]],
+    cases:[{id:'initial',path:entry,see:[selector],steps:[['visible',selector]]}]})
+  p.tasks[0].goal='核對初始畫面。需另加操作及結果斷言。'
+  return validatePlan(p)
 }

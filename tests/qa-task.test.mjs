@@ -28,7 +28,8 @@ test('Q4 | missing, hidden, partial, duplicate and clipped labels cannot be gues
 test('Q4 | A and B lack a visible choice, C and D succeed in both orders, E changes the wrong record',async()=>{
   const p=planFor()
   p.tasks[0].target=labels()
-  p.check.timeoutMs=250
+  // Bound the intentional failure in E without imposing a 250 ms budget on valid clicks.
+  p.check.timeoutMs=1000
   for(const id of ['A','B','C','D','E'])for(const [width] of sizes){
     const results=await paths(alertPage(id,{reverse:width===1440}),p,width)
     const [exact,visible,keyboard]=results

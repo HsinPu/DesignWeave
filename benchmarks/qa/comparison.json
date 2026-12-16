@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "source": "b163e244cec8c00c7500e1c5873dad38a19202ea6187d96fbbbd6aa89cbd37ea",
+  "engine": "68b3935ddd514bad9a9c689d78d6ec024b0e7920443690eba57b75fe9f70ff7e",
+  "browser": "156.0.8078.4",
+  "model": "gpt-6",
+  "roles": [
+    "operator"
+  ],
+  "known": [
+    "COL-01",
+    "TAP-01",
+    "GAP-01"
+  ],
+  "limit": 3,
+  "scope": "One synthetic site. Time covers browser collection only. Model use counts actual full and detail answer sets, not tokens.",
+  "rows": [
+    {
+      "method": "original",
+      "elapsedMs": 1560,
+      "screens": 4,
+      "reviews": 0,
+      "found": 0,
+      "fixed": 0,
+      "regressions": 0,
+      "stop": "inspect-only"
+    },
+    {
+      "method": "measure",
+      "elapsedMs": 5068,
+      "screens": 8,
+      "reviews": 0,
+      "found": 3,
+      "fixed": 0,
+      "regressions": 0,
+      "stop": "inspect-only"
+    },
+    {
+      "method": "visual",
+      "elapsedMs": 4575,
+      "screens": 10,
+      "reviews": 2,
+      "found": 3,
+      "fixed": 0,
+      "regressions": 0,
+      "stop": "inspect-only"
+    },
+    {
+      "method": "repair",
+      "elapsedMs": 27808,
+      "screens": 52,
+      "reviews": 4,
+      "found": 3,
+      "fixed": 3,
+      "regressions": 0,
+      "rounds": 3,
+      "stop": "target-met"
+    }
+  ]
+}

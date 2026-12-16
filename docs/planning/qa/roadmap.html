@@ -27,7 +27,7 @@
 <div class="meta"><span>04 / 04　DESIGN QA</span><time datetime="2026-12-16">2026.12.16</time></div>
 <h1><span>先證明找得到錯，</span><span>再讓 AI 自動修</span></h1>
 <p class="intro">先拿正確版和刻意改壞的副本驗證檢查器，再逐步開放看圖、評分與修正。每階段都要能說明哪個問題被抓到，哪個正常情境沒有被誤擋。</p>
-<div class="status"><b>Q0–Q9 · 規劃中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a></div>
+<div class="status"><b>Q0–Q9 · 已實作</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a></div>
 </header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#milestones">Q0 至 Q9 的交付順序</a>
 <a href="#pilot">第一批先證明能抓到錯</a>
@@ -35,7 +35,7 @@
 <a href="#release">交付前要留下什麼</a></nav></details>
 <section id="milestones">
 <h2><span>04.1</span>Q0 至 Q9 的交付順序</h2>
-<p>下表按相依順序列出驗收條件。每階段以前一階段的驗收為前提，先跑故障對照再跑正常案例，留下結果與限制，使用英文各自提交一次。程式變更依專案版本規則處理，純規劃沿用 1.45.0。</p>
+<p>下表按相依順序列出驗收條件。每階段以前一階段的驗收為前提，先跑故障對照再跑正常案例，留下結果與限制，使用英文各自提交一次。最初規劃基線為 1.45.0。Q0 至 Q9 分別對應 1.46.0 至 1.55.0。</p>
 <table>
 <thead><tr><th scope="col">階段</th><th scope="col">本階段產出</th><th scope="col">進入下一階段的條件</th></tr></thead>
 <tbody>
@@ -50,7 +50,7 @@
 <tr data-phase="Q8" id="q8"><th scope="row"><code>Q8</code>交付驗收報告</th><td data-label="本階段產出">整合離線 HTML、重播資訊、SP-07、逐批歷程、缺口與匿名統計。</td><td data-label="進入下一階段的條件">從報告找到問題圖、規則與結果。換錯截圖、改建置或刪證據要標待重驗或未驗證。小螢幕、鍵盤、列印和隱私檢查通過。</td></tr>
 <tr data-phase="Q9" id="q9"><th scope="row"><code>Q9</code>整合與發布驗收</th><td data-label="本階段產出">在建立、修復、重構、換色及審查模式試用。檢查安裝、回退、文件、套件與既有案例。</td><td data-label="進入下一階段的條件">靜態頁和編譯版都跑完已定義的必要任務。凍結題組達標，正常與故障案例都可重現，列出人工限制與未支援範圍。</td></tr>
 </tbody></table>
-<p class="note"><strong>首個可試用範圍到 Q4。</strong> 先在本機交付可重跑的檢查與觀察紀錄，不改原站。Q5–Q6 驗證 AI 看圖與判讀，Q7 才開始試驗自動修正。若模型條件不足，可先驗證離線部分並列出阻礙。</p>
+<p class="note"><strong>交付範圍。</strong> 先在本機交付可重跑的檢查與觀察紀錄，不改原站。Q5–Q6 驗證 AI 看圖與判讀，Q7 才開始試驗自動修正。若模型條件不足，可先驗證離線部分並列出阻礙。</p>
 </section>
 <section id="pilot">
 <h2><span>04.2</span>第一批先證明能抓到錯</h2>
@@ -67,7 +67,7 @@
 </section>
 <section id="calibration">
 <h2><span>04.3</span>如何知道檢查有用</h2>
-<p>以下是首版驗收目標，尚無實績。開發題、校準題與最後保留題依網站或元件家族拆開。同一個畫面的換色、換尺寸及故障副本必須留在同一組，避免答案滲入另一組。執行前固定版本、測點和預期結果。</p>
+<p>下表保留首版驗收目標。<a href="../../../benchmarks/qa/README.md">試用方法與實績</a>另列可重跑範圍。開發題、校準題與最後保留題依網站或元件家族拆開。同一個畫面的換色、換尺寸及故障副本必須留在同一組，避免答案滲入另一組。執行前固定版本、測點和預期結果。</p>
 <table>
 <thead><tr><th scope="col">要驗證的能力</th><th scope="col">初定測法與門檻</th><th scope="col">若沒有達到</th></tr></thead>
 <tbody>
@@ -86,7 +86,15 @@
 <li><b>受影響的舊功能</b><small>若動到共用 <code>check.mjs</code> 或配色量測程式，依<a href="../../../AGENTS.md">維護規範</a>另跑整站換色矩陣、各分片、截圖和三組介面測試。核准前保留舊資料，禁止用局部結果替代全量驗收。</small></li>
 <li><b>可追查的版本</b><small>同步兩版 README、Skill 指引、版本、發行紀錄及來源清單。在乾淨目錄測試套件、安裝升級、移除與回退。只記錄實際驗證過的系統和瀏覽器。發布與推送遵守使用者授權。</small></li>
 </ol>
-<p><strong>回到開始。</strong> 先確認<a href="index.html#try">五組對照</a>能說明每一種失敗，再按<a href="architecture.html#records">證據格式</a>實作 Q0。未經核對的權重、輪數和門檻均為提案。</p>
+<h3>本機驗收紀錄</h3>
+<ul>
+<li><strong>功能和判讀。</strong> <a href="index.html#try">五組告警</a>在兩個尺寸重播。正確版與改錯資料的反例可分辨。<a href="../../../benchmarks/qa/results.json">24 組合成對照</a>三輪判定相同，指定缺陷命中 24 項，正常版誤擋 0 項。每輪包含 22 組實際瀏覽器測試與 2 組看圖紀錄。</li>
+<li><strong>畫面辨認。</strong> 首批兩次各有四張缺少指定資訊的圖無法分類。新增缺失選項並更換題組，兩次獨立模型標註一致。後三輪各 16/16。只評可辨認的操作目標，沒有真人偏好實驗。</li>
+<li><strong>實際案例。</strong> Beacon、Keyring、Claims、Cutline 的原任務共八次通過。背景對比和省略文字另需人工覆核。<a href="../../../benchmarks/qa/cases.json">逐案統計</a>保留缺口。</li>
+<li><strong>監控台修正。</strong> <a href="../../../benchmarks/qa/comparison.json">四種流程對照</a>中原操作通過，量測額外找出三類問題。修正三輪後都通過，核對原站、授權套用與還原。這組資料無法估計其他網站的修復率。</li>
+<li><strong>安裝試用。</strong> 在 Windows 的本機 Chromium，安裝版靜態頁驗證 39 格。React 用兩個獨立連接埠驗證 8 個測點，故意回傳舊版 CSS 時成功攔下。自然語言試用及明確載入紀錄見<a href="../../../benchmarks/qa/README.md">驗收說明</a>。</li>
+<li><strong>使用限制。</strong> 瀏覽器為本機 Chromium，未涵蓋真實交易、實機觸控、所有輔助技術或完整無障礙認證。自動修正限已授權靜態副本的特定樣式。其他修改由宿主提出，重構沿用原批次。</li>
+</ul>
 </section>
 <footer><a href="#top">↑ 回頁首</a><a href="index.html">目標與示例 →</a></footer>
 </main>

@@ -63,6 +63,7 @@ export async function probe(options,target) {
     tasks.push(['colors','想看深色監控台的配色，保留品牌綠，只比較，不套用。'])
     tasks.push(['spec','把值班台確認單筆告警的需求與驗收條件整理成離線網頁規格書，只做文件。'])
     tasks.push(['redesign','幫我重構現有網站。先讓我比較三個手機版方向，桌面與出貨操作要保持原樣。'])
+    tasks.push(['qa','做一次 Design QA，檢查文字對比、按鈕間距、手機排版和操作結果。只給報告，不改原站。'])
     const recorded=[]
     for(const [expected,task] of tasks) for(const explicit of [false,true]){
       const before=seen.length

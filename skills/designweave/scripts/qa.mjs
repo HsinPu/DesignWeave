@@ -10,7 +10,7 @@ import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {ensure,json} from './spec-model.mjs'
 import {readJSON} from './spec-io.mjs'
-import {capabilities,readPlan,starter,validatePlan} from './qa-plan.mjs'
+import {capabilities,draft,readPlan,starter,validatePlan} from './qa-plan.mjs'
 
 export async function main(args){
   const [command,...rest]=args
@@ -20,17 +20,17 @@ export async function main(args){
     if(!k.startsWith('--')){params.push(k);continue}
     ensure(!opts.has(k),'Repeated flag '+k)
     if(k==='--write'||k==='--share'){opts.set(k,true);continue}
-    ensure(['--root','--driver','--baseline','--origin','--reviews','--session','--spec'].includes(k)&&rest[i+1]&&!rest[i+1].startsWith('--'),'Invalid flag '+k)
+    ensure(['--root','--driver','--baseline','--origin','--reviews','--baseline-reviews','--session','--spec'].includes(k)&&rest[i+1]&&!rest[i+1].startsWith('--'),'Invalid flag '+k)
     opts.set(k,rest[++i])
   }
   const root=resolve(opts.get('--root')||'.'),driverRoot=resolve(opts.get('--driver')||root)
   if(command==='report'&&params.length===2&&!opts.has('--origin')&&!opts.has('--write')&&!opts.has('--driver')){
     const result=await report(...params,{root,share:opts.has('--share'),spec:opts.get('--spec'),
-      reviews:opts.get('--reviews'),work:opts.get('--session'),baseline:opts.get('--baseline')})
+      reviews:opts.get('--reviews'),baselineReviews:opts.get('--baseline-reviews'),work:opts.get('--session'),baseline:opts.get('--baseline')})
     process.stdout.write(json(result))
     return result.exit
   }
-  ensure(!opts.has('--share')&&!opts.has('--session')&&!opts.has('--spec'),'Report-only flag')
+  ensure(!opts.has('--share')&&!opts.has('--session')&&!opts.has('--spec')&&!opts.has('--baseline-reviews'),'Report-only flag')
   if(['start','auto','try','choose','apply','batch','undo','history','reserve','review','unlock'].includes(command)){
     const [dir,arg,next,extra]=params
     const options={root,driverRoot,write:opts.has('--write'),origin:opts.get('--origin')}
@@ -47,13 +47,17 @@ export async function main(args){
     else if(command==='history'&&params.length===1)result=summary(await session(dir,{...options,recovery:true}))
     else if(command==='reserve'&&params.length===3)result=await reserveReview(dir,options,arg,Number(next))
     else if(command==='review'&&[3,4].includes(params.length))result=await attachReview(dir,options,arg,next,extra)
-    else if(command==='unlock'&&params.length===1)result=await clearDeadLock(dir,options.write)
+    else if(command==='unlock'&&params.length===1)result=await clearDeadLock(dir,options.write,options)
     else throw Error('Invalid session arguments. See references/qa.md')
     process.stdout.write(json(result))
     if(result.stop||result.verified===false||result.applied===false||result.verification&&result.verification.status!=='passed')return 1
     return result.exit??0
   }
   ensure(!opts.has('--write'),'Unexpected write flag')
+  if(command==='draft'&&params.length===1&&[...opts.keys()].every(k=>k==='--root')){
+    process.stdout.write(json(await draft(params[0],root)))
+    return 0
+  }
   if(command==='init'&&[1,2].includes(params.length)&&!opts.size){
     const plan=starter(await readJSON(params[0]),params[1]?await readJSON(params[1]):undefined)
     process.stdout.write(json(validatePlan(plan)))
@@ -85,7 +89,7 @@ export async function main(args){
     process.stdout.write(json(report))
     return report.status==='ready'?0:2
   }
-  throw Error('Usage: qa.mjs init CHECK [BUILD] | plan PLAN | report RUN NEW [--share] | blind RUN NEW | detail RUN FIRST NEW | decide RUN [--reviews JSON] | run PLAN NEW [--baseline ORIGINAL] [--origin LOOPBACK] [--root SITE] [--driver PROJECT]')
+  throw Error('Usage: qa.mjs draft ENTRY | init CHECK [BUILD] | plan PLAN | report RUN NEW [--share] | blind RUN NEW | detail RUN FIRST NEW | decide RUN [--reviews JSON] | run PLAN NEW [--baseline ORIGINAL] [--origin LOOPBACK] [--root SITE] [--driver PROJECT]')
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
   try{process.exitCode=await main(process.argv.slice(2))}
