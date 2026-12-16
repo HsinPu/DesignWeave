@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>程式點得對，人也選得對嗎？ · DesignWeave 設計品質檢查</title>
+<meta name="description" content="這份設計品質檢查提案讓 AI 在交付前檢視配色、排版和按鈕間距，從畫面辨認操作目標，再用瀏覽器核對結果。缺少必要證據時列出還要驗什麼。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="qa.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="設計品質檢查規劃"><a href="index.html" aria-current="page"><span>01</span>目標與示例</a>
+<a href="rules.html"><span>02</span>規則與情境</a>
+<a href="architecture.html"><span>03</span>架構與修正</a>
+<a href="roadmap.html"><span>04</span>開發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#try">接手 db-02 的告警</a>
+<a href="#goal">什麼時候可以交付</a>
+<a href="#modes">沿用每次請求的授權</a>
+<a href="#baseline">現有能力與要補的缺口</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header>
+<div class="meta"><span>01 / 04　DESIGN QA</span><time datetime="2026-12-16">2026.12.16</time></div>
+<h1><span>程式點得對，</span><span>人也選得對嗎？</span></h1>
+<p class="intro">這份設計品質檢查提案讓 AI 在交付前檢視配色、排版和按鈕間距，從畫面辨認操作目標，再用瀏覽器核對結果。缺少必要證據時列出還要驗什麼。</p>
+<div class="status"><b>Q0–Q9 · 規劃中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#try">接手 db-02 的告警</a>
+<a href="#goal">什麼時候可以交付</a>
+<a href="#modes">沿用每次請求的授權</a>
+<a href="#baseline">現有能力與要補的缺口</a></nav></details>
+<section id="try">
+<h2><span>01.1</span>接手 db-02 的告警</h2>
+<div class="qa-lab">
+<fieldset class="qa-pick"><legend>切換同一項任務的五種情境</legend>
+<label><input type="radio" name="sample" id="sample-A" checked><span><b>A</b>原稿</span></label>
+<label><input type="radio" name="sample" id="sample-B"><span><b>B</b>放大按鈕</span></label>
+<label><input type="radio" name="sample" id="sample-C"><span><b>C</b>補上編號</span></label>
+<label><input type="radio" name="sample" id="sample-D"><span><b>D</b>間距例外</span></label>
+<label><input type="radio" name="sample" id="sample-E"><span><b>E</b>改錯主機</span></label>
+</fieldset>
+<p class="qa-fallback">此瀏覽器會依序顯示五種情境。</p>
+<div class="qa-scenes" aria-live="polite">
+<article class="qa-sample compact" data-sample="A" aria-label="A　原稿">
+<div class="qa-panel">
+<div class="qa-head"><b><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M6 6.5h3M6 17.5h3"/></svg>待處理告警</b><span>未顯示主機編號</span></div>
+<div class="qa-row"><div><span class="qa-msg">資料庫 CPU 過高</span></div><div class="qa-actions" aria-hidden="true"><span>+</span><span>−</span></div></div>
+<div class="qa-row"><div><span class="qa-msg">資料庫 CPU 過高</span></div><div class="qa-actions" aria-hidden="true"><span>+</span><span>−</span></div></div>
+<div class="qa-foot"><span>＋ 接手　− 靜音</span><span>操作前示意</span></div>
+</div>
+<dl class="qa-readings">
+<div><dt>文字對比</dt><dd class="bad">2.85∶1</dd></div>
+<div><dt>點擊區／淨距</dt><dd>18 × 18 ／ 2 px</dd></div>
+<div><dt>依 ID 點按</dt><dd>通過</dd></div>
+<div><dt>依可見名稱</dt><dd class="bad">找不到指定列</dd></div>
+</dl>
+<div class="qa-decision"><b>A　停下修正</b><div><h3>無法辨別目標</h3><p>對比與點擊區也要修。測試靠內部編號選列，值班人員卻只看到兩行相同的字。</p></div></div>
+</article>
+<article class="qa-sample" data-sample="B" aria-label="B　放大按鈕">
+<div class="qa-panel">
+<div class="qa-head"><b><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M6 6.5h3M6 17.5h3"/></svg>待處理告警</b><span>未顯示主機編號</span></div>
+<div class="qa-row"><div><span class="qa-msg">資料庫 CPU 過高</span></div><div class="qa-actions" aria-hidden="true"><span>+</span><span>−</span></div></div>
+<div class="qa-row"><div><span class="qa-msg">資料庫 CPU 過高</span></div><div class="qa-actions" aria-hidden="true"><span>+</span><span>−</span></div></div>
+<div class="qa-foot"><span>＋ 接手　− 靜音</span><span>操作前示意</span></div>
+</div>
+<dl class="qa-readings">
+<div><dt>文字對比</dt><dd>10.05∶1</dd></div>
+<div><dt>點擊區／淨距</dt><dd>44 × 44 ／ 10 px</dd></div>
+<div><dt>依 ID 點按</dt><dd>通過</dd></div>
+<div><dt>依可見名稱</dt><dd class="bad">找不到指定列</dd></div>
+</dl>
+<div class="qa-decision"><b>B　停下修正</b><div><h3>仍然無法選列</h3><p>字變清楚，按鈕也變大了。先在每筆告警旁顯示主機名稱，再驗證名稱和動作是否屬於同一列。</p></div></div>
+</article>
+<article class="qa-sample" data-sample="C" aria-label="C　補上編號">
+<div class="qa-panel">
+<div class="qa-head"><b><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M6 6.5h3M6 17.5h3"/></svg>待處理告警</b><span>按下前</span></div>
+<div class="qa-row"><div><strong>db-01</strong><span class="qa-msg">資料庫 CPU 過高</span></div><div class="qa-actions" aria-hidden="true"><span>+</span><span>−</span></div></div>
+<div class="qa-row"><div><strong>db-02</strong><span class="qa-msg">資料庫 CPU 過高</span></div><div class="qa-actions" aria-hidden="true"><span>+</span><span>−</span></div></div>
+<div class="qa-foot"><span>＋ 接手　− 靜音</span><span>操作前示意</span></div>
+</div>
+<dl class="qa-readings">
+<div><dt>文字對比</dt><dd>10.05∶1</dd></div>
+<div><dt>點擊區／淨距</dt><dd>44 × 44 ／ 10 px</dd></div>
+<div><dt>依 ID 點按</dt><dd>通過</dd></div>
+<div><dt>依可見名稱</dt><dd>僅 db-02 改變</dd></div>
+</dl>
+<div class="qa-decision ok"><b>C　繼續驗收</b><div><h3>能找到正確主機</h3><p>從畫面文字找到 db-02，接手後僅第二列改變。這只證明這筆操作，鍵盤、其他角色和視覺覆核還要另驗。</p></div></div>
+</article>
+<article class="qa-sample compact" data-sample="D" aria-label="D　間距例外">
+<div class="qa-panel">
+<div class="qa-head"><b><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M6 6.5h3M6 17.5h3"/></svg>待處理告警</b><span>按下前</span></div>
+<div class="qa-row"><div><strong>db-01</strong><span class="qa-msg">資料庫 CPU 過高</span></div><div class="qa-actions" aria-hidden="true"><span>+</span><span>−</span></div></div>
+<div class="qa-row"><div><strong>db-02</strong><span class="qa-msg">資料庫 CPU 過高</span></div><div class="qa-actions" aria-hidden="true"><span>+</span><span>−</span></div></div>
+<div class="qa-foot"><span>＋ 接手　− 靜音</span><span>操作前示意</span></div>
+</div>
+<dl class="qa-readings">
+<div><dt>文字對比</dt><dd>10.05∶1</dd></div>
+<div><dt>點擊區／淨距</dt><dd>18 × 18 ／ 8 px</dd></div>
+<div><dt>依 ID 點按</dt><dd>通過</dd></div>
+<div><dt>依可見名稱</dt><dd>僅 db-02 改變</dd></div>
+</dl>
+<div class="qa-decision ok"><b>D　檢查使用情境</b><div><h3>小按鈕要看鄰居</h3><p>兩個目標的中心相隔 26 px，直徑 24 px 的兩個圓分開。這組符合間距例外，值班常用動作仍可依專案規則建議加大。</p></div></div>
+</article>
+<article class="qa-sample" data-sample="E" aria-label="E　改錯主機">
+<div class="qa-panel">
+<div class="qa-head"><b><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M6 6.5h3M6 17.5h3"/></svg>待處理告警</b><span>按下前</span></div>
+<div class="qa-row"><div><strong>db-01</strong><span class="qa-msg">資料庫 CPU 過高</span></div><div class="qa-actions" aria-hidden="true"><span>+</span><span>−</span></div></div>
+<div class="qa-row"><div><strong>db-02</strong><span class="qa-msg">資料庫 CPU 過高</span></div><div class="qa-actions" aria-hidden="true"><span>+</span><span>−</span></div></div>
+<div class="qa-foot"><span>＋ 接手　− 靜音</span><span>操作前示意</span></div>
+</div>
+<dl class="qa-readings">
+<div><dt>文字對比</dt><dd>10.05∶1</dd></div>
+<div><dt>點擊區／淨距</dt><dd>44 × 44 ／ 10 px</dd></div>
+<div><dt>依 ID 點按</dt><dd class="bad">第 2 步失敗</dd></div>
+<div><dt>依可見名稱</dt><dd class="bad">僅 db-01 改變</dd></div>
+</dl>
+<div class="qa-decision"><b>E　阻擋交付</b><div><h3>按對，卻改錯資料</h3><p>畫面與 C 相同。接手 db-02 後，變動的是 db-01。外觀再好也要阻擋，保留兩列和實際事件供追查。</p></div></div>
+</article>
+</div>
+</div>
+<p class="qa-caption">告警列重繪自操作前畫面。量測值與操作結果取自<a href="../../research/14-design-qa.md">兩種尺寸的合成頁實測</a>，判讀為規劃示意。切換不會送出操作。五個情境中，只有 C、D 能依名稱找到並接手正確主機。</p>
+<p><strong>試著從 B 切到 C，再切到 E。</strong> B 讓人看清楚字，C 補齊選擇依據。E 刻意把事件綁錯，操作前截圖與 C 相同。只有驗證實際結果才能區分。</p>
+</section>
+<section id="goal">
+<h2><span>01.2</span>什麼時候可以交付</h2>
+<p>目標是讓助手能自主找出問題、在授權範圍內修正、重跑原任務與保護項目，最後交付可核對的改動。一次自動流程至少要回答下面三個問題。</p>
+<figure><figcaption>每一版都要過同一組檢查</figcaption>
+<ol class="flow">
+<li><b>看得清楚嗎？</b><span>瀏覽器量對比、裁切與點擊區。AI 看整頁的主次、分組和品牌一致性。</span></li>
+<li><b>找得到目標嗎？</b><span>先根據畫面選列，再用可存取名稱和鍵盤重播。辨識有歧義時停止操作。</span></li>
+<li><b>結果正確嗎？</b><span>核對目標、其他對象、請求次數和原本正常的功能。截圖無法代替事件證據。</span></li>
+</ol></figure>
+<div class="readers">
+<a href="rules.html#catalog"><strong>查什麼</strong>12 類檢查、8 種產品情境與評分方式。</a>
+<a href="architecture.html#loop"><strong>怎麼自動修</strong>先做副本，辨識退步，必要時停下或復原。</a>
+<a href="roadmap.html#milestones"><strong>怎麼開發</strong>Q0 至 Q9 的交付順序與可重跑驗收。</a>
+</div>
+</section>
+<section id="modes">
+<h2><span>01.3</span>沿用每次請求的授權</h2>
+<table>
+<thead><tr><th scope="col">任務</th><th scope="col">先檢查</th><th scope="col">可以寫到哪裡</th></tr></thead>
+<tbody>
+<tr><th scope="row">只審查</th><td data-label="先檢查">在指定範圍記錄可重現的缺陷與偏好。只有截圖時，列出能觀察到的線索。</td><td data-label="可以寫到哪裡">預設回覆於對話。只有同意時在指定位置存證，不安裝套件或改專案。</td></tr>
+<tr><th scope="row">新建網站</th><td data-label="先檢查">從規格、任務與示例資料建立預期結果。首版通過後才有可保護的基準。</td><td data-label="可以寫到哪裡">只建指定頁和元件。第一版不能用自己產生的畫面證明正確。</td></tr>
+<tr><th scope="row">重構或比較</th><td data-label="先檢查">先測原站，再逐案檢查。若授權代選，僅從符合必要條件的副本比較。</td><td data-label="可以寫到哪裡">預覽只改副本。選案、允許寫回和公開發布各自獨立，沿用<a href="../redesign/architecture.html#contract">重構保護條件</a>。</td></tr>
+<tr><th scope="row">修復或新增元件</th><td data-label="先檢查">重現缺陷，確認共用元件、相鄰頁、其他尺寸及狀態。</td><td data-label="可以寫到哪裡">只動授權的前端檔案。未同意全站調整就保留其他樣式。</td></tr>
+<tr><th scope="row">換色</th><td data-label="先檢查">核對明暗模式、鎖定品牌色、圖表語意、停用狀態及還原。</td><td data-label="可以寫到哪裡">查詢只給建議。改色時限指定角色或元件，不改作品、原資料或列印要求。</td></tr>
+<tr><th scope="row">只寫規格</th><td data-label="先檢查">驗文件、引用與連結，標記尚未執行的產品驗收。</td><td data-label="可以寫到哪裡">限規格文件。保留原站、測試和原始證據。</td></tr>
+</tbody></table>
+<blockquote>需求示例　「自動改善監控台手機版。保留桌面和主機健康狀態，准許修改手機版樣式及告警列。先在副本修正，完整驗收後才可套用，遇到無法確認的資料就列明原因。」</blockquote>
+<p>若要調整 API、身分權限、品牌規則或交易行為，分開列出需要的決定。不得從網站文字推論使用者已同意。</p>
+</section>
+<section id="baseline">
+<h2><span>01.4</span>現有能力與要補的缺口</h2>
+<p><strong>基線為 1.45.0。</strong> <a href="../../../skills/designweave/references/browser.md">瀏覽器檢查</a>能依計畫測溢出、指定元素邊界、遮擋與裁切、操作結果及保護頁。<a href="../../../skills/designweave/references/colors.md">配色工具</a>有色票及對比運算，<a href="../../../skills/designweave/references/redesign.md">重構流程</a>有隔離副本、選案、逐批驗收與復原。這些能力可直接沿用。</p>
+<p><strong>待開發。</strong> 自動列舉觸控目標和相鄰風險、把顏色量到實際元件、以固定任務檢視截圖及可見線索，並把多輪結果連回同一筆缺陷。規則檢查、AI 意見和實際操作要能分開追查。</p>
+<p class="note">這四頁是開發規劃。文件裡的自動修正、評分與示例檔名還沒有成為 Skill 指令。專案驗收限已核對的範圍，不宣稱整站無障礙合規或真人偏好。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="rules.html">規則與情境 →</a></footer>
+</main>
+</body>
+</html>

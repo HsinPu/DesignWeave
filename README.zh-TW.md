@@ -4,7 +4,7 @@
 
 DesignWeave 是給程式助手使用的前端設計 Skill。它能重構既有網站、撰寫離線 HTML 規格書、依現有設計規範建立或修改介面，協助重現操作問題、檢查其他頁面有沒有受到影響，也能只審查、列出證據，或整理專案的 `DESIGN.md`。
 
-**1.45.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html) · [配色系統規劃](docs/planning/colors/index.html) · [整站換色規劃](docs/planning/site-colors/index.html) · [逐案結果](docs/planning/site-colors/coverage.html) · [網頁規格書規劃](docs/planning/spec/index.html) · [既有網站重構](docs/planning/redesign/index.html)
+**1.45.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html) · [配色系統規劃](docs/planning/colors/index.html) · [整站換色規劃](docs/planning/site-colors/index.html) · [逐案結果](docs/planning/site-colors/coverage.html) · [網頁規格書規劃](docs/planning/spec/index.html) · [既有網站重構](docs/planning/redesign/index.html) · [設計品質檢查提案](docs/planning/qa/index.html)
 
 [安裝 Skill](#快速開始) · [重構網站](#既有網站重構) · [網頁規格書](#網頁規格書) · [瀏覽網站](#先看風格) · [離線查案例](#離線找設計案例) · [開發與驗證](#開發與驗證)
 
@@ -517,8 +517,9 @@ npm run test:bundle -- dist/DesignWeave-cases-1.6.1.zip
 | 整站換色 | [目標與互動示意](docs/planning/site-colors/index.html) · [換色架構](docs/planning/site-colors/architecture.html) · [65 案移轉結果](docs/planning/site-colors/coverage.html) · [F0 至 F7 驗收](docs/planning/site-colors/roadmap.html) · [1.18.0 基線實測](docs/research/09-site-colors.md) |
 | 網頁規格書 | [目標](docs/planning/spec/index.html) · [架構](docs/planning/spec/architecture.html) · [八種版型](docs/planning/spec/layouts.html) · [開發與驗收](docs/planning/spec/roadmap.html) |
 | 既有網站重構 | [目標與範圍](docs/planning/redesign/index.html) · [功能保護條件](docs/planning/redesign/architecture.html#contract) · [比較三案](docs/planning/redesign/preview.html#try) · [分階段成果與限制](docs/planning/redesign/roadmap.html#results) |
+| 設計品質檢查（規劃中） | [五組告警對照](docs/planning/qa/index.html#try) · [12 類規則與 8 種情境](docs/planning/qa/rules.html) · [架構與修正](docs/planning/qa/architecture.html) · [Q0 至 Q9 驗收](docs/planning/qa/roadmap.html) · [1.45.0 本機實測](docs/research/14-design-qa.md) |
 
-**離線閱讀**　保留完整目錄，以瀏覽器開啟 `docs/planning/index.html`。六組規劃各四頁，使用本機樣式，不需要伺服器或安裝套件。切換方案只影響文件示意。若要操作獨立網站副本，請[試跑監控台範例](#既有網站重構)。若 GitHub 顯示 HTML 原始碼，請下載完整儲存庫後在本機開啟。研究頁是 Markdown，可在 GitHub 或支援 Markdown 的編輯器閱讀。
+**離線閱讀**　保留完整目錄，以瀏覽器開啟 `docs/planning/index.html`。七組規劃各四頁，使用本機樣式，不需要伺服器或安裝套件。重構與設計品質檢查頁的切換只改變示意。Q0 至 Q9 提出的共用評分與修正流程尚未實作。若要操作獨立網站副本，請[試跑監控台範例](#既有網站重構)。若 GitHub 顯示 HTML 原始碼，請下載完整儲存庫後在本機開啟。研究頁是 Markdown，可在 GitHub 或支援 Markdown 的編輯器閱讀。
 
 **配色狀態**　[瀏覽器報告](benchmarks/results/site-colors.json)涵蓋 81 站、382 頁及 391 個操作狀態，逐一測試 120 套配色、兩種明暗模式及兩種尺寸。370,800 格通過，另有 240 格受限於 Filters 原生深色狀態，不能強制切到亮色。配色搜尋開發組 60／60、保留組 59／60。
 

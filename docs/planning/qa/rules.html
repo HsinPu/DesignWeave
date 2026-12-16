@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>哪些問題要修，哪些要先確認？ · DesignWeave 設計品質檢查</title>
+<meta name="description" content="先判斷使用者能否辨認與完成任務，再看設計是否一致。依標準量測的結果、專案規範和視覺偏好要分開，才知道哪些能安全自動修正。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="qa.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="設計品質檢查規劃"><a href="index.html"><span>01</span>目標與示例</a>
+<a href="rules.html" aria-current="page"><span>02</span>規則與情境</a>
+<a href="architecture.html"><span>03</span>架構與修正</a>
+<a href="roadmap.html"><span>04</span>開發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#catalog">12 類問題各自需要的證據</a>
+<a href="#measure">量到實際畫面，不只讀 CSS</a>
+<a href="#profiles">8 種產品的優先任務</a>
+<a href="#score">先判斷能否交付，再看分數</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header>
+<div class="meta"><span>02 / 04　DESIGN QA</span><time datetime="2026-12-16">2026.12.16</time></div>
+<h1><span>哪些問題要修，</span><span>哪些要先確認？</span></h1>
+<p class="intro">先判斷使用者能否辨認與完成任務，再看設計是否一致。依標準量測的結果、專案規範和視覺偏好要分開，才知道哪些能安全自動修正。</p>
+<div class="status"><b>Q0–Q9 · 規劃中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#catalog">12 類問題各自需要的證據</a>
+<a href="#measure">量到實際畫面，不只讀 CSS</a>
+<a href="#profiles">8 種產品的優先任務</a>
+<a href="#score">先判斷能否交付，再看分數</a></nav></details>
+<section id="catalog">
+<h2><span>02.1</span>12 類問題各自需要的證據</h2>
+<p>每條規則有固定編號、版本、適用條件、必要證據、門檻、例外、嚴重度及重測方式。例如 <code>COL-01</code> 檢查文字對比，<code>TAP-01</code> 檢查有效點擊目標，<code>TXT-01</code> 檢查重名資料的辨識線索。發現可以跨類引用，同一問題只在主責條件計分一次。</p>
+<table><caption>以下為初始權重提案。功能風險與必要證據另有獨立的交付條件。</caption>
+<thead><tr><th scope="col">類別與配分</th><th scope="col">如何檢查</th><th scope="col">常見問題及例外</th></tr></thead>
+<tbody>
+<tr data-rule="COL" data-weight="15"><th scope="row"><code>COL</code>配色 · 15</th><td data-label="如何檢查">量合成後的字色、底色、必要圖形和狀態。AI 另看主色是否搶過主要動作，警告色有沒有被當裝飾。</td><td data-label="常見問題及例外">灰字在白底難讀。影像與漸層的襯底取不到時標未驗證。品牌色已鎖定就找其他可改角色。</td></tr>
+<tr data-rule="LAY" data-weight="8"><th scope="row"><code>LAY</code>排版 · 8</th><td data-label="如何檢查">用邊界、裁切祖先與多點命中核對重疊，查看整頁對齊和空間分組。</td><td data-label="常見問題及例外">固定底欄蓋住確認鍵。對話框遮住背景若符合規格，另驗焦點限制與關閉後返回。</td></tr>
+<tr data-rule="GAP" data-weight="7"><th scope="row"><code>GAP</code>間距 · 7</th><td data-label="如何檢查">量同組與跨組的水平、垂直淨距，對照元件尺度、密度和既有設計規範。</td><td data-label="常見問題及例外">「取消」與「刪除」黏在一起。小於建議值先定位風險，再依實際點擊區判斷。</td></tr>
+<tr data-rule="TYP" data-weight="10"><th scope="row"><code>TYP</code>字體 · 10</th><td data-label="如何檢查">查字型載入、字重、行高、斷行、數值對齊。測文字放大及覆寫間距。</td><td data-label="常見問題及例外">數字單位掉出欄位。缺字型需重測，禁止縮小文字或裁掉關鍵內容來消除溢出。</td></tr>
+<tr data-rule="TAP" data-weight="8"><th scope="row"><code>TAP</code>按鈕 · 8</th><td data-label="如何檢查">找按鈕、連結、輸入標籤及自訂控制項的有效命中區。核對主、次、危險動作是否清楚。</td><td data-label="常見問題及例外">圖示只有 16px，但外層可點區有 44px。檢查真正接收動作的區域，排除重複標籤。</td></tr>
+<tr data-rule="COM" data-weight="10"><th scope="row"><code>COM</code>元件一致性 · 10</th><td data-label="如何檢查">同角色、同狀態跨頁比對圓角、描邊、圖示、陰影和按鈕順序。</td><td data-label="常見問題及例外">不同頁的主次按鈕位置互換。先查 DESIGN.md 的特例，避免強迫工具列與登入表單同高。</td></tr>
+<tr data-rule="VIS" data-weight="7"><th scope="row"><code>VIS</code>視覺層級 · 7</th><td data-label="如何檢查">在無提示截圖指出第一眼的主操作、關聯群組和警告。記下可見文字與座標，再對照指定任務。</td><td data-label="常見問題及例外">兩列告警沒有識別線索。可重現的歧義要查證，單純偏好留白只列建議。</td></tr>
+<tr data-rule="RWD" data-weight="10"><th scope="row"><code>RWD</code>響應式 · 10</th><td data-label="如何檢查">檢查頁寬、容器寬度、橫直向、放大、斷點兩側及彈窗。比較整頁與局部捲動。</td><td data-label="常見問題及例外">390px 正常，320px 儲存鍵出界。資料表必要的區域橫捲仍要能抵達所有操作。</td></tr>
+<tr data-rule="INT" data-weight="7"><th scope="row"><code>INT</code>互動體驗 · 7</th><td data-label="如何檢查">依序測懸停、聚焦、按下、送出中、成功、失敗、取消、重試與連點。</td><td data-label="常見問題及例外">顯示儲存成功卻提交兩次。回饋要指向剛才的資料，提交次數交給 REG 核對。</td></tr>
+<tr data-rule="A11Y" data-weight="5"><th scope="row"><code>A11Y</code>無障礙 · 5</th><td data-label="如何檢查">檢查名稱、角色、錯誤關聯、焦點順序與回復、鍵盤可達、顏色以外的狀態提示。</td><td data-label="常見問題及例外">Tab 到了但焦點被整個蓋住。靜態樣式只能提供線索，輔助科技尚未實測要分列。</td></tr>
+<tr data-rule="TXT" data-weight="3"><th scope="row"><code>TXT</code>內容與狀態 · 3</th><td data-label="如何檢查">使用缺圖、長名稱、重名、零筆、大量資料、慢載、部分失敗、不同語系與權限。</td><td data-label="常見問題及例外">主機名稱只差末碼卻都顯示省略號。必須在作出選擇前取得區別，禁止猜列序。</td></tr>
+<tr data-rule="REG" data-weight="10"><th scope="row"><code>REG</code>功能回歸 · 10</th><td data-label="如何檢查">核對實際目標、未改對象、請求內容及次數、返回狀態、共用元件與受保護頁。</td><td data-label="常見問題及例外">操作後仍少一筆，但改錯主機。只看數量、成功提示或截圖都不足以判定。</td></tr>
+</tbody></table>
+<p>計分時，COL、LAY、GAP、TYP、TAP 和 RWD 以已核對的量測為主。COM、VIS 和 TXT 需要事先寫明的設計條件或可重播任務。INT、A11Y 和 REG 要按操作結果判讀。無法驗證的推論不轉成分數。</p>
+<p>同一組按鈕可以有兩個不同問題。GAP 判斷是否符合專案間距，TAP 判斷實際觸控風險。若前者只是同一個觸控缺陷的線索，保留連結，免予重複扣分。</p>
+</section>
+<section id="measure">
+<h2><span>02.2</span>量到實際畫面，不只讀 CSS</h2>
+<table>
+<thead><tr><th scope="col">項目</th><th scope="col">判定基準</th><th scope="col">例外與反例</th></tr></thead>
+<tbody>
+<tr><th scope="row">前景與背景</th><td data-label="判定基準">一般文字至少 4.5∶1，大型文字至少 3∶1。必要的非文字控制與圖形資訊對相鄰顏色以 3∶1 檢查。先保留原值判定，再四捨五入顯示。</td><td data-label="例外與反例">依字型、大小及字重判別大型文字。標誌、裝飾、非作用元件等分項處理。停用文字仍可列可讀性建議。4.499 不可進位成通過。</td></tr>
+<tr><th scope="row">合成顏色</th><td data-label="判定基準">讀實際樣式、祖先透明度與底層。平面純色才直接用對比函式。切換明暗與焦點後重新量測。</td><td data-label="例外與反例">圖片、漸層、混色或半透明覆蓋時定位文字所在區域，保存原圖、背景和最差位置。只拿到抗鋸齒邊緣或背景未知時待覆核。</td></tr>
+<tr><th scope="row">有效點擊區</th><td data-label="判定基準">以 CSS px 量有效輸入區，不能只看圖示或外接框。WCAG 2.2 AA 先查 24 × 24。對較小目標，在其外接框中心作直徑 24 的圓，核對相鄰目標及其他小目標的圓。</td><td data-label="例外與反例">同時核對上下左右、斜角及疊層。等效控制、行內、瀏覽器決定尺寸、必要呈現等例外都要有依據。形狀、代理點擊或遮擋不明時交人工。</td></tr>
+<tr><th scope="row">間距與風險</th><td data-label="判定基準">同排兩個 18px 方形按鈕，淨距 2px 時中心距 20px。改成 8px 時為 26px。<a href="index.html#try">比較 A 與 D</a>。</td><td data-label="例外與反例">8px 是可調整的間距建議。高風險、常用或觸控動作可參考增強級 44 × 44 的目標。兩者都不能代替完整的 AA 判讀。</td></tr>
+<tr><th scope="row">重排與文字</th><td data-label="判定基準">一般直向捲動頁以 320 CSS px 寬檢視，沿水平方向捲動的內容另驗 256 CSS px 高。另測 200% 文字放大。</td><td data-label="例外與反例">對需二維呈現的區域記錄理由。間距壓力測試分別用行高 1.5 倍、段後 2 倍、字距 0.12 倍、詞距 0.16 倍字級，適用屬性一起覆寫，查功能與內容損失。</td></tr>
+<tr><th scope="row">分組與按鍵</th><td data-label="判定基準">以元素矩形、實際命中、標籤關聯和 Tab 順序交叉核對。比較焦點前後，測 Enter、Space、Escape 與回到來源。</td><td data-label="例外與反例">刻意覆蓋的對話框、浮動工具列和捲動容器要依狀態驗。中心點可按不代表整顆按鈕都能使用。</td></tr>
+</tbody></table>
+<p class="note">採用 WCAG 2.2 部分準則。例外、量測方法與原始連結見<a href="../../research/14-design-qa.md">實測與判讀依據</a>及<a href="../../research/08-color-standards.md">配色檢查範圍</a>。規則無法判斷的項目不能自動豁免。</p>
+</section>
+<section id="profiles">
+<h2><span>02.3</span>8 種產品的優先任務</h2>
+<p>以頁面的實際任務選擇情境。一個產品可以同時有登入、工作區和監控頁。遇到混合用途就合併保護項目，記下衝突與選擇理由。情境只調整優先順序與測例，不能放寬必要條件。</p>
+<table>
+<thead><tr><th scope="col">使用環境</th><th scope="col">代表任務</th><th scope="col">優先檢查與保留項目</th></tr></thead>
+<tbody>
+<tr data-profile="1"><th scope="row">企業官網</th><td data-label="代表任務">確認服務適用地區後聯絡業務。</td><td data-label="優先檢查與保留項目">VIS／TYP　品牌與主行動清楚，表單在窄版仍有標籤。品牌攝影可留白，聯絡方式不能被裁掉。</td></tr>
+<tr data-profile="2"><th scope="row">SaaS 工作區</th><td data-label="代表任務">切換工作區再返回草稿。</td><td data-label="優先檢查與保留項目">COM／INT　工作區名稱、篩選、未儲存提示。工具列可收合，主要任務仍要能找到。</td></tr>
+<tr data-profile="3"><th scope="row">後台管理</th><td data-label="代表任務">篩選同名訂單，只處理已勾選資料。</td><td data-label="優先檢查與保留項目">GAP／REG　批次範圍、分頁、危險操作與取消。保留高密度和表格捲動，不把全頁撐寬。</td></tr>
+<tr data-profile="4"><th scope="row">主機監控</th><td data-label="代表任務">從 50 台主機找出離線和高負載，接手指定告警。</td><td data-label="優先檢查與保留項目">COL／TXT　末碼、資料時間、未知值與告警狀態。不能把已接手解讀成主機恢復正常。</td></tr>
+<tr data-profile="5"><th scope="row">影片剪輯</th><td data-label="代表任務">移動播放頭，調整指定音軌並復原。</td><td data-label="優先檢查與保留項目">LAY／TAP　軌道、時間刻度、可拖曳邊界和替代操作。連續時間軸按空間輸入分析，獨立工具鍵各自量測。</td></tr>
+<tr data-profile="6"><th scope="row">導播台</th><td data-label="代表任務">切換預覽來源，核對播出中的來源。</td><td data-label="優先檢查與保留項目">VIS／REG　預覽、播出、防誤觸與切換回饋。模擬訊號保留多畫面密度，禁止連到實際播出端。</td></tr>
+<tr data-profile="7"><th scope="row">登入</th><td data-label="代表任務">填錯後改正，再以鍵盤重送一次。</td><td data-label="優先檢查與保留項目">A11Y／INT　錯誤提示、焦點、顯示密碼和進度。僅用假帳號，畫面及紀錄都不能包含驗證值。</td></tr>
+<tr data-profile="8"><th scope="row">電商</th><td data-label="代表任務">變更規格與數量，確認總價並取消。</td><td data-label="優先檢查與保留項目">RWD／REG　幣別、折扣、商品身分、購物車。固定購買列可保留，不能遮住內容或誤發訂單。</td></tr>
+</tbody></table>
+<p>沒有對應情境時用通用清單加專案規格。遵守任務範圍與受保護行為，先參照目標專案 <code>DESIGN.md</code> 和已批准的局部例外，再採用合適建議。若品牌鎖定條件與必要對比衝突，報告可選方案與阻礙。</p>
+</section>
+<section id="score">
+<h2><span>02.4</span>先判斷能否交付，再看分數</h2>
+<p>先固定任務、條件、可用證據與權重。每個計分單位為一條規則在一個測點的結果。測點含路由、任務、角色、資料、主題、尺寸及操作階段。三十個同類按鈕只要有一個違反該條件，該格便失敗並列出位置，以免其他二十九個正常按鈕掩蓋問題。</p>
+<table>
+<thead><tr><th scope="col">層級</th><th scope="col">例子</th><th scope="col">處理方式</th></tr></thead>
+<tbody>
+<tr><th scope="row">P0　阻擋</th><td data-label="例子">改錯資料、重複交易、敏感資料外流、主流程不可達、已保護功能退步。</td><td data-label="處理方式">停止該批寫入，保留證據。先隔離故障或安全復原，只有重測通過才能繼續。</td></tr>
+<tr><th scope="row">P1　必修</th><td data-label="例子">指定任務無法辨別對象、必要文字對比不足、鍵盤無法完成、重要按鈕遭裁切。</td><td data-label="處理方式">在授權的副本修正。未解決不得交付，分數再高也相同。</td></tr>
+<tr><th scope="row">P2　改善</th><td data-label="例子">已約定的次要樣式差異、非必要間距偏差。</td><td data-label="處理方式">可重現且事先約定的條件才計分。主觀偏好、沒有依據的 AI 猜測只列建議。</td></tr>
+<tr><th scope="row">尚無結論</th><td data-label="例子">缺截圖、資產未載入、AI 無法讀圖、實測過期或未執行。</td><td data-label="處理方式">保留於分母。必要覆核未完成時停止交付，列明缺少何種證據。</td></tr>
+</tbody></table>
+<h3>如何重算分數</h3>
+<ol class="qa-math">
+<li>分開列出通過、失敗、未執行、未驗證、待重驗及不適用。不適用需有可核對的原因，只有這一類可自分母排除。覆蓋率為有效通過與有效失敗的格數合計，除以適用格數。</li>
+<li>計分格或必要覆核缺結果時只報覆蓋與缺口，不出總分。每類得分率為通過格數除以適用格數。將各類得分率乘其權重加總，除以有適用格的總權重，再乘 100。全無適用格時不評分，也不能判通過。</li>
+<li>必要的文字、功能與已要求的視覺覆核全部完成，沒有 P0、P1 或受保護退步，才可比較品質目標。初擬 90 分為改善目標，須在執行前確定是否列為必要條件。不同範圍或規則版本不排名。</li>
+</ol>
+<p class="note"><strong>98 分仍要阻擋。</strong> 假設其他 90 分全得，REG 的 5 格僅 4 格通過，總分為 90 ＋ 10 × 4／5 ＝ 98。若失敗的是 E 改錯主機，必須阻擋。若該格缺證據，這次連 98 分都不能報。</p>
+<p>權重沿用原提案，排版與間距合計 15，點擊與互動合計 15，視覺與內容合計 10。正式採用前先按<a href="roadmap.html#calibration">獨立題組</a>校準。偏好不轉換成看似精準的美感分數。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="architecture.html">架構與修正 →</a></footer>
+</main>
+</body>
+</html>

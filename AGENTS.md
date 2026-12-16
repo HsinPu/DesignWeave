@@ -2,7 +2,8 @@
 
 - 開始與結束任務時檢查本檔、MEMORY.md、英文 README.md 與繁體中文 README.zh-TW.md。兩版相互連結，同步版本、功能、案例、操作指令與驗收限制。其餘開發文件沿用繁體中文。檔案使用 UTF-8 與相對內部連結。
 - 兩版 README 面向讀者，MEMORY.md 保存經驗與決策依據。docs/research/ 使用 GitHub Flavored Markdown，僅放來源、方法、參考價值與限制，由 README.md 索引。
-- 架構、規劃、優先順序和待執行的評測只在 docs/planning/ 維護為離線 HTML，不另存 Markdown 版。原版、cases/ 案例庫、colors/ 配色、site-colors/ 整站換色、spec/ 網頁規格書與 redesign/ 既有網站重構各四頁，入口皆為 index.html。調整跨組導覽時同步六組頁首、研究索引與兩版 README，分開標示已交付功能和提案。
+- 架構、規劃、優先順序和待執行的評測只在 docs/planning/ 維護為離線 HTML，不另存 Markdown 版。原版、cases/ 案例庫、colors/ 配色、site-colors/ 整站換色、spec/ 網頁規格書、redesign/ 既有網站重構與 qa/ 設計品質檢查各四頁，入口皆為 index.html。調整跨組導覽時同步七組頁首、研究索引與兩版 README，分開標示已交付功能和提案。
+- 設計品質檢查規劃的五組示意取自 docs/research/14-design-qa.md 的合成頁。測試示意請用 node --test tests/guide.test.mjs，核對對比、點擊區、間距、可見主機、結果、鍵盤和列印。示意切換與實際重播分開，規劃中的評分不能當成已交付功能。
 - 既有站重構從 `skills/designweave/references/redesign.md` 和 `scripts/redesign.mjs` 進入。維護時跑 `node --test tests/redesign-*.test.mjs`。用 `tests/guide.test.mjs` 檢查文件示意的情境切換、操作目標與健康狀態。故障只注入副本，不改核准原作或測試基準。
 - 更新發布清單後跑 `npm run demo:redesign`，核對三案、同筆數反例、SP-07、復原前後位元和匿名報告。用 `npm run check:host -- --react` 驗證編譯版。原站與候選各自建置在不同的本機連接埠。區分測試來源目錄與載入專案 Playwright 的位置，勿把私人副本、網站備份或實測檔案裝入 Skill。
 - 配色規劃頁的控制項只切換文件示意。修改時檢查三組色票的明暗值、鍵盤焦點與列印結果。勿將示意色寫入 tools/looks.py 或當成已核准的案例配色。

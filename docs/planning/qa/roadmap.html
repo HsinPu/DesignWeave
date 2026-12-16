@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>先證明找得到錯，再讓 AI 自動修 · DesignWeave 設計品質檢查</title>
+<meta name="description" content="先拿正確版和刻意改壞的副本驗證檢查器，再逐步開放看圖、評分與修正。每階段都要能說明哪個問題被抓到，哪個正常情境沒有被誤擋。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="qa.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="設計品質檢查規劃"><a href="index.html"><span>01</span>目標與示例</a>
+<a href="rules.html"><span>02</span>規則與情境</a>
+<a href="architecture.html"><span>03</span>架構與修正</a>
+<a href="roadmap.html" aria-current="page"><span>04</span>開發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#milestones">Q0 至 Q9 的交付順序</a>
+<a href="#pilot">第一批先證明能抓到錯</a>
+<a href="#calibration">如何知道檢查有用</a>
+<a href="#release">交付前要留下什麼</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header>
+<div class="meta"><span>04 / 04　DESIGN QA</span><time datetime="2026-12-16">2026.12.16</time></div>
+<h1><span>先證明找得到錯，</span><span>再讓 AI 自動修</span></h1>
+<p class="intro">先拿正確版和刻意改壞的副本驗證檢查器，再逐步開放看圖、評分與修正。每階段都要能說明哪個問題被抓到，哪個正常情境沒有被誤擋。</p>
+<div class="status"><b>Q0–Q9 · 規劃中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#milestones">Q0 至 Q9 的交付順序</a>
+<a href="#pilot">第一批先證明能抓到錯</a>
+<a href="#calibration">如何知道檢查有用</a>
+<a href="#release">交付前要留下什麼</a></nav></details>
+<section id="milestones">
+<h2><span>04.1</span>Q0 至 Q9 的交付順序</h2>
+<p>全部為待開發計畫。每階段以前一階段的驗收為前提，先跑故障對照再跑正常案例，留下結果與限制，使用英文各自提交一次。程式變更依專案版本規則處理，純規劃沿用 1.45.0。</p>
+<table>
+<thead><tr><th scope="col">階段</th><th scope="col">本階段產出</th><th scope="col">進入下一階段的條件</th></tr></thead>
+<tbody>
+<tr data-phase="Q0" id="q0"><th scope="row"><code>Q0</code>固定驗收範圍</th><td data-label="本階段產出">盤點既有能力，定義審查、預覽、實作及唯讀規格的寫入範圍。凍結規則、資料、權重與 A–E 五個基準。</td><td data-label="進入下一階段的條件">先重跑五組 × 兩尺寸。原腳本 8 次通過，E 兩次在第二步失敗。唯讀、僅預覽、無授權三種情境都不改原站。</td></tr>
+<tr data-phase="Q1" id="q1"><th scope="row"><code>Q1</code>建立測點清單</th><td data-label="本階段產出">在 Skill 加入流程入口、任務與證據格式、能力探測、路由與狀態清單。</td><td data-label="進入下一階段的條件">空計畫、重複鍵、未知欄位、越界路徑和不相符版本都被拒絕。缺角色、缺瀏覽器與未分配路由仍顯示。</td></tr>
+<tr data-phase="Q2" id="q2"><th scope="row"><code>Q2</code>量測點擊與排版</th><td data-label="本階段產出">檢查可見控制項、實際可點範圍、淨距、遮擋、焦點、裁切、重排和縮放。</td><td data-label="進入下一階段的條件">區分 A 與 D。小圖示有大點擊區不誤判，斜向鄰居和固定底欄能抓到。表格內捲與整頁溢出分開驗。</td></tr>
+<tr data-phase="Q3" id="q3"><th scope="row"><code>Q3</code>檢查配色與元件</th><td data-label="本階段產出">處理色彩合成、文字與圖形對比、明暗、字體、設計規則與元件例外。</td><td data-label="進入下一階段的條件">A 報文字不足，B 通過該項。4.499 與 4.5 判定不同。鎖定品牌色、未知底圖、缺字型均有專屬結果。</td></tr>
+<tr data-phase="Q4" id="q4"><th scope="row"><code>Q4</code>重播真實任務</th><td data-label="本階段產出">雙路定位與結果斷言、操作階段、反例、相鄰保護頁及狀態覆蓋。</td><td data-label="進入下一階段的條件">A、B 不能依名稱選列。C、D 只改 db-02。E 抓到改錯主機。換列、重送、取消、重試後核對對象與次數。</td></tr>
+<tr data-phase="Q5" id="q5"><th scope="row"><code>Q5</code>接入 AI 看圖</th><td data-label="本階段產出">規範去識別輸入、先看整頁再看局部、證據引用、分歧和人工接手。</td><td data-label="進入下一階段的條件">無看圖能力時列出未驗證。剔除虛構圖號與錯位座標。以真正模型和固定回覆分開驗證，沒有真實看圖紀錄不能宣告此能力通過。</td></tr>
+<tr data-phase="Q6" id="q6"><th scope="row"><code>Q6</code>判讀與評分</th><td data-label="本階段產出">完成 12 類規則、8 個產品情境、重複問題合併、適用分母、分數與阻擋判斷。</td><td data-label="進入下一階段的條件">獨立重算一致。98 分改錯資料仍失敗。缺必要結果、全不適用或只剩過期證據時不能得滿分或通過。</td></tr>
+<tr data-phase="Q7" id="q7"><th scope="row"><code>Q7</code>受控修正與復原</th><td data-label="本階段產出">依授權在副本修正，凍結選案與範圍，接續原有批次、三輪預算和安全還原。</td><td data-label="進入下一階段的條件">注入循環、超時、保護頁退步、寫入中斷和並行修改。確認安全停止、預算未重置、其他編輯保留及復原後重測。</td></tr>
+<tr data-phase="Q8" id="q8"><th scope="row"><code>Q8</code>交付驗收報告</th><td data-label="本階段產出">整合離線 HTML、重播資訊、SP-07、逐批歷程、缺口與匿名統計。</td><td data-label="進入下一階段的條件">從報告找到問題圖、規則與結果。換錯截圖、改建置或刪證據要標待重驗或未驗證。小螢幕、鍵盤、列印和隱私檢查通過。</td></tr>
+<tr data-phase="Q9" id="q9"><th scope="row"><code>Q9</code>整合與發布驗收</th><td data-label="本階段產出">在建立、修復、重構、換色及審查模式試用。檢查安裝、回退、文件、套件與既有案例。</td><td data-label="進入下一階段的條件">靜態頁和編譯版都跑完已定義的必要任務。凍結題組達標，正常與故障案例都可重現，列出人工限制與未支援範圍。</td></tr>
+</tbody></table>
+<p class="note"><strong>首個可試用範圍到 Q4。</strong> 先在本機交付可重跑的檢查與觀察紀錄，不改原站。Q5–Q6 驗證 AI 看圖與判讀，Q7 才開始試驗自動修正。若模型條件不足，可先驗證離線部分並列出阻礙。</p>
+</section>
+<section id="pilot">
+<h2><span>04.2</span>第一批先證明能抓到錯</h2>
+<p>以<a href="../../research/14-design-qa.md">第 14 篇實驗</a>固定原檢查器的結果。以下是新系統要達成的判別能力，不能把原有腳本的通過數當作新系統成績。</p>
+<table>
+<thead><tr><th scope="col">對照</th><th scope="col">應抓到的問題</th><th scope="col">防止誤判的正常版本</th></tr></thead>
+<tbody>
+<tr><th scope="row">A／D　點擊區</th><td data-label="應抓到的問題">A 的 18px 按鈕只隔 2px，對比也偏低。</td><td data-label="防止誤判的正常版本">D 仍為 18px，但鄰近條件不同。要說明間距例外，不能一律判失敗。</td></tr>
+<tr><th scope="row">B／C　目標辨識</th><td data-label="應抓到的問題">B 的對比與目標尺寸都改善了，可見資訊仍不足。</td><td data-label="防止誤判的正常版本">C 顯示兩個不同編號。在額外測試交換順序後，選擇要跟著名稱。</td></tr>
+<tr><th scope="row">C／E　實際結果</th><td data-label="應抓到的問題">E 按對卻改錯資料，畫面比較不足以判斷。</td><td data-label="防止誤判的正常版本">C 僅變更 db-02。另加相同筆數但不同事件、錯誤重試與重複提交。</td></tr>
+<tr><th scope="row">窄版／共用元件</th><td data-label="應抓到的問題">給長主機名、遲到的錯誤提示與遮住焦點的固定列。</td><td data-label="防止誤判的正常版本">保留正常的區域捲動。修手機後桌面、其他頁、鍵盤和原有篩選值都得重播。</td></tr>
+</tbody></table>
+<p>第二批加入既有 Beacon、登入或表單、後台篩選與剪輯工作區。故障只注入副本。新站另設沒有原站的題目。需要建置的專案用不同連接埠並驗證實際載入的版本，再重跑同一條操作。</p>
+</section>
+<section id="calibration">
+<h2><span>04.3</span>如何知道檢查有用</h2>
+<p>以下是首版驗收目標，尚無實績。開發題、校準題與最後保留題依網站或元件家族拆開。同一個畫面的換色、換尺寸及故障副本必須留在同一組，避免答案滲入另一組。執行前固定版本、測點和預期結果。</p>
+<table>
+<thead><tr><th scope="col">要驗證的能力</th><th scope="col">初定測法與門檻</th><th scope="col">若沒有達到</th></tr></thead>
+<tbody>
+<tr><th scope="row">已知缺陷與誤報</th><td data-label="初定測法與門檻">保留題至少涵蓋 12 類，每類 2 組獨立的正常／故障對照，並涵蓋 8 種產品情境。P0 漏報及正常對照被誤擋均須為 0。</td><td data-label="若沒有達到">列出每類命中、漏報與誤報的實數。零筆或缺測不算 100%。保留題失敗後先登記原因，改規則必須換新保留題複驗。</td></tr>
+<tr><th scope="row">判讀穩定度</th><td data-label="初定測法與門檻">固定同一瀏覽器與資料重跑三次。可確定的規則、狀態與阻擋判定逐格一致。另報可確認問題中的精確率與召回率，初始目標各至少 90%。</td><td data-label="若沒有達到">以規則、對象和測點配對，重複發現只算一次。漏測的已知缺陷計為漏報。分母為零列無法估計，不能用大量正常頁稀釋。</td></tr>
+<tr><th scope="row">AI 視覺審查</th><td data-label="初定測法與門檻">每種情境至少一對未曝光畫面。兩名評閱者獨立標註可觀察的問題與位置，先處理分歧。打散順序，再以同一模型重跑三輪，記真實輸入與引證。</td><td data-label="若沒有達到">只評能定位的事實與任務，風格偏好分開收集。盲測題不得用內部 ID 提示答案。缺獨立評閱或只能重播固定回覆時，保留未驗證。</td></tr>
+<tr><th scope="row">修正是否值得</th><td data-label="初定測法與門檻">同一份缺陷比較現況、只量測、量測加看圖與完整修正。每組使用相同資料和重試上限，列出修好、引入回歸、停止、耗時、截圖數與模型用量。</td><td data-label="若沒有達到">未解必修、越權寫入、保護項退步、未證實復原或洩漏私人內容皆不得交付。修復率用所有起始缺陷作分母，包含放棄項。</td></tr>
+</tbody></table>
+<p>精確率是正確告警占所有已報告警的比率。召回率是找出的真缺陷占全部已知缺陷的比率。兩者與<a href="rules.html#score">網站品質分數</a>分開。調整門檻時附上理由和新版本，保留舊結果。</p>
+</section>
+<section id="release">
+<h2><span>04.4</span>交付前要留下什麼</h2>
+<ol class="steps qa-flow">
+<li><b>使用者拿到的結果</b><small>用自然語言各試一次唯讀、先比較、授權代選與獲准寫回。保留可開啟的問題清單、前後證據、修正摘要、待辦原因、重跑和復原說明。另測沒有本機網站、沒有圖片或沒有模型時的回覆。</small></li>
+<li><b>開發者能重跑的證據</b><small>沿用 <code>npm test</code>、<code>npm run demo:redesign</code> 與 <code>npm run check:host -- --react</code>，另加新規則與端對端驗收。安裝成功和模型真的選用、看圖、修好都分開記錄。不得把題目答案、備份和私人資料裝入 Skill。</small></li>
+<li><b>受影響的舊功能</b><small>若動到共用 <code>check.mjs</code> 或配色量測程式，依<a href="../../../AGENTS.md">維護規範</a>另跑整站換色矩陣、各分片、截圖和三組介面測試。核准前保留舊資料，禁止用局部結果替代全量驗收。</small></li>
+<li><b>可追查的版本</b><small>同步兩版 README、Skill 指引、版本、發行紀錄及來源清單。在乾淨目錄測試套件、安裝升級、移除與回退。只記錄實際驗證過的系統和瀏覽器。發布與推送遵守使用者授權。</small></li>
+</ol>
+<p><strong>回到開始。</strong> 先確認<a href="index.html#try">五組對照</a>能說明每一種失敗，再按<a href="architecture.html#records">證據格式</a>實作 Q0。未經核對的權重、輪數和門檻均為提案。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="index.html">目標與示例 →</a></footer>
+</main>
+</body>
+</html>

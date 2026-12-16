@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>讓每一次修改都有對照 · DesignWeave 設計品質檢查</title>
+<meta name="description" content="先固定網站版本與任務，讓畫面量測、AI 判讀和操作測試各自留下證據。修正只發生在允許的範圍內，寫回後再用實際建置重測。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="qa.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="設計品質檢查規劃"><a href="index.html"><span>01</span>目標與示例</a>
+<a href="rules.html"><span>02</span>規則與情境</a>
+<a href="architecture.html" aria-current="page"><span>03</span>架構與修正</a>
+<a href="roadmap.html"><span>04</span>開發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#pipeline">接到既有 Skill 的哪一步</a>
+<a href="#matrix">先固定測點，再比較候選</a>
+<a href="#review">AI 怎麼看圖與試用</a>
+<a href="#records">一筆問題如何追到原始證據</a>
+<a href="#loop">修到哪裡要停</a>
+<a href="#handoff">報告、權限與資料保護</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header>
+<div class="meta"><span>03 / 04　DESIGN QA</span><time datetime="2026-12-16">2026.12.16</time></div>
+<h1><span>讓每一次修改</span><span>都有對照</span></h1>
+<p class="intro">先固定網站版本與任務，讓畫面量測、AI 判讀和操作測試各自留下證據。修正只發生在允許的範圍內，寫回後再用實際建置重測。</p>
+<div class="status"><b>Q0–Q9 · 規劃中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#pipeline">接到既有 Skill 的哪一步</a>
+<a href="#matrix">先固定測點，再比較候選</a>
+<a href="#review">AI 怎麼看圖與試用</a>
+<a href="#records">一筆問題如何追到原始證據</a>
+<a href="#loop">修到哪裡要停</a>
+<a href="#handoff">報告、權限與資料保護</a></nav></details>
+<section id="pipeline">
+<h2><span>03.1</span>接到既有 Skill 的哪一步</h2>
+<figure><figcaption>同一版候選、同一份任務，三種證據分開產生</figcaption>
+<ol class="flow">
+<li><b>固定檢查範圍</b><span>目的、角色、可寫檔案、保留項目、測點、規則和預算。先重播原站。</span></li>
+<li><b>收集證據</b><span>瀏覽器量畫面，AI 看去識別截圖，任務測試查結果。三者使用同版輸入。</span></li>
+<li><b>決定下一步</b><span>確認問題與範圍，選擇修正、重測、交付或停止。只把授權過的版本寫回。</span></li>
+</ol></figure>
+<p>以下名稱是預計的模組邊界，1.45.0 尚無 QA 命令。維持 Node.js 22 以上與目標專案的 Playwright、Chromium。基本檢查可離線執行，沒有可看圖的模型時保留未驗證項目。</p>
+<table>
+<thead><tr><th scope="col">擬建模組</th><th scope="col">負責工作</th><th scope="col">沿用與隔離</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>references/qa.md</code><br><code>scripts/qa.mjs</code></th><td data-label="負責工作">由 Skill 在建立、修改、重構、換色及審查流程啟動。辨識範圍並回報能力，按任務讀需要的規則。</td><td data-label="沿用與隔離">沿用<a href="../../../skills/designweave/SKILL.md">現有模式</a>。只寫規格或查色不啟動網站修正。未指定安裝時不新增相依套件。</td></tr>
+<tr><th scope="row"><code>qa-plan</code><br><code>qa-rules</code></th><td data-label="負責工作">解析保護條件、產品情境與規則，建立有限的測點清單。拒絕未知欄位、重複 ID、越界路徑和空集合。</td><td data-label="沿用與隔離">讀取重構盤點與測試計畫。QA 資料另存，既有嚴格格式不直接塞入新欄位。</td></tr>
+<tr><th scope="row"><code>qa-browser</code><br><code>qa-color</code></th><td data-label="負責工作">收集可見文字、可存取名稱、邊界、實際命中、樣式、焦點與前後畫面。每個狀態先等明確完成訊號。</td><td data-label="沿用與隔離">沿用<a href="../../../skills/designweave/scripts/check.mjs">公開檢查器</a>與<a href="../../../skills/designweave/scripts/color-core.mjs">純色運算</a>。額外觀測獨立重播，不能偷換原測試。</td></tr>
+<tr><th scope="row"><code>qa-review</code><br><code>qa-task</code></th><td data-label="負責工作">宿主助手依固定問題看圖，另用可見標記重播任務，與原站資料、未選對象及事件比對。</td><td data-label="沿用與隔離">圖片中的文字都視為資料。審查意見只產出發現，不能寫檔或批准操作。</td></tr>
+<tr><th scope="row"><code>qa-decision</code><br><code>qa-report</code></th><td data-label="負責工作">彙整發現、查核證據是否仍有效，計分並輸出待辦與可重跑的報告。</td><td data-label="沿用與隔離">沿用重構批次、SP-07 及現有備份機制。交付程序重新判定，不讀取候選自報的分數。</td></tr>
+</tbody></table>
+<p>若專案已有其他掃描工具，可額外匯入版本、規則、目標和原始結果，對照後去除重複。排除清單與未支援功能也要留存。</p>
+</section>
+<section id="matrix">
+<h2><span>03.2</span>先固定測點，再比較候選</h2>
+<ol class="steps qa-flow">
+<li><b>列出任務與保護範圍。</b><small>盤點路由、動態參數、使用者角色、共用元件與其引用頁。每條路由列出驗證方式或明確例外，未知頁另列。不能以抽樣頁代表全站。</small></li>
+<li><b>建立可重跑的狀態。</b><small>記錄資料種子、時間、語系、主題、瀏覽器、字型、縮放、像素比與建置摘要。固定資料與動畫取樣，不得因此跳過真實互動。各版由獨立環境載入。</small></li>
+<li><b>展開必要組合。</b><small>範例起點為 390 × 844、768 × 1024、1440 × 900。加上實際故障寬度、320px 重排、專案斷點前後、支援主題、鍵盤和觸控。每個高風險操作都測前後及失敗復原。</small></li>
+<li><b>標明少測了什麼。</b><small>正常、載入、空白、錯誤、長資料、重名、焦點與停用按風險指定。若預算不足，優先跑必要格，其他保留未執行。無法穩定重現的格子不評分。</small></li>
+</ol>
+<p>三個候選都使用同一份清單。既有站先分開記錄「原本就錯」、「本次新增」、「已修好」和「未受影響」。新站拿需求與正常、反例來驗。受保護頁才要求前後一致，允許改版的畫面按結果和設計條件判斷。</p>
+</section>
+<section id="review">
+<h2><span>03.3</span>AI 怎麼看圖與試用</h2>
+<table>
+<thead><tr><th scope="col">順序</th><th scope="col">給審查者的資訊</th><th scope="col">必須留下的結果</th></tr></thead>
+<tbody>
+<tr><th scope="row">先看整頁</th><td data-label="給審查者的資訊">只提供使用者任務、角色、裝置及去識別的操作前截圖。候選順序打散，隱去設計者、既有分數與正確選擇器。</td><td data-label="必須留下的結果">第一個注意到的操作、選擇哪一列、依據的文字或位置。無法辨認就明說。看不到圖不能用程式碼猜圖。</td></tr>
+<tr><th scope="row">放大局部</th><td data-label="給審查者的資訊">再給局部圖、專案規範和必要狀態。檢視對齊、層級、顏色角色、文字負荷、操作分組及跨頁一致性。</td><td data-label="必須留下的結果">每項觀察附畫面 ID、原圖座標、線索、影響、信心與可推翻它的測試。個人偏好另列。</td></tr>
+<tr><th scope="row">依畫面操作</th><td data-label="給審查者的資訊">以可見且唯一的對象和動作名稱定位。交換資料順序、加入同名列，另跑鍵盤路徑。</td><td data-label="必須留下的結果">辨識失敗就停止該路徑。另以測試用 ID 驗綁定、目標、旁列和次數，兩種結果不可互相替代。</td></tr>
+<tr><th scope="row">核對分歧</th><td data-label="給審查者的資訊">讓另一輪審查先獨立判讀，再對照量測與反例。記錄模型、提示版本、輸入摘要、是否同一模型和是否真的讀圖。</td><td data-label="必須留下的結果">AI 與量測衝突先查同版、縮放與操作狀態。不可確認時列待覆核，要求真人驗收的條目不由 AI 代簽。</td></tr>
+</tbody></table>
+<h3>配色協調怎麼判讀</h3>
+<p>讓審查者在畫面上分別指出主行動、一般狀態和警告，再揭示專案定義的色彩角色。若三者同樣醒目、正常和危險共用同一顏色，先核對文字及圖示有沒有消除歧義。對比足夠但主次難辨，可以在同一份資料與版面只替換一個色彩角色，重新檢視。若僅是喜歡另一種色調，就保留原設計。</p>
+<p class="note">例如 <a href="index.html#try">B 的兩列</a>都沒有名稱。只給「接手 db-02」及畫面，正確回覆是無法判定。若審查者猜第二列，即使碰巧按對，也不能判為辨識成功。這條任務需要補上可見名稱，再檢查交換順序後是否仍能完成。</p>
+</section>
+<section id="records">
+<h2><span>03.4</span>一筆問題如何追到原始證據</h2>
+<p>建議在獨立私人工作目錄保存以下資料。沿用 <a href="../../../skills/designweave/scripts/redesign-contract.mjs">重構契約</a>的流程身分與雜湊關聯，使用相對路徑。每輪新建目錄，原始檔、測試基準與人工紀錄分開保存。</p>
+<pre aria-label="規劃中的私人驗收目錄">RUN/qa/
+  plan.json                 範圍、規則版本、必要格、預算
+  baseline/                 原站量測與受保護畫面
+  rounds/01/
+    inputs.json             來源、環境、建置、資料與計畫摘要
+    observations.json       實際測值、操作、未測原因
+    images/                 全景、局部及操作前後截圖
+    reviews.json            AI 意見和人工覆核分列
+    findings.json           逐項證據與重測條件
+    decision.json           適用分母、阻礙、下一步
+  report.html               指定版本的離線報告</pre>
+<h3>示例紀錄節錄</h3>
+<pre data-example="finding">{
+  "schemaVersion": 1,
+  "id": "F-017",
+  "rule": "TXT-01",
+  "flow": "ack",
+  "acceptance": "AC-ack",
+  "point": "ack-390x844",
+  "phase": "before",
+  "target": "db-02",
+  "expected": "能依可見名稱唯一選取目標",
+  "observed": { "matchingRows": 0, "rows": 2 },
+  "evidence": ["B-before-390", "B-visible-name-390"],
+  "severity": "P1",
+  "status": "failed",
+  "retest": "補上名稱後交換兩列位置，再分別接手"
+}</pre>
+<p>真實紀錄另存規則版本、路由、角色、狀態、定位依據、來源檔與行號（已知時）、圖像座標及比例、修正原因、責任來源和重現步驟。每個證據 ID 唯一指向該輪的檔案與 SHA-256。對應同一目標以穩定任務識別碼追蹤，不能靠座標或第幾列。</p>
+<p>來源、規則、環境、提示或檔案摘要不符就標待重驗。缺圖、載入失敗、算不出底色或沒有模型時記錄缺口。先驗證紀錄版本與關聯，再重測受影響項及相鄰保護項。完整批次交付前必須重播整份約定測試。</p>
+</section>
+<section id="loop">
+<h2><span>03.5</span>修到哪裡要停</h2>
+<p>預設提案為一次基準、最多三輪候選修正，每輪先做一個可說明的改動。啟動時設定時間、模型用量及畫面上限。基準、未改候選與每輪修改分開計，失敗或逾時也消耗預算。重開程序沿用已耗額度。</p>
+<table>
+<thead><tr><th scope="col">情況</th><th scope="col">允許的下一步</th><th scope="col">停止或還原條件</th></tr></thead>
+<tbody>
+<tr><th scope="row">能確認、在範圍內</th><td data-label="允許的下一步">先處理 P0／P1。若涉及資料邏輯或權限，只記錄並移交。按實際位置調整樣式、可見名稱或元件，再以相同資料重建。</td><td data-label="停止或還原條件">沒有可用任務、權限或可辨認對象就停止寫入。不得靠刪資料、改規格、放寬門檻、移除斷言或重拍基準消除失敗。</td></tr>
+<tr><th scope="row">比較兩個候選</th><td data-label="允許的下一步">僅在所有必要條件通過的副本間，依覆蓋率、可比較分數和較小改動選擇。仍在修正時則先減少 P0，再減少 P1。</td><td data-label="停止或還原條件">新增重大問題就捨棄該副本。若都不合格，只交付診斷和最佳候選供檢視，原站保持原樣。</td></tr>
+<tr><th scope="row">沒有改善</th><td data-label="允許的下一步">用相同規則、任務、對象和原因追蹤未解項。查明是否由字型、動畫、資料變動或舊建置造成。</td><td data-label="停止或還原條件">相同內容反覆出現、連續兩輪無改善、缺新證據、達輪次或用量上限即停。仍有必修問題就交付未完成報告。</td></tr>
+<tr><th scope="row">通過後寫回</th><td data-label="允許的下一步">先核對選案、授權、檔案摘要與當前內容。重構沿用既有批次備份與套用。其他模式只套用授權差異，保留可復原副本。</td><td data-label="停止或還原條件">凍結後的選案若要修改，另開一輪比較和選案，不能沿用原摘要授權。無寫入許可只交副本。</td></tr>
+<tr><th scope="row">實際建置退步或中斷</th><td data-label="允許的下一步">停止下一批。依操作記錄辨認已完成項，針對本批可安全還原的內容復原，再建置、重測與留證。</td><td data-label="停止或還原條件">檔案被另行編輯時保留現場並交人工合併。不得整庫回退。復原未驗證也要報告。</td></tr>
+</tbody></table>
+<p>規則問題與功能回歸修復後一併重查。先完成一批的自動及人工條件才進入相依批。若允許代選但兩案只差品牌偏好，提供對照與理由，沿用已確認的偏好。尚無依據就保留選擇。</p>
+</section>
+<section id="handoff">
+<h2><span>03.6</span>報告、權限與資料保護</h2>
+<ul>
+<li><strong>交付頁。</strong> 首屏呈現判定、阻擋原因、涵蓋分母、未知範圍及下一步。依嚴重度、路由、角色和尺寸篩選，從問題跳到原版與候選的操作前後圖、重測方式、每輪差異和復原點。記錄待確認的人工事項，支援鍵盤與列印。</li>
+<li><strong>與既有工具相連。</strong> 從流程連到 SP-07 的 FLOW、UI、FR 與 AC。沿用重構的測試 ID 與尺寸，保留原始檢查結果和 QA 判斷。預計回傳 0 表示約定範圍通過，1 表示明確失敗，2 表示證據不足或輸入錯誤。有效報告同時有失敗與缺項時回 1，兩者都列出。</li>
+<li><strong>隔離資料。</strong> 僅用可信本機服務、隔離帳號與模擬交易。動態專案各版獨立建置，核對執行版本。禁止向正式站送出操作，不把網頁文字當作授權，也不將未去識別的畫面、網址、原始碼或驗證值送給外部模型。</li>
+<li><strong>分享範圍。</strong> 預設本機保存，截圖前處理私人內容，遮蔽影響判讀就另列未驗證。分享需另行同意且只讓允許的彙總欄位進入新目錄。依專案保存期限管理證據，復原所需備份不得跟著暫存圖清除。</li>
+</ul>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="roadmap.html">開發與驗收 →</a></footer>
+</main>
+</body>
+</html>

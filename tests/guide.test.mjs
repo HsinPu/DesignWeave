@@ -6,7 +6,56 @@ import {pathToFileURL,fileURLToPath} from 'node:url'
 import {resolve} from 'node:path'
 import {lookup} from '../skills/designweave/scripts/cases.mjs'
 import {portableIndex} from '../skills/designweave/scripts/colors.mjs'
+import {contrast} from '../skills/designweave/scripts/color-core.mjs'
 import {resolveEntry} from '../skills/designweave/scripts/color-query.mjs'
+
+async function checkQualityPreview(page){
+  const lab=page.locator('.qa-lab')
+  await page.focus('#sample-A')
+  await page.keyboard.press('ArrowRight')
+  assert.ok(await page.locator('#sample-B').isChecked())
+  assert.ok(await page.locator('.qa-pick label:focus-within').isVisible())
+  const samples=[
+    ['A',18,2,'#999999',false,'通過','找不到指定列'],
+    ['B',44,10,'#424242',false,'通過','找不到指定列'],
+    ['C',44,10,'#424242',true,'通過','僅 db-02 改變'],
+    ['D',18,8,'#424242',true,'通過','僅 db-02 改變'],
+    ['E',44,10,'#424242',true,'第 2 步失敗','僅 db-01 改變']
+  ]
+  for(const width of [320,390,720,1001,1440]){
+    await page.setViewportSize({width,height:900})
+    for(const [id,size,gap,ink,names,result,task] of samples){
+      await page.check('#sample-'+id)
+      const selected=lab.locator('[data-sample]:visible')
+      assert.equal(await selected.getAttribute('data-sample'),id)
+      const state=await selected.evaluate(el=>{
+        const hex=rgb=>'#'+rgb.match(/\d+/g).map(n=>Number(n).toString(16).padStart(2,'0')).join('')
+        return {
+          bg:hex(getComputedStyle(el.querySelector('.qa-panel')).backgroundColor),
+          ink:hex(getComputedStyle(el.querySelector('.qa-msg')).color),
+          names:[...el.querySelectorAll('.qa-row strong')].map(n=>n.innerText),
+          rows:[...el.querySelectorAll('.qa-actions')].map(row=>{
+            const [a,b]=[...row.children].map(n=>n.getBoundingClientRect())
+            return [a.width,a.height,b.width,b.height,b.left-a.right]
+          }),
+          readings:[...el.querySelectorAll('dd')].map(n=>n.innerText),
+          clipped:[...el.querySelectorAll('.qa-row,.qa-panel,.qa-readings,.qa-decision')]
+            .some(n=>n.scrollWidth>n.clientWidth+1)
+        }
+      })
+      assert.deepEqual(state,{
+        bg:'#ffffff',ink,names:names?['db-01','db-02']:[],
+        rows:Array(2).fill([size,size,size,size,gap]),
+        readings:[contrast(ink,'#ffffff').toFixed(2)+'∶1',size+' × '+size+' ／ '+gap+' px',result,task],
+        clipped:false
+      },id+' at '+width)
+    }
+  }
+  await page.emulateMedia({media:'print'})
+  assert.equal(await lab.locator('.qa-pick').isVisible(),false)
+  assert.equal(await lab.locator('[data-sample]:visible').getAttribute('data-sample'),'E')
+  await page.emulateMedia({media:'screen'})
+}
 
 async function checkRedesignPreview(page){
   const lab=page.locator('.lab')
@@ -62,9 +111,32 @@ test('offline planning pages: local links, section navigation and responsive tab
                        'colors/index','colors/model','colors/workflow','colors/roadmap',
                        'site-colors/index','site-colors/architecture','site-colors/coverage','site-colors/roadmap',
                        'spec/index','spec/architecture','spec/layouts','spec/roadmap',
-                       'redesign/index','redesign/architecture','redesign/preview','redesign/roadmap']){
+                       'redesign/index','redesign/architecture','redesign/preview','redesign/roadmap',
+                       'qa/index','qa/rules','qa/architecture','qa/roadmap']){
       const url=pathToFileURL(resolve('docs/planning/'+name+'.html'))
       await page.goto(url.href)
+      if(name.startsWith('qa/')){
+        assert.equal(await page.locator('aside nav [aria-current=page]').getAttribute('href'),name.split('/')[1]+'.html')
+        assert.equal(await page.locator('.status b').innerText(),'Q0–Q9 · 規劃中')
+        assert.equal(await page.locator('script').count(),0)
+        if(name==='qa/index')await checkQualityPreview(page)
+        if(name==='qa/rules'){
+          const rules=await page.locator('[data-rule]').evaluateAll(nodes=>nodes.map(n=>[n.dataset.rule,Number(n.dataset.weight)]))
+          assert.equal(new Set(rules.map(([id])=>id)).size,12)
+          assert.equal(rules.reduce((total,[,weight])=>total+weight,0),100)
+          assert.equal(await page.locator('[data-profile]').count(),8)
+        }
+        if(name==='qa/architecture'){
+          const example=JSON.parse(await page.locator('[data-example=finding]').textContent())
+          assert.equal(example.acceptance,'AC-'+example.flow)
+        }
+        if(name==='qa/roadmap'){
+          assert.deepEqual(await page.locator('[data-phase]').evaluateAll(nodes=>nodes.map(n=>n.dataset.phase)),
+            Array.from({length:10},(_,i)=>'Q'+i))
+        }
+      }else{
+        assert.equal(await page.locator('.status a[href$="qa/index.html"]').count(),1,name)
+      }
       if(name.startsWith('redesign/')){
         assert.equal(await page.locator('aside nav [aria-current=page]').getAttribute('href'),name.split('/')[1]+'.html')
         assert.match(await page.locator('.status b').innerText(),/R0–R9 · 1\.45\.0 本機交付/)
