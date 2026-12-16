@@ -1,3 +1,4 @@
+import {report} from './qa-report.mjs'
 import {apply,batch,undo} from './qa-apply.mjs'
 import {startSession,session,summary,clearDeadLock,reserveReview,attachReview} from './qa-session.mjs'
 import {repair,selectRound} from './qa-repair.mjs'
@@ -18,11 +19,18 @@ export async function main(args){
     const k=rest[i]
     if(!k.startsWith('--')){params.push(k);continue}
     ensure(!opts.has(k),'Repeated flag '+k)
-    if(k==='--write'){opts.set(k,true);continue}
-    ensure(['--root','--driver','--baseline','--origin','--reviews'].includes(k)&&rest[i+1]&&!rest[i+1].startsWith('--'),'Invalid flag '+k)
+    if(k==='--write'||k==='--share'){opts.set(k,true);continue}
+    ensure(['--root','--driver','--baseline','--origin','--reviews','--session','--spec'].includes(k)&&rest[i+1]&&!rest[i+1].startsWith('--'),'Invalid flag '+k)
     opts.set(k,rest[++i])
   }
   const root=resolve(opts.get('--root')||'.'),driverRoot=resolve(opts.get('--driver')||root)
+  if(command==='report'&&params.length===2&&!opts.has('--origin')&&!opts.has('--write')&&!opts.has('--driver')){
+    const result=await report(...params,{root,share:opts.has('--share'),spec:opts.get('--spec'),
+      reviews:opts.get('--reviews'),work:opts.get('--session'),baseline:opts.get('--baseline')})
+    process.stdout.write(json(result))
+    return result.exit
+  }
+  ensure(!opts.has('--share')&&!opts.has('--session')&&!opts.has('--spec'),'Report-only flag')
   if(['start','auto','try','choose','apply','batch','undo','history','reserve','review','unlock'].includes(command)){
     const [dir,arg,next,extra]=params
     const options={root,driverRoot,write:opts.has('--write'),origin:opts.get('--origin')}
@@ -77,7 +85,7 @@ export async function main(args){
     process.stdout.write(json(report))
     return report.status==='ready'?0:2
   }
-  throw Error('Usage: qa.mjs init CHECK [BUILD] | plan PLAN | blind RUN NEW | detail RUN FIRST NEW | decide RUN [--reviews JSON] | run PLAN NEW [--baseline ORIGINAL] [--origin LOOPBACK] [--root SITE] [--driver PROJECT]')
+  throw Error('Usage: qa.mjs init CHECK [BUILD] | plan PLAN | report RUN NEW [--share] | blind RUN NEW | detail RUN FIRST NEW | decide RUN [--reviews JSON] | run PLAN NEW [--baseline ORIGINAL] [--origin LOOPBACK] [--root SITE] [--driver PROJECT]')
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
   try{process.exitCode=await main(process.argv.slice(2))}

@@ -3,7 +3,7 @@ name: designweave
 description: "Run Design QA. Design, implement, repair, or review web interfaces, responsive layouts, UI accessibility and project design systems. Redesign existing sites with side-by-side previews, staged edits, regression checks and rollback. Write or update offline HTML web specs, PRDs, UI annotations, flows and acceptance tracking. Find and compare color palettes, check contrast, or export light and dark theme tokens on request. 適用於既有網站重構、改版提案、前端設計、網頁規格書、畫面標註、需求與驗收追蹤、配色查詢、品牌色與明暗主題、手機排版修復、設計品質檢查、介面審查與 DESIGN.md 整理。Skip translation-only tasks and backend-only changes."
 license: MIT
 metadata:
-  version: "1.53.0"
+  version: "1.54.0"
 ---
 
 # DesignWeave

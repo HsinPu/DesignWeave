@@ -5,6 +5,7 @@ import {join} from 'node:path'
 import {tmpdir} from 'node:os'
 import {chosen,sample} from './redesign-helper.mjs'
 import {planFor} from '../benchmarks/qa/site.mjs'
+import {report} from '../skills/designweave/scripts/qa-report.mjs'
 import {batch,apply} from '../skills/designweave/scripts/qa-apply.mjs'
 import {copyInputs,startSession} from '../skills/designweave/scripts/qa-session.mjs'
 import {repair,selectRound} from '../skills/designweave/scripts/qa-repair.mjs'
@@ -26,6 +27,11 @@ test('Q7 | the approved implementation uses existing redesign selection, batch a
   await startSession(plan,work,options)
   const result=await repair(work,{...options,candidate,reason:'QA of selected redesign'})
   assert.equal(result.status,'passed',JSON.stringify(result))
+  const resultPage=await report(join(work,'round-1/qa'),join(dir,'proof'),{root:project.root,work,spec:ctx.specDir})
+  assert.equal(resultPage.exit,0)
+  const markup=await readFile(resultPage.path,'utf8')
+  for(const anchor of ['workflows.html#FLOW-ack','interfaces.html#UI-ack','requirements.html#FR-ack','acceptance.html#AC-ack'])
+    assert.ok(markup.includes(anchor),anchor)
   const {approval}=await selectRound(work,options,'round-1')
   const write={...options,approval,write:true}
   await assert.rejects(apply(work,write),/approved redesign batch/)

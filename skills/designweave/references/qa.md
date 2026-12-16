@@ -59,3 +59,9 @@
 5. `choose SESSION round-1` 凍結通過的版本。明確授權代選時可用 best，按覆蓋率、分數及變更檔案數比較。品牌取捨仍由使用者決定。選案摘要是內容識別，沒有授權效力。preview 只交副本。audit 不啟動修正。
 6. 靜態檔用 `apply SESSION HASH` 看差異，取得原站寫入授權後才可加 `--write`。逐檔備份，寫回後核對相同任務、來源和畫面。`undo SESSION` 預覽復原，允許復原才加 `--write`。中斷後也用 undo。鎖由已不存在的程序持有時，先用 `unlock SESSION` 核實，再加 `--write` 清除此鎖。並行改動留給人工合併，復原後未重測成功就明列未驗證。不可整庫重設。
 7. 既有站實作以 `implement` 計畫搭配已選案的[重構批次](redesign.md)，兩邊的測試計畫及選案內容必須一致。`batch SESSION HASH REDESIGN-RUN BATCH-ID` 預覽，獲准才加 `--write`。沿用原流程的核准、SP-07、手動覆核與 undo。編譯版不得直接寫入建置輸出。驗證前先確保已提供可即時重建的測試環境，不能確認就保留在比較階段。
+
+## 本機報告與匿名分享
+
+`node SKILL/scripts/qa.mjs report RUN/baseline NEW --root SITE` 另建報告，開啟 NEW/report.html。候選附 `--baseline RUN/baseline` 和候選的 root。修正工作用 `report SESSION/round-1/qa NEW --root ORIGINAL --session SESSION`，自動比對該輪私人副本及基準。可附 `--reviews REVIEWS.json` 或 `--spec SP07-DIR`，後者要有對應的 FLOW、UI、FR、AC 錨點。預設追蹤編號用案例 ID，與規格書不同時明列 task.spec。
+
+開啟問題卡片查看實測與預期，連到操作前後圖。框線只作位置索引，點圖開啟原始截圖。報告是產生當時的結果，重新檢查時須對同一份輸入另產生新目錄。來源、規則、測點或圖片變更即待重驗。私人報告包含專案內容，請依專案存取與保存期限處理。取得明確分享同意才加 `--share` 產生只有統計數字的本機副本，工具不會對外傳送。
