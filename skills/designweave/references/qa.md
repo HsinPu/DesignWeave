@@ -34,3 +34,10 @@
 - 指定真實目標時，在 task 加上 `"target":{"group":"section","label":"db-02","role":"button","name":"接手","at":1}`。at 是從 1 起算的 click 步驟。用完整可見識別文字和角色名稱唯一定位，另跑 Tab 加 Enter（可指定 keys 為 Space）。分散在多個文字節點或特殊繪製的標記需人工確認。無法辨識即停止該路徑，不按列序猜。
 - 在 check.steps 查核結果和不應變更的對象，check.cases 中該案的 events 列出自訂事件的完整預期序列。task.feedback 用 selector、text 比對畫面回饋。交換資料、重複提交、取消及重試各設案例，測試中要等到應用程式明確完成。跨頁持久化需另查儲存結果。保護頁用 protect 或 protectWidths，從原站基準保留各階段畫面與控制項量測。
 - 無法提供去識別頁面時，優先改用合成資料。`data: "masked"` 要列 masks 選擇器，僅供受限本機觀察，不執行會保留無遮蔽截圖的原檢查器，也不能完成驗收。限制保留期間、逐張檢查遮蔽是否完整。任何後端都要先確保測試 GET 無副作用。
+
+## 宿主 AI 看圖
+
+1. 在 task.review 設 question、selector（截圖的局部區域）、expected（事先約定的唯一答案），可另設 guidance。問題要能從整張圖指出明確目標與可核對的回答格式。主行動、警告與一般狀態可分案提問。不可在題目暗示正解或方案身分。
+2. 僅在使用者允許的本機或已核准環境，執行 `node SKILL/scripts/qa.mjs blind RUN/baseline NEW-FULL`。人工確認去識別。將 [看圖規則](qa-vision.md) 和新目錄交給能實際讀圖的宿主，每輪使用獨立視角。不得將原始資料或未遮蔽圖片上傳。缺模型或未取得圖片就列未驗證，禁止編造回覆。
+3. 保存 first.json 後執行 `node SKILL/scripts/qa.mjs detail RUN/baseline first.json NEW-DETAIL`。交由同一評閱者實際檢視局部圖，保存 second.json。把各組回答整理為 JSON 陣列 `[{"first":完整第一份物件,"detail":完整第二份物件}]`，不同評閱者要有不同匿名代號。人工判讀明列 kind 為 human，model 欄填判讀方法。
+4. 每次修改後重拍。兩張圖的證據區必須相交，圖號與畫面摘要綁定該次測試。分歧、低信心、缺圖或單次模型告警先交覆核，單純偏好只列建議。未達目標由人工確認或獨立覆核一致才判失敗。不得讓評閱者核准寫入。格式與雜湊能查出誤配，仍需如實記錄看圖來源。

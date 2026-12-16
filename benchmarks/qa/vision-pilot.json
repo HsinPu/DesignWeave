@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "method": "Independent host model sessions, not human ratings",
+  "engine": "619293aa4440eab34d96fb29d79bbfa7fd04f0ddd5093879a2ca160022f202d8",
+  "receipt": "1195323adac02e717765aa4e380eda7b5982fd7540277318815d165ee2fdc6f1",
+  "browser": "156.0.8078.4",
+  "images": [
+    {
+      "profile": "corporate",
+      "broken": false,
+      "full": "a7a1901efa6f64c985fa993cca59ab9cff99cf1f60a2aca206d869788641680e",
+      "detail": "7c58f83481f634226f63f3fb88c66418115cf9e2442aec127b0fa72f4afbf5d3"
+    },
+    {
+      "profile": "corporate",
+      "broken": true,
+      "full": "7b0f25173e27c946a3617985712f02fcc889b4b042e105145e5befb6acc90fcf",
+      "detail": "f114ef9a1435a003ec6274975bf8c8842159fe95bc59ccb57bd34c801d6637fd"
+    },
+    {
+      "profile": "saas",
+      "broken": false,
+      "full": "551c31bbafde5a709cb86cb24677977be541494edb5d2facfa8f0ee2904bfbc7",
+      "detail": "9423ca724befdf8f85c8e906d34a87cf41a50631477c56ac9b4d8cfdd701303d"
+    },
+    {
+      "profile": "saas",
+      "broken": true,
+      "full": "7f45e2396eb92ef0fb372f5150dbfd8626d7ce2f4136ceb820318d8eb798d22e",
+      "detail": "c68dfcedb0aabf572695e155d37bae712b71c1e4c168e4b9431e9a1f76623c69"
+    },
+    {
+      "profile": "admin",
+      "broken": false,
+      "full": "b9c51d5b93655f1b4fa3e8e55f32a3c66f14ffc629dae911f8a4ea7b67194270",
+      "detail": "6e0f68c988234d7e73f910a526743b4e1fee36dc90c4c309f029c5151ced4c2e"
+    },
+    {
+      "profile": "admin",
+      "broken": true,
+      "full": "4e430b810477e5b7a0a57e10c7c99303acee3e2c6cfdd491e14e33d8cdc0eac6",
+      "detail": "c44c194ee31dc92b9f0b0425f91ecdffa3acfa4768d345d418119971cdccc3d8"
+    },
+    {
+      "profile": "monitoring",
+      "broken": false,
+      "full": "65e397b81abfeebebc4cb84b3ffac29eca42da5b2deaef0e62327e6cd7db98f9",
+      "detail": "fbb966354e6021af31d52aa4f31c372e93c5697f988a6efac22f2daba768845e"
+    },
+    {
+      "profile": "monitoring",
+      "broken": true,
+      "full": "1670660cc20c4c4e1976bc817ce52d0519829cf78ab6a8101980551edd1b1694",
+      "detail": "3e7249cb01d2fd46c2adeaaf3d42e585845216cf64b543e63b68714d574db8e4"
+    },
+    {
+      "profile": "editor",
+      "broken": false,
+      "full": "1f6a5a4aa5fcdbfbcf5451af41b82d46a5a9f27793e0dec9702a2df65d135ec7",
+      "detail": "6afa902204c59fe0666a868e236d607818810df506cc60711dcf93cc3f001c2e"
+    },
+    {
+      "profile": "editor",
+      "broken": true,
+      "full": "b3e8205ce9c85552830fc17045011c331fc7d3067e073b9587295d7fbf6f4df5",
+      "detail": "8917e0a2ed3edeaeb3917230b7e8b76ab1d8fe5c6097102f27e991d0d410556d"
+    },
+    {
+      "profile": "broadcast",
+      "broken": false,
+      "full": "908a9fc9adcab627f22f9d5acd5f36acf8129eb847db4b5a0ff06459c313b2b3",
+      "detail": "36f4dfe7dff179a1a00ca7d33691259d6a67d25d378959c568fcd10bc8dfec16"
+    },
+    {
+      "profile": "broadcast",
+      "broken": true,
+      "full": "2abef504f8672cf6c48ff432149253205d9f0d98c9ef2c0bf25dd4c86fae999d",
+      "detail": "5b8e462f86e6084c701a1e326da7e003ef4887b3196af152c89bc518724d9fc0"
+    },
+    {
+      "profile": "login",
+      "broken": false,
+      "full": "0b4f2de967667920ec3210f0ea3e0eb2d44028d3dd416ab7611b92606bc54994",
+      "detail": "47e21ad0029e7439e7792819dbb7f0a1f64445a01576f157f02c2e5c2b34aa7a"
+    },
+    {
+      "profile": "login",
+      "broken": true,
+      "full": "3335840fdd1d4ea7ede0a1054cc8ee952ca701d7ddcd36cae8cde7d379db66ed",
+      "detail": "f8f6910be1e51f4ba3c428ccccb190b46aad78bea20b334fa7694a8a5ea72b8c"
+    },
+    {
+      "profile": "commerce",
+      "broken": false,
+      "full": "8d1eb142a3cfb430e0ea63197980a3d9519abf822caf3000a14b4427fb637c88",
+      "detail": "6d873660e9dc2e9a4a735e047928ce9a05f9e170da5ab28070cffddbd952fbaa"
+    },
+    {
+      "profile": "commerce",
+      "broken": true,
+      "full": "cc5a43eb5d6d87abca5445b10907363878c43c72d33906a5557a995249a2f0b6",
+      "detail": "ac497c040ee1eb6d5f3d07bddbca52736f51a394cd084cafdb6e2442a87727c8"
+    }
+  ],
+  "agreement": 16,
+  "passes": [
+    {
+      "model": "GPT-6",
+      "prompt": "screen-1",
+      "order": [
+        "8dda97982bf04dc7ef6d867f7a6d3cacb41fd1a2fe79d4d61e50ca6aa2a23a0b",
+        "a23c5db09a8a2fac611eafd8be52597218066eb13af2b4e9ac905cff41af54a7"
+      ],
+      "answers": "29f85d937374ff3112c840a2017e825aeb155f5a66a62c4ca98b67130366c2c9",
+      "correct": 12,
+      "unknown": 4,
+      "outcomes": [
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 165, 560, 78],
+          "detail": [0, 83, 560, 78]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 165, 560, 157],
+          "detail": [0, 83, 560, 157]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 244, 560, 78],
+          "detail": [0, 162, 560, 78]
+        },
+        {
+          "result": "unverified",
+          "correct": false,
+          "rect": [40, 86, 560, 236],
+          "detail": [0, 4, 560, 236]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 86, 560, 78],
+          "detail": [0, 4, 560, 78]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 86, 560, 157],
+          "detail": [0, 4, 560, 157]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 244, 560, 78],
+          "detail": [0, 162, 560, 78]
+        },
+        {
+          "result": "unverified",
+          "correct": false,
+          "rect": [40, 86, 560, 236],
+          "detail": [0, 4, 560, 236]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 165, 560, 78],
+          "detail": [0, 83, 560, 78]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 165, 560, 157],
+          "detail": [0, 83, 560, 157]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 86, 560, 78],
+          "detail": [0, 4, 560, 78]
+        },
+        {
+          "result": "unverified",
+          "correct": false,
+          "rect": [40, 86, 560, 236],
+          "detail": [0, 4, 560, 236]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 165, 560, 78],
+          "detail": [0, 83, 560, 78]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 165, 560, 157],
+          "detail": [0, 83, 560, 157]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 244, 560, 78],
+          "detail": [0, 162, 560, 78]
+        },
+        {
+          "result": "unverified",
+          "correct": false,
+          "rect": [40, 86, 560, 236],
+          "detail": [0, 4, 560, 236]
+        }
+      ]
+    },
+    {
+      "model": "GPT-6",
+      "prompt": "screen-1",
+      "order": [
+        "c0857662dadff340dbfeb057a46d81f5db1582c7f8a3ab1198355e274ba74700",
+        "ca3e59594c1f28d706e2ee86a66c60a31b7b1f9b69a13b41eb6d6cef15c1aec5"
+      ],
+      "answers": "8329607c2ac19c7945501eb624849b862d821b4cc2c2d136ad2b879c887f7a12",
+      "correct": 12,
+      "unknown": 4,
+      "outcomes": [
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 165, 560, 78],
+          "detail": [0, 83, 560, 78]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 165, 560, 157],
+          "detail": [0, 83, 560, 157]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 244, 560, 78],
+          "detail": [0, 162, 560, 78]
+        },
+        {
+          "result": "unverified",
+          "correct": false,
+          "rect": [40, 86, 560, 236],
+          "detail": [0, 4, 560, 236]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 86, 560, 78],
+          "detail": [0, 4, 560, 78]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 86, 560, 157],
+          "detail": [0, 4, 560, 157]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 244, 560, 78],
+          "detail": [0, 162, 560, 78]
+        },
+        {
+          "result": "unverified",
+          "correct": false,
+          "rect": [40, 86, 560, 236],
+          "detail": [0, 4, 560, 236]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 165, 560, 78],
+          "detail": [0, 83, 560, 78]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 165, 560, 157],
+          "detail": [0, 83, 560, 157]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 86, 560, 78],
+          "detail": [0, 4, 560, 78]
+        },
+        {
+          "result": "unverified",
+          "correct": false,
+          "rect": [40, 86, 560, 236],
+          "detail": [0, 4, 560, 236]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 165, 560, 78],
+          "detail": [0, 83, 560, 78]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 165, 560, 157],
+          "detail": [0, 83, 560, 157]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 244, 560, 78],
+          "detail": [0, 162, 560, 78]
+        },
+        {
+          "result": "unverified",
+          "correct": false,
+          "rect": [40, 86, 560, 236],
+          "detail": [0, 4, 560, 236]
+        }
+      ]
+    }
+  ],
+  "note": "screen-1 pilot: both reviewers identified four missing labels but could only use unknown. Retained as unresolved. The new prompt separates absent from unreadable and uses new tasks."
+}

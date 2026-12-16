@@ -82,7 +82,8 @@ function task(t,c,plan){
     fields(t.feedback,'selector text','feedback');text(t.feedback.selector,'feedback selector');text(t.feedback.text,'feedback text')
   }
   if(t.review!==undefined){
-    fields(t.review,'question selector expected','review')
+    fields(t.review,'question selector expected guidance','review')
+    if(t.review.guidance!==undefined)text(t.review.guidance,'guidance',500)
     for(const k of ['question','selector','expected'])text(t.review[k],k,400)
   }
   if(t.omit!==undefined)for(const x of many(t.omit,'omissions',{key:x=>x.rule})){

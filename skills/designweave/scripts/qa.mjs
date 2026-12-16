@@ -1,3 +1,5 @@
+import {loadRun} from './qa-evidence.mjs'
+import {packet} from './qa-review.mjs'
 import {measure,observedSummary} from './qa-run.mjs'
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
@@ -19,6 +21,12 @@ export async function main(args){
   if(command==='init'&&[1,2].includes(params.length)&&!opts.size){
     const plan=starter(await readJSON(params[0]),params[1]?await readJSON(params[1]):undefined)
     process.stdout.write(json(validatePlan(plan)))
+    return 0
+  }
+  if(!opts.size&&(command==='blind'&&params.length===2||command==='detail'&&params.length===3)){
+    const run=await loadRun(params[0])
+    const brief=await packet(run,params.at(-1),command==='detail'?await readJSON(params[1],8*1024*1024):undefined)
+    process.stdout.write(json({phase:brief.phase,images:brief.items.length}))
     return 0
   }
   if(command==='run'&&params.length===2){

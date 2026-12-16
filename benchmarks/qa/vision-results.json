@@ -1,0 +1,653 @@
+{
+  "schemaVersion": 1,
+  "method": "Independent host model sessions, not human ratings",
+  "engine": "19bf7f1b430af6ebca6bdc3c88f37f49d41ad2db75eee9a55f2f3dbe7f1cb826",
+  "receipt": "c76381635c2808a67ed5d4dee01c3ebbfd9d0eaabd3006948e6f62add608a879",
+  "browser": "156.0.8078.4",
+  "images": [
+    {
+      "profile": "corporate",
+      "broken": false,
+      "full": "a8d9fa2c7b0aaa152670d9bb4c2abf73676cd9c9a1e615aee2912933f27ed3e9",
+      "detail": "b20251d488fdff05d847731ba77c396cef4e877ed5a27f5957153d0569dfc1a4"
+    },
+    {
+      "profile": "corporate",
+      "broken": true,
+      "full": "4f9563dc8d45d6a905d5e9731f6e91e9fa7964f3ff9c32851d18aaf41f58d569",
+      "detail": "1010f3185128f79f48f73a2031cf3535b699609df655ffbdce21aff921109a3b"
+    },
+    {
+      "profile": "saas",
+      "broken": false,
+      "full": "dbbe46f282f183f325d42083811c0cd5d09be78909857566298d13c88ef407fe",
+      "detail": "3cc9c5a9176d0b248d3bd7b93b7404a84785edbb6238758ee52abde2781f48a0"
+    },
+    {
+      "profile": "saas",
+      "broken": true,
+      "full": "582fe34e8153619158ecd25a250a3f53f14f7cbf889f3d8a16d3465b0be15620",
+      "detail": "c02544608ded1c9d50b1c977a063f63495b4dc5066de3c00c3b0cbbade9c4659"
+    },
+    {
+      "profile": "admin",
+      "broken": false,
+      "full": "993071c3ab835d52f8593a4fdeb608df2d6d2d40a4bb8911f7cb8c82b57ed728",
+      "detail": "5d4175fcf4b4cebd58cf26c9aaf8fb62bd1f76f92f2547f6a51944a4bad228f8"
+    },
+    {
+      "profile": "admin",
+      "broken": true,
+      "full": "34089107f7e297ba9253985af76645182705496a55ee2600f055ea4097a2b5d3",
+      "detail": "32db141adb120792323d2ac46bbba0272c5a36b8c510ec29d48ae2a926e0c06d"
+    },
+    {
+      "profile": "monitoring",
+      "broken": false,
+      "full": "e5ea557bdf3cfbd18889b65bead25acf890f021bf9bb67e49b4d2a1aadbe7ec4",
+      "detail": "1ee38dc6efe6a42a89e95cb466e7de4c238c340c8b4630ebb56d2c28146f127e"
+    },
+    {
+      "profile": "monitoring",
+      "broken": true,
+      "full": "f480562ea248815063487fa19a606966a5e7d288ebe3ac5aae0576d15261da38",
+      "detail": "107995238844144e1d550ac778c91e7030f27320501d28b1b023cde2265402aa"
+    },
+    {
+      "profile": "editor",
+      "broken": false,
+      "full": "fd25ebdc33b8ccc9964759c3e84f6703f394bed828d91f167bb381dd4d822efe",
+      "detail": "bf4408add8340f61e3914bd6d9d9fc09c1f0d6e59335f5018b4a4d4b76cad42e"
+    },
+    {
+      "profile": "editor",
+      "broken": true,
+      "full": "ba248d362a9fa89c056ac327bde6788910d4ee78b03765a6b5bd18a2f4836ce0",
+      "detail": "714152bc47e3b8fa790a687b20efe178a6d030afe428b47da44e2e283ec5b37f"
+    },
+    {
+      "profile": "broadcast",
+      "broken": false,
+      "full": "7b454536c3e592d9c7197a1e875e256eae94f8a3dab01700151a803d6ea1ab43",
+      "detail": "5c69aba8bec91c9d9d75341f9ec7bd8355b31f0f4cc3f0d6974271ce8badbd6e"
+    },
+    {
+      "profile": "broadcast",
+      "broken": true,
+      "full": "7bae4e8fcc0f7e3d743fb4d2a6de073cd47e05c0492232fdbc72ccb0e2aa616b",
+      "detail": "35f3d72f5c417c8ec62f4f2504983994318f89fa580dbb59a0062a89ea6829bc"
+    },
+    {
+      "profile": "login",
+      "broken": false,
+      "full": "a66fe898911b1ff4943190584c922132bceb497168d85385680cc8e22f0f3f2e",
+      "detail": "2897b6955452024b285111c7caf85a90a5c46d70be09c315c99e8686efb77d72"
+    },
+    {
+      "profile": "login",
+      "broken": true,
+      "full": "ffdd6c82dbfbf25cc6d51bbbb781e821b3f575acb123471c459da2a5af0356ad",
+      "detail": "3396abdd5453e077e44f0c27b306bda6c8d6f7d5120c64dddb46ed41b8ba334b"
+    },
+    {
+      "profile": "commerce",
+      "broken": false,
+      "full": "7e44705d4bf9dfe31010213ca10e739d580b6cf99493ef59e3d7f8071d75aa68",
+      "detail": "9727467b67a804cf2a1cb87aa335827917758187543c44d3b0a77389aa3c7b2f"
+    },
+    {
+      "profile": "commerce",
+      "broken": true,
+      "full": "f00d9a4e529a9aa2d272847f067f9a71565f17d09f5fe0f393d0e44a8ea67464",
+      "detail": "b450ea131e193a110e52c0b5b6cd62432495281b88b4760a115c40f3dec3bdc8"
+    }
+  ],
+  "agreement": 16,
+  "passes": [
+    {
+      "model": "GPT-6",
+      "prompt": "screen-2",
+      "order": [
+        "7db156397ae58d01b758469b74c418c85e1e3e796303139c32e8b34d5a076099",
+        "a0d01a7a85ca6633f6340620944e58c99df614a48e685546840a7dfcd3bf3286"
+      ],
+      "answers": "5609fe7b29ec6d843bd387fe4097dc9e7eea415ca3f55a30785b015abfc0a309",
+      "correct": 16,
+      "unknown": 0,
+      "outcomes": [
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 240, 560, 78],
+          "detail": [1, 158, 558, 77]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 82, 560, 236],
+          "detail": [1, 1, 558, 234]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 82, 560, 82],
+          "detail": [1, 4, 558, 78]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 82, 560, 240],
+          "detail": [1, 1, 558, 238]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 166, 560, 79],
+          "detail": [1, 85, 558, 78]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 166, 560, 164],
+          "detail": [1, 85, 558, 162]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 82, 560, 82],
+          "detail": [1, 4, 558, 78]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 82, 560, 240],
+          "detail": [1, 1, 558, 238]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 244, 560, 78],
+          "detail": [1, 162, 558, 77]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 82, 560, 240],
+          "detail": [1, 1, 558, 238]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 161, 560, 79],
+          "detail": [1, 79, 558, 78]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 82, 560, 236],
+          "detail": [1, 1, 558, 234]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 77, 560, 78],
+          "detail": [1, 1, 558, 77]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 77, 560, 158],
+          "detail": [1, 1, 558, 156]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 162, 560, 78],
+          "detail": [1, 80, 558, 78]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 82, 560, 237],
+          "detail": [1, 1, 558, 236]
+        }
+      ]
+    },
+    {
+      "model": "GPT-6",
+      "prompt": "screen-2",
+      "order": [
+        "80a2937b3a368219bfa99fe8da3798e93dc825ff9255aa8187bcb384872149e7",
+        "69b93534ea1c88cc8eb800c47b3eeac821826a1c5c8ea91c655763daacdc97b6"
+      ],
+      "answers": "0d667d8e411d25a9896222c02c7779fcf15151134e729094e3f8624d669d162e",
+      "correct": 16,
+      "unknown": 0,
+      "outcomes": [
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 240, 560, 78],
+          "detail": [0, 158, 560, 78]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 82, 560, 236],
+          "detail": [0, 0, 560, 236]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 83, 560, 82],
+          "detail": [0, 0, 560, 83]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 83, 560, 239],
+          "detail": [0, 0, 560, 240]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 167, 560, 78],
+          "detail": [0, 85, 560, 79]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 167, 560, 163],
+          "detail": [0, 85, 560, 163]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 83, 560, 82],
+          "detail": [0, 0, 560, 83]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 82, 560, 240],
+          "detail": [0, 0, 560, 240]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 244, 560, 78],
+          "detail": [0, 162, 560, 78]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 83, 560, 239],
+          "detail": [0, 0, 560, 240]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 161, 560, 79],
+          "detail": [0, 79, 560, 79]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 82, 560, 236],
+          "detail": [0, 0, 560, 236]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 77, 560, 79],
+          "detail": [0, 0, 560, 79]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 77, 560, 158],
+          "detail": [0, 0, 560, 158]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 162, 560, 79],
+          "detail": [0, 80, 560, 79]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 83, 560, 236],
+          "detail": [0, 0, 560, 238]
+        }
+      ]
+    },
+    {
+      "model": "GPT-6",
+      "prompt": "screen-2",
+      "order": [
+        "4161dd9e2d2c682972dee470038231eae88d3508440391481474d96a8674933f",
+        "ddedb5b9347205f58325b413d54ecbce9735f62a570b3f68a30d9b3b119c51af"
+      ],
+      "answers": "dd318e61ee83c6f9792d1927aca4188e2c217e512b204217a64b67a96c45e9e8",
+      "correct": 16,
+      "unknown": 0,
+      "outcomes": [
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 240, 560, 78],
+          "detail": [0, 158, 560, 78]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 82, 560, 236],
+          "detail": [0, 0, 560, 236]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 83, 560, 82],
+          "detail": [0, 0, 560, 83]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 83, 560, 239],
+          "detail": [0, 0, 560, 240]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 166, 560, 79],
+          "detail": [0, 85, 560, 79]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 166, 560, 164],
+          "detail": [0, 85, 560, 163]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 84, 560, 81],
+          "detail": [0, 0, 560, 83]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 83, 560, 239],
+          "detail": [0, 0, 560, 240]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 244, 560, 78],
+          "detail": [0, 162, 560, 78]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 83, 560, 239],
+          "detail": [0, 0, 560, 240]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 161, 560, 79],
+          "detail": [0, 79, 560, 79]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 82, 560, 236],
+          "detail": [0, 0, 560, 236]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 77, 560, 79],
+          "detail": [0, 0, 560, 79]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 77, 560, 158],
+          "detail": [0, 0, 560, 158]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 162, 560, 79],
+          "detail": [0, 80, 560, 79]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 82, 560, 237],
+          "detail": [0, 0, 560, 238]
+        }
+      ]
+    },
+    {
+      "model": "GPT-6",
+      "prompt": "screen-2",
+      "order": [
+        "6b9d9de562d750e7146f159129e8b48745a23725445ea066068fb4579cd10e36",
+        "a2e7a3a761de4612e28a84141f54a8fde2117209a106c31e128c1a2713047f53"
+      ],
+      "answers": "5846a75abe2fcbd3e7c24b1dc1baaba62d024e8413d2764f18905b85c5b37725",
+      "correct": 16,
+      "unknown": 0,
+      "outcomes": [
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 240, 560, 78],
+          "detail": [0, 158, 560, 78]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 82, 560, 236],
+          "detail": [0, 0, 560, 236]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 82, 560, 83],
+          "detail": [0, 0, 560, 83]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 82, 560, 240],
+          "detail": [0, 0, 560, 240]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 166, 560, 79],
+          "detail": [0, 85, 560, 79]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 166, 560, 164],
+          "detail": [0, 85, 560, 163]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 82, 560, 83],
+          "detail": [0, 0, 560, 83]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 82, 560, 240],
+          "detail": [0, 0, 560, 240]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 244, 560, 78],
+          "detail": [0, 162, 560, 78]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 82, 560, 240],
+          "detail": [0, 0, 560, 240]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 161, 560, 79],
+          "detail": [0, 79, 560, 79]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 82, 560, 236],
+          "detail": [0, 0, 560, 236]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 77, 560, 79],
+          "detail": [0, 0, 560, 79]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 77, 560, 158],
+          "detail": [0, 0, 560, 158]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 161, 560, 79],
+          "detail": [0, 80, 560, 79]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 82, 560, 237],
+          "detail": [0, 0, 560, 238]
+        }
+      ]
+    },
+    {
+      "model": "GPT-6",
+      "prompt": "screen-2",
+      "order": [
+        "d5ef4f6dacf44641a6aea098afc95e3a637b582e91ba4177a86b067c227e5976",
+        "90e9300798e6ca13b0be71f6f3b4fa0003a848ebb70933ad307aa3cb1b637872"
+      ],
+      "answers": "424bee4e23eb77d7682824e4a3d7c94849442a9a6f2db856ac57ec1a0188ab9f",
+      "correct": 16,
+      "unknown": 0,
+      "outcomes": [
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 240, 560, 78],
+          "detail": [0, 158, 560, 78]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 82, 560, 236],
+          "detail": [0, 0, 560, 236]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 82, 560, 82],
+          "detail": [0, 0, 560, 83]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 82, 560, 240],
+          "detail": [0, 0, 560, 240]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 167, 560, 79],
+          "detail": [0, 85, 560, 78]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 167, 560, 163],
+          "detail": [0, 85, 560, 163]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 82, 560, 82],
+          "detail": [0, 0, 560, 83]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 82, 560, 240],
+          "detail": [0, 0, 560, 240]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 244, 560, 78],
+          "detail": [0, 162, 560, 78]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 82, 560, 240],
+          "detail": [0, 0, 560, 240]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 161, 560, 79],
+          "detail": [0, 79, 560, 79]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 82, 560, 236],
+          "detail": [0, 0, 560, 236]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 77, 560, 78],
+          "detail": [0, 0, 560, 78]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 77, 560, 157],
+          "detail": [0, 0, 560, 158]
+        },
+        {
+          "result": "passed",
+          "correct": true,
+          "rect": [40, 162, 560, 78],
+          "detail": [0, 80, 560, 78]
+        },
+        {
+          "result": "failed",
+          "correct": true,
+          "rect": [40, 82, 560, 237],
+          "detail": [0, 0, 560, 238]
+        }
+      ]
+    }
+  ]
+}
