@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "runs": 3,
+  "minimumPrecision": 0.9,
+  "minimumRecall": 0.9,
+  "pairs": [
+    ["enterprise-news","corporate","COL-01","muted body on white"],
+    ["price-tag","commerce","COL-02","indispensable swatch outline disappears"],
+    ["video-export","editor","LAY-01","floating player masks primary control"],
+    ["studio-switch","broadcast","LAY-01","toolbar clips right half"],
+    ["inventory-bulk","admin","GAP-01","compact buttons break 12px contract"],
+    ["profile-actions","saas","GAP-01","stacked actions break 16px contract"],
+    ["branch-hours","corporate","TYP-01","line height below agreed minimum"],
+    ["uptime-data","monitoring","TYP-01","value clipped by fixed height"],
+    ["mixer-bank","editor","TAP-01","undersized adjacent mute controls"],
+    ["promo-picker","commerce","TAP-01","small target collides with large target"],
+    ["invoice-flow","saas","COM-01","primary radius varies by step"],
+    ["studio-scene","broadcast","COM-01","role border width changes between pages"],
+    ["repair-ticket","monitoring","VIS-01","essential target missing from visible list"],
+    ["password-account","login","VIS-01","two indistinguishable account cards"],
+    ["basket-checkout","commerce","RWD-01","whole page overflows on short width"],
+    ["search-facets","admin","RWD-01","mobile controls overflow viewport"],
+    ["retry-mail","login","INT-01","action has no promised feedback"],
+    ["save-script","editor","INT-01","feedback on neighboring item"],
+    ["contact-form","corporate","A11Y-01","button lacks accessible name"],
+    ["change-role","admin","A11Y-01","control missing from keyboard path"],
+    ["region-card","monitoring","TXT-01","loss of distinctive region"],
+    ["workspace-team","saas","TXT-01","duplicate visible group"],
+    ["take-source","broadcast","REG-01","wrong receiver changed"],
+    ["reset-session","login","REG-01","duplicate event"]
+  ]
+}
