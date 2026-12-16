@@ -14,3 +14,9 @@
 `profiles` 可合併 corporate、saas、admin、monitoring、editor、broadcast、login、commerce，其他用 general。角色與工作重點不同，通過條件一致。建議涵蓋 390×844、768×1024、1440×900、320 寬及斷點前後。`themes` 可選 light／dark，`inputs` 可選 pointer／touch，`stress` 含 normal，可加 zoom、spacing。必要時指定 locale、pixelRatio 和 UTC ISO time。至少安排正常、例外、恢復、同名及保護情境。目標分數只有預先設定 minimum 才成為必要條件。
 
 編譯版用 `init CHECK.json BUILD.json` 帶入下述網址對照，沿用 check 的 `origin`（僅限 HTTP 數字回環位址），在 QA 計畫最外層寫 `build`，例如 `{"/":"dist/index.html","/app.js":"dist/app.js"}`。每個載入的本機資產須能對應實際建置檔。不同版本要分別建置與啟動。無法固定回應的動態後端另列未驗證。
+
+## 點擊、排版與文字
+
+- 在 `design.gap` 指定已同意的同組淨距。未指定時 8 CSS px 只是建議，44 px 增強目標也不單獨阻擋。量的是控制項與鄰近目標，包含斜角，詳見 [W3C 目標大小](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)。
+- `design.exceptions` 可逐項列出 id、rule、selector、reason、reference，記錄等效操作、行內連結等有依據的例外。裁切、代理點擊、複雜形狀、特殊焦點或嵌入內容無法確認就人工檢查。九點取樣無法證明整個形狀皆可按。
+- zoom 對當前文字設兩倍計算字級，spacing 一起覆寫[文字間距](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html)。另用真實瀏覽器縮放及輔助技術查核。Tab 觀察可能引發失焦驗證，使用隔離重播。不要用縮字、隱藏或裁切修正。
