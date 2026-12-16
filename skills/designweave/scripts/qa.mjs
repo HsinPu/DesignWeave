@@ -1,5 +1,6 @@
 import {loadRun} from './qa-evidence.mjs'
-import {packet} from './qa-review.mjs'
+import {readReviews,packet} from './qa-review.mjs'
+import {decide} from './qa-decision.mjs'
 import {measure,observedSummary} from './qa-run.mjs'
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
@@ -14,7 +15,7 @@ export async function main(args){
     const k=rest[i]
     if(!k.startsWith('--')){params.push(k);continue}
     ensure(!opts.has(k),'Repeated flag '+k)
-    ensure(['--root','--driver','--baseline','--origin'].includes(k)&&rest[i+1]&&!rest[i+1].startsWith('--'),'Invalid flag '+k)
+    ensure(['--root','--driver','--baseline','--origin','--reviews'].includes(k)&&rest[i+1]&&!rest[i+1].startsWith('--'),'Invalid flag '+k)
     opts.set(k,rest[++i])
   }
   const root=resolve(opts.get('--root')||'.'),driverRoot=resolve(opts.get('--driver')||root)
@@ -29,19 +30,27 @@ export async function main(args){
     process.stdout.write(json({phase:brief.phase,images:brief.items.length}))
     return 0
   }
-  if(command==='run'&&params.length===2){
+  if(command==='decide'&&params.length===1&&[...opts.keys()].every(k=>['--root','--reviews'].includes(k))){
+    const run=await loadRun(params[0],{root})
+    const reviews=opts.has('--reviews')&&!run.errors.length?await readReviews(run,opts.get('--reviews')):[]
+    const decision=decide(run,reviews)
+    process.stdout.write(json(decision))
+    return decision.exit
+  }
+  if(command==='run'&&params.length===2&&!opts.has('--reviews')){
     const result=await measure(await readPlan(params[0]),{root,driverRoot,out:params[1],
       baseline:opts.get('--baseline'),origin:opts.get('--origin')})
-    const summary=observedSummary(result)
+    const summary=observedSummary(result),decision=decide(result)
+    Object.assign(summary,{exit:decision.exit,status:decision.status,score:decision.score,counts:decision.counts})
     process.stdout.write(json(summary))
     return summary.exit
   }
-  if(command==='plan'&&params.length===1&&!opts.has('--baseline')&&!opts.has('--origin')){
+  if(command==='plan'&&params.length===1&&!opts.has('--reviews')&&!opts.has('--baseline')&&!opts.has('--origin')){
     const report=await capabilities(await readPlan(params[0]),root,driverRoot)
     process.stdout.write(json(report))
     return report.status==='ready'?0:2
   }
-  throw Error('Usage: qa.mjs init CHECK [BUILD] | plan PLAN | run PLAN NEW [--baseline ORIGINAL] [--origin LOOPBACK] [--root SITE] [--driver PROJECT]')
+  throw Error('Usage: qa.mjs init CHECK [BUILD] | plan PLAN | blind RUN NEW | detail RUN FIRST NEW | decide RUN [--reviews JSON] | run PLAN NEW [--baseline ORIGINAL] [--origin LOOPBACK] [--root SITE] [--driver PROJECT]')
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
   try{process.exitCode=await main(process.argv.slice(2))}

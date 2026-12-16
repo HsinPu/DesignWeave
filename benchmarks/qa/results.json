@@ -1,0 +1,482 @@
+{
+  "schemaVersion": 1,
+  "lock": {
+    "pairs": "9819c8fb95c8ca5139a1ffe28a05bdf138d7018d58ea817a77c305f0f6d58ec3",
+    "fixtures": "9fee48994dcfc142ed703a3e3f22b9e121f81e7546212efc4205852a1ff9ed86",
+    "visual": "c76381635c2808a67ed5d4dee01c3ebbfd9d0eaabd3006948e6f62add608a879"
+  },
+  "engine": "d905b05658fbc0a3f2fe0f22fd212cf2251f8f4561eb913ebf3c7fe8e92fe0e7",
+  "browser": "156.0.8078.4",
+  "platform": "win32",
+  "method": "22 live browser pairs and 2 pairs from the recorded blind image trials",
+  "units": "one predeclared rule per normal or fault fixture",
+  "rounds": [
+    "fbe62658d7716bc9d0029959f4ec5fcbc3ae1b461763c693a57ed2217d360820",
+    "fbe62658d7716bc9d0029959f4ec5fcbc3ae1b461763c693a57ed2217d360820",
+    "fbe62658d7716bc9d0029959f4ec5fcbc3ae1b461763c693a57ed2217d360820"
+  ],
+  "stable": true,
+  "precision": 1,
+  "recall": 1,
+  "p0Misses": 0,
+  "categories": {
+    "COL": {
+      "hits": 2,
+      "misses": 0,
+      "falseAlarms": 0,
+      "blocked": 0
+    },
+    "LAY": {
+      "hits": 2,
+      "misses": 0,
+      "falseAlarms": 0,
+      "blocked": 0
+    },
+    "GAP": {
+      "hits": 2,
+      "misses": 0,
+      "falseAlarms": 0,
+      "blocked": 0
+    },
+    "TYP": {
+      "hits": 2,
+      "misses": 0,
+      "falseAlarms": 0,
+      "blocked": 0
+    },
+    "TAP": {
+      "hits": 2,
+      "misses": 0,
+      "falseAlarms": 0,
+      "blocked": 0
+    },
+    "COM": {
+      "hits": 2,
+      "misses": 0,
+      "falseAlarms": 0,
+      "blocked": 0
+    },
+    "VIS": {
+      "hits": 2,
+      "misses": 0,
+      "falseAlarms": 0,
+      "blocked": 0
+    },
+    "RWD": {
+      "hits": 2,
+      "misses": 0,
+      "falseAlarms": 0,
+      "blocked": 0
+    },
+    "INT": {
+      "hits": 2,
+      "misses": 0,
+      "falseAlarms": 0,
+      "blocked": 0
+    },
+    "A11Y": {
+      "hits": 2,
+      "misses": 0,
+      "falseAlarms": 0,
+      "blocked": 0
+    },
+    "TXT": {
+      "hits": 2,
+      "misses": 0,
+      "falseAlarms": 0,
+      "blocked": 0
+    },
+    "REG": {
+      "hits": 2,
+      "misses": 0,
+      "falseAlarms": 0,
+      "blocked": 0
+    }
+  },
+  "rows": [
+    {
+      "key": "enterprise-news-fault",
+      "rule": "COL-01",
+      "bad": true,
+      "result": "failed",
+      "exit": 1,
+      "states": "c83e4c77b94667e8d65cc8fe7854cb3c532b25294bdf8258dff72e583c35b307"
+    },
+    {
+      "key": "enterprise-news-normal",
+      "rule": "COL-01",
+      "bad": false,
+      "result": "passed",
+      "exit": 0,
+      "states": "4c75f2e7d7ac6e86f5bfdf15f76a3b02f4daf717d70e657ce44043a15496719d"
+    },
+    {
+      "key": "price-tag-fault",
+      "rule": "COL-02",
+      "bad": true,
+      "result": "failed",
+      "exit": 1,
+      "states": "d9bbbaa30192233b4073ef1d80b78f4a08ca4eef90c455b8754fbbc3263e3e79"
+    },
+    {
+      "key": "price-tag-normal",
+      "rule": "COL-02",
+      "bad": false,
+      "result": "passed",
+      "exit": 0,
+      "states": "7f30d94d8ed0b78968cb8a504cf10023a89e437252db99888a47eab50fc910f9"
+    },
+    {
+      "key": "video-export-fault",
+      "rule": "LAY-01",
+      "bad": true,
+      "result": "failed",
+      "exit": 1,
+      "states": "5526d616d29f7c11948704f4de0ef376922a85b8aa0b03f7eea60ba383bcc907"
+    },
+    {
+      "key": "video-export-normal",
+      "rule": "LAY-01",
+      "bad": false,
+      "result": "passed",
+      "exit": 0,
+      "states": "4c75f2e7d7ac6e86f5bfdf15f76a3b02f4daf717d70e657ce44043a15496719d"
+    },
+    {
+      "key": "studio-switch-fault",
+      "rule": "LAY-01",
+      "bad": true,
+      "result": "failed",
+      "exit": 1,
+      "states": "d02f59abc52dcb2cc6fbe97e265e0cdab2ee1abb16a971ebc1854ae4745d2932"
+    },
+    {
+      "key": "studio-switch-normal",
+      "rule": "LAY-01",
+      "bad": false,
+      "result": "passed",
+      "exit": 0,
+      "states": "4c75f2e7d7ac6e86f5bfdf15f76a3b02f4daf717d70e657ce44043a15496719d"
+    },
+    {
+      "key": "inventory-bulk-fault",
+      "rule": "GAP-01",
+      "bad": true,
+      "result": "failed",
+      "exit": 0,
+      "states": "9c73cf607808b3b08fbf66f85dd5ee487cf51fd402684113200866a219b9548e"
+    },
+    {
+      "key": "inventory-bulk-normal",
+      "rule": "GAP-01",
+      "bad": false,
+      "result": "passed",
+      "exit": 0,
+      "states": "8228e3235889315bb8fe11467854ddf55223ef147498ce9d39602c6b5092432b"
+    },
+    {
+      "key": "profile-actions-fault",
+      "rule": "GAP-01",
+      "bad": true,
+      "result": "failed",
+      "exit": 0,
+      "states": "9c73cf607808b3b08fbf66f85dd5ee487cf51fd402684113200866a219b9548e"
+    },
+    {
+      "key": "profile-actions-normal",
+      "rule": "GAP-01",
+      "bad": false,
+      "result": "passed",
+      "exit": 0,
+      "states": "8228e3235889315bb8fe11467854ddf55223ef147498ce9d39602c6b5092432b"
+    },
+    {
+      "key": "branch-hours-fault",
+      "rule": "TYP-01",
+      "bad": true,
+      "result": "failed",
+      "exit": 1,
+      "states": "257aaee2d507e39e0a0277ee9f73d9fe205949429be9942ce8d4f273aec72885"
+    },
+    {
+      "key": "branch-hours-normal",
+      "rule": "TYP-01",
+      "bad": false,
+      "result": "passed",
+      "exit": 0,
+      "states": "4c75f2e7d7ac6e86f5bfdf15f76a3b02f4daf717d70e657ce44043a15496719d"
+    },
+    {
+      "key": "uptime-data-fault",
+      "rule": "TYP-01",
+      "bad": true,
+      "result": "failed",
+      "exit": 1,
+      "states": "257aaee2d507e39e0a0277ee9f73d9fe205949429be9942ce8d4f273aec72885"
+    },
+    {
+      "key": "uptime-data-normal",
+      "rule": "TYP-01",
+      "bad": false,
+      "result": "passed",
+      "exit": 0,
+      "states": "4c75f2e7d7ac6e86f5bfdf15f76a3b02f4daf717d70e657ce44043a15496719d"
+    },
+    {
+      "key": "mixer-bank-fault",
+      "rule": "TAP-01",
+      "bad": true,
+      "result": "failed",
+      "exit": 1,
+      "states": "b8ff7ff1156173e6dc3c2e278196d78b7e92a20388af29cd5e9d57c7397fad34"
+    },
+    {
+      "key": "mixer-bank-normal",
+      "rule": "TAP-01",
+      "bad": false,
+      "result": "passed",
+      "exit": 0,
+      "states": "4c75f2e7d7ac6e86f5bfdf15f76a3b02f4daf717d70e657ce44043a15496719d"
+    },
+    {
+      "key": "promo-picker-fault",
+      "rule": "TAP-01",
+      "bad": true,
+      "result": "failed",
+      "exit": 1,
+      "states": "b8ff7ff1156173e6dc3c2e278196d78b7e92a20388af29cd5e9d57c7397fad34"
+    },
+    {
+      "key": "promo-picker-normal",
+      "rule": "TAP-01",
+      "bad": false,
+      "result": "passed",
+      "exit": 0,
+      "states": "4c75f2e7d7ac6e86f5bfdf15f76a3b02f4daf717d70e657ce44043a15496719d"
+    },
+    {
+      "key": "invoice-flow-fault",
+      "rule": "COM-01",
+      "bad": true,
+      "result": "failed",
+      "exit": 0,
+      "states": "1772f9c5e727586b789fbce39e5c972443a41675902bdd308c471ebe9441f5cd"
+    },
+    {
+      "key": "invoice-flow-normal",
+      "rule": "COM-01",
+      "bad": false,
+      "result": "passed",
+      "exit": 0,
+      "states": "9f92fbc533c7853b64b92add894a0beddb49ee66c27c826157379ba51cde26d1"
+    },
+    {
+      "key": "studio-scene-fault",
+      "rule": "COM-01",
+      "bad": true,
+      "result": "failed",
+      "exit": 0,
+      "states": "1772f9c5e727586b789fbce39e5c972443a41675902bdd308c471ebe9441f5cd"
+    },
+    {
+      "key": "studio-scene-normal",
+      "rule": "COM-01",
+      "bad": false,
+      "result": "passed",
+      "exit": 0,
+      "states": "9f92fbc533c7853b64b92add894a0beddb49ee66c27c826157379ba51cde26d1"
+    },
+    {
+      "key": "repair-ticket-fault",
+      "rule": "VIS-01",
+      "bad": true,
+      "result": "failed",
+      "exit": 1,
+      "states": "976fb999d37817a5439d555927a36c548e1df092516a520711bdf9299c297fa8"
+    },
+    {
+      "key": "repair-ticket-normal",
+      "rule": "VIS-01",
+      "bad": false,
+      "result": "passed",
+      "exit": 0,
+      "states": "f4e822656b806cf16b4cdb5acb7638844969b043aa041fec835dc31379324ec3"
+    },
+    {
+      "key": "password-account-fault",
+      "rule": "VIS-01",
+      "bad": true,
+      "result": "failed",
+      "exit": 1,
+      "states": "3c9cf88129f7400e90c031161239446d8253405dca98c4287a0062d08b23f570"
+    },
+    {
+      "key": "password-account-normal",
+      "rule": "VIS-01",
+      "bad": false,
+      "result": "passed",
+      "exit": 0,
+      "states": "62b45b753b8ba23eb5bf8514d598d151a38f8e4d2607ee4489ae1fe8edd6e1a6"
+    },
+    {
+      "key": "basket-checkout-fault",
+      "rule": "RWD-01",
+      "bad": true,
+      "result": "failed",
+      "exit": 1,
+      "states": "57781f6a2d0f88824d1244b26486b41cedf7bb867f76d9111ef7507c42c4a733"
+    },
+    {
+      "key": "basket-checkout-normal",
+      "rule": "RWD-01",
+      "bad": false,
+      "result": "passed",
+      "exit": 0,
+      "states": "4c75f2e7d7ac6e86f5bfdf15f76a3b02f4daf717d70e657ce44043a15496719d"
+    },
+    {
+      "key": "search-facets-fault",
+      "rule": "RWD-01",
+      "bad": true,
+      "result": "failed",
+      "exit": 1,
+      "states": "20b4fa40f73ef0bfd317148c61e43bbc485b42fad3bdebc5636cd01e4e554844"
+    },
+    {
+      "key": "search-facets-normal",
+      "rule": "RWD-01",
+      "bad": false,
+      "result": "passed",
+      "exit": 0,
+      "states": "4c75f2e7d7ac6e86f5bfdf15f76a3b02f4daf717d70e657ce44043a15496719d"
+    },
+    {
+      "key": "retry-mail-fault",
+      "rule": "INT-01",
+      "bad": true,
+      "result": "failed",
+      "exit": 1,
+      "states": "4062865e6605422b1b5ffb9ec3492b0f740993c6369f0d9b77fa1661b1832fb2"
+    },
+    {
+      "key": "retry-mail-normal",
+      "rule": "INT-01",
+      "bad": false,
+      "result": "passed",
+      "exit": 0,
+      "states": "be681e8dc91f40442a4125ae72ab3fe74d4f43521062e043760235ea8dd9cf4d"
+    },
+    {
+      "key": "save-script-fault",
+      "rule": "INT-01",
+      "bad": true,
+      "result": "failed",
+      "exit": 1,
+      "states": "4062865e6605422b1b5ffb9ec3492b0f740993c6369f0d9b77fa1661b1832fb2"
+    },
+    {
+      "key": "save-script-normal",
+      "rule": "INT-01",
+      "bad": false,
+      "result": "passed",
+      "exit": 0,
+      "states": "be681e8dc91f40442a4125ae72ab3fe74d4f43521062e043760235ea8dd9cf4d"
+    },
+    {
+      "key": "contact-form-fault",
+      "rule": "A11Y-01",
+      "bad": true,
+      "result": "failed",
+      "exit": 1,
+      "states": "e7c11fce3ea1a4fad5d0416d762114bc5fd6546b35aa0f50fcf6d86509b22648"
+    },
+    {
+      "key": "contact-form-normal",
+      "rule": "A11Y-01",
+      "bad": false,
+      "result": "passed",
+      "exit": 0,
+      "states": "4c75f2e7d7ac6e86f5bfdf15f76a3b02f4daf717d70e657ce44043a15496719d"
+    },
+    {
+      "key": "change-role-fault",
+      "rule": "A11Y-01",
+      "bad": true,
+      "result": "failed",
+      "exit": 1,
+      "states": "05ba53dc9604483e3e157154e287ce3bacab4645ae235ad19c0429c2f50335e8"
+    },
+    {
+      "key": "change-role-normal",
+      "rule": "A11Y-01",
+      "bad": false,
+      "result": "passed",
+      "exit": 0,
+      "states": "cdb2c7bc0af3f6d58d9b43a29f585a15f1e45923814d8ef008e15836ca9b2ebe"
+    },
+    {
+      "key": "region-card-fault",
+      "rule": "TXT-01",
+      "bad": true,
+      "result": "failed",
+      "exit": 1,
+      "states": "a465ff6d4770e17bd7e0602b21c0a1a921350e79c6b5e9a692845a78c4d4518a"
+    },
+    {
+      "key": "region-card-normal",
+      "rule": "TXT-01",
+      "bad": false,
+      "result": "passed",
+      "exit": 0,
+      "states": "cdb2c7bc0af3f6d58d9b43a29f585a15f1e45923814d8ef008e15836ca9b2ebe"
+    },
+    {
+      "key": "workspace-team-fault",
+      "rule": "TXT-01",
+      "bad": true,
+      "result": "failed",
+      "exit": 1,
+      "states": "a465ff6d4770e17bd7e0602b21c0a1a921350e79c6b5e9a692845a78c4d4518a"
+    },
+    {
+      "key": "workspace-team-normal",
+      "rule": "TXT-01",
+      "bad": false,
+      "result": "passed",
+      "exit": 0,
+      "states": "cdb2c7bc0af3f6d58d9b43a29f585a15f1e45923814d8ef008e15836ca9b2ebe"
+    },
+    {
+      "key": "take-source-fault",
+      "rule": "REG-01",
+      "bad": true,
+      "result": "failed",
+      "exit": 1,
+      "states": "99a2464ccbc17f603e7015592489a552fb8311b27ab663bbc730cffd643b2836"
+    },
+    {
+      "key": "take-source-normal",
+      "rule": "REG-01",
+      "bad": false,
+      "result": "passed",
+      "exit": 0,
+      "states": "381d010a4d4acceadb911e2c0aefc19ef14394ed18a57aec64d24f477a1e39fb"
+    },
+    {
+      "key": "reset-session-fault",
+      "rule": "REG-01",
+      "bad": true,
+      "result": "failed",
+      "exit": 1,
+      "states": "f1b330b8f7331a612c11d8051e67e8205dab28ce8c2defd4d3c040279a948466"
+    },
+    {
+      "key": "reset-session-normal",
+      "rule": "REG-01",
+      "bad": false,
+      "result": "passed",
+      "exit": 0,
+      "states": "c8fee84ab8359b418f65df11fc4a164416c566cc932f178f07cf9cd61266366a"
+    }
+  ]
+}

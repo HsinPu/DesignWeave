@@ -41,3 +41,9 @@
 2. 僅在使用者允許的本機或已核准環境，執行 `node SKILL/scripts/qa.mjs blind RUN/baseline NEW-FULL`。人工確認去識別。將 [看圖規則](qa-vision.md) 和新目錄交給能實際讀圖的宿主，每輪使用獨立視角。不得將原始資料或未遮蔽圖片上傳。缺模型或未取得圖片就列未驗證，禁止編造回覆。
 3. 保存 first.json 後執行 `node SKILL/scripts/qa.mjs detail RUN/baseline first.json NEW-DETAIL`。交由同一評閱者實際檢視局部圖，保存 second.json。把各組回答整理為 JSON 陣列 `[{"first":完整第一份物件,"detail":完整第二份物件}]`，不同評閱者要有不同匿名代號。人工判讀明列 kind 為 human，model 欄填判讀方法。
 4. 每次修改後重拍。兩張圖的證據區必須相交，圖號與畫面摘要綁定該次測試。分歧、低信心、缺圖或單次模型告警先交覆核，單純偏好只列建議。未達目標由人工確認或獨立覆核一致才判失敗。不得讓評閱者核准寫入。格式與雜湊能查出誤配，仍需如實記錄看圖來源。
+
+## 重新判定
+
+`node SKILL/scripts/qa.mjs decide RUN/baseline --root SITE` 可依計畫和證據重算；有看圖資料時加 `--reviews REVIEWS.json`。run 也會依同一規則列出摘要。先查命令結束碼、blocks 和 missing，再看分數及建議。0 代表約定範圍通過，1 有阻擋問題或未達必要分數，2 表示輸入或證據不足。失敗與缺項共存時回 1，兩者都要處理。
+
+每格是一項規則在一個測點的最差結果。失敗和已確認通過才算覆蓋。明確無適用對象或 task.omit 的 rule、reason、reference 才能排除。其餘缺少、未執行或過期都留在分母，資料不全或全排除不報總分。按 [12 類規則](../scripts/qa-rules.mjs)的適用權重加總各類通過率，再正規化成百分制。P0 或 P1 一律阻擋。P2 可計分，主觀偏好和一般建議不扣分。不同計畫不能排名。

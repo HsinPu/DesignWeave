@@ -14,3 +14,7 @@
 在有 Playwright 的來源根目錄執行 `node benchmarks/qa/vision.mjs NEW-DIR a b c d e`。這只產生盲讀資料。前兩位獨立評閱，先確認可觀察事實並釐清分歧，再開三次獨立試用。各自依 [看圖規則](../../skills/designweave/references/qa-vision.md)實際檢視分配到的 full 圖，保存 first.json。從自己的目錄執行 `node SKILL/scripts/qa.mjs detail ../observed first.json detail`，依局部圖寫 second.json。執行 `node benchmarks/qa/vision-score.mjs NEW-DIR a b c d e` 重算，保留新的一批，不覆寫舊紀錄。比較結果以目標可否識別為準，並另外檢查所指區域。既有測試只復核已記錄的結果，不重新呼叫模型。
 
 本次 `screen-2` 的兩份獨立標註對 16 項可否辨識的判斷相同。後三輪各 16/16 與預期一致。五次均為 GPT-6，保留每次兩組題序摘要、回答摘要、全景及局部位置和每次判定。這些是合成畫面上的模型試用，尚無獨立真人樣本。
+
+## 固定對照
+
+`npm run bench:qa` 在新的暫存目錄執行三輪。`reserve.mjs` 各自產生 22 對瀏覽器案例，視覺類使用另外 2 對實際盲讀的三輪去識別結果。啟動前封存題目、檔案摘要和盲讀批次。重算時不呼叫模型。每個案例只按事前指定的規則與對象核對已知缺陷，一組的兩個版本分開判定。誤擋另查整份正常版判定，缺測列為未命中。每輪另比對所有測點規則狀態及退出碼摘要，輸出位置見終端機。私有目錄保有逐案追查路徑。公開結果保留判定和摘要，不能推論未測網站的命中率。
