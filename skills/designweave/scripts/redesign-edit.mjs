@@ -155,6 +155,7 @@ async function replace(path,before,bytes,id){
     if(sha(await readFile(temp))===sha(bytes))await unlink(temp)
   }
 }
+export {replace as replaceSource}
 function validateIntent(ctx,task){
   const batch=ctx.batches.find(b=>b.id===task.batch)
   ensure(batch&&digest(batch.files)===digest(task.changes.map(c=>c.path)),'Unexpected operation files')

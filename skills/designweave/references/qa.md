@@ -47,3 +47,15 @@
 `node SKILL/scripts/qa.mjs decide RUN/baseline --root SITE` 可依計畫和證據重算；有看圖資料時加 `--reviews REVIEWS.json`。run 也會依同一規則列出摘要。先查命令結束碼、blocks 和 missing，再看分數及建議。0 代表約定範圍通過，1 有阻擋問題或未達必要分數，2 表示輸入或證據不足。失敗與缺項共存時回 1，兩者都要處理。
 
 每格是一項規則在一個測點的最差結果。失敗和已確認通過才算覆蓋。明確無適用對象或 task.omit 的 rule、reason、reference 才能排除。其餘缺少、未執行或過期都留在分母，資料不全或全排除不報總分。按 [12 類規則](../scripts/qa-rules.mjs)的適用權重加總各類通過率，再正規化成百分制。P0 或 P1 一律阻擋。P2 可計分，主觀偏好和一般建議不扣分。不同計畫不能排名。
+
+## 受控修正與復原
+
+以下命令前加 `node SKILL/scripts/qa.mjs`。在實際專案執行，或帶相同的 `--root SITE --driver PROJECT`。只審查用 run。不要對唯讀站執行 start。將 SESSION 放在原站、候選和公開目錄以外。建立新站時，先在新目錄完成可運作的初稿，再把初稿當作受測來源。
+
+1. `start PLAN SESSION` 建立基準。靜態版另在未修改副本檢查穩定性。可在計畫的 budget 設 rounds（最多 3）、seconds（預設 1800）、screens（預設 240）、modelCalls（預設 12）。程序中斷仍計入預留額度，寫回前先保留重測與復原預算。`history SESSION` 顯示登記額度、輪次、來源與停止原因。
+2. `auto SESSION ui.css` 在授權的同一份靜態樣式或含明確 head 的 HTML 副本，每輪修正一類文字對比、點擊區或間距。依實測需要修正，不改功能。多主題或已鎖色不自動改色。核對新樣式有無違背品牌、隱藏資料，並檢查相鄰頁和真正的任務結果。
+3. 需要精細調整時由宿主在另一份完整副本修正，再執行 `try SESSION COPY "修改原因"`。編譯版先在另一個本機埠建置並啟動，帶 `--origin`。同一內容重現、新增阻擋、保護頁退步、連續兩輪無改善或資源用盡都要停。失敗保留現場。要調整已凍結的範圍，另建計畫和比較。
+4. 需要看圖時先用 `reserve SESSION round-1 2` 預留兩次模型呼叫。以 `SESSION/round-1/qa` 為輸入做 blind 與 detail，接著 `review SESSION round-1 REVIEWS.json RESERVATION`。人工審查可省略預留碼。工具不呼叫或監控外部模型，用量按宿主在工作前明確登記的上限。不得將模擬回應當成看圖。
+5. `choose SESSION round-1` 凍結通過的版本。明確授權代選時可用 best，按覆蓋率、分數及變更檔案數比較。品牌取捨仍由使用者決定。選案摘要是內容識別，沒有授權效力。preview 只交副本。audit 不啟動修正。
+6. 靜態檔用 `apply SESSION HASH` 看差異，取得原站寫入授權後才可加 `--write`。逐檔備份，寫回後核對相同任務、來源和畫面。`undo SESSION` 預覽復原，允許復原才加 `--write`。中斷後也用 undo。鎖由已不存在的程序持有時，先用 `unlock SESSION` 核實，再加 `--write` 清除此鎖。並行改動留給人工合併，復原後未重測成功就明列未驗證。不可整庫重設。
+7. 既有站實作以 `implement` 計畫搭配已選案的[重構批次](redesign.md)，兩邊的測試計畫及選案內容必須一致。`batch SESSION HASH REDESIGN-RUN BATCH-ID` 預覽，獲准才加 `--write`。沿用原流程的核准、SP-07、手動覆核與 undo。編譯版不得直接寫入建置輸出。驗證前先確保已提供可即時重建的測試環境，不能確認就保留在比較階段。

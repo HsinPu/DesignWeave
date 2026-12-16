@@ -1,3 +1,6 @@
+import {apply,batch,undo} from './qa-apply.mjs'
+import {startSession,session,summary,clearDeadLock,reserveReview,attachReview} from './qa-session.mjs'
+import {repair,selectRound} from './qa-repair.mjs'
 import {loadRun} from './qa-evidence.mjs'
 import {readReviews,packet} from './qa-review.mjs'
 import {decide} from './qa-decision.mjs'
@@ -15,10 +18,34 @@ export async function main(args){
     const k=rest[i]
     if(!k.startsWith('--')){params.push(k);continue}
     ensure(!opts.has(k),'Repeated flag '+k)
+    if(k==='--write'){opts.set(k,true);continue}
     ensure(['--root','--driver','--baseline','--origin','--reviews'].includes(k)&&rest[i+1]&&!rest[i+1].startsWith('--'),'Invalid flag '+k)
     opts.set(k,rest[++i])
   }
   const root=resolve(opts.get('--root')||'.'),driverRoot=resolve(opts.get('--driver')||root)
+  if(['start','auto','try','choose','apply','batch','undo','history','reserve','review','unlock'].includes(command)){
+    const [dir,arg,next,extra]=params
+    const options={root,driverRoot,write:opts.has('--write'),origin:opts.get('--origin')}
+    ensure(!opts.has('--reviews')&&!opts.has('--baseline')&&(!options.write||['apply','batch','undo','unlock'].includes(command))&&
+      (!options.origin||command==='try'),'Invalid session flag')
+    let result
+    if(command==='start'&&params.length===2)result=await startSession(await readPlan(dir),arg,options)
+    else if(command==='auto'&&params.length===2)result=await repair(dir,{...options,file:arg})
+    else if(command==='try'&&params.length===3)result=await repair(dir,{...options,candidate:arg,reason:next})
+    else if(command==='choose'&&params.length===2)result=await selectRound(dir,options,arg)
+    else if(command==='apply'&&params.length===2)result=await apply(dir,{...options,approval:arg})
+    else if(command==='batch'&&params.length===4)result=await batch(dir,{...options,approval:arg},next,extra)
+    else if(command==='undo'&&params.length===1)result=await undo(dir,options)
+    else if(command==='history'&&params.length===1)result=summary(await session(dir,{...options,recovery:true}))
+    else if(command==='reserve'&&params.length===3)result=await reserveReview(dir,options,arg,Number(next))
+    else if(command==='review'&&[3,4].includes(params.length))result=await attachReview(dir,options,arg,next,extra)
+    else if(command==='unlock'&&params.length===1)result=await clearDeadLock(dir,options.write)
+    else throw Error('Invalid session arguments. See references/qa.md')
+    process.stdout.write(json(result))
+    if(result.stop||result.verified===false||result.applied===false||result.verification&&result.verification.status!=='passed')return 1
+    return result.exit??0
+  }
+  ensure(!opts.has('--write'),'Unexpected write flag')
   if(command==='init'&&[1,2].includes(params.length)&&!opts.size){
     const plan=starter(await readJSON(params[0]),params[1]?await readJSON(params[1]):undefined)
     process.stdout.write(json(validatePlan(plan)))

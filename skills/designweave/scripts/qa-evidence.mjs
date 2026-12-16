@@ -10,7 +10,7 @@ const limit=80*1024*1024
 export async function engine(){
   const dir=fileURLToPath(new URL('.',import.meta.url))
   const hashes={}
-  for(const f of (await readdir(dir)).sort())if(/^(?:qa(?:-[\w-]+)?|check|color-core|spec-io|spec-model|redesign-(?:core|contract|inventory))\.mjs$/.test(f))
+  for(const f of (await readdir(dir)).sort())if(/^(?:qa(?:-[\w-]+)?|check|color-core|spec-io|spec-model|redesign-(?:core|contract|inventory|edit))\.mjs$/.test(f))
     hashes[f]=sha(await readBytes(join(dir,f)))
   return digest(hashes)
 }
