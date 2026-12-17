@@ -153,7 +153,7 @@ test('offline planning pages: local links, section navigation and responsive tab
       assert.deepEqual(linksToGuides.sort(),destinations.sort(),name)
       if(name.startsWith('auto-redesign/')){
         assert.equal(await page.locator('aside nav [aria-current=page]').getAttribute('href'),name.split('/')[1]+'.html')
-        assert.equal(await page.locator('.status b').innerText(),'A0–A9 · 規劃中')
+        assert.equal(await page.locator('.status b').innerText(),'A0–A9 · 已實作')
         assert.equal(await page.locator('script').count(),0)
         if(name==='auto-redesign/index')await checkAutoPreview(page)
         if(name==='auto-redesign/roadmap'){

@@ -1,14 +1,16 @@
 import {join} from 'node:path'
 import {ensure,digest,json,fields} from './spec-model.mjs'
 import {writeNew} from './spec-io.mjs'
+import {interact,interactionSummary} from './auto-interactions.mjs'
 import {withPage} from './qa-browser.mjs'
 import {driver,starter,validatePlan,gaps} from './qa-plan.mjs'
 import {copyInputs,startSession} from './qa-session.mjs'
 import {start,openRun} from './redesign-inventory.mjs'
 import {guard} from './redesign-contract.mjs'
 import {baseline} from './redesign-evidence.mjs'
+import {reviews} from './auto-review.mjs'
 import {limits} from './auto-budget.mjs'
-import {begin,fence} from './auto-source.mjs'
+import {begin,fence,capacity} from './auto-source.mjs'
 import {render,serve,dispose} from './auto-build.mjs'
 
 export function objectives(ctx){
@@ -57,27 +59,20 @@ export async function observe(ctx,view,origin,probe=false){
   try{
     for(const c of plan.check.cases)for(const size of plan.check.sizes){
       const point={case:c.id,size,theme:'light',input:'pointer',stress:'normal'}
-      const obs=await withPage({browser,assets:view.assets,plan,origin,point},async({page})=>{
-        const row=await page.evaluate(inspect)
-        ensure(row.heading&&row.heading[1].length<=300,'A stable visible heading is required')
-        if(!probe||ctx.tasks[c.path+(c.fragment?'#'+c.fragment:'')])return row
-        ensure(!row.form,'A form or special control needs an explicit host task')
-        const [first,last]=[row.actions[0],row.actions.at(-1)]
-        if(last){
-          const all=row.actions
-          ensure(last.text&&last.name&&all.length<=24&&(all.length===1||
-            new Set(all.map(a=>a.label)).size===all.length&&all.every(a=>a.group&&a.group===first.group&&
-              a.name===first.name&&a.label&&a.text)),'Use a host task for ambiguous actions')
-          await page.locator(last.selector).click()
-          const changed=(await page.locator(last.selector).innerText()).trim()
-          ensure(changed&&changed!==last.text,'The selected action must change only its intended item')
-          for(const a of all.slice(0,-1))
-            ensure((await page.locator(a.selector).innerText()).trim()===a.text,'A neighboring action changed')
-          row.changed=changed
-        }
-        return row
-      })
+      const env={browser,assets:view.assets,plan,origin,point}
+      const obs=await withPage(env,({page})=>page.evaluate(inspect))
+      const row=obs.result
+      ensure(row.heading&&row.heading[1].length<=300,'A stable visible heading is required')
       ensure(!obs.gaps.length,'Missing or inconsistent browser resources: '+obs.gaps.join(', '))
+      const custom=ctx.delegated.includes(c.path+(c.fragment?'#'+c.fragment:''))
+      try{
+        row.proof=await interact(env,row,custom,()=>ctx.access.check(probe==='restore'?'restore':'measure'))
+        row.changed=row.proof.actions.at(-1)?.changed
+      }catch(error){
+        if(probe)throw error
+        await ctx.access.check('measure')
+        row.issue=error.message
+      }
       seen.push({case:c.id,size,...obs.result,loaded:obs.loaded})
     }
   }finally{await browser.close()}
@@ -136,6 +131,8 @@ function journeys(ctx,observed){
       const all=row.actions,b=all.at(-1),others=all.slice(0,-1)
       const steps=[['click',b.selector],['text',b.selector,row.changed],...others.map(a=>['text',a.selector,a.text]),
         ...all.filter(a=>a.label).map(a=>['text',a.labelSelector,a.label])]
+      const last=row.proof.actions.at(-1)
+      if(last.attribute!==null)steps.push(['attribute',b.selector,'disabled',last.attribute])
       c.see.push(...all.map(a=>a.selector))
       c.steps=steps
       const label=b.label||title
@@ -145,12 +142,6 @@ function journeys(ctx,observed){
       if(b.group&&b.label)task.target={group:b.group,label:b.label,role:'button',name:b.name,at:1}
     }
     task.goal=f.when
-    for(const link of row.links){
-      const dest=new URL(link.url)
-      const path=decodeURIComponent(dest.pathname.slice(1))+dest.hash
-      ensure(dest.origin===(plan.check.origin||'http://127.0.0.1:12345')&&
-        !dest.search&&plan.routes.includes(path),'Unverified navigation target')
-    }
     flows.push(f)
   }
   return flows
@@ -168,11 +159,18 @@ export async function prepare(options={}){
     const plan=ctx.plan
     ctx.tasks=structuredClone(options.tasks||{})
     ensure(Object.keys(ctx.tasks).every(k=>plan.routes.includes(k)&&ctx.tasks[k]),'Unknown host task')
+    ctx.delegated=Object.keys(ctx.tasks)
     ctx.observed=await observe(ctx,ctx.original,undefined,true)
+    ctx.interactions=interactionSummary(ctx.observed)
     const flows=journeys(ctx,ctx.observed)
     Object.assign(plan,{mode:'implement',writable:ctx.tree.editable,data:'synthetic',design:{gap:8},
       ...options.budget?{budget:options.budget}:{}})
+    reviews(ctx,options)
     const {costs,budget}=limits(plan,flows)
+    if(ctx.review)ensure(budget.modelCalls>=10,'Reserve full and detail reviews for the baseline, all options and final verification')
+    // Estimate from source copies and planned screenshots. I/O failures still stop the run.
+    const bytes=[...ctx.original.assets.values()].reduce((n,b)=>n+b.length,0)
+    await capacity(ctx.work,bytes*(9+budget.rounds)+budget.screens*64000)
     ctx.costs=costs
     plan.budget=budget
     ctx.goals=objectives(ctx)
@@ -193,8 +191,8 @@ export async function prepare(options={}){
     ctx.base=base
     await startSession(plan,ctx.qa,{...serial(ctx),automatic:{id:ctx.access.id,started:ctx.started,reference:costs.reference}})
     await fence(ctx)
-    await writeNew(ctx.work,{'scope.json':json({id:ctx.access.id,claim:ctx.access.claim,source:ctx.tree.id,
-      plan:digest(ctx.plan),goals:ctx.goals,limits:budget,costs,routes:plan.routes,files:plan.writable,base:base.id})})
+    await writeNew(ctx.work,{'scope.json':json({id:ctx.access.id,claim:ctx.access.claim,source:ctx.tree.id,runtime:ctx.runtime,
+      interactions:ctx.interactions,delegated:ctx.delegated,plan:digest(ctx.plan),goals:ctx.goals,limits:budget,costs,routes:plan.routes,files:plan.writable,base:base.id})})
     return ctx
   }catch(error){await dispose(ctx);throw error}
 }

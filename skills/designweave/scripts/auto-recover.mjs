@@ -6,7 +6,7 @@ import {readBytes,readJSON,directory,stat,writeNew} from './spec-io.mjs'
 import {readTree,fence} from './auto-source.mjs'
 import {dispose,render,serve} from './auto-build.mjs'
 import {redRun,serial} from './auto-plan.mjs'
-import {exclusive,lockName,rebuild,verifyLive,writeBatches} from './auto-apply.mjs'
+import {exclusive,lockName,rebuild,verifyLive,writeBatches,projectChecks} from './auto-apply.mjs'
 import {edit,history,recover,undoContext,verify} from './redesign-edit.mjs'
 import {attempts,clearDeadLock,session} from './qa-session.mjs'
 import {loadRun} from './qa-evidence.mjs'
@@ -43,7 +43,7 @@ async function replay(ctx,options,source){
   if(ctx.original.build&&!ctx.service)
     ctx.service=await serve(ctx,ctx.original,Number(new URL(ctx.plan.check.origin).port))
   await rebuild(ctx,{},ctx.original)
-  if(options.checks)ensure(await options.checks({phase:'restore',root:ctx.root})===true,'Project recovery check failed')
+  await projectChecks(ctx,options,'restore')
   const result=await verifyLive(ctx,{},ref,'restore')
   ensure(result.status==='matched','Incomplete restoration')
   await fence(ctx)
@@ -59,8 +59,13 @@ export async function rollback(ctx,options={},reason='requested'){
     'This run does not own the requested work')
   const initial=await history(owned)
   const restored=[],warnings=[]
-  if(!initial.pending&&!initial.active.size&&!initial.events.length)
+  if(!initial.pending&&!initial.active.size&&!initial.events.length){
+    if(await stat(join(ctx.red,'mutation.lock'))){
+      await ctx.access.check('restore')
+      await recover(raw,true)
+    }
     return {status:'unchanged',reason,restored,remaining:[]}
+  }
   if(!initial.pending&&!initial.active.size&&!options.checks){
     // No source edit or budget charge on a repeated, already verified undo.
     for(const name of await readdir(ctx.work)){
@@ -131,7 +136,7 @@ export async function restoreAuto(work,options={}){
   work=await realpath(await directory(work))
   const scope=await readJSON(join(work,'scope.json'))
   const qa=join(work,'qa'),plan=await readJSON(join(qa,'plan.json'))
-  const ctx={root,work,red:join(work,'redesign'),qa,plan,qaRoot:plan.check.origin?join(work,'build'):root,
+  const ctx={root,work,interactions:scope.interactions,delegated:scope.delegated,red:join(work,'redesign'),qa,plan,qaRoot:plan.check.origin?join(work,'build'):root,
     toolchain:resolve(options.toolchain||root),driverRoot:resolve(options.driverRoot||root),servers:[],
     access:{id:scope.id,close(){},async check(op){
       ensure(op==='restore'&&options.write===true&&(!options.allowed||await options.allowed({op,root,id:scope.id})===true),

@@ -126,9 +126,11 @@ ${compare?'<section><h2>同一頁面，改版前後</h2>'+compare+'</section>':'
 <p>頁面　${list(ctx.plan.routes)}</p><p>視窗　${list(ctx.plan.check.sizes.map(a=>a.join(' × ')))}</p>
 <p>操作　${list(ctx.contract.flows.map(f=>f.when))}</p>
 <p>參考案例　${list(ctx.style?.references.map(a=>a.caseId+' / '+a.state)||[])}　　配色　${esc(ctx.style?.palette?.id||'依原站規範')}</p>
+<p>補充操作　${outcome.verified?.interactions?outcome.verified.interactions.actions+' 次按鈕操作、'+outcome.verified.interactions.links+' 次站內導覽。各尺寸獨立重開頁面並核對結果。':'尚未複驗'}</p>
 <p>保護範圍　${list(ctx.plan.check.cases.filter(c=>c.protect||c.protectWidths).map(c=>c.path+(c.protectWidths?' · '+c.protectWidths.join(' / ')+' px':'')))}</p>
 <p>預留畫面　${cost.screens} / ${state.limits.screens}，包含還原額度。</p>
-<p>助手修正呼叫　${cost.modelCalls} / ${state.limits.modelCalls}　　執行時間　${Math.ceil((Date.now()-ctx.started)/1000)} 秒</p>
+<p>看圖覆核　${ctx.review?'已列入驗收，詳見候選 QA 明細':'本次未指定獨立看圖覆核'}</p>
+<p>修正與判讀預留呼叫　${cost.modelCalls} / ${state.limits.modelCalls}　　執行時間　${Math.ceil((Date.now()-ctx.started)/1000)} 秒</p>
 <p>只涵蓋列入的本機資料與操作，不代表正式環境、未列入角色或真人可用性測試。</p></div></section>
 <section><h2>檔案與還原</h2><div class="detail">
 <p>${outcome.status==='applied'?'本次套用':'候選變更'}　${list(chosen?.design.files||[])}</p>

@@ -7,6 +7,7 @@ import {changed,cssCorrection,improve,regression} from './qa-repair.mjs'
 import {serial} from './auto-plan.mjs'
 import {appendCSS,candidate} from './auto-design.mjs'
 import {available} from './auto-budget.mjs'
+import {readScreen} from './auto-review.mjs'
 import {fence} from './auto-source.mjs'
 
 function metrics(ctx,item){
@@ -49,6 +50,7 @@ async function assess(ctx,s,item,parent){
     baseline:join(ctx.qa,'baseline','qa'),origin:item.server?.origin,deadline:usage(s).deadline})
   ensure(measured.inputs.source===input.id,'Candidate drifted during QA')
   const event=await note(s,measured,item.name,{changed:files,direction:item.id,parent:item.parent})
+  await readScreen(ctx,measured,s,item.name)
   const {run,decision}=await resultFor(s,event,{verifySource:true})
   const evaluation=metrics(ctx,item)
   Object.assign(item,evaluation,{decision,run,receipt:event.receipt,
@@ -88,6 +90,10 @@ export async function compare(ctx,options,items){
   const result=await mutate(ctx.qa,serial(ctx),async s=>{
     ensure(!attempts(s).some(i=>i.direction),'Start another comparison for new directions')
     const cost=ctx.costs
+    if(ctx.review){
+      const original=await resultFor(s,attempts(s)[0],{verifySource:true})
+      await readScreen(ctx,original.run,s,'baseline')
+    }
     for(const item of items){
       await charge(s,item.name,{screens:cost.qa})
       await assess(ctx,s,item,null)
@@ -107,7 +113,7 @@ export async function compare(ctx,options,items){
       const name='round-'+(used.rounds+1)
       const fix=correction(ctx,parent)
       if(!fix&&!options.refine){stopped.add(parent.id);continue}
-      if(!fix&&used.modelCalls>=s.limits.modelCalls){reason='model-limit';break}
+      if(used.modelCalls+(fix?0:1)+(ctx.review?4:0)>s.limits.modelCalls){reason='model-limit';break}
       await charge(s,name,{screens:cost.qa,rounds:1,modelCalls:fix?0:1})
       const sources=fix?.sources||await options.refine({id:parent.id,parent:parent.name,
         sources:Object.fromEntries(ctx.tree.editable.map(k=>[k,parent.sources.get(k).toString()])),

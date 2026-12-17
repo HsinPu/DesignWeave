@@ -16,6 +16,9 @@ test('A1 | a request is an instruction only at the trusted boundary',()=>{
   for(const [suffix,route] of [['，只看預覽','preview'],['，先給我選','compare'],['，只審查不要改原站','audit'],['，取消','stop'],['的規劃','discuss']])
     assert.equal(classify(request+suffix).route,route)
   assert.equal(classify('$designweave 幫我重構網站').route,'ordinary')
+  assert.deepEqual(classify(request+' ./Web/sites-1'),{route:'automatic',choose:true,write:true,site:'Web/sites-1'})
+  for(const target of ['../x','./x/..','./.git','./site 先等我選','./site 不要改','./site && x','./site/other?','./site/ｘ'])
+    assert.equal(classify(request+' '+target).write,false,target)
 })
 test('A1 | authorization is one-shot, revocable and bound to a selection',async()=>{
   const controller=new AbortController()

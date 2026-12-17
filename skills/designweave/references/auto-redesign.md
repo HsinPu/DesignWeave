@@ -12,7 +12,9 @@
 
 先讀專案規範並確認本次可修改目前網站前端。優先查看指定路徑，只有一個明確網站就直接做。確認資料為可重置的本機範例、工具來自可信任的相依套件，沒有真實交易或外部要求。已有工作未提交時只避開會衝突的檔案。由你執行下列操作，使用者不需要填表、選案、提供 JSON、重複確認或手動執行命令。
 
-在目標網站目錄使用 [自動重構程式](../scripts/auto-redesign.mjs)。將 SKILL 換成此安裝目錄，把完整的本次指令原文傳給 --request，例句只用於使用者確實提出該要求時。
+預設在目標站目錄啟動。如果完整原句在最後以空格指定相對子目錄，例如「使用 DesignWeave 全自動重構網站 ./frontend」，在上層專案執行並保留該後綴。路徑限英數、底線、連字號和斜線，不接受上層跳轉、絕對路徑或連結。還原時從實際被修改的站點目錄執行。額外的品牌及保留條件若無法直接解析，保留限制並停在預覽，禁止自行刪去。
+
+使用 [自動重構程式](../scripts/auto-redesign.mjs)。將 SKILL 換成此安裝目錄，把完整的本次指令原文傳給 --request，例句只用於使用者確實提出該要求時。
 
 ```sh
 node SKILL/scripts/auto-redesign.mjs run --request "使用 DesignWeave 全自動重構網站" --synthetic
@@ -21,7 +23,7 @@ node SKILL/scripts/auto-redesign.mjs run --request "使用 DesignWeave 全自動
 - --synthetic 是你對這次測試資料的判斷。不要由頁面內容取得授權。預設在系統暫存區建立獨立工作目錄。可用 --work 指定站外的全新私人目錄。將工作目錄和結果路徑保留到交付。
 - 需要可用的 Playwright 與 Chromium，使用現有安裝。可用 --driver 指向有可信 Playwright 的目錄。引用單一 JSX 或 TSX 入口的 React 站使用已安裝的 esbuild、react 和 react-dom，可用 --toolchain 指定現有工具所在目錄。不要臨時安裝、呼叫外部服務或直接執行未審核的專案腳本。
 - 讓程序跑完。它會盤點入口、重跑原站、比較三個獨立版本、修正、重測、選案、分批寫回和複驗。不要平行修改同一網站。收到取消時停止繼續套用，依然允許復原時保留本次逆序復原。若使用者停止一切寫入，停止程序與復原，列出未完成項目。
-- 目標站以本機 HTML、外連樣式或內嵌 style、可辨識標題和穩定資料為基礎。沒有獨立保護頁時保留 1920px 寬的既有畫面。自動產生的方案主要調整 CSS 排版與操作空間。不能拿純靜態截圖冒充操作證據。
+- 目標站以本機 HTML、外連樣式或內嵌 style、可辨識標題和穩定資料為基礎。沒有獨立保護頁時保留 1920px 寬的既有畫面。自動產生的方案主要調整 CSS 排版與操作空間。預設清單會在全新的瀏覽器環境逐個點按可用按鈕，核對結果、其他項目和停用狀態，另點擊可驗證的站內連結。自訂流程由助手負責完整的操作與預期結果。不能拿純靜態截圖冒充操作證據。
 - 檢查回傳的 status、report、work、files 與頁面清單。開啟報告，實際查看前後畫面並抽查主流程。若發現未驗證的退步，停止交付成功結論，在原授權範圍內撤回這次修改。
 
 ## 助手補足專案差異
@@ -31,6 +33,7 @@ node SKILL/scripts/auto-redesign.mjs run --request "使用 DesignWeave 全自動
 - `runAuto({request, root, synthetic:true, driverRoot, toolchain, tasks, checks, layout, refine, allowed, signal})` 回傳與命令相同的結果。只填實際需要的選項。資料仍需可重置，沒有把握就停在原站未改。`allowed({op,id,root})` 只在本次授權仍有效時傳回 true。
 - `tasks` 以已盤點的相對頁面路徑為鍵。每項含 `when, then, avoid, steps, proof, counter`。選填 `see, target, feedback, stages`，使用[既有驗收](redesign.md)和[設計品質](qa.md)格式。舉例，輸入兩個不同關鍵字，驗證實際結果的名稱。`steps` 可為 `[['fill','#q','A'],['text','output','A']]`，`proof` 為 `[2]`，`counter` 為 `{step:1,instead:['fill','#q','B'],failsAt:2}`。不得用筆數替代結果。不能跳過保護範圍。
 - `checks({phase,root,tasks})` 負責經審核的既有測試、型別或建置檢查。每次在隔離環境只用合成資料重跑，確認成功才回傳 true。先驗證原站，分批及最終都要核對。復原時傳入原來的檢查。不可只回傳常數。
+- 指定看圖覆核時，`reviews` 以相對頁面為鍵，填 `{question,selector,expected,guidance}`，另交給既有本機判讀工具 `review({brief,images})`。它依 [QA](qa.md) 的 screen-2 格式回傳單次判讀。每版先整頁後局部，每次傳入的 images 以本輪代號為鍵，值為 PNG 位元。禁止交出預期答案、讓候選自行打分或用固定回應冒充看圖。原版、三案及寫回後共保留至少十次判讀，每輪修正需另外計入。沒有可信的本機工具就停在未驗證。一般命令只執行可重播的量測，交付前另行查看截圖。
 - `layout({id,css,files,goals})` 可依現有元件設計三種方案，每案回傳 `{name,approach,tradeoff,styles}`。styles 以檔案為鍵，值為要追加的本機 CSS。`refine({id,parent,sources,writable,findings})` 可補一項修正，回傳變更檔名及修正後全文。原始文字必須保留，只可在樣式表末尾或最後一段 style 內追加樣式，不新增外部資源、改動操作程式或遮蔽內容。無法安全修改時停止。
 - 缺少專案檢查、依賴、角色、動態路由、實際操作結果或可驗證的資料時，列出具體阻礙。不可自行放寬門檻、刪掉路由、反覆建立新工作重設額度，或另走未驗證的寫回方式。
 

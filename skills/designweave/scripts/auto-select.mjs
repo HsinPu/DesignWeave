@@ -77,8 +77,8 @@ export async function choose(ctx,comparison){
   ensure(frozen.coverage.scope==='site'&&digest(frozen.option.changes)===digest(item.changes),
     'Selection does not match the measured files')
   await fence(ctx)
-  const binding={automatic:ctx.access.id,claim:ctx.access.claim,source:ctx.tree.id,qa:approved.approval,
-    selection:selection.hash,group:group.hash,plan:digest(ctx.plan),version:item.name,
+  const binding={automatic:ctx.access.id,claim:ctx.access.claim,source:ctx.tree.id,runtime:ctx.runtime,qa:approved.approval,
+    interactions:ctx.interactions,delegated:ctx.delegated,selection:selection.hash,group:group.hash,plan:digest(ctx.plan),version:item.name,
     receipt:item.receipt,files:item.changes,schedule:frozen.selection.schedule}
   const hash=digest(binding)
   await writeNew(ctx.work,{'decision.json':json({...binding,hash})})

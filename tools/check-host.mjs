@@ -1,3 +1,4 @@
+import {pathToFileURL} from 'node:url'
 import {spawn,execFileSync} from 'node:child_process'
 import {createInterface} from 'node:readline'
 import {mkdtemp,mkdir,rm,realpath,writeFile,readFile,cp} from 'node:fs/promises'
@@ -38,6 +39,7 @@ async function discover(dest,expected) {
         if(expected) {
           assert.ok(found[0].enabled)
           assert.equal(found[0].scope,'repo')
+          assert.match(found[0].description,/使用 DesignWeave 全自動重構網站/)
           assert.match(found[0].description,/Design QA/)
           assert.match(found[0].description,/設計品質檢查/)
           assert.match(found[0].description,/color palettes/)
@@ -73,6 +75,15 @@ try {
   }
   await discover(target,true)
   const requests=await probe(options,target)
+  const automatic=requests.filter(r=>r.expected==='automatic')
+  assert.equal(automatic.length,2)
+  assert.ok(automatic.some(r=>r.task==='使用 DesignWeave 全自動重構網站'&&!r.explicit))
+  const {main:dispatch}=await import(pathToFileURL(join(target,'scripts','auto-redesign.mjs')).href)
+  const autoInput=JSON.parse(await readFile('benchmarks/auto/frozen.json','utf8'))
+  for(const request of autoInput.positive)
+    assert.equal((await dispatch(['route','--request',request])).route,'automatic')
+  for(const request of autoInput.negative)
+    assert.equal((await dispatch(['run','--request',request,'--root',project])).status,'not-started')
   const {staticTrial,compiledTrial}=await import('../benchmarks/qa/installed.mjs')
   const qa={static:await staticTrial(project,target)}
   if(react)qa.compiled=await compiledTrial(project,target)

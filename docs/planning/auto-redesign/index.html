@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>說一句話，讓網站先通過驗收 · DesignWeave 全自動重構規劃</title>
-<meta name="description" content="在現有網站的專案裡，讓 DesignWeave 自己選設計、找問題、修正並複驗。通過後才改本機原站，改完再驗一次。這是下一階段提案，1.55.0 尚未提供這個入口。">
+<meta name="description" content="在現有網站的專案裡，讓 DesignWeave 自己選設計、找問題、修正並複驗。通過後才改本機原站，改完再驗一次。1.65.0 已提供此入口。請先確認支援的網站類型及測試條件。">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="auto.css">
 </head>
@@ -26,8 +26,8 @@
 <header>
 <div class="meta"><span>01 / 04　AUTO REDESIGN</span><time datetime="2026-12-17">2026.12.17</time></div>
 <h1><span>說一句話，</span><span>讓網站先通過驗收</span></h1>
-<p class="intro">在現有網站的專案裡，讓 DesignWeave 自己選設計、找問題、修正並複驗。通過後才改本機原站，改完再驗一次。這是下一階段提案，1.55.0 尚未提供這個入口。</p>
-<div class="status"><b>A0–A9 · 規劃中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a></div>
+<p class="intro">在現有網站的專案裡，讓 DesignWeave 自己選設計、找問題、修正並複驗。通過後才改本機原站，改完再驗一次。1.65.0 已提供此入口。請先確認支援的網站類型及測試條件。</p>
+<div class="status"><b>A0–A9 · 已實作</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a></div>
 </header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#start">你只需要說這一句</a>
 <a href="#path">哪些事交給助手</a>
@@ -36,6 +36,8 @@
 <section id="start">
 <h2><span>01.1</span>你只需要說這一句</h2>
 <blockquote class="prompt" lang="zh-Hant-TW">使用 DesignWeave 全自動重構網站</blockquote>
+<p>先在網站專案<a href="../../../README.zh-TW.md">安裝 DesignWeave</a>，在能讀取專案內 Skill 的助手中輸入上面這句話。助手會建立三案、修正、選定版本、驗收和套用。你會收到原站目前的狀態、改動檔案、本機報告及還原位置。</p>
+<p class="note"><strong>先確認這些條件。</strong> 本機單一入口、可重置測試資料、可寫的樣式來源、既有 Playwright 和 Chromium。React 專案還需要已安裝的 esbuild、React 和 React DOM。請看<a href="architecture.html#support">實作支援範圍</a>與<a href="roadmap.html#gate">實測結果</a>。這一頁的切換只顯示示意。</p>
 <p>假設你正在改一個伺服器監控台。值班人員要接手 <strong>db-02</strong> 的告警，旁邊的 <strong>db-01</strong> 必須保持原狀。哪一案可以套用，要看人能否認出主機、點得到按鈕，還要核對最後改了哪一筆。</p>
 <fieldset class="outcomes">
 <legend>切換情境，看最後會收到什麼結果</legend>
@@ -89,7 +91,7 @@
 <table>
 <thead><tr><th scope="col">你提出的要求</th><th scope="col">助手的行為</th><th scope="col">能否改原站</th></tr></thead>
 <tbody>
-<tr><th scope="row">使用 DesignWeave 全自動重構網站</th><td data-label="助手的行為">把本次的選案、修正和驗收後套用交給助手。直接指定子目錄、配色或保留區域時，一併納入。</td><td data-label="能否改原站">可以，限本次指定的本機前端，須先通過驗收。</td></tr>
+<tr><th scope="row">使用 DesignWeave 全自動重構網站</th><td data-label="助手的行為">把本次的選案、修正和驗收後套用交給助手。可在句末用空格加上 <code>./frontend</code> 指定子目錄。未能完整理解的配色、保留區域或其他限制仍要保留，停止自動寫入。</td><td data-label="能否改原站">可以，限本次指定的本機前端，須先通過驗收。</td></tr>
 <tr><th scope="row">全自動重構，但先給我選</th><td data-label="助手的行為">做到三案比較和建議就停，保留選擇權。</td><td data-label="能否改原站">等你選定並確認這次可以套用。</td></tr>
 <tr><th scope="row">全自動重構，只看預覽</th><td data-label="助手的行為">可在隔離副本挑選、修正與重測。</td><td data-label="能否改原站">不可以。預覽通過也不會寫回。</td></tr>
 <tr><th scope="row">只檢查，或先幫我規劃</th><td data-label="助手的行為">只檢查就交問題清單。只規劃就交設計文件。</td><td data-label="能否改原站">不可以。禁止修改的條件優先。</td></tr>
@@ -101,7 +103,7 @@
 <section id="delivery">
 <h2><span>01.4</span>怎麼知道真的完成了</h2>
 <p>報告第一行先說原站現況，再列主流程的前後差異、實際涵蓋的頁面與裝置、仍待處理的問題。舉例來說，只有在原站重建、操作重播與檔案核對都成功後，才能寫「已套用 B 案，db-02 已接手，db-01 未變」。還原未完成時，應列出仍有差異的檔案。</p>
-<p>使用者不必記住第二條指令。要把這句中文列為可用入口，必須先在乾淨對話中<a href="roadmap.html#entry">實測助手會選用 Skill</a>。目前的測試只能證明部分載入行為。</p>
+<p>在已安裝的專案用同一句話即可。<a href="roadmap.html#entry">宿主載入與獨立試用</a>分別記錄首次請求、助手的選用及實際完成情況。未自動發現 Skill 的宿主，可用 <code>$designweave 全自動重構網站</code> 明確指定。</p>
 <div class="readers">
 <a href="architecture.html"><strong>如何接上舊流程</strong>從現有網站到安全寫回，追蹤每一步讀寫的資料。</a>
 <a href="rules.html"><strong>怎麼挑選和驗收</strong>看三案比較、修正上限，以及最高分落選的原因。</a>

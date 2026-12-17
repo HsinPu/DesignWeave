@@ -2,6 +2,8 @@
 
 ## 2026-12-17
 
+- [安裝版試用](benchmarks/auto/README.md)曾發現 Windows 的 Chromium 在啟動目錄留下 debug.log，React 也可能從磁碟讀入錯誤的入口。獨立命令切換到站外工作目錄，建置只接受已固定的來源。驗證時列出全部檔名，另查保護頁、第二個同名按鈕與未選項目。
+- [全自動額度](skills/designweave/scripts/auto-budget.mjs)在首次擷取前估算整次工作。多頁站光是比較、逐批複驗與復原就可能超過 240 張。保留明訂的限制，復原額度不能挪作修正。已還原與未驗證的改站命令都不能回報成功。
 - [重構的提案](skills/designweave/references/redesign.md)是並列方案。[QA 的試改](skills/designweave/scripts/qa-repair.mjs)每次會消耗一輪並與前一版對照。將三案依序當成試改會耗盡預設輪次，也混淆各案的比較基準。
 - [固定回應測試](benchmarks/qa/README.md)只能量首次請求是否帶入 Skill 正文。自然語句是否讓助手主動選讀、是否正確理解授權、能否在網站完成任務，是三項不同的證據。
 - [QA 分批套用](skills/designweave/scripts/qa-apply.mjs)失敗時只撤回當批。核對原站是否完整復原，還要逐一檢查之前已成功的批次及重建後的狀態。

@@ -5,7 +5,7 @@ import {stat,readFile,mkdir,writeFile} from 'node:fs/promises'
 import {originals,project} from '../benchmarks/auto/sites.mjs'
 import {main,runAuto} from '../skills/designweave/scripts/auto-redesign.mjs'
 import {prepare} from '../skills/designweave/scripts/auto-plan.mjs'
-import {readTree,clean} from '../skills/designweave/scripts/auto-source.mjs'
+import {readTree,clean,begin} from '../skills/designweave/scripts/auto-source.mjs'
 import {dispose,render} from '../skills/designweave/scripts/auto-build.mjs'
 import {candidate,proposals} from '../skills/designweave/scripts/auto-design.mjs'
 const request='使用 DesignWeave 全自動重構網站'
@@ -22,6 +22,15 @@ test('A8 | unattended entry preserves qualifiers and never opens a work director
   await assert.rejects(main(['run','--request',request,'--request','x']),/once/)
   await assert.rejects(stat(p.work),{code:'ENOENT'})
   assert.equal(await p.hash(),before)
+})
+test('A9 | scope suffix selects a single child and does not consume an unrelated site',async()=>{
+  const p=await project('static')
+  await mkdir(join(p.dir,'sibling'))
+  await writeFile(join(p.dir,'sibling','index.html'),'<h1>Other</h1>')
+  const ctx=await begin({...p,...host,root:p.dir,request:request+' ./app'})
+  assert.equal(ctx.root,p.root)
+  assert.equal(ctx.tree.scan.routes.length,3)
+  ctx.access.close()
 })
 test('A8 | empty ancestor markers, local Git state and the real cwd cannot replace a selected snapshot',async()=>{
   const p=await project('react')

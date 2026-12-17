@@ -16,6 +16,10 @@ export function classify(message,source='user'){
   if(/預覽|不要(?:改|寫|動|套)|別(?:改|動|寫)|不(?:改|寫回|套用|變更)|preview only/.test(s))return mode('preview')
   // No substring match, no borrowed consent, no dropped qualifier.
   if(/^(?:(?:請|幫我|請幫我)\s*)?(?:使用\s*(?:\$?designweave)|\$designweave)\s*全自動重構網站[.!。]*$/u.test(s))return mode('automatic')
+  // Preserve path case and spelling. Never interpret punctuation, absolute paths or traversal as scope.
+  const scoped=message.trim().match(/^(.+?) +\.\/([A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*)$/)
+  if(scoped&&!scoped[1].includes('./')&&classify(scoped[1],source).write)
+    return {...mode('automatic'),site:scoped[2]}
   return mode(s.includes('全自動')?'clarify':'ordinary')
 }
 

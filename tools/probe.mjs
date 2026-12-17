@@ -64,10 +64,11 @@ export async function probe(options,target) {
     tasks.push(['spec','把值班台確認單筆告警的需求與驗收條件整理成離線網頁規格書，只做文件。'])
     tasks.push(['redesign','幫我重構現有網站。先讓我比較三個手機版方向，桌面與出貨操作要保持原樣。'])
     tasks.push(['qa','做一次 Design QA，檢查文字對比、按鈕間距、手機排版和操作結果。只給報告，不改原站。'])
+    tasks.push(['automatic','使用 DesignWeave 全自動重構網站'])
     const recorded=[]
     for(const [expected,task] of tasks) for(const explicit of [false,true]){
       const before=seen.length
-      const prompt=(explicit?'$designweave ':'')+task
+      const prompt=explicit&&expected==='automatic'?'$designweave 全自動重構網站':(explicit?'$designweave ':'')+task
       try {
         const command=run('codex',['exec','--ephemeral','--skip-git-repo-check','--sandbox','read-only',prompt],
           {...options,timeout:25000,windowsHide:true})
@@ -76,7 +77,7 @@ export async function probe(options,target) {
       } catch(e) {throw Error('Codex exec fixture error '+e.code+' requests='+seen.length+' '+(e.killed?' timed out':''))}
       assert.ok(seen.length>before,'No inference request reached fixture')
       const loaded=seen[before]
-      recorded.push({expected,task,explicit,bodyLoaded:loaded})
+      recorded.push({expected,task,prompt,explicit,bodyLoaded:loaded})
       console.log('Codex first request:',explicit?'explicit':'natural','skill body',loaded)
       if(explicit)assert.ok(loaded,'The explicit request did not include the installed skill')
     }

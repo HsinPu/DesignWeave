@@ -103,7 +103,7 @@ export async function candidate(ctx,id,name,sources,parent=null){
   await copyInputs(path,view.assets)
   const server=await serve(ctx,view)
   const rows=await observe(ctx,view,server?.origin)
-  const content=row=>digest([row.labels,row.actions,row.form,row.links.map(link=>new URL(link.url).pathname+new URL(link.url).hash)])
+  const content=row=>digest([row.labels,row.actions,row.form,row.proof])
   const intact=rows.every((row,i)=>content(row)===content(ctx.observed[i]))
   const layout=digest(rows.map(r=>r.metrics))
   const [title,approach,tradeoff]=variants[id]

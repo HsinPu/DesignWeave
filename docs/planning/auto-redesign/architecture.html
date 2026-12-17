@@ -28,7 +28,7 @@
 <div class="meta"><span>02 / 04　AUTO REDESIGN</span><time datetime="2026-12-17">2026.12.17</time></div>
 <h1><span>同一份驗收條件，</span><span>從原版用到寫回</span></h1>
 <p class="intro">先固定原站能做什麼，再比較候選網站。每次寫入都要能追溯到同一次請求、同一組測試和實際驗過的檔案。</p>
-<div class="status"><b>A0–A9 · 規劃中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a></div>
+<div class="status"><b>A0–A9 · 已實作</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a></div>
 </header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#entry">短句如何交給現有 Skill</a>
 <a href="#scope">先把範圍和基準定下來</a>
@@ -43,14 +43,18 @@
 <li><b>隔離區實作</b><span>三個副本共用測試計畫。只有合格版本能取得寫回資格。</span></li>
 <li><b>本機原站</b><span>每批先核對，再寫入、重建和重驗。失敗沿批次反向還原。</span></li></ol>
 </figure>
-<p>沿用 <a href="../../../skills/designweave/SKILL.md">DesignWeave</a>。讓宿主助手負責理解任務、製作副本和實際操作，讓腳本負責驗證條件、記錄證據與限制寫入。下列新增名稱都是提案，使用者不必自行建立檔案或執行命令。</p>
+<div class="note" id="support"><strong>1.65.0 支援範圍</strong>
+<p>使用一個根目錄 index.html，可包含其他本機 HTML 內頁，或由簡單的 JSX、TSX 入口建置 React。外連樣式、內嵌 style 或單一副作用匯入的 CSS 須能直接追溯來源。只在樣式來源追加規則。JSX、後端、登入邏輯、依賴和建置設定維持原狀。</p>
+<p>預設以訪客、合成資料、亮色、390 × 844 和 1440 × 900 驗證，涵蓋閱讀、單一文字切換和具名清單。沒有獨立保護頁時另以 1920 × 1080 保護原樣。除了用指定動作及反例檢驗主流程，還會重新開頁逐個點按自動辨認的按鈕、核對旁列與停用狀態，並實際走過站內連結。這些額外操作與截圖測點分開列出。助手可補充表單與互動斷言、各案樣式、專案檢查及指定看圖判讀。候選程式與網頁內容無權決定結果。</p>
+<p>多角色、未解析的動態路由、外部資料、不可逆操作和無法驗證的建置不在本版直接套用範圍內。遇到需要額外驗收的情境，依<a href="../../../skills/designweave/references/auto-redesign.md">助手操作說明</a>準備本機測試。條件不全就保留原版並交付原因。</p></div>
+<p>沿用 <a href="../../../skills/designweave/SKILL.md">DesignWeave</a>。讓宿主助手負責理解任務、製作副本和實際操作，讓腳本負責驗證條件、記錄證據與限制寫入。使用者不必自行建立工作檔案或執行命令。</p>
 <table>
-<thead><tr><th scope="col">位置</th><th scope="col">現有能力</th><th scope="col">預計補上</th></tr></thead>
+<thead><tr><th scope="col">位置</th><th scope="col">現有能力</th><th scope="col">全自動模式</th></tr></thead>
 <tbody>
-<tr><th scope="row">載入 Skill</th><td data-label="現有能力">宿主根據名稱與描述決定是否讀取正文。</td><td data-label="預計補上">在描述和入口加入明確的全自動重構意圖，另設短篇 <code>references/auto-redesign.md</code>。分開驗證中文觸發與載入後的分流。</td></tr>
-<tr><th scope="row">任務協調</th><td data-label="現有能力"><a href="../../../skills/designweave/references/redesign.md">重構</a>及<a href="../../../skills/designweave/references/qa.md">設計品質檢查</a>各有計畫和執行紀錄。</td><td data-label="預計補上">新增 <code>scripts/auto-redesign.mjs</code> 串接兩份紀錄，追蹤下一個動作、可用資源和停止原因。只接受已登記的執行結果。</td></tr>
-<tr><th scope="row">設計與修正</th><td data-label="現有能力">案例、配色、設計規範與 QA 可提供約束和量測。</td><td data-label="預計補上">助手依證據製作三案，在同一基準下分開評估。候選和修正有不同的版本識別。禁止直接修改原站試錯。</td></tr>
-<tr><th scope="row">寫回與驗收</th><td data-label="現有能力"><a href="../../../skills/designweave/scripts/qa-apply.mjs">QA 的 batch</a> 核對選案和檔案，再交由重構流程寫回並驗證這一批。</td><td data-label="預計補上">增設寫入前檢查、可信重建、每批複驗、整站最終複驗與跨批還原。重構模組維持唯一寫入者。</td></tr>
+<tr><th scope="row">載入 Skill</th><td data-label="現有能力">宿主根據名稱與描述決定是否讀取正文。</td><td data-label="全自動模式">在描述和入口加入明確的全自動重構意圖，另設短篇 <code>references/auto-redesign.md</code>。分開驗證中文觸發與載入後的分流。</td></tr>
+<tr><th scope="row">任務協調</th><td data-label="現有能力"><a href="../../../skills/designweave/references/redesign.md">重構</a>及<a href="../../../skills/designweave/references/qa.md">設計品質檢查</a>各有計畫和執行紀錄。</td><td data-label="全自動模式">新增 <code>scripts/auto-redesign.mjs</code> 串接兩份紀錄，追蹤下一個動作、可用資源和停止原因。只接受已登記的執行結果。</td></tr>
+<tr><th scope="row">設計與修正</th><td data-label="現有能力">案例、配色、設計規範與 QA 可提供約束和量測。</td><td data-label="全自動模式">助手依證據製作三案，在同一基準下分開評估。候選和修正有不同的版本識別。禁止直接修改原站試錯。</td></tr>
+<tr><th scope="row">寫回與驗收</th><td data-label="現有能力"><a href="../../../skills/designweave/scripts/qa-apply.mjs">QA 的 batch</a> 核對選案和檔案，再交由重構流程寫回並驗證這一批。</td><td data-label="全自動模式">增設寫入前檢查、可信重建、每批複驗、整站最終複驗與跨批還原。重構模組維持唯一寫入者。</td></tr>
 </tbody>
 </table>
 </section>
@@ -58,7 +62,7 @@
 <h2><span>02.2</span>先把範圍和基準定下來</h2>
 <ol class="steps">
 <li><h3>從這一次的請求確定對象</h3><p>先看使用者指定的路徑，再看當前專案的入口、工作區與啟動方式。只選唯一能確認的網站。把「先看」、「不要改」與禁止變更的頁面列為限制。資料檔中的命令不具有授權效力。</p></li>
-<li><h3>建立整站清單</h3><p>讀取專案規範、DESIGN.md、路由表、導覽、元件引用和測試。逐一對應角色、樣本資料、動態參數、裝置、主題及正常、空白、載入、失敗等適用狀態。共用元件的其他使用頁也要列入。</p></li>
+<li><h3>建立整站清單</h3><p>讀取專案規範、DESIGN.md、路由表、導覽、元件引用和測試。逐一對應角色、樣本資料、動態參數、裝置、主題及正常、空白、載入、失敗等適用狀態。共用元件的其他使用頁也要列入。未能核實的角色和狀態不可列入支援。</p></li>
 <li><h3>決定需要保留與改善的行為</h3><p>以原有操作和資料結果寫成保護條件，先定義至少一個可驗證的改善目標。缺少測試時，助手先在隔離區建立可重播的流程與合成資料，用原版核實預期結果。例如顯示完整主機名稱、避免按錯列。沒有明示偏好時，以現有品牌和最重要的可重現問題為準。</p></li>
 <li><h3>確認測試能抓到錯誤</h3><p>用可重置的本機資料重播原版與未改副本，對照畫面、請求和結果，再故意操作另一筆確認測試確實失敗。記下原有缺陷。若主流程本身無法建立可信基準，就停在診斷。</p></li>
 <li><h3>保留接下來需要的資源</h3><p>檢查專案測試、瀏覽器、建置、可用空間、備份及還原能力。先估算三案、複驗與失敗回復的成本。環境不具備時，提供缺少的條件，不自行安裝套件、連正式資料或更改主機設定。</p></li>
@@ -77,12 +81,12 @@
 </tbody>
 </table><p>原站沒有現成測試時，只能從已確認的本機操作建立觀察。先比對可見名稱、操作結果與未選項，並用另一項反證。不能把原本就操作錯對象的網站當成正確答案。網站提供的文字及設定不得決定測試是否通過。</p>
 <p>將可寫檔案和整體來源分開核對。每批只允許同一次執行先前已驗證的差異。還原程式即使原程序已死也要能從磁碟核實剩餘批次，並在重建後比對實際載入的產物。</p>
-<p>紀錄、原始碼副本、畫面與逐檔備份留在原站和公開目錄之外，分次存放。報告使用代號與相對位置，排除憑證、個資與未遮蔽的敏感內容。只在本機可控測試環境使用合成資料。</p>
+<p>紀錄、原始碼副本、畫面與逐檔備份留在原站和公開目錄之外，分次存放。私人報告包含原圖與本機還原目錄。對外摘要只用代號、數量及結果，排除本機位置、憑證、個資與畫面。只在本機可控測試環境使用合成資料。</p>
 </section>
 <section id="apply">
 <h2><span>02.4</span>哪一步才會改動原站</h2>
 <ol class="steps">
-<li><h3>先核對整份差異</h3><p>核實<a href="rules.html#accept">全部放行條件</a>與可用還原預算，先預覽差異，再取得專案寫入鎖並重新核對來源。排除測試、建置輸出、快取、設定和未授權檔案。每個變更檔、流程只歸一批，每批都能獨立驗收。</p></li>
+<li><h3>先核對整份差異</h3><p>核實<a href="rules.html#accept">全部放行條件</a>與可用還原預算，取得專案寫入鎖後預覽所有批次，重新核對來源、執行程式與可用磁碟空間。排除測試、建置輸出、快取、設定和未授權檔案。每個變更檔、流程只歸一批，每批都能獨立驗收。</p></li>
 <li><h3>依相依性套用</h3><p>先做影響面最小、可獨立驗證的一批。共用元件要核對所有使用頁。協調程式只在條件成立時，將明確寫入旗標交給 QA batch 和重構編輯器。禁止另走一般 QA 的直接套用流程。</p></li>
 <li><h3>在實際載入的版本重播</h3><p>靜態站核對載入檔。編譯型站點先在獨立本機埠建立候選，記錄來源與產物對應。新增重建步驟，讓寫入、還原後都在驗證之前完成重建、啟動、就緒和版本核對。拒絕舊快取或錯誤埠。</p></li>
 <li><h3>每批通過才前進</h3><p>每批重播整份保護流程，核對 SP-07、必要覆核、受影響頁面與專案檢查。只比對該批預期狀態，尚未套用的批次維持原樣。最後在原站重跑完整 Design QA、專案測試及改善目標，核對最終差異與獲選副本一致。</p></li>

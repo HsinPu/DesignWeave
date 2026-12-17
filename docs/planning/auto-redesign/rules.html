@@ -28,7 +28,7 @@
 <div class="meta"><span>03 / 04　AUTO REDESIGN</span><time datetime="2026-12-17">2026.12.17</time></div>
 <h1><span>先確定能用，</span><span>再從合格方案裡選</span></h1>
 <p class="intro">設計案例提供方向。真正寫回網站的版本，必須讓使用者看得懂、操作得對，而且原有功能仍能運作。分數只用來比較已通過驗收的方案。</p>
-<div class="status"><b>A0–A9 · 規劃中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a></div>
+<div class="status"><b>A0–A9 · 已實作</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a></div>
 </header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#design">先找方向，再做三案</a>
 <a href="#example">示意演練，哪一案能接手告警</a>
@@ -65,7 +65,7 @@
 </section>
 <section id="compare">
 <h2><span>03.3</span>三案怎麼公平比較</h2>
-<p>目前 <a href="../../../skills/designweave/scripts/qa-repair.mjs">QA 修正流程</a>把每次送驗視為下一輪，並會參考前一輪。若把 A、B、C 依序當作同一案的修正，既會花光三輪，也會誤把不同設計當作同一版本的退步。因此需要分開記錄提案與修正。</p>
+<p>一般 <a href="../../../skills/designweave/scripts/qa-repair.mjs">QA 的試改</a>會參考前一輪。全自動重構將三案各自與同一原版比較，修正只比同一案的前一版。初評與修正各自記錄，避免把初評算成三輪修正。</p>
 <table>
 <thead><tr><th scope="col">比較階段</th><th scope="col">如何計算</th><th scope="col">怎麼決定</th></tr></thead>
 <tbody>
@@ -75,7 +75,7 @@
 <tr><th scope="row">合格案排名</th><td data-label="如何計算">同計畫下依有效覆蓋率、未四捨五入的 QA 分數由高到低，再依較少的來源變更檔數、固定案號排序。</td><td data-label="怎麼決定">同分時可重現結果。只選通過全部條件的確切版本。沒有合格案就交失敗原因，不降門檻。</td></tr>
 </tbody>
 </table>
-<p>現有 QA 只從 <code>round-</code> 開頭的修正紀錄選案。新流程要把已驗證的初版也納入選案、凍結與寫回核對，保留候選來源和父版本。初版已達標時，直接選用，不製造一次沒有變更的修正。</p>
+<p>一般 QA 的修正紀錄以 <code>round-</code> 開頭。全自動重構也能選擇已驗證的 <code>option-A</code>、<code>option-B</code> 或 <code>option-C</code> 初版，保留候選來源和父版本。初版已達標時，直接選用，不製造一次沒有變更的修正。</p>
 </section>
 <section id="accept">
 <h2><span>03.4</span>什麼情況算驗收通過</h2>
@@ -94,7 +94,7 @@
 <thead><tr><th scope="col">修正類型</th><th scope="col">可做的事</th><th scope="col">停止條件</th></tr></thead>
 <tbody>
 <tr><th scope="row">靜態樣式</th><td data-label="可做的事">沿用文字對比 COL-01、點擊區 TAP-01、間距 GAP-01 的有限修正。調整前先找真正的元件來源，確認不違背既有設計規範。</td><td data-label="停止條件">鎖色或多主題不使用單色自動修補。無法辨認可靠背景時保留未驗證，不猜顏色。</td></tr>
-<tr><th scope="row">配置和互動</th><td data-label="可做的事">由宿主助手在副本中處理元件結構、響應式版面、文字換行、焦點與編譯型來源。保留可檢視差異並重新建置。</td><td data-label="停止條件">必須修改 API、資料結構、身分驗證、正式帳號、品牌決策或超出許可時，停止該項。</td></tr>
+<tr><th scope="row">配置和互動</th><td data-label="可做的事">宿主助手可在副本調整響應式版面、文字換行、焦點與編譯頁面直接載入的樣式。需要重寫元件結構或行為時改走一般重構。保留可檢視差異並重新建置。</td><td data-label="停止條件">必須修改 API、資料結構、身分驗證、正式帳號、品牌決策或超出許可時，停止該項。</td></tr>
 <tr><th scope="row">全程額度</th><td data-label="可做的事">最多修正 3 輪，預設 1,800 秒、12 次登記的模型判讀呼叫。全自動模式於第一次截圖前依測點、三案、批次和復原成本設定總畫面額度，預設從 240 張起算，最高 5,000 張。明訂的上限不自動提高。</td><td data-label="停止條件">每次執行前核算，包含基準、三案、修正、每批、最終複驗及復原。禁止拆開另開多次工作來重設配額。額度不足就不進入寫回。</td></tr>
 <tr><th scope="row">缺乏進展</th><td data-label="可做的事">每輪比對同案的阻擋數、必要目標及 QA 改善。中斷仍計已登記的成本，禁止重試完全相同的內容。</td><td data-label="停止條件">連續兩輪無改善、內容重複、時間到或總額度用盡即停。若寫回期間失敗，使用預留額度<a href="architecture.html#recovery">復原</a>。</td></tr>
 </tbody>

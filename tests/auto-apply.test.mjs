@@ -10,6 +10,7 @@ import {proposals} from '../skills/designweave/scripts/auto-design.mjs'
 import {compare} from '../skills/designweave/scripts/auto-compare.mjs'
 import {choose} from '../skills/designweave/scripts/auto-select.mjs'
 import {exclusive,writeBatches} from '../skills/designweave/scripts/auto-apply.mjs'
+import {apply as applyLegacy} from '../skills/designweave/scripts/qa-apply.mjs'
 import {applyVerified} from '../skills/designweave/scripts/auto-recover.mjs'
 import {edit} from '../skills/designweave/scripts/redesign-edit.mjs'
 const host={request:'使用 DesignWeave 全自動重構網站',synthetic:true,toolchain:resolve('benchmarks/react')}
@@ -20,6 +21,9 @@ for(const kind of ['react','static'])test('A6 | '+kind+' staged writes verify th
   try{
     const pick=await choose(ctx,await compare(ctx,host,await proposals(ctx)))
     await assert.rejects(edit(await redRun(ctx),'batch1','apply',true),/live automatic/)
+    await assert.rejects(applyLegacy(ctx.qa,{root:ctx.qaRoot,driverRoot:ctx.driverRoot,
+      write:true,approval:pick.approved.approval}),/automatic session/)
+    assert.equal(await p.hash(),before)
     allow=false
     await assert.rejects(writeBatches(ctx,pick),/Permission/)
     allow=true

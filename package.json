@@ -1,6 +1,6 @@
 {
   "name": "designweave",
-  "version": "1.64.0",
+  "version": "1.65.0",
   "private": true,
   "type": "module",
   "description": "Frontend design skill and reproducible browser checks",
@@ -9,6 +9,7 @@
   },
   "scripts": {
     "test": "node --test --test-concurrency=6 tests/*.test.mjs",
+    "test:auto-faults": "node --test tests/auto-faults.mjs",
     "demo:auto": "node benchmarks/auto/demo.mjs",
     "demo:qa": "node benchmarks/qa/demo.mjs",
     "test:qa-sites": "node benchmarks/qa/sites.mjs",

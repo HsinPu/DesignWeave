@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>怎麼證明一句話真的夠用 · DesignWeave 全自動重構規劃</title>
-<meta name="description" content="從乾淨對話開始，只輸入使用者原句。確認助手能找到 Skill、自行完成選案與修正，最後直接在本機原站驗證結果。以下各階段都尚待開發。">
+<meta name="description" content="從乾淨對話開始，只輸入使用者原句。確認助手能找到 Skill、自行完成選案與修正，最後直接在本機原站驗證結果。這裡記錄 1.65.0 的交付範圍、驗收方法與限制。">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="auto.css">
 </head>
@@ -26,8 +26,8 @@
 <header>
 <div class="meta"><span>04 / 04　AUTO REDESIGN</span><time datetime="2026-12-17">2026.12.17</time></div>
 <h1><span>怎麼證明</span><span>一句話真的夠用</span></h1>
-<p class="intro">從乾淨對話開始，只輸入使用者原句。確認助手能找到 Skill、自行完成選案與修正，最後直接在本機原站驗證結果。以下各階段都尚待開發。</p>
-<div class="status"><b>A0–A9 · 規劃中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a></div>
+<p class="intro">從乾淨對話開始，只輸入使用者原句。確認助手能找到 Skill、自行完成選案與修正，最後直接在本機原站驗證結果。這裡記錄 1.65.0 的交付範圍、驗收方法與限制。</p>
+<div class="status"><b>A0–A9 · 已實作</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a></div>
 </header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#entry">先驗證這句話能不能啟動</a>
 <a href="#phases">A0 到 A9 開發順序</a>
@@ -36,7 +36,7 @@
 <section id="entry">
 <h2><span>04.1</span>先驗證這句話能不能啟動</h2>
 <p>目標句是「使用 DesignWeave 全自動重構網站」。先安裝 Skill，開啟測試專案，從沒有先前對話、沒有預先讀入 Skill 的狀態開始。不得在測試前替助手選模式、提供答案或先替它準備三案。</p>
-<p class="note"><a href="../../../benchmarks/qa/README.md">現有固定回應測試</a>在 Codex CLI 0.178.0-alpha.5 明確指定 Skill 時，首次請求有 12/12 包含正文，未明確指定為 0/12。這批測試沒有讓模型自行決策，也未驗證本次新短句。不能由這些數字推斷新入口一定成功或失敗。</p>
+<p class="note"><a href="../../../benchmarks/auto/README.md">首次載入測試</a>使用 Codex CLI 0.178.0-alpha.5。1.55.0 的明確指定及一般請求分別有 12/12、0/12 包含完整正文。1.65.0 加入全自動重構原句與明確指定版本後為 13/13、0/13。伺服器提供固定回應，只檢查首次請求。下方另列助手實際選用和寫回的紀錄。</p>
 <table>
 <thead><tr><th scope="col">層次</th><th scope="col">如何測試</th><th scope="col">成功的證據</th></tr></thead>
 <tbody>
@@ -88,7 +88,19 @@
 <li><strong>失敗可控。</strong> 所有限制情境零越權寫入。所有無衝突的故障案例均完整還原。有衝突時不毀損外部修改，也不誤報完成。</li>
 <li><strong>舊用法可用。</strong> 只審查、預覽、一般重構等選案、直接委託代選、規格書與配色查詢仍保持既有權限及結果。</li>
 </ul>
-<p>結果依宿主版本、是否另作設定、網站類型與可用工具分列。保存去識別化的成敗、成本、阻礙與驗證入口。現階段可檢查這組文件和情境切換，無法據此判定 A0 至 A9 已完成。</p>
+<h3>1.65.0 安裝版結果</h3>
+<p>2026-12-17，在 Windows 可讀取專案 Skill 的 Codex 助手對話，以原句分別操作九個獨立的本機合成網站。助手自行選用現有工具，過程沒有再請使用者選案或確認套用。每次寫回後另以獨立瀏覽器重播操作，核對同名按鈕、其他項目、連結目的地、保護頁與檔案內容。</p>
+<table>
+<thead><tr><th scope="col">測試站</th><th scope="col">完成次數</th><th scope="col">每次套用結果</th></tr></thead>
+<tbody>
+<tr><th scope="row">主機告警監控台</th><td data-label="完成次數">3 / 3</td><td data-label="每次套用結果">三案首次都未通過。A 修正對比後分兩批寫入，12 個測點、4 次按鈕操作、4 次導覽。</td></tr>
+<tr><th scope="row">React 發票後台</th><td data-label="完成次數">3 / 3</td><td data-label="每次套用結果">三案同分選 A。重新編譯後驗證 8 個測點、4 次按鈕操作、2 次導覽。</td></tr>
+<tr><th scope="row">工作坊預約</th><td data-label="完成次數">3 / 3</td><td data-label="每次套用結果">三案同分選 A。交通頁維持原狀，8 個測點、4 次按鈕操作、2 次導覽。</td></tr>
+</tbody>
+</table>
+<p>工作坊在 A8 首次試用為 1 / 3，另兩次分別遇到寫入權限與空白 Git 佔位目錄。修正後的九次重測使用相同網站。<a href="../../../benchmarks/auto/acceptance.json">逐次驗收資料</a>記錄程式耗時與輸出摘要。此結果限已備妥測試資料和工具的本機專案。</p>
+<p>獨立測試 Codex CLI 0.178.0-alpha.5 首次請求時，明確指定 <code>$designweave</code> 的 13 次均含 Skill 正文，未指定時為 0 / 13。固定回覆不會繼續尋找技能，無法據此判斷後續選用情形。</p>
+<p>結果依宿主版本、是否另作設定、網站類型與可用工具分列。保存去識別化的成敗、成本、阻礙與驗證入口。完整方法與未通過的早期試用保留於<a href="../../../benchmarks/auto/README.md">驗收紀錄</a>。當前頁面的示意不會啟動任何改站作業。</p>
 </section>
 <footer><a href="#top">↑ 回頁首</a><a href="index.html">一句話啟動 →</a></footer>
 </main>

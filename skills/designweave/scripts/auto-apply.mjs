@@ -10,9 +10,11 @@ import {measure} from './qa-run.mjs'
 import {decide} from './qa-decision.mjs'
 import {loadRun} from './qa-evidence.mjs'
 import {append,charge,copyInputs,mutate,usage} from './qa-session.mjs'
+import {readScreen} from './auto-review.mjs'
 import {available} from './auto-budget.mjs'
-import {redRun,serial} from './auto-plan.mjs'
-import {clean,fence} from './auto-source.mjs'
+import {interactionSummary} from './auto-interactions.mjs'
+import {redRun,serial,observe} from './auto-plan.mjs'
+import {capacity,clean,fence,implementation} from './auto-source.mjs'
 import {buildId,render,serve} from './auto-build.mjs'
 
 export const lockName=root=>join(tmpdir(),'designweave-'+sha(process.platform==='win32'?root.toLowerCase():root)+'.lock')
@@ -40,16 +42,19 @@ export async function verifyLive(ctx,changes,reference,phase,deadline){
   const root=compiled?join(folder,'site'):ctx.root
   if(compiled)await copyInputs(root,view.assets)
   const live=compiled?await serve(ctx,view):null
+  const interactions=interactionSummary(await observe(ctx,view,live?.origin,phase))
+  ensure(digest(interactions)===digest(ctx.interactions),'Live controls or links changed')
   const run=await measure(ctx.plan,{root,driverRoot:ctx.driverRoot,out:join(folder,'qa'),
     baseline:phase==='apply'?base:undefined,origin:live?.origin,deadline})
-  const actual=decide(run)
   ensure(!reference.errors.length&&reference.inputs.source===run.inputs.source&&
     reference.inputs.browser===run.inputs.browser&&reference.inputs.platform===run.inputs.platform&&
     signature(reference)===signature(run)&&run.records.every(r=>r.images.length&&!r.gaps.length)&&
     !run.inputs.coverage.missing.length,'The live site differs from the tested version')
+  const pairs=phase==='apply'?await readScreen(ctx,run):[]
+  const actual=decide(run,pairs)
   if(phase==='apply')ensure(actual.exit===0,'The applied version failed its final QA')
   await fence(ctx,changes)
-  return {phase,stamp,receipt:run.receipt.id,reference:reference.receipt.id,score:actual.score,
+  return {phase,stamp,interactions,...pairs.length?{visual:digest(pairs)}:{},receipt:run.receipt.id,reference:reference.receipt.id,score:actual.score,
     coverage:actual.coverage,points:run.records.length,status:'matched',root,folder}
 }
 async function permission(ctx,selection,changes){
@@ -58,6 +63,13 @@ async function permission(ctx,selection,changes){
     binding.automatic===ctx.access.id&&binding.claim===ctx.access.claim&&binding.plan===digest(ctx.plan)&&
     binding.selection===selection.selection.hash&&binding.qa===selection.approved.approval&&
     binding.source===ctx.tree.id&&digest(binding.files)===digest(selection.item.changes),'Stale or unrelated authority')
+  ensure(binding.runtime===ctx.runtime&&ctx.runtime===await implementation(),'Automatic workflow changed')
+  const scope=await readJSON(join(ctx.work,'scope.json'))
+  ensure(digest(scope.interactions)===digest(binding.interactions)&&digest(scope.delegated)===digest(binding.delegated)&&
+    digest(ctx.interactions)===digest(binding.interactions)&&digest(ctx.delegated)===digest(binding.delegated)&&
+    scope.id===binding.automatic&&scope.runtime===binding.runtime&&scope.plan===binding.plan&&
+    scope.claim===binding.claim&&scope.source===binding.source&&digest(scope.files)===digest(ctx.plan.writable),
+    'Changed recovery scope')
   await ctx.access.permit(hash)
   await fence(ctx,changes)
 }
@@ -73,7 +85,7 @@ export async function rebuild(ctx,changes,expected){
   }
   return view
 }
-async function projectChecks(ctx,options,phase){
+export async function projectChecks(ctx,options,phase){
   const required=ctx.tree.rules['package.json']&&
     (await readJSON(join(ctx.root,'package.json'))).scripts
   const tasks=['test','check','typecheck','build'].filter(k=>required?.[k])
@@ -90,11 +102,14 @@ export async function writeBatches(ctx,pick,options={}){
   await permission(ctx,pick,changes)
   await clean(ctx.root,ctx.tree.editable)
   await projectChecks(ctx,options,'before')
+  const bytes=item.design.files.reduce((n,f)=>n+ctx.tree.sources.get(f).length+item.sources.get(f).length,0)
+  await capacity(ctx.root,bytes)
+  await capacity(ctx.work,bytes+(ctx.costs.apply+ctx.costs.restore)*64000)
   const {token,deadline}=await mutate(ctx.qa,args,async s=>{
     ensure(s.meta.automatic===ctx.access.id&&!s.events.some(e=>e.kind==='writing'),'Cannot replay an application')
     const cost=ctx.costs.apply+ctx.costs.restore
     ensure(available(s,cost,30000),'Insufficient verification or recovery reserve')
-    const token=await charge(s,'verify-and-restore',{screens:cost})
+    const token=await charge(s,'verify-and-restore',{screens:cost,modelCalls:ctx.review?2:0})
     const deadline=usage(s).deadline
     await append(s,{kind:'writing',binding:hash,token:token.id})
     return {token,deadline}

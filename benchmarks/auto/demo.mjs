@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
 import {join,resolve} from 'node:path'
+import {mkdtemp} from 'node:fs/promises'
+import {tmpdir} from 'node:os'
 import {pathToFileURL} from 'node:url'
 import {promisify} from 'node:util'
 import {execFile} from 'node:child_process'
@@ -40,5 +42,17 @@ export async function demo(kind='static',{restore=false}={}){
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const arg=process.argv[2]||'static'
-  for(const kind of arg==='all'?Object.keys(fixtures):[arg])console.log(await demo(kind))
+  const samples=[]
+  for(const kind of arg==='all'?Object.keys(fixtures):[arg]){
+    const result=await demo(kind)
+    console.log(result)
+    samples.push(result)
+  }
+  if(arg==='all'){
+    const {gallery,checkGallery}=await import('./gallery.mjs')
+    const path=join(await mkdtemp(join(tmpdir(),'designweave-gallery-')),'index.html')
+    await gallery(samples,path)
+    await checkGallery(path)
+    console.log('Offline gallery:',path)
+  }
 }

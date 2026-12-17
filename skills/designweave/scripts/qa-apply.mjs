@@ -107,6 +107,7 @@ async function verifySelection(ctx,approval,verifyOriginal=true){
 }
 export async function apply(dir,options){
   return mutate(dir,options,async ctx=>{
+    ensure(!ctx.meta.automatic||!options.write,'Use the live automatic session for staged application')
     const {selection,approved,baseline}=await verifySelection(ctx,options.approval)
     const changes=selection.files.map(path=>({path,before:baseline.run.inputs.hashes[path],after:approved.run.inputs.hashes[path]}))
     if(!options.write)return {preview:true,changes}

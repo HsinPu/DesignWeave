@@ -1,6 +1,7 @@
 import {join,resolve,dirname,posix} from 'node:path'
-import {realpath,mkdtemp,readdir} from 'node:fs/promises'
+import {realpath,mkdtemp,readdir,statfs} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
+import {fileURLToPath} from 'node:url'
 import {execFile} from 'node:child_process'
 import {promisify} from 'node:util'
 import {digest,sha,ensure} from './spec-model.mjs'
@@ -8,9 +9,20 @@ import {directory,fresh,readBytes,stat} from './spec-io.mjs'
 import {inventory} from './redesign-inventory.mjs'
 import {fold,local} from './redesign-core.mjs'
 import {separate} from './qa-plan.mjs'
-import {mandate} from './auto-intent.mjs'
+import {mandate,classify} from './auto-intent.mjs'
 
 const run=promisify(execFile)
+export async function implementation(){
+  const dir=fileURLToPath(new URL('.',import.meta.url))
+  const hashes={}
+  for(const name of (await readdir(dir)).sort())if(/^[a-z0-9-]+\.mjs$/.test(name))
+    hashes[name]=sha(await readBytes(join(dir,name),2*1024*1024))
+  return digest(hashes)
+}
+export async function capacity(path,minimum){
+  const {bavail,bsize}=await statfs(path)
+  ensure(bavail*bsize>=minimum,'Insufficient space for verification or recovery')
+}
 export async function clean(root,files){
   for(let p=root;;p=dirname(p)){
     const path=join(p,'.git'),git=await stat(path)
@@ -81,7 +93,9 @@ export async function fence(ctx,changes={}){
   return tree
 }
 export async function begin(options){
-  const root=await realpath(await directory(options.root||process.cwd()))
+  const base=await realpath(await directory(options.root||process.cwd()))
+  const {site}=classify(options.request,options.source)
+  const root=site?await realpath(await directory(join(base,site))):base
   const access=mandate(options,root)
   await access.check('inspect')
   ensure(options.synthetic===true,'Verify local synthetic data before running')
@@ -92,6 +106,10 @@ export async function begin(options){
   if(options.work)separate(root,dest)
   else ensure(!dest.startsWith(root+'/')&&!dest.startsWith(root+'\\')&&dest!==root,'Set a private workspace')
   const work=options.work?await fresh(dest):await mkdtemp(join(dest,'designweave-'))
+  const runtime=await implementation()
+  const bytes=[...tree.sources.values()].reduce((n,b)=>n+b.length,0)
+  await capacity(root,Math.max(...tree.editable.map(f=>tree.sources.get(f).length)))
+  await capacity(work,bytes*2)
   options.onWorkspace?.(work)
-  return {root,tree,access,driverRoot,work,red:join(work,'redesign'),qa:join(work,'qa'),started:Date.now()}
+  return {root,tree,access,driverRoot,work,runtime,red:join(work,'redesign'),qa:join(work,'qa'),started:Date.now()}
 }
