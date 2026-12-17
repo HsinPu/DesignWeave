@@ -1,0 +1,86 @@
+import {join,resolve,dirname,posix} from 'node:path'
+import {realpath,mkdtemp} from 'node:fs/promises'
+import {tmpdir} from 'node:os'
+import {execFile} from 'node:child_process'
+import {promisify} from 'node:util'
+import {digest,sha,ensure} from './spec-model.mjs'
+import {directory,fresh,readBytes,stat} from './spec-io.mjs'
+import {inventory} from './redesign-inventory.mjs'
+import {fold,local} from './redesign-core.mjs'
+import {separate} from './qa-plan.mjs'
+import {mandate} from './auto-intent.mjs'
+
+const run=promisify(execFile)
+export async function clean(root,files){
+  for(let p=root;;p=dirname(p)){
+    if(await stat(join(p,'.git'))){
+      const {stdout}=await run('git',['--no-optional-locks','-c','core.fsmonitor=false','--literal-pathspecs',
+        'status','--porcelain','--untracked-files=all','--',...files],{cwd:root,timeout:15000,windowsHide:true})
+      ensure(!stdout.trim(),'An editable source has uncommitted work')
+      return
+    }
+    if(p===dirname(p))return
+  }
+}
+export async function readTree(root){
+  const scan=await inventory(root)
+  ensure(!scan.unknown.length&&scan.routes.length&&scan.routes.every(r=>r.kind==='static'&&/\.html?(?:#|$)/i.test(r.path)),
+    'Unresolved routes, access conditions or dependencies. Supply a verified isolated frontend.')
+  const entries=scan.files.filter(f=>/(^|\/)index\.html?$/i.test(f.file))
+  ensure(entries.length===1&& !entries[0].file.includes('/'),'Select the single website directory containing its index.html')
+  const paths=scan.files.map(f=>f.file)
+  const sources=new Map()
+  let size=0
+  for(const file of scan.files){
+    const body=await readBytes(join(root,file.file),2*1024*1024)
+    ensure(sha(body)===file.hash,'Source changed during discovery')
+    sources.set(file.file,body)
+    size+=body.length
+  }
+  for(const file of scan.files.filter(f=>/\.html?$|\.css$/i.test(f.file))){
+    const code=sources.get(file.file).toString()
+    for(const m of code.matchAll(/(?:\bsrc\s*=\s*["']|url\(\s*["']?)([^"'?()#\s]+?\.(?:svg|png|webp|woff2?|jpe?g))(?=["'?#)])/gi)){
+      const f=local(m[1].startsWith('/')?m[1].slice(1):posix.join(posix.dirname(file.file),m[1]))
+      if(!sources.has(f)){
+        const body=await readBytes(join(root,f),24*1024*1024)
+        size+=body.length
+        sources.set(f,body)
+      }
+    }
+  }
+  ensure(size<100*1024*1024&&sources.size<=450,'Split this large project into verifiable sites')
+  ensure(new Set([...sources.keys()].map(fold)).size===sources.size,'Duplicate paths')
+  const rules={}
+  for(const f of [...scan.rules,'package.json','package-lock.json'])if(await stat(join(root,f)))
+    rules[f]=sha(await readBytes(join(root,f),8*1024*1024))
+  const hashes=Object.fromEntries([...sources].map(([f,b])=>[f,sha(b)]))
+  const id=digest({hashes,rules})
+  const compiled=paths.some(f=>/\.(?:tsx?|jsx)$/.test(f))
+  ensure(paths.every(f=>/\.(?:html?|css|m?js|jsx|tsx?)$/i.test(f)),'Unsupported source needs a host adapter')
+  const pages=scan.files.filter(f=>/\.html?$/.test(f.file))
+  const linked=pages.flatMap(f=>f.dependencies).filter(f=>f.endsWith('.css'))
+  const editable=[...new Set(linked.length?linked:pages.filter(f=>/<style[\s>]/i.test(sources.get(f.file).toString())).map(f=>f.file))]
+  ensure(editable.length>0&&editable.length<=20,'No unambiguous editable stylesheet')
+  return {scan,sources,hashes,rules,id,compiled,editable,pages}
+}
+export async function fence(ctx,changes={}){
+  const tree=await readTree(ctx.root)
+  const expected={...ctx.tree.hashes,...changes}
+  ensure(digest(tree.rules)===digest(ctx.tree.rules)&&digest(tree.hashes)===digest(expected),
+    'The website, route inventory or project rules changed')
+  return tree
+}
+export async function begin(options){
+  const root=await realpath(await directory(options.root||process.cwd()))
+  const access=mandate(options,root)
+  await access.check('inspect')
+  ensure(options.synthetic===true,'Verify local synthetic data before running')
+  const tree=await readTree(root)
+  await clean(root,tree.editable)
+  const driverRoot=await realpath(await directory(options.driverRoot||root))
+  const dest=resolve(options.work||tmpdir())
+  if(options.work)separate(root,dest)
+  else ensure(!dest.startsWith(root+'/')&&!dest.startsWith(root+'\\')&&dest!==root,'Set a private workspace')
+  const work=options.work?await fresh(dest):await mkdtemp(join(dest,'designweave-'))
+  return {root,tree,access,driverRoot,work,red:join(work,'redesign'),qa:join(work,'qa'),started:Date.now()}
+}

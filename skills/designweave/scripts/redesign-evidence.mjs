@@ -73,7 +73,7 @@ export async function measure(ctx,path,{plan=ctx.plan,root=ctx.root,baseline,ori
   const out=join(ctx.dir,local(path))
   await directory(dirname(out),true)
   const inputs=await fingerprints(ctx,plan.files||[],root)
-  await run(plan,{mode,out,root,driverRoot:ctx.root,origin,baseline,repeat})
+  await run(plan,{mode,out,root,driverRoot:ctx.driverRoot||ctx.root,origin,baseline,repeat})
   const ref={path,hash:sha(await readBytes(join(out,'report.json'),recordLimit))}
   const checked=await review(ctx,ref,plan,mode)
   await unchanged(ctx,inputs,root)
