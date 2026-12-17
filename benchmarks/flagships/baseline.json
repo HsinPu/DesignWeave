@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "version": "1.65.0",
+  "revision": "f208c9c4fec5c0a572758ddd18fe9b60fa1a259c",
+  "publication": {
+    "skills/designweave/assets/cases.json": "005e3ebdb28f527fbfdee70864ba576c6810cf3fb010d27800578d281c718787",
+    "skills/designweave/assets/cases-lock.json": "f3d7515ecfebb8a14c52e76c5fe1b4fa155f8888d47cca0dee0056f8c755aad9",
+    "skills/designweave/assets/palettes.json": "bd852cec78c9c65d4c254ee9642cfc6965718200a1edb27b759406f7b7bd292b",
+    "skills/designweave/assets/palettes-lock.json": "f1087b570b78fd53af2bb4710d84a5760756def168fa6fd0318b460f4ccdcff3",
+    "skills/designweave/assets/color-evidence.json": "ef4404b34b83032d019fb8ad56aa9469d87241aadf1e3063fae6091e9a67c485",
+    "skills/designweave/assets/color-evidence-lock.json": "43bbe1e6e85f477d928133383e2be6795c728ba2ca8bdfa9450a3114a618708f",
+    "benchmarks/auto/frozen.json": "9ef279ab2d71a376f2024228148df9e5270ee61628828763d76122e09a422e7e",
+    "benchmarks/auto/acceptance.json": "a925971ff4fcd6fa98226cf9b9cbdbf8ac477978642034a42390587fb83e439b",
+    "benchmarks/qa/cases.json": "48af0dbbfc9e34848303be2c8bfe2a24e309fa64db9137a5e7479cbb78d93bc2",
+    "benchmarks/qa/reserve.json": "3b8d4364a0527738ea8df9dc88478e219295e11b4d69010a8931d902960df986",
+    "benchmarks/results/case-search.json": "e09c30e072175aab137277e2f8769144a452fcacd6c0d180b0478c23f887401f",
+    "examples/site.js": "d7eb05833365b30fdb746567d8f3307d00b4522528673a255d68c7ee961c856f",
+    "examples/site.css": "061655ea8b208221735b9abce04a7ac38a5c96102eb2515f32c5a73e07089185",
+    "examples/index.html": "d34800ee107045bc927f6eeda70f76c23d54071ff5369c68de9a0a2ada6aba59"
+  },
+  "archives": {
+    "DesignWeave-1.65.0-skill.zip": "8d637d3c3f2d2447cf8a2231d09345a658672313e4a58761182c2b7213d0f146",
+    "DesignWeave-1.65.0-sites.zip": "da607f1a5db5500a77ac485f466073defa5587d7dd4aa47c150559c0877a602d",
+    "DesignWeave-1.65.0-colors.zip": "172917ebc453ceb94592b849bce60226faf4fa8d0c9fecd1f6e2e2bd73f90429",
+    "DesignWeave-1.65.0-specs.zip": "b0035e06f79e716e173e7ea5f4371e60b37602efeec9a69760cf74521e05f348",
+    "DesignWeave-cases-1.6.1.zip": "7955aa172aac73edc52cb15aee9f905475b4d484397469ceecd28ce590745565"
+  },
+  "features": {
+    "sites": 81,
+    "states": 391,
+    "palettes": 120,
+    "installedFiles": 86
+  },
+  "flows": {
+    "ops-01": "wrong-host",
+    "ops-02": "stale-as-zero",
+    "ops-03": "neighbor-ack",
+    "ops-04": "late-current",
+    "ops-05": "global-maintenance",
+    "admin-01": "page-only",
+    "admin-02": "wrong-return",
+    "admin-03": "stale-approval",
+    "admin-04": "cross-dept",
+    "admin-05": "extra-column",
+    "work-01": "duplicate-id",
+    "work-02": "stale-list",
+    "work-03": "ignore-limit",
+    "work-04": "ghost-after-conflict",
+    "work-05": "wrong-cycle",
+    "cut-01": "wrong-source",
+    "cut-02": "one-frame-gap",
+    "cut-03": "overlap",
+    "cut-04": "subtitle-shift",
+    "cut-05": "wrong-snapshot",
+    "ai-01": "stale-download",
+    "ai-02": "false-active",
+    "ai-03": "stale-chunk",
+    "ai-04": "stale-branch",
+    "ai-05": "foreign-release"
+  },
+  "resolutions": [
+    [
+      390,
+      844
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "retrieval": {
+    "top1": 23,
+    "top3": 24,
+    "positive": 24,
+    "abstain": 12,
+    "extra": 1
+  },
+  "queries": [
+    "多台 Server 比較 GPU 顯存與歷史趨勢，確認告警",
+    "企業後台跨頁勾選費用，批次退回並保留篩選",
+    "SaaS 專案看板拖曳任務後同步更新週期與列表",
+    "剪輯台分割片段，調整字幕並匯出 SRT",
+    "切換本機 AI 模型，保留上一段對話並查看 GPU 記憶體"
+  ]
+}

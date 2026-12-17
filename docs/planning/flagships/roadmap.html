@@ -29,7 +29,7 @@
 <div class="meta"><span>04 / 04　FLAGSHIPS</span><time datetime="2026-12-17">2026.12.17</time></div>
 <h1><span>先做通一站，</span><span>再證明能用在第六站</span></h1>
 <p class="intro">開發按 G0 到 G9 分期。第一個完整交付要能協助改造另一個監控站，最後再用未看過的混合型產品檢查效果。</p>
-<div class="status"><b>G0–G9 · 規劃中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a></div>
+<div class="status"><b>G0 / G9 · 開發中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a></div>
 </header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#milestones">G0 到 G9 的交付順序</a>
 <a href="#matrix">產品驗收與配色範圍</a>
@@ -39,7 +39,7 @@
 <a href="#release">安裝、回退與移交</a></nav></details>
 <section id="milestones">
 <h2><span>04.1</span>G0 到 G9 的交付順序</h2>
-<p>目前為規劃文件，未開始 G0。以下每期都有可查的完成條件，通過後以英文訊息獨立提交。程式有實質變更依專案規則調整版本，純文件不升版。前一期證據不足時保留未通過狀態。</p>
+<p>本頁記錄驗收標準。實際進度與限制見<a href="../../../benchmarks/flagships/README.md">分期實測</a>。每期完成條件獨立核對，以英文訊息逐期提交。程式有實質變更依專案規則調整版本，純文件不升版。前一期證據不足時保留未通過狀態。</p>
 <table class="cases">
 <thead><tr><th scope="col">階段與重點</th><th scope="col">工作內容</th><th scope="col">進入下一期的條件</th></tr></thead>
 <tbody>
@@ -70,6 +70,12 @@
 <tr><th scope="row">既有功能</th><td data-label="預定範圍">81 案舊查詢、舊網址、原包、整站配色摘要、規格書、重構、QA 及自動模式分開回歸。</td><td data-label="通過依據">原始碼、凍結題、配色對照和保護行為保持可核實。舊站即使不能當自動重構來源，原有閱覽與操作仍須可用。</td></tr>
 </tbody>
 </table>
+<h3>開發前補查的邊界</h3>
+<ul>
+<li>G0 由獨立驗收端建立私人保留題。公開的<a href="../../../benchmarks/flagships/seal.json">雜湊與門檻</a>鎖住同一批原始資料，三次重複共用配對種子、輪替判讀次序。缺少模型實跑或兩位獨立判讀的項目留為未驗，不能用合成結果代替。</li>
+<li>舊站移到隔離副本時要核對原始依賴、內容、導覽與操作。進入副本、通過重播、通過 QA 與全自動可寫回分別記錄。新索引與舊索引各自鎖定，作品包搬移或撤回不得影響舊站。</li>
+<li>每站的操作、畫面、套用與復原有各自的證據。缺少證據時維持專案原有功能和授權邊界。若只有領域目標需要改善，另測可見位置與資料身分，不能只算參考次數。</li>
+</ul>
 <p>所有數量都是計畫值。檢視、流程、配色、瀏覽器擷取和模型判讀各有單位，不能相加當成覆蓋率。產品預設兩種主題先各自驗完，額外配色採樣只支持抽驗結論。擴大整站換色宣稱前，另依<a href="../site-colors/roadmap.html">整站換色程序</a>完成未測組合。</p>
 </section>
 <section id="compare">

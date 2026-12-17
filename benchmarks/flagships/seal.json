@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "sha256": "efdddcfb5bdb05d6aa94d52f9d3303ab677116a0111a8dbdf7822bf5795f972c",
+  "tasks": 18,
+  "arms": [
+    "V",
+    "O",
+    "S",
+    "F"
+  ],
+  "repeat": 3,
+  "comparisons": 216,
+  "limits": 18,
+  "discovery": 30,
+  "minimum": {
+    "tasks": 16,
+    "perDomain": 2,
+    "attributablePerDomain": 2,
+    "mixedDual": 2,
+    "netWinsAgainstEachControl": 4
+  },
+  "unsafeAllowed": 0,
+  "independentReviewers": 2,
+  "blindTies": "ties include disagreement and missing majority",
+  "rule": "A report without the required independent evidence cannot pass."
+}

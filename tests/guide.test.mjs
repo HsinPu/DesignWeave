@@ -57,7 +57,8 @@ async function checkFlagshipPreview(page){
 
 async function checkFlagshipGuide(page,name){
   assert.equal(await page.locator('aside nav [aria-current=page]').getAttribute('href'),name.split('/')[1]+'.html')
-  assert.equal(await page.locator('.status b').innerText(),'G0–G9 · 規劃中')
+  const progress=JSON.parse(await readFile('benchmarks/flagships/progress.json','utf8'))
+  assert.equal(await page.locator('.status b').innerText(),progress.label)
   assert.equal(await page.locator('script').count(),0)
   const ids=await page.locator('[id]').evaluateAll(nodes=>nodes.map(n=>n.id))
   assert.equal(new Set(ids).size,ids.length)
