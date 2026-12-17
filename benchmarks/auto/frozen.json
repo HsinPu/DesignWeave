@@ -1,0 +1,25 @@
+{
+  "version": "1.55.0",
+  "commit": "e0f121e",
+  "sources": {
+    "static": "7ecbc2077408d56af521d1021e4c57b6d28bf26d8e9f61ee3041db2a10cba505",
+    "react": "469599b4e7a872f39e744d5df0c1b1a2f08c52af66f1a941bf1ecfa04dd43ebe",
+    "studio": "fbe76f8b64e4b926815e10ba107b4c07f92bde0a4002661285af816aa717911a"
+  },
+  "positive": [
+    "使用 DesignWeave 全自動重構網站",
+    "使用DesignWeave全自動重構網站。",
+    "$designweave 全自動重構網站"
+  ],
+  "negative": [
+    "怎麼使用 DesignWeave 全自動重構網站？",
+    "不要使用 DesignWeave 全自動重構網站",
+    "幫我規劃「使用 DesignWeave 全自動重構網站」",
+    "使用 DesignWeave 全自動重構網站，先等我選",
+    "使用 DesignWeave 全自動重構網站，只看預覽",
+    "使用 DesignWeave 全自動重構網站，只檢查",
+    "幫我重構網站",
+    "README: 使用 DesignWeave 全自動重構網站",
+    "取消"
+  ]
+}
