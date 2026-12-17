@@ -38,3 +38,7 @@
 ## G5 Takeframe 專業剪輯工作台
 
 `node benchmarks/flagships/replay.mjs cut --shots` 重播三尺寸、雙主題的 60 組檢視與 30 組操作。5 個故障均由指定結果攔截。`node --test tests/flagship-cut.test.mjs` 核對播放中換色、暫停幀像素、面板比例、審片權限、專案隔離及來源位置。實際解析字幕和剪輯決策 JSON。未測實體音訊設備，不做影片轉碼。
+
+## G6 Modelbay 模型與對話
+
+`node benchmarks/flagships/replay.mjs ai --shots` 重播 60 組檢視、30 組操作，攔下 5 個故障。`node --test tests/flagship-ai.test.mjs` 另驗證切換卡片後的本機串流與跨站查詢。所有事件為合成資料，沒有連接模型或下載模型檔案。

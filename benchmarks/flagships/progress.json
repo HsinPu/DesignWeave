@@ -1,6 +1,6 @@
 {
-  "stage": "G5",
-  "label": "G5 / G9 · 開發中",
-  "en": "The [flagship gallery](library/flagships/index.html) includes Northgrid, Ledgerly, Orbitlane, Takeframe with 40 views, 20 workflows and 16 screenshots. The [installed reader](skills/designweave/references/flagships.md) uses compact descriptions. Run `npm run build:flagships` to create the optional offline ZIP. See [verification](benchmarks/flagships/README.md).",
-  "zh": "[旗艦圖庫](library/flagships/index.html)已加入 Northgrid、Ledgerly、Orbitlane、Takeframe，共 40 個檢視、20 條操作及 16 張截圖。[安裝版](skills/designweave/references/flagships.md)使用精簡做法。用 `npm run build:flagships` 另建離線作品包。詳見[驗收紀錄](benchmarks/flagships/README.md)。"
+  "stage": "G6",
+  "label": "G6 / G9 · 開發中",
+  "en": "The [flagship gallery](library/flagships/index.html) includes Northgrid, Ledgerly, Orbitlane, Takeframe, Modelbay with 50 views, 25 workflows and 20 screenshots. The [installed reader](skills/designweave/references/flagships.md) uses compact descriptions. Run `npm run build:flagships` to create the optional offline ZIP. See [verification](benchmarks/flagships/README.md).",
+  "zh": "[旗艦圖庫](library/flagships/index.html)已加入 Northgrid、Ledgerly、Orbitlane、Takeframe、Modelbay，共 50 個檢視、25 條操作及 20 張截圖。[安裝版](skills/designweave/references/flagships.md)使用精簡做法。用 `npm run build:flagships` 另建離線作品包。詳見[驗收紀錄](benchmarks/flagships/README.md)。"
 }
