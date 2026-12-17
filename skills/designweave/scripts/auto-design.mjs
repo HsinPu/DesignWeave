@@ -1,5 +1,5 @@
 import {join} from 'node:path'
-import {digest,ensure,sha} from './spec-model.mjs'
+import {digest,ensure,sha,fields,text} from './spec-model.mjs'
 import {suggest} from './redesign-proposals.mjs'
 import {copyInputs} from './qa-session.mjs'
 import {fence} from './auto-source.mjs'
@@ -51,7 +51,7 @@ main button {border-radius:30px}
  main > :not(h1) {grid-column:2}
 }`
   const wide=ctx.plan.check.cases.some(c=>c.protectWidths)
-  return `
+  const css=`
 /* DesignWeave · ${key} */
 @media screen${wide?' and (max-width: 1919px)':''} {
 main {max-inline-size:${{A:960,B:1120,C:1060}[key]}px;margin-inline:auto;box-sizing:border-box;padding:clamp(10px,3.5vw,48px) 0}
@@ -62,6 +62,10 @@ ${action?'main button:not(:disabled) {color:'+on+';background-color:'+action+';p
 ${rule}
 }
 `
+  const contents=new Set(ctx.observed.filter(r=>!ctx.plan.check.cases.find(c=>c.id===r.case).protect)
+    .map(r=>r.metrics.content))
+  const selector=[...contents].map(s=>s==='body'?'body:not(:has(main,[role=main]))':s).join(',')
+  return selector==='main'?css:css.replace(/\bmain\b/g,':is('+selector+')')
 }
 export function appendCSS(bytes,file,css){
   const src=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes)
@@ -69,6 +73,16 @@ export function appendCSS(bytes,file,css){
   const pos=src.toLowerCase().lastIndexOf('</style>')
   ensure(pos>=0&&!/<\/?style/i.test(css),'Missing inline style')
   return Buffer.from(src.slice(0,pos)+css+src.slice(pos))
+}
+function safeAddition(before,after,file){
+  const decode=bytes=>new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes)
+  const source=decode(before),updated=decode(after)
+  const offset=file.endsWith('.css')?source.length:source.toLowerCase().lastIndexOf('</style>')
+  if(offset<0||updated.length<=source.length||!updated.startsWith(source.slice(0,offset))||
+      !updated.endsWith(source.slice(offset)))return false
+  const addition=updated.slice(offset,offset+updated.length-source.length)
+  return !/\\|@import\b|(?:url|image-set|expression)\s*\(|javascript:|behavior\s*:/i.test(addition.replace(/\/\*[\s\S]*?\*\//g,''))&&
+    !/<|\u0000/.test(addition)
 }
 export async function candidate(ctx,id,name,sources,parent=null){
   await ctx.access.check('candidate')
@@ -80,6 +94,7 @@ export async function candidate(ctx,id,name,sources,parent=null){
     ensure(Buffer.isBuffer(data),'Candidate is incomplete')
     if(data.equals(before))continue
     ensure(ctx.tree.editable.includes(file)&&data.length<=2*1024*1024,'Unauthorized candidate change')
+    ensure(safeAddition(before,data,file),'Allow local append-only styles only')
     changes[file]=sha(data)
   }
   ensure(Object.keys(changes).length,'Unchanged candidate')
@@ -88,7 +103,8 @@ export async function candidate(ctx,id,name,sources,parent=null){
   await copyInputs(path,view.assets)
   const server=await serve(ctx,view)
   const rows=await observe(ctx,view,server?.origin)
-  const intact=rows.every((row,i)=>digest([row.labels,row.actions])===digest([ctx.observed[i].labels,ctx.observed[i].actions]))
+  const content=row=>digest([row.labels,row.actions,row.form,row.links.map(link=>new URL(link.url).pathname+new URL(link.url).hash)])
+  const intact=rows.every((row,i)=>content(row)===content(ctx.observed[i]))
   const layout=digest(rows.map(r=>r.metrics))
   const [title,approach,tradeoff]=variants[id]
   const {references,palette}=ctx.style
@@ -96,14 +112,26 @@ export async function candidate(ctx,id,name,sources,parent=null){
     ...references.length?{references}:{},...palette?{palette}:{},...server?{origin:server.origin}:{}}
   return {id,name,path,parent,changes,sources,design,rows,intact,layout,view,server}
 }
-export async function proposals(ctx,order=['A','B','C']){
+export async function proposals(ctx,order=['A','B','C'],layout){
   ensure([...order].sort().join('')==='ABC'&&order.length===3,'Compare the three directions exactly once')
   ctx.style=await inspiration(ctx)
   const results=[]
   for(const id of order){
     const sources=new Map(ctx.tree.sources)
-    for(const name of ctx.tree.editable)sources.set(name,appendCSS(sources.get(name),name,theme(ctx,id)))
+    const css=theme(ctx,id)
+    const custom=layout&&await layout({id,css,files:[...ctx.tree.editable],goals:structuredClone(ctx.goals)})
+    if(custom){
+      fields(custom,'name approach tradeoff styles','design')
+      for(const key of ['name','approach','tradeoff'])text(custom[key],key,250)
+      ensure(custom.styles&&Object.keys(custom.styles).every(k=>ctx.tree.editable.includes(k)),'Invalid stylesheet')
+    }
+    for(const name of ctx.tree.editable){
+      const style=custom?custom.styles[name]:css
+      text(style,'stylesheet',100000)
+      sources.set(name,appendCSS(sources.get(name),name,'\n'+style))
+    }
     const item=await candidate(ctx,id,'option-'+id,sources)
+    if(custom)for(const key of ['name','approach','tradeoff'])item.design[key]=custom[key]
     ensure(!results.some(r=>r.layout===item.layout),'Indistinguishable layouts need a site-specific design')
     results.push(item)
   }

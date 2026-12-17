@@ -1,5 +1,5 @@
 import {join} from 'node:path'
-import {ensure,digest,json} from './spec-model.mjs'
+import {ensure,digest,json,fields} from './spec-model.mjs'
 import {writeNew} from './spec-io.mjs'
 import {withPage} from './qa-browser.mjs'
 import {driver,starter,validatePlan,gaps} from './qa-plan.mjs'
@@ -39,12 +39,16 @@ function inspect(){
   })
   const labels=all('h1,h2,h3,p,a,button,li,td,th,label,span,strong,[role=heading]').map(e=>[e.localName,name(e)]).filter(([,v])=>v)
   const box=main.getBoundingClientRect()
-  const metrics={width:box.width,edge:Math.min(box.left,innerWidth-box.right),
+  const boxes=all('h1,h2,button,section,article,p,li,a[href]').slice(0,80).map(e=>{
+    const b=e.getBoundingClientRect()
+    return [b.x,b.y,b.width,b.height].map(n=>Math.round(n))
+  })
+  const metrics={boxes,width:box.width,edge:Math.min(box.left,innerWidth-box.right),
     tap:Math.min(999,...all('button,a[href]').map(e=>e.getBoundingClientRect().height)),
-    content:main.localName,rows:all('main section,main article,main li').length}
+    content:main.localName==='main'?'main':main===document.body?'body':'[role=main]',rows:all('main section,main article,main li').length}
   return {heading:heading&&[choose(heading),name(heading)],actions,labels,metrics,
     links:all('a[href]').map(e=>({selector:choose(e),url:e.href})),
-    form:all('input,textarea,select,form,iframe,[contenteditable=true],[role=button]').length}
+    form:all('input,textarea,select,form,iframe,details,video,audio,[contenteditable=true],[role=button],[role=tab],[role=switch]').length}
 }
 export async function observe(ctx,view,origin,probe=false){
   const browser=await driver(ctx.driverRoot).chromium.launch()
@@ -56,16 +60,19 @@ export async function observe(ctx,view,origin,probe=false){
       const obs=await withPage({browser,assets:view.assets,plan,origin,point},async({page})=>{
         const row=await page.evaluate(inspect)
         ensure(row.heading&&row.heading[1].length<=300,'A stable visible heading is required')
-        if(!probe)return row
+        if(!probe||ctx.tasks[c.path+(c.fragment?'#'+c.fragment:'')])return row
         ensure(!row.form,'A form or special control needs an explicit host task')
         const [first,last]=[row.actions[0],row.actions.at(-1)]
         if(last){
-          ensure(row.actions.length===2&&first.group===last.group&&last.group&&first.label&&last.label&&
-            first.label!==last.label&&last.text&&last.name===first.name,'Use a host task for ambiguous actions')
+          const all=row.actions
+          ensure(last.text&&last.name&&all.length<=24&&(all.length===1||
+            new Set(all.map(a=>a.label)).size===all.length&&all.every(a=>a.group&&a.group===first.group&&
+              a.name===first.name&&a.label&&a.text)),'Use a host task for ambiguous actions')
           await page.locator(last.selector).click()
-          const previous=await page.locator(first.selector).innerText()
           const changed=(await page.locator(last.selector).innerText()).trim()
-          ensure(previous.trim()===first.text&&changed&&changed!==last.text,'The selected action must change only its intended item')
+          ensure(changed&&changed!==last.text,'The selected action must change only its intended item')
+          for(const a of all.slice(0,-1))
+            ensure((await page.locator(a.selector).innerText()).trim()===a.text,'A neighboring action changed')
           row.changed=changed
         }
         return row
@@ -116,15 +123,26 @@ function journeys(ctx,observed){
     c.ready=heading
     c.see=[heading]
     c.steps=[['text',heading,title]]
-    if(row.actions.length){
-      const [a,b]=row.actions
-      const steps=[['click',b.selector],['text',b.selector,row.changed],['text',a.selector,a.text],
-        ['text',b.labelSelector,b.label],['text',a.labelSelector,a.label]]
-      c.see.push(a.selector,b.selector)
+    const spec=ctx.tasks[route]
+    if(spec){
+      fields(spec,'when then avoid steps see proof counter target feedback stages','host task')
+      ensure(spec.counter&&spec.steps?.some(([op])=>['click','press','fill','select'].includes(op)),
+        'A host task requires an action and counterexample')
+      c.steps=spec.steps
+      c.see.push(...spec.see||[])
+      for(const key of ['when','then','avoid','proof','counter'])f[key]=spec[key]
+      for(const key of ['target','feedback','stages'])if(spec[key]!==undefined)task[key]=spec[key]
+    }else if(row.actions.length){
+      const all=row.actions,b=all.at(-1),others=all.slice(0,-1)
+      const steps=[['click',b.selector],['text',b.selector,row.changed],...others.map(a=>['text',a.selector,a.text]),
+        ...all.filter(a=>a.label).map(a=>['text',a.labelSelector,a.label])]
+      c.see.push(...all.map(a=>a.selector))
       c.steps=steps
-      Object.assign(f,{when:b.label+' · '+b.name,then:b.label+' · '+row.changed+'，保留 '+a.label,
-        avoid:'改到相鄰資料',proof:[2,3,4,5],counter:{step:1,instead:['click',a.selector],failsAt:2}})
-      task.target={group:b.group,label:b.label,role:'button',name:b.name,at:1}
+      const label=b.label||title
+      Object.assign(f,{when:label+' · '+b.name,then:label+' · '+row.changed+(others.length?'，保留其他項目':''),
+        avoid:others.length?'改到相鄰資料':'操作沒有生效',proof:steps.slice(1).map((_,k)=>k+2),
+        counter:{step:1,instead:['click',others[0]?.selector||heading],failsAt:2}})
+      if(b.group&&b.label)task.target={group:b.group,label:b.label,role:'button',name:b.name,at:1}
     }
     task.goal=f.when
     for(const link of row.links){
@@ -148,6 +166,8 @@ export async function prepare(options={}){
     if(ctx.service)await copyInputs(ctx.qaRoot,ctx.original.assets)
     ctx.plan=autoPlan(ctx)
     const plan=ctx.plan
+    ctx.tasks=structuredClone(options.tasks||{})
+    ensure(Object.keys(ctx.tasks).every(k=>plan.routes.includes(k)&&ctx.tasks[k]),'Unknown host task')
     ctx.observed=await observe(ctx,ctx.original,undefined,true)
     const flows=journeys(ctx,ctx.observed)
     Object.assign(plan,{mode:'implement',writable:ctx.tree.editable,data:'synthetic',design:{gap:8},

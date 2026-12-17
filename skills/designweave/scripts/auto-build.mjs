@@ -9,27 +9,39 @@ import {local} from './redesign-core.mjs'
 async function bundle(ctx,files,entry){
   const require=createRequire(join(ctx.toolchain,'package.json'))
   const {build}=require('esbuild')
+  const sheets=new Set()
   const result=await build({
-    entryPoints:['./'+entry],bundle:true,write:false,logLevel:'silent',platform:'browser',
+    absWorkingDir:ctx.work,entryPoints:['./'+entry],bundle:true,write:false,logLevel:'silent',platform:'browser',
     minify:true,jsx:'automatic',define:{'process.env.NODE_ENV':'"production"'},
     plugins:[{name:'snapshot',setup(api){
       api.onResolve({filter:/.*/},args=>{
-        if(args.namespace==='file')return
+        // When cwd contains a real entry, esbuild labels it "file" before resolution.
+        // Never let this bypass the in-memory source or fall through to project plugins.
+        if(args.namespace==='file'&&args.kind!=='entry-point')return
         if(/^react(?:\/jsx(?:-dev)?-runtime)?$|^react-dom(?:\/client)?$/.test(args.path))
           return {path:require.resolve(args.path)}
         ensure(args.path.startsWith('.'),'Unsupported module in local build')
         const base=local(posix.join(posix.dirname(args.importer||'.'),args.path))
+        if(base.endsWith('.css')){
+          ensure(files.has(base)&&args.kind==='import-statement'&&
+            [...files.get(args.importer).toString().matchAll(/\bimport\s*['"]([^'"]+\.css)['"]/g)].some(m=>m[1]===args.path),
+            'Only direct side-effect stylesheet imports are supported')
+          sheets.add(base)
+          return {path:base,namespace:'sheet'}
+        }
         const path=[base,...['jsx','tsx','js','ts'].map(ext=>base+'.'+ext)].find(p=>files.has(p))
         ensure(path&&/\.[jt]sx?$/.test(path),'Unsupported local dependency')
         return {path,namespace:'snapshot'}
       })
+      api.onLoad({filter:/.*/,namespace:'sheet'},()=>({contents:'',loader:'js'}))
       api.onLoad({filter:/.*/,namespace:'snapshot'},({path})=>({
         contents:files.get(path),loader:posix.extname(path).slice(1)
       }))
     }}]
   })
   ensure(result.outputFiles.length===1,'Expected one local browser bundle')
-  return Buffer.from(result.outputFiles[0].contents)
+  ensure(sheets.size<=1,'Ambiguous stylesheet order in the compiled entry')
+  return {script:Buffer.from(result.outputFiles[0].contents),sheet:[...sheets][0]}
 }
 export async function render(ctx,sources){
   if(!ctx.tree.compiled)return {assets:sources}
@@ -45,11 +57,14 @@ export async function render(ctx,sources){
     if(/\.html?$/.test(file)){
       let html=body.toString()
       for(const match of html.matchAll(/<script\b[^>]*?\bsrc=["']([^"']+\.(?:jsx|tsx?|js))["'][^>]*>\s*<\/script>/gi)){
-        const entry=local(posix.join(posix.dirname(file),match[1]))
+        const entry=local(match[1].startsWith('/')?match[1].slice(1):posix.join(posix.dirname(file),match[1]))
         ensure(sources.has(entry),'Missing entry')
         const name='dw-app-'+(compiled++)+'.js'
-        set(name,await bundle(ctx,sources,entry))
-        html=html.replace(match[0],match[0].replace(match[1],'/'+name))
+        const {script,sheet}=await bundle(ctx,sources,entry)
+        set(name,script)
+        ensure(!sheet||/^[\w/.-]+\.css$/.test(sheet),'Unsupported stylesheet path')
+        const style=sheet?'<link rel="stylesheet" href="/'+sheet+'">':''
+        html=html.replace(match[0],style+match[0].replace(match[1],'/'+name))
       }
       set(file,Buffer.from(html))
     }else if(!/\.[jt]sx?$/.test(file))set(file,body)

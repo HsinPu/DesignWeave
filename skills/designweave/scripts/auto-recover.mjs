@@ -1,6 +1,6 @@
 import {randomUUID} from 'node:crypto'
 import {join,resolve} from 'node:path'
-import {realpath,unlink} from 'node:fs/promises'
+import {realpath,readdir,unlink} from 'node:fs/promises'
 import {digest,ensure,json,sha} from './spec-model.mjs'
 import {readBytes,readJSON,directory,stat,writeNew} from './spec-io.mjs'
 import {readTree,fence} from './auto-source.mjs'
@@ -61,6 +61,19 @@ export async function rollback(ctx,options={},reason='requested'){
   const restored=[],warnings=[]
   if(!initial.pending&&!initial.active.size&&!initial.events.length)
     return {status:'unchanged',reason,restored,remaining:[]}
+  if(!initial.pending&&!initial.active.size&&!options.checks){
+    // No source edit or budget charge on a repeated, already verified undo.
+    for(const name of await readdir(ctx.work)){
+      if(!/^restore-[a-f0-9-]{36}\.json$/.test(name))continue
+      const done=await readJSON(join(ctx.work,name))
+      if(done.status!=='restored'||done.id!==ctx.access.id||done.verified?.phase!=='restore')continue
+      const stamp=done.verified.stamp
+      ensure(/^[a-f0-9-]{36}$/.test(stamp),'Invalid verification key')
+      if((await readTree(ctx.root)).id!==scope.source)break
+      const run=await loadRun(join(ctx.work,'verified',stamp,'qa'),{expected:done.verified.receipt,currentPlan:ctx.plan})
+      if(!run.errors.length)return {...done,reason,restored,previous:true}
+    }
+  }
   let verified
   try{
     await ctx.access.check('restore')
@@ -95,12 +108,14 @@ export async function rollback(ctx,options={},reason='requested'){
   const state=await history(owned)
   const incomplete=remaining.length||state.pending||state.active.size
   const status=incomplete?'partial':verified?'restored':'restore-unverified'
-  const record={status,reason,restored,remaining,warnings,verified}
+  const record={id:ctx.access.id,status,reason,restored,remaining,warnings,verified}
   await writeNew(ctx.work,{['restore-'+randomUUID()+'.json']:json(record)})
   return record
 }
 export async function applyVerified(ctx,pick,options={}){
   return exclusive(ctx,async()=>{
+    const state=await history(await undoContext(await redRun(ctx)))
+    ensure(!state.pending&&!state.events.length&&!state.active.size,'Cannot replay an application')
     try{return await writeBatches(ctx,pick,options)}
     catch(error){
       try{return await rollback(ctx,options,error.message)}
@@ -128,6 +143,7 @@ export async function restoreAuto(work,options={}){
   if(!options.write)return {status:'preview',active:[...state.active.keys()],pending:state.pending?.batch||null,
     remaining:await outstanding(ctx,raw.run.hashes)}
   await ctx.access.check('restore')
+  options.onWorkspace?.(work)
   await releaseAbandoned(ctx)
   try{
     return await exclusive(ctx,async()=>{

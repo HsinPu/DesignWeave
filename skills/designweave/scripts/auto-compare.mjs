@@ -63,14 +63,17 @@ async function assess(ctx,s,item,parent){
   return {better}
 }
 function correction(ctx,item){
-  if(ctx.tree.compiled)return
   const plan=ctx.style.locked?{...ctx.plan,design:{...ctx.plan.design,locked:[':root']}}:ctx.plan
   for(const file of plan.writable){
     const pages=ctx.tree.pages.filter(p=>p.file===file||p.dependencies.includes(file))
     const ids=new Set(plan.check.cases.filter(c=>!c.protect&&pages.some(p=>p.file===c.path)).map(c=>c.id))
     const points=new Set(item.run.records.filter(r=>ids.has(r.point.case)).map(r=>r.point.id))
     const findings=item.decision.findings.filter(f=>points.has(f.point))
-    const fix=cssCorrection(plan,{run:item.run,decision:{findings}},file)
+    // A compiled page is eligible only when it fetched this exact, untransformed style file.
+    if(ctx.tree.compiled&&(!file.endsWith('.css')||!item.rows.some(r=>ids.has(r.case)&&
+      r.loaded['/'+file]===item.changes[file])))continue
+    const sheet=ctx.tree.compiled?{...plan,check:{files:[file]}}:plan
+    const fix=cssCorrection(sheet,{run:item.run,decision:{findings}},file)
     if(!fix)continue
     const sources=new Map(item.sources)
     const wide=plan.check.cases.some(c=>c.protectWidths)
@@ -104,9 +107,10 @@ export async function compare(ctx,options,items){
       const name='round-'+(used.rounds+1)
       const fix=correction(ctx,parent)
       if(!fix&&!options.refine){stopped.add(parent.id);continue}
-      await charge(s,name,{screens:cost.qa,rounds:1})
+      if(!fix&&used.modelCalls>=s.limits.modelCalls){reason='model-limit';break}
+      await charge(s,name,{screens:cost.qa,rounds:1,modelCalls:fix?0:1})
       const sources=fix?.sources||await options.refine({id:parent.id,parent:parent.name,
-        sources:structuredClone(Object.fromEntries([...parent.sources].map(([k,v])=>[k,v.toString()]))),
+        sources:Object.fromEntries(ctx.tree.editable.map(k=>[k,parent.sources.get(k).toString()])),
         writable:[...ctx.tree.editable],findings:structuredClone(parent.decision.findings)})
       if(!sources){reason='no-safe-correction';break}
       const edits=fix?sources:new Map(parent.sources)
@@ -116,6 +120,7 @@ export async function compare(ctx,options,items){
       }
       const next=await candidate(ctx,parent.id,name,edits,parent.name)
       if(ctx.attempts.some(i=>digest(i.changes)===digest(next.changes))){reason='repeated-content';break}
+      for(const key of ['name','approach','tradeoff'])next.design[key]=parent.design[key]
       next.reason=fix?.reason||'host'
       const {better}=await assess(ctx,s,next,parent)
       stall=better?0:stall+1

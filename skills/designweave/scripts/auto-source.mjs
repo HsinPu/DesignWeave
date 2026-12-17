@@ -1,5 +1,5 @@
 import {join,resolve,dirname,posix} from 'node:path'
-import {realpath,mkdtemp} from 'node:fs/promises'
+import {realpath,mkdtemp,readdir} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {execFile} from 'node:child_process'
 import {promisify} from 'node:util'
@@ -13,7 +13,10 @@ import {mandate} from './auto-intent.mjs'
 const run=promisify(execFile)
 export async function clean(root,files){
   for(let p=root;;p=dirname(p)){
-    if(await stat(join(p,'.git'))){
+    const path=join(p,'.git'),git=await stat(path)
+    // Some restricted workspaces expose an empty placeholder above the project.
+    // Never ignore an actual repository, worktree file, link or broken project-local marker.
+    if(git&&!(p!==root&&git.isDirectory()&&!git.isSymbolicLink()&&!(await readdir(path)).length)){
       const {stdout}=await run('git',['--no-optional-locks','-c','core.fsmonitor=false','--literal-pathspecs',
         'status','--porcelain','--untracked-files=all','--',...files],{cwd:root,timeout:15000,windowsHide:true})
       ensure(!stdout.trim(),'An editable source has uncommitted work')
@@ -58,6 +61,13 @@ export async function readTree(root){
   const compiled=paths.some(f=>/\.(?:tsx?|jsx)$/.test(f))
   ensure(paths.every(f=>/\.(?:html?|css|m?js|jsx|tsx?)$/i.test(f)),'Unsupported source needs a host adapter')
   const pages=scan.files.filter(f=>/\.html?$/.test(f.file))
+  // A JSX module can import its stylesheet. Follow the module graph, never anchor links to other pages.
+  const modules=new Map(scan.files.filter(f=>/\.[jt]sx?$/.test(f.file)).map(f=>[f.file,f.dependencies]))
+  if(compiled)for(const page of pages){
+    const seen=new Set(page.dependencies)
+    for(const name of seen)for(const ref of modules.get(name)||[])seen.add(ref)
+    page.dependencies=[...new Set([...page.dependencies,...[...seen].filter(f=>f.endsWith('.css'))])]
+  }
   const linked=pages.flatMap(f=>f.dependencies).filter(f=>f.endsWith('.css'))
   const editable=[...new Set(linked.length?linked:pages.filter(f=>/<style[\s>]/i.test(sources.get(f.file).toString())).map(f=>f.file))]
   ensure(editable.length>0&&editable.length<=20,'No unambiguous editable stylesheet')
@@ -82,5 +92,6 @@ export async function begin(options){
   if(options.work)separate(root,dest)
   else ensure(!dest.startsWith(root+'/')&&!dest.startsWith(root+'\\')&&dest!==root,'Set a private workspace')
   const work=options.work?await fresh(dest):await mkdtemp(join(dest,'designweave-'))
+  options.onWorkspace?.(work)
   return {root,tree,access,driverRoot,work,red:join(work,'redesign'),qa:join(work,'qa'),started:Date.now()}
 }

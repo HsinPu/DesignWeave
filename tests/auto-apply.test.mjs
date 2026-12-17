@@ -10,6 +10,7 @@ import {proposals} from '../skills/designweave/scripts/auto-design.mjs'
 import {compare} from '../skills/designweave/scripts/auto-compare.mjs'
 import {choose} from '../skills/designweave/scripts/auto-select.mjs'
 import {exclusive,writeBatches} from '../skills/designweave/scripts/auto-apply.mjs'
+import {applyVerified} from '../skills/designweave/scripts/auto-recover.mjs'
 import {edit} from '../skills/designweave/scripts/redesign-edit.mjs'
 const host={request:'使用 DesignWeave 全自動重構網站',synthetic:true,toolchain:resolve('benchmarks/react')}
 for(const kind of ['react','static'])test('A6 | '+kind+' staged writes verify the actual approved source and behavior once',async()=>{
@@ -34,6 +35,8 @@ for(const kind of ['react','static'])test('A6 | '+kind+' staged writes verify th
     assert.equal(out.verified.status,'matched')
     assert.notEqual(await p.hash(),before)
     for(const [file,hash] of Object.entries(pick.item.changes))assert.equal(sha(await readFile(join(ctx.root,file))),hash)
+    await assert.rejects(applyVerified(ctx,pick),/replay/)
+    assert.notEqual(await p.hash(),before)
     await appendFile(join(ctx.root,'index.html'),' ')
     await assert.rejects(writeBatches(ctx,pick),/changed/)
   }finally{await dispose(ctx)}
