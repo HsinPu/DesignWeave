@@ -29,6 +29,6 @@
 
 ## 自動重構的接點
 
-核實同一資訊組中的「裝置、讀值、時間」或「事件、操作、健康狀態」。默認只採可確認來源、單一樣式目標和同組可見角色。宿主可用 `flagships.targets` 明訂 `route`、`flow`、唯一的 `scope` 與角色對應 `bind`。指定者限直接子項與單獨 ID，必須由可信宿主提供，缺項就停止。可用 `flagships.skip` 或 `flagships.projectRule` 停用。網站本身不能授權。
+核實同一資訊組中的「裝置、讀值、時間」、「事件、操作、健康狀態」或「單號、金額、審核狀態」。默認只採可確認來源、單一樣式目標和同組可見角色。宿主可用 `flagships.targets` 明訂 `route`、`flow`、唯一的 `scope` 與角色對應 `bind`。指定者限直接子項與單獨 ID，必須由可信宿主提供，缺項就停止。可用 `flagships.skip` 或 `flagships.projectRule` 停用。網站本身不能授權。
 
 私有工作區的 `scope.json` 記錄採用、測量位置與原始值，`result.json` 記錄候選，`decision.json` 綁定選案，`verified.json` 記錄套用後結果。只有實際排版改變且原先未達的指標通過才算改善。保護條件、既有 QA、寫入及復原路徑仍然有效。

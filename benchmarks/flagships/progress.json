@@ -1,6 +1,6 @@
 {
-  "stage": "G2",
-  "label": "G2 / G9 · 開發中",
-  "en": "[Flagship gallery](library/flagships/index.html) includes Northgrid, with 10 views, 5 operations and 4 captured states. The [installed reader](skills/designweave/references/flagships.md) uses compact descriptions. Run `npm run build:flagships` for the optional offline ZIP. See [verification](benchmarks/flagships/README.md).",
-  "zh": "[旗艦圖庫](library/flagships/index.html)已加入 Northgrid，含 10 個檢視、5 條操作及 4 張狀態截圖。[安裝版](skills/designweave/references/flagships.md)直接使用精簡做法。可用 `npm run build:flagships` 另建離線作品包。詳見[驗收紀錄](benchmarks/flagships/README.md)。"
+  "stage": "G3",
+  "label": "G3 / G9 · 開發中",
+  "en": "The [flagship gallery](library/flagships/index.html) includes Northgrid, Ledgerly with 20 views, 10 workflows and 8 screenshots. The [installed reader](skills/designweave/references/flagships.md) uses compact descriptions. Run `npm run build:flagships` to create the optional offline ZIP. See [verification](benchmarks/flagships/README.md).",
+  "zh": "[旗艦圖庫](library/flagships/index.html)已加入 Northgrid、Ledgerly，共 20 個檢視、10 條操作及 8 張截圖。[安裝版](skills/designweave/references/flagships.md)使用精簡做法。用 `npm run build:flagships` 另建離線作品包。詳見[驗收紀錄](benchmarks/flagships/README.md)。"
 }

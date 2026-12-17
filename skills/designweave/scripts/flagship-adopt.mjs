@@ -50,6 +50,10 @@ export function measureGroups(mapping=[]){
       const found=list.filter(e=>re.test(name(e)))
       return found.length===1?found[0]:null
     }
+    const recordKey=one(/^(?:[a-z]{1,9}[-#]\d+|(?:單號|單據|invoice|claim)\s*[#-]?\d+)$/i)
+    const amount=one(/^(?:nt\$|twd|usd|\$|¥|€)\s*[\d,]+(?:\.\d\d)?$|^[\d,]+\s*元$/i)
+    const status=one(/^(待審(?:核)?|待複核|已退回|已核准|待付款|pending|approved|returned|in review)$/i)
+    if(recordKey&&amount&&status)capture('admin-01',row,{recordKey,amount,status})
     const button=fields.filter(e=>e.matches('button:not(:disabled)'))
     const device=one(/^(?:(?:顯示卡|裝置|卡號|device|gpu|cuda)\s*[-#:]?\s*[a-z0-9-]+|g\d+)$/i)
     const sample=one(/\d(?:\.\d+)?\s*(?:gib|mib|gb|mb)\b/i)
@@ -97,7 +101,8 @@ function record(g){
   const clear=Object.values(g.items).every(i=>i.readable)
   const overlap=rects.some(([x,y,w,h],i)=>rects.slice(i+1).some(([l,t,a,b])=>
     Math.min(x+w,l+a)-Math.max(x,l)>2&&Math.min(y+h,t+b)-Math.max(y,t)>2))
-  return {height,gap,clear,overlap,passed:clear&&!overlap&&height<=168&&gap<=32,
+  const aligned=g.flow!=='admin-01'||['right','end'].includes(g.items.amount?.style[4])
+  return {height,gap,clear,overlap,aligned,passed:aligned&&clear&&!overlap&&height<=168&&gap<=32,
     compact:height<=104,geometry:rects,style:digest([g.layout,Object.values(g.items).map(x=>x.style)])}
 }
 const locate=(row,target)=>row.probes.groups.filter(g=>g.scope===target.scope&&g.flow===target.flow)
@@ -203,7 +208,7 @@ export function scopedRules(ctx,id,file){
   for(const t of groups){
     const {scope,slots,flow}=t
     const label=Object.values(slots)[0]
-    const reading=slots.sample||slots.health||Object.values(slots)[1]
+    const reading=slots.sample||slots.health||slots.amount||Object.values(slots)[1]
     const layout=id==='A'?'flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px 16px':
       id==='B'?'grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr));align-items:center;gap:12px 16px':
         'flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px'
@@ -215,7 +220,7 @@ ${scope} > button {min-block-size:48px;min-inline-size:48px}`
     rules.add(`/* DesignWeave ${flow} */
 ${content}
 ${label} {font-weight:700;line-height:1.45}
-${reading} {font-variant-numeric:tabular-nums;font-weight:600;line-height:1.5}`)
+${reading} {font-variant-numeric:tabular-nums;font-weight:600;line-height:1.5;${flow==='admin-01'?'text-align:end':''}}`)
   }
   return rules.size?'\n@media screen'+(wide?' and (max-width: 1919px)':'')+' {\n'+[...rules].join('\n')+'\n}\n':''
 }
