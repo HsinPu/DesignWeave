@@ -49,3 +49,5 @@
 - 詞表新增鍵值前比對現有別名與分類。既有詞義不變時保留 semanticVersion。案例包容量由 tools/cases.py 統一定義，新增截圖後先量測封裝前後大小，再以建置和安裝測試核對限制。
 - 以 `npm run bench:cases` 重跑凍結查詢。評測檔、標註和基準不得進入技能或案例包。不按測試題反向調詞。圖庫測試靠案例身分定位，避免依賴展出順序。
 - M10 的模型試驗在 benchmarks/design/。提示、評分和匿名評閱分開，固定條件不按結果修改。只在可用的本機服務明確執行生成。日常驗收執行 `npm run bench:design` 重算已存分數，不需要也不會呼叫模型。憑證、原始對話、逐次圖片及原始產物留在 Git 之外。
+
+- 旗艦來源用 library/flagships/，操作重播用 benchmarks/flagships/。發布前執行 `node --test tests/flagship-*.test.mjs`，修改隔離方式時重跑 `node benchmarks/flagships/legacy.mjs`。保留實際命中、失敗與未驗的差異。

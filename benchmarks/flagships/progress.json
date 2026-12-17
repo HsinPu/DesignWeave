@@ -1,6 +1,6 @@
 {
-  "stage": "G0",
-  "label": "G0 / G9 · 開發中",
-  "en": "[Flagship work](benchmarks/flagships/README.md) starts from a pinned baseline of 81 sites. The five product designs are documented separately.",
-  "zh": "[旗艦案例驗收](benchmarks/flagships/README.md)已固定 81 站的原始基準。五站的設計與計畫另列。"
+  "stage": "G1",
+  "label": "G1 / G9 · 開發中",
+  "en": "[Flagship validation](benchmarks/flagships/README.md) covers 81 isolated copies and 208 paired workflow replays. Automatic write access is assessed separately.",
+  "zh": "[旗艦案例驗收](benchmarks/flagships/README.md)已核對 81 站隔離副本和 208 組操作。自動寫回能力另行驗證。"
 }
