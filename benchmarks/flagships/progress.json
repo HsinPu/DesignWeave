@@ -1,6 +1,6 @@
 {
-  "stage": "G7",
-  "label": "G7 / G9 · 開發中",
-  "en": "The [five interactive workspaces](library/flagships/index.html) include 50 views, 25 workflows, 20 screenshots and 120 optional palettes. Build the offline ZIP with `npm run build:flagships`. The [Skill](skills/designweave/references/flagships.md) includes indexed patterns and supports pinned spec references without the ZIP. [Browser checks](benchmarks/flagships/README.md) cover all default workflows and a color sample. Comparative assistant evaluation is pending.",
-  "zh": "[五個旗艦工作區](library/flagships/index.html)提供 50 個檢視、25 條操作、20 張實拍與 120 組可選配色。執行 `npm run build:flagships` 另建離線作品包。[Skill](skills/designweave/references/flagships.md) 內建文字做法與規格引用，不須安裝作品包。[瀏覽器驗收](benchmarks/flagships/README.md)涵蓋原作流程與代表配色。助手的跨版本成效仍待獨立比較。"
+  "stage": "G8",
+  "label": "G8 / G9 · 開發中",
+  "en": "The [five interactive workspaces](library/flagships/index.html) include 50 views, 25 workflows, 20 screenshots and 120 optional palettes. Build the offline ZIP with `npm run build:flagships`. The [Skill](skills/designweave/references/flagships.md) includes indexed patterns and supports pinned spec references without the ZIP. [Browser checks](benchmarks/flagships/README.md) cover all default workflows and a color sample. The [six-run pilot](benchmarks/flagships/README.md#g8-獨立試用) did not establish a benefit from flagship references. One compound automatic request did not start.",
+  "zh": "[五個旗艦工作區](library/flagships/index.html)提供 50 個檢視、25 條操作、20 張實拍與 120 組可選配色。執行 `npm run build:flagships` 另建離線作品包。[Skill](skills/designweave/references/flagships.md) 內建文字做法與規格引用，不須安裝作品包。[瀏覽器驗收](benchmarks/flagships/README.md)涵蓋原作流程與代表配色。[六次先導試用](benchmarks/flagships/README.md#g8-獨立試用)尚無法證明旗艦改善成效，有一條複合全自動指令未啟動。"
 }

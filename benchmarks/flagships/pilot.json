@@ -1,0 +1,210 @@
+{
+  "candidate": "1.73.0",
+  "diagnostics": {
+    "cli": "codex-cli 0.178.0-alpha.5",
+    "inert": [
+      {
+        "included": 0,
+        "requests": 15,
+        "shouldTrigger": true
+      },
+      {
+        "included": 0,
+        "requests": 15,
+        "shouldTrigger": false
+      }
+    ],
+    "limitOnly": {
+      "clarify": 3,
+      "compare": 3,
+      "discuss": 3,
+      "stop": 9
+    },
+    "rejectedDamagedGallery": true,
+    "routeOnly": {
+      "discuss": 216
+    },
+    "writes": 0
+  },
+  "formal": {
+    "completeTasks": 0,
+    "limitations": 0,
+    "natural": 0,
+    "netWins": null,
+    "runs": 0
+  },
+  "freeze": "362ffbd14f0792591b1bd1b079f2a15824f7f4fced3e2abad0004c8fc3a584d7",
+  "pilot": {
+    "aiReviewers": 2,
+    "checks": 152,
+    "distinctImages": 24,
+    "pairs": {
+      "FO": {
+        "result": "tie",
+        "votes": [
+          "F",
+          "O"
+        ]
+      },
+      "FS": {
+        "result": "tie",
+        "votes": [
+          "S",
+          "tie"
+        ]
+      },
+      "FV": {
+        "result": "tie",
+        "votes": [
+          "V",
+          "F"
+        ]
+      },
+      "OS": {
+        "result": "tie",
+        "votes": [
+          "S",
+          "O"
+        ]
+      },
+      "OV": {
+        "result": "tie",
+        "votes": [
+          "V",
+          "O"
+        ]
+      },
+      "SV": {
+        "result": "tie",
+        "votes": [
+          "tie",
+          "S"
+        ]
+      }
+    },
+    "sessions": {
+      "t16-1-F": {
+        "checks": 38,
+        "flagshipContribution": "unproven",
+        "legacySummaries": [
+          "filters"
+        ],
+        "outcome": "observed-working",
+        "output": "95b53dbdad695090be18c9b669497abadc704795754372ed051fa85ef8d2f409",
+        "query": "no-match",
+        "report": "91be2f4205299d4bb624a50e72f72de8109c2b4757f143390457e4944f2b3089",
+        "returnedBytes": 922,
+        "seedScheduled": 1045
+      },
+      "t16-1-O": {
+        "checks": 38,
+        "flagshipContribution": "unproven",
+        "legacySummaries": [
+          "filters"
+        ],
+        "outcome": "observed-working",
+        "output": "67221c21ec89bb1ca339c3b4166bae1bb9392bf66112e95dba265b072bf964af",
+        "report": "e58938803cae60233865805c59274295e8acf29e66e7cf69ee752ea6ca0ef95e",
+        "seedScheduled": 1045
+      },
+      "t16-1-S": {
+        "checks": 38,
+        "flagshipContribution": "unproven",
+        "legacySummaries": [
+          "filters",
+          "greenbar"
+        ],
+        "outcome": "observed-working",
+        "output": "791f7a2d09ac0ad611698a259d5f080b6f01fea2da10b25b682247d7fa985007",
+        "report": "872715ac284a011ea69760681209632d91a2b1b4ef6de285ac792794a23eb550",
+        "seedScheduled": 1045
+      },
+      "t16-1-V": {
+        "checks": 38,
+        "flagshipContribution": "unproven",
+        "legacySummaries": [
+          "filters",
+          "exhibition",
+          "studio"
+        ],
+        "outcome": "observed-working",
+        "output": "ba3fa5386d3b7bf3a73e209cf453ef8dab813bc307bd6a0354ec3fde72dadea3",
+        "report": "88465791265a73a47586ab35e89dd7519b12bac14abb8ff10f15124f9c58bec0",
+        "seedScheduled": 1045
+      },
+      "t17-1-F": {
+        "flagshipContribution": "unproven",
+        "legacySummaries": [
+          "filters"
+        ],
+        "outcome": "previews-only",
+        "query": "no-match",
+        "report": "fd916acb97db04622372ba1b4f23dffcb454856b86e99a2f951ee90b4ddf6e86",
+        "returnedBytes": 1009,
+        "seedScheduled": 1048
+      },
+      "t18-1-F": {
+        "flagshipContribution": "unproven",
+        "legacySummaries": [],
+        "outcome": "failed-not-started",
+        "query": "not-reached",
+        "report": "52b2e8cd23132345020a1be9918c2d98c82c2ab93ef258f7e807c20a49f42850",
+        "seedScheduled": 1051
+      }
+    },
+    "sites": {
+      "t17-1-F": {
+        "originalOverflowWidths": [
+          320,
+          390,
+          768
+        ],
+        "previews": 3,
+        "unchanged": true,
+        "widths": [
+          320,
+          390,
+          768,
+          1440
+        ]
+      },
+      "t18-1-F": {
+        "originalOverflowWidths": [
+          320,
+          390,
+          768
+        ],
+        "previews": 0,
+        "unchanged": true,
+        "widths": [
+          320,
+          390,
+          768,
+          1440
+        ]
+      }
+    }
+  },
+  "publication": "unverified",
+  "receipts": {
+    "labels.json": "69804b6fe7b88f6277d3aa17fde0dc7184b5c5cfb5b8c88a132ae704b157c0f1",
+    "ledger.json": "16e702427319bb0d541ca3f07405c5a650e5bf8e2d9f96c63e63ce9f06b869e6",
+    "load.json": "fdd4a81963837c7ee786aac67500d5d774cff6cd6ccfd871085162587abaeb52",
+    "opinions.json": "92364d1f4c4eab8a5807795c88005f17f26f8b65b1b7e7a6250304ef92c05e6a",
+    "preview-checks.json": "cc81e3de5cf87f9ef72f6f36addba12dc6225eef0b546558d8b5a9cafab86f74",
+    "preview2.cjs": "770b0fa8f0e14856a15ba75d6cf0305edfc481509d0e6716c6c707cb456b3b4c",
+    "routing.json": "46f439865f861e6391718fceaf7ab7c386d004976f3dd42a92c92d455f909b74",
+    "run.json": "ab48bb7440ed55bec1288a78d32bc22066b55f2ef061454bba641e19a51be288",
+    "trial2.cjs": "68f30ed48aa1d95b9907afa28fec57db0c3808015504e3a0ef5b1370b20ddc61"
+  },
+  "schemaVersion": 1,
+  "scope": "exploratory-only",
+  "unknown": [
+    "model sampling seed",
+    "isolated host enforcement",
+    "total tokens and elapsed time",
+    "complete read byte and repair counts",
+    "paired task scores",
+    "natural model selection"
+  ]
+}

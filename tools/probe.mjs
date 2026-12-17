@@ -14,7 +14,7 @@ const response={id:'resp_fixture',object:'response',model:'gpt-5',status:'comple
   usage:{input_tokens:0,output_tokens:0,total_tokens:0}}
 const answer={type:'message',id:'msg_fixture',role:'assistant',status:'completed',
   content:[{type:'output_text',text:'OK',annotations:[]}]}
-export async function probe(options,target) {
+export async function probe(options,target,trial) {
   const skill=await readFile(join(target,'SKILL.md'),'utf8')
   const bodyText=skill.replaceAll('\r\n','\n').split('\n---\n').slice(1).join('\n---\n').trim()
   assert.ok(bodyText.length>200)
@@ -66,7 +66,7 @@ export async function probe(options,target) {
     tasks.push(['qa','做一次 Design QA，檢查文字對比、按鈕間距、手機排版和操作結果。只給報告，不改原站。'])
     tasks.push(['automatic','使用 DesignWeave 全自動重構網站'])
     const recorded=[]
-    for(const [expected,task] of tasks) for(const explicit of [false,true]){
+    for(const [expected,task] of trial?.inputs??tasks) for(const explicit of trial?.variants??[false,true]){
       const before=seen.length
       const prompt=explicit&&expected==='automatic'?'$designweave 全自動重構網站':(explicit?'$designweave ':'')+task
       try {
