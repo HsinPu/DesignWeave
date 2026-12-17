@@ -1,6 +1,6 @@
 {
-  "stage": "G1",
-  "label": "G1 / G9 · 開發中",
-  "en": "[Flagship validation](benchmarks/flagships/README.md) covers 81 isolated copies and 208 paired workflow replays. Automatic write access is assessed separately.",
-  "zh": "[旗艦案例驗收](benchmarks/flagships/README.md)已核對 81 站隔離副本和 208 組操作。自動寫回能力另行驗證。"
+  "stage": "G2",
+  "label": "G2 / G9 · 開發中",
+  "en": "[Flagship gallery](library/flagships/index.html) includes Northgrid, with 10 views, 5 operations and 4 captured states. The [installed reader](skills/designweave/references/flagships.md) uses compact descriptions. Run `npm run build:flagships` for the optional offline ZIP. See [verification](benchmarks/flagships/README.md).",
+  "zh": "[旗艦圖庫](library/flagships/index.html)已加入 Northgrid，含 10 個檢視、5 條操作及 4 張狀態截圖。[安裝版](skills/designweave/references/flagships.md)直接使用精簡做法。可用 `npm run build:flagships` 另建離線作品包。詳見[驗收紀錄](benchmarks/flagships/README.md)。"
 }

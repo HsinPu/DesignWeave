@@ -1,3 +1,4 @@
+import {assessDomain,currentCatalog} from './flagship-adopt.mjs'
 import {join} from 'node:path'
 import {ensure,digest,json} from './spec-model.mjs'
 import {writeNew} from './spec-io.mjs'
@@ -11,7 +12,7 @@ import {gate} from './auto-compare.mjs'
 import {available} from './auto-budget.mjs'
 
 export const rank=(a,b)=>b.decision.coverage-a.decision.coverage||
-  b.decision.score-a.decision.score||Object.keys(a.changes).length-Object.keys(b.changes).length||
+  b.decision.score-a.decision.score||(b.domain?.extra||0)-(a.domain?.extra||0)||Object.keys(a.changes).length-Object.keys(b.changes).length||
   a.id.localeCompare(b.id)
 function schedule(ctx,item){
   const jobs=ctx.contract.flows
@@ -50,6 +51,7 @@ export async function choose(ctx,comparison){
   const base=await resultFor(s,attempts(s)[0],{verifySource:true})
   const items=comparison.current
   ensure(items.map(i=>i.id).sort().join('')==='ABC','Missing alternatives')
+  await currentCatalog(ctx.flagship)
   const pool=[]
   for(const item of items){
     const assessment=s.events.findLast(e=>e.kind==='assessment'&&e.direction===item.id)
@@ -57,6 +59,12 @@ export async function choose(ctx,comparison){
       digest(assessment.changes)===digest(item.changes)&&assessment.layout===item.layout,'Changed branch or assessment')
     const result=await resultFor(s,attempts(s).find(e=>e.name===item.name),{verifySource:true})
     ensure(result.run.receipt.id===item.receipt&&digest(result.decision)===digest(item.decision),'Changed QA decision')
+    if(ctx.flagship){
+      const measured=assessDomain(ctx,item.rows)
+      ensure(assessment.domain===digest([ctx.flagship,measured])&&digest(measured)===digest(item.domain),
+        'Changed reference evidence')
+      if(measured.result.invalid||measured.gaps.length)continue
+    }
     if(assessment.qualified&&gate(base.decision,item).qualified)pool.push(item)
   }
   ensure(pool.length,'There is no eligible design')
@@ -69,7 +77,7 @@ export async function choose(ctx,comparison){
   ensure(item,'No proposal passed both checks')
   const batches=schedule(ctx,item)
   const decision={schemaVersion:1,proposal:group.id,hash:group.hash,choice:item.id,by:'assistant',
-    scope:'site',batches,reason:'原站保護條件與 QA 均通過。依覆蓋率、分數、變更檔數及案號排序。',
+    scope:'site',batches,reason:'原站保護條件與 QA 均通過。依覆蓋率、分數、已登記的領域改善、變更檔數及案號排序。',
     rules:['保留原始內容與未選取的資料','確認每批與最終版本的操作結果']}
   const approved=await selectRound(ctx.qa,args,item.name)
   const selection=await select(await redRun(ctx),decision)
@@ -77,7 +85,7 @@ export async function choose(ctx,comparison){
   ensure(frozen.coverage.scope==='site'&&digest(frozen.option.changes)===digest(item.changes),
     'Selection does not match the measured files')
   await fence(ctx)
-  const binding={automatic:ctx.access.id,claim:ctx.access.claim,source:ctx.tree.id,runtime:ctx.runtime,qa:approved.approval,
+  const binding={...ctx.flagship?{adoption:digest([ctx.flagship,ctx.guidance]),domain:item.domain.result}:{},automatic:ctx.access.id,claim:ctx.access.claim,source:ctx.tree.id,runtime:ctx.runtime,qa:approved.approval,
     interactions:ctx.interactions,delegated:ctx.delegated,selection:selection.hash,group:group.hash,plan:digest(ctx.plan),version:item.name,
     receipt:item.receipt,files:item.changes,schedule:frozen.selection.schedule}
   const hash=digest(binding)

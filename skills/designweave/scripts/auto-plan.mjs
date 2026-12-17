@@ -1,3 +1,4 @@
+import {settings,measureGroups,adoption,routeOf} from './flagship-adopt.mjs'
 import {join} from 'node:path'
 import {ensure,digest,json,fields} from './spec-model.mjs'
 import {writeNew} from './spec-io.mjs'
@@ -21,6 +22,7 @@ export function objectives(ctx){
     if(row.metrics.width>1120)list.push({i,key:'width',max:1120})
     if(row.metrics.tap<48)list.push({i,key:'tap',min:48})
   }
+  for(const t of ctx.flagship?.targets||[])if(!t.before.passed)list.push({i:t.i,key:t.check,domain:t.pattern})
   return list
 }
 
@@ -60,7 +62,12 @@ export async function observe(ctx,view,origin,probe=false){
     for(const c of plan.check.cases)for(const size of plan.check.sizes){
       const point={case:c.id,size,theme:'light',input:'pointer',stress:'normal'}
       const env={browser,assets:view.assets,plan,origin,point}
-      const obs=await withPage(env,({page})=>page.evaluate(inspect))
+      const obs=await withPage(env,async({page})=>{
+        const state=await page.evaluate(inspect)
+        if(ctx.guidance&&!ctx.guidance.skip)state.probes=await page.evaluate(measureGroups,
+          ctx.guidance.mapping.filter(t=>t.route===routeOf(c)))
+        return state
+      })
       const row=obs.result
       ensure(row.heading&&row.heading[1].length<=300,'A stable visible heading is required')
       ensure(!obs.gaps.length,'Missing or inconsistent browser resources: '+obs.gaps.join(', '))
@@ -160,7 +167,9 @@ export async function prepare(options={}){
     ctx.tasks=structuredClone(options.tasks||{})
     ensure(Object.keys(ctx.tasks).every(k=>plan.routes.includes(k)&&ctx.tasks[k]),'Unknown host task')
     ctx.delegated=Object.keys(ctx.tasks)
+    ctx.guidance=settings(options,plan.routes)
     ctx.observed=await observe(ctx,ctx.original,undefined,true)
+    ctx.flagship=await adoption(ctx,options,()=>observe(ctx,ctx.original,undefined,true))
     ctx.interactions=interactionSummary(ctx.observed)
     const flows=journeys(ctx,ctx.observed)
     Object.assign(plan,{mode:'implement',writable:ctx.tree.editable,data:'synthetic',design:{gap:8},
@@ -192,6 +201,7 @@ export async function prepare(options={}){
     await startSession(plan,ctx.qa,{...serial(ctx),automatic:{id:ctx.access.id,started:ctx.started,reference:costs.reference}})
     await fence(ctx)
     await writeNew(ctx.work,{'scope.json':json({id:ctx.access.id,claim:ctx.access.claim,source:ctx.tree.id,runtime:ctx.runtime,
+      ...(ctx.flagship?{flagship:ctx.flagship,guidance:ctx.guidance}:{}),
       interactions:ctx.interactions,delegated:ctx.delegated,plan:digest(ctx.plan),goals:ctx.goals,limits:budget,costs,routes:plan.routes,files:plan.writable,base:base.id})})
     return ctx
   }catch(error){await dispose(ctx);throw error}

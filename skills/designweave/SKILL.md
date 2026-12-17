@@ -3,7 +3,7 @@ name: designweave
 description: "Run Design QA. Use DesignWeave for full automatic website redesign (使用 DesignWeave 全自動重構網站). Design, implement, repair, or review web interfaces, responsive layouts, UI accessibility and project design systems. Redesign existing sites with side-by-side previews, staged edits, regression checks and rollback. Write or update offline HTML web specs, PRDs, UI annotations, flows and acceptance tracking. Find and compare color palettes, check contrast, or export light and dark theme tokens on request. 適用於既有網站重構、改版提案、前端設計、網頁規格書、畫面標註、需求與驗收追蹤、配色查詢、品牌色與明暗主題、手機排版修復、設計品質檢查、介面審查與 DESIGN.md 整理。Skip translation-only tasks and backend-only changes."
 license: MIT
 metadata:
-  version: "1.67.0"
+  version: "1.68.0"
 ---
 
 # DesignWeave
@@ -27,6 +27,8 @@ metadata:
 優先套用目標專案已核准的規則。遇到尚無決策依據的設計問題，且宿主允許使用 Node.js 時，可用 [search.mjs](scripts/search.mjs) 查詢離線建議，例如 `node SKILL/scripts/search.mjs "售罄票券顏色太淡"`。將 SKILL 換成此技能所在的實際目錄。查詢最多 160 字，一次問一個問題，從前三筆結果核對任務、來源與限制。
 
 已有明確規則時略過查詢。自動化流程可傳入 `--project-rule` 跳過推薦。查無結果時沿用專案證據，明示未知事項，不能把搜尋結果當成使用者決定。沒有 Node.js 時可依任務直接讀[原創建議](assets/catalog.json)。
+
+跨頁、異常恢復或密集操作若已獲准參考案例，依[旗艦案例](references/flagships.md)用 [flagships.mjs](scripts/flagships.mjs) 查詢。對到實際元件，驗證原站與反例。全自動重構由既有入口依原站辨識。只查到摘要時不可聲稱套用或驗收。
 
 當使用者要求參考案例或專案已明確啟用時，讀[案例查詢](references/cases.md)，用 [cases.mjs](scripts/cases.mjs) 從新增或改版任務提取動作，排除不符裝置及禁用項目。查詢前先去識別。明示略過、規則足夠、整理設計時直接跳過。修復或只讀審查只在獲准比較時使用。
 

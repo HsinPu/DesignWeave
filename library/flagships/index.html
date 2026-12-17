@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>旗艦工作區 · DesignWeave</title>
+<link rel="stylesheet" href="gallery.css">
+<script defer src="catalog.js"></script>
+<script defer src="gallery.js"></script>
+</head>
+<body>
+<header><a href="index.html"><svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><path d="m3 8 15 10L33 8M3 17l15 10 15-10M3 26l15 10 15-10M3 3l15 10L33 3" fill="none" stroke="currentColor" stroke-width="3"/></svg>DesignWeave</a><span>旗艦圖庫 <b aria-hidden="true">/</b> FIELD EDITION</span></header>
+<main>
+<div class="intro"><div><p id="count"></p><h1>旗艦工作區</h1></div>
+<label>搜尋產品與操作 <input type="search" id="search" placeholder="例如 GPU、批次、timeline" autocomplete="off"></label></div>
+<nav id="series" aria-label="產品"></nav>
+<p role="status" id="empty" hidden>找不到相符的案例。<button id="clear">清除搜尋</button></p>
+<section id="details" aria-label="案例內容"></section>
+<noscript>請開啟 JavaScript 查看本機案例。</noscript>
+</main>
+<footer><span>合成資料 · 可離線操作 · 不連接正式服務</span><span>在「示範工作區」可切換角色、情境與重設進度。</span></footer>
+<dialog aria-label="原圖"><form method="dialog"><button aria-label="關閉原圖">關閉　×</button></form><div id="full"></div></dialog>
+</body>
+</html>

@@ -22,3 +22,7 @@
 [逐站重播](legacy.json)共 81 站，104 個案例在 390 和 1440 各核對原頁及副本的導覽、控制項和既有逐步斷言，共 208 組。70 站通過 `readTree`。另 6 站有動態路由或匯入訊號，5 站含非 HTML 的位置，共 brine、cutline、drift、flowkit、forma、inbox、mixroom、night-wave、orbital、sprout、stockroom。這 11 站只作操作參考。所有站的 QA 和寫回欄位均維持未驗，不以本次等價比較取代。
 
 `node --test tests/flagship-*.test.mjs` 涵蓋欄位和檔案限制、撤回、鍵盤選單、身分、取消延遲工作、重設、重整及無法儲存時的行為。
+
+## G2 Northgrid 多機監控
+
+使用 `node benchmarks/flagships/replay.mjs ops --shots` 重播。已核對三種尺寸、明暗兩種主題共 60 組檢視、30 組操作，另 5 個故障均在預期的結果斷言失敗。`node benchmarks/flagships/transfer.mjs` 在合成渲染站核對同數值不同卡、未選項與說明頁，再逆序復原。偵測到的四組資訊在開發測試由 188–189 px 收至 25 px。這是特定字體、環境與輸入的紀錄。

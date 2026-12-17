@@ -12,7 +12,7 @@ export function requireValue(ok,what='data'){
   if(!ok)throw Error('Invalid flagship '+what)
 }
 export function fields(value,names,optional=''){
-  const keys=names.split(' '),all=new Set([...keys,...optional.split(' ').filter(Boolean)])
+  const keys=names.split(' ').filter(Boolean),all=new Set([...keys,...optional.split(' ').filter(Boolean)])
   requireValue(value&&Object.getPrototypeOf(value)===Object.prototype&&keys.every(key=>Object.hasOwn(value,key))&&
     Object.keys(value).every(key=>all.has(key)),'fields')
 }
@@ -62,7 +62,7 @@ export function compile(products,version,revoked=[]){
     const path='flagship-'+id+'.json'
     requireValue(!Object.hasOwn(files,path)&&!revoked.includes(id+'@'+revision),'duplicate or revoked product')
     files[path]=json(data)
-    entries.push({id,title,terms,version:revision,actions:patterns.map(p=>({id:p.id,flow:p.flow,terms:p.terms,devices:p.devices}))})
+    entries.push({id,title,terms,version:revision,actions:patterns.map(p=>({id:p.id,flow:p.flow,terms:p.terms,devices:p.devices,requires:p.requires}))})
   }
   const index=json({schemaVersion:1,version,entries,revoked})
   requireValue(Buffer.byteLength(index)<=65536,'index budget')
@@ -80,7 +80,7 @@ export async function readChecked(path,hash,max=65536){
   return bytes
 }
 export async function loadData(base,name,hash){
-  requireValue(/^flagship-(?:index|lock|ops|admin|work|cut|ai)\.json$/.test(name),'filename')
+  requireValue(/^flagship-(?:index|lock|pack|ops|admin|work|cut|ai)\.json$/.test(name),'filename')
   const data=await readChecked(resolve(base,name),hash)
   return JSON.parse(new TextDecoder('utf8',{fatal:true}).decode(data))
 }

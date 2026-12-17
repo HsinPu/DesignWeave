@@ -136,7 +136,7 @@ export async function restoreAuto(work,options={}){
   work=await realpath(await directory(work))
   const scope=await readJSON(join(work,'scope.json'))
   const qa=join(work,'qa'),plan=await readJSON(join(qa,'plan.json'))
-  const ctx={root,work,interactions:scope.interactions,delegated:scope.delegated,red:join(work,'redesign'),qa,plan,qaRoot:plan.check.origin?join(work,'build'):root,
+  const ctx={root,work,guidance:scope.guidance,flagship:scope.flagship,interactions:scope.interactions,delegated:scope.delegated,red:join(work,'redesign'),qa,plan,qaRoot:plan.check.origin?join(work,'build'):root,
     toolchain:resolve(options.toolchain||root),driverRoot:resolve(options.driverRoot||root),servers:[],
     access:{id:scope.id,close(){},async check(op){
       ensure(op==='restore'&&options.write===true&&(!options.allowed||await options.allowed({op,root,id:scope.id})===true),

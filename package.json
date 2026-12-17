@@ -1,6 +1,6 @@
 {
   "name": "designweave",
-  "version": "1.67.0",
+  "version": "1.68.0",
   "private": true,
   "type": "module",
   "description": "Frontend design skill and reproducible browser checks",
@@ -9,6 +9,9 @@
   },
   "scripts": {
     "test": "node --test --test-concurrency=6 tests/*.test.mjs",
+    "build:flagships": "node tools/flagship-build.mjs && python tools/flagship_pack.py",
+    "check:flagships": "node tools/flagship-build.mjs && python tools/flagship_pack.py --verify",
+    "test:flagships": "node benchmarks/flagships/replay.mjs",
     "test:auto-faults": "node --test tests/auto-faults.mjs",
     "demo:auto": "node benchmarks/auto/demo.mjs",
     "demo:qa": "node benchmarks/qa/demo.mjs",

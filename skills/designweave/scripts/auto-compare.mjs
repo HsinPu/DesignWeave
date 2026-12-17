@@ -1,3 +1,4 @@
+import {assessDomain} from './flagship-adopt.mjs'
 import {join} from 'node:path'
 import {digest,ensure} from './spec-model.mjs'
 import {snapshot} from './qa-plan.mjs'
@@ -11,11 +12,14 @@ import {readScreen} from './auto-review.mjs'
 import {fence} from './auto-source.mjs'
 
 function metrics(ctx,item){
-  const gaps=ctx.goals.filter(({i,key,min,max})=>{
+  const gaps=ctx.goals.filter(({i,key,min,max,domain})=>{
+    if(domain)return false
     const value=item.rows[i].metrics[key]
     return !Number.isFinite(value)||value<(min??0)||value>(max??Infinity)
   })
-  return {gaps,labels:item.intact}
+  const domain=assessDomain(ctx,item.rows)
+  ensure(digest(domain)===digest(item.domain),'Changed domain measurements')
+  return {gaps:[...gaps,...domain.gaps],labels:item.intact&&!domain.result?.invalid}
 }
 export function rankRepairs(a,b){
   return a.gaps.length-b.gaps.length||a.major-b.major||
@@ -60,6 +64,7 @@ async function assess(ctx,s,item,parent){
   if(parent&&regression(parent.decision,decision))item.repairable=item.qualified=false
   await append(s,{kind:'assessment',name:item.name,direction:item.id,parent:item.parent,
     qualified:item.qualified,score:decision.score,remaining:item.gaps.length,receipt:event.receipt,
+    ...ctx.flagship?{domain:digest([ctx.flagship,item.domain])}:{},
     layout:item.layout,changes:item.changes,better,labels:item.labels})
   ctx.attempts.push(item)
   return {better}

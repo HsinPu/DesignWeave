@@ -111,8 +111,15 @@ export async function deliver(ctx,pick,outcome){
   const facts=[['納入頁面',ctx.plan.routes.length],['修正輪次',cost.rounds+' / '+state.limits.rounds],
     ['原站複驗測點',outcome.verified?.points??'未驗證'],['複驗 QA 分數',numeric(outcome.verified?.score)]]
   const notes=outcome.reason||'已在原站重播全部列入的操作並核對載入版本。'
-  const scope=chosen?`<p>選定 ${esc(chosen.name)}。排除功能退步、證據不足和未達標的版本後，依覆蓋率、分數、較少的變更檔數及案號排序。</p>
+  const scope=chosen?`<p>選定 ${esc(chosen.name)}。排除功能退步、證據不足和未達標的版本後，依覆蓋率、分數、已登記的領域改善、較少的變更檔數及案號排序。</p>
 <p>取捨　${esc(chosen.design.tradeoff)}</p>`:''
+  const trace=ctx.flagship?`<section><h2>旗艦案例與元件量測</h2>
+<p>讀取文字做法。數字為該組資訊從頂端到下緣的高度，另檢查間隔、可讀性與遮擋。最終狀態以本次套用與複驗結果為準。</p>
+${ctx.flagship.targets.map((t,i)=>{
+    const result=chosen?.domain?.result?.list[i]
+    return `<p><b>${esc(t.check)} · ${esc(t.pattern)}</b>　${esc(t.route)}　${t.width}px　${esc(t.file)}<br>
+      ${t.before.height}px → ${result?result.after.height+'px':'尚無採用量測'}　${result?.improved?'原版未達，候選已改善':t.before.passed?'保護原有條件':'未證明改善'}</p>`
+  }).join('')}</section>`:''
   const html=`<!doctype html>
 <html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file:">
@@ -120,7 +127,7 @@ export async function deliver(ctx,pick,outcome){
 <header><div><small>DESIGNWEAVE　/　全自動重構 · 本機驗收紀錄</small>
 <h1>${esc(head)}</h1><p>${esc(notes)}</p><nav aria-label="本次驗收">${nav.join('')}</nav></div></header>
 <main><dl>${facts.map(([key,v])=>'<div><dt>'+key+'</dt><dd>'+v+'</dd></div>').join('')}</dl>
-<section><h2>選案與修正</h2><div class="history">${(ctx.attempts||[]).map(r=>direction(r,chosen)).join('')}</div>${scope}</section>
+<section><h2>選案與修正</h2><div class="history">${(ctx.attempts||[]).map(r=>direction(r,chosen)).join('')}</div>${scope}</section>${trace}
 ${compare?'<section><h2>同一頁面，改版前後</h2>'+compare+'</section>':''}
 <section><h2>驗收範圍</h2><div class="detail">
 <p>頁面　${list(ctx.plan.routes)}</p><p>視窗　${list(ctx.plan.check.sizes.map(a=>a.join(' × ')))}</p>
@@ -140,6 +147,7 @@ ${compare?'<section><h2>同一頁面，改版前後</h2>'+compare+'</section>':'
 <code>${esc(ctx.work)}</code></div></section></main>
 <footer>${esc(new Date().toISOString())} · 本次執行的快照。後續改動或復原結果另行記錄。可能含私有畫面，請勿公開。</footer></html>`
   const data={schemaVersion:1,id:ctx.access.id,at:new Date().toISOString(),...outcome,choice:chosen?.id,
+    ...ctx.flagship?{adoption:ctx.flagship,evaluations:(ctx.attempts||[]).map(i=>({name:i.name,domain:i.domain,changes:i.changes}))}:{},
     version:chosen?.name,files:chosen?.design.files||[],attempts:(ctx.attempts||[]).map(i=>({
       name:i.name,parent:i.parent,qualified:i.qualified,score:i.decision.score,receipt:i.receipt})),
     routes:ctx.plan.routes,sizes:ctx.plan.check.sizes,usage:cost,limits:state.limits,elapsedMs:Date.now()-ctx.started,

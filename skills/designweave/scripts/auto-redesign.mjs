@@ -36,7 +36,7 @@ export async function runAuto(options={}){
   try{
     let report,reportError
     try{report=await deliver(ctx,pick,outcome)}catch(error){reportError=error.message}
-    return {...outcome,choice:pick?.item.id,version:pick?.item.name,work:ctx.work,report,reportError,
+    return {...outcome,...ctx.flagship?{patterns:ctx.flagship.use.map(p=>p.pattern)}:{},choice:pick?.item.id,version:pick?.item.name,work:ctx.work,report,reportError,
       files:outcome.status==='applied'?pick.item.design.files:outcome.remaining||[],
       routes:ctx.plan.routes,rounds:ctx.attempts?.filter(i=>i.parent).length??0}
   }finally{await dispose(ctx)}

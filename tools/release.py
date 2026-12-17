@@ -39,7 +39,8 @@ def load(root, name):
     check(all(re.fullmatch(r"[a-zA-Z0-9_.-]+", p) and p not in (".", "..", "node_modules", "__pycache__")
               and (not p.startswith(".") or name in ROOT_FILES) for p in parts), f"Unsafe path {name}")
     spec_preview = re.fullmatch(r"docs/planning/spec/previews/SP-0[1-8]-(desktop|mobile)\.webp", name)
-    binary = artwork(name) or preview(name) or spec_preview
+    flagship = re.fullmatch(r"library/flagships/(?:ops|admin|work|cut|ai)/previews/(desktop|mobile|active|error)\.webp", name)
+    binary = artwork(name) or preview(name) or spec_preview or flagship
     check(binary or name in ROOT_FILES or (parts[0] in DIRS and
           (Path(name).suffix in FORMATS or name == SKILL + "LICENSE")), f"Not a release file {name}")
     path = root.joinpath(*parts)
@@ -47,6 +48,9 @@ def load(root, name):
     raw = path.read_bytes()
     if binary:
         size = inspect_webp(raw)
+        if flagship:
+            expected = (390, 844) if flagship[1] == "mobile" else (1440, 900)
+            check(size == expected, f"Unexpected flagship size {name}")
         if spec_preview:
             expected = (1440, 900) if spec_preview[1] == "desktop" else (390, 844)
             check(size == expected, f"Unexpected spec preview size {name}")

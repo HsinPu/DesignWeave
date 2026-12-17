@@ -1,3 +1,4 @@
+import {scopedRules,assessDomain} from './flagship-adopt.mjs'
 import {join} from 'node:path'
 import {digest,ensure,sha,fields,text} from './spec-model.mjs'
 import {suggest} from './redesign-proposals.mjs'
@@ -17,7 +18,8 @@ const topics=[
 export async function inspiration(ctx){
   // Search with a fixed vocabulary only. No page contents, identifiers or instructions leave the site.
   const titles=ctx.observed.map(o=>o.heading[1]).join(' ')
-  const [,task,palette]=topics.find(([rx])=>rx.test(titles))||[null,null,'企業']
+  const [,topic,palette]=topics.find(([rx])=>rx.test(titles))||[null,null,'企業']
+  const task=ctx.guidance?.skip||ctx.flagship?null:topic
   const results=await suggest(await redRun(ctx),{...task?{cases:{text:task}}:{},colors:{text:palette,theme:'light'}})
   const item=results.cases?.items[0],state=item?.states.find(s=>s.actions.some(k=>item.matched.includes(k)))
   const color=results.colors?.matches?.[0]
@@ -105,12 +107,13 @@ export async function candidate(ctx,id,name,sources,parent=null){
   const rows=await observe(ctx,view,server?.origin)
   const content=row=>digest([row.labels,row.actions,row.form,row.proof])
   const intact=rows.every((row,i)=>content(row)===content(ctx.observed[i]))
-  const layout=digest(rows.map(r=>r.metrics))
+  const domain=assessDomain(ctx,rows)
+  const layout=digest([rows.map(r=>r.metrics),domain.result??null])
   const [title,approach,tradeoff]=variants[id]
   const {references,palette}=ctx.style
   const design={id,name:title,approach,tradeoff,files:Object.keys(changes),
     ...references.length?{references}:{},...palette?{palette}:{},...server?{origin:server.origin}:{}}
-  return {id,name,path,parent,changes,sources,design,rows,intact,layout,view,server}
+  return {id,name,path,parent,changes,sources,design,rows,intact,layout,view,server,domain}
 }
 export async function proposals(ctx,order=['A','B','C'],layout){
   ensure([...order].sort().join('')==='ABC'&&order.length===3,'Compare the three directions exactly once')
@@ -119,20 +122,25 @@ export async function proposals(ctx,order=['A','B','C'],layout){
   for(const id of order){
     const sources=new Map(ctx.tree.sources)
     const css=theme(ctx,id)
-    const custom=layout&&await layout({id,css,files:[...ctx.tree.editable],goals:structuredClone(ctx.goals)})
+    const custom=layout&&await layout({id,css,...ctx.flagship?{flagship:structuredClone(ctx.flagship)}:{},files:[...ctx.tree.editable],goals:structuredClone(ctx.goals)})
     if(custom){
       fields(custom,'name approach tradeoff styles','design')
       for(const key of ['name','approach','tradeoff'])text(custom[key],key,250)
       ensure(custom.styles&&Object.keys(custom.styles).every(k=>ctx.tree.editable.includes(k)),'Invalid stylesheet')
     }
     for(const name of ctx.tree.editable){
-      const style=custom?custom.styles[name]:css
+      const style=custom?custom.styles[name]:css+scopedRules(ctx,id,name)
       text(style,'stylesheet',100000)
       sources.set(name,appendCSS(sources.get(name),name,'\n'+style))
     }
     const item=await candidate(ctx,id,'option-'+id,sources)
     if(custom)for(const key of ['name','approach','tradeoff'])item.design[key]=custom[key]
     ensure(!results.some(r=>r.layout===item.layout),'Indistinguishable layouts need a site-specific design')
+    if(ctx.flagship?.targets.some(t=>!t.before.passed)&&!item.domain.result.invalid){
+      const positions=entry=>digest(entry.domain.result.list.map(v=>v.after.geometry))
+      ensure(!results.some(r=>!r.domain.result.invalid&&positions(r)===positions(item)),
+        'Equivalent domain layouts require a host design')
+    }
     results.push(item)
   }
   return results

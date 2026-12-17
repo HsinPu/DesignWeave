@@ -1,3 +1,4 @@
+import {evidence,currentCatalog} from './flagship-adopt.mjs'
 import {randomUUID} from 'node:crypto'
 import {open,unlink} from 'node:fs/promises'
 import {join} from 'node:path'
@@ -42,7 +43,11 @@ export async function verifyLive(ctx,changes,reference,phase,deadline){
   const root=compiled?join(folder,'site'):ctx.root
   if(compiled)await copyInputs(root,view.assets)
   const live=compiled?await serve(ctx,view):null
-  const interactions=interactionSummary(await observe(ctx,view,live?.origin,phase))
+  const rows=await observe(ctx,view,live?.origin,phase)
+  const interactions=interactionSummary(rows)
+  const domain=evidence(ctx.flagship,rows)
+  if(domain)ensure(!domain.invalid&&digest(domain)===digest(phase==='restore'?ctx.flagship.initial:ctx.expectedDomain),
+    'Live domain evidence changed')
   ensure(digest(interactions)===digest(ctx.interactions),'Live controls or links changed')
   const run=await measure(ctx.plan,{root,driverRoot:ctx.driverRoot,out:join(folder,'qa'),
     baseline:phase==='apply'?base:undefined,origin:live?.origin,deadline})
@@ -54,7 +59,7 @@ export async function verifyLive(ctx,changes,reference,phase,deadline){
   const actual=decide(run,pairs)
   if(phase==='apply')ensure(actual.exit===0,'The applied version failed its final QA')
   await fence(ctx,changes)
-  return {phase,stamp,interactions,...pairs.length?{visual:digest(pairs)}:{},receipt:run.receipt.id,reference:reference.receipt.id,score:actual.score,
+  return {phase,stamp,interactions,...domain?{domain}:{},...pairs.length?{visual:digest(pairs)}:{},receipt:run.receipt.id,reference:reference.receipt.id,score:actual.score,
     coverage:actual.coverage,points:run.records.length,status:'matched',root,folder}
 }
 async function permission(ctx,selection,changes){
@@ -70,6 +75,12 @@ async function permission(ctx,selection,changes){
     scope.id===binding.automatic&&scope.runtime===binding.runtime&&scope.plan===binding.plan&&
     scope.claim===binding.claim&&scope.source===binding.source&&digest(scope.files)===digest(ctx.plan.writable),
     'Changed recovery scope')
+  if(binding.adoption||ctx.flagship||scope.flagship){
+    ensure(binding.adoption===digest([scope.flagship,scope.guidance])&&binding.adoption===digest([ctx.flagship,ctx.guidance])&&
+      digest(selection.item.domain.result)===digest(binding.domain),'Changed domain authority')
+    await currentCatalog(ctx.flagship)
+    ctx.expectedDomain=binding.domain
+  }
   await ctx.access.permit(hash)
   await fence(ctx,changes)
 }
