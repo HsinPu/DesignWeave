@@ -30,3 +30,7 @@
 ## G3 Ledgerly 企業後台
 
 `node benchmarks/flagships/replay.mjs admin --shots` 通過三尺寸和雙主題的 60 組檢視與 30 組操作。5 個故障在指定斷言被識別。實際下載後解析 CSV。`node --test tests/flagship-admin.test.mjs` 另以原生 HTML 和已編譯的 React 表格各做三個候選，檢查金額欄、相同金額的不同主鍵、操作數與來源未改。此項測候選，未寫回表格站。
+
+## G4 Orbitlane 專案看板
+
+`node benchmarks/flagships/replay.mjs work --shots` 通過 60 組檢視、30 組操作及 5 個故障。桌機和平板以滑鼠拖放，重設後以鍵盤重新移動。每次重設會回到原生主題，因此重設後須重新套用測試外觀。`node --test tests/flagship-work.test.mjs` 另在 Chromium 觸控模擬環境點按移動，核對欄位切換、同一主鍵及焦點。
