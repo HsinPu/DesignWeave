@@ -1,5 +1,11 @@
 # 研究與決策紀錄
 
+## 2026-12-17
+
+- [重構的提案](skills/designweave/references/redesign.md)是並列方案。[QA 的試改](skills/designweave/scripts/qa-repair.mjs)每次會消耗一輪並與前一版對照。將三案依序當成試改會耗盡預設輪次，也混淆各案的比較基準。
+- [固定回應測試](benchmarks/qa/README.md)只能量首次請求是否帶入 Skill 正文。自然語句是否讓助手主動選讀、是否正確理解授權、能否在網站完成任務，是三項不同的證據。
+- [QA 分批套用](skills/designweave/scripts/qa-apply.mjs)失敗時只撤回當批。核對原站是否完整復原，還要逐一檢查之前已成功的批次及重建後的狀態。
+
 ## 2026-12-16
 
 - [Design QA 對照](benchmarks/qa/README.md)分開看操作結果、量測與看圖。第一批盲測混淆了「標示確實缺少」與「圖看不清」，改用兩種回覆並換題後再驗。複雜背景的局部取樣仍要人工核對，不足以代表全部文字。

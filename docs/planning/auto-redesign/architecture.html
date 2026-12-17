@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同一份驗收條件，從原版用到寫回 · DesignWeave 全自動重構規劃</title>
+<meta name="description" content="先固定原站能做什麼，再比較候選網站。每次寫入都要能追溯到同一次請求、同一組測試和實際驗過的檔案。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="auto.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="全自動重構規劃"><a href="index.html"><span>01</span>一句話啟動</a>
+<a href="architecture.html" aria-current="page"><span>02</span>架構與流程</a>
+<a href="rules.html"><span>03</span>選案與驗收</a>
+<a href="roadmap.html"><span>04</span>開發與測試</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#entry">短句如何交給現有 Skill</a>
+<a href="#scope">先把範圍和基準定下來</a>
+<a href="#contract">重構與 QA 共用哪些資料</a>
+<a href="#apply">哪一步才會改動原站</a>
+<a href="#recovery">中斷和跨批還原</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header>
+<div class="meta"><span>02 / 04　AUTO REDESIGN</span><time datetime="2026-12-17">2026.12.17</time></div>
+<h1><span>同一份驗收條件，</span><span>從原版用到寫回</span></h1>
+<p class="intro">先固定原站能做什麼，再比較候選網站。每次寫入都要能追溯到同一次請求、同一組測試和實際驗過的檔案。</p>
+<div class="status"><b>A0–A9 · 規劃中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#entry">短句如何交給現有 Skill</a>
+<a href="#scope">先把範圍和基準定下來</a>
+<a href="#contract">重構與 QA 共用哪些資料</a>
+<a href="#apply">哪一步才會改動原站</a>
+<a href="#recovery">中斷和跨批還原</a></nav></details>
+<section id="entry">
+<h2><span>02.1</span>短句如何交給現有 Skill</h2>
+<figure>
+<figcaption>一次請求的三個執行區域</figcaption>
+<ol class="flow"><li><b>專案唯讀盤點</b><span>確認網站、授權、保護條件和可重現基準。</span></li>
+<li><b>隔離區實作</b><span>三個副本共用測試計畫。只有合格版本能取得寫回資格。</span></li>
+<li><b>本機原站</b><span>每批先核對，再寫入、重建和重驗。失敗沿批次反向還原。</span></li></ol>
+</figure>
+<p>沿用 <a href="../../../skills/designweave/SKILL.md">DesignWeave</a>。讓宿主助手負責理解任務、製作副本和實際操作，讓腳本負責驗證條件、記錄證據與限制寫入。下列新增名稱都是提案，使用者不必自行建立檔案或執行命令。</p>
+<table>
+<thead><tr><th scope="col">位置</th><th scope="col">現有能力</th><th scope="col">預計補上</th></tr></thead>
+<tbody>
+<tr><th scope="row">載入 Skill</th><td data-label="現有能力">宿主根據名稱與描述決定是否讀取正文。</td><td data-label="預計補上">在描述和入口加入明確的全自動重構意圖，另設短篇 <code>references/auto-redesign.md</code>。分開驗證中文觸發與載入後的分流。</td></tr>
+<tr><th scope="row">任務協調</th><td data-label="現有能力"><a href="../../../skills/designweave/references/redesign.md">重構</a>及<a href="../../../skills/designweave/references/qa.md">設計品質檢查</a>各有計畫和執行紀錄。</td><td data-label="預計補上">新增 <code>scripts/auto-redesign.mjs</code> 串接兩份紀錄，追蹤下一個動作、可用資源和停止原因。只接受已登記的執行結果。</td></tr>
+<tr><th scope="row">設計與修正</th><td data-label="現有能力">案例、配色、設計規範與 QA 可提供約束和量測。</td><td data-label="預計補上">助手依證據製作三案，在同一基準下分開評估。候選和修正有不同的版本識別。禁止直接修改原站試錯。</td></tr>
+<tr><th scope="row">寫回與驗收</th><td data-label="現有能力"><a href="../../../skills/designweave/scripts/qa-apply.mjs">QA 的 batch</a> 核對選案和檔案，再交由重構流程寫回並驗證這一批。</td><td data-label="預計補上">增設寫入前檢查、可信重建、每批複驗、整站最終複驗與跨批還原。重構模組維持唯一寫入者。</td></tr>
+</tbody>
+</table>
+</section>
+<section id="scope">
+<h2><span>02.2</span>先把範圍和基準定下來</h2>
+<ol class="steps">
+<li><h3>從這一次的請求確定對象</h3><p>先看使用者指定的路徑，再看當前專案的入口、工作區與啟動方式。只選唯一能確認的網站。把「先看」、「不要改」與禁止變更的頁面列為限制。資料檔中的命令不具有授權效力。</p></li>
+<li><h3>建立整站清單</h3><p>讀取專案規範、DESIGN.md、路由表、導覽、元件引用和測試。逐一對應角色、樣本資料、動態參數、裝置、主題及正常、空白、載入、失敗等適用狀態。共用元件的其他使用頁也要列入。</p></li>
+<li><h3>決定需要保留與改善的行為</h3><p>以原有操作和資料結果寫成保護條件，先定義至少一個可驗證的改善目標。缺少測試時，助手先在隔離區建立可重播的流程與合成資料，用原版核實預期結果。例如顯示完整主機名稱、避免按錯列。沒有明示偏好時，以現有品牌和最重要的可重現問題為準。</p></li>
+<li><h3>確認測試能抓到錯誤</h3><p>用可重置的本機資料重播原版與未改副本，對照畫面、請求和結果，再故意操作另一筆確認測試確實失敗。記下原有缺陷。若主流程本身無法建立可信基準，就停在診斷。</p></li>
+<li><h3>保留接下來需要的資源</h3><p>檢查專案測試、瀏覽器、建置、可用空間、備份及還原能力。先估算三案、複驗與失敗回復的成本。環境不具備時，提供缺少的條件，不自行安裝套件、連正式資料或更改主機設定。</p></li>
+</ol><p class="note">允許無關的本機修改留在原處。遇到待寫檔有不明編輯、連結越界、另一個程序寫入或無法保留使用者工作時，先停止寫入並標出衝突。備份以任務開始時的實際檔案為準。</p>
+</section>
+<section id="contract">
+<h2><span>02.3</span>重構與 QA 共用哪些資料</h2>
+<table>
+<thead><tr><th scope="col">紀錄</th><th scope="col">需要綁定的內容</th><th scope="col">禁止混用</th></tr></thead>
+<tbody>
+<tr><th scope="row">本次授權</th><td data-label="需要綁定的內容">新增獨立的任務紀錄，保存本次請求識別、目標根目錄、允許代選與驗收後寫入的依據、限制、有效狀態及還原範圍。</td><td data-label="禁止混用">每次真正寫入前重讀有效限制。無法確認來源、已取消或已結束的授權失效。選案雜湊和自填欄位都不能授權。</td></tr>
+<tr><th scope="row">重構請求</th><td data-label="需要綁定的內容">沿用第 1 版 brief。執行時用 <code>mode=implement</code>、<code>chooser=assistant</code>、<code>directions=compare</code>。助手填妥目標、角色、檔案、保留條件、環境及復原方式。</td><td data-label="禁止混用">不把 auto 當成舊格式的新 mode。只看預覽就用 preview，僅檢查就用 audit。先規劃不建立執行紀錄。</td></tr>
+<tr><th scope="row">測試計畫</th><td data-label="需要綁定的內容">重構依序建立 scope、init、guard、baseline。QA 計畫用相同的 check、角色、測試資料、尺寸、語系、固定時間、瀏覽器版本及來源內容。</td><td data-label="禁止混用">原站雜湊、保護流程或 QA 規則版本不一致就停。實作時重構 files 與 QA writable 採同一授權清單，候選變更不得超出清單。預覽和只讀檢查的 QA 計畫不含 writable。</td></tr>
+<tr><th scope="row">三案與修正</th><td data-label="需要綁定的內容">登記每案的來源摘要、提案編號、父版本、變更原因、實測結果、看圖紀錄和資源使用。依<a href="rules.html#compare">同基準比較</a>選定最終版本。</td><td data-label="禁止混用">保留失敗版本。修正另存新版本，同步重建最終的 propose 方案組與 QA 證據。任何一方都不可驗舊版、套新版。</td></tr>
+<tr><th scope="row">決定與規格</th><td data-label="需要綁定的內容">QA 凍結合格候選，重構 select 記錄 <code>by=assistant</code>、理由、<code>scope=site</code> 和批次。連到 SP-07 的流程、介面、需求及驗收項。</td><td data-label="禁止混用">核對選案、提案組、候選檔及原站基準。整站不可留下未分配的路由。排除項須有既定依據，不能把失敗頁改成例外。</td></tr>
+</tbody>
+</table><p>紀錄、原始碼副本、畫面與逐檔備份留在原站和公開目錄之外，分次存放。報告使用代號與相對位置，排除憑證、個資與未遮蔽的敏感內容。只在本機可控測試環境使用合成資料。</p>
+</section>
+<section id="apply">
+<h2><span>02.4</span>哪一步才會改動原站</h2>
+<ol class="steps">
+<li><h3>先核對整份差異</h3><p>核實<a href="rules.html#accept">全部放行條件</a>與可用還原預算，先預覽差異，再取得專案寫入鎖並重新核對來源。排除測試、建置輸出、快取、設定和未授權檔案。每個變更檔、流程只歸一批，每批都能獨立驗收。</p></li>
+<li><h3>依相依性套用</h3><p>先做影響面最小、可獨立驗證的一批。共用元件要核對所有使用頁。協調程式只在條件成立時，將明確寫入旗標交給 QA batch 和重構編輯器。禁止另走一般 QA 的直接套用流程。</p></li>
+<li><h3>在實際載入的版本重播</h3><p>靜態站核對載入檔。編譯型站點先在獨立本機埠建立候選，記錄來源與產物對應。新增重建步驟，讓寫入、還原後都在驗證之前完成重建、啟動、就緒和版本核對。拒絕舊快取或錯誤埠。</p></li>
+<li><h3>每批通過才前進</h3><p>每批重播整份保護流程，核對 SP-07、必要覆核、受影響頁面與專案檢查。只比對該批預期狀態，尚未套用的批次維持原樣。最後在原站重跑完整 Design QA、專案測試及改善目標，核對最終差異與獲選副本一致。</p></li>
+</ol><p class="note">現有 batch 會在編輯後直接驗證。必須先補上重建時機與整站驗收，才能將編譯型網站納入支援。無法重建或核對版本時，停在寫入之前。</p>
+</section>
+<section id="recovery">
+<h2><span>02.5</span>中斷和跨批還原</h2>
+<table>
+<thead><tr><th scope="col">發生的位置</th><th scope="col">接下來怎麼做</th><th scope="col">交付狀態</th></tr></thead>
+<tbody>
+<tr><th scope="row">寫入前失敗</th><td data-label="接下來怎麼做">保留副本與缺漏。預覽結束、沒有合格案、來源改變或授權撤銷，都不開始寫原站。</td><td data-label="交付狀態">原站未改。明列缺少的證據或要解決的衝突。</td></tr>
+<tr><th scope="row">寫入中斷</th><td data-label="接下來怎麼做">逐檔操作前先記錄預期前後雜湊與備份位置。確認原程序已結束，再用 recover 核對未完成的操作，重新讀取每批現況。</td><td data-label="交付狀態">未確認前標示待復原。重啟不得重複寫檔、跳過驗收或重設修正額度。</td></tr>
+<tr><th scope="row">某批或最終驗收失敗</th><td data-label="接下來怎麼做">阻止後續批次。先查本批是否已由原有機制撤回。依相依關係反向 undo 本次仍套用的批次，逐一重建並核實，最後重播原先的基準與保護流程。</td><td data-label="交付狀態">所有檔案和原有行為均符合基準，才標示已還原。原有的缺陷仍列為原有問題。</td></tr>
+<tr><th scope="row">還原時來源不同</th><td data-label="接下來怎麼做">遇到第三方修改不覆蓋。停止相依的復原操作，保留備份、已完成與待處理清單，只處理可證明安全且獲授權的部分。</td><td data-label="交付狀態">列出殘留差異及復原方法，標示部分還原或還原未驗證。禁止整庫重設。</td></tr>
+<tr><th scope="row">使用者中途停止</th><td data-label="接下來怎麼做">立即停下新增修改。若已寫入，依仍有效的復原授權處理。若要求停止一切寫入，連還原也暫停並回報現況。</td><td data-label="交付狀態">取消的任務不能自動續寫。新的改版請求從新基準開始。</td></tr>
+</tbody>
+</table><p>同一次執行因故障恢復時，只能沿用已驗明的請求和進度。無法證明授權仍有效就不續寫。只要改選、改規則或來源變動，都要重新建立可比較的紀錄。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="rules.html">選案與驗收 →</a></footer>
+</main>
+</body>
+</html>

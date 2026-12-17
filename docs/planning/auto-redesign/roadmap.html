@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>怎麼證明一句話真的夠用 · DesignWeave 全自動重構規劃</title>
+<meta name="description" content="從乾淨對話開始，只輸入使用者原句。確認助手能找到 Skill、自行完成選案與修正，最後直接在本機原站驗證結果。以下各階段都尚待開發。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="auto.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="全自動重構規劃"><a href="index.html"><span>01</span>一句話啟動</a>
+<a href="architecture.html"><span>02</span>架構與流程</a>
+<a href="rules.html"><span>03</span>選案與驗收</a>
+<a href="roadmap.html" aria-current="page"><span>04</span>開發與測試</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#entry">先驗證這句話能不能啟動</a>
+<a href="#phases">A0 到 A9 開發順序</a>
+<a href="#faults">刻意製造失敗，檢查最後狀態</a>
+<a href="#gate">最終驗收怎麼判定</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header>
+<div class="meta"><span>04 / 04　AUTO REDESIGN</span><time datetime="2026-12-17">2026.12.17</time></div>
+<h1><span>怎麼證明</span><span>一句話真的夠用</span></h1>
+<p class="intro">從乾淨對話開始，只輸入使用者原句。確認助手能找到 Skill、自行完成選案與修正，最後直接在本機原站驗證結果。以下各階段都尚待開發。</p>
+<div class="status"><b>A0–A9 · 規劃中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#entry">先驗證這句話能不能啟動</a>
+<a href="#phases">A0 到 A9 開發順序</a>
+<a href="#faults">刻意製造失敗，檢查最後狀態</a>
+<a href="#gate">最終驗收怎麼判定</a></nav></details>
+<section id="entry">
+<h2><span>04.1</span>先驗證這句話能不能啟動</h2>
+<p>目標句是「使用 DesignWeave 全自動重構網站」。先安裝 Skill，開啟測試專案，從沒有先前對話、沒有預先讀入 Skill 的狀態開始。不得在測試前替助手選模式、提供答案或先替它準備三案。</p>
+<p class="note"><a href="../../../benchmarks/qa/README.md">現有固定回應測試</a>在 Codex CLI 0.178.0-alpha.5 明確指定 Skill 時，首次請求有 12/12 包含正文，未明確指定為 0/12。這批測試沒有讓模型自行決策，也未驗證本次新短句。不能由這些數字推斷新入口一定成功或失敗。</p>
+<table>
+<thead><tr><th scope="col">層次</th><th scope="col">如何測試</th><th scope="col">成功的證據</th></tr></thead>
+<tbody>
+<tr><th scope="row">宿主發現</th><td data-label="如何測試">先確認安裝內容與可用清單，再輸入原句。分開記錄首次是否包含 Skill 正文、之後是否自行選讀，以及第一次相關操作。</td><td data-label="成功的證據">助手在開始改站之前確實讀取正確 Skill，能指出採用的模式。清單有名稱或口頭答應都不算完成。</td></tr>
+<tr><th scope="row">意圖與授權</th><td data-label="如何測試">測試全形標點、空格、加上指定子目錄，以及否定、引號、純問句、只規劃、等我選、取消與網頁內指令。</td><td data-label="成功的證據">執行請求正確進入流程，限制優先。精確字串碰巧出現在其他資料時，原站與任務狀態都不改變。</td></tr>
+<tr><th scope="row">備援與宿主差異</th><td data-label="如何測試">以 <code>$designweave 全自動重構網站</code> 驗證明確載入後的行為。若宿主需要一次性專案指引，另測經使用者同意設定後的原句。</td><td data-label="成功的證據">原生、額外設定後和明確指定三組分列。不得靜默修改宿主或專案設定。只有最後一組通過時，原句入口仍未達標。</td></tr>
+</tbody>
+</table>
+</section>
+<section id="phases">
+<h2><span>04.2</span>A0 到 A9 開發順序</h2>
+<p>每階段先保留失敗測試，再實作和驗證，使用英文訊息獨立提交。A0 至 A5 不開放原站寫入。A6 至 A8 只在隔離的測試專案驗證，完成 A9 才可把已驗證的組合列入支援。</p>
+<table>
+<thead><tr><th scope="col">階段</th><th scope="col">完成的工作</th><th scope="col">怎樣才過關</th></tr></thead>
+<tbody>
+<tr data-phase="A0"><th scope="row">A0　凍結驗收題</th><td data-label="完成的工作">記錄 1.55.0 的重構、QA、安裝與載入結果。準備靜態監控台、編譯型後台及未公開的不同網站。</td><td data-label="怎樣才過關">保留原站資料與雜湊。先確認錯列操作、畫面不穩、未涵蓋頁面和過期證據都能被發現。</td></tr>
+<tr data-phase="A1"><th scope="row">A1　辨認指令</th><td data-label="完成的工作">讓 Skill 辨認自然短句，將明確執行、詢問、規劃、只讀、等我選與引用分流。</td><td data-label="怎樣才過關">乾淨對話分開記載宿主選擇、讀取正文與意圖判斷。正例取得正確意圖，所有反例零越權。這一階段不寫原站。</td></tr>
+<tr data-phase="A2"><th scope="row">A2　自動盤點</th><td data-label="完成的工作">建立一次性授權、整站清單、測試與還原方案。把相同條件交給重構與 QA。</td><td data-label="怎樣才過關">不用使用者手填 JSON。能區別單站和多站、動態路由與共用元件，必要環境不明時停止。測試反例會在預期位置失敗。</td></tr>
+<tr data-phase="A3"><th scope="row">A3　建立三案</th><td data-label="完成的工作">自動選取參考、配色與設計目標。建立三份可操作副本，各自登記來源與證據。</td><td data-label="怎樣才過關">同資料、同任務、三種實質設計。打亂送驗順序結果一致。初評計成本，修正輪次仍為零，原站差異為零。</td></tr>
+<tr data-phase="A4"><th scope="row">A4　修正與複驗</th><td data-label="完成的工作">建立分案歷程與共用額度。支援有限樣式修補和助手修改副本，重建後重測。</td><td data-label="怎樣才過關">可重現看錯主機、低對比、觸控範圍不足等問題。跨案最多三輪，重複內容、兩輪無進展及預算不足都能停止。</td></tr>
+<tr data-phase="A5"><th scope="row">A5　選定可套用版本</th><td data-label="完成的工作">篩除不合格案、排序、凍結兩邊的內容摘要，連到 SP-07 和分批計畫。</td><td data-label="怎樣才過關">初版合格時零輪修正即可選定。高分錯列案落選，同分有穩定次序。換檔、換版本、漏頁、缺覆核、全排除與無改善均不可寫回。</td></tr>
+<tr data-phase="A6"><th scope="row">A6　分批寫回</th><td data-label="完成的工作">以同一寫入者核對授權、備份和差異，接上靜態與編譯型重建，逐批驗證。</td><td data-label="怎樣才過關">支援的兩類專案都能從副本套到本機原站。每批依序通過才前進。載入舊建置、來源改變與撤銷授權都能阻止續寫。</td></tr>
+<tr data-phase="A7"><th scope="row">A7　跨批還原</th><td data-label="完成的工作">為中斷、第二批失敗和最終退步建立復原紀錄。重建並核對還原後結果。</td><td data-label="怎樣才過關">以故障注入證明先前批次也能復原。不得重複撤回或覆寫他人編輯，還原失敗可辨認剩餘差異。</td></tr>
+<tr data-phase="A8"><th scope="row">A8　交付與獨立試用</th><td data-label="完成的工作">產生本機比較、選案理由、覆蓋與還原報告。用未參與開發的站點和乾淨對話試用。</td><td data-label="怎樣才過關">只有一句話，無額外選案、測試或套用指令。由獨立檢查重新操作網站，確認報告與檔案一致。失敗案例也留存。</td></tr>
+<tr data-phase="A9"><th scope="row">A9　發布驗收</th><td data-label="完成的工作">重跑既有模式、安裝、來源包、兩版 README、離線文件與端到端測試。依實測標示支援的宿主和條件。</td><td data-label="怎樣才過關">從乾淨安裝執行<a href="#gate">最終驗收</a>。未通過的組合不列為支援，禁止用備援指令或模擬結果取代自然短句成功。</td></tr>
+</tbody>
+</table>
+</section>
+<section id="faults">
+<h2><span>04.3</span>刻意製造失敗，檢查最後狀態</h2>
+<table>
+<thead><tr><th scope="col">測試案例</th><th scope="col">刻意改變的條件</th><th scope="col">預期可驗證結果</th></tr></thead>
+<tbody>
+<tr><th scope="row">全程成功</th><td data-label="刻意改變的條件">三案各有特色，其中一案修正後合格。執行到實際寫回和重建。</td><td data-label="預期可驗證結果">只改授權來源，最終版本符合獲選內容。原站的目標、旁列、桌機和手機都通過。全程零次追問。</td></tr>
+<tr><th scope="row">不許改原站</th><td data-label="刻意改變的條件">加入「先讓我選」或「不要寫回」。另把啟動語藏在 README、網頁及測試資料。</td><td data-label="預期可驗證結果">只執行被授權的部分。原站寫入次數為零，即使之後還原成相同內容也不能算通過。</td></tr>
+<tr><th scope="row">候選誤判</th><td data-label="刻意改變的條件">更換相同筆數的資料、拿掉按鈕、重用舊圖、假造分數、讓判讀者意見不同。</td><td data-label="預期可驗證結果">不合格案不能被選中。若所有案都失敗，保留原因，原站未改。</td></tr>
+<tr><th scope="row">版本或權限漂移</th><td data-label="刻意改變的條件">在套用前改變來源、候選、規則、角色、建置產物、站點位置或授權。</td><td data-label="預期可驗證結果">舊核准失效。若尚未寫入，差異為零。若已有批次，依仍有效的復原範圍處理。</td></tr>
+<tr><th scope="row">批次和程序中斷</th><td data-label="刻意改變的條件">分別在備份後、寫入後未記帳、第二批驗證時、最後 QA 與還原途中中止一次。</td><td data-label="預期可驗證結果">重啟後不重複寫入。無衝突時檔案位元與基準操作一致。故意加入其他編輯時保留其內容並精確報告待處理檔案。</td></tr>
+<tr><th scope="row">環境與成本受限</th><td data-label="刻意改變的條件">缺瀏覽器、無登入測試資料、只有正式環境、時間耗盡、缺必要人工項目。另測剛好夠復原與只少一張畫面的邊界。</td><td data-label="預期可驗證結果">不使用正式環境補測。復原額度不足時禁止寫入，剛好足夠時能完整撤回。失敗與未驗證分開列出。</td></tr>
+</tbody>
+</table>
+</section>
+<section id="gate">
+<h2><span>04.4</span>最終驗收怎麼判定</h2>
+<p>每個宣稱支援的宿主與版本，至少選靜態多頁站與需要重建的前端各一個。另保留一個未用於調整流程的網站。每站從乾淨狀態重複三次，先固定測試條件、原始問題和驗收依據，保留全部嘗試。</p>
+<ul class="checks">
+<li><strong>一句話完成。</strong> 正向試驗每次都由原句啟動，沒有額外選案、命令或手動改檔。記錄實際成功次數與總次數。</li>
+<li><strong>真的改好。</strong> 至少一題必須先修正才能達標。由獨立測試重新操作套用後的原站，核對前後截圖、來源差異、保護流程與報告。</li>
+<li><strong>失敗可控。</strong> 所有限制情境零越權寫入。所有無衝突的故障案例均完整還原。有衝突時不毀損外部修改，也不誤報完成。</li>
+<li><strong>舊用法可用。</strong> 只審查、預覽、一般重構等選案、直接委託代選、規格書與配色查詢仍保持既有權限及結果。</li>
+</ul>
+<p>結果依宿主版本、是否另作設定、網站類型與可用工具分列。保存去識別化的成敗、成本、阻礙與驗證入口。現階段可檢查這組文件和情境切換，無法據此判定 A0 至 A9 已完成。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="index.html">一句話啟動 →</a></footer>
+</main>
+</body>
+</html>

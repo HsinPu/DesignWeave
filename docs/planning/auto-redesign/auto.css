@@ -1,0 +1,55 @@
+/* Offline guide. The example only switches between written outcomes. */
+.prompt {font-size:clamp(1.1rem,2.05vw,1.5rem); line-height:1.55; font-weight:700; user-select:all; text-wrap:balance; word-break:keep-all}
+.outcomes {margin:24px 0 0; padding:0; min-width:0; border:0}
+.outcomes legend {padding:0; margin:0 0 12px; font-weight:700}
+.choices {display:none}
+.reports {display:grid; gap:16px}
+.reports article {background:white; border:1px solid var(--line); border-radius:10px; padding:22px 24px}
+.receipt {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding-bottom:13px; margin-bottom:14px; border-bottom:1px solid var(--line); color:var(--muted); font-size:15px}
+.receipt strong {color:#20409a; background:#e7edff; padding:2px 10px; border-radius:4px}
+[data-outcome="applied"] strong {background:#d9f5ea; color:#15564a}
+[data-outcome="blocked"] strong {background:#ffeddb; color:#7b3a0f}
+.reports article p+p {margin-top:8px}
+.reports a {display:inline-flex; align-items:center; min-height:44px; margin-top:6px; font-weight:600}
+.checks {padding-left:1.25em}
+.checks li+li {margin-top:12px}
+.checks li::marker {color:var(--blue)}
+@supports selector(:has(*)){
+  .choices {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-bottom:14px}
+  .choices label {display:flex; align-items:center; justify-content:center; min-height:48px; padding:8px 4px; gap:8px; border:1px solid #8999af; border-radius:6px; background:white; font-weight:600; font-size:15px; cursor:pointer; line-height:1.5}
+  .choices input {margin:0; width:16px; height:16px; flex:none; accent-color:var(--blue)}
+  .choices label:hover {border-color:var(--blue); color:var(--blue)}
+  .choices label:has(:checked) {border-color:var(--blue); color:#1d4096; background:#e6eeff; box-shadow:inset 0 0 0 1px var(--blue)}
+  .choices label:has(:focus-visible) {outline:3px solid #b44912; outline-offset:2px}
+  .choices input:focus-visible {outline:none}
+  .reports article {display:none}
+  .outcomes:has(#out-applied:checked) [data-outcome="applied"],
+  .outcomes:has(#out-preview:checked) [data-outcome="preview"],
+  .outcomes:has(#out-blocked:checked) [data-outcome="blocked"],
+  .outcomes:has(#out-restored:checked) [data-outcome="restored"],
+  .outcomes:has(#out-plan:checked) [data-outcome="plan"] {display:block}
+}
+@media screen and (max-width:720px) {
+  .choices {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .choices label:last-child {grid-column:1/-1}
+  .reports article {padding:16px}
+  .steps li {padding-left:50px}
+  .steps h3 {padding-left:0}
+  .prompt {padding:14px 16px}
+}
+@media screen and (max-width:360px){
+  .meta {flex-wrap:wrap; gap:6px}
+  .choices label {font-size:14px; gap:5px}
+  .receipt {font-size:14px}
+}
+@media print {
+  .choices,.outcomes legend,.reports a {display:none}
+  .reports article {padding:12px; break-inside:avoid}
+  .receipt {color:black}
+  .reports {display:block}
+  .status a {display:none}
+  section {margin-top:24px}
+  td,th {padding:8px 10px}
+  .steps li {padding:10px 14px 10px 52px}
+  .steps li:before {top:10px; left:14px}
+}

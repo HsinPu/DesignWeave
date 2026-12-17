@@ -9,6 +9,36 @@ import {portableIndex} from '../skills/designweave/scripts/colors.mjs'
 import {contrast} from '../skills/designweave/scripts/color-core.mjs'
 import {resolveEntry} from '../skills/designweave/scripts/color-query.mjs'
 
+async function checkAutoPreview(page){
+  assert.equal(await page.locator('.prompt').textContent(),'使用 DesignWeave 全自動重構網站')
+  const lab=page.locator('.outcomes')
+  const outcomes=[['applied','已套用 B 案'],['preview','原站未改'],['blocked','原站未改'],
+    ['restored','已還原'],['plan','未啟動']]
+  const report=lab.locator('[data-outcome]:visible')
+  assert.equal(await report.getAttribute('data-outcome'),'applied')
+  await page.focus('#out-applied')
+  await page.keyboard.press('ArrowRight')
+  assert.ok(await page.locator('#out-preview').isChecked())
+  assert.equal(await report.getAttribute('data-outcome'),'preview')
+  assert.equal(await lab.locator('label:focus-within').evaluate(el=>getComputedStyle(el).outlineStyle),'solid')
+  for(const width of [320,390,720,721,1001,1440]){
+    await page.setViewportSize({width,height:900})
+    for(const [id,status] of outcomes){
+      await lab.locator('label:has(#out-'+id+')').click()
+      assert.equal(await report.getAttribute('data-outcome'),id)
+      assert.equal(await report.locator('.receipt strong').innerText(),status)
+      assert.ok(await report.locator('a[href]').isVisible())
+      assert.ok(await lab.evaluate(el=>[el,...el.querySelectorAll('label,article,.receipt')].every(n=>
+        n.scrollWidth<=n.clientWidth+1&&(!n.matches('label')||n.getBoundingClientRect().height>=44)
+      )),id+' at '+width)
+    }
+  }
+  await page.emulateMedia({media:'print'})
+  assert.equal(await lab.locator('.choices').isVisible(),false)
+  assert.equal(await report.getAttribute('data-outcome'),'plan')
+  await page.emulateMedia({media:'screen'})
+}
+
 async function checkQualityPreview(page){
   const lab=page.locator('.qa-lab')
   await page.focus('#sample-A')
@@ -112,9 +142,25 @@ test('offline planning pages: local links, section navigation and responsive tab
                        'site-colors/index','site-colors/architecture','site-colors/coverage','site-colors/roadmap',
                        'spec/index','spec/architecture','spec/layouts','spec/roadmap',
                        'redesign/index','redesign/architecture','redesign/preview','redesign/roadmap',
-                       'qa/index','qa/rules','qa/architecture','qa/roadmap']){
+                       'qa/index','qa/rules','qa/architecture','qa/roadmap',
+                       'auto-redesign/index','auto-redesign/architecture','auto-redesign/rules','auto-redesign/roadmap']){
       const url=pathToFileURL(resolve('docs/planning/'+name+'.html'))
       await page.goto(url.href)
+      const group=name.slice(0,name.lastIndexOf('/')+1)
+      const destinations=['','cases/','colors/','site-colors/','spec/','redesign/','qa/','auto-redesign/']
+        .filter(folder=>folder!==group).map(folder=>(group?'../':'')+folder+'index.html')
+      const linksToGuides=await page.locator('.status a[href$="index.html"]').evaluateAll(links=>links.map(a=>a.getAttribute('href')))
+      assert.deepEqual(linksToGuides.sort(),destinations.sort(),name)
+      if(name.startsWith('auto-redesign/')){
+        assert.equal(await page.locator('aside nav [aria-current=page]').getAttribute('href'),name.split('/')[1]+'.html')
+        assert.equal(await page.locator('.status b').innerText(),'A0–A9 · 規劃中')
+        assert.equal(await page.locator('script').count(),0)
+        if(name==='auto-redesign/index')await checkAutoPreview(page)
+        if(name==='auto-redesign/roadmap'){
+          assert.deepEqual(await page.locator('[data-phase]').evaluateAll(nodes=>nodes.map(n=>n.dataset.phase)),
+            Array.from({length:10},(_,i)=>'A'+i))
+        }
+      }
       if(name.startsWith('qa/')){
         assert.equal(await page.locator('aside nav [aria-current=page]').getAttribute('href'),name.split('/')[1]+'.html')
         assert.equal(await page.locator('.status b').innerText(),'Q0–Q9 · 已實作')
@@ -134,16 +180,12 @@ test('offline planning pages: local links, section navigation and responsive tab
           assert.deepEqual(await page.locator('[data-phase]').evaluateAll(nodes=>nodes.map(n=>n.dataset.phase)),
             Array.from({length:10},(_,i)=>'Q'+i))
         }
-      }else{
-        assert.equal(await page.locator('.status a[href$="qa/index.html"]').count(),1,name)
       }
       if(name.startsWith('redesign/')){
         assert.equal(await page.locator('aside nav [aria-current=page]').getAttribute('href'),name.split('/')[1]+'.html')
         assert.match(await page.locator('.status b').innerText(),/R0–R9 · 1\.45\.0 本機交付/)
         assert.doesNotMatch(await page.locator('head meta[name=description]').getAttribute('content'),/[<>]/)
         if(name==='redesign/preview')await checkRedesignPreview(page)
-      }else{
-        assert.equal(await page.locator('.status a[href$="redesign/index.html"]').count(),1,name)
       }
       if(name==='cases/selection'){
         const [input,shown]=(await page.locator('pre').allTextContents()).map(v=>JSON.parse(v))

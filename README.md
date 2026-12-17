@@ -4,7 +4,7 @@
 
 DesignWeave is a frontend design skill for coding assistants. Use it to redesign existing sites, write offline HTML specs, build interfaces within your design system, reproduce interaction bugs, check for regressions, review an interface without editing it, and maintain project rules in `DESIGN.md`.
 
-**1.55.0** · [MIT](LICENSE) · [Changelog](CHANGELOG.md) · [Research](docs/research/README.md) · [Architecture](docs/planning/index.html) · [Case library](docs/planning/cases/index.html) · [Color system](docs/planning/colors/index.html) · [Full-site color plan](docs/planning/site-colors/index.html) · [Coverage by site](docs/planning/site-colors/coverage.html) · [Web spec plan](docs/planning/spec/index.html) · [Existing-site redesign](docs/planning/redesign/index.html) · [Design QA](docs/planning/qa/index.html)
+**1.55.0** · [MIT](LICENSE) · [Changelog](CHANGELOG.md) · [Research](docs/research/README.md) · [Architecture](docs/planning/index.html) · [Case library](docs/planning/cases/index.html) · [Color system](docs/planning/colors/index.html) · [Full-site color plan](docs/planning/site-colors/index.html) · [Coverage by site](docs/planning/site-colors/coverage.html) · [Web spec plan](docs/planning/spec/index.html) · [Existing-site redesign](docs/planning/redesign/index.html) · [Design QA](docs/planning/qa/index.html) · [Automatic redesign (proposed)](docs/planning/auto-redesign/index.html)
 
 [Install the skill](#quick-start) · [Redesign a site](#redesign-an-existing-site) · [Web specs](#web-specs) · [Browse the sites](#browse-the-sites) · [Search offline](#find-design-cases-offline) · [Build and test](#development-and-verification)
 
@@ -25,6 +25,8 @@ For your own site, start with `node skills/designweave/scripts/qa.mjs draft inde
 [Reproduce the trials](benchmarks/qa/README.md) with `npm run bench:qa` and `npm run test:qa-sites`. The first replays 24 synthetic pairs. The second runs four existing examples and reports unresolved checks.
 
 ## Redesign an existing site
+
+**Planned feature.** The [automatic redesign proposal](docs/planning/auto-redesign/index.html#start) describes how a single request, `使用 DesignWeave 全自動重構網站`, could delegate selection, repairs and local application after verification. Version 1.55.0 still uses the workflow below.
 
 After [installing DesignWeave](#quick-start), ask for a preview in your existing project.
 
@@ -534,8 +536,9 @@ npm run test:bundle -- dist/DesignWeave-cases-1.6.1.zip
 | Web specs | [Overview](docs/planning/spec/index.html) · [Architecture](docs/planning/spec/architecture.html) · [Eight layouts](docs/planning/spec/layouts.html) · [Development and verification](docs/planning/spec/roadmap.html) |
 | Existing-site redesign | [Scope](docs/planning/redesign/index.html) · [Behavior to preserve](docs/planning/redesign/architecture.html#contract) · [Compare three layouts](docs/planning/redesign/preview.html#try) · [Milestones and results](docs/planning/redesign/roadmap.html#results) |
 | Design QA | [Five alert examples](docs/planning/qa/index.html#try) · [12 check categories and 8 profiles](docs/planning/qa/rules.html) · [Architecture and repairs](docs/planning/qa/architecture.html) · [Q0–Q9 acceptance](docs/planning/qa/roadmap.html) · [1.45.0 baseline](docs/research/14-design-qa.md) |
+| Automatic redesign (proposed) | [One-request examples](docs/planning/auto-redesign/index.html) · [Architecture](docs/planning/auto-redesign/architecture.html) · [Selection and acceptance](docs/planning/auto-redesign/rules.html) · [A0–A9 test plan](docs/planning/auto-redesign/roadmap.html) |
 
-**Read offline.** Keep the full directory structure and open `docs/planning/index.html` locally. Each of the seven guides has four pages and uses local styles. The redesign and Design QA comparisons illustrate examples only. [Run Design QA](#design-qa) to measure a site and review a repair. [Run the demo](#redesign-an-existing-site) to try the actual site copies. Planning and research documents are in Traditional Chinese. No server or dependencies are needed. If GitHub displays HTML source, download the repository and open it locally. Read the Markdown research notes on GitHub or in your editor.
+**Read offline.** Keep the full directory structure and open `docs/planning/index.html` locally. Each of the eight guides has four pages and uses local styles. The redesign, Design QA and automatic redesign examples are interactive illustrations. [Run Design QA](#design-qa) to measure a site and review a repair. [Run the demo](#redesign-an-existing-site) to try the actual site copies. Planning and research documents are in Traditional Chinese. No server or dependencies are needed. If GitHub displays HTML source, download the repository and open it locally. Read the Markdown research notes on GitHub or in your editor.
 
 **Current color support.** The [browser report](benchmarks/results/site-colors.json) covers 382 pages and 391 interaction states on 81 sites, with 120 palettes in two modes at two viewport sizes. 370,800 combinations passed. Filters keeps its native dark state when asked to switch to light in 240 combinations. Palette search scored 60/60 on development queries and 59/60 on held-out queries.
 

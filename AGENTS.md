@@ -2,7 +2,8 @@
 
 - 開始與結束任務時檢查本檔、MEMORY.md、英文 README.md 與繁體中文 README.zh-TW.md。兩版相互連結，同步版本、功能、案例、操作指令與驗收限制。其餘開發文件沿用繁體中文。檔案使用 UTF-8 與相對內部連結。
 - 兩版 README 面向讀者，MEMORY.md 保存經驗與決策依據。docs/research/ 使用 GitHub Flavored Markdown，僅放來源、方法、參考價值與限制，由 README.md 索引。
-- 架構、規劃、優先順序和待執行的評測只在 docs/planning/ 維護為離線 HTML，不另存 Markdown 版。原版、cases/ 案例庫、colors/ 配色、site-colors/ 整站換色、spec/ 網頁規格書、redesign/ 既有網站重構與 qa/ 設計品質檢查各四頁，入口皆為 index.html。調整跨組導覽時同步七組頁首、研究索引與兩版 README，分開標示已交付功能和提案。
+- 架構、規劃、優先順序和待執行的評測只在 docs/planning/ 維護為離線 HTML，不另存 Markdown 版。原版、cases/ 案例庫、colors/ 配色、site-colors/ 整站換色、spec/ 網頁規格書、redesign/ 既有網站重構、qa/ 設計品質檢查與 auto-redesign/ 全自動重構各四頁，入口皆為 index.html。調整跨組導覽時同步八組頁首、研究索引與兩版 README，分開標示已交付功能和提案。
+- 用 `node --test tests/guide.test.mjs` 檢查全自動重構規劃的五種情境、狀態和導覽。文件示意、宿主載入與實際改站分開驗證，不用示意結果宣稱功能可用。
 - 設計品質檢查的五組示意取自 docs/research/14-design-qa.md 的合成頁。用 `node --test tests/guide.test.mjs` 查導覽、鍵盤、列印及示意。實際驗收讀 skills/designweave/references/qa.md，執行 `npm run demo:qa`、`npm run test:qa-sites`、`npm run bench:qa` 與 `npm run check:host -- --react`。
 - QA 計畫、基準、候選、鎖檔和復原紀錄都放在受測站以外的私人目錄。保留題及舊結果不能覆寫。實際看圖與重算記錄分開，測試及去識別摘要只收入來源包的 benchmarks/qa/。更動引擎後重建證據，勿沿用舊截圖作當前結果。
 - 既有站重構從 `skills/designweave/references/redesign.md` 和 `scripts/redesign.mjs` 進入。維護時跑 `node --test tests/redesign-*.test.mjs`。用 `tests/guide.test.mjs` 檢查文件示意的情境切換、操作目標與健康狀態。故障只注入副本，不改核准原作或測試基準。

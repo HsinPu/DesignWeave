@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>先確定能用，再從合格方案裡選 · DesignWeave 全自動重構規劃</title>
+<meta name="description" content="設計案例提供方向。真正寫回網站的版本，必須讓使用者看得懂、操作得對，而且原有功能仍能運作。分數只用來比較已通過驗收的方案。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="auto.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="全自動重構規劃"><a href="index.html"><span>01</span>一句話啟動</a>
+<a href="architecture.html"><span>02</span>架構與流程</a>
+<a href="rules.html" aria-current="page"><span>03</span>選案與驗收</a>
+<a href="roadmap.html"><span>04</span>開發與測試</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#design">先找方向，再做三案</a>
+<a href="#example">示意演練，哪一案能接手告警</a>
+<a href="#compare">三案怎麼公平比較</a>
+<a href="#accept">什麼情況算驗收通過</a>
+<a href="#repair">能修到哪裡，何時停止</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header>
+<div class="meta"><span>03 / 04　AUTO REDESIGN</span><time datetime="2026-12-17">2026.12.17</time></div>
+<h1><span>先確定能用，</span><span>再從合格方案裡選</span></h1>
+<p class="intro">設計案例提供方向。真正寫回網站的版本，必須讓使用者看得懂、操作得對，而且原有功能仍能運作。分數只用來比較已通過驗收的方案。</p>
+<div class="status"><b>A0–A9 · 規劃中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#design">先找方向，再做三案</a>
+<a href="#example">示意演練，哪一案能接手告警</a>
+<a href="#compare">三案怎麼公平比較</a>
+<a href="#accept">什麼情況算驗收通過</a>
+<a href="#repair">能修到哪裡，何時停止</a></nav></details>
+<section id="design">
+<h2><span>03.1</span>先找方向，再做三案</h2>
+<p>從使用者限制、現有 DESIGN.md、介面元件與實際任務判斷網站用途。以<a href="../cases/selection.html">案例庫</a>和<a href="../colors/workflow.html">色彩系統</a>找可借用的做法。先保留鎖定品牌色、明暗主題、語意、字型與操作密度。沒有合適案例就從現有元件出發，不強制套用模板。</p>
+<table>
+<thead><tr><th scope="col">場景</th><th scope="col">優先參考</th><th scope="col">不能犧牲的操作</th></tr></thead>
+<tbody>
+<tr><th scope="row">多台伺服器監控</th><td data-label="優先參考">比較逐列告警、依嚴重性分組和主從檢視。狀態搭配文字或圖示。</td><td data-label="不能犧牲的操作">多台名稱相近時，識別完整主機、正確接手並保留其他列的狀態。</td></tr>
+<tr><th scope="row">後台或 SaaS</th><td data-label="優先參考">沿用現有表格、側欄和表單元件，挑選不同資訊密度與行動版順序。</td><td data-label="不能犧牲的操作">篩選與選取不丟失，儲存錯誤可恢復。不同角色不會看到原本無權使用的操作。</td></tr>
+<tr><th scope="row">導播台或剪輯器</th><td data-label="優先參考">優先找可分辨預覽、輸出和時間軸的配置，保留既有按鍵。</td><td data-label="不能犧牲的操作">按鍵焦點與預覽目標一致。只使用可撤銷的本機模擬，不觸發直播或正式發布。</td></tr>
+<tr><th scope="row">企業網站與登入</th><td data-label="優先參考">保留原有識別、內容層級、導覽和表單語意，區分主次行動。</td><td data-label="不能犧牲的操作">手機可閱讀完整文案。錯誤提示、返回與鍵盤焦點仍有效，不改登入邏輯。</td></tr>
+</tbody>
+</table>
+<p>三案各自對應一個實際問題，至少在資訊組織、操作動線或響應式策略上有可觀察差異。只有顏色不同或內容摘要完全相同，不算三個方向。三案均須能操作同一份資料。</p>
+</section>
+<section id="example">
+<h2><span>03.2</span>示意演練，哪一案能接手告警</h2>
+<p>以下數值均為情境示意，沒有執行網站測試。原站有兩筆同名服務的告警。目標是讓手機上容易選出 db-02 並能接手，db-01 與未指定頁面維持原狀。主要驗收條件在產生候選前就固定。</p>
+<table>
+<thead><tr><th scope="col">方案</th><th scope="col">檢查結果</th><th scope="col">決定</th></tr></thead>
+<tbody>
+<tr><th scope="row">A　逐列操作</th><td data-label="檢查結果">假設總分最高，但點 db-02 的按鈕後，只有 db-01 變成已接手。清單仍有兩筆。</td><td data-label="決定">功能錯誤屬 P0。立刻淘汰此版本，不能靠提高其他分數抵銷。</td></tr>
+<tr><th scope="row">B　事件分組</th><td data-label="檢查結果">主機清楚、操作正確。初版按鈕只有 18 × 18 px，間距 2 px，兩個操作容易誤觸。</td><td data-label="決定">點擊範圍未通過。保留初版證據，優先在副本修正，重測按鈕、旁列與其他頁。</td></tr>
+<tr><th scope="row">C　主從檢視</th><td data-label="檢查結果">桌機可用。手機版截斷主機名稱，兩列都只看得到 db-0，程式定位仍正確。</td><td data-label="決定">辨識失敗屬 P1。結果未達標，不能把腳本找到元素當成使用者能辨認。</td></tr>
+<tr><th scope="row">B　修正後</th><td data-label="檢查結果">按鈕改為 44 × 44 px，間距 10 px。手機與桌機都能識別 db-02。操作後只改變 db-02。</td><td data-label="決定">假設其餘必要檢查全部完成且無退步，選 B 的修正版。寫回前再次核對該版本。</td></tr>
+</tbody>
+</table>
+<p>本例尺寸為設計選擇。點擊範圍與間距須分開判定，還要核對旁邊是否有其他可點區。可前往<a href="../qa/index.html#try">五組告警對照</a>看實際呈現。未做真人試驗，不能宣稱誤按率降低多少。</p>
+</section>
+<section id="compare">
+<h2><span>03.3</span>三案怎麼公平比較</h2>
+<p>目前 <a href="../../../skills/designweave/scripts/qa-repair.mjs">QA 修正流程</a>把每次送驗視為下一輪，並會參考前一輪。若把 A、B、C 依序當作同一案的修正，既會花光三輪，也會誤把不同設計當作同一版本的退步。因此需要分開記錄提案與修正。</p>
+<table>
+<thead><tr><th scope="col">比較階段</th><th scope="col">如何計算</th><th scope="col">怎麼決定</th></tr></thead>
+<tbody>
+<tr><th scope="row">三個初版</th><td data-label="如何計算">新增候選登記及評估流程。A、B、C 各與同一原版比對，不互為前一輪。三案都計入總成本，初評不占修正輪次。</td><td data-label="怎麼決定">先核實同一資料、同一測點與必要覆核。只有個別候選失敗時，其他案仍可評估。共用基準不可信則全部停止。</td></tr>
+<tr><th scope="row">決定修誰</th><td data-label="如何計算">已有合格案就直接排名。若均未通過，排除 P0、越權、無法驗證與不可修復項。</td><td data-label="怎麼決定">依未達成的主要條件數、P1 數、變更檔數由少到多排序，再按固定案號打破平手。每輪只做一項可驗證的修正。</td></tr>
+<tr><th scope="row">比較修正</th><td data-label="如何計算">每版與本案前一版比改善，另與原版比較保護條件。每次修正消耗一輪，換案也不重設。</td><td data-label="怎麼決定">出現新阻擋、保護頁退步或適用項消失便停止該分支。無合格案且其他分支仍可修時，才能使用剩餘輪次。</td></tr>
+<tr><th scope="row">合格案排名</th><td data-label="如何計算">同計畫下依有效覆蓋率、未四捨五入的 QA 分數由高到低，再依較少的來源變更檔數、固定案號排序。</td><td data-label="怎麼決定">同分時可重現結果。只選通過全部條件的確切版本。沒有合格案就交失敗原因，不降門檻。</td></tr>
+</tbody>
+</table>
+<p>現有 QA 只從 <code>round-</code> 開頭的修正紀錄選案。新流程要把已驗證的初版也納入選案、凍結與寫回核對，保留候選來源和父版本。初版已達標時，直接選用，不製造一次沒有變更的修正。</p>
+</section>
+<section id="accept">
+<h2><span>03.4</span>什麼情況算驗收通過</h2>
+<p>沿用<a href="../qa/rules.html">十二類 Design QA 規則</a>與<a href="../redesign/architecture.html#contract">重構保護條件</a>。通過下列全部條件才能寫回。最後還要用原站再驗一次，才能回報完成。</p>
+<ol class="steps">
+<li><h3>範圍完整</h3><p>核對每個納入的路由、角色、資料狀態、尺寸、主題與相依頁面。除了事先有理由、有依據的排除項，所有適用測點都要有有效結果，且至少有一項適用。缺證、未驗、過期、全排除都不通過。</p></li>
+<li><h3>功能和操作正確</h3><p>檢查真正的對象、旁列、請求、回饋、返回路徑、權限與資料結果。專案原有的必要測試與建置必須成功。P0 功能錯誤、P1 操作或可讀性問題都必須清零。</p></li>
+<li><h3>使用者能辨認目標</h3><p>檢查色彩對比、版面遮擋、字體、排版、間距、可點範圍、元件一致性、重排與鍵盤焦點。需要看圖時，先看去識別畫面，再看細節並對照實際結果。原版與獲選版本都要有規定的覆核證據。</p></li>
+<li><h3>主要目標有可驗證的改善</h3><p>保留原有品牌、內容與功能，至少達成一項先前定義的改善目標，保護範圍無退步。P2 影響分數並列入交付清單。若間距本身就是指定任務，仍須達到該任務目標。計畫已訂最低分時才適用該門檻。</p></li>
+<li><h3>證據和版本一致</h3><p>重算來源、畫面、判讀與測試計畫的摘要。禁止藉由隱藏內容、減少測點、替換測試、變更遮罩或事後降低標準過關。必要人工項目尚未完成或判讀分歧未解決時，列為未驗證。</p></li>
+</ol>
+</section>
+<section id="repair">
+<h2><span>03.5</span>能修到哪裡，何時停止</h2>
+<table>
+<thead><tr><th scope="col">修正類型</th><th scope="col">可做的事</th><th scope="col">停止條件</th></tr></thead>
+<tbody>
+<tr><th scope="row">靜態樣式</th><td data-label="可做的事">沿用文字對比 COL-01、點擊區 TAP-01、間距 GAP-01 的有限修正。調整前先找真正的元件來源，確認不違背既有設計規範。</td><td data-label="停止條件">鎖色或多主題不使用單色自動修補。無法辨認可靠背景時保留未驗證，不猜顏色。</td></tr>
+<tr><th scope="row">配置和互動</th><td data-label="可做的事">由宿主助手在副本中處理元件結構、響應式版面、文字換行、焦點與編譯型來源。保留可檢視差異並重新建置。</td><td data-label="停止條件">必須修改 API、資料結構、身分驗證、正式帳號、品牌決策或超出許可時，停止該項。</td></tr>
+<tr><th scope="row">全程額度</th><td data-label="可做的事">沿用 QA 預設上限作為單次執行的起點。最多修正 3 輪，預設 1,800 秒、240 張畫面、12 次登記的模型判讀呼叫。先保留重測和還原所需額度。</td><td data-label="停止條件">每次執行前核算，包含基準、三案、修正、每批、最終複驗及復原。禁止拆開另開多次工作來重設配額。額度不足就不進入寫回。</td></tr>
+<tr><th scope="row">缺乏進展</th><td data-label="可做的事">每輪比對同案的阻擋數、必要目標及 QA 改善。中斷仍計已登記的成本，禁止重試完全相同的內容。</td><td data-label="停止條件">連續兩輪無改善、內容重複、時間到或總額度用盡即停。若寫回期間失敗，使用預留額度<a href="architecture.html#recovery">復原</a>。</td></tr>
+</tbody>
+</table><p>在開始製作副本前，依每個測點需要的畫面估算成本。寫入前再次保留每批驗證、最終複驗和完整復原的額度，沿用已登記的預留量，避免重複計費。提前結束一般作業，留時間完成復原。中斷後核對已使用的額度，不挪用復原預算來多試一案。</p>
+<p class="note">遇到沒有可信測試資料、必要人工審查未完成或專案無法建置，交付已完成的部分和明確阻礙，不把跳過的項目列為成功。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="roadmap.html">開發與測試 →</a></footer>
+</main>
+</body>
+</html>

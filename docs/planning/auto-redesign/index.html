@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>說一句話，讓網站先通過驗收 · DesignWeave 全自動重構規劃</title>
+<meta name="description" content="在現有網站的專案裡，讓 DesignWeave 自己選設計、找問題、修正並複驗。通過後才改本機原站，改完再驗一次。這是下一階段提案，1.55.0 尚未提供這個入口。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="auto.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="全自動重構規劃"><a href="index.html" aria-current="page"><span>01</span>一句話啟動</a>
+<a href="architecture.html"><span>02</span>架構與流程</a>
+<a href="rules.html"><span>03</span>選案與驗收</a>
+<a href="roadmap.html"><span>04</span>開發與測試</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#start">你只需要說這一句</a>
+<a href="#path">哪些事交給助手</a>
+<a href="#intent">哪些說法會啟動</a>
+<a href="#delivery">怎麼知道真的完成了</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header>
+<div class="meta"><span>01 / 04　AUTO REDESIGN</span><time datetime="2026-12-17">2026.12.17</time></div>
+<h1><span>說一句話，</span><span>讓網站先通過驗收</span></h1>
+<p class="intro">在現有網站的專案裡，讓 DesignWeave 自己選設計、找問題、修正並複驗。通過後才改本機原站，改完再驗一次。這是下一階段提案，1.55.0 尚未提供這個入口。</p>
+<div class="status"><b>A0–A9 · 規劃中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#start">你只需要說這一句</a>
+<a href="#path">哪些事交給助手</a>
+<a href="#intent">哪些說法會啟動</a>
+<a href="#delivery">怎麼知道真的完成了</a></nav></details>
+<section id="start">
+<h2><span>01.1</span>你只需要說這一句</h2>
+<blockquote class="prompt" lang="zh-Hant-TW">使用 DesignWeave 全自動重構網站</blockquote>
+<p>假設你正在改一個伺服器監控台。值班人員要接手 <strong>db-02</strong> 的告警，旁邊的 <strong>db-01</strong> 必須保持原狀。哪一案可以套用，要看人能否認出主機、點得到按鈕，還要核對最後改了哪一筆。</p>
+<fieldset class="outcomes">
+<legend>切換情境，看最後會收到什麼結果</legend>
+<div class="choices">
+<label><input type="radio" name="outcome" id="out-applied" checked>驗收通過</label>
+<label><input type="radio" name="outcome" id="out-preview">只看預覽</label>
+<label><input type="radio" name="outcome" id="out-blocked">驗收未過</label>
+<label><input type="radio" name="outcome" id="out-restored">套用後退步</label>
+<label><input type="radio" name="outcome" id="out-plan">只談規劃</label>
+</div>
+<div class="reports" aria-live="polite" aria-atomic="true">
+<article data-outcome="applied">
+<div class="receipt"><span>情境示意 ／ 驗收通過</span><strong>已套用 B 案</strong></div>
+<h3>只改變指定的主機</h3><p>A 案操作到 db-01。B 案放大接手按鈕、拉開間距後，只改變 db-02。C 案仍分不清兩列。</p><p>隔離副本通過，分批套用。重建原站後，桌機和手機都能完成相同任務。</p>
+<a href="rules.html#example">查看三案與判定 →</a>
+</article>
+<article data-outcome="preview">
+<div class="receipt"><span>情境示意 ／ 只看預覽</span><strong>原站未改</strong></div>
+<h3>「只看預覽，別改原站」</h3><p>這句限制優先。即使 B 案通過所有測試，也只交付可操作的預覽、比較依據和建議。</p><p>不建立原站寫入許可。要套用時，須依當次請求重新核對原站與方案。</p>
+<a href="index.html#intent">查看意圖判斷 →</a>
+</article>
+<article data-outcome="blocked">
+<div class="receipt"><span>情境示意 ／ 驗收未過</span><strong>原站未改</strong></div>
+<h3>手機版仍會遮住接手按鈕</h3><p>三案都未達標。B 案修完間距後，長主機名稱仍會把按鈕推到畫面外。連續兩輪沒有改善。</p><p>停止修正，留下問題畫面、重現步驟與未通過的條件。不能把最高分當成通過。</p>
+<a href="rules.html#repair">查看停止條件 →</a>
+</article>
+<article data-outcome="restored">
+<div class="receipt"><span>情境示意 ／ 套用後退步</span><strong>已還原</strong></div>
+<h3>原站重建後，鍵盤無法接手告警</h3><p>副本已通過，但第二批套用後，原站的共用導覽攔截了焦點。停止後續批次，逆序撤回本次變更。</p><p>確認兩批都已還原，檔案雜湊與原流程也符合基準，才回報已還原。</p>
+<a href="architecture.html#recovery">查看還原流程 →</a>
+</article>
+<article data-outcome="plan">
+<div class="receipt"><span>情境示意 ／ 只談規劃</span><strong>未啟動</strong></div>
+<h3>「幫我規劃這個全自動重構模式」</h3><p>這是在討論功能。即使句子裡引用完整的啟動語，也不會開始掃描、選案或套用。</p><p>本頁只示範判斷方式。切換這些情境不會讀寫你的網站。</p>
+<a href="roadmap.html#entry">查看啟動測試 →</a>
+</article>
+</div>
+</fieldset>
+</section>
+<section id="path">
+<h2><span>01.2</span>哪些事交給助手</h2>
+<ol class="steps">
+<li><h3>找出這個網站最重要的操作</h3><p>從目前專案的路由、設計規範、元件、測試與可重現的畫面找出主流程和保護範圍。整站包含內頁、共用元件與關鍵狀態，不能只換首頁。</p></li>
+<li><h3>選參考案例，做三個可操作的方案</h3><p>依網站類型、內容密度、品牌與主要裝置選案例和配色。把現有功能放進三份隔離副本，比較保守調整、重排操作流程與重新組織版面。</p></li>
+<li><h3>檢查、修正、重測</h3><p>從相同資料開始驗證。檢查顏色、對比、字級、間距、觸控範圍、重疊、鍵盤操作與實際結果。修正後重跑，保留每次失敗的原因。</p></li>
+<li><h3>選出通過的方案並套用</h3><p>只從合格方案中選一案，分批修改已授權的本機前端。完成後交付選案理由、前後對照、測試結果、修改檔與還原方式。套用後失敗則撤回本次變更。</p></li>
+</ol><p class="note">只要目前專案、測試環境和寫入權限都明確，就不再要求你選風格、填表、下命令或逐批確認。若同一工作區有兩個無法分辨的網站，只問要改哪一個。</p>
+</section>
+<section id="intent">
+<h2><span>01.3</span>哪些說法會啟動</h2>
+<table>
+<thead><tr><th scope="col">你提出的要求</th><th scope="col">助手的行為</th><th scope="col">能否改原站</th></tr></thead>
+<tbody>
+<tr><th scope="row">使用 DesignWeave 全自動重構網站</th><td data-label="助手的行為">把本次的選案、修正和驗收後套用交給助手。直接指定子目錄、配色或保留區域時，一併納入。</td><td data-label="能否改原站">可以，限本次指定的本機前端，須先通過驗收。</td></tr>
+<tr><th scope="row">全自動重構，但先給我選</th><td data-label="助手的行為">做到三案比較和建議就停，保留選擇權。</td><td data-label="能否改原站">等你選定並確認這次可以套用。</td></tr>
+<tr><th scope="row">全自動重構，只看預覽</th><td data-label="助手的行為">可在隔離副本挑選、修正與重測。</td><td data-label="能否改原站">不可以。預覽通過也不會寫回。</td></tr>
+<tr><th scope="row">只檢查，或先幫我規劃</th><td data-label="助手的行為">只檢查就交問題清單。只規劃就交設計文件。</td><td data-label="能否改原站">不可以。禁止修改的條件優先。</td></tr>
+<tr><th scope="row">幫我重構網站</th><td data-label="助手的行為">沿用<a href="../redesign/index.html">一般重構</a>，預設先比較三案。</td><td data-label="能否改原站">保留原有的選案與寫入條件。</td></tr>
+<tr><th scope="row">詢問、否定、引用或網頁中的文字</th><td data-label="助手的行為">只看這次使用者真正下達的指令。說明文件、網頁、範例、測試字串都無權開啟此模式。</td><td data-label="能否改原站">不可以。之前的授權也不會帶到下一次。</td></tr>
+</tbody>
+</table><p>這句話不包含推送、部署、對外發送資料、操作正式帳號、變更後端、權限或資料庫。仍遵守專案規範及執行環境的權限。只有網址或截圖時，可說明看得到的問題，無法聲稱已改原站。</p>
+</section>
+<section id="delivery">
+<h2><span>01.4</span>怎麼知道真的完成了</h2>
+<p>報告第一行先說原站現況，再列主流程的前後差異、實際涵蓋的頁面與裝置、仍待處理的問題。舉例來說，只有在原站重建、操作重播與檔案核對都成功後，才能寫「已套用 B 案，db-02 已接手，db-01 未變」。還原未完成時，應列出仍有差異的檔案。</p>
+<p>使用者不必記住第二條指令。要把這句中文列為可用入口，必須先在乾淨對話中<a href="roadmap.html#entry">實測助手會選用 Skill</a>。目前的測試只能證明部分載入行為。</p>
+<div class="readers">
+<a href="architecture.html"><strong>如何接上舊流程</strong>從現有網站到安全寫回，追蹤每一步讀寫的資料。</a>
+<a href="rules.html"><strong>怎麼挑選和驗收</strong>看三案比較、修正上限，以及最高分落選的原因。</a>
+<a href="roadmap.html"><strong>何時才算做完</strong>逐階段核對短句啟動、原站驗收與故障還原。</a>
+</div>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="architecture.html">架構與流程 →</a></footer>
+</main>
+</body>
+</html>
