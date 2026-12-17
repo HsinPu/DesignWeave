@@ -117,11 +117,11 @@ export async function build(folder,detach=false){
   const open=await openProject(folder)
   return saveProject(open,open.data,detach?{proof:null}:{})
 }
-export async function verify(folder,plan,baseline){
+export async function verify(folder,plan,baseline,target){
   const open=await openProject(folder)
   ensure(digest(open.data)===open.meta.hash,'Build the changed source before verification')
   await resolveContext(open.data)
-  const {proof,status,report}=await runEvidence(open.root,open.data,plan,baseline)
+  const {proof,status,report}=await runEvidence(open.root,open.data,plan,baseline,target)
   return {...await saveProject(open,open.data,{proof}),status,report}
 }
 export async function update(folder,path,apply){

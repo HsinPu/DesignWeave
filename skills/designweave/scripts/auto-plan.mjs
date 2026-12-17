@@ -165,7 +165,7 @@ export async function prepare(options={}){
       files:plan.writable,preserve:['原有文字、頁面及未選中的資料','保護頁或受保護的視窗寬度'],
       environment:'本機合成資料',recovery:'核對本次修改後逆序還原'}
     await fence(ctx)
-    await start(ctx.red,brief,undefined,ctx.root)
+    await start(ctx.red,brief,undefined,ctx.root,ctx.access.id)
     const run=await redRun(ctx)
     await guard(run,ctx.contract)
     const base=await baseline(run)

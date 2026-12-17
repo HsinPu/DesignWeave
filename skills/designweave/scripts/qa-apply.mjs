@@ -12,7 +12,7 @@ import {allowance,measure} from './qa-run.mjs'
 import {decide} from './qa-decision.mjs'
 import {choices} from './qa-repair.mjs'
 import {append,attempts,charge,frozen,last,mutate,usage} from './qa-session.mjs'
-import {replaceSource,edit} from './redesign-edit.mjs'
+import {replaceSource,edit,verify as verifyRedesign} from './redesign-edit.mjs'
 import {selected} from './redesign-selection.mjs'
 import {openRun} from './redesign-inventory.mjs'
 import {loadRun} from './qa-evidence.mjs'
@@ -155,7 +155,16 @@ export async function batch(dir,options,project,batchId){
   return mutate(dir,options,async ctx=>{
     ensure(ctx.plan.mode==='implement','Use an implementation plan')
     const {approved,selection}=await verifySelection(ctx,options.approval,false)
-    const raw=await openRun(project,ctx.root),current=await selected(raw)
+    const auto=ctx.meta.automatic?options.automatic:null
+    if(ctx.meta.automatic){
+      ensure(auto&&auto.id===ctx.meta.automatic&&last(ctx,'linked')?.binding===auto.binding&&
+        (!options.write||typeof auto.beforeWrite==='function'&&typeof auto.rebuild==='function'),'Live automatic approval required')
+    }
+    const raw=await openRun(project,auto?.root||ctx.root)
+    ensure(raw.run.automatic===ctx.meta.automatic,'Different automatic request')
+    if(auto)Object.assign(raw,{driverRoot:ctx.driverRoot,beforeWrite:auto.beforeWrite})
+    const current=await selected(raw)
+    if(auto)ensure(current.selection.hash===last(ctx,'linked').selection,'Automatic selection changed')
     ensure(digest(current.plan)===digest(ctx.plan.check),'Redesign and QA checks differ')
     ensure(!last(ctx,'batch')||last(ctx,'batch').selection===current.selection.hash,'Selection changed between batches')
     const baseline=await loadRun(join(ctx.dir,'baseline','qa'),{expected:attempts(ctx)[0].receipt})
@@ -164,10 +173,18 @@ export async function batch(dir,options,project,batchId){
     ensure(files.length&&files.every(f=>ctx.plan.writable?.includes(f)&&
       approved.run.inputs.hashes[f]===current.option.changes[f]),'Different approved design or files')
     ensure(selection.files.every(f=>files.includes(f)||Object.values(ctx.plan.build||{}).includes(f)),'Unapproved candidate differences')
-    if(options.write)await charge(ctx,'redesign-'+batchId,{screens:2*allowance(ctx.plan)})
+    if(options.write&&auto){
+      ensure(last(ctx,'reserve')?.id===auto.reserve&&!usage(ctx).expired,'Missing automatic verification reserve')
+    }else if(options.write)await charge(ctx,'redesign-'+batchId,{screens:2*allowance(ctx.plan)})
     const result=await edit(raw,batchId,'apply',options.write)
     if(!result.changed)return result
     let verification
+    if(auto){
+      await auto.rebuild()
+      verification=await verifyRedesign(raw)
+      await append(ctx,{kind:'batch',name:batchId,selection:current.selection.hash,status:verification.status})
+      return {result,verification}
+    }
     try{verification=await verifyBatch(raw)}catch{verification={status:'unverified'}}
     const recovery=verification.status!=='passed'?await edit(raw,batchId,'undo',true):null
     const retest=recovery?await verifyBatch(raw).catch(()=>({status:'unverified'})):null

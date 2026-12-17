@@ -18,7 +18,7 @@ async function planFor(file){
   ensure(plan.cases.length*plan.sizes.length<=1000,'Split plans above 1000 scenarios')
   return plan
 }
-export async function runEvidence(root,s,file,baseline){
+export async function runEvidence(root,s,file,baseline,target={}){
   ensure(!s.example,'Examples are illustrative. Use an authored spec for verification.')
   const mapping=links(s)
   ensure(mapping.length,'No test mappings. Set acceptance[].test to a case ID.')
@@ -34,7 +34,7 @@ export async function runEvidence(root,s,file,baseline){
     }
   }
   const id=randomUUID(),parent=await directory(join(root,'evidence'),true),out=join(parent,id)
-  const report=await run(plan,{out,baseline,mode:'verify'})
+  const report=await run(plan,{out,baseline,mode:'verify',root:target.root,driverRoot:target.driverRoot})
   const bytes=await readBytes(join(out,'report.json'),reportLimit)
   ensure(bytes.equals(Buffer.from(json(report))),'Report changed during verification')
   const record={schemaVersion:1,id,at:new Date().toISOString(),source:digest(s),version:s.version,

@@ -142,7 +142,7 @@ export async function inspect(root,probeFile,exclude=''){
   if(probeFile)scan.runtime=await probeInventory(root,await readJSON(probeFile))
   return scan
 }
-export async function start(output,brief,probeFile,root=process.cwd()){
+export async function start(output,brief,probeFile,root=process.cwd(),automatic){
   const policy=scope(brief)
   ensure(policy.staged,'Use the '+policy.guide+' guide without a redesign workspace')
   root=await realpath(await directory(root))
@@ -159,7 +159,7 @@ export async function start(output,brief,probeFile,root=process.cwd()){
     hashes[name]=hash
   }
   ensure(Buffer.byteLength(json(inventory))<=limit,'Split this project into smaller inventories')
-  const record={schemaVersion:1,id,project:brief.id,root:sha(root),brief:digest(brief),inventory:digest(inventory),hashes}
+  const record={schemaVersion:1,id,project:brief.id,root:sha(root),brief:digest(brief),inventory:digest(inventory),hashes,...automatic?{automatic}:{}}
   const dir=await fresh(output)
   await writeNew(dir,{'brief.json':json(brief),'inventory.json':json(inventory),'run.json':json(record)})
   return {id,mode:policy.mode,routes:scan.routes.length,unknown:scan.unknown.length,

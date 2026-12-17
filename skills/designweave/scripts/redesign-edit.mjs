@@ -191,6 +191,10 @@ export async function edit(raw,batchId,op,write=false){
     const blocked=nextBlock(ctx,state,batch,op)
     if(write){
       ensure(!blocked,blocked)
+      if(ctx.run.automatic&&op==='apply'){
+        ensure(typeof ctx.beforeWrite==='function','Use the live automatic redesign session')
+        await ctx.beforeWrite()
+      }
       await authorized(ctx,batch.files)
       if(op==='apply'&&state.active.size)await verifyReceipt(ctx,state)
     }
@@ -223,7 +227,10 @@ export async function edit(raw,batchId,op,write=false){
     for(const [i,file] of changes.entries())await checked(backup(ctx,id,i),file.before)
     await append(ctx,state,task)
     try{
-      for(const [i,v] of values.entries())await replace(v.path,changes[i].before,v.next,id)
+      for(const [i,v] of values.entries()){
+        if(op==='apply'&&ctx.run.automatic)await ctx.beforeWrite(changes.slice(0,i))
+        await replace(v.path,changes[i].before,v.next,id)
+      }
       for(const [i,v] of values.entries())await checked(v.path,changes[i].after)
     }catch(error){
       await revert(ctx,state,task)
@@ -241,8 +248,8 @@ export async function verify(raw){
     ensure(!state.pending,'Unfinished change. Recover before verification.')
     const hashes=expected(ctx,state)
     await unchanged(ctx,hashes)
-    ensure(ctx.root===await directory(process.cwd()),'Verify from the target project')
-    const result=await verifySpec(ctx.specDir,ctx.checks,ctx.baselineDir)
+    if(!ctx.driverRoot)ensure(ctx.root===await directory(process.cwd()),'Verify from the target project')
+    const result=await verifySpec(ctx.specDir,ctx.checks,ctx.baselineDir,{root:ctx.root,driverRoot:ctx.driverRoot})
     const path=relative(ctx.dir,result.report).split(sep).join('/')
     const ref={path:path.slice(0,-'/report.json'.length),hash:sha(await readBytes(result.report,recordLimit))}
     const reviewResult=await review(ctx,ref)
