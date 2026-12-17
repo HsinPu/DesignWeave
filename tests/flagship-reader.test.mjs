@@ -87,3 +87,31 @@ test('Flagships | wrong device with equal GiB, ambiguous binding and a covering 
 test('G2 | installed one-sentence transfer improves a domain-only problem and restores exactly',async()=>{
   assert.equal((await exercise()).restored,true)
 })
+
+test('Flagship labels | the public task title resolves without a flow code and cannot bypass exclusions',async()=>{
+  const db=await directory()
+  const failed=[]
+  for(const {id} of db.index.entries){
+    const {patterns}=await db.product(id)
+    for(const {flow,label,requires} of patterns){
+      for(const change of [{},{slots:requires}]){
+        const q={mode:'create',enabled:true,text:label,...change}
+        const result=await recommend(q)
+        if(result.use[0]?.flow!==flow)failed.push([flow,result.use[0]?.flow||'none'])
+      }
+    }
+  }
+  assert.deepEqual(failed,[])
+  const q={mode:'create',enabled:true,text:'請參考並排檢查過期單據的設計'}
+  assert.equal((await recommend(q)).use[0].flow,'admin-03')
+  for(const extra of [{slots:['sample','timestamp','freshness']},{exclude:['admin']},{exclude:['並排檢查過期單據']},
+    {roles:['missing']},{states:['unknown']},{projectRule:true},{skip:true},
+    {needs:[{id:'N1',text:q.text},{id:'N2',kind:'forbid',flow:'admin-03',text:'排除這個案例'}]}]){
+    const blocked=await recommend({...q,...extra})
+    assert.deepEqual(blocked.use,[])
+    assert.ok(blocked.blocked)
+  }
+  const forbidden=await recommend({mode:'create',enabled:true,text:'禁止中斷下載與世代核對'})
+  assert.equal(forbidden.needs[0].status,'forbidden')
+  assert.deepEqual(forbidden.use,[])
+})

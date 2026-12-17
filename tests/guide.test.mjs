@@ -62,8 +62,16 @@ async function checkFlagshipGuide(page,name){
   assert.equal(await page.locator('script').count(),0)
   const ids=await page.locator('[id]').evaluateAll(nodes=>nodes.map(n=>n.id))
   assert.equal(new Set(ids).size,ids.length)
-  if(name==='flagships/index')await checkFlagshipPreview(page)
+  assert.equal(await page.locator('.status a[href$="#delivery"]').count(),1)
+  if(name==='flagships/index'){
+    assert.equal(await page.locator('main a[href="../../../library/flagships/index.html"]').count(),1)
+    await checkFlagshipPreview(page)
+  }
   if(name==='flagships/products'){
+    for(const site of flagshipSites){
+      const link=page.locator('#'+site+' a[href$="/site/index.html"]')
+      assert.equal(await link.getAttribute('href'),'../../../library/flagships/'+site+'/site/index.html')
+    }
     const flows=await page.locator('[data-flow]').evaluateAll(nodes=>nodes.map(n=>[n.id,n.dataset.flow]))
     const expected=flagshipSites.flatMap(id=>Array.from({length:5},(_,i)=>id+'-0'+(i+1)))
     assert.deepEqual(flows,expected.map(f=>[f,f]))
@@ -88,6 +96,12 @@ async function checkFlagshipGuide(page,name){
     assert.deepEqual(plan.receipts,[])
   }
   if(name==='flagships/roadmap'){
+    const summary=await page.locator('#delivery').innerText()
+    assert.match(summary,/成效未驗/)
+    assert.equal(await page.locator('#delivery a[href$="/release-matrix.json"]').count(),1)
+    assert.equal(await page.locator('#delivery a[href$="/revision.json"]').count(),1)
+    assert.match(summary,/216、18、30/)
+    assert.equal(await page.locator('#delivery tbody tr').count(),5)
     assert.deepEqual(await page.locator('[data-phase]').evaluateAll(nodes=>nodes.map(n=>n.dataset.phase)),
       Array.from({length:10},(_,i)=>'G'+i))
   }

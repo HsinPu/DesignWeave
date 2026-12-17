@@ -73,6 +73,12 @@
   }
   $('#search').oninput=render
   $('#clear').onclick=()=>{$('#search').value='';render();$('#search').focus()}
-  addEventListener('hashchange',()=>{render();$('nav [aria-current]')?.focus({preventScroll:true})})
+  addEventListener('hashchange',()=>{
+    // A filtered result can already be open when its pending link finishes navigating.
+    if(active?.id===location.hash.slice(1))return
+    if($('dialog').open)$('dialog').close()
+    render()
+    $('nav [aria-current]')?.focus({preventScroll:true})
+  })
   render()
 })()

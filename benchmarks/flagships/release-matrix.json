@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "catalog": "1.5.2",
+  "source": "cfff2669bd0640a3ee6818cd7a95161723b24d8505dd7b7ac6de978fad38f89d",
+  "pack": "b708afed23371407d77605436409693c3f2359e8d23379ae36849c8785224f2a",
+  "browser": "156.0.8078.4",
+  "receipts": {
+    "browser": "953c178fdc633cd5e69e65bb40ee289284065e6af5f9009302b8cd27bb5b364e",
+    "colors": "c19663cb45a57b7fbf49e20f9bd1cf922627bbf740a0a140382b274206bbc403"
+  },
+  "focus": {
+    "runs": 200,
+    "checks": 1122,
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        640
+      ]
+    ],
+    "source": "d0fff9efe429aebe37866cc12cd47ea1a7ae02ebbba7b7a3f938b584c183d72e",
+    "receipt": "74f5c83fe915fc48f2a6c0d3c24e5f68ef234611dfcb94d387de535f30679e17"
+  },
+  "counts": {
+    "views": 300,
+    "operations": 150,
+    "required": 25,
+    "extra": 6,
+    "images": 330,
+    "mappings": 1200,
+    "samples": 360
+  },
+  "palettes": [
+    "basalt-sheet",
+    "atlas-blue",
+    "amethyst-host",
+    "amber-desk",
+    "cyan-circuit",
+    "bamboo-trail",
+    "adobe-courtyard",
+    "black-pearl",
+    "bloom-milk",
+    "bubble-gum",
+    "avocado-tv",
+    "clay-moon"
+  ],
+  "products": [
+    {
+      "id": "ops",
+      "version": "1.0.0",
+      "views": 60,
+      "operations": 30,
+      "mappings": 240,
+      "primary": "ops-03",
+      "samples": 72,
+      "details": [
+        {
+          "task": "ops-01",
+          "fault": "wrong-host",
+          "extra": []
+        },
+        {
+          "task": "ops-02",
+          "fault": "stale-as-zero",
+          "extra": []
+        },
+        {
+          "task": "ops-03",
+          "fault": "neighbor-ack",
+          "extra": []
+        },
+        {
+          "task": "ops-04",
+          "fault": "late-current",
+          "extra": []
+        },
+        {
+          "task": "ops-05",
+          "fault": "global-maintenance",
+          "extra": []
+        }
+      ]
+    },
+    {
+      "id": "admin",
+      "version": "1.0.0",
+      "views": 60,
+      "operations": 30,
+      "mappings": 240,
+      "primary": "admin-02",
+      "samples": 72,
+      "details": [
+        {
+          "task": "admin-01",
+          "fault": "page-only",
+          "extra": [
+            "wrong-id"
+          ]
+        },
+        {
+          "task": "admin-02",
+          "fault": "wrong-return",
+          "extra": [
+            "duplicate-return"
+          ]
+        },
+        {
+          "task": "admin-03",
+          "fault": "stale-approval",
+          "extra": []
+        },
+        {
+          "task": "admin-04",
+          "fault": "cross-dept",
+          "extra": []
+        },
+        {
+          "task": "admin-05",
+          "fault": "extra-column",
+          "extra": [
+            "wrong-export-key"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "version": "1.0.0",
+      "views": 60,
+      "operations": 30,
+      "mappings": 240,
+      "primary": "work-02",
+      "samples": 72,
+      "details": [
+        {
+          "task": "work-01",
+          "fault": "duplicate-id",
+          "extra": []
+        },
+        {
+          "task": "work-02",
+          "fault": "stale-list",
+          "extra": [
+            "wrong-drop"
+          ]
+        },
+        {
+          "task": "work-03",
+          "fault": "ignore-limit",
+          "extra": []
+        },
+        {
+          "task": "work-04",
+          "fault": "ghost-after-conflict",
+          "extra": [
+            "wrong-lane"
+          ]
+        },
+        {
+          "task": "work-05",
+          "fault": "wrong-cycle",
+          "extra": [
+            "wrong-project"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "version": "1.0.1",
+      "views": 60,
+      "operations": 30,
+      "mappings": 240,
+      "primary": "cut-02",
+      "samples": 72,
+      "details": [
+        {
+          "task": "cut-01",
+          "fault": "wrong-source",
+          "extra": []
+        },
+        {
+          "task": "cut-02",
+          "fault": "one-frame-gap",
+          "extra": []
+        },
+        {
+          "task": "cut-03",
+          "fault": "overlap",
+          "extra": []
+        },
+        {
+          "task": "cut-04",
+          "fault": "subtitle-shift",
+          "extra": []
+        },
+        {
+          "task": "cut-05",
+          "fault": "wrong-snapshot",
+          "extra": []
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "version": "1.0.0",
+      "views": 60,
+      "operations": 30,
+      "mappings": 240,
+      "primary": "ai-02",
+      "samples": 72,
+      "details": [
+        {
+          "task": "ai-01",
+          "fault": "stale-download",
+          "extra": []
+        },
+        {
+          "task": "ai-02",
+          "fault": "false-active",
+          "extra": []
+        },
+        {
+          "task": "ai-03",
+          "fault": "stale-chunk",
+          "extra": []
+        },
+        {
+          "task": "ai-04",
+          "fault": "stale-branch",
+          "extra": []
+        },
+        {
+          "task": "ai-05",
+          "fault": "foreign-release",
+          "extra": []
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "synthetic data",
+    "Chromium",
+    "sampled color flows only",
+    "does not measure assistant outcomes"
+  ]
+}

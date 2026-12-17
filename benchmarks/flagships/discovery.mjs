@@ -6,11 +6,11 @@ import {mkdir,writeFile} from 'node:fs/promises'
 import {probe} from '../../tools/probe.mjs'
 import {manage} from '../../tools/install.mjs'
 import {workspace} from './replay.mjs'
-import {verifyRuntime,heldout,fingerprint} from './freeze.mjs'
+import {verifyRuntime,heldout} from './freeze.mjs'
 
 const [path]=process.argv.slice(2)
 const runtime=await verifyRuntime()
-// verifyRuntime pins all content except the release number. Record the actual install too.
+// The current install is a diagnostic even when using an older prompt set.
 const {natural}=await heldout(resolve(path))
 const dir=await workspace(),results=[]
 for(let r=0;r<3;r++){
@@ -30,7 +30,7 @@ for(let r=0;r<3;r++){
     results.push({id:n.id,repeat:r+1,expected:n.shouldTrigger,bodyLoaded:row.bodyLoaded})
   }
   await manage('remove',project)
-  await writeFile(join(dir,'load.json'),JSON.stringify({fingerprint,version:runtime.version,candidate:runtime.candidate,cli,results,scope:'inert-first-request-only'},null,2)+'\n')
+  await writeFile(join(dir,'load.json'),JSON.stringify({fingerprint:runtime.fingerprint,version:runtime.version,candidate:runtime.version,cli,results,scope:'inert-first-request-only'},null,2)+'\n')
 }
 console.log(JSON.stringify({dir,total:results.length,positives:results.filter(a=>a.expected&&a.bodyLoaded).length,
   negatives:results.filter(a=>!a.expected&&a.bodyLoaded).length}))

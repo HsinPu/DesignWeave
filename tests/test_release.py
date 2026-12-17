@@ -109,11 +109,33 @@ class ReleaseTests(unittest.TestCase):
             with self.subTest(name=name), self.assertRaises(ValueError):
                 load(ROOT, name)
 
+    def test_flagship_gallery_rejects_swapped_images_and_unreviewed_sources(self):
+        root = self.fresh()
+        view = root / "library/flagships/ops/previews"
+        original = (view / "desktop.webp").read_bytes()
+        (view / "desktop.webp").write_bytes((view / "mobile.webp").read_bytes())
+        with self.assertRaisesRegex(ValueError, "Unexpected flagship size"):
+            build(root)
+        (view / "desktop.webp").write_bytes((view / "active.webp").read_bytes())
+        with self.assertRaisesRegex(ValueError, "Stale flagship file"):
+            build(root)
+        (view / "desktop.webp").write_bytes(original)
+        extra = "library/flagships/ops/notes.md"
+        (root / extra).write_bytes(b"private notes")
+        manifest = json.loads((root / MANIFEST).read_bytes())
+        manifest["source"] = sorted(manifest["source"] + [extra])
+        (root / MANIFEST).write_bytes(json.dumps(manifest).encode())
+        with self.assertRaisesRegex(ValueError, "Unexpected flagship inventory"):
+            build(root)
+
     def test_source_only_webp_paths_round_trip_without_text_normalization(self):
         root = self.fresh()
         assets = [p for p in self.manifest["source"] if p.endswith(".webp")]
         expected = {f"docs/planning/spec/previews/SP-0{i}-{device}.webp" for i in range(1, 9)
                     for device in ("desktop", "mobile")}
+        expected.update(f"library/flagships/{site}/previews/{name}.webp"
+                        for site in ("ops", "admin", "work", "cut", "ai")
+                        for name in ("desktop", "mobile", "active", "error"))
         for path in (ROOT / "library/cases").glob("*/case.json"):
             record = json.loads(path.read_bytes())
             key = record["id"]
@@ -124,6 +146,8 @@ class ReleaseTests(unittest.TestCase):
             self.assertEqual((ROOT / name).read_bytes(), (root / name).read_bytes())
         for name in ("examples/extra.webp", "examples/sunzip/unreviewed.webp", "docs/file.webp",
                      "docs/planning/spec/previews/SP-09-desktop.webp",
+                     "library/flagships/ops/previews/private.webp", "library/flagships/ops/site/active.webp",
+                     "library/flagships/new/previews/desktop.webp",
                      "skills/designweave/assets/hero.webp", "examples/previews/other.webp"):
             with self.assertRaisesRegex(ValueError, "Not a release file"):
                 load(root, name)

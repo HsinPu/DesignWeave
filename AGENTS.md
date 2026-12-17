@@ -54,6 +54,8 @@
 
 - 旗艦圖庫以 `node benchmarks/flagships/capture.mjs ops` 等指令從本機工作區拍攝。先檢視實圖與操作，查對 `node tools/flagship-build.mjs --review`，再明示 `--approve SHA256` 核准當次內容。`npm run build:flagships` 與 `npm run check:flagships` 只讀核准資料。新增案例時同步目錄與獨立檔案清單。
 
-- 旗艦整合回歸使用 `npm run qualify:flagships -- 路徑`，指定解壓後含 index.html 的 flagships/ 目錄。`npm run check:flagship-matrix` 僅核對既有摘要。任務的起始檢視由 `context.start` 指定，與目標狀態的檢視分開。
+- 旗艦整合回歸使用 `npm run qualify:flagships -- 路徑`，指定解壓後含 index.html 的 flagships/ 目錄。`npm run check:flagship-matrix` 僅核對既有摘要。共用介面改動須另以 `npm run test:flagship-focus -- 路徑` 核對原始視窗中的通知和焦點。圖庫情境的完整名稱應能查回原流程，不能跳過既有的限制條件。任務的起始檢視由 `context.start` 指定，與目標狀態的檢視分開。
 
-- 旗艦先導、入口診斷與獨立驗收分開記錄。G7 後用 `node benchmarks/flagships/freeze.mjs` 核對候選內容，變更判定策略、做法或提示時須更新封存並換未見保留題。
+- 旗艦先導、入口診斷與獨立驗收分開記錄。G7 後用 `node benchmarks/flagships/freeze.mjs` 核對候選內容，變更判定策略、做法、作品或提示時須更新封存並換未見保留題。原始評測保留 candidate.json 與 matrix.json。G9 的 revision.json 和 release-matrix.json 獨立驗證，先以可信來源核對封存摘要。
+
+- 標準來源包和獨立旗艦包都要比對核准的圖庫檔案與摘要。以 `npm run test:release` 檢查同尺寸換圖、錯置尺寸與未核准檔案。旗艦交付執行 `npm run check:flagship-delivery`、`npm run test:flagship-rebuild`。需要相容性演練時加 `-- --baseline dist`。一般檢查只核對既有證據，`--require-publication` 須有符合原門檻的獨立紀錄。不得因離線建置成功而解除發布限制。

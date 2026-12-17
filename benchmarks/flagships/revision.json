@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "version": "1.75.0",
+  "catalog": "1.5.2",
+  "previous": "362ffbd14f0792591b1bd1b079f2a15824f7f4fced3e2abad0004c8fc3a584d7",
+  "archives": {
+    "DesignWeave-1.75.0-skill.zip": "49a8f94f932649bac5e8bf6987ecc925a53c89d6ab12588e5ea5f8395729e8a5",
+    "DesignWeave-1.75.0-sites.zip": "da607f1a5db5500a77ac485f466073defa5587d7dd4aa47c150559c0877a602d",
+    "DesignWeave-1.75.0-flagships.zip": "4f357fbb185ff6f078a48a709e53d8d61aeea25ccc8e2e6ec6c64c6f12505c72"
+  },
+  "matrix": "fb86a0de0999316b133d432e1bc69250a2c4a63c85b980c02dc45f28095a3ff5",
+  "runtime": {
+    "assets/flagship-cut.json": "f7b722e980d4358cee4b9b7de4752fdd8db1e4900a1ce469d643407a5f928581",
+    "assets/flagship-index.json": "519b7913542748784d10bfbde62b76852717cff64b0861a877930dc08b25854c",
+    "assets/flagship-lock.json": "43cbfe43cc79b8612c7fcdd167e3a1eae02ca2fe6c14238e3dd20b2afbe1a617",
+    "assets/flagship-pack.json": "842c12fc4a165d14d7c86b267847d40a8ca59024a868172ea22ed799afb29e46",
+    "references/flagships.md": "0d8e53f6e6f9365d70fb45d3ad645d0072f87ba64c70fc2adf8774a6e1ed7e3f",
+    "scripts/flagship-data.mjs": "8e29c3ff7c0b952f7f1278e07e48675dd5084fc4c54db8ec9d871ade2c8d1c54",
+    "scripts/flagship-root.mjs": "724ef9538dd565eacc2b0b4021676f6551c04913c76fe8bccdbfe999a76b1897",
+    "scripts/flagships.mjs": "603130486106ad70fdcc8d9add13dbd254a6ba1bb40711de4e697cc03c159a99"
+  }
+}

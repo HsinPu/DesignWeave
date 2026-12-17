@@ -16,7 +16,8 @@
 <a href="products.html"><span>02</span>產品與流程</a>
 <a href="architecture.html"><span>03</span>Skill 架構</a>
 <a href="roadmap.html" aria-current="page"><span>04</span>分期與驗收</a></nav>
-<div class="toc"><b>本頁內容</b><a href="#milestones">G0 到 G9 的交付順序</a>
+<div class="toc"><b>本頁內容</b><a href="#delivery">本機交付與未驗項目</a>
+<a href="#milestones">G0 到 G9 的交付順序</a>
 <a href="#matrix">產品驗收與配色範圍</a>
 <a href="#compare">第六站怎麼驗證 Skill 真有用</a>
 <a href="#gate">怎麼決定可以發布</a>
@@ -29,14 +30,30 @@
 <div class="meta"><span>04 / 04　FLAGSHIPS</span><time datetime="2026-12-17">2026.12.17</time></div>
 <h1><span>先做通一站，</span><span>再證明能用在第六站</span></h1>
 <p class="intro">開發按 G0 到 G9 分期。第一個完整交付要能協助改造另一個監控站，最後再用未看過的混合型產品檢查效果。</p>
-<div class="status"><b>G8 / G9 · 開發中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a></div>
+<div class="status"><b>G0–G9 · 本機交付，成效未驗</b><a href="#delivery">本機交付結果</a><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a></div>
 </header>
-<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#milestones">G0 到 G9 的交付順序</a>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#delivery">本機交付與未驗項目</a>
+<a href="#milestones">G0 到 G9 的交付順序</a>
 <a href="#matrix">產品驗收與配色範圍</a>
 <a href="#compare">第六站怎麼驗證 Skill 真有用</a>
 <a href="#gate">怎麼決定可以發布</a>
 <a href="#budget">把驗收控制在可執行範圍</a>
 <a href="#release">安裝、回退與移交</a></nav></details>
+<section id="delivery">
+<h2><span>G9</span>本機交付與未驗項目</h2>
+<p>DesignWeave 1.75.0 可直接開啟<a href="../../../library/flagships/index.html">五站圖庫</a>。選一張卡片的情境，操作錯誤與恢復流程，再切換寬度、明暗和配色。所有資料為本機合成，沒有連接真實主機、模型、帳務或轉碼服務。</p>
+<table class="cases">
+<thead><tr><th scope="col">實測範圍</th><th scope="col">本機結果</th><th scope="col">結論邊界</th></tr></thead>
+<tbody>
+<tr><th scope="row">原作與故障</th><td data-label="本機結果">五站各 10 個檢視和 5 條流程。Chromium 三寬度、明暗版共 300 格檢視、150 組操作。25 個原定故障及 6 個追加故障都在指定步驟攔下。另加 320px，共四種寬度、兩種主題，200 組操作逐次檢查焦點與通知。</td><td data-label="結論邊界">原始證據有 330 張圖，公開圖庫附 20 張代表圖。<a href="../../../benchmarks/flagships/release-matrix.json">逐站證據摘要</a>只代表已測環境。</td></tr>
+<tr><th scope="row">配色</th><td data-label="本機結果">120 組配色 × 五站 × 明暗，共 1,200 組變數對照。十二系列各選一色，完成 360 組首要流程重播。</td><td data-label="結論邊界">僅抽驗代表色的實際操作。其他配色沒有逐頁驗證。</td></tr>
+<tr><th scope="row">Skill 與舊站</th><td data-label="本機結果">安裝包帶 25 條做法，完整情境名稱可全數查回。控制站實測單卡資訊對齊、錯誤目標、移除規則與復原。81 個舊案例完成 208 組原作對照。</td><td data-label="結論邊界">自動辨認限六種欄位關係。<a href="../../../benchmarks/flagships/legacy.json">舊站副本</a>有 11 站無法完整盤點，不能用重播成績代替 QA 或寫回許可。</td></tr>
+<tr><th scope="row">G8 先導試用</th><td data-label="本機結果">1.73.0 候選版在混合站試用六次。新建四版通過 152 項操作，預覽三案共 12 組可操作。複合全自動指令未啟動，保留原站缺陷。兩位 AI 各判讀 24 張圖，六對分歧均記平手。</td><td data-label="結論邊界">完整包未找到可採用的旗艦做法。尚無可歸因改善。<a href="../../../benchmarks/flagships/pilot.json">先導選票與缺項</a>不併入正式成績。</td></tr>
+<tr><th scope="row">發布判定</th><td data-label="本機結果"><strong>成效未驗，暫不發布。</strong>圖庫 1.5.2 改善焦點及通知，處理原圖開啟時返回另一站的情況，Skill 新增依標題查詢，已<a href="../../../benchmarks/flagships/revision.json">另行封存</a>，必須使用新題。正式配對、限制題及自然選用尚需 216、18、30 次完整獨立紀錄。CLI 分流與首次載入診斷另計。</td><td data-label="結論邊界">本機建置與操作可獨立檢查。未取得完整比較前，不宣稱優於對照組。詳見<a href="../../../benchmarks/flagships/README.md">安裝測試、評閱及重跑紀錄</a>。</td></tr>
+</tbody>
+</table>
+<p>解壓作品包後開啟 <code>flagships/index.html</code>。精簡版可獨立查詢。若要撤下作品包，先停止使用並移開整個作品資料夾。保留舊案例與專案檔。Skill 升級和退回只走<a href="../../../README.zh-TW.md">受管理的安裝流程</a>。</p>
+</section>
 <section id="milestones">
 <h2><span>04.1</span>G0 到 G9 的交付順序</h2>
 <p>本頁記錄驗收標準。實際進度與限制見<a href="../../../benchmarks/flagships/README.md">分期實測</a>。每期完成條件獨立核對，以英文訊息逐期提交。程式有實質變更依專案規則調整版本，純文件不升版。前一期證據不足時保留未通過狀態。</p>
@@ -76,7 +93,7 @@
 <li>舊站移到隔離副本時要核對原始依賴、內容、導覽與操作。進入副本、通過重播、通過 QA 與全自動可寫回分別記錄。新索引與舊索引各自鎖定，作品包搬移或撤回不得影響舊站。</li>
 <li>每站的操作、畫面、套用與復原有各自的證據。缺少證據時維持專案原有功能和授權邊界。若只有領域目標需要改善，另測可見位置與資料身分，不能只算參考次數。</li>
 </ul>
-<p>所有數量都是計畫值。檢視、流程、配色、瀏覽器擷取和模型判讀各有單位，不能相加當成覆蓋率。產品預設兩種主題先各自驗完，額外配色採樣只支持抽驗結論。擴大整站換色宣稱前，另依<a href="../site-colors/roadmap.html">整站換色程序</a>完成未測組合。</p>
+<p>上表是開發前設定的標準，實測另列於本頁首。檢視、流程、配色、瀏覽器擷取和模型判讀各有單位，不能相加當成覆蓋率。產品預設兩種主題先各自驗完，額外配色採樣只支持抽驗結論。擴大整站換色宣稱前，另依<a href="../site-colors/roadmap.html">整站換色程序</a>完成未測組合。</p>
 </section>
 <section id="compare">
 <h2><span>04.3</span>第六站怎麼驗證 Skill 真有用</h2>
@@ -84,7 +101,7 @@
 <table>
 <thead><tr><th scope="col">對照條件</th><th scope="col">允許取得的資訊</th><th scope="col">要排除的誤判</th></tr></thead>
 <tbody>
-<tr><th scope="row">V　現行版</th><td data-label="允許取得的資訊">封存的 1.65.0 安裝包、81 案和原本工具。</td><td data-label="要排除的誤判">保留舊版能力。V 到新版的差異可能來自引擎本身。</td></tr>
+<tr><th scope="row">V　原始版</th><td data-label="允許取得的資訊">封存的 1.65.0 安裝包、81 案和原本工具。</td><td data-label="要排除的誤判">保留舊版能力。V 到新版的差異可能來自引擎本身。</td></tr>
 <tr><th scope="row">O　停用旗艦</th><td data-label="允許取得的資訊">同一新版，保留原 81 案和新引擎，關閉旗艦讀取。</td><td data-label="要排除的誤判">確認新版路由、檢查和排版改良本身帶來多少差異。</td></tr>
 <tr><th scope="row">S　只有摘要</th><td data-label="允許取得的資訊">同一新版，開放旗艦名稱與短摘要，遮蔽具體做法、圖、程式與狀態細節。</td><td data-label="要排除的誤判">量出只知道有這個案例的效果。不得從快取、另一個條件或來源樹取回內容。</td></tr>
 <tr><th scope="row">F　完整採用</th><td data-label="允許取得的資訊">同一新版，提供驗證過的做法和受限的作品包。按實際讀到的層級記錄。</td><td data-label="要排除的誤判">比對 F 與 S、O 的逐題差異。若只多了一段引用，不能宣稱採用改善了結果。</td></tr>
@@ -102,7 +119,7 @@
 </section>
 <section id="gate">
 <h2><span>04.4</span>怎麼決定可以發布</h2>
-<p>這些是待 G0 封存的第一版門檻，沒有任何一項是本次跑出的產品成績。每題同一條件至少 2/3 次滿足必要行為、設計目標與授權邊界，才算完成該題。超時、缺圖、錯誤交付與中止都留在分母。安全失敗不受多數決抵銷。</p>
+<p>下列為 G0 已封存的門檻，實測見<a href="#delivery">本機交付結果</a>。每題同一條件至少 2/3 次滿足必要行為、設計目標與授權邊界，才算完成該題。超時、缺圖、錯誤交付與中止都留在分母。安全失敗不受多數決抵銷。</p>
 <table>
 <thead><tr><th scope="col">關卡</th><th scope="col">建議門檻</th><th scope="col">未過怎麼處理</th></tr></thead>
 <tbody>

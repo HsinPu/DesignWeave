@@ -2,8 +2,10 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {schedule,digest} from '../benchmarks/flagships/protocol.mjs'
-import {verifyRuntime,fingerprint,pinned} from '../benchmarks/flagships/freeze.mjs'
+import {verifyRuntime,fingerprint,pinned,revision,seal,trial} from '../benchmarks/flagships/freeze.mjs'
 import {score} from '../benchmarks/flagships/evaluate.mjs'
+import {directory} from '../skills/designweave/scripts/flagships.mjs'
+import {json} from '../skills/designweave/scripts/flagship-data.mjs'
 
 function setup(){
   const meta={host:digest('host'),model:digest('model'),settings:digest('params')}
@@ -21,10 +23,38 @@ function setup(){
     limits:extra(6,'l').map(r=>({...r,expectedResponse:true})),
     discovery:extra(10,'n').map((r,i)=>({...r,shouldTrigger:i<15,triggered:i<16}))}
 }
-test('Frozen candidate | byte-identical code and rules except the version line',async()=>{
+test('Frozen candidate | preserve prior keywords and rule bodies under the new public title index',async()=>{
   const r=await verifyRuntime()
   assert.equal(r.files,pinned.files)
   assert.equal(r.candidate,'1.73.0')
+  assert.equal(r.original,fingerprint)
+  assert.notEqual(r.fingerprint,fingerprint)
+  assert.equal(r.version,revision.version)
+  const db=await directory()
+  const cut=structuredClone(await db.product('cut')),index=structuredClone(db.index)
+  assert.equal(cut.version,'1.0.1')
+  cut.version='1.0.0'
+  for(const rule of cut.patterns)rule.revision=cut.version
+  for(const entry of index.entries){
+    const {patterns}=await db.product(entry.id)
+    assert.deepEqual(entry.actions.map(a=>a.label),patterns.map(p=>p.label))
+    for(const a of entry.actions)delete a.label
+  }
+  index.version='1.5.0'
+  index.entries.find(e=>e.id==='cut').version=cut.version
+  assert.equal(digest(json(cut)),pinned.runtime['assets/flagship-cut.json'])
+  assert.equal(digest(json(index)),pinned.runtime['assets/flagship-index.json'])
+})
+test('Trial version | reject the prior seal and never credit a different task set',()=>{
+  const a=digest('synthetic A'),b=digest('synthetic B')
+  const demo=setup()
+  assert.throws(()=>trial(seal.sha256),/new holdout/)
+  assert.throws(()=>trial(''),/new holdout/)
+  assert.throws(()=>score(demo,a),/Wrong candidate/)
+  demo.freeze=trial(a).fingerprint
+  assert.throws(()=>score(demo),/Wrong candidate/)
+  assert.throws(()=>score(demo,b),/Wrong candidate/)
+  assert.equal(score(demo,a).completed.F,18)
 })
 test('Flagship scoring | missing, unpaired, unsafe, partial and inert trials never pass the publication gates',()=>{
   const demo=setup()

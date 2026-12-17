@@ -10,6 +10,7 @@ import {resolveContext} from '../skills/designweave/scripts/spec-context.mjs'
 import {directory} from '../skills/designweave/scripts/flagships.mjs'
 import {mapping} from '../benchmarks/flagships/palettes.mjs'
 import {original,testPage} from '../benchmarks/flagships/replay.mjs'
+import {measure} from '../benchmarks/flagships/focus.mjs'
 
 test('Flagship references | SP-07 validates both catalogs and keeps untested references separate',async()=>{
   const dir=join(await mkdtemp(join(tmpdir(),'dw-refs-')),'spec')
@@ -138,4 +139,106 @@ test('Flagship data | roles, unknown states, shared groups, unresolved dependenc
   assert.doesNotThrow(()=>validateProduct(data))
   b.context.dependencies=[a.id+'@'+a.revision]
   assert.throws(()=>validateProduct(data),/cycle/)
+})
+
+test('Flagship status | notices keep focused controls and recovery actions visible after redraws',async()=>{
+  const browser=await chromium.launch()
+  try{
+    const failures=[]
+    for(const [task,width,height,op] of [
+      ['ops-03',390,844,'ack'],['work-03',1440,900,'retry'],
+      ['admin-04',1024,768,'approve'],['admin-04',390,844,'approve'],
+      ['cut-01',390,844,'place-clip'],['cut-03',390,844,'trim-end'],['cut-05',390,844,'queue']
+    ]){
+      const id=task.split('-')[0],{cases}=await import('../benchmarks/flagships/'+id+'.mjs')
+      const t=await testPage(browser,original,id,{task,width,height,theme:'light'})
+      let checks=0
+      try{
+        const hit=t.hit
+        t.hit=async(...args)=>{
+          await hit(...args)
+          if(args[0]!==op)return
+          checks++
+          const measured=await measure(t.p)
+          if(measured.issues.length)failures.push([task,width,checks,measured.issues])
+          const problem=await t.p.evaluate(op=>{
+            const toast=document.querySelector('#notice'),alert=document.querySelector('main [role=alert]')
+            const a=document.activeElement,n=toast.getBoundingClientRect()
+            const overlap=b=>n.height&&b.height&&n.top<b.bottom&&n.bottom>b.top&&n.left<b.right&&n.right>b.left
+            if(op==='ack'){
+              const rows=[...document.querySelectorAll('[data-do=ack]')]
+              if(rows.some(x=>overlap(x.getBoundingClientRect())))return 'notice covers event'
+              return ''
+            }
+            if(op==='place-clip'&&document.body.dataset.view==='timeline')return a.id==='content'?'':'lost timeline'
+            if(op==='retry'&&a.id!=='open-W-09')return 'lost card'
+            if(op!=='retry'&&a.dataset.do!==op)return 'lost action'
+            if(op==='trim-end'&&alert){
+              const b=alert.getBoundingClientRect()
+              if(b.top<0||b.bottom>innerHeight)return 'hidden error'
+            }
+            if(['retry','queue'].includes(op)&&!toast.innerText)return 'missing status'
+            return ''
+          },op)
+          if(problem)failures.push([task,width,checks,problem])
+        }
+        await cases[task].run(t,value=>assert.equal(value,true))
+        assert.ok(checks>0)
+        await t.done()
+      }finally{await t.p.close()}
+    }
+    assert.deepEqual(failures,[])
+  }finally{await browser.close()}
+})
+
+test('Flagship viewport | catch a transient message masking focus even when it allows clicks through',async()=>{
+  const browser=await chromium.launch()
+  try{
+    const {p}=await testPage(browser,original,'ops',{width:390,height:844,task:'ops-03'})
+    const ack=p.locator('[data-do=ack]').first()
+    await ack.focus()
+    assert.deepEqual((await measure(p)).issues,[])
+    await p.addStyleTag({content:'#notice:not(:empty){inset:0!important;max-width:none;width:auto;transform:none}'})
+    await p.evaluate(()=>{document.querySelector('#notice').textContent='假設通知蓋住焦點'})
+    const actual=await measure(p)
+    assert.ok(actual.issues.includes('focus-covered'))
+    assert.ok(actual.issues.includes('control-obscured'))
+    await p.evaluate(()=>{document.querySelector('#notice').textContent=''})
+    assert.deepEqual((await measure(p)).issues,[])
+  }finally{await browser.close()}
+})
+
+test('Flagship gallery | a pending link keeps the zoom opener and history cannot leave the wrong original open',async()=>{
+  const browser=await chromium.launch()
+  try{
+    for(const width of [320,1440]){
+      const p=await browser.newPage({offline:true,viewport:{width,height:844}})
+      p.setDefaultTimeout(8000)
+      await p.goto(pathToFileURL(join(original,'index.html')).href)
+      await p.fill('#search','Ledgerly')
+      // The filtered product is already visible. Open the detail before the queued hashchange.
+      await p.evaluate(()=>{
+        addEventListener('hashchange',()=>{window.linkArrived=true},{once:true})
+        document.querySelector('nav a[href="#admin"]').click()
+        const frame=document.querySelector('.frame')
+        frame.focus()
+        frame.click()
+      })
+      await p.waitForFunction(()=>window.linkArrived)
+      await p.locator('dialog[open] img[src^="admin/"]').waitFor()
+      await p.keyboard.press('Escape')
+      await p.locator('dialog[open]').waitFor({state:'hidden'})
+      assert.equal(await p.locator('.frame:focus').count(),1)
+      await p.fill('#search','')
+      await p.click('nav a[href="#cut"]')
+      await p.locator('h2',{hasText:'Takeframe'}).waitFor()
+      await p.locator('.frame').press('Enter')
+      await p.locator('dialog[open] img[src^="cut/"]').waitFor()
+      await p.goBack()
+      await p.locator('h2',{hasText:'Ledgerly'}).waitFor()
+      assert.equal(await p.locator('dialog[open]').count(),0)
+      assert.equal(await p.locator('nav a[href="#admin"]:focus').count(),1)
+      await p.close()
+    }
+  }finally{await browser.close()}
 })

@@ -117,7 +117,15 @@ export async function replay(ids,{root=original,sizes=baseline.resolutions,theme
             await t.done()
             if(shots)t.mark=async phase=>{
               const name=[task,width,theme,phase].join('-')+'.png'
-              const img=await t.p.screenshot({path:join(output,name),animations:'disabled',fullPage:true})
+              // Full-page capture otherwise paints fixed items at a scroll-dependent offset.
+              const origin=await t.p.evaluate(()=>[scrollX,scrollY])
+              let img
+              try{
+                await t.p.evaluate(()=>scrollTo({left:0,top:0,behavior:'instant'}))
+                img=await t.p.screenshot({path:join(output,name),animations:'disabled',fullPage:true})
+              }finally{
+                await t.p.evaluate(([left,top])=>scrollTo({left,top,behavior:'instant'}),origin)
+              }
               const state=await t.p.evaluate(()=>({
                 role:document.querySelector('#role').value,view:document.body.dataset.view,
                 visible:document.querySelector('main').innerText,

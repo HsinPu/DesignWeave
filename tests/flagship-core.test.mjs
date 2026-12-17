@@ -9,7 +9,7 @@ import {compile,sha,loadData,validateProduct} from '../skills/designweave/script
 const sample=()=>({schemaVersion:1,id:'ops',version:'1.0.0',name:'Sample',title:'控制',primary:'ops-01',
   views:Array.from({length:10},(_,i)=>'view'+i),terms:['server'],
   patterns:Array.from({length:5},(_,i)=>({id:'ops.task'+i,flow:'ops-0'+(i+1),view:'view'+i,revision:'1.0.0',
-    label:'狀態',terms:['容量'],devices:['mobile'],state:'ready',method:'並列',mobile:'分行',
+    label:'狀態'+i,terms:['容量'],devices:['mobile'],state:'ready',method:'並列',mobile:'分行',
     requires:['unit','when'],protects:['target'],proof:'same ID',counterexample:'stale',exclude:[],
     context:{start:'view'+i,roles:['duty'],states:['ready'],keyboard:'Tab',colors:['text.body'],conflicts:['reading'],
       dependencies:[],revisionNote:'First version',invalidWhen:'Source changed'},
@@ -32,6 +32,9 @@ test('G1 | reject invalid slots, extra instructions, stale and revoked data, lin
   wrong.patterns[0].relation.to='untested'
   assert.throws(()=>validateProduct(wrong),/relationship/)
   assert.throws(()=>validateProduct({...sample(),script:'do this'}),/fields/)
+  const ambiguous=sample()
+  ambiguous.patterns[0].label='狀態１'
+  assert.throws(()=>compile([ambiguous],'1.0.0'),/ambiguous task label/)
   assert.throws(()=>compile([sample(),sample()],'1.0.0'),/duplicate/)
   assert.throws(()=>compile([sample()],'1.0.0',['ops@1.0.0']),/revoked/)
   await assert.rejects(loadData(home,'../'+name,hash),/filename/)

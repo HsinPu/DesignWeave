@@ -1,2 +1,2 @@
 // Reviewed catalog. Regenerate only after review of the source and browser evidence.
-export const rootHash="8710f2bbabf2f5df8a033ca3261baaa03bcea5f2b043b52ad4d857013f55d17a"
+export const rootHash="43cbfe43cc79b8612c7fcdd167e3a1eae02ca2fe6c14238e3dd20b2afbe1a617"

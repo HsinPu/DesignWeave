@@ -141,6 +141,17 @@ export const cases={
 }
 
 export const stills={
-  active:['admin-01',async t=>{await select(t);await t.p.evaluate(()=>{document.querySelector('#open-F-061').scrollIntoView({block:'center'})})}],
+  active:['admin-01',async t=>{
+    await select(t)
+    await t.p.evaluate(()=>{
+      const chosen=document.querySelector('#open-F-061')
+      chosen.scrollIntoView({block:'center',behavior:'instant'})
+      // Align the first visible row under the sticky header after centering the selection.
+      const rows=chosen.closest('.rows')
+      const top=rows.querySelector('thead th').getBoundingClientRect().bottom
+      const first=[...rows.querySelectorAll('tbody tr')].find(row=>row.getBoundingClientRect().bottom>top)
+      rows.scrollTop+=Math.round(first.getBoundingClientRect().top-top)
+    })
+  }],
   error:['admin-02',reject]
 }

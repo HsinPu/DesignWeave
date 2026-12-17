@@ -2,6 +2,7 @@
 from hashlib import sha256
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -42,6 +43,34 @@ def extract(path, target, prefix):
             with out.open("xb") as f:
                 f.write(bundle.read(m))
     return target / prefix
+
+
+def withdrawal(parent, source, gallery_path):
+    # Use a separate synthetic authority to exercise the withdrawal check, even with
+    # internally consistent hashes. Do not change the installed or packaged root.
+    copied = parent / "trial-authority"
+    shutil.copytree(source, copied)
+    index = copied / "assets/flagship-index.json"
+    lock = copied / "assets/flagship-lock.json"
+    authority = copied / "scripts/flagship-root.mjs"
+    prior = sha256(lock.read_bytes()).hexdigest()
+    data = json.loads(index.read_bytes())
+    item = data["entries"][0]
+    data["revoked"].append(item["id"] + "@" + item["version"])
+    index.write_bytes((json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n").encode())
+    links = json.loads(lock.read_bytes())
+    links["files"][index.name] = sha256(index.read_bytes()).hexdigest()
+    lock.write_bytes((json.dumps(links, separators=(",", ":")) + "\n").encode())
+    original = authority.read_bytes()
+    assert original.count(prior.encode()) == 1
+    authority.write_bytes(original.replace(prior.encode(), sha256(lock.read_bytes()).hexdigest().encode()))
+    script = ("import assert from 'node:assert/strict';"
+              "const {directory,verifyGallery}=await import(process.argv[1]);"
+              "await assert.rejects(directory(), /withdrawn/);"
+              "await assert.rejects(verifyGallery(process.argv[2]), /withdrawn/);console.log('true')")
+    assert command("node", "--input-type=module", "-e", script,
+                   (copied / "scripts/flagships.mjs").as_uri(), gallery_path) is True
+    return command("node", copied / "scripts/cases.mjs", "--project", parent, "mobile booking sold out subtotal retry")
 
 
 def exercise(dist):
@@ -106,6 +135,14 @@ def exercise(dist):
         compact = review(target)
         assert compact["use"][0]["flow"] == "ops-02" and compact == review(plain)
         assert verify()["status"] == "verified-files"
+        assert withdrawal(parent, plain, packed) == original
+        moved = parent / "alternate" / "離線作品"
+        moved.parent.mkdir()
+        assert moved.resolve().is_relative_to(parent) and packed.resolve().is_relative_to(parent)
+        packed.rename(moved)
+        assert verify(reject=True) and old_lookup() == original
+        packed = moved
+        assert verify()["count"] == 44
         assert pack("install", dist / cases)["status"] == "matched"
         assert review(target) == compact and old_lookup()["access"] == "verified-text"
         assert verify()["status"] == "verified-files"
@@ -129,8 +166,10 @@ def exercise(dist):
         return {"version": current, "baseline": "1.65.0", "textBytes": compact["spent"],
                 "oldSkillFiles": len(files), "galleryFiles": len(list(p for p in packed.rglob("*") if p.is_file())),
                 "verified": ["upgrade", "lock", "no-bundle", "new-only", "both", "damaged", "old-only",
-                             "rollback", "uninstall", "edited-file"]}
+                             "rollback", "uninstall", "edited-file", "withdrawn", "relocated"]}
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run with Python assertions enabled")
     print(json.dumps(exercise(Path(sys.argv[1]).resolve() if sys.argv[1:] else ROOT / "dist")))

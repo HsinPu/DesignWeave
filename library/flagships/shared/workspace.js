@@ -78,12 +78,50 @@
       if(palette)for(const [name,v] of Object.entries(palette))body.style.setProperty('--'+name,v)
       $('#switcher').innerHTML=cache.theme==='dark'?tool('theme','切換為亮色','sun'):tool('theme','切換為暗色','moon')
     }
+    const live=$('#notice')
+    let noticeFrame
+    function placeNotice(){
+      if(!live.textContent)return
+      // Keep the usual position unless a control, alert or the focus ring would be obscured.
+      const box=live.getBoundingClientRect()
+      const active=document.activeElement
+      const rects=[...document.querySelectorAll('.workspace :is(a,button,input,textarea,select,[role="alert"])')]
+        .map(el=>({el,r:el.getBoundingClientRect()}))
+        .filter(({r})=>r.width&&r.height&&r.bottom>0&&r.top<innerHeight&&r.left<box.right+8&&r.right>box.left-8)
+        .sort((a,b)=>b.r.bottom-a.r.bottom)
+      function available(blocked){
+        let bottom=innerHeight-22
+        for(const {r} of blocked){
+          if(r.bottom+8<=bottom-box.height)break
+          if(r.top-8<bottom)bottom=r.top-8
+        }
+        if(bottom>=box.height+8)return Math.ceil(innerHeight-bottom)
+      }
+      let offset=available(rects)??available(rects.filter(x=>x.el===active))??22
+      if(offset>22){
+        // Wide views can use the empty space between the breadcrumb and the tools.
+        const bar=$('.topbar').getBoundingClientRect()
+        if(bar.top>=0&&bar.bottom<=innerHeight&&bar.height>=box.height+6&&
+          $('.crumb').getBoundingClientRect().right+12<=box.left&&$('.tools').getBoundingClientRect().left-12>=box.right)
+          offset=Math.round(innerHeight-(bar.top+bar.bottom+box.height)/2)
+      }
+      live.style.bottom=offset+'px'
+    }
+    function deferNotice(){
+      if(!live.textContent||noticeFrame)return
+      noticeFrame=requestAnimationFrame(()=>{noticeFrame=0;placeNotice()})
+    }
+    window.addEventListener('scroll',deferNotice,{passive:true,capture:true})
+    window.addEventListener('resize',deferNotice)
+    document.addEventListener('focusin',deferNotice)
     function announce(message,kind=''){
       clearTimeout(noticeId)
-      const live=$('#notice')
       live.textContent=message
       live.className=kind
-      if(message)noticeId=setTimeout(()=>{live.textContent=''},4200)
+      if(message){
+        placeNotice()
+        noticeId=setTimeout(()=>{live.textContent=''},4200)
+      }
     }
     function menu(show){
       if(show)menuFocus=document.activeElement
@@ -127,8 +165,12 @@
       if(!target&&focus!==false&&active)target=[...content().querySelectorAll('[data-do]')].find(n=>n.dataset.do===active[0]&&n.dataset.id===active[1]&&!n.disabled)
       if(target){
         target.focus({preventScroll:!focus})
+        const rect=target.getBoundingClientRect()
+        if(rect.height&&rect.height<innerHeight&&(rect.top<0||rect.bottom>innerHeight))
+          target.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})
         if(selection&&target.id===remembered&&target.setSelectionRange)target.setSelectionRange(...selection)
       }
+      deferNotice()
     }
     function route(){
       menu(false)

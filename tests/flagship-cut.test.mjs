@@ -69,3 +69,45 @@ test('Flagship cut | source and program frame association requires the original 
     assert.equal((await p.evaluate(measureGroups,[])).groups.length,0)
   }finally{await browser.close()}
 })
+
+test('Takeframe | invalid captions keep a single alert, visible keyboard focus and a usable retry',async()=>{
+  const browser=await chromium.launch()
+  try{
+    for(const [width,height] of [[320,640],[390,844],[1440,900]])for(const theme of ['light','dark']){
+      const {p,$,hit,done}=await testPage(browser,original,'cut',{width,height,theme,task:'cut-04'})
+      const button=$('[data-do=commit-caption]')
+      try{
+        await p.fill('#begin','205')
+        await p.fill('#end','200')
+        if(theme==='light')await hit('commit-caption','S-12')
+        else{
+          await button.scrollIntoViewIfNeeded()
+          await button.focus()
+          await p.keyboard.press('Enter')
+        }
+        const geometry=await p.evaluate(()=>{
+          const rect=s=>document.querySelector(s).getBoundingClientRect()
+          const a=rect('[role=alert]'),b=rect('[data-do=commit-caption]'),t=rect('#notice')
+          return {
+            alert:a.top>=0&&a.bottom<=innerHeight,
+            focused:document.activeElement.matches('[data-do=commit-caption]'),
+            visible:b.top>=0&&b.bottom<=innerHeight,
+            covered:t.height>0&&t.top<b.bottom&&t.bottom>b.top&&t.left<b.right&&t.right>b.left
+          }
+        })
+        assert.deepEqual(geometry,{alert:true,focused:true,visible:true,covered:false},JSON.stringify({width,theme,geometry}))
+        assert.equal(await $('[role=alert]').count(),1)
+        assert.equal(await $('#notice').textContent(),'')
+        assert.equal(await $('#begin').inputValue(),'205')
+        assert.ok(await $('[data-do=srt]').isDisabled())
+        await p.fill('#begin','150')
+        await hit('commit-caption','S-12')
+        assert.equal(await $('[role=alert]').count(),0)
+        assert.ok(await $('[data-do=srt]').isEnabled())
+        assert.match(await $('#caption-hint').textContent(),/已更新字幕 S-12/)
+        assert.equal(await $('#notice').textContent(),'')
+        await done()
+      }finally{await p.close()}
+    }
+  }finally{await browser.close()}
+})

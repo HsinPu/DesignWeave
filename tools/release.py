@@ -138,6 +138,25 @@ def sites_archive(files):
     return archive(output)
 
 
+def check_flagship_sources(files):
+    # The source ZIP contains the actual gallery too. A correctly sized but swapped
+    # screenshot must not get through the standard build without the optional build.
+    prefix = "library/flagships/"
+    approved = json.loads(files["tools/flagship-trust.json"])
+    manifest = json.loads(files[SKILL + "assets/flagship-pack.json"])
+    check(manifest["files"] == approved["pack"] and manifest["version"] == approved["version"],
+          "Unreviewed flagship inventory")
+    expected = dict(approved["source"])
+    for file, digest in approved["pack"].items():
+        name = file if file == "LICENSE" else prefix + file
+        check(name not in expected, "Duplicate flagship file " + name)
+        expected[name] = digest
+    check({k for k in files if k.startswith(prefix)} == {k for k in expected if k.startswith(prefix)},
+          "Unexpected flagship inventory")
+    for name, digest in expected.items():
+        check(name in files and sha(files[name]) == digest, "Stale flagship file " + name)
+
+
 def build(root=ROOT):
     manifest = json.loads(load(root, MANIFEST))
     version = metadata(root)
@@ -150,6 +169,7 @@ def build(root=ROOT):
     folder = root / SKILL
     actual = {p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file() or p.is_symlink()}
     check(actual == set(manifest["skill"]), "Unexpected files in skill")
+    check_flagship_sources(files)
     prefix = "DesignWeave-" + version
     packages = {
         prefix + "-skill.zip": archive({"designweave/"+p: files[SKILL+p] for p in manifest["skill"]}),

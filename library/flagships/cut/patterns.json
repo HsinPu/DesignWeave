@@ -3,7 +3,7 @@
   "id": "cut",
   "name": "Takeframe",
   "title": "專業影片剪輯",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "primary": "cut-02",
   "terms": [
     "專業剪輯",
@@ -34,7 +34,7 @@
   "patterns": [
     {
       "id": "cut.source-map",
-      "revision": "1.0.0",
+      "revision": "1.0.1",
       "flow": "cut-01",
       "view": "source",
       "state": "placed",
@@ -103,7 +103,7 @@
     },
     {
       "id": "cut.blade-history",
-      "revision": "1.0.0",
+      "revision": "1.0.1",
       "flow": "cut-02",
       "view": "timeline",
       "state": "split",
@@ -171,7 +171,7 @@
     },
     {
       "id": "cut.trim-edge",
-      "revision": "1.0.0",
+      "revision": "1.0.1",
       "flow": "cut-03",
       "view": "inspector",
       "state": "overlap",
@@ -235,7 +235,7 @@
     },
     {
       "id": "cut.caption-range",
-      "revision": "1.0.0",
+      "revision": "1.0.1",
       "flow": "cut-04",
       "view": "captions",
       "state": "invalid",
@@ -298,7 +298,7 @@
     },
     {
       "id": "cut.queue-snapshot",
-      "revision": "1.0.0",
+      "revision": "1.0.1",
       "flow": "cut-05",
       "view": "output",
       "state": "retried",

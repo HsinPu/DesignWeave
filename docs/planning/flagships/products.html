@@ -30,7 +30,7 @@
 <div class="meta"><span>02 / 04　FLAGSHIPS</span><time datetime="2026-12-17">2026.12.17</time></div>
 <h1><span>五個工作區，</span><span>二十五條關鍵流程</span></h1>
 <p class="intro">每站從同一份可重設的資料出發。先說清楚誰能做什麼，再核對哪一筆應該改、哪一筆必須保持原樣。</p>
-<div class="status"><b>G8 / G9 · 開發中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a></div>
+<div class="status"><b>G0–G9 · 本機交付，成效未驗</b><a href="roadmap.html#delivery">本機交付結果</a><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a></div>
 </header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#fixture">從同一個可重設的起點開始</a>
 <a href="#shared">五站都要通過的驗收</a>
@@ -42,7 +42,7 @@
 <section id="fixture">
 <h2><span>02.1</span>從同一個可重設的起點開始</h2>
 <p>直接查看 <a href="#ops">多機監控</a>、<a href="#admin">企業後台</a>、<a href="#work">專案管理</a>、<a href="#cut">影片剪輯</a>或<a href="#ai">模型與對話</a>。</p>
-<p>表列數量是提案的測試資料規格。每站以固定種子、台北時間 10:00 和已知角色啟動。個別流程有自己的前置快照，引用「上例」的起點由測試直接準備，不依賴上一列成功。所有寫入都留在本機沙盒。</p>
+<p>本頁記錄開發前設定的測試資料與結果條件。每站標題下方可直接開啟原作。每站以固定種子、台北時間 10:00 和已知角色啟動。個別流程有自己的前置快照，引用「上例」的起點由測試直接準備，不依賴上一列成功。所有寫入都留在本機沙盒。</p>
 <p>每站十個檢視可共用工作區。每個檢視須有獨立任務、可直達的位置與返回路徑。篩選結果、開關、對話框和載入畫面不另外湊數。從圖庫選站後可進入任務、看提示、重設資料、換角色及回到原分類。</p>
 <p class="note">先抽一條跨站閱讀。<a href="#ai-02">切換模型</a>要借用<a href="#ops-02">顯存與時間對齊</a>，但不應帶入<a href="#ops-03">確認告警</a>。<a href="architecture.html#example">查看 Skill 如何取捨</a>。</p>
 </section>
@@ -58,6 +58,7 @@
 </section>
 <section id="ops">
 <h2><span>02.3</span>多機與 GPU 監控</h2>
+<p><a href="../../../library/flagships/ops/site/index.html">開啟 Northgrid 工作區</a>　<a href="../../../library/flagships/ops/patterns.json">查看五條操作的做法與反例</a></p>
 <div class="brief">
 <p><b>十個檢視</b>　主機總覽、機房地圖、單機詳情、GPU 比較、指標歷史、事件收件匣、事件時間線、維護排程、通知規則、交班紀錄。</p>
 <p><b>資料與權限</b>　4 個機房、120 台主機，其中 48 台各有兩張卡。以主機、裝置、採樣時間為複合鍵。每卡 24 小時、5 分鐘一筆，含中斷和延遲。機房 R2 的 H-07 有 G0、G1 兩卡。觀察員唯讀，值班員可確認及交接，管理員另可排定維護。</p>
@@ -78,6 +79,7 @@
 </section>
 <section id="admin">
 <h2><span>02.4</span>企業後台</h2>
+<p><a href="../../../library/flagships/admin/site/index.html">開啟 Ledgerly 工作區</a>　<a href="../../../library/flagships/admin/patterns.json">查看五條操作的做法與反例</a></p>
 <div class="brief">
 <p><b>十個檢視</b>　審核收件匣、費用列表、單據詳情、附件預覽、批次複核、差異比較、例外佇列、審核歷程、角色矩陣、稽核匯出。</p>
 <p><b>資料與權限</b>　3 個部門、12 位成員、240 張費用單，每頁 20 筆。台北待審集合至少 61 筆。金額以整數新台幣保存，附版本號與稽核事件。申請人只能改自己的草稿，審核員只能處理所屬部門且不可自審，稽核員只讀及匯出去識別紀錄。</p>
@@ -98,6 +100,7 @@
 </section>
 <section id="work">
 <h2><span>02.5</span>SaaS 專案管理</h2>
+<p><a href="../../../library/flagships/work/site/index.html">開啟 Orbitlane 工作區</a>　<a href="../../../library/flagships/work/patterns.json">查看五條操作的做法與反例</a></p>
 <div class="brief">
 <p><b>十個檢視</b>　工作收件匣、專案總覽、看板、列表、工作詳情、週期規劃、時程、成員負載、已存檢視、動態紀錄。</p>
 <p><b>資料與權限</b>　6 個專案、24 名成員、480 個工作項目、8 個週期。工作項目只有一份，另存欄位順序、週期、父子與相依關係。訪客唯讀，成員可移動工作，負責人可調整容量和週期。另一位成員的改動以固定事件模擬。</p>
@@ -118,6 +121,7 @@
 </section>
 <section id="cut">
 <h2><span>02.6</span>專業影片剪輯</h2>
+<p><a href="../../../library/flagships/cut/site/index.html">開啟 Takeframe 工作區</a>　<a href="../../../library/flagships/cut/patterns.json">查看五條操作的做法與反例</a></p>
 <div class="brief">
 <p><b>十個檢視</b>　專案庫、素材瀏覽、來源監看、成片監看、時間軸、屬性檢查、音訊混合、字幕編輯、版本歷史、輸出佇列。</p>
 <p><b>資料與權限</b>　4 個專案、32 份合成素材、12 軌共 160 段、48 個字幕區間。固定 25 fps，以整數幀和左閉右開區間記錄。剪輯師編輯未鎖定軌，字幕員只改字幕，審片者只能播放與加註。預覽由本機圖形、幀號與合成音訊生成，預設靜音。</p>
@@ -138,6 +142,7 @@
 </section>
 <section id="ai">
 <h2><span>02.7</span>AI 模型管理與對話</h2>
+<p><a href="../../../library/flagships/ai/site/index.html">開啟 Modelbay 工作區</a>　<a href="../../../library/flagships/ai/patterns.json">查看五條操作的做法與反例</a></p>
 <div class="brief">
 <p><b>十個檢視</b>　模型目錄、本機庫、下載佇列、運行中模型、GPU 資源、載入設定、對話清單、對話內容、回答分支、請求紀錄。</p>
 <p><b>資料與權限</b>　18 個虛構模型、2 張 GPU、60 段合成對話與 360 則訊息。服務狀態、選取意圖、裝置取樣、請求和訊息各有 ID。管理員可管理模型，使用者只在可用模型間對話，檢視者不能送出。測試帳號可同時具前兩種角色。</p>

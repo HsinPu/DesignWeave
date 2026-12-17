@@ -3,6 +3,9 @@ const ids=async ($,l)=>$('.l'+l+' [data-card]').evaluateAll(el=>el.map(e=>e.data
 const reset=async({hit,p,$})=>{
   const theme=await $('body').getAttribute('data-theme'),palette=await $('body').getAttribute('data-palette')
   await p.click('.lab-btn');await hit('reset');await $('#lab').waitFor({state:'hidden'})
+  // The dialog closes before hashchange redraws the board in a fresh session.
+  await $('.l0 [data-card=W-12]').waitFor()
+  assert.deepEqual(await ids($,0),['W-12','W-09','W-31'])
   assert.deepEqual(await ids($,1),['W-05'])
   if(theme!==await $('body').getAttribute('data-theme'))await hit('theme')
   if(palette){

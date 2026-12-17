@@ -31,7 +31,7 @@ export async function directory(base=assets){
     ok(entry,'missing product')
     const value=validateProduct(await read('flagship-'+id+'.json'))
     ok(value.id===id&&entry.version===value.version&&
-      entry.actions.every((a,i)=>a.flow===value.patterns[i].flow&&a.id===value.patterns[i].id),'entry mismatch')
+      entry.actions.every((a,i)=>a.flow===value.patterns[i].flow&&a.id===value.patterns[i].id&&a.label===value.patterns[i].label),'entry mismatch')
     return value
   }
   return {index,product,read}
@@ -124,22 +124,26 @@ export async function recommend(q,{base=assets,prior=0}={}){
   let db
   try{db=await directory(base)}catch{out.status='unavailable'}
   const wants=input.filter(n=>n.kind==='need')
-  const forbidden=input.filter(n=>n.kind==='forbid').map(n=>n.text).concat(q.exclude||[])
+  const forbidden=input.filter(n=>n.kind==='forbid').flatMap(n=>n.flow?[n.flow,n.text]:[n.text]).concat(q.exclude||[])
   const candidates=[]
   if(db){
     out.catalog=db.index.version
     const devices=q.devices||[]
+    // A full gallery title identifies the intended task even when it is unavailable.
+    // Never fall back to another domain just because it shares a short keyword.
+    const actions=db.index.entries.flatMap(e=>e.actions)
+    const named=new Map(wants.map(n=>[n.id,n.flow?[n.flow]:actions.filter(a=>match(n.text,a.label)).map(a=>a.flow)]))
     for(const entry of db.index.entries)for(const a of entry.actions){
-      const hits=wants.filter(n=>n.flow?n.flow===a.flow:a.terms.some(t=>match(n.text,t)))
+      const hits=wants.filter(n=>named.get(n.id).length?named.get(n.id).includes(a.flow):a.terms.some(t=>match(n.text,t)))
       if(!hits.length)continue
       const pattern=a.id+'@'+entry.version
-      const excluded=forbidden.some(s=>s===a.id||s===a.flow||s===entry.id||a.terms.some(t=>match(s,t)))
+      const excluded=forbidden.some(s=>s===a.id||s===a.flow||s===entry.id||match(s,a.label)||a.terms.some(t=>match(s,t)))
       const reason=excluded?'forbidden':devices.some(d=>!a.devices.includes(d))?'device':
         q.roles&&!a.roles.some(role=>q.roles.includes(role))?'role':
         q.states&&!a.states.some(s=>q.states.includes(s))?'state':
         q.slots&&a.requires.some(k=>!q.slots.includes(k))?'missing-capability':null
       candidates.push({entry,a,hits,pattern,reason,style:(q.style||[]).filter(t=>entry.terms.some(s=>match(s,t))).length,
-        score:hits.reduce((s,n)=>s+(n.flow?100:a.terms.reduce((best,t)=>match(n.text,t)?Math.max(best,[...t].length):best,0)),0)})
+        score:hits.reduce((s,n)=>s+(named.get(n.id).length?100:a.terms.reduce((best,t)=>match(n.text,t)?Math.max(best,[...t].length):best,0)),0)})
     }
     const pending=new Set(wants.map(n=>n.id))
     const used=new Set(),cache=new Map()

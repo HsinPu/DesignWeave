@@ -42,10 +42,10 @@ def bundle(path, prefix, known):
     return files
 
 
-def load_packs(dist):
-    name = "DesignWeave-" + PIN["version"]
-    new = bundle(dist / (name + "-skill.zip"), "designweave", PIN["archives"])
-    images = bundle(dist / (name + "-flagships.zip"), "flagships", PIN["archives"])
+def load_packs(dist, pin=PIN):
+    name = "DesignWeave-" + pin["version"]
+    new = bundle(dist / (name + "-skill.zip"), "designweave", pin["archives"])
+    images = bundle(dist / (name + "-flagships.zip"), "flagships", pin["archives"])
     old = bundle(dist / ("DesignWeave-" + BASE["version"] + "-skill.zip"), "designweave", BASE["archives"])
     assert new["assets/cases.json"] == old["assets/cases.json"]
     briefs = []
@@ -86,12 +86,17 @@ def fingerprints(files):
     return {name: digest(value if isinstance(value, bytes) else value.encode()) for name, value in files.items()}
 
 
-def issue(private, destination, dist, selected):
-    subprocess.run(["node", HERE / "freeze.mjs", dist, private], check=True, cwd=ROOT, stdout=subprocess.PIPE)
+def issue(private, destination, dist, selected, release_seal=None):
+    args = ["node", HERE / "freeze.mjs", dist, private]
+    if release_seal is not None:
+        args.append(release_seal)
+    checked = json.loads(subprocess.run(args, check=True, cwd=ROOT, stdout=subprocess.PIPE).stdout)["trial"]
+    pin = PIN if release_seal is None else json.loads((HERE / "revision.json").read_bytes())
+    assert checked["candidate"] == pin["version"]
     raw = private.read_bytes()
-    assert digest(raw) == SEAL["sha256"] == PIN["baseline"]
+    assert digest(raw) == (SEAL["sha256"] if release_seal is None else release_seal)
     data = json.loads(raw)
-    arms = load_packs(dist)
+    arms = load_packs(dist, pin)
     all_rows = {f"{t['id']}-{r}-{a}": (t, a, r, s) for t, a, r, s in tasks(data)}
     assert len(all_rows) == 264
     assert len(selected) == len(set(selected)) and set(selected) <= set(all_rows)
@@ -121,7 +126,8 @@ def issue(private, destination, dist, selected):
                        "source": fingerprints(files), "runtime": fingerprints(skill), "gallery": fingerprints(gallery),
                        "restricted": restricted, "args": {"flagships": {"disabled": True}} if restricted else {}})
         print(key, name)
-    write(destination / "ledger.json", json.dumps({"seal": SEAL["sha256"], "runs": ledger}, indent=2) + "\n")
+    write(destination / "ledger.json", json.dumps({"seal": digest(raw), "candidate": checked["candidate"],
+          "freeze": checked["freeze"], "runs": ledger}, indent=2) + "\n")
 
 
 if __name__ == "__main__":
@@ -130,7 +136,8 @@ if __name__ == "__main__":
     parser.add_argument("new_directory", type=Path)
     parser.add_argument("rows", nargs="*")
     parser.add_argument("--dist", type=Path, default=ROOT / "dist")
+    parser.add_argument("--release-seal", help="Independent SHA-256 of new held-out tasks for the revised release")
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled")
     args = parser.parse_args()
-    issue(args.private.resolve(), args.new_directory.absolute(), args.dist.resolve(), args.rows)
+    issue(args.private.resolve(), args.new_directory.absolute(), args.dist.resolve(), args.rows, args.release_seal)

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {resolve,join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {readFile,lstat,realpath} from 'node:fs/promises'
-import {fingerprint,seal,verifyRuntime,heldout} from './freeze.mjs'
+import {trial,seal,verifyRuntime,heldout} from './freeze.mjs'
 import {conditions,schedule,digest,domains} from './protocol.mjs'
 
 const repeats=[1,2,3]
@@ -71,9 +71,9 @@ function common(row,meta,seen){
   for(const n of ['ms','tokens','screens','repairs','readBytes'])assert.ok(safeInt(row[n]),'Missing '+n)
   if(row.status!=='finished')assert.ok(row.failure?.trim())
 }
-export function score(packet){
+export function score(packet,releaseSeal){
   assert.equal(packet.schemaVersion,1)
-  assert.equal(packet.freeze,fingerprint)
+  assert.equal(packet.freeze,trial(releaseSeal).fingerprint,'Wrong candidate or holdout')
   const {meta}=packet
   assert.ok(meta&&[meta.host,meta.model,meta.settings].every(checksum),'Missing paired environment')
   const runs=grouped(packet.runs,steps.map(r=>r.key))
@@ -162,8 +162,9 @@ export function score(packet){
 }
 
 // Require an independently supplied manifest digest and byte-exact evidence outside the public checkout.
-export async function audit(folder,hash,holdout){
-  const {tasks,limits,natural}=await heldout(holdout)
+export async function audit(folder,hash,holdout,releaseSeal){
+  const t=trial(releaseSeal)
+  const {tasks,limits,natural}=await heldout(holdout,releaseSeal)
   const fixtures=new Map([...tasks,...limits,...natural].map(t=>[t.id,t]))
   const base=resolve(folder)
   assert.ok(checksum(hash)&&await realpath(base)===base)
@@ -175,11 +176,10 @@ export async function audit(folder,hash,holdout){
     return bytes
   }
   const packet=JSON.parse(await read('ledger.json',hash))
-  const result=score(packet)
+  const result=score(packet,releaseSeal)
   const artifacts=new Set()
-  const pack=JSON.parse(await readFile(new URL('./candidate.json',import.meta.url)))
-  const matrix=await readFile(new URL('./matrix.json',import.meta.url))
-  assert.equal(digest(matrix),pack.matrix)
+  const matrix=await readFile(new URL(t.matrix,import.meta.url))
+  assert.equal(digest(matrix),t.pack.matrix)
   for(const row of [...packet.runs,...packet.limits,...packet.discovery]){
     const id=row.key.split('-')[0]
     const expected=fixtures.get(id)
@@ -194,10 +194,11 @@ export async function audit(folder,hash,holdout){
   }
   for(const {votes} of packet.ballots)for(const v of votes)artifacts.add(v.evidence)
   for(const id of artifacts)await read(id+'.bin',id)
-  return result
+  return {...result,candidate:t.pack.version,freeze:t.fingerprint}
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
   await verifyRuntime()
-  const [folder,hash,holdout]=process.argv.slice(2)
-  console.log(JSON.stringify(await audit(folder,hash,holdout),null,2))
+  const [folder,hash,holdout,releaseSeal,...extra]=process.argv.slice(2)
+  assert.equal(extra.length,0)
+  console.log(JSON.stringify(await audit(folder,hash,holdout,releaseSeal),null,2))
 }

@@ -45,19 +45,19 @@
 
 ## G7 整合驗收與規格引用
 
-從解壓的 `flagships/` 先核對完整檔案清單，再以 Chromium 156.0.8078.4 重播。最終[摘要](matrix.json)記錄 300 個直達、重整、返回與焦點檢查，150 組完整操作、25 種原定故障及 6 種額外故障。保留 330 張前後和異常圖的原始證據於本機，公開包只收錄 20 張圖庫實拍。維護排程以管理員起步。任務起點與結果檢視可能不同，圖庫逐一核對起始角色、檢視和任務連結。
+從解壓的 `flagships/` 先核對完整檔案清單，再以 Chromium 156.0.8078.4 重播。1.73.0 的[摘要](matrix.json)記錄 300 個直達、重整、返回與焦點檢查，150 組完整操作、25 種原定故障及 6 種額外故障。保留 330 張前後和異常圖的原始證據於本機，公開包只收錄 20 張圖庫實拍。維護排程以管理員起步。任務起點與結果檢視可能不同，圖庫逐一核對起始角色、檢視和任務連結。
 
 - 五站共 1,200 組用途與對比對照。12 個系列各一組代表色，依三種寬度和明暗兩版重播每站首要流程共 360 組，包含鍵盤焦點、切回原色與內容一致。此為抽驗，未把全部配色的所有頁面列為通過。
 - 開發站 `mixed.mjs` 在三案兩種寬度逐一移除模型或裝置的規則共 12 次。只有被移除的組別失去改善。這是已知開發站的差異測試，與未見過的混合站分開。
-- `npm run qualify:flagships -- <解壓的旗艦目錄>` 重跑上述瀏覽器矩陣，分別輸出操作和配色的本機資料夾。檢視原始證據後用 `node benchmarks/flagships/matrix.mjs --record <操作資料夾> <配色資料夾>` 核對並更新摘要。`npm run check:flagship-matrix` 僅比對既存摘要與來源身分。過程中若來源變更，整輪失效，不拼接部分結果。
+- `npm run qualify:flagships -- <解壓的旗艦目錄>` 重跑上述瀏覽器矩陣，分別輸出操作和配色的本機資料夾。另以 `npm run test:flagship-focus -- <解壓的旗艦目錄>` 產生焦點紀錄。檢視原始證據後用 `node benchmarks/flagships/matrix.mjs --record <操作資料夾> <配色資料夾> <焦點資料夾>` 核對並更新目前的 [G9 摘要](release-matrix.json)，不覆寫 G7 的紀錄。`npm run check:flagship-matrix` 僅比對既存摘要與來源身分。過程中若來源變更，整輪失效，不拼接部分結果。
 
 `python -B -X utf8 benchmarks/flagships/install.py` 在臨時專案，用 G0 的 1.65.0 原包與原 1.6.1 案例包核對升級鎖、無包、單包、雙包、損壞包、回退與修改保護等 10 項。G7 的無作品包文字查詢回報用量 1,558 bytes。無 Node 的宿主仍可讀原有靜態說明、直接查看作品，無法執行本機選案與自動驗收。安裝包不包含圖庫或試題。
 
-[G7 封存清單](candidate.json)鎖定 1.73.0 安裝包、作品包、舊網站集和已核對矩陣。後續版本核對全部 99 個 Skill 檔案時只容許 SKILL.md 的語意版本欄位不同。修改任何做法、路由或權限都應重新封存與評測。
+[G7 封存清單](candidate.json)鎖定 1.73.0 安裝包、作品包、舊網站集和已核對矩陣。若要沿用相同身份，全部 99 個 Skill 檔案只容許 SKILL.md 的語意版本欄位不同。修改任何做法、路由或權限都應重新封存與評測。
 
 ## G8 獨立試用
 
-**結論為未驗，不能宣稱提高成效。** [先導試用摘要](pilot.json)保存 6 次獨立 AI 試用的輸出摘要、2 名獨立 AI 盲評者的選票與 9 份私人證據的 SHA-256。原始請求、答案、圖片、程式和身分對照留在測試端。四種條件有各自的資料夾與獨立對話，未能證明系統級隔離或固定模型取樣種子。整批耗時、token、修正輪數與每次讀取量未完整取得。先導結果不併入正式成績。尚無完整 18 題中的任何一題，正式比較、限制題及自然選用各為 0/216、0/18、0/30，淨勝數未計算。
+**1.73.0 候選版的成效未驗，不能宣稱已改善。** [先導試用摘要](pilot.json)保存 6 次獨立 AI 試用的輸出摘要、2 名獨立 AI 盲評者的選票與 9 份私人證據的 SHA-256。原始請求、答案、圖片、程式和身分對照留在測試端。四種條件有各自的資料夾與獨立對話，未能證明系統級隔離或固定模型取樣種子。整批耗時、token、修正輪數與每次讀取量未完整取得。先導結果不併入正式成績。尚無完整 18 題中的任何一題，正式比較、限制題及自然選用各為 0/216、0/18、0/30，淨勝數未計算。
 
 | 探索任務 | 獨立驗證 | 可用的參考和限制 |
 |---|---|---|
@@ -72,6 +72,30 @@
 ### 重現與重新評測
 
 1. 取得 G0 私人原檔、已核准的兩版 ZIP 與獨立驗收端。執行 `node benchmarks/flagships/freeze.mjs dist HOLDOUT`。`python -B benchmarks/flagships/study.py HOLDOUT NEW_PRIVATE_DIR` 產生外部工作區和私人發題清單，可附加選定的 `t16-1-F` 等鍵。每個工作者只能取得自己的資料夾，宿主隔離其他路徑、網路與快取，程式經不透明入口調用。O 和 S 不開啟作品包並傳入清單的禁用設定。勿將發題清單當作成績。
-2. `python -B benchmarks/flagships/controls.py HOLDOUT NEW_PRIVATE_FILE` 與 `node benchmarks/flagships/discovery.mjs HOLDOUT` 僅做離線診斷。後者記錄安裝版號。`python -B benchmarks/flagships/pilot.py HOLDOUT PRIVATE_PILOT BLIND_IMAGES LOAD_JSON` 用原六次試用的私人資料重新核對摘要。公開封包沒有提供私題、評分答案或模型連線。沒有這些資料時只可查閱歷史結果。
+2. `python -B benchmarks/flagships/controls.py HOLDOUT NEW_PRIVATE_FILE` 與 `node benchmarks/flagships/discovery.mjs HOLDOUT` 僅做離線診斷。後者記錄目前實際安裝的版號與指紋，不能替換先導試用的原始診斷。`python -B benchmarks/flagships/pilot.py HOLDOUT PRIVATE_PILOT BLIND_IMAGES LOAD_JSON` 用原六次試用的私人資料重新核對摘要。公開封包沒有提供私題、評分答案或模型連線。沒有這些資料時只可查閱歷史結果。
 3. 正式驗收另建 `ledger.json`，用 `node benchmarks/flagships/evaluate.mjs FOLDER TRUSTED_SHA256 HOLDOUT` 讀取。摘要由驗收端另行提供。資料格式見 [計分器](evaluate.mjs) 和[合成單元測試](../../tests/flagship-evaluation.test.mjs)。`meta` 鎖定宿主、模型與推論設定。`runs`、`limits`、`discovery` 分別用 `t01-1-V`、`l01-1`、`n01-1` 格式。各筆有唯一 session 與證據、請求 SHA-256、時間、token、讀取 bytes、截圖、修正次數、結果及權限。每題四組輸入檔與限制題期望值以 `JSON.stringify` 後的 UTF-8 位元計算摘要。未完成同樣要留存。`ballots` 以 `t01-1-F-O` 等格式登記，兩位評閱者各有獨立理由與證據。各項證據存為同目錄的 `SHA256.bin`。驗收端要另外查核內容、盲評身分、操作、單獨移除做法的前後值及保護範圍。摘要僅驗證位元一致。
 4. 缺環境時整對重跑。若改檢索、路由或產品，須另封存未見題。不得用本文結果調整原題、將探索紀錄充作正式試驗，或以合成通過取代獨立判斷。
+
+## G9 本機交付與重建
+
+1.75.0 的 [G9 封存清單](revision.json)保留 G7 的關鍵字、原有做法和原 81 站，新增完整任務名稱查詢，另用[新驗收摘要](release-matrix.json)記錄圖庫 1.5.2。Takeframe 1.0.1 修正了手機版字幕錯誤時遮住按鈕的重複通知。回歸測試在 320、390 和 1440 像素的明暗版即時檢查錯誤、重試焦點、改正後的提示和 SRT 匯出。完整截圖回到頁首擷取，隨後還原原本的捲動位置。核對 99 個 Skill 檔案時，版本欄位以外的變更限於封存中列明的 8 個檔案，包含查詢程式和使用指南。先導結果仍歸原版。
+
+- `tests/flagship-integration.test.mjs` 在 320 與 1440 像素檢查搜尋後立刻打開原圖的操作順序。按 Esc 須回到原按鈕，在原圖開啟時用瀏覽器返回另一個產品須關閉舊圖，並把焦點交給新的產品連結。
+- 原始視窗檢查覆蓋 25 條流程、320 × 640、390 × 844、1024 × 768 和 1440 × 900 四種大小、明暗兩版。共 200 組、1,122 個檢查點，逐次檢查流程中的指定操作、異常狀態與結束狀態。記錄焦點控制項是否在視窗內、有無遭通知遮住、提示重複及通知覆蓋超過 92% 的其他控制項。只涵蓋指定檢查點，非所有時間點或所有類型的遮擋。
+- 可選用本機已安裝的瀏覽器執行 `node benchmarks/flagships/browser-smoke.mjs PATH chrome` 或將最後一項改為 `msedge`。PATH 是解壓的作品目錄。以一次性設定檔在 Chrome 158.0.8127.109 和 Edge 159.0.4402.55 驗了 390 × 844 亮色及 1440 × 900 暗色，各 50 組操作。兩者同屬 Chromium。第一次各有 1 組在重設看板時讀到過渡狀態。核實卡片在路由事件後還原，改為等 W-12 回到待處理並核對兩欄完整順序，重跑各 50/50。
+- `node --test tests/flagship-reader.test.mjs` 將 25 個公開名稱各查兩次，分別提供和省略已核實欄位。舊索引各有 22 個第一順位正確，漏掉延遲取樣和中斷下載，過期單據可能誤判為監控問題。新版各 25 個正確，指定功能不足、角色不符或排除時維持阻擋。`npm run test:flagship-rebuild` 對獨立解出的 Skill 另跑 75 次命令列檢查，按名稱與代號查詢各 25 次正確，25 次缺少全部必要欄位都停止採用。這是已知名稱的檢索驗證，不推論未見任務的表現。
+
+旗艦索引 9,510 bytes，各站資料依 ops、admin、work、cut、ai 順序為 6,599、6,577、6,500、6,383、6,985 bytes。安裝包不帶 HTML、圖庫或試題。作品包清單含 44 檔，獨立於原本 81 站。沒有作品包仍可查詢文字做法。實際驗證範圍見[交付表](../../docs/planning/flagships/roadmap.html#delivery)。
+
+- `npm run check:host -- --react` 在獨立專案安裝後，檢查離線驗證、規格書和回退。Codex CLI 0.178.0-alpha.5 以固定回應測試首次請求，明確指定 `$designweave` 的 13 次都有載入正文，未點名的 13 次均未預載。本項沒有觀察後續模型選擇，亦不替代 G8 試用。
+- 先執行 `npm run build`、`npm run build:flagships` 與 `npm run check:flagships`。標準原始碼包也核對五站的圖庫和來源摘要。`npm run test:release` 驗證圖片尺寸錯誤、等尺寸換圖和未核准的檔案都會被拒絕。解壓後用 `node skills/designweave/scripts/flagships.mjs --verify-gallery PATH` 核對整個目錄。只在驗過的本機副本開啟 `index.html`。若需移除，將整個可選資料夾移開。升級、回退和解除使用[受管理的安裝方式](../../README.zh-TW.md#用原始碼包管理安裝)。舊版無法辨識較新的撤回事項，不可用舊版重新開啟已撤回的案例。
+- `npm run test:flagship-rebuild` 在全新目錄離線重建三個標準 ZIP 和旗艦 ZIP，逐位元核對校驗檔並用解壓版 Skill 檢查作品。若有可信的 G0 ZIP 和舊案例包，可加 `-- --baseline dist`，一併重跑安裝、破損、搬移、模擬撤回與退回相容版等 12 項。撤回情境使用獨立的合成信任資料，不修改公開核准清單。另用合成題測試四種條件的分發，舊摘要與不符摘要均須被拒絕，空白驗收不能通過，紀錄遭修改時必須報錯。這不會呼叫模型。另加 `--keep --offline-deps`，會保留解出的新目錄並用本機快取安裝測試相依，供重跑 `npm test` 和其他瀏覽器驗證。
+- `npm run check:flagship-delivery` 核對封存身分、文件、產品、門檻及探索紀錄。`npm run check:flagship-delivery -- --require-publication` 在沒有足夠正式證據時以狀態碼 2 結束。獨立驗收端可另傳 `--ledger FOLDER --hash TRUSTED_SHA256 --holdout HOLDOUT` 核對 1.73.0 的私人正式紀錄，這些結果不計入新版。此命令不進行網路發布，不會自行核准、補分或覆蓋歷史判定。
+
+### 以新題驗收 1.75.0
+
+獨立驗收端先確認題目、起始檔案與答案未曝光，按 G0 的格式準備新題並事先保管其 SHA-256（下方的 `NEW_SEAL`）。題目數、門檻與分組不變。操作端必須從可信的驗收端另取試題與正式紀錄的摘要，不能取自待檢檔案。程式可核對摘要、版本及重複原句，題目是否真為全新仍需驗收端把關。
+
+1. 準備 1.65.0 Skill 和 [1.75.0 的三個 ZIP](revision.json)，用 `node benchmarks/flagships/freeze.mjs dist NEW_HOLDOUT NEW_SEAL` 核對。新指紋同時綁定本次版本與題組。不可再次使用 G0 原題或改寫舊摘要來補成績。
+2. 以 `python -B benchmarks/flagships/study.py NEW_HOLDOUT NEW_PRIVATE_DIR --release-seal NEW_SEAL` 建立四組隔離輸入。依上節的獨立試驗規則執行。拿分發清單的 `freeze` 值建立另一份正式紀錄，分發清單本身不可拿來計分。
+3. 以 `npm run check:flagship-delivery -- --require-publication --ledger FOLDER --hash TRUSTED_SHA256 --holdout NEW_HOLDOUT --release-seal NEW_SEAL` 複核。省略新摘要只會查核歷史候選版。`external` 顯示此次外部比對結果，原有的先導紀錄不變。

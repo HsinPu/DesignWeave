@@ -61,7 +61,18 @@
   function fail(ctx,text){
     ctx.s.notice=text
     ctx.draw()
-    ctx.announce(text,'bad')
+    const here=$('#content .strip-note[role="alert"]')
+    if(!here)return ctx.announce(text,'bad')
+    // Prefer the persistent error next to the editor. Do not repeat it over the retry action.
+    const rect=here.getBoundingClientRect(),active=document.activeElement
+    if(rect.top<0||rect.bottom>innerHeight){
+      const retry=active.getBoundingClientRect()
+      const start=Math.min(rect.top,retry.top),end=Math.max(rect.bottom,retry.bottom)
+      if(active.matches('button,input,textarea')&&end-start>innerHeight-16)return ctx.announce(text,'bad')
+      if(active.matches('button,input,textarea'))window.scrollBy({top:(start+end-innerHeight)/2,behavior:'instant'})
+      else here.scrollIntoView({block:'center',behavior:'instant'})
+    }
+    ctx.announce('')
   }
   function edit(ctx,reason,apply){
     const s=ctx.s
@@ -359,7 +370,7 @@
         ${select('caption',s.model.captions.map(v=>[v.id,v.id+'　'+tc(v.start)]),d.id,'字幕編號')}
         ${canCaption(role)?`<div class="pair">${field('begin','入點',d.start)}${field('end','出點',d.end)}</div>
           <label class="field">字幕文字（最多兩行）<textarea id="words" rows="4" maxlength="140">${E(d.text)}</textarea></label>
-          ${note(s)}${btn('commit-caption','更新並預覽',d.id,'primary','check')}<p id="caption-hint">${ready?'可下載已儲存字幕。':'先更新有效區間才能匯出。'}</p>`:`<p>${E(d.text)}</p>`}</section></div>`
+          ${note(s)}${btn('commit-caption','更新並預覽',d.id,'primary','check')}<p id="caption-hint" role="status">${ready?'可下載已儲存字幕。':'先更新有效區間才能匯出。'}</p>`:`<p>${E(d.text)}</p>`}</section></div>`
   }
   function versions(ctx){
     const {s}=ctx
@@ -460,7 +471,11 @@
       if(op==='commit-caption'){
         if(d.id!==id)return
         edit(ctx,'修改字幕 '+d.id,m=>{m.captions[m.captions.findIndex(c=>c.id===id)]={...d}})
-        s.playhead=d.start;announce('已更新字幕 '+id)
+        s.playhead=d.start
+        announce('')
+        draw()
+        $('#caption-hint').textContent='已更新字幕 '+id+'，可下載已儲存字幕。'
+        return
       }else if(JSON.stringify(d)===JSON.stringify(s.model.captions.find(c=>c.id===d.id))){
         const file=[...s.model.captions].sort((a,b)=>a.start-b.start).map((c,i)=>
           [i+1,ms(c.start)+' --> '+ms(c.end),c.text].join('\n')).join('\n\n')
@@ -521,7 +536,7 @@
   }
   const views={timeline,projects,media:library,source,program,inspector,mixer,captions,versions,output}
   let previous
-  Weave.start({id:'cut',name:'Takeframe',avatar:'影',person:'剪輯工作室',section:'青嶼影像',theme:'dark',version:'1.0.0',
+  Weave.start({id:'cut',name:'Takeframe',avatar:'影',person:'剪輯工作室',section:'青嶼影像',theme:'dark',version:'1.0.1',
     logo:'<span class="blade"></span>',workspace:'<div class="format">25 FPS　/　16:9</div>',
     roles:{editor:'剪輯師',captioner:'字幕員',reviewer:'審片者'},role:new URLSearchParams(location.search).get('task')==='cut-04'?'captioner':'editor',
     scenarios,pages,seed,action,input,render:ctx=>views[ctx.route](ctx),

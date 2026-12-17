@@ -31,7 +31,7 @@
 <div class="meta"><span>03 / 04　FLAGSHIPS</span><time datetime="2026-12-17">2026.12.17</time></div>
 <h1><span>從使用者的一句話，</span><span>追到畫面上的改變</span></h1>
 <p class="intro">用一個模型切換需求，說明如何找案例、拆出可用的設計、接到現有元件，再用獨立的操作和畫面驗證它。</p>
-<div class="status"><b>G8 / G9 · 開發中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a></div>
+<div class="status"><b>G0–G9 · 本機交付，成效未驗</b><a href="roadmap.html#delivery">本機交付結果</a><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a></div>
 </header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#entry">哪些要求會啟用案例</a>
 <a href="#workspace">五站共用哪些底層能力</a>
@@ -43,7 +43,7 @@
 <a href="#legacy">相容性與退路</a></nav></details>
 <section id="entry">
 <h2><span>03.1</span>哪些要求會啟用案例</h2>
-<p><b>現況 1.65.0。</b>一般模式按<a href="../../../skills/designweave/SKILL.md">現有 Skill 規則</a>選讀案例。全自動重構的內建建議從標題找主題，能留下案例與狀態，另以三種通用樣式排版。只有記錄來源，還不能證明哪一個元件因案例改變。下列流程為提案。</p>
+<p><b>開發前基準 1.65.0。</b>一般模式按<a href="../../../skills/designweave/SKILL.md">現有 Skill 規則</a>選讀案例。全自動重構的內建建議從標題找主題，能留下案例與狀態，另以三種通用樣式排版。只有記錄來源，還不能證明哪一個元件因案例改變。下列為設計依據。實際功能與六種自動辨認範圍見<a href="../../../skills/designweave/references/flagships.md">安裝版使用方式</a>。</p>
 <figure><figcaption>安裝版從小到大讀取，任何一層都不能自行擴大授權</figcaption>
 <ol class="flow"><li><b>先讀需求</b><span>由使用者意圖和原站事實列出必要、禁止與保護項目。</span></li><li><b>再取做法</b><span>查短索引，讀命中的狀態，將元件角色對到專案。</span></li><li><b>最後驗證</b><span>從實際差異追到操作證據，再決定能否保留。</span></li></ol></figure>
 <table>
@@ -56,7 +56,7 @@
 <tr><th scope="row">規格書或設計記憶</th><td data-label="何時讀取">規格書只在要求引用時讀。整理記憶、明示跳過、專案規則足夠時不查。</td><td data-label="允許的成果">規格書另設有版本的旗艦引用欄位，保留原有案例參數。驗收起始為未測。推論不寫成已確認的 DESIGN.md。</td></tr>
 </tbody>
 </table>
-<p>入口只增補簡短路由。<code>SKILL.md</code> 指向 <code>references/flagships.md</code>，獲准後由本機 <code>scripts/flagships.mjs</code> 查詢。助手自行調用，使用者不必提供 ID、路徑或另下查詢指令。沒有工具時沿用專案證據並揭露限制。這些檔案與欄位尚未發布。</p>
+<p>入口只增補簡短路由。<code>SKILL.md</code> 指向 <code>references/flagships.md</code>，獲准後由本機 <code>scripts/flagships.mjs</code> 查詢。助手自行調用，使用者不必提供 ID、路徑或另下查詢指令。沒有工具時沿用專案證據並揭露限制。本機版已提供這些檔案，以下示意資料不代表已執行的結果。</p>
 </section>
 <section id="workspace">
 <h2><span>03.2</span>五站共用哪些底層能力</h2>
@@ -77,7 +77,7 @@
 <h2><span>03.3</span>網站如何變成可讀的做法</h2>
 <p>把「人看的網站」「助手讀的規則」「獨立驗收的答案」分開。每條必要流程至少提供一個設計做法，從同一工作區的正常、等待、錯誤與恢復狀態提取。每個做法有一個穩定 ID，場景和做法可以多對多。</p>
 <table>
-<thead><tr><th scope="col">預定位置</th><th scope="col">責任</th><th scope="col">邊界</th></tr></thead>
+<thead><tr><th scope="col">檔案位置</th><th scope="col">責任</th><th scope="col">邊界</th></tr></thead>
 <tbody>
 <tr><th scope="row"><code>library/flagships/&lt;id&gt;/</code></th><td data-label="責任">作者維護 site/、固定資料、路由、元件角色、情境入口、設計說明、來源與授權。</td><td data-label="邊界">站內資源可獨立開啟。原始站和截圖不灌進提示。未核准內容不進索引。</td></tr>
 <tr><th scope="row"><code>tools/</code></th><td data-label="責任">編目工具從已重播的站產生有版本的索引、分站資料、鎖檔及可選圖庫。</td><td data-label="邊界">由站外核准清單固定原始碼、資料、截圖、狀態與工具摘要。建置只驗證，不替自己簽核。</td></tr>
@@ -180,7 +180,7 @@
 <li><h3>沿用單一寫入與復原路徑</h3><p>將採用計畫摘要和每個候選的檔案摘要、量測、圖證、判讀綁定同一次選案與 SP-07。沿用既有 QA、重構套用與復原機制，逐批重查來源和授權，最後重建並重跑 AC 與保護頁。任一摘要、版本或授權變動，舊核准失效。故障時核對當批及先前各批，依授權還原並比對位元。有外部衝突就保留檔案並報告。中斷後不從舊選案續寫。</p></li>
 </ol>
 <h3>原站已經夠寬、按鈕也夠大時</h3>
-<p>以 AC-01 為例，假設原站的內容寬 356 像素、按鈕高 48 像素，QA 也沒有阻擋項。現行 <a href="../../../skills/designweave/scripts/auto-compare.mjs">改善判定</a>無從辨別服務模型是否一直在送出鍵附近。單加一條提示或報告欄位不會改變比較結果。<a href="../../research/16-flagship-skills.md">查看本機函式對照</a>。</p>
+<p>以 AC-01 為例，假設原站的內容寬 356 像素、按鈕高 48 像素，QA 也沒有阻擋項。原 1.65.0 無法辨別服務模型與送出鍵的距離。目前的<a href="../../../skills/designweave/scripts/auto-compare.mjs">改善判定</a>可納入已綁定的欄位目標。單加一條提示或報告欄位不會改變比較結果。<a href="../../research/16-flagship-skills.md">查看本機函式對照</a>。</p>
 <table>
 <thead><tr><th scope="col">預定接點</th><th scope="col">新增的約束</th><th scope="col">必測反例</th></tr></thead>
 <tbody>

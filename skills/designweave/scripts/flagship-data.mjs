@@ -74,9 +74,11 @@ export function compile(products,version,revoked=[]){
     const path='flagship-'+id+'.json'
     requireValue(!Object.hasOwn(files,path)&&!revoked.includes(id+'@'+revision),'duplicate or revoked product')
     files[path]=json(data)
-    entries.push({id,title,terms,version:revision,actions:patterns.map(p=>({id:p.id,flow:p.flow,terms:p.terms,devices:p.devices,requires:p.requires,
+    entries.push({id,title,terms,version:revision,actions:patterns.map(p=>({id:p.id,flow:p.flow,label:p.label,terms:p.terms,devices:p.devices,requires:p.requires,
       roles:p.context.roles,states:p.context.states,exclude:p.exclude}))})
   }
+  const labels=entries.flatMap(e=>e.actions.map(a=>a.label.normalize('NFKC').toLowerCase()))
+  requireValue(new Set(labels).size===labels.length,'ambiguous task label')
   const index=json({schemaVersion:1,version,entries,revoked})
   requireValue(Buffer.byteLength(index)<=65536,'index budget')
   files['flagship-index.json']=index
