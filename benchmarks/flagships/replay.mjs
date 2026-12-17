@@ -65,18 +65,29 @@ export async function testPage(browser,dir,id,settings={}){
     if(theme)assert.equal(await $('body').getAttribute('data-theme'),theme)
     if(palette)assert.equal(await $('body').getAttribute('data-palette'),palette)
   }
-  return {p,$,hit,route,op,role,done}
+  return {p,$,hit,route,op,role,done,mark:async()=>{}}
 }
 
 export async function replay(ids,{root=original,sizes=baseline.resolutions,themes=baseline.themes,faults=true,views=true,shots=false,flow=true}={}){
   const output=await workspace()
-  const result={schemaVersion:1,browser:'',views:[],flows:[],faults:[],images:[]}
+  const result={schemaVersion:2,browser:'',views:[],flows:[],faults:[],extras:[],images:[],source:{}}
+  for(const path of ['shared/workspace.js','shared/workspace.css','shared/icons.js','shared/palettes.js',
+    ...ids.flatMap(id=>['index.html','site.css','app.js'].map(name=>id+'/site/'+name))]){
+    result.source[path]=digest(await readFile(join(root,path)))
+  }
+  const products=new Map()
+  for(const id of ids){
+    assert.ok(domains.includes(id))
+    const data=validateProduct(await load(join(original,id,'patterns.json')))
+    products.set(id,data)
+    result.source[id+'/patterns.json']=digest(JSON.stringify(data))
+  }
   const browser=await chromium.launch()
   result.browser=browser.version()
   try{
     for(const id of ids){
       assert.ok(domains.includes(id))
-      const data=validateProduct(await load(join(original,id,'patterns.json')))
+      const data=products.get(id)
       const {cases}=await import('./'+id+'.mjs')
       assert.deepEqual(Object.keys(cases),data.patterns.map(p=>p.flow))
       for(const [width,height] of sizes)for(const theme of themes){
@@ -89,6 +100,8 @@ export async function replay(ids,{root=original,sizes=baseline.resolutions,theme
             await t.p.reload()
             await t.done()
             assert.equal(await t.$('body').getAttribute('data-view'),view)
+            await t.p.keyboard.press('Tab')
+            assert.ok(await t.p.evaluate(()=>document.activeElement!==document.body),'No focus after Tab')
             const other=data.views[(data.views.indexOf(view)+1)%data.views.length]
             await t.route(other)
             await t.p.goBack()
@@ -102,44 +115,60 @@ export async function replay(ids,{root=original,sizes=baseline.resolutions,theme
           const t=await testPage(browser,root,id,{...settings,task})
           try{
             await t.done()
+            if(shots)t.mark=async phase=>{
+              const name=[task,width,theme,phase].join('-')+'.png'
+              const img=await t.p.screenshot({path:join(output,name),animations:'disabled',fullPage:true})
+              const state=await t.p.evaluate(()=>({
+                role:document.querySelector('#role').value,view:document.body.dataset.view,
+                visible:document.querySelector('main').innerText,
+                inputs:[...document.querySelectorAll('main input,main select,main textarea')].map(i=>[i.id,i.value,i.checked])
+              }))
+              await writeFile(join(output,name+'.json'),JSON.stringify(state))
+              result.images.push({name,image:digest(img),version:data.version,phase,role:state.role,view:state.view,
+                state:digest(JSON.stringify(state)),width,height,theme,task})
+            }
+            await t.mark('before')
             await c.run(t,assertion(task))
             await t.done()
             result.flows.push([task,width,theme])
-            if(shots){
-              const name=[task,width,theme].join('-')+'.png'
-              const img=await t.p.screenshot({path:join(output,name),animations:'disabled',fullPage:true})
-              result.images.push([name,digest(img)])
-            }
+            await t.mark('after')
           }catch(e){throw Error([task,width,theme,e.message].join(' '),{cause:e})}
           finally{await t.p.close()}
         }
       }
-      if(faults)for(const [task,c] of Object.entries(cases)){
-        const dir=join(output,task)
+      if(faults)for(const [task,c] of Object.entries(cases))for(const [reason,before,after] of [
+        [baseline.flows[task],...c.fault],...(c.extra?[c.extra]:[])
+      ]){
+        const dir=join(output,task+'-'+reason)
         await cp(join(root,'shared'),join(dir,'shared'),{recursive:true})
         await cp(join(root,id,'site'),join(dir,id,'site'),{recursive:true})
         const name=join(dir,id,'site/app.js')
         const src=await readFile(name,'utf8')
-        const [before,after]=c.fault
         assert.equal(src.split(before).length,2,task+' fault anchor')
         assert.notEqual(before,after)
         await writeFile(name,src.replace(before,()=>after))
         const t=await testPage(browser,dir,id,{task})
         try{
-          await assert.rejects(c.run(t,assertion(task)),e=>e.code==='DW_ORACLE'&&e.flow===task)
+          await assert.rejects(c.run(t,assertion(task,reason)),e=>e.code==='DW_ORACLE'&&e.flow===task&&e.reason===reason)
           await t.done()
-          result.faults.push([task,baseline.flows[task]])
+          const group=reason===baseline.flows[task]?result.faults:result.extras
+          group.push([task,reason,digest(await readFile(name))])
         }finally{await t.p.close()}
       }
       await writeFile(join(output,'evidence.json'),JSON.stringify(result,null,2)+'\n')
     }
   }finally{await browser.close()}
-  const summary={output,views:result.views.length,flows:result.flows.length,faults:result.faults.length}
+  for(const [key,hash] of Object.entries(result.source)){
+    const bytes=key.endsWith('/patterns.json')?JSON.stringify(await load(join(original,key))):await readFile(join(root,key))
+    assert.equal(digest(bytes),hash,'Inputs changed during replay '+key)
+  }
+  await writeFile(join(output,'complete.sha256'),digest(await readFile(join(output,'evidence.json')))+'\n')
+  const summary={output,views:result.views.length,flows:result.flows.length,faults:result.faults.length,extras:result.extras.length,images:result.images.length}
   return summary
 }
-function assertion(task){
+function assertion(task,reason=baseline.flows[task]){
   return ok=>{
-    if(ok!==true)throw Object.assign(Error('Wrong outcome '+task+' '+baseline.flows[task]),{code:'DW_ORACLE',flow:task})
+    if(ok!==true)throw Object.assign(Error('Wrong outcome '+task+' '+reason),{code:'DW_ORACLE',flow:task,reason})
   }
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){

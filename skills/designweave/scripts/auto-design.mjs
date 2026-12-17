@@ -19,7 +19,7 @@ export async function inspiration(ctx){
   // Search with a fixed vocabulary only. No page contents, identifiers or instructions leave the site.
   const titles=ctx.observed.map(o=>o.heading[1]).join(' ')
   const [,topic,palette]=topics.find(([rx])=>rx.test(titles))||[null,null,'企業']
-  const task=ctx.guidance?.skip||ctx.flagship?null:topic
+  const task=ctx.guidance?.skipLegacy||ctx.flagship?null:topic
   const results=await suggest(await redRun(ctx),{...task?{cases:{text:task}}:{},colors:{text:palette,theme:'light'}})
   const item=results.cases?.items[0],state=item?.states.find(s=>s.actions.some(k=>item.matched.includes(k)))
   const color=results.colors?.matches?.[0]
@@ -111,8 +111,13 @@ export async function candidate(ctx,id,name,sources,parent=null){
   const layout=digest([rows.map(r=>r.metrics),domain.result??null])
   const [title,approach,tradeoff]=variants[id]
   const {references,palette}=ctx.style
+  const flagships=ctx.flagship&&{schemaVersion:1,items:ctx.flagship.use.map(r=>({
+    flow:r.flow,state:r.state,version:r.revision,pattern:r.pattern,reason:r.method,
+    targets:ctx.flagship.targets.filter(t=>t.flow===r.flow).map(t=>
+      [t.check,t.route,t.width+'px',t.source+' → '+t.file,t.scope].join(' · '))
+  }))}
   const design={id,name:title,approach,tradeoff,files:Object.keys(changes),
-    ...references.length?{references}:{},...palette?{palette}:{},...server?{origin:server.origin}:{}}
+    ...flagships?{flagships}:{},...references.length?{references}:{},...palette?{palette}:{},...server?{origin:server.origin}:{}}
   return {id,name,path,parent,changes,sources,design,rows,intact,layout,view,server,domain}
 }
 export async function proposals(ctx,order=['A','B','C'],layout){

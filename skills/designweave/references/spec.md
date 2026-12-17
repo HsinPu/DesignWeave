@@ -81,3 +81,13 @@ node SKILL/scripts/spec.mjs check docs/spec --plan checks.json
 - 有受保護畫面須用 `check.mjs capture` 的同計畫基準，於 `verify` 後加 `--baseline CAPTURE-DIR`。測試需要目標專案能載入 Playwright 與 Chromium。每輪證據另存於 `evidence/`，原始報告和截圖可能含敏感內容。
 - 只採用最近一次連結的測試。各條件必須所有測試尺寸都通過才算通過。指令結束碼 0 為計畫通過，1 為失敗，2 為無法驗證或輸入錯誤。永遠另列未連結、未執行、不適用和失敗項目。狀態依本機紀錄產生，不可手填，沒有外部簽章。
 - 文件修改後重新建置會標記待重驗。`check DIR --plan FILE` 可核對當前靜態輸入，服務內容變動須重跑。證據損壞要報告並重驗。明確需要卸除連結時用 `build DIR --detach-evidence`，保留原始檔案。
+
+## 選用的旗艦引用
+
+使用者指定參考時先讀 [旗艦案例](flagships.md)。例如 `node SKILL/scripts/spec.mjs init NEW-DIR --case beacon:start --flagship ops-02:missing`。重複 `--flagship` 最多三次，依鎖定目錄取得版本。既有來源可以完全省略 `flagships`。若加入，使用下列格式。
+
+```json
+{"flagships":{"schemaVersion":1,"items":[{"flow":"ops-02","state":"missing","version":"1.0.0","pattern":"ops.device-sample@1.0.0","reason":"在讀值旁保留卡號、單位與採樣時間。","targets":[]}]}}
+```
+
+`targets` 記錄專案中核實的路徑、裝置和元件。既有的 `references` 繼續只指原 81 案。找不到版本、狀態或對應做法要先更正來源。引用不改變實測狀態。

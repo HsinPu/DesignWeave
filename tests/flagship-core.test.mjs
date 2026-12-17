@@ -11,6 +11,8 @@ const sample=()=>({schemaVersion:1,id:'ops',version:'1.0.0',name:'Sample',title:
   patterns:Array.from({length:5},(_,i)=>({id:'ops.task'+i,flow:'ops-0'+(i+1),view:'view'+i,revision:'1.0.0',
     label:'狀態',terms:['容量'],devices:['mobile'],state:'ready',method:'並列',mobile:'分行',
     requires:['unit','when'],protects:['target'],proof:'same ID',counterexample:'stale',exclude:[],
+    context:{start:'view'+i,roles:['duty'],states:['ready'],keyboard:'Tab',colors:['text.body'],conflicts:['reading'],
+      dependencies:[],revisionNote:'First version',invalidWhen:'Source changed'},
     relation:{from:'unit',to:'when',rule:'align'}}))})
 async function work(t){
   await mkdir('.artifacts',{recursive:true})

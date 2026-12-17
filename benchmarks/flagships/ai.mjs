@@ -45,6 +45,7 @@ export const cases={
       await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))
       const top=await $('#messages').evaluate(el=>el.scrollTop)
       await failLoad(t)
+      await t.mark('out-of-memory')
       assert.match(await $('.load-error').innerText(),/G0 只剩 6 GiB.*M-B 需要 10 GiB/)
       assert.equal(await $('#send-now').count(),0)
       await panel(t)

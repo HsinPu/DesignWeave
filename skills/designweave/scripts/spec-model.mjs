@@ -38,7 +38,7 @@ const common='schemaVersion id version layout title summary phase owner theme go
 const parts='milestones architecture screens flows api entities requirements acceptance changes'
 const labels='id title'
 export function validateSpec(s){
-  fields(s,common+' '+parts+' example references palette','spec')
+  fields(s,common+' '+parts+' example references palette flagships','spec')
   ensure(s.schemaVersion===1,'Expected schemaVersion 1')
   ensure(slug(s.id)&&version(s.version),'Expected lowercase project id and MAJOR.MINOR.PATCH version')
   oneOf(s.layout,Object.keys(layouts),'layout')
@@ -108,6 +108,22 @@ export function validateSpec(s){
     fields(r,'caseId version state reason','reference')
     ensure(slug(r.caseId)&&version(r.version)&&isId(r.state),'Invalid case reference')
     text(r.reason,'reference.reason')
+  }
+  if(s.flagships!==undefined){
+    fields(s.flagships,'schemaVersion items','flagships')
+    ensure(s.flagships.schemaVersion===1,'Unknown flagship schema')
+    const seen=new Set()
+    for(const r of list(s.flagships.items,'flagship references',3)){
+      fields(r,'flow version state pattern reason targets','flagship reference')
+      ensure(/^(ops|admin|work|cut|ai)-0[1-5]$/.test(r.flow)&&!seen.has(r.flow)&&version(r.version)&&slug(r.state),
+        'Invalid or duplicate flagship flow')
+      seen.add(r.flow)
+      ensure(typeof r.pattern==='string'&&r.pattern.startsWith(r.flow.split('-')[0]+'.')&&
+        r.pattern.endsWith('@'+r.version)&&/^[a-z]+\.[a-z0-9-]+@[\d.]+$/.test(r.pattern),'Invalid flagship revision')
+      text(r.reason,'flagship.reason',500)
+      for(const t of list(r.targets,'flagship.targets',128))text(t,'target',1000)
+    }
+    ensure(seen.size>0,'Empty flagship reference')
   }
   if(s.palette!==undefined){
     fields(s.palette,'id version','palette')

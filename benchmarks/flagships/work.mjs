@@ -53,7 +53,8 @@ export const cases={
     }
   },
   'work-02':{
-    fault:["next.splice(after==='first'?0:next.indexOf(after)+1,0,d.id)","next.splice(0,0,d.id)"],
+    fault:['class="workrow" data-record="${d.id}" data-status="${d.l}"','class="workrow" data-record="${d.id}" data-status="${d.id==="W-12"?0:d.l}"'],
+    extra:['wrong-drop',"next.splice(after==='first'?0:next.indexOf(after)+1,0,d.id)","next.splice(0,0,d.id)"],
     async run(t,check){
       const {p,$,hit,route}=t
       if(p.viewportSize().width>=720){
@@ -67,7 +68,7 @@ export const cases={
       assert.match(await $('.sprint-limit').innerText(),/2\/2/)
       for(const view of ['list','cycle']){
         await route(view)
-        assert.equal(await $('[data-status="1"]').count(),2)
+        check(await $('[data-status="1"]').count()===2)
         assert.equal(await $('[data-record=W-12][data-status="1"]').count(),1)
       }
       await route('board')
@@ -95,24 +96,27 @@ export const cases={
     }
   },
   'work-04':{
-    fault:["relocate(s,d,4,d.c,'first')","relocate(s,d,2,d.c,'first')"],
+    fault:["relocate(s,d,4,d.c,'first')","relocate(s,d,4,d.c,'first');bucket(s,0).push(d.id)"],
+    extra:['wrong-lane',"relocate(s,d,4,d.c,'first')","relocate(s,d,2,d.c,'first')"],
     async run(t,check){
       const {p,$,route}=t
       await remote(t)
+      await t.mark('conflict')
       check((await $('[role=alert]').innerText()).includes('封存'))
       assert.equal(await $('#note').inputValue(),'待確認的文案\n保留第二行')
       await p.reload()
       assert.equal(await $('#note').inputValue(),'待確認的文案\n保留第二行')
       for(const v of ['cycle','schedule','list']){
         await route(v)
-        assert.equal(await $('[data-record=W-31]').count(),1)
+        check(await $('[data-record=W-31]').count()===1)
         assert.equal(await $('[data-record=W-31]').getAttribute('data-status'),'4')
         assert.equal(await $('[data-record]').count(),10)
       }
     }
   },
   'work-05':{
-    fault:["s.p=p;s.c=c;s.lane=0","s.p=0;s.c=c;s.lane=0"],
+    fault:['const c=d.c+1','const c=d.c+2'],
+    extra:['wrong-project',"s.p=p;s.c=c;s.lane=0","s.p=0;s.c=c;s.lane=0"],
     async run({p,$,hit,route,role},check){
       await p.selectOption('#owner','4')
       await p.selectOption('#state','open')
@@ -130,7 +134,7 @@ export const cases={
       assert.deepEqual(await $('[data-record]').evaluateAll(a=>a.map(e=>e.dataset.record)),['W-12','W-31'])
       await route('cycle')
       assert.match(await $('[data-do=sprint][data-id="4"]').innerText(),/9 項/)
-      assert.match(await $('[data-do=sprint][data-id="5"]').innerText(),/11 項/)
+      check((await $('[data-do=sprint][data-id="5"]').innerText()).includes('11 項'))
       await hit('sprint','5')
       assert.equal(await $('[data-record=W-22]').count(),1)
       await route('saved')

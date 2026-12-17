@@ -42,7 +42,7 @@ export const cases={
   },
   'ops-03':{
     fault:["s.events.find(n=>n.id===id)","s.events.find(n=>n.id==='E-205')"],
-    async run({p,$,hit,route,role},check){
+    async run({p,$,hit,route,role,mark},check){
       await role('viewer')
       assert.ok(await $('[data-do=ack]').first().isDisabled())
       await role('duty')
@@ -50,6 +50,7 @@ export const cases={
       await hit('ack','E-204')
       assert.equal(await $('[data-do=ack]').count(),6)
       assert.equal(await $('[role=alert]').count(),1)
+      await mark('rejected')
       await hit('ack','E-204')
       const a=await $('[data-event=E-204]').innerText(),b=await $('[data-event=E-205]').innerText()
       check(a.includes('已確認')&&a.includes('87 °C')&&b.includes('未確認')&&b.includes('84 °C'))

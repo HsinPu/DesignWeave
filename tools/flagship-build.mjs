@@ -4,6 +4,8 @@ import {resolve,dirname} from 'node:path'
 import assert from 'node:assert/strict'
 import {compile,domains,sha,json,fields,plain,words} from '../skills/designweave/scripts/flagship-data.mjs'
 
+import {palettes,paletteScript} from './flagship-palette.mjs'
+
 const base='library/flagships/',assets='skills/designweave/assets/'
 const trust='tools/flagship-trust.json',anchor='skills/designweave/scripts/flagship-root.mjs'
 const [mode='--verify',token,...extra]=process.argv.slice(2)
@@ -42,15 +44,17 @@ for(const id of sites){
   catalog.push({id,name,title,version:product.version,flows,search,...gallery})
 }
 const db=compile(products,version,revoked)
+const swatches=paletteScript(await palettes())
 const script='window.weaveCatalog='+JSON.stringify(catalog)+'\n'
 for(const name of ['index.html','gallery.js','gallery.css','shared/workspace.js','shared/icons.js','shared/workspace.css',
   ...sites.flatMap(id=>['site/index.html','site/site.css','site/app.js',...['desktop','mobile','active','error'].map(k=>'previews/'+k+'.webp')].map(k=>id+'/'+k))]){
   pack[name]=sha(await get(base+name))
 }
+pack['shared/palettes.js']=sha(swatches)
 pack['catalog.js']=sha(script)
 pack['LICENSE']=sha(await get('LICENSE'))
-for(const path of ['tools/flagship-build.mjs','tools/flagship_pack.py','skills/designweave/scripts/flagship-data.mjs',
-  'benchmarks/flagships/replay.mjs','benchmarks/flagships/capture.mjs',base+'catalog.json',
+for(const path of ['tools/flagship-build.mjs','tools/flagship_pack.py','tools/flagship-palette.mjs',assets+'palettes.json',assets+'palettes-lock.json','skills/designweave/scripts/flagship-data.mjs',
+  'benchmarks/flagships/replay.mjs','benchmarks/flagships/capture.mjs','benchmarks/flagships/palettes.mjs',base+'catalog.json',
   ...sites.flatMap(id=>[base+id+'/patterns.json',base+id+'/gallery.json','benchmarks/flagships/'+id+'.mjs'])]){
   source[path]=sha(await get(path))
 }
@@ -67,6 +71,7 @@ else{
   if(mode==='--approve')assert.equal(token,signature,'Sources changed since review')
   await record(trust,approved)
   await record(base+'catalog.js',script)
+  await record(base+'shared/palettes.js',swatches)
   for(const [name,bytes] of Object.entries(db))await record(assets+name,bytes)
   await record(anchor,installedRoot)
   const inventory=(await readdir(assets)).filter(k=>k.startsWith('flagship-'))

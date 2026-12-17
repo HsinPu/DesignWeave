@@ -11,7 +11,7 @@ const usage=`Usage: node spec.mjs
   gallery NEW-DIR [--screenshots]
   example SP-07 NEW-DIR
   init NEW-DIR [--id SLUG] [--title TITLE] [--layout SP-07] [--theme light|dark]
-       [--case CASE:STATE ...] [--palette PALETTE]
+       [--case CASE:STATE ...] [--flagship FLOW:STATE ...] [--palette PALETTE]
   create SOURCE.json NEW-DIR
   build DIR [--detach-evidence]
   check DIR [--plan PLAN.json]
@@ -20,10 +20,11 @@ const usage=`Usage: node spec.mjs
   update DIR SOURCE.json [--apply]`
 
 function options(args){
-  const opts={refs:[]}
+  const opts={refs:[],flagshipRefs:[]}
   ensure(args.length%2===0,usage)
   for(let i=0;i<args.length;i+=2){
     const key=args[i].slice(2)
+    if(args[i]==='--flagship'){opts.flagshipRefs.push(args[i+1]);continue}
     if(args[i]==='--case'){opts.refs.push(args[i+1]);continue}
     ensure(/^--(id|title|layout|theme|palette)$/.test(args[i])&&!Object.hasOwn(opts,key),usage)
     opts[key]=args[i+1]

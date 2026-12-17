@@ -35,19 +35,31 @@ export function validateProduct(data){
   requireValue(Array.isArray(patterns)&&patterns.length===5,'five patterns')
   const ids=new Set()
   for(const [i,p] of patterns.entries()){
-    fields(p,'id revision flow view state label terms requires protects method mobile proof counterexample exclude relation devices')
+    fields(p,'id revision flow view state label terms requires protects method mobile proof counterexample exclude relation devices context')
     requireValue(p.flow===id+'-0'+(i+1)&&views.includes(p.view)&&safeId.test(p.state),'flow or state')
     requireValue(typeof p.id==='string'&&p.id.startsWith(id+'.')&&safeId.test(p.id.slice(id.length+1))&&
       !ids.has(p.id)&&p.revision===version,'pattern identity')
     ids.add(p.id)
     words(p.terms,25);words(p.requires,12,slot);words(p.protects,10);words(p.exclude,10,null,0)
     words(p.devices,3,/^(mobile|tablet|desktop)$/)
+    const c=p.context
+    fields(c,'start roles states keyboard colors conflicts dependencies revisionNote invalidWhen')
+    requireValue(views.includes(c.start)&&c.states.includes(p.state),'entry state')
+    words(c.roles,6,safeId);words(c.states,8,safeId);words(c.conflicts,4,safeId)
+    words(c.colors,12,/^(text\.(body|muted)|focus\.outer|action\.fill|status\.(warning|danger|success)\.fg)$/)
+    words(c.dependencies,2,/^[a-z]+\.[a-z0-9-]+@\d+\.\d+\.\d+$/,0)
+    for(const k of ['keyboard','revisionNote','invalidWhen'])plain(c[k],120)
     for(const key of ['label','method','mobile','proof','counterexample'])plain(p[key],key==='label'?56:280)
     fields(p.relation,'from to rule')
     const {from,to,rule}=p.relation
     requireValue(from!==to&&[from,to].every(k=>p.requires.includes(k))&&
       ['co-visible','align','separate','sequence','preserve'].includes(rule),'relationship')
   }
+  const dependencies=(p,path=[])=>{
+    requireValue(p&&!path.includes(p.id),'dependency or cycle')
+    for(const k of p.context.dependencies)dependencies(patterns.find(x=>keyOf(x)===k),[...path,p.id])
+  }
+  for(const p of patterns)dependencies(p)
   requireValue(patterns.some(p=>p.flow===primary),'primary flow')
   requireValue(Buffer.byteLength(json(data))<=65536,'site budget')
   return data
@@ -62,7 +74,8 @@ export function compile(products,version,revoked=[]){
     const path='flagship-'+id+'.json'
     requireValue(!Object.hasOwn(files,path)&&!revoked.includes(id+'@'+revision),'duplicate or revoked product')
     files[path]=json(data)
-    entries.push({id,title,terms,version:revision,actions:patterns.map(p=>({id:p.id,flow:p.flow,terms:p.terms,devices:p.devices,requires:p.requires}))})
+    entries.push({id,title,terms,version:revision,actions:patterns.map(p=>({id:p.id,flow:p.flow,terms:p.terms,devices:p.devices,requires:p.requires,
+      roles:p.context.roles,states:p.context.states,exclude:p.exclude}))})
   }
   const index=json({schemaVersion:1,version,entries,revoked})
   requireValue(Buffer.byteLength(index)<=65536,'index budget')

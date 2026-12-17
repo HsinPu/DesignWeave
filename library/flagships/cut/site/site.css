@@ -92,3 +92,6 @@ input[type=range]{margin:0;min-width:0;cursor:pointer}
  .tail .show-sm{display:none}
  .screen-top,.screen-time{padding:7px 9px}
 }
+
+body:not([data-palette=""]) .clip{background:color-mix(in srgb,var(--chart) 22%,var(--panel))}
+body:not([data-palette=""]) .clip.wave{background:color-mix(in srgb,var(--chart2) 20%,var(--panel))}

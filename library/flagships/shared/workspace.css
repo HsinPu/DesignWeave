@@ -160,3 +160,5 @@ dialog::backdrop,.veil{background:#0b152a80}
  main{padding:10px 0}
  tr,.pane{break-inside:avoid}
 }
+
+body:not([data-palette=""]) :is(input,select,textarea){border-color:var(--control)}

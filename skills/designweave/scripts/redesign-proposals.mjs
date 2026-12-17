@@ -37,7 +37,7 @@ export async function validateDesigns(ctx,source){
   many(source.options,'design options',{min:n,max:n,key:o=>o.id})
   const ports=new Set([ctx.plan.origin])
   for(const o of source.options){
-    fields(o,'id name approach tradeoff files references palette origin','option')
+    fields(o,'id name approach tradeoff files references flagships palette origin','option')
     one(o.id,['A','B','C'],'direction')
     text(o.name,'name',60)
     text(o.approach,'approach',460)
@@ -51,10 +51,11 @@ export async function validateDesigns(ctx,source){
         new URL(o.origin).origin===o.origin&&!ports.has(o.origin),'Use a separate loopback port for each build')
       ports.add(o.origin)
     }else ensure(!o.origin,'No server for a static plan')
-    ensure(!o.references||ctx.policy.cases,'Case references not enabled')
+    ensure(!(o.references||o.flagships)||ctx.policy.cases,'Case references not enabled')
     ensure(!o.palette||ctx.policy.colors,'Palette not enabled')
     const spec=emptySpec()
     if(o.references!==undefined)spec.references=o.references
+    if(o.flagships!==undefined)spec.flagships=o.flagships
     if(o.palette!==undefined)spec.palette=o.palette
     await resolveContext(validateSpec(spec))
   }

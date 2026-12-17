@@ -15,7 +15,8 @@ async function reject({p}){
 }
 export const cases={
   'admin-01':{
-    fault:['if(value)s.selected[d.id]??=d.v',"if(value)s.selected[d.id==='F-018'?'F-019':d.id]??=d.v"],
+    fault:["if(op==='prev'||op==='next')s.page+=op==='next'?1:-1","if(op==='prev'||op==='next'){s.selected={};s.page+=op==='next'?1:-1}"],
+    extra:['wrong-id','if(value)s.selected[d.id]??=d.v',"if(value)s.selected[d.id==='F-018'?'F-019':d.id]??=d.v"],
     async run(t,check){
       const {p,$,hit}=t
       await select(t)
@@ -39,10 +40,12 @@ export const cases={
     }
   },
   'admin-02':{
-    fault:["s.finished.push(id)","s.finished.push(id);if(id==='F-061')log(s,s.docs['F-018'],'退回')"],
+    fault:["log(s,d,'退回')","log(s,s.docs['F-019'],'退回')"],
+    extra:['duplicate-return',"s.finished.push(id)","s.finished.push(id);if(id==='F-061')log(s,s.docs['F-018'],'退回')"],
     async run(t,check){
       const {p,$,hit,route}=t
       await reject(t)
+      await t.mark('locked')
       assert.match(await $('#done').innerText(),/已退回 1 張.*F-018/)
       assert.match(await $('[data-doc=F-061]').innerText(),/上鎖中/)
       assert.equal(await $('#reason').inputValue(),'缺少付款證明')
@@ -111,7 +114,8 @@ export const cases={
     }
   },
   'admin-05':{
-    fault:['[e.key,e.id,units[e.unit],e.at,e.action,e.v]',"[e.key,'F-099',units[e.unit],e.at,e.action,e.v]"],
+    fault:['[e.key,e.id,units[e.unit],e.at,e.action,e.v]','[e.key,e.id,units[e.unit],e.at,e.action,e.v,e.unit]'],
+    extra:['wrong-export-key','[e.key,e.id,units[e.unit],e.at,e.action,e.v]',"[e.key,'F-099',units[e.unit],e.at,e.action,e.v]"],
     async run({p,$,hit},check){
       let count=0
       p.on('download',()=>count++)
@@ -125,7 +129,7 @@ export const cases={
       await hit('snapshot')
       const [file]=await Promise.all([p.waitForEvent('download'),hit('download')])
       const csv=(await readFile(await file.path(),'utf8')).replace(/^\uFEFF/,'').trimEnd().split('\r\n').map(x=>x.split(','))
-      check(csv.length===3&&csv[1][1]==='F-018'&&csv[2][1]==='F-019')
+      check(csv.every(row=>row.length===6)&&csv.length===3&&csv[1][1]==='F-018'&&csv[2][1]==='F-019')
       assert.deepEqual(csv,[['稽核碼','單號','部門','時間 UTC+8','動作','版本'],
         ['R-179','F-018','台北','2026-12-16 10:51','提交','1'],['R-178','F-019','台北','2026-12-16 10:47','提交','2']])
       await p.fill('#date','2026-12-31')

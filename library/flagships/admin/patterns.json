@@ -76,7 +76,29 @@
         "mobile",
         "tablet",
         "desktop"
-      ]
+      ],
+      "context": {
+        "start": "expenses",
+        "roles": [
+          "reviewer"
+        ],
+        "states": [
+          "selected"
+        ],
+        "keyboard": "用空白鍵勾選、換頁與返回原列",
+        "colors": [
+          "text.body",
+          "focus.outer",
+          "action.fill",
+          "text.muted"
+        ],
+        "conflicts": [
+          "expense-selection"
+        ],
+        "dependencies": [],
+        "revisionNote": "首版，以獨立操作與故障重播核對跨頁取件與合計",
+        "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
+      }
     },
     {
       "id": "admin.batch-return",
@@ -122,7 +144,29 @@
         "mobile",
         "tablet",
         "desktop"
-      ]
+      ],
+      "context": {
+        "start": "bulk",
+        "roles": [
+          "reviewer"
+        ],
+        "states": [
+          "partial"
+        ],
+        "keyboard": "以 Tab 檢視失敗項並只重試鎖定單",
+        "colors": [
+          "text.body",
+          "focus.outer",
+          "action.fill",
+          "status.danger.fg"
+        ],
+        "conflicts": [
+          "expense-selection"
+        ],
+        "dependencies": [],
+        "revisionNote": "首版，以獨立操作與故障重播核對部分成功後只重試失敗單",
+        "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
+      }
     },
     {
       "id": "admin.record-version",
@@ -167,7 +211,29 @@
         "mobile",
         "tablet",
         "desktop"
-      ]
+      ],
+      "context": {
+        "start": "detail",
+        "roles": [
+          "reviewer"
+        ],
+        "states": [
+          "stale"
+        ],
+        "keyboard": "從補件通知開啟差異並保留備註",
+        "colors": [
+          "text.body",
+          "focus.outer",
+          "action.fill",
+          "status.danger.fg"
+        ],
+        "conflicts": [
+          "expense-approval"
+        ],
+        "dependencies": [],
+        "revisionNote": "首版，以獨立操作與故障重播核對並排檢查過期單據",
+        "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
+      }
     },
     {
       "id": "admin.record-scope",
@@ -210,7 +276,31 @@
         "mobile",
         "tablet",
         "desktop"
-      ]
+      ],
+      "context": {
+        "start": "history",
+        "roles": [
+          "applicant",
+          "auditor",
+          "reviewer"
+        ],
+        "states": [
+          "denied"
+        ],
+        "keyboard": "從紀錄依序檢視不同身分的單據權限",
+        "colors": [
+          "text.body",
+          "focus.outer",
+          "action.fill",
+          "status.danger.fg"
+        ],
+        "conflicts": [
+          "receipt-access"
+        ],
+        "dependencies": [],
+        "revisionNote": "首版，以獨立操作與故障重播核對切換角色與存取範圍",
+        "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
+      }
     },
     {
       "id": "admin.audit-export",
@@ -252,7 +342,29 @@
         "mobile",
         "tablet",
         "desktop"
-      ]
+      ],
+      "context": {
+        "start": "audit",
+        "roles": [
+          "auditor"
+        ],
+        "states": [
+          "cancelled"
+        ],
+        "keyboard": "按順序選條件、預覽欄位、取消或下載",
+        "colors": [
+          "text.body",
+          "focus.outer",
+          "action.fill",
+          "text.muted"
+        ],
+        "conflicts": [
+          "export-snapshot"
+        ],
+        "dependencies": [],
+        "revisionNote": "首版，以獨立操作與故障重播核對稽核篩選與匯出",
+        "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
+      }
     }
   ]
 }

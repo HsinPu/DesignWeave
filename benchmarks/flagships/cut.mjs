@@ -117,6 +117,7 @@ export const cases={
       check(times==='00:00:06,000 --> 00:00:08,000')
       assert.deepEqual([id,lines,blocks.length],['12',['列車出發','沿著海岸線'],48])
       await invalid(t)
+      await t.mark('invalid-interval')
       assert.equal(await $('#begin').inputValue(),'205')
       assert.ok(await $('[data-do=srt]').isDisabled())
       assert.equal(await $('[role=alert]').count(),1)

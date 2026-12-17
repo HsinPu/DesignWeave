@@ -8,7 +8,7 @@ import {esc,panel,facts} from './spec-view.mjs'
 const names={version:'版本',title:'名稱',summary:'摘要',theme:'明暗',layout:'版型',phase:'階段',example:'範例標記',
   owner:'負責人',audience:'使用對象',goals:'目標',exclusions:'排除範圍',questions:'待確認事項',
   requirements:'功能需求',acceptance:'驗收條件',screens:'畫面',flows:'流程',api:'API',milestones:'里程碑',
-  architecture:'系統架構',entities:'資料欄位',changes:'修訂說明',palette:'色票',references:'案例參考',
+  architecture:'系統架構',entities:'資料欄位',changes:'修訂說明',palette:'色票',references:'案例參考',flagships:'旗艦案例與採用範圍',
   rule:'規則',priority:'優先度',screen:'畫面',region:'區域',milestone:'里程碑',basis:'依據',
   given:'前提',when:'操作',then:'預期',test:'測試',notApplicable:'排除原因',status:'狀態',detail:'說明',
   regions:'區域',steps:'步驟',method:'方法',path:'路徑',request:'請求',response:'回應',errors:'錯誤',reason:'理由'}

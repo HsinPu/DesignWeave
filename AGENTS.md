@@ -53,3 +53,5 @@
 - 旗艦來源用 library/flagships/，操作重播用 benchmarks/flagships/。發布前執行 `node --test tests/flagship-*.test.mjs`，修改隔離方式時重跑 `node benchmarks/flagships/legacy.mjs`。保留實際命中、失敗與未驗的差異。
 
 - 旗艦圖庫以 `node benchmarks/flagships/capture.mjs ops` 等指令從本機工作區拍攝。先檢視實圖與操作，查對 `node tools/flagship-build.mjs --review`，再明示 `--approve SHA256` 核准當次內容。`npm run build:flagships` 與 `npm run check:flagships` 只讀核准資料。新增案例時同步目錄與獨立檔案清單。
+
+- 旗艦整合回歸使用 `npm run qualify:flagships -- 路徑`，指定解壓後含 index.html 的 flagships/ 目錄。`npm run check:flagship-matrix` 僅核對既有摘要。任務的起始檢視由 `context.start` 指定，與目標狀態的檢視分開。

@@ -16,7 +16,14 @@ function state(item,id){
   ensure(point,'Unknown state for '+item.id+': '+id)
   return point
 }
-export async function initSpec({palette,refs=[],...options}){
+async function flagship(flow,state,db){
+  ensure(/^(ops|admin|work|cut|ai)-0[1-5]$/.test(flow),'Use --flagship FLOW:STATE')
+  const product=await db.product(flow.split('-')[0])
+  const point=product.patterns.find(item=>item.flow===flow&&item.state===state)
+  ensure(point,'Unknown flagship state '+flow)
+  return {product,point,pattern:point.id+'@'+point.revision}
+}
+export async function initSpec({palette,refs=[],flagshipRefs=[],...options}){
   const s=emptySpec(options)
   if(refs.length){
     const {catalog}=await loadIndex()
@@ -26,6 +33,18 @@ export async function initSpec({palette,refs=[],...options}){
       const item=entry(catalog,pair[0],null,'case')
       return {caseId:item.id,version:item.version,state:state(item,pair[1]).id,reason:item.useWhen}
     })
+  }
+  if(flagshipRefs.length){
+    ensure(flagshipRefs.length<=3,'Use at most three flagship references')
+    const db=await (await import('./flagships.mjs')).directory()
+    s.flagships={schemaVersion:1,items:[]}
+    for(const value of flagshipRefs){
+      const parts=value.split(':')
+      ensure(parts.length===2,'Use --flagship FLOW:STATE')
+      const [flow,state]=parts
+      const {pattern,product,point}=await flagship(flow,state,db)
+      s.flagships.items.push({flow,state,version:product.version,pattern,reason:point.method,targets:[]})
+    }
   }
   if(palette!==undefined){
     const {id,version}=entry(await portableIndex(),palette,null,'palette')
@@ -79,6 +98,20 @@ export async function resolveContext(s){
         ['參考理由',r.reason],['不適用情境',item.avoidWhen]])}</article>`
     })
     context+=panel('案例參考','<p>以下僅供設計參考。驗收結果另見驗收追蹤。</p>'+items.join(''))
+  }
+  if(s.flagships){
+    validateSpec(s)
+    const db=await (await import('./flagships.mjs')).directory()
+    const items=[]
+    for(const ref of s.flagships.items){
+      const {product,point,pattern}=await flagship(ref.flow,ref.state,db)
+      ensure(product.version===ref.version&&ref.pattern===pattern,'Flagship version mismatch')
+      items.push(`<article class="record"><h3>${esc(product.name+' · '+point.label)}</h3>${facts([
+        ['做法版本',pattern],['情境與狀態',point.flow+' · '+point.state],['採用理由',ref.reason],
+        ['手機排列',point.mobile],['保留',point.protects.join('、')],['驗證方向',point.proof],['反例',point.counterexample],
+        ...ref.targets.map(t=>['套用位置',t])])}</article>`)
+    }
+    context+=panel('旗艦案例參考','<p>案例只提供設計做法。引用時為未測，專案實測結果另見驗收追蹤。</p>'+items.join(''))
   }
   if(s.palette){
     const p=entry(await portableIndex(),s.palette.id,s.palette.version,'palette')

@@ -72,7 +72,29 @@
         "mobile",
         "tablet",
         "desktop"
-      ]
+      ],
+      "context": {
+        "start": "fleet",
+        "roles": [
+          "duty"
+        ],
+        "states": [
+          "filtered"
+        ],
+        "keyboard": "以條件、排序與頁碼取回同一主機",
+        "colors": [
+          "text.body",
+          "focus.outer",
+          "action.fill",
+          "text.muted"
+        ],
+        "conflicts": [
+          "fleet-selection"
+        ],
+        "dependencies": [],
+        "revisionNote": "首版，以獨立操作與故障重播核對機群篩選與定位",
+        "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
+      }
     },
     {
       "id": "ops.device-sample",
@@ -122,7 +144,29 @@
         "mobile",
         "tablet",
         "desktop"
-      ]
+      ],
+      "context": {
+        "start": "compare",
+        "roles": [
+          "duty"
+        ],
+        "states": [
+          "missing"
+        ],
+        "keyboard": "用取樣表逐點比對缺值與時間",
+        "colors": [
+          "text.body",
+          "focus.outer",
+          "action.fill",
+          "status.danger.fg"
+        ],
+        "conflicts": [
+          "sample-axis"
+        ],
+        "dependencies": [],
+        "revisionNote": "首版，以獨立操作與故障重播核對同時間窗的裝置讀值",
+        "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
+      }
     },
     {
       "id": "ops.event-owner",
@@ -170,7 +214,30 @@
         "mobile",
         "tablet",
         "desktop"
-      ]
+      ],
+      "context": {
+        "start": "events",
+        "roles": [
+          "duty",
+          "viewer"
+        ],
+        "states": [
+          "acknowledged"
+        ],
+        "keyboard": "Tab 到指定事件的確認鈕，再用 Enter 重試",
+        "colors": [
+          "text.body",
+          "focus.outer",
+          "action.fill",
+          "text.muted"
+        ],
+        "conflicts": [
+          "event-actions"
+        ],
+        "dependencies": [],
+        "revisionNote": "首版，以獨立操作與故障重播核對確認告警與保留健康狀態",
+        "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
+      }
     },
     {
       "id": "ops.sample-order",
@@ -212,7 +279,29 @@
         "mobile",
         "tablet",
         "desktop"
-      ]
+      ],
+      "context": {
+        "start": "history",
+        "roles": [
+          "duty"
+        ],
+        "states": [
+          "late"
+        ],
+        "keyboard": "用暫停及前進鍵分開檢查目前與遲到讀值",
+        "colors": [
+          "text.body",
+          "focus.outer",
+          "action.fill",
+          "text.muted"
+        ],
+        "conflicts": [
+          "sample-axis"
+        ],
+        "dependencies": [],
+        "revisionNote": "首版，以獨立操作與故障重播核對延遲取樣與恢復",
+        "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
+      }
     },
     {
       "id": "ops.maintenance-window",
@@ -253,7 +342,30 @@
         "mobile",
         "tablet",
         "desktop"
-      ]
+      ],
+      "context": {
+        "start": "maintenance",
+        "roles": [
+          "admin",
+          "viewer"
+        ],
+        "states": [
+          "scheduled"
+        ],
+        "keyboard": "逐欄輸入時段，移至送出後核對主機",
+        "colors": [
+          "text.body",
+          "focus.outer",
+          "action.fill",
+          "text.muted"
+        ],
+        "conflicts": [
+          "maintenance-scope"
+        ],
+        "dependencies": [],
+        "revisionNote": "首版，以獨立操作與故障重播核對單機維護與交班",
+        "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
+      }
     }
   ]
 }

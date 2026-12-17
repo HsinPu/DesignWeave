@@ -128,7 +128,7 @@ export function comparePage(ctx,{at,id,findings,options}){
   const brief=options.map(({design:d,status},i)=>`<article class="brief" data-option="${d.id}" ${i?'hidden':''}>
     <div class="line"><h3>${esc(d.name)}　${badge(status)}</h3><span class="small">自動檢查 · ${cells.length} 組</span></div>
     <p>${esc(d.approach)}</p><p class="dim">取捨　${esc(d.tradeoff)}</p>
-    ${d.references?.map(r=>'<p class="small">'+esc(r.caseId+' '+r.version+' / '+r.state+' · '+r.reason)+'</p>').join('')||''}
+    ${d.flagships?.items.map(r=>'<p class="small">'+esc(r.pattern+' / '+r.state+' · '+r.reason)+'</p>').join('')||''}${d.references?.map(r=>'<p class="small">'+esc(r.caseId+' '+r.version+' / '+r.state+' · '+r.reason)+'</p>').join('')||''}
     ${d.palette?'<p class="small">色票　'+esc(d.palette.id+' '+d.palette.version)+'</p>':''}</article>`).join('')
   const pairs=cells.map((c,index)=>{
     const f=ctx.flows.find(flow=>flow.test===c.test.id)

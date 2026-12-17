@@ -73,6 +73,8 @@ test('Flagships | wrong device with equal GiB, ambiguous binding and a covering 
     const measure=async()=>evidence({targets:[t]},[{case:'capture',size:[390,844],probes:await p.evaluate(measureGroups,[])}])
     assert.equal((await measure()).list[0].after.passed,false)
     await p.addStyleTag({content:'article{gap:8px}'})
+    assert.equal((await measure()).list[0].improved,false,'A less specific rule cannot fix this row')
+    await p.addStyleTag({content:'#unit0{gap:8px}'})
     assert.equal((await measure()).list[0].improved,true)
     await p.addStyleTag({content:'body::after{content:"";position:fixed;inset:0;background:white;z-index:99}'})
     assert.equal((await measure()).list[0].after.clear,false)

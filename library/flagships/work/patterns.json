@@ -73,7 +73,29 @@
         "mobile",
         "tablet",
         "desktop"
-      ]
+      ],
+      "context": {
+        "start": "list",
+        "roles": [
+          "member"
+        ],
+        "states": [
+          "draft"
+        ],
+        "keyboard": "按新增後填寫必填欄位，返回新卡片",
+        "colors": [
+          "text.body",
+          "focus.outer",
+          "action.fill",
+          "text.muted"
+        ],
+        "conflicts": [
+          "issue-form"
+        ],
+        "dependencies": [],
+        "revisionNote": "首版，以獨立操作與故障重播核對新增工作與返回",
+        "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
+      }
     },
     {
       "id": "work.board-position",
@@ -119,7 +141,29 @@
         "mobile",
         "tablet",
         "desktop"
-      ]
+      ],
+      "context": {
+        "start": "board",
+        "roles": [
+          "member"
+        ],
+        "states": [
+          "moved"
+        ],
+        "keyboard": "焦點在卡片時按 M，選目的欄與順序後確認",
+        "colors": [
+          "text.body",
+          "focus.outer",
+          "action.fill",
+          "text.muted"
+        ],
+        "conflicts": [
+          "board-order"
+        ],
+        "dependencies": [],
+        "revisionNote": "首版，以獨立操作與故障重播核對看板移動與撤銷",
+        "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
+      }
     },
     {
       "id": "work.lane-capacity",
@@ -160,7 +204,31 @@
         "mobile",
         "tablet",
         "desktop"
-      ]
+      ],
+      "context": {
+        "start": "board",
+        "roles": [
+          "member",
+          "lead",
+          "guest"
+        ],
+        "states": [
+          "full"
+        ],
+        "keyboard": "用移動選單處理已滿欄位，以授權身分調整上限",
+        "colors": [
+          "text.body",
+          "focus.outer",
+          "action.fill",
+          "status.danger.fg"
+        ],
+        "conflicts": [
+          "board-limit"
+        ],
+        "dependencies": [],
+        "revisionNote": "首版，以獨立操作與故障重播核對處理欄位容量已滿",
+        "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
+      }
     },
     {
       "id": "work.sync-conflict",
@@ -202,7 +270,29 @@
         "mobile",
         "tablet",
         "desktop"
-      ]
+      ],
+      "context": {
+        "start": "issue",
+        "roles": [
+          "member"
+        ],
+        "states": [
+          "conflict"
+        ],
+        "keyboard": "先暫排再觸發遠端封存，比對草稿與版本",
+        "colors": [
+          "text.body",
+          "focus.outer",
+          "action.fill",
+          "status.danger.fg"
+        ],
+        "conflicts": [
+          "issue-form"
+        ],
+        "dependencies": [],
+        "revisionNote": "首版，以獨立操作與故障重播核對同步衝突與本機草稿",
+        "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
+      }
     },
     {
       "id": "work.private-filter",
@@ -246,7 +336,30 @@
         "mobile",
         "tablet",
         "desktop"
-      ]
+      ],
+      "context": {
+        "start": "list",
+        "roles": [
+          "member",
+          "guest"
+        ],
+        "states": [
+          "restored"
+        ],
+        "keyboard": "將任務排入下期後從私人檢視回到原條件",
+        "colors": [
+          "text.body",
+          "focus.outer",
+          "action.fill",
+          "text.muted"
+        ],
+        "conflicts": [
+          "view-filter"
+        ],
+        "dependencies": [],
+        "revisionNote": "首版，以獨立操作與故障重播核對私人檢視與跨週期排程",
+        "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
+      }
     }
   ]
 }

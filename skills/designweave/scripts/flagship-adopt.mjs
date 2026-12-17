@@ -16,6 +16,9 @@ export function measureGroups(mapping=[]){
       issues.push(flow)
       return
     }
+    if([parent,...nodes].some(el=>el.id&&document.querySelectorAll('#'+CSS.escape(el.id)).length!==1)){
+      issues.push(flow);return
+    }
     const scope=address(parent)
     if(!scope||scope.length>250||document.querySelectorAll(scope).length!==1){issues.push(flow);return}
     parent.scrollIntoView({behavior:'instant',block:'center',inline:'nearest'})
@@ -32,7 +35,10 @@ export function measureGroups(mapping=[]){
         style:[css.display,css.fontSize,css.lineHeight,css.fontWeight,css.textAlign]}
     }
     const s=getComputedStyle(parent)
-    groups.push({flow,scope,manual,table:parent.localName==='tr',items:Object.fromEntries(
+    const keys=[parent,...nodes].map(el=>[...el.attributes]
+      .filter(a=>/^data-(id|key|owner|record|unit|device|asset|branch|job|thread|event|model|invoice)$/.test(a.name))
+      .map(a=>[a.name,a.value]).sort())
+    groups.push({flow,scope,keys,manual,table:parent.localName==='tr',items:Object.fromEntries(
       Object.entries(slots).map(([k,v])=>[k,metric(v)])),layout:[s.display,s.columnGap,s.rowGap,s.alignItems,s.paddingBlock]})
   }
   for(const {flow,scope,bind} of mapping){
@@ -86,30 +92,41 @@ import {recommend,directory} from './flagships.mjs'
 
 export function settings(options,routes){
   const f=options.flagships??{}
-  fields(f,'','skip projectRule targets')
-  for(const k of ['skip','projectRule'])if(k in f)ensure(typeof f[k]==='boolean','Invalid reference preference')
+  fields(f,'','skip disabled projectRule targets')
+  for(const k of ['skip','disabled','projectRule'])if(k in f)ensure(typeof f[k]==='boolean','Invalid reference preference')
   const mapping=structuredClone(f.targets??[])
   ensure(Array.isArray(mapping)&&mapping.length<=24,'Too many reference targets')
+  const selected=new Set()
   for(const t of mapping){
     fields(t,'flow route scope bind')
     ensure(routes.includes(t.route)&&/^(ops|work|admin|cut|ai)-0[1-5]$/.test(t.flow),'Unknown target')
+    ensure(!selected.has(t.route+' '+t.scope),'Duplicate reference target')
+    selected.add(t.route+' '+t.scope)
+    ensure(t.bind&&Object.getPrototypeOf(t.bind)===Object.prototype,'Invalid role map')
     words(Object.keys(t.bind),12,/^[a-z][a-zA-Z0-9]{0,38}$/)
     words([t.scope,...Object.values(t.bind)],13,/^#[a-zA-Z][\w-]{0,62}$/)
   }
-  ensure(!(mapping.length&&(f.skip||f.projectRule)),'Conflicting reference preferences')
-  return {skip:!!(f.skip||f.projectRule),mapping}
+  ensure(!(mapping.length&&(f.skip||f.disabled||f.projectRule)),'Conflicting reference preferences')
+  return {skip:!!(f.skip||f.disabled||f.projectRule),skipLegacy:!!(f.skip||f.projectRule),mapping}
 }
 export const routeOf=c=>c.path+(c.fragment?'#'+c.fragment:'')
 const usable=(ctx,r)=>{
   const c=ctx.plan.check.cases.find(x=>x.id===r.case)
   return !(c.protect||c.protectWidths?.includes(r.size[0]))
 }
-const keys=g=>Object.fromEntries(Object.entries(g.items).map(([k,x])=>[k,[x.selector,sha(x.name)]]))
+const keys=g=>({...Object.fromEntries(Object.entries(g.items).map(([k,x])=>[k,[x.selector,sha(x.name)]])),
+  ...g.keys?.some(row=>row.length)?{_identity:digest(g.keys)}:{}})
 const box=g=>Object.values(g.items).map(x=>x.rect)
 function record(g){
   const rects=box(g)
   const height=Math.max(...rects.map(r=>r[1]+r[3]))-Math.min(...rects.map(r=>r[1]))
-  const gap=Math.max(...rects.slice(1).map((r,i)=>Math.max(0,r[1]-rects[i][1]-rects[i][3])))
+  // The order of role keys is independent of visual row order. Measure whitespace between occupied bands.
+  const ordered=[...rects].sort((a,b)=>a[1]-b[1])
+  let edge=ordered[0][1],gap=0
+  for(const [,y,,h] of ordered){
+    gap=Math.max(gap,y-edge)
+    edge=Math.max(edge,y+h)
+  }
   const clear=Object.values(g.items).every(i=>i.readable)
   const overlap=rects.some(([x,y,w,h],i)=>rects.slice(i+1).some(([l,t,a,b])=>
     Math.min(x+w,l+a)-Math.max(x,l)>2&&Math.min(y+h,t+b)-Math.max(y,t)>2))
@@ -219,20 +236,22 @@ export function scopedRules(ctx,id,file){
   const rules=new Set()
   for(const t of groups){
     const {scope,slots,flow}=t
-    const label=Object.values(slots)[0]
-    const reading=slots.sample||slots.health||slots.amount||Object.values(slots)[1]
+    const rule=ctx.flagship.use?.find(r=>r.flow===flow)
+    const label=slots[rule?.relation.from]||Object.values(slots)[0]
+    const reading=slots.sample||slots.health||slots.amount||slots[rule?.relation.to]||Object.values(slots)[1]
     const layout=id==='A'?'flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px 16px':
       id==='B'?'grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr));align-items:center;gap:12px 16px':
         'flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px'
     const items=Object.values(slots).join(', ')
     const content=t.table?`${scope} > :is(td,th) {padding:${{A:'10px 8px',B:'16px 12px',C:'12px 6px'}[id]};vertical-align:middle}`:
-      `${scope} {display:${layout};padding-block:${{A:12,B:16,C:18}[id]}px;min-block-size:0;height:auto}
-${items} {margin-block:0;min-block-size:0;max-inline-size:100%;overflow-wrap:anywhere}
+      `${scope} {display:${layout};align-content:start;align-self:start;padding-block:${{A:12,B:16,C:18}[id]}px;min-block-size:0;height:auto}
+${items} {margin-block:0;max-inline-size:100%;overflow-wrap:anywhere}
 ${scope} > button {min-block-size:48px;min-inline-size:48px}`
     rules.add(`/* DesignWeave ${flow} */
 ${content}
 ${label} {font-weight:700;line-height:1.45}
-${reading} {font-variant-numeric:tabular-nums;font-weight:600;line-height:1.5;${flow==='admin-01'?'text-align:end':''}}`)
+${reading} {font-variant-numeric:tabular-nums;font-weight:600;line-height:1.5;${flow==='admin-01'?'text-align:end':''}}
+/* End DesignWeave ${flow} */`)
   }
   return rules.size?'\n@media screen'+(wide?' and (max-width: 1919px)':'')+' {\n'+[...rules].join('\n')+'\n}\n':''
 }

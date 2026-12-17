@@ -76,7 +76,29 @@
         "mobile",
         "tablet",
         "desktop"
-      ]
+      ],
+      "context": {
+        "start": "catalog",
+        "roles": [
+          "owner"
+        ],
+        "states": [
+          "cancelled"
+        ],
+        "keyboard": "選模型下載、取消，再單獨重新排入工作",
+        "colors": [
+          "text.body",
+          "focus.outer",
+          "action.fill",
+          "text.muted"
+        ],
+        "conflicts": [
+          "model-jobs"
+        ],
+        "dependencies": [],
+        "revisionNote": "首版，以獨立操作與故障重播核對中斷下載與世代核對",
+        "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
+      }
     },
     {
       "id": "ai.load-fallback",
@@ -131,7 +153,29 @@
         "mobile",
         "tablet",
         "desktop"
-      ]
+      ],
+      "context": {
+        "start": "chat",
+        "roles": [
+          "owner"
+        ],
+        "states": [
+          "load-failed"
+        ],
+        "keyboard": "切換模型後保留輸入，另行確認目的地才送出",
+        "colors": [
+          "text.body",
+          "focus.outer",
+          "action.fill",
+          "status.danger.fg"
+        ],
+        "conflicts": [
+          "send-target"
+        ],
+        "dependencies": [],
+        "revisionNote": "首版，以獨立操作與故障重播核對切換模型失敗時保留目的地",
+        "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
+      }
     },
     {
       "id": "ai.stream-context",
@@ -176,7 +220,29 @@
         "mobile",
         "tablet",
         "desktop"
-      ]
+      ],
+      "context": {
+        "start": "chat",
+        "roles": [
+          "owner"
+        ],
+        "states": [
+          "stopped"
+        ],
+        "keyboard": "先停止回覆再切換對話，讓原片段延後抵達",
+        "colors": [
+          "text.body",
+          "focus.outer",
+          "action.fill",
+          "text.muted"
+        ],
+        "conflicts": [
+          "generation"
+        ],
+        "dependencies": [],
+        "revisionNote": "首版，以獨立操作與故障重播核對停止串流與切換對話",
+        "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
+      }
     },
     {
       "id": "ai.answer-branch",
@@ -220,7 +286,29 @@
         "mobile",
         "tablet",
         "desktop"
-      ]
+      ],
+      "context": {
+        "start": "branches",
+        "roles": [
+          "owner"
+        ],
+        "states": [
+          "regenerated"
+        ],
+        "keyboard": "以按鈕在原回答、重新生成版本和下游對話間切換",
+        "colors": [
+          "text.body",
+          "focus.outer",
+          "action.fill",
+          "text.muted"
+        ],
+        "conflicts": [
+          "generation"
+        ],
+        "dependencies": [],
+        "revisionNote": "首版，以獨立操作與故障重播核對重新生成與回答分支",
+        "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
+      }
     },
     {
       "id": "ai.release-guard",
@@ -264,7 +352,30 @@
         "mobile",
         "tablet",
         "desktop"
-      ]
+      ],
+      "context": {
+        "start": "running",
+        "roles": [
+          "owner",
+          "viewer"
+        ],
+        "states": [
+          "busy"
+        ],
+        "keyboard": "從實例選擇卸載，核對工作與裝置後再確認",
+        "colors": [
+          "text.body",
+          "focus.outer",
+          "action.fill",
+          "status.danger.fg"
+        ],
+        "conflicts": [
+          "model-jobs"
+        ],
+        "dependencies": [],
+        "revisionNote": "首版，以獨立操作與故障重播核對卸載前核對占用與請求",
+        "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
+      }
     }
   ]
 }

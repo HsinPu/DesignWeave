@@ -60,18 +60,19 @@ export async function verifyGallery(folder,base=assets){
   return {status:'verified-files',version,sites,count:paths.length,digest:sha(json(files))}
 }
 function parse(q){
-  fields(q,'mode','text enabled compare skip projectRule request source devices needs exclude slots style spent')
+  fields(q,'mode','text enabled compare skip projectRule request source devices needs exclude slots style spent roles states')
   ok(['auto','create','redesign','audit','fix','spec','memory'].includes(q.mode),'mode')
   for(const k of ['enabled','compare','skip','projectRule'])if(k in q)ok(typeof q[k]==='boolean',k)
   ok(length(q)<=8192,'input size')
   if('text' in q)plain(q.text,160)
   if('spent' in q)ok(Number.isInteger(q.spent)&&q.spent>=0,'ledger')
   if(q.devices)words(q.devices,3,/^(mobile|desktop|tablet)$/)
+  for(const k of ['roles','states'])if(k in q)words(q[k],15,/^[a-z][a-z0-9-]{0,45}$/)
   if(q.slots)words(q.slots,80,/^[a-z][a-zA-Z0-9]{0,38}$/,0)
   for(const k of ['style','exclude'])if(q[k])words(q[k],20,null,0)
   const seen=new Set()
   const input=q.needs??(q.text||'').split(/[，。；,;、]+/).filter(s=>s.trim()).map((text,i)=>({
-    id:'N'+(i+1),text:text.trim(),kind:/^(不要|禁止|不得|不可|never |no |without )/i.test(text.trim())?'forbid':
+    id:'N'+(i+1),text:text.trim(),kind:/^(?:也|並|且)?(不要|禁止|不得|不可|never |no |without )/i.test(text.trim())?'forbid':
       /^(保留|維持|沿用|keep |preserve )/i.test(text.trim())?'keep':'need'
   }))
   ok(Array.isArray(input)&&input.length>0&&input.length<=16,'needs')
@@ -134,6 +135,8 @@ export async function recommend(q,{base=assets,prior=0}={}){
       const pattern=a.id+'@'+entry.version
       const excluded=forbidden.some(s=>s===a.id||s===a.flow||s===entry.id||a.terms.some(t=>match(s,t)))
       const reason=excluded?'forbidden':devices.some(d=>!a.devices.includes(d))?'device':
+        q.roles&&!a.roles.some(role=>q.roles.includes(role))?'role':
+        q.states&&!a.states.some(s=>q.states.includes(s))?'state':
         q.slots&&a.requires.some(k=>!q.slots.includes(k))?'missing-capability':null
       candidates.push({entry,a,hits,pattern,reason,style:(q.style||[]).filter(t=>entry.terms.some(s=>match(s,t))).length,
         score:hits.reduce((s,n)=>s+(n.flow?100:a.terms.reduce((best,t)=>match(n.text,t)?Math.max(best,[...t].length):best,0)),0)})
@@ -143,7 +146,7 @@ export async function recommend(q,{base=assets,prior=0}={}){
     const add=x=>x.hits.filter(n=>pending.has(n.id))
     const critical=x=>add(x).filter(n=>!n.optional).length
     const compare=(x,y)=>critical(y)-critical(x)||add(y).length-add(x).length||y.score-x.score||
-      y.style-x.style||x.a.requires.length-y.a.requires.length||x.pattern.localeCompare(y.pattern)
+      Number(!!x.reason)-Number(!!y.reason)||y.style-x.style||x.a.requires.length-y.a.requires.length||x.pattern.localeCompare(y.pattern)
     let count=0
     while(candidates.length&&count++<5){
       const {entry,a,hits,pattern,reason}=candidates.sort(compare).shift()
@@ -156,8 +159,9 @@ export async function recommend(q,{base=assets,prior=0}={}){
         p=cache.get(entry.id).patterns.find(p=>keyOf(p)===pattern)
         ok(p,'revision')
       }catch{reject('unavailable');continue}
-      if(p.exclude.some(x=>forbidden.includes(x)||wants.some(n=>match(n.text,x)))){reject('conflict');continue}
-      const controls=[p.relation.from,p.relation.to]
+      if(p.exclude.some(x=>wants.some(n=>match(n.text,x)))){reject('conflict');continue}
+      if(p.context.dependencies.some(key=>!out.use.some(x=>x.pattern===key))){reject('dependency');continue}
+      const controls=[p.relation.from,p.relation.to,...p.context.conflicts.map(s=>'group:'+s)]
       if(controls.some(s=>used.has(s))){reject('shared-role');continue}
       controls.forEach(s=>used.add(s))
       for(const id of extra){

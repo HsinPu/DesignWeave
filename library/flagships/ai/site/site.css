@@ -89,3 +89,9 @@ body[data-view=chat] main{padding:0;max-width:none}
  .chat-top h1{font-size:1rem}.load-error{padding:8px}
  .message.me p{max-width:96%}
 }
+
+body:not([data-palette=""]) .compute{
+ --accent:inherit;--muted:inherit;--line:inherit;--soft:inherit;--panel:inherit;--ink:inherit;--on:inherit;
+ --tint:inherit;--focus:inherit;--warn:inherit;color-scheme:inherit;background:var(--soft);color:var(--ink)
+}
+body:not([data-palette=""]) .compute .device .bar{background:var(--panel)}

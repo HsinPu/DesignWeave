@@ -77,7 +77,29 @@
         "mobile",
         "tablet",
         "desktop"
-      ]
+      ],
+      "context": {
+        "start": "source",
+        "roles": [
+          "editor"
+        ],
+        "states": [
+          "placed"
+        ],
+        "keyboard": "用幀輸入定位素材與播放頭，再決定插入點",
+        "colors": [
+          "text.body",
+          "focus.outer",
+          "action.fill",
+          "text.muted"
+        ],
+        "conflicts": [
+          "playhead"
+        ],
+        "dependencies": [],
+        "revisionNote": "首版，以獨立操作與故障重播核對素材與成片定位",
+        "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
+      }
     },
     {
       "id": "cut.blade-history",
@@ -123,7 +145,29 @@
         "mobile",
         "tablet",
         "desktop"
-      ]
+      ],
+      "context": {
+        "start": "timeline",
+        "roles": [
+          "editor"
+        ],
+        "states": [
+          "split"
+        ],
+        "keyboard": "使用數字定位與分割鍵，依序復原和重做",
+        "colors": [
+          "text.body",
+          "focus.outer",
+          "action.fill",
+          "text.muted"
+        ],
+        "conflicts": [
+          "playhead"
+        ],
+        "dependencies": [],
+        "revisionNote": "首版，以獨立操作與故障重播核對逐幀分割與復原",
+        "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
+      }
     },
     {
       "id": "cut.trim-edge",
@@ -165,7 +209,29 @@
         "mobile",
         "tablet",
         "desktop"
-      ]
+      ],
+      "context": {
+        "start": "inspector",
+        "roles": [
+          "editor"
+        ],
+        "states": [
+          "overlap"
+        ],
+        "keyboard": "修改結束幀，再切換吸附並檢查相鄰區間",
+        "colors": [
+          "text.body",
+          "focus.outer",
+          "action.fill",
+          "status.danger.fg"
+        ],
+        "conflicts": [
+          "track-edge"
+        ],
+        "dependencies": [],
+        "revisionNote": "首版，以獨立操作與故障重播核對修剪和邊界吸附",
+        "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
+      }
     },
     {
       "id": "cut.caption-range",
@@ -206,7 +272,29 @@
         "mobile",
         "tablet",
         "desktop"
-      ]
+      ],
+      "context": {
+        "start": "captions",
+        "roles": [
+          "captioner"
+        ],
+        "states": [
+          "invalid"
+        ],
+        "keyboard": "輸入起訖與兩行字幕，確認文字區保有方向鍵",
+        "colors": [
+          "text.body",
+          "focus.outer",
+          "action.fill",
+          "status.danger.fg"
+        ],
+        "conflicts": [
+          "caption-edit"
+        ],
+        "dependencies": [],
+        "revisionNote": "首版，以獨立操作與故障重播核對雙行字幕與 SRT",
+        "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
+      }
     },
     {
       "id": "cut.queue-snapshot",
@@ -250,7 +338,29 @@
         "mobile",
         "tablet",
         "desktop"
-      ]
+      ],
+      "context": {
+        "start": "mixer",
+        "roles": [
+          "editor"
+        ],
+        "states": [
+          "retried"
+        ],
+        "keyboard": "從音軌音量移至輸出，分別取消和重試工作",
+        "colors": [
+          "text.body",
+          "focus.outer",
+          "action.fill",
+          "text.muted"
+        ],
+        "conflicts": [
+          "output-queue"
+        ],
+        "dependencies": [],
+        "revisionNote": "首版，以獨立操作與故障重播核對混音與輸出快照",
+        "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
+      }
     }
   ]
 }

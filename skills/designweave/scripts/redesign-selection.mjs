@@ -50,6 +50,7 @@ export function specification(ctx,d,batches){
     s.acceptance.push(test)
   }
   if(design.references)s.references=design.references
+  if(design.flagships)s.flagships=design.flagships
   if(design.palette)s.palette=design.palette
   s.changes=[{version:s.version,note:'建立重構驗收條件。預覽檢查另存，實作需重新驗證。'}]
   return validateSpec(s)
