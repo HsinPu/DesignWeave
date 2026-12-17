@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五個工作區，二十五條關鍵流程 · DesignWeave 旗艦案例規劃</title>
+<meta name="description" content="每站從同一份可重設的資料出發。先說清楚誰能做什麼，再核對哪一筆應該改、哪一筆必須保持原樣。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="flagships.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="旗艦案例規劃"><a href="index.html"><span>01</span>五站目標</a>
+<a href="products.html" aria-current="page"><span>02</span>產品與流程</a>
+<a href="architecture.html"><span>03</span>Skill 架構</a>
+<a href="roadmap.html"><span>04</span>分期與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#fixture">從同一個可重設的起點開始</a>
+<a href="#shared">五站都要通過的驗收</a>
+<a href="#ops">多機與 GPU 監控</a>
+<a href="#admin">企業後台</a>
+<a href="#work">SaaS 專案管理</a>
+<a href="#cut">專業影片剪輯</a>
+<a href="#ai">AI 模型管理與對話</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header>
+<div class="meta"><span>02 / 04　FLAGSHIPS</span><time datetime="2026-12-17">2026.12.17</time></div>
+<h1><span>五個工作區，</span><span>二十五條關鍵流程</span></h1>
+<p class="intro">每站從同一份可重設的資料出發。先說清楚誰能做什麼，再核對哪一筆應該改、哪一筆必須保持原樣。</p>
+<div class="status"><b>G0–G9 · 規劃中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#fixture">從同一個可重設的起點開始</a>
+<a href="#shared">五站都要通過的驗收</a>
+<a href="#ops">多機與 GPU 監控</a>
+<a href="#admin">企業後台</a>
+<a href="#work">SaaS 專案管理</a>
+<a href="#cut">專業影片剪輯</a>
+<a href="#ai">AI 模型管理與對話</a></nav></details>
+<section id="fixture">
+<h2><span>02.1</span>從同一個可重設的起點開始</h2>
+<p>直接查看 <a href="#ops">多機監控</a>、<a href="#admin">企業後台</a>、<a href="#work">專案管理</a>、<a href="#cut">影片剪輯</a>或<a href="#ai">模型與對話</a>。</p>
+<p>表列數量是提案的測試資料規格。每站以固定種子、台北時間 10:00 和已知角色啟動。個別流程有自己的前置快照，引用「上例」的起點由測試直接準備，不依賴上一列成功。所有寫入都留在本機沙盒。</p>
+<p>每站十個檢視可共用工作區。每個檢視須有獨立任務、可直達的位置與返回路徑。篩選結果、開關、對話框和載入畫面不另外湊數。從圖庫選站後可進入任務、看提示、重設資料、換角色及回到原分類。</p>
+<p class="note">先抽一條跨站閱讀。<a href="#ai-02">切換模型</a>要借用<a href="#ops-02">顯存與時間對齊</a>，但不應帶入<a href="#ops-03">確認告警</a>。<a href="architecture.html#example">查看 Skill 如何取捨</a>。</p>
+</section>
+<section id="shared">
+<h2><span>02.2</span>五站都要通過的驗收</h2>
+<ul>
+<li><b>走完任務。</b>從直達網址與站內導覽分別進入。檢查返回、重新整理、取消、儲存後重進、換角色與重設。無權者在資料處理層和畫面都被擋下。示範權限只代表本機規則。</li>
+<li><b>資料不走樣。</b>固定初始主鍵、前後值、時間及不應改動的集合。延遲、空結果、重試、部分失敗、離線和資料競爭依流程逐項標記。未適用須說明，缺證據不能略過。用同筆數的錯誤集合測驗檢查器。</li>
+<li><b>裝置和操作。</b>390、1024、1440 像素各跑明暗兩版。另查 320、長繁中、英文、200% 放大、鍵盤與減少動態。只有必要圖表、資料表或時間軸區可局部橫移，須有可見提示及等效操作。焦點、對比、鄰近按鈕間距與圖表可讀性納入 QA。</li>
+<li><b>作品與包裝。</b>每站列出實際重用的元件及其狀態，按使用位置驗證，避免複製五套共用外殼。圖庫至少提供桌機全景、手機全景、操作中與失敗恢復四種真實截圖，連回可重播狀態。圖像可追到版本、種子和裝置。</li>
+</ul>
+<p><a href="roadmap.html#matrix">查看操作矩陣和失敗條件</a>。所有做法先在合成資料證明，既有網站的實際限制由該站獨立盤點。</p>
+</section>
+<section id="ops">
+<h2><span>02.3</span>多機與 GPU 監控</h2>
+<div class="brief">
+<p><b>十個檢視</b>　主機總覽、機房地圖、單機詳情、GPU 比較、指標歷史、事件收件匣、事件時間線、維護排程、通知規則、交班紀錄。</p>
+<p><b>資料與權限</b>　4 個機房、120 台主機，其中 48 台各有兩張卡。以主機、裝置、採樣時間為複合鍵。每卡 24 小時、5 分鐘一筆，含中斷和延遲。機房 R2 的 H-07 有 G0、G1 兩卡。觀察員唯讀，值班員可確認及交接，管理員另可排定維護。</p>
+<p><b>版面</b>　石墨灰底、青綠趨勢與琥珀異常，讀值採等寬數字。桌機把機群清單和共用時間軸並排。平板用詳情抽屜，手機先列異常，再逐卡看相同時間窗。曲線附單位、文字摘要、可逐點讀取的表格。</p>
+<p><b>可借用的做法</b>　複合身分、對齊時間窗、缺值斷線、健康與處理進度分離。可搭配既有 Beacon 的機群掃讀方式。</p>
+</div>
+<table class="cases">
+<caption>G2 · 多機與 GPU 監控，每列從獨立資料快照開始。</caption>
+<thead><tr><th scope="col">必要流程</th><th scope="col">起點與操作</th><th scope="col">預期、反例與恢復</th></tr></thead>
+<tbody>
+<tr id="ops-01" data-flow="ops-01"><th scope="row"><span>ops-01</span>篩出異常</th><td data-label="起點與操作">觀察員篩 R2、依溫度排序，從第 2 頁進 H-07 再返回。</td><td data-label="預期、反例與恢復">保留查詢、頁次和列焦點。若資料刷新使列消失，說明原因並回到相鄰列，不能跳到同名 H-70。</td></tr>
+<tr id="ops-02" data-flow="ops-02"><th scope="row"><span>ops-02</span>比較兩卡</th><td data-label="起點與操作">選 H-07/G0 與 H-07/G1 的已用顯存（GiB），從 24 小時縮到 1 小時，停在 09:35。</td><td data-label="預期、反例與恢復">兩圖游標對時，裝置、時間與單位逐項比對。G1 此時缺樣，要留空並標末次回報，不能補 0。切回 24 小時仍是原兩張卡。</td></tr>
+<tr id="ops-03" data-flow="ops-03"><th scope="row"><span>ops-03</span>確認事件</th><td data-label="起點與操作">值班員在 10:00 確認 G0 的 E-204，另有 G1 的 E-205。重送一次相同操作。</td><td data-label="預期、反例與恢復">只寫一筆確認人和時間。E-205 仍未確認，G0 保持 87 °C 過熱。失敗時保留待處理，觀察員不能直達寫入。</td></tr>
+<tr id="ops-04" data-flow="ops-04"><th scope="row"><span>ops-04</span>辨認過期</th><td data-label="起點與操作">暫停 H-07 回報超過兩個採樣間隔，推進時鐘再恢復。先送較新的採樣，再送遲到的舊值。</td><td data-label="預期、反例與恢復">逾 10 分鐘標示過期並保留最後時間，恢復後顯示新值。遲到資料只補歷史，不能覆寫當前讀值。</td></tr>
+<tr id="ops-05" data-flow="ops-05"><th scope="row"><span>ops-05</span>安排維護</th><td data-label="起點與操作">管理員為 H-07 排定 10:30–11:00 維護，交班並取消。另排一筆重疊時段。</td><td data-label="預期、反例與恢復">衝突須指出時段。取消後只撤回該排程，交班有留痕。期間只抑制本機模擬通知，其他主機和原始事件不變。</td></tr>
+</tbody>
+</table>
+</section>
+<section id="admin">
+<h2><span>02.4</span>企業後台</h2>
+<div class="brief">
+<p><b>十個檢視</b>　審核收件匣、費用列表、單據詳情、附件預覽、批次複核、差異比較、例外佇列、審核歷程、角色矩陣、稽核匯出。</p>
+<p><b>資料與權限</b>　3 個部門、12 位成員、240 張費用單，每頁 20 筆。台北待審集合至少 61 筆。金額以整數新台幣保存，附版本號與稽核事件。申請人只能改自己的草稿，審核員只能處理所屬部門且不可自審，稽核員只讀及匯出去識別紀錄。</p>
+<p><b>版面</b>　紙白、靛藍、細分隔線，金額靠右，待審與退回都有文字。桌機固定表頭及批次列，平板以抽屜核對附件，手機改為摘要列和全頁複核，保留選取數、總額與取消入口。</p>
+<p><b>可借用的做法</b>　明確的選取範圍、部分成功、過期版本、返回後的查詢與焦點。可搭配既有 Filters 的篩選方式。</p>
+</div>
+<table class="cases">
+<caption>G3 · 企業後台，每列從獨立資料快照開始。</caption>
+<thead><tr><th scope="col">必要流程</th><th scope="col">起點與操作</th><th scope="col">預期、反例與恢復</th></tr></thead>
+<tbody>
+<tr id="admin-01" data-flow="admin-01"><th scope="row"><span>admin-01</span>跨頁取件</th><td data-label="起點與操作">審核員篩台北待審，選第 1 頁 F-018 和第 3 頁 F-061，進單據後返回。</td><td data-label="預期、反例與恢復">保留兩個 ID、頁次、條件與 4,880 元合計。切換部門先提示清除範圍，取消切換要維持原集合。</td></tr>
+<tr id="admin-02" data-flow="admin-02"><th scope="row"><span>admin-02</span>批次退回</th><td data-label="起點與操作">以上述兩筆送出原因。F-061 於送出前被鎖定。解鎖後只重試它。</td><td data-label="預期、反例與恢復">先只有 F-018 退回，保留 F-061 的勾選和錯因。重試後各一筆紀錄，沒有重送或退回同額 F-019。</td></tr>
+<tr id="admin-03" data-flow="admin-03"><th scope="row"><span>admin-03</span>過期資料</th><td data-label="起點與操作">打開 F-072 版本 4。模擬申請人補件到版本 5，舊畫面送出核准。</td><td data-label="預期、反例與恢復">拒絕舊版並列金額與附件差異，保留審核備註供人工重看。撤銷操作時不得靜默覆蓋新版。</td></tr>
+<tr id="admin-04" data-flow="admin-04"><th scope="row"><span>admin-04</span>權限與直達</th><td data-label="起點與操作">申請人從歷程連結進其他部門 F-201，審核員再用自己的單據嘗試自審。</td><td data-label="預期、反例與恢復">拒絕兩次操作。明細、附件與上一個角色的快取都不可見於無權檢視者。切回可讀身分才載入核准範圍。</td></tr>
+<tr id="admin-05" data-flow="admin-05"><th scope="row"><span>admin-05</span>稽核匯出</th><td data-label="起點與操作">稽核員用日期、部門與動作篩選，導出去識別 CSV，取消後重做。</td><td data-label="預期、反例與恢復">解析下載的欄名、主鍵順序與時間，僅含篩選範圍和允許欄位。取消時不能產檔，空結果不帶上次資料。</td></tr>
+</tbody>
+</table>
+</section>
+<section id="work">
+<h2><span>02.5</span>SaaS 專案管理</h2>
+<div class="brief">
+<p><b>十個檢視</b>　工作收件匣、專案總覽、看板、列表、工作詳情、週期規劃、時程、成員負載、已存檢視、動態紀錄。</p>
+<p><b>資料與權限</b>　6 個專案、24 名成員、480 個工作項目、8 個週期。工作項目只有一份，另存欄位順序、週期、父子與相依關係。訪客唯讀，成員可移動工作，負責人可調整容量和週期。另一位成員的改動以固定事件模擬。</p>
+<p><b>版面</b>　暖灰工作面、紫色選取、留白區隔專案。桌機看板與詳情同屏，平板縮成兩欄，手機用分欄切換及「移至」選單。拖曳、鍵盤和觸控都走相同的移動規則，完成後宣告新位置。</p>
+<p><b>可借用的做法</b>　多個檢視共享狀態、工作量上限、排序與衝突復原。可搭配既有 Relay 的工作卡。</p>
+</div>
+<table class="cases">
+<caption>G4 · SaaS 專案管理，每列從獨立資料快照開始。</caption>
+<thead><tr><th scope="col">必要流程</th><th scope="col">起點與操作</th><th scope="col">預期、反例與恢復</th></tr></thead>
+<tbody>
+<tr id="work-01" data-flow="work-01"><th scope="row"><span>work-01</span>建立與返回</th><td data-label="起點與操作">成員在專案 P-2、第 4 週期新增工作，指定一人，開啟詳情後返回自己的列表。</td><td data-label="預期、反例與恢復">新 ID 只出現一次，負載同步增加。缺標題保留草稿，取消後沒有幽靈卡片。</td></tr>
+<tr id="work-02" data-flow="work-02"><th scope="row"><span>work-02</span>跨檢視移動</th><td data-label="起點與操作">將 W-12 從待處理移至開發中 W-05 後方。用滑鼠、鍵盤選單各從重設狀態重做。</td><td data-label="預期、反例與恢復">看板成為 2/2，列表與週期 4 同步顯示開發中 2 項。兩種操作順序一致，焦點回 W-12，撤銷後回原位置。</td></tr>
+<tr id="work-03" data-flow="work-03"><th scope="row"><span>work-03</span>容量已滿</th><td data-label="起點與操作">開發中已 2/2，將 W-09 移入。負責人調整上限到 3，再由成員重試。</td><td data-label="預期、反例與恢復">先拒絕並說明容量，原欄順序不變。重試只移一張，訪客無法改上限。</td></tr>
+<tr id="work-04" data-flow="work-04"><th scope="row"><span>work-04</span>同時編輯</th><td data-label="起點與操作">本機先移 W-31，模擬他人已把同一筆改到封存欄。再進入週期和時程。</td><td data-label="預期、反例與恢復">版本衝突撤回本機暫排，顯示遠端狀態與差異。保留未送出的說明，各檢視不可殘留舊卡或重複計數。</td></tr>
+<tr id="work-05" data-flow="work-05"><th scope="row"><span>work-05</span>保存檢視</th><td data-label="起點與操作">用負責人與未完成狀態存私人檢視，再將 W-22 排進下一週期，從已存連結重開。</td><td data-label="預期、反例與恢復">條件與排序保持，舊週期減一、新週期加一，跨專案同名成員不混入。無權訪客看不到私人檢視。</td></tr>
+</tbody>
+</table>
+</section>
+<section id="cut">
+<h2><span>02.6</span>專業影片剪輯</h2>
+<div class="brief">
+<p><b>十個檢視</b>　專案庫、素材瀏覽、來源監看、成片監看、時間軸、屬性檢查、音訊混合、字幕編輯、版本歷史、輸出佇列。</p>
+<p><b>資料與權限</b>　4 個專案、32 份合成素材、12 軌共 160 段、48 個字幕區間。固定 25 fps，以整數幀和左閉右開區間記錄。剪輯師編輯未鎖定軌，字幕員只改字幕，審片者只能播放與加註。預覽由本機圖形、幀號與合成音訊生成，預設靜音。</p>
+<p><b>版面</b>　炭灰工作台、亮藍片段、薄荷音軌與橙色播放頭。桌機雙監看及可調面板，平板單監看和可縮放時間軸。手機用單軌清單、逐幀鍵與數值輸入做精修。按鍵不攔截字幕輸入，拖拉以外提供精確輸入。</p>
+<p><b>可借用的做法</b>　來源時間和成片時間的換算、可逆指令、鎖定範圍與匯出讀回。可搭配既有 Cutline 的剪輯操作。</p>
+</div>
+<table class="cases">
+<caption>G5 · 專業影片剪輯，每列從獨立資料快照開始。</caption>
+<thead><tr><th scope="col">必要流程</th><th scope="col">起點與操作</th><th scope="col">預期、反例與恢復</th></tr></thead>
+<tbody>
+<tr id="cut-01" data-flow="cut-01"><th scope="row"><span>cut-01</span>取材與定位</th><td data-label="起點與操作">剪輯師預覽 M-08，設定來源 [300,400)，放至 V1 的 [100,200)，跳轉成片第 125 幀。</td><td data-label="預期、反例與恢復">監看顯示來源 325。同名素材不能混用。越界或與已鎖定片段衝突時拒絕，原時間軸不變。</td></tr>
+<tr id="cut-02" data-flow="cut-02"><th scope="row"><span>cut-02</span>切片與復原</th><td data-label="起點與操作">在成片 150 分割上例。相鄰片段從 200 開始，A1 已鎖。執行復原與重做。</td><td data-label="預期、反例與恢復">得到 [100,150) 和 [150,200)，來源從 300、350 起算。總長 100 幀，鄰段與 A1 不變。復原還原原 ID，重做不增加第三段。</td></tr>
+<tr id="cut-03" data-flow="cut-03"><th scope="row"><span>cut-03</span>修剪與吸附</th><td data-label="起點與操作">將右端從 200 向前修到 198，關閉吸附後輸入 199，再試圖越過鄰段到 201。</td><td data-label="預期、反例與恢復">成片與來源尾端同步，最後一次被拒仍為 199。左端、鄰段及鎖軌不動，還原一筆回 198。</td></tr>
+<tr id="cut-04" data-flow="cut-04"><th scope="row"><span>cut-04</span>字幕與讀回</th><td data-label="起點與操作">字幕員把 S-12 定在 [150,200)，輸入兩行繁中，檢查預覽並匯出 SRT。</td><td data-label="預期、反例與恢復">解析檔案應為 00:00:06,000 到 00:00:08,000，行序正確。反向區間保留輸入並阻止匯出，不能偷改影像軌。</td></tr>
+<tr id="cut-05" data-flow="cut-05"><th scope="row"><span>cut-05</span>混音與輸出</th><td data-label="起點與操作">調整未鎖 A2 的音量，將專案快照加入輸出佇列，再改音量。取消一筆，重試另一筆。</td><td data-label="預期、反例與恢復">最終讀回剪輯清單 JSON，取加入當時的音量和軌序。取消無產物，重試僅一份。本案交付決策資料與字幕，沒有影片轉碼。</td></tr>
+</tbody>
+</table>
+</section>
+<section id="ai">
+<h2><span>02.7</span>AI 模型管理與對話</h2>
+<div class="brief">
+<p><b>十個檢視</b>　模型目錄、本機庫、下載佇列、運行中模型、GPU 資源、載入設定、對話清單、對話內容、回答分支、請求紀錄。</p>
+<p><b>資料與權限</b>　18 個虛構模型、2 張 GPU、60 段合成對話與 360 則訊息。服務狀態、選取意圖、裝置取樣、請求和訊息各有 ID。管理員可管理模型，使用者只在可用模型間對話，檢視者不能送出。測試帳號可同時具前兩種角色。</p>
+<p><b>版面</b>　夜藍資源欄配淺色閱讀面，運行標記用青綠。桌機並排模型、訊息與資源。平板資源側欄按需開啟，手機把實際目的模型、停止鍵和草稿放在一起，開關面板不跳到對話底部。</p>
+<p><b>可借用的做法</b>　請求世代、過期回應、失敗回退與回答分支。可向監控站借用帶時間的顯存讀值，保留模型本身的狀態規則。</p>
+</div>
+<table class="cases">
+<caption>G6 · AI 模型管理與對話，每列從獨立資料快照開始。</caption>
+<thead><tr><th scope="col">必要流程</th><th scope="col">起點與操作</th><th scope="col">預期、反例與恢復</th></tr></thead>
+<tbody>
+<tr id="ai-01" data-flow="ai-01"><th scope="row"><span>ai-01</span>下載與重試</th><td data-label="起點與操作">管理員下載 M-C，在 42% 中斷，取消後讓舊進度抵達，再重試並完成。</td><td data-label="預期、反例與恢復">佇列只完成新工作一次。取消的工作不能變為可用。完成後標示已下載，尚未載入，磁碟容量只扣一次。</td></tr>
+<tr id="ai-02" data-flow="ai-02"><th scope="row"><span>ai-02</span>切換失敗</th><td data-label="起點與操作">管理員兼使用者在 C-42 保留草稿，從 M-A 改選 M-B。G0 已用 18/24 GiB，新增需 10 GiB，模擬載入失敗。</td><td data-label="預期、反例與恢復">M-A 仍服務，M-B 顯示原因。舊事件不能改回成功。草稿、分支和捲動位置不丟失。明示下次目的地，未經確認不自動轉送。</td></tr>
+<tr id="ai-03" data-flow="ai-03"><th scope="row"><span>ai-03</span>停止串流</th><td data-label="起點與操作">在 C-42 向 M-A 發 R-7，收三段後停止，再於 C-43 發 R-8。注入 R-7 的遲到片段。</td><td data-label="預期、反例與恢復">原回覆停在第三段並標已停止，R-8 只接自己的資料。重試取得新 ID，對話切換不串訊。</td></tr>
+<tr id="ai-04" data-flow="ai-04"><th scope="row"><span>ai-04</span>回答分支</th><td data-label="起點與操作">同題已有兩個回答，回到第一個後再生一版，從歷史重開 C-42。</td><td data-label="預期、反例與恢復">第三個回答為目前分支，原兩個可回看。三者父訊息一致，舊後續不得出現在新分支。只顯示 3/3 不足以通過。</td></tr>
+<tr id="ai-05" data-flow="ai-05"><th scope="row"><span>ai-05</span>卸載與保護</th><td data-label="起點與操作">管理員嘗試卸載仍有請求的 M-A。取消後等請求結束，再確認卸載。檢視者嘗試直達同頁。</td><td data-label="預期、反例與恢復">有工作時阻擋並列出受影響請求。成功後只釋放所屬資源，保留對話與已下載檔。檢視者無法送出或卸載。</td></tr>
+</tbody>
+</table>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="architecture.html">Skill 架構 →</a></footer>
+</main>
+</body>
+</html>

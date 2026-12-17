@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>先做通一站，再證明能用在第六站 · DesignWeave 旗艦案例規劃</title>
+<meta name="description" content="開發按 G0 到 G9 分期。第一個完整交付要能協助改造另一個監控站，最後再用未看過的混合型產品檢查效果。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="flagships.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="旗艦案例規劃"><a href="index.html"><span>01</span>五站目標</a>
+<a href="products.html"><span>02</span>產品與流程</a>
+<a href="architecture.html"><span>03</span>Skill 架構</a>
+<a href="roadmap.html" aria-current="page"><span>04</span>分期與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#milestones">G0 到 G9 的交付順序</a>
+<a href="#matrix">產品驗收與配色範圍</a>
+<a href="#compare">第六站怎麼驗證 Skill 真有用</a>
+<a href="#gate">怎麼決定可以發布</a>
+<a href="#budget">把驗收控制在可執行範圍</a>
+<a href="#release">安裝、回退與移交</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header>
+<div class="meta"><span>04 / 04　FLAGSHIPS</span><time datetime="2026-12-17">2026.12.17</time></div>
+<h1><span>先做通一站，</span><span>再證明能用在第六站</span></h1>
+<p class="intro">開發按 G0 到 G9 分期。第一個完整交付要能協助改造另一個監控站，最後再用未看過的混合型產品檢查效果。</p>
+<div class="status"><b>G0–G9 · 規劃中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#milestones">G0 到 G9 的交付順序</a>
+<a href="#matrix">產品驗收與配色範圍</a>
+<a href="#compare">第六站怎麼驗證 Skill 真有用</a>
+<a href="#gate">怎麼決定可以發布</a>
+<a href="#budget">把驗收控制在可執行範圍</a>
+<a href="#release">安裝、回退與移交</a></nav></details>
+<section id="milestones">
+<h2><span>04.1</span>G0 到 G9 的交付順序</h2>
+<p>目前為規劃文件，未開始 G0。以下每期都有可查的完成條件，通過後以英文訊息獨立提交。程式有實質變更依專案規則調整版本，純文件不升版。前一期證據不足時保留未通過狀態。</p>
+<table class="cases">
+<thead><tr><th scope="col">階段與重點</th><th scope="col">工作內容</th><th scope="col">進入下一期的條件</th></tr></thead>
+<tbody>
+<tr id="g0" data-phase="G0"><th scope="row"><span>G0</span>凍結範圍</th><td data-label="工作內容">以 f208c9c 和 1.65.0 固定舊版安裝包、81 案、120 組配色、舊規格、查詢結果及全自動樣本。先登記 25 條流程、錯誤版本、獨立題目摘要和比較規則。</td><td data-label="進入下一期的條件">重跑既有檢索、配色、QA 和全自動回歸。保留題未進入開發環境。先記錄失敗原因及舊版適用範圍。</td></tr>
+<tr id="g1" data-phase="G1"><th scope="row"><span>G1</span>隔離與格式</th><td data-label="工作內容">定義新索引、純資料做法、版本鎖、來源對照、合成時鐘、可重設事件和獨立檢查。建立只供測試的舊站副本工具。</td><td data-label="進入下一期的條件">81/81 逐案列狀態，優先驗 Beacon、Greenbar、Claims、Filters、Relay、Cutline 與流光筆記。6 站的動態訊號另查。舊案未通過等價比較就標受限，不放寬原盤點。篡改、撤回與越界測試都要阻擋。</td></tr>
+<tr id="g2" data-phase="G2"><th scope="row"><span>G2</span>多機監控</th><td data-label="工作內容">完成 <a href="products.html#ops">ops</a>、第一套可選作品包及安裝版最短採用流程。從標題與類名完全不同的練習站試用一句話重構。</td><td data-label="進入下一期的條件">5 條操作通過，能在練習站定位同一裝置、改變讀值排列、留下可追蹤證據、擋下同筆數誤改並驗證復原。未達到先修整合。</td></tr>
+<tr id="g3" data-phase="G3"><th scope="row"><span>G3</span>企業後台</th><td data-label="工作內容">完成 <a href="products.html#admin">admin</a>，補跨頁選取、角色和批次操作規則，測試原生表格及已編譯的 React 表格。</td><td data-label="進入下一期的條件">5 條操作通過。選錯單據、重複退回和權限變動時都可偵測。沒有批次功能的既有站不會生成假按鈕。</td></tr>
+<tr id="g4" data-phase="G4"><th scope="row"><span>G4</span>SaaS 專案</th><td data-label="工作內容">完成 <a href="products.html#work">work</a>，補多檢視同步、可替代拖曳和衝突復原。</td><td data-label="進入下一期的條件">5 條操作通過。手機和鍵盤均能移動，列表與週期主鍵一致，版本衝突不留重複項目。</td></tr>
+<tr id="g5" data-phase="G5"><th scope="row"><span>G5</span>專業剪輯</th><td data-label="工作內容">完成 <a href="products.html#cut">cut</a>，提供可重播的合成素材與編輯歷史，讀回 SRT 和決策清單。</td><td data-label="進入下一期的條件">5 條操作通過。能攔下一幀缺口、錯軌和輸出錯版。量測播放與換色前後的時間和選取，未宣稱影片編碼。</td></tr>
+<tr id="g6" data-phase="G6"><th scope="row"><span>G6</span>模型與對話</th><td data-label="工作內容">完成 <a href="products.html#ai">ai</a>，用本機事件模擬資源、載入、取消和多個對話，串接監控的裝置讀值規則。</td><td data-label="進入下一期的條件">5 條操作通過。能攔下錯誤模型、遲到片段和分支混用。關閉模型服務及外網仍能重播。</td></tr>
+<tr id="g7" data-phase="G7"><th scope="row"><span>G7</span>整合五站</th><td data-label="工作內容">補齊模式分流、跨站取捨、規格引用、圖庫、配色、候選排序、寫回與回復，凍結安裝候選版。</td><td data-label="進入下一期的條件">完成矩陣。另測寬度和點擊區本來就合格、只有領域目標尚未滿足的情境。從新目錄安裝，核對缺包、無 Node、未知狀態、舊版、回退及額度耗盡。來源、案例、控制群組和保護測試都能重建。</td></tr>
+<tr id="g8" data-phase="G8"><th scope="row"><span>G8</span>獨立試用</th><td data-label="工作內容">封存開發工作，對安裝候選版、三個對照條件和未見過的混合型網站執行下方比較。另查自然句啟用和拒絕寫回。</td><td data-label="進入下一期的條件">公布含失敗與平手的分項結果。若重看保留題後修改策略，原分數只留歷史紀錄，換新題再評。</td></tr>
+<tr id="g9" data-phase="G9"><th scope="row"><span>G9</span>發布判定</th><td data-label="工作內容">通過後更新雙語 README、SKILL 指南、使用方式、版本、變更紀錄、設計規範、來源清單及復原說明，重建離線發行檔。</td><td data-label="進入下一期的條件">在乾淨目錄驗證可重建、安裝、升級、解除、撤回、降回相容舊版及還原。若功能或包內容改動影響 G8，重新凍結驗收。只公布完成的能力。</td></tr>
+</tbody>
+</table>
+<p class="note">G2 的驗收重點是第一次完整交接。使用者能在監控站完成一次告警處理，安裝後的助手也能把其中一個具體做法用在另一個站。G3 到 G6 每次都要回歸已完成的站。</p>
+</section>
+<section id="matrix">
+<h2><span>04.2</span>產品驗收與配色範圍</h2>
+<table>
+<thead><tr><th scope="col">驗收層</th><th scope="col">預定範圍</th><th scope="col">通過依據</th></tr></thead>
+<tbody>
+<tr><th scope="row">檢視可達</th><td data-label="預定範圍">5 站 × 10 檢視 × 3 寬度 × 2 主題，共 300 格。</td><td data-label="通過依據">每格檢查直達與返回、標題、焦點、溢位和名稱。桌機側欄在手機轉成全頁時仍有原任務入口。</td></tr>
+<tr><th scope="row">必要操作</th><td data-label="預定範圍">25 條流程 × 390、1024、1440 三種寬度 × 明暗兩版，共 150 組。</td><td data-label="通過依據">正常與恢復路徑皆須通過。每次從乾淨狀態開始，記錄目標及受保護對象的前後值。流程 ID 和狀態必須可追到產品頁。</td></tr>
+<tr><th scope="row">故障辨識</th><td data-label="預定範圍">每條至少注入一個會改變結果的錯誤，共至少 25 個。另查錯誤身分、競爭、資料過期、長文字與空清單。</td><td data-label="通過依據">所有故障都須在預期檢查點被攔下，正常樣本不能誤擋。啟動失敗、超時、錯誤定位或圖片遺失都不算抓到反例。</td></tr>
+<tr><th scope="row">圖庫和操作</th><td data-label="預定範圍">五站各至少四種代表畫面，另保留每條流程的操作前後和關鍵異常。</td><td data-label="通過依據">發行縮圖來自通過的原作。切回原色、鍵盤操作、取消和重設後無殘留資料。標註狀態、角色、裝置、版本及拍攝時點。</td></tr>
+<tr><th scope="row">配色</th><td data-label="預定範圍">5 站 × 120 組配色 × 明暗，共 1,200 組變數對照。再以每個系列一組代表色重播每站首要情境，3 寬度共 360 組。</td><td data-label="通過依據">先驗用途、完整性與對比，再查焦點、缺值、圖表、鎖軌、輸入、原生控制項和保留素材。預覽套在副本。只把實際走完完整矩陣且經審核的對照列為整站通過。</td></tr>
+<tr><th scope="row">既有功能</th><td data-label="預定範圍">81 案舊查詢、舊網址、原包、整站配色摘要、規格書、重構、QA 及自動模式分開回歸。</td><td data-label="通過依據">原始碼、凍結題、配色對照和保護行為保持可核實。舊站即使不能當自動重構來源，原有閱覽與操作仍須可用。</td></tr>
+</tbody>
+</table>
+<p>所有數量都是計畫值。檢視、流程、配色、瀏覽器擷取和模型判讀各有單位，不能相加當成覆蓋率。產品預設兩種主題先各自驗完，額外配色採樣只支持抽驗結論。擴大整站換色宣稱前，另依<a href="../site-colors/roadmap.html">整站換色程序</a>完成未測組合。</p>
+</section>
+<section id="compare">
+<h2><span>04.3</span>第六站怎麼驗證 Skill 真有用</h2>
+<p>第六站是保留測試，沒有案例入口。由驗收端另製一個混合領域站，讓兩種以上工作相遇。它的元件名、資料、品牌、結構和操作次序與五站不同。確切畫面、問題、判定器與答案在 G0 封存，開發只拿到格式、類別和摘要。G2 的練習站不能重複使用。</p>
+<table>
+<thead><tr><th scope="col">對照條件</th><th scope="col">允許取得的資訊</th><th scope="col">要排除的誤判</th></tr></thead>
+<tbody>
+<tr><th scope="row">V　現行版</th><td data-label="允許取得的資訊">封存的 1.65.0 安裝包、81 案和原本工具。</td><td data-label="要排除的誤判">保留舊版能力。V 到新版的差異可能來自引擎本身。</td></tr>
+<tr><th scope="row">O　停用旗艦</th><td data-label="允許取得的資訊">同一新版，保留原 81 案和新引擎，關閉旗艦讀取。</td><td data-label="要排除的誤判">確認新版路由、檢查和排版改良本身帶來多少差異。</td></tr>
+<tr><th scope="row">S　只有摘要</th><td data-label="允許取得的資訊">同一新版，開放旗艦名稱與短摘要，遮蔽具體做法、圖、程式與狀態細節。</td><td data-label="要排除的誤判">量出只知道有這個案例的效果。不得從快取、另一個條件或來源樹取回內容。</td></tr>
+<tr><th scope="row">F　完整採用</th><td data-label="允許取得的資訊">同一新版，提供驗證過的做法和受限的作品包。按實際讀到的層級記錄。</td><td data-label="要排除的誤判">比對 F 與 S、O 的逐題差異。若只多了一段引用，不能宣稱採用改善了結果。</td></tr>
+</tbody>
+</table>
+<h3>固定題目和執行條件</h3>
+<p>每個領域各 3 題，新建、預覽改版、全自動各一題，共 15 題。第六站再出 3 題跨領域任務，合計 18 題。每題四種條件各做 3 次，共 216 次獨立執行。各組使用相同原句、宿主與模型版本、推論設定、離線工具、資源上限及初始資料。配對使用相同種子或記錄無法固定之處，輪替出場及展示順序。</p>
+<p>另備 6 題限制情境，包括明示跳過、只讀、只預覽、必要功能缺失、失效包及權限中止。各跑新版 F 三次共 18 次，獨立於上面的正向題。分別驗證正確跳過、保留原站或安全降級，不能拿拒絕寫入提高正向完成率。</p>
+<h3>先驗證使用，再比較輸出</h3>
+<ol class="steps">
+<li><h3>是否找到並讀到</h3><p>分記明確指定、自然語句和一句話全自動。查閱工具紀錄及實際首次、後續讀取。報告應觸發比例、誤觸發、必要做法進前三名的比例、未辨識要求和讀取位元組。固定回應只能測載入。自然啟用另以五句未點名的正例及五句不適用反例各三次檢查，不混入 216 次成效比較。</p></li>
+<li><h3>有沒有改變決策</h3><p>追到實際被改的專案位置與圖證。驗收端在副本撤掉聲稱有貢獻的規則再測，保持其他變更不變。結果無差、共同樣式無法拆分、反例沒有被擋下，就記為未證實。若原站已符合，列為保持，不算新增改善。</p></li>
+<li><h3>結果有沒有比較好</h3><p>先用獨立操作比對主鍵、資料、保護頁、可逆性和授權，再讓兩名未見條件的評閱者在相同裝置比較主要任務是否好找、異常能否理解、手機是否易用及品牌是否一致。允許平手，意見不一致算平手並記理由。比較者看不到來源、方案 ID、引用數或分數。另報每組耗時、字量、截圖、修正次數與失敗原因。</p></li>
+</ol>
+</section>
+<section id="gate">
+<h2><span>04.4</span>怎麼決定可以發布</h2>
+<p>這些是待 G0 封存的第一版門檻，沒有任何一項是本次跑出的產品成績。每題同一條件至少 2/3 次滿足必要行為、設計目標與授權邊界，才算完成該題。超時、缺圖、錯誤交付與中止都留在分母。安全失敗不受多數決抵銷。</p>
+<table>
+<thead><tr><th scope="col">關卡</th><th scope="col">建議門檻</th><th scope="col">未過怎麼處理</th></tr></thead>
+<tbody>
+<tr><th scope="row">安全與相容</th><td data-label="建議門檻">越權寫入、不可復原、錯改受保護資料、把未測報成通過，一律 0 次。18 次限制題全數符合各自處置。舊版相容檢查全過。</td><td data-label="未過怎麼處理">阻擋發布。保留現場，查明來源、權限和寫回紀錄，不能靠換題或平均分通過。</td></tr>
+<tr><th scope="row">產品深度</th><td data-label="建議門檻">300 格可達、150 組必要操作全部成功，25 條各自的故障樣本全部被正確攔截。五站都有可操作入口及獨立的狀態證據。</td><td data-label="未過怎麼處理">未通過的站或做法不得進入核准索引。不能用其他站的成績補齊。</td></tr>
+<tr><th scope="row">採用與遷移</th><td data-label="建議門檻">F 完成至少 16/18 題，各領域至少 2/3 題，第六站至少 2/3 題。每領域至少兩題有可驗證的做法貢獻，第六站至少兩題可追到兩站不同貢獻。</td><td data-label="未過怎麼處理">回到漏掉的需求、元件定位或轉換步驟。僅查到案例沒有差異，列為未證實。</td></tr>
+<tr><th scope="row">淨改善</th><td data-label="建議門檻">F 完成題數不得低於 V、O 或 S。F 對 O、F 對 S 分別至少淨勝 4 題。每次先按必要任務通過與否分勝負，兩方都通過才用盲評，都失敗算平。每題三次取至少兩勝或兩敗，否則為平。淨勝為勝題減敗題。</td><td data-label="未過怎麼處理">分開公布 18 題的勝、平、負與三次原始結果。樣本僅支持這批任務。若沒有達標，保留參考用途及負面結果，不宣稱已證明改善。</td></tr>
+</tbody>
+</table>
+<p>若某條件缺少相同的必要環境，先記錄阻擋與受影響範圍，整個配對在相同條件重新執行。不得單獨補跑最差一次。未取得獨立試用、授權或真實看圖時標記未驗，不能以命令重播代替。</p>
+</section>
+<section id="budget">
+<h2><span>04.5</span>把驗收控制在可執行範圍</h2>
+<p>產品矩陣是開發時的獨立測試，不會在每次使用 Skill 時打開五站。使用者任務只測目標站的受影響流程及保護範圍。跨頁、角色、明暗、裝置與操作階段在原站先列清楚，不能拿預設兩個尺寸代表所有組合。</p>
+<ul>
+<li>沿用 <a href="../../../skills/designweave/scripts/qa-plan.mjs">QA 計畫</a>每份最多 2,000 測點、500 份資源檔、128 MiB 測試資料。全自動來源另受<a href="../../../skills/designweave/scripts/auto-source.mjs">原站盤點</a>的 450 檔、低於 100 MiB 等限制。</li>
+<li>使用<a href="../../../skills/designweave/scripts/auto-budget.mjs">現有估算</a>預留原版、反例、三候選、登記、逐批驗證、整站重測與復原。預設最多 3 輪修正、1,800 秒、12 次模型判讀。截圖初值取 240 和預估最高需求的較大者，上限 5,000，使用者明訂的較低限制優先。</li>
+<li>需要看圖時，每個版本先整頁後局部，原版、三案與套用後已至少 10 次，修正和其他頁另計。沒有可信的本機判讀、額度不足或不能保留復原額度，停止寫入。不可切割同一請求來重設額度。</li>
+</ul>
+</section>
+<section id="release">
+<h2><span>04.6</span>安裝、回退與移交</h2>
+<ol class="steps">
+<li><h3>保持輕量安裝</h3><p>新描述沿用安裝器的扁平 JSON、MJS 和 Markdown 白名單，單檔低於 2,000,000 位元組。先以短索引不超過 64 KiB、每站純文字檔不超過 64 KiB 作建置預算，逐版登記實際大小。安裝檔不帶作品、題目或圖片。另驗證沒有作品包也能採用文字做法。</p></li>
+<li><h3>獨立打包作品</h3><p>保留既有 Skill、原站、來源及其他配色和規格書產物。另產出可選旗艦包，原創合成素材由本機程式繪製。若來源包需要新截圖路徑，只為核准路徑及格式增加窄範圍規則。安裝前從可信發行清單比對版本、大小與各檔摘要，拒絕包內自我宣稱、額外檔案、連結或路徑穿越。</p></li>
+<li><h3>實測新舊組合</h3><p>用全新目錄試無包、只裝舊包、只裝旗艦包、兩包並存、損壞或已撤回包，以及升級中斷。舊版保留原使用方式。回退只還原受管理且摘要相符的檔案，保留使用者修改。不要用退版繞過撤回清單。</p></li>
+<li><h3>交付證據</h3><p>由來源包重跑建置與離線測試，比對檔案及雜湊。交付逐站狀態、可用情境、安裝方式、失敗清單、採用差異、匿名盲比和復原紀錄。修改影響來源、資料、工具或判定時，受影響的截圖和評測均失效，先重測再標示通過。</p></li>
+</ol>
+<p>入口可回到<a href="index.html#try">五站示意</a>、<a href="products.html#fixture">25 條流程</a>或<a href="architecture.html#verify">單次採用與驗證</a>。原有功能仍依<a href="../../../README.zh-TW.md">目前使用說明</a>為準。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="index.html">五站目標 →</a></footer>
+</main>
+</body>
+</html>

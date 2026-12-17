@@ -44,6 +44,15 @@
 
 [全自動重構規劃](../planning/auto-redesign/index.html)沿用上述告警情境與[宿主載入測試](../../benchmarks/qa/README.md)。五個結果是流程示意。[1.65.0 的獨立試用](../../benchmarks/auto/README.md)另記錄原句、自動套用、操作複驗與失敗情境。
 
+## 五個旗艦案例
+
+2026-12-17 核對 17 個公開儲存庫，含重新查閱的工具，與前文有重疊。OpenCut 主線和封存版依儲存庫分列。這批以文件、型別、程式和測試為依據，沒有執行上游產品。
+
+- [五種工作介面的開源參考](15-flagship-products.md)整理 12 個儲存庫，對照多機與 GPU 監控、企業後台、SaaS 專案、剪輯時間軸、模型與對話。
+- [從找到案例到證明有用](16-flagship-skills.md)整理 5 個工具與方法，附 DesignWeave 1.65.0 的五句查詢、81 案來源盤點及重播程式。
+
+[互動總覽](../planning/flagships/index.html)、[五站工作流程](../planning/flagships/products.html)、[Skill 架構](../planning/flagships/architecture.html)及[分期驗收](../planning/flagships/roadmap.html)另存為規劃文件。
+
 ## 如何解讀
 
 - 檢索重點為前端設計技能、設計文件、瀏覽器修復、無障礙、視覺回歸與技能評測。由公開搜尋找到候選，再回原儲存庫讀取對應檔案。以能解釋一項具體做法、可定位來源且能辨認授權範圍為優先。

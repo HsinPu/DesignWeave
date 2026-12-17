@@ -9,6 +9,89 @@ import {portableIndex} from '../skills/designweave/scripts/colors.mjs'
 import {contrast} from '../skills/designweave/scripts/color-core.mjs'
 import {resolveEntry} from '../skills/designweave/scripts/color-query.mjs'
 
+const flagshipSites=['ops','admin','work','cut','ai']
+
+async function checkFlagshipPreview(page){
+  const lab=page.locator('.lab')
+  const shown=lab.locator('[data-scene]:visible')
+  const result=lab.locator('[data-outcome]:visible')
+  const samples=[
+    ['ops-03','E-204','另一張卡'],['admin-02','F-061','已清除'],
+    ['work-02','開發中','待處理'],['cut-02','[150, 200)','[151, 200)'],['ai-02','M-A','實際送往 M-A']
+  ]
+  assert.equal(await shown.getAttribute('data-scene'),'ops')
+  assert.equal(await result.getAttribute('data-outcome'),'pass')
+  await page.focus('#show-ops')
+  await page.keyboard.press('ArrowRight')
+  assert.equal(await shown.getAttribute('data-scene'),'admin')
+  assert.equal(await lab.locator('label:focus-within').evaluate(el=>getComputedStyle(el).outlineStyle),'solid')
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('Space')
+  assert.equal(await result.getAttribute('data-outcome'),'reject')
+  for(const width of [320,390,720,721,1000,1001,1440]){
+    await page.setViewportSize({width,height:920})
+    for(const [i,id] of flagshipSites.entries()){
+      const [flow,good,bad]=samples[i]
+      await lab.locator('label[for=show-'+id+']').click()
+      assert.equal(await shown.getAttribute('data-scene'),id)
+      assert.equal(await shown.locator('a').getAttribute('href'),'products.html#'+flow)
+      for(const error of [false,true]){
+        await lab.locator('label[for=fault]').click()
+        assert.equal(await result.getAttribute('data-outcome'),error?'reject':'pass')
+        const content=await result.innerText()
+        assert.ok(content.includes(error?bad:good),flow+' at '+width)
+        if(!error)assert.ok(!content.includes(bad))
+        const overflow=await lab.evaluate(root=>[root,...root.querySelectorAll('fieldset,label,article,article *')]
+          .filter(n=>n.clientWidth&&(n.scrollWidth>n.clientWidth+2||n.matches('label')&&n.clientHeight<44))
+          .map(n=>n.tagName+' '+n.className))
+        assert.deepEqual(overflow,[],flow+' at '+width)
+      }
+    }
+  }
+  await page.emulateMedia({media:'print'})
+  assert.equal(await lab.locator('input:visible').count(),0)
+  assert.equal(await shown.getAttribute('data-scene'),'ai')
+  assert.equal(await result.getAttribute('data-outcome'),'reject')
+  await page.emulateMedia({media:'screen'})
+}
+
+async function checkFlagshipGuide(page,name){
+  assert.equal(await page.locator('aside nav [aria-current=page]').getAttribute('href'),name.split('/')[1]+'.html')
+  assert.equal(await page.locator('.status b').innerText(),'G0–G9 · 規劃中')
+  assert.equal(await page.locator('script').count(),0)
+  const ids=await page.locator('[id]').evaluateAll(nodes=>nodes.map(n=>n.id))
+  assert.equal(new Set(ids).size,ids.length)
+  if(name==='flagships/index')await checkFlagshipPreview(page)
+  if(name==='flagships/products'){
+    const flows=await page.locator('[data-flow]').evaluateAll(nodes=>nodes.map(n=>[n.id,n.dataset.flow]))
+    const expected=flagshipSites.flatMap(id=>Array.from({length:5},(_,i)=>id+'-0'+(i+1)))
+    assert.deepEqual(flows,expected.map(f=>[f,f]))
+  }
+  if(name==='flagships/architecture'){
+    const legacy=JSON.parse(await readFile('skills/designweave/assets/cases.json','utf8')).entries
+    const refs=await page.locator('[data-legacy]').evaluateAll(links=>links.map(n=>[n.dataset.legacy,n.getAttribute('href')]))
+    assert.ok(refs.length>=flagshipSites.length)
+    for(const [key,href] of refs){
+      const [id,state]=key.split(':')
+      assert.equal(href,'../../../examples/'+id+'/index.html')
+      assert.ok(legacy.find(x=>x.id===id)?.states.some(s=>s.id===state),key)
+    }
+    const pattern=JSON.parse(await page.locator('[data-example=pattern]').textContent())
+    const plan=JSON.parse(await page.locator('[data-example=adoption]').textContent())
+    assert.equal(plan.use[0].pattern,pattern.id+'@'+pattern.revision)
+    assert.deepEqual(Object.keys(plan.use[0].bind).sort(),pattern.requires.toSorted())
+    const needs=[...plan.use,...plan.preserve,...plan.exclude,...plan.uncovered]
+    assert.deepEqual(needs.map(n=>n.need).sort(),plan.needs.toSorted())
+    assert.deepEqual(needs.map(n=>n.check).sort(),['AC-01','AC-02','AC-03','AC-04'])
+    assert.equal(plan.status,'planned')
+    assert.deepEqual(plan.receipts,[])
+  }
+  if(name==='flagships/roadmap'){
+    assert.deepEqual(await page.locator('[data-phase]').evaluateAll(nodes=>nodes.map(n=>n.dataset.phase)),
+      Array.from({length:10},(_,i)=>'G'+i))
+  }
+}
+
 async function checkAutoPreview(page){
   assert.equal(await page.locator('.prompt').textContent(),'使用 DesignWeave 全自動重構網站')
   const lab=page.locator('.outcomes')
@@ -143,14 +226,16 @@ test('offline planning pages: local links, section navigation and responsive tab
                        'spec/index','spec/architecture','spec/layouts','spec/roadmap',
                        'redesign/index','redesign/architecture','redesign/preview','redesign/roadmap',
                        'qa/index','qa/rules','qa/architecture','qa/roadmap',
-                       'auto-redesign/index','auto-redesign/architecture','auto-redesign/rules','auto-redesign/roadmap']){
+                       'auto-redesign/index','auto-redesign/architecture','auto-redesign/rules','auto-redesign/roadmap',
+                       'flagships/index','flagships/products','flagships/architecture','flagships/roadmap']){
       const url=pathToFileURL(resolve('docs/planning/'+name+'.html'))
       await page.goto(url.href)
       const group=name.slice(0,name.lastIndexOf('/')+1)
-      const destinations=['','cases/','colors/','site-colors/','spec/','redesign/','qa/','auto-redesign/']
+      const destinations=['','cases/','colors/','site-colors/','spec/','redesign/','qa/','auto-redesign/','flagships/']
         .filter(folder=>folder!==group).map(folder=>(group?'../':'')+folder+'index.html')
       const linksToGuides=await page.locator('.status a[href$="index.html"]').evaluateAll(links=>links.map(a=>a.getAttribute('href')))
       assert.deepEqual(linksToGuides.sort(),destinations.sort(),name)
+      if(name.startsWith('flagships/'))await checkFlagshipGuide(page,name)
       if(name.startsWith('auto-redesign/')){
         assert.equal(await page.locator('aside nav [aria-current=page]').getAttribute('href'),name.split('/')[1]+'.html')
         assert.equal(await page.locator('.status b').innerText(),'A0–A9 · 已實作')

@@ -2,6 +2,9 @@
 
 ## 2026-12-17
 
+- [1.65.0 五句查詢](docs/research/16-flagship-skills.md)的 `uncovered` 全為空，含一次 `no-task`。未進詞表的意圖不會自動列為缺口。要核實是否真的使用案例，須把原需求逐項對到目標元件、實際差異與操作證據。
+- 本版 81 個案例子目錄皆引用上一層共用資源，直接交給 `readTree` 當獨立目標會被拒絕，另有 6 站帶動態路由或匯入訊號。圖庫可操作與能在隔離目錄重建是兩種驗證，不能用前者代替後者。
+
 - [安裝版試用](benchmarks/auto/README.md)曾發現 Windows 的 Chromium 在啟動目錄留下 debug.log，React 也可能從磁碟讀入錯誤的入口。獨立命令切換到站外工作目錄，建置只接受已固定的來源。驗證時列出全部檔名，另查保護頁、第二個同名按鈕與未選項目。
 - [全自動額度](skills/designweave/scripts/auto-budget.mjs)在首次擷取前估算整次工作。多頁站光是比較、逐批複驗與復原就可能超過 240 張。保留明訂的限制，復原額度不能挪作修正。已還原與未驗證的改站命令都不能回報成功。
 - [重構的提案](skills/designweave/references/redesign.md)是並列方案。[QA 的試改](skills/designweave/scripts/qa-repair.mjs)每次會消耗一輪並與前一版對照。將三案依序當成試改會耗盡預設輪次，也混淆各案的比較基準。

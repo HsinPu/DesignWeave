@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五個旗艦案例，從任務到驗收 · DesignWeave 旗艦案例規劃</title>
+<meta name="description" content="從一個值班告警、一批費用到一段剪輯，追蹤使用者怎麼做完工作、出錯時怎麼回來，以及 Skill 能把哪些做法帶到另一個網站。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="flagships.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="旗艦案例規劃"><a href="index.html" aria-current="page"><span>01</span>五站目標</a>
+<a href="products.html"><span>02</span>產品與流程</a>
+<a href="architecture.html"><span>03</span>Skill 架構</a>
+<a href="roadmap.html"><span>04</span>分期與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#try">同一個畫面，兩種結果</a>
+<a href="#target">要補的是工作深度</a>
+<a href="#focus">五站各自練什麼</a>
+<a href="#limits">哪些能力保持原樣</a>
+<a href="#reading">從哪裡開始看</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header>
+<div class="meta"><span>01 / 04　FLAGSHIPS</span><time datetime="2026-12-17">2026.12.17</time></div>
+<h1><span>五個旗艦案例，</span><span>從任務到驗收</span></h1>
+<p class="intro">從一個值班告警、一批費用到一段剪輯，追蹤使用者怎麼做完工作、出錯時怎麼回來，以及 Skill 能把哪些做法帶到另一個網站。</p>
+<div class="status"><b>G0–G9 · 規劃中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#try">同一個畫面，兩種結果</a>
+<a href="#target">要補的是工作深度</a>
+<a href="#focus">五站各自練什麼</a>
+<a href="#limits">哪些能力保持原樣</a>
+<a href="#reading">從哪裡開始看</a></nav></details>
+<section id="try">
+<h2><span>01.1</span>同一個畫面，兩種結果</h2>
+<figure class="lab">
+<figcaption>文件示意 · 切換產品，再看哪個細節會讓驗收失敗。資料固定，這裡不會操作真實網站。</figcaption>
+<fieldset><legend>選擇工作區</legend><div class="pickers">
+<label for="show-ops"><input id="show-ops" type="radio" name="scenario" value="ops" checked>主機監控</label>
+<label for="show-admin"><input id="show-admin" type="radio" name="scenario" value="admin">企業後台</label>
+<label for="show-work"><input id="show-work" type="radio" name="scenario" value="work">專案管理</label>
+<label for="show-cut"><input id="show-cut" type="radio" name="scenario" value="cut">影片剪輯</label>
+<label for="show-ai"><input id="show-ai" type="radio" name="scenario" value="ai">模型與對話</label>
+</div></fieldset>
+<label class="fault" for="fault"><input id="fault" type="checkbox">顯示容易漏判的錯誤</label>
+<div aria-live="polite" aria-atomic="true">
+<article class="scene" data-scene="ops">
+<div class="sheet"><div class="two"><b>主機監控</b><a href="products.html#ops-03">查看 ops-03 →</a></div><div class="rack"><div><b>R2 / H-07</b><span>機房 2　持續過熱</span></div><strong>87 °C</strong></div><svg class="trend" viewBox="0 0 400 68" preserveAspectRatio="none" aria-hidden="true"><path stroke="#496383" stroke-dasharray="5 4" d="M0 18 H400 M0 42 H400"/><path stroke="#73ddc3" fill="none" stroke-width="3" d="M0 58 L24 45 41 53 71 34 96 40 125 34 148 41 180 31 209 29 222 15 260 19 280 11 310 14 345 9 370 14 400 8"/></svg><div class="stamp"><span>09:00</span><span>G0 溫度　10:00</span></div></div>
+<div class="verdict"><h3>值班員確認 E-204</h3><p>兩張卡都過熱，交班紀錄只要求確認第一張。</p>
+<div data-outcome="pass"><b>符合預期</b><div class="two"><b>E-204 · G0</b><span>已確認</span></div><div class="two"><b>E-205 · G1</b><span>未確認</span></div><p>寫入 E-204 的確認人與時間，溫度和告警等級仍照實顯示。</p></div>
+<div data-outcome="reject"><b>應擋下</b><div class="two"><b>E-204 · G0</b><span>未確認</span></div><div class="two"><b>E-205 · G1</b><span>已確認</span></div><p>已確認的數量同樣是 1，實際被改的是另一張卡的事件。</p></div></div>
+</article>
+<article class="scene" data-scene="admin">
+<div class="sheet"><div class="two"><b>企業後台</b><a href="products.html#admin-02">查看 admin-02 →</a></div><div class="ledger"><b>台北 / 待審核</b><div class="two"><span>第 1 頁　F-018</span><b>1,280 元</b></div><div class="two"><span>第 3 頁　F-061</span><b>3,600 元</b></div><div class="two"><span>選取兩筆</span><b>4,880 元</b></div></div></div>
+<div class="verdict"><h3>批次退回兩張費用單</h3><p>跨頁選取兩筆，送出前其中一筆已被鎖定。</p>
+<div data-outcome="pass"><b>符合預期</b><div class="two"><b>F-018</b><span>退回</span></div><div class="two"><b>F-061</b><span>鎖定，仍選取</span></div><p>保留錯誤原因、失敗的選取和原篩選。重試只處理未成功的單據。</p></div>
+<div data-outcome="reject"><b>應擋下</b><div class="two"><b>F-018</b><span>退回</span></div><div class="two"><b>F-061</b><span>鎖定，已清除</span></div><p>結果顯示一筆成功、一筆失敗。重試時卻找不到失敗的那筆。</p></div></div>
+</article>
+<article class="scene" data-scene="work">
+<div class="sheet"><div class="two"><b>專案管理</b><a href="products.html#work-02">查看 work-02 →</a></div><div class="board"><div><b>待處理</b><span>W-09<br>補上說明</span></div><div><b>開發中 · 2/2</b><span>W-05<br>搜尋建議</span><span class="picked">W-12<br>檢視權限</span></div></div></div>
+<div class="verdict"><h3>成員把 W-12 移進開發欄</h3><p>同一張工作卡也出現在列表和第 4 週期。</p>
+<div data-outcome="pass"><b>符合預期</b><div class="two"><b>列表 / W-12</b><span>開發中</span></div><div class="two"><b>週期 4 / 開發中</b><span>2 項</span></div><p>看板、列表和週期讀到同一筆新狀態，W-12 排在 W-05 後方。</p></div>
+<div data-outcome="reject"><b>應擋下</b><div class="two"><b>列表 / W-12</b><span>待處理</span></div><div class="two"><b>週期 4 / 開發中</b><span>1 項</span></div><p>拖曳動畫完成了，換一個檢視卻仍看到搬移前的狀態。</p></div></div>
+</article>
+<article class="scene" data-scene="cut">
+<div class="sheet"><div class="two"><b>影片剪輯</b><a href="products.html#cut-02">查看 cut-02 →</a></div><div class="tracks"><div class="two"><b>25 fps</b><span>00:00:06:00</span></div><div class="ruler"><span>100</span><span>150</span><span>200</span></div><div class="strip"><b>V1</b><span>左段</span><span>右段</span></div><div class="strip"><b>A1</b><span>音軌已鎖定</span></div></div></div>
+<div class="verdict"><h3>剪輯師在第 150 幀下刀</h3><p>選取 V1 的一個片段。音軌 A1 已鎖定，鄰段從 200 開始。</p>
+<div data-outcome="pass"><b>符合預期</b><div class="two"><b>左段</b><span>[100, 150)</span></div><div class="two"><b>右段</b><span>[150, 200)</span></div><p>剛好接上，合計 100 幀。還要確認音軌、鄰段與素材起點。</p></div>
+<div data-outcome="reject"><b>應擋下</b><div class="two"><b>左段</b><span>[100, 150)</span></div><div class="two"><b>右段</b><span>[151, 200)</span></div><p>畫面仍是兩段，但第 150 幀消失了。縮小時間軸時很難靠目測發現。</p></div></div>
+</article>
+<article class="scene" data-scene="ai">
+<div class="sheet"><div class="two"><b>模型與對話</b><a href="products.html#ai-02">查看 ai-02 →</a></div><div class="models"><div class="two"><b>G0 · 已用顯存</b><strong>18 / 24 GiB</strong></div><div class="meter"><span></span></div><span>尚餘 6 GiB　新增需 10 GiB</span><div class="message">M-B 載入失敗，保留草稿</div></div></div>
+<div class="verdict"><h3>切換模型時遇到顯存不足</h3><p>使用者在 C-42 對話嘗試載入 M-B，原模型 M-A 仍可服務。</p>
+<div data-outcome="pass"><b>符合預期</b><div class="two"><b>服務中</b><span>M-A</span></div><div class="two"><b>下次送出</b><span>向 M-A 確認</span></div><p>分開顯示想用和可用的模型。確認目的地後才送出，原對話不變。</p></div>
+<div data-outcome="reject"><b>應擋下</b><div class="two"><b>服務中</b><span>M-B</span></div><div class="two"><b>下次送出</b><span>實際送往 M-A</span></div><p>頁首提早換成失敗的模型。訊息雖然送出，接收對象和畫面不符。</p></div></div>
+</article>
+</div>
+</figure>
+<p>目前發布的 1.65.0 仍提供 81 個案例。這四頁提出五個新網站及其使用方式。上方只展示驗收情境，五站、檢索擴充與新評測都還在規劃。</p>
+</section>
+<section id="target">
+<h2><span>01.2</span>要補的是工作深度</h2>
+<p>現有 81 案共列出 391 個狀態，其中 70 案的檢查檔各有一項案例。一項可以包含多步。更值得注意的是，查詢「跨頁勾選費用，批次退回並保留篩選」只命中篩選，查詢「切換本機 AI 模型」的複合需求沒有辨認出任務。<a href="../../research/16-flagship-skills.md">查看原句和本機探測方法</a>。</p>
+<table>
+<thead><tr><th scope="col">層次</th><th scope="col">交付物</th><th scope="col">驗收的人要能回答</th></tr></thead>
+<tbody>
+<tr><th scope="row">給使用者的整站</th><td data-label="交付物">五套獨立的原創產品，各有十個具名工作檢視和五條必要流程。可離線操作、重設、直達及返回。</td><td data-label="驗收的人要能回答">出錯時能否找到是哪一筆、保留尚未完成的工作，並安全地繼續？</td></tr>
+<tr><th scope="row">給 Skill 的設計資料</th><td data-label="交付物">每條流程至少有一份可檢索的做法，記錄適用條件、畫面關係、狀態、裝置變化和反例。</td><td data-label="驗收的人要能回答">改成另一個品牌、框架和資料名稱後，這個做法還能落在對的元件嗎？</td></tr>
+<tr><th scope="row">給團隊的驗收依據</th><td data-label="交付物">原站、候選、套用後三份可對照的畫面與操作紀錄。另用未參與開發的網站盲測。</td><td data-label="驗收的人要能回答">停用案例後，哪個決定改了？誰驗過結果？失敗能否還原？</td></tr>
+</tbody>
+</table>
+<p class="note"><b>第一個交付點在 G2。</b> 用多機監控走通「開啟網站 → 指定一筆過熱事件 → 抽出設計規則 → 套到命名不同的站 → 抓出改錯事件的版本」。這條路徑沒走通，先修整合方式。</p>
+</section>
+<section id="focus">
+<h2><span>01.3</span>五站各自練什麼</h2>
+<table>
+<thead><tr><th scope="col">工作區</th><th scope="col">專屬版面與互動</th><th scope="col">能帶去別站的做法</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="products.html#ops">多機與 GPU 監控</a></th><td data-label="專屬版面與互動">機房總覽、同軸趨勢、告警時間線。</td><td data-label="能帶去別站的做法">定位單一設備，分清資料過期、異常和人工處理進度。</td></tr>
+<tr><th scope="row"><a href="products.html#admin">企業後台</a></th><td data-label="專屬版面與互動">條件列、跨頁表格、單據和審核紀錄。</td><td data-label="能帶去別站的做法">明示影響範圍，部分失敗只重試必要項目。</td></tr>
+<tr><th scope="row"><a href="products.html#work">SaaS 專案管理</a></th><td data-label="專屬版面與互動">看板、議題側欄、週期和列表的聯動。</td><td data-label="能帶去別站的做法">同一筆資料有多個檢視，衝突可撤回，鍵盤也能移動。</td></tr>
+<tr><th scope="row"><a href="products.html#cut">專業剪輯</a></th><td data-label="專屬版面與互動">素材庫、雙監看、多軌時間軸與屬性面板。</td><td data-label="能帶去別站的做法">精確定位、保護鎖定範圍、可逆編輯與匯出核對。</td></tr>
+<tr><th scope="row"><a href="products.html#ai">模型管理與對話</a></th><td data-label="專屬版面與互動">硬體使用量、模型佇列、對話串與回答分支。</td><td data-label="能帶去別站的做法">把使用者的選擇、服務的回應和正在顯示的內容分開追蹤。</td></tr>
+</tbody>
+</table>
+</section>
+<section id="limits">
+<h2><span>01.4</span>哪些能力保持原樣</h2>
+<ul>
+<li><b>既有案例。</b>81 案繼續提供風格、常見任務與局部參考。五站用另一份有版本的索引，身分、舊連結和既有查詢結果保持相容，驗收前不將總數寫成 86。</li>
+<li><b>本機示範。</b>每站有真的前端狀態變化與可預期的合成資料。沒有接入真實設備、審批、多人服務、媒體編碼或模型推論。網站可供人試做，Skill 安裝時只帶精簡的必要檔案。</li>
+<li><b>設計與授權。</b>查閱的專案只供研究。品牌、版面、素材、文案、資料和程式另行原創。目標站的設計規範、實際功能及使用者授權優先。選中案例不會增加寫入權限。</li>
+</ul>
+<p><a href="../../research/15-flagship-products.md">五類產品的 12 個公開儲存庫</a>及<a href="../../research/16-flagship-skills.md">另外 5 個工具與方法</a>均記錄固定版本、適用處及限制。</p>
+</section>
+<section id="reading">
+<h2><span>01.5</span>從哪裡開始看</h2>
+<div class="readers">
+<a href="products.html"><strong>檢查產品深度</strong>資料、權限、桌機和手機怎麼用，25 條流程各會抓出什麼錯。</a>
+<a href="architecture.html#example"><strong>追一個真實需求</strong>用「模型切換時顯示顯存」看兩站如何組合，功能缺漏時怎麼停下來。</a>
+<a href="roadmap.html#compare"><strong>判斷是否值得發布</strong>用相同任務比較舊版、關閉案例、只讀摘要和完整採用的差異。</a>
+</div>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="products.html">產品與流程 →</a></footer>
+</main>
+</body>
+</html>

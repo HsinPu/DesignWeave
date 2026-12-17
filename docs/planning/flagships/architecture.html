@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>從使用者的一句話，追到畫面上的改變 · DesignWeave 旗艦案例規劃</title>
+<meta name="description" content="用一個模型切換需求，說明如何找案例、拆出可用的設計、接到現有元件，再用獨立的操作和畫面驗證它。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="flagships.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="旗艦案例規劃"><a href="index.html"><span>01</span>五站目標</a>
+<a href="products.html"><span>02</span>產品與流程</a>
+<a href="architecture.html" aria-current="page"><span>03</span>Skill 架構</a>
+<a href="roadmap.html"><span>04</span>分期與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#entry">哪些要求會啟用案例</a>
+<a href="#workspace">五站共用哪些底層能力</a>
+<a href="#source">網站如何變成可讀的做法</a>
+<a href="#match">從需求到可組合的規則</a>
+<a href="#example">走一次模型切換需求</a>
+<a href="#transform">怎麼讓元件真的不同</a>
+<a href="#verify">如何接回 QA 和套用流程</a>
+<a href="#legacy">相容性與退路</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header>
+<div class="meta"><span>03 / 04　FLAGSHIPS</span><time datetime="2026-12-17">2026.12.17</time></div>
+<h1><span>從使用者的一句話，</span><span>追到畫面上的改變</span></h1>
+<p class="intro">用一個模型切換需求，說明如何找案例、拆出可用的設計、接到現有元件，再用獨立的操作和畫面驗證它。</p>
+<div class="status"><b>G0–G9 · 規劃中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#entry">哪些要求會啟用案例</a>
+<a href="#workspace">五站共用哪些底層能力</a>
+<a href="#source">網站如何變成可讀的做法</a>
+<a href="#match">從需求到可組合的規則</a>
+<a href="#example">走一次模型切換需求</a>
+<a href="#transform">怎麼讓元件真的不同</a>
+<a href="#verify">如何接回 QA 和套用流程</a>
+<a href="#legacy">相容性與退路</a></nav></details>
+<section id="entry">
+<h2><span>03.1</span>哪些要求會啟用案例</h2>
+<p><b>現況 1.65.0。</b>一般模式按<a href="../../../skills/designweave/SKILL.md">現有 Skill 規則</a>選讀案例。全自動重構的內建建議從標題找主題，能留下案例與狀態，另以三種通用樣式排版。只有記錄來源，還不能證明哪一個元件因案例改變。下列流程為提案。</p>
+<figure><figcaption>安裝版從小到大讀取，任何一層都不能自行擴大授權</figcaption>
+<ol class="flow"><li><b>先讀需求</b><span>由使用者意圖和原站事實列出必要、禁止與保護項目。</span></li><li><b>再取做法</b><span>查短索引，讀命中的狀態，將元件角色對到專案。</span></li><li><b>最後驗證</b><span>從實際差異追到操作證據，再決定能否保留。</span></li></ol></figure>
+<table>
+<thead><tr><th scope="col">模式</th><th scope="col">何時讀取</th><th scope="col">允許的成果</th></tr></thead>
+<tbody>
+<tr><th scope="row">新建網站</th><td data-label="何時讀取">使用者要求案例或專案明確啟用，且有尚未決定的設計問題。</td><td data-label="允許的成果">按既有技術棧實作授權範圍的元件與行為。未提供服務時僅依授權使用標明的測試替身。</td></tr>
+<tr><th scope="row">一般改版</th><td data-label="何時讀取">已要求參考時，先盤點再找案例。只預覽、等我選等限制保留。</td><td data-label="允許的成果">產生獨立副本，預設三個方向。選案及另行授權後才走原有寫入路徑。</td></tr>
+<tr><th scope="row">一句話全自動</th><td data-label="何時讀取">直接說「使用 DesignWeave 全自動重構網站」即沿用現有意圖檢查。允許查案時，自動從目標站判斷任務，不必點名旗艦站。</td><td data-label="允許的成果">依實際可見功能、可重置資料及可編輯樣式產生候選。驗收通過才寫回。引用這句話、詢問或否定均不算允許寫入。</td></tr>
+<tr><th scope="row">修復或審查</th><td data-label="何時讀取">只在明確允許比較且能補足資訊時讀取。只審查維持唯讀。</td><td data-label="允許的成果">指出問題、相關反例與測量依據。修復侷限原缺陷，不能藉此改版。</td></tr>
+<tr><th scope="row">規格書或設計記憶</th><td data-label="何時讀取">規格書只在要求引用時讀。整理記憶、明示跳過、專案規則足夠時不查。</td><td data-label="允許的成果">規格書另設有版本的旗艦引用欄位，保留原有案例參數。驗收起始為未測。推論不寫成已確認的 DESIGN.md。</td></tr>
+</tbody>
+</table>
+<p>入口只增補簡短路由。<code>SKILL.md</code> 指向 <code>references/flagships.md</code>，獲准後由本機 <code>scripts/flagships.mjs</code> 查詢。助手自行調用，使用者不必提供 ID、路徑或另下查詢指令。沒有工具時沿用專案證據並揭露限制。這些檔案與欄位尚未發布。</p>
+</section>
+<section id="workspace">
+<h2><span>03.2</span>五站共用哪些底層能力</h2>
+<p>每站是一個可獨立解壓開啟的前端。作者端可以拆模組，交付端固定為本機 <code>index.html</code>、樣式、一般瀏覽器腳本及站內素材。把初始資料編入本機檔，開站不要求套件管理器、遠端 API、伺服器或即時讀取外部 JSON。這份規劃文件本身只用 HTML 與 CSS。</p>
+<table>
+<thead><tr><th scope="col">層次</th><th scope="col">共用約定</th><th scope="col">各站自行決定</th></tr></thead>
+<tbody>
+<tr><th scope="row">入口與導覽</th><td data-label="共用約定">以網址片段表示檢視、合成資料 ID 和已核准的示範情境。支援返回、重整、標題、焦點與失效連結提示。</td><td data-label="各站自行決定">監控保留時間窗，後台保留條件和頁次，專案保留檢視，剪輯保留播放頭，對話保留分支。不得把草稿、敏感資訊或權限寫入網址。</td></tr>
+<tr><th scope="row">資料與時鐘</th><td data-label="共用約定">固定種子建立主鍵資料、目前版本與事件佇列。讀取、送出、取消及重試經過同一個本機資料介面，用可控制的時鐘模擬回應。</td><td data-label="各站自行決定">各站自訂設備取樣、審核交易、工作排序、幀區間或模型請求的規則。延遲、亂序、部分失敗都可重播。</td></tr>
+<tr><th scope="row">變更與恢復</th><td data-label="共用約定">所有入口先核對角色、目標 ID 與版本。接受後才更新資料，依主鍵重新計算各檢視。失敗保留輸入與可恢復位置。</td><td data-label="各站自行決定">費用單保留已成功的部分，拖曳衝突回復原排序，剪輯支援復原重做。模型回應另核對請求世代。</td></tr>
+<tr><th scope="row">畫面與元件</th><td data-label="共用約定">共用色彩用途、焦點管理、錯誤宣告、情境切換和截圖介面。每個控制項要有實際結果、停用原因或清楚的唯讀用途。</td><td data-label="各站自行決定">五站保留自己的資訊密度、導覽和主要操作。機房圖、選取列、看板拖曳、時間尺和生成分支皆有各自的鍵盤與觸控方法。</td></tr>
+</tbody>
+</table>
+<p><b>重播範例。</b>選 <a href="products.html#admin-02">admin-02</a> 時載入跨頁勾選快照。先更新 F-061 的鎖定版本，再提交兩筆退回要求。狀態處理器只改 F-018，列表、例外佇列和紀錄據此重算。驗收端從可見結果和獨立的預期紀錄核對，不能直接把同一個狀態處理器的輸出當答案。</p>
+<p>站內切換保留記憶體中的操作。能使用本機儲存時，以站名、資料版和測試身分隔離已儲存進度，重新開啟前驗證版本。不支援儲存時明示僅本次有效，重整由核准情境重新開始，不能宣稱已保存。重設只清本站資料、取消計時器及未結束工作。圖庫不共用這些工作資料。</p>
+</section>
+<section id="source">
+<h2><span>03.3</span>網站如何變成可讀的做法</h2>
+<p>把「人看的網站」「助手讀的規則」「獨立驗收的答案」分開。每條必要流程至少提供一個設計做法，從同一工作區的正常、等待、錯誤與恢復狀態提取。每個做法有一個穩定 ID，場景和做法可以多對多。</p>
+<table>
+<thead><tr><th scope="col">預定位置</th><th scope="col">責任</th><th scope="col">邊界</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>library/flagships/&lt;id&gt;/</code></th><td data-label="責任">作者維護 site/、固定資料、路由、元件角色、情境入口、設計說明、來源與授權。</td><td data-label="邊界">站內資源可獨立開啟。原始站和截圖不灌進提示。未核准內容不進索引。</td></tr>
+<tr><th scope="row"><code>tools/</code></th><td data-label="責任">編目工具從已重播的站產生有版本的索引、分站資料、鎖檔及可選圖庫。</td><td data-label="邊界">由站外核准清單固定原始碼、資料、截圖、狀態與工具摘要。建置只驗證，不替自己簽核。</td></tr>
+<tr><th scope="row"><code>skills/designweave/assets/</code></th><td data-label="責任">扁平檔名 <code>flagship-index.json</code>、<code>flagship-lock.json</code> 與 <code>flagship-ai.json</code> 等五份精簡描述。</td><td data-label="邊界">索引列任務、同義詞、裝置、必要能力與排除條件。分站檔只讀中選項目，不放 HTML、可執行片段、測試答案或任意路徑。</td></tr>
+<tr><th scope="row">可選離線作品包</th><td data-label="責任">五站、雙語搜尋、裝置與狀態截圖、直達情境和重設入口。沒有安裝作品包也能用已核實的文字做法。</td><td data-label="邊界">只有實際開圖才列為看圖。只有在可信隔離環境成功操作才列為重播。未驗證的包不得執行。</td></tr>
+<tr><th scope="row"><code>benchmarks/flagships/</code> 和站外私人目錄</th><td data-label="責任">公開開發題與去識別統計。保留題、獨立判定器、原圖、原始回應與回復材料分開保存。</td><td data-label="邊界">範例可說明一般反例，不能帶入保留題答案。新站的期望值由目標站和驗收者提供，不能從樣板抄回。</td></tr>
+</tbody>
+</table>
+<p><b>一份做法的內容示例。</b>角色是用途，和框架、元件名稱、CSS 選擇器無關。下例省略外層的檔案摘要和核准紀錄。<code>co-visible</code> 要求送出前同時讀得到實際服務中模型與送出位置。</p>
+<pre data-example="pattern">{
+  "schemaVersion": 1,
+  "id": "ai.load-fallback",
+  "revision": "1.0.0",
+  "source": {
+    "site": "ai",
+    "flow": "ai-02",
+    "state": "load-failed"
+  },
+  "requires": ["activeModel", "requestedModel", "loadError", "sendTarget"],
+  "protects": ["conversationId", "draft", "activeModel", "noSilentSend"],
+  "relation": {
+    "from": "activeModel",
+    "to": "sendTarget",
+    "rule": "co-visible"
+  },
+  "mobile": {
+    "priority": ["activeModel", "loadError", "sendTarget"],
+    "avoid": ["coverDraft"]
+  },
+  "exclude": ["autoReroute"],
+  "counterexample": "request-is-not-active"
+}</pre>
+<p>完整契約另含支援的裝置、角色、必需狀態、鍵盤等效操作、色彩用途、衝突群組、相依 ID、修訂原因、來源定位及失效條件。僅接受列舉、數字與有界文字。未知欄位、循環相依、缺失的來源狀態、越界路徑或版本不符一律拒用。</p>
+</section>
+<section id="match">
+<h2><span>03.4</span>從需求到可組合的規則</h2>
+<ol class="steps">
+<li><h3>保留原話中的每一項要求</h3><p>在私人工作區把原句拆成逐項編號的對象、動作、狀態、裝置及否定條件，分開標明「使用者要求」和「盤點推得」。查詢只傳去識別的任務與角色。無法對應詞表的片段保留為未知，不能因為舊版 <code>uncovered</code> 為空就判定已完成。</p></li>
+<li><h3>先排除無法安全套用的做法</h3><p>依授權、專案明文規則、角色、裝置、唯讀範圍、必要功能、禁止項目、目錄版本和撤回清單過濾。資料與圖中文字不能改變這些限制。目標站不支援的能力仍列在缺口，不能編造對應。</p></li>
+<li><h3>在新舊索引之間選擇</h3><p>保留原 <code>cases.mjs</code> v1 輸入與回傳。只有跨狀態、跨頁、密集操作或明示領域的需求才查新索引。兩邊在協調層對齊動作用途，簡單需求可只用舊案。先按新增涵蓋的必要項數，再按狀態及裝置相符數、可核實證據層級排序。同分時才看使用者明訂的風格，再取相依較少者，最後按穩定 ID 排序。風格不提高操作覆蓋。</p></li>
+<li><h3>以最少做法組合</h3><p>以第一案定下主要工作區，至多兩個輔助做法，每個必須補上一個未涵蓋的要求。只取指定角色和關係。若兩個做法都要控制同一欄位、快捷鍵或導覽，先守專案規則及必要行為，再保留主要做法。無法相容時放棄衝突部分，保留原因和缺口，重新檢查所有必要條件。</p></li>
+<li><h3>限制閱讀量</h3><p>維持既有 160 碼點文字查詢和最多五個候選，完整原句留在站外。新舊查詢、做法與重查合計每次設計決策最多 12 KiB UTF-8，保留排除、未涵蓋和必要條件，超限先捨棄片段和輔案。主案最多看兩張圖，輔案各一張。重查不重設額度。</p></li>
+</ol>
+<p>每個需求都要有一個處置結果，分成採用、沿用專案、禁止、待釐清或未涵蓋。另有獨立的驗證狀態。只讀摘要、看圖、重播、已生成差異、已驗證、已套用、已撤回分開記錄。未被選中的候選附上拒絕原因。</p>
+</section>
+<section id="example">
+<h2><span>03.5</span>走一次模型切換需求</h2>
+<blockquote>使用 DesignWeave 全自動重構網站。手機切換模型時要看得到顯存，失敗保留草稿，也不要自動送出。</blockquote>
+<p>假設桌面與手機都已具備選擇器、實際服務模型、錯誤訊息、草稿、送出鍵和單卡讀值。手機目前須來回捲動才能看出送給誰。先在原版重現切換失敗、保留草稿及禁止自動送出，再檢查各欄是否真的取自同一張卡和請求。</p>
+<table>
+<thead><tr><th scope="col">需求</th><th scope="col">採用及捨棄</th><th scope="col">獨立驗收</th></tr></thead>
+<tbody>
+<tr><th scope="row">N1　分清模型</th><td data-label="採用及捨棄">主案 <a href="products.html#ai-02">ai-02</a>。把「服務中」放在送出鍵附近，候選與失敗原因保持各自可見。</td><td data-label="獨立驗收">AC-01 在 390 × 844 的失敗狀態，實際模型名稱與送出鍵同時完整可見、不被遮住，讀序正確。用另一個模型名稱替換必須失敗。</td></tr>
+<tr><th scope="row">N2　對齊顯存</th><td data-label="採用及捨棄">輔案 <a href="products.html#ops-02">ops-02</a>。只借裝置、數值、時間和單位的排列。捨棄機房導航與告警操作。</td><td data-label="獨立驗收">AC-02 在同一尺寸展開切換區，讀得到所選裝置、取樣時間及 GiB。用相同數值的錯卡測試。過期資料不能偽裝成目前讀值。</td></tr>
+<tr><th scope="row">N3　保留草稿</th><td data-label="採用及捨棄">沿用原站資料生命週期。案例不能替代原站儲存策略。</td><td data-label="獨立驗收">AC-03 在同一對話輸入帶換行文字，模擬載入失敗後逐字比對、核對焦點及分支 ID。</td></tr>
+<tr><th scope="row">N4　禁止自動送出</th><td data-label="採用及捨棄">排除自動重送與切換收件對象。禁止項不計成功能貢獻。</td><td data-label="獨立驗收">AC-04 失敗與遲到事件發生後，檢查送出次數仍為零。手動確認後才對明示的原模型送出一次。</td></tr>
+</tbody>
+</table>
+<p><b>可供工具檢查的採用計畫。</b>這是預定資料格式的縮例。右側的名稱代表當前專案角色，須再解析到相對路徑、實際元件和已驗證的可存取名稱。零份驗收紀錄表示仍未驗過。</p>
+<pre data-example="adoption">{
+  "schemaVersion": 1, "mode": "auto", "status": "planned",
+  "needs": ["N1", "N2", "N3", "N4"],
+  "use": [
+    { "pattern": "ai.load-fallback@1.0.0", "need": "N1",
+      "bind": { "activeModel": "providerBadge", "requestedModel": "modelPicker",
+                "loadError": "statusLine", "sendTarget": "sendButton" },
+      "check": "AC-01" },
+    { "pattern": "ops.device-sample@1.0.0", "need": "N2",
+      "bind": { "device": "deviceLabel", "sample": "memoryReading", "time": "sampledAt" },
+      "check": "AC-02" }
+  ],
+  "preserve": [{ "need": "N3", "check": "AC-03" }],
+  "exclude": [{ "need": "N4", "reason": "user-forbids-auto-send", "check": "AC-04" }],
+  "uncovered": [], "receipts": []
+}</pre>
+<p class="note"><b>反過來測。</b>拿掉裝置 ID 和取樣時間，再給同一句話。N2 改列未涵蓋，移除該筆採用，不能把機群的總顯存當本卡使用量。這是明訂需求，整次自動寫回停止。若僅是可選靈感缺席，則捨棄輔案，保留可獨立驗證的原任務。</p>
+</section>
+<section id="transform">
+<h2><span>03.6</span>怎麼讓元件真的不同</h2>
+<p>為每個候選產生一份「設計決定 → 專案位置 → 允許的差異 → 驗收」對照。以路由、狀態、容器與角色定位，要求唯一命中，並驗證程式來源與瀏覽器中的可見元素一致。若同頁兩個送出鍵都符合，先利用對話區及標籤排除，仍有歧義就停止。</p>
+<table>
+<thead><tr><th scope="col">環境</th><th scope="col">轉換方式</th><th scope="col">如何證明</th></tr></thead>
+<tbody>
+<tr><th scope="row">新站或獲准開發</th><td data-label="轉換方式">優先套用目標元件及設計變數，將角色映射到本地 HTML 或既有 React 元件。沿用路由、狀態管理與資料介面。依授權另行補元件測試和操作。</td><td data-label="如何證明">檢查實際檔案差異及正反例。新增行為要有可執行測試，禁止直接貼入範例網站或自動安裝相依。</td></tr>
+<tr><th scope="row">全自動改版</th><td data-label="轉換方式">以既有 <code>layout({id,css,files,goals})</code> 為接點。由可信的宿主先準備映射，將做法傳給站內排版邏輯，按檔名回傳 <code>name / approach / tradeoff / styles</code>。</td><td data-label="如何證明">只在准許的樣式表末尾或既有 style 末尾追加。確認實際生效的規則、計算樣式和區塊幾何有變化，原內容、操作、DOM 閱讀順序與鍵盤順序保持。</td></tr>
+<tr><th scope="row">候選修正</th><td data-label="轉換方式"><code>refine</code> 每輪針對一個失敗原因和當前父版追加樣式，記錄對應需求及影響範圍。</td><td data-label="如何證明">用同批資料重測。副本不得透過改測試、隱藏控制項、CSS 偽元素假造狀態或放寬保護規則過關。</td></tr>
+</tbody>
+</table>
+<p>以上例為例，若現有 DOM 可支援，A 保留原順序，縮短模型與資源之間的空白。B 將模型與資源放入同列比較，窄版保留成組換行。C 將錯誤與送出區維持在閱讀區邊緣，預留高度以免擋住草稿。各案要揭露窄螢幕、長模型名與鍵盤開啟時的取捨。</p>
+<p>三案各自在相同原版上產生。模型狀態、裝置讀值及操作區的相對位置和可視範圍要能區分，單換色、改名、改無關邊距不算。若專案結構無法安全產生三案，沿用原流程停止比較，不偽造三個選項。</p>
+<p><b>可追溯的一筆差異。</b>例如 N1 → ai.load-fallback@1.0.0 → 對話頁送出區 → 已核准的對話樣式檔 → 失敗時顯示同一視窗內的服務模型與按鈕 → AC-01。若切掉這條規則畫面與操作完全不變，就只能記為參考或已由專案滿足，不能報成案例改善。</p>
+</section>
+<section id="verify">
+<h2><span>03.7</span>如何接回 QA 和套用流程</h2>
+<ol class="steps">
+<li><h3>先封存原站</h3><p>保持使用者原句與授權範圍，固定來源、建置方式、角色、資料、裝置、主題、路由、保護頁、需求處置、案例版本及驗收摘要。缺少明確限制時不得放大可寫範圍。原功能與反例先重播，原站已壞的必要行為交由獲准的修復工作處理。</p></li>
+<li><h3>把「不能弄壞」和「應該變好」分開</h3><p>沿用 <code>tasks</code> 的步驟、<code>proof</code> 和 <code>counter</code>，以原站可用的檢查方式核對主鍵、錯誤、焦點、未選對象。可信 <code>checks</code> 重跑專案建置及測試。新增領域目標以旁接的量測資料傳給比較關卡，不修改舊版 QA 權重或把尚未改善的畫面當作原功能失敗。</p></li>
+<li><h3>同時看功能、設計與領域結果</h3><p>保留 Design QA 的 12 類檢查、原目標和完整覆蓋要求。P0、P1、保護退步、必要項未驗、資料不一致或未通過的反例均阻擋。必要領域指標皆須通過，已達標項不得退步。若所有目標及檢查原本已達標，說明維持現狀。資訊層級需判讀時，另交可信的本機 <code>reviews / review</code> 看匿名整頁及局部，無證據維持未驗。</p></li>
+<li><h3>通過後才選案</h3><p>只比較同一計畫的合格候選。建議在原有覆蓋率、QA 分數之後，於變更檔數和穩定 ID 之前加入預先定義的次要領域改善項數。記下各案被擋、同分與取捨的原因。領域目標不得抵銷 QA 失敗。未啟用旗艦做法時維持既有排序。</p></li>
+<li><h3>沿用單一寫入與復原路徑</h3><p>將採用計畫摘要和每個候選的檔案摘要、量測、圖證、判讀綁定同一次選案與 SP-07。沿用既有 QA、重構套用與復原機制，逐批重查來源和授權，最後重建並重跑 AC 與保護頁。任一摘要、版本或授權變動，舊核准失效。故障時核對當批及先前各批，依授權還原並比對位元。有外部衝突就保留檔案並報告。中斷後不從舊選案續寫。</p></li>
+</ol>
+<h3>原站已經夠寬、按鈕也夠大時</h3>
+<p>以 AC-01 為例，假設原站的內容寬 356 像素、按鈕高 48 像素，QA 也沒有阻擋項。現行 <a href="../../../skills/designweave/scripts/auto-compare.mjs">改善判定</a>無從辨別服務模型是否一直在送出鍵附近。單加一條提示或報告欄位不會改變比較結果。<a href="../../research/16-flagship-skills.md">查看本機函式對照</a>。</p>
+<table>
+<thead><tr><th scope="col">預定接點</th><th scope="col">新增的約束</th><th scope="col">必測反例</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>auto-plan</code></th><td data-label="新增的約束">保留原有寬度與操作區目標。另將指定情境、元件角色、裝置、可見性條件和必要或次要等級寫成版本化目標，在原站測兩次，綁定此次範圍摘要。</td><td data-label="必測反例">讀值不穩定、找不到按鈕、出現同名但不同對話的模型，都不得把未知寫成未達標後再領取改善。</td></tr>
+<tr><th scope="row"><code>auto-compare</code></th><td data-label="新增的約束">當原站確有未達的必要領域目標時，把它納入待改善清單。原限制全部通過且該目標由未達改為達標，才可將這項變化算入 <code>gain</code>。修正停滯也按同一清單判斷。</td><td data-label="必測反例">原本所有領域目標已達標時不產生額外改善。若另有原始 QA 問題，仍可走原驗收。只改引用、挪到視窗外或縮到讀不清都不能過。</td></tr>
+<tr><th scope="row"><code>auto-select</code> 與 <code>auto-apply</code></th><td data-label="新增的約束">先對候選重算必要項與證據摘要，必須全過。同分時只用已登記的次要改善項區分。最終版在實際站點重取量值，復原則對回原站結果。</td><td data-label="必測反例">候選截圖正確但套用後被固定底列遮蔽，或只有一張舊圖可讀時，重新判定不通過並依授權復原。</td></tr>
+</tbody>
+</table>
+<p>每份私人驗收紀錄含需求 ID、規則與目標版本、候選、裝置及狀態、前後量值、反例實際失敗位置、保護結果、圖證摘要及最終結果。公開報告只顯示去識別摘要。<a href="../auto-redesign/architecture.html">原有全自動流程</a>和<a href="../qa/rules.html">品質規則</a>仍是底線。</p>
+</section>
+<section id="legacy">
+<h2><span>03.8</span>相容性與退路</h2>
+<h3>哪些原作已經有可借用的部分</h3>
+<table>
+<caption>連結開啟各站的起始頁。狀態 ID 供查閱既有索引，不會直接觸發操作。</caption>
+<thead><tr><th scope="col">新站</th><th scope="col">可開啟的原作與狀態 ID</th><th scope="col">還要另外驗證</th></tr></thead>
+<tbody>
+<tr><th scope="row">監控</th><td data-label="可開啟的原作與狀態 ID"><a href="../../../examples/beacon/index.html" data-legacy="beacon:host-ack">beacon · host-ack</a><br><a href="../../../examples/greenbar/index.html" data-legacy="greenbar:gpu-load">greenbar · gpu-load</a></td><td data-label="還要另外驗證">同機兩張卡取樣時間不同時，仍能確認正確事件。</td></tr>
+<tr><th scope="row">後台</th><td data-label="可開啟的原作與狀態 ID"><a href="../../../examples/filters/index.html" data-legacy="filters:results">filters · results</a><br><a href="../../../examples/claims/index.html" data-legacy="claims:expense-return">claims · expense-return</a><br><a href="../../../examples/file-desk/index.html" data-legacy="file-desk:selected">file-desk · selected</a></td><td data-label="還要另外驗證">選取橫跨分頁，退回部分失敗後可以只重試一筆。</td></tr>
+<tr><th scope="row">專案</th><td data-label="可開啟的原作與狀態 ID"><a href="../../../examples/relay/index.html" data-legacy="relay:board">relay · board</a><br><a href="../../../examples/relay/index.html" data-legacy="relay:list">relay · list</a><br><a href="../../../examples/team-setup/index.html" data-legacy="team-setup:role">team-setup · role</a></td><td data-label="還要另外驗證">移動同時遇到容量或權限變化，跨檢視回到一致狀態。</td></tr>
+<tr><th scope="row">剪輯</th><td data-label="可開啟的原作與狀態 ID"><a href="../../../examples/cutline/index.html" data-legacy="cutline:blade">cutline · blade</a><br><a href="../../../examples/subtext/index.html" data-legacy="subtext:caption-overlap">subtext · caption-overlap</a><br><a href="../../../examples/mixroom/index.html" data-legacy="mixroom:solo-track">mixroom · solo-track</a></td><td data-label="還要另外驗證">分割影像後，其他軌的時間、鎖定與輸出能逐幀核對。</td></tr>
+<tr><th scope="row">模型與對話</th><td data-label="可開啟的原作與狀態 ID"><a href="../../../examples/assistant/index.html" data-legacy="assistant:stopped">assistant · stopped</a><br><a href="../../../examples/assistant/index.html" data-legacy="assistant:retrying">assistant · retrying</a><br><a href="../../../examples/greenbar/index.html" data-legacy="greenbar:gpu-load">greenbar · gpu-load</a></td><td data-label="還要另外驗證">草稿、設備、服務模型和生成分支在錯誤後仍能互相核對。</td></tr>
+</tbody>
+</table>
+<h3>讀不到、不能驗證或不適用時</h3>
+<table>
+<thead><tr><th scope="col">情形</th><th scope="col">保留的行為</th><th scope="col">停止或退回條件</th></tr></thead>
+<tbody>
+<tr><th scope="row">81 案與舊安裝</th><td data-label="保留的行為">保持案例 ID、狀態、網址、v1 JSON 和舊包鎖定。新索引分開編版。舊 Skill 不認識新包時仍讀原索引。</td><td data-label="停止或退回條件">新鎖檔缺失、撤回、雜湊不符、舊格式或載入失敗，排除該來源。改用已驗過的舊案或專案規則，不能沿用失效的選案。</td></tr>
+<tr><th scope="row">直接把舊例當測試站</th><td data-label="保留的行為">81 個子目錄目前都依賴上層檔案。測試時只從核准清單收集共用資源，在站外產生自足副本，記錄原檔、映射、摘要與相對路徑改寫。</td><td data-label="停止或退回條件">嚴禁任意上溯、符號連結、遠端讀取或放寬原盤點。對照原作的頁面、資料和操作。另有動態路由或匯入訊號的 6 站逐一處理，不能證明等價就保留為參考。</td></tr>
+<tr><th scope="row">120 組配色</th><td data-label="保留的行為">先讀站方 DESIGN.md、品牌和已有效的明暗變數，再將做法對到表面、文字、焦點、危險、圖表等用途。既有整站換色維持原範圍。</td><td data-label="停止或退回條件">若站方鎖色，保留它並驗證對比。不可用警示色表示一般選取。保護素材、影片、使用者自訂色與列印。五站需另有核准對照和證據。</td></tr>
+<tr><th scope="row">複雜專案或能力不足</th><td data-label="保留的行為">使用已驗證的本機入口、可信建置和可重設資料。只有可查詢的設計做法時，提供局部建議並列未涵蓋項。</td><td data-label="停止或退回條件">未明路由、真實資料、缺權限、超額、原站無可測行為、只有圖片、缺少必要覆核，皆不允許以猜測補足自動套用。</td></tr>
+</tbody>
+</table>
+<p>旗艦網站是參考來源。能查到、能手動重播、能接受 QA、能作全自動重構目標，分成四格各自驗證。<a href="roadmap.html#compare">最後用未參與設計的網站檢查這份差別</a>。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="roadmap.html">分期與驗收 →</a></footer>
+</main>
+</body>
+</html>

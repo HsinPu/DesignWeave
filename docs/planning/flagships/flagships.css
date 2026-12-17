@@ -1,0 +1,110 @@
+/* The controls change the document illustration only. */
+h1 span {display:inline-block}
+.lab {container-type:inline-size}
+.lab fieldset {margin:0; padding:0; border:0; min-width:0}
+.lab legend {font-weight:600; margin:0 0 8px; padding:0}
+.lab .pickers {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px}
+.lab label {cursor:pointer; display:flex; gap:8px; align-items:center; min-height:48px; padding:8px; font-size:15px; font-weight:600; border-radius:6px}
+.lab .pickers label {background:#203b5b; border:1px solid #8ba4c2; justify-content:center}
+.lab input {width:17px; height:17px; margin:0; flex:none; accent-color:#135b64}
+.lab label:hover {text-decoration:underline; text-underline-offset:4px}
+.lab .fault {width:fit-content; padding-inline:2px; margin-block:4px}
+.lab .fault input {accent-color:var(--mint)}
+.lab input:focus-visible {outline-color:var(--mint)}
+.lab label:has(:focus-visible) {outline:3px solid white; outline-offset:2px}
+.lab .pickers label:has(:checked) {color:#142238; background:var(--mint); border-color:var(--mint)}
+@supports selector(:has(*)) {
+  .lab:has(#fault:checked) [data-outcome="pass"],
+  .lab:has(#fault:not(:checked)) [data-outcome="reject"],
+  .lab:has(#show-ops:checked) .scene:not([data-scene="ops"]),
+  .lab:has(#show-admin:checked) .scene:not([data-scene="admin"]),
+  .lab:has(#show-work:checked) .scene:not([data-scene="work"]),
+  .lab:has(#show-cut:checked) .scene:not([data-scene="cut"]),
+  .lab:has(#show-ai:checked) .scene:not([data-scene="ai"]) {display:none}
+}
+.scene {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); gap:20px; padding:24px; border-radius:8px; color:var(--ink); background:white; align-items:center; line-height:1.6}
+@supports not selector(:has(*)) {
+  .scene + .scene {margin-top:12px}
+  .lab fieldset,.lab .fault {display:none}
+}
+.sheet {min-width:0; font-size:15px}
+.two,.rack,.stamp,.ruler {display:flex; align-items:baseline; flex-wrap:wrap; justify-content:space-between; gap:4px 12px}
+.sheet > .two {margin-bottom:12px}
+.sheet > .two a {font:600 14px/1.6 var(--mono)}
+.verdict {border-left:1px solid var(--line); padding-left:20px}
+.verdict h3 {font-size:19px}
+.verdict p {font-size:15px; line-height:1.65}
+.verdict .two {font-size:15px; padding-block:3px; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums}
+[data-outcome] {margin-top:10px}
+[data-outcome]>b {color:#14664e; display:block; margin-bottom:2px}
+[data-outcome="reject"]>b {color:#9f301f}
+[data-outcome] p {margin-top:10px}
+.rack,.trend,.stamp,.tracks {color:#f1f7ff; background:#132944}
+.rack,.stamp,.tracks,.ledger,.board,.models {padding:16px}
+.rack {align-items:center; border-radius:8px 8px 0 0}
+.rack b {font:600 17px/1.6 var(--mono); display:block}
+.rack strong {font:600 24px var(--mono); color:#ffca92}
+.trend {display:block; width:100%; height:72px; padding-inline:16px}
+.stamp {border-radius:0 0 8px 8px; font:14px/1.5 var(--mono); color:#bed4ed; padding-top:8px}
+.tracks,.ledger,.board,.models {border-radius:8px}
+.ledger {background:#f5f6fa; border-top:4px solid #526194; font-variant-numeric:tabular-nums}
+.ledger .two {border-bottom:1px solid #ccd4e4; padding-block:8px}
+.ledger .two:last-child {border:0; color:#263d80; padding-bottom:0}
+.board {display:grid; grid-template-columns:1fr 1fr; gap:10px; background:#f1eff9}
+.board b {font-size:14px; color:#453475}
+.board span {background:white; padding:6px 8px; border-radius:4px; display:block; margin-top:6px; font-size:14px; border-left:3px solid #958bb8}
+.board .picked {border-color:#5c39cb; color:#36216e; background:#ded6ff}
+.tracks {font-family:var(--mono)}
+.ruler {margin:16px 0 6px 32px; color:#b9cae5}
+.strip {display:grid; align-items:center; grid-template-columns:28px 1fr 1fr; gap:4px; margin-top:4px}
+.strip span {background:#b2c9ff; padding:6px; color:#102541; border-radius:3px; text-align:center}
+.strip + .strip span {grid-column:2/-1; background:var(--mint)}
+.models {background:#eaf5f2; border:1px solid #c4e5dc}
+.meter {border-radius:4px; background:#b6cfc9; height:12px; margin:12px 0 6px}
+.meter span {display:block; border-radius:4px; width:75%; height:100%; background:#186e6a}
+.message {margin-top:16px; background:white; padding:10px; border-left:3px solid #b84a26; color:#84301d}
+@container (width < 680px){
+  .lab .pickers {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lab .pickers label:last-child {grid-column:1/-1}
+  .scene {grid-template-columns:minmax(0,1fr); gap:16px; padding:16px}
+  .verdict {border:0; padding:0}
+}
+@container (width < 330px){
+  .lab .pickers label {font-size:14px; gap:5px; padding:4px}
+  .board,.models,.ledger,.tracks {padding:10px}
+}
+@container (width < 245px){
+  .lab .pickers,.board {grid-template-columns:minmax(0,1fr)}
+}
+:target:is(tr,article) {background:#e4f6f1; outline:2px solid #10735e; outline-offset:-2px}
+.cases th span {display:block; color:var(--blue); font:600 14px/1.6 var(--mono)}
+.brief {padding:18px 20px; border:1px solid var(--line); border-radius:10px; background:white}
+.brief p+p {margin-top:8px}
+.brief b {color:var(--ink)}
+@supports not (container-type:inline-size) {
+  .lab .pickers,.scene {grid-template-columns:minmax(0,1fr)}
+  .verdict {border:0; padding:0}
+}
+@media (forced-colors:active) {
+  .lab label:has(:focus-visible) {outline-color:Highlight}
+  .lab .pickers label:has(:checked) {border:2px solid Highlight}
+}
+@media print {
+  .status a,#reading {display:none}
+  .status {margin-top:8px}
+  h1 {font-size:21pt; margin:10pt 0 6pt}
+  .intro {font-size:11pt}
+  h2 {font-size:15pt; margin-bottom:8pt}
+  section {margin-top:13pt}
+  #ops,#admin,#work,#cut,#ai {break-before:page; margin-top:0}
+  tr,td,th {line-height:1.55}
+  pre {line-height:1.5}
+  .lab fieldset,.lab .fault,.trend {display:none}
+  .scene {break-inside:avoid; border:1px solid #999; padding:10px; gap:12px}
+  .scene * {color:#111 !important; background:white !important; font-size:10pt}
+  .scene .verdict {padding-left:12px}
+  .scene .meter {display:none}
+  .scene .strip span,.board span {border:1px solid #666}
+  .brief {break-inside:avoid; padding:10px}
+  :target:is(tr,article) {outline:0}
+}
