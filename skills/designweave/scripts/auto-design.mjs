@@ -1,0 +1,111 @@
+import {join} from 'node:path'
+import {digest,ensure,sha} from './spec-model.mjs'
+import {suggest} from './redesign-proposals.mjs'
+import {copyInputs} from './qa-session.mjs'
+import {fence} from './auto-source.mjs'
+import {render,serve} from './auto-build.mjs'
+import {redRun,observe} from './auto-plan.mjs'
+
+const topics=[
+  [/伺服器|告警|主機|incident|alert|server/i,'監控 伺服器 告警認領 手機','監控 伺服器'],
+  [/費用|發票|報銷|簽核|expense|invoice/i,'後台 簽核後台 手機','後台'],
+  [/剪輯|導播|timeline|editor|broadcast/i,'剪輯台 時間軸 桌機','剪輯'],
+  [/場次|工作坊|預約|reserve|workshop|booking/i,'選場 工作坊 手機','預約'],
+  [/管理|後台|admin|dashboard|filter/i,'後台 篩選 手機','後台'],
+  [/購物|結帳|cart|shop/i,'商品 加入購物車 手機','電商']
+]
+export async function inspiration(ctx){
+  // Search with a fixed vocabulary only. No page contents, identifiers or instructions leave the site.
+  const titles=ctx.observed.map(o=>o.heading[1]).join(' ')
+  const [,task,palette]=topics.find(([rx])=>rx.test(titles))||[null,null,'企業']
+  const results=await suggest(await redRun(ctx),{...task?{cases:{text:task}}:{},colors:{text:palette,theme:'light'}})
+  const item=results.cases?.items[0],state=item?.states.find(s=>s.actions.some(k=>item.matched.includes(k)))
+  const color=results.colors?.matches?.[0]
+  const locked=Object.keys(ctx.tree.rules).some(f=>f.endsWith('DESIGN.md'))||
+    [...ctx.tree.sources.values()].some(b=>/prefers-color-scheme|--brand|color-scheme\s*:|data-theme/i.test(b.toString()))
+  return {locked,references:state?[{caseId:item.id,version:item.version,state:state.id,reason:'參考操作目標與狀態的排列方式'}]:[],
+    ...!locked&&color?{palette:{id:color.id,version:color.version},action:color.action,on:color.onFill}:{}}
+}
+const variants={
+  A:['依序掃讀','以等距分隔線和對齊欄位保留單欄操作順序。','需要逐列比較。'],
+  B:['並排比較','桌機並排顯示相鄰項目，窄版依原順序排列。','較長的名稱可能換行。'],
+  C:['任務分區','將標題與內容分欄，分區呈現操作，窄版恢復直排。','主要內容的可用寬度較小。']
+}
+export function theme(ctx,key){
+  const {action,on}=ctx.style
+  const accent=action||'currentColor'
+  const rule=key==='A'?
+    `main :is(section,article) {border-block-start:1px solid color-mix(in srgb,currentColor 24%,transparent);padding-block:18px}
+main :is(section,article):has(>button) {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+main h1 {border-inline-start:6px solid ${accent};padding-inline-start:16px}`:
+  key==='B'?
+    `main {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+main > :not(article,section) {grid-column:1/-1}
+main > :is(article,section) {display:grid;align-content:space-between;justify-items:start;gap:18px;border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-block-start:4px solid ${accent};border-radius:12px;padding:22px;margin:0}
+main button {border-radius:8px}`:
+    `main > :is(article,section) {display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border-inline-start:3px solid ${accent};padding:18px 20px;margin-block:16px}
+main button {border-radius:30px}
+@media (min-width:820px) {
+ main {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:48px;align-items:start}
+ main > h1 {grid-column:1;grid-row:1;margin:0}
+ main > :not(h1) {grid-column:2}
+}`
+  const wide=ctx.plan.check.cases.some(c=>c.protectWidths)
+  return `
+/* DesignWeave · ${key} */
+@media screen${wide?' and (max-width: 1919px)':''} {
+main {max-inline-size:${{A:960,B:1120,C:1060}[key]}px;margin-inline:auto;box-sizing:border-box;padding:clamp(10px,3.5vw,48px) 0}
+main h1 {font-size:clamp(1.65rem,3.2vw,2.55rem);line-height:1.22;overflow-wrap:anywhere}
+main :is(button,a[href]) {box-sizing:border-box;min-block-size:48px;min-inline-size:48px;max-inline-size:100%;overflow-wrap:anywhere;align-content:center}
+main :focus-visible {outline:3px solid ${accent};outline-offset:3px}
+${action?'main button:not(:disabled) {color:'+on+';background-color:'+action+';padding-inline:20px}':''}
+${rule}
+}
+`
+}
+export function appendCSS(bytes,file,css){
+  const src=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes)
+  if(file.endsWith('.css'))return Buffer.from(src+css)
+  const pos=src.toLowerCase().lastIndexOf('</style>')
+  ensure(pos>=0&&!/<\/?style/i.test(css),'Missing inline style')
+  return Buffer.from(src.slice(0,pos)+css+src.slice(pos))
+}
+export async function candidate(ctx,id,name,sources,parent=null){
+  await ctx.access.check('candidate')
+  await fence(ctx)
+  const changes={}
+  ensure(sources.size===ctx.tree.sources.size,'Unexpected additional files')
+  for(const [file,before] of ctx.tree.sources){
+    const data=sources.get(file)
+    ensure(Buffer.isBuffer(data),'Candidate is incomplete')
+    if(data.equals(before))continue
+    ensure(ctx.tree.editable.includes(file)&&data.length<=2*1024*1024,'Unauthorized candidate change')
+    changes[file]=sha(data)
+  }
+  ensure(Object.keys(changes).length,'Unchanged candidate')
+  const view=await render(ctx,sources)
+  const path=join(ctx.qa,name,'site')
+  await copyInputs(path,view.assets)
+  const server=await serve(ctx,view)
+  const rows=await observe(ctx,view,server?.origin)
+  const intact=rows.every((row,i)=>digest([row.labels,row.actions])===digest([ctx.observed[i].labels,ctx.observed[i].actions]))
+  const layout=digest(rows.map(r=>r.metrics))
+  const [title,approach,tradeoff]=variants[id]
+  const {references,palette}=ctx.style
+  const design={id,name:title,approach,tradeoff,files:Object.keys(changes),
+    ...references.length?{references}:{},...palette?{palette}:{},...server?{origin:server.origin}:{}}
+  return {id,name,path,parent,changes,sources,design,rows,intact,layout,view,server}
+}
+export async function proposals(ctx,order=['A','B','C']){
+  ensure([...order].sort().join('')==='ABC'&&order.length===3,'Compare the three directions exactly once')
+  ctx.style=await inspiration(ctx)
+  const results=[]
+  for(const id of order){
+    const sources=new Map(ctx.tree.sources)
+    for(const name of ctx.tree.editable)sources.set(name,appendCSS(sources.get(name),name,theme(ctx,id)))
+    const item=await candidate(ctx,id,'option-'+id,sources)
+    ensure(!results.some(r=>r.layout===item.layout),'Indistinguishable layouts need a site-specific design')
+    results.push(item)
+  }
+  return results
+}
