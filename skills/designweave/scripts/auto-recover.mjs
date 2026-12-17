@@ -1,0 +1,138 @@
+import {randomUUID} from 'node:crypto'
+import {join,resolve} from 'node:path'
+import {realpath,unlink} from 'node:fs/promises'
+import {digest,ensure,json,sha} from './spec-model.mjs'
+import {readBytes,readJSON,directory,stat,writeNew} from './spec-io.mjs'
+import {readTree,fence} from './auto-source.mjs'
+import {dispose,render,serve} from './auto-build.mjs'
+import {redRun,serial} from './auto-plan.mjs'
+import {exclusive,lockName,rebuild,verifyLive,writeBatches} from './auto-apply.mjs'
+import {edit,history,recover,undoContext,verify} from './redesign-edit.mjs'
+import {attempts,clearDeadLock,session} from './qa-session.mjs'
+import {loadRun} from './qa-evidence.mjs'
+
+async function outstanding(ctx,source){
+  const open=[]
+  for(const [path,hash] of Object.entries(source)){
+    try{if(sha(await readBytes(join(ctx.root,path),2*1024*1024))===hash)continue}catch{}
+    open.push(path)
+  }
+  return open
+}
+async function releaseAbandoned(ctx){
+  const path=lockName(ctx.root)
+  if(!await stat(path))return
+  const lock=await readJSON(path)
+  ensure(lock.run===ctx.access.id&&Number.isSafeInteger(lock.pid)&&lock.pid>0&&lock.token,
+    'Another site session owns this lock')
+  try{
+    process.kill(lock.pid,0)
+    throw Error('The site writer is still running')
+  }catch(error){if(error.code!=='ESRCH')throw error}
+  ensure(digest(lock)===digest(await readJSON(path)),'Lock owner changed')
+  await unlink(path)
+}
+async function replay(ctx,options,source){
+  const s=await session(ctx.qa,{...serial(ctx),recovery:true})
+  ensure(s.meta.automatic===ctx.access.id&&s.meta.plan===digest(ctx.plan),'Recovery plan mismatch')
+  const ref=await loadRun(join(ctx.qa,'baseline','qa'),{expected:attempts(s)[0].receipt,currentPlan:ctx.plan})
+  const current=await readTree(ctx.root)
+  ensure(current.id===source,'The restored tree differs from the original')
+  if(!ctx.tree)ctx.tree=current
+  if(!ctx.original)ctx.original=await render(ctx,current.sources)
+  if(ctx.original.build&&!ctx.service)
+    ctx.service=await serve(ctx,ctx.original,Number(new URL(ctx.plan.check.origin).port))
+  await rebuild(ctx,{},ctx.original)
+  if(options.checks)ensure(await options.checks({phase:'restore',root:ctx.root})===true,'Project recovery check failed')
+  const result=await verifyLive(ctx,{},ref,'restore')
+  ensure(result.status==='matched','Incomplete restoration')
+  await fence(ctx)
+  return result
+}
+
+// Reverse only the batches still active in the redesign journal, including after a process death.
+export async function rollback(ctx,options={},reason='requested'){
+  const raw=await redRun(ctx)
+  const owned=await undoContext(raw)
+  const scope=await readJSON(join(ctx.work,'scope.json'))
+  ensure(raw.run.automatic===ctx.access.id&&scope.id===ctx.access.id&&scope.plan===digest(ctx.plan),
+    'This run does not own the requested work')
+  const initial=await history(owned)
+  const restored=[],warnings=[]
+  if(!initial.pending&&!initial.active.size&&!initial.events.length)
+    return {status:'unchanged',reason,restored,remaining:[]}
+  let verified
+  try{
+    await ctx.access.check('restore')
+    await recover(raw,true)
+    const state=await history(owned)
+    for(const [batch] of [...state.active].reverse()){
+      await ctx.access.check('restore')
+      const step=await edit(raw,batch,'undo',true)
+      ensure(step.changed,'Unexpected batch status')
+      restored.push(batch)
+      // A check failure cannot turn a failed build into a reason to leave earlier edits in place.
+      try{
+        const remaining=await history(owned)
+        const expected=Object.fromEntries([...remaining.active.values()].flatMap(v=>v.changes.map(f=>[f.path,f.after])))
+        if(!ctx.tree){
+          const tree=await readTree(ctx.root)
+          ctx.tree={...tree,hashes:{...tree.hashes,...raw.run.hashes}}
+        }
+        if(ctx.tree.compiled&&!ctx.service){
+          const view=await render(ctx,(await readTree(ctx.root)).sources)
+          ctx.service=await serve(ctx,view,Number(new URL(ctx.plan.check.origin).port))
+        }
+        await rebuild(ctx,expected)
+        ensure((await verify(raw)).status==='passed','Protected task did not replay')
+      }catch(error){warnings.push(batch+' · '+error.message)}
+    }
+    const end=await history(owned)
+    ensure(!end.pending&&!end.active.size,'Unfinished recovery')
+    verified=await replay(ctx,options,scope.source)
+  }catch(error){warnings.push(error.message)}
+  const remaining=await outstanding(ctx,raw.run.hashes)
+  const state=await history(owned)
+  const incomplete=remaining.length||state.pending||state.active.size
+  const status=incomplete?'partial':verified?'restored':'restore-unverified'
+  const record={status,reason,restored,remaining,warnings,verified}
+  await writeNew(ctx.work,{['restore-'+randomUUID()+'.json']:json(record)})
+  return record
+}
+export async function applyVerified(ctx,pick,options={}){
+  return exclusive(ctx,async()=>{
+    try{return await writeBatches(ctx,pick,options)}
+    catch(error){
+      try{return await rollback(ctx,options,error.message)}
+      catch(problem){
+        return {status:'restore-unverified',reason:error.message,warnings:[problem.message],
+          remaining:await outstanding(ctx,Object.fromEntries(ctx.tree.editable.map(f=>[f,ctx.tree.hashes[f]])))}
+      }
+    }
+  })
+}
+export async function restoreAuto(work,options={}){
+  const root=await realpath(await directory(options.root||process.cwd()))
+  work=await realpath(await directory(work))
+  const scope=await readJSON(join(work,'scope.json'))
+  const qa=join(work,'qa'),plan=await readJSON(join(qa,'plan.json'))
+  const ctx={root,work,red:join(work,'redesign'),qa,plan,qaRoot:plan.check.origin?join(work,'build'):root,
+    toolchain:resolve(options.toolchain||root),driverRoot:resolve(options.driverRoot||root),servers:[],
+    access:{id:scope.id,close(){},async check(op){
+      ensure(op==='restore'&&options.write===true&&(!options.allowed||await options.allowed({op,root,id:scope.id})===true),
+        'Explicit recovery authorization required')
+    }}}
+  const raw=await redRun(ctx)
+  ensure(raw.run.automatic===scope.id&&scope.plan===digest(plan),'Mismatched recovery scope')
+  const state=await history(await undoContext(raw))
+  if(!options.write)return {status:'preview',active:[...state.active.keys()],pending:state.pending?.batch||null,
+    remaining:await outstanding(ctx,raw.run.hashes)}
+  await ctx.access.check('restore')
+  await releaseAbandoned(ctx)
+  try{
+    return await exclusive(ctx,async()=>{
+      if(await stat(join(ctx.qa,'mutation.lock')))await clearDeadLock(ctx.qa,true,serial(ctx))
+      return rollback(ctx,options)
+    })
+  }finally{await dispose(ctx)}
+}
