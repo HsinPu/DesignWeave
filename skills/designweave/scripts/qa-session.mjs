@@ -82,7 +82,7 @@ export async function sessionReviews(ctx,name,run){
   return pairs
 }
 export async function resultFor(ctx,item,{verifySource=false}={}){
-  ensure(item&&/^(baseline|control|round-[1-3])$/.test(item.name),'Unknown round')
+  ensure(item&&/^(baseline|control|option-[ABC]|round-[1-3])$/.test(item.name),'Unknown round')
   const root=item.name==='baseline'?ctx.root:join(ctx.dir,item.name,'site')
   const run=await loadRun(join(ctx.dir,item.name,'qa'),{expected:item.receipt,currentPlan:ctx.plan,
     root:verifySource?root:undefined})
@@ -99,18 +99,19 @@ export async function copyInputs(root,assets){
     try{await handle.writeFile(bytes)}finally{await handle.close()}
   }
 }
-export async function startSession(plan,dir,{root=process.cwd(),driverRoot=root}={}){
+export async function startSession(plan,dir,{root=process.cwd(),driverRoot=root,automatic}={}){
   validatePlan(plan)
   ensure(plan.data==='synthetic'&&policy(plan.mode).copy,'Session requires a copy-capable mode with synthetic data')
   root=await realpath(await directory(root))
   separate(root,dir)
   const initial=await snapshot(plan,root)
   const data={schemaVersion:1,id:randomUUID(),root:sha(root),plan:digest(plan),source:initial.id,
-    started:Date.now(),engine:await engine()}
+    started:automatic?.started??Date.now(),engine:await engine(),...automatic?{automatic:automatic.id}:{}}
   dir=await fresh(dir)
   await writeNew(dir,{'plan.json':json(plan),'session.json':json({...data,hash:digest(data)})})
   await directory(join(dir,'events'),true)
   return mutate(dir,{root,driverRoot},async ctx=>{
+    if(automatic)await charge(ctx,'redesign-reference',{screens:automatic.reference})
     const screens=allowance(plan)
     await charge(ctx,'baseline',{screens})
     const baseline=join(dir,'baseline','qa')

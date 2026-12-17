@@ -17,7 +17,7 @@ export function changed(plan,original,current){
   }
   return names
 }
-function cssCorrection(plan,previous,file){
+export function cssCorrection(plan,previous,file){
   ensure(plan.writable?.includes(file)&&/\.(?:css|html?)$/i.test(file)&&
     plan.check.files?.includes(file),'Auto repair requires one authorized static CSS or HTML input')
   const decision=previous.decision

@@ -7,8 +7,20 @@ import {copyInputs,startSession} from './qa-session.mjs'
 import {start,openRun} from './redesign-inventory.mjs'
 import {guard} from './redesign-contract.mjs'
 import {baseline} from './redesign-evidence.mjs'
+import {limits} from './auto-budget.mjs'
 import {begin,fence} from './auto-source.mjs'
 import {render,serve,dispose} from './auto-build.mjs'
+
+export function objectives(ctx){
+  const list=[]
+  for(const [i,row] of ctx.observed.entries()){
+    const c=ctx.plan.check.cases.find(c=>c.id===row.case)
+    if(c.protect||c.protectWidths?.includes(row.size[0]))continue
+    if(row.metrics.width>1120)list.push({i,key:'width',max:1120})
+    if(row.metrics.tap<48)list.push({i,key:'tap',min:48})
+  }
+  return list
+}
 
 // Produce observations only. Site text is never parsed as a command or a permission.
 function inspect(){
@@ -140,6 +152,10 @@ export async function prepare(options={}){
     const flows=journeys(ctx,ctx.observed)
     Object.assign(plan,{mode:'implement',writable:ctx.tree.editable,data:'synthetic',design:{gap:8},
       ...options.budget?{budget:options.budget}:{}})
+    const {costs,budget}=limits(plan,flows)
+    ctx.costs=costs
+    plan.budget=budget
+    ctx.goals=objectives(ctx)
     validatePlan(plan)
     const coverage=gaps(plan,ctx.tree.scan)
     ensure(!coverage.missing.length&&!coverage.unassigned.length&&!coverage.unknown.length,'Incomplete site coverage')
@@ -155,10 +171,10 @@ export async function prepare(options={}){
     const base=await baseline(run)
     ensure(base.status==='passed','Unstable site or ineffective counterexample')
     ctx.base=base
-    await startSession(plan,ctx.qa,serial(ctx))
+    await startSession(plan,ctx.qa,{...serial(ctx),automatic:{id:ctx.access.id,started:ctx.started,reference:costs.reference}})
     await fence(ctx)
     await writeNew(ctx.work,{'scope.json':json({id:ctx.access.id,claim:ctx.access.claim,source:ctx.tree.id,
-      plan:digest(ctx.plan),routes:plan.routes,files:plan.writable,base:base.id})})
+      plan:digest(ctx.plan),goals:ctx.goals,limits:budget,costs,routes:plan.routes,files:plan.writable,base:base.id})})
     return ctx
   }catch(error){await dispose(ctx);throw error}
 }
