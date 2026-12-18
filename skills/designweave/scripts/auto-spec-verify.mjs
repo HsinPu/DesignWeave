@@ -61,7 +61,7 @@ function readback(job,review,issues){
   }
   publicData(review)
   fields(review,'input source checks','readback')
-  ensure(review.input===job.scope.input&&review.source===job.trace.source,'Readback belongs to a different source')
+  ensure(review.input===job.scope.input&&review.source===(job.reviewSource||job.trace.source),'Readback belongs to a different source')
   ensure(Array.isArray(review.checks)&&new Set(review.checks.map(r=>r.id)).size===review.checks.length,'One review per acceptance')
   for(const r of review.checks){
     fields(r,'id verdict note','readback check')

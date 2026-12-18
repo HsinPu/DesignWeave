@@ -37,3 +37,13 @@ node .agents/skills/designweave/scripts/auto-spec.mjs intent '使用 DesignWeave
 執行 `review`（參數同 `draft`）在全新目錄建置並產生 `review.json`。逐一讀取 issues 的 code、target、expected、actual、evidence。以私人 facts 和 trace 對照來源。人工語意複讀由使用這個 Skill 的助手處理，每條驗收都要自己回查。只有腳本執行時，readback 保持未驗。
 
 瀏覽器只讀可信建置器核對過的八章，使用系統安裝的 Chrome、Chromium 或 Edge 和新的暫存設定檔。測試 320、390、768、1024、1440 px 明暗、鍵盤、跳轉、A4 列印與匯出。未安裝、權限受阻或少跑一項都要交代限制。明確不適用者另列依據，未知項保留在分母。產品測試狀態另列。
+
+## 逐條回查與修正
+
+讀完原始證據與候選再寫 `WORK/readback.json`。其中 `input` 和 `source` 由首次 draft 的輸出取得，checks 要涵蓋所有 AC。逐條回查原始行段、先後次序、未送出與空值、角色、條件、失敗及復原。`match` 代表來源支持這項預期。證據不足用 `unknown`，同一現況互斥用 `conflict`。不得整批宣告成功。
+
+```json
+{"input":"盤點識別","source":"初稿識別","checks":[{"id":"AC-01","verdict":"match","note":"E1 的原生啟用條件和詳情可見狀態相符。"}]}
+```
+
+用 `repair` 搭配與 draft 相同的專案、原句、資料檔與既有工作目錄，取得私人修正候選。每次嘗試先保留舊檔，只有具唯一依據的欄位可回復，之後重建、局部和全份複驗。沒有進展、新增問題、重複或到三輪就停止。讀 `repairs.json` 和 `review*.json`，報告未確認項。分冊的第二冊起在 draft 或 review 最後加 `--share 第一冊工作目錄`，使用同一份三輪預算。不要重起工作來規避上限。
