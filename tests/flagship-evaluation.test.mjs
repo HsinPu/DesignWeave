@@ -26,7 +26,8 @@ function setup(){
 test('Frozen candidate | preserve prior keywords and rule bodies under the new public title index',async()=>{
   const r=await verifyRuntime()
   const newFiles=Object.keys(successor.runtime).filter(k=>!Object.hasOwn(pinned.runtime,k)).sort()
-  assert.deepEqual(newFiles,['assets/extended-cases.json','scripts/extended-cases.mjs'])
+  assert.deepEqual(newFiles,['assets/extended-cases.json','scripts/extended-cases.mjs','scripts/spec-contract.mjs',
+    'scripts/spec-detail.mjs','scripts/spec-diagrams.mjs','scripts/spec-reference-style.mjs'])
   assert.equal(r.files,pinned.files+newFiles.length)
   assert.equal(r.candidate,'1.73.0')
   assert.equal(r.original,fingerprint)

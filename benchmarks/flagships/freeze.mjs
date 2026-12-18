@@ -12,7 +12,12 @@ export const revision=JSON.parse(await readFile(new URL('./revision.json',import
 export const releaseFingerprint=digest(JSON.stringify([pinned,seal,revision]))
 // New releases do not change the historical candidates or inherit a trial result.
 export const successor=JSON.parse(await readFile(new URL('../extended/runtime.json',import.meta.url)))
-const additions=['SKILL.md','assets/extended-cases.json','references/cases.md','scripts/extended-cases.mjs']
+const additions=['SKILL.md','assets/extended-cases.json','assets/spec-examples.json','references/cases.md',
+  'references/spec.md','scripts/extended-cases.mjs','scripts/spec-context.mjs',
+  'scripts/spec-contract.mjs','scripts/spec-detail.mjs','scripts/spec-diagrams.mjs',
+  'scripts/spec-gallery.mjs','scripts/spec-history.mjs','scripts/spec-layouts.mjs',
+  'scripts/spec-model.mjs','scripts/spec-reference-style.mjs','scripts/spec-render.mjs',
+  'scripts/spec-style.mjs','scripts/spec-view.mjs']
 const delta=['assets/flagship-cut.json','assets/flagship-index.json','assets/flagship-lock.json',
   'assets/flagship-pack.json','references/flagships.md','scripts/flagship-data.mjs',
   'scripts/flagship-root.mjs','scripts/flagships.mjs']

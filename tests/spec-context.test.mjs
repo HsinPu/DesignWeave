@@ -46,9 +46,9 @@ test('SP-07 uses both palette modes and matching swatches on screen, neutral pap
   t.after(()=>browser.close())
   const p=await browser.newPage({offline:true,viewport:{width:320,height:800}})
   await p.goto(pathToFileURL(index).href)
-  assert.equal(await p.locator('[data-count]').innerText(),'顯示 5 / 5 筆')
+  assert.equal(await p.locator('[data-count]').innerText(),'顯示 12 / 12 筆')
   await p.fill('[data-filter] input','no-such-condition')
-  assert.equal(await p.locator('[data-count]').innerText(),'顯示 0 / 5 筆')
+  assert.equal(await p.locator('[data-count]').innerText(),'顯示 0 / 12 筆')
   assert.ok(await p.getByText('Beacon・多機監控牆').isVisible())
   await p.click('[data-clear]')
   for(const mode of ['light','dark']){
@@ -61,7 +61,7 @@ test('SP-07 uses both palette modes and matching swatches on screen, neutral pap
     assert.deepEqual(actual,{color:bg,overflow:false,sample:bg})
     assert.equal(await p.locator('.theme-note:visible').count(),1)
     assert.ok(await p.locator('.theme-note.'+mode).isVisible())
-    assert.equal(await p.locator('[data-result="pending"]').count(),5)
+    assert.equal(await p.locator('[data-result="pending"]').count(),12)
     await p.click('[data-theme-switch]')
   }
   await p.click('[data-theme-switch]')

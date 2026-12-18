@@ -54,7 +54,10 @@ test('gallery loads live file previews and captured WebP in both sizes without r
     await p.click('[data-reset]')
     await p.fill('input','告警')
     assert.equal(await p.locator('article:visible').count(),1)
-    await p.locator('article:visible a').press('Enter')
+    const nav=p.locator('article:visible nav a')
+    assert.deepEqual(await nav.evaluateAll(els=>els.map(el=>el.getAttribute('href'))),
+      ['requirements','workflows','api','acceptance'].map(k=>'SP-07/'+k+'.html'))
+    await p.locator('article:visible a.case').press('Enter')
     await p.waitForURL('**/SP-07/index.html')
     await p.getByText('← 版型圖鑑').click()
     await p.waitForURL(pathToFileURL(index).href)

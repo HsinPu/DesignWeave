@@ -53,6 +53,10 @@
 
 [互動總覽](../planning/flagships/index.html)、[五站工作流程](../planning/flagships/products.html)、[Skill 架構](../planning/flagships/architecture.html)及[分期驗收](../planning/flagships/roadmap.html)另存為規劃文件。
 
+## 規格書的工程細節
+
+[從規格到交付的資訊密度](17-spec-detail.md)記錄 API 欄位、重送、錯誤、狀態圖、時序圖與密度的參考來源，並保留 1.81.0 離線範例的首屏量測方式。
+
 ## 如何解讀
 
 - 檢索重點為前端設計技能、設計文件、瀏覽器修復、無障礙、視覺回歸與技能評測。由公開搜尋找到候選，再回原儲存庫讀取對應檔案。以能解釋一項具體做法、可定位來源且能辨認授權範圍為優先。

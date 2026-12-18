@@ -53,11 +53,14 @@ test('eight independent layouts have navigable details, printable chapters and s
     await p.setViewportSize({width:1440,height:900})
     assert.ok((await p.pdf({format:'A4'})).length>6000)
     if(id==='SP-01'||id==='SP-04'){
-      await p.locator('[data-pick]').nth(1).focus()
+      const panel=p.locator('[data-prototype]').first()
+      assert.equal(await p.locator('[data-for]:visible').count(),s.requirements.length)
+      await panel.locator('[data-pick]').nth(1).focus()
       await p.keyboard.press('Enter')
-      assert.equal(await p.locator('[data-for]:visible').count(),1)
-      assert.match(await p.locator('[data-for]:visible').innerText(),/FR-02/)
-      await p.click('[data-all]')
+      assert.equal(await panel.locator('[data-for]:visible').count(),1)
+      assert.match(await panel.locator('[data-for]:visible').innerText(),/FR-02/)
+      assert.ok(await panel.locator('[data-for]:visible .inspection').isVisible())
+      await panel.locator('[data-all]').click()
       assert.equal(await p.locator('[data-for]:visible').count(),s.requirements.length)
     }else if(id==='SP-02'){
       assert.ok(await p.isDisabled('[data-export]'))
@@ -72,7 +75,7 @@ test('eight independent layouts have navigable details, printable chapters and s
       const [download]=await Promise.all([p.waitForEvent('download'),p.click('[data-export]')])
       const saved=validateSpec(parse(await readFile(await download.path())))
       assert.equal(saved.phase,'draft')
-      assert.equal(saved.version,'0.2.1')
+      assert.equal(saved.version,'0.3.1')
       assert.equal(saved.requirements[0].rule,change)
       assert.deepEqual(saved.requirements.slice(1),s.requirements.slice(1))
       assert.deepEqual(parse(await readFile(join(root,id,'data/spec.json'))),s)
@@ -87,7 +90,7 @@ test('eight independent layouts have navigable details, printable chapters and s
       assert.equal(await p.innerText('[data-current]'),'草稿')
     }else if(id==='SP-08'){
       await p.locator('.clauses nav a').last().click()
-      assert.ok(p.url().endsWith('#rule-FR-03'))
+      assert.ok(p.url().endsWith('#rule-FR-08'))
     }
   }
   for(const id of Object.keys(layouts)){

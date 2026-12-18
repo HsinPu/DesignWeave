@@ -73,7 +73,7 @@ function themeCSS(values){
  :root[data-theme] :focus-visible{outline-color:var(--ring)}
  :is(button,select,input,textarea,a.action){border-color:var(--control)}
  .rail nav a[aria-current],.pill.demo,.notice,.api .tag,.targets button[aria-pressed=true],.transitions [data-active=true]{color:var(--selected)}
- .primary,a.action.primary,.zone,[data-layout=SP-01] .spot,.transitions [data-active=true] b,[data-layout=SP-03] .proposal{background:var(--fill)}
+ .primary,a.action.primary,.zone,[data-layout=SP-01] .spot,[data-layout=SP-03] .proposal{background:var(--fill)}
  ::selection{background:var(--fill)}
  .badge.passed{color:var(--good);background:var(--passbg)}
  .badge.failed{background:var(--badbg)}

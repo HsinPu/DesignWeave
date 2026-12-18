@@ -2,6 +2,12 @@
 
 版本依 SemVer 管理。以下日期使用臺北時間，僅記錄本機版本，未上傳套件服務。
 
+## 1.82.0 · 2026-12-18
+
+- 擴充八份離線網頁規格書，補齊 17 個畫面、66 條需求、76 條狀態轉移、81 筆時序訊息、82 條驗收條件與 16 項量測門檻。每個案例均可切換狀態圖和時序圖，並從步驟查閱規則。
+- 28 個端點以同一份契約產生欄位、請求、成功與 107 個失敗情境和 OpenAPI 3.1 JSON。支援從流程或驗收直達指定錯誤。保留舊版文字格式，示範資料維持未執行。
+- 圖鑑新增章節捷徑。收緊頁首、表格和摘要，改善手機重排與列印，補充 Skill 撰寫方式、公開參考和離線操作測試。
+
 ## 1.81.0 · 2026-12-18
 
 - E5 makes all 81 workflow briefs, recovery steps and acceptance checks available to the installed Skill. A comparison viewer aligns the first screens and links to the full captures. The optional extended ZIP connects each original site and its interactive workflow. The original sites and flagship ZIPs retain their reviewed contents.

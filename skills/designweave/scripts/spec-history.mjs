@@ -10,8 +10,8 @@ const names={version:'版本',title:'名稱',summary:'摘要',theme:'明暗',lay
   requirements:'功能需求',acceptance:'驗收條件',screens:'畫面',flows:'流程',api:'API',milestones:'里程碑',
   architecture:'系統架構',entities:'資料欄位',changes:'修訂說明',palette:'色票',references:'案例參考',flagships:'旗艦案例與採用範圍',
   rule:'規則',priority:'優先度',screen:'畫面',region:'區域',milestone:'里程碑',basis:'依據',
-  given:'前提',when:'操作',then:'預期',test:'測試',notApplicable:'排除原因',status:'狀態',detail:'說明',
-  regions:'區域',steps:'步驟',method:'方法',path:'路徑',request:'請求',response:'回應',errors:'錯誤',reason:'理由'}
+  quality:'量測方法與門檻',error:'錯誤代碼',given:'前提',when:'操作',then:'預期',test:'測試',notApplicable:'排除原因',status:'狀態',detail:'說明',
+  regions:'區域',steps:'步驟',diagram:'狀態圖',sequence:'時序圖',contract:'介面契約',method:'方法',path:'路徑',request:'請求',response:'回應',errors:'錯誤',reason:'理由'}
 const collection=new Set(['requirements','acceptance','screens','flows','api','milestones','references'])
 const fields=(a,b)=>Object.keys({...a,...b}).filter(k=>digest([a[k]])!==digest([b[k]])).sort()
 const byId=items=>new Map((items||[]).map(row=>[row.id||row.caseId+':'+row.state,row]))

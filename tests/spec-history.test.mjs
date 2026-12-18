@@ -19,7 +19,7 @@ test('compare stable IDs and order, apply a draft, retain exact prior content an
   const {dir,source,base,meta,history,draft,log}=await setup(t)
   assert.equal((await readJSON(meta)).revisions,undefined)
   const next=structuredClone(base)
-  next.version='0.2.1'
+  next.version='0.3.1'
   next.title='<img src=x onerror=bad()>'
   next.requirements.reverse()
   next.requirements[0].priority='P2'
@@ -30,7 +30,7 @@ test('compare stable IDs and order, apply a draft, retain exact prior content an
   const diff=await main(['diff',source,draft])
   assert.deepEqual(diff.groups.acceptance,{added:['AC-20'],removed:['AC-02'],modified:[],reordered:false})
   assert.equal(diff.groups.requirements.reordered,true)
-  assert.deepEqual(diff.groups.requirements.modified.map(m=>m.id),['FR-05'])
+  assert.deepEqual(diff.groups.requirements.modified.map(m=>m.id),['FR-10'])
   assert.ok(diff.groups.requirements.modified[0].fields.includes('rule'))
   assert.deepEqual((await main(['update',dir,draft])).delta,diff)
   assert.equal((await readJSON(meta)).revisions,undefined)
@@ -38,7 +38,7 @@ test('compare stable IDs and order, apply a draft, retain exact prior content an
   const snap=join(history,(await readdir(history))[0])
   assert.deepEqual(await readJSON(snap),base)
   const html=await readFile(log,'utf8')
-  for(const key of ['版本比較','功能需求 · 排序','驗收條件 · 移除','AC-02','FR-05','AC-20'])assert.ok(html.includes(key))
+  for(const key of ['版本比較','功能需求 · 排序','驗收條件 · 移除','AC-02','FR-10','AC-20'])assert.ok(html.includes(key))
   await writeFile(source,JSON.stringify(next))
   await main(['build',dir])
   assert.deepEqual(await readFile(log,'utf8'),html)

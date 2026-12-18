@@ -24,8 +24,8 @@ node SKILL/scripts/spec.mjs check docs/spec
 | SP-02 | 分欄編寫 | 編寫需求並匯出草稿，原件維持不變 |
 | SP-03 | 產品提案、PRD | 閱讀對象、範圍、目標與里程碑 |
 | SP-04 | 元件規格 | 逐一核對元件區域、互動與限制 |
-| SP-05 | 狀態流程 | 沿事件檢查狀態變化 |
-| SP-06 | API 對照 | 展開請求、回應與例外說明 |
+| SP-05 | 狀態流程 | 模擬事件、比對轉移規則與服務時序 |
+| SP-06 | API 對照 | 核對欄位、切換回應並匯出結構化契約 |
 | SP-07 | 驗收追蹤，通用預設 | 搜尋條件、篩選結果、連回需求與實測紀錄 |
 | SP-08 | 編號條文 | 依固定識別碼閱讀及引用規則 |
 
@@ -46,7 +46,7 @@ node SKILL/scripts/spec.mjs create source.json docs/spec
 
 - `id` 為小寫英數及連字號的專案代號，字母開頭。`version` 為三段數字，`phase` 為 `draft`、`review` 或 `approved`。另有 `title`、`summary`、`owner?`、`theme`（light 或 dark）、`layout`。有明確核准依據才能使用 approved。
 - `audience`、`goals`、`exclusions`、`questions` 為文字清單。`architecture` 與 `entities` 每筆有 `title, detail`。`milestones` 每筆有 `id, title, status`，狀態用 planned、active 或 done。
-- `screens` 每筆有 `id, title, detail, regions`，區域為有序文字清單。`flows` 每筆有 `id, title, steps`，每一步有 `from, event, to`。`api` 每筆有 `id, title, method, path, request, response, errors`，請求和回應均用去識別的字串，不放金鑰。
+- `screens` 每筆有 `id, title, detail, regions`，區域為有序文字清單。`flows` 每筆有 `id, title, steps`，每一步有 `from, event, to`。`api` 每筆有 `id, title, method, path`，再選擇文字說明或下方的 `contract`。僅使用去識別資料，不放金鑰。
 - `requirements` 每筆有 `id, title, priority, rule, screen?, region?, milestone?, basis?`。優先度用 P0、P1、P2。`screen` 和 `milestone` 引用 ID，`region` 從 1 起算。`basis` 記錄依據及建議性質。若調整區域順序，請核對每筆標註。
 - `acceptance` 每筆有 `id, requirements, given, when, then, test?, notApplicable?`。需求 ID 清單可多選，排除要有理由且不得同時填測試。把前提、動作、可觀察結果寫成可重現的句子。`changes` 每筆有 `version, note`。
 - 各列 ID 全文件唯一，英文字母開頭，可接英數、底線、連字號，最多 52 字元。範例片段可合併到 `init` 的來源。
@@ -61,6 +61,52 @@ node SKILL/scripts/spec.mjs create source.json docs/spec
   ]
 }
 ```
+
+## 讓流程、服務與驗收能互相核對
+
+先從目標專案的路由、表單、服務定義、測試和實際需求找證據。請按工作需要查閱[原創案例](../assets/spec-examples.json)中一份相近的來源。可在記憶體篩選單一案例，避免讀入整份圖鑑。以下指令只顯示 SP-05 的一段流程。
+
+```sh
+node --input-type=module -e "import {readFile} from 'node:fs/promises'; console.log(JSON.stringify(JSON.parse(await readFile(process.argv[1],'utf8')).find(s=>s.layout==='SP-05').flows[0],null,2))" SKILL/assets/spec-examples.json
+```
+
+也可以用 `node SKILL/scripts/spec.mjs example SP-06 NEW-DIR` 開啟原始文件。SP-01 看部分退件與整單衝突，SP-02 看邀請截止，SP-03 看時間與容量，SP-04 看鍵盤及售罄。SP-05 看補件、核准和撤回競爭，SP-06 看游標、限流與撤權，SP-07 看過期取樣和交班，SP-08 看多欄錯誤與舊版衝突。借用描述方式。專案編號、數量、時間窗和權限均須有自己的依據。
+
+- 有狀態的功能先列正常路徑，再補實際存在的拒絕、取消、過期、重入、併發與復原。每步盡量補 `actor, guard, effect, requirements`，清楚寫出誰可操作、前提、資料異動和應保持的值。`api` 指向真實端點 ID，`error` 只能指向該端點的特定失敗代碼。純前端事件不必綁定服務。
+- `diagram` 是選用的二維狀態名稱陣列，最多 7 列、每列最多 5 格，空格用 `null`。每一個狀態恰放一次，從首步來源可走到所有節點。箭頭來自 `steps`，只連相鄰格，含斜角，每對節點合計至多兩條箭頭。用短標籤，詳細敘述留在轉移表。複雜流程依邊界拆開，不為了畫圖移除行為。
+- 有跨元件、跨角色或服務互動時另寫 `sequence`，含 `title, actors, messages`。2 到 6 位參與者，最多 36 筆訊息。每筆有 `from, to, label, kind`，使用 `call`、`reply` 或 `exception`。可加 `api`，例外可再加 `error`。分辨中斷未收到回應和服務明確拒絕。
+- `acceptance` 可選填 `api`、`error`，將反例直接連回處置。品質驗收用 `quality` 物件，含 `metric, procedure, target`。列出測量環境、重設和取樣方式、分母、缺值與臨界值。只填有依據的目標。實際執行仍需獨立證據。
+
+### 結構化 API
+
+取得可核對的契約才使用 `contract`。此格式支援相對路徑、JSON 成功本文、Bearer 或公開操作、帶業務錯誤代碼的 Problem Details。舊字串欄位 `request, response, errors` 仍可使用，兩種寫法不能混合在同一筆。對於不同的驗證方式、回應格式、巢狀結構或尚未確認的欄位，保留文字、標明資訊缺口並列入 `questions`。勿為了匯出而杜撰端點。
+
+- `auth` 用 `none` 或 `bearer`。`access` 列角色、資源範圍及限制，`retry` 區分可否重送、結果不明與版本衝突。`status` 支援 200、201 或 202。`requirements` 引用需求。`failures` 每筆有 400–599 的 `status`、端點內唯一的 `code`、`when` 及 `recover`，同狀態可有多個代碼。
+- `parameters` 的 `in` 用 `path, query, header, body`。範本路徑的每個參數都要列入且必要。僅 POST、PUT、PATCH 可有本文。`returns` 列成功本文欄位，不放 `in`。共同欄位是 `name, type, required, rule, example`。範例使用真正的 JSON 型別。`string, boolean, integer, number` 可設 `nullable`、`options`，數值可設含邊界的 `min, max`。`array` 改用 `fields` 描述物件列，限一層。
+- 下列節錄示意一個已知的查詢，依前面的 FR-01 示範。`api.html` 可切換狀態、複製內容和匯出 OpenAPI 3.1 JSON。只匯出結構化項目，不匯出實際主機、憑證或測試結果。不要把範例送到外部服務。
+
+```json
+{
+  "api": [{
+    "id": "API-01", "title": "查詢告警", "method": "GET", "path": "/alerts/{id}",
+    "contract": {
+      "auth": "bearer", "access": "所屬機房的值班員", "retry": "逾時可重讀同一編號。",
+      "status": 200, "requirements": ["FR-01"],
+      "parameters": [{"in":"path","name":"id","type":"string","required":true,"example":"I-204","rule":"通知編號。"}],
+      "returns": [
+        {"name":"read","type":"boolean","required":true,"example":false,"rule":"已讀與健康狀態互相獨立。"},
+        {"name":"health","type":"string","required":true,"example":"warning","rule":"最新取樣的健康狀態。"}
+      ],
+      "failures": [
+        {"status":401,"code":"LOGIN_REQUIRED","when":"登入已失效","recover":"重新登入後再查。"},
+        {"status":404,"code":"NOT_VISIBLE","when":"事件不存在或無權查看","recover":"清除該筆明細，重讀清單。"}
+      ]
+    }
+  }]
+}
+```
+
+交付前從條件點入端點和特定例外，核對範例值、欄位、單位、權限與時序是否一致。測試桌面並排、手機重排、鍵盤路徑與列印後的篩選還原。`check` 只檢查已支援的結構與檔案一致性，不能證明服務實際履約。
 
 ## 更新與參考
 

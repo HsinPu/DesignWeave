@@ -1,4 +1,6 @@
 // Version 1 is plain JSON. Only authored information belongs in a source document.
+import {validateDetail,ensure,fields,text} from './spec-detail.mjs'
+export {ensure,fields,text}
 import {createHash} from 'node:crypto'
 import {strictJSON,slug,version} from './color-core.mjs'
 
@@ -14,21 +16,13 @@ export const layouts={
 }
 export const sha=bytes=>createHash('sha256').update(bytes).digest('hex')
 export const json=value=>JSON.stringify(value,null,2)+'\n'
-export const ensure=(ok,message)=>{if(!ok)throw Error(message)}
+
 export const parse=bytes=>strictJSON(new TextDecoder('utf-8',{fatal:true}).decode(bytes))
 export const digest=value=>sha(JSON.stringify(value,(_,v)=>!v||typeof v!=='object'||Array.isArray(v)?v:
   Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]]))))
 export const isId=v=>typeof v==='string'&&/^[A-Za-z][A-Za-z0-9_-]{0,51}$/.test(v)
 export const testId=v=>isId(v)&&v===v.toLowerCase()
 const set=(values,where)=>ensure(values.length===new Set(values).size,where+' contains duplicate IDs')
-export function fields(obj,names,where){
-  ensure(obj&&typeof obj==='object'&&!Array.isArray(obj),where+' must be an object')
-  for(const k of Object.keys(obj))ensure(names.split(' ').includes(k),where+': unexpected field '+k)
-}
-export function text(value,name,max=4000){
-  ensure(typeof value==='string'&&value.trim()&&value.length<=max&&
-    !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value),name+' must be nonempty text (max '+max+')')
-}
 function list(data,name,max=250){
   ensure(Array.isArray(data)&&data.length<=max,name+' must be an array (max '+max+')')
   return data
@@ -70,16 +64,16 @@ export function validateSpec(s){
     text(r.detail,at+'.detail')
     list(r.regions,at+'.regions',24).forEach(v=>text(v,at+'.regions',240))
   })
-  rows('flows',labels+' steps',(r,at)=>{
+  rows('flows',labels+' steps diagram sequence',(r,at)=>{
     ensure(list(r.steps,at+'.steps',60).length,at+' needs steps')
     for(const step of r.steps){
-      fields(step,'from event to',at)
+      fields(step,'from event to actor guard effect api error requirements',at)
       for(const k of ['from','event','to'])text(step[k],at+'.'+k,360)
     }
   })
-  rows('api',labels+' method path request response errors',(r,at)=>{
+  rows('api',labels+' method path request response errors contract',(r,at)=>{
     oneOf(r.method,['GET','POST','PUT','PATCH','DELETE','HEAD','OPTIONS'],at+'.method')
-    for(const k of ['path','request','response','errors'])text(r[k],at+'.'+k)
+    for(const k of r.contract===undefined?['path','request','response','errors']:['path'])text(r[k],at+'.'+k)
   })
   const requirements=rows('requirements',labels+' priority rule screen region milestone basis',(r,at)=>{
     oneOf(r.priority,['P0','P1','P2'],r.id+'.priority')
@@ -89,7 +83,7 @@ export function validateSpec(s){
     if(r.screen!==undefined)oneOf(r.screen,screens,at+'.screen')
     if(r.region!==undefined)ensure(Number.isInteger(r.region)&&r.region>0&&r.region<=s.screens.find(v=>v.id===r.screen)?.regions.length,at+' invalid region')
   })
-  rows('acceptance','id requirements given when then test notApplicable',(a,at)=>{
+  rows('acceptance','id requirements given when then test notApplicable api error quality',(a,at)=>{
     ensure(list(a.requirements,at+'.requirements').length,a.id+' needs requirements')
     for(const id of a.requirements)ensure(requirements.includes(id),a.id+' unknown requirement '+id)
     set(a.requirements,a.id)
@@ -129,6 +123,7 @@ export function validateSpec(s){
     fields(s.palette,'id version','palette')
     ensure(slug(s.palette.id)&&version(s.palette.version),'Invalid palette')
   }
+  validateDetail(s)
   ensure(Buffer.byteLength(json(s))<=1024*1024,'Spec exceeds 1 MiB')
   return s
 }

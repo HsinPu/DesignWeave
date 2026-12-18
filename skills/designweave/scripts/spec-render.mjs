@@ -1,7 +1,11 @@
 import {readFile} from 'node:fs/promises'
 import {parse,json,ensure,validateSpec} from './spec-model.mjs'
-import {shell,pages,coreFiles,matrix,requirements,statusOf,panel,list,esc,empty,facts,anchor} from './spec-view.mjs'
+import {shell,pages,coreFiles,matrix,requirements,statusOf,panel,list,esc,empty,facts,anchor,trace} from './spec-view.mjs'
 import {layoutCSS,interact} from './spec-layouts.mjs'
+
+import {referenceCSS} from './spec-reference-style.mjs'
+import {api,contractBrowser} from './spec-contract.mjs'
+import {flows,sequences} from './spec-diagrams.mjs'
 
 export async function examples(){
   const items=parse(await readFile(new URL('../assets/spec-examples.json',import.meta.url)))
@@ -9,18 +13,34 @@ export async function examples(){
   return items
 }
 const stageLabels={planned:'待開始',active:'進行中',done:'已完成'}
-const stageList=s=>s.milestones.length?`<ol class="stages">${s.milestones.map(m=>`<li id="${m.id}"><span class="id">${m.id}</span><strong>${esc(m.title)}</strong><span class="pill">${stageLabels[m.status]}</span></li>`).join('')}</ol>`:empty('里程碑')
-const group=items=>items.length?items.map(v=>`<div><h3>${esc(v.title)}</h3><p class="copy">${esc(v.detail)}</p></div>`).join(''):empty('內容')
+const stageList=(s,links=false)=>s.milestones.length?`<ol class="stages">${s.milestones.map(m=>`<li id="${m.id}">${links?anchor('architecture',m.id):'<span class="id">'+m.id+'</span>'}<strong>${esc(m.title)}</strong><span class="pill">${stageLabels[m.status]}</span></li>`).join('')}</ol>`:empty('里程碑')
+const group=items=>items.length?`<dl class="responsibilities">${items.map((v,i)=>`<div>
+  <dt><span class="num">${String(i+1).padStart(2,'0')}</span>${esc(v.title)}</dt><dd>${esc(v.detail)}</dd></div>`).join('')}</dl>`:empty('內容')
+function controls(s){
+  const ops=s.api.filter(a=>a.contract),criteria=s.acceptance.filter(a=>a.quality)
+  const policy=ops.length?panel('存取範圍',`<div class="policies">${ops.map(a=>`<div>
+    ${anchor('api',a.id)}<strong>${esc(a.title)}</strong><span>${esc(a.contract.access)}</span></div>`).join('')}</div>`):''
+  const quality=criteria.length?panel('品質門檻',`<p class="muted">以下是驗收目標。執行狀態與證據請查閱各項驗收條件。</p>
+    <div class="quality">${criteria.map(({id,quality:q})=>`<div>
+      <strong>${anchor('acceptance',id)}　${esc(q.metric)}</strong><p>${esc(q.procedure)}</p>
+      <p><b>門檻</b>　${esc(q.target)}</p></div>`).join('')}</div>`):''
+  return policy+quality
+}
 function rowsOf(s,screen,id){
   return s.requirements.filter(r=>r.screen===screen).map(r=>
-    `<div class="callout" data-for="${id}-${r.region||0}">${r.region?'<span class="zone">'+String(r.region).padStart(2,'0')+'</span>':''}${anchor('requirements',r.id)}<h3>${esc(r.title)}</h3><p>${esc(r.rule)}</p></div>`).join('')
+    `<div class="callout" data-for="${id}-${r.region||0}">${r.region?'<span class="zone">'+String(r.region).padStart(2,'0')+'</span>':''}${anchor('requirements',r.id)}<h3>${esc(r.title)}</h3><p>${esc(r.rule)}</p><div class="chips trace">${s.acceptance.filter(a=>a.requirements.includes(r.id)).map(a=>anchor('acceptance',a.id)).join('')}</div>
+      <div class="inspection">${r.basis?'<p class="basis">'+esc(r.basis)+'</p>':''}
+      ${s.acceptance.filter(a=>a.requirements.includes(r.id)).map(a=>`<div>${anchor('acceptance',a.id)}<strong>${esc(a.when)}</strong>
+        <p>${esc(a.given)}</p><p>${esc(a.then)}</p></div>`).join('')}${trace(s,r)}</div></div>`).join('')
 }
 function screens(s,component=false){
   return s.screens.map((screen,i)=>{
     const id=screen.id
     const rows=screen.regions.map((label,j)=>{
       const key=id+'-'+(j+1)
-      return `<button type="button" data-pick="${key}" aria-pressed="false"><span class="spot">${component?'◇':String(j+1).padStart(2,'0')}</span><span>${esc(label)}</span></button>`
+      const rules=s.requirements.filter(r=>r.screen===id&&r.region===j+1)
+      const caption=rules.map(r=>r.title).join(' · ')
+      return `<button type="button" data-pick="${key}" aria-pressed="false"><span class="spot">${String(j+1).padStart(2,'0')}</span><span class="part">${esc(label)}${caption?'<small>'+esc(caption)+'</small>':''}</span></button>`
     }).join('')
     const notes=rowsOf(s,id,id)
     return `<article class="panel layout" data-prototype id="${id}">
@@ -45,31 +65,21 @@ function editor(s){
       <label>行為與限制<textarea rows="4" maxlength="4000" required data-field="rule"></textarea></label>
       <div class="actions"><button type="button" data-discard>還原此條</button><button type="button" class="primary" data-export>匯出草稿</button></div></div>
       <div class="sheet" aria-live="polite"><div class="row"><b class="id" data-out="id"></b><span class="pill" data-out="priority"></span></div>
-      <h2 data-out="title"></h2><p class="copy" data-out="rule"></p><div data-cross></div><p role="status" class="meta" data-dirty></p></div></div>
+      <h2 data-out="title"></h2><p class="copy" data-out="rule"></p><div data-cross></div>${s.requirements.map(r=>`<div data-trace="${r.id}" hidden>${r.basis?'<p class="basis">'+esc(r.basis)+'</p>':''}${trace(s,r)}</div>`).join('')}<p role="status" class="meta" data-dirty></p></div></div>
       <div data-edits></div><script type="application/json" data-doc>${source}</script></section>`
 }
 function proposal(s){
   return `<section class="proposal panel"><div class="kicker">PRODUCT BRIEF　/　01</div><h2>為誰解決問題</h2>${list(s.audience,'受眾')}
   <div class="grid"><div><h3>預期成果</h3>${list(s.goals,'目標')}</div><div><h3>排除範圍</h3>${list(s.exclusions,'範圍')}</div></div></section>
-  ${panel('交付節點',stageList(s))}${panel('待決議',list(s.questions,'待決問題'))}`
-}
-function flows(s){
-  return s.flows.map(flow=>`<article class="panel layout" data-flow id="${flow.id}"><div class="row">
-     <h2>${esc(flow.title)}</h2><button type="button" data-reset>從頭開始</button></div>
-     <div class="sim no-print"><span class="meta">目前狀態</span><strong data-current></strong><div data-actions class="actions"></div><p data-trail role="status"></p></div>
-     <div class="transitions" aria-label="狀態轉移圖">${flow.steps.map((step,i)=>`<div data-edge><span class="num">${String(i+1).padStart(2,'0')}</span>
-     <b>${esc(step.from)}</b><span class="edge"><span>${esc(step.event)}</span></span><strong>${esc(step.to)}</strong></div>`).join('')}</div></article>`).join('')||empty('狀態流程')
-}
-function api(s){
-  return s.api.map(a=>`<article class="panel api" id="${a.id}"><div class="inline"><span class="tag">${a.method}</span><code>${esc(a.path)}</code></div>
-    <h2>${esc(a.title)}</h2><div class="grid"><div><h3>請求範例</h3><pre>${esc(a.request)}</pre></div>
-    <div><h3>成功回應</h3><pre>${esc(a.response)}</pre></div></div><p class="notice">${esc(a.errors)}</p></article>`).join('')||empty('API')
+  <div class="grid briefing">${panel('交付節點',stageList(s,true))}${panel('待決議',list(s.questions,'待決問題')+
+    '<div class="chips">'+s.screens.map(q=>'<a href="interfaces.html#'+q.id+'">'+q.id+'　'+esc(q.title)+'</a>').join('')+'</div>')}</div>
+  ${panel('執行分工',group(s.architecture))}`
 }
 function clauses(s){
   if(!s.requirements.length)return empty('條文')
   return `<section class="panel clauses"><h2>條文索引</h2><nav class="chips" aria-label="條文索引">${s.requirements.map(r=>`<a class="action" href="#rule-${r.id}">${r.id}　${esc(r.title)}</a>`).join('')}</nav>
    ${s.requirements.map(r=>`<article id="rule-${r.id}"><a href="#rule-${r.id}" class="id">¶ ${r.id}</a>
-   <div><h3>${esc(r.title)}</h3><p class="copy">${esc(r.rule)}</p><div class="chips">${s.acceptance.filter(a=>a.requirements.includes(r.id)).map(a=>anchor('acceptance',a.id)).join(' ')}</div></div></article>`).join('')}</section>`
+   <div><h3>${esc(r.title)}</h3><p class="copy">${esc(r.rule)}</p>${trace(s,r)}</div></article>`).join('')}</section>`
 }
 function overview(s){
   return `<section class="grid">${panel('使用對象',list(s.audience,'對象'))}${panel('成功條件',list(s.goals,'目標'))}
@@ -85,14 +95,16 @@ export function renderSpec(s,{back=false,results=new Map(),evidence,context='',c
   const content={
     index:home[s.layout]()+context+(s.layout==='SP-03'?'':overview(s)),
     requirements:requirements(s),
-    architecture:panel('模組與責任',group(s.architecture))+panel('資料欄位',group(s.entities))+panel('里程碑',stageList(s)),
+    architecture:panel('模組與責任',group(s.architecture))+sequences(s)+panel('資料欄位',group(s.entities))+controls(s)+panel('里程碑',stageList(s)),
     interfaces:screens(s,s.layout==='SP-04')+context,
     workflows:flows(s),api:api(s),acceptance,
-    changelog:history+panel('修訂說明',s.changes.length?facts(s.changes.map(c=>[c.version,c.note])):empty('修訂說明'))
+    changelog:history+panel('修訂說明',s.changes.length?facts(s.changes.map(c=>[c.version,c.note])):empty('修訂說明'))+
+      '<section class="grid">'+panel('待確認事項',list(s.questions,'問題'))+panel('排除範圍',list(s.exclusions,'範圍'))+'</section>'
   }
   for(const key of Object.keys(pages))files[key+'.html']=shell({s,key,content:content[key],back})
   files['assets/spec.js']+=';('+interact.toString()+')()\n'
-  files['assets/spec.css']+=layoutCSS+colors
+  files['assets/spec.js']+=';('+contractBrowser.toString()+')()\n'
+  files['assets/spec.css']+=layoutCSS+referenceCSS+colors
   files['data/acceptance.json']=json(s.acceptance.map(a=>({...a,status:statusOf(a,results),result:results.get(a.id)||null})))
   return files
 }

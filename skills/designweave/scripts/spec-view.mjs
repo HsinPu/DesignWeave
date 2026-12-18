@@ -3,6 +3,9 @@ import {baseCSS} from './spec-style.mjs'
 
 export const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 export const anchor=(page,id)=>`<a class="id" href="${page}.html#${id}">${id}</a>`
+export const operationLink=ref=>ref.error?
+  `<a class="id problem-link" href="api.html#${ref.api}-${ref.error}">${ref.api} · ${ref.error}</a>`:
+  ref.api?anchor('api',ref.api):''
 export const empty=title=>`<p class="empty">尚未填寫${title}。</p>`
 export const list=(items,name)=>items.length?`<ul>${items.map(t=>'<li>'+esc(t)+'</li>').join('')}</ul>`:empty(name)
 export const panel=(title,content)=>`<section class="panel"><h2>${title}</h2>${content}</section>`
@@ -16,7 +19,7 @@ const copy=v=>'<p class="copy">'+esc(v)+'</p>'
 export function facts(items){
   return '<dl class="facts">'+items.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')+'</dl>'
 }
-export const requirementLinks=a=>a.requirements.map(id=>anchor('requirements',id)).join('　')
+export const requirementLinks=a=>a.requirements.map(id=>anchor('requirements',id)).join(' ')
 export function stats(s,results){
   const states=s.acceptance.map(a=>statusOf(a,results))
   const count=k=>states.filter(v=>v===k).length
@@ -30,33 +33,58 @@ export function matrix(s,results=new Map(),evidence=()=>''){
   const rows=s.acceptance.map(a=>{
     const status=statusOf(a,results)
     const expected=[['前提',a.given],['操作',a.when],['預期',a.then],['測試',a.test||'尚未對應自動測試']]
+    if(a.quality)expected.push(['品質指標',a.quality.metric],['量測方法',a.quality.procedure],['通過門檻',a.quality.target])
     if(a.notApplicable)expected.push(['排除原因',a.notApplicable])
     const labels=a.requirements.map(id=>s.requirements.find(r=>r.id===id).title)
     return `<details id="${a.id}" class="record" data-result="${status}">
-      <summary><span class="id">${a.id}</span><strong>${esc(a.when)}</strong><span class="links mono muted">${a.requirements.join(' · ')}</span>${badge(status)}</summary>
-      <div class="body"><div class="chips">${requirementLinks(a)}　${esc(labels.join('、'))}</div>${facts(expected)}${evidence(a,results.get(a.id))}</div></details>`
+      <summary><span class="id">${a.id}</span><strong>${esc(a.when)}</strong><span class="expect">${esc(a.then)}</span><span class="links mono muted">${a.requirements.join(' · ')}</span>${badge(status)}</summary>
+      <div class="body"><div class="chips">${requirementLinks(a)}　${esc(labels.join('、'))}${operationLink(a)}</div>${facts(expected)}${evidence(a,results.get(a.id))}</div></details>`
   }).join('\n')
   const unlinked=gaps(s)
   return `${stats(s,results)}<section data-filter>
   <div class="row"><h2>驗收條件</h2><span data-count role="status">共 ${s.acceptance.length} 筆</span></div>
   ${unlinked.length?'<p class="notice">缺少驗收條件　'+unlinked.map(id=>anchor('requirements',id)).join('　')+'</p>':''}
   ${!rows?empty('驗收條件'):`<div class="toolbar"><input type="search" aria-label="搜尋驗收條件" placeholder="搜尋編號、操作或預期結果"><select aria-label="驗收狀態"><option value="">所有狀態</option>${Object.entries(statuses).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><button type="button" data-expand>展開全部</button></div>
-  <div class="matrix"><div class="cols" aria-hidden="true"><span>編號</span><span>操作</span><span>需求</span><span>結果</span></div>${rows}</div>
+  <div class="matrix"><div class="cols" aria-hidden="true"><span>編號</span><span>操作</span><span>預期結果</span><span>需求</span><span>狀態</span></div>${rows}</div>
   <p class="empty" hidden>沒有符合的條件。<button type="button" data-clear>清除篩選</button></p>`}
   </section>`
 }
+export function trace(s,r){
+  const cases=s.acceptance.filter(a=>a.requirements.includes(r.id))
+  const api=s.api.filter(a=>a.contract?.requirements.includes(r.id))
+  const flows=s.flows.filter(f=>f.steps.some(e=>e.requirements?.includes(r.id)))
+  return `<div class="chips trace">
+    ${r.screen?anchor('interfaces',r.screen):''}${r.milestone?anchor('architecture',r.milestone):''}
+    ${flows.map(f=>anchor('workflows',f.id)).join('') }${api.map(a=>anchor('api',a.id)).join('')}
+    ${cases.length?cases.map(a=>anchor('acceptance',a.id)).join(''):'<span class="muted">缺少驗收條件</span>'}</div>`
+}
 export function requirements(s){
-  return s.requirements.map(r=>{
-    const related=s.acceptance.filter(a=>a.requirements.includes(r.id))
-    return `<article class="panel" id="${r.id}"><div class="row"><span class="id">${r.id}</span><span class="pill">${r.priority}</span></div>
-      <h2>${esc(r.title)}</h2>${copy(r.rule)}${r.basis?'<p class="muted">依據　'+esc(r.basis)+'</p>':''}
-      <div class="chips">${r.screen?anchor('interfaces',r.screen):''}${r.milestone?anchor('architecture',r.milestone):''}
-      ${related.length?related.map(a=>anchor('acceptance',a.id)).join(' '):'<span class="muted">缺少驗收條件</span>'}</div></article>`
-  }).join('')||empty('功能需求')
+  if(!s.requirements.length)return empty('功能需求')
+  const rows=s.requirements.map(r=>`<article class="spec-rule" id="${r.id}" data-priority="${r.priority}">
+    <div><a class="id" href="#${r.id}">${r.id}</a><span class="pill">${r.priority}</span><h2>${esc(r.title)}</h2></div>
+    <div>${copy(r.rule)}${r.basis?'<p class="basis">依據　'+esc(r.basis)+'</p>':''}</div>${trace(s,r)}</article>`).join('')
+  return `<section class="rule-book">
+    <div class="toolbar"><input type="search" aria-label="搜尋需求" placeholder="搜尋需求、理由、API 或驗收編號">
+    <select aria-label="優先順序"><option value="">所有優先順序</option>${['P0','P1','P2'].map(p=>'<option>'+p+'</option>').join('')}</select>
+    <span role="status" class="meta" data-total></span></div>
+    <div class="rule-head" aria-hidden="true"><span>編號 / 需求</span><span>行為、限制與決策依據</span><span>對應章節</span></div>
+    ${rows}<p class="empty" hidden>沒有符合的需求。<button type="button" data-reset-filter>清除篩選</button></p>
+  </section>`
 }
 export function shell({s,key,content,back=false,heading,lead}){
   const home=key==='index'
   const label=home?layouts[s.layout][0]:pages[key]
+  const size={requirements:s.requirements.length,architecture:s.architecture.length,interfaces:s.screens.length,
+    workflows:s.flows.length,api:s.api.length,acceptance:s.acceptance.length,changelog:s.changes.length}
+  const leads={
+    requirements:'按需求編號對照畫面、流程、端點與驗收。每條規則都可個別引用。',
+    architecture:'模組分工、呼叫順序與資料約束。里程碑列出各階段交付範圍。',
+    interfaces:'點選畫面區域查看規則與驗收條件，選「全部規則」可還原清單。',
+    workflows:'選擇事件模擬路徑。轉移表保留每一條分支，模擬不會變更業務資料。',
+    api:'請求與回應皆為文件範例。本頁離線運作，所有操作均不連線至服務。',
+    acceptance:'依需求、情境或結果篩選。展開條件可查看前提、操作、預期結果與測試依據。',
+    changelog:'對照各版本的異動範圍與待確認事項。'
+  }
   return `<!doctype html>
 <html lang="zh-Hant-TW" data-theme="${s.theme}" data-layout="${s.layout}">
 <head>
@@ -72,11 +100,11 @@ export function shell({s,key,content,back=false,heading,lead}){
 <aside class="rail"><a class="brand" href="index.html">${logo}DesignWeave</a>
 <button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
 <div class="project"><strong>${esc(s.title)}</strong><small>v${s.version}　/　${phase[s.phase]}</small></div>
-<nav id="sections" aria-label="規格章節">${Object.entries(pages).map(([id,title],i)=>`<a href="${id}.html"${id===key?' aria-current="page"':''}><span class="num">0${i+1}</span>${title}</a>`).join('')}</nav>
+<nav id="sections" aria-label="規格章節">${Object.entries(pages).map(([id,title],i)=>`<a href="${id}.html"${size[id]===undefined?'':' data-size="'+size[id]+'"'}${id===key?' aria-current="page"':''}><span class="num">0${i+1}</span>${title}</a>`).join('')}</nav>
 <footer>${back?'<a href="../index.html">← 版型圖鑑</a>':''}<a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
-<main id="main"><div class="top"><span class="inline">${s.example?'<span class="pill demo">示例資料</span>':''}${esc(s.id)}　/　${label}</span>
+<main id="main"><div class="top"><span class="inline">${s.example?'<span class="pill demo">示例資料</span>':''}<span class="mono">${s.layout}</span><span class="crumb">${esc(home?label:s.title)}</span></span>
 <div class="actions"><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
-<header class="hero"><div class="kicker">${s.layout}　/　${label}</div><h1>${esc(heading||(home?s.title:pages[key]))}</h1><p class="lead">${esc(lead||s.summary)}</p></header>
+<header class="hero"><h1>${esc(heading||(home?s.title:pages[key]))}</h1><p class="lead">${esc(lead||leads[key]||s.summary)}</p></header>
 ${content}
 <footer class="tail row"><span class="meta">${s.owner?esc(s.owner)+'　·　':''}${esc(s.title)}　v${s.version}</span><a href="#top">回頁首 ↑</a></footer>
 </main></body></html>\n`
@@ -96,6 +124,31 @@ export function browser(){
   })
   document.querySelector('[data-print]').onclick=()=>window.print()
   document.querySelector('[data-theme-switch]').onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light'}
+  const book=document.querySelector('.rule-book')
+  if(book){
+    const search=book.querySelector('input'),priority=book.querySelector('select')
+    const rows=[...book.querySelectorAll('article')]
+    function apply(){
+      const q=search.value.trim().toLowerCase()
+      for(const row of rows)row.hidden=!row.textContent.toLowerCase().includes(q)||!!priority.value&&row.dataset.priority!==priority.value
+      const n=rows.filter(row=>!row.hidden).length
+      book.querySelector('[data-total]').textContent='顯示 '+n+' / '+rows.length+' 條'
+      book.querySelector('.empty').hidden=!!n
+    }
+    const reset=()=>{search.value=priority.value='';apply()}
+    search.oninput=priority.onchange=apply
+    book.querySelector('[data-reset-filter]').onclick=()=>{reset();search.focus()}
+    addEventListener('hashchange',()=>{
+      const row=document.getElementById(location.hash.slice(1))
+      if(row?.matches('.spec-rule[hidden]')){reset();row.scrollIntoView()}
+    })
+    addEventListener('beforeprint',()=>{
+      for(const row of rows)row.hidden=false
+      book.querySelector('.empty').hidden=true
+    })
+    addEventListener('afterprint',apply)
+    apply()
+  }
   const area=document.querySelector('[data-filter]')
   const filters=area?.querySelector('input')
   const records=[...document.querySelectorAll('[data-filter] details[data-result]')]

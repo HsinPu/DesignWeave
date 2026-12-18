@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>依照讀者的工作選版型 · DesignWeave 網頁規格書</title>
-<meta name="description" content="從驗收追蹤開始。使用相同的資料結構，每個版型都有自己的閱讀重點和範例。">
+<meta name="description" content="八個案例均有八個章節。從畫面和行為找需求，循狀態與時序查端點，再以驗收條件檢查成功、失敗和復原。">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="layouts.css">
 </head>
@@ -22,7 +22,7 @@
 <a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
 </aside>
 <main id="main">
-<header><div class="meta"><span>03 / 04　WEB SPEC</span><time datetime="2026-12-15">2026.12.15</time></div>
+<header><div class="meta"><span>03 / 04　WEB SPEC</span><time datetime="2026-12-18">2026.12.18</time></div>
 <h1>依照讀者的工作選版型</h1>
 <p class="intro">從驗收追蹤開始。使用相同的資料結構，每個版型都有自己的閱讀重點和範例。</p>
 <div class="status"><b>S0–S9 · 已實作</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a> <a href="../redesign/index.html">既有網站重構 →</a> <a href="../qa/index.html">設計品質檢查</a> <a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a></div></header>
@@ -31,21 +31,27 @@
 <a href="#examples">示例與實測</a></nav></details>
 <section id="catalog">
 <h2><span>03.1</span>閱讀與編寫情境</h2>
-<table><thead><tr><th scope="col">版型</th><th scope="col">主要畫面</th><th scope="col">案例焦點</th></tr></thead><tbody><tr><th scope="row">SP-07 驗收追蹤</th><td data-label="主要畫面">需求、條件、結果和證據。</td><td data-label="案例焦點">多主機監控與事件確認。</td></tr>
-<tr><th scope="row">SP-01 原型標註</th><td data-label="主要畫面">對照原型區塊與規格條文。</td><td data-label="案例焦點">業務頁面的操作與例外。</td></tr>
-<tr><th scope="row">SP-02 分欄編寫</th><td data-label="主要畫面">編輯文字，同步預覽，匯出草稿。</td><td data-label="案例焦點">核對需求修改和識別碼。</td></tr>
-<tr><th scope="row">SP-03 產品提案</th><td data-label="主要畫面">問題、目的、範圍、衡量與時程。</td><td data-label="案例焦點">產品使用者和待決問題。</td></tr>
-<tr><th scope="row">SP-04 元件規格</th><td data-label="主要畫面">元件、狀態、視覺角色與操作方式。</td><td data-label="案例焦點">狀態切換與鍵盤。</td></tr>
-<tr><th scope="row">SP-05 狀態流程</th><td data-label="主要畫面">事件、分支條件及結果。</td><td data-label="案例焦點">主流程和例外路徑。</td></tr>
-<tr><th scope="row">SP-06 API 對照</th><td data-label="主要畫面">方法、路徑、請求與回應。</td><td data-label="案例焦點">前端操作和錯誤處理。</td></tr>
-<tr><th scope="row">SP-08 編號條文</th><td data-label="主要畫面">錨點、引用與修訂。</td><td data-label="案例焦點">長期引用與查找。</td></tr></tbody></table>
+<table><thead><tr><th scope="col">版型</th><th scope="col">主要畫面</th><th scope="col">案例焦點</th></tr></thead><tbody><tr><th scope="row">SP-07 驗收追蹤</th><td data-label="主要畫面">需求、條件、結果和證據。</td><td data-label="案例焦點">多機房告警、取樣過期、錯誤改派與交班稽核。</td></tr>
+<tr><th scope="row">SP-01 原型標註</th><td data-label="主要畫面">對照原型區塊與規格條文。</td><td data-label="案例焦點">部分退件、同單衝突與倉庫分批點收。</td></tr>
+<tr><th scope="row">SP-02 分欄編寫</th><td data-label="主要畫面">編輯文字，同步預覽，匯出草稿。</td><td data-label="案例焦點">工作坊候補、四小時邀請截止與背景同步。</td></tr>
+<tr><th scope="row">SP-03 產品提案</th><td data-label="主要畫面">問題、目的、範圍、衡量與時程。</td><td data-label="案例焦點">午餐庫存、領餐時段與等候中位數。</td></tr>
+<tr><th scope="row">SP-04 元件規格</th><td data-label="主要畫面">元件、狀態、視覺角色與操作方式。</td><td data-label="案例焦點">票價更新、鍵盤移動與售罄後的焦點。</td></tr>
+<tr><th scope="row">SP-05 狀態流程</th><td data-label="主要畫面">互動狀態圖、服務時序及角色與條件對照。</td><td data-label="案例焦點">請假補件、撤回競爭、核准重送與扣假復原。</td></tr>
+<tr><th scope="row">SP-06 API 對照</th><td data-label="主要畫面">參數表、狀態切換、重試指引與 OpenAPI 3.1 匯出。</td><td data-label="案例焦點">素材分頁、游標失效、限流和授權撤銷。</td></tr>
+<tr><th scope="row">SP-08 編號條文</th><td data-label="主要畫面">錨點、引用與修訂。</td><td data-label="案例焦點">多欄驗證、地址衝突與錯誤回饋中的隱私。</td></tr></tbody></table>
 </section>
 <section id="devices">
 <h2><span>03.2</span>不同螢幕的閱讀方式</h2>
-<p>桌面並列關聯資訊，窄版改為單欄閱讀。鍵盤可移到欄位與詳細條件。列印保留條文、預期值與實際結果，隱藏互動按鈕。顏色搭配文字標記。</p>
+<p>桌面將欄位與請求、回應並排。手機把橫向流程改為直向，保留同一組編號與放大操作。狀態圖中的每個編號可跳到規則。時序圖用文字、箭頭與實虛線區分呼叫、回應及例外，窄版逐筆列出雙方。列印展開兩張圖、全部回應和驗收條件，返回時還原畫面。</p>
 </section>
 <section id="examples">
 <h2><span>03.3</span>示例與實測</h2>
+<p>1.82.0 的八案共含 17 個畫面、66 條需求、76 條狀態轉移、81 筆時序訊息、28 個端點和 82 條驗收。16 項量測門檻是案例設定。參考<a href="../../research/17-spec-detail.md">公開規格與資訊密度研究</a>。</p>
+<ol>
+<li>開啟 SP-05，從草稿提交，選缺少證明再補齊。核准和撤回各走一遍，檢查哪些步驟改變額度。</li>
+<li>開啟 SP-03 的操作流程，選時序圖中的 <code>SLOT_FULL</code>。對照相同狀態碼下的 <code>MEAL_SHORT</code>，確認前端各要保留哪些輸入。</li>
+<li>開啟 SP-06 的 API 對照，選 429，核對等待秒數並下載 OpenAPI。SP-07 的 AC-06 則可直接查到交班版本衝突。</li>
+</ol>
 <p>下方為八份原創範例的首頁截圖。點選可看原尺寸。從原始碼根目錄執行以下命令，在新資料夾中開啟 <code>index.html</code> 即可試用搜尋、編輯和各章節。</p>
 <pre>node skills/designweave/scripts/spec.mjs gallery spec-library</pre>
 <p>若要分送含截圖的離線圖鑑，從原始碼執行 <code>npm run build:specs</code>，再以 <code>npm run check:specs</code> 核對。解壓獨立圖鑑包即可使用。</p>

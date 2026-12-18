@@ -4,7 +4,7 @@
 
 DesignWeave is a frontend design skill for coding assistants. Use it to redesign existing sites, write offline HTML specs, build interfaces within your design system, reproduce interaction bugs, check for regressions, review an interface without editing it, and maintain project rules in `DESIGN.md`.
 
-**1.81.0** · [MIT](LICENSE) · [Changelog](CHANGELOG.md) · [Research](docs/research/README.md) · [Architecture](docs/planning/index.html) · [Case library](docs/planning/cases/index.html) · [Color system](docs/planning/colors/index.html) · [Full-site color plan](docs/planning/site-colors/index.html) · [Coverage by site](docs/planning/site-colors/coverage.html) · [Web spec plan](docs/planning/spec/index.html) · [Existing-site redesign](docs/planning/redesign/index.html) · [Design QA](docs/planning/qa/index.html) · [Automatic redesign](docs/planning/auto-redesign/index.html) · [Flagship guide](docs/planning/flagships/index.html)
+**1.82.0** · [MIT](LICENSE) · [Changelog](CHANGELOG.md) · [Research](docs/research/README.md) · [Architecture](docs/planning/index.html) · [Case library](docs/planning/cases/index.html) · [Color system](docs/planning/colors/index.html) · [Full-site color plan](docs/planning/site-colors/index.html) · [Coverage by site](docs/planning/site-colors/coverage.html) · [Web spec plan](docs/planning/spec/index.html) · [Existing-site redesign](docs/planning/redesign/index.html) · [Design QA](docs/planning/qa/index.html) · [Automatic redesign](docs/planning/auto-redesign/index.html) · [Flagship guide](docs/planning/flagships/index.html)
 
 [Install the skill](#quick-start) · [Redesign a site](#redesign-an-existing-site) · [Web specs](#web-specs) · [Browse the sites](#browse-the-sites) · [Search offline](#find-design-cases-offline) · [Build and test](#development-and-verification)
 
@@ -115,9 +115,13 @@ See the [workflow and example inputs](skills/designweave/references/redesign.md)
 
 After installation, try this prompt with [the spec workflow](skills/designweave/references/spec.md).
 
-> $designweave Write an offline HTML spec for our server dashboard. Cover acknowledging one alert without changing host health. Include screen rules, the user flow and testable acceptance criteria. Leave open questions visible. Only write the spec.
+> $designweave Write an offline HTML spec for our server dashboard. Cover acknowledging one alert without changing host health. Include screen rules, state transitions, service sequence, documented API fields, failure recovery and testable acceptance criteria. Leave open questions visible. Only write the spec.
 
 Explore eight original, offline examples. Each has eight linked chapters, from requirements and screen annotations to test conditions and revisions. [See every layout](docs/planning/spec/layouts.html) or compare the [desktop](docs/planning/spec/previews/SP-07-desktop.webp) and [mobile](docs/planning/spec/previews/SP-07-mobile.webp) views of SP-07.
+
+The [eight examples](skills/designweave/assets/spec-examples.json) include 66 requirements, 76 state transitions, 28 API operations and 82 acceptance scenarios. Start with **SP-05** to follow a leave request through resubmission and approval. In **SP-03**, open the sequence diagram and follow `SLOT_FULL` to see why a different 409 response needs a different recovery. In **SP-06**, select an error example or download the OpenAPI 3.1 JSON. **SP-07** connects an assignment conflict to its rule and acceptance scenario.
+
+The gallery and diagrams run offline. The 16 quality targets describe how to measure outcomes. Example results start pending. The export includes only structured operations. Legacy text entries stay readable. [Research and design references](docs/research/17-spec-detail.md) explain these choices.
 
 Run from the repository root with Node.js 22+. In an installed project replace `skills/designweave` with `.agents/skills/designweave`. Choose new output directories and open the generated `index.html` locally. Add `--screenshots` to `gallery` to capture WebP previews using your project's Playwright and Chromium. The default uses live local previews.
 
@@ -159,7 +163,7 @@ Open `beacon-spec/acceptance.html#AC-01` for before and after images. Match each
 
 Choose a site and a palette independently. There are **12 color families with 10 palettes each**, all in light and dark modes. Compare the same colors on monitoring, login and video editing layouts. Full-site previews cover **81 sites**, including navigation, content and controls. Photos, video frames and user-selected artwork colors keep their original appearance. Print uses the original site styles.
 
-1. Extract `DesignWeave-1.81.0-colors.zip`. Keep the files and the `sites/` directory together and open `index.html` in a browser. You can use it without installing the skill or starting a server. To work from source, [build the color gallery](#build-the-color-gallery).
+1. Extract `DesignWeave-1.82.0-colors.zip`. Keep the files and the `sites/` directory together and open `index.html` in a browser. You can use it without installing the skill or starting a server. To work from source, [build the color gallery](#build-the-color-gallery).
 2. Search for `#1C5144` or 海松綠. Choose 近似 for nearby colors. Pick a site and open a palette card to switch between original, light and dark. On desktop, compare the original snapshot with the interactive preview on the right.
 3. Open 色票與匯出 to inspect the roles, copy hex codes, create a brand-color draft or download CSS, JSON and DTCG color files. Incompatible locks leave the last valid preview in place and disable downloads.
 4. From the site gallery (網站風格), use 選配色 under a site to open its preview. The originals stay separate. Only use fictional data in the demos.
@@ -170,7 +174,7 @@ Try asking `$designweave` to compare dark palettes for a server fleet, keep the 
 
 [Open the gallery](examples/index.html) · [Compare interaction states](#browse-and-install-the-full-case-pack) · [Development and verification](#development-and-verification)
 
-Explore **81 sites and workspaces across 10 collections and 382 page views**. Version 1.10.0 added five examples to each of the eight original collections and introduced five monitoring dashboards and five login pages. Open `examples/index.html` locally or extract `DesignWeave-1.81.0-sites.zip` and open the top-level `index.html`. No server or skill installation is required. The screenshots below also work on GitHub.
+Explore **81 sites and workspaces across 10 collections and 382 page views**. Version 1.10.0 added five examples to each of the eight original collections and introduced five monitoring dashboards and five login pages. Open `examples/index.html` locally or extract `DesignWeave-1.82.0-sites.zip` and open the top-level `index.html`. No server or skill installation is required. The screenshots below also work on GitHub.
 
 | [Server monitoring · Beacon](examples/beacon/index.html) | [Login · Cove](examples/cove/index.html) |
 | --- | --- |
@@ -352,7 +356,7 @@ The forest lodge lets you select rooms, check availability and plan breakfast, t
 
 ## Quick start
 
-Extract `DesignWeave-1.81.0-skill.zip` and place the entire `designweave` directory under `.agents/skills/` in the target project. Confirm that `.agents/skills/designweave/SKILL.md` exists. Avoid overwriting a directory with the same name. If you copy the skill by hand, keep your own backup and remove the copy manually.
+Extract `DesignWeave-1.82.0-skill.zip` and place the entire `designweave` directory under `.agents/skills/` in the target project. Confirm that `.agents/skills/designweave/SKILL.md` exists. Avoid overwriting a directory with the same name. If you copy the skill by hand, keep your own backup and remove the copy manually.
 
 Reload your host or start a new conversation. Choose a prompt below. For a project with several sites, the automatic request can end with a relative subdirectory such as `./frontend`. Text instructions work without npm. The actions available depend on your host’s tools and permissions.
 
@@ -370,7 +374,7 @@ With a coding assistant that can write project files, the skill alone is enough 
 
 ## Manage installation from source
 
-For managed upgrades and rollback, use this repository or `DesignWeave-1.81.0-source.zip`. Run these commands from the source root, substituting an existing project directory. The installer requires Node.js 22 or later and no extra packages.
+For managed upgrades and rollback, use this repository or `DesignWeave-1.82.0-source.zip`. Run these commands from the source root, substituting an existing project directory. The installer requires Node.js 22 or later and no extra packages.
 
 ```sh
 node tools/install.mjs install "../my-project"
@@ -572,7 +576,7 @@ python tools/release.py --verify
 
 The `dist/` directory receives the skill, sites and source ZIPs with `SHA256SUMS.txt`. Compare checksum files after rebuilding from the same sources. In Windows PowerShell use `Get-FileHash -Algorithm SHA256 -Path .\dist\*.zip`.
 
-The optional `dist/DesignWeave-1.81.0-extended.zip` contains the 81 original sites, advanced workflows and both galleries. Compare the adjacent `.zip.sha256` file with a trusted copy, extract the entire ZIP, then open `index.html`. Only this edition adds links from the original sites back to the advanced workflows. Building uses Python 3.10 or later. Browser checks require the Playwright setup above.
+The optional `dist/DesignWeave-1.82.0-extended.zip` contains the 81 original sites, advanced workflows and both galleries. Compare the adjacent `.zip.sha256` file with a trusted copy, extract the entire ZIP, then open `index.html`. Only this edition adds links from the original sites back to the advanced workflows. Building uses Python 3.10 or later. Browser checks require the Playwright setup above.
 
 ```sh
 npm run check:extended
@@ -594,11 +598,11 @@ npm run check:flagship-delivery
 npm run test:flagship-rebuild
 ```
 
-Extract `dist/DesignWeave-1.81.0-flagships.zip` into a fresh folder. Check its `.zip.sha256` against a trusted copy. From the source root, run `node skills/designweave/scripts/flagships.mjs --verify-gallery "../flagships"` with the actual extracted folder, then open `flagships/index.html`. Keep the entire folder together. Remove a withdrawn gallery from use even after rollback. To replay the viewport and focus checks, run `npm run test:flagship-focus -- "../flagships"`. The [delivery check](benchmarks/flagships/README.md) inspects stored evidence. Add `-- --require-publication` to require an independent trial on this release with a newly sealed task set. It currently exits with code 2.
+Extract `dist/DesignWeave-1.82.0-flagships.zip` into a fresh folder. Check its `.zip.sha256` against a trusted copy. From the source root, run `node skills/designweave/scripts/flagships.mjs --verify-gallery "../flagships"` with the actual extracted folder, then open `flagships/index.html`. Keep the entire folder together. Remove a withdrawn gallery from use even after rollback. To replay the viewport and focus checks, run `npm run test:flagship-focus -- "../flagships"`. The [delivery check](benchmarks/flagships/README.md) inspects stored evidence. Add `-- --require-publication` to require an independent trial on this release with a newly sealed task set. It currently exits with code 2.
 
-Use `npm run build:specs` and `npm run check:specs` for the optional `dist/DesignWeave-1.81.0-specs.zip` and its separate `.zip.sha256` file. The packager uses Node.js and Python with the 16 reviewed images in the source tree. Extract the entire archive and open `index.html`. No server, browser driver or installation is needed for reading.
+Use `npm run build:specs` and `npm run check:specs` for the optional `dist/DesignWeave-1.82.0-specs.zip` and its separate `.zip.sha256` file. The packager uses Node.js and Python with the 16 reviewed images in the source tree. Extract the entire archive and open `index.html`. No server, browser driver or installation is needed for reading.
 
-For the optional color gallery, prepare the [color dependencies](#build-the-color-gallery) and the three standard ZIPs first. The color archive has a separate `DesignWeave-1.81.0-colors.sha256`. Its `verification.json` lists the verified state combinations and native mode exclusions.
+For the optional color gallery, prepare the [color dependencies](#build-the-color-gallery) and the three standard ZIPs first. The color archive has a separate `DesignWeave-1.82.0-colors.sha256`. Its `verification.json` lists the verified state combinations and native mode exclusions.
 
 ```sh
 npm run build:color-preview

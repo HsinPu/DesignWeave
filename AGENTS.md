@@ -23,6 +23,7 @@
 - 分開標示來源陳述、提案與實測。研究記錄查閱日期、原始連結和授權範圍，GitHub 檔案優先固定提交。不得從文件缺漏推論功能不存在。
 - 查閱網頁規格書時，標明連結指向作者截圖、可操作示例、編輯器或原始碼。分開記錄示意條件、測試關聯與實際結果。引用本機測點時附案例、版本、狀態和重現步驟，說明另外做的對照與原有測試的差別。
 - 規格書從 `skills/designweave/references/spec.md` 與 `scripts/spec.mjs` 進入。來源為 `data/spec.json`，生成物、舊來源及實測紀錄分開管理。更新後跑 `node --test tests/spec*.test.mjs` 和 `npm run check:host`，區分安裝發現、明示載入及實際撰寫試用。實測檔與產品私有資料不得加入 Skill。
+- 規格書的結構化端點、狀態圖、時序圖和品質門檻由同份來源產生。維護時用 `tests/spec-detail.test.mjs` 核對圖表編號、錯誤代碼、舊格式、匯出內容、列印還原和離線導覽。調整範例數量時同步兩版 README、版型頁及測試。
 - 更動規格書首頁、樣式或互動後，用 `node skills/designweave/scripts/spec.mjs gallery NEW-DIR --screenshots` 在新目錄拍攝八例。先檢視桌機與手機，再以 `python tools/spec_package.py --review NEW-DIR` 比對 `tools/spec-previews.json`。同步核准的清單和 `docs/planning/spec/previews/`，不自動改寫參考圖。三個標準 ZIP 之外用 `npm run build:specs`、`npm run check:specs` 查驗離線圖鑑。
 - UI 工作先檢查 DESIGN.md 並依實際介面維護。規劃介面的樣式不限制未來產品風格。HTML 檢查窄版、桌面、鍵盤、列印與相對連結。
 - 實質程式變更遵守專案版本規則，預設採 SemVer。純文件不升版。提交前檢查連結、`git diff --cached --check` 與提交範圍，只提交本次變更，不自動推送。後續 Git commit 的標題與內文均使用英文。

@@ -2,7 +2,7 @@
   {
     "schemaVersion": 1,
     "id": "parcel",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "layout": "SP-01",
     "title": "拾件 · 退貨工作台",
     "summary": "客服人員查核訂單、退貨品項及理由，在同一頁建立退件。庫存和退款必須等倉庫驗收。",
@@ -24,18 +24,34 @@
     ],
     "architecture": [
       {
-        "title": "訂單卡片",
-        "detail": "查出原始交易，再逐行填入退件數量。"
+        "title": "交易查詢",
+        "detail": "以門市和訂單號定位訂單，僅傳可讀訂單的簽收日、品項與已占用數量。換單時清除舊選取與退貨原因。"
       },
       {
-        "title": "退件服務",
-        "detail": "依本次可退數量再次檢查，返回單據編號。"
+        "title": "退件登記",
+        "detail": "以訂單明細行為鎖定單位。可退量取簽收量減去已驗收件與在途保留件。核對明細版本、建立退件及保留件數一次提交。"
+      },
+      {
+        "title": "倉庫回報",
+        "detail": "等倉庫核對實物。驗收通過的件數從在途轉已退，拒收的件數釋回。退款與入庫交由下游處理，本畫面只讀狀態。"
+      },
+      {
+        "title": "客服追查",
+        "detail": "以退件號查回原品項與理由。清單依建立時間倒序。逾時重送需取得既有退件號，不另占用數量。"
       }
     ],
     "entities": [
       {
-        "title": "ReturnLine",
-        "detail": "orderId、itemId、quantity、reason、可退上限。"
+        "title": "OrderLine",
+        "detail": "以 orderId 和 lineId 唯一識別。即使同一商品分兩個價格，仍是兩筆明細。revision 在保留量異動時增加。"
+      },
+      {
+        "title": "Return",
+        "detail": "returnId 例如 RT-330。保存門市、原單、理由、建立人及建立時間。待驗收時沒有退款結論。"
+      },
+      {
+        "title": "ReturnItem",
+        "detail": "鍵為退件號及明細行。quantity 必須大於 0。accepted 加 rejected 不得大於申請量，未點收部分持續保留。"
       }
     ],
     "milestones": [
@@ -59,52 +75,560 @@
       {
         "id": "UI-01",
         "title": "退件登記",
-        "detail": "查出原始交易，再逐行填入退件數量。",
+        "detail": "先核對單號及簽收狀態，再逐行選擇。同品號的不同價格列各自計算。",
         "regions": [
-          "訂單 #TW-1048 · 已簽收",
+          "訂單 TW-1048 · 已簽收",
           "陶製濾杯 × 2 · 可退 1 件",
-          "退貨原因 · 外觀破損",
-          "送出退件申請"
+          "原因 · 外觀破損",
+          "建立退件"
+        ]
+      },
+      {
+        "id": "UI-02",
+        "title": "退件追查",
+        "detail": "保留原單與退件號。窄螢幕把申請量和剩餘量排在同一品項下。",
+        "regions": [
+          "數量已更新",
+          "結果待確認",
+          "倉庫點收",
+          "門市權限"
         ]
       }
     ],
     "flows": [
       {
         "id": "FL-01",
-        "title": "登記退件",
+        "title": "登記退件與倉庫回報",
+        "diagram": [
+          [
+            "待查詢",
+            "已載入",
+            "待提交",
+            "等待驗收"
+          ],
+          [
+            null,
+            "重新核對",
+            "結果不明",
+            "已點收"
+          ]
+        ],
         "steps": [
           {
             "from": "待查詢",
-            "event": "輸入訂單號",
-            "to": "已載入"
+            "event": "查核原單",
+            "to": "已載入",
+            "actor": "客服",
+            "guard": "已簽收且可讀",
+            "effect": "顯示各行可退數。",
+            "requirements": [
+              "FR-01",
+              "FR-08"
+            ],
+            "api": "API-02"
           },
           {
             "from": "已載入",
-            "event": "填入品項與理由",
-            "to": "待提交"
+            "event": "選品項",
+            "to": "待提交",
+            "actor": "客服",
+            "guard": "數量和原因齊全",
+            "effect": "顯示合併後的明細。",
+            "requirements": [
+              "FR-02",
+              "FR-03"
+            ]
           },
           {
             "from": "待提交",
-            "event": "庫存異動",
-            "to": "重新確認數量"
+            "event": "可退量異動",
+            "to": "重新核對",
+            "actor": "退件服務",
+            "guard": "明細版本已變",
+            "effect": "回滾全部占用，標出衝突行。",
+            "requirements": [
+              "FR-05"
+            ],
+            "api": "API-01",
+            "error": "LINE_CHANGED"
+          },
+          {
+            "from": "重新核對",
+            "event": "讀回上限",
+            "to": "已載入",
+            "actor": "客服",
+            "guard": "同一筆訂單",
+            "effect": "更新額度，保留理由。",
+            "requirements": [
+              "FR-03",
+              "FR-05"
+            ],
+            "api": "API-02"
           },
           {
             "from": "待提交",
-            "event": "建立成功",
-            "to": "等待倉庫驗收"
+            "event": "提交成功",
+            "to": "等待驗收",
+            "actor": "退件服務",
+            "guard": "整單原子寫入成功",
+            "effect": "顯示退件號，不退款。",
+            "requirements": [
+              "FR-04"
+            ],
+            "api": "API-01"
+          },
+          {
+            "from": "待提交",
+            "event": "連線逾時",
+            "to": "結果不明",
+            "actor": "客服端",
+            "guard": "無法確認結果",
+            "effect": "凍結原鍵與內容。",
+            "requirements": [
+              "FR-06"
+            ],
+            "api": "API-01"
+          },
+          {
+            "from": "結果不明",
+            "event": "查回退件",
+            "to": "等待驗收",
+            "actor": "客服",
+            "guard": "同鍵重送",
+            "effect": "回填同一張退件。",
+            "requirements": [
+              "FR-06"
+            ],
+            "api": "API-01"
+          },
+          {
+            "from": "等待驗收",
+            "event": "點收完成",
+            "to": "已點收",
+            "actor": "倉庫",
+            "guard": "沒有未處理件數",
+            "effect": "讀回已收與拒收量。",
+            "requirements": [
+              "FR-07"
+            ],
+            "api": "API-03"
           }
-        ]
+        ],
+        "sequence": {
+          "title": "兩位客服同時申請最後一件",
+          "actors": [
+            "客服",
+            "登記頁",
+            "退件服務",
+            "訂單明細"
+          ],
+          "messages": [
+            {
+              "from": "客服",
+              "to": "登記頁",
+              "label": "查 TW-1048",
+              "kind": "call"
+            },
+            {
+              "from": "登記頁",
+              "to": "退件服務",
+              "label": "要求可退量",
+              "kind": "call",
+              "api": "API-02"
+            },
+            {
+              "from": "退件服務",
+              "to": "登記頁",
+              "label": "L1 可退 1 件，第 6 版",
+              "kind": "reply"
+            },
+            {
+              "from": "客服",
+              "to": "登記頁",
+              "label": "確認退 1 件",
+              "kind": "call"
+            },
+            {
+              "from": "登記頁",
+              "to": "退件服務",
+              "label": "帶入第 6 版",
+              "kind": "call",
+              "api": "API-01"
+            },
+            {
+              "from": "退件服務",
+              "to": "訂單明細",
+              "label": "鎖定行並讀回保留量",
+              "kind": "call"
+            },
+            {
+              "from": "訂單明細",
+              "to": "退件服務",
+              "label": "另一人已保留，現在是第 7 版",
+              "kind": "exception"
+            },
+            {
+              "from": "退件服務",
+              "to": "登記頁",
+              "label": "409，整筆不建立",
+              "kind": "exception",
+              "api": "API-01",
+              "error": "LINE_CHANGED"
+            },
+            {
+              "from": "登記頁",
+              "to": "客服",
+              "label": "保留理由，請重新核對",
+              "kind": "reply"
+            }
+          ]
+        }
       }
     ],
     "api": [
       {
         "id": "API-01",
-        "title": "建立退件",
         "method": "POST",
         "path": "/returns",
-        "request": "{\"orderId\":\"TW-1048\",\"quantity\":1,\"reason\":\"外觀破損\"}",
-        "response": "201 · {\"returnId\":\"RT-330\"}",
-        "errors": "409 · 同筆商品已退件，請重新核對。"
+        "title": "建立同一訂單的退件",
+        "contract": {
+          "auth": "bearer",
+          "access": "可受理該門市訂單的客服",
+          "retry": "同鍵重送可查回原單號。內容變動需重新核對並換鍵。",
+          "status": 201,
+          "parameters": [
+            {
+              "name": "Idempotency-Key",
+              "required": true,
+              "type": "string",
+              "rule": "本次操作唯一。原路徑、同一帳號和相同內容可在 24 小時內重送，沿用第一次成功結果。",
+              "example": "TW1048-06-R1",
+              "in": "header"
+            },
+            {
+              "name": "orderId",
+              "required": true,
+              "type": "string",
+              "rule": "已簽收的原訂單。",
+              "example": "TW-1048",
+              "in": "body"
+            },
+            {
+              "name": "reason",
+              "required": true,
+              "type": "string",
+              "rule": "去除前後空白後 1–200 字。",
+              "example": "外觀破損",
+              "in": "body"
+            },
+            {
+              "name": "lines",
+              "type": "array",
+              "required": true,
+              "rule": "1–20 行，同一 lineId 不可重複。",
+              "fields": [
+                {
+                  "name": "lineId",
+                  "required": true,
+                  "type": "string",
+                  "rule": "該單的明細行。",
+                  "example": "L1"
+                },
+                {
+                  "name": "quantity",
+                  "required": true,
+                  "type": "integer",
+                  "rule": "不得超出即時可退數。",
+                  "example": 1,
+                  "min": 1
+                },
+                {
+                  "name": "revision",
+                  "required": true,
+                  "type": "integer",
+                  "rule": "前次核對的行版本。",
+                  "example": 6,
+                  "min": 1
+                }
+              ],
+              "in": "body"
+            }
+          ],
+          "returns": [
+            {
+              "name": "returnId",
+              "required": true,
+              "type": "string",
+              "rule": "唯一退件號。",
+              "example": "RT-330"
+            },
+            {
+              "name": "state",
+              "required": true,
+              "type": "string",
+              "rule": "等候倉庫點收。",
+              "example": "awaiting"
+            },
+            {
+              "name": "reserved",
+              "required": true,
+              "type": "integer",
+              "rule": "本次合計占用件數。",
+              "example": 1
+            }
+          ],
+          "failures": [
+            {
+              "status": 409,
+              "code": "LINE_CHANGED",
+              "when": "部分行版本改變",
+              "recover": "重讀全單可退量後由客服確認。"
+            },
+            {
+              "status": 422,
+              "code": "INVALID_RETURN",
+              "when": "原因空白或行數、數量不符",
+              "recover": "逐行標示，移到第一個錯誤。"
+            },
+            {
+              "status": 409,
+              "code": "KEY_REUSED",
+              "when": "使用同一鍵送出不同內容",
+              "recover": "先查原結果。若確實要新增一筆操作，重新確認並換鍵。"
+            },
+            {
+              "status": 403,
+              "code": "STORE_DENIED",
+              "when": "無此門市受理權限",
+              "recover": "清除客戶及退件資料，回到可用門市。"
+            },
+            {
+              "status": 401,
+              "code": "SIGN_IN_REQUIRED",
+              "when": "缺少有效登入憑證",
+              "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+            }
+          ],
+          "requirements": [
+            "FR-02",
+            "FR-03",
+            "FR-04",
+            "FR-05",
+            "FR-06"
+          ]
+        }
+      },
+      {
+        "id": "API-02",
+        "method": "GET",
+        "path": "/orders/{orderId}/returnable",
+        "title": "可退件數與明細版本",
+        "contract": {
+          "auth": "bearer",
+          "access": "所屬門市客服",
+          "retry": "可重讀最新狀態，只接受目前訂單的回覆。",
+          "status": 200,
+          "parameters": [
+            {
+              "name": "orderId",
+              "required": true,
+              "type": "string",
+              "rule": "完整訂單代碼。",
+              "example": "TW-1048",
+              "in": "path"
+            }
+          ],
+          "returns": [
+            {
+              "name": "signed",
+              "required": true,
+              "type": "boolean",
+              "rule": "簽收前不得建立退件。",
+              "example": true
+            },
+            {
+              "name": "lines",
+              "type": "array",
+              "required": true,
+              "rule": "同品項不同交易行分列。",
+              "fields": [
+                {
+                  "name": "lineId",
+                  "required": true,
+                  "type": "string",
+                  "rule": "穩定行鍵。",
+                  "example": "L1"
+                },
+                {
+                  "name": "received",
+                  "required": true,
+                  "type": "integer",
+                  "rule": "簽收量。",
+                  "example": 2
+                },
+                {
+                  "name": "reserved",
+                  "required": true,
+                  "type": "integer",
+                  "rule": "已受理未點收。",
+                  "example": 1
+                },
+                {
+                  "name": "accepted",
+                  "required": true,
+                  "type": "integer",
+                  "rule": "已驗收退件。",
+                  "example": 0
+                },
+                {
+                  "name": "available",
+                  "required": true,
+                  "type": "integer",
+                  "rule": "尚可申請件數。",
+                  "example": 1,
+                  "min": 0
+                },
+                {
+                  "name": "revision",
+                  "required": true,
+                  "type": "integer",
+                  "rule": "保留量異動即更新。",
+                  "example": 6
+                }
+              ]
+            }
+          ],
+          "failures": [
+            {
+              "status": 403,
+              "code": "STORE_DENIED",
+              "when": "不屬於可讀門市",
+              "recover": "清空舊單。"
+            },
+            {
+              "status": 404,
+              "code": "UNKNOWN_ORDER",
+              "when": "查無原單",
+              "recover": "保留查詢文字供修正。"
+            },
+            {
+              "status": 401,
+              "code": "SIGN_IN_REQUIRED",
+              "when": "缺少有效登入憑證",
+              "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+            }
+          ],
+          "requirements": [
+            "FR-01",
+            "FR-02",
+            "FR-05",
+            "FR-08"
+          ]
+        }
+      },
+      {
+        "id": "API-03",
+        "method": "GET",
+        "path": "/returns/{id}",
+        "title": "讀取倉庫點收結果",
+        "contract": {
+          "auth": "bearer",
+          "access": "原門市客服或指定倉庫",
+          "retry": "重新查詢不會觸發點收或退款。",
+          "status": 200,
+          "parameters": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string",
+              "rule": "退件號。",
+              "example": "RT-330",
+              "in": "path"
+            }
+          ],
+          "returns": [
+            {
+              "name": "state",
+              "required": true,
+              "type": "string",
+              "rule": "直至所有行點收完成。",
+              "example": "awaiting",
+              "options": [
+                "awaiting",
+                "partial",
+                "inspected"
+              ]
+            },
+            {
+              "name": "lines",
+              "type": "array",
+              "required": true,
+              "rule": "逐行對照申請量。",
+              "fields": [
+                {
+                  "name": "lineId",
+                  "required": true,
+                  "type": "string",
+                  "rule": "原交易行。",
+                  "example": "L1"
+                },
+                {
+                  "name": "requested",
+                  "required": true,
+                  "type": "integer",
+                  "rule": "申請總件數。",
+                  "example": 1
+                },
+                {
+                  "name": "accepted",
+                  "required": true,
+                  "type": "integer",
+                  "rule": "已收。",
+                  "example": 0
+                },
+                {
+                  "name": "rejected",
+                  "required": true,
+                  "type": "integer",
+                  "rule": "拒收。",
+                  "example": 0
+                },
+                {
+                  "name": "remaining",
+                  "required": true,
+                  "type": "integer",
+                  "rule": "未點收。",
+                  "example": 1
+                }
+              ]
+            }
+          ],
+          "failures": [
+            {
+              "status": 404,
+              "code": "UNKNOWN_RETURN",
+              "when": "查無退件或不屬於可見門市",
+              "recover": "回到原單重新核對。"
+            },
+            {
+              "status": 503,
+              "code": "WAREHOUSE_OFFLINE",
+              "when": "無法讀取點收狀態",
+              "recover": "保留單號，顯示上次同步時間。"
+            },
+            {
+              "status": 401,
+              "code": "SIGN_IN_REQUIRED",
+              "when": "缺少有效登入憑證",
+              "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+            }
+          ],
+          "requirements": [
+            "FR-04",
+            "FR-07",
+            "FR-08"
+          ]
+        }
       }
     ],
     "requirements": [
@@ -112,16 +636,18 @@
         "id": "FR-01",
         "title": "只顯示本筆交易",
         "priority": "P0",
-        "rule": "訂單號與簽收狀態固定在品項前。",
+        "rule": "顯示門市、訂單號與簽收狀態。換單時先清除前筆明細，舊請求晚到不得恢復已選項目。",
+        "basis": "兩筆訂單可能包含同一商品。",
         "screen": "UI-01",
         "region": 1,
-        "milestone": "M1"
+        "milestone": "M0"
       },
       {
         "id": "FR-02",
         "title": "限制可退數量",
         "priority": "P0",
-        "rule": "輸入不可大於剩餘可退件數。",
+        "rule": "可退量等於已簽收減在途及已驗收件數。數量須為整數且介於 1 與可退量之間。為零時停用。",
+        "basis": "避免已申請的件數重複占用。",
         "screen": "UI-01",
         "region": 2,
         "milestone": "M1"
@@ -130,7 +656,8 @@
         "id": "FR-03",
         "title": "保留理由",
         "priority": "P1",
-        "rule": "數量變動後仍保留客服填入的說明。",
+        "rule": "去除前後空白，原因必填 1 到 200 字。同一單重新核對上限時保留原因，換單時清除。",
+        "basis": "客服可能已記錄外觀瑕疵。",
         "screen": "UI-01",
         "region": 3,
         "milestone": "M1"
@@ -139,8 +666,49 @@
         "id": "FR-04",
         "title": "等待倉庫驗收",
         "priority": "P0",
-        "rule": "建立成功只顯示退件號，不得標為退款成功。",
+        "rule": "全部明細合法才可送出。成功顯示退件號與待驗收，不增加可售庫存，不宣告已退款。",
+        "basis": "建立退件與收到實品分屬兩個階段。",
         "screen": "UI-01",
+        "region": 4,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-05",
+        "title": "同步退件衝突",
+        "priority": "P0",
+        "rule": "若一行版本或數量已變，整筆拒絕。標示衝突行及新上限，保留其他行與理由，重新確認後換鍵送出。",
+        "basis": "多位客服可同時處理同筆訂單。",
+        "screen": "UI-02",
+        "region": 1,
+        "milestone": "M2"
+      },
+      {
+        "id": "FR-06",
+        "title": "結果不明",
+        "priority": "P0",
+        "rule": "回應逾時先鎖住原內容。只讓同一人以同一鍵查回結果，成功後回填原退件號。",
+        "basis": "無法從網路錯誤推論交易失敗。",
+        "screen": "UI-02",
+        "region": 2,
+        "milestone": "M2"
+      },
+      {
+        "id": "FR-07",
+        "title": "部分點收",
+        "priority": "P1",
+        "rule": "逐行顯示已收、拒收與未點收。全部點收完成前維持進行中，拒收量才能釋回可退額度。",
+        "basis": "不能以其中一件的結果結束整張退件。",
+        "screen": "UI-02",
+        "region": 3,
+        "milestone": "M2"
+      },
+      {
+        "id": "FR-08",
+        "title": "門市隔離",
+        "priority": "P0",
+        "rule": "無權門市不顯示品項、收件資訊或理由。切出門市即清除先前交易明細。",
+        "basis": "門市客服只需讀取自己可處理的訂單。",
+        "screen": "UI-02",
         "region": 4,
         "milestone": "M2"
       }
@@ -151,39 +719,118 @@
         "requirements": [
           "FR-01"
         ],
-        "given": "已簽收訂單可查。",
-        "when": "輸入 TW-1048。",
-        "then": "只顯示此單及簽收狀態。"
+        "given": "TW-1048 的回應先延遲。",
+        "when": "改查 TW-1051，讓舊單最後回來。",
+        "then": "只列 TW-1051，原單未選取，無舊原因。",
+        "api": "API-02"
       },
       {
         "id": "AC-02",
         "requirements": [
           "FR-02"
         ],
-        "given": "買兩件且已退一件。",
-        "when": "輸入 2。",
-        "then": "顯示上限為 1 並阻擋送出。"
+        "given": "濾杯簽收 2 件，在途 1 件。",
+        "when": "輸入 2 後修正為 1。",
+        "then": "先標出上限 1 並禁止提交，改正後可以核對。",
+        "api": "API-02"
       },
       {
         "id": "AC-03",
         "requirements": [
           "FR-03"
         ],
-        "given": "已填破損理由。",
-        "when": "改動數量。",
-        "then": "理由仍在原欄位。"
+        "given": "原因為「外觀破損」，同單數量已更新。",
+        "when": "刷新可退量。",
+        "then": "保留理由文字，焦點回到需要調整的行。",
+        "api": "API-02"
       },
       {
         "id": "AC-04",
         "requirements": [
           "FR-04"
         ],
-        "given": "可退一件。",
-        "when": "送出。",
-        "then": "取得 RT-330，狀態等待驗收。"
+        "given": "L1 數量 1 且原因完整。",
+        "when": "確認送出。",
+        "then": "取得 RT-330，顯示待驗收，可售庫存和退款金額不變。",
+        "api": "API-01"
+      },
+      {
+        "id": "AC-05",
+        "requirements": [
+          "FR-05"
+        ],
+        "given": "同單 L1、L2 已選，另一位客服先保留了 L2。",
+        "when": "送出兩行。",
+        "then": "整筆 409，L1 不產生退件，L2 顯示新額度。",
+        "api": "API-01",
+        "error": "LINE_CHANGED",
+        "quality": {
+          "metric": "同行競爭",
+          "procedure": "以可退 1 件的 L2 建立兩筆獨立申請，讓兩位客服同時送出。失敗方還有未衝突的 L1。重設後做 20 輪。",
+          "target": "每輪僅一筆成功。另一筆為 409，敗方 L1 保留量為 0，不出現負庫存。"
+        }
+      },
+      {
+        "id": "AC-06",
+        "requirements": [
+          "FR-06"
+        ],
+        "given": "第一次已建立 RT-330 但瀏覽器未收到結果。",
+        "when": "同鍵按重試兩次。",
+        "then": "僅看見 RT-330，明細只保留 1 件。",
+        "api": "API-01",
+        "quality": {
+          "metric": "重送一致性",
+          "procedure": "固定帳號、訂單、內容與操作鍵，丟棄第一次成功回應。在 24 小時內重送 10 次，比對每張回單和在途件數。",
+          "target": "11 次送達共用一個退件號，只有 1 件在途。"
+        }
+      },
+      {
+        "id": "AC-07",
+        "requirements": [
+          "FR-07"
+        ],
+        "given": "另一筆退件共 3 件。",
+        "when": "倉庫先收 1 件、拒 1 件。",
+        "then": "顯示未點收 1，僅釋回 1，退件仍在進行中。",
+        "api": "API-03"
+      },
+      {
+        "id": "AC-08",
+        "requirements": [
+          "FR-08"
+        ],
+        "given": "客服只屬於台北店。",
+        "when": "改查其他門市的退件號。",
+        "then": "回覆不可讀，列表與詳情均無原購買人資料。",
+        "api": "API-03",
+        "error": "UNKNOWN_RETURN"
+      },
+      {
+        "id": "AC-09",
+        "requirements": [
+          "FR-02",
+          "FR-04"
+        ],
+        "given": "品項只可退 1 件。",
+        "when": "分別試 0、0.5、1 與空白。",
+        "then": "僅整數 1 可送出。非法值不呼叫建立端點。"
+      },
+      {
+        "id": "AC-10",
+        "requirements": [
+          "FR-03"
+        ],
+        "given": "原因輸入兩個空白。",
+        "when": "按建立退件。",
+        "then": "不建立退件，游標移到原因欄，可讀到輸入長度說明。"
       }
     ],
     "changes": [
+      {
+        "version": "0.3.0",
+        "note": "補上多行原子提交、同鍵重送和部分點收。分離在途保留與退款。"
+      },
       {
         "version": "0.2.0",
         "note": "補上部分退件與已退數量的限制。"
@@ -192,12 +839,13 @@
         "version": "0.1.0",
         "note": "整理「退件登記」的使用情境與範圍。"
       }
-    ]
+    ],
+    "owner": "售後服務組 · 客服與倉儲"
   },
   {
     "schemaVersion": 1,
     "id": "moss",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "layout": "SP-02",
     "title": "苔光 · 工作坊候補",
     "summary": "課程額滿時，學員可以排入候補。名額釋出後依序通知，學員有四小時決定是否接受。",
@@ -215,22 +863,38 @@
       "自動扣款"
     ],
     "questions": [
-      "夜間通知是否延長保留期？"
+      "若營運另開夜間延長方案，哪些場次適用？本版統一保留四小時。"
     ],
     "architecture": [
       {
         "title": "場次頁",
-        "detail": "先讀取座位及候補狀態，再選擇登記或退出。"
+        "detail": "使用伺服器時間估算倒數。回到背景分頁、裝置喚醒或網路恢復時，先同步場次，再開放決定。"
       },
       {
-        "title": "通知清單",
-        "detail": "每次釋出只通知隊首，逾時才輪到下一位。"
+        "title": "候補隊列",
+        "detail": "同一學員、同一場次只保留一筆有效順位。先按加入時間，再依隊列序號。取消座位後原子保留首位，不能同時發給兩人。"
+      },
+      {
+        "title": "通知與期限",
+        "detail": "建立站內通知的提交時間即保留起點。信件僅為提醒，投遞遲延不改變到期時間。接受與逾時共用席位鎖。"
+      },
+      {
+        "title": "逾時處理",
+        "detail": "背景工作每分鐘處理逾期項。即使尚未清理，接受端仍需核對實際截止。交給下一位時建立新的保留識別碼。"
       }
     ],
     "entities": [
       {
-        "title": "Waitlist",
-        "detail": "場次、順序、保留期限及接受時間。"
+        "title": "WaitEntry",
+        "detail": "(sessionId, memberId) 限一筆等待中或已邀請資料。position 為當前可讀順位，離隊後為 null。"
+      },
+      {
+        "title": "Offer",
+        "detail": "offerId 指向一筆隊列和一個名額。expiresAt 等於 issuedAt 加四小時。有效區間含起點，不含終點。"
+      },
+      {
+        "title": "Enrollment",
+        "detail": "場次和學員的正式報名唯一。保留碼被消耗後只能讀到同一張報名單，不能重用。"
       }
     ],
     "milestones": [
@@ -253,80 +917,673 @@
     "screens": [
       {
         "id": "UI-01",
-        "title": "候補管理",
-        "detail": "先讀取座位及候補狀態，再選擇登記或退出。",
+        "title": "場次與候補",
+        "detail": "場次名稱、剩餘名額、本人順位及取消操作相鄰。讀屏只播報順位異動。",
         "regions": [
           "週末木作 · 額滿",
           "加入候補",
-          "確認遞補"
+          "接受期限 · 14:00",
+          "離開隊列"
+        ]
+      },
+      {
+        "id": "UI-02",
+        "title": "邀請核對",
+        "detail": "顯示教室、場次開始與截止時間。窄版先列絕對時間再顯示倒數。",
+        "regions": [
+          "接受名額",
+          "逾時或已釋出",
+          "重複送達",
+          "重新整理"
         ]
       }
     ],
     "flows": [
       {
         "id": "FL-01",
-        "title": "開放遞補",
+        "title": "候補順位與四小時保留",
+        "diagram": [
+          [
+            "額滿",
+            "候補中",
+            "保留名額",
+            "已報名"
+          ],
+          [
+            null,
+            "已離隊",
+            "逾期",
+            "待同步"
+          ]
+        ],
         "steps": [
           {
             "from": "額滿",
-            "event": "同意加入",
-            "to": "候補中"
+            "event": "加入候補",
+            "to": "候補中",
+            "actor": "學員",
+            "guard": "同場未報名",
+            "effect": "保留最早有效順位。",
+            "requirements": [
+              "FR-01",
+              "FR-02"
+            ],
+            "api": "API-01"
           },
           {
             "from": "候補中",
-            "event": "釋出席位",
-            "to": "保留四小時"
+            "event": "釋出一席",
+            "to": "保留名額",
+            "actor": "隊列服務",
+            "guard": "目前為第一位",
+            "effect": "建立邀請並開始四小時。",
+            "requirements": [
+              "FR-03"
+            ],
+            "api": "API-02"
           },
           {
-            "from": "保留四小時",
+            "from": "候補中",
+            "event": "確認離隊",
+            "to": "已離隊",
+            "actor": "學員",
+            "guard": "確認放棄順位",
+            "effect": "移出有效隊列。",
+            "requirements": [
+              "FR-04"
+            ],
+            "api": "API-04"
+          },
+          {
+            "from": "已離隊",
+            "event": "重新加入",
+            "to": "候補中",
+            "actor": "學員",
+            "guard": "仍額滿且開放",
+            "effect": "重新排至隊尾。",
+            "requirements": [
+              "FR-04"
+            ],
+            "api": "API-01"
+          },
+          {
+            "from": "保留名額",
             "event": "接受",
-            "to": "報名成功"
+            "to": "已報名",
+            "actor": "學員",
+            "guard": "到期前且身分相符",
+            "effect": "產生一張正式報名單。",
+            "requirements": [
+              "FR-05",
+              "FR-07"
+            ],
+            "api": "API-03"
           },
           {
-            "from": "保留四小時",
-            "event": "逾期",
-            "to": "交給下一位"
+            "from": "保留名額",
+            "event": "已截止",
+            "to": "逾期",
+            "actor": "隊列服務",
+            "guard": "服務時間已達截止",
+            "effect": "釋出席位，交給下一人。",
+            "requirements": [
+              "FR-03",
+              "FR-06"
+            ],
+            "api": "API-03",
+            "error": "OFFER_EXPIRED"
+          },
+          {
+            "from": "保留名額",
+            "event": "主動放棄",
+            "to": "已離隊",
+            "actor": "學員",
+            "guard": "確認放棄邀請",
+            "effect": "立即失效，不等到倒數完畢。",
+            "requirements": [
+              "FR-04",
+              "FR-06"
+            ],
+            "api": "API-04"
+          },
+          {
+            "from": "保留名額",
+            "event": "結果不明",
+            "to": "待同步",
+            "actor": "學員端",
+            "guard": "確認時斷線",
+            "effect": "鎖住重複操作。",
+            "requirements": [
+              "FR-07",
+              "FR-08"
+            ],
+            "api": "API-03"
+          },
+          {
+            "from": "待同步",
+            "event": "回查成功",
+            "to": "已報名",
+            "actor": "學員端",
+            "guard": "已取得報名號",
+            "effect": "還原正式憑證。",
+            "requirements": [
+              "FR-07"
+            ],
+            "api": "API-02"
+          },
+          {
+            "from": "待同步",
+            "event": "查回逾期",
+            "to": "逾期",
+            "actor": "學員端",
+            "guard": "本次未成功且已過期",
+            "effect": "更新說明，停用確認。",
+            "requirements": [
+              "FR-08"
+            ],
+            "api": "API-02"
           }
-        ]
+        ],
+        "sequence": {
+          "title": "同一席位的截止判定",
+          "actors": [
+            "學員",
+            "場次頁",
+            "報名服務",
+            "隊列"
+          ],
+          "messages": [
+            {
+              "from": "學員",
+              "to": "場次頁",
+              "label": "打開保留通知",
+              "kind": "call"
+            },
+            {
+              "from": "場次頁",
+              "to": "報名服務",
+              "label": "同步本人與伺服器時間",
+              "kind": "call",
+              "api": "API-02"
+            },
+            {
+              "from": "報名服務",
+              "to": "場次頁",
+              "label": "14:00 到期",
+              "kind": "reply"
+            },
+            {
+              "from": "學員",
+              "to": "場次頁",
+              "label": "按接受",
+              "kind": "call"
+            },
+            {
+              "from": "場次頁",
+              "to": "報名服務",
+              "label": "送出 O44",
+              "kind": "call",
+              "api": "API-03"
+            },
+            {
+              "from": "報名服務",
+              "to": "隊列",
+              "label": "鎖定名額，核對接收時刻",
+              "kind": "call"
+            },
+            {
+              "from": "隊列",
+              "to": "報名服務",
+              "label": "剛好截止，不能消耗",
+              "kind": "exception"
+            },
+            {
+              "from": "報名服務",
+              "to": "場次頁",
+              "label": "410，通知已失效",
+              "kind": "exception",
+              "api": "API-03",
+              "error": "OFFER_EXPIRED"
+            },
+            {
+              "from": "報名服務",
+              "to": "隊列",
+              "label": "依序邀請下一人",
+              "kind": "call"
+            },
+            {
+              "from": "場次頁",
+              "to": "學員",
+              "label": "顯示已截止，移除確認鍵",
+              "kind": "reply"
+            }
+          ]
+        }
       }
     ],
     "api": [
       {
         "id": "API-01",
-        "title": "登記候補",
         "method": "POST",
         "path": "/sessions/{id}/queue",
-        "request": "{\"member\":\"student-13\"}",
-        "response": "201 · {\"position\":3}",
-        "errors": "409 · 已在名單，回傳原位置。"
+        "title": "加入或讀回候補",
+        "contract": {
+          "auth": "bearer",
+          "access": "已登入學員，只能代表本人",
+          "retry": "按場次與本人去重。重新開頁先查本人狀態。",
+          "status": 200,
+          "parameters": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string",
+              "rule": "場次代號。",
+              "example": "S18",
+              "in": "path"
+            },
+            {
+              "name": "Idempotency-Key",
+              "required": true,
+              "type": "string",
+              "rule": "本次操作唯一。原路徑、同一帳號和相同內容可在 24 小時內重送，沿用第一次成功結果。",
+              "example": "queue-S18-13",
+              "in": "header"
+            },
+            {
+              "name": "acceptWait",
+              "required": true,
+              "type": "boolean",
+              "rule": "本人同意候補規則。",
+              "example": true,
+              "in": "body",
+              "options": [
+                true
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "entryId",
+              "required": true,
+              "type": "string",
+              "rule": "候補單號。",
+              "example": "W13"
+            },
+            {
+              "name": "position",
+              "required": true,
+              "type": "integer",
+              "rule": "從 1 起算的當前順位。",
+              "example": 3,
+              "min": 1
+            },
+            {
+              "name": "state",
+              "required": true,
+              "type": "string",
+              "rule": "尚未取得名額。",
+              "example": "waiting"
+            }
+          ],
+          "failures": [
+            {
+              "status": 409,
+              "code": "SEATS_OPEN",
+              "when": "有可直接報名的席位",
+              "recover": "同步場次並轉入正常報名。"
+            },
+            {
+              "status": 422,
+              "code": "NOT_CONFIRMED",
+              "when": "未同意候補規則",
+              "recover": "聚焦同意欄。"
+            },
+            {
+              "status": 409,
+              "code": "KEY_REUSED",
+              "when": "使用同一鍵送出不同內容",
+              "recover": "先查原結果。若確實要新增一筆操作，重新確認並換鍵。"
+            },
+            {
+              "status": 401,
+              "code": "SIGN_IN_REQUIRED",
+              "when": "缺少有效登入憑證",
+              "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+            }
+          ],
+          "requirements": [
+            "FR-01",
+            "FR-02",
+            "FR-04"
+          ]
+        }
+      },
+      {
+        "id": "API-02",
+        "method": "GET",
+        "path": "/sessions/{id}/queue/me",
+        "title": "讀取個人邀請及時間",
+        "contract": {
+          "auth": "bearer",
+          "access": "學員本人",
+          "retry": "回到前景先刷新，不以離線副本決定截止。",
+          "status": 200,
+          "parameters": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string",
+              "rule": "可讀取的場次。",
+              "example": "S18",
+              "in": "path"
+            }
+          ],
+          "returns": [
+            {
+              "name": "state",
+              "required": true,
+              "type": "string",
+              "rule": "目前狀態。",
+              "example": "offered",
+              "options": [
+                "waiting",
+                "offered",
+                "expired",
+                "accepted",
+                "left"
+              ]
+            },
+            {
+              "name": "offerId",
+              "required": true,
+              "type": "string",
+              "rule": "有效邀請。",
+              "example": "O44",
+              "nullable": true
+            },
+            {
+              "name": "serverAt",
+              "required": true,
+              "type": "string",
+              "rule": "同步用 UTC 時間。",
+              "example": "2026-12-18T05:59:59Z"
+            },
+            {
+              "name": "expiresAt",
+              "required": true,
+              "type": "string",
+              "rule": "截止瞬間即失效。",
+              "example": "2026-12-18T06:00:00Z",
+              "nullable": true
+            },
+            {
+              "name": "enrollmentId",
+              "required": true,
+              "type": "string",
+              "rule": "成功報名才提供。",
+              "example": null,
+              "nullable": true
+            },
+            {
+              "name": "position",
+              "required": true,
+              "type": "integer",
+              "rule": "僅等待中有值。",
+              "example": null,
+              "nullable": true,
+              "min": 1
+            }
+          ],
+          "failures": [
+            {
+              "status": 404,
+              "code": "NO_ENTRY",
+              "when": "沒有本人候補",
+              "recover": "返回場次並提供加入入口。"
+            },
+            {
+              "status": 503,
+              "code": "QUEUE_BUSY",
+              "when": "隊列暫停",
+              "recover": "顯示上次更新時間，提供重試。"
+            },
+            {
+              "status": 401,
+              "code": "SIGN_IN_REQUIRED",
+              "when": "缺少有效登入憑證",
+              "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+            }
+          ],
+          "requirements": [
+            "FR-01",
+            "FR-03",
+            "FR-06",
+            "FR-07",
+            "FR-08"
+          ]
+        }
+      },
+      {
+        "id": "API-03",
+        "method": "POST",
+        "path": "/offers/{id}/accept",
+        "title": "接受保留名額",
+        "contract": {
+          "auth": "bearer",
+          "access": "邀請對應的學員本人",
+          "retry": "結果不明要保留同鍵，先查是否已有報名號。",
+          "status": 201,
+          "parameters": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string",
+              "rule": "仍有效的邀請。",
+              "example": "O44",
+              "in": "path"
+            },
+            {
+              "name": "Idempotency-Key",
+              "required": true,
+              "type": "string",
+              "rule": "本次操作唯一。原路徑、同一帳號和相同內容可在 24 小時內重送，沿用第一次成功結果。",
+              "example": "accept-O44",
+              "in": "header"
+            },
+            {
+              "name": "entryId",
+              "required": true,
+              "type": "string",
+              "rule": "原候補單號。",
+              "example": "W13",
+              "in": "body"
+            }
+          ],
+          "returns": [
+            {
+              "name": "enrollmentId",
+              "required": true,
+              "type": "string",
+              "rule": "唯一報名單號。",
+              "example": "E44"
+            },
+            {
+              "name": "sessionId",
+              "required": true,
+              "type": "string",
+              "rule": "場次。",
+              "example": "S18"
+            }
+          ],
+          "failures": [
+            {
+              "status": 403,
+              "code": "WRONG_MEMBER",
+              "when": "邀請對象不符",
+              "recover": "停止提交，不顯示他人資料。"
+            },
+            {
+              "status": 410,
+              "code": "OFFER_EXPIRED",
+              "when": "已達接受期限",
+              "recover": "禁用接受，重新讀取場次。"
+            },
+            {
+              "status": 409,
+              "code": "KEY_REUSED",
+              "when": "使用同一鍵送出不同內容",
+              "recover": "先查原結果。若確實要新增一筆操作，重新確認並換鍵。"
+            },
+            {
+              "status": 401,
+              "code": "SIGN_IN_REQUIRED",
+              "when": "缺少有效登入憑證",
+              "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+            }
+          ],
+          "requirements": [
+            "FR-03",
+            "FR-05",
+            "FR-06",
+            "FR-07"
+          ]
+        }
+      },
+      {
+        "id": "API-04",
+        "method": "DELETE",
+        "path": "/queue/{id}",
+        "title": "放棄候補或邀請",
+        "contract": {
+          "auth": "bearer",
+          "access": "候補學員本人",
+          "retry": "重複退出同一筆只讀回已離隊，不重發邀請。",
+          "status": 200,
+          "parameters": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string",
+              "rule": "本人尚未成行的候補。",
+              "example": "W13",
+              "in": "path"
+            }
+          ],
+          "returns": [
+            {
+              "name": "state",
+              "required": true,
+              "type": "string",
+              "rule": "不保留舊順位。",
+              "example": "left"
+            }
+          ],
+          "failures": [
+            {
+              "status": 403,
+              "code": "ENTRY_DENIED",
+              "when": "不是本人候補",
+              "recover": "重新載入個人狀態。"
+            },
+            {
+              "status": 409,
+              "code": "ALREADY_ENROLLED",
+              "when": "報名已成立",
+              "recover": "顯示報名資訊，不直接退課。"
+            },
+            {
+              "status": 401,
+              "code": "SIGN_IN_REQUIRED",
+              "when": "缺少有效登入憑證",
+              "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+            }
+          ],
+          "requirements": [
+            "FR-04",
+            "FR-06"
+          ]
+        }
       }
     ],
     "requirements": [
       {
         "id": "FR-01",
-        "title": "辨別額滿",
+        "title": "辨識額滿",
         "priority": "P0",
-        "rule": "剩餘座位為零時顯示場次名稱和候補入口。",
+        "rule": "剩餘名額為 0 且候補開放才顯示加入入口。若重新開放直接報名，先刷新場次。",
+        "basis": "避免有空位時仍把人排入隊列。",
         "screen": "UI-01",
         "region": 1,
-        "milestone": "M1"
+        "milestone": "M0"
       },
       {
         "id": "FR-02",
         "title": "避免重複",
         "priority": "P0",
-        "rule": "已加入的學員再次開啟時顯示目前順位。",
+        "rule": "同一場次重複加入要讀回原隊列代碼及順位，不得移到隊尾。",
+        "basis": "學員可能在兩個分頁同時操作。",
         "screen": "UI-01",
         "region": 2,
         "milestone": "M1"
       },
       {
         "id": "FR-03",
-        "title": "保留期限",
+        "title": "保留四小時",
         "priority": "P0",
-        "rule": "釋出席位後以通知時間計算四小時，逾時無法接受。",
+        "rule": "截止由服務端通知提交時間計算。顯示完整日期、台北時間及剩餘分鐘。當下等於截止就不可接受。",
+        "basis": "裝置時間不具決定權。",
         "screen": "UI-01",
         "region": 3,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-04",
+        "title": "取消候補",
+        "priority": "P1",
+        "rule": "加入後可離隊。先說明會失去順位，確認後才釋放名額。重新加入視為新一筆。",
+        "basis": "避免關閉頁面即意外放棄。",
+        "screen": "UI-01",
+        "region": 4,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-05",
+        "title": "確認報名",
+        "priority": "P0",
+        "rule": "持有效邀請且身分相符才能接受。完成時消耗保留並回傳同一場次的報名號。",
+        "basis": "不能用另一位學員的邀請入場。",
+        "screen": "UI-02",
+        "region": 1,
+        "milestone": "M2"
+      },
+      {
+        "id": "FR-06",
+        "title": "順延下一位",
+        "priority": "P0",
+        "rule": "逾期或放棄後只遞補一人，前一份邀請失效，原順位不自動恢復。",
+        "basis": "清理工作可能重跑。",
+        "screen": "UI-02",
+        "region": 2,
+        "milestone": "M2"
+      },
+      {
+        "id": "FR-07",
+        "title": "重送結果",
+        "priority": "P1",
+        "rule": "確認成功但結果不明時，可同鍵重送。頁面只產生一張報名憑證。",
+        "basis": "行動連線中斷後仍要查得結果。",
+        "screen": "UI-02",
+        "region": 3,
+        "milestone": "M2"
+      },
+      {
+        "id": "FR-08",
+        "title": "背景同步",
+        "priority": "P1",
+        "rule": "回到分頁後先重讀伺服器時間和狀態。離線時禁用接受，保留已顯示的場次及最後更新時間。",
+        "basis": "舊倒數無法代表空位仍在。",
+        "screen": "UI-02",
+        "region": 4,
         "milestone": "M2"
       }
     ],
@@ -336,30 +1593,120 @@
         "requirements": [
           "FR-01"
         ],
-        "given": "剩餘 0 位。",
-        "when": "開啟週末木作。",
-        "then": "顯示額滿並可候補。"
+        "given": "木作課剩 0 位且候補開放。",
+        "when": "載入場次 S18。",
+        "then": "看見額滿與加入候補，沒有直接報名入口。"
       },
       {
         "id": "AC-02",
         "requirements": [
           "FR-02"
         ],
-        "given": "已排在第 3 位。",
-        "when": "重開場次。",
-        "then": "仍為第 3 位且沒有加入按鈕。"
+        "given": "同一學員以 W13 排第 3。",
+        "when": "兩個分頁先後點加入。",
+        "then": "兩邊都讀回 W13 和第 3 位，隊列筆數不變。",
+        "api": "API-01"
       },
       {
         "id": "AC-03",
         "requirements": [
+          "FR-03",
+          "FR-05"
+        ],
+        "given": "通知在 10:00 建立。",
+        "when": "伺服器在 13:59:59 收到接受。",
+        "then": "報名成立，留下一筆 E44，席位只扣一次。",
+        "api": "API-03"
+      },
+      {
+        "id": "AC-04",
+        "requirements": [
+          "FR-03",
+          "FR-06"
+        ],
+        "given": "通知在 10:00 建立，背景工作尚未清理。",
+        "when": "14:00:00 準時送達接受。",
+        "then": "回覆 410，席位不能給原學員，舊邀請無法重開。",
+        "api": "API-03",
+        "error": "OFFER_EXPIRED",
+        "quality": {
+          "metric": "席位截止邊界",
+          "procedure": "將服務時鐘固定在通知後 3:59:59、4:00:00、4:00:01。每個時間點用獨立邀請，暫停背景清理後送出接受。",
+          "target": "僅第一筆可報名。其餘皆為 410，報名數和可用席位不變。"
+        }
+      },
+      {
+        "id": "AC-05",
+        "requirements": [
+          "FR-04"
+        ],
+        "given": "W13 排第 3。",
+        "when": "依次取消離隊對話、再次開啟並確認。",
+        "then": "第一次保留第 3 位，第二次讀回已離隊，不顯示順位。",
+        "api": "API-04"
+      },
+      {
+        "id": "AC-06",
+        "requirements": [
+          "FR-05"
+        ],
+        "given": "邀請屬於另一學員。",
+        "when": "以本帳號提交對方的邀請。",
+        "then": "回覆 403，兩人的報名狀態均不變。",
+        "api": "API-03",
+        "error": "WRONG_MEMBER"
+      },
+      {
+        "id": "AC-07",
+        "requirements": [
+          "FR-06"
+        ],
+        "given": "一席保留逾期且有兩位候補者。",
+        "when": "清理工作連跑兩次。",
+        "then": "只邀請最早的一位，另一位仍在隊列。",
+        "api": "API-02",
+        "quality": {
+          "metric": "排隊公平性",
+          "procedure": "為同一席位建立兩位符合資格的候補者。邀請逾時後並行執行兩次清理，再讀取兩人的順位與通知。",
+          "target": "有效邀請和待發通知各 1 筆，皆屬於較早加入者。"
+        }
+      },
+      {
+        "id": "AC-08",
+        "requirements": [
+          "FR-07"
+        ],
+        "given": "第一次接受已寫入 E44，傳輸中斷。",
+        "when": "重送同一鍵。",
+        "then": "顯示原 E44，沒有第二筆報名或額外扣除席位。",
+        "api": "API-03"
+      },
+      {
+        "id": "AC-09",
+        "requirements": [
+          "FR-08"
+        ],
+        "given": "裝置慢了十分鐘且分頁在背景。",
+        "when": "過截止後切回。",
+        "then": "更新前禁用接受。同步後顯示已失效，不能按舊倒數報名。",
+        "api": "API-02"
+      },
+      {
+        "id": "AC-10",
+        "requirements": [
           "FR-03"
         ],
-        "given": "13:00 發出通知。",
-        "when": "17:01 開啟邀請。",
-        "then": "邀請已失效，原順位不會恢復。"
+        "given": "通知於 22:30 建立。",
+        "when": "查看隔日截止日期。",
+        "then": "顯示隔日 02:30，不誤寫成同一天。",
+        "api": "API-02"
       }
     ],
     "changes": [
+      {
+        "version": "0.3.0",
+        "note": "明訂接受的時間邊界、離隊再加入、背景恢復與重送的結果。"
+      },
       {
         "version": "0.2.0",
         "note": "新增逾時後的結果與重複登記檢查。"
@@ -368,12 +1715,13 @@
         "version": "0.1.0",
         "note": "整理「候補管理」的使用情境與範圍。"
       }
-    ]
+    ],
+    "owner": "教室營運組 · 報名服務"
   },
   {
     "schemaVersion": 1,
     "id": "noon",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "layout": "SP-03",
     "title": "午日 · 午餐預訂",
     "summary": "辦公區的午餐尖峰只有四十分鐘。把選餐與領餐分開，讓每個時段的可接單量和取餐時間都看得見。",
@@ -395,18 +1743,34 @@
     ],
     "architecture": [
       {
-        "title": "每日菜單",
-        "detail": "僅顯示本門市仍可製作的餐點與取餐時段。"
+        "title": "菜單與時段",
+        "detail": "依門市營業日查詢。每十分鐘一個領餐區段。餐點以份數扣抵，時段容量按訂單數計算。台北時間 10:30 開放當日預訂。"
       },
       {
-        "title": "產能分配",
-        "detail": "建立訂單時核對門市、時段與剩餘份數。"
+        "title": "預訂交易",
+        "detail": "檢查餐點與時段版本後一次保留。餐點不足或時段額滿均整筆回滾。成功建立訂單和當店當日唯一取餐碼。"
+      },
+      {
+        "title": "門市交付",
+        "detail": "核對門市、日期與取餐碼，顯示餐點及份數後再確認。記錄交付時間，同一筆只可結案一次。"
+      },
+      {
+        "title": "試辦量測",
+        "detail": "試辦四週。準時率分母為已交付單，分子為時段內交付的單數。等候時間取交付與到店登記時間差的中位數，漏登記另計，不能填 0。"
       }
     ],
     "entities": [
       {
+        "title": "MealStock",
+        "detail": "鍵為門市、營業日、餐點。remaining 等於可售份數減成功預訂份數，下限為 0。"
+      },
+      {
+        "title": "Slot",
+        "detail": "由 storeId、day、slotId 識別。開始含當刻，結束不含當刻。剩餘可接單數與餐點庫存分開。"
+      },
+      {
         "title": "Pickup",
-        "detail": "門市、餐點、數量、取餐時段與取餐碼。"
+        "detail": "pickupId 是跨日唯一主鍵。短碼只用於當店當日核對。包含 count、slotId、arrivedAt 及 deliveredAt。"
       }
     ],
     "milestones": [
@@ -430,68 +1794,724 @@
       {
         "id": "UI-01",
         "title": "預訂午餐",
-        "detail": "僅顯示本門市仍可製作的餐點與取餐時段。",
+        "detail": "單店菜單以可售量排序。領餐時段永遠顯示完整起訖，手機固定確認區不得遮住最後一個時段。",
         "regions": [
           "今日便當 · 剩 8 份",
-          "12:10–12:20 · 尚有 2 位",
-          "確認預訂"
+          "12:10–12:20 · 尚有 2 單",
+          "取餐碼 · B12",
+          "份數衝突"
+        ]
+      },
+      {
+        "id": "UI-02",
+        "title": "門市交付",
+        "detail": "門市核對頁預設不揭露客人資料。以日期、短碼和品項核對。",
+        "regions": [
+          "到店時間",
+          "確認交付",
+          "已領取紀錄",
+          "營運報表"
         ]
       }
     ],
     "flows": [
       {
         "id": "FL-01",
-        "title": "預訂到店取餐",
+        "title": "預訂、重選及門市交付",
+        "diagram": [
+          [
+            "選餐",
+            "待送出",
+            "待取餐",
+            "已到店"
+          ],
+          [
+            "調整份數",
+            "重選時段",
+            "待查回",
+            "已交付"
+          ]
+        ],
         "steps": [
           {
             "from": "選餐",
             "event": "挑選時段",
-            "to": "待送出"
+            "to": "待送出",
+            "actor": "顧客",
+            "guard": "兩種容量皆可用",
+            "effect": "摘要列出餐品和領取時間。",
+            "requirements": [
+              "FR-01"
+            ],
+            "api": "API-01"
           },
           {
             "from": "待送出",
-            "event": "額滿",
-            "to": "重選時段"
+            "event": "餐量不足",
+            "to": "調整份數",
+            "actor": "訂單服務",
+            "guard": "庫存版本已變",
+            "effect": "不占領餐名額。",
+            "requirements": [
+              "FR-04"
+            ],
+            "api": "API-02",
+            "error": "MEAL_SHORT"
+          },
+          {
+            "from": "調整份數",
+            "event": "改選數量",
+            "to": "選餐",
+            "actor": "顧客",
+            "guard": "刷新剩餘份數",
+            "effect": "等待確認新數量。",
+            "requirements": [
+              "FR-01"
+            ],
+            "api": "API-01"
           },
           {
             "from": "待送出",
-            "event": "預約完成",
-            "to": "待取餐"
+            "event": "時段額滿",
+            "to": "重選時段",
+            "actor": "訂單服務",
+            "guard": "已無剩餘接單位",
+            "effect": "保留顧客所選品項。",
+            "requirements": [
+              "FR-02"
+            ],
+            "api": "API-02",
+            "error": "SLOT_FULL"
+          },
+          {
+            "from": "重選時段",
+            "event": "確認新時段",
+            "to": "待送出",
+            "actor": "顧客",
+            "guard": "替代時段仍可用",
+            "effect": "更新版本與預訂鍵。",
+            "requirements": [
+              "FR-02"
+            ],
+            "api": "API-01"
+          },
+          {
+            "from": "待送出",
+            "event": "建立成功",
+            "to": "待取餐",
+            "actor": "訂單服務",
+            "guard": "雙容量同步扣抵",
+            "effect": "顯示 B12。",
+            "requirements": [
+              "FR-03",
+              "FR-04"
+            ],
+            "api": "API-02"
+          },
+          {
+            "from": "待送出",
+            "event": "回應中斷",
+            "to": "待查回",
+            "actor": "訂單服務",
+            "guard": "結果不明",
+            "effect": "保留原鍵。",
+            "requirements": [
+              "FR-03"
+            ],
+            "api": "API-02"
+          },
+          {
+            "from": "待查回",
+            "event": "同鍵查回",
+            "to": "待取餐",
+            "actor": "顧客",
+            "guard": "已存在預訂單",
+            "effect": "沿用原取餐碼。",
+            "requirements": [
+              "FR-03"
+            ],
+            "api": "API-02"
           },
           {
             "from": "待取餐",
-            "event": "門市核對取餐碼",
-            "to": "已交付"
+            "event": "登記到店",
+            "to": "已到店",
+            "actor": "門市",
+            "guard": "核對當日及門市",
+            "effect": "保留第一個到店時間。",
+            "requirements": [
+              "FR-05"
+            ],
+            "api": "API-03"
+          },
+          {
+            "from": "已到店",
+            "event": "確認領餐",
+            "to": "已交付",
+            "actor": "門市",
+            "guard": "餐點與份數相符",
+            "effect": "寫入交付時間。",
+            "requirements": [
+              "FR-06",
+              "FR-07",
+              "FR-08"
+            ],
+            "api": "API-03"
           }
-        ]
+        ],
+        "sequence": {
+          "title": "確認前原時段額滿",
+          "actors": [
+            "顧客",
+            "預訂頁",
+            "訂單服務",
+            "門市容量"
+          ],
+          "messages": [
+            {
+              "from": "顧客",
+              "to": "預訂頁",
+              "label": "選 2 份、12:10",
+              "kind": "call"
+            },
+            {
+              "from": "預訂頁",
+              "to": "訂單服務",
+              "label": "送出時段版本 7",
+              "kind": "call",
+              "api": "API-02"
+            },
+            {
+              "from": "訂單服務",
+              "to": "門市容量",
+              "label": "檢查餐量和時段",
+              "kind": "call"
+            },
+            {
+              "from": "門市容量",
+              "to": "訂單服務",
+              "label": "時段額滿，未扣餐量",
+              "kind": "exception"
+            },
+            {
+              "from": "訂單服務",
+              "to": "預訂頁",
+              "label": "409，保留餐品",
+              "kind": "exception",
+              "api": "API-02",
+              "error": "SLOT_FULL"
+            },
+            {
+              "from": "預訂頁",
+              "to": "訂單服務",
+              "label": "查可替代的時段",
+              "kind": "call",
+              "api": "API-01"
+            },
+            {
+              "from": "預訂頁",
+              "to": "顧客",
+              "label": "請改選 12:20",
+              "kind": "reply"
+            },
+            {
+              "from": "顧客",
+              "to": "預訂頁",
+              "label": "確認替代時段",
+              "kind": "call"
+            },
+            {
+              "from": "預訂頁",
+              "to": "訂單服務",
+              "label": "新鍵送出",
+              "kind": "call",
+              "api": "API-02"
+            },
+            {
+              "from": "訂單服務",
+              "to": "門市容量",
+              "label": "保留 2 份和 1 單",
+              "kind": "call"
+            },
+            {
+              "from": "訂單服務",
+              "to": "預訂頁",
+              "label": "201，顯示新時段與短碼",
+              "kind": "reply",
+              "api": "API-02"
+            }
+          ]
+        }
       }
     ],
     "api": [
       {
         "id": "API-01",
-        "title": "建立預訂",
+        "method": "GET",
+        "path": "/stores/{storeId}/menu",
+        "title": "讀取可售量與領餐時段",
+        "contract": {
+          "auth": "bearer",
+          "access": "試辦門市的顧客",
+          "retry": "可重新讀取當日資料，不預占任何名額。",
+          "status": 200,
+          "parameters": [
+            {
+              "name": "storeId",
+              "required": true,
+              "type": "string",
+              "rule": "試辦門市。",
+              "example": "T1",
+              "in": "path"
+            },
+            {
+              "name": "day",
+              "required": true,
+              "type": "string",
+              "rule": "門市當地營業日期。",
+              "example": "2026-12-18",
+              "in": "query"
+            }
+          ],
+          "returns": [
+            {
+              "name": "revision",
+              "required": true,
+              "type": "integer",
+              "rule": "本次容量快照。",
+              "example": 7
+            },
+            {
+              "name": "meals",
+              "type": "array",
+              "required": true,
+              "rule": "今日餐點。",
+              "fields": [
+                {
+                  "name": "mealId",
+                  "required": true,
+                  "type": "string",
+                  "rule": "餐點代碼。",
+                  "example": "M3"
+                },
+                {
+                  "name": "remaining",
+                  "required": true,
+                  "type": "integer",
+                  "rule": "可售份數。",
+                  "example": 8,
+                  "min": 0
+                }
+              ]
+            },
+            {
+              "name": "slots",
+              "type": "array",
+              "required": true,
+              "rule": "按開始時間排列。",
+              "fields": [
+                {
+                  "name": "slotId",
+                  "required": true,
+                  "type": "string",
+                  "rule": "當日時段代碼。",
+                  "example": "S1210"
+                },
+                {
+                  "name": "start",
+                  "required": true,
+                  "type": "string",
+                  "rule": "當地起點，時段長十分鐘。",
+                  "example": "12:10"
+                },
+                {
+                  "name": "available",
+                  "required": true,
+                  "type": "integer",
+                  "rule": "尚可接單數。",
+                  "example": 2,
+                  "min": 0
+                }
+              ]
+            }
+          ],
+          "failures": [
+            {
+              "status": 400,
+              "code": "INVALID_DAY",
+              "when": "日期不在本日",
+              "recover": "改讀門市當日。"
+            },
+            {
+              "status": 503,
+              "code": "MENU_UNAVAILABLE",
+              "when": "容量同步失敗",
+              "recover": "鎖住預訂，提供重新整理。"
+            },
+            {
+              "status": 401,
+              "code": "SIGN_IN_REQUIRED",
+              "when": "缺少有效登入憑證",
+              "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+            }
+          ],
+          "requirements": [
+            "FR-01",
+            "FR-02",
+            "FR-04"
+          ]
+        }
+      },
+      {
+        "id": "API-02",
         "method": "POST",
         "path": "/pickups",
-        "request": "{\"slot\":\"12:10\",\"count\":1}",
-        "response": "201 · {\"code\":\"B12\"}",
-        "errors": "409 · 時段已滿，保留餐點。"
+        "title": "一次保留餐點與時段",
+        "contract": {
+          "auth": "bearer",
+          "access": "顧客本人",
+          "retry": "同內容逾時用原鍵。選擇其他時段前先確認原請求結果。",
+          "status": 201,
+          "parameters": [
+            {
+              "name": "Idempotency-Key",
+              "required": true,
+              "type": "string",
+              "rule": "本次操作唯一。原路徑、同一帳號和相同內容可在 24 小時內重送，沿用第一次成功結果。",
+              "example": "T1-1210-order88",
+              "in": "header"
+            },
+            {
+              "name": "storeId",
+              "required": true,
+              "type": "string",
+              "rule": "門市代碼。",
+              "example": "T1",
+              "in": "body"
+            },
+            {
+              "name": "mealId",
+              "required": true,
+              "type": "string",
+              "rule": "餐點。",
+              "example": "M3",
+              "in": "body"
+            },
+            {
+              "name": "count",
+              "required": true,
+              "type": "integer",
+              "rule": "本單份數。",
+              "example": 2,
+              "in": "body",
+              "min": 1,
+              "max": 8
+            },
+            {
+              "name": "slotId",
+              "required": true,
+              "type": "string",
+              "rule": "當日可用時段。",
+              "example": "S1210",
+              "in": "body"
+            },
+            {
+              "name": "revision",
+              "required": true,
+              "type": "integer",
+              "rule": "菜單快照版本。",
+              "example": 7,
+              "in": "body"
+            }
+          ],
+          "returns": [
+            {
+              "name": "pickupId",
+              "required": true,
+              "type": "string",
+              "rule": "正式訂單主鍵。",
+              "example": "P88"
+            },
+            {
+              "name": "code",
+              "required": true,
+              "type": "string",
+              "rule": "當店當日短碼。",
+              "example": "B12"
+            },
+            {
+              "name": "window",
+              "required": true,
+              "type": "string",
+              "rule": "門市領餐時間。",
+              "example": "12:10–12:20"
+            },
+            {
+              "name": "storeId",
+              "required": true,
+              "type": "string",
+              "rule": "原門市。",
+              "example": "T1"
+            },
+            {
+              "name": "count",
+              "required": true,
+              "type": "integer",
+              "rule": "已保留份數。",
+              "example": 2
+            }
+          ],
+          "failures": [
+            {
+              "status": 409,
+              "code": "SLOT_FULL",
+              "when": "時段額滿",
+              "recover": "只重選時段。"
+            },
+            {
+              "status": 409,
+              "code": "MEAL_SHORT",
+              "when": "餐量不足",
+              "recover": "更新份數上限。"
+            },
+            {
+              "status": 409,
+              "code": "REVISION_CHANGED",
+              "when": "容量快照過期",
+              "recover": "重新核對可售量。"
+            },
+            {
+              "status": 409,
+              "code": "KEY_REUSED",
+              "when": "使用同一鍵送出不同內容",
+              "recover": "先查原結果。若確實要新增一筆操作，重新確認並換鍵。"
+            },
+            {
+              "status": 401,
+              "code": "SIGN_IN_REQUIRED",
+              "when": "缺少有效登入憑證",
+              "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+            }
+          ],
+          "requirements": [
+            "FR-01",
+            "FR-02",
+            "FR-03",
+            "FR-04"
+          ]
+        }
+      },
+      {
+        "id": "API-03",
+        "method": "POST",
+        "path": "/pickups/{id}/events",
+        "title": "登記到店或完成交付",
+        "contract": {
+          "auth": "bearer",
+          "access": "該門市當日排班人員",
+          "retry": "同一事件僅保存首次有效時間，重送讀回原值。",
+          "status": 200,
+          "parameters": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string",
+              "rule": "當日訂單主鍵。",
+              "example": "P88",
+              "in": "path"
+            },
+            {
+              "name": "code",
+              "required": true,
+              "type": "string",
+              "rule": "核對單號與短碼。",
+              "example": "B12",
+              "in": "body"
+            },
+            {
+              "name": "event",
+              "required": true,
+              "type": "string",
+              "rule": "須先登記到店。",
+              "example": "deliver",
+              "in": "body",
+              "options": [
+                "arrive",
+                "deliver"
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "state",
+              "required": true,
+              "type": "string",
+              "rule": "處理後狀態。",
+              "example": "delivered"
+            },
+            {
+              "name": "arrivedAt",
+              "required": true,
+              "type": "string",
+              "rule": "首次到店時間。",
+              "example": "2026-12-18T04:09:00Z"
+            },
+            {
+              "name": "deliveredAt",
+              "required": true,
+              "type": "string",
+              "rule": "尚未交付為 null。",
+              "example": "2026-12-18T04:13:00Z",
+              "nullable": true
+            }
+          ],
+          "failures": [
+            {
+              "status": 403,
+              "code": "WRONG_STORE",
+              "when": "門市不符",
+              "recover": "不回傳品項資訊。"
+            },
+            {
+              "status": 409,
+              "code": "NOT_ARRIVED",
+              "when": "尚未登記到店",
+              "recover": "先核對顧客是否到店。"
+            },
+            {
+              "status": 422,
+              "code": "CODE_MISMATCH",
+              "when": "日期或短碼不符",
+              "recover": "清空短碼後重新掃描。"
+            },
+            {
+              "status": 401,
+              "code": "SIGN_IN_REQUIRED",
+              "when": "缺少有效登入憑證",
+              "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+            }
+          ],
+          "requirements": [
+            "FR-05",
+            "FR-06",
+            "FR-07",
+            "FR-08"
+          ]
+        }
+      },
+      {
+        "id": "API-04",
+        "method": "GET",
+        "path": "/pickups/{id}",
+        "title": "重開取餐憑證",
+        "contract": {
+          "auth": "bearer",
+          "access": "訂單本人或當班店員",
+          "retry": "重新整理不變更任何交付狀態。",
+          "status": 200,
+          "parameters": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string",
+              "rule": "已建立的訂單號。",
+              "example": "P88",
+              "in": "path"
+            }
+          ],
+          "returns": [
+            {
+              "name": "code",
+              "required": true,
+              "type": "string",
+              "rule": "當日取餐碼。",
+              "example": "B12"
+            },
+            {
+              "name": "storeId",
+              "required": true,
+              "type": "string",
+              "rule": "取餐門市。",
+              "example": "T1"
+            },
+            {
+              "name": "day",
+              "required": true,
+              "type": "string",
+              "rule": "日期。",
+              "example": "2026-12-18"
+            },
+            {
+              "name": "window",
+              "required": true,
+              "type": "string",
+              "rule": "領餐時段。",
+              "example": "12:10–12:20"
+            },
+            {
+              "name": "count",
+              "required": true,
+              "type": "integer",
+              "rule": "份數。",
+              "example": 2
+            },
+            {
+              "name": "state",
+              "required": true,
+              "type": "string",
+              "rule": "狀態。",
+              "example": "reserved",
+              "options": [
+                "reserved",
+                "arrived",
+                "delivered"
+              ]
+            }
+          ],
+          "failures": [
+            {
+              "status": 403,
+              "code": "NO_PICKUP_ACCESS",
+              "when": "無權檢視",
+              "recover": "關閉憑證。"
+            },
+            {
+              "status": 404,
+              "code": "ORDER_UNKNOWN",
+              "when": "查無此單",
+              "recover": "回到訂單清單。"
+            },
+            {
+              "status": 401,
+              "code": "SIGN_IN_REQUIRED",
+              "when": "缺少有效登入憑證",
+              "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+            }
+          ],
+          "requirements": [
+            "FR-03",
+            "FR-07"
+          ]
+        }
       }
     ],
     "requirements": [
       {
         "id": "FR-01",
-        "title": "標出剩餘餐量",
+        "title": "可售份數",
         "priority": "P0",
-        "rule": "可訂數量依當天供應量計算。",
+        "rule": "每單 1 至 8 份且不得超過當日剩餘量。不足時保留選取品項並顯示新的上限。",
+        "basis": "份數與可接單數是兩種容量。",
         "screen": "UI-01",
         "region": 1,
-        "milestone": "M1"
+        "milestone": "M0"
       },
       {
         "id": "FR-02",
-        "title": "額滿可重選",
+        "title": "額滿重選",
         "priority": "P0",
-        "rule": "同時下單導致額滿時，保留原餐點並提供其他時段。",
+        "rule": "時段額滿時不扣餐量。提供後續可用時段，保留餐點及數量，改選後才可重新確認。",
+        "basis": "領餐尖峰不能超賣。",
         "screen": "UI-01",
         "region": 2,
         "milestone": "M1"
@@ -499,10 +2519,61 @@
       {
         "id": "FR-03",
         "title": "一單一碼",
-        "priority": "P1",
-        "rule": "建立成功後顯示取餐碼、門市和時段，供現場核對。",
+        "priority": "P0",
+        "rule": "建立成功才顯示取餐碼、門市、日期、時段和份數。原鍵重送須取回原訂單，不能多扣容量。",
+        "basis": "付款與會員資料均不在本次範圍。",
         "screen": "UI-01",
         "region": 3,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-04",
+        "title": "庫存一致",
+        "priority": "P0",
+        "rule": "在送出當下重查兩種容量。任一不足，餐量與時段都保持原值，回傳明確不足類型。",
+        "basis": "兩位顧客可能同時看到最後一份。",
+        "screen": "UI-01",
+        "region": 4,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-05",
+        "title": "到店登記",
+        "priority": "P1",
+        "rule": "核對門市與當日短碼後登記第一次到店時間，重刷保留原時間。",
+        "basis": "用於評估實際等候時間。",
+        "screen": "UI-02",
+        "region": 1,
+        "milestone": "M2"
+      },
+      {
+        "id": "FR-06",
+        "title": "確認交付",
+        "priority": "P0",
+        "rule": "顯示品項及數量，需門市人員二次確認。只有已到店且未交付的訂單可完成。",
+        "basis": "短碼輸入錯誤時仍能取消核對。",
+        "screen": "UI-02",
+        "region": 2,
+        "milestone": "M2"
+      },
+      {
+        "id": "FR-07",
+        "title": "重複領餐",
+        "priority": "P0",
+        "rule": "已交付的訂單再次查詢只顯示原交付時間。不能重新領取或增加交付計數。",
+        "basis": "櫃檯可能由多人同時操作。",
+        "screen": "UI-02",
+        "region": 3,
+        "milestone": "M2"
+      },
+      {
+        "id": "FR-08",
+        "title": "試辦門檻",
+        "priority": "P1",
+        "rule": "四週結束後，時段內交付占比至少 90%，有效等候時間中位數小於 5 分鐘。無資料以未計算顯示。",
+        "basis": "這兩個值是試辦目標，不代表營運實績。",
+        "screen": "UI-02",
+        "region": 4,
         "milestone": "M2"
       }
     ],
@@ -512,30 +2583,119 @@
         "requirements": [
           "FR-01"
         ],
-        "given": "剩八份。",
-        "when": "開啟菜單。",
-        "then": "顯示可訂上限 8 份。"
+        "given": "招牌便當可訂 8 份。",
+        "when": "先輸入 9，再改成 8。",
+        "then": "9 被阻擋且顯示上限，8 可以核對。",
+        "api": "API-01"
       },
       {
         "id": "AC-02",
         "requirements": [
           "FR-02"
         ],
-        "given": "12:10 已滿。",
-        "when": "送出先前選擇。",
-        "then": "返回時段列表，原餐點仍在。"
+        "given": "選定午餐 2 份，送出前 12:10 額滿。",
+        "when": "重新選 12:20。",
+        "then": "原餐品與份數不變，只有時段改變。",
+        "api": "API-02",
+        "error": "SLOT_FULL"
       },
       {
         "id": "AC-03",
         "requirements": [
           "FR-03"
         ],
-        "given": "已預訂一份。",
-        "when": "開啟完成頁。",
-        "then": "可讀回 B12 和所選時段。"
+        "given": "顧客完成訂單 P88。",
+        "when": "在確認頁重整並取回訂單。",
+        "then": "仍為 B12，顯示原店和 12:10–12:20。",
+        "api": "API-04"
+      },
+      {
+        "id": "AC-04",
+        "requirements": [
+          "FR-04"
+        ],
+        "given": "剩 1 份餐、2 個訂單位。",
+        "when": "兩人同時各訂 1 份。",
+        "then": "一人成功，另一人收到庫存衝突。最後餐量 0、時段仍可接 1 單。",
+        "api": "API-02",
+        "error": "MEAL_SHORT"
+      },
+      {
+        "id": "AC-05",
+        "requirements": [
+          "FR-03",
+          "FR-04"
+        ],
+        "given": "第一次送出成功但逾時。",
+        "when": "同鍵再次送出。",
+        "then": "取得同一個 P88 和 B12，剩餘容量只減一次。",
+        "api": "API-02"
+      },
+      {
+        "id": "AC-06",
+        "requirements": [
+          "FR-05"
+        ],
+        "given": "12:09 首次登記到店。",
+        "when": "12:11 再刷一次。",
+        "then": "到店時間仍為 12:09，等候分鐘未歸零。",
+        "api": "API-03"
+      },
+      {
+        "id": "AC-07",
+        "requirements": [
+          "FR-06"
+        ],
+        "given": "使用另一家門市當日的 B12。",
+        "when": "確認發餐。",
+        "then": "拒絕交付，不改動今日同碼訂單。",
+        "api": "API-03",
+        "error": "WRONG_STORE"
+      },
+      {
+        "id": "AC-08",
+        "requirements": [
+          "FR-07"
+        ],
+        "given": "P88 已於 12:13 交付。",
+        "when": "第二位店員點交付。",
+        "then": "只讀回原時間，總交付單數不增加。",
+        "api": "API-03"
+      },
+      {
+        "id": "AC-09",
+        "requirements": [
+          "FR-08"
+        ],
+        "given": "10 筆已交付，9 筆在時段內，1 筆剛好是結束秒。",
+        "when": "產生準時率。",
+        "then": "只計 9 筆，準時率 90%。無已交付單時顯示未計算。",
+        "quality": {
+          "metric": "時段內交付率",
+          "procedure": "彙整試辦四週已交付的獨立單號。門市當地時間以開始秒為含、結束秒為不含。分子為區間內交付單，分母為全部已交付單。",
+          "target": "達 90% 即通過。分母為 0 時列為未計算，不能判定通過。"
+        }
+      },
+      {
+        "id": "AC-10",
+        "requirements": [
+          "FR-08"
+        ],
+        "given": "有效等候為 2、4、6、9 分鐘，另有 1 筆缺到店時間。",
+        "when": "計算等候中位數。",
+        "then": "中位數 5 分鐘，未達小於 5 分鐘的門檻。缺值另列 1 筆。",
+        "quality": {
+          "metric": "尖峰等候中位數",
+          "procedure": "四週內以每筆首次到店至交付的秒數排序。偶數筆取中間兩筆平均，再換算為分鐘。缺少時間戳的單獨列示。",
+          "target": "中位數須小於 5 分鐘。剛好 300 秒未達標，無有效樣本時列為未計算。"
+        }
       }
     ],
     "changes": [
+      {
+        "version": "0.3.0",
+        "note": "明訂餐量和接單數的差別、交付步驟、準時率分母與等候時間中位數。"
+      },
       {
         "version": "0.2.0",
         "note": "限定單店試辦並補上取餐指標。"
@@ -544,12 +2704,13 @@
         "version": "0.1.0",
         "note": "整理「預訂午餐」的使用情境與範圍。"
       }
-    ]
+    ],
+    "owner": "午日試辦小組 · 門市營運"
   },
   {
     "schemaVersion": 1,
     "id": "shore",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "layout": "SP-04",
     "title": "北岸 · 票種選擇器",
     "summary": "展覽報名頁要讓鍵盤、觸控和讀屏使用者分辨可選、已選與售罄三種票券狀態。",
@@ -571,18 +2732,34 @@
     ],
     "architecture": [
       {
-        "title": "票種欄位",
-        "detail": "票名、價格和可售狀態同時呈現，選取只在確認前生效。"
+        "title": "票種資料層",
+        "detail": "展覽與入場日共同決定可選票種。回應含票價最小整數單位、可售狀態及版次。顯示順序由清單決定，選擇狀態以票種 ID 保存。"
       },
       {
-        "title": "價格摘要",
-        "detail": "由目前可選票種計算預估金額。"
+        "title": "單選元件",
+        "detail": "優先使用原生 fieldset、legend 和同名 radio。鍵盤焦點、讀屏名稱和選取值同源。disabled 選項仍呈現狀態文字，不能取得單選焦點。"
+      },
+      {
+        "title": "即時計價",
+        "detail": "將選定票種送往試算端點。只有與最近選擇及版次一致的結果可更新小計。送出試算不會占用名額。"
+      },
+      {
+        "title": "狀態同步",
+        "detail": "背景更新發現售罄先清除小計，再播報一次。失焦或網路中斷不替使用者改選其他票種。"
       }
     ],
     "entities": [
       {
         "title": "TicketType",
-        "detail": "票券代號、名稱、價格、剩餘數、選取狀態。"
+        "detail": "typeId 只在同一 showId 內唯一。priceTwd 採新臺幣整元。status 為 available、sold_out 或 suspended。"
+      },
+      {
+        "title": "Selection",
+        "detail": "選取值為空或一個 typeId。focusedId 可與選取不同。手動重選和售罄清除都需通知外層表單。"
+      },
+      {
+        "title": "Quote",
+        "detail": "綁定場次、票種與 revision。金額只在該快照有效。票價變動時須重新讓使用者確認。"
       }
     ],
     "milestones": [
@@ -606,46 +2783,515 @@
       {
         "id": "UI-01",
         "title": "票種選擇",
-        "detail": "票名、價格和可售狀態同時呈現，選取只在確認前生效。",
+        "detail": "單選群組以「入場票種」為名稱。游標與觸控皆可使用整列標籤切換。",
         "regions": [
           "一般票 · NT$ 320",
           "學生票 · NT$ 180",
-          "雙人套票 · 已售罄"
+          "雙人套票 · 已售罄",
+          "調整票價"
+        ]
+      },
+      {
+        "id": "UI-02",
+        "title": "表單摘要",
+        "detail": "未選、更新中、已選及全部售罄需有可辨識的文字。手機保持單欄並保留票名。",
+        "regions": [
+          "焦點移動",
+          "即時售罄",
+          "無可選票",
+          "計價狀態"
         ]
       }
     ],
     "flows": [
       {
         "id": "FL-01",
-        "title": "鍵盤選取",
+        "title": "票種選取與異動後的確認",
+        "diagram": [
+          [
+            "未選取",
+            "已選取",
+            "試算中",
+            "已核價"
+          ],
+          [
+            "無可選票",
+            "刷新票種",
+            "價格異動",
+            null
+          ]
+        ],
         "steps": [
           {
-            "from": "未選票",
-            "event": "選擇一般票",
-            "to": "已選一般票"
+            "from": "未選取",
+            "event": "選擇票種",
+            "to": "已選取",
+            "actor": "訪客",
+            "guard": "選項可用",
+            "effect": "同組先前選取清除。",
+            "requirements": [
+              "FR-01",
+              "FR-02"
+            ]
           },
           {
-            "from": "已選一般票",
-            "event": "切換學生票",
-            "to": "已選學生票"
+            "from": "已選取",
+            "event": "要求試算",
+            "to": "試算中",
+            "actor": "表單",
+            "guard": "票種與版本有效",
+            "effect": "保留選取並清空舊數字。",
+            "requirements": [
+              "FR-08"
+            ],
+            "api": "API-02"
           },
           {
-            "from": "已選學生票",
-            "event": "庫存歸零",
-            "to": "清除選擇"
+            "from": "試算中",
+            "event": "價格一致",
+            "to": "已核價",
+            "actor": "票務服務",
+            "guard": "類型及序號符合",
+            "effect": "顯示有效小計。",
+            "requirements": [
+              "FR-02",
+              "FR-08"
+            ],
+            "api": "API-02"
+          },
+          {
+            "from": "試算中",
+            "event": "版本落後",
+            "to": "價格異動",
+            "actor": "票務服務",
+            "guard": "票價已調整",
+            "effect": "停用下一步。",
+            "requirements": [
+              "FR-04"
+            ],
+            "api": "API-02",
+            "error": "PRICE_CHANGED"
+          },
+          {
+            "from": "價格異動",
+            "event": "重讀門票",
+            "to": "刷新票種",
+            "actor": "表單",
+            "guard": "回傳新價格",
+            "effect": "列出差異，必須再次選擇。",
+            "requirements": [
+              "FR-04"
+            ],
+            "api": "API-03"
+          },
+          {
+            "from": "已選取",
+            "event": "收到售罄",
+            "to": "刷新票種",
+            "actor": "票務服務",
+            "guard": "選取項目售完",
+            "effect": "清空值，不自動改選。",
+            "requirements": [
+              "FR-05",
+              "FR-06"
+            ],
+            "api": "API-03"
+          },
+          {
+            "from": "刷新票種",
+            "event": "仍可改選",
+            "to": "未選取",
+            "actor": "表單",
+            "guard": "剩餘票種可售",
+            "effect": "把焦點移回群組。",
+            "requirements": [
+              "FR-05"
+            ]
+          },
+          {
+            "from": "刷新票種",
+            "event": "全數售罄",
+            "to": "無可選票",
+            "actor": "表單",
+            "guard": "無可用選項",
+            "effect": "顯示最近查詢時間。",
+            "requirements": [
+              "FR-07"
+            ],
+            "api": "API-01"
+          },
+          {
+            "from": "無可選票",
+            "event": "重新上架",
+            "to": "未選取",
+            "actor": "訪客",
+            "guard": "重查發現新名額",
+            "effect": "還原選取入口。",
+            "requirements": [
+              "FR-03",
+              "FR-07"
+            ],
+            "api": "API-01"
+          },
+          {
+            "from": "已核價",
+            "event": "狀態改變",
+            "to": "價格異動",
+            "actor": "表單",
+            "guard": "開啟頁面時收到新版",
+            "effect": "作廢舊小計，再查明細。",
+            "requirements": [
+              "FR-04",
+              "FR-06"
+            ],
+            "api": "API-03"
           }
-        ]
+        ],
+        "sequence": {
+          "title": "晚到的試算不得蓋過最後選擇",
+          "actors": [
+            "訪客",
+            "單選元件",
+            "計價服務"
+          ],
+          "messages": [
+            {
+              "from": "訪客",
+              "to": "單選元件",
+              "label": "選擇一般票",
+              "kind": "call"
+            },
+            {
+              "from": "單選元件",
+              "to": "計價服務",
+              "label": "第 1 次試算，A",
+              "kind": "call",
+              "api": "API-02"
+            },
+            {
+              "from": "訪客",
+              "to": "單選元件",
+              "label": "改選學生票",
+              "kind": "call"
+            },
+            {
+              "from": "單選元件",
+              "to": "計價服務",
+              "label": "第 2 次試算，S",
+              "kind": "call",
+              "api": "API-02"
+            },
+            {
+              "from": "計價服務",
+              "to": "單選元件",
+              "label": "S，180 元",
+              "kind": "reply"
+            },
+            {
+              "from": "單選元件",
+              "to": "訪客",
+              "label": "勾選學生票，小計 180",
+              "kind": "reply"
+            },
+            {
+              "from": "計價服務",
+              "to": "單選元件",
+              "label": "A，320 元晚到",
+              "kind": "exception"
+            },
+            {
+              "from": "單選元件",
+              "to": "訪客",
+              "label": "略過舊資料，不重複播報",
+              "kind": "reply"
+            }
+          ]
+        }
       }
     ],
     "api": [
       {
         "id": "API-01",
-        "title": "讀取票種",
         "method": "GET",
         "path": "/shows/{id}/tickets",
-        "request": "show = N14",
-        "response": "200 · {\"available\":2,\"soldOut\":1}",
-        "errors": "503 · 保留名稱，停用選擇並提供重試。"
+        "title": "讀取可售票種",
+        "contract": {
+          "auth": "none",
+          "access": "公開展覽頁，只列已發布票種",
+          "retry": "更新失敗顯示原清單為唯讀，重試不改變選取。",
+          "status": 200,
+          "parameters": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string",
+              "rule": "公開展覽編號。",
+              "example": "N14",
+              "in": "path"
+            },
+            {
+              "name": "day",
+              "required": true,
+              "type": "string",
+              "rule": "指定入場日。",
+              "example": "2026-12-26",
+              "in": "query"
+            }
+          ],
+          "returns": [
+            {
+              "name": "revision",
+              "required": true,
+              "type": "integer",
+              "rule": "本次清單版次。",
+              "example": 7
+            },
+            {
+              "name": "types",
+              "type": "array",
+              "required": true,
+              "rule": "依展方指定順序排列。",
+              "fields": [
+                {
+                  "name": "typeId",
+                  "required": true,
+                  "type": "string",
+                  "rule": "票種代碼。",
+                  "example": "S"
+                },
+                {
+                  "name": "name",
+                  "required": true,
+                  "type": "string",
+                  "rule": "可讀名稱。",
+                  "example": "學生票"
+                },
+                {
+                  "name": "priceTwd",
+                  "required": true,
+                  "type": "integer",
+                  "rule": "新臺幣整元。",
+                  "example": 180,
+                  "min": 0
+                },
+                {
+                  "name": "status",
+                  "required": true,
+                  "type": "string",
+                  "rule": "可選狀態。",
+                  "example": "available",
+                  "options": [
+                    "available",
+                    "sold_out",
+                    "suspended"
+                  ]
+                }
+              ]
+            }
+          ],
+          "failures": [
+            {
+              "status": 404,
+              "code": "SHOW_NOT_FOUND",
+              "when": "展覽未公開",
+              "recover": "回到展覽清單。"
+            },
+            {
+              "status": 422,
+              "code": "INVALID_DAY",
+              "when": "非開放日",
+              "recover": "聚焦入場日。"
+            }
+          ],
+          "requirements": [
+            "FR-01",
+            "FR-03",
+            "FR-05",
+            "FR-07"
+          ]
+        }
+      },
+      {
+        "id": "API-02",
+        "method": "POST",
+        "path": "/shows/{id}/quotes",
+        "title": "試算目前單一票種",
+        "contract": {
+          "auth": "none",
+          "access": "公開場次，不涉及扣款與保留",
+          "retry": "僅重新試算最新選項，對舊序號沒有更新權。",
+          "status": 200,
+          "parameters": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string",
+              "rule": "展覽編號。",
+              "example": "N14",
+              "in": "path"
+            },
+            {
+              "name": "typeId",
+              "required": true,
+              "type": "string",
+              "rule": "一個可用票種。",
+              "example": "S",
+              "in": "body"
+            },
+            {
+              "name": "revision",
+              "required": true,
+              "type": "integer",
+              "rule": "清單版次。",
+              "example": 7,
+              "in": "body"
+            },
+            {
+              "name": "day",
+              "required": true,
+              "type": "string",
+              "rule": "門票入場日。",
+              "example": "2026-12-26",
+              "in": "body"
+            }
+          ],
+          "returns": [
+            {
+              "name": "typeId",
+              "required": true,
+              "type": "string",
+              "rule": "核對原選項。",
+              "example": "S"
+            },
+            {
+              "name": "priceTwd",
+              "required": true,
+              "type": "integer",
+              "rule": "單張票價。",
+              "example": 180,
+              "min": 0
+            },
+            {
+              "name": "revision",
+              "required": true,
+              "type": "integer",
+              "rule": "核價版本。",
+              "example": 7
+            }
+          ],
+          "failures": [
+            {
+              "status": 409,
+              "code": "PRICE_CHANGED",
+              "when": "清單版次已變",
+              "recover": "重新查詢後要求再次確認。"
+            },
+            {
+              "status": 409,
+              "code": "SOLD_OUT",
+              "when": "本票種已售罄",
+              "recover": "取消選取並通知原因。"
+            },
+            {
+              "status": 422,
+              "code": "BAD_TYPE",
+              "when": "不屬於本場的票種",
+              "recover": "讀回合法清單。"
+            }
+          ],
+          "requirements": [
+            "FR-02",
+            "FR-03",
+            "FR-04",
+            "FR-08"
+          ]
+        }
+      },
+      {
+        "id": "API-03",
+        "method": "GET",
+        "path": "/shows/{id}/tickets/{typeId}",
+        "title": "檢查單一票種異動",
+        "contract": {
+          "auth": "none",
+          "access": "已公開場次",
+          "retry": "可重讀。相同版次不得重複宣告。",
+          "status": 200,
+          "parameters": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string",
+              "rule": "展覽。",
+              "example": "N14",
+              "in": "path"
+            },
+            {
+              "name": "typeId",
+              "required": true,
+              "type": "string",
+              "rule": "選取代碼。",
+              "example": "S",
+              "in": "path"
+            },
+            {
+              "name": "day",
+              "required": true,
+              "type": "string",
+              "rule": "入場日期。",
+              "example": "2026-12-26",
+              "in": "query"
+            }
+          ],
+          "returns": [
+            {
+              "name": "revision",
+              "required": true,
+              "type": "integer",
+              "rule": "目前版次。",
+              "example": 8
+            },
+            {
+              "name": "priceTwd",
+              "required": true,
+              "type": "integer",
+              "rule": "新票價。",
+              "example": 200,
+              "min": 0
+            },
+            {
+              "name": "status",
+              "required": true,
+              "type": "string",
+              "rule": "可售狀態。",
+              "example": "available",
+              "options": [
+                "available",
+                "sold_out",
+                "suspended"
+              ]
+            }
+          ],
+          "failures": [
+            {
+              "status": 410,
+              "code": "TYPE_REMOVED",
+              "when": "票種已撤銷",
+              "recover": "清除選取並提示。"
+            },
+            {
+              "status": 503,
+              "code": "CHECK_DELAY",
+              "when": "查詢暫停",
+              "recover": "暫時停用下一步。"
+            }
+          ],
+          "requirements": [
+            "FR-04",
+            "FR-05",
+            "FR-06"
+          ]
+        }
       }
     ],
     "requirements": [
@@ -653,16 +3299,18 @@
         "id": "FR-01",
         "title": "可選",
         "priority": "P0",
-        "rule": "可用鍵盤聚焦，讀出票名與價格。",
+        "rule": "票名和價格構成可讀標籤，附購買資格文字。按 Tab 進入群組後，方向鍵在可用票種間移動。",
+        "basis": "單一群組只占一個 Tab 停靠位置。",
         "screen": "UI-01",
         "region": 1,
-        "milestone": "M1"
+        "milestone": "M0"
       },
       {
         "id": "FR-02",
         "title": "已選",
         "priority": "P0",
-        "rule": "選取後顯示勾選記號，先前票種還原。",
+        "rule": "按空白鍵或點整列標籤只選一張票。外框、勾選與文字同步，小計以最後選取的票種為準。",
+        "basis": "選取需能在單色畫面辨識。",
         "screen": "UI-01",
         "region": 2,
         "milestone": "M1"
@@ -671,9 +3319,60 @@
         "id": "FR-03",
         "title": "售罄",
         "priority": "P0",
-        "rule": "保留售罄文字，停用選項且不可計價。",
+        "rule": "顯示「已售罄」及不可選原因，停用輸入，不參與計價，方向鍵略過。",
+        "basis": "停用文字仍需讓人閱讀。",
         "screen": "UI-01",
         "region": 3,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-04",
+        "title": "票價變動",
+        "priority": "P0",
+        "rule": "試算若收到舊版錯誤，保留票名、清除舊小計，標示新舊票價。再次確認前不可繼續。",
+        "basis": "避免把過期票價當成有效結果。",
+        "screen": "UI-01",
+        "region": 4,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-05",
+        "title": "焦點復原",
+        "priority": "P1",
+        "rule": "原焦點選項售罄後，將焦點移至下一個可用票種，沒有則回到群組說明。不得自動計價或改變其他欄位。",
+        "basis": "重新聚焦不代表使用者同意替代品。",
+        "screen": "UI-02",
+        "region": 1,
+        "milestone": "M2"
+      },
+      {
+        "id": "FR-06",
+        "title": "動態取消選取",
+        "priority": "P0",
+        "rule": "已選票種轉售罄時將值改為空、清除小計並播報一次。連續相同推送不得重複播報。",
+        "basis": "選中後仍可能售罄。",
+        "screen": "UI-02",
+        "region": 2,
+        "milestone": "M2"
+      },
+      {
+        "id": "FR-07",
+        "title": "全數售罄",
+        "priority": "P1",
+        "rule": "沒有可售票時保留所有名稱與狀態，顯示更新時間和重新查詢，移除前進操作。",
+        "basis": "使用者仍需瞭解無法購買的原因。",
+        "screen": "UI-02",
+        "region": 3,
+        "milestone": "M2"
+      },
+      {
+        "id": "FR-08",
+        "title": "試算順序",
+        "priority": "P0",
+        "rule": "切換後取消舊請求。以選擇序號和 typeId 檢查回應，忽略晚到結果。失敗只清除小計。",
+        "basis": "網路先後不等於選取順序。",
+        "screen": "UI-02",
+        "region": 4,
         "milestone": "M2"
       }
     ],
@@ -683,30 +3382,118 @@
         "requirements": [
           "FR-01"
         ],
-        "given": "焦點在票種組。",
-        "when": "按方向鍵。",
-        "then": "可依序移動到可選項。"
+        "given": "一般票和學生票可用，套票售罄。",
+        "when": "正向 Tab 進入，再按向右鍵。",
+        "then": "先聚焦第一個可選項，再切到學生票。讀出名稱及 180 元。"
       },
       {
         "id": "AC-02",
         "requirements": [
           "FR-02"
         ],
-        "given": "已選一般票。",
-        "when": "選學生票。",
-        "then": "只選中學生票，摘要為 180 元。"
+        "given": "一般票已選。",
+        "when": "點學生票整列標籤。",
+        "then": "僅學生票為已選，小計 180 元，一般票取消勾選。",
+        "api": "API-02"
       },
       {
         "id": "AC-03",
         "requirements": [
           "FR-03"
         ],
-        "given": "雙人票無庫存。",
-        "when": "嘗試選取。",
-        "then": "無法選取且售罄原因可見。"
+        "given": "雙人套票售罄。",
+        "when": "點擊其價格及文字。",
+        "then": "無法選取，保留「已售罄」，不發試算。"
+      },
+      {
+        "id": "AC-04",
+        "requirements": [
+          "FR-05",
+          "FR-06"
+        ],
+        "given": "學生票已選且有焦點，一般票仍有效。",
+        "when": "更新學生票為售罄。",
+        "then": "焦點落到可選的一般票，群組值仍空白，無替代計價。",
+        "api": "API-03"
+      },
+      {
+        "id": "AC-05",
+        "requirements": [
+          "FR-04"
+        ],
+        "given": "學生票試算使用第 7 版，已漲到 200 元。",
+        "when": "送出試算。",
+        "then": "顯示 180 與 200 的差異，舊小計無效，需重新確認。",
+        "api": "API-02",
+        "error": "PRICE_CHANGED"
+      },
+      {
+        "id": "AC-06",
+        "requirements": [
+          "FR-06"
+        ],
+        "given": "學生票由可售轉為售罄。",
+        "when": "連續收到兩次相同更新。",
+        "then": "只宣告一次變更，外層只收到一次清空事件。",
+        "api": "API-03",
+        "quality": {
+          "metric": "狀態通知次數",
+          "procedure": "選取學生票並保留焦點，重播兩次相同售罄版次。記錄群組值、外部變更事件、狀態區文字更新與焦點位置。",
+          "target": "變更事件 1 次，狀態播報 1 次。群組無選值，焦點留在可操作區。"
+        }
+      },
+      {
+        "id": "AC-07",
+        "requirements": [
+          "FR-07"
+        ],
+        "given": "最後一張一般票已售罄。",
+        "when": "重新整理。",
+        "then": "保留票種與狀態，顯示重新查詢，不可送出。",
+        "api": "API-01"
+      },
+      {
+        "id": "AC-08",
+        "requirements": [
+          "FR-08"
+        ],
+        "given": "先選一般票，再迅速選學生票。",
+        "when": "讓一般票的 320 元最後才回來。",
+        "then": "小計仍是學生票 180 元，不發生金額回跳。",
+        "api": "API-02",
+        "quality": {
+          "metric": "過期試算隔離",
+          "procedure": "交替點選兩種票，分別讓舊試算晚到 50、300、1500 毫秒。逐次記錄選取值、小計與送出內容。",
+          "target": "三種延遲下，舊價覆寫次數均為 0。送出只使用最後確認的票種和版次。"
+        }
+      },
+      {
+        "id": "AC-09",
+        "requirements": [
+          "FR-01",
+          "FR-03"
+        ],
+        "given": "焦點在學生票，下一項售罄。",
+        "when": "按右鍵，再以 Tab 離開。",
+        "then": "跳過套票，循環到一般票，再移到群組外下一個控制項。"
+      },
+      {
+        "id": "AC-10",
+        "requirements": [
+          "FR-02",
+          "FR-08"
+        ],
+        "given": "390 像素寬，網路暫停。",
+        "when": "點選學生票並重試。",
+        "then": "選取狀態可見，失敗期間小計不顯示舊價。恢復後只更新現有票種。",
+        "api": "API-02"
       }
     ],
     "changes": [
+      {
+        "version": "0.3.0",
+        "note": "增加同群組鍵盤規則、動態售罄與試算回應順序。價格以新臺幣整元傳遞。"
+      },
       {
         "version": "0.2.0",
         "note": "補上庫存變動及鍵盤使用方式。"
@@ -715,12 +3502,13 @@
         "version": "0.1.0",
         "note": "整理「票種選擇」的使用情境與範圍。"
       }
-    ]
+    ],
+    "owner": "北岸展務 · 設計系統"
   },
   {
     "schemaVersion": 1,
     "id": "trail",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "layout": "SP-05",
     "title": "行旅 · 請假簽核",
     "summary": "員工提交休假申請，主管可核准、要求補件或退回。補件後沿用原單號，方便追查前一次決定。",
@@ -742,18 +3530,34 @@
     ],
     "architecture": [
       {
-        "title": "申請單",
-        "detail": "以同一份申請追蹤送審與補件，顯示目前可以採取的動作。"
+        "title": "員工表單",
+        "detail": "所有時數以半小時整數單位保存。切換日期後重新試算工作時段，禁止跨日自動相加。補件取同一張 L4 及目前版次。"
       },
       {
-        "title": "簽核紀錄",
-        "detail": "記錄原狀態、事件與新狀態。"
+        "title": "審核工作列",
+        "detail": "由組織名冊判定簽核人。開啟時只查可見欄位，附件與決定分開授權。申請人不得核准自己的單據。"
+      },
+      {
+        "title": "簽核交易",
+        "detail": "核對當前狀態、主管及可用餘額。更新申請、寫入一筆決定與異動額度必須共同提交，任何一步失敗均回復。"
+      },
+      {
+        "title": "紀錄與通知",
+        "detail": "依單號及 revision 讀取歷次處置。通知僅在提交後排程，通知投遞失敗不得重複扣假或改變審核狀態。"
       }
     ],
     "entities": [
       {
         "title": "LeaveRequest",
-        "detail": "單號、日期、時數、狀態、決定與原因。"
+        "detail": "id 主鍵，employeeId 固定。2026-12-22 以工作地日曆判定。units 為 1–16 個半小時，16 代表 8 小時。每次送出與決定遞增 revision。"
+      },
+      {
+        "title": "Decision",
+        "detail": "以 requestId 與 revision 唯一識別。保存班別、審核者、動作及時間。revise 與 reject 必填原因，補件沿用原單，退回終止該單。"
+      },
+      {
+        "title": "BalanceEntry",
+        "detail": "只允許同一單號有一筆核准扣抵。額度以整數單位記帳。負數代表扣用，讀取餘額時換算成小時。"
       }
     ],
     "milestones": [
@@ -777,61 +3581,682 @@
       {
         "id": "UI-01",
         "title": "申請歷程",
-        "detail": "以同一份申請追蹤送審與補件，顯示目前可以採取的動作。",
+        "detail": "員工可修改草稿和待補件資料。送出前核對假別、工作日、起訖及可用額度。",
         "regions": [
           "草稿 · 8 小時",
-          "待審 · 主管意見",
-          "核准 · 已扣假"
+          "待補件 · 主管意見",
+          "已核准 · 額度異動",
+          "申請人撤回"
+        ]
+      },
+      {
+        "id": "UI-02",
+        "title": "主管待審",
+        "detail": "左側列出申請，右側核對附件、版次與前次意見。手機先讀內容再選動作。",
+        "regions": [
+          "退回並填寫理由",
+          "狀態衝突",
+          "核對餘額",
+          "權限限制"
         ]
       }
     ],
     "flows": [
       {
         "id": "FL-01",
-        "title": "送審與補件",
+        "title": "送審、補件與終態競爭",
+        "diagram": [
+          [
+            null,
+            "待補件",
+            "已退回"
+          ],
+          [
+            "草稿",
+            "待審",
+            "已核准"
+          ],
+          [
+            null,
+            "已撤回",
+            "餘額不足"
+          ]
+        ],
         "steps": [
           {
             "from": "草稿",
             "event": "提交申請",
-            "to": "待審"
+            "to": "待審",
+            "actor": "員工",
+            "guard": "日期、假別、時數合法",
+            "effect": "固定當前版次，等待主管審核。",
+            "requirements": [
+              "FR-01"
+            ],
+            "api": "API-01"
           },
           {
             "from": "待審",
             "event": "缺少證明",
-            "to": "待補件"
+            "to": "待補件",
+            "actor": "主管",
+            "guard": "有具體補件要求",
+            "effect": "記錄意見，不扣抵。",
+            "requirements": [
+              "FR-02"
+            ],
+            "api": "API-02"
           },
           {
             "from": "待補件",
             "event": "補齊資料",
-            "to": "待審"
+            "to": "待審",
+            "actor": "員工",
+            "guard": "附上有效證明",
+            "effect": "原單升版，保留歷程。",
+            "requirements": [
+              "FR-02"
+            ],
+            "api": "API-01"
           },
           {
             "from": "待審",
             "event": "核准",
-            "to": "已核准"
+            "to": "已核准",
+            "actor": "主管",
+            "guard": "版本相符且餘額足夠",
+            "effect": "扣假一次，結束申請。",
+            "requirements": [
+              "FR-03",
+              "FR-08"
+            ],
+            "api": "API-02"
           },
           {
             "from": "待審",
             "event": "填寫退回理由",
-            "to": "已退回"
+            "to": "已退回",
+            "actor": "主管",
+            "guard": "理由非空白",
+            "effect": "記錄終態，不再接受補件。",
+            "requirements": [
+              "FR-05"
+            ],
+            "api": "API-02"
           },
           {
             "from": "待審",
             "event": "員工撤回",
-            "to": "已撤回"
+            "to": "已撤回",
+            "actor": "申請人",
+            "guard": "核准尚未提交",
+            "effect": "移出主管工作列。",
+            "requirements": [
+              "FR-04",
+              "FR-06"
+            ],
+            "api": "API-03"
+          },
+          {
+            "from": "待審",
+            "event": "額度不足",
+            "to": "餘額不足",
+            "actor": "假勤服務",
+            "guard": "核准時餘額小於實扣",
+            "effect": "只顯示警示，原單仍待審。",
+            "requirements": [
+              "FR-07"
+            ],
+            "api": "API-02",
+            "error": "INSUFFICIENT_UNITS"
+          },
+          {
+            "from": "餘額不足",
+            "event": "刷新額度",
+            "to": "待審",
+            "actor": "主管",
+            "guard": "重讀申請及額度",
+            "effect": "回到核對畫面，不自動核准。",
+            "requirements": [
+              "FR-06",
+              "FR-07"
+            ],
+            "api": "API-04"
           }
-        ]
+        ],
+        "sequence": {
+          "title": "核准交易與回應遺失後的重送",
+          "actors": [
+            "主管",
+            "審核頁",
+            "假勤服務",
+            "額度帳本"
+          ],
+          "messages": [
+            {
+              "from": "主管",
+              "to": "審核頁",
+              "label": "核准 L4 · 8 小時",
+              "kind": "call"
+            },
+            {
+              "from": "審核頁",
+              "to": "假勤服務",
+              "label": "帶入版次 3 與決定鍵",
+              "kind": "call",
+              "api": "API-02"
+            },
+            {
+              "from": "假勤服務",
+              "to": "額度帳本",
+              "label": "檢查尚有 24 個單位",
+              "kind": "call"
+            },
+            {
+              "from": "額度帳本",
+              "to": "假勤服務",
+              "label": "足額，扣抵 16 單位",
+              "kind": "reply"
+            },
+            {
+              "from": "假勤服務",
+              "to": "審核頁",
+              "label": "提交成功但回應中斷",
+              "kind": "exception",
+              "api": "API-02"
+            },
+            {
+              "from": "審核頁",
+              "to": "假勤服務",
+              "label": "沿用相同決定鍵",
+              "kind": "call",
+              "api": "API-02"
+            },
+            {
+              "from": "假勤服務",
+              "to": "審核頁",
+              "label": "回放第 4 版，無第二次扣抵",
+              "kind": "reply",
+              "api": "API-02"
+            },
+            {
+              "from": "審核頁",
+              "to": "主管",
+              "label": "顯示已核准與剩餘 4 小時",
+              "kind": "reply"
+            }
+          ]
+        }
       }
     ],
     "api": [
       {
         "id": "API-01",
-        "title": "提交決定",
+        "method": "POST",
+        "path": "/leave/{id}/submit",
+        "title": "送出草稿或補件",
+        "contract": {
+          "auth": "bearer",
+          "access": "單據本人",
+          "retry": "成功後以同一鍵查回。補件必須換鍵並帶最新修訂版。",
+          "status": 200,
+          "parameters": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string",
+              "rule": "原草稿或待補件單號。",
+              "example": "L4",
+              "in": "path"
+            },
+            {
+              "name": "Idempotency-Key",
+              "required": true,
+              "type": "string",
+              "rule": "本次操作唯一。原路徑、同一帳號和相同內容可在 24 小時內重送，沿用第一次成功結果。",
+              "example": "sub-L4-2",
+              "in": "header"
+            },
+            {
+              "name": "revision",
+              "required": true,
+              "type": "integer",
+              "rule": "頁面讀取的版次。",
+              "example": 2,
+              "in": "body",
+              "min": 0
+            },
+            {
+              "name": "date",
+              "required": true,
+              "type": "string",
+              "rule": "工作地日曆的單一日期。",
+              "example": "2026-12-22",
+              "in": "body"
+            },
+            {
+              "name": "category",
+              "required": true,
+              "type": "string",
+              "rule": "假別。",
+              "example": "annual",
+              "in": "body",
+              "options": [
+                "annual",
+                "personal"
+              ]
+            },
+            {
+              "name": "units",
+              "required": true,
+              "type": "integer",
+              "rule": "半小時為一單位。",
+              "example": 16,
+              "in": "body",
+              "min": 1,
+              "max": 16
+            },
+            {
+              "name": "documentId",
+              "required": false,
+              "type": "string",
+              "rule": "補件時必填，僅傳附件代碼。",
+              "example": "DOC-18",
+              "in": "body"
+            }
+          ],
+          "returns": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string",
+              "rule": "原申請單號。",
+              "example": "L4"
+            },
+            {
+              "name": "state",
+              "required": true,
+              "type": "string",
+              "rule": "等待審核。",
+              "example": "pending"
+            },
+            {
+              "name": "revision",
+              "required": true,
+              "type": "integer",
+              "rule": "送出後版次。",
+              "example": 3
+            }
+          ],
+          "failures": [
+            {
+              "status": 422,
+              "code": "INVALID_UNITS",
+              "when": "時數不是合法單位",
+              "recover": "保留日期與其他輸入，聚焦時數。"
+            },
+            {
+              "status": 409,
+              "code": "CLOSED",
+              "when": "已退回或已撤回",
+              "recover": "關閉補件，提供新建入口。"
+            },
+            {
+              "status": 409,
+              "code": "KEY_REUSED",
+              "when": "使用同一鍵送出不同內容",
+              "recover": "先查原結果。若確實要新增一筆操作，重新確認並換鍵。"
+            },
+            {
+              "status": 403,
+              "code": "NOT_OWNER",
+              "when": "非申請人本人",
+              "recover": "不顯示他人申請，回到本人的申請清單。"
+            },
+            {
+              "status": 401,
+              "code": "SIGN_IN_REQUIRED",
+              "when": "缺少有效登入憑證",
+              "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+            }
+          ],
+          "requirements": [
+            "FR-01",
+            "FR-02",
+            "FR-05"
+          ]
+        }
+      },
+      {
+        "id": "API-02",
         "method": "POST",
         "path": "/leave/{id}/decision",
-        "request": "{\"decision\":\"revise\",\"reason\":\"缺少證明\"}",
-        "response": "200 · {\"state\":\"revision\"}",
-        "errors": "409 · 此申請已有決定，請重讀歷程。"
+        "title": "提交審核決定",
+        "contract": {
+          "auth": "bearer",
+          "access": "指定簽核主管，且不得為申請人",
+          "retry": "先檢查既有決定鍵，若為新操作再核對版次和可用餘額。",
+          "status": 200,
+          "parameters": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string",
+              "rule": "必須為待審單據。",
+              "example": "L4",
+              "in": "path"
+            },
+            {
+              "name": "Idempotency-Key",
+              "required": true,
+              "type": "string",
+              "rule": "本次操作唯一。原路徑、同一帳號和相同內容可在 24 小時內重送，沿用第一次成功結果。",
+              "example": "approve-L4-3",
+              "in": "header"
+            },
+            {
+              "name": "revision",
+              "required": true,
+              "type": "integer",
+              "rule": "主管開啟時的版次。",
+              "example": 3,
+              "in": "body"
+            },
+            {
+              "name": "decision",
+              "required": true,
+              "type": "string",
+              "rule": "決定種類。",
+              "example": "approve",
+              "in": "body",
+              "options": [
+                "approve",
+                "revise",
+                "reject"
+              ]
+            },
+            {
+              "name": "reason",
+              "required": false,
+              "type": "string",
+              "rule": "補件、退回必填，最多 200 字。",
+              "example": "時數已核實",
+              "in": "body"
+            }
+          ],
+          "returns": [
+            {
+              "name": "state",
+              "required": true,
+              "type": "string",
+              "rule": "提交後狀態。",
+              "example": "approved",
+              "options": [
+                "approved",
+                "revision",
+                "rejected"
+              ]
+            },
+            {
+              "name": "balanceUnits",
+              "required": true,
+              "type": "integer",
+              "rule": "尚可使用的半小時數。",
+              "example": 8,
+              "min": 0
+            },
+            {
+              "name": "revision",
+              "required": true,
+              "type": "integer",
+              "rule": "新的單據版次。",
+              "example": 4
+            }
+          ],
+          "failures": [
+            {
+              "status": 403,
+              "code": "NOT_REVIEWER",
+              "when": "非指定主管或自我審核",
+              "recover": "關閉操作，切回可見清單。"
+            },
+            {
+              "status": 409,
+              "code": "STALE_DECISION",
+              "when": "目前狀態或版次已變",
+              "recover": "重讀單據，不自動覆蓋。"
+            },
+            {
+              "status": 422,
+              "code": "INSUFFICIENT_UNITS",
+              "when": "核准時額度不足",
+              "recover": "顯示差額，保留待審。"
+            },
+            {
+              "status": 422,
+              "code": "REASON_REQUIRED",
+              "when": "退回或補件缺原因",
+              "recover": "聚焦主管意見欄。"
+            },
+            {
+              "status": 409,
+              "code": "KEY_REUSED",
+              "when": "使用同一鍵送出不同內容",
+              "recover": "先查原結果。若確實要新增一筆操作，重新確認並換鍵。"
+            },
+            {
+              "status": 503,
+              "code": "DECISION_ABORTED",
+              "when": "決定或扣假未能提交",
+              "recover": "讀回申請及餘額，確認未扣假後可沿用原鍵重試。"
+            },
+            {
+              "status": 401,
+              "code": "SIGN_IN_REQUIRED",
+              "when": "缺少有效登入憑證",
+              "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+            }
+          ],
+          "requirements": [
+            "FR-02",
+            "FR-03",
+            "FR-05",
+            "FR-06",
+            "FR-07",
+            "FR-08"
+          ]
+        }
+      },
+      {
+        "id": "API-03",
+        "method": "POST",
+        "path": "/leave/{id}/withdraw",
+        "title": "員工主動撤回",
+        "contract": {
+          "auth": "bearer",
+          "access": "申請人本人",
+          "retry": "同鍵重送沿用原撤回結果。若版本已變，先刷新。",
+          "status": 200,
+          "parameters": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string",
+              "rule": "待審單號。",
+              "example": "L4",
+              "in": "path"
+            },
+            {
+              "name": "Idempotency-Key",
+              "required": true,
+              "type": "string",
+              "rule": "本次操作唯一。原路徑、同一帳號和相同內容可在 24 小時內重送，沿用第一次成功結果。",
+              "example": "withdraw-L4-3",
+              "in": "header"
+            },
+            {
+              "name": "revision",
+              "required": true,
+              "type": "integer",
+              "rule": "送審時版次。",
+              "example": 3,
+              "in": "body"
+            }
+          ],
+          "returns": [
+            {
+              "name": "state",
+              "required": true,
+              "type": "string",
+              "rule": "終止待審。",
+              "example": "withdrawn"
+            },
+            {
+              "name": "revision",
+              "required": true,
+              "type": "integer",
+              "rule": "新修訂版。",
+              "example": 4
+            }
+          ],
+          "failures": [
+            {
+              "status": 403,
+              "code": "NOT_OWNER",
+              "when": "不是申請人",
+              "recover": "退出操作。"
+            },
+            {
+              "status": 409,
+              "code": "DECIDED",
+              "when": "簽核已先完成",
+              "recover": "顯示實際審核結果。"
+            },
+            {
+              "status": 409,
+              "code": "KEY_REUSED",
+              "when": "使用同一鍵送出不同內容",
+              "recover": "先查原結果。若確實要新增一筆操作，重新確認並換鍵。"
+            },
+            {
+              "status": 401,
+              "code": "SIGN_IN_REQUIRED",
+              "when": "缺少有效登入憑證",
+              "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+            }
+          ],
+          "requirements": [
+            "FR-04",
+            "FR-06"
+          ]
+        }
+      },
+      {
+        "id": "API-04",
+        "method": "GET",
+        "path": "/leave/{id}",
+        "title": "查核目前版次及餘額",
+        "contract": {
+          "auth": "bearer",
+          "access": "申請人或指定主管",
+          "retry": "重讀只刷新狀態，保留本機未送出的說明。",
+          "status": 200,
+          "parameters": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string",
+              "rule": "申請單號。",
+              "example": "L4",
+              "in": "path"
+            }
+          ],
+          "returns": [
+            {
+              "name": "revision",
+              "required": true,
+              "type": "integer",
+              "rule": "目前版本。",
+              "example": 3
+            },
+            {
+              "name": "state",
+              "required": true,
+              "type": "string",
+              "rule": "生命週期狀態。",
+              "example": "pending"
+            },
+            {
+              "name": "balanceUnits",
+              "required": true,
+              "type": "integer",
+              "rule": "剩餘半小時數。",
+              "example": 24
+            },
+            {
+              "name": "history",
+              "type": "array",
+              "required": true,
+              "rule": "按版次由舊到新。",
+              "fields": [
+                {
+                  "name": "revision",
+                  "required": true,
+                  "type": "integer",
+                  "rule": "決定版次。",
+                  "example": 2
+                },
+                {
+                  "name": "actor",
+                  "required": true,
+                  "type": "string",
+                  "rule": "審核者顯示名。",
+                  "example": "主管甲"
+                },
+                {
+                  "name": "at",
+                  "required": true,
+                  "type": "string",
+                  "rule": "UTC 時間。",
+                  "example": "2026-12-16T01:20:00Z"
+                },
+                {
+                  "name": "note",
+                  "required": true,
+                  "type": "string",
+                  "rule": "審核說明。",
+                  "example": "缺少證明"
+                }
+              ]
+            }
+          ],
+          "failures": [
+            {
+              "status": 403,
+              "code": "PRIVATE_REQUEST",
+              "when": "不在可見範圍",
+              "recover": "不顯示個人資料。"
+            },
+            {
+              "status": 404,
+              "code": "MISSING_LEAVE",
+              "when": "查無單據",
+              "recover": "返回申請列表。"
+            },
+            {
+              "status": 401,
+              "code": "SIGN_IN_REQUIRED",
+              "when": "缺少有效登入憑證",
+              "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+            }
+          ],
+          "requirements": [
+            "FR-02",
+            "FR-06",
+            "FR-07",
+            "FR-08"
+          ]
+        }
       }
     ],
     "requirements": [
@@ -839,27 +4264,80 @@
         "id": "FR-01",
         "title": "送審",
         "priority": "P0",
-        "rule": "日期、假別和時數完整才可以送審。",
+        "rule": "送審要求日期、假別和 0.5 到 8 小時，限半小時倍數。只送出一次，第一個錯誤欄取得焦點。",
+        "basis": "半小時是最小記帳單位。",
         "screen": "UI-01",
         "region": 1,
-        "milestone": "M1"
+        "milestone": "M0"
       },
       {
         "id": "FR-02",
         "title": "補件",
         "priority": "P0",
-        "rule": "缺件時明示原因，補齊後重新回到待審。",
+        "rule": "主管填寫缺漏後轉待補件。員工重新送出時保留單號與前次意見，新附件另存識別碼。",
+        "basis": "退回和補件有不同終止條件。",
         "screen": "UI-01",
         "region": 2,
         "milestone": "M1"
       },
       {
         "id": "FR-03",
-        "title": "完成",
+        "title": "核准",
         "priority": "P0",
-        "rule": "核准後再次送達相同決定不重複扣假。",
+        "rule": "核准需核對最新餘額，扣抵與決定在同筆交易。回應遺失時原鍵重試不得重扣。",
+        "basis": "一張 L4 只能有一筆額度異動。",
         "screen": "UI-01",
         "region": 3,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-04",
+        "title": "撤回",
+        "priority": "P1",
+        "rule": "只允許本人撤回仍在待審的申請。已核准或退回時移除撤回入口。",
+        "basis": "避免主管與員工各自看到不同的終態。",
+        "screen": "UI-01",
+        "region": 4,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-05",
+        "title": "退回",
+        "priority": "P1",
+        "rule": "原因去除首尾空白後需有 1–200 字。正式退回後不能補件或再次核准。",
+        "basis": "員工需另建新申請。",
+        "screen": "UI-02",
+        "region": 1,
+        "milestone": "M2"
+      },
+      {
+        "id": "FR-06",
+        "title": "並行處理",
+        "priority": "P0",
+        "rule": "提交審核時必須帶入開啟當下的版次。版本不同則顯示最新審核者、時間與結果，要求重新載入。",
+        "basis": "不接受用較晚的點擊覆蓋已提交的決定。",
+        "screen": "UI-02",
+        "region": 2,
+        "milestone": "M2"
+      },
+      {
+        "id": "FR-07",
+        "title": "餘額不足",
+        "priority": "P0",
+        "rule": "核准當下不足時，維持待審，列出缺少的時數。不得留下已核准紀錄，提供補件方向。",
+        "basis": "送審時間和簽核時間可能跨越另一次核准。",
+        "screen": "UI-02",
+        "region": 3,
+        "milestone": "M2"
+      },
+      {
+        "id": "FR-08",
+        "title": "身分範圍",
+        "priority": "P0",
+        "rule": "申請人無審核權，主管只可處理自己名下的待審單。無權人員不取得附件名稱與內容。",
+        "basis": "列表隱藏之外還要檢查服務回應。",
+        "screen": "UI-02",
+        "region": 4,
         "milestone": "M2"
       }
     ],
@@ -869,30 +4347,124 @@
         "requirements": [
           "FR-01"
         ],
-        "given": "時數空白。",
-        "when": "送審。",
-        "then": "停在草稿並聚焦時數。"
+        "given": "員工選定 12 月 22 日，時數為空。",
+        "when": "按送審。",
+        "then": "保留日期，焦點回時數欄，沒有新待審單。"
       },
       {
         "id": "AC-02",
         "requirements": [
           "FR-02"
         ],
-        "given": "單號 L4 待補件。",
-        "when": "補件再送。",
-        "then": "仍為 L4，狀態恢復待審。"
+        "given": "L4 因證明過期轉待補件。",
+        "when": "附上 DOC-18 後重新送審。",
+        "then": "仍為 L4，狀態待審，歷程列出兩次送審和一次補件要求。",
+        "api": "API-01"
       },
       {
         "id": "AC-03",
         "requirements": [
           "FR-03"
         ],
-        "given": "已核准八小時。",
-        "when": "重新讀取。",
-        "then": "只扣除一次且不可再次簽核。"
+        "given": "L4 申請 8 小時，可用 12 小時。",
+        "when": "同鍵連續送達兩次核准。",
+        "then": "餘額為 4 小時，額度表與決定各新增一筆。",
+        "api": "API-02",
+        "quality": {
+          "metric": "額度扣抵次數",
+          "procedure": "固定 L4、同一版次與相同決定鍵，在第一次核准後重送 10 次。對照餘額、決定歷程及額度帳本。",
+          "target": "每處只有一次扣假效果。24 單位扣 16 後剩 8，歷程僅有 1 筆核准。"
+        }
+      },
+      {
+        "id": "AC-04",
+        "requirements": [
+          "FR-04",
+          "FR-06"
+        ],
+        "given": "主管打開第 3 版，員工先撤回。",
+        "when": "主管以第 3 版核准。",
+        "then": "回傳 409。重讀後顯示已撤回，不可再核准也沒有扣抵。",
+        "api": "API-02",
+        "error": "STALE_DECISION"
+      },
+      {
+        "id": "AC-05",
+        "requirements": [
+          "FR-05"
+        ],
+        "given": "主管選退回，理由只有空格。",
+        "when": "先送出，再輸入「重複日期」送出。",
+        "then": "第一次仍待審。第二次轉已退回，理由可讀，補件入口消失。",
+        "api": "API-02"
+      },
+      {
+        "id": "AC-06",
+        "requirements": [
+          "FR-07"
+        ],
+        "given": "原申請 8 小時，餘額已降到 6 小時。",
+        "when": "主管核准。",
+        "then": "停在待審，標出不足 2 小時，不寫入負額度或核准歷程。",
+        "api": "API-02",
+        "error": "INSUFFICIENT_UNITS"
+      },
+      {
+        "id": "AC-07",
+        "requirements": [
+          "FR-08"
+        ],
+        "given": "申請人同時具有主管角色。",
+        "when": "用本人帳號審核自己的 L4。",
+        "then": "回傳 403，原單與餘額均未變。",
+        "api": "API-02",
+        "error": "NOT_REVIEWER"
+      },
+      {
+        "id": "AC-08",
+        "requirements": [
+          "FR-01"
+        ],
+        "given": "當班日可申請 8 小時。",
+        "when": "依序試 0.25、0.5、8、8.5 小時。",
+        "then": "只接受中間兩值，分別傳送 1 和 16 個單位。",
+        "api": "API-01"
+      },
+      {
+        "id": "AC-09",
+        "requirements": [
+          "FR-03",
+          "FR-07"
+        ],
+        "given": "決定已驗證，寫入額度時服務中斷。",
+        "when": "讀回 L4 和餘額。",
+        "then": "兩者都回到提交前，沒有可見的半筆核准。",
+        "api": "API-02",
+        "error": "DECISION_ABORTED",
+        "quality": {
+          "metric": "交易復原",
+          "procedure": "分別在更新假單後及寫入額度後中止尚未提交的交易。由另一個連線重讀假單、額度與通知佇列。",
+          "target": "兩個中止點都不新增決定、額度異動或通知。申請仍待審，版次不變。"
+        }
+      },
+      {
+        "id": "AC-10",
+        "requirements": [
+          "FR-02",
+          "FR-05"
+        ],
+        "given": "L4 已正式退回。",
+        "when": "使用舊分頁提交補件。",
+        "then": "服務拒絕重開，提供建立新申請的方向。",
+        "api": "API-01",
+        "error": "CLOSED"
       }
     ],
     "changes": [
+      {
+        "version": "0.3.0",
+        "note": "拆開補件、退回和撤回。新增決定鍵、餘額原子扣抵及雙方同時操作的驗收。"
+      },
       {
         "version": "0.2.0",
         "note": "將補件與退回拆成不同結果。"
@@ -901,12 +4473,13 @@
         "version": "0.1.0",
         "note": "整理「申請歷程」的使用情境與範圍。"
       }
-    ]
+    ],
+    "owner": "人事系統 · 假勤管理"
   },
   {
     "schemaVersion": 1,
     "id": "ink",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "layout": "SP-06",
     "title": "墨層 · 素材搜尋 API",
     "summary": "剪輯工作區查詢已授權的素材。前端能依檔案類型取得縮圖、續查下一頁，或在素材已下架時保留搜尋條件。",
@@ -928,18 +4501,34 @@
     ],
     "architecture": [
       {
-        "title": "搜尋欄",
-        "detail": "以關鍵字與類型縮小範圍，直到使用者更改條件前都沿用同一個游標序列。"
+        "title": "搜尋控制器",
+        "detail": "輸入停止 300 毫秒後查詢。請求攜帶遞增序號，只有最新序號可更新畫面。條件變更會清空舊游標和已選素材。"
       },
       {
-        "title": "結果清單",
-        "detail": "依素材代號去重，下一頁失敗時保留前頁。"
+        "title": "授權索引",
+        "detail": "以工作區會員身分限制結果，再依最近更新時間遞減及代碼遞增排序。續頁沿用快照。搜尋結果不是加入集合的授權憑證。"
+      },
+      {
+        "title": "集合服務",
+        "detail": "在寫入前再檢查授權與集合編輯權。以集合和素材組合鍵排除重複，在回應中區分新加入和原已存在。"
+      },
+      {
+        "title": "預覽快取",
+        "detail": "依工作區及資產版本快取縮圖。登出、撤權或 410 立即清空該素材快取，仍保留原列表捲動位置。"
       }
     ],
     "entities": [
       {
         "title": "Asset",
-        "detail": "id、顯示名稱、類型、秒數、授權摘要。"
+        "detail": "以 workspaceId 加 assetId 識別。durationMs 為整數毫秒，靜態圖片為 null。已下架項目不再提供預覽位置。"
+      },
+      {
+        "title": "SearchCursor",
+        "detail": "伺服器產生的不透明字串，綁定查詢、排序、工作區、操作者及快照。首筆查詢後 10 分鐘失效。終頁為 null。"
+      },
+      {
+        "title": "CollectionItem",
+        "detail": "(collectionId, assetId) 唯一。保存加入者和授權版次，素材原內容不複製到集合。"
       }
     ],
     "milestones": [
@@ -963,69 +4552,598 @@
       {
         "id": "UI-01",
         "title": "素材檢索",
-        "detail": "以關鍵字與類型縮小範圍，直到使用者更改條件前都沿用同一個游標序列。",
+        "detail": "桌機並排篩選與結果。手機以抽屜修改條件，關閉後回到搜尋按鈕。",
         "regions": [
-          "搜尋 · 海面",
-          "下一頁 · 24 筆",
-          "授權 · 有效"
+          "關鍵詞 · 海面",
+          "繼續載入 · 24 筆",
+          "授權狀態",
+          "查無相符素材"
+        ]
+      },
+      {
+        "id": "UI-02",
+        "title": "預覽與加入集合",
+        "detail": "關閉預覽後回到選取列。只有可使用的素材才出現加入按鈕。",
+        "regions": [
+          "工作區與集合",
+          "載入狀態",
+          "游標失效",
+          "限制與重試"
         ]
       }
     ],
     "flows": [
       {
         "id": "FL-01",
-        "title": "搜尋與續查",
+        "title": "搜尋、續頁與加入集合",
+        "diagram": [
+          [
+            "尚未搜尋",
+            "載入中",
+            "結果清單",
+            "可預覽"
+          ],
+          [
+            "調整條件",
+            "等待重試",
+            "已下架",
+            "已加入"
+          ]
+        ],
         "steps": [
           {
             "from": "尚未搜尋",
             "event": "送出條件",
-            "to": "載入中"
+            "to": "載入中",
+            "actor": "剪輯師",
+            "guard": "文字及類型合法",
+            "effect": "建立查詢序號。",
+            "requirements": [
+              "FR-01"
+            ],
+            "api": "API-01"
           },
           {
             "from": "載入中",
             "event": "找到資料",
-            "to": "可續查"
+            "to": "結果清單",
+            "actor": "搜尋服務",
+            "guard": "屬於最新序號",
+            "effect": "合併同 ID，保存 next。",
+            "requirements": [
+              "FR-02",
+              "FR-06"
+            ],
+            "api": "API-01"
           },
           {
             "from": "載入中",
-            "event": "零筆",
-            "to": "調整查詢"
+            "event": "沒有結果",
+            "to": "調整條件",
+            "actor": "搜尋服務",
+            "guard": "首批為空",
+            "effect": "顯示清除條件入口。",
+            "requirements": [
+              "FR-04"
+            ],
+            "api": "API-01"
           },
           {
-            "from": "可續查",
-            "event": "連線中斷",
-            "to": "可重試"
+            "from": "調整條件",
+            "event": "重新搜尋",
+            "to": "載入中",
+            "actor": "剪輯師",
+            "guard": "已更改條件",
+            "effect": "移除無效游標。",
+            "requirements": [
+              "FR-01"
+            ],
+            "api": "API-01"
+          },
+          {
+            "from": "結果清單",
+            "event": "繼續載入",
+            "to": "載入中",
+            "actor": "剪輯師",
+            "guard": "仍有下一頁",
+            "effect": "保留目前清單與位置。",
+            "requirements": [
+              "FR-02"
+            ],
+            "api": "API-01"
+          },
+          {
+            "from": "載入中",
+            "event": "逾時或限制",
+            "to": "等待重試",
+            "actor": "搜尋服務",
+            "guard": "連線失敗或 429",
+            "effect": "保留原查詢，不清空成功頁。",
+            "requirements": [
+              "FR-08"
+            ],
+            "api": "API-01"
+          },
+          {
+            "from": "等待重試",
+            "event": "重新載入",
+            "to": "載入中",
+            "actor": "剪輯師",
+            "guard": "倒數完成或更換快照",
+            "effect": "重送未完成頁或從頭取回。",
+            "requirements": [
+              "FR-07",
+              "FR-08"
+            ],
+            "api": "API-01"
+          },
+          {
+            "from": "結果清單",
+            "event": "查看授權",
+            "to": "可預覽",
+            "actor": "剪輯師",
+            "guard": "素材狀態允許",
+            "effect": "讀取預覽和授權版次。",
+            "requirements": [
+              "FR-03"
+            ],
+            "api": "API-02"
+          },
+          {
+            "from": "結果清單",
+            "event": "已撤權",
+            "to": "已下架",
+            "actor": "授權服務",
+            "guard": "詳情回應 410",
+            "effect": "回收快取，停用預覽。",
+            "requirements": [
+              "FR-03"
+            ],
+            "api": "API-02",
+            "error": "ASSET_WITHDRAWN"
+          },
+          {
+            "from": "可預覽",
+            "event": "加入集合",
+            "to": "已加入",
+            "actor": "剪輯師",
+            "guard": "提交時再次授權成功",
+            "effect": "原有項目不重複增加。",
+            "requirements": [
+              "FR-05"
+            ],
+            "api": "API-03"
+          },
+          {
+            "from": "可預覽",
+            "event": "授權變更",
+            "to": "已下架",
+            "actor": "集合服務",
+            "guard": "送出後發現撤權",
+            "effect": "停止寫入，保留可讀清單。",
+            "requirements": [
+              "FR-03",
+              "FR-05"
+            ],
+            "api": "API-03",
+            "error": "ASSET_WITHDRAWN"
           }
-        ]
+        ],
+        "sequence": {
+          "title": "清單可見，匯入前素材被撤回",
+          "actors": [
+            "剪輯師",
+            "搜尋介面",
+            "素材服務",
+            "集合服務"
+          ],
+          "messages": [
+            {
+              "from": "剪輯師",
+              "to": "搜尋介面",
+              "label": "查詢海面影片",
+              "kind": "call"
+            },
+            {
+              "from": "搜尋介面",
+              "to": "素材服務",
+              "label": "文字、類型與頁長",
+              "kind": "call",
+              "api": "API-01"
+            },
+            {
+              "from": "素材服務",
+              "to": "搜尋介面",
+              "label": "回傳 A17 和游標 P2",
+              "kind": "reply",
+              "api": "API-01"
+            },
+            {
+              "from": "搜尋介面",
+              "to": "素材服務",
+              "label": "讀取 A17 授權",
+              "kind": "call",
+              "api": "API-02"
+            },
+            {
+              "from": "素材服務",
+              "to": "搜尋介面",
+              "label": "可預覽，版次 12",
+              "kind": "reply",
+              "api": "API-02"
+            },
+            {
+              "from": "剪輯師",
+              "to": "搜尋介面",
+              "label": "加入 C9",
+              "kind": "call"
+            },
+            {
+              "from": "搜尋介面",
+              "to": "集合服務",
+              "label": "要求新增 A17",
+              "kind": "call",
+              "api": "API-03"
+            },
+            {
+              "from": "集合服務",
+              "to": "素材服務",
+              "label": "重讀最新授權",
+              "kind": "call"
+            },
+            {
+              "from": "素材服務",
+              "to": "集合服務",
+              "label": "素材已下架",
+              "kind": "exception"
+            },
+            {
+              "from": "集合服務",
+              "to": "搜尋介面",
+              "label": "410，取消新增",
+              "kind": "exception",
+              "api": "API-03",
+              "error": "ASSET_WITHDRAWN"
+            },
+            {
+              "from": "搜尋介面",
+              "to": "剪輯師",
+              "label": "保留列表，停用該項",
+              "kind": "reply"
+            }
+          ]
+        }
       }
     ],
     "api": [
       {
         "id": "API-01",
-        "title": "按條件搜尋",
         "method": "GET",
         "path": "/v1/assets",
-        "request": "q=海面&type=video&limit=24",
-        "response": "{\n  \"items\": [{\"id\":\"A17\",\"duration\":12}],\n  \"next\": \"P2\"\n}",
-        "errors": "400 · 類型不支援，保留輸入並標出欄位。"
+        "title": "按條件搜尋素材",
+        "contract": {
+          "auth": "bearer",
+          "access": "工作區會員，具備素材檢視權",
+          "retry": "快照有效時沿用游標。遇到 429 等待 Retry-After，過期時由使用者重頭查詢。",
+          "status": 200,
+          "parameters": [
+            {
+              "name": "q",
+              "required": true,
+              "type": "string",
+              "rule": "去除頭尾空白後 1–80 字，以 UTF-8 編碼。",
+              "example": "海面",
+              "in": "query"
+            },
+            {
+              "name": "type",
+              "required": false,
+              "type": "string",
+              "rule": "素材種類，省略時查全部。",
+              "example": "video",
+              "in": "query",
+              "options": [
+                "video",
+                "image",
+                "audio"
+              ]
+            },
+            {
+              "name": "limit",
+              "required": false,
+              "type": "integer",
+              "rule": "每頁筆數，預設 24。",
+              "example": 24,
+              "in": "query",
+              "min": 1,
+              "max": 60
+            },
+            {
+              "name": "cursor",
+              "required": false,
+              "type": "string",
+              "rule": "續查代碼。第一次查詢必須省略。",
+              "example": "P2",
+              "in": "query"
+            }
+          ],
+          "returns": [
+            {
+              "name": "items",
+              "type": "array",
+              "required": true,
+              "rule": "依更新時間遞減，時間相同時用 ID 排序。",
+              "fields": [
+                {
+                  "name": "id",
+                  "required": true,
+                  "type": "string",
+                  "rule": "同工作區內穩定識別碼。",
+                  "example": "A17"
+                },
+                {
+                  "name": "title",
+                  "required": true,
+                  "type": "string",
+                  "rule": "素材顯示名稱。",
+                  "example": "潮線 / 03"
+                },
+                {
+                  "name": "durationMs",
+                  "required": true,
+                  "type": "integer",
+                  "rule": "毫秒，靜態圖為 null。",
+                  "example": 12000,
+                  "nullable": true,
+                  "min": 0
+                }
+              ]
+            },
+            {
+              "name": "next",
+              "required": true,
+              "type": "string",
+              "rule": "後續游標，最後一頁為 null。",
+              "example": "P3",
+              "nullable": true
+            }
+          ],
+          "failures": [
+            {
+              "status": 400,
+              "code": "BAD_FILTER",
+              "when": "類型不支援或頁長超界",
+              "recover": "指向錯誤欄位，保留其他條件。"
+            },
+            {
+              "status": 410,
+              "code": "CURSOR_EXPIRED",
+              "when": "游標快照已失效",
+              "recover": "保留既有清單，讓使用者重新搜尋。"
+            },
+            {
+              "status": 429,
+              "code": "RATE_LIMIT",
+              "when": "工作區查詢過於頻繁",
+              "recover": "依 Retry-After 秒數停用續查。"
+            },
+            {
+              "status": 503,
+              "code": "INDEX_BUSY",
+              "when": "索引暫時不可讀",
+              "recover": "保留結果和當前游標，提供手動重試。"
+            },
+            {
+              "status": 403,
+              "code": "SEARCH_DENIED",
+              "when": "工作區檢視權已撤回",
+              "recover": "清除已載入的結果、選取與縮圖，回到工作區選單。"
+            },
+            {
+              "status": 401,
+              "code": "SIGN_IN_REQUIRED",
+              "when": "缺少有效登入憑證",
+              "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+            }
+          ],
+          "requirements": [
+            "FR-01",
+            "FR-02",
+            "FR-04",
+            "FR-06",
+            "FR-07",
+            "FR-08"
+          ]
+        }
       },
       {
         "id": "API-02",
-        "title": "素材詳情",
         "method": "GET",
         "path": "/v1/assets/{id}",
-        "request": "id = A17",
-        "response": "{\"id\":\"A17\",\"rights\":\"cleared\"}",
-        "errors": "410 · 素材已下架。"
+        "title": "查核最新授權與預覽",
+        "contract": {
+          "auth": "bearer",
+          "access": "當前工作區可讀該素材的成員",
+          "retry": "預覽逾時可重新讀取。遇到 410 不使用舊快取。",
+          "status": 200,
+          "parameters": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string",
+              "rule": "清單回傳的素材 ID。",
+              "example": "A17",
+              "in": "path"
+            }
+          ],
+          "returns": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string",
+              "rule": "回應必須等於選中 ID。",
+              "example": "A17"
+            },
+            {
+              "name": "rights",
+              "required": true,
+              "type": "string",
+              "rule": "目前授權。",
+              "example": "cleared",
+              "options": [
+                "cleared",
+                "preview_only"
+              ]
+            },
+            {
+              "name": "revision",
+              "required": true,
+              "type": "integer",
+              "rule": "授權版次。",
+              "example": 12,
+              "min": 1
+            },
+            {
+              "name": "preview",
+              "required": true,
+              "type": "string",
+              "rule": "只提供縮圖，未就緒時為 null。",
+              "example": "/media/A17/poster",
+              "nullable": true
+            }
+          ],
+          "failures": [
+            {
+              "status": 403,
+              "code": "PRIVATE_ASSET",
+              "when": "素材不在可讀範圍",
+              "recover": "切換至可存取的素材，清除快取。"
+            },
+            {
+              "status": 410,
+              "code": "ASSET_WITHDRAWN",
+              "when": "發布者已下架",
+              "recover": "停用匯入與預覽，保留清單位置。"
+            },
+            {
+              "status": 401,
+              "code": "SIGN_IN_REQUIRED",
+              "when": "缺少有效登入憑證",
+              "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+            }
+          ],
+          "requirements": [
+            "FR-03",
+            "FR-06"
+          ]
+        }
       },
       {
         "id": "API-03",
-        "title": "建立收藏",
         "method": "POST",
         "path": "/v1/collections/{id}/items",
-        "request": "{\"assetId\":\"A17\"}",
-        "response": "201 · {\"added\":true}",
-        "errors": "409 · 素材已在收藏內，保留目前清單。"
+        "title": "將素材加入集合",
+        "contract": {
+          "auth": "bearer",
+          "access": "集合編輯者，同時具備素材使用權",
+          "retry": "重試沿用原鍵。若另一使用者已加入則讀回既有項目。",
+          "status": 200,
+          "parameters": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string",
+              "rule": "可編輯集合。",
+              "example": "C9",
+              "in": "path"
+            },
+            {
+              "name": "Idempotency-Key",
+              "required": true,
+              "type": "string",
+              "rule": "本次操作唯一。原路徑、同一帳號和相同內容可在 24 小時內重送，沿用第一次成功結果。",
+              "example": "C9-A17-12",
+              "in": "header"
+            },
+            {
+              "name": "assetId",
+              "required": true,
+              "type": "string",
+              "rule": "已選取的素材代碼。",
+              "example": "A17",
+              "in": "body"
+            },
+            {
+              "name": "rightsRevision",
+              "required": true,
+              "type": "integer",
+              "rule": "詳情回傳的授權版次。",
+              "example": 12,
+              "in": "body",
+              "min": 1
+            }
+          ],
+          "returns": [
+            {
+              "name": "itemId",
+              "required": true,
+              "type": "string",
+              "rule": "集合成員的唯一識別碼。",
+              "example": "CI-17"
+            },
+            {
+              "name": "added",
+              "required": true,
+              "type": "boolean",
+              "rule": "本次建立為 true，已有成員為 false。",
+              "example": true
+            },
+            {
+              "name": "size",
+              "required": true,
+              "type": "integer",
+              "rule": "本次操作後的集合筆數。",
+              "example": 6,
+              "min": 0
+            }
+          ],
+          "failures": [
+            {
+              "status": 403,
+              "code": "COLLECTION_READ_ONLY",
+              "when": "沒有集合編輯權",
+              "recover": "保留預覽，解除忙碌狀態。"
+            },
+            {
+              "status": 409,
+              "code": "RIGHTS_CHANGED",
+              "when": "授權更新，仍可查看",
+              "recover": "重讀素材後再確認。"
+            },
+            {
+              "status": 410,
+              "code": "ASSET_WITHDRAWN",
+              "when": "素材已撤回",
+              "recover": "取消新增並標記不可用。"
+            },
+            {
+              "status": 409,
+              "code": "KEY_REUSED",
+              "when": "使用同一鍵送出不同內容",
+              "recover": "先查原結果。若確實要新增一筆操作，重新確認並換鍵。"
+            },
+            {
+              "status": 401,
+              "code": "SIGN_IN_REQUIRED",
+              "when": "缺少有效登入憑證",
+              "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+            }
+          ],
+          "requirements": [
+            "FR-03",
+            "FR-05"
+          ]
+        }
       }
     ],
     "requirements": [
@@ -1033,27 +5151,80 @@
         "id": "FR-01",
         "title": "搜尋條件",
         "priority": "P0",
-        "rule": "變更類型時清空舊游標，從第一頁取得結果。",
+        "rule": "移除前後空白，保留字詞間隔。類型或文字改變後遞增查詢序號，清除游標並從第一頁查起。",
+        "basis": "使用不同條件會改變排序及結果集合。",
         "screen": "UI-01",
         "region": 1,
-        "milestone": "M1"
+        "milestone": "M0"
       },
       {
         "id": "FR-02",
-        "title": "分頁載入",
+        "title": "分頁去重",
         "priority": "P0",
-        "rule": "使用回應的下一頁游標續查，依代號去重。",
+        "rule": "只有 next 非空時顯示下一頁。依素材 ID 去重，重覆出現時更新既有列，已顯示的次序不變。",
+        "basis": "讀取期間素材可能更新。",
         "screen": "UI-01",
         "region": 2,
         "milestone": "M1"
       },
       {
         "id": "FR-03",
-        "title": "已下架",
-        "priority": "P1",
-        "rule": "已下架素材停用匯入並保留清單位置。",
+        "title": "授權失效",
+        "priority": "P0",
+        "rule": "詳情或加入時收到 410，立即移除可用預覽並停用匯入。保留原標題、查詢和捲動位置。",
+        "basis": "搜尋時的權限不能保證寫入時仍有效。",
         "screen": "UI-01",
         "region": 3,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-04",
+        "title": "零筆與故障",
+        "priority": "P1",
+        "rule": "成功且 items 為空時提供清除條件。錯誤時提供重試，不顯示「查無資料」。",
+        "basis": "查無資料與服務不可達需採不同動作。",
+        "screen": "UI-01",
+        "region": 4,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-05",
+        "title": "不重複加入",
+        "priority": "P0",
+        "rule": "加入集合前重驗權限。相同素材已存在時回傳原項目的識別碼，集合總數不得再加一。",
+        "basis": "多人可同時編輯同一集合。",
+        "screen": "UI-02",
+        "region": 1,
+        "milestone": "M2"
+      },
+      {
+        "id": "FR-06",
+        "title": "舊回應隔離",
+        "priority": "P0",
+        "rule": "只接受最新查詢的結果、錯誤及載入結束事件。回應跨工作區一律捨棄。",
+        "basis": "取消請求仍可能收到先前在途資料。",
+        "screen": "UI-02",
+        "region": 2,
+        "milestone": "M2"
+      },
+      {
+        "id": "FR-07",
+        "title": "游標失效",
+        "priority": "P1",
+        "rule": "快照建立滿 10 分鐘後續查須顯示重新搜尋。保留條件與可讀結果，使用者確認後才用新快照取代。",
+        "basis": "新舊快照不可直接合併。",
+        "screen": "UI-02",
+        "region": 3,
+        "milestone": "M2"
+      },
+      {
+        "id": "FR-08",
+        "title": "限制重試",
+        "priority": "P1",
+        "rule": "收到 429，依 Retry-After 秒數停用載入，倒數結束後恢復按鈕。網路失敗時沿用未提交的游標。",
+        "basis": "防止同一頁被自動反覆請求。",
+        "screen": "UI-02",
+        "region": 4,
         "milestone": "M2"
       }
     ],
@@ -1063,30 +5234,123 @@
         "requirements": [
           "FR-01"
         ],
-        "given": "已翻到第二頁。",
-        "when": "改為圖片。",
-        "then": "清單重設且不帶舊游標。"
+        "given": "已在海面影片的第二頁。",
+        "when": "切換成照片。",
+        "then": "第一筆照片查詢沒有 cursor，保留海面，舊影片選取已清空。",
+        "api": "API-01"
       },
       {
         "id": "AC-02",
         "requirements": [
           "FR-02"
         ],
-        "given": "A17 已在第一頁。",
-        "when": "載入重疊的第二頁。",
-        "then": "只出現一次 A17。"
+        "given": "前頁 A17、A18，後頁 A18、A19。",
+        "when": "載入下一頁。",
+        "then": "依序為 A17、A18、A19，A18 只有一列。",
+        "api": "API-01"
       },
       {
         "id": "AC-03",
         "requirements": [
           "FR-03"
         ],
-        "given": "選中 A17。",
-        "when": "詳情回報下架。",
-        "then": "匯入停用並顯示下架提示。"
+        "given": "A17 在搜尋成功後下架。",
+        "when": "開啟預覽，服務回傳 410。",
+        "then": "移除縮圖與加入按鈕，保留原查詢和捲動位置。",
+        "api": "API-02",
+        "error": "ASSET_WITHDRAWN"
+      },
+      {
+        "id": "AC-04",
+        "requirements": [
+          "FR-04"
+        ],
+        "given": "關鍵詞為不存在的素材。",
+        "when": "分別模擬 200 空清單和 503。",
+        "then": "前者顯示清除條件，後者顯示重試，兩種文案互斥。",
+        "api": "API-01",
+        "error": "INDEX_BUSY"
+      },
+      {
+        "id": "AC-05",
+        "requirements": [
+          "FR-05"
+        ],
+        "given": "C9 已包含 A17。",
+        "when": "兩位編輯再次加入 A17。",
+        "then": "都讀到同一個項目，added 為 false，集合總量不變。",
+        "api": "API-03"
+      },
+      {
+        "id": "AC-06",
+        "requirements": [
+          "FR-06"
+        ],
+        "given": "先查海面再查森林，第二筆先回來。",
+        "when": "讓第一筆最後才回傳。",
+        "then": "結果仍是森林，舊回應無法清空或重排清單。",
+        "api": "API-01",
+        "quality": {
+          "metric": "結果與查詢相符",
+          "procedure": "連續輸入兩組關鍵字，固定第二筆先成功。讓第一筆晚到 1 秒，分別回傳成功、空集合與故障。",
+          "target": "三輪皆只顯示第二組結果，舊回應造成的閃回、載入狀態切換或錯誤訊息均為 0 次。"
+        }
+      },
+      {
+        "id": "AC-07",
+        "requirements": [
+          "FR-07"
+        ],
+        "given": "初次搜尋已過 600 秒，仍保留 P2。",
+        "when": "續查再點重新搜尋。",
+        "then": "先出現游標失效提示。重查移除 P2，第一頁成功後才替換畫面。",
+        "api": "API-01",
+        "error": "CURSOR_EXPIRED"
+      },
+      {
+        "id": "AC-08",
+        "requirements": [
+          "FR-08"
+        ],
+        "given": "P2 尚未完成，服務要求等 15 秒。",
+        "when": "第 14 秒與第 15 秒分別嘗試。",
+        "then": "前者無請求，後者可沿用 P2 發出一次。",
+        "api": "API-01",
+        "error": "RATE_LIMIT",
+        "quality": {
+          "metric": "限流恢復",
+          "procedure": "以 Retry-After 為 15 秒的 429 回應啟動計時，於第 14 秒與第 15 秒各點一次。檢查實際請求時間和游標。",
+          "target": "到期前送出 0 次。到期後僅允許當次點擊送出 1 次，仍查 P2。"
+        }
+      },
+      {
+        "id": "AC-09",
+        "requirements": [
+          "FR-02"
+        ],
+        "given": "伺服器回覆 next 為 null。",
+        "when": "捲到清單底部。",
+        "then": "不再自動送出查詢，鍵盤能到達結果末端提示。",
+        "api": "API-01"
+      },
+      {
+        "id": "AC-10",
+        "requirements": [
+          "FR-03",
+          "FR-05"
+        ],
+        "given": "預覽顯示 cleared，提交前授權被撤銷。",
+        "when": "把素材加到 C9。",
+        "then": "顯示授權已撤銷，集合不新增，也不提供下載。",
+        "api": "API-03",
+        "error": "ASSET_WITHDRAWN"
       }
     ],
     "changes": [
+      {
+        "version": "0.3.0",
+        "note": "統一片長單位為毫秒。增加快照失效、最後一頁、撤權、請求競速與集合去重契約。"
+      },
       {
         "version": "0.2.0",
         "note": "加入游標失效與下架回應。"
@@ -1095,12 +5359,13 @@
         "version": "0.1.0",
         "note": "整理「素材檢索」的使用情境與範圍。"
       }
-    ]
+    ],
+    "owner": "剪輯平台 · 素材服務"
   },
   {
     "schemaVersion": 1,
     "id": "harbor",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "layout": "SP-07",
     "title": "港灣機房 · 告警值班台",
     "references": [
@@ -1136,26 +5401,34 @@
     ],
     "architecture": [
       {
-        "title": "取樣來源",
-        "detail": "每台主機分開保存最後收到的時間。缺少讀值時保留缺值標記。"
+        "title": "取樣與健康度",
+        "detail": "收集器每 60 秒送一筆。機房和 hostId 組成主鍵，以 sampledAt 排序。連續兩輪缺樣顯示離線，保留最後成功時間。告警服務沒有寫入取樣表的權限。"
       },
       {
-        "title": "事件清單",
-        "detail": "以主機、規則與取樣時間對應本次異常。"
+        "title": "事件狀態與主機分離",
+        "detail": "事件以 incidentId 讀寫。告警門檻觸發後固定 hostId、規則與取樣時間。讀取通知只記錄讀者與時間，取樣值由另一條資料流更新。"
       },
       {
-        "title": "交接紀錄",
-        "detail": "已讀、負責人與健康狀態分開記錄。"
+        "title": "值班與交班交易",
+        "detail": "核對目前指派版本和班別，鎖定單筆事件，在同一交易更新負責人、版本及交班紀錄。若寫入失敗，三者都維持原值。"
+      },
+      {
+        "title": "值班台本機狀態",
+        "detail": "站點切換時取消舊請求，依查詢序號捨棄晚回應。重新同步期間保留已選事件與焦點，無法存取時顯示唯讀提示。"
       }
     ],
     "entities": [
       {
-        "title": "Host",
-        "detail": "id、機房、最近取樣時間、CPU、記憶體與連線狀態。"
+        "title": "HostSample · 取樣",
+        "detail": "(site, hostId, sampledAt) 唯一。memoryPct 為 0–100 的整數或 null。缺樣用 null，0 代表確實量到零。時間傳 UTC，畫面顯示台北時間。"
       },
       {
-        "title": "Incident",
-        "detail": "id、hostId、取樣時間、規則、已讀時間及負責人。"
+        "title": "Incident · 事件",
+        "detail": "I-204 固定對應 db-tpe-01。readAt 與 assigneeId 可以各自為空。revision 單調增加。health 來自取樣，待確認數依 readAt 計。"
+      },
+      {
+        "title": "Handoff · 交班歷程",
+        "detail": "(incidentId, revision) 唯一。保存前任、接任、原因、提交人、提交時間與當時取樣時間。歷史讀回不跟隨之後的改派。"
       }
     ],
     "milestones": [
@@ -1179,70 +5452,733 @@
       {
         "id": "UI-01",
         "title": "機群總覽",
-        "detail": "先依機房篩選，再從異常主機開啟事件。",
+        "detail": "三個機房共 9 台。桌機同列對照名稱、狀態及時間。窄版先列名稱，再排讀值與取樣時間。",
         "regions": [
-          "全部機房 · 9 台主機",
-          "db-tpe-01　警告 · 91%",
-          "nas-khh-01　離線 · —"
+          "機房篩選 · 9 台",
+          "db-tpe-01 · 警告 91%",
+          "nas-khh-01 · 離線 —",
+          "更新中 · 上次成功時間"
         ]
       },
       {
         "id": "UI-02",
         "title": "異常事件",
-        "detail": "核對主機、狀態及負責人。",
+        "detail": "事件欄展示主機、取樣和處理人。切換列表時以事件編號維持所選項，避免用列位置比對。",
         "regions": [
-          "db-tpe-01　確認事件",
-          "jobs-khh-02　確認事件",
-          "值班負責人　尚未指派"
+          "I-204 · 確認已讀",
+          "I-205 · 另一台主機",
+          "負責人 · 選擇下一班",
+          "衝突 · 重讀最新版本"
+        ]
+      },
+      {
+        "id": "UI-03",
+        "title": "交班紀錄",
+        "detail": "依修訂版次倒序展示。手機收起原因，仍保留時間、機房與交接雙方。",
+        "regions": [
+          "H-041 · 值班甲 → 值班乙",
+          "本班可用操作"
         ]
       }
     ],
     "flows": [
       {
         "id": "FL-01",
-        "title": "事件交接",
+        "title": "事件確認與跨班交接",
+        "diagram": [
+          [
+            "待確認",
+            "已確認",
+            "處理中",
+            "交班核對"
+          ],
+          [
+            "取樣過期",
+            null,
+            "指派衝突",
+            "已交班"
+          ]
+        ],
         "steps": [
           {
             "from": "待確認",
-            "event": "指定主機並標為已讀",
-            "to": "已確認"
+            "event": "確認已讀",
+            "to": "已確認",
+            "actor": "值班員",
+            "guard": "主機、事件和取樣相符",
+            "effect": "記錄讀者，健康度不變。",
+            "requirements": [
+              "FR-01",
+              "FR-02",
+              "FR-05"
+            ],
+            "api": "API-02"
+          },
+          {
+            "from": "待確認",
+            "event": "版本已過期",
+            "to": "取樣過期",
+            "actor": "事件服務",
+            "guard": "取樣不再對應同一事件",
+            "effect": "拒絕舊操作，保留原數量。",
+            "requirements": [
+              "FR-01"
+            ],
+            "api": "API-02",
+            "error": "SAMPLE_CHANGED"
+          },
+          {
+            "from": "取樣過期",
+            "event": "更新清單",
+            "to": "待確認",
+            "actor": "值班員",
+            "guard": "重新取得有效事件",
+            "effect": "重新選定主機，禁止自動補送。",
+            "requirements": [
+              "FR-07"
+            ],
+            "api": "API-01"
           },
           {
             "from": "已確認",
             "event": "認領事件",
-            "to": "處理中"
+            "to": "處理中",
+            "actor": "值班員",
+            "guard": "未指派且可認領",
+            "effect": "登記為甲並回傳第 8 版。",
+            "requirements": [
+              "FR-09"
+            ],
+            "api": "API-03"
           },
           {
             "from": "處理中",
-            "event": "交給下一班",
-            "to": "新負責人"
+            "event": "選接班人",
+            "to": "交班核對",
+            "actor": "值班甲",
+            "guard": "乙仍在下一班名單",
+            "effect": "顯示前後人員，尚未提交。",
+            "requirements": [
+              "FR-04"
+            ]
           },
           {
-            "from": "處理中",
-            "event": "取樣仍異常",
-            "to": "保留警告"
+            "from": "交班核對",
+            "event": "取消",
+            "to": "處理中",
+            "actor": "值班甲",
+            "guard": "未送出",
+            "effect": "丟棄草稿，原負責人不變。",
+            "requirements": [
+              "FR-04"
+            ]
+          },
+          {
+            "from": "交班核對",
+            "event": "版本落後",
+            "to": "指派衝突",
+            "actor": "指派服務",
+            "guard": "伺服器版本較新",
+            "effect": "拒絕改派並保留說明。",
+            "requirements": [
+              "FR-06"
+            ],
+            "api": "API-03",
+            "error": "OWNER_CHANGED"
+          },
+          {
+            "from": "指派衝突",
+            "event": "重新核對",
+            "to": "處理中",
+            "actor": "主管",
+            "guard": "讀回最新負責人及版本",
+            "effect": "取消舊選取，再決定是否改派。",
+            "requirements": [
+              "FR-06"
+            ],
+            "api": "API-01"
+          },
+          {
+            "from": "交班核對",
+            "event": "確認交接",
+            "to": "已交班",
+            "actor": "值班甲",
+            "guard": "資格有效且版本相符",
+            "effect": "更新負責人並新增 H-041。",
+            "requirements": [
+              "FR-04",
+              "FR-08",
+              "FR-09"
+            ],
+            "api": "API-03"
           }
-        ]
+        ],
+        "sequence": {
+          "title": "交班時發生競爭寫入",
+          "actors": [
+            "值班主管",
+            "值班台",
+            "指派服務",
+            "事件儲存"
+          ],
+          "messages": [
+            {
+              "from": "值班主管",
+              "to": "值班台",
+              "label": "選乙，先看交接摘要",
+              "kind": "call"
+            },
+            {
+              "from": "值班台",
+              "to": "指派服務",
+              "label": "I-204 · 送出第 8 版",
+              "kind": "call",
+              "api": "API-03"
+            },
+            {
+              "from": "指派服務",
+              "to": "事件儲存",
+              "label": "鎖定同一事件，比對版本",
+              "kind": "call"
+            },
+            {
+              "from": "事件儲存",
+              "to": "指派服務",
+              "label": "已是第 9 版，取消寫入",
+              "kind": "exception"
+            },
+            {
+              "from": "指派服務",
+              "to": "值班台",
+              "label": "409 · 保留說明，停用送出",
+              "kind": "exception",
+              "api": "API-03",
+              "error": "OWNER_CHANGED"
+            },
+            {
+              "from": "值班台",
+              "to": "指派服務",
+              "label": "重讀事件清單",
+              "kind": "call",
+              "api": "API-01"
+            },
+            {
+              "from": "指派服務",
+              "to": "值班台",
+              "label": "目前指派與第 9 版",
+              "kind": "reply"
+            },
+            {
+              "from": "值班台",
+              "to": "值班主管",
+              "label": "列出差異，等待再次確認",
+              "kind": "reply"
+            },
+            {
+              "from": "值班主管",
+              "to": "值班台",
+              "label": "主管確認新版本與交接人",
+              "kind": "call"
+            },
+            {
+              "from": "值班台",
+              "to": "指派服務",
+              "label": "新鍵提交第 9 版",
+              "kind": "call",
+              "api": "API-03"
+            },
+            {
+              "from": "指派服務",
+              "to": "事件儲存",
+              "label": "指派與交班單同一筆交易",
+              "kind": "call"
+            },
+            {
+              "from": "事件儲存",
+              "to": "指派服務",
+              "label": "提交成功 · 第 10 版",
+              "kind": "reply"
+            },
+            {
+              "from": "指派服務",
+              "to": "值班台",
+              "label": "200 · 更新單一事件",
+              "kind": "reply",
+              "api": "API-03"
+            }
+          ]
+        }
       }
     ],
     "api": [
       {
         "id": "API-01",
-        "title": "查詢機群",
         "method": "GET",
-        "path": "/hosts?site=tpe",
-        "request": "site = tpe",
-        "response": "200 · {\"hosts\":[{\"id\":\"db-tpe-01\",\"memory\":91}]}",
-        "errors": "503 · 顯示取樣暫停和最後更新時間。"
+        "path": "/hosts",
+        "title": "查詢機群快照",
+        "contract": {
+          "auth": "bearer",
+          "access": "具備機房讀取權限的當班人員與觀察者",
+          "retry": "逾時後可重讀同一機房，只採納最後一次查詢。",
+          "status": 200,
+          "parameters": [
+            {
+              "name": "site",
+              "required": false,
+              "type": "string",
+              "rule": "站點代碼。省略時列出所有可讀機房。",
+              "example": "tpe",
+              "in": "query",
+              "options": [
+                "tpe",
+                "khh",
+                "tyn"
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "asOf",
+              "required": true,
+              "type": "string",
+              "rule": "本輪截止時間，使用 UTC。",
+              "example": "2026-12-16T09:15:00Z"
+            },
+            {
+              "name": "hosts",
+              "type": "array",
+              "required": true,
+              "rule": "每台主機一筆，依主機代號穩定排序。",
+              "fields": [
+                {
+                  "name": "hostId",
+                  "required": true,
+                  "type": "string",
+                  "rule": "不可用列號代替。",
+                  "example": "db-tpe-01"
+                },
+                {
+                  "name": "memoryPct",
+                  "required": true,
+                  "type": "integer",
+                  "rule": "當輪有效記憶體百分比，缺樣為 null。",
+                  "example": 91,
+                  "min": 0,
+                  "max": 100,
+                  "nullable": true
+                },
+                {
+                  "name": "health",
+                  "required": true,
+                  "type": "string",
+                  "rule": "取樣判定的狀態。",
+                  "example": "warning",
+                  "options": [
+                    "ok",
+                    "warning",
+                    "critical",
+                    "offline"
+                  ]
+                },
+                {
+                  "name": "lastSeen",
+                  "required": true,
+                  "type": "string",
+                  "rule": "最後有效時間，從未回報時為 null。",
+                  "example": "2026-12-16T09:15:00Z",
+                  "nullable": true
+                },
+                {
+                  "name": "incidentId",
+                  "required": true,
+                  "type": "string",
+                  "rule": "本輪事件，正常時為 null。",
+                  "example": "I-204",
+                  "nullable": true
+                },
+                {
+                  "name": "read",
+                  "required": true,
+                  "type": "boolean",
+                  "rule": "僅表示本次通知已讀。",
+                  "example": false
+                },
+                {
+                  "name": "assigneeId",
+                  "required": true,
+                  "type": "string",
+                  "rule": "負責人，尚未認領時為 null。",
+                  "example": "duty-a",
+                  "nullable": true
+                },
+                {
+                  "name": "revision",
+                  "required": true,
+                  "type": "integer",
+                  "rule": "指派版本。",
+                  "example": 8,
+                  "min": 1
+                }
+              ]
+            }
+          ],
+          "failures": [
+            {
+              "status": 403,
+              "code": "SITE_DENIED",
+              "when": "帳號無該機房權限",
+              "recover": "清除無權讀取的快照，回到機房選單。"
+            },
+            {
+              "status": 503,
+              "code": "SAMPLE_PAUSED",
+              "when": "取樣同步暫停",
+              "recover": "顯示最後更新時間，30 秒後再試。"
+            },
+            {
+              "status": 401,
+              "code": "SIGN_IN_REQUIRED",
+              "when": "缺少有效登入憑證",
+              "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+            }
+          ],
+          "requirements": [
+            "FR-03",
+            "FR-06",
+            "FR-07"
+          ]
+        }
       },
       {
         "id": "API-02",
-        "title": "標記事件已讀",
         "method": "POST",
         "path": "/incidents/{id}/read",
-        "request": "{\"hostId\":\"db-tpe-01\"}",
-        "response": "200 · {\"read\":true,\"health\":\"warning\"}",
-        "errors": "409 · 此次取樣已過期，重新讀取事件。"
+        "title": "標記單一通知已讀",
+        "contract": {
+          "auth": "bearer",
+          "access": "該機房值班員，無權修改主機狀態",
+          "retry": "結果不明時沿用原鍵。事件已更換時先重新查詢。",
+          "status": 200,
+          "parameters": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string",
+              "rule": "指定事件編號。",
+              "example": "I-204",
+              "in": "path"
+            },
+            {
+              "name": "Idempotency-Key",
+              "required": true,
+              "type": "string",
+              "rule": "本次操作唯一。原路徑、同一帳號和相同內容可在 24 小時內重送，沿用第一次成功結果。",
+              "example": "read-204-7",
+              "in": "header"
+            },
+            {
+              "name": "hostId",
+              "required": true,
+              "type": "string",
+              "rule": "需與事件所屬主機相符。",
+              "example": "db-tpe-01",
+              "in": "body"
+            },
+            {
+              "name": "sampledAt",
+              "required": true,
+              "type": "string",
+              "rule": "原始取樣時間，禁止代入本機時間。",
+              "example": "2026-12-16T09:15:00Z",
+              "in": "body"
+            }
+          ],
+          "returns": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string",
+              "rule": "供前端識別目標列。",
+              "example": "I-204"
+            },
+            {
+              "name": "readAt",
+              "required": true,
+              "type": "string",
+              "rule": "第一次確認的 UTC 時間。",
+              "example": "2026-12-16T09:15:21Z"
+            },
+            {
+              "name": "health",
+              "required": true,
+              "type": "string",
+              "rule": "只讀取既有狀態。",
+              "example": "warning"
+            },
+            {
+              "name": "memoryPct",
+              "required": true,
+              "type": "integer",
+              "rule": "百分比。缺值時不顯示 0。",
+              "example": 91,
+              "min": 0,
+              "max": 100,
+              "nullable": true
+            }
+          ],
+          "failures": [
+            {
+              "status": 409,
+              "code": "SAMPLE_CHANGED",
+              "when": "事件取樣已更換",
+              "recover": "重讀主機和事件再選，不扣除計數。"
+            },
+            {
+              "status": 422,
+              "code": "HOST_MISMATCH",
+              "when": "主機與事件不符",
+              "recover": "保留畫面並解除該列的忙碌狀態。"
+            },
+            {
+              "status": 409,
+              "code": "KEY_REUSED",
+              "when": "使用同一鍵送出不同內容",
+              "recover": "先查原結果。若確實要新增一筆操作，重新確認並換鍵。"
+            },
+            {
+              "status": 403,
+              "code": "READ_DENIED",
+              "when": "非該機房值班員",
+              "recover": "恢復未讀狀態並重讀權限，不允許代他人確認。"
+            },
+            {
+              "status": 401,
+              "code": "SIGN_IN_REQUIRED",
+              "when": "缺少有效登入憑證",
+              "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+            }
+          ],
+          "requirements": [
+            "FR-01",
+            "FR-02",
+            "FR-05",
+            "FR-10"
+          ]
+        }
+      },
+      {
+        "id": "API-03",
+        "method": "POST",
+        "path": "/incidents/{id}/assignment",
+        "title": "認領或交給下一班",
+        "contract": {
+          "auth": "bearer",
+          "access": "未認領由當班者自領。交班限現任負責人或主管。",
+          "retry": "逾時先讀取 revision。未取得結果可用同一鍵重送，修改人選必須換鍵。",
+          "status": 200,
+          "parameters": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string",
+              "rule": "已讀事件。",
+              "example": "I-204",
+              "in": "path"
+            },
+            {
+              "name": "Idempotency-Key",
+              "required": true,
+              "type": "string",
+              "rule": "本次操作唯一。原路徑、同一帳號和相同內容可在 24 小時內重送，沿用第一次成功結果。",
+              "example": "shift-204-8",
+              "in": "header"
+            },
+            {
+              "name": "revision",
+              "required": true,
+              "type": "integer",
+              "rule": "前次讀取的指派版本。",
+              "example": 8,
+              "in": "body",
+              "min": 1
+            },
+            {
+              "name": "assigneeId",
+              "required": true,
+              "type": "string",
+              "rule": "自領傳本人，交班傳下一班成員。",
+              "example": "duty-b",
+              "in": "body"
+            },
+            {
+              "name": "reason",
+              "required": true,
+              "type": "string",
+              "rule": "1 到 120 字，不寫入登入資料。",
+              "example": "下一班追查記憶體",
+              "in": "body"
+            }
+          ],
+          "returns": [
+            {
+              "name": "revision",
+              "required": true,
+              "type": "integer",
+              "rule": "新版本。",
+              "example": 9,
+              "min": 2
+            },
+            {
+              "name": "assigneeId",
+              "required": true,
+              "type": "string",
+              "rule": "交易提交後的負責人。",
+              "example": "duty-b"
+            },
+            {
+              "name": "handoffId",
+              "required": true,
+              "type": "string",
+              "rule": "交班單號，第一次自領時為 null。",
+              "example": "H-041",
+              "nullable": true
+            }
+          ],
+          "failures": [
+            {
+              "status": 403,
+              "code": "ASSIGN_DENIED",
+              "when": "非當班者或無權交班",
+              "recover": "鎖定設定，保留原受派人。"
+            },
+            {
+              "status": 409,
+              "code": "OWNER_CHANGED",
+              "when": "版本已被更新",
+              "recover": "重新載入，再由人員核對雙方。"
+            },
+            {
+              "status": 422,
+              "code": "SHIFT_ENDED",
+              "when": "接班人已下班",
+              "recover": "刷新值班表，保留原因。"
+            },
+            {
+              "status": 409,
+              "code": "KEY_REUSED",
+              "when": "使用同一鍵送出不同內容",
+              "recover": "先查原結果。若確實要新增一筆操作，重新確認並換鍵。"
+            },
+            {
+              "status": 503,
+              "code": "ASSIGN_ABORTED",
+              "when": "指派或歷程未能共同提交",
+              "recover": "查回事件並保留交班草稿，確認仍為原版本後再重試。"
+            },
+            {
+              "status": 401,
+              "code": "SIGN_IN_REQUIRED",
+              "when": "缺少有效登入憑證",
+              "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+            }
+          ],
+          "requirements": [
+            "FR-04",
+            "FR-06",
+            "FR-08",
+            "FR-09"
+          ]
+        }
+      },
+      {
+        "id": "API-04",
+        "method": "GET",
+        "path": "/handoffs/{id}",
+        "title": "讀回交班快照",
+        "contract": {
+          "auth": "bearer",
+          "access": "有原機房歷史檢視權的使用者",
+          "retry": "唯讀查詢可原樣重試。卡片不得從目前清單反填。",
+          "status": 200,
+          "parameters": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string",
+              "rule": "交班單號。",
+              "example": "H-041",
+              "in": "path"
+            }
+          ],
+          "returns": [
+            {
+              "name": "hostId",
+              "required": true,
+              "type": "string",
+              "rule": "當時的主機。",
+              "example": "db-tpe-01"
+            },
+            {
+              "name": "previous",
+              "required": true,
+              "type": "string",
+              "rule": "交出者。",
+              "example": "duty-a"
+            },
+            {
+              "name": "next",
+              "required": true,
+              "type": "string",
+              "rule": "接手者。",
+              "example": "duty-b"
+            },
+            {
+              "name": "sampledAt",
+              "required": true,
+              "type": "string",
+              "rule": "交接時的取樣時間。",
+              "example": "2026-12-16T09:15:00Z"
+            },
+            {
+              "name": "reason",
+              "required": true,
+              "type": "string",
+              "rule": "原始說明。",
+              "example": "下一班追查記憶體"
+            },
+            {
+              "name": "assignedAt",
+              "required": true,
+              "type": "string",
+              "rule": "交接交易時間。",
+              "example": "2026-12-16T09:18:11Z"
+            }
+          ],
+          "failures": [
+            {
+              "status": 404,
+              "code": "HANDOFF_NOT_FOUND",
+              "when": "找不到該交班單",
+              "recover": "顯示原單號，返回交班列表。"
+            },
+            {
+              "status": 403,
+              "code": "HISTORY_DENIED",
+              "when": "機房歷史權限已撤回",
+              "recover": "移除歷史明細，回到可讀清單。"
+            },
+            {
+              "status": 401,
+              "code": "SIGN_IN_REQUIRED",
+              "when": "缺少有效登入憑證",
+              "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+            }
+          ],
+          "requirements": [
+            "FR-08",
+            "FR-09"
+          ]
+        }
       }
     ],
     "requirements": [
@@ -1250,7 +6186,8 @@
         "id": "FR-01",
         "title": "只確認指定主機",
         "priority": "P0",
-        "rule": "該列改為已確認，其他主機仍可操作。",
+        "rule": "先比對事件編號與主機。只鎖定送出中的該列。收到成功回應才減少待確認數，同頁其他通知仍可操作。",
+        "basis": "列表排序會隨取樣變動，列號無法識別事件。",
         "screen": "UI-02",
         "region": 1,
         "milestone": "M1"
@@ -1259,7 +6196,8 @@
         "id": "FR-02",
         "title": "已讀保留警告",
         "priority": "P0",
-        "rule": "標記已讀不改變該取樣的嚴重度和記憶體讀值。",
+        "rule": "I-204 的已讀標記、91% 記憶體和警告各自呈現。下次成功取樣前，點選已讀不得把黃色警告改成健康。",
+        "basis": "已讀代表人員看過，健康度取決於監控值。",
         "screen": "UI-01",
         "region": 2,
         "milestone": "M1"
@@ -1268,7 +6206,8 @@
         "id": "FR-03",
         "title": "離線時保留缺值",
         "priority": "P0",
-        "rule": "離線主機的即時數值顯示破折號，不計入即時平均。",
+        "rule": "超過兩輪未收到讀值，當下指標顯示破折號。平均只計算本輪有樣本的主機。全數缺樣時平均也顯示破折號。",
+        "basis": "歷史值不能補進本輪平均。",
         "screen": "UI-01",
         "region": 3,
         "milestone": "M0"
@@ -1276,8 +6215,9 @@
       {
         "id": "FR-04",
         "title": "交班不誤派",
-        "priority": "P1",
-        "rule": "單獨切換候選人時保留原負責人，明確送出才更換。",
+        "priority": "P0",
+        "rule": "選擇接班人只改預覽。確認時顯示主機與前後負責人，送出後依回傳版次更新。取消保留原指派。",
+        "basis": "避免選單切換即觸發改派。",
         "screen": "UI-02",
         "region": 3,
         "milestone": "M1"
@@ -1285,10 +6225,61 @@
       {
         "id": "FR-05",
         "title": "重複通知",
-        "priority": "P2",
-        "rule": "同一個事件已確認後不能再次送出已讀動作。",
+        "priority": "P1",
+        "rule": "處理中的事件禁止重按。結果不明時用同一鍵重送，回放成功結果不得再減少數量或增加已讀紀錄。",
+        "basis": "弱網路下第一次成功回應可能遺失。",
         "screen": "UI-02",
         "region": 1,
+        "milestone": "M2"
+      },
+      {
+        "id": "FR-06",
+        "title": "交班版本衝突",
+        "priority": "P0",
+        "rule": "若送出版本落後，顯示最新負責人與舊草稿並停用送出。重新載入後要再次核對接班人，不自動蓋過別班的變更。",
+        "basis": "以事件 revision 判定先後。",
+        "screen": "UI-02",
+        "region": 4,
+        "milestone": "M2"
+      },
+      {
+        "id": "FR-07",
+        "title": "機房切換與斷線",
+        "priority": "P1",
+        "rule": "切換機房即遞增查詢序號。晚回應不可覆蓋當前清單或篩選。暫停更新時標出最後成功時間並提供重試。",
+        "basis": "清單與趨勢圖共用同一個取樣時點。",
+        "screen": "UI-01",
+        "region": 4,
+        "milestone": "M0"
+      },
+      {
+        "id": "FR-08",
+        "title": "交接稽核",
+        "priority": "P1",
+        "rule": "成功後依交班單號查回兩人、主機、原因與原取樣時間。新取樣與後續改派不能改寫舊單。",
+        "basis": "交班摘要用於事後釐清責任範圍。",
+        "screen": "UI-03",
+        "region": 1,
+        "milestone": "M2"
+      },
+      {
+        "id": "FR-09",
+        "title": "值班權限",
+        "priority": "P0",
+        "rule": "觀察者僅可讀取。接班人必須在下一班名單，當班負責人與值班主管才可送出。拒絕後保留原清單和通知。",
+        "basis": "前端停用和伺服器檢查需分開驗證。",
+        "screen": "UI-03",
+        "region": 2,
+        "milestone": "M2"
+      },
+      {
+        "id": "FR-10",
+        "title": "保留焦點與其他事件",
+        "priority": "P1",
+        "rule": "鍵盤確認後焦點移到該列的狀態文字並播報一次。重排時以事件 ID 找回焦點和選中狀態。",
+        "basis": "避免使用者接著誤按下一列。",
+        "screen": "UI-02",
+        "region": 2,
         "milestone": "M2"
       }
     ],
@@ -1299,48 +6290,144 @@
           "FR-01",
           "FR-02"
         ],
-        "given": "三筆待確認，db-tpe-01 的記憶體為 91%。",
+        "given": "三筆待確認。I-204 屬於 db-tpe-01，記憶體 91%。",
         "when": "確認 db-tpe-01。",
-        "then": "該列顯示已確認與警告，記憶體仍為 91%，剩兩筆待確認。"
+        "then": "該列已讀且仍為警告，記憶體維持 91%，待確認剩兩筆。",
+        "api": "API-02"
       },
       {
         "id": "AC-02",
         "requirements": [
-          "FR-01"
+          "FR-01",
+          "FR-10"
         ],
-        "given": "db-tpe-01 與 jobs-khh-02 尚待確認。",
-        "when": "只確認 jobs-khh-02。",
-        "then": "db-tpe-01 仍可操作，只有 jobs-khh-02 的按鈕已停用。"
+        "given": "db-tpe-01 與 jobs-khh-02 均待確認。",
+        "when": "只以鍵盤確認 jobs-khh-02，再改變排序。",
+        "then": "僅 I-205 已讀，焦點跟隨 I-205。I-204 仍可操作。",
+        "api": "API-02",
+        "quality": {
+          "metric": "目標列與焦點",
+          "procedure": "固定兩筆待處理事件，以鍵盤確認第二筆。在等待回應期間按名稱、嚴重度各排序一次，比對讀取紀錄與作用中元素的事件編號。",
+          "target": "只改變 I-205 一筆。焦點仍指向 I-205，成功訊息播報 1 次，I-204 保留操作權。"
+        }
       },
       {
         "id": "AC-03",
         "requirements": [
           "FR-03"
         ],
-        "given": "nas-khh-01 中斷取樣。",
-        "when": "開啟總覽與該機趨勢。",
-        "then": "當下讀值為 —，平均排除這台，仍可查看取樣時間。"
+        "given": "nas-khh-01 上次成功是 17:13，其餘兩台本輪為 40% 和 60%。",
+        "when": "在 17:15 檢視當輪三台主機。",
+        "then": "離線列顯示 — 與 17:13，平均為 50%，分母為 2。",
+        "api": "API-01"
       },
       {
         "id": "AC-04",
         "requirements": [
           "FR-04"
         ],
-        "given": "甲已認領事件。",
-        "when": "選乙但未送出，再確認變更。",
-        "then": "送出前仍為甲，成功後顯示乙並留下交班紀錄。"
+        "given": "甲已認領事件，乙在下一班。",
+        "when": "選乙，取消。再選乙並確認交班。",
+        "then": "取消後仍是甲。確認成功後改為乙，只新增一張交班單。",
+        "api": "API-03"
       },
       {
         "id": "AC-05",
         "requirements": [
           "FR-05"
         ],
-        "given": "同一筆通知已確認。",
-        "when": "重新打開該筆並用鍵盤操作。",
-        "then": "確認按鈕不可用，不增加第二筆已讀紀錄。"
+        "given": "I-204 已讀但回應在傳輸時遺失。",
+        "when": "用鍵 read-204-7 和原內容重試。",
+        "then": "讀取時間不變，待確認數只減一，重新整理後確認鍵仍停用。",
+        "api": "API-02"
+      },
+      {
+        "id": "AC-06",
+        "requirements": [
+          "FR-06"
+        ],
+        "given": "草稿使用第 8 版，另一位主管已改成第 9 版。",
+        "when": "提交舊版交班。",
+        "then": "顯示 409 及新負責人，草稿可查看。未再次確認前不會覆寫第 9 版。",
+        "api": "API-03",
+        "error": "OWNER_CHANGED"
+      },
+      {
+        "id": "AC-07",
+        "requirements": [
+          "FR-07"
+        ],
+        "given": "先選台北再選高雄，台北查詢最後才到。",
+        "when": "等待兩個請求結束。",
+        "then": "清單、標題與計數都留在高雄，主機不混入台北結果。",
+        "api": "API-01"
+      },
+      {
+        "id": "AC-08",
+        "requirements": [
+          "FR-08"
+        ],
+        "given": "H-041 完成後主機取樣由 91% 降到 42%。",
+        "when": "開啟 H-041。",
+        "then": "顯示 db-tpe-01、值班甲、值班乙及交班當時的 17:15，非最新取樣時間。",
+        "api": "API-04"
+      },
+      {
+        "id": "AC-09",
+        "requirements": [
+          "FR-09"
+        ],
+        "given": "只讀觀察者查看 I-204。",
+        "when": "檢查交班控制並直接以觀察者身分提出改派。",
+        "then": "頁面無可送出的改派操作，服務拒絕請求，負責人與歷史均不變。",
+        "api": "API-03",
+        "error": "ASSIGN_DENIED"
+      },
+      {
+        "id": "AC-10",
+        "requirements": [
+          "FR-03"
+        ],
+        "given": "同機房兩台讀值都是 null。",
+        "when": "重新取樣，其中一台成功回報 0%。",
+        "then": "先顯示 —，恢復後平均為 0%，有效台數為 1。",
+        "api": "API-01"
+      },
+      {
+        "id": "AC-11",
+        "requirements": [
+          "FR-01",
+          "FR-07"
+        ],
+        "given": "離線時 I-204 已由更新的事件取代。",
+        "when": "恢復連線並送出舊取樣。",
+        "then": "收到 409。不減少待確認數，重新讀取清單後再由值班員確認。",
+        "api": "API-02",
+        "error": "SAMPLE_CHANGED"
+      },
+      {
+        "id": "AC-12",
+        "requirements": [
+          "FR-04",
+          "FR-08"
+        ],
+        "given": "交班寫入時歷程儲存失敗。",
+        "when": "提交後重新讀取事件。",
+        "then": "負責人、版次與交班單數量全部保持原值。",
+        "api": "API-03",
+        "error": "ASSIGN_ABORTED",
+        "quality": {
+          "metric": "交班原子性",
+          "procedure": "各在改派完成但尚未寫歷程、歷程建立但尚未提交時中斷交易。另開值班頁查詢目前負責人、指派版本和交班單總數。",
+          "target": "兩輪均保持原值。沒有多出的交班單、通知或已生效的部分更新。"
+        }
       }
     ],
     "changes": [
+      {
+        "version": "0.3.0",
+        "note": "加入改派版本衝突、逐台確認與交班紀錄查回。定義缺樣分母及跨機房回應順序。"
+      },
       {
         "version": "0.2.0",
         "note": "分開核對主機狀態與確認動作，補上交班例外。"
@@ -1349,12 +6436,13 @@
         "version": "0.1.0",
         "note": "建立三座機房與事件清單的需求。"
       }
-    ]
+    ],
+    "owner": "平台維運組 · 輪值主管"
   },
   {
     "schemaVersion": 1,
     "id": "plain",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "layout": "SP-08",
     "title": "晴空 · 表單文字規範",
     "summary": "跨產品表單採用一致的欄位名稱、修正指引與完成訊息。每段條文都能獨立引用，供文案審閱與介面驗收使用。",
@@ -1376,18 +6464,34 @@
     ],
     "architecture": [
       {
-        "title": "表單語意",
-        "detail": "以固定名稱辨識控制項，必要提示靠近欄位。"
+        "title": "文字規範庫",
+        "detail": "文案以欄位和錯誤代碼索引。固定顯示欄名和必填文字，提示可另舉例。錯誤顯示具體修正動作，不回傳使用者輸入值。"
       },
       {
-        "title": "訊息區域",
-        "detail": "區分欄位錯誤與整份表單的完成通知。"
+        "title": "表單驗證",
+        "detail": "送出時先跑欄位必填與地區格式，再對照伺服器結果。欄位錯誤以 aria-describedby 連結，整體結果由一處狀態區宣告。"
+      },
+      {
+        "title": "地址服務",
+        "detail": "從登入帳號取得資料歸屬。校驗格式與修改版本後整筆儲存。成功才更新本機「已保存」快照，其他狀態保留草稿。"
+      },
+      {
+        "title": "草稿回復",
+        "detail": "草稿只存在當前分頁記憶體。重新讀取衝突版本時區分伺服器值與本次修改。離開未儲存畫面前提供確認。"
       }
     ],
     "entities": [
       {
         "title": "FieldMessage",
-        "detail": "fieldId、訊息種類、顯示文字與關聯控制項。"
+        "detail": "鍵為 locale、field 和 code。包含 label、hint 與 correction。不得用完整地址、郵遞區號或姓名組成診斷記錄。"
+      },
+      {
+        "title": "Address",
+        "detail": "每個帳號一筆。region 取自服務清單，postalCode 為字串且保留前導零。addressLine1 為 1–80 字，去除首尾空白。"
+      },
+      {
+        "title": "Revision",
+        "detail": "每次成功寫入改變 revision。以同一資源的最新版本核對編輯，不同分頁不得靜默覆蓋。"
       }
     ],
     "milestones": [
@@ -1411,46 +6515,506 @@
       {
         "id": "UI-01",
         "title": "寄送地址",
-        "detail": "以固定名稱辨識控制項，必要提示靠近欄位。",
+        "detail": "示範地區只使用本產品的測試格式。欄名固定在輸入上方，提示與錯誤各有位置。",
         "regions": [
           "收件地區 · 必填",
           "郵遞區號 · 格式錯誤",
-          "地址已儲存"
+          "地址已儲存",
+          "地址行 · 80 字"
+        ]
+      },
+      {
+        "id": "UI-02",
+        "title": "衝突與復原",
+        "detail": "標示「目前已儲存」及「本次輸入」。由使用者確認保留哪一份，再次送出。",
+        "regions": [
+          "多欄錯誤",
+          "版本衝突",
+          "連線暫停",
+          "隱私限制"
         ]
       }
     ],
     "flows": [
       {
         "id": "FL-01",
-        "title": "送出與修正",
+        "title": "欄位修正、版本衝突與保存",
+        "diagram": [
+          [
+            "編輯中",
+            "儲存中",
+            "已儲存"
+          ],
+          [
+            "待修正",
+            "保留草稿",
+            "版本對照"
+          ]
+        ],
         "steps": [
           {
             "from": "編輯中",
-            "event": "送出不完整內容",
-            "to": "待修正"
+            "event": "未通過驗證",
+            "to": "待修正",
+            "actor": "使用者",
+            "guard": "必填或格式不符",
+            "effect": "聚焦第一個錯誤欄。",
+            "requirements": [
+              "FR-01",
+              "FR-02",
+              "FR-04",
+              "FR-05"
+            ]
           },
           {
             "from": "待修正",
-            "event": "修正後送出",
-            "to": "已儲存"
+            "event": "修正輸入",
+            "to": "編輯中",
+            "actor": "使用者",
+            "guard": "欄位重新合法",
+            "effect": "只清除該欄錯誤。",
+            "requirements": [
+              "FR-05"
+            ]
           },
           {
             "from": "編輯中",
-            "event": "服務暫停",
-            "to": "保留草稿"
+            "event": "送出資料",
+            "to": "儲存中",
+            "actor": "使用者",
+            "guard": "本機格式正確",
+            "effect": "保留當前輸入。",
+            "requirements": [
+              "FR-03"
+            ],
+            "api": "API-01"
+          },
+          {
+            "from": "儲存中",
+            "event": "欄位不符",
+            "to": "待修正",
+            "actor": "地址服務",
+            "guard": "伺服器規則已更新",
+            "effect": "對應欄名，不回顯值。",
+            "requirements": [
+              "FR-02",
+              "FR-08"
+            ],
+            "api": "API-01"
+          },
+          {
+            "from": "儲存中",
+            "event": "儲存成功",
+            "to": "已儲存",
+            "actor": "地址服務",
+            "guard": "版本相符且整筆寫入",
+            "effect": "更新版次，宣告成功一次。",
+            "requirements": [
+              "FR-03"
+            ],
+            "api": "API-01"
+          },
+          {
+            "from": "儲存中",
+            "event": "連線中斷",
+            "to": "保留草稿",
+            "actor": "表單",
+            "guard": "結果未知",
+            "effect": "不送出第二筆。",
+            "requirements": [
+              "FR-07"
+            ],
+            "api": "API-01"
+          },
+          {
+            "from": "儲存中",
+            "event": "版本過期",
+            "to": "版本對照",
+            "actor": "地址服務",
+            "guard": "最新版本已改變",
+            "effect": "保留兩份資料等待挑選。",
+            "requirements": [
+              "FR-06"
+            ],
+            "api": "API-01",
+            "error": "ADDRESS_CHANGED"
+          },
+          {
+            "from": "保留草稿",
+            "event": "重讀最新",
+            "to": "版本對照",
+            "actor": "使用者",
+            "guard": "已恢復連線",
+            "effect": "對照原先內容與回傳值。",
+            "requirements": [
+              "FR-07"
+            ],
+            "api": "API-02"
+          },
+          {
+            "from": "版本對照",
+            "event": "內容已相符",
+            "to": "已儲存",
+            "actor": "表單",
+            "guard": "讀回內容和本次輸入一致",
+            "effect": "更新本機快照，不重送。",
+            "requirements": [
+              "FR-03",
+              "FR-07"
+            ],
+            "api": "API-02"
+          },
+          {
+            "from": "版本對照",
+            "event": "確認再存",
+            "to": "儲存中",
+            "actor": "使用者",
+            "guard": "核對新內容後明確提交",
+            "effect": "帶入最新版本送出。",
+            "requirements": [
+              "FR-06"
+            ],
+            "api": "API-01"
           }
-        ]
+        ],
+        "sequence": {
+          "title": "另一分頁已先寫入",
+          "actors": [
+            "填表人",
+            "地址表單",
+            "地址服務",
+            "地址簿"
+          ],
+          "messages": [
+            {
+              "from": "填表人",
+              "to": "地址表單",
+              "label": "確認本次輸入",
+              "kind": "call"
+            },
+            {
+              "from": "地址表單",
+              "to": "地址服務",
+              "label": "提交第 4 版",
+              "kind": "call",
+              "api": "API-01"
+            },
+            {
+              "from": "地址服務",
+              "to": "地址簿",
+              "label": "比對帳號和版次",
+              "kind": "call"
+            },
+            {
+              "from": "地址簿",
+              "to": "地址服務",
+              "label": "第 5 版已存在",
+              "kind": "exception"
+            },
+            {
+              "from": "地址服務",
+              "to": "地址表單",
+              "label": "409，不更新地址",
+              "kind": "exception",
+              "api": "API-01",
+              "error": "ADDRESS_CHANGED"
+            },
+            {
+              "from": "地址表單",
+              "to": "地址服務",
+              "label": "讀回目前已儲存的值",
+              "kind": "call",
+              "api": "API-02"
+            },
+            {
+              "from": "地址服務",
+              "to": "地址表單",
+              "label": "最新版本和欄位",
+              "kind": "reply"
+            },
+            {
+              "from": "地址表單",
+              "to": "填表人",
+              "label": "呈現差異，等待確認",
+              "kind": "reply"
+            },
+            {
+              "from": "填表人",
+              "to": "地址表單",
+              "label": "明確選取保留的內容",
+              "kind": "call"
+            },
+            {
+              "from": "地址表單",
+              "to": "地址服務",
+              "label": "以第 5 版重新提交",
+              "kind": "call",
+              "api": "API-01"
+            },
+            {
+              "from": "地址服務",
+              "to": "地址表單",
+              "label": "儲存完成，第 6 版",
+              "kind": "reply"
+            }
+          ]
+        }
       }
     ],
     "api": [
       {
         "id": "API-01",
-        "title": "儲存地址",
         "method": "PUT",
         "path": "/delivery/address",
-        "request": "{\"postalCode\":\"100\"}",
-        "response": "200 · {\"saved\":true}",
-        "errors": "422 · 在對應欄位顯示郵遞區號提示。"
+        "title": "儲存本人地址",
+        "contract": {
+          "auth": "bearer",
+          "access": "帳號本人，服務端決定帳號識別碼",
+          "retry": "逾時先讀回，版本改變則比較後再送。不得以舊草稿自動覆寫。",
+          "status": 200,
+          "parameters": [
+            {
+              "name": "region",
+              "required": true,
+              "type": "string",
+              "rule": "由地區清單選取。",
+              "example": "D1",
+              "in": "body"
+            },
+            {
+              "name": "postalCode",
+              "required": true,
+              "type": "string",
+              "rule": "示範 D1 限 3 位數字。必須是字串。",
+              "example": "100",
+              "in": "body"
+            },
+            {
+              "name": "addressLine1",
+              "required": true,
+              "type": "string",
+              "rule": "去除前後空白，1–80 字。",
+              "example": "示例路 18 號",
+              "in": "body"
+            },
+            {
+              "name": "revision",
+              "required": true,
+              "type": "integer",
+              "rule": "開啟表單讀到的版本。",
+              "example": 4,
+              "in": "body",
+              "min": 0
+            }
+          ],
+          "returns": [
+            {
+              "name": "saved",
+              "required": true,
+              "type": "boolean",
+              "rule": "整筆資料已儲存。",
+              "example": true
+            },
+            {
+              "name": "revision",
+              "required": true,
+              "type": "integer",
+              "rule": "用於下一次存檔。",
+              "example": 5
+            }
+          ],
+          "failures": [
+            {
+              "status": 409,
+              "code": "ADDRESS_CHANGED",
+              "when": "其他分頁已儲存",
+              "recover": "讀取新版本，讓本人選擇。"
+            },
+            {
+              "status": 422,
+              "code": "POSTAL_FORMAT",
+              "when": "區號不符合地區規則",
+              "recover": "聚焦郵遞區號，保留地區。"
+            },
+            {
+              "status": 422,
+              "code": "ADDRESS_LENGTH",
+              "when": "地址長度不符",
+              "recover": "提示需刪減的字數。"
+            },
+            {
+              "status": 503,
+              "code": "WRITE_PAUSED",
+              "when": "暫時無法保存",
+              "recover": "保留草稿，讓使用者重試。"
+            },
+            {
+              "status": 401,
+              "code": "SIGN_IN_REQUIRED",
+              "when": "缺少有效登入憑證",
+              "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+            }
+          ],
+          "requirements": [
+            "FR-01",
+            "FR-02",
+            "FR-03",
+            "FR-04",
+            "FR-05",
+            "FR-06",
+            "FR-07",
+            "FR-08"
+          ]
+        }
+      },
+      {
+        "id": "API-02",
+        "method": "GET",
+        "path": "/delivery/address",
+        "title": "查核已儲存的版本",
+        "contract": {
+          "auth": "bearer",
+          "access": "僅限本人，切換帳號時移除快照",
+          "retry": "可重新讀取，不直接修改輸入欄。",
+          "status": 200,
+          "parameters": [],
+          "returns": [
+            {
+              "name": "region",
+              "required": true,
+              "type": "string",
+              "rule": "已儲存的區域。",
+              "example": "D1"
+            },
+            {
+              "name": "postalCode",
+              "required": true,
+              "type": "string",
+              "rule": "保留前導零。",
+              "example": "007"
+            },
+            {
+              "name": "addressLine1",
+              "required": true,
+              "type": "string",
+              "rule": "只呈現在本人核對畫面。",
+              "example": "示例巷 3 號"
+            },
+            {
+              "name": "revision",
+              "required": true,
+              "type": "integer",
+              "rule": "單調遞增。",
+              "example": 5
+            }
+          ],
+          "failures": [
+            {
+              "status": 404,
+              "code": "NO_ADDRESS",
+              "when": "尚無地址",
+              "recover": "提供空白表單與版次 0。"
+            },
+            {
+              "status": 503,
+              "code": "READ_PAUSED",
+              "when": "無法取得最新資料",
+              "recover": "停用覆寫，保留本機版本。"
+            },
+            {
+              "status": 401,
+              "code": "SIGN_IN_REQUIRED",
+              "when": "缺少有效登入憑證",
+              "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+            }
+          ],
+          "requirements": [
+            "FR-03",
+            "FR-06",
+            "FR-07",
+            "FR-08"
+          ]
+        }
+      },
+      {
+        "id": "API-03",
+        "method": "GET",
+        "path": "/delivery/regions",
+        "title": "查詢示範地區與格式提示",
+        "contract": {
+          "auth": "none",
+          "access": "公開測試資料",
+          "retry": "讀取失敗時保留欄名，禁止假定所有地區格式相同。",
+          "status": 200,
+          "parameters": [
+            {
+              "name": "locale",
+              "required": true,
+              "type": "string",
+              "rule": "顯示語系。",
+              "example": "zh-Hant-TW",
+              "in": "query"
+            }
+          ],
+          "returns": [
+            {
+              "name": "regions",
+              "type": "array",
+              "required": true,
+              "rule": "依顯示名稱排列。",
+              "fields": [
+                {
+                  "name": "id",
+                  "required": true,
+                  "type": "string",
+                  "rule": "示範區域。",
+                  "example": "D1"
+                },
+                {
+                  "name": "label",
+                  "required": true,
+                  "type": "string",
+                  "rule": "選項名稱。",
+                  "example": "示範北區"
+                },
+                {
+                  "name": "digits",
+                  "required": true,
+                  "type": "integer",
+                  "rule": "所需數字長度。",
+                  "example": 3,
+                  "min": 1
+                },
+                {
+                  "name": "example",
+                  "required": true,
+                  "type": "string",
+                  "rule": "格式說明用的合成資料。",
+                  "example": "100"
+                }
+              ]
+            }
+          ],
+          "failures": [
+            {
+              "status": 400,
+              "code": "LOCALE_UNKNOWN",
+              "when": "語系不支援",
+              "recover": "提示改選已提供語系。"
+            },
+            {
+              "status": 503,
+              "code": "REGIONS_PAUSED",
+              "when": "清單載入失敗",
+              "recover": "保留已填欄位，顯示重試。"
+            }
+          ],
+          "requirements": [
+            "FR-01",
+            "FR-02",
+            "FR-05"
+          ]
+        }
       }
     ],
     "requirements": [
@@ -1458,16 +7022,18 @@
         "id": "FR-01",
         "title": "固定標籤",
         "priority": "P0",
-        "rule": "輸入後標籤仍須可見。範例文字不得取代欄位名稱。",
+        "rule": "欄名使用「收件地區」，名稱與必填狀態在輸入前後都可見。禁止用佔位文字取代欄名。",
+        "basis": "讀者輸入後仍要辨認欄位用途。",
         "screen": "UI-01",
         "region": 1,
-        "milestone": "M1"
+        "milestone": "M0"
       },
       {
         "id": "FR-02",
         "title": "錯誤指引",
         "priority": "P0",
-        "rule": "錯誤訊息需指出哪個欄位及如何修正，並保留已填內容。",
+        "rule": "區號格式錯誤時寫「郵遞區號請輸入 3 位數字，例如 100」。區號以字串保存，保留前導零。",
+        "basis": "本例限定示範區域 D1，其他地區讀取自己的格式。",
         "screen": "UI-01",
         "region": 2,
         "milestone": "M1"
@@ -1475,10 +7041,61 @@
       {
         "id": "FR-03",
         "title": "成功通知",
-        "priority": "P1",
-        "rule": "儲存完成後通知結果，鍵盤焦點留在原操作位置。",
+        "priority": "P0",
+        "rule": "僅在服務確認儲存後顯示「地址已儲存」，透過單一 status 宣告一次。鍵盤焦點維持在送出鍵。",
+        "basis": "避免未完成時暗示已成功。",
         "screen": "UI-01",
         "region": 3,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-04",
+        "title": "長度與必填",
+        "priority": "P1",
+        "rule": "地址行去除前後空白後計算 Unicode 碼點。必填且最多 80 字。超限時說明需刪減的字數，不截斷內容。",
+        "basis": "保留完整原文方便自行修正。",
+        "screen": "UI-01",
+        "region": 4,
+        "milestone": "M1"
+      },
+      {
+        "id": "FR-05",
+        "title": "多欄錯誤",
+        "priority": "P0",
+        "rule": "送出後依畫面順序摘要所有錯誤並聚焦第一個錯誤欄。修好單一欄位只清除該項，其他輸入保持原樣。",
+        "basis": "避免焦點在不同欄位間反覆跳動。",
+        "screen": "UI-02",
+        "region": 1,
+        "milestone": "M2"
+      },
+      {
+        "id": "FR-06",
+        "title": "衝突文案",
+        "priority": "P0",
+        "rule": "伺服器版本較新時顯示「其他分頁已更新地址」。對照兩份值後再儲存，不預選覆寫。",
+        "basis": "新版本可能已包含使用者希望保留的修正。",
+        "screen": "UI-02",
+        "region": 2,
+        "milestone": "M2"
+      },
+      {
+        "id": "FR-07",
+        "title": "服務失敗",
+        "priority": "P0",
+        "rule": "寫入失敗需說明資料尚未確認，保留本次輸入。連線恢復先讀回並比較版本，不能直接送出第二筆。",
+        "basis": "逾時不代表儲存失敗。",
+        "screen": "UI-02",
+        "region": 3,
+        "milestone": "M2"
+      },
+      {
+        "id": "FR-08",
+        "title": "文案隱私",
+        "priority": "P1",
+        "rule": "狀態通知和診斷資料只列欄位代號及錯誤類型。禁止將使用者地址重複寫在頁首錯誤摘要或記錄服務。",
+        "basis": "輸入欄和刻意展開的版本對照除外。",
+        "screen": "UI-02",
+        "region": 4,
         "milestone": "M2"
       }
     ],
@@ -1488,30 +7105,121 @@
         "requirements": [
           "FR-01"
         ],
-        "given": "欄位未填。",
-        "when": "輸入地區。",
-        "then": "地區標籤仍在。"
+        "given": "收件地區未選。",
+        "when": "選 D1 並將焦點移到下一欄。",
+        "then": "「收件地區」和必填註記仍可讀。",
+        "api": "API-03"
       },
       {
         "id": "AC-02",
         "requirements": [
           "FR-02"
         ],
-        "given": "郵遞區號格式有誤。",
-        "when": "送出。",
-        "then": "地區保留且錯誤訊息指出格式。"
+        "given": "D1 已選，郵遞區號為 10。",
+        "when": "送出表單。",
+        "then": "顯示 3 位數字的修正方式與 100 的例子，保留地區。",
+        "api": "API-01",
+        "error": "POSTAL_FORMAT"
       },
       {
         "id": "AC-03",
         "requirements": [
           "FR-03"
         ],
-        "given": "儲存成功。",
-        "when": "檢查狀態訊息。",
-        "then": "可讀到完成通知且焦點未移走。"
+        "given": "服務尚未回應。",
+        "when": "以鍵盤儲存，等候成功。",
+        "then": "等待時無成功訊息，成功只宣告一次，焦點仍在儲存。",
+        "api": "API-01"
+      },
+      {
+        "id": "AC-04",
+        "requirements": [
+          "FR-02"
+        ],
+        "given": "D1 有效代碼包含 007。",
+        "when": "輸入 007 並送出。",
+        "then": "請求保留字串 007，沒有轉成 7。",
+        "api": "API-01"
+      },
+      {
+        "id": "AC-05",
+        "requirements": [
+          "FR-04"
+        ],
+        "given": "地址行含 81 個有效碼點。",
+        "when": "儲存，刪除一字後重試。",
+        "then": "先說明多一字，80 字可送出，沒有被程式截除。",
+        "api": "API-01",
+        "error": "ADDRESS_LENGTH",
+        "quality": {
+          "metric": "長度計算",
+          "procedure": "以同一地區與有效區號建立地址。輸入 79 個中文字再加 1 個非基本平面的 Unicode 碼點，接著多輸入 1 字。",
+          "target": "80 個碼點可送出。81 個時保留全部輸入，清楚說明多 1 字，沒有送出請求。"
+        }
+      },
+      {
+        "id": "AC-06",
+        "requirements": [
+          "FR-05"
+        ],
+        "given": "收件地區和地址行均空白。",
+        "when": "送出後只選地區。",
+        "then": "首次聚焦地區，修正後只餘地址行錯誤，不強制跳焦。"
+      },
+      {
+        "id": "AC-07",
+        "requirements": [
+          "FR-06"
+        ],
+        "given": "本頁載入第 4 版，另一分頁已儲存第 5 版。",
+        "when": "送出本頁草稿。",
+        "then": "回傳 409，列出兩份資料。未重新確認不得覆蓋第 5 版。",
+        "api": "API-01",
+        "error": "ADDRESS_CHANGED"
+      },
+      {
+        "id": "AC-08",
+        "requirements": [
+          "FR-07"
+        ],
+        "given": "寫入已成功，回應傳輸中斷。",
+        "when": "網路恢復後重讀。",
+        "then": "比對內容及版次後顯示已儲存，不再提交相同地址。",
+        "api": "API-02"
+      },
+      {
+        "id": "AC-09",
+        "requirements": [
+          "FR-08"
+        ],
+        "given": "街道欄輸入「示例路 18 號」。",
+        "when": "觸發區號和服務錯誤。",
+        "then": "錯誤摘要及診斷事件沒有街道、姓名或區號值。",
+        "api": "API-01",
+        "quality": {
+          "metric": "錯誤訊息資料最小化",
+          "procedure": "用含可識別測試字串的街道欄，分別觸發 422 及 503。檢查摘要、狀態區、診斷事件與應用程式錯誤紀錄。",
+          "target": "四處都沒有地址原文、姓名或區號值。診斷只保留欄位代碼、錯誤代碼及追蹤編號。"
+        }
+      },
+      {
+        "id": "AC-10",
+        "requirements": [
+          "FR-03",
+          "FR-07"
+        ],
+        "given": "服務明確拒絕修改並回覆 503。",
+        "when": "按小螢幕的儲存。",
+        "then": "不宣告成功，草稿仍在，可見重試和狀態說明。",
+        "api": "API-01",
+        "error": "WRITE_PAUSED"
       }
     ],
     "changes": [
+      {
+        "version": "0.3.0",
+        "note": "補上失敗後的焦點、錯誤文案、服務逾時與版本衝突，界定測試地區 D1 的輸入規則。"
+      },
       {
         "version": "0.2.0",
         "note": "明訂完成通知與焦點位置。"
@@ -1520,6 +7228,7 @@
         "version": "0.1.0",
         "note": "整理「寄送地址」的使用情境與範圍。"
       }
-    ]
+    ],
+    "owner": "晴空 · 產品內容小組"
   }
 ]

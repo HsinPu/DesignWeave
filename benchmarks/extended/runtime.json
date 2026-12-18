@@ -1,16 +1,30 @@
 {
   "schemaVersion": 1,
-  "version": "1.81.0",
+  "version": "1.82.0",
   "previous": "b7291da1973947406a2707d3c3db9223dc52307403483cbda474670daf47223f",
   "archives": {
-    "DesignWeave-1.81.0-skill.zip": "ef0c27cd6df25e35e0a4a8eebc0e4ab7b9b9f7f5c572a405ccc763f9f796ac58",
-    "DesignWeave-1.81.0-sites.zip": "da607f1a5db5500a77ac485f466073defa5587d7dd4aa47c150559c0877a602d",
-    "DesignWeave-1.81.0-flagships.zip": "4f357fbb185ff6f078a48a709e53d8d61aeea25ccc8e2e6ec6c64c6f12505c72"
+    "DesignWeave-1.82.0-skill.zip": "bc6b94c24a376fe8b2a2519ed29a62bfd2344199919b3f9c724d71b1cc95638c",
+    "DesignWeave-1.82.0-sites.zip": "da607f1a5db5500a77ac485f466073defa5587d7dd4aa47c150559c0877a602d",
+    "DesignWeave-1.82.0-flagships.zip": "4f357fbb185ff6f078a48a709e53d8d61aeea25ccc8e2e6ec6c64c6f12505c72"
   },
   "runtime": {
+    "SKILL.md": "d2d5887927bd4be4a7961d3d888afa2aff40d2e3b517ee4d53191dc7f171b619",
     "assets/extended-cases.json": "4651b0119dcc430e6afe2cdca42de72175b6f9e5d729abf6734ea7c3e0d9dcce",
+    "assets/spec-examples.json": "f386afb2a8d021b3e69e31eb291fe694e4aa291a1c2e9bf871b29bf82053f3b4",
     "references/cases.md": "fb03a7f91ba78d90ed3669871ed7007e75f4744df323727c69b992f64bb7e155",
+    "references/spec.md": "93ca604574aa0b0cb6e05d32203ac921963e05c157fe65734a231c96c6ebc389",
     "scripts/extended-cases.mjs": "3a53ad6c137d52ae8bf48d299311aec8f82adde28c7e2eb0fec329cd52284d97",
-    "SKILL.md": "770834c5534d599c4e69c886edabf50b265a18bb4b6f44f3f962370109daa301"
+    "scripts/spec-context.mjs": "85518b2aa66dd227e7e04d93f15074125e6015d355f039507487fbc3067823b9",
+    "scripts/spec-contract.mjs": "6dfedbbc9d63b9a8c8011fa81b17548ff119c6d2980b22bffb2221061987cd50",
+    "scripts/spec-detail.mjs": "af672af34365b8991c4582dfc3d12114096f44a77a2fcf8f2c53aaeb78935418",
+    "scripts/spec-diagrams.mjs": "7bade1d49c871bbe09e351dd4904dc9910676f71525ee3e0e020d8880473b0e7",
+    "scripts/spec-gallery.mjs": "3cc05bf44d0617126d770da87ff8d5da438cd84e1ed1f166999ff1ac2deb0bc9",
+    "scripts/spec-history.mjs": "f5037ff049a21d07f30098668565102c6a9a94f135abb3e7cf9b815e206463cc",
+    "scripts/spec-layouts.mjs": "08f098a8155730c8cfb72d6878c0d9a87ac51e5d37e0f926372245cf87c1b99b",
+    "scripts/spec-model.mjs": "d057b0babd12d5f049c3494578d69def67a0be5aeaf3fb59cf485152b503b8cc",
+    "scripts/spec-reference-style.mjs": "51452209299ee8fd6d3c5b8c548eb0f683d4766a7c2db77a15cdd4efeeb034d0",
+    "scripts/spec-render.mjs": "306c07934a80c83e64ae0a7e78fc11953d0afc5dd27082784be7ab772aed5412",
+    "scripts/spec-style.mjs": "d02b79c9022c4cf09052d78241fa2418150902fe87e87841d4ac4c1216b79ada",
+    "scripts/spec-view.mjs": "27865335e16438c96d176480c087ddd9109b343edd4a4d62386e3d63398c7174"
   }
 }

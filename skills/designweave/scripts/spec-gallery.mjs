@@ -52,50 +52,63 @@ function browse(){
   size('desktop')
 }
 const css=`
-:root{font:16px/1.55 "Segoe UI","Microsoft JhengHei",system-ui,sans-serif;color:#142e37;background:#f4f7f7;scrollbar-gutter:stable}
+:root{font:15px/1.55 "Segoe UI","Microsoft JhengHei",system-ui,sans-serif;color:#142e37;background:#f4f7f7;scrollbar-gutter:stable}
 *{box-sizing:border-box;min-width:0}body,h1,h2,p,figure{margin:0}body{overflow-wrap:anywhere}
-.wrap,main{max-width:1380px;margin:auto;padding-inline:clamp(16px,5vw,66px)}
-header{color:#fff;background:#102d34;border-top:5px solid #64ddb9}
+.wrap,main{max-width:1560px;margin:auto;padding-inline:clamp(16px,2.4vw,38px)}
+header{color:#fff;background:#102d34;border-top:3px solid #64ddb9}
 .brand,.tools,.switch,.cap,.label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.brand{padding-top:26px;font-size:19px;font-weight:650;letter-spacing:-.6px}
-.brand svg{width:32px;color:#75e8c1}
+.brand{padding-top:11px;font-size:19px;font-weight:650;letter-spacing:-.6px}
+.brand svg{width:29px;color:#75e8c1}
 .brand small{margin-left:auto;letter-spacing:.08em;color:#8be4cd;font:600 .8rem Consolas,monospace}
-h1{font-size:clamp(2rem,3.8vw,3.6rem);letter-spacing:-.035em;line-height:1.25;margin:28px 0 10px}
-header p{color:#d3e4e6;padding-bottom:32px;font-size:1.04rem}
-.tools{gap:14px;margin:26px 0 20px}
-input,button{font:inherit;border:1px solid #c6d3d6;border-radius:8px;background:white;padding:10px 16px;color:inherit}
+h1{font-size:1.25rem;letter-spacing:.01em;line-height:1.2;border-left:1px solid #45616a;padding-left:15px;margin-left:6px}
+header p{color:#d3e4e6;padding:7px 0 12px;font-size:.96rem}
+.tools{gap:11px;margin:12px 0}
+input,button{font:inherit;border:1px solid #c6d3d6;border-radius:6px;background:white;padding:6px 12px;color:inherit}
 input{flex:1 1 240px;max-width:485px}
 output{margin-right:auto;color:#415964}
 button{cursor:pointer;font-weight:600}
 button[aria-pressed=true]{color:white;background:#006856;border-color:#006856}
 button:hover{border-color:#006856}
 :focus-visible{outline:3px solid #ca5705;outline-offset:4px}
-.catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:60px}
-article{border-radius:14px;background:white;border:1px solid #d4dfe2}
+.catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:60px}
+article{border-radius:9px;background:white;border:1px solid #d4dfe2}
 article:hover{border-color:#69878d}
 a{text-decoration:none;color:inherit;display:block;border-radius:inherit}
-figure{padding:clamp(12px,1.6vw,24px);border-radius:13px 13px 0 0;background:var(--wash);background-image:radial-gradient(#1941591a 1px,transparent 1px);background-size:12px 12px}
+figure{padding:11px;border-radius:8px 8px 0 0;background:var(--wash);background-image:radial-gradient(#1941591a 1px,transparent 1px);background-size:12px 12px}
 .preview{max-width:100%;aspect-ratio:1440/900;position:relative;overflow:hidden;pointer-events:none;background:#fff;border-radius:7px;box-shadow:0 6px 15px #122a3717,0 0 0 1px #28434610}
 iframe{position:absolute;inset:0;border:0;transform-origin:top left}
 img{display:block;width:100%;height:auto}
-[data-screen=mobile] .preview{width:200px;aspect-ratio:390/844;margin:auto}
-[data-screen=mobile] .catalog{grid-template-columns:repeat(auto-fit,minmax(min(100%,277px),1fr))}
-.content{padding:18px 22px 22px}
+[data-screen=mobile] .preview{width:180px;aspect-ratio:390/844;margin:auto}
+[data-screen=mobile] .catalog{grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr))}
+.content{padding:10px 14px}
 .label{font:600 .81rem Consolas,monospace;color:#006353;letter-spacing:.04em}
-h2{font-size:1.36rem;margin:6px 0 4px}.content p{color:#49606b;font-size:.94rem}
+h2{font-size:1.15rem;margin:2px 0}.content p{color:#49606b;font-size:.94rem}
 .cap{justify-content:space-between;flex-wrap:nowrap}.cap span{font-size:1.45rem;color:#006353}
 article{--wash:#d6eae7}article:nth-child(4n+2){--wash:#dee5f4}article:nth-child(4n+3){--wash:#ede6d8}article:nth-child(4n+4){--wash:#dfebdd}
-@media(max-width:760px){.catalog{grid-template-columns:1fr}.tools input{max-width:none;flex-basis:100%}.tools{gap:10px}.switch{gap:5px}button{padding:8px 10px}.brand small{font-size:.74rem}.content{padding:14px 16px}}
+article nav{display:flex;flex-wrap:wrap;gap:4px 12px;border-top:1px solid #dce5e6;padding:5px 13px;justify-content:space-between}
+article nav a{padding:5px 0;font-size:.91rem;color:#005a4b}
+article nav a:hover{text-decoration:underline;text-underline-offset:4px}
+article nav b{font:600 .85rem Consolas,monospace}
+@media(max-width:1120px){.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.catalog{grid-template-columns:1fr}.tools input{max-width:none;flex-basis:100%}.tools{gap:10px}.switch{gap:5px}button{padding:8px 10px}.brand small{display:none}h1{font-size:1.03rem;padding-left:8px;margin-left:0}.brand{font-size:17px;gap:7px}.brand svg{width:24px}
+.content{padding:10px 12px}article nav{gap:3px 7px;padding:5px 10px}article nav a{padding:8px 0}
+header p{font-size:.88rem}.wrap,main{padding-inline:11px}}
 @media print{.tools{display:none}article{break-inside:avoid}header,header p{background:white;color:black}}
 `
-function galleryPage(items,images){
+function galleryPage(items,images,docs){
   const cards=items.map(item=>{
     const {id,title,label,focus}=item
+    const doc=docs.find(s=>s.layout===id)
+    const transitions=doc.flows.reduce((n,f)=>n+f.steps.length,0)
     const path=id+'/index.html'
     const view=images?`<img src="previews/${id}-desktop.webp" data-desktop="previews/${id}-desktop.webp" data-mobile="previews/${id}-mobile.webp" alt="">`:
       `<iframe src="${path}" title="${label}縮圖" tabindex="-1" inert width="1440" height="900"></iframe>`
-    return `<article data-terms="${esc(Object.values(item).join(' ').toLowerCase())}"><a href="${path}"><figure aria-hidden="true"><div class="preview">${view}</div></figure>
-     <div class="content"><div class="label">${id}　/　${label}</div><div class="cap"><h2>${esc(title)}</h2><span aria-hidden="true">↗</span></div><p>${focus}</p></div></a></article>`
+    return `<article data-terms="${esc(Object.values(item).join(' ').toLowerCase())}"><a class="case" href="${path}"><figure aria-hidden="true"><div class="preview">${view}</div></figure>
+     <div class="content"><div class="label">${id}　/　${label}</div><div class="cap"><h2>${esc(title)}</h2><span aria-hidden="true">↗</span></div><p>${focus}</p></div></a>
+     <nav aria-label="${esc(title)} 章節">
+       <a href="${id}/requirements.html">需求 <b>${doc.requirements.length}</b></a><a href="${id}/workflows.html">流程圖 <b>${transitions} 次轉移</b></a>
+       <a href="${id}/api.html">API <b>${doc.api.length}</b></a><a href="${id}/acceptance.html">驗收 <b>${doc.acceptance.length}</b></a>
+     </nav></article>`
   }).join('\n')
   return `<!doctype html>
 <html lang="zh-Hant-TW" data-screen="desktop"><head>
@@ -103,8 +116,8 @@ function galleryPage(items,images){
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; frame-src 'self' file:; img-src 'self' file:; base-uri 'none'">
 <title>網頁規格書圖鑑 · DesignWeave</title>
 <link rel="stylesheet" href="gallery.css"><script src="gallery.js" defer></script></head>
-<body><header><div class="wrap"><div class="brand">${logo}DesignWeave <small>SPEC LIBRARY　/　08</small></div>
-<h1>網頁規格書圖鑑</h1><p>從驗收追蹤到產品提案。點選範例，閱讀完整八個章節。</p></div></header>
+<body><header><div class="wrap"><div class="brand">${logo}DesignWeave <h1>網頁規格書圖鑑</h1><small>SPEC LIBRARY　/　08</small></div>
+<p>每份規格包含八個章節。點選縮圖看總覽，或直接查閱流程、端點與驗收條件。</p></div></header>
 <main><div class="tools"><input type="search" placeholder="找版型、用途或案例名稱" aria-label="搜尋版型"><output role="status"></output>
 <div class="switch" role="group" aria-label="預覽尺寸"><button data-device="desktop">桌面</button><button data-device="mobile">手機</button></div>
 <button data-reset hidden>清除搜尋</button></div>
@@ -159,12 +172,13 @@ export async function gallery(folder,{screenshots=false,prepared=null}={}){
   const playwright=screenshots?createRequire(resolve('package.json'))('playwright'):null
   const items=await findLayouts()
   const root=await fresh(folder)
-  for(const s of await examples()){
+  const docs=await examples()
+  for(const s of docs){
     const location=await fresh(join(root,s.layout))
     await writeNew(location,renderSpec(s,{back:true,...await resolveContext(s)}))
   }
   const captureInfo=screenshots?await capture(root,items,playwright.chromium):prepared
-  await writeNew(root,{'index.html':galleryPage(items,!!captureInfo),'gallery.css':css,
+  await writeNew(root,{'index.html':galleryPage(items,!!captureInfo,docs),'gallery.css':css,
     'gallery.js':'('+browse.toString()+')()\n','gallery.json':json({schemaVersion:1,items,capture:captureInfo})})
   return {index:join(root,'index.html'),layouts:items.length,previews:captureInfo?'webp':'live'}
 }
