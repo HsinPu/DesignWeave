@@ -1,4 +1,5 @@
 /* Case-library proposal · additions to the shared reading layout */
+.editions {margin-top:20px}
 .blueprint {padding:24px 28px}
 .tracks {display:grid; grid-template-columns:1fr 1.18fr 1fr; gap:48px; align-items:stretch}
 .tracks>div {position:relative; min-width:0; display:flex; flex-direction:column; align-items:flex-start}

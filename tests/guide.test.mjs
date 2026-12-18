@@ -228,6 +228,65 @@ async function checkRedesignPreview(page){
   await page.emulateMedia({media:'screen'})
 }
 
+async function checkSpecPlan(page,name){
+  assert.equal(await page.locator('script').count(),0)
+  assert.equal(await page.locator('.status b').innerText(),'AS0–AS9 · 規劃中')
+  assert.equal(await page.locator('aside nav [aria-current=page]').getAttribute('href'),name.split('/')[1]+'.html')
+  if(name==='auto-spec/roadmap'){
+    assert.deepEqual(await page.locator('[data-phase]').evaluateAll(rows=>rows.map(r=>r.dataset.phase)),
+      Array.from({length:10},(_,i)=>'AS'+i))
+    assert.equal(await page.locator('#trials blockquote').innerText(),'使用 DesignWeave 寫 spec')
+    return
+  }
+  if(name==='auto-spec/rules'){
+    assert.deepEqual(await page.locator('[data-layout]').evaluateAll(rows=>rows.map(r=>r.dataset.layout)),
+      Array.from({length:16},(_,i)=>'SP-'+String(i+1).padStart(2,'0')))
+    return
+  }
+  const scenarios=name==='auto-spec/index'
+  const lab=page.locator(scenarios?'.scenario':'.diagram')
+  const variants=scenarios?['search','event','local','conflict','existing','roots']:['process','state','sequence']
+  const labels=scenarios?['完成新稿','完成新稿','完成新稿','待確認草稿','保留原稿','等候選定']:['流程圖','狀態圖','時序圖']
+  if(scenarios)assert.equal(await page.locator('.utterance strong').innerText(),'使用 DesignWeave 寫 spec')
+  const selected=lab.locator('[data-variant]:visible')
+  for(const width of [320,390,721,1001,1440]){
+    await page.setViewportSize({width,height:900})
+    await lab.locator('input').first().check()
+    await lab.locator('input').first().focus()
+    for(const [i,key] of variants.entries()){
+      if(i)await page.keyboard.press('ArrowRight')
+      assert.equal(await selected.count(),1)
+      assert.equal(await selected.getAttribute('data-variant'),key)
+      assert.equal(await selected.getAttribute('id'),await lab.locator('input:checked').getAttribute('aria-controls'))
+      if(scenarios){
+        assert.equal(await selected.locator('.signal').innerText(),labels[i])
+        assert.equal(await selected.locator('.delta p').count(),2)
+      }else{
+        assert.ok((await selected.locator('svg title').textContent()).startsWith(labels[i]))
+        assert.ok(await selected.locator('svg desc').textContent())
+        assert.ok(await selected.locator('svg').evaluate(svg=>{
+          const bounds=svg.getBoundingClientRect()
+          const scale=bounds.width/svg.viewBox.baseVal.width
+          const glyphs=[...svg.querySelectorAll('text')]
+          const boxes=glyphs.map(el=>el.getBoundingClientRect())
+          return boxes.every((r,i)=>parseFloat(getComputedStyle(glyphs[i]).fontSize)*scale>=11.8&&
+            r.left>=bounds.left&&r.right<=bounds.right&&r.top>=bounds.top&&r.bottom<=bounds.bottom&&
+            boxes.slice(i+1).every(s=>Math.min(r.right,s.right)-Math.max(r.left,s.left)<=.5||
+              Math.min(r.bottom,s.bottom)-Math.max(r.top,s.top)<=.5))
+        }),key+' labels at '+width)
+        assert.equal(await selected.locator('.annotation a').getAttribute('href'),'rules.html#ac-07')
+      }
+      assert.ok(await lab.evaluate(el=>[el,...el.querySelectorAll('label,.option,.annotation,.delta')].every(n=>
+        n.scrollWidth<=n.clientWidth+1&&(!n.matches('label')||n.getBoundingClientRect().height>=44)
+      )),key+' at '+width)
+    }
+  }
+  await page.emulateMedia({media:'print'})
+  assert.equal(await lab.locator('.choices').isVisible(),false)
+  assert.equal(await selected.getAttribute('data-variant'),variants.at(-1))
+  await page.emulateMedia({media:'screen'})
+}
+
 test('offline planning pages: local links, section navigation and responsive tables',async()=>{
   const browser=await chromium.launch()
   try {
@@ -242,14 +301,16 @@ test('offline planning pages: local links, section navigation and responsive tab
                        'redesign/index','redesign/architecture','redesign/preview','redesign/roadmap',
                        'qa/index','qa/rules','qa/architecture','qa/roadmap',
                        'auto-redesign/index','auto-redesign/architecture','auto-redesign/rules','auto-redesign/roadmap',
+                       'auto-spec/index','auto-spec/architecture','auto-spec/rules','auto-spec/roadmap',
                        'flagships/index','flagships/products','flagships/architecture','flagships/roadmap']){
       const url=pathToFileURL(resolve('docs/planning/'+name+'.html'))
       await page.goto(url.href)
       const group=name.slice(0,name.lastIndexOf('/')+1)
-      const destinations=['','cases/','colors/','site-colors/','spec/','redesign/','qa/','auto-redesign/','flagships/']
+      const destinations=['','cases/','colors/','site-colors/','spec/','redesign/','qa/','auto-redesign/','flagships/','auto-spec/']
         .filter(folder=>folder!==group).map(folder=>(group?'../':'')+folder+'index.html')
       const linksToGuides=await page.locator('.status a[href$="index.html"]').evaluateAll(links=>links.map(a=>a.getAttribute('href')))
       assert.deepEqual(linksToGuides.sort(),destinations.sort(),name)
+      if(name.startsWith('auto-spec/'))await checkSpecPlan(page,name)
       if(name.startsWith('flagships/'))await checkFlagshipGuide(page,name)
       if(name.startsWith('auto-redesign/')){
         assert.equal(await page.locator('aside nav [aria-current=page]').getAttribute('href'),name.split('/')[1]+'.html')

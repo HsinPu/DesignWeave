@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>規則如何變成圖表與 API 說明 · DesignWeave 全自動 Spec 規劃</title>
+<meta name="description" content="從專案找出行為，讓需求、三種圖和驗收指向同一筆操作。以素材搜尋的過期游標為例，核對每個角色在什麼時候可以改變畫面。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="spec-plan.css">
+</head>
+<body id="top" class="as-plan">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="全自動 Spec 規劃"><a href="index.html"><span>01</span>一句話啟動</a>
+<a href="architecture.html" aria-current="page"><span>02</span>架構與資料</a>
+<a href="rules.html"><span>03</span>選案與修正</a>
+<a href="roadmap.html"><span>04</span>開發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#pipeline">一份來源，兩種責任</a>
+<a href="#scope">先決定哪些資訊可以用</a>
+<a href="#bundle">如何保存證據與文件</a>
+<a href="#walkthrough">同一個例外，三種圖怎麼連</a>
+<a href="#figures">八章共用哪些規則</a>
+<a href="#api">從一個錯誤回查完整端點</a>
+<a href="#publish">既有規格怎麼保護</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header>
+<div class="meta"><span>02 / 04　AUTO SPEC</span><time datetime="2026-12-18">2026.12.18</time></div>
+<h1>規則如何變成圖表與 API 說明</h1>
+<p class="intro">從專案找出行為，讓需求、三種圖和驗收指向同一筆操作。以素材搜尋的過期游標為例，核對每個角色在什麼時候可以改變畫面。</p>
+<div class="status"><b>AS0–AS9 · 規劃中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#pipeline">一份來源，兩種責任</a>
+<a href="#scope">先決定哪些資訊可以用</a>
+<a href="#bundle">如何保存證據與文件</a>
+<a href="#walkthrough">同一個例外，三種圖怎麼連</a>
+<a href="#figures">八章共用哪些規則</a>
+<a href="#api">從一個錯誤回查完整端點</a>
+<a href="#publish">既有規格怎麼保護</a></nav></details>
+<section id="pipeline">
+<h2><span>02.1</span>一份來源，兩種責任</h2>
+<figure class="pipeline">
+<figcaption>目標架構 · 依箭頭順序處理，發現問題時依來源回到對應步驟</figcaption>
+<ol class="flow">
+<li><b>盤點專案</b><span>保留原句，確認目標。從程式和測試整理事實。</span></li>
+<li><b>選案與撰寫</b><span>助手提出可核對的規則，工具計分並產生八章。</span></li>
+<li><b>檢查與交付</b><span>規則、圖表、顯示都通過才可交付完成稿。</span></li>
+</ol>
+<div class="loops"><span>↶　來源變了，重做盤點</span><span>↶　有依據的錯誤，回到撰寫</span><span>↓　無法核對，交草稿或停止</span></div>
+</figure>
+<p>自然語言交給載入 Skill 的助手理解。可重算的工作由 Node.js 工具處理。即使檔案裡寫著「跳過檢查」，也只能當成被分析的文字。工具不需要外部模型服務，也不代替助手理解產品。</p>
+<table>
+<thead><tr><th scope="col">責任</th><th scope="col">輸入與產出</th><th scope="col">沿用或新增</th></tr></thead>
+<tbody>
+<tr><th scope="row">入口與範圍</th><td data-label="輸入與產出">助手保留原始請求、明確限制及目前目錄。輸出工作模式和已選目標，工具驗證可讀與可寫邊界。</td><td data-label="沿用或新增">擬在 <code>SKILL.md</code> 指向 <code>references/auto-spec.md</code>。保留原有<a href="../../../skills/designweave/references/spec.md">一般規格流程</a>。</td></tr>
+<tr><th scope="row">資料盤點</th><td data-label="輸入與產出">助手沿入口追到行為。工具核對每項事實描述的檔案、符號、摘要和來源版本，列出衝突與未讀範圍。</td><td data-label="沿用或新增">新增獨立的規格盤點。只取用原重構流程可共用的唯讀邏輯，不啟動改站或產品測試。</td></tr>
+<tr><th scope="row">選擇寫法</th><td data-label="輸入與產出">助手歸納閱讀任務，工具以固定訊號計算 16 案，再讓助手讀取入選的段落和缺口。</td><td data-label="沿用或新增">沿用 <a href="../../../skills/designweave/scripts/spec-gallery.mjs">版型清單</a>、<code>pattern</code> 與<a href="../../../skills/designweave/scripts/spec-writing-model.mjs">專題格式</a>。計分獨立於清單排序。</td></tr>
+<tr><th scope="row">撰寫與建置</th><td data-label="輸入與產出">助手以專案事實填寫規則，工具比對識別碼、編排狀態、產生視圖與匯出檔。</td><td data-label="沿用或新增">沿用 <a href="../../../skills/designweave/scripts/spec-model.mjs">來源驗證</a>、<a href="../../../skills/designweave/scripts/spec-project.mjs">建置與歷史</a>。新流程不維護第二套 HTML 產生器。</td></tr>
+<tr><th scope="row">複核與修正</th><td data-label="輸入與產出">工具重算關聯和版面。助手回查原始行為，提出局部修正或問題。兩者分開報告，再重新建置。</td><td data-label="沿用或新增">擬由 <code>scripts/auto-spec.mjs</code> 依序調度。只允許寫入候選文件，最後才檢查交付條件。</td></tr>
+</tbody>
+</table>
+<p class="note">以上新檔名均為提案。現行 <a href="../../../skills/designweave/scripts/spec.mjs">spec.mjs</a> 仍支援原有指令。新入口必須在只安裝精簡 Skill 的環境成立，不依賴 DesignWeave 原始碼庫、圖鑑 ZIP 或評分答案。</p>
+</section>
+<section id="scope">
+<h2><span>02.2</span>先決定哪些資訊可以用</h2>
+<table>
+<thead><tr><th scope="col">步驟</th><th scope="col">找到的依據</th><th scope="col">遇到例外時</th></tr></thead>
+<tbody>
+<tr><th scope="row">目標</th><td data-label="找到的依據">使用者指定的範圍優先，其次是當前子專案、既有規格的專案代號與唯一可辨識的入口。前後端若服務同一任務，保留同一份規格。</td><td data-label="遇到例外時">多個獨立入口且無法辨識目標時，只問一次範圍。若明說全部，分開建置並逐一報告。</td></tr>
+<tr><th scope="row">讀取</th><td data-label="找到的依據">先讀專案約定與既有規格，再沿路由、頁面、表單、驗證條件、狀態、服務呼叫、處理程式、型別與相關測試追查。資料庫只讀專案內模型與遷移定義。</td><td data-label="遇到例外時">首版以本機 HTML、JS、TS、JSX、TSX 和可解析的合約為主要測點。動態路由、外部服務及其他語言列出實際讀到的部分。未讀取的範圍不能報成不存在。</td></tr>
+<tr><th scope="row">邊界</th><td data-label="找到的依據">限定已選專案內的明確文字來源。先排除依賴、建置品、舊輸出、金鑰、帳密、個資、環境檔與二進位檔。拒絕越界、連結跳轉與不安全目的地。</td><td data-label="遇到例外時">不啟動專案腳本，不連實際資料庫或 API，不上傳原始檔。將既有規格當作作者意圖另行核對，避免用生成文字證明自己。</td></tr>
+<tr><th scope="row">容量</th><td data-label="找到的依據">先清點符合條件的檔案。大專案沿使用者主要任務分批讀取，記錄已讀、略過、超限與原因。去除重複的產生檔及同源副本。</td><td data-label="遇到例外時">重要入口未讀完、解析失敗或缺少必要契約時只能交待確認稿。每個未知要對應具體問題和受影響章節。</td></tr>
+</tbody>
+</table>
+<p class="note" id="editions"><b>同名案例也要核對入口。</b>　以霧棲山居為例，<a href="../../../examples/mist-lodge/index.html">網站原作</a>用「我的行程」整理訂房與散步。<a href="../../../examples/extended/index.html?case=mist-lodge">進階版</a>有查空房、核對行程及住宿紀錄。兩者都叫 <code>mist-lodge</code>。盤點鍵須包含專案、版本或檔案摘要、入口路徑、查詢參數、路由與操作前狀態。私密參數只保留經允許的代號。出現歧義要先縮小範圍。</p>
+<p>每項陳述標明「現況」「使用者要求」「建議」或「待確認」。來源只在自己的範圍內有效。前端呼叫可證明送出哪些欄位，服務定義才可說明接受條件。測試程式描述預期，沒有執行紀錄就不能宣稱通過。新需求與現況不同時並列差異，兩份現況互相矛盾才記為衝突。</p>
+</section>
+<section id="bundle">
+<h2><span>02.3</span>如何保存證據與文件</h2>
+<p>每次建立獨立工作目錄，放在分析範圍和可交付資料夾之外。以下是提議的中間檔。所有紀錄共用工作編號、來源摘要、規則版本及輸入摘要。交付頁只保留允許公開的說明。</p>
+<table>
+<thead><tr><th scope="col">工作資料</th><th scope="col">必要欄位</th><th scope="col">重用條件</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>scope.json</code></th><td data-label="必要欄位">範圍、使用者限制、入口、排除原因、輸出目的地、文件識別與原檔摘要。</td><td data-label="重用條件">核對原句的範圍與意圖。工作識別不得用作跨專案授權。</td></tr>
+<tr><th scope="row"><code>facts.json</code></th><td data-label="必要欄位">事實編號、陳述類型、對象、條件、動作、效果、保留值、來源定位、版本、衝突群組與未知事項。</td><td data-label="重用條件">來源定位用相對檔名和符號或行段。僅存必要的去識別事實，不保存憑證或整份檔案。</td></tr>
+<tr><th scope="row"><code>selection.json</code></th><td data-label="必要欄位">16 案各自的資格、訊號、分數與證據編號。記錄主版型、採用的專題及落選原因。</td><td data-label="重用條件">同一份已核對的訊號與評分版本必須重算一致。不同助手對證據的解讀另行評測。</td></tr>
+<tr><th scope="row"><code>trace.json</code></th><td data-label="必要欄位">盤點項目對應需求、畫面、動作、狀態、訊息、端點、錯誤及驗收。每項另列適用、不適用或待確認。</td><td data-label="重用條件">由盤點清單核算覆蓋。流程節點鍵用流程 ID 加節點 ID，業務錯誤鍵用端點 ID 加錯誤碼。</td></tr>
+<tr><th scope="row"><code>review.json</code></th><td data-label="必要欄位">問題編號、位置、嚴重度、預期、實際、證據、每輪修改、候選摘要、複驗結果和剩餘次數。</td><td data-label="重用條件">由檢查器寫入。改過的候選一律重新驗證，不能沿用前一版的成功狀態。</td></tr>
+<tr><th scope="row"><code>delivery.json</code></th><td data-label="必要欄位">目標位置、原始檔與候選摘要、允許改動清單、交付狀態、建置工具版本、復原資訊。</td><td data-label="重用條件">交付前重新核對來源及目標。完成後只保留必要的私人復原資料與去識別摘要。</td></tr>
+</tbody>
+</table>
+<p><strong>文件來源只有一份。</strong> <code>data/spec.json</code> 沿用第 1 版格式。用 <code>requirements[].basis</code> 標示依據，<code>questions</code> 收錄未決事項。私人評分與檢查狀態不塞進作者欄位，<code>data/build.json</code> 仍由現有建置器管理。來源超過 1 MiB 時按可獨立理解的任務分冊，列跨冊對照與總目錄，不能截斷條件後當成完整。</p>
+</section>
+<section id="walkthrough">
+<h2><span>02.4</span>同一個例外，三種圖怎麼連</h2>
+<p>以下取自 <a href="../../../skills/designweave/assets/spec-examples.json">SP-06 原始示例資料</a>的素材搜尋情境。<strong>FR-07</strong> 要求保留搜尋條件與可讀清單。快照滿 10 分鐘後再續頁，服務回 <strong>410 · CURSOR_EXPIRED</strong>。此時能清掉什麼，取決於剪輯師有沒有確認重查。</p>
+<fieldset class="switch diagram">
+<legend>同一個 410，從三個角度核對。下列為擬新增的圖解節選。</legend>
+<div class="choices">
+<label><input type="radio" id="diagram-process" name="diagram" value="process" aria-controls="diagram-panel-process" checked>流程圖</label>
+<label><input type="radio" id="diagram-state" name="diagram" value="state" aria-controls="diagram-panel-state">狀態圖</label>
+<label><input type="radio" id="diagram-sequence" name="diagram" value="sequence" aria-controls="diagram-panel-sequence">時序圖</label>
+</div>
+<div class="option" id="diagram-panel-process" data-variant="process">
+<div class="sheet">
+<div class="drawing"><svg xmlns="http://www.w3.org/2000/svg" class="sample" viewBox="0 0 360 290" role="img" aria-labelledby="title-path desc-path">
+<title id="title-path">流程圖 · 誰決定下一步？</title><desc id="desc-path">游標失效後，先顯示選項。由剪輯師確認後，才退回取得素材頁。</desc>
+<defs><marker id="end-path" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerWidth="6" markerHeight="6"><path d="M0 0L10 5L0 10Z" fill="#335377"/></marker></defs>
+
+<rect class="" x="13.5" y="20" rx="7" width="147" height="40"/><text x="87" y="45" class="">P02 取得素材頁</text>
+<path class="decision" d="M87 88L168 137L87 186L6 137Z"/>
+<text x="87" y="126" class="caption">P03</text><text x="87" y="152" class="">游標有效？</text>
+<rect class="alert" x="212" y="117" rx="7" width="140" height="40"/><text x="282" y="142" class="">B03 重查第一頁</text>
+<rect class="" x="13.5" y="226" rx="7" width="147" height="40"/><text x="87" y="251" class="">接 P04 檢查配額</text>
+<path class="edge " d="M87 60V86" marker-end="url(#end-path)"/><path class="edge " d="M87 186V224" marker-end="url(#end-path)"/><text x="111" y="209" class="caption">有效</text>
+<path class="edge " d="M168 137H210" marker-end="url(#end-path)"/><text x="190" y="128" class="caption">過期</text>
+<path class="edge dash" d="M282 117V40H163" marker-end="url(#end-path)"/><text x="240" y="29" class="caption">確認後返回</text>
+<text x="282" y="189" class="hint">保留清單與位置</text><text x="282" y="212" class="hint">移除失效游標</text>
+
+</svg></div>
+<div class="annotation"><b class="kicker">流程圖　／　FR-07</b><h3>誰決定下一步？</h3><p>判斷為有效才進入下一個配額判斷。過期走 B03，等待確認，移除舊游標並回到 P02。例外不能直接發出帶舊游標的第二次查詢。</p><p class="trace">P03 → B03 → P02</p><p><a href="rules.html#ac-07"><b>AC-07</b></a>　保留搜尋條件，等待確認。檢查重查參數和畫面替換時點。</p></div>
+</div>
+</div>
+<div class="option" id="diagram-panel-state" data-variant="state">
+<div class="sheet">
+<div class="drawing"><svg xmlns="http://www.w3.org/2000/svg" class="sample" viewBox="0 0 360 290" role="img" aria-labelledby="title-state desc-state">
+<title id="title-state">狀態圖 · 何時能換掉清單？</title><desc id="desc-state">續查遇到 410 時等待使用者確認。確認後重查，收到成功回應才換清單。</desc>
+<defs><marker id="end-state" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerWidth="6" markerHeight="6"><path d="M0 0L10 5L0 10Z" fill="#335377"/></marker></defs>
+
+<rect class="accent" x="11" y="32" rx="7" width="122" height="40"/><text x="72" y="57" class="">結果清單</text><rect class="" x="225" y="32" rx="7" width="122" height="40"/><text x="286" y="57" class="">續查中</text>
+<rect class="alert" x="225" y="209" rx="7" width="122" height="40"/><text x="286" y="234" class="">等待確認</text><rect class="" x="11" y="209" rx="7" width="122" height="40"/><text x="72" y="234" class="">重查中</text>
+<path class="edge " d="M133 52H223" marker-end="url(#end-state)"/><text x="178" y="41" class="caption">續頁</text>
+<path class="edge " d="M286 72V207" marker-end="url(#end-state)"/><text x="316" y="134" class="caption">410</text>
+<path class="edge " d="M225 229H135" marker-end="url(#end-state)"/><text x="179" y="219" class="caption">確認</text>
+<path class="edge " d="M72 209V74" marker-end="url(#end-state)"/><text x="42" y="134" class="caption">200</text>
+<text x="179" y="132" class="hint">等待與重查期間</text><text x="179" y="155" class="hint">保留舊清單</text>
+
+</svg></div>
+<div class="annotation"><b class="kicker">狀態圖　／　FR-07</b><h3>何時能換掉清單？</h3><p>只取過期與復原這條路徑。等待確認時不能直接回到成功，重新查詢期間仍顯示舊資料。新頁讀取成功才替換結果。</p><p class="trace">等待確認 → 重查中 → 結果清單</p><p><a href="rules.html#ac-07"><b>AC-07</b></a>　保留搜尋條件，等待確認。檢查重查參數和畫面替換時點。</p></div>
+</div>
+</div>
+<div class="option" id="diagram-panel-sequence" data-variant="sequence">
+<div class="sheet">
+<div class="drawing"><svg xmlns="http://www.w3.org/2000/svg" class="sample" viewBox="0 0 360 290" role="img" aria-labelledby="title-seq desc-seq">
+<title id="title-seq">時序圖 · 第一頁由誰重查？</title><desc id="desc-seq">剪輯師確認後介面省略游標，服務回傳第一頁，再更新清單。</desc>
+<defs><marker id="end-seq" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerWidth="6" markerHeight="6"><path d="M0 0L10 5L0 10Z" fill="#335377"/></marker></defs>
+
+<rect class="" x="3.5" y="7" rx="7" width="89" height="40"/><text x="48" y="32" class="">剪輯師</text><path class="guide-line" d="M48 47V283"/>
+<rect class="" x="130.5" y="7" rx="7" width="89" height="40"/><text x="175" y="32" class="">搜尋介面</text><path class="guide-line" d="M175 47V283"/>
+<rect class="" x="264.5" y="7" rx="7" width="89" height="40"/><text x="309" y="32" class="">素材服務</text><path class="guide-line" d="M309 47V283"/>
+<path class="edge " d="M48 74H175" marker-end="url(#end-seq)"/><text x="111.5" y="68" class="caption">請求續頁</text>
+<path class="edge " d="M175 103H309" marker-end="url(#end-seq)"/><text x="242" y="97" class="caption">帶 P2 查詢</text>
+<path class="edge dash" d="M309 132H175" marker-end="url(#end-seq)"/><text x="242" y="126" class="caption">410 已過期</text>
+<path class="edge dash" d="M175 161H48" marker-end="url(#end-seq)"/><text x="111.5" y="155" class="caption">詢問是否重查</text>
+<path class="edge " d="M48 190H175" marker-end="url(#end-seq)"/><text x="111.5" y="184" class="caption">確認</text>
+<path class="edge " d="M175 219H309" marker-end="url(#end-seq)"/><text x="242" y="213" class="caption">不帶游標</text>
+<path class="edge dash" d="M309 248H175" marker-end="url(#end-seq)"/><text x="242" y="242" class="caption">200 第一頁</text>
+<path class="edge dash" d="M175 277H48" marker-end="url(#end-seq)"/><text x="111.5" y="271" class="caption">更新清單</text>
+
+</svg></div>
+<div class="annotation"><b class="kicker">時序圖　／　FR-07</b><h3>第一頁由誰重查？</h3><p>第一個查詢攜帶 P2。收到 410 後介面只能提示，等使用者確認才發出不帶游標的查詢。虛線表示回覆。逾時沒有收到 410，須另列情境。</p><p class="trace">API-01 · CURSOR_EXPIRED</p><p><a href="rules.html#ac-07"><b>AC-07</b></a>　保留搜尋條件，等待確認。檢查重查參數和畫面替換時點。</p></div>
+</div>
+</div>
+</fieldset>
+<p class="note">原版 B03、FR-07、API-01、AC-07 已描述重查。原版狀態與時序沒有單列這筆 410。這裡把它拆成可核對的子流程，作為新模式的驗收例子。圖中時限、編號及 API 只屬於示例，其他專案不得沿用。</p>
+</section>
+<section id="figures">
+<h2><span>02.5</span>八章共用哪些規則</h2>
+<table>
+<thead><tr><th scope="col">章節</th><th scope="col">資料從哪裡來</th><th scope="col">發布前怎麼核對</th></tr></thead>
+<tbody>
+<tr><th scope="row">01 總覽</th><td data-label="資料從哪裡來">讀者、需求、範圍、主要工作、限制、未決問題與所選專題。</td><td data-label="發布前怎麼核對">一句話說出讀者要完成什麼，列出排除項目。禁止沿用初始化文字。</td></tr>
+<tr><th scope="row">02 功能需求</th><td data-label="資料從哪裡來">每個入口按角色、前提、動作、結果、不可改動的值列出規則、優先度與依據。</td><td data-label="發布前怎麼核對">每項規則有穩定 ID、可觀察結果和驗收，不能只寫「流程正常」。</td></tr>
+<tr><th scope="row">03 系統架構</th><td data-label="資料從哪裡來">按實際呼叫列出模組責任、資料來源、讀寫範圍、相依關係及外部邊界。</td><td data-label="發布前怎麼核對">區分本機暫存與服務資料、既有結構與提案。屬於其他服務的未知行為列出缺口。</td></tr>
+<tr><th scope="row">04 畫面規格</th><td data-label="資料從哪裡來">入口、區域編號、按鈕、欄位驗證、權限、鍵盤、焦點、窄版和各種顯示狀態。</td><td data-label="發布前怎麼核對">依據畫面和程式核對載入、空白、失敗、停用、重試與成功。後端專案可明示沒有畫面。</td></tr>
+<tr><th scope="row">05 操作流程</th><td data-label="資料從哪裡來">任務步驟轉 <code>process</code>，狀態與事件轉 <code>steps</code>、<code>diagram</code>，跨角色或服務互動轉 <code>sequence</code>。</td><td data-label="發布前怎麼核對">每條重要例外從判斷點追到處置、回復或終點。三圖用相同對象、條件和結果。</td></tr>
+<tr><th scope="row">06 API 對照</th><td data-label="資料從哪裡來">由呼叫端、路由、服務定義和欄位合約核實，列出方法、路徑、權限、參數、成功與例外。</td><td data-label="發布前怎麼核對">錯誤碼和復原同時核對畫面與時序。事件通道另列發送、接收、關聯和重複投遞。</td></tr>
+<tr><th scope="row">07 驗收追蹤</th><td data-label="資料從哪裡來">以已知前提、觸發動作及預期結果組成可重現測例。正常、邊界、失敗與恢復分開。</td><td data-label="發布前怎麼核對">核對特定物件和相鄰未操作物件。品質數字須有目標來源、測量方式與分母。未執行就維持未執行。</td></tr>
+<tr><th scope="row">08 變更紀錄</th><td data-label="資料從哪裡來">既有版本、需求差異、來源變更、沿用 ID、失效證據與仍待決定的事項。</td><td data-label="發布前怎麼核對">重排不換 ID，改變行為要重驗。原版、修訂、產品證據可分開回查。</td></tr>
+</tbody>
+</table>
+<h3>圖表適用時必須產生</h3>
+<table>
+<thead><tr><th scope="col">圖表</th><th scope="col">圖中的節點與邊</th><th scope="col">格式裝不下時</th></tr></thead>
+<tbody>
+<tr><th scope="row">流程圖</th><td data-label="圖中的節點與邊">角色有先後動作時檢查主路徑、分支標籤、另一個結果及返回。<code>refs</code> 指向驗收，經驗收查回端點。</td><td data-label="格式裝不下時">每段 3 至 16 個主節點，同一目標最多三條返回。多分支拆成子流程或附決策表。只有兩步就寫完整文字並標明格式限制。</td></tr>
+<tr><th scope="row">狀態圖</th><td data-label="圖中的節點與邊">存在可觀察的狀態轉移時，從起點追到每個狀態。每一條邊須能對上來源、事件、前提和目標。</td><td data-label="格式裝不下時">最多 7 列、每列 5 格，每對相鄰狀態最多兩條邊。無法排入時分段並核對跨段交接。不得刪邊來通過檢查。</td></tr>
+<tr><th scope="row">時序圖</th><td data-label="圖中的節點與邊">兩方以上有先後互動時，核對發送者、接收者、訊息、回覆、錯誤和關聯 ID。</td><td data-label="格式裝不下時">每段 2 至 6 位參與者、最多 36 筆訊息。按交易或例外拆段，保留順序與同一筆關聯。並行事件不捏造全域順序。</td></tr>
+</tbody>
+</table>
+<p>只有在確認沒有該種行為時才標示不適用。資料不足、格式受限或拆圖後仍遺失關係，均須保留文字及原因，降為待確認草稿。<a href="rules.html#review">完整性檢查</a>按原先盤點項目計算，未畫出的必要圖仍計缺口。</p>
+</section>
+<section id="api">
+<h2><span>02.6</span>從一個錯誤回查完整端點</h2>
+<div class="endpoint"><b>GET</b> <code>/v1/assets</code><span>API-01　·　SP-06 節選</span></div>
+<table>
+<thead><tr><th scope="col">檢查點</th><th scope="col">示例中的值</th><th scope="col">生成時的要求</th></tr></thead>
+<tbody>
+<tr><th scope="row">存取與參數</th><td data-label="示例中的值">具素材檢視權的工作區會員。Bearer。<code>q</code> 必填，去除頭尾空白後 1 至 80 字。<code>type</code> 可為 video、image 或 audio。</td><td data-label="生成時的要求">區分身份驗證與資源權限。逐欄標位置、型別、必填、可空值、預設、範圍、格式及去識別例值。不放真實權杖。</td></tr>
+<tr><th scope="row">分頁</th><td data-label="示例中的值"><code>limit</code> 為 1 至 60 的整數，預設 24。首查省略 <code>cursor</code>，續查可帶 <code>P2</code>。</td><td data-label="生成時的要求">沒有送出、空字串、零和 null 應分開核對。重查後不能讓舊回應覆蓋新結果。</td></tr>
+<tr><th scope="row">成功 200</th><td data-label="示例中的值"><code>items[]</code> 有 id、title、durationMs。靜態圖片時長為 null。<code>next</code> 必有欄位，最後一頁為 null。</td><td data-label="生成時的要求">核對欄位層級、排序、空集合、範例型別與頁尾。請求和回應都要可讀。</td></tr>
+<tr><th scope="row">例外 410</th><td data-label="示例中的值"><code>CURSOR_EXPIRED</code>。保留搜尋條件與清單，確認後才移除游標。</td><td data-label="生成時的要求">連到 FR-07、B03 和 AC-07。另一個端點的 410 可能是素材下架，不得合併處置。</td></tr>
+<tr><th scope="row">例外 429</th><td data-label="示例中的值"><code>RATE_LIMIT</code>。依 <code>Retry-After</code> 等待。範例設 15 秒，第 14 秒不可送出，第 15 秒可點一次。</td><td data-label="生成時的要求">AC-08 要檢查實際送出次數和同一個 P2。逾時未知、明確拒絕和可安全重送分別描述。</td></tr>
+</tbody>
+</table>
+<p>上表節錄兩個錯誤。實際寫作需核對來源中的全部回應。此例還有 400、401、403 和 503。<a href="../../../skills/designweave/references/spec.md">目前結構化契約</a>可表達特定 JSON 與認證格式。不能表達的巢狀資料、串流、204 或其他驗證方式保留可核對文字並標出匯出範圍。不得改寫真實狀態碼遷就格式。沒有核實方法與路徑時不建立虛構端點。</p>
+</section>
+<section id="publish">
+<h2><span>02.7</span>既有規格怎麼保護</h2>
+<ol class="steps">
+<li><h3>私下建置候選</h3>新文件用完整來源建置。已有規格先讀作者來源、歷史與建置紀錄，再於隔離副本重建。不得在現有目錄直接初始化。每輪以候選來源為準，不直接補產生後的 HTML。</li>
+<li><h3>核對基準與目的地</h3>重新比對輸入、作者來源、建置紀錄與檔案清單。輸入變動使先前結論失效。重新盤點一次仍持續變動時，保留差異並停止自動寫入。預設目錄被其他用途占用時改交獨立候選並列明位置。未知檔案、手動改頁、連結跳轉或跨專案路徑不可覆寫。</li>
+<li><h3>分清新建和更新</h3>一般單句允許建立新文件。若原稿存在，只交差異及新候選。明確指定更新時才使用既有更新流程，先預覽差異。已核准來源改行為須提升文件版本，新稿不繼承核准。</li>
+<li><h3>寫入後再核對</h3>新目錄先在同一磁碟完成建置，再以不取代現有目標的方式交付。更新保留原始位元、權限與歷史。持有單一寫入鎖，逐檔核對預期版本。最後從交付位置重開、重驗連結與摘要。</li>
+<li><h3>中斷與重跑</h3>日誌逐筆記錄已完成的寫入。錯誤只復原本次寫入且內容仍相符的檔案。外部變更先保留並報告。中斷後先核實復原，不重用舊的寫入決定。相同來源、工具與輸出重跑只回報仍一致。</li>
+</ol>
+<p class="note">所有路徑都只處理文件。不得為了驗收而修改原網站、覆寫實測結果、隱藏既有失敗、移除舊證據或自動發布。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="rules.html">選案與修正 →</a></footer>
+</main>
+</body>
+</html>

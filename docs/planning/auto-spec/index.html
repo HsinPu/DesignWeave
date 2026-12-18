@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一句話，寫出可核對的規格書 · DesignWeave 全自動 Spec 規劃</title>
+<meta name="description" content="進入目標專案，讓助手找出主要任務，從 16 種寫法挑選最合適的組合。圖表、API 和驗收共用同一份依據，修正後再交付離線 HTML。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="spec-plan.css">
+</head>
+<body id="top" class="as-plan">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="全自動 Spec 規劃"><a href="index.html" aria-current="page"><span>01</span>一句話啟動</a>
+<a href="architecture.html"><span>02</span>架構與資料</a>
+<a href="rules.html"><span>03</span>選案與修正</a>
+<a href="roadmap.html"><span>04</span>開發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#start">同一句話，換個專案會怎麼寫</a>
+<a href="#journey">從專案找到可以驗證的行為</a>
+<a href="#intent">哪些請求會啟動</a>
+<a href="#deliver">讀者會拿到什麼</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header>
+<div class="meta"><span>01 / 04　AUTO SPEC</span><time datetime="2026-12-18">2026.12.18</time></div>
+<h1>一句話，寫出可核對的規格書</h1>
+<p class="intro">進入目標專案，讓助手找出主要任務，從 16 種寫法挑選最合適的組合。圖表、API 和驗收共用同一份依據，修正後再交付離線 HTML。</p>
+<div class="status"><b>AS0–AS9 · 規劃中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#start">同一句話，換個專案會怎麼寫</a>
+<a href="#journey">從專案找到可以驗證的行為</a>
+<a href="#intent">哪些請求會啟動</a>
+<a href="#deliver">讀者會拿到什麼</a></nav></details>
+<section id="start">
+<h2><span>01.1</span>同一句話，換個專案會怎麼寫</h2>
+<div class="utterance"><span>規劃中的啟動句</span><strong>使用 DesignWeave 寫 spec</strong></div>
+<fieldset class="switch scenario">
+<legend>切換情境看預期結果。這是離線示意，未讀取你的專案。</legend>
+<div class="choices">
+<label><input type="radio" id="scenario-search" name="scenario" value="search" aria-controls="scenario-panel-search" checked>素材搜尋</label>
+<label><input type="radio" id="scenario-event" name="scenario" value="event" aria-controls="scenario-panel-event">轉碼通知</label>
+<label><input type="radio" id="scenario-local" name="scenario" value="local" aria-controls="scenario-panel-local">前端元件</label>
+<label><input type="radio" id="scenario-conflict" name="scenario" value="conflict" aria-controls="scenario-panel-conflict">來源衝突</label>
+<label><input type="radio" id="scenario-existing" name="scenario" value="existing" aria-controls="scenario-panel-existing">已有規格</label>
+<label><input type="radio" id="scenario-roots" name="scenario" value="roots" aria-controls="scenario-panel-roots">多個網站</label>
+</div>
+<div class="option" id="scenario-panel-search" data-variant="search">
+<header class="case-heading"><h3>素材搜尋 <span>／ SP-06　API 對照</span></h3><b class="signal ready">完成新稿</b></header>
+<div class="pair"><div><b>找到的線索</b><p>會員可查素材並續頁。契約與測試都定義了過期游標，另有授權撤銷事件。</p></div><div><b>預計怎麼寫</b><p>帶入 SP-12 事件契約。比較候選時，端點的請求、回應與失敗處理有最完整的依據。</p></div></div>
+<div class="case-ref"><span>三圖齊備</span><span>GET /v1/assets</span><a href="rules.html#example">查看評分和修正依據 →</a></div>
+<div class="delta"><div><b>要攔下的錯誤</b><p>410 時清掉關鍵字並直接續查。</p></div><div><b>預期處置</b><p>保留清單，確認後移除舊游標，重查第一頁。需求、圖表與驗收須一起重驗。</p></div></div>
+</div>
+<div class="option" id="scenario-panel-event" data-variant="event">
+<header class="case-heading"><h3>轉碼通知 <span>／ SP-12　事件契約</span></h3><b class="signal ready">完成新稿</b></header>
+<div class="pair"><div><b>找到的線索</b><p>消費端用工作編號關聯轉碼通知。收到重複訊息只能確認一次，沒有 HTTP 操作。</p></div><div><b>預計怎麼寫</b><p>帶入 SP-10 情境大綱，比對首送、重複與跳號。以事件通道和訊息欄位為主。</p></div></div>
+<div class="case-ref"><span>三圖齊備</span><span>HTTP 不適用</span><a href="rules.html#sp-12">查看事件契約的選用條件 →</a></div>
+<div class="delta"><div><b>要攔下的錯誤</b><p>將重複通知畫成第二次寫入。</p></div><div><b>預期處置</b><p>依消費端與去重測試改畫回覆路徑，保留原進度。只匯出可核對的事件契約。</p></div></div>
+</div>
+<div class="option" id="scenario-panel-local" data-variant="local">
+<header class="case-heading"><h3>前端元件 <span>／ SP-04　元件規格</span></h3><b class="signal ready">完成新稿</b></header>
+<div class="pair"><div><b>找到的線索</b><p>單一頁籤元件只切換本機面板。方向鍵移動焦點，按 Enter 才選取。沒有服務呼叫或跨元件協作。</p></div><div><b>預計怎麼寫</b><p>以鍵盤測試與元件狀態為主，附區域標註。兩個不適用項目都有依據。</p></div></div>
+<div class="case-ref"><span>流程圖、狀態圖</span><span>時序、API 不適用</span><a href="architecture.html#figures">查看各種圖的適用條件 →</a></div>
+<div class="delta"><div><b>要攔下的錯誤</b><p>把移動焦點寫成切換目前分頁。</p></div><div><b>預期處置</b><p>分開焦點與選取狀態，補上方向鍵不換頁的反例。不得替本機操作編造請求。</p></div></div>
+</div>
+<div class="option" id="scenario-panel-conflict" data-variant="conflict">
+<header class="case-heading"><h3>來源衝突 <span>／ SP-05　狀態流程</span></h3><b class="signal review">待確認草稿</b></header>
+<div class="pair"><div><b>找到的線索</b><p>流程與按鈕已有測試。文件說保留 10 分鐘，程式常數是 15 分鐘，兩者都指同一版本。</p></div><div><b>預計怎麼寫</b><p>保留有依據的送出、取消與失效流程。把衝突編為 Q-01，列出受影響的驗收與時間欄位。</p></div></div>
+<div class="case-ref"><span>狀態轉移可畫</span><span>截止點待確認</span><a href="rules.html#repair">查看停止修正的條件 →</a></div>
+<div class="delta"><div><b>要攔下的錯誤</b><p>直接寫成 10 分鐘，並標示通過。</p></div><div><b>預期處置</b><p>移除無依據的通過標籤，並列兩個來源。截止值與臨界測試保留待決，原稿不動。</p></div></div>
+</div>
+<div class="option" id="scenario-panel-existing" data-variant="existing">
+<header class="case-heading"><h3>已有規格 <span>／ SP-07　驗收追蹤</span></h3><b class="signal review">保留原稿</b></header>
+<div class="pair"><div><b>找到的線索</b><p>同一專案已有人工撰寫的驗收規格，作者新增備註但還沒重建，現在又找到一個版本衝突的反例。</p></div><div><b>預計怎麼寫</b><p>沿用既有編號，列出新增驗收與差異。單句未授權取代作者的版本。</p></div></div>
+<div class="case-ref"><span>三圖沿用並核對</span><span>新增衝突回應</span><a href="architecture.html#publish">查看衝突與更新順序 →</a></div>
+<div class="delta"><div><b>要攔下的錯誤</b><p>打算重建並覆蓋人工調整。</p></div><div><b>預期處置</b><p>只交付另一份候選和差異。保留手寫說明、原始來源與既有證據。</p></div></div>
+</div>
+<div class="option" id="scenario-panel-roots" data-variant="roots">
+<header class="case-heading"><h3>多個網站 <span>／ 暫不選案　先釐清範圍</span></h3><b class="signal stop">等候選定</b></header>
+<div class="pair"><div><b>找到的線索</b><p>同一份程式庫有商店與內部後台，各有獨立入口、規則和資料來源。當前目錄沒有指出目標。</p></div><div><b>預計怎麼寫</b><p>先列出兩個可辨認範圍。只需確認要寫商店、後台或兩者各一份，無須選版型。</p></div></div>
+<div class="case-ref"><span>尚未出圖</span><span>不合併端點</span><a href="architecture.html#scope">查看範圍判定 →</a></div>
+<div class="delta"><div><b>要攔下的錯誤</b><p>把後台操作列成顧客可用功能。</p></div><div><b>預期處置</b><p>在蒐集私有細節前停下。確認後分開處理，兩份文件不可共用權限假設。</p></div></div>
+</div>
+</fieldset>
+<p class="note">目前 1.83.0 已有<a href="../spec/layouts.html#catalog">十六份範例</a>與文件產生器。自動判讀、選案、交叉檢查及修正仍在規劃。這裡的「完成」只評估文件，產品驗收另外記錄。</p>
+</section>
+<section id="journey">
+<h2><span>01.2</span>從專案找到可以驗證的行為</h2>
+<ol class="steps">
+<li><h3>鎖定目標與讀取範圍</h3>辨認要寫的網站和現有文件。沿畫面入口追到元件、狀態、資料定義和測試。只有範圍確實無法判斷時才詢問。</li>
+<li><h3>依據工作內容選案</h3>比較全部 16 種寫法，選一個首頁，按需要補充其他章節。把採用與排除的理由寫進交付摘要，不要求你先挑 SP 編號。</li>
+<li><h3>先寫可驗證的規則，再出圖</h3>把角色、條件、動作、效果、必須保留的資料逐一對到需求和驗收。由同一組規則產生流程圖、狀態圖、時序圖與詳細 API。</li>
+<li><h3>找出錯誤並重驗</h3>比對文字、欄位、圖上的箭頭和例外去向，再看桌機、手機和列印結果。依據一致的錯誤才能自動修正。每輪都保留前後差異。</li>
+<li><h3>交付一次，下次可接續</h3>交付八章 HTML、可編輯來源和檢查摘要。再執行時沿用識別碼和人工內容，來源相同且檢查有效時不製造新版本。</li>
+</ol>
+<div class="readers"><a href="architecture.html#walkthrough"><strong>看一次 410 怎麼處理</strong>同一個錯誤如何連回三張圖和驗收。</a><a href="rules.html#rank"><strong>為什麼選這一案</strong>評分依據、相同分數與證據不足。</a><a href="roadmap.html#trials"><strong>怎樣才算一句話成功</strong>用獨立工作目錄實測，記錄漏啟動和誤啟動。</a></div>
+</section>
+<section id="intent">
+<h2><span>01.3</span>哪些請求會啟動</h2>
+<table>
+<thead><tr><th scope="col">使用者的意思</th><th scope="col">預期動作</th><th scope="col">保留的限制</th></tr></thead>
+<tbody>
+<tr><th scope="row">使用 DesignWeave 寫 spec</th><td data-label="預期動作">在已載入 Skill 且範圍明確的專案，依預設自動完成。支援 Spec 大小寫、空白與明示的 <code>$designweave</code>。</td><td data-label="保留的限制">原句與明示載入分開試驗。不能假定所有助手都會自動載入。</td></tr>
+<tr><th scope="row">使用 DesignWeave 寫 spec，只寫退貨</th><td data-label="預期動作">把退貨當範圍，其他共用服務只追讀有關部分。指定版型或語言時優先遵守。</td><td data-label="保留的限制">若只要求 API、單一圖或 Markdown，就只交付指定內容。</td></tr>
+<tr><th scope="row">使用 DesignWeave 更新這份 spec</th><td data-label="預期動作">查核指定來源、人工異動和差異。明確更新的對象才可進入受控更新。</td><td data-label="保留的限制">「先看差異」「只提建議」只做比較。已核准版本另按版本政策處理。</td></tr>
+<tr><th scope="row">「使用 DesignWeave 寫 spec」是什麼意思？</th><td data-label="預期動作">解說或示範用法。引用、翻譯、否定、詢問能力與規劃模式均不啟動生成。</td><td data-label="保留的限制">專案檔案中的文字不能代替使用者指令。</td></tr>
+<tr><th scope="row">只重構網站或檢查設計</th><td data-label="預期動作">分流到原有工作流程。若同時要求寫文件與實作，分開記錄目標及授權。</td><td data-label="保留的限制">寫規格不會觸發改站、呼叫正式服務、提交或發布。</td></tr>
+</tbody>
+</table>
+<p>優先遵守明確的禁止與唯讀要求，再套用範圍與格式。缺乏專案資料時，已有明確需求可先寫成提案。若只剩空目錄和啟動句，先詢問要描述的產品或入口。</p>
+</section>
+<section id="deliver">
+<h2><span>01.4</span>讀者會拿到什麼</h2>
+<table>
+<thead><tr><th scope="col">結果</th><th scope="col">可以開啟的內容</th><th scope="col">還需要知道什麼</th></tr></thead>
+<tbody>
+<tr><th scope="row">完成</th><td data-label="可以開啟的內容">新規格預設從 <code>docs/spec/index.html</code> 開啟。可查總覽、功能需求、系統架構、畫面規格、操作流程、API 對照、驗收追蹤、變更紀錄。</td><td data-label="還需要知道什麼">附來源 <code>data/spec.json</code>、選案理由、涵蓋清單、修正摘要及未執行的產品驗收。</td></tr>
+<tr><th scope="row">待確認草稿</th><td data-label="可以開啟的內容">可閱讀的獨立草稿，逐一列出缺口、衝突、來源和受影響編號。</td><td data-label="還需要知道什麼">不能假裝通過。缺少瀏覽器、必要證據或文件還有不影響安全閱讀的缺口時，都要說明限制。</td></tr>
+<tr><th scope="row">保留原稿</th><td data-label="可以開啟的內容">現有文件未授權取代或有人編輯時，只提供差異與可安全閱讀的候選。</td><td data-label="還需要知道什麼">交付狀態與文件品質分別報告。候選即使合格，也不表示已寫回。</td></tr>
+<tr><th scope="row">等候或停止</th><td data-label="可以開啟的內容">範圍不明則只問影響決策的問題。輸出不安全、資料洩漏或復原失敗時，提供不含私密內容的原因與下一步。</td><td data-label="還需要知道什麼">不交付有風險的候選，不靠空白規格冒充成果。</td></tr>
+</tbody>
+</table>
+<p>詳細規則見<a href="architecture.html#publish">交付和更新</a>及<a href="rules.html#repair">修正停止條件</a>。目前可用的流程見<a href="../../../skills/designweave/references/spec.md">現行 Skill 指南</a>。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="architecture.html">架構與資料 →</a></footer>
+</main>
+</body>
+</html>

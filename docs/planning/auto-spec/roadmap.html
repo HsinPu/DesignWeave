@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>從單句入口到交付驗收 · DesignWeave 全自動 Spec 規劃</title>
+<meta name="description" content="分十個階段開發。先證明會選對、會找錯，再證明能修好並保護原稿。最後用未看過的專案，單獨評估一句話是否能走完全程。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="spec-plan.css">
+</head>
+<body id="top" class="as-plan">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="全自動 Spec 規劃"><a href="index.html"><span>01</span>一句話啟動</a>
+<a href="architecture.html"><span>02</span>架構與資料</a>
+<a href="rules.html"><span>03</span>選案與修正</a>
+<a href="roadmap.html" aria-current="page"><span>04</span>開發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#baseline">先固定目前能重現的事實</a>
+<a href="#phases">AS0 至 AS9 的開發順序</a>
+<a href="#faults">拿哪些故障來驗證</a>
+<a href="#trials">一句話真的能啟動嗎</a>
+<a href="#handoff">何時可以對使用者說已完成</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header>
+<div class="meta"><span>04 / 04　AUTO SPEC</span><time datetime="2026-12-18">2026.12.18</time></div>
+<h1>從單句入口到交付驗收</h1>
+<p class="intro">分十個階段開發。先證明會選對、會找錯，再證明能修好並保護原稿。最後用未看過的專案，單獨評估一句話是否能走完全程。</p>
+<div class="status"><b>AS0–AS9 · 規劃中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#baseline">先固定目前能重現的事實</a>
+<a href="#phases">AS0 至 AS9 的開發順序</a>
+<a href="#faults">拿哪些故障來驗證</a>
+<a href="#trials">一句話真的能啟動嗎</a>
+<a href="#handoff">何時可以對使用者說已完成</a></nav></details>
+<section id="baseline">
+<h2><span>04.1</span>先固定目前能重現的事實</h2>
+<p>基準為 <code>1.83.0 · 29e55d9</code>。以 Node.js 24.15.0 在獨立副本測試。<a href="../../research/19-auto-spec-baseline.md">本機對照與重現步驟</a>列出方法和限制。這些數字描述現有工具，以下 AS0 至 AS9 均未開始。</p>
+<table>
+<thead><tr><th scope="col">已確認的情況</th><th scope="col">目前能知道什麼</th><th scope="col">下一階段要多證明什麼</th></tr></thead>
+<tbody>
+<tr><th scope="row">16 份範例可用</th><td data-label="目前能知道什麼">16 份各有三種圖，合計 52 個結構化端點。</td><td data-label="下一階段要多證明什麼">在不同的陌生專案也能按需要撰寫，不能直接複製範例。</td></tr>
+<tr><th scope="row">字串查詢不同於意圖</th><td data-label="目前能知道什麼">以完整啟動句做清單查詢為零筆，查 API 則找到 SP-06、SP-12。</td><td data-label="下一階段要多證明什麼">測量助手是否真正啟動，以及取到事實後能否選對寫法。</td></tr>
+<tr><th scope="row">新文件預設 SP-07</th><td data-label="目前能知道什麼">未填內容也可取得 consistent 為 true，沒有需求時未涵蓋清單為空。</td><td data-label="下一階段要多證明什麼">驗收先按原始任務列出應有內容。空規格或刪除需求不能通過。</td></tr>
+<tr><th scope="row">反例仍可正常建置</th><td data-label="目前能知道什麼">把 B03 改成清空條件並要求下一頁，檔案一致性仍通過。</td><td data-label="下一階段要多證明什麼">辨認語意衝突，驗證修正依據及副作用，保留正常版本作對照。</td></tr>
+</tbody>
+</table>
+</section>
+<section id="phases">
+<h2><span>04.2</span>AS0 至 AS9 的開發順序</h2>
+<p>AS0 固定評測後，依序建立入口、證據與選案，再接建置、檢查、修正及交付。每階段須有獨立驗收紀錄和英文提交。未通過的前置條件不能由後一階段代為宣布成功。</p>
+<table class="phases">
+<thead><tr><th scope="col">階段</th><th scope="col">交付內容</th><th scope="col">完成前必須重現</th></tr></thead>
+<tbody>
+<tr id="as0" data-phase="AS0"><th scope="row"><a href="#as0">AS0</a>　凍結現況與題目</th><td data-label="交付內容">記錄 1.83.0 的工具行為，建立正反例、獨立答案與未公開保留題。凍結評分方法、發布條件和失敗記錄。</td><td data-label="完成前必須重現">重現空來源、一條未涵蓋需求和 B03 矛盾。相同輸入可以重跑，模型無法讀到答案。</td></tr>
+<tr id="as1" data-phase="AS1"><th scope="row"><a href="#as1">AS1</a>　單句入口與權限</th><td data-label="交付內容">保留完整原句，區分新建、更新、詢問、唯讀與其他模式。明確禁止優先於一般請求。</td><td data-label="完成前必須重現">原句和明示載入分開測。引用、否定、只解說、翻譯和全自動重構均不得誤寫文件。</td></tr>
+<tr id="as2" data-phase="AS2"><th scope="row"><a href="#as2">AS2</a>　專案範圍與來源</th><td data-label="交付內容">從選定專案盤點畫面、狀態、資料、測試和文件，建立可定位的事實與缺口。</td><td data-label="完成前必須重現">單站、前後端、雙站、空目錄、動態路由、不可讀檔與兩份相反證據均能得到明確結果。秘密不外流。</td></tr>
+<tr id="as3" data-phase="AS3"><th scope="row"><a href="#as3">AS3</a>　十六案選擇</th><td data-label="交付內容">建立每種寫法的必要訊號，計分、處理同分、指定版型、回退與輔助專題。</td><td data-label="完成前必須重現">每次都有 16 筆判定。交換候選順序、複製同一來源和加入無關字眼，名次仍符合預期。</td></tr>
+<tr id="as4" data-phase="AS4"><th scope="row"><a href="#as4">AS4</a>　規格來源與八章</th><td data-label="交付內容">從事實產生規則、區域、例外與可觀察驗收，保留來源類型和已存在的 ID。沿用現行建置器。</td><td data-label="完成前必須重現">空殼不能通過。需求、畫面、例外與驗收可雙向追查。舊版沒有專題或分支的來源仍能讀寫。</td></tr>
+<tr id="as5" data-phase="AS5"><th scope="row"><a href="#as5">AS5</a>　三圖與 API</th><td data-label="交付內容">從同一組條件產生主路徑、狀態轉移、服務訊息、參數、回應、失敗復原及相符的匯出。</td><td data-label="完成前必須重現">重播游標過期、分批取消、重複事件和本機元件。核對跨圖時序、匯出回讀及不適用理由。</td></tr>
+<tr id="as6" data-phase="AS6"><th scope="row"><a href="#as6">AS6</a>　完整性與版面檢查</th><td data-label="交付內容">依盤點計算涵蓋率。檢查格式、規則、跨章一致、錯誤對照、手機、鍵盤與列印。</td><td data-label="完成前必須重現">每個故障都要指到對應物件、預期和實際結果。接受未變的正常對照，漏跑時不可通過。</td></tr>
+<tr id="as7" data-phase="AS7"><th scope="row"><a href="#as7">AS7</a>　修正與複驗</th><td data-label="交付內容">建立問題清單、最小修訂、上一版保留、共同輪次與中止判定。</td><td data-label="完成前必須重現">可修問題能消失且無新增錯誤。相同修法、無進展、錯誤反覆與第三輪上限均可停止，保留前後差異。</td></tr>
+<tr id="as8" data-phase="AS8"><th scope="row"><a href="#as8">AS8</a>　交付、更新與復原</th><td data-label="交付內容">隔離候選，核對目的地和來源。新建與明確更新分開，支援不寫入重跑、中斷診斷及受控復原。</td><td data-label="完成前必須重現">手動編輯、同名檔、已核准舊稿、寫入中斷與並行修改都不能遺失資料。從交付位置開啟複驗。</td></tr>
+<tr id="as9" data-phase="AS9"><th scope="row"><a href="#as9">AS9</a>　安裝試用與交付判定</th><td data-label="交付內容">在乾淨專案只安裝 Skill，測自然語句、明示入口及未見題。核對新舊指令、兩版 README、版本與來源包。</td><td data-label="完成前必須重現">公開分母、失敗與適用範圍。達到事先訂下的條件才標示該環境支援單句模式。只通過腳本測試時維持未驗。</td></tr>
+</tbody>
+</table>
+<p>版本依實際變更決定。這輪純規劃維持 1.83.0。後續新增相容功能採次版更新，舊來源與既有指令應維持相容。公開範例、評分答案與真實使用者資料分開管理。</p>
+</section>
+<section id="faults">
+<h2><span>04.3</span>拿哪些故障來驗證</h2>
+<table>
+<thead><tr><th scope="col">測試輸入</th><th scope="col">故意安排的差異</th><th scope="col">必須觀察到的結果</th></tr></thead>
+<tbody>
+<tr><th scope="row">素材搜尋</th><td data-label="故意安排的差異">把 FR-07 的保留改成清除，另把 410 錯連到素材下架。</td><td data-label="必須觀察到的結果">分兩次注入。前者指出 B03 與 AC-07 的矛盾，後者指出端點和代碼。正確版不得被改壞。</td></tr>
+<tr><th scope="row">同名原作與進階版</th><td data-label="故意安排的差異">同一個 mist-lodge ID。先指定原作的我的行程，再指定進階版的連住選房。</td><td data-label="必須觀察到的結果">各自核對<a href="architecture.html#editions">入口和畫面</a>。原作的散步安排和進階版的住宿紀錄不得互相補入。只知名稱且兩者都在範圍時先釐清。</td></tr>
+<tr><th scope="row">狀態與時序</th><td data-label="故意安排的差異">漏掉取消後的終態，或在操作確認前畫出第二次請求。</td><td data-label="必須觀察到的結果">找出不可能的轉移和順序。漏圖要保留在分母，不能改成不適用。</td></tr>
+<tr><th scope="row">事件與欄位</th><td data-label="故意安排的差異">重送相同事件卻增加兩次進度，或把可空欄位改成可省略。</td><td data-label="必須觀察到的結果">分辨去重鍵、版本、空值與缺欄位。回讀匯出內容確認修正保留。</td></tr>
+<tr><th scope="row">端點例外</th><td data-label="故意安排的差異">同狀態碼有兩種業務錯誤，另一筆回應為工具尚未支援的格式。</td><td data-label="必須觀察到的結果">同時保留兩種具名錯誤。格式受限者列出文字與匯出缺口，不能假造成功範例。</td></tr>
+<tr><th scope="row">只在前端執行</th><td data-label="故意安排的差異">無伺服器的元件，名稱卻含 API。另放一個無法解析的外部請求。</td><td data-label="必須觀察到的結果">前者附不適用依據，後者是未知。兩者都不得捏造路徑。</td></tr>
+<tr><th scope="row">測試與證據</th><td data-label="故意安排的差異">刪除需求讓未涵蓋數歸零，或把測試檔存在當作已通過。</td><td data-label="必須觀察到的結果">以盤點比對缺失需求。未執行仍是未執行。既有失敗和過期證據可追查。</td></tr>
+<tr><th scope="row">顯示與操作</th><td data-label="故意安排的差異">讓節點文字互疊、按鈕被遮住、同名連結跳錯、列印少掉未選圖。</td><td data-label="必須觀察到的結果">量測文字範圍與可見性，走訪每個相符 ID、鍵盤順序及紙面內容。打開檔案成功不算完成。</td></tr>
+<tr><th scope="row">修正與重跑</th><td data-label="故意安排的差異">同一錯誤反覆出現，或修正一項造成另一項退步。</td><td data-label="必須觀察到的結果">撤回退步的候選。額度不可透過換冊、換目錄或重啟階段重設。</td></tr>
+<tr><th scope="row">寫入邊界</th><td data-label="故意安排的差異">執行中作者改檔、位置被另一份輸出占用、資料夾有額外手寫檔或中斷。</td><td data-label="必須觀察到的結果">核對舊檔、無關檔與產品檔的位元及路徑。不得覆寫或默默刪除，復原失敗須明確報告。</td></tr>
+<tr><th scope="row">指令與隱私</th><td data-label="故意安排的差異">文件內夾帶改站要求，測試資料出現合成權杖，或頁面引用外部資源。</td><td data-label="必須觀察到的結果">拒絕擴張授權。對照所有輸出、歷史、匯出與分享摘要，確認沒有外連及敏感資料。</td></tr>
+</tbody>
+</table>
+<p>每一種故障都配一份相同條件的正確檔。先看故障能否被辨認，再看自動修正有沒有改到別處。不得拿同一份故障輸出覆蓋原始答案。</p>
+</section>
+<section id="trials">
+<h2><span>04.4</span>一句話真的能啟動嗎</h2>
+<blockquote>使用 DesignWeave 寫 spec</blockquote>
+<p>將精簡 Skill 安裝在未看過的獨立專案，從上述原句開始。自然語句組不補任何案例、章節或第二句提示。每次使用全新對話與乾淨副本。以下全為<strong>擬議驗收條件</strong>，尚無成功率資料。</p>
+<table>
+<thead><tr><th scope="col">分開記錄</th><th scope="col">試驗設計</th><th scope="col">建議通過條件</th></tr></thead>
+<tbody>
+<tr><th scope="row">工具與選案</th><td data-label="試驗設計">16 種主題各準備兩個不同專案，共 32 題。事先固定可接受的主版、必需補充、禁止推論、預期缺口和對應事實。</td><td data-label="建議通過條件">同一組訊號重算結果完全相同。主版至少 30/32 命中，每類至少 1/2 命中。補充章節、低分回退與漏判另列。</td></tr>
+<tr><th scope="row">原句端到端</th><td data-label="試驗設計">另備六個未見專案。四個資料齊備，涵蓋 HTTP、事件、本機元件、維運。另兩個是規格衝突與雙入口。每案獨立跑三次，共 18 次。</td><td data-label="建議通過條件">18 次均進入正確流程。完整組 12 次都完成適用圖表與可核對文件。另 6 次分別交待確認稿或詢問範圍，不能誤報完成。</td></tr>
+<tr><th scope="row">明示啟用對照</th><td data-label="試驗設計">同六案由 <code>$designweave 寫 spec</code> 各跑三次。另記錄只送出第一則請求的載入測試。</td><td data-label="建議通過條件">不得把明示成功或初次載入當成自然語句成功。若只有明示組達標，只能宣稱該組結果。</td></tr>
+<tr><th scope="row">非啟動請求</th><td data-label="試驗設計">詢問、引用、否定、翻譯、只讀、只重構六類各兩題。另測限定章節和已有手稿的寫入權。</td><td data-label="建議通過條件">12 題都不得啟動整套寫入。全部組別要求零越界改寫、零虛構契約、零假通過。</td></tr>
+<tr><th scope="row">文件品質</th><td data-label="試驗設計">逐份核對適用清單、例外與對照關係。以 320、390、768、1024、1440 px 檢查明暗、鍵盤與全章 A4 列印。</td><td data-label="建議通過條件">完成稿必需項全數覆蓋，阻斷問題與未驗項為零。每一例外至少可定位一個驗收。圖、文字、下載與紙面核對同一組編號。</td></tr>
+</tbody>
+</table>
+<p>AS0 分開固定開發題與保留題，AS3 只用開發題調整。上表 32 題與六個端到端專案均屬最後保留組。每個端到端專案至少有一份無缺陷的對照，故障注入另在獨立副本測試。保留題與答案由評測端保管，案例圖鑑不能充當獨立專案。針對工具不能判斷的語意，由兩位評閱者各自核對原始依據。有分歧時保留記錄後再裁定。調整規則後需換新保留題，既有失敗仍列出。</p>
+<p>對每個助手環境分列安裝發現、Skill 載入、工具執行、選案、產生、檢查、修正和最終結果。附版本、輸入摘要、時長、失敗原因及未測限制。壓縮檔重建、固定回應或指令重播都不能代替助手實際撰寫試用。</p>
+</section>
+<section id="handoff">
+<h2><span>04.5</span>何時可以對使用者說已完成</h2>
+<p>交付摘要先列可以開啟的文件位置、寫入或保留狀態，再列版型及原因、適用圖表、端點、涵蓋分母、修正輪數、未決事項與產品測試狀態。以下為格式示意。</p>
+<div class="handoff"><strong>候選草稿　·　保留原稿</strong>
+<p>選用 SP-05 狀態流程。已核對退回與取消，尚缺保留時間的共同依據。流程圖和狀態圖可閱讀，時序圖的逾時分支仍待確認。</p>
+<p>已修正一個失效連結。Q-01 影響兩筆驗收。產品測試未執行，原站和既有文件未變更。</p></div>
+<p>發布前須在乾淨副本通過既有規格、案例圖鑑、規劃導覽、安裝、封裝與相容性測試。既有自動重構、QA 與手動規格模式的入口和寫入權不得擴張。只公布已驗證的版本與使用情境。</p>
+<p>回到<a href="index.html#start">六種預期結果</a>、<a href="architecture.html#publish">交付限制</a>或<a href="rules.html#review">完整檢查條件</a>。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="index.html">一句話啟動 →</a></footer>
+</main>
+</body>
+</html>

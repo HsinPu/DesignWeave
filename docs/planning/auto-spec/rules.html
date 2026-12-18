@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>怎麼選案，什麼時候停止修正 · DesignWeave 全自動 Spec 規劃</title>
+<meta name="description" content="先看專案能證明什麼，再決定從哪個角度介紹。選案保留理由，修正保留差異。資訊不足時，讀者仍能知道哪一條需要確認。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="spec-plan.css">
+</head>
+<body id="top" class="as-plan">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="全自動 Spec 規劃"><a href="index.html"><span>01</span>一句話啟動</a>
+<a href="architecture.html"><span>02</span>架構與資料</a>
+<a href="rules.html" aria-current="page"><span>03</span>選案與修正</a>
+<a href="roadmap.html"><span>04</span>開發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#rank">先判斷資格，再比對分數</a>
+<a href="#catalog">十六種候選需要的證據</a>
+<a href="#example">試算一次素材搜尋</a>
+<a href="#review">哪些錯誤會阻止完成</a>
+<a href="#repair">最多修三輪，每輪都能退回</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header>
+<div class="meta"><span>03 / 04　AUTO SPEC</span><time datetime="2026-12-18">2026.12.18</time></div>
+<h1>怎麼選案，什麼時候停止修正</h1>
+<p class="intro">先看專案能證明什麼，再決定從哪個角度介紹。選案保留理由，修正保留差異。資訊不足時，讀者仍能知道哪一條需要確認。</p>
+<div class="status"><b>AS0–AS9 · 規劃中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#rank">先判斷資格，再比對分數</a>
+<a href="#catalog">十六種候選需要的證據</a>
+<a href="#example">試算一次素材搜尋</a>
+<a href="#review">哪些錯誤會阻止完成</a>
+<a href="#repair">最多修三輪，每輪都能退回</a></nav></details>
+<section id="rank">
+<h2><span>03.1</span>先判斷資格，再比對分數</h2>
+<p>「使用 DesignWeave 寫 spec」只決定啟動，不帶版型偏好。每案都要以<strong>目標專案</strong>的事實編號解釋得分。只要使用者沒指定 SP 編號，就不要求手動選案。</p>
+<div class="formula"><strong>候選分數</strong><code>4 × F + 2 × M + C + B</code><span>0 至 10 分　·　提議值，尚未校準</span></div>
+<table>
+<thead><tr><th scope="col">變數</th><th scope="col">如何計算</th><th scope="col">防止重複計分</th></tr></thead>
+<tbody>
+<tr><th scope="row">F　閱讀重點</th><td data-label="如何計算">使用者明示要優先解答此案對應的問題，計 1，否則 0。單句啟動時全部為 0。</td><td data-label="防止重複計分">僅從請求中的任務判讀。「只看 API」與「不要 API」有不同效果。被排除的內容不得列為候選。</td></tr>
+<tr><th scope="row">M　證據種類</th><td data-label="如何計算">下表的必要、補充訊號各算 1。缺必要訊號就不具資格，即使關鍵字很多也不能入選。</td><td data-label="防止重複計分">訊號要指向實際來源。同一段程式重複出現不會產生額外種類。</td></tr>
+<tr><th scope="row">C　相互印證</th><td data-label="如何計算">兩個獨立來源驗證同一個核心行為時加 1，例如服務處理與獨立編寫的整合測試。</td><td data-label="防止重複計分">由同一份契約產生的客戶端、型別和說明只算一個來源。衝突尚未釐清不能加分。</td></tr>
+<tr><th scope="row">B　具體反例</th><td data-label="如何計算">可指出一筆有輸入、條件與預期結果的失敗、臨界或恢復情境時加 1。</td><td data-label="防止重複計分">只有錯誤字串不得加分。應能指出到達條件和處置。</td></tr>
+</tbody>
+</table>
+<p><b>選取順序</b>　先套用輸出限制及明確版型。指定版型與證據不相容時保留指定意圖並列缺口，不得自行把未決內容寫成已核准的決定。自動選擇時，候選須達 4 分，依總分、M、C 由高到低排列。若仍同分，先沿用同專案仍合格且未被指定替換的舊版型，最後以 SP 編號升序決定。記錄同分理由與次選，不把分數當成機率。</p>
+<p>若全數未達標但已有可描述的需求，以 SP-07 出待確認草稿並明示「證據不足，採通用閱讀順序」。只有空目錄與原句時不建立空白網站。明確選擇與低分回退各自統計，不得混進自動選案命中率。</p>
+</section>
+<section id="catalog">
+<h2><span>03.2</span>十六種候選需要的證據</h2>
+<table class="jobs">
+<thead><tr><th scope="col">版型</th><th scope="col">必要訊號</th><th scope="col">補充訊號</th><th scope="col">容易誤判的地方</th></tr></thead>
+<tbody>
+<tr id="sp-01" data-layout="SP-01"><th scope="row"><span class="sp-id">SP-01</span> 原型標註</th><td data-label="必要訊號">看得見畫面和可定位的區域</td><td data-label="補充訊號">區域能對照操作規則或註記</td><td data-label="容易誤判的地方">只有圖片無法推出服務端權限。</td></tr>
+<tr id="sp-02" data-layout="SP-02"><th scope="row"><span class="sp-id">SP-02</span> 分欄編寫</th><td data-label="必要訊號">任務包含逐條起草或編修需求</td><td data-label="補充訊號">有可比對草稿與預覽行為</td><td data-label="容易誤判的地方">網站有文字欄位不足以選這案。</td></tr>
+<tr id="sp-03" data-layout="SP-03"><th scope="row"><span class="sp-id">SP-03</span> 產品提案</th><td data-label="必要訊號">能描述讀者、問題與預期成果</td><td data-label="補充訊號">範圍、里程碑或衡量已有來源</td><td data-label="容易誤判的地方">提案尚未發生的行為標為目標。</td></tr>
+<tr id="sp-04" data-layout="SP-04"><th scope="row"><span class="sp-id">SP-04</span> 元件規格</th><td data-label="必要訊號">有可辨識的元件及對外行為</td><td data-label="補充訊號">焦點、鍵盤或狀態切換可核對</td><td data-label="容易誤判的地方">只看到元件檔名不計分。</td></tr>
+<tr id="sp-05" data-layout="SP-05"><th scope="row"><span class="sp-id">SP-05</span> 狀態流程</th><td data-label="必要訊號">找到起始狀態、事件和結果</td><td data-label="補充訊號">前提、拒絕或恢復路徑完整</td><td data-label="容易誤判的地方">單一靜態畫面不能推出狀態機。</td></tr>
+<tr id="sp-06" data-layout="SP-06"><th scope="row"><span class="sp-id">SP-06</span> API 對照</th><td data-label="必要訊號">能核實 HTTP 方法和路徑</td><td data-label="補充訊號">參數、成功與失敗處置可對照</td><td data-label="容易誤判的地方">只有發送端時標明未見服務約束。</td></tr>
+<tr id="sp-07" data-layout="SP-07"><th scope="row"><span class="sp-id">SP-07</span> 驗收追蹤</th><td data-label="必要訊號">需求可連到具體驗收條件</td><td data-label="補充訊號">有穩定識別碼及對應測試或計畫</td><td data-label="容易誤判的地方">檔案一致不代表產品已通過。</td></tr>
+<tr id="sp-08" data-layout="SP-08"><th scope="row"><span class="sp-id">SP-08</span> 編號條文</th><td data-label="必要訊號">有固定規則編號及條文明細</td><td data-label="補充訊號">條文之間有引用與版本關係</td><td data-label="容易誤判的地方">自動補的編號不能反過來得分。</td></tr>
+<tr id="sp-09" data-layout="SP-09"><th scope="row"><span class="sp-id">SP-09</span> 決策表</th><td data-label="必要訊號">有多個條件共同決定結果</td><td data-label="補充訊號">能列出完整組合與唯一結果</td><td data-label="容易誤判的地方">條件重疊或缺列時不能宣稱完備。</td></tr>
+<tr id="sp-10" data-layout="SP-10"><th scope="row"><span class="sp-id">SP-10</span> 情境大綱</th><td data-label="必要訊號">同一行為可套入多筆不同參數</td><td data-label="補充訊號">邊界與反例都能對照預期</td><td data-label="容易誤判的地方">避免把不同任務硬併成一個句型。</td></tr>
+<tr id="sp-11" data-layout="SP-11"><th scope="row"><span class="sp-id">SP-11</span> 架構決策</th><td data-label="必要訊號">有決策動機及至少兩個方案</td><td data-label="補充訊號">取捨、決定與重議條件可查</td><td data-label="容易誤判的地方">尚未選定就保留比較，禁止替人拍板。</td></tr>
+<tr id="sp-12" data-layout="SP-12"><th scope="row"><span class="sp-id">SP-12</span> 事件契約</th><td data-label="必要訊號">能核對通道、方向與訊息</td><td data-label="補充訊號">關聯欄位、重送和投遞結果完整</td><td data-label="容易誤判的地方">畫面的點擊事件不能直接當成訊息通道。</td></tr>
+<tr id="sp-13" data-layout="SP-13"><th scope="row"><span class="sp-id">SP-13</span> 資料字典</th><td data-label="必要訊號">有資料來源、目的及欄位</td><td data-label="補充訊號">每個欄位可對照轉換與無效值處理</td><td data-label="容易誤判的地方">不能從型別猜測保存期限。</td></tr>
+<tr id="sp-14" data-layout="SP-14"><th scope="row"><span class="sp-id">SP-14</span> 維運手冊</th><td data-label="必要訊號">有明確警訊與逐步處置</td><td data-label="補充訊號">有責任人、量測窗、門檻與停止條件</td><td data-label="容易誤判的地方">沒有樣本不得編造服務水準。</td></tr>
+<tr id="sp-15" data-layout="SP-15"><th scope="row"><span class="sp-id">SP-15</span> 上線計畫</th><td data-label="必要訊號">有分批切換的單位與階段</td><td data-label="補充訊號">可查比例、推進、停止和回復條件</td><td data-label="容易誤判的地方">操作說明不授予實際部署權。</td></tr>
+<tr id="sp-16" data-layout="SP-16"><th scope="row"><span class="sp-id">SP-16</span> 衡量計畫</th><td data-label="必要訊號">有可排序的成效事件與分析單位</td><td data-label="補充訊號">分母、去重、排除與觀察期間明確</td><td data-label="容易誤判的地方">開放式流量不可硬套封閉漏斗。</td></tr>
+</tbody>
+</table>
+<h3>如何組合不同寫法</h3>
+<p>首頁只選一個 <code>layout</code>。SP-01 至 SP-08 對應原有章節的閱讀重點。SP-09 至 SP-16 必須先核對<a href="../../../skills/designweave/scripts/spec-writing-model.mjs">對應專題格式</a>的必要資料，才能成為主版或寫入 <code>writing</code>。專題未齊時，將已知資訊留在相應章節並列待確認，不拿案例數字補欄位。</p>
+<p>按相同排名挑最多兩種能回答新問題的輔助寫法。每種須達 4 分、指出額外涵蓋的規則和驗收編號，且缺少它會讓讀者無法回答一個明確問題。已有專題和使用者指定內容保留，仍遵守每份至多 12 段的來源限制。端點、必要圖與關鍵例外不受兩種名額限制。</p>
+<p>主版與補充都要追蹤採用了哪個結構。可以用 <code>pattern SP-xx</code> 了解段落和關聯。不得將範例中的角色、門檻、錯誤碼與驗收結果移植成產品事實。完整清單見<a href="../spec/layouts.html#catalog">十六種版型圖鑑說明</a>。</p>
+</section>
+<section id="example">
+<h2><span>03.3</span>試算一次素材搜尋</h2>
+<p>以下是規劃試算。假設手上有獨立的查詢端點契約和失效測試、單一畫面狀態表，以及另一份授權撤銷事件契約。只有 HTTP 行為有獨立測試相互印證。未優先指定讀者，F 都是 0。</p>
+<table class="scores">
+<thead><tr><th scope="col">候選</th><th scope="col">F / M / C / B</th><th scope="col">總分</th><th scope="col">判讀</th></tr></thead>
+<tbody>
+<tr><th scope="row">SP-06　API 對照</th><td data-label="F / M / C / B">0 / 2 / 1 / 1</td><td data-label="總分">6</td><td data-label="判讀">主版。能核對參數、失效測試與 410 復原。</td></tr>
+<tr><th scope="row">SP-05　狀態流程</th><td data-label="F / M / C / B">0 / 2 / 0 / 1</td><td data-label="總分">5</td><td data-label="判讀">補入操作流程章，讓讀者核對何時可替換清單。</td></tr>
+<tr><th scope="row">SP-12　事件契約</th><td data-label="F / M / C / B">0 / 2 / 0 / 1</td><td data-label="總分">5</td><td data-label="判讀">補入事件專題，釐清授權撤銷訊息和實際權限重讀的差別。</td></tr>
+<tr><th scope="row">SP-07　驗收追蹤</th><td data-label="F / M / C / B">0 / 1 / 0 / 1</td><td data-label="總分">3</td><td data-label="判讀">有可測條件，尚無需求到測試的固定編號。照常編寫驗收章，不作首頁。</td></tr>
+<tr><th scope="row">其餘 12 種</th><td data-label="F / M / C / B">未達必要訊號</td><td data-label="總分">排除</td><td data-label="判讀">這組假設沒有相符的主要任務。正式報告每案各寫一筆，不省略未入選者。</td></tr>
+</tbody>
+</table>
+<p>若同一來源的要求改為「優先說明授權撤銷事件」，只有 SP-12 的 F 變成 1，得分 9。事件契約改為首頁，HTTP 與狀態資訊仍保留。若僅刪掉事件關聯欄位，事件專題會失去資格，工具要說出缺少的事實。</p>
+<p class="note">目前 <code>list</code> 做文字篩選，<code>init</code> 預設 SP-07。這套計分是新提案。<a href="../../research/19-auto-spec-baseline.md">1.83.0 本機測試</a>記錄了兩者實際行為。</p>
+</section>
+<section id="review">
+<h2><span>03.4</span>哪些錯誤會阻止完成</h2>
+<p>工具先從<strong>生成前的盤點</strong>建立應檢清單。每項列出來源、適用性、驗收編號和結果。每個檢查器都需獨立回報是否真的執行。沒有資料的欄位不能被排除後換成滿分。</p>
+<table>
+<thead><tr><th scope="col">檢查層</th><th scope="col">必查內容</th><th scope="col">未通過時</th></tr></thead>
+<tbody>
+<tr><th scope="row">信任與檔案</th><td data-label="必查內容">原句和範圍、出處一致、資料去識別、目標權限、越界連結、手動維護檔、建置前後位元。</td><td data-label="未通過時">發現寫入風險、私密資訊或錯置專案立即停止交付。隔離候選並保留可追查原因。</td></tr>
+<tr><th scope="row">來源與涵蓋</th><td data-label="必查內容">來源格式、重複 ID、未解析引用、空白章節、輸入中存在但未寫出的關鍵操作、角色和例外。</td><td data-label="未通過時">格式錯誤先修正，不能正常建置就停止。重要事實未確認時只給草稿。</td></tr>
+<tr><th scope="row">行為一致性</th><td data-label="必查內容">逐項比較角色、對象、事件、前提、時限、效果、保留值與下一步。比對需求、轉移、流程、時序、API 及驗收。</td><td data-label="未通過時">結構可比對的值由工具核實。自由文字另由助手逐句回讀原始依據，無法確定時列為待確認。</td></tr>
+<tr><th scope="row">圖表與契約</th><td data-label="必查內容">起點可達性、終點與返回、漏畫的拒絕、訊息順序、端點與錯誤配對、型別、必填、可空、樣本及重試。</td><td data-label="未通過時">回到同一份來源修正。重新解析每個宣稱可匯出的檔案，不只看下載按鈕。</td></tr>
+<tr><th scope="row">交互與版面</th><td data-label="必查內容">離線開啟八章，走查需求到圖表、API 與驗收的往返。查窄版、桌面、明暗、鍵盤、列印、焦點、對比、截字及箭頭重疊。</td><td data-label="未通過時">容許標明用途的局部捲動。整頁溢位、連結錯位、漏印內容或看不到焦點都要重驗。無瀏覽器時標為未驗。</td></tr>
+<tr><th scope="row">交付複核</th><td data-label="必查內容">原始檔未變、入口可開、固定連結、實際輸出清單、來源與修正摘要一致，既有歷史仍可查。</td><td data-label="未通過時">候選與正式位置都要核對。正式位置檢查失敗時啟動受控復原。</td></tr>
+</tbody>
+</table>
+
+<h3>怎麼辨認「清空」與「保留」的衝突</h3>
+<p>先逐條從原始證據整理預期，再由檢查步驟獨立讀取候選，不讓候選決定自己應該符合什麼。以下欄位只供工作紀錄使用，不改動現行 <code>spec.json</code> 格式。</p>
+<table>
+<thead><tr><th scope="col">核對鍵</th><th scope="col">預期行為</th><th scope="col">比較結果</th></tr></thead>
+<tbody>
+<tr><th scope="row">FL-01 · P03 → B03</th><td data-label="預期行為">當 API-01 回 410 且代碼為 CURSOR_EXPIRED，保留查詢及結果，等待使用者確認。</td><td data-label="比較結果">候選若清除查詢或直接重送，就在 B03 報出與 FR-07、AC-07 的差異。</td></tr>
+<tr><th scope="row">FL-01 · B03 → P02</th><td data-label="預期行為">確認後查第一頁。參數中不得有 cursor。原畫面等到成功才替換。</td><td data-label="比較結果">時序若把請求畫在確認前，或用空字串代替省略，仍屬錯誤。</td></tr>
+<tr><th scope="row">相同狀態碼的另一筆錯誤</th><td data-label="預期行為">API-03 回 410，代碼是 ASSET_WITHDRAWN。這次要拒絕加入集合。</td><td data-label="比較結果">即使 HTTP 狀態相同也不可移用重查游標的規則。</td></tr>
+</tbody>
+</table>
+<p>條件、參數是否存在、時間單位、事件先後與物件 ID 先做結構比對。自由文字若無法唯一對應到動作和條件，保留原文位置並交給助手複讀。若原始依據也不一致，就列待確認。不得藉由刪除反例、改寫測試答案或放寬目標通過。</p>
+<p>對每一類報告「已核對 / 適用總數」，未確認項目仍在分母，明確不適用者另附依據。分母為零時顯示不適用或沒有可判讀的輸入。不得把失敗降級成不適用，也不得用總平均掩蓋一條關鍵失敗。</p>
+</section>
+<section id="repair">
+<h2><span>03.5</span>最多修三輪，每輪都能退回</h2>
+<div class="finding" id="ac-07">
+<div><strong>FR-07　保留搜尋條件</strong> <a href="architecture.html#walkthrough">回看三張圖</a></div>
+<p>來源要求等待確認。隔離副本的 B03 卻寫成「清空搜尋條件後，直接要求下一頁。」所有 ID 仍存在。</p>
+<dl><dt>判斷</dt><dd>AC-07、FR-07 與 API-01 的復原描述一致，衝突位於候選的 B03。</dd>
+<dt>允許修改</dt><dd>只改候選的 B03 描述，保留查詢與清單。確認後移除舊游標並重查第一頁。</dd>
+<dt>重新驗證</dt><dd>檢查 B03 返回 P02、舊游標未帶回及新結果成功後才替換。若服務不確定，保留未確認事項。</dd></dl>
+</div>
+<ol class="steps">
+<li><h3>建立基準，先找問題</h3>把目前候選、檢查器版本、問題與依據固定。每個問題用規則編號、物件 ID、位置和預期效果辨識。初次檢查不算修正。</li>
+<li><h3>選最小改動</h3>優先修錯誤引用、誤填欄位、遺漏分支及有唯一依據的行為。圖表擁擠時重排、拆圖並保留完整說明。不得重寫產品邏輯、降低驗收標準或修改安裝的 Skill。</li>
+<li><h3>建置、局部重驗、整份複驗</h3>每次開始修改即消耗一輪，包含失敗與撤回。先驗命中問題和相鄰行為，再跑完整文件檢查。新問題、少覆蓋一項或失去原有內容時，退回上一個可讀版本。</li>
+<li><h3>決定是否再修</h3>保留的候選需消除至少一個問題且沒有新增錯誤。不可改善、相同問題與相同修法再現、證據衝突或累計三輪即停止。還有安全可讀的缺口就交草稿。沒有可用候選時說明原因。</li>
+</ol>
+<p class="note">單次請求共用三輪預算，多冊不重設。只有交付摘要中的「文件檢查」可以因此變為通過。產品驗收仍由真實測試與獨立證據決定，原有失敗不能被新的排版覆蓋。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="roadmap.html">開發與驗收 →</a></footer>
+</main>
+</body>
+</html>

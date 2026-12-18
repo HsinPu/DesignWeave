@@ -1,0 +1,171 @@
+/* Offline planning guide. Native controls only switch between documented examples. */
+.as-plan main {padding-top:32px}
+.as-plan h1 {font-size:clamp(2rem,3vw,2.8rem);margin:13px 0 8px}
+.as-plan .intro {font-size:17px;max-width:52em}
+.as-plan .status {gap:5px 14px;margin-top:14px}
+.as-plan .status a {text-decoration-thickness:1px;text-underline-offset:3px}
+.as-plan section {margin-top:40px}
+.as-plan h2 {margin-bottom:14px}
+.as-plan section>*+* {margin-top:14px}
+.as-plan :is(td,th) {padding:11px 15px}
+.as-plan .steps li {padding-block:15px}
+.as-plan .steps li::before {top:17px}
+.as-plan :target:is(tr,.finding) {outline:2px solid var(--blue);outline-offset:-3px;background:#f1fbf8}
+.as-plan .utterance,.as-plan .formula,.as-plan .endpoint {
+  display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;background:var(--ink);color:white;
+  padding:14px 20px;border-radius:8px;font-weight:600
+}
+.as-plan .utterance,.as-plan .formula {background-image:radial-gradient(#ffffff1a 1px,transparent 1px);background-size:12px 12px}
+.as-plan .utterance span,.as-plan .formula span,.as-plan .endpoint b {font-size:.92rem;color:var(--mint)}
+.as-plan .utterance span {border-right:1px solid #68819c;padding-right:20px}
+.as-plan .utterance strong {font-size:1.28rem;letter-spacing:.02em}
+.as-plan .endpoint code,.as-plan .formula code {color:white;background:transparent;padding:0;font-weight:bold;font-size:1.05rem}
+.as-plan .endpoint span,.as-plan .formula span {margin-left:auto;font-size:.9rem}
+.as-plan .switch {border:0;margin:14px 0 0;padding:0;min-width:0}
+.as-plan legend {font-size:.94rem;color:var(--muted);padding:0 0 9px}
+.as-plan .choices {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.as-plan .diagram .choices {grid-template-columns:repeat(3,minmax(0,1fr))}
+.as-plan .choices label {
+  min-height:44px;display:flex;justify-content:center;align-items:center;gap:7px;cursor:pointer;
+  padding:7px 3px;font-size:15px;font-weight:600;background:white;border-radius:7px;border:1px solid #acbbce
+}
+.as-plan .choices label:hover {background:#e9f0fb;border-color:var(--blue)}
+.as-plan .choices input {width:16px;height:16px;accent-color:var(--blue);margin:0;flex:none}
+.as-plan .choices label:focus-within {outline:3px solid #b74a02;outline-offset:1px}
+.as-plan .choices label:has(:checked) {background:#deeee9;color:#0b5049;box-shadow:inset 0 0 0 1px #167466;border-color:#167466}
+.as-plan .choices input:checked {accent-color:#096457}
+.as-plan .option {margin-top:11px;border-radius:10px;background:white;border:1px solid #cbd7e6;padding:16px 20px}
+.as-plan .case-heading,.as-plan .case-ref,.as-plan .finding>div {display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.as-plan .case-heading {justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.as-plan .case-heading h3 {margin:0;font-size:19px}
+.as-plan .case-heading h3 span {color:var(--blue);font-weight:600}
+.as-plan .signal {font-size:.9rem;font-weight:600;background:#daf4e9;color:#005344;padding:2px 10px;border-radius:4px}
+.as-plan .review {background:#fff0d4;color:#774303}
+.as-plan .stop {background:#f8e1e1;color:#862b39}
+.as-plan .pair,.as-plan .delta {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;font-size:15.5px;line-height:1.65}
+.as-plan .pair {margin:12px 0}
+.as-plan .pair b,.as-plan .delta b,.as-plan .kicker {display:block;font-size:.9rem;margin-bottom:4px;color:var(--muted)}
+.as-plan .delta {gap:8px}
+.as-plan .delta div {background:#fef4e9;border-left:3px solid #ba641b;padding:10px 14px}
+.as-plan .delta div+div {background:#e9f7f3;border-color:#0d7868}
+.as-plan .delta b {color:#864308}
+.as-plan .delta div+div b {color:#095d53}
+.as-plan .case-ref {font-size:14px;gap:5px 10px;margin-bottom:12px}
+.as-plan .case-ref span,.as-plan .trace {color:#234578;font-weight:600;background:#eef3fa;border-radius:4px;padding:3px 9px}
+.as-plan .case-ref a {margin-left:auto}
+.as-plan .sheet {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.as-plan .drawing {border-radius:8px;border:1px solid #dbe6f0;background:#f9fbff;background-image:radial-gradient(#a4bad144 1px,transparent 1px);background-size:13px 13px}
+.as-plan .sample {display:block;width:100%;max-width:440px;height:auto;margin:auto}
+.as-plan .sample text {fill:var(--ink);font-size:15.5px;font-weight:600;text-anchor:middle}
+.as-plan .sample .caption {fill:#145456;font-size:15px}
+.as-plan .sample .hint {fill:var(--muted);font-size:15px;font-weight:500}
+.as-plan .sample rect,.as-plan .sample .decision {stroke:#46637d;stroke-width:1.4;fill:white}
+.as-plan .sample .accent,.as-plan .sample .decision {fill:#d8f5ee;stroke:#10766b}
+.as-plan .sample .alert {fill:#fff3e0;stroke:#a55b13}
+.as-plan .sample .edge,.as-plan .sample .guide-line {stroke:#335377;stroke-width:1.6;fill:none}
+.as-plan .sample .dash {stroke-dasharray:6 3}
+.as-plan .sample .guide-line {stroke:#8196b4;stroke-width:1;stroke-dasharray:3 3}
+.as-plan .annotation>*+* {margin-top:10px}
+.as-plan .annotation h3 {font-size:21px}
+.as-plan .trace {font:600 .95rem/1.65 var(--mono);padding:7px 10px}
+.as-plan .pipeline {margin-top:12px;padding:18px 22px}
+.as-plan .pipeline figcaption {margin-bottom:12px}
+.as-plan .loops {margin-top:15px;border-top:1px solid #6b7f97;padding-top:10px;display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;color:var(--mint);font-size:.9rem}
+.as-plan .sp-id {color:var(--blue);display:block;font:600 .9rem/1.6 var(--mono)}
+.as-plan :is(.jobs,.scores) th:first-child {width:19%}
+.as-plan :is(.jobs,.scores) td:nth-child(2) {width:26%}
+.as-plan .jobs td:nth-child(3) {width:27%}
+.as-plan .scores td:nth-child(2) {width:21%}
+.as-plan .scores td:nth-child(3) {width:11%}
+.as-plan .finding,.as-plan .handoff {background:white;padding:18px 22px;border-radius:8px;border:1px solid var(--line);border-left:4px solid #147565}
+.as-plan .finding>div {justify-content:space-between}
+.as-plan :is(.handoff,.finding) p {margin-top:8px}
+.as-plan .finding dl {display:grid;grid-template-columns:6em 1fr;gap:6px 12px;margin:10px 0 0}
+.as-plan .finding dt {font-weight:600;color:var(--blue)}
+.as-plan .finding dd {margin:0}
+@supports selector(:has(*)) {
+  .as-plan .switch .option {display:none}
+  .as-plan .switch:has(input[value="search"]:checked) [data-variant="search"],
+  .as-plan .switch:has(input[value="event"]:checked) [data-variant="event"],
+  .as-plan .switch:has(input[value="local"]:checked) [data-variant="local"],
+  .as-plan .switch:has(input[value="conflict"]:checked) [data-variant="conflict"],
+  .as-plan .switch:has(input[value="existing"]:checked) [data-variant="existing"],
+  .as-plan .switch:has(input[value="roots"]:checked) [data-variant="roots"],
+  .as-plan .switch:has(input[value="process"]:checked) [data-variant="process"],
+  .as-plan .switch:has(input[value="state"]:checked) [data-variant="state"],
+  .as-plan .switch:has(input[value="sequence"]:checked) [data-variant="sequence"] {display:block}
+}
+@media screen and (max-width:1100px) {
+  .as-plan .scenario .choices {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media screen and (max-width:760px) {
+  .as-plan .sheet,.as-plan .pair,.as-plan .delta {grid-template-columns:1fr;gap:10px}
+  .as-plan .case-ref a {margin-left:0}
+  .as-plan .utterance,.as-plan .formula {display:grid;gap:4px}
+  .as-plan .utterance span {border:none}
+  .as-plan .endpoint span,.as-plan .formula span {margin-left:0}
+  .as-plan .option {padding:14px}
+  .as-plan .annotation h3 {font-size:18px}
+  .as-plan .pair {margin:10px 0}
+  .as-plan .annotation>*+* {margin-top:6px}
+}
+@media screen and (max-width:720px) {
+  .as-plan main {padding-top:22px}
+  .as-plan h1 {font-size:28px}
+  .as-plan .intro {font-size:16px}
+  .as-plan :is(.jobs,.scores) :is(th,td):nth-child(n) {width:auto}
+  .as-plan .sp-id {display:inline}
+  .as-plan .steps li {padding-left:16px}
+  .as-plan .steps li:before {left:16px;top:16px}
+  .as-plan .finding dl {display:block}
+  .as-plan .finding dt {margin-top:8px}
+  .as-plan .finding,.as-plan .handoff,.as-plan .pipeline {padding:14px}
+  .as-plan .loops {display:grid}
+}
+@media screen and (max-width:480px) {
+  .as-plan .choices label {font-size:14px;gap:5px;padding:6px 2px}
+  .as-plan .scenario .choices {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .as-plan .utterance strong {font-size:1.08rem}
+  .as-plan .utterance,.as-plan .endpoint,.as-plan .formula {padding:12px 14px}
+  .as-plan .case-heading h3 span {display:block;font-size:16px}
+  .as-plan .case-heading {align-items:start}
+  .as-plan .diagram .option {padding:8px}
+  .as-plan .sample text {font-size:17px}
+  .as-plan .sample .caption,.as-plan .sample .hint {font-size:16.5px}
+  .as-plan .annotation {padding:4px}
+}
+@page {margin:13mm 14mm}
+@media print {
+  .as-plan {font-size:10.5pt;line-height:1.5}
+  .as-plan .meta {font-size:9pt}
+  .as-plan main {padding:0}
+  .as-plan h1 {font-size:21pt;margin:7pt 0 4pt}
+  .as-plan h2 {font-size:15pt;margin-bottom:7pt}
+  .as-plan h3 {font-size:11.5pt;line-height:1.3}
+  .as-plan .status {margin-top:4pt}
+  .as-plan .status b {padding:0}
+  .as-plan .note {padding:6pt 8pt}
+  .as-plan .sp-id {display:inline}
+  .as-plan .jobs th,.as-plan .phases th {width:21%}
+  .as-plan .intro {font-size:10pt}
+  .as-plan section {margin-top:15pt}
+  .as-plan section>*+* {margin-top:7pt}
+  .as-plan .choices,.as-plan .status a {display:none}
+  .as-plan :is(td,th) {padding:4pt 5pt;font-size:9.8pt;line-height:1.45}
+  .as-plan :is(.switch,.case-heading,.finding,.sheet,.handoff,.endpoint,.formula,.option) {break-inside:avoid}
+  .as-plan .switch {margin-top:8px}
+  .as-plan .switch legend {padding:0;font-size:10pt}
+  .as-plan .option,.as-plan .pipeline,.as-plan .handoff,.as-plan .finding {padding:8pt}
+  .as-plan .pair,.as-plan .delta {font-size:10pt}
+  .as-plan .sheet {gap:10px}
+  .as-plan .case-heading h3,.as-plan .annotation h3 {font-size:12pt}
+  .as-plan .sample {max-width:76mm}
+  .as-plan .steps li {padding:7px 10px 7px 44px}
+  .as-plan .steps h3 {margin-bottom:2px}
+  .as-plan .steps li:before {left:10px;top:9px;font-size:10pt}
+  .as-plan :is(.loops,.utterance,.formula,.endpoint) {color:var(--ink);background:white}
+  .as-plan :is(.utterance,.formula,.endpoint) {border:1px solid #546679;padding:4pt 8pt;break-after:avoid}
+  .as-plan :is(.utterance,.formula,.endpoint) :is(span,b,code) {color:var(--ink)}
+  .as-plan :target:is(tr,.finding) {outline:none}
+  .as-plan p {orphans:2;widows:2}
+}
