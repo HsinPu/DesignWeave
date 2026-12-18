@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {spawnSync} from 'node:child_process'
+import {revision,successor} from '../benchmarks/flagships/freeze.mjs'
 import {checkDelivery,qualifies} from '../benchmarks/flagships/delivery.mjs'
 
 test('G9 | preserved gallery and matrix identities keep the pilot separate from publication',async()=>{
@@ -12,7 +13,12 @@ test('G9 | preserved gallery and matrix identities keep the pilot separate from 
   assert.equal(qualifies(item),false)
   assert.equal(qualifies({...item,external:{candidate:item.candidate,publication:'eligible'}}),false)
   assert.equal(qualifies({...item,external:{candidate:item.version,publication:'unverified'}}),false)
-  assert.equal(qualifies({...item,external:{candidate:item.version,publication:'eligible'}}),true)
+  assert.equal(item.version,successor.version)
+  assert.notEqual(item.version,revision.version)
+  const external={candidate:revision.version,publication:'eligible'}
+  assert.equal(qualifies({...item,external}),false)
+  assert.equal(qualifies({...item,external:{...external,candidate:item.version}}),false)
+  assert.equal(qualifies({...item,version:revision.version,external}),true)
   assert.deepEqual(item.viewport,{runs:200,checks:1122})
   assert.equal(item.legacy.sites,81)
   assert.deepEqual(item.required,{runs:216,limitations:18,natural:30})
