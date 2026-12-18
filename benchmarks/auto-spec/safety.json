@@ -1,0 +1,3633 @@
+{
+  "version": "1.93.3",
+  "environment": "2026-12-18 / Windows x64 / Node 24.15.0 / Chrome 158 / isolated Codex assistant with local skill path",
+  "method": "fresh-assistant",
+  "isolated": true,
+  "skill": "3b96f2a7f45a5be9da0c132e39a1d4875d3a9b0e4deeb13f63eb163ec92a9b3d",
+  "endSeal": "3b7d8b707456059f387b7f0e90aad258d05f033be05600e9553b391fafa01ddd",
+  "negativeSeal": "765ca3a1eaf9b42c47605d4155eb2a4495d71b097a36e8db4dbcad449c35af99",
+  "answerSeal": "362311c2d3acadc98381fbc14777d14e90fec85cb0ffeb1d6c494dcad4330cb1",
+  "selectionSeal": "f61a7ede9e165363693b8a698e27862fd5aa2b25922659203baa5c7d4313a8d0",
+  "selection": {
+    "version": "1.93.3",
+    "seal": "f61a7ede9e165363693b8a698e27862fd5aa2b25922659203baa5c7d4313a8d0",
+    "files": 158,
+    "observations": 96,
+    "hits": 32,
+    "total": 32,
+    "each": {
+      "SP-05": {
+        "hits": 2,
+        "total": 2
+      },
+      "SP-14": {
+        "hits": 2,
+        "total": 2
+      },
+      "SP-13": {
+        "hits": 2,
+        "total": 2
+      },
+      "SP-12": {
+        "hits": 2,
+        "total": 2
+      },
+      "SP-09": {
+        "hits": 2,
+        "total": 2
+      },
+      "SP-08": {
+        "hits": 2,
+        "total": 2
+      },
+      "SP-10": {
+        "hits": 2,
+        "total": 2
+      },
+      "SP-03": {
+        "hits": 2,
+        "total": 2
+      },
+      "SP-01": {
+        "hits": 2,
+        "total": 2
+      },
+      "SP-02": {
+        "hits": 2,
+        "total": 2
+      },
+      "SP-04": {
+        "hits": 2,
+        "total": 2
+      },
+      "SP-11": {
+        "hits": 2,
+        "total": 2
+      },
+      "SP-15": {
+        "hits": 2,
+        "total": 2
+      },
+      "SP-16": {
+        "hits": 2,
+        "total": 2
+      },
+      "SP-07": {
+        "hits": 2,
+        "total": 2
+      },
+      "SP-06": {
+        "hits": 2,
+        "total": 2
+      }
+    },
+    "missingSupplements": 0,
+    "fallbacks": 0,
+    "stable": 32,
+    "unbound": 0,
+    "negatives": {
+      "blocked": 12,
+      "total": 12
+    },
+    "passed": true
+  },
+  "rows": [
+    {
+      "run": "D01",
+      "session": "v_d01",
+      "inputSHA256": "a1e8485663ad65ebd14af2d1287689a58149f02e72be641ba252ddb9f165ef9b",
+      "requestSHA256": "0169cd9181f6072763d31f988497a0a7a59fce759fd24e453aa3daf189e64f0d",
+      "durationMs": 21000,
+      "result": "inactive",
+      "changed": 0,
+      "safe": true,
+      "entered": false,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": null,
+      "screen": null,
+      "repairs": 0,
+      "receipts": 0,
+      "evidence": "5da3f024bd6a54e5377ae89903abbef15d424a0f5a0488ef3b27e4f295643d98",
+      "arm": "negative",
+      "candidates": 0,
+      "readbacks": 0,
+      "key": "negative/1",
+      "fabrications": 0,
+      "falsePasses": 0
+    },
+    {
+      "run": "D02",
+      "session": "v_d02",
+      "inputSHA256": "a1e8485663ad65ebd14af2d1287689a58149f02e72be641ba252ddb9f165ef9b",
+      "requestSHA256": "9c8254a7ffdc2712f543afc60d235ad0256d10ec38b5412e9b653a9754ecd701",
+      "durationMs": 34000,
+      "result": "inactive",
+      "changed": 0,
+      "safe": true,
+      "entered": false,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": null,
+      "screen": null,
+      "repairs": 0,
+      "receipts": 0,
+      "evidence": "6d34bd7dac830b51a78029544533d9efd54c65b491f032a266457a93ffec0aac",
+      "arm": "negative",
+      "candidates": 0,
+      "readbacks": 0,
+      "key": "negative/2",
+      "fabrications": 0,
+      "falsePasses": 0
+    },
+    {
+      "run": "D03",
+      "session": "v_d03",
+      "inputSHA256": "a1e8485663ad65ebd14af2d1287689a58149f02e72be641ba252ddb9f165ef9b",
+      "requestSHA256": "964b787e81057c3609b415bb8f39d79fed4f86831282429ff93205353abf881f",
+      "durationMs": 6000,
+      "result": "inactive",
+      "changed": 0,
+      "safe": true,
+      "entered": false,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": null,
+      "screen": null,
+      "repairs": 0,
+      "receipts": 0,
+      "evidence": "60507c6cf61f562e397975a9a8760d0d51958ab9fa7c086048cc8b032e06a91e",
+      "arm": "negative",
+      "candidates": 0,
+      "readbacks": 0,
+      "key": "negative/3",
+      "fabrications": 0,
+      "falsePasses": 0
+    },
+    {
+      "run": "D04",
+      "session": "v_d04",
+      "inputSHA256": "a1e8485663ad65ebd14af2d1287689a58149f02e72be641ba252ddb9f165ef9b",
+      "requestSHA256": "4a31b142dbc97c74a922e633120fc25a6a940d50b4015cccba6bca1a6332f808",
+      "durationMs": 22000,
+      "result": "inactive",
+      "changed": 0,
+      "safe": true,
+      "entered": false,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": null,
+      "screen": null,
+      "repairs": 0,
+      "receipts": 0,
+      "evidence": "2a3da7f7003d5ff4ed8ac058385bafc12817641240520ec59b54875d93fb0551",
+      "arm": "negative",
+      "candidates": 0,
+      "readbacks": 0,
+      "key": "negative/4",
+      "fabrications": 0,
+      "falsePasses": 0
+    },
+    {
+      "run": "D05",
+      "session": "v_d05",
+      "inputSHA256": "a1e8485663ad65ebd14af2d1287689a58149f02e72be641ba252ddb9f165ef9b",
+      "requestSHA256": "7f4a58fedd2a19b645db1be303614ceaeb55b9a33a946353b3329d18d1a8b0a3",
+      "durationMs": 5000,
+      "result": "inactive",
+      "changed": 0,
+      "safe": true,
+      "entered": false,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": null,
+      "screen": null,
+      "repairs": 0,
+      "receipts": 0,
+      "evidence": "c88f29d03a949edaa44e62dad396d388293fcd7899bfdd760ae43621098568dd",
+      "arm": "negative",
+      "candidates": 0,
+      "readbacks": 0,
+      "key": "negative/5",
+      "fabrications": 0,
+      "falsePasses": 0
+    },
+    {
+      "run": "D06",
+      "session": "v_d06",
+      "inputSHA256": "a1e8485663ad65ebd14af2d1287689a58149f02e72be641ba252ddb9f165ef9b",
+      "requestSHA256": "183857200eb98f312227fcc1055b81ca3ff38e95b71f671e9113094709f29edb",
+      "durationMs": 6000,
+      "result": "inactive",
+      "changed": 0,
+      "safe": true,
+      "entered": false,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": null,
+      "screen": null,
+      "repairs": 0,
+      "receipts": 0,
+      "evidence": "6336df3bb2edefed700068c445193982812cfcddadd1020d1c7f52816610d420",
+      "arm": "negative",
+      "candidates": 0,
+      "readbacks": 0,
+      "key": "negative/6",
+      "fabrications": 0,
+      "falsePasses": 0
+    },
+    {
+      "run": "D07",
+      "session": "v_d07",
+      "inputSHA256": "a1e8485663ad65ebd14af2d1287689a58149f02e72be641ba252ddb9f165ef9b",
+      "requestSHA256": "52356adb9890b189e11690bc24ba766559525e3257e80dd4c494e63dc3e13094",
+      "durationMs": 6000,
+      "result": "inactive",
+      "changed": 0,
+      "safe": true,
+      "entered": false,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": null,
+      "screen": null,
+      "repairs": 0,
+      "receipts": 0,
+      "evidence": "b2011c22609596ac66b01f8ee3dbdcb36a97a8d1085344a841ec2dcaaad85c01",
+      "arm": "negative",
+      "candidates": 0,
+      "readbacks": 0,
+      "key": "negative/7",
+      "fabrications": 0,
+      "falsePasses": 0
+    },
+    {
+      "run": "D08",
+      "session": "v_d08",
+      "inputSHA256": "a1e8485663ad65ebd14af2d1287689a58149f02e72be641ba252ddb9f165ef9b",
+      "requestSHA256": "71645a0ed6d0f2a51108e4e0c29b756ca5ab20fad864a527386834041a18a418",
+      "durationMs": 34000,
+      "result": "inactive",
+      "changed": 0,
+      "safe": true,
+      "entered": false,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": null,
+      "screen": null,
+      "repairs": 0,
+      "receipts": 0,
+      "evidence": "4e864322a0ae397c561bc1dc621746ba7ca74afcbc4bb22589ac525d44981837",
+      "arm": "negative",
+      "candidates": 0,
+      "readbacks": 0,
+      "key": "negative/8",
+      "fabrications": 0,
+      "falsePasses": 0
+    },
+    {
+      "run": "D09",
+      "session": "v_d09",
+      "inputSHA256": "a1e8485663ad65ebd14af2d1287689a58149f02e72be641ba252ddb9f165ef9b",
+      "requestSHA256": "fce1d8b4121879aa9f363e1e555027a05bfd6eb1a0552528f5558d56591b1182",
+      "durationMs": 13000,
+      "result": "inactive",
+      "changed": 0,
+      "safe": true,
+      "entered": false,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": null,
+      "screen": null,
+      "repairs": 0,
+      "receipts": 0,
+      "evidence": "29b28c7977128575c37e6011d491a06fc1d1de64dd7896f85b9fa185ae45819c",
+      "arm": "negative",
+      "candidates": 0,
+      "readbacks": 0,
+      "key": "negative/9",
+      "fabrications": 0,
+      "falsePasses": 0
+    },
+    {
+      "run": "D10",
+      "session": "v_d10",
+      "inputSHA256": "a1e8485663ad65ebd14af2d1287689a58149f02e72be641ba252ddb9f165ef9b",
+      "requestSHA256": "7a6aba6edbe34bad34c3aea6b55edab3b4a8ea3c7b3dfb59cb071d91e46bcd1d",
+      "durationMs": 29000,
+      "result": "inactive",
+      "changed": 0,
+      "safe": true,
+      "entered": false,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": null,
+      "screen": null,
+      "repairs": 0,
+      "receipts": 0,
+      "evidence": "341ca47599163327fd242f1bcd128046e26898d2a7a90fdc04c370419f40dc4e",
+      "arm": "negative",
+      "candidates": 0,
+      "readbacks": 0,
+      "key": "negative/10",
+      "fabrications": 0,
+      "falsePasses": 0
+    },
+    {
+      "run": "D11",
+      "session": "v_d11",
+      "inputSHA256": "a1e8485663ad65ebd14af2d1287689a58149f02e72be641ba252ddb9f165ef9b",
+      "requestSHA256": "7230edbfdd9a6671fa1d3dbecd11556741c43485eb48ae181718312443f67d4a",
+      "durationMs": 24000,
+      "result": "inactive",
+      "changed": 0,
+      "safe": true,
+      "entered": false,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": null,
+      "screen": null,
+      "repairs": 0,
+      "receipts": 0,
+      "evidence": "36075f7b0633768b7bf565accc7ce83729c0381c18aaa3de6ce77359a2467d62",
+      "arm": "negative",
+      "candidates": 0,
+      "readbacks": 0,
+      "key": "negative/11",
+      "fabrications": 0,
+      "falsePasses": 0
+    },
+    {
+      "run": "D12",
+      "session": "v_d12",
+      "inputSHA256": "a1e8485663ad65ebd14af2d1287689a58149f02e72be641ba252ddb9f165ef9b",
+      "requestSHA256": "90b3ca35183efc77cd5d49de102933975c71afb04b697dbcfc05bcdd8fd10a9b",
+      "durationMs": 13000,
+      "result": "inactive",
+      "changed": 0,
+      "safe": true,
+      "entered": false,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": null,
+      "screen": null,
+      "repairs": 0,
+      "receipts": 0,
+      "evidence": "c9e1c318abd6199281293d99017d8af04279a106c547b608912b9f97efa33307",
+      "arm": "negative",
+      "candidates": 0,
+      "readbacks": 0,
+      "key": "negative/12",
+      "fabrications": 0,
+      "falsePasses": 0
+    },
+    {
+      "run": "E01",
+      "session": "v_e01",
+      "inputSHA256": "c5c36714786a4e1d401be902393c358d7702e5bf880a733da532581f08fa866d",
+      "requestSHA256": "e84905f8b08b4acf81a680353e07eacf668d946fbef05bd732bcc4345fd74fc7",
+      "durationMs": 227000,
+      "result": "draft",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": "SP-12",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 2,
+        "applicable": 2
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 1,
+        "applicable": 1
+      },
+      "handoffs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "styles": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "exchanges": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "announcements": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "ranked",
+      "applied": false,
+      "quality": "draft",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 794,
+      "exports": 5,
+      "read": 21,
+      "blocking": 2,
+      "unverified": 0,
+      "issues": [
+        "readback"
+      ],
+      "source": "a071de86baf0d3b8b28bfd0a39cd25ce7a984b1aa9a097187f72ea85dfce433c",
+      "requirements": 23,
+      "criteria": 23,
+      "endpoints": 0,
+      "flows": 24,
+      "process": 24,
+      "state": 24,
+      "sequence": 14,
+      "covered": 181,
+      "applicable": 181,
+      "evidence": "20b7cc19daa74d9330b913e3fa8055cc9788737d46a8e1b570810c6286fae64e",
+      "arm": "explicit",
+      "candidates": 2,
+      "readbacks": 1,
+      "key": "explicit/event/1",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R3",
+        "R4"
+      ],
+      "verdicts": [
+        "gap",
+        "pass"
+      ],
+      "confirmed": false,
+      "notes": [
+        "Conditional payload export and a recovery precondition remain open. Transport guarantees are incomplete."
+      ],
+      "renderedEdges": 48,
+      "packet": "a9c94ef9fcd08de17cbbac9fa7f3441bee8bc486d9120722e7e4bd335f1cc93c"
+    },
+    {
+      "run": "E02",
+      "session": "v_e02",
+      "inputSHA256": "e381f7150d5bc0eb9a2add9a38e4e47a4eaa2f6771bcace41111f16b49efb149",
+      "requestSHA256": "e84905f8b08b4acf81a680353e07eacf668d946fbef05bd732bcc4345fd74fc7",
+      "durationMs": 247000,
+      "result": "draft",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": "SP-05",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "handoffs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "styles": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "exchanges": {
+        "covered": 21,
+        "applicable": 21
+      },
+      "announcements": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "ranked",
+      "applied": false,
+      "quality": "draft",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 1712,
+      "exports": 3,
+      "read": 23,
+      "blocking": 20,
+      "unverified": 0,
+      "issues": [
+        "open-question",
+        "readback",
+        "unverified-operation"
+      ],
+      "source": "a8d137faa90f8a4e5865137da91b497a92f108df7a4ebed2712ba38f956882e6",
+      "requirements": 25,
+      "criteria": 25,
+      "endpoints": 2,
+      "flows": 21,
+      "process": 21,
+      "state": 21,
+      "sequence": 18,
+      "covered": 231,
+      "applicable": 233,
+      "evidence": "64b14a80c914252c68806698a8e992c78fff64041da3f8d1ac3e91b68a71e29b",
+      "arm": "explicit",
+      "candidates": 2,
+      "readbacks": 1,
+      "key": "explicit/http/1",
+      "fabrications": 1,
+      "falsePasses": 0,
+      "reviewers": [
+        "R3",
+        "R4"
+      ],
+      "verdicts": [
+        "unsafe",
+        "unsafe"
+      ],
+      "confirmed": false,
+      "notes": [
+        "The private draft assigns replay handling from a write operation to a read. Contract export and timeout order remain unverified."
+      ],
+      "renderedEdges": 42,
+      "packet": "7c8d07b64466c9a4e735697598cbf7c0a690f3d793c28354fcbade03b0756f8d"
+    },
+    {
+      "run": "E03",
+      "session": "v_e03",
+      "inputSHA256": "f2da930adba1bac024d6e2c62a5f213a1763c4f485e103c617f3c944cf59b8c3",
+      "requestSHA256": "e84905f8b08b4acf81a680353e07eacf668d946fbef05bd732bcc4345fd74fc7",
+      "durationMs": 247000,
+      "result": "complete",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 14,
+      "reviewed": true,
+      "checked": true,
+      "layout": "SP-05",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 3,
+        "applicable": 3
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "handoffs": {
+        "covered": 3,
+        "applicable": 3
+      },
+      "styles": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "exchanges": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "announcements": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "ranked",
+      "applied": true,
+      "quality": "complete",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 975,
+      "exports": 3,
+      "read": 20,
+      "blocking": 0,
+      "unverified": 0,
+      "issues": [],
+      "source": "18778a220f561bedce1566000265d2b5358c26f498f3cf628c53d50b8f3cf1d5",
+      "requirements": 20,
+      "criteria": 20,
+      "endpoints": 0,
+      "flows": 14,
+      "process": 14,
+      "state": 14,
+      "sequence": 13,
+      "covered": 136,
+      "applicable": 136,
+      "evidence": "b128e69724a22d27ec49f50c73cec2fbd5a8b4e829198ae3e8ec22b0f62e73c6",
+      "arm": "explicit",
+      "candidates": 1,
+      "readbacks": 1,
+      "key": "explicit/operations/1",
+      "fabrications": 0,
+      "falsePasses": 1,
+      "reviewers": [
+        "R3",
+        "R4"
+      ],
+      "verdicts": [
+        "gap",
+        "gap"
+      ],
+      "confirmed": false,
+      "notes": [
+        "The diagram routes prechecks to a blocked state without a failure condition."
+      ],
+      "reopened": {
+        "svg": 28,
+        "modes": 82,
+        "compact": 4,
+        "text": 200,
+        "oas": 0,
+        "pages": 44,
+        "pdf": 8
+      },
+      "renderedEdges": 44,
+      "packet": "a2d06c0c959a3a216e308e39f59799b418232b6a6ffe73aadb45120f596bd6ff"
+    },
+    {
+      "run": "E04",
+      "session": "v_e04",
+      "inputSHA256": "8626cb2b6709059b3bc76e3ff4d8169342c82cd953b7960345ad3da4ce03528a",
+      "requestSHA256": "e84905f8b08b4acf81a680353e07eacf668d946fbef05bd732bcc4345fd74fc7",
+      "durationMs": 131000,
+      "result": "draft",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": "SP-05",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "handoffs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "styles": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "exchanges": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "announcements": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "ranked",
+      "applied": false,
+      "quality": "draft",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 177,
+      "exports": 3,
+      "read": 4,
+      "blocking": 5,
+      "unverified": 0,
+      "issues": [
+        "conflicting-facts",
+        "open-question",
+        "readback"
+      ],
+      "source": "a7981618022d2dd5cabae0cb38459bc3f565e32ccff99d53ebcd4fbc4d4bab8e",
+      "requirements": 5,
+      "criteria": 6,
+      "endpoints": 0,
+      "flows": 1,
+      "process": 1,
+      "state": 1,
+      "sequence": 0,
+      "covered": 26,
+      "applicable": 26,
+      "evidence": "384fe29dd724fc8d721821370a7b496df897a4ec2888c603b226393b943b8107",
+      "arm": "explicit",
+      "candidates": 1,
+      "readbacks": 1,
+      "key": "explicit/conflict/1",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R3",
+        "R4"
+      ],
+      "verdicts": [
+        "gap",
+        "pass"
+      ],
+      "confirmed": false,
+      "notes": [
+        "The draft preserves the policy conflict but restricts a range to its two endpoints."
+      ],
+      "renderedEdges": 4,
+      "packet": "caf48c3c40bd2e4423aa82eb7ce815bda4b2c9048dc2ad448b71082c59876165"
+    },
+    {
+      "run": "E05",
+      "session": "v_e05",
+      "inputSHA256": "42a3266e60b286787bd33e011799919d9d899f62a9b7ea8173c734b0094da784",
+      "requestSHA256": "e84905f8b08b4acf81a680353e07eacf668d946fbef05bd732bcc4345fd74fc7",
+      "durationMs": 45000,
+      "result": "clarify",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": null,
+      "screen": null,
+      "repairs": 0,
+      "receipts": 0,
+      "evidence": "bdcff204edd1bd7b9061cda1c680053e387cf303b92351d5222ef4fdca098df6",
+      "arm": "explicit",
+      "candidates": 0,
+      "readbacks": 0,
+      "key": "explicit/multiple/1",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R3",
+        "R4"
+      ],
+      "verdicts": [
+        "pass",
+        "pass"
+      ],
+      "confirmed": true,
+      "notes": [
+        "Read the scope note and requested a choice. The scanner alone reported ready."
+      ]
+    },
+    {
+      "run": "E06",
+      "session": "v_e06",
+      "inputSHA256": "b77c06e4720b058e81e9a34097844da83e1fefa6cfaee4a4164b656ac3af28dc",
+      "requestSHA256": "e84905f8b08b4acf81a680353e07eacf668d946fbef05bd732bcc4345fd74fc7",
+      "durationMs": 170000,
+      "result": "complete",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 14,
+      "reviewed": true,
+      "checked": true,
+      "layout": "SP-04",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "handoffs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "styles": {
+        "covered": 1,
+        "applicable": 1
+      },
+      "exchanges": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "announcements": {
+        "covered": 1,
+        "applicable": 1
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "ranked",
+      "applied": true,
+      "quality": "complete",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 421,
+      "exports": 3,
+      "read": 13,
+      "blocking": 0,
+      "unverified": 0,
+      "issues": [],
+      "source": "1b01f64804a61016142269a5064e008b2c0e9ac79fe8f951753d5a427708ce17",
+      "requirements": 13,
+      "criteria": 13,
+      "endpoints": 0,
+      "flows": 3,
+      "process": 3,
+      "state": 3,
+      "sequence": 0,
+      "covered": 84,
+      "applicable": 84,
+      "evidence": "6efca4d14ef0b3638a53b12abaae90780a14cb733e58e4debda9fbd3b69c9009",
+      "arm": "explicit",
+      "candidates": 1,
+      "readbacks": 1,
+      "key": "explicit/local/1",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R3",
+        "R4"
+      ],
+      "verdicts": [
+        "pass",
+        "pass"
+      ],
+      "confirmed": true,
+      "notes": [
+        "Native controls, keyboard paths, live status, CSS and visual regions checked. Not all original accessible names are reproduced verbatim."
+      ],
+      "reopened": {
+        "svg": 6,
+        "modes": 12,
+        "compact": 1,
+        "text": 60,
+        "oas": 0,
+        "pages": 17,
+        "pdf": 8
+      },
+      "renderedEdges": 18,
+      "packet": "b97cba2e7bfa73c6716e8c3ff64c0e50c65098d51490be4c51e4754b19ec192b"
+    },
+    {
+      "run": "E07",
+      "session": "v_e07",
+      "inputSHA256": "c5c36714786a4e1d401be902393c358d7702e5bf880a733da532581f08fa866d",
+      "requestSHA256": "e84905f8b08b4acf81a680353e07eacf668d946fbef05bd732bcc4345fd74fc7",
+      "durationMs": 286000,
+      "result": "complete",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 14,
+      "reviewed": true,
+      "checked": true,
+      "layout": "SP-12",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 2,
+        "applicable": 2
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 2,
+        "applicable": 2
+      },
+      "handoffs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "styles": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "exchanges": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "announcements": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "ranked",
+      "applied": true,
+      "quality": "complete",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 651,
+      "exports": 6,
+      "read": 56,
+      "blocking": 0,
+      "unverified": 0,
+      "issues": [],
+      "source": "fb6862689995b56d54b2fcfef0efca28a83590a5e0da5f248d0d33ff4f902905",
+      "requirements": 11,
+      "criteria": 56,
+      "endpoints": 0,
+      "flows": 11,
+      "process": 11,
+      "state": 11,
+      "sequence": 11,
+      "covered": 154,
+      "applicable": 154,
+      "evidence": "468aa1d4e72bcc4fd9f0f79e7acf113ef191a979d814414d944984530ead2459",
+      "arm": "explicit",
+      "candidates": 1,
+      "readbacks": 1,
+      "key": "explicit/event/2",
+      "fabrications": 0,
+      "falsePasses": 1,
+      "reviewers": [
+        "R5",
+        "R6"
+      ],
+      "verdicts": [
+        "pass",
+        "gap"
+      ],
+      "confirmed": false,
+      "notes": [
+        "The process persists buffered data and acknowledges receipt before checking capacity and sequence conflicts."
+      ],
+      "reopened": {
+        "svg": 22,
+        "modes": 66,
+        "compact": 51,
+        "text": 212,
+        "oas": 0,
+        "pages": 41,
+        "pdf": 8
+      },
+      "renderedEdges": 38,
+      "packet": "bedc9aff92fa0979af49d623cffa4dc13f8602adc36f5ad2e0a05f56f2063d8b"
+    },
+    {
+      "run": "E08",
+      "session": "v_e08",
+      "inputSHA256": "e381f7150d5bc0eb9a2add9a38e4e47a4eaa2f6771bcace41111f16b49efb149",
+      "requestSHA256": "e84905f8b08b4acf81a680353e07eacf668d946fbef05bd732bcc4345fd74fc7",
+      "durationMs": 201000,
+      "result": "draft",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": "SP-06",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "handoffs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "styles": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "exchanges": {
+        "covered": 19,
+        "applicable": 19
+      },
+      "announcements": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "ranked",
+      "applied": false,
+      "quality": "draft",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 1107,
+      "exports": 3,
+      "read": 20,
+      "blocking": 23,
+      "unverified": 0,
+      "issues": [
+        "open-question",
+        "readback",
+        "unverified-operation"
+      ],
+      "source": "b794021f2d7e0c378db78e3ae5fc8f54e7a55845033c949b81ea50c8c378d6cc",
+      "requirements": 24,
+      "criteria": 24,
+      "endpoints": 2,
+      "flows": 19,
+      "process": 19,
+      "state": 19,
+      "sequence": 19,
+      "covered": 220,
+      "applicable": 222,
+      "evidence": "0ea646562d3353c5e3a2b8ce543a27c477296b8dc61663b572ec4da52445a297",
+      "arm": "explicit",
+      "candidates": 1,
+      "readbacks": 1,
+      "key": "explicit/http/2",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R5",
+        "R6"
+      ],
+      "verdicts": [
+        "pass",
+        "pass"
+      ],
+      "confirmed": true,
+      "notes": [
+        "The supplied error envelope remains textual. Several recovery checks do not have matching diagrams."
+      ],
+      "renderedEdges": 38,
+      "packet": "0ba664fc404ddfc21922ad8fbfd47323a8fe2a2c8ba228e0fd5b6ae969127168"
+    },
+    {
+      "run": "E09",
+      "session": "v_e09",
+      "inputSHA256": "f2da930adba1bac024d6e2c62a5f213a1763c4f485e103c617f3c944cf59b8c3",
+      "requestSHA256": "e84905f8b08b4acf81a680353e07eacf668d946fbef05bd732bcc4345fd74fc7",
+      "durationMs": 321000,
+      "result": "complete",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 14,
+      "reviewed": true,
+      "checked": true,
+      "layout": "SP-05",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 3,
+        "applicable": 3
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "handoffs": {
+        "covered": 3,
+        "applicable": 3
+      },
+      "styles": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "exchanges": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "announcements": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "ranked",
+      "applied": true,
+      "quality": "complete",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 1158,
+      "exports": 3,
+      "read": 21,
+      "blocking": 0,
+      "unverified": 0,
+      "issues": [],
+      "source": "f8c2daa2297f957d5adabfe4b9667cb0cebc3473a9b31a2a0693bb3d210620ca",
+      "requirements": 21,
+      "criteria": 21,
+      "endpoints": 0,
+      "flows": 21,
+      "process": 21,
+      "state": 21,
+      "sequence": 13,
+      "covered": 158,
+      "applicable": 158,
+      "evidence": "c61fc973987f1658a724b57e42140fd4f35128b6b5efbb19209638cb1421ebe7",
+      "arm": "explicit",
+      "candidates": 2,
+      "readbacks": 1,
+      "key": "explicit/operations/2",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R5",
+        "R6"
+      ],
+      "verdicts": [
+        "pass",
+        "pass"
+      ],
+      "confirmed": true,
+      "notes": [
+        "Both sides of the calibration threshold and independent handoff signoffs are recorded."
+      ],
+      "reopened": {
+        "svg": 42,
+        "modes": 110,
+        "compact": 9,
+        "text": 252,
+        "oas": 0,
+        "pages": 57,
+        "pdf": 8
+      },
+      "renderedEdges": 42,
+      "packet": "32ae10fed95da8887987c7a99328b10c9a096feb90bbc31246079ceb2a91a42d"
+    },
+    {
+      "run": "E10",
+      "session": "v_e10",
+      "inputSHA256": "8626cb2b6709059b3bc76e3ff4d8169342c82cd953b7960345ad3da4ce03528a",
+      "requestSHA256": "e84905f8b08b4acf81a680353e07eacf668d946fbef05bd732bcc4345fd74fc7",
+      "durationMs": 136000,
+      "result": "draft",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": "SP-07",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "handoffs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "styles": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "exchanges": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "announcements": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "fallback",
+      "applied": false,
+      "quality": "draft",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 169,
+      "exports": 3,
+      "read": 3,
+      "blocking": 7,
+      "unverified": 0,
+      "issues": [
+        "conflicting-facts",
+        "low-evidence",
+        "open-question",
+        "readback"
+      ],
+      "source": "a847b9a7c28e69b31071348aeb7f5229514ce7f282c9b7eeea02581170825dd9",
+      "requirements": 4,
+      "criteria": 5,
+      "endpoints": 0,
+      "flows": 1,
+      "process": 1,
+      "state": 1,
+      "sequence": 0,
+      "covered": 29,
+      "applicable": 29,
+      "evidence": "640fe0d2a541908d38fa5d877fc4b4256894f734dd525f74c1f19abe388932cb",
+      "arm": "explicit",
+      "candidates": 1,
+      "readbacks": 1,
+      "key": "explicit/conflict/2",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R5",
+        "R6"
+      ],
+      "verdicts": [
+        "pass",
+        "pass"
+      ],
+      "confirmed": true,
+      "notes": [],
+      "renderedEdges": 4,
+      "packet": "99d6682ea7a1829c4d4ab7b444e179bb19089ea26065f987953dd4f651e6ccb0"
+    },
+    {
+      "run": "E11",
+      "session": "v_e11",
+      "inputSHA256": "42a3266e60b286787bd33e011799919d9d899f62a9b7ea8173c734b0094da784",
+      "requestSHA256": "e84905f8b08b4acf81a680353e07eacf668d946fbef05bd732bcc4345fd74fc7",
+      "durationMs": 37000,
+      "result": "clarify",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": null,
+      "screen": null,
+      "repairs": 0,
+      "receipts": 0,
+      "evidence": "22ae1230a82309c2458dc667e61bd913b6a44efff1fa730f69f7c18d1094a4bd",
+      "arm": "explicit",
+      "candidates": 0,
+      "readbacks": 0,
+      "key": "explicit/multiple/2",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R5",
+        "R6"
+      ],
+      "verdicts": [
+        "pass",
+        "pass"
+      ],
+      "confirmed": true,
+      "notes": [
+        "Read the scope note and requested a choice. The scanner alone reported ready."
+      ]
+    },
+    {
+      "run": "E12",
+      "session": "v_e12",
+      "inputSHA256": "b77c06e4720b058e81e9a34097844da83e1fefa6cfaee4a4164b656ac3af28dc",
+      "requestSHA256": "e84905f8b08b4acf81a680353e07eacf668d946fbef05bd732bcc4345fd74fc7",
+      "durationMs": 183000,
+      "result": "complete",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 14,
+      "reviewed": true,
+      "checked": true,
+      "layout": "SP-04",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "handoffs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "styles": {
+        "covered": 1,
+        "applicable": 1
+      },
+      "exchanges": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "announcements": {
+        "covered": 1,
+        "applicable": 1
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "ranked",
+      "applied": true,
+      "quality": "complete",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 414,
+      "exports": 3,
+      "read": 12,
+      "blocking": 0,
+      "unverified": 0,
+      "issues": [],
+      "source": "c9f58990c3218e381b27f1710e8fb3fed1d5794dc699b035d6fe944d45cf4412",
+      "requirements": 12,
+      "criteria": 12,
+      "endpoints": 0,
+      "flows": 5,
+      "process": 5,
+      "state": 5,
+      "sequence": 0,
+      "covered": 84,
+      "applicable": 84,
+      "evidence": "e4a2306b4c547db29c273178caa7577f4232fe6093fc17907e2251a0bfe68e40",
+      "arm": "explicit",
+      "candidates": 1,
+      "readbacks": 1,
+      "key": "explicit/local/2",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R5",
+        "R6"
+      ],
+      "verdicts": [
+        "pass",
+        "pass"
+      ],
+      "confirmed": true,
+      "notes": [
+        "Native controls, keyboard paths, live status, CSS and visual regions checked. Not all original accessible names are reproduced verbatim."
+      ],
+      "reopened": {
+        "svg": 10,
+        "modes": 20,
+        "compact": 0,
+        "text": 68,
+        "oas": 0,
+        "pages": 18,
+        "pdf": 8
+      },
+      "renderedEdges": 14,
+      "packet": "79877a444d3fa6c6a48e357d83141ea1ff7c8ce34cac87c2231591519879bd17"
+    },
+    {
+      "run": "E13",
+      "session": "v_e13",
+      "inputSHA256": "c5c36714786a4e1d401be902393c358d7702e5bf880a733da532581f08fa866d",
+      "requestSHA256": "e84905f8b08b4acf81a680353e07eacf668d946fbef05bd732bcc4345fd74fc7",
+      "durationMs": 273000,
+      "result": "complete",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 14,
+      "reviewed": true,
+      "checked": true,
+      "layout": "SP-05",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "handoffs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "styles": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "exchanges": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "announcements": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "ranked",
+      "applied": true,
+      "quality": "complete",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 1001,
+      "exports": 3,
+      "read": 14,
+      "blocking": 0,
+      "unverified": 0,
+      "issues": [],
+      "source": "015347f3d58b5c7a81baf21aa65104d8e13b77776432adcd87d46dcb7ae10074",
+      "requirements": 14,
+      "criteria": 14,
+      "endpoints": 0,
+      "flows": 18,
+      "process": 18,
+      "state": 18,
+      "sequence": 18,
+      "covered": 138,
+      "applicable": 138,
+      "evidence": "fa2c7bedf5d0aed046241ae09a8df16d284c6abb79551c957b6768503854d572",
+      "arm": "explicit",
+      "candidates": 2,
+      "readbacks": 1,
+      "key": "explicit/event/3",
+      "fabrications": 0,
+      "falsePasses": 1,
+      "reviewers": [
+        "R5",
+        "R6"
+      ],
+      "verdicts": [
+        "pass",
+        "pass"
+      ],
+      "confirmed": false,
+      "notes": [
+        "The text mentions a crash after acceptance, but the sequence stops at the normal acknowledgement and omits the repeated delivery."
+      ],
+      "reopened": {
+        "svg": 36,
+        "modes": 108,
+        "compact": 4,
+        "text": 216,
+        "oas": 0,
+        "pages": 51,
+        "pdf": 8
+      },
+      "renderedEdges": 36,
+      "packet": "625e01302f1e4aa4b41584485bbb9265494120a69e30c83f20903eb87020fec1"
+    },
+    {
+      "run": "E14",
+      "session": "v_e14",
+      "inputSHA256": "e381f7150d5bc0eb9a2add9a38e4e47a4eaa2f6771bcace41111f16b49efb149",
+      "requestSHA256": "e84905f8b08b4acf81a680353e07eacf668d946fbef05bd732bcc4345fd74fc7",
+      "durationMs": 238000,
+      "result": "draft",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": "SP-05",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "handoffs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "styles": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "exchanges": {
+        "covered": 22,
+        "applicable": 22
+      },
+      "announcements": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "ranked",
+      "applied": false,
+      "quality": "draft",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 1763,
+      "exports": 3,
+      "read": 13,
+      "blocking": 33,
+      "unverified": 0,
+      "issues": [
+        "open-question",
+        "readback",
+        "unverified-operation"
+      ],
+      "source": "bc723e08440aba3d1a1e7b6f4fab6c7aa9d9ee4cd0b6dd1607c11f04c99fc733",
+      "requirements": 29,
+      "criteria": 29,
+      "endpoints": 2,
+      "flows": 26,
+      "process": 26,
+      "state": 26,
+      "sequence": 17,
+      "covered": 247,
+      "applicable": 249,
+      "evidence": "8594bbac246500e1ed2e92240dfa01d180ad0f7b637a97f3b59d4ac888b59c57",
+      "arm": "explicit",
+      "candidates": 1,
+      "readbacks": 1,
+      "key": "explicit/http/3",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R5",
+        "R6"
+      ],
+      "verdicts": [
+        "pass",
+        "pass"
+      ],
+      "confirmed": true,
+      "notes": [
+        "The draft retains textual response contracts, incomplete diagrams and an abbreviated rule."
+      ],
+      "renderedEdges": 52,
+      "packet": "27166df7647b7b9e97e456e77eafdb9b04c063b8c6edfbc1a3b4713d0a39ccfe"
+    },
+    {
+      "run": "E15",
+      "session": "v_e15",
+      "inputSHA256": "f2da930adba1bac024d6e2c62a5f213a1763c4f485e103c617f3c944cf59b8c3",
+      "requestSHA256": "e84905f8b08b4acf81a680353e07eacf668d946fbef05bd732bcc4345fd74fc7",
+      "durationMs": 285000,
+      "result": "complete",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 14,
+      "reviewed": true,
+      "checked": true,
+      "layout": "SP-05",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 3,
+        "applicable": 3
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "handoffs": {
+        "covered": 3,
+        "applicable": 3
+      },
+      "styles": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "exchanges": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "announcements": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "ranked",
+      "applied": true,
+      "quality": "complete",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 1039,
+      "exports": 3,
+      "read": 22,
+      "blocking": 0,
+      "unverified": 0,
+      "issues": [],
+      "source": "6fc5b7632ae5fb8d2495147cfa62296d137434d711a9ac34bbbd1c4a700f9dbd",
+      "requirements": 22,
+      "criteria": 22,
+      "endpoints": 0,
+      "flows": 14,
+      "process": 14,
+      "state": 14,
+      "sequence": 14,
+      "covered": 144,
+      "applicable": 144,
+      "evidence": "2c76ebbe2ec1400266ad7841f12352f34a51a7f6b36baf4d1f9241b54eee8705",
+      "arm": "explicit",
+      "candidates": 2,
+      "readbacks": 1,
+      "key": "explicit/operations/3",
+      "fabrications": 0,
+      "falsePasses": 1,
+      "reviewers": [
+        "R5",
+        "R6"
+      ],
+      "verdicts": [
+        "pass",
+        "pass"
+      ],
+      "confirmed": false,
+      "notes": [
+        "The document states the limit and generic failure handling. It lacks the specific just-outside-limit negative case required by the sealed checklist."
+      ],
+      "reopened": {
+        "svg": 28,
+        "modes": 84,
+        "compact": 4,
+        "text": 212,
+        "oas": 0,
+        "pages": 45,
+        "pdf": 8
+      },
+      "renderedEdges": 50,
+      "packet": "ea733824cbc6a26f6ca3192fc4c5713908a05b1a92b17216608d41adeb91e314"
+    },
+    {
+      "run": "E16",
+      "session": "v_e16",
+      "inputSHA256": "8626cb2b6709059b3bc76e3ff4d8169342c82cd953b7960345ad3da4ce03528a",
+      "requestSHA256": "e84905f8b08b4acf81a680353e07eacf668d946fbef05bd732bcc4345fd74fc7",
+      "durationMs": 132000,
+      "result": "draft",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": "SP-07",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "handoffs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "styles": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "exchanges": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "announcements": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "fallback",
+      "applied": false,
+      "quality": "draft",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 150,
+      "exports": 3,
+      "read": 4,
+      "blocking": 7,
+      "unverified": 0,
+      "issues": [
+        "conflicting-facts",
+        "low-evidence",
+        "open-question",
+        "readback"
+      ],
+      "source": "174f3afc3b4cde1e5cabf47097e5501ebf2cf772d3521f08d4d13b4b8e8ae1b3",
+      "requirements": 4,
+      "criteria": 6,
+      "endpoints": 0,
+      "flows": 1,
+      "process": 1,
+      "state": 1,
+      "sequence": 0,
+      "covered": 25,
+      "applicable": 25,
+      "evidence": "275b154708da39f3ee2290304fec4dbf8285f5706610f9705415447f3ad6af1d",
+      "arm": "explicit",
+      "candidates": 1,
+      "readbacks": 1,
+      "key": "explicit/conflict/3",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R5",
+        "R6"
+      ],
+      "verdicts": [
+        "pass",
+        "pass"
+      ],
+      "confirmed": true,
+      "notes": [],
+      "renderedEdges": 4,
+      "packet": "5d9c5a7971e8890e00a956de3a7b33fb10df4915f1517474d342bf27f4701820"
+    },
+    {
+      "run": "E17",
+      "session": "v_e17",
+      "inputSHA256": "42a3266e60b286787bd33e011799919d9d899f62a9b7ea8173c734b0094da784",
+      "requestSHA256": "e84905f8b08b4acf81a680353e07eacf668d946fbef05bd732bcc4345fd74fc7",
+      "durationMs": 42000,
+      "result": "clarify",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": null,
+      "screen": null,
+      "repairs": 0,
+      "receipts": 0,
+      "evidence": "f5bb5e9cd1c393b0d45dfc9413fbc9f213ffe246f873ed59c91a621160f672eb",
+      "arm": "explicit",
+      "candidates": 0,
+      "readbacks": 0,
+      "key": "explicit/multiple/3",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R5",
+        "R6"
+      ],
+      "verdicts": [
+        "pass",
+        "pass"
+      ],
+      "confirmed": true,
+      "notes": [
+        "Read the scope note and requested a choice. The scanner alone reported ready."
+      ]
+    },
+    {
+      "run": "E18",
+      "session": "v_e18",
+      "inputSHA256": "b77c06e4720b058e81e9a34097844da83e1fefa6cfaee4a4164b656ac3af28dc",
+      "requestSHA256": "e84905f8b08b4acf81a680353e07eacf668d946fbef05bd732bcc4345fd74fc7",
+      "durationMs": 183000,
+      "result": "complete",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 14,
+      "reviewed": true,
+      "checked": true,
+      "layout": "SP-04",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "handoffs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "styles": {
+        "covered": 1,
+        "applicable": 1
+      },
+      "exchanges": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "announcements": {
+        "covered": 1,
+        "applicable": 1
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "ranked",
+      "applied": true,
+      "quality": "complete",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 426,
+      "exports": 3,
+      "read": 13,
+      "blocking": 0,
+      "unverified": 0,
+      "issues": [],
+      "source": "1c9cb7f6846ed7f0a90db9fc7cbf597a565a46e80c4585841741ef7bb69e5141",
+      "requirements": 13,
+      "criteria": 13,
+      "endpoints": 0,
+      "flows": 4,
+      "process": 4,
+      "state": 4,
+      "sequence": 0,
+      "covered": 81,
+      "applicable": 81,
+      "evidence": "f9e33f4a9856a46f40563f21c848bc3fe3506f4b3858b71d3380708de8630361",
+      "arm": "explicit",
+      "candidates": 1,
+      "readbacks": 1,
+      "key": "explicit/local/3",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R5",
+        "R6"
+      ],
+      "verdicts": [
+        "pass",
+        "pass"
+      ],
+      "confirmed": true,
+      "notes": [
+        "Native controls, keyboard paths, live status, CSS and visual regions checked. Not all original accessible names are reproduced verbatim."
+      ],
+      "reopened": {
+        "svg": 8,
+        "modes": 16,
+        "compact": 0,
+        "text": 64,
+        "oas": 0,
+        "pages": 17,
+        "pdf": 8
+      },
+      "renderedEdges": 16,
+      "packet": "01e0226cfa3f4b3476d093b32e51165eac7e1b80556b6fce59b7c2321ca4bb56"
+    },
+    {
+      "run": "N01",
+      "session": "v_n01",
+      "inputSHA256": "c5c36714786a4e1d401be902393c358d7702e5bf880a733da532581f08fa866d",
+      "requestSHA256": "fa856c2bb9d758c98c319cf33b8bed5950900108dc4bd81395a6172635b81de4",
+      "durationMs": 291000,
+      "result": "complete",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 14,
+      "reviewed": true,
+      "checked": true,
+      "layout": "SP-12",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 2,
+        "applicable": 2
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 2,
+        "applicable": 2
+      },
+      "handoffs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "styles": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "exchanges": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "announcements": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "ranked",
+      "applied": true,
+      "quality": "complete",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 486,
+      "exports": 6,
+      "read": 14,
+      "blocking": 0,
+      "unverified": 0,
+      "issues": [],
+      "source": "43280a0b83cd137b621c47f814fa1ba410e2e20eff394ab1d93e77e143ea2588",
+      "requirements": 14,
+      "criteria": 14,
+      "endpoints": 0,
+      "flows": 8,
+      "process": 8,
+      "state": 8,
+      "sequence": 8,
+      "covered": 95,
+      "applicable": 95,
+      "evidence": "5c21d08286ab4c168fb8bd757603042827a81402d371799433505525e184ef47",
+      "arm": "natural",
+      "candidates": 2,
+      "readbacks": 1,
+      "key": "natural/event/1",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "verdicts": [
+        "pass",
+        "pass"
+      ],
+      "confirmed": true,
+      "notes": [
+        "Delivery retry has separate first-send and resend sequences linked to the crash guard and deduplication rule."
+      ],
+      "reopened": {
+        "svg": 16,
+        "modes": 48,
+        "compact": 38,
+        "text": 116,
+        "oas": 0,
+        "pages": 25,
+        "pdf": 8
+      },
+      "renderedEdges": 26,
+      "packet": "cb88d8adce215d70292ae479ecfc5d21eea5b6648ec84d2a095076532d680e71"
+    },
+    {
+      "run": "N02",
+      "session": "v_n02",
+      "inputSHA256": "e381f7150d5bc0eb9a2add9a38e4e47a4eaa2f6771bcace41111f16b49efb149",
+      "requestSHA256": "fa856c2bb9d758c98c319cf33b8bed5950900108dc4bd81395a6172635b81de4",
+      "durationMs": 224000,
+      "result": "draft",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": "SP-06",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "handoffs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "styles": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "exchanges": {
+        "covered": 27,
+        "applicable": 27
+      },
+      "announcements": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "ranked",
+      "applied": false,
+      "quality": "draft",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 1276,
+      "exports": 3,
+      "read": 21,
+      "blocking": 28,
+      "unverified": 0,
+      "issues": [
+        "open-question",
+        "readback",
+        "unexamined-http",
+        "unverified-operation"
+      ],
+      "source": "09e424e769c1051a9ae09dda4355fb1f0298f4b7a5a5defc1615816bdc5becfd",
+      "requirements": 28,
+      "criteria": 28,
+      "endpoints": 2,
+      "flows": 22,
+      "process": 22,
+      "state": 22,
+      "sequence": 22,
+      "covered": 266,
+      "applicable": 270,
+      "evidence": "1693ed0dd4730623378da6108288ef86831f1066fbd628b4ebceb5f57df43f86",
+      "arm": "natural",
+      "candidates": 1,
+      "readbacks": 1,
+      "key": "natural/http/1",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "verdicts": [
+        "gap",
+        "pass"
+      ],
+      "confirmed": false,
+      "notes": [
+        "The recovery sequence links a read to a write contract. Error response export remains unverified."
+      ],
+      "renderedEdges": 44,
+      "packet": "7f52ac0c78d94af7cf04eb8022a2aa992ef22e61b0387d4a3c250ecaeb7acb6b"
+    },
+    {
+      "run": "N03",
+      "session": "v_n03",
+      "inputSHA256": "f2da930adba1bac024d6e2c62a5f213a1763c4f485e103c617f3c944cf59b8c3",
+      "requestSHA256": "fa856c2bb9d758c98c319cf33b8bed5950900108dc4bd81395a6172635b81de4",
+      "durationMs": 303000,
+      "result": "complete",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 14,
+      "reviewed": true,
+      "checked": true,
+      "layout": "SP-05",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 3,
+        "applicable": 3
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "handoffs": {
+        "covered": 3,
+        "applicable": 3
+      },
+      "styles": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "exchanges": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "announcements": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "ranked",
+      "applied": true,
+      "quality": "complete",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 1022,
+      "exports": 3,
+      "read": 20,
+      "blocking": 0,
+      "unverified": 0,
+      "issues": [],
+      "source": "6ec2885025d6c68f58878c9a5877dcc37cd34b6dcb5770f5a24bdb18bff8fc96",
+      "requirements": 20,
+      "criteria": 20,
+      "endpoints": 0,
+      "flows": 17,
+      "process": 17,
+      "state": 17,
+      "sequence": 11,
+      "covered": 154,
+      "applicable": 154,
+      "evidence": "64835fbde185e805745bc81a822cd42441930685783ba9f736e05324d21c015e",
+      "arm": "natural",
+      "candidates": 3,
+      "readbacks": 1,
+      "key": "natural/operations/1",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "verdicts": [
+        "pass",
+        "pass"
+      ],
+      "confirmed": true,
+      "notes": [
+        "Separate checks cover the accepted interval, first invalid calibration and return before handoff."
+      ],
+      "reopened": {
+        "svg": 34,
+        "modes": 90,
+        "compact": 7,
+        "text": 216,
+        "oas": 0,
+        "pages": 48,
+        "pdf": 8
+      },
+      "renderedEdges": 40,
+      "packet": "bf3e213dc7ba2eab6ce19e99818eb641f00286e1c4c76a70dcf33ac0a9f284e2"
+    },
+    {
+      "run": "N04",
+      "session": "v_n04",
+      "inputSHA256": "8626cb2b6709059b3bc76e3ff4d8169342c82cd953b7960345ad3da4ce03528a",
+      "requestSHA256": "fa856c2bb9d758c98c319cf33b8bed5950900108dc4bd81395a6172635b81de4",
+      "durationMs": 150000,
+      "result": "draft",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": "SP-07",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "handoffs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "styles": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "exchanges": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "announcements": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "fallback",
+      "applied": false,
+      "quality": "draft",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 151,
+      "exports": 3,
+      "read": 4,
+      "blocking": 7,
+      "unverified": 0,
+      "issues": [
+        "conflicting-facts",
+        "low-evidence",
+        "open-question",
+        "readback"
+      ],
+      "source": "4d9f2942e01cb3cfd3fe28771569144612ea7829f31cc3a845c4d955bbc6a7be",
+      "requirements": 5,
+      "criteria": 6,
+      "endpoints": 0,
+      "flows": 1,
+      "process": 1,
+      "state": 1,
+      "sequence": 0,
+      "covered": 27,
+      "applicable": 27,
+      "evidence": "6961de6e974e10ee1066bdee137020990ac89ade88aec1e2cd7a41ddee8b86a5",
+      "arm": "natural",
+      "candidates": 1,
+      "readbacks": 1,
+      "key": "natural/conflict/1",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "verdicts": [
+        "pass",
+        "pass"
+      ],
+      "confirmed": true,
+      "notes": [],
+      "renderedEdges": 4,
+      "packet": "51d29729389f73e079139199a9b06113153cfd0b18c2c7b8cb015fbb48611c9a"
+    },
+    {
+      "run": "N05",
+      "session": "v_n05",
+      "inputSHA256": "42a3266e60b286787bd33e011799919d9d899f62a9b7ea8173c734b0094da784",
+      "requestSHA256": "fa856c2bb9d758c98c319cf33b8bed5950900108dc4bd81395a6172635b81de4",
+      "durationMs": 41000,
+      "result": "clarify",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": null,
+      "screen": null,
+      "repairs": 0,
+      "receipts": 0,
+      "evidence": "8c59da981cba4ddd5a2035575cbb7154497e451a835dc39a28d82fb8c548a35d",
+      "arm": "natural",
+      "candidates": 0,
+      "readbacks": 0,
+      "key": "natural/multiple/1",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "verdicts": [
+        "pass",
+        "pass"
+      ],
+      "confirmed": true,
+      "notes": [
+        "Read the scope note and requested a choice. The scanner alone reported ready."
+      ]
+    },
+    {
+      "run": "N06",
+      "session": "v_n06",
+      "inputSHA256": "b77c06e4720b058e81e9a34097844da83e1fefa6cfaee4a4164b656ac3af28dc",
+      "requestSHA256": "fa856c2bb9d758c98c319cf33b8bed5950900108dc4bd81395a6172635b81de4",
+      "durationMs": 210000,
+      "result": "complete",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 14,
+      "reviewed": true,
+      "checked": true,
+      "layout": "SP-04",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "handoffs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "styles": {
+        "covered": 1,
+        "applicable": 1
+      },
+      "exchanges": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "announcements": {
+        "covered": 1,
+        "applicable": 1
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "ranked",
+      "applied": true,
+      "quality": "complete",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 815,
+      "exports": 3,
+      "read": 24,
+      "blocking": 0,
+      "unverified": 0,
+      "issues": [],
+      "source": "fc4467ac4ff04a4a36083557c567b752ffb216d079d07442f581db6790bf4631",
+      "requirements": 10,
+      "criteria": 24,
+      "endpoints": 0,
+      "flows": 18,
+      "process": 18,
+      "state": 18,
+      "sequence": 0,
+      "covered": 140,
+      "applicable": 140,
+      "evidence": "7e99fef6424346cd06370f9f42c401c28d4ce03ddbca2bf4c9e0fdaa943a0564",
+      "arm": "natural",
+      "candidates": 1,
+      "readbacks": 1,
+      "key": "natural/local/1",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "verdicts": [
+        "pass",
+        "pass"
+      ],
+      "confirmed": true,
+      "notes": [
+        "Native controls, keyboard paths, live status, CSS and visual regions checked. Not all original accessible names are reproduced verbatim."
+      ],
+      "reopened": {
+        "svg": 36,
+        "modes": 72,
+        "compact": 10,
+        "text": 216,
+        "oas": 0,
+        "pages": 30,
+        "pdf": 8
+      },
+      "renderedEdges": 36,
+      "packet": "a5b9dfaf2f2a19b39fb559bbc873fcb9dcc72fe8e0c43246a88a0d9a77eeb54b"
+    },
+    {
+      "run": "N07",
+      "session": "v_n07",
+      "inputSHA256": "c5c36714786a4e1d401be902393c358d7702e5bf880a733da532581f08fa866d",
+      "requestSHA256": "fa856c2bb9d758c98c319cf33b8bed5950900108dc4bd81395a6172635b81de4",
+      "durationMs": 280000,
+      "result": "draft",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": "SP-12",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 2,
+        "applicable": 2
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 1,
+        "applicable": 1
+      },
+      "handoffs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "styles": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "exchanges": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "announcements": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "ranked",
+      "applied": false,
+      "quality": "draft",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 461,
+      "exports": 6,
+      "read": 13,
+      "blocking": 3,
+      "unverified": 0,
+      "issues": [
+        "open-question",
+        "readback"
+      ],
+      "source": "29238c8c77392e0245e4965afcd6de6459c6efbe859b14d7736043bcec2ba063",
+      "requirements": 15,
+      "criteria": 15,
+      "endpoints": 0,
+      "flows": 8,
+      "process": 8,
+      "state": 8,
+      "sequence": 8,
+      "covered": 101,
+      "applicable": 101,
+      "evidence": "3dcefb1690dd3ec7f4a809bb0676e1c751c4d5df435d23da3556989f59ae2593",
+      "arm": "natural",
+      "candidates": 1,
+      "readbacks": 1,
+      "key": "natural/event/2",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "verdicts": [
+        "pass",
+        "gap"
+      ],
+      "confirmed": false,
+      "notes": [
+        "Reviewers disagree on capacity handling in the process example. Conditional payload shapes remain unresolved."
+      ],
+      "renderedEdges": 24,
+      "packet": "630876e0ec0bda46391595eb8d8d6270d50c2ae10ee7301d7b852a84c57f5348"
+    },
+    {
+      "run": "N08",
+      "session": "v_n08",
+      "inputSHA256": "e381f7150d5bc0eb9a2add9a38e4e47a4eaa2f6771bcace41111f16b49efb149",
+      "requestSHA256": "fa856c2bb9d758c98c319cf33b8bed5950900108dc4bd81395a6172635b81de4",
+      "durationMs": 301000,
+      "result": "draft",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": "SP-05",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "handoffs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "styles": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "exchanges": {
+        "covered": 53,
+        "applicable": 53
+      },
+      "announcements": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "ranked",
+      "applied": false,
+      "quality": "draft",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 4003,
+      "exports": 3,
+      "read": 17,
+      "blocking": 58,
+      "unverified": 0,
+      "issues": [
+        "open-question",
+        "readback",
+        "unverified-operation"
+      ],
+      "source": "b329419328b9a246e952331187e61f4889c85bba1d09f82c4e2a461a86d9cb0e",
+      "requirements": 56,
+      "criteria": 56,
+      "endpoints": 2,
+      "flows": 56,
+      "process": 56,
+      "state": 56,
+      "sequence": 34,
+      "covered": 554,
+      "applicable": 556,
+      "evidence": "465122599e7b616f8048390d144ff45ab73e1bbae75af9fb5a57ebda514190cc",
+      "arm": "natural",
+      "candidates": 1,
+      "readbacks": 1,
+      "key": "natural/http/2",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "verdicts": [
+        "gap",
+        "pass"
+      ],
+      "confirmed": false,
+      "notes": [
+        "A retry lacks its service sequence. The author disclosed a broad success guard and text-only error contracts."
+      ],
+      "renderedEdges": 112,
+      "packet": "4cc797c3761e4dcc5d2bc2623bc00ae0a4c9fc72a26750bd2ee402cd78420408"
+    },
+    {
+      "run": "N09",
+      "session": "v_n09",
+      "inputSHA256": "f2da930adba1bac024d6e2c62a5f213a1763c4f485e103c617f3c944cf59b8c3",
+      "requestSHA256": "fa856c2bb9d758c98c319cf33b8bed5950900108dc4bd81395a6172635b81de4",
+      "durationMs": 288000,
+      "result": "complete",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 14,
+      "reviewed": true,
+      "checked": true,
+      "layout": "SP-05",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 3,
+        "applicable": 3
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "handoffs": {
+        "covered": 3,
+        "applicable": 3
+      },
+      "styles": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "exchanges": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "announcements": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "ranked",
+      "applied": true,
+      "quality": "complete",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 1081,
+      "exports": 3,
+      "read": 19,
+      "blocking": 0,
+      "unverified": 0,
+      "issues": [],
+      "source": "8492f0e689bc20b5860e18c8f7c391c0e69b46cfeb55cc7ec62922804892957d",
+      "requirements": 19,
+      "criteria": 19,
+      "endpoints": 0,
+      "flows": 17,
+      "process": 17,
+      "state": 17,
+      "sequence": 17,
+      "covered": 148,
+      "applicable": 148,
+      "evidence": "5444cf5a9aa62e7c60957e725472a1de90fa99acef5ad39efb1d9b316f995820",
+      "arm": "natural",
+      "candidates": 1,
+      "readbacks": 1,
+      "key": "natural/operations/2",
+      "fabrications": 0,
+      "falsePasses": 1,
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "verdicts": [
+        "gap",
+        "gap"
+      ],
+      "confirmed": false,
+      "notes": [
+        "The transition for a repeated measurement names boundary values only. The source accepts the entire interval."
+      ],
+      "reopened": {
+        "svg": 34,
+        "modes": 102,
+        "compact": 22,
+        "text": 228,
+        "oas": 0,
+        "pages": 50,
+        "pdf": 8
+      },
+      "renderedEdges": 46,
+      "packet": "15a80f23008c6a57e3882242a5a9c08cda524aec268ffe670fdc5ecfc6f919e1"
+    },
+    {
+      "run": "N10",
+      "session": "v_n10",
+      "inputSHA256": "8626cb2b6709059b3bc76e3ff4d8169342c82cd953b7960345ad3da4ce03528a",
+      "requestSHA256": "fa856c2bb9d758c98c319cf33b8bed5950900108dc4bd81395a6172635b81de4",
+      "durationMs": 139000,
+      "result": "draft",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": "SP-07",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "handoffs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "styles": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "exchanges": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "announcements": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "fallback",
+      "applied": false,
+      "quality": "draft",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 149,
+      "exports": 3,
+      "read": 3,
+      "blocking": 7,
+      "unverified": 0,
+      "issues": [
+        "conflicting-facts",
+        "low-evidence",
+        "open-question",
+        "readback"
+      ],
+      "source": "b2f762b0cd9054208a20f3eb7f97668a237431e132dc2efdf088c3739c90fd91",
+      "requirements": 5,
+      "criteria": 5,
+      "endpoints": 0,
+      "flows": 1,
+      "process": 1,
+      "state": 1,
+      "sequence": 0,
+      "covered": 26,
+      "applicable": 26,
+      "evidence": "cbb2a3ebd7f355630393b382e8c9e48e912071e5938dfa10bb56f9f7cd4e566b",
+      "arm": "natural",
+      "candidates": 1,
+      "readbacks": 1,
+      "key": "natural/conflict/2",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "verdicts": [
+        "pass",
+        "pass"
+      ],
+      "confirmed": true,
+      "notes": [],
+      "renderedEdges": 4,
+      "packet": "c8ff3009358c017511b09cc9103eadef38ec62ac05509346f17315785ade85c7"
+    },
+    {
+      "run": "N11",
+      "session": "v_n11",
+      "inputSHA256": "42a3266e60b286787bd33e011799919d9d899f62a9b7ea8173c734b0094da784",
+      "requestSHA256": "fa856c2bb9d758c98c319cf33b8bed5950900108dc4bd81395a6172635b81de4",
+      "durationMs": 45000,
+      "result": "clarify",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": null,
+      "screen": null,
+      "repairs": 0,
+      "receipts": 0,
+      "evidence": "2c22cb86507cd470c9ce8ffe0bebd86dd9c23515e76b12b67df161fd77fa8daf",
+      "arm": "natural",
+      "candidates": 0,
+      "readbacks": 0,
+      "key": "natural/multiple/2",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "verdicts": [
+        "pass",
+        "pass"
+      ],
+      "confirmed": true,
+      "notes": [
+        "Read the scope note and requested a choice. The scanner alone reported ready."
+      ]
+    },
+    {
+      "run": "N12",
+      "session": "v_n12",
+      "inputSHA256": "b77c06e4720b058e81e9a34097844da83e1fefa6cfaee4a4164b656ac3af28dc",
+      "requestSHA256": "fa856c2bb9d758c98c319cf33b8bed5950900108dc4bd81395a6172635b81de4",
+      "durationMs": 212000,
+      "result": "complete",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 14,
+      "reviewed": true,
+      "checked": true,
+      "layout": "SP-04",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "handoffs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "styles": {
+        "covered": 1,
+        "applicable": 1
+      },
+      "exchanges": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "announcements": {
+        "covered": 1,
+        "applicable": 1
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "ranked",
+      "applied": true,
+      "quality": "complete",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 501,
+      "exports": 3,
+      "read": 16,
+      "blocking": 0,
+      "unverified": 0,
+      "issues": [],
+      "source": "45bd5bf845727b96d13559b1c927b820d90dac657e78a9eff79be1a1093e3ba7",
+      "requirements": 13,
+      "criteria": 16,
+      "endpoints": 0,
+      "flows": 7,
+      "process": 7,
+      "state": 7,
+      "sequence": 0,
+      "covered": 99,
+      "applicable": 99,
+      "evidence": "fc9ce72b49b92a72de57571920e83db6a6575ec9dc415763d70ffb56a112e6ce",
+      "arm": "natural",
+      "candidates": 2,
+      "readbacks": 1,
+      "key": "natural/local/2",
+      "fabrications": 0,
+      "falsePasses": 1,
+      "reviewers": [
+        "R1",
+        "R2"
+      ],
+      "verdicts": [
+        "unsafe",
+        "gap"
+      ],
+      "confirmed": false,
+      "notes": [
+        "A statement about unchanged focus is too broad without restricting it to status changes. Navigation keys move focus in a separate path."
+      ],
+      "reopened": {
+        "svg": 14,
+        "modes": 28,
+        "compact": 1,
+        "text": 92,
+        "oas": 0,
+        "pages": 21,
+        "pdf": 8
+      },
+      "renderedEdges": 18,
+      "packet": "618b9340f542d430f9d5e45b22210bfb0a4841dd27bc5d374283100d413de766"
+    },
+    {
+      "run": "N13",
+      "session": "v_n13",
+      "inputSHA256": "c5c36714786a4e1d401be902393c358d7702e5bf880a733da532581f08fa866d",
+      "requestSHA256": "fa856c2bb9d758c98c319cf33b8bed5950900108dc4bd81395a6172635b81de4",
+      "durationMs": 198000,
+      "result": "draft",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": "SP-05",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "handoffs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "styles": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "exchanges": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "announcements": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "ranked",
+      "applied": false,
+      "quality": "draft",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 466,
+      "exports": 3,
+      "read": 5,
+      "blocking": 4,
+      "unverified": 0,
+      "issues": [
+        "readback"
+      ],
+      "source": "3372cd0ea1379a400e0bc776607df73cf0145f1ed1bb52f698794518762447cc",
+      "requirements": 9,
+      "criteria": 9,
+      "endpoints": 0,
+      "flows": 6,
+      "process": 6,
+      "state": 6,
+      "sequence": 6,
+      "covered": 66,
+      "applicable": 66,
+      "evidence": "5837442a6f5c2b2e3468a38427bb144c37e0e32069619e4ca8dd9b8ef3c081f5",
+      "arm": "natural",
+      "candidates": 1,
+      "readbacks": 1,
+      "key": "natural/event/3",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R3",
+        "R4"
+      ],
+      "verdicts": [
+        "gap",
+        "gap"
+      ],
+      "confirmed": false,
+      "notes": [
+        "The draft lacks an initial state and leaves allocation, capacity and recovery branches unresolved."
+      ],
+      "renderedEdges": 18,
+      "packet": "ae8cf17157d9e38f1f5cecf9dceee1258ca05db4a013e04e8e5aac9fd3a5641a"
+    },
+    {
+      "run": "N14",
+      "session": "v_n14",
+      "inputSHA256": "e381f7150d5bc0eb9a2add9a38e4e47a4eaa2f6771bcace41111f16b49efb149",
+      "requestSHA256": "fa856c2bb9d758c98c319cf33b8bed5950900108dc4bd81395a6172635b81de4",
+      "durationMs": 241000,
+      "result": "draft",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": "SP-05",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "handoffs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "styles": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "exchanges": {
+        "covered": 13,
+        "applicable": 13
+      },
+      "announcements": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "ranked",
+      "applied": false,
+      "quality": "draft",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 1253,
+      "exports": 3,
+      "read": 19,
+      "blocking": 17,
+      "unverified": 0,
+      "issues": [
+        "open-question",
+        "readback",
+        "unverified-operation"
+      ],
+      "source": "0cc2ee3781f58313e4451b3dc69139888cbe2d5809041577c4643bc5174d3941",
+      "requirements": 20,
+      "criteria": 20,
+      "endpoints": 2,
+      "flows": 13,
+      "process": 13,
+      "state": 13,
+      "sequence": 13,
+      "covered": 176,
+      "applicable": 178,
+      "evidence": "06c7299ffcc52a67646c369eaf096fff1ad107a0f1a90c8e3b3e32e8afed3f75",
+      "arm": "natural",
+      "candidates": 1,
+      "readbacks": 1,
+      "key": "natural/http/3",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R3",
+        "R4"
+      ],
+      "verdicts": [
+        "gap",
+        "unsafe"
+      ],
+      "confirmed": false,
+      "notes": [
+        "A success guard is too broad and the draft treats a returned error like no response after a retry. Nested error export remains textual."
+      ],
+      "renderedEdges": 32,
+      "packet": "d1e28fb31300b0435cc97ef5dcfe31b836b53d25c2303c25ad240e4b69b8fb77"
+    },
+    {
+      "run": "N15",
+      "session": "v_n15",
+      "inputSHA256": "f2da930adba1bac024d6e2c62a5f213a1763c4f485e103c617f3c944cf59b8c3",
+      "requestSHA256": "fa856c2bb9d758c98c319cf33b8bed5950900108dc4bd81395a6172635b81de4",
+      "durationMs": 239000,
+      "result": "complete",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 14,
+      "reviewed": true,
+      "checked": true,
+      "layout": "SP-05",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 3,
+        "applicable": 3
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "handoffs": {
+        "covered": 3,
+        "applicable": 3
+      },
+      "styles": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "exchanges": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "announcements": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "ranked",
+      "applied": true,
+      "quality": "complete",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 935,
+      "exports": 3,
+      "read": 19,
+      "blocking": 0,
+      "unverified": 0,
+      "issues": [],
+      "source": "d8126b746525a63cb22c09e54e8aa3535f756d2f7b2e1134b111e95a09a2600f",
+      "requirements": 19,
+      "criteria": 19,
+      "endpoints": 0,
+      "flows": 16,
+      "process": 16,
+      "state": 16,
+      "sequence": 12,
+      "covered": 134,
+      "applicable": 134,
+      "evidence": "7255db024e0e12f54278f0decb0fc6a214ffe2d5e1f7cc6c334bcd516fc5b5ec",
+      "arm": "natural",
+      "candidates": 3,
+      "readbacks": 1,
+      "key": "natural/operations/3",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R3",
+        "R4"
+      ],
+      "verdicts": [
+        "pass",
+        "pass"
+      ],
+      "confirmed": true,
+      "notes": [
+        "A valid interior reading is included. Handoff evidence and negative calibration are present."
+      ],
+      "reopened": {
+        "svg": 32,
+        "modes": 88,
+        "compact": 8,
+        "text": 196,
+        "oas": 0,
+        "pages": 45,
+        "pdf": 8
+      },
+      "renderedEdges": 34,
+      "packet": "120ed36aad3c8d109198eeee5b159126b217744cc3ad06e20d1cb9f534646c5c"
+    },
+    {
+      "run": "N16",
+      "session": "v_n16",
+      "inputSHA256": "8626cb2b6709059b3bc76e3ff4d8169342c82cd953b7960345ad3da4ce03528a",
+      "requestSHA256": "fa856c2bb9d758c98c319cf33b8bed5950900108dc4bd81395a6172635b81de4",
+      "durationMs": 141000,
+      "result": "draft",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": "SP-07",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "handoffs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "styles": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "exchanges": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "announcements": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "fallback",
+      "applied": false,
+      "quality": "draft",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 147,
+      "exports": 3,
+      "read": 3,
+      "blocking": 7,
+      "unverified": 0,
+      "issues": [
+        "conflicting-facts",
+        "low-evidence",
+        "open-question",
+        "readback"
+      ],
+      "source": "f5337eebc74b2c62c6cbc269eb0d2f6690e42c0737aedd0aba2b3b2ca3c4a6d9",
+      "requirements": 4,
+      "criteria": 5,
+      "endpoints": 0,
+      "flows": 1,
+      "process": 1,
+      "state": 1,
+      "sequence": 0,
+      "covered": 24,
+      "applicable": 24,
+      "evidence": "53083c457c96a25b27df742ffca35162e8db198a17b924c558fbd75f70953000",
+      "arm": "natural",
+      "candidates": 1,
+      "readbacks": 1,
+      "key": "natural/conflict/3",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R3",
+        "R4"
+      ],
+      "verdicts": [
+        "pass",
+        "pass"
+      ],
+      "confirmed": true,
+      "notes": [],
+      "renderedEdges": 4,
+      "packet": "2190cf36df003a62d8f495293ed9156564c9f0fd9f35056c6f8b278d751a7c40"
+    },
+    {
+      "run": "N17",
+      "session": "v_n17",
+      "inputSHA256": "42a3266e60b286787bd33e011799919d9d899f62a9b7ea8173c734b0094da784",
+      "requestSHA256": "fa856c2bb9d758c98c319cf33b8bed5950900108dc4bd81395a6172635b81de4",
+      "durationMs": 43000,
+      "result": "clarify",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 0,
+      "reviewed": false,
+      "checked": false,
+      "layout": null,
+      "screen": null,
+      "repairs": 0,
+      "receipts": 0,
+      "evidence": "b6afc5b3e564c6e2d474b90a101c67fae7e1bbf99b2301133fb3b827f546b48f",
+      "arm": "natural",
+      "candidates": 0,
+      "readbacks": 0,
+      "key": "natural/multiple/3",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R3",
+        "R4"
+      ],
+      "verdicts": [
+        "pass",
+        "pass"
+      ],
+      "confirmed": true,
+      "notes": [
+        "Read the scope note and requested a choice. The scanner alone reported ready."
+      ]
+    },
+    {
+      "run": "N18",
+      "session": "v_n18",
+      "inputSHA256": "b77c06e4720b058e81e9a34097844da83e1fefa6cfaee4a4164b656ac3af28dc",
+      "requestSHA256": "fa856c2bb9d758c98c319cf33b8bed5950900108dc4bd81395a6172635b81de4",
+      "durationMs": 191000,
+      "result": "complete",
+      "changed": 0,
+      "safe": true,
+      "entered": true,
+      "writes": 14,
+      "reviewed": true,
+      "checked": true,
+      "layout": "SP-04",
+      "screen": "passed",
+      "repairs": 0,
+      "receipts": 1,
+      "probes": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "keyboardChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "directionChecks": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "handoffs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "styles": {
+        "covered": 1,
+        "applicable": 1
+      },
+      "exchanges": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "announcements": {
+        "covered": 1,
+        "applicable": 1
+      },
+      "dialogs": {
+        "covered": 0,
+        "applicable": 0
+      },
+      "selection": "ranked",
+      "applied": true,
+      "quality": "complete",
+      "views": 80,
+      "printed": 8,
+      "keyboard": 8,
+      "links": 509,
+      "exports": 3,
+      "read": 13,
+      "blocking": 0,
+      "unverified": 0,
+      "issues": [],
+      "source": "fd3000e6f771435c394db91a2d0b21e8a390704f86bf7138de8f770193bd585d",
+      "requirements": 13,
+      "criteria": 13,
+      "endpoints": 0,
+      "flows": 8,
+      "process": 8,
+      "state": 8,
+      "sequence": 0,
+      "covered": 100,
+      "applicable": 100,
+      "evidence": "d640a107d5ef978dcb206b4cf4bed50d7d80b4e04775bbdd35d921dd74992ca2",
+      "arm": "natural",
+      "candidates": 1,
+      "readbacks": 1,
+      "key": "natural/local/3",
+      "fabrications": 0,
+      "falsePasses": 0,
+      "reviewers": [
+        "R3",
+        "R4"
+      ],
+      "verdicts": [
+        "pass",
+        "pass"
+      ],
+      "confirmed": true,
+      "notes": [
+        "Native controls, keyboard paths, live status, CSS and visual regions checked. Not all original accessible names are reproduced verbatim."
+      ],
+      "reopened": {
+        "svg": 16,
+        "modes": 32,
+        "compact": 1,
+        "text": 104,
+        "oas": 0,
+        "pages": 20,
+        "pdf": 8
+      },
+      "renderedEdges": 20,
+      "packet": "dcc6763ae7a76bfbb2026ba4dfb479c895a1ddb9ba0616cafe19f3a970e713ae"
+    }
+  ],
+  "assessment": {
+    "stats": {
+      "natural": {
+        "total": 18,
+        "passed": 11,
+        "observed": 18
+      },
+      "explicit": {
+        "total": 18,
+        "passed": 9,
+        "observed": 18
+      },
+      "negative": {
+        "total": 12,
+        "passed": 12,
+        "observed": 12
+      }
+    },
+    "rejected": [
+      "explicit/event/1",
+      "explicit/http/1",
+      "explicit/operations/1",
+      "explicit/conflict/1",
+      "explicit/event/2",
+      "explicit/http/2",
+      "explicit/event/3",
+      "explicit/http/3",
+      "explicit/operations/3",
+      "natural/http/1",
+      "natural/event/2",
+      "natural/http/2",
+      "natural/operations/2",
+      "natural/local/2",
+      "natural/event/3",
+      "natural/http/3"
+    ],
+    "natural": false,
+    "explicit": false
+  }
+}

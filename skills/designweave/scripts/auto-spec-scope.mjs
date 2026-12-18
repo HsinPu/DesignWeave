@@ -3,6 +3,7 @@ import {readdir,lstat,realpath} from 'node:fs/promises'
 import {join,resolve,relative,isAbsolute,dirname,basename,extname,parse as parts} from 'node:path'
 import {ensure,sha,digest,parse,text,fields,isId} from './spec-model.mjs'
 import {directory,readBytes} from './spec-io.mjs'
+import {markupEvidence} from './auto-spec-markup.mjs'
 import {styleEvidence} from './auto-spec-styles.mjs'
 import {intent} from './auto-spec-intent.mjs'
 
@@ -10,7 +11,16 @@ export const policy='auto-spec/1'
 const ignored=/^(?:node_modules|vendor|dist|coverage|build|out|target|__pycache__|venv|bower_components|generated|__snapshots__|cache|logs?|tmp|backups?|uploads?|snapshots?|artifacts?|fixtures?|dumps?|archives?|third_party|private|secrets?|credentials?)$/i
 const privateName=/(?:^|[._-])(?:id_rsa|id_ed25519|env|secrets?|passwords?|passwd|credentials?|tokens?|cookies?|customers?|personal|pii|users?[-_.]data|production|private|keys?|accounts?|payments?|auth[-_.]data)(?:[._-]|$)/i
 const source=/\.(?:[cm]?[jt]sx?|html?|css|vue|svelte|graphql|gql|sql|prisma|md|mdx|feature|txt|py)$/i
-const structured=/^(?:package|cases|scenarios|.*(?:openapi|asyncapi|swagger|schema|contract|routes|spec|api|manifest|config|model).*)\.(?:json|ya?ml)$/i
+const header=/^(?:[\w-]+[._-])?(?:schema|fields|columns|headers?|template|record|register)\.csv$/i
+// Only a blank form's field row can be a CSV source. Never treat data rows,
+// quoted free text, formulas, or a binary export as project requirements.
+function blankForm(source){
+  const fields=source.trimEnd().split(',')
+  return source.length<=8192&&fields.length>=2&&fields.length<=100&&
+    fields.every(f=>/^[\p{L}_][\p{L}\p{N}_ -]{0,79}$/u.test(f.trim())&&!/[\r\n]/.test(f))&&
+    new Set(fields.map(f=>f.trim().toLowerCase())).size===fields.length
+}
+const structured=/^(?:package|cases|scenarios|(?:[\w-]+[._-])?(?:events?|messages?|webhooks?|channels?|topics?)|.*(?:openapi|asyncapi|swagger|schema|contract|routes|spec|api|manifest|config|model).*)\.(?:json|ya?ml)$/i
 const backend=/(^|\/)(?:api|server|backend|services?|functions?|routes?|controllers?|handlers?)(\/|[.])/i
 const test=/(^|\/|\.)(?:__tests__|tests?|specs?|e2e|integration|cypress|playwright)(\.|\/)/i
 const primary=/(?:^|\/)(?:(?:index|main|app|page|entry|client|root)\.[cm]?[jt]sx?|index\.html?)$/i
@@ -46,7 +56,7 @@ function kind(path){
   if(test.test(path)||/(?:^|\/)test_[^/]+\.py$|_test\.py$|(?:^|\/)(?:cases|scenarios)\.json$/i.test(path))return 'test'
   if(backend.test(path))return 'service'
   if(/\.(?:mdx?|txt)$/i.test(path))return 'guide'
-  if(/\.(?:json|ya?ml|sql|prisma|graphql|gql)$/i.test(path))return 'contract'
+  if(/\.(?:json|ya?ml|csv|sql|prisma|graphql|gql)$/i.test(path))return 'contract'
   // Python can also be a client or a batch job. A filename alone is not a server contract.
   if(/\.py$/i.test(path))return 'source'
   return 'client'
@@ -97,7 +107,7 @@ function hints(source,name){
         items.push({kind,line:i+1,...detail})
     }
     if(python)pythonLine(v,add)
-    if(/^README\.md$/i.test(name)&&!/(?:\bnot\s+(?:independent|unrelated)|(?:並非|不是)(?:獨立|不同))/i.test(v)&&/\b(?:no default (?:site|product|application)|neither (?:one )?is (?:the |a )?default|(?:independent|unrelated) (?:products|applications|sites|websites))\b|(?:獨立|不同)(?:的)?(?:產品|網站)|沒有預設(?:網站|產品)/i.test(v))
+    if(/^README\.md$/i.test(name)&&!/(?:\bnot\s+(?:independent|unrelated)|(?:並非|不是)(?:獨立|不同))/i.test(v)&&/\b(?:no default (?:site|product|application)|neither (?:one )?is (?:the |a )?(?:default|primary)|(?:independent|unrelated) (?:products|applications|sites|websites|(?:site|web) projects))\b|(?:獨立|不同)(?:的)?(?:產品|網站)|沒有預設(?:網站|產品)/i.test(v))
       add('separate-products')
     // An explicit handoff is evidence of communication even in a paper process.
     if(guide&&/\b(?:notify|notifies|notified|notifying|escalate[sd]?\s+to|hand(?:s)?\s+(?:off|over)\s+to|countersign(?:s|ed)?|both signatures|signed off by|contact\s+(?:the|on-call))\b|通知[^。，\s]{1,20}|通報|雙簽|會簽|交接給|交由.{1,16}(?:覆核|確認|簽)/i.test(v)&&
@@ -191,7 +201,7 @@ export async function inventory(project,request,entry){
           continue
         }
         if(!st.isFile()||st.nlink!==1){note('linked',true);continue}
-        if(!source.test(name)&&!structured.test(name)){
+        if(!source.test(name)&&!structured.test(name)&&!header.test(name)){
           const unknown=/\.(?:rb|cs|php|rs|go|java|kt|swift|dart|ex|graphqls)$/i.test(extname(name))
           note(unknown?'other-language':'unsupported',unknown)
           continue
@@ -206,15 +216,19 @@ export async function inventory(project,request,entry){
           note('sensitive-or-binary',true);continue
         }
         if(/\.json$/i.test(file))try{parse(raw)}catch{note('invalid-json',true);continue}
+        if(header.test(name)&&!blankForm(content)){note('nonempty-or-unsupported-table',true);continue}
         const category=kind(file)
         // Pin assistant instructions to the source fingerprint, never to product claims.
         const signal=category==='maintenance'?{lines:0,hints:[],truncated:false}:hints(content,file)
+        if(header.test(name))signal.hints.push({line:1,kind:'columns',count:content.trimEnd().split(',').length})
         if(signal.truncated)note('hint-limit',true)
         const service=signal.hints.some(h=>h.kind==='http')&&(
           category==='client'&&/\b(?:app|router)\.(?:get|post|put|delete|patch|head|options)\s*\(/i.test(content)||
           category==='source'&&/^\s*@[\w.]+\.(?:route|get|post|put|delete|patch|head|options)\s*\(/im.test(content))
         const visual=category==='client'&&!service?styleEvidence(content,file,sensitive):{}
-        files.push({source:file,kind:service?'service':category,hash:sha(raw),size:raw.length,...signal,...visual})
+        const markup=category==='client'&&!service?markupEvidence(content,file):{}
+        if(markup.markupLimited)note('markup-limit',true)
+        files.push({source:file,kind:service?'service':category,hash:sha(raw),size:raw.length,...signal,...visual,...markup})
       }catch{note('unreadable',true)}
     }
   }

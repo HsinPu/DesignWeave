@@ -24,6 +24,12 @@ const versions={
     "endSeal": "f00db596d07f6d1d1e5d6aff16755f98a03d269951d48e2f961b046fe63d03bd",
     "negativeSeal": "58706a111203e31003dbaf5f795e41374053fd5dd20871ec0bbda44f6ceac350",
     "answerSeal": "e3ae55062faa9195706766a18e8f9627c659430bae12d29050fb9dae67a98bf7"
+  },
+  "1.93.3": {
+    "skill": "3b96f2a7f45a5be9da0c132e39a1d4875d3a9b0e4deeb13f63eb163ec92a9b3d",
+    "endSeal": "3b7d8b707456059f387b7f0e90aad258d05f033be05600e9553b391fafa01ddd",
+    "negativeSeal": "765ca3a1eaf9b42c47605d4155eb2a4495d71b097a36e8db4dbcad449c35af99",
+    "answerSeal": "362311c2d3acadc98381fbc14777d14e90fec85cb0ffeb1d6c494dcad4330cb1"
   }
 }
 const hash=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s)
@@ -86,7 +92,13 @@ export function summarize(data){
     const complete=result==='complete'
     if(row.receipts){
       const meters=['keyboardChecks','directionChecks','probes']
-      if(data.version==='1.93.2')meters.push('styles','handoffs','exchanges')
+      if(['1.93.2','1.93.3'].includes(data.version))meters.push('styles','handoffs','exchanges')
+      if(data.version==='1.93.3'){
+        meters.push('announcements','dialogs')
+        assert.ok(integer(row.renderedEdges)&&integer(row.state)&&integer(row.flows)&&row.state<=row.flows)
+        assert.ok(row.renderedEdges>=2*row.state&&row.renderedEdges%2===0)
+        assert.ok(hash(row.packet))
+      }
       if(data.version!=='1.93.0')for(const name of meters){
         const c=row[name]
         assert.ok(c&&integer(c.covered)&&integer(c.applicable)&&c.covered<=c.applicable)
@@ -101,6 +113,16 @@ export function summarize(data){
       assert.ok(complete&&row.reviewed&&row.applied&&row.writes>0&&row.receipts===1&&row.quality==='complete')
       assert.ok(row.screen==='passed'&&row.views===80&&row.printed===8&&row.keyboard===8&&row.links>0)
       assert.ok(!issues.length&&!row.blocking&&!row.unverified&&row.read===row.criteria&&row.criteria>0)
+    }
+    if(data.version==='1.93.3'&&row.checked){
+      const observed=row.reopened
+      assert.ok(observed&&integer(observed.pdf)&&integer(observed.pages)&&integer(observed.modes))
+      assert.ok(integer(observed.svg)&&integer(observed.text)&&integer(observed.compact)&&integer(observed.oas))
+      assert.equal(observed.pdf,8)
+      assert.ok(observed.pages>=observed.pdf)
+      assert.ok(observed.text>=observed.compact&&observed.text>=observed.svg&&observed.oas<=row.endpoints)
+      assert.equal(observed.svg,2*row.process)
+      assert.equal(observed.modes,2*(row.process+row.state+row.sequence))
     }
     if(data.version==='1.93.2'&&row.checked){
       const extra=row.renderedReview
@@ -135,7 +157,7 @@ export function summarize(data){
 }
 export async function report(version='1.93.0'){
   assert.ok(Object.hasOwn(versions,version))
-  const path={'1.93.0':'results.json','1.93.1':'recheck.json','1.93.2':'qualification.json'}[version]
+  const path={'1.93.0':'results.json','1.93.1':'recheck.json','1.93.2':'qualification.json','1.93.3':'safety.json'}[version]
   const data=JSON.parse(await readFile(new URL(path,import.meta.url),'utf8'))
   assert.equal(data.version,version)
   const seal=JSON.parse(await readFile(new URL('seal.json',import.meta.url),'utf8'))

@@ -154,3 +154,62 @@ test('AS9 | the third trial uses new inputs and reports all observed evidence gr
     for(const {passed,total} of Object.values(stats))assert.ok(line.includes(passed+'/'+total))
   }
 })
+
+test('AS9 | safety recheck keeps source, diagram, branch and announcement coverage separate from previous sets',async()=>{
+  const from=async name=>JSON.parse(await readFile(new URL('../benchmarks/auto-spec/'+name+'.json',import.meta.url)))
+  const data=await from('safety')
+  const {stats}=await report('1.93.3')
+  for(const prior of [await read(),await from('recheck'),await from('qualification')]){
+    assert.equal(data.selectionSeal,prior.selectionSeal)
+    const seen=new Set(prior.rows.filter(row=>row.arm!=='negative').map(row=>row.inputSHA256))
+    for(const row of data.rows)if(row.arm!=='negative')assert.ok(!seen.has(row.inputSHA256))
+    for(const field of ['skill','endSeal','answerSeal','negativeSeal']){
+      assert.notEqual(data[field],prior[field])
+      assert.throws(()=>summarize({...data,[field]:prior[field]}))
+    }
+  }
+  for(const metric of ['dialogs','announcements']){
+    const altered=structuredClone(data)
+    const item=altered.rows.find(row=>row.receipts)
+    item[metric].covered=item[metric].applicable+1
+    assert.throws(()=>summarize(altered))
+  }
+  const bad=structuredClone(data)
+  const r=bad.rows.find(row=>row.receipts&&row.state)
+  r.renderedEdges=1
+  assert.throws(()=>summarize(bad))
+  for(const key of ['pdf','modes','svg']){
+    const changed=structuredClone(data)
+    changed.rows.find(row=>row.checked).reopened[key]++
+    assert.throws(()=>summarize(changed))
+  }
+  const complete=data.rows.filter(r=>r.checked)
+  const overruled=complete.filter(r=>!r.confirmed&&r.verdicts.every(v=>v==='pass'))
+  assert.ok(overruled.length>0)
+  const evaluation=await report(data.version)
+  for(const row of complete){
+    assert.equal(evaluation.rejected.includes(row.key),row.falsePasses===1)
+    assert.ok(!row.falsePasses||row.notes.length>0)
+  }
+  const start=await readFile(new URL('../docs/planning/auto-spec/index.html',import.meta.url),'utf8')
+  const current=JSON.parse(await readFile(new URL('../package.json',import.meta.url)))
+  assert.ok(start.includes('DesignWeave '+current.version))
+  const notes=await readFile(new URL('../docs/research/23-auto-spec-safety.md',import.meta.url),'utf8')
+  const page=await readFile(new URL('../docs/planning/auto-spec/roadmap.html',import.meta.url),'utf8')
+  const counts={svg:'份流程圖 SVG',modes:'次圖表檢視',pdf:'份章節 PDF',pages:'頁 A4'}
+  for(const [key,unit] of Object.entries(counts)){
+    const total=complete.reduce((sum,r)=>sum+r.reopened[key],0)
+    assert.ok(notes.includes(total+' '+unit))
+  }
+  for(const key of ['skill','endSeal'])assert.ok(notes.includes(data[key]))
+  for(const [arm,{passed,total,observed}] of Object.entries(stats)){
+    assert.equal(total,observed)
+    assert.ok(page.includes('data-safety="'+arm+'">'+passed+'/'+total+'</strong>'))
+  }
+  for(const name of ['README.md','README.zh-TW.md']){
+    const file=await readFile(new URL('../'+name,import.meta.url),'utf8')
+    const line=file.split('\n').find(t=>t.includes('docs/research/23-auto-spec-safety.md'))
+    assert.ok(line)
+    for(const {passed,total} of Object.values(stats))assert.ok(line.includes(passed+'/'+total))
+  }
+})

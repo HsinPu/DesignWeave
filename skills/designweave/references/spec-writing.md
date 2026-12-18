@@ -64,7 +64,7 @@ node SKILL/scripts/spec.mjs example SP-12 event-example
 | 產品規則 `rules` · SP-09 / 01 | `columns[]` 與 `rules[{id,pattern,outcome,explanation,refs}]`。1 至 8 個布林條件，依欄序用 `1`、`0`、`*` 表示是、否、任意。 | 每組輸入恰好命中一條。比較同額、不同優先序和版本衝突。組合匯出為 JSON。 |
 | 行為驗收 `examples` · SP-10 / 02 | `given, when, then, columns[], examples[{values,refs}]`。用 `<start>` 等代號，欄名與代號相同，值皆為字串。 | 每列由相同初始狀態開始。測剛好相接、前後重疊與完全包含。`.feature` 仍需步驟實作。 |
 | 架構決策 `adr` · SP-11 / 03 | `drivers[], options[{id,name,pro,con,refs}], choice, consequences, revisit`。`choice` 取選項 ID。 | 比較至少兩案，記下採用後代價和何時重議。Markdown 匯出不代表核准。 |
-| 事件 `event` · SP-12 / 06 | `channel, name, action, correlation, fields[], retry, deliveries[{eventId,revision,result,reason,refs}]`。以本端為準，`action` 取 `send` 或 `receive`。關聯欄位為必填非空字串。 | 區分工作 ID、投遞 ID 與版本。同 ID 重送必須同版。示範亂序、缺版補讀及取消後晚到。匯出 AsyncAPI 3.1。 |
+| 事件 `event` · SP-12 / 06 | `channel, name, action, correlation, fields[], retry, deliveries[{eventId,revision,result,reason,refs}]`。以本端為準，`action` 取 `send` 或 `receive`。關聯欄位為必填非空字串。`name` 以英文字母起始，可用英數字與底線，段落間用單一句點或連字號，至多 128 字元。保留傳輸時的大小寫，不能冒用 `prototype` 或 `constructor`。 | 區分工作 ID、投遞 ID 與版本。同 ID 重送必須同版。示範亂序、缺版補讀及取消後晚到。匯出 AsyncAPI 3.1。 |
 | 資料 `record` · SP-13 / 08 | `source, destination, retention, fields[], mappings[{name,origin,transform,invalid,refs}]`。各欄位恰有一份來源對照。 | 對比缺欄、`null`、0 與單位轉換。JSON Schema 和內建試填只檢查可表達的結構，跨欄與時區規則另測。 |
 | 值班 `playbook` · SP-14 / 07 | `owner, signal, window, target, total, bad, steps[{check,evidence,act,stop,refs}], escalation, resolve`。目標用百分數，例如 `99.5`。 | 寫出分母、觀測不足、停止動作、升級條件及恢復證據。零分母不判成功。試算不會操作設備。 |
 | 遷移 `release` · SP-15 / 05 | `unit, invariant, rollbackLimit, stages[{name,share,owner,change,gate,stop,rollback,refs}]`。`share` 用遞增的 0 到 100 整數。 | 固定分組，逐階段列停止、回退與不可逆界線。不要把回退程式寫成自動復原資料。 |

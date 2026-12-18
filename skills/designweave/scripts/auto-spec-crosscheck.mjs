@@ -1,5 +1,6 @@
 // The check list is derived before readback. A check must point at a concrete
 // transition in the compiled document. Assistant judgment is still necessary.
+import {interactionChecks,interactionPaths} from './auto-spec-markup.mjs'
 import {fields,text,ensure} from './spec-model.mjs'
 import {publicData} from './auto-spec-scope.mjs'
 
@@ -13,6 +14,7 @@ const coversBoth=s=>/(?:按.{1,36}再按|兩次|兩個方向|來回|兩種狀態
 // Do not infer an action from a component name or a standalone key binding.
 export function structuralChecks(job,doc,check){
   const {trace}=job
+  interactionChecks(job,doc,check)
   communication(job,doc,check)
   for(const hint of trace.findings.filter(h=>!h.outside&&h.kind==='key-toggle')){
     const linked=new Set(trace.links.filter(l=>l.facts.some(id=>hint.facts.includes(id))).map(l=>l.check))
@@ -108,6 +110,11 @@ export function probes(job){
       return path
     })
     plan.push({id,prompt,paths,...(requireFact?{requireFact:true}:{})})
+  }
+  for(const [i,p] of interactionPaths(job).entries()){
+    if(p.row.kind!=='dialog'||!p.checks.length)continue
+    const tasks=['核對實際開啟動作、初始焦點和待決狀態。','核對第一個選項的觸發、資料變更與焦點去向。','另查不同結果的第二個選項。取消與確認須分列，同一個結果的兩種操作不能互相代替。']
+    p.checks.forEach((id,j)=>add('dialog-'+(i+1)+'/'+(j+1),'對照 '+p.target+'。'+tasks[j],[id],false,true))
   }
   if(events.length){
     const refs=events.flatMap(t=>t.refs)

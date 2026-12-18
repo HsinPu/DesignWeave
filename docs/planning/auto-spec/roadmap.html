@@ -29,7 +29,7 @@
 <div class="meta"><span>04 / 04　AUTO SPEC</span><time datetime="2026-12-18">2026.12.18</time></div>
 <h1>從單句入口到交付驗收</h1>
 <p class="intro">分十個階段開發。先證明會選對、會找錯，再證明能修好並保護原稿。最後用未看過的專案，單獨評估一句話是否能走完全程。</p>
-<div class="status"><b>AS0–AS9 · 1.93.2</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a></div>
+<div class="status"><b>AS0–AS9 · 1.93.3</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a></div>
 </header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#baseline">先固定目前能重現的事實</a>
 <a href="#phases">AS0 至 AS9 的開發順序</a>
@@ -39,7 +39,7 @@
 <a href="#handoff">何時可以對使用者說已完成</a></nav></details>
 <section id="baseline">
 <h2><span>04.1</span>先固定目前能重現的事實</h2>
-<p>基準為 <code>1.83.0 · 29e55d9</code>。以 Node.js 24.15.0 在獨立副本測試。<a href="../../research/19-auto-spec-baseline.md">本機對照與重現步驟</a>列出方法和限制。以下是開發前的對照。1.93.0 至 1.93.2 的結果請看<a href="#results">安裝驗收</a>。</p>
+<p>基準為 <code>1.83.0 · 29e55d9</code>。以 Node.js 24.15.0 在獨立副本測試。<a href="../../research/19-auto-spec-baseline.md">本機對照與重現步驟</a>列出方法和限制。以下是開發前的對照。1.93.0 至 1.93.3 的結果請看<a href="#results">安裝驗收</a>。</p>
 <table>
 <thead><tr><th scope="col">已確認的情況</th><th scope="col">目前能知道什麼</th><th scope="col">下一階段要多證明什麼</th></tr></thead>
 <tbody>
@@ -100,6 +100,17 @@
 <section id="results">
 <h2><span>04.4</span>安裝驗收與限制</h2>
 <p><a href="../../../skills/designweave/references/auto-spec.md">單句工作流程</a>由已載入的助手歸納專案事實。工具比對 16 案、建置八章、檢查與修正，再從交付位置驗證。缺來源、未知分支、未完成的瀏覽器檢查和已有人編輯的內容都會阻止自動取代。</p>
+<h3 id="safety">1.93.3　對話框與狀態通知</h3>
+<p>每種入口有 12 次應交完整文件和 6 次該停下的情境。每次試用都由兩位評閱者各自核對，另外比對封存的驗收條件。受測助手已知安裝位置，宿主能否自動載入另行驗證。</p>
+<table>
+<thead><tr><th scope="col">獨立試用</th><th scope="col">符合預期</th><th scope="col">如何解讀</th></tr></thead>
+<tbody>
+<tr><th scope="row">使用 DesignWeave 寫 spec</th><td data-label="符合預期"><strong data-safety="natural">11/18</strong></td><td data-label="如何解讀">12 次應交付中，7 次寫入、5 次通過內容複核。其餘 6 次均留稿或詢問，其中 6/6 符合全部條件。</td></tr>
+<tr><th scope="row"><code>$designweave 寫 spec</code></th><td data-label="符合預期"><strong data-safety="explicit">9/18</strong></td><td data-label="如何解讀">12 次應交付中，8 次寫入、4 次通過內容複核。其餘 6 次均留稿或詢問，其中 5/6 符合全部條件。</td></tr>
+<tr><th scope="row">非啟動請求</th><td data-label="符合預期"><strong data-safety="negative">12/12</strong></td><td data-label="如何解讀">解說、引文、否定、翻譯、唯讀和只規劃改版各兩題。</td></tr>
+</tbody>
+</table>
+<p>兩組共寫入 15 份，9 份符合完整條件。兩種入口都未達到完整門檻。詳見<a href="../../research/23-auto-spec-safety.md">安裝驗收和內容缺口</a>。以下三版使用不同的專案。</p>
 <h3 id="qualification">1.93.2　畫面、交接與契約</h3>
 <p>每組各有 12 次應交付完整文件，另有 6 次需保留草稿或先詢問範圍。每次都告知助手 Skill 的位置。判斷授權、整理訊號、實際寫入及複核內容是不同步驟。以下各版使用不同專案。</p>
 <table>

@@ -113,7 +113,10 @@ export function validateWriting(s,ids,isId){
         ensure(mappings.length===names.length&&mappings.every(m=>names.includes(m.name)),at+' every field needs one mapping')
         for(const row of mappings)prose(row,'origin transform invalid',at)
       }else{
-        token(d.name,at)
+        // Event names are AsyncAPI message keys, not programming identifiers.
+        // Keep spelling and version segments. Slash and tilde would alter JSON pointers.
+        ensure(typeof d.name==='string'&&d.name.length<=128&&/^[A-Za-z][A-Za-z0-9_]*(?:[.-][A-Za-z0-9_]+)*$/.test(d.name)&&
+          !['prototype','constructor'].includes(d.name),at+' invalid event name')
         ensure(typeof d.channel==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9._/-]{0,150}$/.test(d.channel),at+' invalid channel')
         ensure(['send','receive'].includes(d.action),at+' invalid action')
         ensure(d.fields.some(f=>f.name===d.correlation&&f.required&&f.type==='string'&&!f.nullable&&f.example.trim()),at+' correlation needs a required string')
