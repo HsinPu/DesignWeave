@@ -40,7 +40,8 @@ def load(root, name):
               and (not p.startswith(".") or name in ROOT_FILES) for p in parts), f"Unsafe path {name}")
     spec_preview = re.fullmatch(r"docs/planning/spec/previews/SP-0[1-8]-(desktop|mobile)\.webp", name)
     flagship = re.fullmatch(r"library/flagships/(?:ops|admin|work|cut|ai)/previews/(desktop|mobile|active|error)\.webp", name)
-    binary = artwork(name) or preview(name) or spec_preview or flagship
+    extended = re.fullmatch(r"examples/extended/previews/[a-z][a-z0-9-]*-(desktop|mobile)\.webp", name)
+    binary = extended or artwork(name) or preview(name) or spec_preview or flagship
     check(binary or name in ROOT_FILES or (parts[0] in DIRS and
           (Path(name).suffix in FORMATS or name == SKILL + "LICENSE")), f"Not a release file {name}")
     path = root.joinpath(*parts)
@@ -48,6 +49,9 @@ def load(root, name):
     raw = path.read_bytes()
     if binary:
         size = inspect_webp(raw)
+        if extended:
+            expected = (390, 844) if extended[1] == "mobile" else (1440, 900)
+            check(size == expected, f"Unexpected workflow preview size {name}")
         if flagship:
             expected = (390, 844) if flagship[1] == "mobile" else (1440, 900)
             check(size == expected, f"Unexpected flagship size {name}")
@@ -170,6 +174,11 @@ def build(root=ROOT):
     actual = {p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file() or p.is_symlink()}
     check(actual == set(manifest["skill"]), "Unexpected files in skill")
     check_flagship_sources(files)
+    if __package__:
+        from .extended import verify
+    else:
+        from extended import verify
+    verify(root, files)
     prefix = "DesignWeave-" + version
     packages = {
         prefix + "-skill.zip": archive({"designweave/"+p: files[SKILL+p] for p in manifest["skill"]}),

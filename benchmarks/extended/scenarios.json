@@ -1,0 +1,12 @@
+{
+  "beacon": {"try":["node=2"],"error":"缺少最後","check":["nas-khh-01","38% / 58%","31 ms"],"adjust":["@team=2","#note=檢查儲存 <b>02</b>"],"final":"檢查儲存 <b>02</b>"},
+  "hostline": {"try":["to=1","#amount=30"],"error":"超過 85%","check":["db-01 → app-02","26 GB","83.6%"],"adjust":["@at=1"],"final":"04:00"},
+  "rackbay": {"try":["start=6"],"error":"重疊","check":["A03 · 3–4U","1299 W"],"adjust":["@tech=1"],"final":"協力機房組"},
+  "meshview": {"try":["route=0"],"error":"中斷","check":["經香港","82 ms","660 Mbps"],"adjust":["minutes=2"],"final":"30 分鐘"},
+  "greenbar": {"try":["gpu=1"],"error":"放不下","check":["gpu-b01","10.5 GB"],"adjust":["priority=1"],"final":"背景"},
+  "cove": {"try":["device=2"],"error":"無法識別","check":["旅店平板","已拒絕"],"adjust":["days=1"],"reviewError":"共用裝置","final":"本次使用"},
+  "keyring": {"try":["!abort","!fill:0"],"error":"使用過","check":["一次性備援碼","1 / 3"],"adjust":["?protect"],"final":"2 / 3"},
+  "daypost": {"try":["!resend","#typed=413862"],"error":"重發之前","check":["第 2 封"],"adjust":["use=1"],"final":"訂閱信箱"},
+  "portal": {"try":["org=1"],"error":"受邀組織","check":["專案清單","北辰設計"],"adjust":["?remember"],"final":"本組織"},
+  "hearth": {"try":["reader=2","duration=30","#pin=1357"],"error":"剩下的閱讀時間","repair":["#pin=1357"],"check":["栗子","15 分鐘"],"adjust":["page=2"],"final":"第 3 章"}
+}

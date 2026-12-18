@@ -41,7 +41,8 @@ def practice(clean, folder, baseline, release):
     bundles = folder / "practice"
     bundles.mkdir()
     for name in release["archives"]:
-        shutil.copyfile(clean / "dist" / name, bundles / name)
+        checked(baseline / name, release["archives"][name])
+        shutil.copyfile(baseline / name, bundles / name)
     old = "DesignWeave-1.65.0-skill.zip"
     shutil.copyfile(baseline / old, bundles / old)
     target = folder / "issued"
@@ -96,11 +97,15 @@ def check(folder, baseline=None, deps=False):
         checked(clean / "dist" / name, value)
     pinned = json.loads((clean / "benchmarks/flagships/candidate.json").read_bytes())
     release = json.loads((clean / "benchmarks/flagships/revision.json").read_bytes())
-    assert stem == "DesignWeave-" + release["version"]
+    successor = json.loads((clean / "benchmarks/extended/runtime.json").read_bytes())
+    assert stem == "DesignWeave-" + successor["version"]
+    for suffix in ("sites", "flagships"):
+        assert successor["archives"][stem + "-" + suffix + ".zip"] == release["archives"][
+            "DesignWeave-" + release["version"] + "-" + suffix + ".zip"]
     assert initial[stem + "-sites.zip"] == pinned["archives"]["DesignWeave-" + pinned["version"] + "-sites.zip"]
     for suffix in ("sites", "skill", "flagships"):
         name = stem + "-" + suffix + ".zip"
-        assert initial[name] == release["archives"][name]
+        assert initial[name] == successor["archives"][name]
     packed = extract(clean / "dist" / (stem + "-flagships.zip"), folder / "gallery", "flagships")
     skill = extract(clean / "dist" / (stem + "-skill.zip"), folder / "project/.agents/skills", "designweave")
     assert not list(skill.rglob("*.webp")) and not list(skill.rglob("*.html"))

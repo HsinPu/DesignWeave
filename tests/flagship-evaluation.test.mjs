@@ -2,7 +2,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {schedule,digest} from '../benchmarks/flagships/protocol.mjs'
-import {verifyRuntime,fingerprint,pinned,revision,seal,trial} from '../benchmarks/flagships/freeze.mjs'
+import {verifyRuntime,fingerprint,pinned,revision,seal,trial,successor} from '../benchmarks/flagships/freeze.mjs'
 import {score} from '../benchmarks/flagships/evaluate.mjs'
 import {directory} from '../skills/designweave/scripts/flagships.mjs'
 import {json} from '../skills/designweave/scripts/flagship-data.mjs'
@@ -29,7 +29,9 @@ test('Frozen candidate | preserve prior keywords and rule bodies under the new p
   assert.equal(r.candidate,'1.73.0')
   assert.equal(r.original,fingerprint)
   assert.notEqual(r.fingerprint,fingerprint)
-  assert.equal(r.version,revision.version)
+  assert.equal(r.revision,revision.version)
+  assert.equal(r.version,successor.version)
+  assert.notEqual(r.revision,r.version)
   const db=await directory()
   const cut=structuredClone(await db.product('cut')),index=structuredClone(db.index)
   assert.equal(cut.version,'1.0.1')

@@ -128,6 +128,17 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unexpected flagship inventory"):
             build(root)
 
+    def test_workflow_images_have_approved_identity_and_dimensions(self):
+        root = self.fresh()
+        folder = root / "examples/extended/previews"
+        target = folder / "beacon-desktop.webp"
+        target.write_bytes((folder / "cove-desktop.webp").read_bytes())
+        with self.assertRaisesRegex(ValueError, "Unreviewed workflow"):
+            build(root)
+        target.write_bytes((folder / "beacon-mobile.webp").read_bytes())
+        with self.assertRaisesRegex(ValueError, "Unexpected workflow preview size"):
+            build(root)
+
     def test_source_only_webp_paths_round_trip_without_text_normalization(self):
         root = self.fresh()
         assets = [p for p in self.manifest["source"] if p.endswith(".webp")]
@@ -141,6 +152,9 @@ class ReleaseTests(unittest.TestCase):
             key = record["id"]
             expected.update(f"examples/{key}/{name}" for name in record["files"] if name.endswith(".webp"))
             expected.update(f"examples/previews/{key}-{device}.webp" for device in ["desktop", "mobile"])
+        for row in json.loads((ROOT / "library/extended/workflows.json").read_bytes()):
+            expected.update(f"examples/extended/previews/{row['id']}-{device}.webp"
+                            for device in ("desktop", "mobile"))
         self.assertEqual(set(assets), expected)
         for name in assets:
             self.assertEqual((ROOT / name).read_bytes(), (root / name).read_bytes())

@@ -59,3 +59,9 @@
 - 旗艦先導、入口診斷與獨立驗收分開記錄。G7 後用 `node benchmarks/flagships/freeze.mjs` 核對候選內容，變更判定策略、做法、作品或提示時須更新封存並換未見保留題。原始評測保留 candidate.json 與 matrix.json。G9 的 revision.json 和 release-matrix.json 獨立驗證，先以可信來源核對封存摘要。
 
 - 標準來源包和獨立旗艦包都要比對核准的圖庫檔案與摘要。以 `npm run test:release` 檢查同尺寸換圖、錯置尺寸與未核准檔案。旗艦交付執行 `npm run check:flagship-delivery`、`npm run test:flagship-rebuild`。需要相容性演練時加 `-- --baseline dist`。一般檢查只核對既有證據，`--require-publication` 須有符合原門檻的獨立紀錄。不得因離線建置成功而解除發布限制。
+
+## 進階案例
+
+- 由 library/extended/workflows.json、tools/looks.py 與原案例識別碼建立進階目錄。修改後執行 `python -B -X utf8 tools/extended.py --catalog`。原作、旗艦、原圖庫及其核准紀錄分開維護。
+- 每個案例的真實按鈕、例外、復原、結果與下載檢查放在 benchmarks/extended/scenarios.json。先跑 `npm run test:extended`，再以 `npm run capture:extended -- NEW-FOLDER [id ...]` 拍攝至新目錄。逐張核對兩種寬度後，執行 `python tools/extended.py --review NEW-FOLDER`，對照變更及摘要，加上 `--approve SHA256` 核准，平時只跑 `npm run check:extended`。
+- G9 後新的版本、封存來源和安裝包摘要另放 benchmarks/extended/runtime.json。保留 G9 原檔與全部歷史校驗。後續版本不能用先前的獨立試用宣稱效果。

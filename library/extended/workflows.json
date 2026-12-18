@@ -1,0 +1,12 @@
+[
+  {"id":"beacon","task":"事件值班室","action":"比對異常主機的負載、延遲和最後回報","recover":"缺樣時重新取樣，保留已選主機","result":"事件交班單","pattern":"主機清單和趨勢圖共用同一個觀測時間。缺樣時留下時間缺口，交班後仍顯示真實的警告狀態。","terms":"server status fleet observability incident 監控 告警 交班"},
+  {"id":"hostline","task":"容量試算","action":"對照來源與目的地主機的記憶體及負載","recover":"預計用量超標時調小移轉量或換主機","result":"容量變動表","pattern":"固定來源，並排列出候選節點。用不同圖紋和數字區分目前用量、預計新增與安全餘量。","terms":"server compare capacity memory workload 主機 移轉"},
+  {"id":"rackbay","task":"機架配位","action":"從立面選擇起始機位及設備高度","recover":"遇到占用或超過供電上限時找相鄰可用空間","result":"上架工單","pattern":"用有方向的機架格位顯示連續占位，讓鍵盤可逐格試放，並列核對高度和瓦數。","terms":"rack cabinet allocation power 機櫃 供電"},
+  {"id":"meshview","task":"繞路演練","action":"沿拓撲對照各段延遲與可用頻寬","recover":"斷線時改選備援路徑並重算延遲","result":"路由比較單","pattern":"把網路拓撲和逐段時延對照。選擇替代線路時同時更新斷點、瓶頸與端到端合計。","terms":"network topology failover latency 路由 節點 斷線"},
+  {"id":"greenbar","task":"批次派工","action":"依模型需求與卡片餘量配置工作","recover":"顯存不足時調整批次或切換節點","result":"派工佇列","pattern":"節點終端並列已用與可用顯存，模型及批次大小驅動估算。把離線卡和零負載卡分開。","terms":"gpu cluster inference batch queue terminal 顯示卡 排程"},
+  {"id":"cove","task":"新裝置登入","action":"比對旅行地與裝置並選擇信任期限","recover":"遇到陌生裝置先拒絕再用旅店示範機重試","result":"最近活動","pattern":"讓使用者對照時間、設備和位置再選擇是否信任。拒絕後保留拒絕紀錄，提供返回熟悉裝置的入口。","terms":"login security device trust travel 會員 裝置 信任"},
+  {"id":"keyring","task":"備援復原","action":"從裝置清單選擇可用的驗證方式","recover":"取消裝置驗證後改用未使用的備援碼","result":"復原紀錄","pattern":"將裝置不可用、使用者取消與已用代碼分開回饋。使用後遮蔽代碼並留一條新的備援路徑。","terms":"login recovery passkey backup 通行密鑰 備援"},
+  {"id":"daypost","task":"新信箱驗證","action":"比對收件別名和信件簽發時間","recover":"舊信失效後重新寄送，僅接受最新代碼","result":"信箱確認信","pattern":"在輸入欄旁顯示遮蔽的目的地與有效信件版本。重發後保留舊信的失效原因，支援整串貼上。","terms":"otp email verification code login 郵件 驗證碼 重寄"},
+  {"id":"portal","task":"跨組織登入","action":"從受邀身分挑選工作空間與應用","recover":"帳號不符時回到租戶選擇並保留目的地","result":"應用入口","pattern":"將租戶、帳戶與目標應用分成三個決策，切換身分時保留深層連結，清除不相容的授權。","terms":"sso sign in enterprise workspace invite 組織 單一登入"},
+  {"id":"hearth","task":"家庭閱讀交接","action":"切換讀者、書名和剩餘閱讀時間","recover":"超出時段時縮短時間並重新解鎖","result":"共讀書籤","pattern":"大面積讀者卡搭配可用時間提示。切換讀者時清空驗證值。重新上鎖後隱藏書籤明細。","terms":"family reader pin lock login 共讀 登入 解鎖"}
+]

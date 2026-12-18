@@ -10,6 +10,9 @@ export const seal=JSON.parse(await readFile(new URL('./seal.json',import.meta.ur
 export const fingerprint=digest(JSON.stringify([pinned,seal]))
 export const revision=JSON.parse(await readFile(new URL('./revision.json',import.meta.url)))
 export const releaseFingerprint=digest(JSON.stringify([pinned,seal,revision]))
+// New releases do not change the historical candidates or inherit a trial result.
+export const successor=JSON.parse(await readFile(new URL('../extended/runtime.json',import.meta.url)))
+const additions=[]
 const delta=['assets/flagship-cut.json','assets/flagship-index.json','assets/flagship-lock.json',
   'assets/flagship-pack.json','references/flagships.md','scripts/flagship-data.mjs',
   'scripts/flagship-root.mjs','scripts/flagships.mjs']
@@ -37,17 +40,26 @@ export async function verifyRuntime(){
   const files=await readdir(assets,{recursive:true,withFileTypes:true})
   assert.ok(files.every(f=>f.isFile()||f.isDirectory()))
   const names=files.filter(f=>f.isFile()).map(f=>join(f.parentPath,f.name).slice(assets.length+1).replaceAll('\\','/')).sort()
-  assert.deepEqual(names,Object.keys(pinned.runtime).sort())
+  assert.equal(successor.schemaVersion,1)
+  assert.equal(successor.previous,releaseFingerprint)
+  assert.deepEqual(Object.keys(successor.runtime).sort(),additions)
+  assert.deepEqual(names,[...new Set([...Object.keys(pinned.runtime),...additions])].sort())
   const version=JSON.parse(await readFile(join(root,'package.json'))).version
-  assert.equal(version,revision.version)
+  assert.equal(version,successor.version)
+  assert.notEqual(version,revision.version)
+  assert.deepEqual(Object.keys(successor.archives).sort(),['flagships','sites','skill'].map(k=>'DesignWeave-'+version+'-'+k+'.zip'))
+  for(const pack of ['flagships','sites']){
+    assert.equal(successor.archives['DesignWeave-'+version+'-'+pack+'.zip'],revision.archives['DesignWeave-'+revision.version+'-'+pack+'.zip'])
+  }
   for(const name of names){
     const path=join(assets,name)
     assert.equal((await lstat(path)).nlink,1)
     const text=(await readFile(path,'utf8')).replaceAll('\r\n','\n')
     const value=name==='SKILL.md'?text.replace('\n  version: "'+version+'"\n','\n  version: "*"\n'):text
-    assert.equal(digest(value),revision.runtime[name]??pinned.runtime[name],name+' changed after the release freeze')
+    assert.equal(digest(value),successor.runtime[name]??revision.runtime[name]??pinned.runtime[name],name+' changed after the release freeze')
   }
-  return {candidate:pinned.version,version,files:names.length,original:fingerprint,fingerprint:releaseFingerprint}
+  return {candidate:pinned.version,version,files:names.length,original:fingerprint,revision:revision.version,
+    fingerprint:digest(JSON.stringify([releaseFingerprint,successor]))}
 }
 export async function verifyArchives(dir,releaseSeal){
   const {archives}=trial(releaseSeal).pack
