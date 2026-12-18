@@ -73,7 +73,12 @@
     if(idx>=0 && idx<list.length && idx+delta>=0 && idx+delta<list.length)
       list.splice(idx+delta,0,list.splice(idx,1)[0])
   }
+  const feature = (kicker,heading,description='') =>
+    `<div class="feature-heading"><small>${esc(kicker)}</small><h1 tabindex="-1">${esc(heading)}</h1>${description?`<p>${esc(description)}</p>`:''}</div>`
+  const photo = (id,index,alt,style='') =>
+    `<span role="img" aria-label="${esc(alt)}" class="crop crop-${index} ${style}" style="--picture:url('../${id}/plates.webp')"></span>`
+  const cover = (id,alt) => `<img class="cover" src="../${id}/hero.webp" alt="${esc(alt)}">`
   const registry = Object.create(null)
   window.Studio = {registry,esc,icon,action,choice,seg,select,num,range,input,area,tick,pill,fact,
-    facts,meter,line,live,money,pad,clock,table,svg,panel,split,sum,round,toggle,move,clamp}
+    facts,meter,line,live,feature,photo,cover,money,pad,clock,table,svg,panel,split,sum,round,toggle,move,clamp}
 })()

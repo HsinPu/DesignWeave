@@ -208,3 +208,16 @@ dialog::backdrop{background:#0a122277;backdrop-filter:blur(5px)}
   th,td{white-space:normal;padding:5px}
   .split,.review,.saved{grid-template-columns:100%}
 }
+.feature-heading{display:grid;gap:12px;margin-block:clamp(28px,4vw,58px)}
+.feature-heading small{color:var(--accent);font:600 .78rem var(--mono);letter-spacing:.12em}
+.feature-heading h1{font-size:clamp(2.05rem,3.75vw,3.75rem);letter-spacing:-.04em;line-height:1.17}
+.feature-heading p{max-width:53ch;color:var(--muted);font-size:1.03rem}
+.crop{display:block;isolation:isolate;position:relative;width:100%;aspect-ratio:1.5;overflow:hidden}
+.crop:before{content:"";position:absolute;width:204%;height:auto;aspect-ratio:1.5;left:-1%;top:50%;transform:translateY(-25%);background:var(--picture) center / cover}
+.crop:is(.crop-1,.crop-3):before{left:auto;right:-1%}
+.crop:is(.crop-2,.crop-3):before{transform:translateY(-75%)}
+.cover{width:100%;height:100%;object-fit:cover}
+@media(max-width:620px){
+  .feature-heading{gap:10px}
+  .feature-heading p{font-size:.92rem}
+}

@@ -2,6 +2,10 @@
 
 版本依 SemVer 管理。以下日期使用臺北時間，僅記錄本機版本，未上傳套件服務。
 
+## 1.78.0 · 2026-12-18
+
+- E3 adds nine company studies and nine SaaS workspaces with 36 reviewed browser previews. Compare lens coverage, configure space, test event branches or schedule across three cities. Download the selected meeting as an offline calendar event.
+
 ## 1.77.0 · 2026-12-18
 
 - E2 加入九個影音製作及九個後台管理案例。可操作剪輯時間軸、雙螢幕導播、四軌混音、憑單分攤、跨倉調撥及其他流程。字幕、行事曆、合成音訊和各案紀錄可離線下載。

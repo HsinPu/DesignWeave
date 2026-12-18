@@ -157,7 +157,7 @@
         <h1 tabindex="-1">${esc(label)}</h1>${p.intro&&stage===0?`<p>${esc(p.intro)}</p>`:''}</div>
         ${stage===0&&!access?primary():stage!==0?action('edit',icon('back')+esc(labels[0])):''}</div>`
       const warning='<div id="problem" hidden tabindex="-1" role="alert"></div>'
-      if(stage===0 && access)return warning+p.draw(s)
+      if(stage===0 && (access||p.custom))return warning+p.draw(s)
       if(stage===0)return title+warning+p.draw(s)+`<div class="actions">
         <span>${esc(p.help||site.action)}</span>${primary()}</div>`
       if(stage===1)return title+warning+`<div class="split review">
@@ -192,9 +192,10 @@
       p.mounted?.(s,stage)
       if(slot>=0){
         const buttons=[...main.querySelectorAll('button,select,input,textarea')]
-        const next=buttons.find(b=>b.dataset.cmd && b.dataset.cmd===old.dataset.cmd ||
+        const sameControl=b=>b.dataset.cmd && b.dataset.cmd===old.dataset.cmd ||
           b.dataset.pick && b.dataset.pick===old.dataset.pick && b.dataset.value===old.dataset.value ||
-          b.dataset.field && b.dataset.field===old.dataset.field)
+          b.dataset.field && b.dataset.field===old.dataset.field
+        const next=buttons[slot] && sameControl(buttons[slot])?buttons[slot]:buttons.find(sameControl)
         ;(next||buttons[slot]||main).focus({preventScroll:true})
       }
     }
