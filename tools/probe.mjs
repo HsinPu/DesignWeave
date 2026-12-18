@@ -65,10 +65,11 @@ export async function probe(options,target,trial) {
     tasks.push(['redesign','幫我重構現有網站。先讓我比較三個手機版方向，桌面與出貨操作要保持原樣。'])
     tasks.push(['qa','做一次 Design QA，檢查文字對比、按鈕間距、手機排版和操作結果。只給報告，不改原站。'])
     tasks.push(['automatic','使用 DesignWeave 全自動重構網站'])
+    tasks.push(['auto-spec','使用 DesignWeave 寫 spec'])
     const recorded=[]
     for(const [expected,task] of trial?.inputs??tasks) for(const explicit of trial?.variants??[false,true]){
       const before=seen.length
-      const prompt=explicit&&expected==='automatic'?'$designweave 全自動重構網站':(explicit?'$designweave ':'')+task
+      const prompt=explicit&&expected==='auto-spec'?'$designweave 寫 spec':explicit&&expected==='automatic'?'$designweave 全自動重構網站':(explicit?'$designweave ':'')+task
       try {
         const command=run('codex',['exec','--ephemeral','--skip-git-repo-check','--sandbox','read-only',prompt],
           {...options,timeout:25000,windowsHide:true})

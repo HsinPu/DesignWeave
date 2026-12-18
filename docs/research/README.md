@@ -59,6 +59,8 @@
 
 [專題寫法與流程圖](18-spec-formats.md)比較流程、狀態與時序三種圖，並按決策、情境、架構、事件、資料、維運、遷移及衡量整理可逐步核對的例子。
 
+[全自動 Spec 安裝驗收與限制](20-auto-spec-evaluation.md)分列選案、實際撰寫、宿主辨識與文件品質。
+
 [單句寫規格的本機對照](19-auto-spec-baseline.md)記錄 1.83.0 的文字篩選、空文件、語意反例與同名網站入口。另見[全自動 Spec 規劃](../planning/auto-spec/index.html)、[架構](../planning/auto-spec/architecture.html)、[選案與修正](../planning/auto-spec/rules.html)及[分階段驗收](../planning/auto-spec/roadmap.html)。
 
 ## 如何解讀

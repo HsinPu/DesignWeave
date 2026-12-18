@@ -30,7 +30,7 @@
 <div class="meta"><span>02 / 04　AUTO SPEC</span><time datetime="2026-12-18">2026.12.18</time></div>
 <h1>規則如何變成圖表與 API 說明</h1>
 <p class="intro">從專案找出行為，讓需求、三種圖和驗收指向同一筆操作。以素材搜尋的過期游標為例，核對每個角色在什麼時候可以改變畫面。</p>
-<div class="status"><b>AS0–AS9 · 規劃中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a></div>
+<div class="status"><b>AS0–AS9 · 1.93.0</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a></div>
 </header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#pipeline">一份來源，兩種責任</a>
 <a href="#scope">先決定哪些資訊可以用</a>
@@ -54,14 +54,14 @@
 <table>
 <thead><tr><th scope="col">責任</th><th scope="col">輸入與產出</th><th scope="col">沿用或新增</th></tr></thead>
 <tbody>
-<tr><th scope="row">入口與範圍</th><td data-label="輸入與產出">助手保留原始請求、明確限制及目前目錄。輸出工作模式和已選目標，工具驗證可讀與可寫邊界。</td><td data-label="沿用或新增">擬在 <code>SKILL.md</code> 指向 <code>references/auto-spec.md</code>。保留原有<a href="../../../skills/designweave/references/spec.md">一般規格流程</a>。</td></tr>
+<tr><th scope="row">入口與範圍</th><td data-label="輸入與產出">助手保留原始請求、明確限制及目前目錄。輸出工作模式和已選目標，工具驗證可讀與可寫邊界。</td><td data-label="沿用或新增"><code>SKILL.md</code> 指向 <code>references/auto-spec.md</code>。保留原有<a href="../../../skills/designweave/references/spec.md">一般規格流程</a>。</td></tr>
 <tr><th scope="row">資料盤點</th><td data-label="輸入與產出">助手沿入口追到行為。工具核對每項事實描述的檔案、符號、摘要和來源版本，列出衝突與未讀範圍。</td><td data-label="沿用或新增">新增獨立的規格盤點。只取用原重構流程可共用的唯讀邏輯，不啟動改站或產品測試。</td></tr>
 <tr><th scope="row">選擇寫法</th><td data-label="輸入與產出">助手歸納閱讀任務，工具以固定訊號計算 16 案，再讓助手讀取入選的段落和缺口。</td><td data-label="沿用或新增">沿用 <a href="../../../skills/designweave/scripts/spec-gallery.mjs">版型清單</a>、<code>pattern</code> 與<a href="../../../skills/designweave/scripts/spec-writing-model.mjs">專題格式</a>。計分獨立於清單排序。</td></tr>
 <tr><th scope="row">撰寫與建置</th><td data-label="輸入與產出">助手以專案事實填寫規則，工具比對識別碼、編排狀態、產生視圖與匯出檔。</td><td data-label="沿用或新增">沿用 <a href="../../../skills/designweave/scripts/spec-model.mjs">來源驗證</a>、<a href="../../../skills/designweave/scripts/spec-project.mjs">建置與歷史</a>。新流程不維護第二套 HTML 產生器。</td></tr>
-<tr><th scope="row">複核與修正</th><td data-label="輸入與產出">工具重算關聯和版面。助手回查原始行為，提出局部修正或問題。兩者分開報告，再重新建置。</td><td data-label="沿用或新增">擬由 <code>scripts/auto-spec.mjs</code> 依序調度。只允許寫入候選文件，最後才檢查交付條件。</td></tr>
+<tr><th scope="row">複核與修正</th><td data-label="輸入與產出">工具重算關聯和版面。助手回查原始行為，提出局部修正或問題。兩者分開報告，再重新建置。</td><td data-label="沿用或新增">由 <code>scripts/auto-spec.mjs</code> 依序調度。只允許寫入候選文件，最後才檢查交付條件。</td></tr>
 </tbody>
 </table>
-<p class="note">以上新檔名均為提案。現行 <a href="../../../skills/designweave/scripts/spec.mjs">spec.mjs</a> 仍支援原有指令。新入口必須在只安裝精簡 Skill 的環境成立，不依賴 DesignWeave 原始碼庫、圖鑑 ZIP 或評分答案。</p>
+<p class="note">在已安裝的 Skill 目錄執行。現行 <a href="../../../skills/designweave/scripts/spec.mjs">spec.mjs</a> 仍支援原有指令。新入口必須在只安裝精簡 Skill 的環境成立，不依賴 DesignWeave 原始碼庫、圖鑑 ZIP 或評分答案。</p>
 </section>
 <section id="scope">
 <h2><span>02.2</span>先決定哪些資訊可以用</h2>
@@ -69,7 +69,7 @@
 <thead><tr><th scope="col">步驟</th><th scope="col">找到的依據</th><th scope="col">遇到例外時</th></tr></thead>
 <tbody>
 <tr><th scope="row">目標</th><td data-label="找到的依據">使用者指定的範圍優先，其次是當前子專案、既有規格的專案代號與唯一可辨識的入口。前後端若服務同一任務，保留同一份規格。</td><td data-label="遇到例外時">多個獨立入口且無法辨識目標時，只問一次範圍。若明說全部，分開建置並逐一報告。</td></tr>
-<tr><th scope="row">讀取</th><td data-label="找到的依據">先讀專案約定與既有規格，再沿路由、頁面、表單、驗證條件、狀態、服務呼叫、處理程式、型別與相關測試追查。資料庫只讀專案內模型與遷移定義。</td><td data-label="遇到例外時">首版以本機 HTML、JS、TS、JSX、TSX 和可解析的合約為主要測點。動態路由、外部服務及其他語言列出實際讀到的部分。未讀取的範圍不能報成不存在。</td></tr>
+<tr><th scope="row">讀取</th><td data-label="找到的依據">先讀專案約定與既有規格，再沿路由、頁面、表單、驗證條件、狀態、服務呼叫、處理程式、型別與相關測試追查。資料庫只讀專案內模型與遷移定義。</td><td data-label="遇到例外時">以本機 HTML、JS、TS、JSX、TSX 和可解析的合約為主要測點。Python 只讀原始文字及靜態路由線索，不匯入模組。動態路由、外部服務及其他語言列出實際讀到的部分。未讀取的範圍不能報成不存在。</td></tr>
 <tr><th scope="row">邊界</th><td data-label="找到的依據">限定已選專案內的明確文字來源。先排除依賴、建置品、舊輸出、金鑰、帳密、個資、環境檔與二進位檔。拒絕越界、連結跳轉與不安全目的地。</td><td data-label="遇到例外時">不啟動專案腳本，不連實際資料庫或 API，不上傳原始檔。將既有規格當作作者意圖另行核對，避免用生成文字證明自己。</td></tr>
 <tr><th scope="row">容量</th><td data-label="找到的依據">先清點符合條件的檔案。大專案沿使用者主要任務分批讀取，記錄已讀、略過、超限與原因。去除重複的產生檔及同源副本。</td><td data-label="遇到例外時">重要入口未讀完、解析失敗或缺少必要契約時只能交待確認稿。每個未知要對應具體問題和受影響章節。</td></tr>
 </tbody>
@@ -79,7 +79,7 @@
 </section>
 <section id="bundle">
 <h2><span>02.3</span>如何保存證據與文件</h2>
-<p>每次建立獨立工作目錄，放在分析範圍和可交付資料夾之外。以下是提議的中間檔。所有紀錄共用工作編號、來源摘要、規則版本及輸入摘要。交付頁只保留允許公開的說明。</p>
+<p>每次建立獨立工作目錄，放在分析範圍和可交付資料夾之外。以下是中間檔。所有紀錄共用工作編號、來源摘要、規則版本及輸入摘要。交付頁只保留允許公開的說明。</p>
 <table>
 <thead><tr><th scope="col">工作資料</th><th scope="col">必要欄位</th><th scope="col">重用條件</th></tr></thead>
 <tbody>
@@ -97,7 +97,7 @@
 <h2><span>02.4</span>同一個例外，三種圖怎麼連</h2>
 <p>以下取自 <a href="../../../skills/designweave/assets/spec-examples.json">SP-06 原始示例資料</a>的素材搜尋情境。<strong>FR-07</strong> 要求保留搜尋條件與可讀清單。快照滿 10 分鐘後再續頁，服務回 <strong>410 · CURSOR_EXPIRED</strong>。此時能清掉什麼，取決於剪輯師有沒有確認重查。</p>
 <fieldset class="switch diagram">
-<legend>同一個 410，從三個角度核對。下列為擬新增的圖解節選。</legend>
+<legend>同一個 410，從三個角度核對。下列為規則的圖解節選。</legend>
 <div class="choices">
 <label><input type="radio" id="diagram-process" name="diagram" value="process" aria-controls="diagram-panel-process" checked>流程圖</label>
 <label><input type="radio" id="diagram-state" name="diagram" value="state" aria-controls="diagram-panel-state">狀態圖</label>

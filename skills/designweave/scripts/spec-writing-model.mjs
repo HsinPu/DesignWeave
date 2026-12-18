@@ -103,7 +103,7 @@ export function validateWriting(s,ids,isId){
       prose(d,'consequences revisit',at)
     }
     if(d.type==='record'||d.type==='event'){
-      for(const f of list(d.fields,at+'.fields'))checkField(f,at+'.fields')
+      for(const f of list(d.fields,at+'.fields'))checkField(f,at+'.fields',false,false,3)
       const names=d.fields.map(f=>f.name)
       distinct(names,at+'.fields')
       if(d.type==='record'){

@@ -81,7 +81,13 @@ function adr(s,d){
 }
 
 function schemaRows(d){
-  return d.fields.flatMap(f=>[f,...(f.fields||[]).map(child=>({...child,name:f.name+'[].'+child.name}))]).map(f=>{
+  function flat(items,prefix=''){
+    return items.flatMap(f=>{
+      const name=prefix+f.name
+      return [{...f,name},...flat(f.fields||[],name+(f.type==='array'?'[].':'.'))]
+    })
+  }
+  return flat(d.fields).map(f=>{
     const rule=[f.min===undefined?'':'≥ '+f.min,f.max===undefined?'':'≤ '+f.max,
       f.options?f.options.map(v=>JSON.stringify(v)).join(' / '):''].filter(Boolean).join(' · ')
     return [code(f.name),code(f.type)+(f.nullable?' | null':'')+'<small>'+(f.required?'必要':'選填')+'</small>',

@@ -5,10 +5,15 @@ import {anchor,esc,empty,requirementLinks} from './spec-view.mjs'
 const media='application/json'
 const problem='application/problem+json'
 const bodyFields=c=>c.parameters.filter(p=>p.in==='body')
-export const exampleOf=items=>Object.fromEntries(items.map(f=>[f.name,f.fields?[exampleOf(f.fields)]:f.example]))
+export const exampleOf=items=>Object.fromEntries(items.map(f=>{
+  if(!f.fields||f.example===null)return [f.name,f.example]
+  const value=exampleOf(f.fields)
+  return [f.name,f.type==='array'?[value]:value]
+}))
 function fieldSchema(f){
   const schema={type:f.nullable?[f.type,'null']:f.type,description:f.rule}
   if(f.type==='array')schema.items=record(f.fields)
+  if(f.type==='object')return {...record(f.fields),...schema}
   if(f.min!==undefined)schema.minimum=f.min
   if(f.max!==undefined)schema.maximum=f.max
   if(f.options)schema.enum=f.nullable?[...f.options,null]:f.options
@@ -95,7 +100,7 @@ function fieldRows(items,prefix=''){
     return `<tr class="api-field"><th scope="row"><code>${esc(prefix+f.name)}</code>${f.in?'<small>'+f.in+'</small>':''}</th>
       <td><code>${f.type==='array'?'object[]':f.type}</code><small>${f.required?'必要':'選填'}</small></td>
       <td>${esc(f.rule)}${rule?'<code class="constraints">'+esc(rule)+'</code>':''}</td></tr>`+
-      (f.fields?fieldRows(f.fields,f.name+'[].'):'')
+      (f.fields?fieldRows(f.fields,prefix+f.name+(f.type==='array'?'[].':'.')):'')
   }).join('')
 }
 function fieldTable(items,name){

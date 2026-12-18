@@ -89,3 +89,21 @@ test('AS6 | real offline browser, keyboard, links, both themes, every width and 
     assert.ok(s.pages.every(p=>p.count>0))
   }
 })
+
+test('AS9 | catch a single nested field regression even if the public path and success status are intact',async t=>{
+  const c=await httpCase(t)
+  const opt={name:'badge',type:'object',nullable:true,required:true,rule:'未指派則為 null。',fields:[
+    {name:'alias',type:'string',required:true,example:'Cedar',rule:'顯示名稱'}]}
+  c.brief.operations[0].returns.push(opt)
+  const {doc}=compose(c.scope,c.brief)
+  const page=renderSpec(doc)
+  const pages={api:page['api.html'],index:page['index.html']}
+  assert.deepEqual(checkExports(doc,pages).issues,[])
+  const damaged=pages.api.replace(/(<script type="application\/json" data-openapi>)(.*?)(<\/script>)/s,(_,start,source,end)=>{
+    const data=JSON.parse(source)
+    data.paths['/items'].get.responses[200].content['application/json'].schema.properties.badge.required=[]
+    return start+JSON.stringify(data)+end
+  })
+  const result=checkExports(doc,{...pages,api:damaged})
+  assert.ok(result.issues.some(x=>x.target==='API-01/badge/alias/required'))
+})

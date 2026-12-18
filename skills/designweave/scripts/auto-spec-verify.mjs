@@ -28,10 +28,17 @@ export function checkExports(doc,pages){
       const api=spec[0]?.paths?.[op.path]?.[op.method.toLowerCase()]
       check(op.id+'/id',op.id,api?.operationId)
       const schema=api?.responses?.[op.contract.status]?.content?.['application/json']?.schema
-      for(const field of op.contract.returns){
-        check(op.id+'/'+field.name+'/required',field.required,schema?.required?.includes(field.name))
-        check(op.id+'/'+field.name+'/type',field.nullable?[field.type,'null']:field.type,schema?.properties?.[field.name]?.type)
+      function checkFields(fields,record,prefix){
+        for(const f of fields){
+          const path=prefix+'/'+f.name,child=record?.properties?.[f.name]
+          check(path+'/required',f.required,record?.required?.includes(f.name))
+          check(path+'/type',f.nullable?[f.type,'null']:f.type,child?.type)
+          if(f.fields)checkFields(f.fields,f.type==='array'?child?.items:child,path)
+        }
       }
+      checkFields(op.contract.returns,schema,op.id)
+      const body=op.contract.parameters.filter(p=>p.in==='body')
+      if(body.length)checkFields(body,api?.requestBody?.content?.['application/json']?.schema,op.id+'/body')
       for(const f of op.contract.failures){
         const value=api?.responses?.[f.status]?.content?.['application/problem+json']?.examples?.[f.code]?.value
         check(op.id+'/'+f.code,[f.status,f.code,f.recover],[value?.status,value?.code,value?.detail])
@@ -59,9 +66,9 @@ function readback(job,review,issues){
     issues.push(problem('readback','source-review','assistant comparison to original evidence','not performed',[],'unverified'))
     return 0
   }
-  publicData(review)
   fields(review,'input source checks','readback')
   ensure(review.input===job.scope.input&&review.source===(job.reviewSource||job.trace.source),'Readback belongs to a different source')
+  publicData(review.checks)
   ensure(Array.isArray(review.checks)&&new Set(review.checks.map(r=>r.id)).size===review.checks.length,'One review per acceptance')
   for(const r of review.checks){
     fields(r,'id verdict note','readback check')

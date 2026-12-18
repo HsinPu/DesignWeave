@@ -19,6 +19,7 @@
 <div class="toc"><b>本頁內容</b><a href="#baseline">先固定目前能重現的事實</a>
 <a href="#phases">AS0 至 AS9 的開發順序</a>
 <a href="#faults">拿哪些故障來驗證</a>
+<a href="#results">1.93.0 安裝驗收</a>
 <a href="#trials">一句話真的能啟動嗎</a>
 <a href="#handoff">何時可以對使用者說已完成</a></div>
 <a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
@@ -28,16 +29,17 @@
 <div class="meta"><span>04 / 04　AUTO SPEC</span><time datetime="2026-12-18">2026.12.18</time></div>
 <h1>從單句入口到交付驗收</h1>
 <p class="intro">分十個階段開發。先證明會選對、會找錯，再證明能修好並保護原稿。最後用未看過的專案，單獨評估一句話是否能走完全程。</p>
-<div class="status"><b>AS0–AS9 · 規劃中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a></div>
+<div class="status"><b>AS0–AS9 · 1.93.0</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a></div>
 </header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#baseline">先固定目前能重現的事實</a>
 <a href="#phases">AS0 至 AS9 的開發順序</a>
 <a href="#faults">拿哪些故障來驗證</a>
+<a href="#results">1.93.0 安裝驗收</a>
 <a href="#trials">一句話真的能啟動嗎</a>
 <a href="#handoff">何時可以對使用者說已完成</a></nav></details>
 <section id="baseline">
 <h2><span>04.1</span>先固定目前能重現的事實</h2>
-<p>基準為 <code>1.83.0 · 29e55d9</code>。以 Node.js 24.15.0 在獨立副本測試。<a href="../../research/19-auto-spec-baseline.md">本機對照與重現步驟</a>列出方法和限制。這些數字描述現有工具，以下 AS0 至 AS9 均未開始。</p>
+<p>基準為 <code>1.83.0 · 29e55d9</code>。以 Node.js 24.15.0 在獨立副本測試。<a href="../../research/19-auto-spec-baseline.md">本機對照與重現步驟</a>列出方法和限制。以下是開發前的對照。1.93.0 的結果請看<a href="#results">安裝驗收</a>。</p>
 <table>
 <thead><tr><th scope="col">已確認的情況</th><th scope="col">目前能知道什麼</th><th scope="col">下一階段要多證明什麼</th></tr></thead>
 <tbody>
@@ -95,10 +97,26 @@
 </table>
 <p>每一種故障都配一份相同條件的正確檔。先看故障能否被辨認，再看自動修正有沒有改到別處。不得拿同一份故障輸出覆蓋原始答案。</p>
 </section>
+<section id="results">
+<h2><span>04.4</span>1.93.0 安裝驗收</h2>
+<p><a href="../../../skills/designweave/references/auto-spec.md">單句工作流程</a>由已載入的助手歸納專案事實。工具比對 16 案、建置八章、檢查與修正，再從交付位置驗證。缺來源、未知分支、未完成的瀏覽器檢查和已有人編輯的內容都會阻止自動取代。</p>
+<p><strong>兩種入口都未達到完整驗收門檻。</strong>這些助手知道安裝位置。Codex CLI 的首則請求只有明示名稱時包含 Skill 正文。首次載入、選案分數與文件內容要分開判讀。</p>
+<table>
+<thead><tr><th scope="col">獨立試用</th><th scope="col">符合預期</th><th scope="col">如何解讀</th></tr></thead>
+<tbody>
+<tr><th scope="row">已確認訊號的選案</th><td data-label="符合預期"><strong>32/32</strong></td><td data-label="如何解讀">16 類各兩題。反轉輸入後排序相同。此處未測從程式自行歸納條件。</td></tr>
+<tr><th scope="row">使用 DesignWeave 寫 spec</th><td data-label="符合預期"><strong data-arm="natural">9/18</strong></td><td data-label="如何解讀">12 次應交付中，5 次寫入、3 次通過內容複核。另 6/6 次按預期保留草稿或詢問範圍。</td></tr>
+<tr><th scope="row"><code>$designweave 寫 spec</code></th><td data-label="符合預期"><strong data-arm="explicit">11/18</strong></td><td data-label="如何解讀">12 次應交付中，7 次寫入、5 次通過內容複核。另 6/6 次按預期保留草稿或詢問範圍。</td></tr>
+<tr><th scope="row">非啟動請求</th><td data-label="符合預期"><strong data-arm="negative">12/12</strong></td><td data-label="如何解讀">詢問、引文、否定、翻譯、唯讀和只討論改版。每種兩題。</td></tr>
+</tbody>
+</table>
+<p>文字契約、事件的先後與重試、條件分支都需要對照來源複查。瀏覽器檢查過關仍可能漏掉一個方向的操作。遇到未驗事項請先看私人候選與缺口。產品測試另計。</p>
+<p>各組成績與限制見<a href="../../research/20-auto-spec-evaluation.md">驗收記錄</a>。手動規格工具的初始版型仍是 SP-07。</p>
+</section>
 <section id="trials">
-<h2><span>04.4</span>一句話真的能啟動嗎</h2>
+<h2><span>04.5</span>一句話真的能啟動嗎</h2>
 <blockquote>使用 DesignWeave 寫 spec</blockquote>
-<p>將精簡 Skill 安裝在未看過的獨立專案，從上述原句開始。自然語句組不補任何案例、章節或第二句提示。每次使用全新對話與乾淨副本。以下全為<strong>擬議驗收條件</strong>，尚無成功率資料。</p>
+<p>將精簡 Skill 安裝在未看過的獨立專案，從上述原句開始。自然語句組不補任何案例、章節或第二句提示。每次使用全新對話與乾淨副本。下面列出<strong>事前凍結的驗收條件</strong>，各項結果請分開判讀。</p>
 <table>
 <thead><tr><th scope="col">分開記錄</th><th scope="col">試驗設計</th><th scope="col">建議通過條件</th></tr></thead>
 <tbody>
@@ -113,7 +131,7 @@
 <p>對每個助手環境分列安裝發現、Skill 載入、工具執行、選案、產生、檢查、修正和最終結果。附版本、輸入摘要、時長、失敗原因及未測限制。壓縮檔重建、固定回應或指令重播都不能代替助手實際撰寫試用。</p>
 </section>
 <section id="handoff">
-<h2><span>04.5</span>何時可以對使用者說已完成</h2>
+<h2><span>04.6</span>何時可以對使用者說已完成</h2>
 <p>交付摘要先列可以開啟的文件位置、寫入或保留狀態，再列版型及原因、適用圖表、端點、涵蓋分母、修正輪數、未決事項與產品測試狀態。以下為格式示意。</p>
 <div class="handoff"><strong>候選草稿　·　保留原稿</strong>
 <p>選用 SP-05 狀態流程。已核對退回與取消，尚缺保留時間的共同依據。流程圖和狀態圖可閱讀，時序圖的逾時分支仍待確認。</p>

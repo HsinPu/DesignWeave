@@ -13,7 +13,32 @@ node .agents/skills/designweave/scripts/auto-spec.mjs intent '使用 DesignWeave
 - 先看完整語意，詢問、引用、翻譯、否定、唯讀、只規劃、只比較及其他模式不啟動。工具只做保守分流，遇到語意與判定不符時遵守較窄權限。
 - 明示只要某章、API、單張圖、Markdown 或範例，依[一般規格指南](spec.md)只交所需內容。限定業務範圍、語言、版型、不要的專題都要保留。
 - 新建預設 `docs/spec/`。一般請求無權取代已有文件。明確更新才可預覽差異並進入受控更新。混合任務分別核對權限。
+- 整個流程內，產品檔和 README、AGENTS、MEMORY、DESIGN 等維護文件均保持原樣。不得把新寫的說明當作產品依據。如另有明示的維護工作，請分開處理並重新盤點。檔案分類 `maintenance` 只比對變動，不能作為行為依據。
 - 文件工作不准改動產品、執行專案腳本、連線服務、認定產品測試通過、提交 Git 或發布。沒有入口和產品需求才問最少的範圍問題。
+
+## 一次指令的工作順序
+
+使用者只要說一句話。下面的命令、資料整理和複讀全部由你完成。除非要求局部內容，目標是交付能開啟的八章 HTML。不要請使用者填 JSON、選 SP 編號或代跑指令。
+
+1. 用 `intent` 和 `scan` 確認權限與專案，先讀可定位的原始資料。現況、操作條件、角色、狀態、訊息、契約、例外和驗收都要盤點。多個無法區分的獨立站點才請使用者指定。
+2. 有可寫的任務才執行 `doctor .` 試啟動隔離瀏覽器。若啟動失敗（退出碼 2），先區分缺少瀏覽器或啟動受限。受限時透過宿主正常核准流程（例如 Codex 的 `require_escalated`），說明要以隔離設定檔在本機驗證離線文件，用同一個 `doctor .` 重試。核准後，`finish` 如需啟動瀏覽器也要按相同流程取得權限。不要關閉安全保護或登入網站。仍不可用就產生私人草稿，明列未驗項。
+3. 讀[撰寫資料](auto-spec-brief.md)和[選案表](auto-spec-signals.md)。自行建立全新的私人目錄，與專案並列。在裡面寫 `brief.json`。只把會影響本次行為和契約的未決問題放入 `questions`。不要因未跑產品實測、缺少部署資訊或未指定未來需求而新增問題。先按事實寫好對應的 `writing`（適用時），再用 `select` 選案，讀取入選的 pattern。不要把既有網站內容硬塞進不合適的案例。
+4. 用 `preflight` 做一次唯讀的撰寫檢查，對照原始資料補齊有依據的漏項，例如未對應的按鈕、缺少的 region 或例外。保留缺乏來源的問題和衝突，不得為了消除警告而刪減範圍。這一步不做驗收。固定資料後執行 `draft`。打開候選的 `data/spec.json` 和 `trace.json`，逐項回查來源，寫 `WORK/readback.json`。再執行 `finish`，它會做全份檢查、最多三輪修正及交付。`review` 和 `repair` 是分步診斷選項，通常不需另跑。
+5. 讀 `delivery.json` 與 `final-review.json`。報告實際狀態和可閱讀路徑，不把暫存候選誤報為正式文件。工具遇到錯誤必須先查明原因，不能跳過檢查後自行複製。
+
+以下命令以專案根目錄為工作位置。換成這次的全新私人路徑和完整原句。Windows PowerShell 可用單引號保留 `$designweave`。工作資料只保留必要的去識別內容。
+
+```sh
+node .agents/skills/designweave/scripts/auto-spec.mjs scan . '使用 DesignWeave 寫 spec'
+node .agents/skills/designweave/scripts/auto-spec.mjs doctor .
+# 依來源撰寫 ../spec-private/brief.json
+node .agents/skills/designweave/scripts/auto-spec.mjs select . '使用 DesignWeave 寫 spec' ../spec-private/brief.json
+node .agents/skills/designweave/scripts/auto-spec.mjs preflight . '使用 DesignWeave 寫 spec' ../spec-private/brief.json
+# 核對提示，接著固定這份撰寫資料
+node .agents/skills/designweave/scripts/auto-spec.mjs draft . '使用 DesignWeave 寫 spec' ../spec-private/brief.json ../spec-private/run
+# 逐條回查後寫 ../spec-private/run/readback.json
+node .agents/skills/designweave/scripts/auto-spec.mjs finish . '使用 DesignWeave 寫 spec' ../spec-private/brief.json ../spec-private/run
+```
 
 ## 確認同一個專案
 
@@ -21,7 +46,8 @@ node .agents/skills/designweave/scripts/auto-spec.mjs intent '使用 DesignWeave
 
 - `choose-entry` 才問要記錄哪一個獨立專案。明說全部時逐個縮到對應子專案，共用修正額度。`need-requirements` 且沒有產品需求時先問產品或入口。不要建立空白文件。
 - 沿入口讀畫面、操作、狀態、服務、模型和測試，將目前行為、使用者要求、提案和待確認分開。只讀列出的必要來源，提示行號是線索。動態呼叫要追查，發送端不能證明服務保證。測試程式只證明有這項預期。
-- 每項事實記錄識別碼、相對來源、行號、陳述、條件與效果。同一條件下互相矛盾的現況記相同 subject 和不同 value。不要默默替作者選答案。
+- 每項事實記錄識別碼、相對來源、行號、陳述、條件與效果。同一條件下互相矛盾的現況記相同 subject 和不同 value。不要默默替作者選答案。驗收範圍外的延伸建議放 exclusions 或最後說明，避免把無關事項當成規格缺口。
+- 工具對 Python 只作 UTF-8 原始碼盤點，不會匯入或執行。確認裝飾器、路由前綴、服務角色、呼叫端、樣本和錯誤實作。`source` 只證明查到該檔案，服務方法與路徑須另有可核實的定義。動態位置應追查原始碼並標記實際符號，無法靜態確認就保留問題。`cases.json` 和 `scenarios.json` 視為預期。
 - 檔案上限 512 KiB，合計 8 MiB、1,500 份。略過的未知語言、無法確認的動態操作和超限要列為缺口。檔案不要複製進工作紀錄。
 
 ## 選案
@@ -41,6 +67,13 @@ node .agents/skills/designweave/scripts/auto-spec.mjs intent '使用 DesignWeave
 ## 逐條回查與修正
 
 讀完原始證據與候選再寫 `WORK/readback.json`。其中 `input` 和 `source` 由首次 draft 的輸出取得，checks 要涵蓋所有 AC。逐條回查原始行段、先後次序、未送出與空值、角色、條件、失敗及復原。`match` 代表來源支持這項預期。證據不足用 `unknown`，同一現況互斥用 `conflict`。不得整批宣告成功。
+
+送出複讀結果前，再從原始需求反向檢查，避免只驗證候選已寫的部分。
+
+- 拆開每個條件和結果，逐一找適用的驗收編號。比較首次操作、重複操作、已有選取後的切換、空值，以及輸入改變時每個條件是否仍成立。不能把必然發生的動作縮限成某一個分支。
+- 把流程與時序圖每一步的發送方、接收方、發生先後、重送及終止條件，逐一對照來源。抽查一組正常資料、一組例外，從原始值一路追到畫面、狀態、欄位與下載內容。
+- 同一個事件與衍生事件的識別、關聯、因果欄位必須按契約核對。逐一比對欄位、範例值與投遞紀錄，確認方向、先後、重試所有者及確認時機。
+- 若必要路徑、巢狀欄位或反例不完整，即使其餘條件符合也必須標記受影響的驗收為 `unknown` 或 `conflict`，記下漏項並保留草稿。複讀 note 要含對應證據和檢查到的結果。
 
 ```json
 {"input":"盤點識別","source":"初稿識別","checks":[{"id":"AC-01","verdict":"match","note":"E1 的原生啟用條件和詳情可見狀態相符。"}]}

@@ -23,7 +23,7 @@ const identifiers=(refs,allowed,at)=>{
   for(const id of refs)ensure(allowed.has(id),at+' unknown reference '+id)
 }
 
-export function checkField(row,at,input=false,nested=false){
+export function checkField(row,at,input=false,nested=false,containers=0){
   fields(row,'name type required rule example nullable options min max fields'+(input?' in':''),at)
   const {type,example:v,name}=row
   ensure(typeof name==='string'&&/^[A-Za-z_][A-Za-z0-9_-]{0,63}$/.test(name)&&
@@ -32,13 +32,17 @@ export function checkField(row,at,input=false,nested=false){
     ensure(['path','query','header','body'].includes(row.in),at+' invalid parameter location')
     if(row.in==='header')ensure(!['authorization','content-type','accept','host','content-length'].includes(name.toLowerCase()),at+' reserved header')
     if(row.in==='path')ensure(row.required,at+' path parameters must be required')
-    if(row.in!=='body')ensure(type!=='array'&&!row.nullable&&!(typeof v==='string'&&/[\r\n]/.test(v)),at+' invalid parameter value')
+    if(row.in!=='body')ensure(type!=='array'&&type!=='object'&&!row.nullable&&!(typeof v==='string'&&/[\r\n]/.test(v)),at+' invalid parameter value')
   }
   ensure(typeof row.required==='boolean'&&(row.nullable===undefined||typeof row.nullable==='boolean'),at+' required/nullable must be boolean')
   text(row.rule,at+'.rule',600)
-  if(type==='array'){
-    ensure(!nested&&['example','options','min','max'].every(k=>!(k in row)),at+' expected one object collection')
-    for(const field of array(row.fields,32,at+'.fields'))checkField(field,at+'.fields',false,true)
+  if(type==='array'||type==='object'){
+    // The HTTP and writing models opt into the same bounded depth. Standalone
+    // checks keep the original one-level object collection by default.
+    ensure(containers>0||!nested&&type==='array',at+' unsupported object depth')
+    ensure(['options','min','max'].every(k=>!(k in row))&&
+      (!('example' in row)||containers>0&&row.nullable&&v===null),at+' expected fields or a nullable null example')
+    for(const field of array(row.fields,32,at+'.fields'))checkField(field,at+'.fields',false,true,containers-1)
     unique(row.fields.map(f=>f.name),at+'.fields')
     return
   }
@@ -69,14 +73,14 @@ function operation(a,requirements){
   identifiers(c.requirements,requirements,at)
   const paths=new Set([...a.path.matchAll(/\{([^}]+)\}/g)].map(m=>m[1]))
   for(const p of array(c.parameters,72,at+'.parameters',0)){
-    checkField(p,at+'.parameters',true)
+    checkField(p,at+'.parameters',true,false,3)
     if(p.in==='path')ensure(paths.delete(p.name)&&!['','.','..'].includes(p.example)&&
       String(p.example).isWellFormed(),at+' unexpected path field')
     if(p.in==='body')ensure(['POST','PUT','PATCH'].includes(a.method),at+' body not supported on this method')
   }
   ensure(!paths.size,at+' missing path parameter')
   unique(c.parameters.map(p=>p.in+':'+(p.in==='header'?p.name.toLowerCase():p.name)),at+'.parameters')
-  for(const p of array(c.returns,72,at+'.returns'))checkField(p,at+'.returns')
+  for(const p of array(c.returns,72,at+'.returns'))checkField(p,at+'.returns',false,false,3)
   unique(c.returns.map(p=>p.name),at+'.returns')
   for(const f of array(c.failures,32,at+'.failures')){
     fields(f,'status code when recover',at+'.failure')

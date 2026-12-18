@@ -127,7 +127,7 @@ export function audit(job,doc){
   const categories={api:doc.api.length,screens:doc.screens.length,process:doc.flows.some(f=>f.process),
     state:doc.flows.some(f=>f.diagram),sequence:doc.flows.some(f=>f.sequence)}
   for(const [kind,present] of Object.entries(categories)){
-    const excluded=trace.limits.find(x=>x.kind===kind)
+    const excluded=trace.limits.find(x=>!x.flow&&x.kind===kind)
     const signal=kind==='api'&&trace.findings.some(r=>!r.outside&&['http','caller','unresolved-request'].includes(r.kind))||
       kind==='sequence'&&!!(expected.api.length||expected.writing?.some(w=>w.type==='event'))||
       ['state','process'].includes(kind)&&!!expected.flows.length
@@ -137,7 +137,7 @@ export function audit(job,doc){
   for(const flow of expected.flows){
     const candidate=find(doc.flows,flow.id)
     for(const [k,prop] of [['process','process'],['state','diagram'],['sequence','sequence']]){
-      if(k==='sequence'&&!flow.sequence&&trace.limits.some(r=>r.kind==='sequence'))continue
+      if(k==='sequence'&&!flow.sequence&&trace.limits.some(r=>r.kind==='sequence'&&(!r.flow||r.flow===flow.id)))continue
       check('diagrams',flow[prop]&&same(candidate?.[prop],flow[prop]),'missing-or-changed-view',flow.id+'/'+k,'matches traced transitions',candidate?.[prop])
     }
     check('transitions',same(candidate?.steps,flow.steps),'transitions-changed',flow.id,'all actions and results',candidate?.steps?.length)
@@ -151,5 +151,5 @@ export function audit(job,doc){
       transition?.requirements?.some(r=>a.requirements.includes(r)),'cross-view',link.flow+'/'+(link.branch||link.node),link.check,actual?.refs,[link.check])
   }
   for(const t of trace.topics)check('topics',same(find(doc.writing,t.id),find(expected.writing,t.id)),'topic',t.id,t.layout,null,t.checks)
-  return {issues,counts,notApplicable:trace.limits.map(l=>({kind:l.kind,reason:l.reason,facts:l.facts}))}
+  return {issues,counts,notApplicable:trace.limits.map(({label,...limit})=>limit)}
 }

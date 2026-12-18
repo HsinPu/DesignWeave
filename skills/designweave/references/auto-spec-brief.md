@@ -52,7 +52,14 @@
 ```
 
 - 開始為 P01，第一個動作是 P02。例外動作附 `branch: {"question":"仍可用？","pass":"有效","fail":"失效","returnTo":"P02"}`，決定與例外共享編號，如 P03、B03。終止時省略 returnTo。節點標題至多 16 字，通過與失敗標籤各 6 字。返回路徑上的額外轉移加 `recoveryOf: "B03"` 並使用同一個 check，避免誤列為主線。只返回較早的非判斷動作，並核對使用者有無確認、參數及更新時點。
-- 跨參與者時，對每個動作附 `messages: [{"from":"介面","to":"服務","kind":"call","label":"傳送條件"}]`。回應用 reply，例外用 exception。非該 API 的訊息加 `"wire":false`。每張圖最多 6 個角色、36 個訊息、16 個流程主節點，狀態名稱上限 20 字。狀態圖自動排列，過大則沿可獨立理解的任務拆分。沒有訊息要附不適用理由。
+- 跨參與者時，對每個動作附 `messages: [{"from":"介面","to":"服務","kind":"call","label":"傳送條件"}]`。回應用 reply，例外用 exception。非該 API 的訊息加 `"wire":false`。每張圖最多 6 個角色、36 個訊息、16 個流程主節點，狀態名稱上限 20 字。狀態圖自動排列。沒有顯式分支的平行捷徑和第三條同對狀態轉移會自動另起流程。自我迴圈、複雜分支或過大圖表要改按可獨立理解的任務拆分，保留實際狀態與先後條件。沒有訊息要附不適用理由。
 - 以 `operations` 從已核對的服務或契約事實產生 API。`facts` 至少一筆有 `attributes.method` 和 `attributes.path`。成功與錯誤的 checks 都需填 `api`，錯誤另填業務代碼 `error`。各錯誤依端點及代碼配對。相同狀態可有不同處置。
-- 每個 operation 需要 `id title facts auth access retry status parameters returns failures`。`failures` 為 `[{"status":410,"check":"AC-07"}]`。`auth` 僅支援 `none` 或 `bearer`，`status` 為 200、201、202 的 JSON。每欄 `{name,type,required,rule,example}`，參數另加 `in`（path、query、header、body）。`type` 可為 string、integer、number、boolean，物件陣列用 array 並用 `fields` 取代 example。獨立處理 `required` 和 `nullable`。範例須去識別。
-- 先核對實際錯誤格式與可匯出範圍。結構化錯誤匯出使用 problem+json 示意。無法表達的串流、錯誤格式、204 或不同認證，改用 `api: [{id,title,method,path,request,response,errors}]` 保留文字與未驗範圍，勿與 operations 混用。只有發送端時列待確認，尚未核實路徑不得建立端點。
+- 每個 operation 需要 `id title facts auth access retry status parameters returns failures`。`failures` 為 `[{"status":410,"check":"AC-07"}]`。`auth` 僅支援 `none` 或 `bearer`，`status` 為 200、201、202 的 JSON。每欄 `{name,type,required,rule,example}`，參數另加 `in`（path、query、header、body）。`type` 可為 string、integer、number、boolean，HTTP 本文的巢狀物件用 `object`，物件陣列用 `array`。兩者改用 `fields` 描述子欄位，可組合至三層。預設用子欄位產生示例。只有 nullable 的容器可另明示 `example: null`。獨立處理 `required` 和 `nullable`。範例須去識別。
+- 先核對實際錯誤格式與可匯出範圍。結構化錯誤匯出使用 problem+json 示意。無法表達的串流、錯誤格式、204 或不同認證，改用 `api: [{id,title,method,path,request,response,errors}]` 保留文字與未驗範圍。同一端點只能寫一次。其他有完整結構的端點仍可用 operations。文字端點若已有錯誤代碼，保留在對應的 check.error，工具會把代碼列入可讀內容和待核對清單。沒有來源的代碼不要新增。匯出只含已建模的端點，整份保留為草稿。只有發送端時列待確認，尚未核實路徑不得建立端點。
+
+## 建置前的核對
+
+- 用 `scan` 的 `input` 和目前檔名。AGENTS.md 和 MEMORY.md 保留用於偵測變動，不能引為產品事實。每行 http、caller、interaction、exception、message 等提示，需落在某個 `facts[]` 的 line 至 end 內，或逐項記於有理由的 outside。事實都要有需求及驗收。單筆事實只有一條驗收時，若填 effect，必須逐字等於 then。action 和 retain 使用能在該例 given、when、then 找到的短語。測試檔只作預期依據。
+- 原始檔含義不明時列 questions。未執行產品測試、沒有指定視覺偏好或專案沒有遠端服務等，本身不構成文件缺陷。已知不適用時列明依據。不要為了過關而猜測。
+- 端點或事件需要對應訊息，HTTP 錯誤要有帶相同 API 和 error 的 check 與 move。外部參與者的實際訊息可用 messages。整份只有前端內部切換時使用 `notApplicable.sequence`。混合產品若有部分流程不涉及傳訊，可以逐一在該 journey 寫 `noSequence: {facts:["E2"],reason:"此操作只變更本機選取狀態"}`。依據須來自該流程的驗收。含 API、訊息的流程不可排除。純服務專案可以明列畫面不適用，仍要有業務路徑、條件、狀態轉移及可觀察的結果。
+- 事件、維運等 SP-09 至 SP-16 先讀[專題格式](spec-writing.md)。將專題資料寫入 writing，每一列都有 refs 連到驗收。專題與主要規格的識別碼不得重複。為每個畫面至少指定一條帶 screen 和 region 的需求。事件訊息和資料字典的 `fields` 同樣支援三層 `object` 與 `array`。欄位示例要能對上實際的投遞順序、去重範圍與因果關係。事件的每次投遞要有 eventId、revision、result、reason、refs。維運的 target 是百分比，total 和 bad 是來源提供的樣本，沒有數字不能捏造。

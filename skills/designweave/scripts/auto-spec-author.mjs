@@ -87,13 +87,22 @@ export function compose(scope,brief,previous){
   ensure(scope.status==='ready'||scope.status==='need-requirements'&&brief.facts?.length&&
     brief.facts.every(f=>f.source==='@request'&&f.type==='request'),'Clarify the intended project before generation')
   ensure(brief.input===scope.input,'Scope changed. Reinspect the project and request.')
-  publicData(brief)
+  // The verified digest never enters the public document. Its final digits may
+  // look like a phone number. Continue inspecting every authored value.
+  const {input,...authored}=brief
+  publicData(authored)
   fields(brief,'input id title version summary owner theme goals audience exclusions questions milestones architecture screens entities api rules writing extras notApplicable facts outside flows journeys operations','brief')
   const bound=bindFacts(scope,brief.facts)
   const {facts,conflicts}=bound
   const {requirements,acceptance,links}=collect(brief.rules,facts)
   const views=compileViews(brief,acceptance,facts)
   const limits=limitations(brief.notApplicable,facts)
+  for(const {flow,decision,checks} of views.local){
+    const [item]=limitations({sequence:decision},facts)
+    ensure(item.facts.every(id=>links.some(l=>checks.includes(l.check)&&l.facts.includes(id))),
+      flow+' needs evidence from its own checks')
+    limits.push({...item,flow,label:flow+' · '+item.label})
+  }
   const findings=observations(scope,facts,brief.outside)
   const topics=supportedTopics(brief.writing,acceptance)
   const selection=rank(bound,{action:scope.action,previous:previous?.layout,topics,extras:brief.extras})
@@ -137,7 +146,7 @@ export function compose(scope,brief,previous){
     const operations=acceptance.filter(a=>checks.includes(a.id)&&a.api).map(a=>({id:a.api,error:a.error||null}))
     return {id:f.id,rules,checks,screens,operations}
   })
-  const trace={items,views:views.links,findings,links,limits,omitted,source:digest(s),
+  const trace={items,views:views.links,findings,links,limits,omitted,source:digest(s),textOnly:views.textOnly,
     topics:(s.writing||[]).map(w=>({id:w.id,layout:formats[w.type][0],checks:w.refs}))}
   return {doc:s,bound,selection,trace}
 }

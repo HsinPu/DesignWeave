@@ -7,6 +7,7 @@ import {createProject,checkProject,compare} from './spec-project.mjs'
 import {inventory,projectPath,local,within,policy} from './auto-spec-scope.mjs'
 import {prior} from './auto-spec-target.mjs'
 import {compose} from './auto-spec-author.mjs'
+import {audit} from './auto-spec-audit.mjs'
 
 const installed=fileURLToPath(new URL('../',import.meta.url))
 export async function privatePath(root,input){
@@ -19,18 +20,30 @@ export function envelope(session,payload){
   const {run,input,hash,briefHash,requestId}=session
   return {policy,run,input,hash,briefHash,requestId,...payload}
 }
-export async function prepare(project,request,file,out,entry,share){
+async function collect(project,request,file,entry){
   const scope=await inventory(project,request,entry)
   if(!['ready','need-requirements'].includes(scope.status))return {status:scope.status,entries:scope.entries,mode:scope.mode}
   const root=await projectPath(project)
-  const path=await privatePath(root,out)
   const inputFile=local(file)
   ensure(!within(root,inputFile)&&!within(installed,inputFile),'Keep the private brief outside the project and Skill')
   const brief=await readJSON(inputFile,2*1024*1024)
   const before=await prior(root)
   const same=before.data&&brief.id===before.data.id
   const result=compose(scope,brief,same?before.data:undefined)
-  const {doc,bound,selection,trace}=result
+  return {root,scope,before,brief,same,...result}
+}
+// Authoring feedback only. No acceptance, candidate, repair budget or writes.
+export async function preflight(project,request,file,entry){
+  const job=await collect(project,request,file,entry)
+  if(!job.doc)return job
+  const {issues,counts,notApplicable}=audit(job,job.doc)
+  return {status:'preflight',layout:job.doc.layout,counts,notApplicable,issues,checked:false,applied:false}
+}
+export async function prepare(project,request,file,out,entry,share){
+  const result=await collect(project,request,file,entry)
+  if(!result.doc)return result
+  const {root,scope,before,brief,same,doc,bound,selection,trace}=result
+  const path=await privatePath(root,out)
   const owner=share?await directory(await privatePath(root,share)):undefined
   const ledger=owner?await readJSON(join(owner,'request.json')):{requestId:randomUUID(),request:sha(request)}
   ensure(ledger.request===sha(request),'Only share a budget across the same request')

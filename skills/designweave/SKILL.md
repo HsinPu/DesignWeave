@@ -3,7 +3,7 @@ name: designweave
 description: "Run Design QA. Use DesignWeave for full automatic website redesign (使用 DesignWeave 全自動重構網站). Design, implement, repair, or review web interfaces, responsive layouts, UI accessibility and project design systems. Redesign existing sites with side-by-side previews, staged edits, regression checks and rollback. Use DesignWeave for automatic web specs (使用 DesignWeave 寫 spec). Write or update offline HTML web specs, PRDs, UI annotations, flowcharts, API and event contracts, decision records, runbooks and acceptance tracking. Find and compare color palettes, check contrast, or export light and dark theme tokens on request. 適用於既有網站重構、改版提案、前端設計、網頁規格書、畫面標註、流程圖、需求與驗收追蹤、配色查詢、品牌色與明暗主題、手機排版修復、設計品質檢查、介面審查與 DESIGN.md 整理。Skip translation-only tasks and backend-only changes."
 license: MIT
 metadata:
-  version: "1.92.0"
+  version: "1.93.0"
 ---
 
 # DesignWeave
@@ -14,7 +14,7 @@ metadata:
 
 只讀此次模式的參考文件。整理已確認的規則時可依設計文件指南使用 [design.mjs](scripts/design.mjs)。
 
-- **[全自動 Spec](references/auto-spec.md)**　直接要求「使用 DesignWeave 寫 spec」或「$designweave 寫 spec」時優先讀這份指南。保留完整限制，依 [auto-spec.mjs](scripts/auto-spec.mjs) 分流。只詢問、引用、否定、翻譯、唯讀、局部輸出或只重構時不啟動整套文件寫入。
+- **[全自動 Spec](references/auto-spec.md)**　直接要求「使用 DesignWeave 寫 spec」或「$designweave 寫 spec」時優先讀這份指南。保留完整限制，由你依 [auto-spec.mjs](scripts/auto-spec.mjs) 完成盤點、選案、撰寫、逐條複讀、修正及受控交付。只詢問、引用、否定、翻譯、唯讀、局部輸出或只重構時不啟動整套文件寫入。專案內只授權交付 `docs/spec/`。不要順手建立或改寫 README、AGENTS、MEMORY、DESIGN 等維護文件。
 - **[網頁規格書](references/spec.md)**　寫 Spec、PRD、畫面或元件規格、操作流程、驗收追蹤時，用 [spec.mjs](scripts/spec.mjs) 把專案需求整理成可離線開啟的 HTML。依閱讀任務選版型，預設 SP-07。用 `pattern SP-xx` 查一份相近示例，按[寫法指南](references/spec-writing.md)取用決策表、情境、事件、資料、維運、遷移或衡量等段落。依專案證據畫出含例外與返回路徑的流程圖，另列狀態、服務時序、API 欄位、復原和可量測的驗收門檻。未知部分列為待確認。只有文件需求時保留產品程式。只要求解說或比較時維持唯讀。
 - **[建立](references/create.md)**　依受眾、內容和主要任務決定資訊層級、字體、色彩與操作狀態。從真實內容出發，讓手機和桌面都能完成核心流程。
 - **[全自動重構](references/auto-redesign.md)**　使用者直接要求「使用 DesignWeave 全自動重構網站」時優先依本分流。只檢查、僅預覽、等我選、否定、引用或討論功能不授權套用。

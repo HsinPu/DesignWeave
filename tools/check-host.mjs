@@ -75,6 +75,12 @@ try {
   }
   await discover(target,true)
   const requests=await probe(options,target)
+  const specProbes=requests.filter(r=>r.expected==='auto-spec')
+  assert.deepEqual(specProbes.map(r=>r.prompt),['使用 DesignWeave 寫 spec','$designweave 寫 spec'])
+  const autoSpec=(...args)=>JSON.parse(execFileSync(process.execPath,[join(target,'scripts','auto-spec.mjs'),...args],{...options,encoding:'utf8'}))
+  for(const trial of specProbes)assert.equal(autoSpec('intent',trial.prompt).entry,trial.explicit?'explicit':'natural')
+  assert.equal(autoSpec('intent','「使用 DesignWeave 寫 spec」是什麼意思？').activate,false)
+  console.log('Installed automatic spec routing and first-request discovery:',specProbes.map(s=>[s.prompt,s.bodyLoaded]))
   const automatic=requests.filter(r=>r.expected==='automatic')
   assert.equal(automatic.length,2)
   assert.ok(automatic.some(r=>r.task==='使用 DesignWeave 全自動重構網站'&&!r.explicit))

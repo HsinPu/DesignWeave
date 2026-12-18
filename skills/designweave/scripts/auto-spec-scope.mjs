@@ -8,8 +8,8 @@ import {intent} from './auto-spec-intent.mjs'
 export const policy='auto-spec/1'
 const ignored=/^(?:node_modules|vendor|dist|coverage|build|out|target|__pycache__|venv|bower_components|generated|__snapshots__|cache|logs?|tmp|backups?|uploads?|snapshots?|artifacts?|fixtures?|dumps?|archives?|third_party|private|secrets?|credentials?)$/i
 const privateName=/(?:^|[._-])(?:id_rsa|id_ed25519|env|secrets?|passwords?|passwd|credentials?|tokens?|cookies?|customers?|personal|pii|users?[-_.]data|production|private|keys?|accounts?|payments?|auth[-_.]data)(?:[._-]|$)/i
-const source=/\.(?:[cm]?[jt]sx?|html?|css|vue|svelte|graphql|gql|sql|prisma|md|mdx|feature|txt)$/i
-const structured=/^(?:package|.*(?:openapi|asyncapi|swagger|schema|contract|routes|spec|api|manifest|config|model).*)\.(?:json|ya?ml)$/i
+const source=/\.(?:[cm]?[jt]sx?|html?|css|vue|svelte|graphql|gql|sql|prisma|md|mdx|feature|txt|py)$/i
+const structured=/^(?:package|cases|scenarios|.*(?:openapi|asyncapi|swagger|schema|contract|routes|spec|api|manifest|config|model).*)\.(?:json|ya?ml)$/i
 const backend=/(^|\/)(?:api|server|backend|services?|functions?|routes?|controllers?|handlers?)(\/|[.])/i
 const test=/(^|\/|\.)(?:__tests__|tests?|specs?|e2e|integration|cypress|playwright)(\.|\/)/i
 const primary=/(?:^|\/)(?:(?:index|main|app|page|entry|client|root)\.[cm]?[jt]sx?|index\.html?)$/i
@@ -41,20 +41,51 @@ export async function projectPath(path){
   return root
 }
 function kind(path){
-  if(test.test(path))return 'test'
+  if(/^(?:AGENTS|MEMORY)\.md$/i.test(basename(path)))return 'maintenance'
+  if(test.test(path)||/(?:^|\/)test_[^/]+\.py$|_test\.py$|(?:^|\/)(?:cases|scenarios)\.json$/i.test(path))return 'test'
   if(backend.test(path))return 'service'
   if(/\.(?:mdx?|txt)$/i.test(path))return 'guide'
   if(/\.(?:json|ya?ml|sql|prisma|graphql|gql)$/i.test(path))return 'contract'
+  // Python can also be a client or a batch job. A filename alone is not a server contract.
+  if(/\.py$/i.test(path))return 'source'
   return 'client'
 }
+// Literal decorator syntax only. Reject incomplete method lists and dynamic paths.
+// Never import Python, run a project, or infer authentication or response types.
+function pythonLine(v,add){
+  const match=v.match(/^\s*@[\w.]+\.(route|post|get|put|delete|patch|head|options)\s*\((.*)$/i)
+  if(match){
+    const path=match[2].match(/^\s*(['"])(\/[\w/{}:.-]*)\1\s*(?=,|\))/)
+    const verb=match[1].toUpperCase()
+    if(!path){add('dynamic-route');return}
+    if(verb!=='ROUTE'){add('http',{method:verb,path:path[2]});return}
+    const methods=match[2].match(/,\s*methods\s*=\s*\[([^\]]+)\]/)
+    if(!methods){add('dynamic-route');return}
+    const verbs=methods[1].split(',').map(s=>s.trim()).filter(Boolean)
+      .map(s=>s.match(/^(['"])(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\1$/)?.[2])
+    if(!verbs.length||verbs.some(x=>!x)){add('dynamic-route');return}
+    for(const method of new Set(verbs))add('http',{method,path:path[2]})
+  }else if(/\b(?:requests|httpx)\.(?:post|get|put|delete|patch|head|options|request)\s*\(/.test(v)){
+    const path=v.match(/\b(?:requests|httpx)\.(\w+)\s*\(\s*(['"])(\/[\w/{}:.-]*)\2\s*(?=,|\))/)
+    if(!path||path[1]==='request')add('unresolved-request')
+    else add('caller',{method:path[1].toUpperCase(),path:path[3]})
+  }
+  if(/^\s*assert\b/.test(v))add('expectation')
+  if(/^\s*(?:except|raise)\b/.test(v))add('exception')
+}
 function hints(source,name){
+  const python=/\.py$/i.test(name)
   const items=[]
   const lines=source.split(/\r\n?|\n/)
   for(let i=0;i<lines.length&&items.length<=120;i++){
     const v=lines[i]
     if(v.length>9000){items.push({kind:'long-line',line:i+1});continue}
-    const add=(kind,detail={})=>items.push({kind,line:i+1,...detail})
-    if(/\b(?:fetch|axios|router|app|request|http)\s*[.(]|\b(?:GET|POST|DELETE|PATCH|PUT)\s+\//.test(v)){
+    const add=(kind,detail={})=>{
+      if(!items.some(h=>h.line===i+1&&h.kind===kind&&h.method===detail.method&&h.path===detail.path))
+        items.push({kind,line:i+1,...detail})
+    }
+    if(python)pythonLine(v,add)
+    if((!python||!/^\s*@/.test(v))&&/\b(?:fetch|axios|router|app|request|http)\s*[.(]|\b(?:GET|POST|DELETE|PATCH|PUT)\s+\//.test(v)){
       const match=v.match(/(?:\b(?:router|app|http|axios|request)\s*\.\s*(get|post|put|patch|delete|options|head)\s*\(\s*["']|\b(GET|POST|DELETE|PATCH|PUT|OPTIONS|HEAD)\s+)(\/[\w/{}:.-]*)(?=['"\s,?]|$)/i)
       const call=v.match(/\bfetch\s*\(\s*["'](\/[\w/{}:.-]*)(?=['"?])/)
       if(match)add('http',{method:(match[1]||match[2]).toUpperCase(),path:match[3]})
@@ -72,8 +103,10 @@ function hints(source,name){
   if(/\[[^/]+\]/.test(name))items.push({kind:'dynamic-route',line:1})
   return {lines:lines.length,hints:items.slice(0,120),truncated:items.length>120}
 }
-function choose(files,entry){
-  const relevant=files.filter(f=>f.kind==='client'&&!/\.css$/i.test(f.source))
+function choose(files,entry,restricted=[]){
+  // A protected document cannot supply facts. Its already validated entry
+  // path can still prevent a README from silently winning a multiple-site choice.
+  const relevant=[...files,...restricted].filter(f=>f.kind==='client'&&!/\.css$/i.test(f.source))
   const pages=relevant.filter(f=>/\.html?$/i.test(f.source))
   const roots=new Map()
   for(const {source} of relevant.filter(f=>primary.test(f.source))){
@@ -82,13 +115,13 @@ function choose(files,entry){
   }
   for(const {source} of pages)if(!primary.test(source)&&!pages.some(f=>primary.test(f.source)))roots.set(source,source)
   const entries=[...new Set(roots.values())].sort()
-  const fallback=files.find(f=>!['test','guide'].includes(f.kind)&&f.source!=='package.json')||
+  const fallback=files.find(f=>!['test','guide','maintenance'].includes(f.kind)&&f.source!=='package.json')||
     files.find(f=>/^(?:README|requirements|spec|brief|runbook|product|guide)\b/i.test(basename(f.source)))
   if(!entries.length&&fallback)entries.push(fallback.source)
-  let selected=entry||((entries.length===1&&entries[0])||undefined)
+  const selected=entry||(entries.length===1&&files.some(f=>f.source===entries[0])?entries[0]:undefined)
   if(selected){
     const [file,suffix='']=selected.split(/(?=[?#])/)
-    ensure(selected===file+suffix&&files.some(f=>f.source===file)&&
+    ensure(selected===file+suffix&&files.some(f=>f.source===file&&f.kind!=='maintenance')&&
       /^(?:#[\w/-]{1,80}|\?(?:case|view|route|state|page)=[\w/-]{1,80})?$/.test(suffix),'Select a verified relative entry and a public case, view, route or state identifier')
   }
   return {entries,entry:selected}
@@ -98,7 +131,7 @@ export async function inventory(project,request,entry){
   const action=intent(request)
   if(!action.activate)return {status:'inactive',mode:action.mode,reason:action.reason}
   publicData([request,entry])
-  const root=await projectPath(project),files=[],skipped={},issues=[]
+  const root=await projectPath(project),files=[],skipped={},issues=[],restricted=[]
   let count=0,bytes=0
   const note=(reason,blocking=false)=>{
     skipped[reason]=(skipped[reason]||0)+1
@@ -126,7 +159,7 @@ export async function inventory(project,request,entry){
         }
         if(!st.isFile()||st.nlink!==1){note('linked',true);continue}
         if(!source.test(name)&&!structured.test(name)){
-          const unknown=/\.(?:py|rb|cs|php|rs|go|java|kt|swift|dart|ex|graphqls)$/i.test(extname(name))
+          const unknown=/\.(?:rb|cs|php|rs|go|java|kt|swift|dart|ex|graphqls)$/i.test(extname(name))
           note(unknown?'other-language':'unsupported',unknown)
           continue
         }
@@ -135,17 +168,38 @@ export async function inventory(project,request,entry){
         bytes+=raw.length
         const content=new TextDecoder('utf-8',{fatal:true}).decode(raw)
         if(!content.trim()){note('empty');continue}
-        if(content.includes('\0')||secret.test(content)){note('sensitive-or-binary',true);continue}
+        if(content.includes('\0')||secret.test(content)){
+          if(!content.includes('\0')&&primary.test(file)&&kind(file)==='client')restricted.push({source:file,kind:'client'})
+          note('sensitive-or-binary',true);continue
+        }
         if(/\.json$/i.test(file))try{parse(raw)}catch{note('invalid-json',true);continue}
-        const signal=hints(content,file)
+        const category=kind(file)
+        // Pin assistant instructions to the source fingerprint, never to product claims.
+        const signal=category==='maintenance'?{lines:0,hints:[],truncated:false}:hints(content,file)
         if(signal.truncated)note('hint-limit',true)
-        files.push({source:file,kind:kind(file),hash:sha(raw),size:raw.length,...signal})
+        const service=signal.hints.some(h=>h.kind==='http')&&(
+          category==='client'&&/\b(?:app|router)\.(?:get|post|put|delete|patch|head|options)\s*\(/i.test(content)||
+          category==='source'&&/^\s*@[\w.]+\.(?:route|get|post|put|delete|patch|head|options)\s*\(/im.test(content))
+        files.push({source:file,kind:service?'service':category,hash:sha(raw),size:raw.length,...signal})
       }catch{note('unreadable',true)}
     }
   }
   await walk('')
-  const target=choose(files,entry)
-  const status=target.entry?'ready':target.entries.length?'choose-entry':'need-requirements'
+  const target=choose(files,entry,restricted)
+  if(entry&&target.entries.length>1){
+    const selected=entry.split(/[?#]/)[0]
+    for(const other of target.entries.filter(name=>name!==selected)){
+      const dir=other.slice(0,other.lastIndexOf('/')+1)
+      for(let i=files.length-1;i>=0;i--){
+        if(files[i].source===other||dir&&!selected.startsWith(dir)&&files[i].source.startsWith(dir)){
+          files.splice(i,1)
+          note('other-entry')
+        }
+      }
+    }
+    ensure(files.some(f=>f.source===selected),'Select one of the available entries')
+  }
+  const status=target.entry?'ready':target.entries.length>1?'choose-entry':'need-requirements'
   const projectId=sha(process.platform==='win32'?root.toLowerCase():root)
   const hash=digest({projectId,files,skipped,issues,target})
   const input=digest({policy,hash,request})
@@ -168,7 +222,7 @@ export function bindFacts(scope,facts){
     if(requested){
       ensure(type!=='current'&&scope.action.limits.some(s=>s.includes(f.claim)),'A requested fact needs an explicit requirement')
     }else{
-      ensure(record&&Number.isInteger(f.line)&&f.line>=1&&f.line<=record.lines,'Unverified location for '+f.id)
+      ensure(record&&record.kind!=='maintenance'&&Number.isInteger(f.line)&&f.line>=1&&f.line<=record.lines,'Unverified location for '+f.id)
       if(f.end!==undefined)ensure(Number.isInteger(f.end)&&f.end>=f.line&&f.end<=record.lines,'Invalid source span')
       if(type==='request')ensure(record.kind==='guide','Use the user request or an explicit requirements document')
     }

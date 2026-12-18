@@ -1,5 +1,7 @@
 # 網頁規格書
 
+收到直接的「使用 DesignWeave 寫 spec」或「$designweave 寫 spec」時，優先依[全自動 Spec](auto-spec.md)逐步處理。下方是手動建立、範例與既有文件工具。
+
 使用 [spec.mjs](../scripts/spec.mjs) 產生可離線閱讀的 HTML。使用者只問做法時先解說。只要規格時只交付文件與必要的來源，不改產品、設計規範、套件或服務。若要求實作再接續建立或修改模式。原有格式、語言和指定目錄優先。工具使用繁體中文導覽，內文依使用者語言撰寫。
 
 ## 從需求到文件
@@ -91,7 +93,7 @@ node SKILL/scripts/spec.mjs pattern SP-05
 取得可核對的契約才使用 `contract`。此格式支援相對路徑、JSON 成功本文、Bearer 或公開操作、帶業務錯誤代碼的 Problem Details。舊字串欄位 `request, response, errors` 仍可使用，兩種寫法不能混合在同一筆。對於不同的驗證方式、回應格式、巢狀結構或尚未確認的欄位，保留文字、標明資訊缺口並列入 `questions`。勿為了匯出而杜撰端點。
 
 - `auth` 用 `none` 或 `bearer`。`access` 列角色、資源範圍及限制，`retry` 區分可否重送、結果不明與版本衝突。`status` 支援 200、201 或 202。`requirements` 引用需求。`failures` 每筆有 400–599 的 `status`、端點內唯一的 `code`、`when` 及 `recover`，同狀態可有多個代碼。
-- `parameters` 的 `in` 用 `path, query, header, body`。範本路徑的每個參數都要列入且必要。僅 POST、PUT、PATCH 可有本文。`returns` 列成功本文欄位，不放 `in`。共同欄位是 `name, type, required, rule, example`。範例使用真正的 JSON 型別。`string, boolean, integer, number` 可設 `nullable`、`options`，數值可設含邊界的 `min, max`。`array` 改用 `fields` 描述物件列，限一層。
+- `parameters` 的 `in` 用 `path, query, header, body`。範本路徑的每個參數都要列入且必要。僅 POST、PUT、PATCH 可有本文。`returns` 列成功本文欄位，不放 `in`。共同欄位是 `name, type, required, rule, example`。範例使用真正的 JSON 型別。`string, boolean, integer, number` 可設 `nullable`、`options`，數值可設含邊界的 `min, max`。HTTP 本文的 `object` 與 `array` 改用 `fields` 描述物件或物件列，兩者合計最多三層。標為 `nullable` 的物件或陣列可選填 `example: null`。查詢、路徑和標頭不接受巢狀資料。
 - 下列節錄示意一個已知的查詢，依前面的 FR-01 示範。`api.html` 可切換狀態、複製內容和匯出 OpenAPI 3.1 JSON。只匯出結構化項目，不匯出實際主機、憑證或測試結果。不要把範例送到外部服務。
 
 ```json
