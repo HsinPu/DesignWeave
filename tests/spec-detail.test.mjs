@@ -16,13 +16,13 @@ const combine=fn=>docs.flatMap(fn)
 const media='application/json'
 const problem='application/problem+json'
 
-test('eight specifications trace screen rules to acceptance scenarios, transitions and explicit operation contracts',()=>{
+test('sixteen specifications trace screen rules to acceptance scenarios, transitions and explicit operation contracts',()=>{
   assert.deepEqual([
     combine(s=>s.screens).length,combine(s=>s.requirements).length,combine(s=>s.acceptance).length,
     combine(s=>s.acceptance.filter(a=>a.quality)).length,combine(s=>s.acceptance.filter(a=>a.api)).length,
     combine(s=>s.flows[0].steps).length,combine(s=>s.flows[0].sequence.messages).length,
     combine(s=>s.api).length,combine(s=>s.api.flatMap(a=>a.contract.failures)).length
-  ],[17,66,82,16,72,76,81,28,107])
+  ],[33,130,165,32,149,145,167,52,168])
   for(const s of docs){
     assert.equal(s.example,true)
     assert.deepEqual(gaps(s),[])
@@ -166,6 +166,7 @@ test('both diagram orientations, deep links, selection, print restoration and do
   for(const s of docs){
     const f=s.flows[0]
     await go(s.layout,'workflows')
+    await p.locator('[data-mode=map]').press('Enter')
     for(const width of [320,390,1440]){
       await p.setViewportSize({width,height:900})
       const graph=p.locator('.diagram:visible')
@@ -221,6 +222,12 @@ test('both diagram orientations, deep links, selection, print restoration and do
   await p.evaluate(()=>dispatchEvent(new Event('afterprint')))
   assert.equal(await p.locator('[data-variant]:visible').count(),4)
   assert.match(await p.locator('#API-02 [data-variant]:visible pre').innerText(),/MEAL_SHORT/)
+  await go('SP-07','workflows')
+  await p.click('[data-mode=sequence]')
+  await p.emulateMedia({media:'print'})
+  const printWarning=await p.locator('.exception .msg-caption').first().evaluate(el=>getComputedStyle(el).color)
+  assert.equal(printWarning,'rgb(125, 34, 24)','keep exception text dark on a white printout')
+  await p.emulateMedia({media:'screen'})
   await go('SP-07','acceptance','#AC-06')
   await p.locator('#AC-06 .problem-link').click()
   await p.waitForURL('**/api.html#API-03-OWNER_CHANGED')
@@ -237,6 +244,7 @@ test('both diagram orientations, deep links, selection, print restoration and do
   assert.ok(await p.locator('[data-result]').evaluateAll(items=>items.filter(e=>e.getBoundingClientRect().bottom<=900).length>=9))
   await p.setViewportSize({width:390,height:844})
   await go('SP-05','workflows')
+  await p.click('[data-mode=map]')
   await p.click('[data-zoom]')
   assert.ok(await p.locator('.diagram-scroll').evaluate(e=>e.scrollWidth>e.clientWidth))
   await p.click('[data-zoom]')

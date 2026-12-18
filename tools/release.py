@@ -38,7 +38,7 @@ def load(root, name):
     parts = name.split("/")
     check(all(re.fullmatch(r"[a-zA-Z0-9_.-]+", p) and p not in (".", "..", "node_modules", "__pycache__")
               and (not p.startswith(".") or name in ROOT_FILES) for p in parts), f"Unsafe path {name}")
-    spec_preview = re.fullmatch(r"docs/planning/spec/previews/SP-0[1-8]-(desktop|mobile)\.webp", name)
+    spec_preview = re.fullmatch(r"docs/planning/spec/previews/SP-(?:0[1-9]|1[0-6])-(desktop|mobile)\.webp", name)
     flagship = re.fullmatch(r"library/flagships/(?:ops|admin|work|cut|ai)/previews/(desktop|mobile|active|error)\.webp", name)
     extended = re.fullmatch(r"examples/extended/previews/[a-z][a-z0-9-]*-(desktop|mobile)\.webp", name)
     binary = extended or artwork(name) or preview(name) or spec_preview or flagship

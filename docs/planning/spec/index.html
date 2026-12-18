@@ -13,7 +13,7 @@
 <a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
 <nav aria-label="網頁規格書規劃"><a href="index.html" aria-current="page"><span>01</span>目標與範圍</a>
 <a href="architecture.html"><span>02</span>資料與更新</a>
-<a href="layouts.html"><span>03</span>八種版型</a>
+<a href="layouts.html"><span>03</span>十六種版型</a>
 <a href="roadmap.html"><span>04</span>開發與驗收</a></nav>
 <div class="toc"><b>本頁內容</b><a href="#goal">從同一個例子開始</a>
 <a href="#tasks">什麼時候使用</a>
@@ -21,7 +21,7 @@
 <a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
 </aside>
 <main id="main">
-<header><div class="meta"><span>01 / 04　WEB SPEC</span><time datetime="2026-12-15">2026.12.15</time></div>
+<header><div class="meta"><span>01 / 04　WEB SPEC</span><time datetime="2026-12-18">2026.12.18</time></div>
 <h1>讓規格連回畫面與驗收結果</h1>
 <p class="intro">從一句需求產生能離線打開的 HTML 規格書。讀者能循著一個編號，查到操作條件、設計依據與本次檢查結果。</p>
 <div class="status"><b>S0–S9 · 已實作</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫架構</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a> <a href="../redesign/index.html">既有網站重構 →</a> <a href="../qa/index.html">設計品質檢查</a> <a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a></div></header>
@@ -34,13 +34,14 @@
 </section>
 <section id="tasks">
 <h2><span>01.2</span>什麼時候使用</h2>
-<table><thead><tr><th scope="col">工作</th><th scope="col">產出</th><th scope="col">界線</th></tr></thead><tbody><tr><th scope="row">先寫規格</th><td data-label="產出">草稿、八種版型、跨頁需求及驗收連結。</td><td data-label="界線">只建立規格書，待確認決策單列。</td></tr>
+<table><thead><tr><th scope="col">工作</th><th scope="col">產出</th><th scope="col">界線</th></tr></thead><tbody><tr><th scope="row">先寫規格</th><td data-label="產出">草稿、十六種版型、跨頁需求及驗收連結。</td><td data-label="界線">只建立規格書，待確認決策單列。</td></tr>
 <tr><th scope="row">既有專案</th><td data-label="產出">從已讀的路由、介面、測試整理行為。</td><td data-label="界線">分開現況、提案與未知項目，不自動核准。</td></tr>
 <tr><th scope="row">變更審查</th><td data-label="產出">先看差異，再更新指定文件。</td><td data-label="界線">保留既有編號、歷史和手動維護的檔案。</td></tr>
 <tr><th scope="row">驗收</th><td data-label="產出">對照實際測試、瀏覽器尺寸與證據。</td><td data-label="界線">只測隔離專案。服務端行為另需相應測試。</td></tr></tbody></table>
 </section>
 <section id="scope">
 <h2><span>01.3</span>何時算交付</h2>
+<p>把需求改寫成可重現的情境。流程圖回答下一步和復原位置，狀態圖回答此刻可做哪些事，時序圖回答誰先呼叫、回覆或拒絕。搭配<a href="layouts.html#catalog">十六種首頁</a>，可由決策表、資料字典或維運步驟切入同一套驗收關聯。</p>
 <p>精簡 Skill 能在獨立目錄執行。生成不需要網路、帳號或額外前端框架。瀏覽器驗證另用目標專案已安裝的 Playwright。原始碼包提供測試及圖鑑預覽。</p><p class="note">此組頁面記錄設計與驗收條件。可執行範圍以<a href="../../../README.zh-TW.md">使用說明</a>和<a href="../../../CHANGELOG.md">變更紀錄</a>為準。</p>
 </section>
 <footer><a href="#top">↑ 回頁首</a><a href="architecture.html">資料與更新 →</a></footer>

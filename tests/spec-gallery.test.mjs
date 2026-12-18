@@ -28,18 +28,18 @@ test('gallery loads live file previews and captured WebP in both sizes without r
     p.on('pageerror',e=>errors.push(e.message))
     p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
     await p.goto(pathToFileURL(index).href)
-    assert.equal(await p.locator('article').count(),8)
+    assert.equal(await p.locator('article').count(),16)
     for(const [device,w,h] of [['desktop',1440,900],['mobile',390,844]]){
       await p.click('[data-device='+device+']')
       if(mode==='webp'){
         await p.locator('img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())))
-        assert.ok(await p.locator('img').evaluateAll((els,[w,h])=>els.length===8&&els.every(img=>img.naturalWidth===w&&img.naturalHeight===h),[w,h]))
+        assert.ok(await p.locator('img').evaluateAll((els,[w,h])=>els.length===16&&els.every(img=>img.naturalWidth===w&&img.naturalHeight===h),[w,h]))
         const info=JSON.parse(await readFile(join(out,'gallery.json'))).capture
-        assert.equal(Object.keys(info.images).length,16)
+        assert.equal(Object.keys(info.images).length,32)
         for(const [name,meta] of Object.entries(info.images))assert.equal(sha(await readFile(join(out,name))),meta.sha256)
       }else{
         const frames=p.frames().filter(f=>f!==p.mainFrame())
-        assert.equal(frames.length,8)
+        assert.equal(frames.length,16)
         for(const f of frames){
           assert.equal(await f.evaluate(()=>innerWidth),w)
           assert.equal(await f.locator('.rail').evaluate(el=>getComputedStyle(el).position),device==='mobile'?'static':'fixed')
@@ -50,6 +50,32 @@ test('gallery loads live file previews and captured WebP in both sizes without r
         assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
       }
     }
+    await p.click('[data-device=flow]')
+    assert.equal(new URL(p.url()).hash,'#flowcharts')
+    assert.equal(await p.locator('.flow-sheet:visible').count(),16)
+    assert.equal(await p.locator('.preview:visible').count(),0)
+    assert.equal(await p.locator('.flow-sheet .pc-node:visible').count(),172)
+    for(const width of [320,390,1440]){
+      await p.setViewportSize({width,height:900})
+      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    }
+    await p.fill('input','配額足夠')
+    assert.equal(await p.locator('article:visible').count(),1)
+    const decision=p.locator('article:visible .pc-node[data-pick-node="P04"]')
+    await decision.press('Enter')
+    await p.waitForURL('**/SP-06/workflows.html#FL-01-node-P04')
+    assert.ok((await p.locator('.pc-current h3').innerText()).includes('配額足夠'))
+    await p.goto(pathToFileURL(index).href+'#flowcharts')
+    assert.equal(await p.locator('[data-device=flow]').getAttribute('aria-pressed'),'true')
+    await p.click('[data-device=desktop]')
+    assert.equal(await p.locator('.preview:visible').count(),16)
+    assert.equal(await p.locator('.flow-sheet:visible').count(),0)
+    await p.click('[data-scope=special]')
+    assert.equal(await p.locator('article:visible').count(),8)
+    await p.fill('input','AsyncAPI')
+    assert.deepEqual(await p.locator('article:visible .case').evaluateAll(a=>a.map(e=>e.getAttribute('href'))),['SP-12/index.html'])
+    await p.click('[data-scope=classic]')
+    assert.equal(await p.locator('article:visible').count(),0)
     await p.fill('input','nothing matches')
     await p.click('[data-reset]')
     await p.fill('input','告警')

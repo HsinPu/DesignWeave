@@ -8,6 +8,7 @@ import {createProject,checkProject,fromFile,build,update,verify,compare} from '.
 
 const usage=`Usage: node spec.mjs
   list [search terms]
+  pattern SP-09
   gallery NEW-DIR [--screenshots]
   example SP-07 NEW-DIR
   init NEW-DIR [--id SLUG] [--title TITLE] [--layout SP-07] [--theme light|dark]
@@ -45,6 +46,12 @@ export async function main([op,...args]){
     return update(args[0],args[1],args.length===3)
   if(op==='gallery'&&(args.length===1||args.length===2&&args[1]==='--screenshots'))
     return gallery(args[0],{screenshots:args.length===2})
+  if(op==='pattern'&&args.length===1){
+    const sample=(await examples()).find(s=>s.layout===args[0])
+    ensure(sample,'Unknown layout. Use list.')
+    return {layout:sample.layout,example:true,writing:sample.writing,flows:sample.flows.map(({id,process})=>({id,process})),
+      acceptance:sample.acceptance.map(({id,requirements,when,api,error})=>({id,requirements,when,api,error}))}
+  }
   if(op==='example'&&args.length===2){
     const sample=(await examples()).find(s=>s.layout===args[0])
     ensure(sample,'Unknown layout. Use list.')

@@ -13,7 +13,7 @@
 <a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
 <nav aria-label="網頁規格書規劃"><a href="index.html"><span>01</span>目標與範圍</a>
 <a href="architecture.html" aria-current="page"><span>02</span>資料與更新</a>
-<a href="layouts.html"><span>03</span>八種版型</a>
+<a href="layouts.html"><span>03</span>十六種版型</a>
 <a href="roadmap.html"><span>04</span>開發與驗收</a></nav>
 <div class="toc"><b>本頁內容</b><a href="#data">資料的歸屬</a>
 <a href="#update">更新與保護</a>
@@ -37,7 +37,9 @@
 </section>
 <section id="update">
 <h2><span>02.2</span>更新與保護</h2>
-<p>1.82.0 沿用 <code>schemaVersion: 1</code>。<code>flows.steps</code> 同時驅動操作模擬、轉移規則和狀態箭頭，<code>diagram</code> 只記錄位置。<code>sequence</code> 表達一次呼叫、回覆和例外的先後順序。每筆端點與錯誤引用先核對歸屬。</p>
+<p>1.83.0 沿用 <code>schemaVersion: 1</code>。<code>flows.steps</code> 同時驅動操作模擬、轉移規則和狀態箭頭，<code>diagram</code> 只記錄位置。<code>sequence</code> 表達一次呼叫、回覆和例外的先後順序。每筆端點與錯誤引用先核對歸屬。</p>
+<p><code>flows[].process</code> 另記錄作業順序。每個節點把角色、行動與驗收條件放在一起。主線由上而下，菱形的兩個結果必須不同。分支可以結束，或沿 <code>returnTo</code> 返回較早的操作。流程圖、逐步說明與 SVG 來自同一組節點。從 API 可依驗收編號反查節點。</p>
+<p><code>writing</code> 可以組合多份專題。以驗收 ID 連回需求與例外，保留穩定 ID 供修訂比較。選擇 SP-09 到 SP-16 時，將對應專題置前。原有規格可省略這兩個新欄位，重建不補入虛構行為。<a href="../../../skills/designweave/references/spec-writing.md">專題與流程圖指南</a>提供欄位和可合併的來源。</p>
 <p>使用 <code>api.contract</code> 時，欄位、請求範例、成功與失敗回應、OpenAPI 3.1 皆由同一份資料生成。按 HTTP 狀態分組，每個業務錯誤保留具名範例。文字端點保留原文。驗收的 <code>quality</code> 記錄量測方法及門檻，仍由獨立紀錄判定實測結果。</p>
 <ol class="steps"><li>檢查版本、編號、關聯與必要欄位。多個情境可連同一條需求，情境也能驗證多條需求。</li><li>比較原始資料、更新內容與舊的生成檔。拒絕意外覆寫、路徑越界與不明格式。</li><li>依穩定編號列出新增、修改及移除。保留可供回查的資料，標示需要重新驗證的條件。</li></ol>
 </section>
@@ -45,7 +47,7 @@
 <h2><span>02.3</span>證據的可信範圍</h2>
 <p>把查詢命中、測試關聯和實際通過分開。缺依賴、缺圖、過期結果與錯誤環境要明示。示意資料不計入專案通過率。原始紀錄可能含私人畫面，分享前需另行審查。</p><p>參考<a href="../../research/11-web-spec-authoring.md">編寫與標註</a>、<a href="../../research/12-spec-acceptance.md">驗收追蹤</a>。</p>
 </section>
-<footer><a href="#top">↑ 回頁首</a><a href="layouts.html">八種版型 →</a></footer>
+<footer><a href="#top">↑ 回頁首</a><a href="layouts.html">十六種版型 →</a></footer>
 </main>
 </body>
 </html>

@@ -198,7 +198,7 @@ tbody tr:target{outline:2px solid var(--accent);outline-offset:-2px}
  .policies span{grid-column:1/-1}
 }
 @media print{
- :root,:root[data-theme=dark]{color-scheme:light;--bg:white;--paper:white;--ink:black;--muted:#343434;--line:#999;--accent:#113f45;--on:white;--tint:#f6f6f6;--soft:white;font-size:10pt}
+ :root,:root[data-theme=dark]{color-scheme:light;--bg:white;--paper:white;--ink:black;--muted:#343434;--line:#999;--accent:#113f45;--bad:#7d2218;--warning:#674005;--on:white;--tint:#f6f6f6;--soft:white;font-size:10pt}
  body .rail,.top,.skip,.toolbar,.tail,.no-print,button,.record summary:after,[data-count]{display:none!important}
  main{margin:0;padding:0}.hero{padding-top:0}.panel,.sheet,.matrix{box-shadow:none}
  .spec-rule,.record,.stats,tr,.responsibilities>div,.grid .panel,.clauses article,.failures,.quality>div{break-inside:avoid}

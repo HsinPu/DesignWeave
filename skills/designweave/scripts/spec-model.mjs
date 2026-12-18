@@ -1,4 +1,5 @@
 // Version 1 is plain JSON. Only authored information belongs in a source document.
+import {formatLayouts,validateWriting} from './spec-writing-model.mjs'
 import {validateDetail,ensure,fields,text} from './spec-detail.mjs'
 export {ensure,fields,text}
 import {createHash} from 'node:crypto'
@@ -12,7 +13,8 @@ export const layouts={
   'SP-05':['狀態流程','追蹤事件、分支與結果','流程 狀態 分支 workflow flow transition'],
   'SP-06':['API 對照','讀取請求、回應與例外','API 介面 資料 endpoint request response'],
   'SP-07':['驗收追蹤','從需求回查條件與證據','驗收 測試 QA acceptance tracking test'],
-  'SP-08':['編號條文','依照固定編號查閱與引用','條款 條文 標準 standard reference RFC']
+  'SP-08':['編號條文','依照固定編號查閱與引用','條款 條文 標準 standard reference RFC'],
+  ...formatLayouts
 }
 export const sha=bytes=>createHash('sha256').update(bytes).digest('hex')
 export const json=value=>JSON.stringify(value,null,2)+'\n'
@@ -32,7 +34,7 @@ const common='schemaVersion id version layout title summary phase owner theme go
 const parts='milestones architecture screens flows api entities requirements acceptance changes'
 const labels='id title'
 export function validateSpec(s){
-  fields(s,common+' '+parts+' example references palette flagships','spec')
+  fields(s,common+' '+parts+' example references palette flagships writing','spec')
   ensure(s.schemaVersion===1,'Expected schemaVersion 1')
   ensure(slug(s.id)&&version(s.version),'Expected lowercase project id and MAJOR.MINOR.PATCH version')
   oneOf(s.layout,Object.keys(layouts),'layout')
@@ -64,7 +66,7 @@ export function validateSpec(s){
     text(r.detail,at+'.detail')
     list(r.regions,at+'.regions',24).forEach(v=>text(v,at+'.regions',240))
   })
-  rows('flows',labels+' steps diagram sequence',(r,at)=>{
+  rows('flows',labels+' steps diagram sequence process',(r,at)=>{
     ensure(list(r.steps,at+'.steps',60).length,at+' needs steps')
     for(const step of r.steps){
       fields(step,'from event to actor guard effect api error requirements',at)
@@ -124,6 +126,7 @@ export function validateSpec(s){
     ensure(slug(s.palette.id)&&version(s.palette.version),'Invalid palette')
   }
   validateDetail(s)
+  validateWriting(s,ids,isId)
   ensure(Buffer.byteLength(json(s))<=1024*1024,'Spec exceeds 1 MiB')
   return s
 }

@@ -1,4 +1,5 @@
 import {layouts,validateSpec,gaps,json} from './spec-model.mjs'
+import {formats,primary} from './spec-writing-model.mjs'
 import {baseCSS} from './spec-style.mjs'
 
 export const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
@@ -55,7 +56,7 @@ export function trace(s,r){
   const flows=s.flows.filter(f=>f.steps.some(e=>e.requirements?.includes(r.id)))
   return `<div class="chips trace">
     ${r.screen?anchor('interfaces',r.screen):''}${r.milestone?anchor('architecture',r.milestone):''}
-    ${flows.map(f=>anchor('workflows',f.id)).join('') }${api.map(a=>anchor('api',a.id)).join('')}
+    ${flows.map(f=>anchor('workflows',f.id)).join('') }${(s.writing||[]).filter(d=>d.refs.some(id=>cases.some(a=>a.id===id))).map(d=>'<a class="id" href="index.html#doc:'+d.id+'">'+formats[d.type][1]+'</a>').join('')}${api.map(a=>anchor('api',a.id)).join('')}
     ${cases.length?cases.map(a=>anchor('acceptance',a.id)).join(''):'<span class="muted">缺少驗收條件</span>'}</div>`
 }
 export function requirements(s){
@@ -76,11 +77,14 @@ export function shell({s,key,content,back=false,heading,lead}){
   const label=home?layouts[s.layout][0]:pages[key]
   const size={requirements:s.requirements.length,architecture:s.architecture.length,interfaces:s.screens.length,
     workflows:s.flows.length,api:s.api.length,acceptance:s.acceptance.length,changelog:s.changes.length}
+  const docLinks=(s.writing||[]).filter(d=>!home||primary(s.layout)!==d.type).map(d=>`<a class="fast-link" href="index.html#doc:${d.id}" title="${esc(d.title)}">${formats[d.type][1]}</a>`)
+  const flow=s.flows.find(f=>f.process)
+  if(flow&&key!=='workflows')docLinks.push(`<a class="fast-link" href="workflows.html#${flow.id}-process">流程圖 ↗</a>`)
   const leads={
     requirements:'按需求編號對照畫面、流程、端點與驗收。每條規則都可個別引用。',
     architecture:'模組分工、呼叫順序與資料約束。里程碑列出各階段交付範圍。',
     interfaces:'點選畫面區域查看規則與驗收條件，選「全部規則」可還原清單。',
-    workflows:'選擇事件模擬路徑。轉移表保留每一條分支，模擬不會變更業務資料。',
+    workflows:s.flows.some(f=>f.process)?'流程圖看決策與退回路徑，狀態圖演練事件，時序圖追蹤服務呼叫。':'選擇事件模擬路徑。轉移表保留每一條分支，模擬不會變更業務資料。',
     api:'請求與回應皆為文件範例。本頁離線運作，所有操作均不連線至服務。',
     acceptance:'依需求、情境或結果篩選。展開條件可查看前提、操作、預期結果與測試依據。',
     changelog:'對照各版本的異動範圍與待確認事項。'
@@ -103,7 +107,7 @@ export function shell({s,key,content,back=false,heading,lead}){
 <nav id="sections" aria-label="規格章節">${Object.entries(pages).map(([id,title],i)=>`<a href="${id}.html"${size[id]===undefined?'':' data-size="'+size[id]+'"'}${id===key?' aria-current="page"':''}><span class="num">0${i+1}</span>${title}</a>`).join('')}</nav>
 <footer>${back?'<a href="../index.html">← 版型圖鑑</a>':''}<a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
 <main id="main"><div class="top"><span class="inline">${s.example?'<span class="pill demo">示例資料</span>':''}<span class="mono">${s.layout}</span><span class="crumb">${esc(home?label:s.title)}</span></span>
-<div class="actions"><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<div class="actions">${docLinks.join('')}<button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
 <header class="hero"><h1>${esc(heading||(home?s.title:pages[key]))}</h1><p class="lead">${esc(lead||leads[key]||s.summary)}</p></header>
 ${content}
 <footer class="tail row"><span class="meta">${s.owner?esc(s.owner)+'　·　':''}${esc(s.title)}　v${s.version}</span><a href="#top">回頁首 ↑</a></footer>

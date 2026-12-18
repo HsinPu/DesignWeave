@@ -1,10 +1,11 @@
 // Shared source for the offline reference, wire examples and OpenAPI 3.1 export.
+import {processLinks} from './spec-process.mjs'
 import {anchor,esc,empty,requirementLinks} from './spec-view.mjs'
 
 const media='application/json'
 const problem='application/problem+json'
 const bodyFields=c=>c.parameters.filter(p=>p.in==='body')
-const exampleOf=items=>Object.fromEntries(items.map(f=>[f.name,f.fields?[exampleOf(f.fields)]:f.example]))
+export const exampleOf=items=>Object.fromEntries(items.map(f=>[f.name,f.fields?[exampleOf(f.fields)]:f.example]))
 function fieldSchema(f){
   const schema={type:f.nullable?[f.type,'null']:f.type,description:f.rule}
   if(f.type==='array')schema.items=record(f.fields)
@@ -13,7 +14,7 @@ function fieldSchema(f){
   if(f.options)schema.enum=f.nullable?[...f.options,null]:f.options
   return schema
 }
-function record(fields){
+export function record(fields){
   return {type:'object',additionalProperties:false,required:fields.filter(f=>f.required).map(f=>f.name),
     properties:Object.fromEntries(fields.map(f=>[f.name,fieldSchema(f)]))}
 }
@@ -161,7 +162,7 @@ export function api(s){
     <nav aria-label="API 端點">${s.api.map(a=>`<a href="#${a.id}">${method(a)}<span>${esc(a.title)}</span></a>`).join('')}</nav>${notes}</section>
     ${s.api.map(a=>`<article class="panel api" id="${a.id}">
       <div class="endpoint"><span class="id">${a.id}</span><h2>${esc(a.title)}</h2>${method(a)}</div>
-      ${a.contract?documented(s,a,spec.paths[a.path][a.method.toLowerCase()]):plain(a)}</article>`).join('')}`
+      ${a.contract?documented(s,a,spec.paths[a.path][a.method.toLowerCase()]):plain(a)}${processLinks(s,a)}</article>`).join('')}`
 }
 
 export function contractBrowser(){

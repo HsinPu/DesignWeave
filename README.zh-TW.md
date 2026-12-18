@@ -4,7 +4,7 @@
 
 DesignWeave 是給程式助手使用的前端設計 Skill。它能重構既有網站、撰寫離線 HTML 規格書、依現有設計規範建立或修改介面，協助重現操作問題、檢查其他頁面有沒有受到影響，也能只審查、列出證據，或整理專案的 `DESIGN.md`。
 
-**1.82.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html) · [配色系統規劃](docs/planning/colors/index.html) · [整站換色規劃](docs/planning/site-colors/index.html) · [逐案結果](docs/planning/site-colors/coverage.html) · [網頁規格書規劃](docs/planning/spec/index.html) · [既有網站重構](docs/planning/redesign/index.html) · [設計品質檢查](docs/planning/qa/index.html) · [全自動重構](docs/planning/auto-redesign/index.html) · [旗艦案例指南](docs/planning/flagships/index.html)
+**1.83.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html) · [配色系統規劃](docs/planning/colors/index.html) · [整站換色規劃](docs/planning/site-colors/index.html) · [逐案結果](docs/planning/site-colors/coverage.html) · [網頁規格書規劃](docs/planning/spec/index.html) · [既有網站重構](docs/planning/redesign/index.html) · [設計品質檢查](docs/planning/qa/index.html) · [全自動重構](docs/planning/auto-redesign/index.html) · [旗艦案例指南](docs/planning/flagships/index.html)
 
 [安裝 Skill](#快速開始) · [重構網站](#既有網站重構) · [網頁規格書](#網頁規格書) · [瀏覽網站](#先看風格) · [離線查案例](#離線找設計案例) · [開發與驗證](#開發與驗證)
 
@@ -115,18 +115,26 @@ npm run demo:qa
 
 安裝後可以直接用這段話啟動[規格書工作流程](skills/designweave/references/spec.md)。
 
-> $designweave 幫我寫多台伺服器監控台的離線 HTML 規格書。確認單筆告警時要保留主機健康狀態。列出畫面規則、狀態圖、服務時序、已知 API 欄位、例外復原、可測試的驗收條件與待確認事項。只做文件。
+> $designweave 幫我寫多台伺服器監控台的離線 HTML 規格書。確認單筆告警時要保留主機健康狀態。列出畫面規則、含例外與返回路徑的流程圖、狀態圖、服務時序、已知 API 欄位、例外復原、可測試的驗收條件與待確認事項。只做文件。
 
-收錄八種原創規格書，每份包含八個相連章節，從需求、畫面標註到驗收條件和修訂說明。[比較八種版型](docs/planning/spec/layouts.html)，或看驗收追蹤的[桌面](docs/planning/spec/previews/SP-07-desktop.webp)與[手機](docs/planning/spec/previews/SP-07-mobile.webp)預覽。
+收錄 [16 份原創規格書](docs/planning/spec/layouts.html)，每份八章。可先比較 SP-07 的[桌面](docs/planning/spec/previews/SP-07-desktop.webp)與[手機](docs/planning/spec/previews/SP-07-mobile.webp)預覽。[案例來源](skills/designweave/assets/spec-examples.json)共有 130 條需求、145 條狀態轉移、52 個 API 端點、168 個錯誤情境與 165 條驗收條件。32 項量測門檻均為示意，驗收從未執行開始。
 
-[八案來源](skills/designweave/assets/spec-examples.json)共有 66 條需求、76 條狀態轉移、28 個 API 端點與 82 條驗收條件。開啟 **SP-05** 模擬請假補件與核准，在 **SP-03** 時序圖點選 `SLOT_FULL`，比較不同 409 回應的處置。**SP-06** 能切換回應範例並下載 OpenAPI 3.1 JSON。**SP-07** 可從指派衝突回查規則及驗收條件。
+**先走一次流程圖。** 在圖鑑上方「桌面」「手機」旁選「流程圖」，同時比較 16 案。可搜尋角色或節點，點選就能進入該步驟。也能從卡片的「流程圖」進入，選一個菱形判斷點，沿不同結果前進或回到修正步驟。每步都能查需求與驗收，整張圖可下載 SVG。切換狀態圖看資料變化，切到時序圖核對誰先發送訊息。在 **SP-03** 比較 `SLOT_FULL` 和 `MEAL_SHORT` 兩種 409 回應，在 **SP-06** 從端點跳到流程節點，或匯出 OpenAPI 3.1 JSON。
 
-圖鑑與圖表都能離線使用。16 項品質門檻列出量測方式，示例結果一律從未執行開始。匯出只包含結構化端點，既有文字說明仍可閱讀。另見[公開規格與資訊密度研究](docs/research/17-spec-detail.md)。
+| 讀者要解決的問題 | 可以直接試的版型 |
+| --- | --- |
+| 條件重疊怎麼算？邊界怎麼測？ | SP-09 決策表、SP-10 情境大綱與 Gherkin 匯出 |
+| 為什麼選這個設計？訊息晚到怎麼辦？ | SP-11 架構決策、SP-12 事件契約與 AsyncAPI 3.1 匯出 |
+| 哪些資料能寫入？何時需要值班員處理？ | SP-13 資料字典與 JSON Schema、SP-14 維運手冊與錯誤預算 |
+| 哪個階段可以回退？效果該怎麼量？ | SP-15 分批上線計畫、SP-16 封閉式漏斗 |
+
+前八個版型也各有一份對應專題，能依[寫法指南](skills/designweave/references/spec-writing.md)混用。圖鑑可離線操作，匯出涵蓋結構化項目，既有文字說明仍可閱讀。另見 [API 細節研究](docs/research/17-spec-detail.md)與[寫法及流程圖研究](docs/research/18-spec-formats.md)。
 
 以下指令使用 Node.js 22 以上，從原始碼根目錄執行。安裝後將 `skills/designweave` 換成 `.agents/skills/designweave`。使用新的輸出目錄，在本機開啟產生的 `index.html`。圖鑑預設直接預覽離線頁面，`gallery` 另加 `--screenshots` 可使用專案的 Playwright 與 Chromium 擷取 WebP。
 
 ```sh
 node skills/designweave/scripts/spec.mjs list
+node skills/designweave/scripts/spec.mjs pattern SP-12
 node skills/designweave/scripts/spec.mjs gallery spec-library
 node skills/designweave/scripts/spec.mjs example SP-07 spec-demo
 ```
@@ -139,7 +147,7 @@ node skills/designweave/scripts/spec.mjs build docs/spec
 node skills/designweave/scripts/spec.mjs check docs/spec
 ```
 
-在 `init` 和 `build` 之間編寫 `docs/spec/data/spec.json`。既有來源用 `create SOURCE.json NEW-DIR`，試分欄編輯用 `example SP-02 NEW-DIR`。匯出的草稿用 `update DIR DRAFT.json` 比較，確定套用時再加 `--apply`。工具會保護手改的生成檔。`check` 核對文件一致性，產品行為須另驗。
+`pattern` 唯讀顯示寫法、流程節點和驗收關聯的範例節錄。在 `init` 和 `build` 之間編寫 `docs/spec/data/spec.json`。既有來源用 `create SOURCE.json NEW-DIR`，試分欄編輯用 `example SP-02 NEW-DIR`。匯出的草稿用 `update DIR DRAFT.json` 比較，確定套用時再加 `--apply`。工具會保護手改的生成檔。`check` 核對文件一致性，產品行為須另驗。
 
 在 `init` 後加上 `--case beacon:host-ack --palette deep-tide --theme dark`，即可引用指定案例狀態並設定文件配色。可重複使用 `--case`。規格書會固定版本、列出參考限制，切換明暗時同步更新色票。驗收項目仍從未執行開始。
 
@@ -163,7 +171,7 @@ node skills/designweave/scripts/spec.mjs check beacon-spec --plan examples/beaco
 
 配色和網站可以分開挑選。**12 個配色系列各 10 套**，每套都有淺色、深色兩版。圖鑑可切換監控台、登入頁和剪輯台縮圖。**81 個網站**支援整站預覽，涵蓋導覽、內文與操作元件。照片、影片畫面和使用者選定的作品色保留原貌。列印沿用原作樣式。
 
-1. 解開 `DesignWeave-1.82.0-colors.zip`，保留同層檔案與 `sites/`，用瀏覽器開啟 `index.html`。不用安裝 Skill 或啟動伺服器。若使用原始碼，請參考[重建配色圖鑑](#重建配色圖鑑)。
+1. 解開 `DesignWeave-1.83.0-colors.zip`，保留同層檔案與 `sites/`，用瀏覽器開啟 `index.html`。不用安裝 Skill 或啟動伺服器。若使用原始碼，請參考[重建配色圖鑑](#重建配色圖鑑)。
 2. 輸入「海松綠」或 `#1C5144`。精確找不到時可自行選「近似」。選好網站後點卡片，可在原色、淺色和深色間切換。桌面可並排查看原色快照，右側畫面可以操作。
 3. 開啟「色票與匯出」查看各角色、複製 HEX、產生品牌草稿或下載 CSS、JSON、DTCG 顏色檔。若雙鎖無解，畫面會保留前一次有效配色並停用下載。
 4. 也可以從預覽包的「網站風格」進入，點網站下方的「選配色」。原作獨立保留。全部使用虛構示範資料，不要輸入真實密碼或客戶資料。
@@ -174,7 +182,7 @@ node skills/designweave/scripts/spec.mjs check beacon-spec --plan examples/beaco
 
 [開啟風格圖鑑](examples/index.html) · [比較操作狀態](#瀏覽和安裝完整案例包) · [開發與驗證](#開發與驗證)
 
-收錄 **10 個系列、81 個網站與工作區、382 個頁面視圖**。1.10.0 為原本八個系列各加五個案例，另增「伺服器監控」和「登入頁面」各五個。本機開啟 `examples/index.html`，或將 `DesignWeave-1.82.0-sites.zip` 完整解壓後，開啟最外層的 `index.html`。不用啟動伺服器或安裝 Skill。GitHub 檔案頁可直接看下方截圖。
+收錄 **10 個系列、81 個網站與工作區、382 個頁面視圖**。1.10.0 為原本八個系列各加五個案例，另增「伺服器監控」和「登入頁面」各五個。本機開啟 `examples/index.html`，或將 `DesignWeave-1.83.0-sites.zip` 完整解壓後，開啟最外層的 `index.html`。不用啟動伺服器或安裝 Skill。GitHub 檔案頁可直接看下方截圖。
 
 | [伺服器監控 · Beacon](examples/beacon/index.html) | [登入頁面 · Cove](examples/cove/index.html) |
 | --- | --- |
@@ -355,7 +363,7 @@ Cuecast 用四張定格圖排練導播，按 `1` 到 `4` 預選，再點「CUT�
 
 ## 快速開始
 
-只想使用 Skill 時，解壓縮 `DesignWeave-1.82.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
+只想使用 Skill 時，解壓縮 `DesignWeave-1.83.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
 
 重新載入宿主或開新對話後，選用下方範例。專案有多個網站時，可在全自動重構原句最後加空格和相對子目錄，例如 `./frontend`。文字指令不需要 npm，實際操作能力依宿主工具和權限而定。
 
@@ -373,7 +381,7 @@ Cuecast 用四張定格圖排練導播，按 `1` 到 `4` 預選，再點「CUT�
 
 ## 用原始碼包管理安裝
 
-若需要升級和回退，選用 `DesignWeave-1.82.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
+若需要升級和回退，選用 `DesignWeave-1.83.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
 
 ```sh
 node tools/install.mjs install "../my-project"
@@ -576,7 +584,7 @@ python tools/release.py --verify
 
 `dist/` 會產生 Skill、輕量網站集、原始碼三個 ZIP 及 `SHA256SUMS.txt`。用同一份來源重建後可直接比較兩份校驗檔。Windows 亦可用 `Get-FileHash -Algorithm SHA256 -Path .\dist\*.zip` 檢查。
 
-選用的 `dist/DesignWeave-1.82.0-extended.zip` 同時包含 81 個原站、進階流程和兩套圖鑑。向可信來源核對旁邊的 `.zip.sha256`，完整解壓縮後開啟 `index.html`。只有此包會在原站加入返回進階流程的連結。建置需要 Python 3.10 以上，瀏覽器測試需先完成前述 Playwright 設定。
+選用的 `dist/DesignWeave-1.83.0-extended.zip` 同時包含 81 個原站、進階流程和兩套圖鑑。向可信來源核對旁邊的 `.zip.sha256`，完整解壓縮後開啟 `index.html`。只有此包會在原站加入返回進階流程的連結。建置需要 Python 3.10 以上，瀏覽器測試需先完成前述 Playwright 設定。
 
 ```sh
 npm run check:extended
@@ -598,11 +606,11 @@ npm run check:flagship-delivery
 npm run test:flagship-rebuild
 ```
 
-將 `dist/DesignWeave-1.82.0-flagships.zip` 解壓到新目錄，向可信來源查對 `.zip.sha256`。從原始碼根目錄執行 `node skills/designweave/scripts/flagships.mjs --verify-gallery "../flagships"`，把最後一項換成實際解出的目錄，通過後開啟 `flagships/index.html`。搬移時保留整個資料夾。即使退版也不要再用已撤回的包。若要重跑窄版、桌機和焦點遮擋檢查，執行 `npm run test:flagship-focus -- "../flagships"`。[交付檢查](benchmarks/flagships/README.md)核對既有證據，若在該指令後加 `-- --require-publication`，便要求對本版以新封存的試題完成獨立驗收，目前會以狀態碼 2 擋下。
+將 `dist/DesignWeave-1.83.0-flagships.zip` 解壓到新目錄，向可信來源查對 `.zip.sha256`。從原始碼根目錄執行 `node skills/designweave/scripts/flagships.mjs --verify-gallery "../flagships"`，把最後一項換成實際解出的目錄，通過後開啟 `flagships/index.html`。搬移時保留整個資料夾。即使退版也不要再用已撤回的包。若要重跑窄版、桌機和焦點遮擋檢查，執行 `npm run test:flagship-focus -- "../flagships"`。[交付檢查](benchmarks/flagships/README.md)核對既有證據，若在該指令後加 `-- --require-publication`，便要求對本版以新封存的試題完成獨立驗收，目前會以狀態碼 2 擋下。
 
-另可用 `npm run build:specs` 和 `npm run check:specs` 產生並核對 `dist/DesignWeave-1.82.0-specs.zip` 與獨立的 `.zip.sha256`。打包使用 Node.js、Python 與已檢查的 16 張預覽。完整解壓後，直接開啟 `index.html` 即可閱讀，不需伺服器、瀏覽器驅動程式或安裝 Skill。
+另可用 `npm run build:specs` 和 `npm run check:specs` 產生並核對 `dist/DesignWeave-1.83.0-specs.zip` 與獨立的 `.zip.sha256`。打包使用 Node.js、Python 與已檢查的 32 張預覽。完整解壓後，直接開啟 `index.html` 即可閱讀，不需伺服器、瀏覽器驅動程式或安裝 Skill。
 
-另選配色圖鑑時，先準備[配色相依套件](#重建配色圖鑑)和前述三個 ZIP，再執行以下命令。配色 ZIP 使用獨立的 `DesignWeave-1.82.0-colors.sha256`，內含的 `verification.json` 列出已驗證的操作範圍與原生模式限制。
+另選配色圖鑑時，先準備[配色相依套件](#重建配色圖鑑)和前述三個 ZIP，再執行以下命令。配色 ZIP 使用獨立的 `DesignWeave-1.83.0-colors.sha256`，內含的 `verification.json` 列出已驗證的操作範圍與原生模式限制。
 
 ```sh
 npm run build:color-preview
@@ -631,7 +639,7 @@ npm run test:bundle -- dist/DesignWeave-cases-1.6.1.zip
 | 閱讀設計案例庫架構與驗收規劃 | [案例庫架構](docs/planning/cases/index.html) · [案例製作與格式](docs/planning/cases/catalog.html) · [AI 選案試算](docs/planning/cases/selection.html#walkthrough) · [分發與驗收](docs/planning/cases/roadmap.html) · [交付決策](docs/planning/cases/roadmap.html#results) |
 | 配色系統的資料、操作與驗收 | [配色示意](docs/planning/colors/index.html#preview) · [資料模型](docs/planning/colors/model.html) · [搜尋與套用](docs/planning/colors/workflow.html) · [里程碑與驗收](docs/planning/colors/roadmap.html) · [開源參考](docs/research/07-color-systems.md) |
 | 整站換色 | [目標與互動示意](docs/planning/site-colors/index.html) · [換色架構](docs/planning/site-colors/architecture.html) · [65 案移轉結果](docs/planning/site-colors/coverage.html) · [F0 至 F7 驗收](docs/planning/site-colors/roadmap.html) · [1.18.0 基線實測](docs/research/09-site-colors.md) |
-| 網頁規格書 | [目標](docs/planning/spec/index.html) · [架構](docs/planning/spec/architecture.html) · [八種版型](docs/planning/spec/layouts.html) · [開發與驗收](docs/planning/spec/roadmap.html) |
+| 網頁規格書 | [目標](docs/planning/spec/index.html) · [架構](docs/planning/spec/architecture.html) · [十六種版型](docs/planning/spec/layouts.html) · [開發與驗收](docs/planning/spec/roadmap.html) |
 | 既有網站重構 | [目標與範圍](docs/planning/redesign/index.html) · [功能保護條件](docs/planning/redesign/architecture.html#contract) · [比較三案](docs/planning/redesign/preview.html#try) · [分階段成果與限制](docs/planning/redesign/roadmap.html#results) |
 | 設計品質檢查 | [五組告警對照](docs/planning/qa/index.html#try) · [12 類規則與 8 種情境](docs/planning/qa/rules.html) · [架構與修正](docs/planning/qa/architecture.html) · [Q0 至 Q9 驗收](docs/planning/qa/roadmap.html) · [1.45.0 本機實測](docs/research/14-design-qa.md) |
 | 全自動重構 | [一句話啟動](docs/planning/auto-redesign/index.html) · [架構與流程](docs/planning/auto-redesign/architecture.html) · [選案與驗收](docs/planning/auto-redesign/rules.html) · [A0 至 A9 開發與測試](docs/planning/auto-redesign/roadmap.html) |

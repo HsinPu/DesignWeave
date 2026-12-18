@@ -19,12 +19,13 @@ test('compare stable IDs and order, apply a draft, retain exact prior content an
   const {dir,source,base,meta,history,draft,log}=await setup(t)
   assert.equal((await readJSON(meta)).revisions,undefined)
   const next=structuredClone(base)
-  next.version='0.3.1'
+  next.version='0.4.1'
   next.title='<img src=x onerror=bad()>'
   next.requirements.reverse()
   next.requirements[0].priority='P2'
   next.requirements[0].rule='changed rule'
   next.acceptance.splice(1,1)
+  for(const point of next.flows[0].process)point.refs=point.refs.filter(id=>id!=='AC-02')
   next.acceptance.push({...next.acceptance[0],id:'AC-20'})
   await writeFile(draft,json(next))
   const diff=await main(['diff',source,draft])

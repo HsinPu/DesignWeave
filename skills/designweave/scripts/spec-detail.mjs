@@ -23,7 +23,7 @@ const identifiers=(refs,allowed,at)=>{
   for(const id of refs)ensure(allowed.has(id),at+' unknown reference '+id)
 }
 
-function checkField(row,at,input=false,nested=false){
+export function checkField(row,at,input=false,nested=false){
   fields(row,'name type required rule example nullable options min max fields'+(input?' in':''),at)
   const {type,example:v,name}=row
   ensure(typeof name==='string'&&/^[A-Za-z_][A-Za-z0-9_-]{0,63}$/.test(name)&&
@@ -88,6 +88,40 @@ function operation(a,requirements){
   unique(c.failures.map(f=>f.code),at+'.failures')
 }
 
+// A process has a primary path with labelled exits. A recovery can return to an earlier action.
+// Separate identities let links survive a reorder and prevent a terminal from hiding a review loop.
+function validateProcess(flow,acceptance,anchors){
+  const at=flow.id+'.process',ids=new Set(),targets=new Set()
+  const main=array(flow.process,16,at,3)
+  const returns=new Map()
+  const check=(item,branch=false)=>{
+    fields(item,'id title actor detail refs '+(branch?'pass fail returnTo':'branch'),at)
+    ensure(typeof item.id==='string'&&/^[A-Za-z][A-Za-z0-9_-]{0,23}$/.test(item.id)&&!ids.has(item.id),at+' duplicate or invalid process ID')
+    ids.add(item.id)
+    const key=flow.id+'-node-'+item.id
+    ensure(!anchors.has(key),at+' conflicting node anchor')
+    anchors.add(key)
+    word(item.title,at+'.title',16)
+    word(item.actor,at+'.actor',32)
+    text(item.detail,at+'.detail',640)
+    identifiers(item.refs,acceptance,at+'.refs')
+  }
+  main.forEach((item,i)=>{
+    check(item)
+    if(item.branch===undefined){targets.add(item.id);return}
+    ensure(i>0&&i<main.length-1,at+' the start and end cannot branch')
+    const b=item.branch
+    check(b,true)
+    for(const outcome of [b.pass,b.fail])word(outcome,at+'.outcome',6)
+    ensure(b.pass.trim()!==b.fail.trim(),at+' ambiguous branch')
+    if('returnTo' in b){
+      ensure(targets.has(b.returnTo),at+' return must lead to an earlier action')
+      returns.set(b.returnTo,(returns.get(b.returnTo)||0)+1)
+      ensure(returns.get(b.returnTo)<=3,at+' at most three returns per action')
+    }
+  })
+}
+
 function mapOf(flow,states){
   const at=flow.id+'.diagram'
   const nodes=[],positions=new Map()
@@ -146,6 +180,7 @@ export function validateDetail(s){
       for(const key of ['procedure','target'])text(a.quality[key],a.id+'.'+key,1000)
     }
   }
+  const acceptance=new Set(s.acceptance.map(a=>a.id))
   const anchors=new Set(s.flows.map(f=>f.id))
   for(const f of s.flows){
     for(let i=1;i<=f.steps.length;i++){
@@ -159,6 +194,14 @@ export function validateDetail(s){
       for(const name of ['actor','guard','effect'])if(name in edge)text(edge[name],f.id+'.'+name,500)
       target(edge,f.id)
       if('requirements' in edge)identifiers(edge.requirements,requirements,f.id)
+    }
+    if('process' in f){
+      validateProcess(f,acceptance,anchors)
+      for(const kind of ['process','map','sequence']){
+        const id=f.id+'-'+kind
+        ensure(!anchors.has(id),f.id+' mode anchor conflicts with another flow')
+        anchors.add(id)
+      }
     }
     if('diagram' in f)mapOf(f,states)
     if('sequence' in f){

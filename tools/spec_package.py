@@ -10,7 +10,7 @@ if __package__:
 else:
     from release import ROOT, SKILL, MANIFEST, archive, check, load, metadata, output, sha
 
-LAYOUTS = [f"SP-0{i}" for i in range(1, 9)]
+LAYOUTS = [f"SP-{i:02d}" for i in range(1, 17)]
 SIZES = {"desktop": (1440, 900), "mobile": (390, 844)}
 IMAGES = {f"previews/{layout}-{mode}.webp": size for layout in LAYOUTS for mode, size in SIZES.items()}
 PAGES = "index requirements architecture interfaces workflows api acceptance changelog".split()
@@ -35,7 +35,7 @@ def review(folder):
     """Only print the candidate. Never approve or replace the reference images automatically."""
     data = json.loads((folder / "gallery.json").read_bytes())
     capture = data["capture"]
-    check(set(capture["images"]) == set(IMAGES), "Expected both sizes for all eight layouts")
+    check(set(capture["images"]) == set(IMAGES), "Expected both sizes for all sixteen layouts")
     for name, image in capture["images"].items():
         check(sha((folder / name).read_bytes()) == image["sha256"], "Changed preview " + name)
     return {"capture": capture, "views": views(folder)}

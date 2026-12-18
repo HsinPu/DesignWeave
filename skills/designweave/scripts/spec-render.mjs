@@ -1,15 +1,19 @@
 import {readFile} from 'node:fs/promises'
-import {parse,json,ensure,validateSpec} from './spec-model.mjs'
+import {layouts,parse,json,ensure,validateSpec} from './spec-model.mjs'
 import {shell,pages,coreFiles,matrix,requirements,statusOf,panel,list,esc,empty,facts,anchor,trace} from './spec-view.mjs'
 import {layoutCSS,interact} from './spec-layouts.mjs'
 
 import {referenceCSS} from './spec-reference-style.mjs'
 import {api,contractBrowser} from './spec-contract.mjs'
+import {documents,writingBrowser} from './spec-writing.mjs'
+import {writingCSS} from './spec-writing-style.mjs'
+import {processCSS} from './spec-process-style.mjs'
+import {processBrowser} from './spec-process.mjs'
 import {flows,sequences} from './spec-diagrams.mjs'
 
 export async function examples(){
   const items=parse(await readFile(new URL('../assets/spec-examples.json',import.meta.url)))
-  ensure(items.length===8&&items.every(s=>validateSpec(s).example)&&new Set(items.map(s=>s.layout)).size===8,'Invalid examples')
+  ensure(items.length===Object.keys(layouts).length&&items.every(s=>validateSpec(s).example)&&new Set(items.map(s=>s.layout)).size===items.length,'Invalid examples')
   return items
 }
 const stageLabels={planned:'待開始',active:'進行中',done:'已完成'}
@@ -93,7 +97,7 @@ export function renderSpec(s,{back=false,results=new Map(),evidence,context='',c
     'SP-04':()=>screens(s,true),'SP-05':()=>flows(s),'SP-06':()=>api(s),
     'SP-07':()=>acceptance,'SP-08':()=>clauses(s)}
   const content={
-    index:home[s.layout]()+context+(s.layout==='SP-03'?'':overview(s)),
+    index:(home[s.layout]?.()||'')+documents(s)+context+(s.layout==='SP-03'?'':overview(s)),
     requirements:requirements(s),
     architecture:panel('模組與責任',group(s.architecture))+sequences(s)+panel('資料欄位',group(s.entities))+controls(s)+panel('里程碑',stageList(s)),
     interfaces:screens(s,s.layout==='SP-04')+context,
@@ -104,7 +108,9 @@ export function renderSpec(s,{back=false,results=new Map(),evidence,context='',c
   for(const key of Object.keys(pages))files[key+'.html']=shell({s,key,content:content[key],back})
   files['assets/spec.js']+=';('+interact.toString()+')()\n'
   files['assets/spec.js']+=';('+contractBrowser.toString()+')()\n'
-  files['assets/spec.css']+=layoutCSS+referenceCSS+colors
+  if(s.flows.some(f=>f.process))files['assets/spec.js']+=';('+processBrowser.toString()+')()\n'
+  if(s.writing?.length)files['assets/spec.js']+=';('+writingBrowser.toString()+')()\n'
+  files['assets/spec.css']+=layoutCSS+referenceCSS+processCSS+writingCSS+colors
   files['data/acceptance.json']=json(s.acceptance.map(a=>({...a,status:statusOf(a,results),result:results.get(a.id)||null})))
   return files
 }

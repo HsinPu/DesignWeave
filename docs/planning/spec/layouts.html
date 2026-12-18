@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>依照讀者的工作選版型 · DesignWeave 網頁規格書</title>
-<meta name="description" content="八個案例均有八個章節。從畫面和行為找需求，循狀態與時序查端點，再以驗收條件檢查成功、失敗和復原。">
+<meta name="description" content="十六個案例均有八個章節。從畫面和行為找需求，循狀態與時序查端點，再以驗收條件檢查成功、失敗和復原。">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="layouts.css">
 </head>
@@ -14,7 +14,7 @@
 <a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
 <nav aria-label="網頁規格書規劃"><a href="index.html"><span>01</span>目標與範圍</a>
 <a href="architecture.html"><span>02</span>資料與更新</a>
-<a href="layouts.html" aria-current="page"><span>03</span>八種版型</a>
+<a href="layouts.html" aria-current="page"><span>03</span>十六種版型</a>
 <a href="roadmap.html"><span>04</span>開發與驗收</a></nav>
 <div class="toc"><b>本頁內容</b><a href="#catalog">閱讀與編寫情境</a>
 <a href="#devices">不同螢幕的閱讀方式</a>
@@ -36,24 +36,36 @@
 <tr><th scope="row">SP-02 分欄編寫</th><td data-label="主要畫面">編輯文字，同步預覽，匯出草稿。</td><td data-label="案例焦點">工作坊候補、四小時邀請截止與背景同步。</td></tr>
 <tr><th scope="row">SP-03 產品提案</th><td data-label="主要畫面">問題、目的、範圍、衡量與時程。</td><td data-label="案例焦點">午餐庫存、領餐時段與等候中位數。</td></tr>
 <tr><th scope="row">SP-04 元件規格</th><td data-label="主要畫面">元件、狀態、視覺角色與操作方式。</td><td data-label="案例焦點">票價更新、鍵盤移動與售罄後的焦點。</td></tr>
-<tr><th scope="row">SP-05 狀態流程</th><td data-label="主要畫面">互動狀態圖、服務時序及角色與條件對照。</td><td data-label="案例焦點">請假補件、撤回競爭、核准重送與扣假復原。</td></tr>
+<tr><th scope="row">SP-05 狀態流程</th><td data-label="主要畫面">分支流程圖、互動狀態圖、服務時序與轉移條件。</td><td data-label="案例焦點">請假補件、撤回競爭、核准重送與扣假復原。</td></tr>
 <tr><th scope="row">SP-06 API 對照</th><td data-label="主要畫面">參數表、狀態切換、重試指引與 OpenAPI 3.1 匯出。</td><td data-label="案例焦點">素材分頁、游標失效、限流和授權撤銷。</td></tr>
-<tr><th scope="row">SP-08 編號條文</th><td data-label="主要畫面">錨點、引用與修訂。</td><td data-label="案例焦點">多欄驗證、地址衝突與錯誤回饋中的隱私。</td></tr></tbody></table>
+<tr><th scope="row">SP-08 編號條文</th><td data-label="主要畫面">錨點、引用與修訂。</td><td data-label="案例焦點">多欄驗證、地址衝突與錯誤回饋中的隱私。</td></tr>
+<tr><th scope="row">SP-09 決策表</th><td data-label="主要畫面">切換四個條件，檢查全部組合。</td><td data-label="案例焦點">會員價與折價券並存，優惠相同時保留券。</td></tr>
+<tr><th scope="row">SP-10 情境大綱</th><td data-label="主要畫面">套入六組資料，下載 Gherkin。</td><td data-label="案例焦點">同一間排練室，緊鄰、重疊、包含與被包含。</td></tr>
+<tr><th scope="row">SP-11 架構決策</th><td data-label="主要畫面">比較替代案與成本，匯出 Markdown。</td><td data-label="案例焦點">離線改稿遇到版本衝突，保留雙方段落。</td></tr>
+<tr><th scope="row">SP-12 事件契約</th><td data-label="主要畫面">逐次檢視投遞結果，匯出 AsyncAPI。</td><td data-label="案例焦點">轉碼進度重複、亂序、跳版或晚於取消。</td></tr>
+<tr><th scope="row">SP-13 資料字典</th><td data-label="主要畫面">對照來源、試填 JSON 並匯出 Schema。</td><td data-label="案例焦點">保留站號前導零，區分缺報、零度與欄位缺漏。</td></tr>
+<tr><th scope="row">SP-14 維運手冊</th><td data-label="主要畫面">試算錯誤預算，按停止條件逐步排查。</td><td data-label="案例焦點">報表排隊逾時，區分監控缺值與交付失敗。</td></tr>
+<tr><th scope="row">SP-15 上線計畫</th><td data-label="主要畫面">切換分批比例，對照推進與回復條件。</td><td data-label="案例焦點">遷移公告偏好，保留退訂與舊版可讀性。</td></tr>
+<tr><th scope="row">SP-16 衡量計畫</th><td data-label="主要畫面">逐步比對樣本、分母和流失。</td><td data-label="案例焦點">跨裝置續看，區別進站、定位與真正播放。</td></tr></tbody></table>
 </section>
 <section id="devices">
 <h2><span>03.2</span>不同螢幕的閱讀方式</h2>
-<p>桌面將欄位與請求、回應並排。手機把橫向流程改為直向，保留同一組編號與放大操作。狀態圖中的每個編號可跳到規則。時序圖用文字、箭頭與實虛線區分呼叫、回應及例外，窄版逐筆列出雙方。列印展開兩張圖、全部回應和驗收條件，返回時還原畫面。</p>
+<p>桌面將欄位與請求、回應並排。流程圖把不同處置寫在箭頭旁，紙本保留完整逐步說明。手機把橫向狀態圖改為直向，保留同一組編號與放大操作。狀態圖中的每個編號可跳到規則。時序圖用文字、箭頭與實虛線區分呼叫、回應及例外，窄版逐筆列出雙方。列印展開三種圖、全部回應和驗收條件，返回時還原畫面。</p>
 </section>
 <section id="examples">
 <h2><span>03.3</span>示例與實測</h2>
-<p>1.82.0 的八案共含 17 個畫面、66 條需求、76 條狀態轉移、81 筆時序訊息、28 個端點和 82 條驗收。16 項量測門檻是案例設定。參考<a href="../../research/17-spec-detail.md">公開規格與資訊密度研究</a>。</p>
+<p>1.83.0 的十六案共含 33 個畫面、130 條需求、145 條狀態轉移、167 筆時序訊息、52 個端點、168 個錯誤情境及 165 條驗收。流程圖有 172 個節點，包含 50 個判斷點，另有 33 條返回路徑。32 項量測門檻是案例設定。參考<a href="../../research/17-spec-detail.md">公開規格與資訊密度</a>和<a href="../../research/18-spec-formats.md">專題寫法與流程圖</a>。</p>
 <ol>
 <li>開啟 SP-05，從草稿提交，選缺少證明再補齊。核准和撤回各走一遍，檢查哪些步驟改變額度。</li>
 <li>開啟 SP-03 的操作流程，選時序圖中的 <code>SLOT_FULL</code>。對照相同狀態碼下的 <code>MEAL_SHORT</code>，確認前端各要保留哪些輸入。</li>
 <li>開啟 SP-06 的 API 對照，選 429，核對等待秒數並下載 OpenAPI。SP-07 的 AC-06 則可直接查到交班版本衝突。</li>
+<li>在圖鑑切換「流程圖」，搜尋「游標有效」直達 SP-06 的 P03。選「過期」，經 B03 回到 P02。比較逐步說明和 SVG，從 AC-07 開啟對應錯誤。</li>
+<li>試 SP-09 的同額優惠、SP-10 的相鄰時段或 SP-12 的亂序投遞。每次都能追到具體驗收條件。</li>
+<li>在 SP-14 把未達標數從 73 改成 101，觀察超出預算的提示。SP-16 最後一列則把整體 54% 和單步 83.33% 並列。</li>
 </ol>
-<p>下方為八份原創範例的首頁截圖。點選可看原尺寸。從原始碼根目錄執行以下命令，在新資料夾中開啟 <code>index.html</code> 即可試用搜尋、編輯和各章節。</p>
-<pre>node skills/designweave/scripts/spec.mjs gallery spec-library</pre>
+<p>下方為十六份原創範例的首頁截圖。點選可看原尺寸。從原始碼根目錄執行以下命令，在新資料夾中開啟 <code>index.html</code> 即可試用搜尋、編輯和各章節。</p>
+<pre>node skills/designweave/scripts/spec.mjs pattern SP-12
+node skills/designweave/scripts/spec.mjs gallery spec-library</pre>
 <p>若要分送含截圖的離線圖鑑，從原始碼執行 <code>npm run build:specs</code>，再以 <code>npm run check:specs</code> 核對。解壓獨立圖鑑包即可使用。</p>
 <div class="spec-shots">
 <article><h3>SP-07　港灣機房 · 告警值班台</h3><div><a href="previews/SP-07-desktop.webp"><img src="previews/SP-07-desktop.webp" width="1440" height="900" alt="港灣機房 · 告警值班台，桌面首頁"></a><a href="previews/SP-07-mobile.webp"><img src="previews/SP-07-mobile.webp" width="390" height="844" alt="港灣機房 · 告警值班台，手機首頁"></a></div></article>
@@ -64,6 +76,14 @@
 <article><h3>SP-05　行旅 · 請假簽核</h3><div><a href="previews/SP-05-desktop.webp"><img src="previews/SP-05-desktop.webp" width="1440" height="900" alt="行旅 · 請假簽核，桌面首頁"></a><a href="previews/SP-05-mobile.webp"><img src="previews/SP-05-mobile.webp" width="390" height="844" alt="行旅 · 請假簽核，手機首頁"></a></div></article>
 <article><h3>SP-06　墨層 · 素材搜尋 API</h3><div><a href="previews/SP-06-desktop.webp"><img src="previews/SP-06-desktop.webp" width="1440" height="900" alt="墨層 · 素材搜尋 API，桌面首頁"></a><a href="previews/SP-06-mobile.webp"><img src="previews/SP-06-mobile.webp" width="390" height="844" alt="墨層 · 素材搜尋 API，手機首頁"></a></div></article>
 <article><h3>SP-08　晴空 · 表單文字規範</h3><div><a href="previews/SP-08-desktop.webp"><img src="previews/SP-08-desktop.webp" width="1440" height="900" alt="晴空 · 表單文字規範，桌面首頁"></a><a href="previews/SP-08-mobile.webp"><img src="previews/SP-08-mobile.webp" width="390" height="844" alt="晴空 · 表單文字規範，手機首頁"></a></div></article>
+<article><h3>SP-09　杉市 · 折扣併用判定</h3><div><a href="previews/SP-09-desktop.webp"><img src="previews/SP-09-desktop.webp" width="1440" height="900" alt="杉市 · 折扣併用判定，桌面首頁"></a><a href="previews/SP-09-mobile.webp"><img src="previews/SP-09-mobile.webp" width="390" height="844" alt="杉市 · 折扣併用判定，手機首頁"></a></div></article>
+<article><h3>SP-10　間奏 · 排練室訂位</h3><div><a href="previews/SP-10-desktop.webp"><img src="previews/SP-10-desktop.webp" width="1440" height="900" alt="間奏 · 排練室訂位，桌面首頁"></a><a href="previews/SP-10-mobile.webp"><img src="previews/SP-10-mobile.webp" width="390" height="844" alt="間奏 · 排練室訂位，手機首頁"></a></div></article>
+<article><h3>SP-11　底稿 · 離線筆記同步</h3><div><a href="previews/SP-11-desktop.webp"><img src="previews/SP-11-desktop.webp" width="1440" height="900" alt="底稿 · 離線筆記同步，桌面首頁"></a><a href="previews/SP-11-mobile.webp"><img src="previews/SP-11-mobile.webp" width="390" height="844" alt="底稿 · 離線筆記同步，手機首頁"></a></div></article>
+<article><h3>SP-12　映格 · 轉碼事件接收</h3><div><a href="previews/SP-12-desktop.webp"><img src="previews/SP-12-desktop.webp" width="1440" height="900" alt="映格 · 轉碼事件接收，桌面首頁"></a><a href="previews/SP-12-mobile.webp"><img src="previews/SP-12-mobile.webp" width="390" height="844" alt="映格 · 轉碼事件接收，手機首頁"></a></div></article>
+<article><h3>SP-13　瓦時計 · 站點讀值匯入</h3><div><a href="previews/SP-13-desktop.webp"><img src="previews/SP-13-desktop.webp" width="1440" height="900" alt="瓦時計 · 站點讀值匯入，桌面首頁"></a><a href="previews/SP-13-mobile.webp"><img src="previews/SP-13-mobile.webp" width="390" height="844" alt="瓦時計 · 站點讀值匯入，手機首頁"></a></div></article>
+<article><h3>SP-14　夜航 · 報表佇列值班</h3><div><a href="previews/SP-14-desktop.webp"><img src="previews/SP-14-desktop.webp" width="1440" height="900" alt="夜航 · 報表佇列值班，桌面首頁"></a><a href="previews/SP-14-mobile.webp"><img src="previews/SP-14-mobile.webp" width="390" height="844" alt="夜航 · 報表佇列值班，手機首頁"></a></div></article>
+<article><h3>SP-15　轉轍 · 公告訂閱遷移</h3><div><a href="previews/SP-15-desktop.webp"><img src="previews/SP-15-desktop.webp" width="1440" height="900" alt="轉轍 · 公告訂閱遷移，桌面首頁"></a><a href="previews/SP-15-mobile.webp"><img src="previews/SP-15-mobile.webp" width="390" height="844" alt="轉轍 · 公告訂閱遷移，手機首頁"></a></div></article>
+<article><h3>SP-16　分鏡課 · 跨裝置續看</h3><div><a href="previews/SP-16-desktop.webp"><img src="previews/SP-16-desktop.webp" width="1440" height="900" alt="分鏡課 · 跨裝置續看，桌面首頁"></a><a href="previews/SP-16-mobile.webp"><img src="previews/SP-16-mobile.webp" width="390" height="844" alt="分鏡課 · 跨裝置續看，手機首頁"></a></div></article>
 </div>
 <p>觀察<a href="../../research/10-web-spec-styles.md">公開案例</a>時，先分辨可編輯範圍和唯讀視圖。範例的權限、門檻、時程及 API 只為呈現規格，不能直接套入使用者專案。</p>
 </section>

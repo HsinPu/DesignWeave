@@ -28,8 +28,16 @@ node SKILL/scripts/spec.mjs check docs/spec
 | SP-06 | API 對照 | 核對欄位、切換回應並匯出結構化契約 |
 | SP-07 | 驗收追蹤，通用預設 | 搜尋條件、篩選結果、連回需求與實測紀錄 |
 | SP-08 | 編號條文 | 依固定識別碼閱讀及引用規則 |
+| SP-09 | 決策表 | 切換四個條件，檢查全部組合 |
+| SP-10 | 情境大綱 | 套入六組資料，下載 Gherkin |
+| SP-11 | 架構決策 | 比較替代案與成本，匯出 Markdown |
+| SP-12 | 事件契約 | 逐次檢視投遞結果，匯出 AsyncAPI |
+| SP-13 | 資料字典 | 對照來源、試填 JSON 並匯出 Schema |
+| SP-14 | 維運手冊 | 試算錯誤預算，按停止條件逐步排查 |
+| SP-15 | 上線計畫 | 切換分批比例，對照推進與回復條件 |
+| SP-16 | 衡量計畫 | 逐步比對樣本、分母和流失 |
 
-同一份來源產生總覽、功能需求、系統架構、畫面規格、操作流程、API 對照、驗收追蹤、變更紀錄。切換 `layout` 不需重寫需求。標註與流程為規格示意，不會操作真實產品。
+同一份來源產生總覽、功能需求、系統架構、畫面規格、操作流程、API 對照、驗收追蹤、變更紀錄。切換 `layout` 不需重寫需求。按[專題寫法與流程圖](spec-writing.md)從已確認的規則選填 `writing` 及 `flows[].process`。任何版型都能附專題，SP-09 至 SP-16 優先顯示相符段落。標註與流程為規格示意，不會操作真實產品。
 
 ```sh
 node SKILL/scripts/spec.mjs list 驗收
@@ -64,14 +72,15 @@ node SKILL/scripts/spec.mjs create source.json docs/spec
 
 ## 讓流程、服務與驗收能互相核對
 
-先從目標專案的路由、表單、服務定義、測試和實際需求找證據。請按工作需要查閱[原創案例](../assets/spec-examples.json)中一份相近的來源。可在記憶體篩選單一案例，避免讀入整份圖鑑。以下指令只顯示 SP-05 的一段流程。
+先從目標專案的路由、表單、服務定義、測試和實際需求找證據。請按工作需要查閱[原創案例](../assets/spec-examples.json)中一份相近的來源。以下指令只讀一案的專題、流程圖和驗收關聯，避免載入整份圖鑑。輸出為編寫參考，不能當完整的 `spec.json`。
 
 ```sh
-node --input-type=module -e "import {readFile} from 'node:fs/promises'; console.log(JSON.stringify(JSON.parse(await readFile(process.argv[1],'utf8')).find(s=>s.layout==='SP-05').flows[0],null,2))" SKILL/assets/spec-examples.json
+node SKILL/scripts/spec.mjs pattern SP-05
 ```
 
 也可以用 `node SKILL/scripts/spec.mjs example SP-06 NEW-DIR` 開啟原始文件。SP-01 看部分退件與整單衝突，SP-02 看邀請截止，SP-03 看時間與容量，SP-04 看鍵盤及售罄。SP-05 看補件、核准和撤回競爭，SP-06 看游標、限流與撤權，SP-07 看過期取樣和交班，SP-08 看多欄錯誤與舊版衝突。借用描述方式。專案編號、數量、時間窗和權限均須有自己的依據。
 
+- 回答「下一步該做什麼」用 `process`。先寫正常路徑，再把每個有依據的判斷點、停下來的條件與返回位置寫明。連結驗收，再由驗收對應實際的 API 和錯誤代碼。若操作順序、角色或例外無法從現有資料確認，列入待確認。
 - 有狀態的功能先列正常路徑，再補實際存在的拒絕、取消、過期、重入、併發與復原。每步盡量補 `actor, guard, effect, requirements`，清楚寫出誰可操作、前提、資料異動和應保持的值。`api` 指向真實端點 ID，`error` 只能指向該端點的特定失敗代碼。純前端事件不必綁定服務。
 - `diagram` 是選用的二維狀態名稱陣列，最多 7 列、每列最多 5 格，空格用 `null`。每一個狀態恰放一次，從首步來源可走到所有節點。箭頭來自 `steps`，只連相鄰格，含斜角，每對節點合計至多兩條箭頭。用短標籤，詳細敘述留在轉移表。複雜流程依邊界拆開，不為了畫圖移除行為。
 - 有跨元件、跨角色或服務互動時另寫 `sequence`，含 `title, actors, messages`。2 到 6 位參與者，最多 36 筆訊息。每筆有 `from, to, label, kind`，使用 `call`、`reply` 或 `exception`。可加 `api`，例外可再加 `error`。分辨中斷未收到回應和服務明確拒絕。

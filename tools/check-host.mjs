@@ -89,7 +89,12 @@ try {
   if(react)qa.compiled=await compiledTrial(project,target)
   console.log('Installed Design QA:',qa)
   const spec=(...args)=>JSON.parse(execFileSync(process.execPath,[join(target,'scripts','spec.mjs'),...args],{...options,encoding:'utf8'}))
-  assert.equal(spec('list').length,8)
+  const specLayouts=spec('list')
+  assert.equal(specLayouts.length,16)
+  assert.equal(spec('list','AsyncAPI')[0].id,'SP-12')
+  const example=spec('pattern','SP-12')
+  assert.ok(example.example&&example.writing[0].type==='event')
+  assert.ok(example.flows[0].process.some(node=>node.branch?.returnTo))
   assert.equal(spec('list','驗收')[0].id,'SP-07')
   const specFolder='docs/spec'
   assert.equal(spec('init',specFolder,'--id','duty','--title','值班台','--case','beacon:host-ack','--palette','deep-tide').layout,'SP-07')
@@ -100,8 +105,11 @@ try {
   assert.deepEqual(spec('build',specFolder).uncovered,['FR-1'])
   assert.ok(spec('check',specFolder).consistent)
   assert.match(await readFile(join(project,specFolder,'index.html'),'utf8'),/host-ack/)
-  assert.equal(spec('gallery','offline-specs').layouts,8)
-  console.log('Installed web specs: 8 layouts, authoring, pinned design and uncovered requirements')
+  assert.equal(spec('gallery','offline-specs').layouts,specLayouts.length)
+  const overview=await readFile(join(project,'offline-specs','index.html'),'utf8')
+  assert.equal(overview.match(/class="flow-sheet"/g)?.length,specLayouts.length)
+  assert.ok(overview.includes('SP-06/workflows.html#FL-01-node-P04'))
+  console.log('Installed web specs:',specLayouts.length,'layouts, flowcharts, event contract, authoring, pinned design and uncovered requirements')
   const modes=['audit','fix','create','spec','preview','implement']
   for(const mode of modes){
     const brief={schemaVersion:1,mode,id:'existing',goal:'Review the client'}
@@ -169,7 +177,7 @@ try {
   const record={version,cli,node:process.version,platform:process.platform,
     scope:'Codex CLI in isolated project. Fixed localhost response, no inference. Verify only the complete Markdown body sent on the first request. Later selection is unknown.',
     requests,qa,react,modes,search:true,colors:{exact:found.id,scope,brandLock:true,missingStateRejected:true},caseLookup:picks.access,preview:true,chromium:report.browser,browserChecks:report.cases.length,
-    specs:{layouts:8,authoring:true,pinnedState:'beacon:host-ack',detectedGap:'FR-1'},
+    specs:{layouts:specLayouts.length,flowcharts:true,eventPattern:true,authoring:true,pinnedState:'beacon:host-ack',detectedGap:'FR-1'},
     removed:true,retained:['DESIGN.md','final/report.json','docs/spec/data/spec.json']}
   const file=join('.artifacts',basename(home)+'.json')
   await writeFile(file,JSON.stringify(record,null,2)+'\n',{flag:'wx'})

@@ -9,7 +9,7 @@ import {parse,validateSpec,emptySpec,layouts} from '../skills/designweave/script
 import {pages} from '../skills/designweave/scripts/spec-view.mjs'
 import {examples,renderSpec} from '../skills/designweave/scripts/spec-render.mjs'
 
-test('eight independent layouts have navigable details, printable chapters and safe interactive examples',async t=>{
+test('sixteen independent layouts have navigable details, printable chapters and safe interactive examples',async t=>{
   const root=await mkdtemp(join(tmpdir(),'dw-views-'))
   t.after(()=>rm(root,{recursive:true,force:true}))
   const browser=await chromium.launch()
@@ -75,11 +75,12 @@ test('eight independent layouts have navigable details, printable chapters and s
       const [download]=await Promise.all([p.waitForEvent('download'),p.click('[data-export]')])
       const saved=validateSpec(parse(await readFile(await download.path())))
       assert.equal(saved.phase,'draft')
-      assert.equal(saved.version,'0.3.1')
+      assert.equal(saved.version,'0.4.1')
       assert.equal(saved.requirements[0].rule,change)
       assert.deepEqual(saved.requirements.slice(1),s.requirements.slice(1))
       assert.deepEqual(parse(await readFile(join(root,id,'data/spec.json'))),s)
     }else if(id==='SP-05'){
+      await p.click('[data-mode=map]')
       const step=text=>p.locator('[data-actions] button').filter({hasText:text}).click()
       await step('提交申請')
       await step('缺少證明')

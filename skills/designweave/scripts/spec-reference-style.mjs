@@ -196,29 +196,33 @@ export const referenceCSS=`
  .diagram[class]{min-width:0;max-height:213px}
  .timeline{margin-top:8pt}.msg-caption{padding:3px 6px}
  .transitions{font-size:9pt}
- .transitions th,.transitions td{padding:4px}
+ .transitions th,.transitions td{padding:3px 4px}
  .transitions .trace a{font-size:8pt;padding:0 2px}
  .op-policy{grid-template-columns:auto 1fr}
  .op-notes{break-inside:avoid}
- .fields th,.fields td,.failures th,.failures td{padding:4px 6px}
+ .api .fields th,.api .fields td,.api .failures th,.api .failures td{padding:3px 6px}
  .op-split .samples{columns:2;column-gap:12px;margin-top:8pt}
  [data-variant]{break-inside:avoid}
  .samples pre{font-size:8.5pt}
  .example-note{display:none}
  .route text,.vertex text,.route[data-active=true] text,.vertex[data-active=true] text{fill:black}
  .vertex[data-active=true] rect,.route[data-active=true] circle{fill:white;stroke:black}
- .msg svg{display:block}
+ .msg svg{display:block;height:29px}
  .actors,.msg{display:grid;grid-template-columns:44% 1fr 47px}
  .actors{font-size:9pt}
  .msg-caption .from-to,.response-picker,[data-copy-status]{display:none}
- .msg svg{min-height:29px}
- .sample{margin:8px 0}
+ .api .sample{margin:5px 0}
  .sample,.sample-top{background:white;color:black}
- .sample pre{font-size:9pt;padding:6px;line-height:1.32}
+ .api .sample pre{font-size:9pt;padding:5px;line-height:1.26}
  .code-key,.code-number{color:black}
- .sample-top{padding:4px 6px;border-bottom:1px solid #999}
+ .api .sample-top{padding:3px 6px;border-bottom:1px solid #999}
  .failures th[scope=row] button{display:inline!important;background:none;border:none;color:black;padding:0}
- .api table{margin-bottom:10px}
+ .api table{margin-bottom:7px}
+ .api .op-policy{padding:5px 7px;break-inside:avoid;gap:2px 8px}
+ .api .op-split{margin-top:8px}
+ .api .endpoint,.api .failures{break-after:avoid}
+ .api .op-links{break-inside:avoid;break-after:avoid}
+ .api .process-links{padding-top:5px;margin-top:5px;break-inside:avoid}
  .api.panel{padding:8px}
 }
 `

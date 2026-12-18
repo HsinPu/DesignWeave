@@ -1,4 +1,5 @@
 // Position is editorial. Nodes, arrows and their numbered references derive from the same transitions as the simulator.
+import {processPanel} from './spec-process.mjs'
 import {esc,empty,operationLink,requirementLinks} from './spec-view.mjs'
 
 const no=i=>String(i+1).padStart(2,'0')
@@ -50,7 +51,7 @@ function drawing(f,narrow){
 }
 function stateMap(f){
   return `<figure class="state-map">
-    <div class="diagram-scroll" role="region" aria-label="流程圖">${drawing(f,false)}${drawing(f,true)}</div>
+    <div class="diagram-scroll" role="region" aria-label="狀態圖">${drawing(f,false)}${drawing(f,true)}</div>
     <figcaption><span><i class="filled"></i>目前狀態</span><span><i class="ring"></i>終點</span><span>點選編號查看規則</span><button type="button" class="no-print" data-zoom aria-pressed="false">放大圖表</button></figcaption></figure>`
 }
 
@@ -93,16 +94,17 @@ function transitions(f){
 }
 export function flows(s){
   return s.flows.map(f=>{
-    const toggle=f.sequence?`<div class="switch no-print" role="group" aria-label="切換圖表">
-      <button type="button" data-mode="map" aria-pressed="true">${f.diagram?'狀態圖':'模擬'}</button>
-      <button type="button" data-mode="sequence" aria-pressed="false">時序圖</button></div>`:''
+    const modes=[...(f.process?[['process','流程圖']]:[]),['map',f.diagram?'狀態圖':'模擬'],...(f.sequence?[['sequence','時序圖']]:[])]
+    const toggle=modes.length>1?`<div class="switch no-print" role="group" aria-label="切換圖表">
+      ${modes.map(([key,label],i)=>`<button type="button" data-mode="${key}" aria-pressed="${!i}"${f.process?' id="'+f.id+'-'+key+'"':''}>${label}</button>`).join('')}</div>`:''
     const sim=`<div class="sim no-print">
       <div class="row"><span class="meta">目前狀態</span><button type="button" data-reset>從頭開始</button></div>
       <strong data-current>${esc(f.steps[0].from)}</strong>
       <div data-actions></div><div class="trail"><span class="meta">最近路徑</span><p data-trail role="status"></p></div></div>`
     return `<article class="panel flow-board" data-flow id="${f.id}"><div class="row">
       <div class="inline"><span class="id">${f.id}</span><h2>${esc(f.title)}</h2></div>${toggle}</div>
-      <div data-mode-panel="map" class="${f.diagram?'simulation':'single-sim'}">${f.diagram?stateMap(f):''}${sim}</div>
+      ${f.process?'<div data-mode-panel="process">'+processPanel(s,f)+'</div>':''}
+      <div data-mode-panel="map"${f.process?' hidden':''} class="${f.diagram?'simulation':'single-sim'}">${f.diagram?stateMap(f):''}${sim}</div>
       ${f.sequence?'<div data-mode-panel="sequence" hidden>'+sequence(f)+'</div>':''}
       ${transitions(f)}</article>`
   }).join('')||empty('狀態流程')

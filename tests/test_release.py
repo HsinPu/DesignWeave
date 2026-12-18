@@ -58,7 +58,11 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(result[name + ".sha256"], (sha(result[name]) + "  " + name + "\n").encode())
         with ZipFile(io.BytesIO(result[name])) as archive:
             self.assertEqual(set(archive.namelist()), spec_package.EXPECTED | set(spec_package.IMAGES) | {"LICENSE"})
-            self.assertEqual(archive.read("index.html").count(b"<img "), 8)
+            catalog = archive.read("index.html")
+            self.assertEqual(catalog.count(b"<img "), len(spec_package.LAYOUTS))
+            self.assertEqual(catalog.count(b'class="flow-sheet"'), len(spec_package.LAYOUTS))
+            self.assertEqual(catalog.count(b'data-pick-node="'), 172)
+            self.assertIn(b'href="SP-06/workflows.html#FL-01-node-P04"', catalog)
             self.assertNotIn(b"<iframe", archive.read("index.html"))
             for item in json.loads(archive.read("gallery.json"))["items"]:
                 prefix = item["id"] + "/"
@@ -142,7 +146,7 @@ class ReleaseTests(unittest.TestCase):
     def test_source_only_webp_paths_round_trip_without_text_normalization(self):
         root = self.fresh()
         assets = [p for p in self.manifest["source"] if p.endswith(".webp")]
-        expected = {f"docs/planning/spec/previews/SP-0{i}-{device}.webp" for i in range(1, 9)
+        expected = {f"docs/planning/spec/previews/SP-{i:02d}-{device}.webp" for i in range(1, 17)
                     for device in ("desktop", "mobile")}
         expected.update(f"library/flagships/{site}/previews/{name}.webp"
                         for site in ("ops", "admin", "work", "cut", "ai")
@@ -159,7 +163,7 @@ class ReleaseTests(unittest.TestCase):
         for name in assets:
             self.assertEqual((ROOT / name).read_bytes(), (root / name).read_bytes())
         for name in ("examples/extra.webp", "examples/sunzip/unreviewed.webp", "docs/file.webp",
-                     "docs/planning/spec/previews/SP-09-desktop.webp",
+                     "docs/planning/spec/previews/SP-17-desktop.webp", "docs/planning/spec/previews/SP-00-mobile.webp",
                      "library/flagships/ops/previews/private.webp", "library/flagships/ops/site/active.webp",
                      "library/flagships/new/previews/desktop.webp",
                      "skills/designweave/assets/hero.webp", "examples/previews/other.webp"):
