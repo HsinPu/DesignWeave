@@ -1,18 +1,26 @@
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {json} from './spec-model.mjs'
-import {inventory} from './auto-spec-scope.mjs'
+import {select} from './auto-spec-select.mjs'
+import {readJSON} from './spec-io.mjs'
+import {inventory,local} from './auto-spec-scope.mjs'
 import {intent} from './auto-spec-intent.mjs'
 
 const usage=`Usage: node auto-spec.mjs
   intent "ORIGINAL REQUEST"
   scan PROJECT "ORIGINAL REQUEST" [RELATIVE-ENTRY]
+  select PROJECT "ORIGINAL REQUEST" BRIEF.json [RELATIVE-ENTRY]
   Use only for an explicit user request. No application commands are run.`
 
 export async function main([op,...args]){
   if(!op||op==='--help')return {usage}
   if(op==='intent'&&args.length===1)return intent(args[0])
   if(op==='scan'&&[2,3].includes(args.length))return inventory(...args)
+  if(op==='select'&&[3,4].includes(args.length)){
+    const scope=await inventory(args[0],args[1],args[3])
+    if(scope.status!=='ready')return {status:scope.status,entries:scope.entries}
+    return select(scope,await readJSON(local(args[2])))
+  }
   throw Error(usage)
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){

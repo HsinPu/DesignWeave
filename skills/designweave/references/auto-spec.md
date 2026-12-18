@@ -24,4 +24,8 @@ node .agents/skills/designweave/scripts/auto-spec.mjs intent '使用 DesignWeave
 - 每項事實記錄識別碼、相對來源、行號、陳述、條件與效果。同一條件下互相矛盾的現況記相同 subject 和不同 value。不要默默替作者選答案。
 - 檔案上限 512 KiB，合計 8 MiB、1,500 份。略過的未知語言、無法確認的動態操作和超限要列為缺口。檔案不要複製進工作紀錄。
 
+## 選案
+
+依[屬性對照表](auto-spec-signals.md)歸納觀察。於專案外的私人工作資料夾準備 JSON，至少含 `facts: [{id,source,line,claim,attributes}]`。專題須另附 `writing` 與所引用的 `acceptance`。用 `select PROJECT "完整原句" BRIEF.json [相對入口]` 查全部候選，檢查實際入選的寫法。只有證據不足才用 SP-07 待確認稿。
+
 撰寫步驟暫沿用[手動流程](spec.md)。

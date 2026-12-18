@@ -1,23 +1,25 @@
 {
   "schemaVersion": 1,
-  "version": "1.86.0",
+  "version": "1.87.0",
   "previous": "b7291da1973947406a2707d3c3db9223dc52307403483cbda474670daf47223f",
   "archives": {
-    "DesignWeave-1.86.0-skill.zip": "e2c56d5778ef20ddf401c31efccf2234d1776f4b5be28057a9b2462cb0bf82e5",
-    "DesignWeave-1.86.0-sites.zip": "da607f1a5db5500a77ac485f466073defa5587d7dd4aa47c150559c0877a602d",
-    "DesignWeave-1.86.0-flagships.zip": "4f357fbb185ff6f078a48a709e53d8d61aeea25ccc8e2e6ec6c64c6f12505c72"
+    "DesignWeave-1.87.0-skill.zip": "bc80f70d0b46245ce946fd2e3eeaf0eb8768b96312692f7ba3e67fe19d3754e8",
+    "DesignWeave-1.87.0-sites.zip": "da607f1a5db5500a77ac485f466073defa5587d7dd4aa47c150559c0877a602d",
+    "DesignWeave-1.87.0-flagships.zip": "4f357fbb185ff6f078a48a709e53d8d61aeea25ccc8e2e6ec6c64c6f12505c72"
   },
   "runtime": {
     "SKILL.md": "636f9474c1d165d878afaa337a93628f93bfe1e169e749563012746b338d5e09",
     "assets/extended-cases.json": "4651b0119dcc430e6afe2cdca42de72175b6f9e5d729abf6734ea7c3e0d9dcce",
     "assets/spec-examples.json": "e2d4a9eccb3f1e58f45ef8e609319fdb0ad1d7a529694eeb75c5376ec454bb6c",
-    "references/auto-spec.md": "8aac166a4ac29fbff537db0e4ce48043ecb1f19e300dc4ed31883007fc0384ff",
+    "references/auto-spec-signals.md": "1cb7293e5e70af38910f475383857cc7c8e96a3cbfd6a810bfb597d905bcb9da",
+    "references/auto-spec.md": "6dd136b890c2fb0a840f4c2e0786b35dccbe27d5b4344821259adc31cc3e6aa8",
     "references/cases.md": "fb03a7f91ba78d90ed3669871ed7007e75f4744df323727c69b992f64bb7e155",
     "references/spec-writing.md": "83afe21b2d35b2db2c9237cc6832e0460ad3056bcf01be08a226a704ef85506c",
     "references/spec.md": "0e36e526ec1ea288076b0d2d6a7b2a97477e4897545c9c67871228a029488925",
     "scripts/auto-spec-intent.mjs": "56497010915b1c9ecce1db5b66998617350602fba8830ff8c60e14f6168adcd1",
     "scripts/auto-spec-scope.mjs": "9f2bde31ab015408b28449fcd0758730160c45134a629de229d3c5f2bc81f1ca",
-    "scripts/auto-spec.mjs": "2f83673505f6017071b407f1897308db8843afed2b612978c5ccf00e51ef6354",
+    "scripts/auto-spec-select.mjs": "f57b74a517924f78cb7d406dfa8fdde2cccd035ff54c692d727897ae18fb4f57",
+    "scripts/auto-spec.mjs": "eef5a58a507a935bc2461ebb3c910e13d7ad5107c0d5c4409f9138b79d4f37c1",
     "scripts/extended-cases.mjs": "3a53ad6c137d52ae8bf48d299311aec8f82adde28c7e2eb0fec329cd52284d97",
     "scripts/spec-context.mjs": "85518b2aa66dd227e7e04d93f15074125e6015d355f039507487fbc3067823b9",
     "scripts/spec-contract.mjs": "bafc5baf7bf8a17ccfcad2fbae1deaecaaaeb5c5aedde914008e0c844ac1cf95",
