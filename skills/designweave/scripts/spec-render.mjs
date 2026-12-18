@@ -105,6 +105,14 @@ export function renderSpec(s,{back=false,results=new Map(),evidence,context='',c
     changelog:history+panel('修訂說明',s.changes.length?facts(s.changes.map(c=>[c.version,c.note])):empty('修訂說明'))+
       '<section class="grid">'+panel('待確認事項',list(s.questions,'問題'))+panel('排除範圍',list(s.exclusions,'範圍'))+'</section>'
   }
+  for(const [page,label] of [['interfaces','畫面規格'],['api','API 對照'],['workflows','流程圖'],['workflows','狀態圖'],['architecture','時序圖']]){
+    const reason=s.exclusions.find(r=>r.startsWith(label+'不適用 · '))
+    if(reason){
+      const detail=panel(label+'適用範圍','<p>'+esc(reason)+'</p>')
+      const emptySection=page==='interfaces'&&!s.screens.length&&!context||page==='api'&&!s.api.length
+      content[page]=emptySection?detail:detail+content[page]
+    }
+  }
   for(const key of Object.keys(pages))files[key+'.html']=shell({s,key,content:content[key],back})
   files['assets/spec.js']+=';('+interact.toString()+')()\n'
   files['assets/spec.js']+=';('+contractBrowser.toString()+')()\n'

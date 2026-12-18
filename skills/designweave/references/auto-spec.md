@@ -28,4 +28,6 @@ node .agents/skills/designweave/scripts/auto-spec.mjs intent '使用 DesignWeave
 
 依[屬性對照表](auto-spec-signals.md)歸納觀察。於專案外的私人工作資料夾準備 JSON，至少含 `facts: [{id,source,line,claim,attributes}]`。專題須另附 `writing` 與所引用的 `acceptance`。用 `select PROJECT "完整原句" BRIEF.json [相對入口]` 查全部候選，檢查實際入選的寫法。只有證據不足才用 SP-07 待確認稿。
 
-撰寫步驟暫沿用[手動流程](spec.md)。
+## 產生候選
+
+讀[撰寫資料格式](auto-spec-brief.md)。由你依實際專案填寫私人 BRIEF.json。使用 `draft PROJECT "完整原句" BRIEF.json NEW-WORK [相對入口]` 產生並核對八章。使用新的外部工作目錄。只分享候選文件與適合公開的結果。此步驟不會套用到專案。

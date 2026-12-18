@@ -108,6 +108,6 @@ export function rank(bound,{action={},previous,topics=[],extras=[]}={}){
 export function select(scope,brief,previous){
   const bound=bindFacts(scope,brief.facts)
   const selection=rank(bound,{action:scope.action,previous,extras:brief.extras,
-    topics:supportedTopics(brief.writing,brief.acceptance)})
+    topics:supportedTopics(brief.writing,brief.rules?.flatMap(r=>r.checks)||brief.acceptance)})
   return {...selection,input:scope.input,factsHash:digest(bound)}
 }

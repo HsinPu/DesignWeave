@@ -27,9 +27,10 @@ test('Frozen candidate | preserve prior keywords and rule bodies under the new p
   const r=await verifyRuntime()
   const newFiles=Object.keys(successor.runtime).filter(k=>!Object.hasOwn(pinned.runtime,k)).sort()
   assert.deepEqual(newFiles,[
-  'assets/extended-cases.json','references/auto-spec-signals.md','references/auto-spec.md',
-  'references/spec-writing.md','scripts/auto-spec-intent.mjs','scripts/auto-spec-scope.mjs',
-  'scripts/auto-spec-select.mjs','scripts/auto-spec.mjs','scripts/extended-cases.mjs',
+  'assets/extended-cases.json','references/auto-spec-brief.md','references/auto-spec-signals.md',
+  'references/auto-spec.md','references/spec-writing.md','scripts/auto-spec-author.mjs',
+  'scripts/auto-spec-intent.mjs','scripts/auto-spec-scope.mjs','scripts/auto-spec-select.mjs',
+  'scripts/auto-spec-work.mjs','scripts/auto-spec.mjs','scripts/extended-cases.mjs',
   'scripts/spec-contract.mjs','scripts/spec-detail.mjs','scripts/spec-diagrams.mjs',
   'scripts/spec-process-style.mjs','scripts/spec-process.mjs','scripts/spec-reference-style.mjs',
   'scripts/spec-writing-model.mjs','scripts/spec-writing-style.mjs','scripts/spec-writing.mjs'])

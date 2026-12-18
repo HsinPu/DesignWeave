@@ -14,9 +14,10 @@ export const releaseFingerprint=digest(JSON.stringify([pinned,seal,revision]))
 export const successor=JSON.parse(await readFile(new URL('../extended/runtime.json',import.meta.url)))
 const additions=[
   'SKILL.md','assets/extended-cases.json','assets/spec-examples.json',
-  'references/auto-spec-signals.md','references/auto-spec.md','references/cases.md',
-  'references/spec-writing.md','references/spec.md','scripts/auto-spec-intent.mjs',
-  'scripts/auto-spec-scope.mjs','scripts/auto-spec-select.mjs','scripts/auto-spec.mjs',
+  'references/auto-spec-brief.md','references/auto-spec-signals.md','references/auto-spec.md',
+  'references/cases.md','references/spec-writing.md','references/spec.md',
+  'scripts/auto-spec-author.mjs','scripts/auto-spec-intent.mjs','scripts/auto-spec-scope.mjs',
+  'scripts/auto-spec-select.mjs','scripts/auto-spec-work.mjs','scripts/auto-spec.mjs',
   'scripts/extended-cases.mjs','scripts/spec-context.mjs','scripts/spec-contract.mjs',
   'scripts/spec-detail.mjs','scripts/spec-diagrams.mjs','scripts/spec-gallery.mjs',
   'scripts/spec-history.mjs','scripts/spec-layouts.mjs','scripts/spec-model.mjs',
