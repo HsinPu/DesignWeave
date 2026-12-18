@@ -324,6 +324,14 @@
       }
     })
     $('.skip').addEventListener('click',e=>{e.preventDefault();main.focus()})
+    window.addEventListener('keydown',event=>{
+      if(stage!==0 || !p.keys || event.ctrlKey || event.metaKey || event.altKey || event.isComposing ||
+        event.target.closest('input,textarea,select,dialog,[contenteditable]'))return
+      const handler=p.keys[event.key.toLowerCase()]
+      if(!handler)return
+      event.preventDefault()
+      main.querySelector('[data-cmd="'+handler+'"]')?.click()
+    })
     window.addEventListener('hashchange',()=>fromHash())
     theme()
     fromHash(true)
