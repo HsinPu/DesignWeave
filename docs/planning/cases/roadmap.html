@@ -22,7 +22,8 @@
 <a href="#fallback">故障與相容性表</a>
 <a href="#retrieval">選案怎麼評分</a>
 <a href="#experiment">案例有沒有改善新設計</a>
-<a href="#results">實測結果與交付決策</a></div>
+<a href="#results">實測結果與交付決策</a>
+<a href="#extended">81 案進階流程</a></div>
 <a class="research" href="../../research/04-case-libraries.md">案例研究 <span>MD ↗</span></a>
 </aside>
 <main id="main">
@@ -36,8 +37,9 @@
 <a href="#fallback">故障與相容性表</a>
 <a href="#retrieval">選案怎麼評分</a>
 <a href="#experiment">案例有沒有改善新設計</a>
-<a href="#results">實測結果與交付決策</a></nav></details>
-<div class="jump"><a href="#stages">先看 M6–M10 的交付順序 ↓</a><a href="#results">直接看 72 次實測 ↓</a></div>
+<a href="#results">實測結果與交付決策</a>
+<a href="#extended">81 案進階流程</a></nav></details>
+<div class="jump"><a href="#extended">81 案進階流程 ↓</a><a href="#stages">先看 M6–M10 的交付順序 ↓</a><a href="#results">直接看 72 次實測 ↓</a></div>
 <section id="delivery">
 <h2><span>04.1</span>四種交付物</h2>
 <p>要逛作品可直接解壓網站集。開發、安裝 Skill 或研究各狀態時有各自的 ZIP。最初版本的 <a href="../../../tools/install.mjs">安裝工具</a>只允許指定路徑的文字檔。<a href="../../../tools/release.py">發布工具</a>也會檢查來源目錄、允許的副檔名與 UTF-8。新包需要獨立建置和驗證。</p>
@@ -187,6 +189,230 @@
 <li><strong>C 相對 A</strong>　完成次數相同。匿名偏好為 2 勝、5 平、5 負。耗時增加 20.7%，用量增加 31.2%，超過用量上限。</li>
 </ul>
 <p>這是單一本機模型、模擬資料和固定元件的試驗。評閱結果無法代表真人偏好，也不涵蓋自由生成網站。耗時含取用參考與模型推論，瀏覽器驗收另計。<a href="../../../benchmarks/design/briefs.json">12 題需求</a> · <a href="../../../benchmarks/results/design-trial.json">逐次紀錄與匿名評分</a> · <a href="../../../benchmarks/README.md">重跑方法與限制</a>。</p>
+</section>
+<section id="extended">
+<h2><span>04.8</span>81 案進階流程</h2>
+<p>原有 81 站合計 361 個檢視。把下一個決策接到原有網站上，讓使用者能看懂資料、修改條件、處理例外、核對結果。以下是開發及驗收範圍，獨立於前面的 M10 試驗和五個旗艦案例。</p>
+<h3>如何延伸原站</h3>
+<ul>
+<li>保留原作、原始網址、截圖與配色證據。進階版沿用品牌、插畫與影像。由新圖鑑進入任務或原本的內頁，離線網站集保留雙向導覽。</li>
+<li>共同部分處理網址、鍵盤焦點、列印、配色、狀態提示、重設與匯出。每個系列分別處理版面和互動。每案獨立定義資料、主要決策、檢查條件與輸出，不能只換名稱和文案。</li>
+<li>草稿、預覽、已確認結果分開。錯誤保留輸入，提供具體回復動作。再次修改或取消時，使用者能區分先前確認的內容與未送出的變動。重新整理回到範例資料。</li>
+<li>所有業務資料都是虛構的。登入用公開練習值，不蒐集密碼。伺服器、付款、通知與設備控制均為本機模擬。檔案只在使用者明示操作時下載。</li>
+<li>Skill 依原案例識別碼提供任務、操作條件、例外和驗收要點，與原選案排名分開。只採用符合新需求的結構，重新設計新品牌和素材。不得把示範資料、驗收答案或位元圖帶入使用者專案。</li>
+</ul>
+<h3>分批驗收</h3>
+<ol start="0">
+<li>盤點十個系列與下列 81 個情境，先確定每案可觀察的產出與失敗路徑。</li>
+<li>完成共用操作、伺服器監控與登入。先確認無網路、直接開啟、返回、資料隔離與錯誤回復。</li>
+<li>擴至影音製作與後台。核對時間區間、金額、存量、權限差異與實際下載內容。</li>
+<li>加入企業官網和 SaaS。核對計算單位、比較依據、群組選取、分支及模擬事件。</li>
+<li>完成生活、影像、插畫與工作介面。核對實際圖文、座位、日期、物件配置和逐筆例外。</li>
+<li>拍攝各案桌機與手機初始狀態，檢查鍵盤、窄版、列印和換色。驗證圖鑑查找、Skill 取用、離線重建、檔案內容及原作相容性。原有配色覆蓋率和旗艦獨立試驗分開報告。</li>
+</ol>
+<h3>逐案目標</h3>
+<details class="verification"><summary>伺服器監控 · 5 案</summary>
+<dl>
+<dt><strong><a href="../../../examples/beacon/index.html">Beacon</a>　事件值班室</strong></dt>
+<dd>比對異常主機的負載、延遲和最後回報。缺樣時重新取樣，保留已選主機。核對事件交班單。</dd>
+<dt><strong><a href="../../../examples/hostline/index.html">Hostline</a>　容量試算</strong></dt>
+<dd>對照來源與目的地主機的記憶體及負載。預計用量超標時調小移轉量或換主機。核對容量變動表。</dd>
+<dt><strong><a href="../../../examples/rackbay/index.html">RACKBAY</a>　機架配位</strong></dt>
+<dd>從立面選擇起始機位及設備高度。遇到占用或超過供電上限時找相鄰可用空間。核對上架工單。</dd>
+<dt><strong><a href="../../../examples/meshview/index.html">Meshview</a>　繞路演練</strong></dt>
+<dd>沿拓撲對照各段延遲與可用頻寬。斷線時改選備援路徑並重算延遲。核對路由比較單。</dd>
+<dt><strong><a href="../../../examples/greenbar/index.html">greenbar</a>　批次派工</strong></dt>
+<dd>依模型需求與卡片餘量配置工作。顯存不足時調整批次或切換節點。核對派工佇列。</dd>
+</dl>
+</details>
+<details class="verification"><summary>登入頁面 · 5 案</summary>
+<dl>
+<dt><strong><a href="../../../examples/cove/index.html">Cove</a>　新裝置登入</strong></dt>
+<dd>比對旅行地與裝置並選擇信任期限。遇到陌生裝置先拒絕再用旅店示範機重試。核對最近活動。</dd>
+<dt><strong><a href="../../../examples/keyring/index.html">Keyring</a>　備援復原</strong></dt>
+<dd>從裝置清單選擇可用的驗證方式。取消裝置驗證後改用未使用的備援碼。核對復原紀錄。</dd>
+<dt><strong><a href="../../../examples/daypost/index.html">Daypost</a>　新信箱驗證</strong></dt>
+<dd>比對收件別名和信件簽發時間。舊信失效後重新寄送，僅接受最新代碼。核對信箱確認信。</dd>
+<dt><strong><a href="../../../examples/portal/index.html">Portico</a>　跨組織登入</strong></dt>
+<dd>從受邀身分挑選工作空間與應用。帳號不符時回到租戶選擇並保留目的地。核對應用入口。</dd>
+<dt><strong><a href="../../../examples/hearth/index.html">Hearth</a>　家庭閱讀交接</strong></dt>
+<dd>切換讀者、書名和剩餘閱讀時間。超出時段時縮短時間並重新解鎖。核對共讀書籤。</dd>
+</dl>
+</details>
+<details class="verification"><summary>影音製作 · 9 案</summary>
+<dl>
+<dt><strong><a href="../../../examples/chroma/index.html">Chroma</a>　分鏡配色比對</strong></dt>
+<dd>選取參考鏡和目標鏡並調整曝光與飽和。高光溢出時依波形降低曝光。核對分鏡調色表。</dd>
+<dt><strong><a href="../../../examples/subtext/index.html">Subtext</a>　字幕閱讀速度</strong></dt>
+<dd>逐句查看中英文字數、時距與預覽。語速超限時縮短文字或延長出點。核對校訂版 WebVTT。</dd>
+<dt><strong><a href="../../../examples/aircut/index.html">Aircut</a>　訪談精剪</strong></dt>
+<dd>勾選逐字稿片段並重排播出順序。節目超時時刪減冗句但保留開場。核對剪輯決定表。</dd>
+<dt><strong><a href="../../../examples/lumos/index.html">LUMOS</a>　場景轉場排演</strong></dt>
+<dd>為舞台燈區調整亮度與淡入秒數。過快的轉場改用安全漸變後重播。核對燈光提示表。</dd>
+<dt><strong><a href="../../../examples/renderbay/index.html">Renderbay</a>　分段補算</strong></dt>
+<dd>查看影格缺口和工作節點可用狀態。節點離線時改派可用節點並檢查補算範圍。核對補算清單。</dd>
+<dt><strong><a href="../../../examples/cuecast/index.html">Cuecast</a>　導播排練</strong></dt>
+<dd>比對預監與播出源，放置字幕與轉場。訊號中斷時先換預備鏡再切出。核對切換紀錄。</dd>
+<dt><strong><a href="../../../examples/cutline/index.html">Cutline</a>　精剪輸出區間</strong></dt>
+<dd>用多軌尺規設定入點、出點和剪接標記。出點早於入點時保留入點重設範圍。核對逐格剪輯表。</dd>
+<dt><strong><a href="../../../examples/takebook/index.html">Takebook</a>　拍攝排程</strong></dt>
+<dd>依場次、光線與轉場時間安排鏡序。日落前拍不完時調整開拍時間或次序。核對拍攝通告。</dd>
+<dt><strong><a href="../../../examples/mixroom/index.html">Mixroom</a>　節目混音檢查</strong></dt>
+<dd>以分軌推桿、靜音與聲像控制左右輸出。峰值超限時逐軌降增益並重聽。核對立體聲試聽檔。</dd>
+</dl>
+</details>
+<details class="verification"><summary>後台管理 · 9 案</summary>
+<dl>
+<dt><strong><a href="../../../examples/claims/index.html">簽閱</a>　費用分攤</strong></dt>
+<dd>把憑單金額分配到計畫預算。分攤不平時保留第一筆並補足差額。核對分攤傳票。</dd>
+<dt><strong><a href="../../../examples/dispatch/index.html">街配</a>　配送併單</strong></dt>
+<dd>在街區圖核對停靠順序與承載量。超載時拆單或改派合適車輛。核對配送路單。</dd>
+<dt><strong><a href="../../../examples/counter/index.html">麥角</a>　門市退貨</strong></dt>
+<dd>從原收據逐項選取退貨品項與數量。超過可退量時依原單修正。核對退款憑單。</dd>
+<dt><strong><a href="../../../examples/shiftbook/index.html">Shiftbook</a>　換班協調</strong></dt>
+<dd>從週班表選擇值班人和代班人。重疊值班時換搭檔並對照工時。核對換班異動表。</dd>
+<dt><strong><a href="../../../examples/remit/index.html">Remit</a>　差額沖銷</strong></dt>
+<dd>勾選應收項和匯費核對入帳淨額。未平衡時比對尾差並補記手續費。核對對帳分錄。</dd>
+<dt><strong><a href="../../../examples/stockroom/index.html">Stockroom</a>　跨倉調撥</strong></dt>
+<dd>核對品項、在庫量與目的倉缺口。跌破安全庫存時改為部分調撥。核對調撥台帳。</dd>
+<dt><strong><a href="../../../examples/daymark/index.html">Daymark</a>　週期訂場</strong></dt>
+<dd>檢視多週的場地與重疊時段。只改衝突的那一場，保留其他場次。核對系列行事曆。</dd>
+<dt><strong><a href="../../../examples/gatehouse/index.html">Gatehouse</a>　臨時授權</strong></dt>
+<dd>對照成員原權限與申請範圍。權限過廣時縮小範圍並設定到期時間。核對權限差異紀錄。</dd>
+<dt><strong><a href="../../../examples/pulsegrid/index.html">Pulsegrid</a>　維護窗口</strong></dt>
+<dd>對照服務依賴、異常時間和維護窗口。避開尖峰時段並重算暫停通知範圍。核對維護公告。</dd>
+</dl>
+</details>
+<details class="verification"><summary>企業官網 · 9 案</summary>
+<dl>
+<dt><strong><a href="../../../examples/strataworks/index.html">STRATA</a>　工地參訪規劃</strong></dt>
+<dd>依工程階段選擇參觀動線和人數。受限區封閉時改走開放路段。核對參觀動線單。</dd>
+<dt><strong><a href="../../../examples/lenslab/index.html">Lenslab</a>　視野計算台</strong></dt>
+<dd>用工作距離和焦距比對感測器覆蓋範圍。視野不足時重選鏡頭或加大距離。核對光學選型表。</dd>
+<dt><strong><a href="../../../examples/loopmill/index.html">loopmill</a>　材料配方室</strong></dt>
+<dd>以再生比例與板材面積試算用料。再生料不足時調整批量。核對打樣配方。</dd>
+<dt><strong><a href="../../../examples/arcspan/index.html">ARC / SPAN</a>　橋跨配置研究</strong></dt>
+<dd>拖動或輸入墩位並查看跨距和河道。墩位落入通航帶時移到邊界以外。核對跨距示意圖。</dd>
+<dt><strong><a href="../../../examples/roastery/index.html">Ember &amp; Co.</a>　每週供豆</strong></dt>
+<dd>依每日杯數、克數和配送頻率估算供應。單批超過容量時增加配送次數。核對供豆計畫。</dd>
+<dt><strong><a href="../../../examples/aerfield/index.html">Aerfield</a>　風場情境比較</strong></dt>
+<dd>調整機組數和容量因數，查看發電量差異。超過併網容量時減少機組。核對發電情境表。</dd>
+<dt><strong><a href="../../../examples/hushform/index.html">Hushform</a>　辦公艙配置</strong></dt>
+<dd>以平面圖比對空間、型號和走道留白。入口受阻時改變朝向或減少數量。核對配置清單。</dd>
+<dt><strong><a href="../../../examples/portlane/index.html">Portlane</a>　貨櫃併載</strong></dt>
+<dd>依箱型核對體積、重量與截關日期。超過單櫃限額時拆櫃重算。核對裝櫃明細。</dd>
+<dt><strong><a href="../../../examples/margin/index.html">Margin</a>　提案工作坊</strong></dt>
+<dd>從專題挑選議題並安排討論時長。議程超時時縮短輪次或延長場次。核對工作坊議程。</dd>
+</dl>
+</details>
+<details class="verification"><summary>SaaS · 9 案</summary>
+<dl>
+<dt><strong><a href="../../../examples/dealroom/index.html">Dealroom</a>　季度推估</strong></dt>
+<dd>調整商機階段與成交信心，核對加權金額。簽約日跨季時調整預測區間。核對預測快照。</dd>
+<dt><strong><a href="../../../examples/slotty/index.html">Slotty</a>　共同空檔</strong></dt>
+<dd>沿三地時間軸挑選時段與會議長度。遇到忙碌區段時搜尋下一段交集。核對會議行事曆。</dd>
+<dt><strong><a href="../../../examples/ledgerly/index.html">Ledgerly</a>　續訂情境</strong></dt>
+<dd>比較方案流失量、升級數與淨月收。升級人數超過可用戶數時修正基數。核對月收變動表。</dd>
+<dt><strong><a href="../../../examples/polyglot/index.html">Babelly</a>　語系交付</strong></dt>
+<dd>編輯翻譯、切換預覽寬度及比對變數。變數遺漏時定位並補回原標記。核對語系資源檔。</dd>
+<dt><strong><a href="../../../examples/flowkit/index.html">Flowkit</a>　分流模擬器</strong></dt>
+<dd>連接條件分支並送入測試事件。未連接的分支補上終點後重跑。核對節點執行軌跡。</dd>
+<dt><strong><a href="../../../examples/relay/index.html">Relay</a>　衝刺規劃</strong></dt>
+<dd>分派待辦點數並檢查成員剩餘容量。超出可用點數時重新分派或移回待辦。核對衝刺範圍。</dd>
+<dt><strong><a href="../../../examples/signal/index.html">Signal</a>　漏斗分析</strong></dt>
+<dd>選定轉換步驟與使用者群組查看流失。樣本過小時放寬條件並保留漏斗。核對轉換分析表。</dd>
+<dt><strong><a href="../../../examples/sunday/index.html">Sunday</a>　客服交接</strong></dt>
+<dd>根據對話及內部摘要分派專人。私人備註誤入外寄時移回內部欄位。核對交接摘要。</dd>
+<dt><strong><a href="../../../examples/foldform/index.html">Foldform</a>　條件表單測試</strong></dt>
+<dd>編排問題、設定分支並逐題試填。分支形成迴圈時改接有效結尾。核對表單路徑圖。</dd>
+</dl>
+</details>
+<details class="verification"><summary>生活風格 · 9 案</summary>
+<dl>
+<dt><strong><a href="../../../examples/tea-day/index.html">日茶所</a>　三泡茶譜</strong></dt>
+<dd>依茶款、壺量和濃度比較每泡時間。超出建議水溫時調回茶款溫區。核對沖泡卡。</dd>
+<dt><strong><a href="../../../examples/stillwood/index.html">stillwood</a>　餐桌搭配</strong></dt>
+<dd>在平面圖排列桌椅並核對邊距。椅距不足時更換寬度或減少席位。核對空間配置圖。</dd>
+<dt><strong><a href="../../../examples/clayroom/index.html">土曜日</a>　作品入窯</strong></dt>
+<dd>挑選泥料、釉色與燒成溫區。泥釉溫區不合時改配相容釉色。核對窯燒標籤。</dd>
+<dt><strong><a href="../../../examples/pedal/index.html">PEDAL</a>　分段騎乘計畫</strong></dt>
+<dd>比對爬升、分段速度與補給時間。過晚抵達時提前出發或縮短路線。核對車隊路書。</dd>
+<dt><strong><a href="../../../examples/sonata/index.html">Sonata</a>　連席選位</strong></dt>
+<dd>從座席圖選擇同排座位與票種。無法連坐時尋找同區相鄰席位。核對連席票券。</dd>
+<dt><strong><a href="../../../examples/tavola/index.html">Tavola</a>　共享菜單</strong></dt>
+<dd>依賓客飲食偏好與桌次搭配菜色。遇到不合偏好的料理時單獨替換。核對餐桌菜單。</dd>
+<dt><strong><a href="../../../examples/wild-coast/index.html">野岸</a>　折返時間表</strong></dt>
+<dd>依日照和高程估算里程與休息點。預估日落後回程時提前折返。核對步道路書。</dd>
+<dt><strong><a href="../../../examples/forma/index.html">FORMA</a>　空間需求簡報</strong></dt>
+<dd>按用途分配室內面積與動線比例。總面積不足時調整單一區域。核對空間簡報。</dd>
+<dt><strong><a href="../../../examples/paper-isle/index.html">紙上島</a>　主題書袋</strong></dt>
+<dd>從書架選書並安排閱讀順序。超出閱讀天數時移除或縮短選讀內容。核對閱讀月曆。</dd>
+</dl>
+</details>
+<details class="verification"><summary>影像主視覺 · 8 案</summary>
+<dl>
+<dt><strong><a href="../../../examples/brine/index.html">brine</a>　潮時課表</strong></dt>
+<dd>沿潮位曲線選時段及課程級別。時段不符課程條件時移到下一個窗口。核對課前通知。</dd>
+<dt><strong><a href="../../../examples/aurora/index.html">Nótt</a>　星軌計時</strong></dt>
+<dd>調整曝光、間隔與張數查看拍攝時間。超出觀測窗口時減少張數。核對拍攝序列。</dd>
+<dt><strong><a href="../../../examples/parfum/index.html">Miette</a>　香調試配</strong></dt>
+<dd>依前中後調配重預覽香氣輪廓。比例未滿或超額時配平尾調。核對試香配方卡。</dd>
+<dt><strong><a href="../../../examples/drift/index.html">DRIFT</a>　雙腳尺碼比對</strong></dt>
+<dd>比較雙腳長度與鞋楦內長。預留空間不足時改選合適尺碼。核對試穿卡。</dd>
+<dt><strong><a href="../../../examples/orbital/index.html">Orbital</a>　聲音曲線</strong></dt>
+<dd>調整各頻段並比較原聲和試聽設定。增益過高時降低總增益再試聽。核對等化器設定。</dd>
+<dt><strong><a href="../../../examples/mist-lodge/index.html">霧棲山居</a>　連住選房</strong></dt>
+<dd>在空房日曆選擇入住日和住宿晚數。碰到滿房日期時換到連續空檔。核對住宿明細。</dd>
+<dt><strong><a href="../../../examples/sunzip/index.html">SUNZIP</a>　訂閱果箱</strong></dt>
+<dd>按口味分配果汁瓶數和配送週期。瓶數未滿時以選定口味補齊。核對訂閱配送單。</dd>
+<dt><strong><a href="../../../examples/night-wave/index.html">Nightwave</a>　深夜歌單</strong></dt>
+<dd>調整曲序、交疊秒數與試播段落。轉場比片段長時縮短交疊。核對播放順序表。</dd>
+</dl>
+</details>
+<details class="verification"><summary>插畫與海報 · 9 案</summary>
+<dl>
+<dt><strong><a href="../../../examples/kite/index.html">風來啦</a>　風箏工坊</strong></dt>
+<dd>挑選風箏配色、尾帶與活動場次。材料包不足時改換場次或人數。核對風箏圖樣。</dd>
+<dt><strong><a href="../../../examples/parade/index.html">小港漫遊</a>　漫遊明信片</strong></dt>
+<dd>從港邊景點排定路線並排版郵戳。未到訪的郵戳需先加入行程。核對散步明信片。</dd>
+<dt><strong><a href="../../../examples/soundcheck/index.html">音檢中</a>　雙舞台追場</strong></dt>
+<dd>排入演出並計算舞台移動時間。趕不上開演時更換衝突場次。核對追場時間表。</dd>
+<dt><strong><a href="../../../examples/sprout/index.html">種子會</a>　植物交換配對</strong></dt>
+<dd>依光線、空間和可交換種苗尋找對象。環境不符時換成合適品種。核對交換植栽卡。</dd>
+<dt><strong><a href="../../../examples/moonmail/index.html">Moonmail</a>　月面寄信</strong></dt>
+<dd>組合郵票面額、收件星區和信封圖案。郵資不足時補上差額。核對月面信封。</dd>
+<dt><strong><a href="../../../examples/exhibition/index.html">海岸美術館</a>　策展散步</strong></dt>
+<dd>依展廳路線安排作品與停留分鐘。閉館前來不及時調整起點或停留長度。核對展間導覽卡。</dd>
+<dt><strong><a href="../../../examples/folio/index.html">島的側影</a>　版畫選框</strong></dt>
+<dd>調整紙張、留白與框色即時預覽。畫芯大於可用框面時更換畫框。核對裝裱圖。</dd>
+<dt><strong><a href="../../../examples/studio/index.html">小暑花房</a>　花束設計</strong></dt>
+<dd>用主花、配花與葉材組合花束。主花庫存不足時換季節替代品。核對花材配方。</dd>
+<dt><strong><a href="../../../examples/market-cart/index.html">日常土器</a>　禮盒裝箱</strong></dt>
+<dd>把不同尺寸的器皿放進分格禮盒。格位或重量超限時更換箱型。核對禮盒裝箱圖。</dd>
+</dl>
+</details>
+<details class="verification"><summary>工作介面 · 9 案</summary>
+<dl>
+<dt><strong><a href="../../../examples/noteboard/index.html">Sticky</a>　便利貼分群</strong></dt>
+<dd>將便條移到主題欄並分配投票點數。投票超額時收回部分票數。核對討論決議。</dd>
+<dt><strong><a href="../../../examples/diffdesk/index.html">Diffdesk</a>　雙欄合稿</strong></dt>
+<dd>逐段比較版本並選取保留文字。同段衝突時編輯合併內容再檢視。核對合併稿。</dd>
+<dt><strong><a href="../../../examples/habitbox/index.html">Mellow</a>　下週習慣表</strong></dt>
+<dd>在週曆安排各習慣所需時間。單日超出預算時移到其他日期。核對每週清單。</dd>
+<dt><strong><a href="../../../examples/cartograph/index.html">Pathways</a>　多站步行</strong></dt>
+<dd>從街區圖選取地標並變更停靠順序。遇到封路時改走替代路段。核對步行路線圖。</dd>
+<dt><strong><a href="../../../examples/inbox/index.html">Letterly</a>　信件規則沙盒</strong></dt>
+<dd>輸入分類條件並試跑範例信箱。誤選重要郵件時加入排除條件。核對規則命中報表。</dd>
+<dt><strong><a href="../../../examples/file-desk/index.html">分格</a>　批次重新命名</strong></dt>
+<dd>勾選素材並預覽檔名格式與流水號。檔名衝突時調整起始編號。核對檔名對照表。</dd>
+<dt><strong><a href="../../../examples/assistant/index.html">流光筆記</a>　引文整理</strong></dt>
+<dd>從筆記挑選原文為摘要加上來源標記。缺少引文時返回來源段落補記。核對帶來源的摘要。</dd>
+<dt><strong><a href="../../../examples/filters/index.html">潮汐商行</a>　分批履約</strong></dt>
+<dd>從多門市訂單勾選批次並核對可用存量。缺貨時拆出例外訂單再確認。核對履約批次表。</dd>
+<dt><strong><a href="../../../examples/team-setup/index.html">輕舟</a>　到職範本</strong></dt>
+<dd>按職務安排帳號、工具與新手任務。循環依賴時先調整前置任務。核對入職檢核表。</dd>
+</dl>
+</details>
 </section>
 <footer><a href="#top">↑ 回頁首</a><a href="index.html">架構總覽 →</a></footer>
 </main>
