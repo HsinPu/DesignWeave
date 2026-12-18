@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "baseline": "1.83.0",
+  "commit": "29e55d9bc9a19947b1118bca7dbdaeaa0d99e211",
+  "skill": "7b434aa1700fa21b20e077c21842575dbc03f3966652bb28e84c797d6e83429b",
+  "selection": 32,
+  "projects": 6,
+  "controls": 6,
+  "negatives": 12,
+  "entries": 158,
+  "files": {
+    "signals.json": "eb39fe880fa65a1ca271c93e3cc48b7e786a5445d001839579af38851568ffef",
+    "answers.json": "2e20d66a60a1530dbd742a95c2ed6a8c9a4ab6c4bec177907c8dad5616197bbd",
+    "end-answers.json": "2c0740aecf0393cd32c222e04abc5c71ceaeae15dfe5a87c08afac3e5fa3c337",
+    "negatives.json": "cc76a0090507c3a2fd6811fc1282f0ad1acba6dc49fa30965107d0ad4f31bf6e"
+  },
+  "tree": "f61a7ede9e165363693b8a698e27862fd5aa2b25922659203baa5c7d4313a8d0"
+}

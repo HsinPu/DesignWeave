@@ -22,6 +22,7 @@
 - 發行時保留既有三個標準 ZIP。另以 `npm run build:color-preview`、`npm run check:color-preview` 和 `npm run test:color-package` 驗證選用的離線圖鑑。新主題與對照限制同步至 README、DESIGN 和規劃頁的驗收表。
 - 分開標示來源陳述、提案與實測。研究記錄查閱日期、原始連結和授權範圍，GitHub 檔案優先固定提交。不得從文件缺漏推論功能不存在。
 - 查閱網頁規格書時，標明連結指向作者截圖、可操作示例、編輯器或原始碼。分開記錄示意條件、測試關聯與實際結果。引用本機測點時附案例、版本、狀態和重現步驟，說明另外做的對照與原有測試的差別。
+- 全自動 Spec 的獨立評分規則與封存摘要在 `benchmarks/auto-spec/`。修改前跑 `node --test tests/auto-spec*.test.mjs`，保留題、答案及可還原個資的實測檔不進 Git 或安裝包。
 - 全自動 Spec 的四頁為規劃，示意切換只展示預期結果。維護時以 `node --test tests/guide.test.mjs` 檢查十組導覽、六種情境、三張圖和階段。現行規格工具的實測放在 docs/research/。清單查詢、宿主載入、實際生成與產品驗收分開記錄。
 - 規格書從 `skills/designweave/references/spec.md` 與 `scripts/spec.mjs` 進入。來源為 `data/spec.json`，生成物、舊來源及實測紀錄分開管理。更新後跑 `node --test tests/spec*.test.mjs` 和 `npm run check:host`，區分安裝發現、明示載入及實際撰寫試用。實測檔與產品私有資料不得加入 Skill。
 - 規格書的結構化端點、流程圖、狀態圖、時序圖和品質門檻由同份來源產生。`references/spec-writing.md` 與 `spec.mjs pattern SP-xx` 說明專題及分支。新增專題要同步 `spec-writing-model.mjs` 的欄位、選案、呈現、匯出、修訂與 `tests/spec-writing.test.mjs`。檢查手機標籤、鍵盤返回、雙向跳轉、匯出檔與列印內容。維護時用 `tests/spec-detail.test.mjs` 核對圖表編號、錯誤代碼、舊格式、匯出內容、列印還原和離線導覽。調整範例數量時同步兩版 README、版型頁、`tools/check-host.mjs`、打包清單與測試。新增端點時，確認操作流程的節點、驗收與端點連結可雙向查閱。
