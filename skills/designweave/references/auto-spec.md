@@ -31,3 +31,9 @@ node .agents/skills/designweave/scripts/auto-spec.mjs intent '使用 DesignWeave
 ## 產生候選
 
 讀[撰寫資料格式](auto-spec-brief.md)。由你依實際專案填寫私人 BRIEF.json。使用 `draft PROJECT "完整原句" BRIEF.json NEW-WORK [相對入口]` 產生並核對八章。使用新的外部工作目錄。只分享候選文件與適合公開的結果。此步驟不會套用到專案。
+
+## 檢查
+
+執行 `review`（參數同 `draft`）在全新目錄建置並產生 `review.json`。逐一讀取 issues 的 code、target、expected、actual、evidence。以私人 facts 和 trace 對照來源。人工語意複讀由使用這個 Skill 的助手處理，每條驗收都要自己回查。只有腳本執行時，readback 保持未驗。
+
+瀏覽器只讀可信建置器核對過的八章，使用系統安裝的 Chrome、Chromium 或 Edge 和新的暫存設定檔。測試 320、390、768、1024、1440 px 明暗、鍵盤、跳轉、A4 列印與匯出。未安裝、權限受阻或少跑一項都要交代限制。明確不適用者另列依據，未知項保留在分母。產品測試狀態另列。
