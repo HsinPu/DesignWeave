@@ -110,7 +110,8 @@ export async function inventory(project,request,entry){
     for(const name of names){
       if(++count>12000)return note('entry-limit',true)
       const file=dir?dir+'/'+name:name
-      if(name.startsWith('.')||ignored.test(name)||/^docs\/spec$/i.test(file)||/^(?:package-lock|yarn\.lock|pnpm-lock|bun\.lock|npm-shrinkwrap)\b/.test(name)||/\.min\.[cm]?[jt]s$/i.test(name)){
+      if(/^docs\/(?:spec|\.designweave-spec\.lock)$/i.test(file))continue
+      if(name.startsWith('.')||ignored.test(name)||/^(?:package-lock|yarn\.lock|pnpm-lock|bun\.lock|npm-shrinkwrap)\b/.test(name)||/\.min\.[cm]?[jt]s$/i.test(name)){
         note('excluded');continue
       }
       if(unsafe.test(name)||privateName.test(name)||sensitive(name)){note('protected');continue}

@@ -17,7 +17,7 @@ function checkLinks(inventory,report){
     for(const href of links){
       const [page,hash]=href.split('#')
       const target=page?page.replace(/\.html$/,''):name
-      if(/^(?:data\/(?:spec|acceptance|requirements)\.json|(?:history|evidence)\/[\w./-]+)$/.test(page)&&!hash)continue
+      if(/^(?:data\/(?:spec|acceptance|requirements)\.json|(?:data\/history|evidence)\/[\w./-]+)$/.test(page)&&!hash)continue
       if(!Object.hasOwn(inventory,target)||hash&&!inventory[target].ids.includes(hash))
         report.issues.push(name+'/missing-target@'+target+'#'+(hash||''))
       report.links++

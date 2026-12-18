@@ -3,8 +3,9 @@ import {randomUUID} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 import {ensure,digest,json,sha} from './spec-model.mjs'
 import {readJSON,stat,fresh,writeNew,directory} from './spec-io.mjs'
-import {createProject,checkProject,openProject,compare} from './spec-project.mjs'
-import {inventory,projectPath,local,within,policy,publicData} from './auto-spec-scope.mjs'
+import {createProject,checkProject,compare} from './spec-project.mjs'
+import {inventory,projectPath,local,within,policy} from './auto-spec-scope.mjs'
+import {prior} from './auto-spec-target.mjs'
 import {compose} from './auto-spec-author.mjs'
 
 const installed=fileURLToPath(new URL('../',import.meta.url))
@@ -17,18 +18,6 @@ export async function privatePath(root,input){
 export function envelope(session,payload){
   const {run,input,hash,briefHash,requestId}=session
   return {policy,run,input,hash,briefHash,requestId,...payload}
-}
-export async function prior(root){
-  const dir=join(root,'docs')
-  if(!await stat(dir))return {status:'absent'}
-  try{
-    await directory(dir)
-    const path=join(dir,'spec')
-    if(!await stat(path))return {status:'absent'}
-    const {data,meta}=await openProject(path)
-    publicData(data)
-    return {status:digest(data)===meta.hash?'readable':'unbuilt',data,meta}
-  }catch{return {status:'protected'}}
 }
 export async function prepare(project,request,file,out,entry,share){
   const scope=await inventory(project,request,entry)
@@ -46,7 +35,7 @@ export async function prepare(project,request,file,out,entry,share){
   const ledger=owner?await readJSON(join(owner,'request.json')):{requestId:randomUUID(),request:sha(request)}
   ensure(ledger.request===sha(request),'Only share a budget across the same request')
   const session={run:randomUUID(),input:scope.input,hash:scope.hash,briefHash:digest(brief),requestId:ledger.requestId,owner}
-  const records={scope:{...scope,prior:before.status,owner,priorHash:before.data?digest(before.data):null},facts:bound,selection,trace}
+  const records={scope:{...scope,prior:before.status,owner,priorHash:before.fingerprint},facts:bound,selection,trace}
   if(same)records.difference=compare(before.data,doc)
   const files=Object.fromEntries(Object.entries(records).map(([k,value])=>[k+'.json',json(envelope(session,value))]))
   if(!owner)files['request.json']=json(ledger)
@@ -78,7 +67,7 @@ export async function reopen(project,request,file,dir,entry){
   const brief=await readJSON(source,2*1024*1024)
   ensure(digest(brief)===stored.briefHash,'The frozen brief changed. Reinspect its evidence.')
   const before=await prior(root)
-  ensure(before.status===stored.prior&&(before.data?digest(before.data):null)===stored.priorHash,'Destination changed. Preserve the candidate.')
+  ensure(before.status===stored.prior&&before.fingerprint===stored.priorHash,'Destination changed. Preserve the candidate.')
   const result=compose(scope,brief,brief.id&&brief.id===before.data?.id?before.data:undefined)
   const {run,input,hash,briefHash,owner,requestId}=stored
   const session={run,input,hash,briefHash,owner,requestId}

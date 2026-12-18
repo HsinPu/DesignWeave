@@ -1,6 +1,8 @@
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {json} from './spec-model.mjs'
+import {finish} from './auto-spec-deliver.mjs'
+import {recover} from './auto-spec-transaction.mjs'
 import {correct} from './auto-spec-repair.mjs'
 import {trial} from './auto-spec-verify.mjs'
 import {prepare,draftSummary} from './auto-spec-work.mjs'
@@ -17,6 +19,8 @@ const usage=`Usage: node auto-spec.mjs
   review PROJECT "ORIGINAL REQUEST" BRIEF.json NEW-WORK [RELATIVE-ENTRY]
   repair PROJECT "ORIGINAL REQUEST" BRIEF.json WORK [RELATIVE-ENTRY]
   draft and review also accept --share FIRST-WORK after the last argument.
+  finish PROJECT "ORIGINAL REQUEST" BRIEF.json WORK [RELATIVE-ENTRY]
+  recover PROJECT WORK
   Use only for an explicit user request. No application commands are run.`
 
 export async function main([op,...args]){
@@ -28,6 +32,8 @@ export async function main([op,...args]){
     if(scope.status!=='ready')return {status:scope.status,entries:scope.entries}
     return select(scope,await readJSON(local(args[2])))
   }
+  if(op==='recover'&&args.length===2)return recover(...args)
+  if(op==='finish'&&[4,5].includes(args.length))return finish(args)
   if(op==='repair'&&[4,5].includes(args.length))return correct(args)
   if(['draft','review'].includes(op)){
     const share=args.at(-2)==='--share'?args.splice(-2)[1]:undefined
