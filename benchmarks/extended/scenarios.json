@@ -44,5 +44,22 @@
   "relay": {"try":["@who6=0"],"error":"超出可用點數","check":["若庭","8 / 8 點","檢查空白頁面引導"],"adjust":["#goal=手機易用性"],"final":"手機易用性","file":["手機易用性","鍵盤流程驗收"]},
   "signal": {"try":["@segment=3"],"error":"不足 50 人","check":["所有訪客","15670 人","17.8%"],"adjust":["metric=1"],"final":"人數"},
   "sunday": {"try":["@agent=1","!misplace"],"error":"內部備註","check":["阿漫","下週三的保留名額"],"adjust":["?notify"],"final":"關閉","file":["\"customerReply\"","\"privateNote\""]},
-  "foldform": {"try":["@path00=0"],"error":"迴圈","check":["1 題","手沖咖啡","完成"],"adjust":["#name=試填一題"],"final":"試填一題","file":["\"branches\""]}
+  "foldform": {"try":["@path00=0"],"error":"迴圈","check":["1 題","手沖咖啡","完成"],"adjust":["#name=試填一題"],"final":"試填一題","file":["\"branches\""]},
+  "tea-day": {"try":["#temp=80","strength=2"],"error":"超出","check":["93 °C","65 · 55 · 70"],"adjust":["cup=2","#notes=淡淡回甘"],"final":"淡淡回甘"},
+  "stillwood": {"try":["seats=8"],"error":"每席寬度","check":["6 席","NT$ 50,400"],"adjust":["?mat"],"final":"NT$ 51,480","file":["\"clearanceCm\""]},
+  "clayroom": {"try":["body=0"],"error":"沒有共同溫區","check":["落日橙","1040 °C"],"adjust":["#mark=山與海"],"final":"山與海"},
+  "pedal": {"try":["@depart=660"],"error":"收隊時間後","check":["09:00","11:33"],"adjust":["meet=0"],"final":"停車場","file":["\"stages\"","岬角平台"]},
+  "sonata": {"try":["!seat:7"],"error":"同排相鄰","check":["A5 · A6","NT$ 2,400"],"adjust":["ticket=1"],"final":"NT$ 1,920"},
+  "tavola": {"try":["?noFish"],"error":"不符飲食偏好","check":["爐烤時蔬","NT$ 2,440"],"adjust":["table=1"],"final":"20:00","file":["\"menu\"","爐烤時蔬"]},
+  "wild-coast": {"try":["@start=840"],"error":"日落以後","check":["草坡","16:39"],"adjust":["kit=1"],"final":"含高度","file":["\"height\"","\"stops\""]},
+  "forma": {"try":["#total=100"],"error":"超出 1 m²","check":["31 m²","0 m²"],"adjust":["#memo=起居室朝南"],"final":"起居室朝南"},
+  "paper-isle": {"try":["days=7"],"error":"超出可用天數","check":["末班船的郵差・選讀","第 3–7 天"],"adjust":["#name=七天書袋"],"final":"七天書袋","file":["\"plan\""]},
+  "brine": {"try":["slot=0"],"error":"不符合","check":["06.06 08:00","07:40","81 cm"],"adjust":["?rental"],"final":"自備"},
+  "aurora": {"try":["#count=260"],"error":"超出觀測窗口","check":["193 張","45:00"],"adjust":["first=1"],"final":"1001","file":["\"exposures\"","\"frame\": 1193","\"offsetSeconds\": 2688"]},
+  "parfum": {"try":["#part1=65"],"error":"合計應為","check":["安息香與雪松 10%"],"adjust":["#name=晚風"],"final":"晚風"},
+  "drift": {"try":["#right=258"],"error":"預留空間不足","check":["27.0 cm","246 / 258 mm"],"adjust":["width=1"],"final":"寬楦"},
+  "orbital": {"try":["#band1=10"],"error":"超過 0 dB","check":["-10 dB","+10 dB"],"adjust":["#name=細節"],"final":"細節","file":["\"trimDb\": -10"]},
+  "mist-lodge": {"try":["day=3"],"error":"滿房","check":["02 / 06","02 / 08","NT$ 13,600"],"adjust":["?ride"],"final":"14:10"},
+  "sunzip": {"try":["size=12","@favorite=1"],"error":"瓶數未滿","check":["8 瓶","NT$ 690"],"adjust":["period=0"],"final":"01 / 04、01 / 11、01 / 18","file":["\"香草漂浮\": 8"]},
+  "night-wave": {"try":["!up:1","#fade=12"],"error":"超出最短片段","check":["10 秒","00:52","Orbit → Afterglow → Vesper"],"adjust":["#name=星海"],"final":"星海","file":["\"tracks\"","\"end\": 52"]}
 }

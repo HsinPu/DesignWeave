@@ -2,6 +2,10 @@
 
 版本依 SemVer 管理。以下日期使用臺北時間，僅記錄本機版本，未上傳套件服務。
 
+## 1.79.0 · 2026-12-18
+
+- E4a adds 17 lifestyle and photography workflows with 34 browser previews. Plan an adjacent seat pair, choose a continuous stay, calculate a timed exposure series and listen to synthesized equalizer and crossfade samples.
+
 ## 1.78.0 · 2026-12-18
 
 - E3 adds nine company studies and nine SaaS workspaces with 36 reviewed browser previews. Compare lens coverage, configure space, test event branches or schedule across three cities. Download the selected meeting as an offline calendar event.
