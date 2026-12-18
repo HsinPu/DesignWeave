@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="dark" data-layout="SP-06">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>墨層 · 素材搜尋 API · API 對照</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>墨層 · 素材搜尋 API</strong><small>v0.4.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="4"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1"><span class="num">05</span>操作流程</a><a href="api.html" data-size="3" aria-current="page"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="10"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="4"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-06">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-06</span><span class="crumb">墨層 · 素材搜尋 API</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:EVT-01" title="素材授權異動的接收契約">事件契約</a><a class="fast-link" href="workflows.html#FL-01-process">流程圖 ↗</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>API 對照</h1><p class="lead">請求與回應皆為文件範例。本頁離線運作，所有操作均不連線至服務。</p></header>
+<section data-operations id="_operations">
+    <div class="op-top"><h2>端點索引 <span class="mono">3</span></h2><button type="button" data-oas="ink">匯出 OpenAPI 3.1 ↓</button>
+    <script type="application/json" data-openapi>{"openapi":"3.1.1","info":{"title":"墨層 · 素材搜尋 API","version":"0.4.0","description":"剪輯工作區查詢已授權的素材。前端能依檔案類型取得縮圖、續查下一頁，或在素材已下架時保留搜尋條件。"},"paths":{"/v1/assets":{"get":{"operationId":"API-01","summary":"按條件搜尋素材","description":"工作區會員，具備素材檢視權\n\n快照有效時沿用游標。遇到 429 等待 Retry-After，過期時由使用者重頭查詢。","parameters":[{"name":"q","in":"query","required":true,"description":"去除頭尾空白後 1–80 字，以 UTF-8 編碼。","schema":{"type":"string","description":"去除頭尾空白後 1–80 字，以 UTF-8 編碼。"},"example":"海面"},{"name":"type","in":"query","required":false,"description":"素材種類，省略時查全部。","schema":{"type":"string","description":"素材種類，省略時查全部。","enum":["video","image","audio"]},"example":"video"},{"name":"limit","in":"query","required":false,"description":"每頁筆數，預設 24。","schema":{"type":"integer","description":"每頁筆數，預設 24。","minimum":1,"maximum":60},"example":24},{"name":"cursor","in":"query","required":false,"description":"續查代碼。第一次查詢必須省略。","schema":{"type":"string","description":"續查代碼。第一次查詢必須省略。"},"example":"P2"}],"security":[{"bearerAuth":[]}],"responses":{"200":{"description":"按條件搜尋素材","content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["items","next"],"properties":{"items":{"type":"array","description":"依更新時間遞減，時間相同時用 ID 排序。","items":{"type":"object","additionalProperties":false,"required":["id","title","durationMs"],"properties":{"id":{"type":"string","description":"同工作區內穩定識別碼。"},"title":{"type":"string","description":"素材顯示名稱。"},"durationMs":{"type":["integer","null"],"description":"毫秒，靜態圖為 null。","minimum":0}}}},"next":{"type":["string","null"],"description":"後續游標，最後一頁為 null。"}}},"example":{"items":[{"id":"A17","title":"潮線 / 03","durationMs":12000}],"next":"P3"}}}},"400":{"description":"BAD_FILTER · 類型不支援或頁長超界","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":400},"code":{"type":"string","enum":["BAD_FILTER"]},"detail":{"type":"string"}}},"examples":{"BAD_FILTER":{"summary":"類型不支援或頁長超界","description":"指向錯誤欄位，保留其他條件。","value":{"type":"urn:designweave:problem:bad-filter","title":"類型不支援或頁長超界","status":400,"code":"BAD_FILTER","detail":"指向錯誤欄位，保留其他條件。"}}}}}},"401":{"description":"SIGN_IN_REQUIRED · 缺少有效登入憑證","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":401},"code":{"type":"string","enum":["SIGN_IN_REQUIRED"]},"detail":{"type":"string"}}},"examples":{"SIGN_IN_REQUIRED":{"summary":"缺少有效登入憑證","description":"暫停操作，重新登入後由同一帳號核對原資料。","value":{"type":"urn:designweave:problem:sign-in-required","title":"缺少有效登入憑證","status":401,"code":"SIGN_IN_REQUIRED","detail":"暫停操作，重新登入後由同一帳號核對原資料。"}}}}},"headers":{"WWW-Authenticate":{"description":"登入驗證方式","schema":{"type":"string"},"example":"Bearer"}}},"403":{"description":"SEARCH_DENIED · 工作區檢視權已撤回","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":403},"code":{"type":"string","enum":["SEARCH_DENIED"]},"detail":{"type":"string"}}},"examples":{"SEARCH_DENIED":{"summary":"工作區檢視權已撤回","description":"清除已載入的結果、選取與縮圖，回到工作區選單。","value":{"type":"urn:designweave:problem:search-denied","title":"工作區檢視權已撤回","status":403,"code":"SEARCH_DENIED","detail":"清除已載入的結果、選取與縮圖，回到工作區選單。"}}}}}},"410":{"description":"CURSOR_EXPIRED · 游標快照已失效","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":410},"code":{"type":"string","enum":["CURSOR_EXPIRED"]},"detail":{"type":"string"}}},"examples":{"CURSOR_EXPIRED":{"summary":"游標快照已失效","description":"保留既有清單，讓使用者重新搜尋。","value":{"type":"urn:designweave:problem:cursor-expired","title":"游標快照已失效","status":410,"code":"CURSOR_EXPIRED","detail":"保留既有清單，讓使用者重新搜尋。"}}}}}},"429":{"description":"RATE_LIMIT · 工作區查詢過於頻繁","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":429},"code":{"type":"string","enum":["RATE_LIMIT"]},"detail":{"type":"string"}}},"examples":{"RATE_LIMIT":{"summary":"工作區查詢過於頻繁","description":"依 Retry-After 秒數停用續查。","value":{"type":"urn:designweave:problem:rate-limit","title":"工作區查詢過於頻繁","status":429,"code":"RATE_LIMIT","detail":"依 Retry-After 秒數停用續查。"}}}}},"headers":{"Retry-After":{"description":"最短等待秒數","schema":{"type":"integer","minimum":0},"example":30}}},"503":{"description":"INDEX_BUSY · 索引暫時不可讀","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":503},"code":{"type":"string","enum":["INDEX_BUSY"]},"detail":{"type":"string"}}},"examples":{"INDEX_BUSY":{"summary":"索引暫時不可讀","description":"保留結果和當前游標，提供手動重試。","value":{"type":"urn:designweave:problem:index-busy","title":"索引暫時不可讀","status":503,"code":"INDEX_BUSY","detail":"保留結果和當前游標，提供手動重試。"}}}}}}},"x-requirements":["FR-01","FR-02","FR-04","FR-06","FR-07","FR-08"]}},"/v1/assets/{id}":{"get":{"operationId":"API-02","summary":"查核最新授權與預覽","description":"當前工作區可讀該素材的成員\n\n預覽逾時可重新讀取。遇到 410 不使用舊快取。","parameters":[{"name":"id","in":"path","required":true,"description":"清單回傳的素材 ID。","schema":{"type":"string","description":"清單回傳的素材 ID。"},"example":"A17"}],"security":[{"bearerAuth":[]}],"responses":{"200":{"description":"查核最新授權與預覽","content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["id","rights","revision","preview"],"properties":{"id":{"type":"string","description":"回應必須等於選中 ID。"},"rights":{"type":"string","description":"目前授權。","enum":["cleared","preview_only"]},"revision":{"type":"integer","description":"授權版次。","minimum":1},"preview":{"type":["string","null"],"description":"只提供縮圖，未就緒時為 null。"}}},"example":{"id":"A17","rights":"cleared","revision":12,"preview":"/media/A17/poster"}}}},"401":{"description":"SIGN_IN_REQUIRED · 缺少有效登入憑證","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":401},"code":{"type":"string","enum":["SIGN_IN_REQUIRED"]},"detail":{"type":"string"}}},"examples":{"SIGN_IN_REQUIRED":{"summary":"缺少有效登入憑證","description":"暫停操作，重新登入後由同一帳號核對原資料。","value":{"type":"urn:designweave:problem:sign-in-required","title":"缺少有效登入憑證","status":401,"code":"SIGN_IN_REQUIRED","detail":"暫停操作，重新登入後由同一帳號核對原資料。"}}}}},"headers":{"WWW-Authenticate":{"description":"登入驗證方式","schema":{"type":"string"},"example":"Bearer"}}},"403":{"description":"PRIVATE_ASSET · 素材不在可讀範圍","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":403},"code":{"type":"string","enum":["PRIVATE_ASSET"]},"detail":{"type":"string"}}},"examples":{"PRIVATE_ASSET":{"summary":"素材不在可讀範圍","description":"切換至可存取的素材，清除快取。","value":{"type":"urn:designweave:problem:private-asset","title":"素材不在可讀範圍","status":403,"code":"PRIVATE_ASSET","detail":"切換至可存取的素材，清除快取。"}}}}}},"410":{"description":"ASSET_WITHDRAWN · 發布者已下架","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":410},"code":{"type":"string","enum":["ASSET_WITHDRAWN"]},"detail":{"type":"string"}}},"examples":{"ASSET_WITHDRAWN":{"summary":"發布者已下架","description":"停用匯入與預覽，保留清單位置。","value":{"type":"urn:designweave:problem:asset-withdrawn","title":"發布者已下架","status":410,"code":"ASSET_WITHDRAWN","detail":"停用匯入與預覽，保留清單位置。"}}}}}}},"x-requirements":["FR-03","FR-06"]}},"/v1/collections/{id}/items":{"post":{"operationId":"API-03","summary":"將素材加入集合","description":"集合編輯者，同時具備素材使用權\n\n重試沿用原鍵。若另一使用者已加入則讀回既有項目。","parameters":[{"name":"id","in":"path","required":true,"description":"可編輯集合。","schema":{"type":"string","description":"可編輯集合。"},"example":"C9"},{"name":"Idempotency-Key","in":"header","required":true,"description":"本次操作唯一。原路徑、同一帳號和相同內容可在 24 小時內重送，沿用第一次成功結果。","schema":{"type":"string","description":"本次操作唯一。原路徑、同一帳號和相同內容可在 24 小時內重送，沿用第一次成功結果。"},"example":"C9-A17-12"}],"security":[{"bearerAuth":[]}],"responses":{"200":{"description":"將素材加入集合","content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["itemId","added","size"],"properties":{"itemId":{"type":"string","description":"集合成員的唯一識別碼。"},"added":{"type":"boolean","description":"本次建立為 true，已有成員為 false。"},"size":{"type":"integer","description":"本次操作後的集合筆數。","minimum":0}}},"example":{"itemId":"CI-17","added":true,"size":6}}}},"401":{"description":"SIGN_IN_REQUIRED · 缺少有效登入憑證","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":401},"code":{"type":"string","enum":["SIGN_IN_REQUIRED"]},"detail":{"type":"string"}}},"examples":{"SIGN_IN_REQUIRED":{"summary":"缺少有效登入憑證","description":"暫停操作，重新登入後由同一帳號核對原資料。","value":{"type":"urn:designweave:problem:sign-in-required","title":"缺少有效登入憑證","status":401,"code":"SIGN_IN_REQUIRED","detail":"暫停操作，重新登入後由同一帳號核對原資料。"}}}}},"headers":{"WWW-Authenticate":{"description":"登入驗證方式","schema":{"type":"string"},"example":"Bearer"}}},"403":{"description":"COLLECTION_READ_ONLY · 沒有集合編輯權","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":403},"code":{"type":"string","enum":["COLLECTION_READ_ONLY"]},"detail":{"type":"string"}}},"examples":{"COLLECTION_READ_ONLY":{"summary":"沒有集合編輯權","description":"保留預覽，解除忙碌狀態。","value":{"type":"urn:designweave:problem:collection-read-only","title":"沒有集合編輯權","status":403,"code":"COLLECTION_READ_ONLY","detail":"保留預覽，解除忙碌狀態。"}}}}}},"409":{"description":"RIGHTS_CHANGED · 授權更新，仍可查看\nKEY_REUSED · 使用同一鍵送出不同內容","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":409},"code":{"type":"string","enum":["RIGHTS_CHANGED","KEY_REUSED"]},"detail":{"type":"string"}}},"examples":{"RIGHTS_CHANGED":{"summary":"授權更新，仍可查看","description":"重讀素材後再確認。","value":{"type":"urn:designweave:problem:rights-changed","title":"授權更新，仍可查看","status":409,"code":"RIGHTS_CHANGED","detail":"重讀素材後再確認。"}},"KEY_REUSED":{"summary":"使用同一鍵送出不同內容","description":"先查原結果。若確實要新增一筆操作，重新確認並換鍵。","value":{"type":"urn:designweave:problem:key-reused","title":"使用同一鍵送出不同內容","status":409,"code":"KEY_REUSED","detail":"先查原結果。若確實要新增一筆操作，重新確認並換鍵。"}}}}}},"410":{"description":"ASSET_WITHDRAWN · 素材已撤回","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":410},"code":{"type":"string","enum":["ASSET_WITHDRAWN"]},"detail":{"type":"string"}}},"examples":{"ASSET_WITHDRAWN":{"summary":"素材已撤回","description":"取消新增並標記不可用。","value":{"type":"urn:designweave:problem:asset-withdrawn","title":"素材已撤回","status":410,"code":"ASSET_WITHDRAWN","detail":"取消新增並標記不可用。"}}}}}}},"x-requirements":["FR-03","FR-05"],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["assetId","rightsRevision"],"properties":{"assetId":{"type":"string","description":"已選取的素材代碼。"},"rightsRevision":{"type":"integer","description":"詳情回傳的授權版次。","minimum":1}}},"example":{"assetId":"A17","rightsRevision":12}}}}}}},"components":{"securitySchemes":{"bearerAuth":{"type":"http","scheme":"bearer"}}}}</script></div>
+    <nav aria-label="API 端點"><a href="#API-01"><span class="tag GET">GET</span><code>/v1/assets</code><span>按條件搜尋素材</span></a><a href="#API-02"><span class="tag GET">GET</span><code>/v1/assets/{id}</code><span>查核最新授權與預覽</span></a><a href="#API-03"><span class="tag POST">POST</span><code>/v1/collections/{id}/items</code><span>將素材加入集合</span></a></nav><details class="op-notes"><summary>共用格式與例外欄位</summary>
+    <dl class="facts">
+      <dt>編碼</dt><dd>範例使用相對路徑。查詢值以 UTF-8 編碼，JSON 鍵名區分大小寫。選填欄位可省略，只有標示可為 null 的欄位能傳入 null。</dd>
+      <dt>成功</dt><dd>以 HTTP 狀態與 application/json 本文為準。物件陣列只示範其中一筆，實際筆數依該欄規則。</dd>
+      <dt>失敗</dt><dd>application/problem+json 的 type 是問題類型 URI，title 摘要原因，status 對應 HTTP 狀態，detail 提供本次處置指引。程式以 code 判斷分支，不解析提示文字。</dd>
+      <dt>傳輸中斷</dt><dd>未收到回應時，寫入結果仍待確認。依該端點的重送規則處理，不把斷線解讀為交易失敗。</dd>
+    </dl></details></section>
+    <article class="panel api" id="API-01">
+      <div class="endpoint"><span class="id">API-01</span><h2>按條件搜尋素材</h2><span class="tag GET">GET</span><code>/v1/assets</code></div>
+      <div class="op-policy"><strong>Bearer</strong><span>工作區會員，具備素材檢視權</span><strong>重送</strong><span>快照有效時沿用游標。遇到 429 等待 Retry-After，過期時由使用者重頭查詢。</span></div>
+    <div class="op-split"><div class="op-tables"><table class="fields"><caption>請求參數</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>q</code><small>query</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>去除頭尾空白後 1–80 字，以 UTF-8 編碼。</td></tr><tr class="api-field"><th scope="row"><code>type</code><small>query</small></th>
+      <td><code>string</code><small>選填</small></td>
+      <td>素材種類，省略時查全部。<code class="constraints">&quot;video&quot; | &quot;image&quot; | &quot;audio&quot;</code></td></tr><tr class="api-field"><th scope="row"><code>limit</code><small>query</small></th>
+      <td><code>integer</code><small>選填</small></td>
+      <td>每頁筆數，預設 24。<code class="constraints">≥ 1 · ≤ 60</code></td></tr><tr class="api-field"><th scope="row"><code>cursor</code><small>query</small></th>
+      <td><code>string</code><small>選填</small></td>
+      <td>續查代碼。第一次查詢必須省略。</td></tr></tbody></table>
+    <table class="fields"><caption>成功回應　200 · application/json</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>items</code></th>
+      <td><code>object[]</code><small>必要</small></td>
+      <td>依更新時間遞減，時間相同時用 ID 排序。</td></tr><tr class="api-field"><th scope="row"><code>items[].id</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>同工作區內穩定識別碼。</td></tr><tr class="api-field"><th scope="row"><code>items[].title</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>素材顯示名稱。</td></tr><tr class="api-field"><th scope="row"><code>items[].durationMs</code></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>毫秒，靜態圖為 null。<code class="constraints">≥ 0 · 可為 null</code></td></tr><tr class="api-field"><th scope="row"><code>next</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>後續游標，最後一頁為 null。<code class="constraints">可為 null</code></td></tr></tbody></table></div><div class="samples">
+    <div class="sample"><div class="sample-top"><b>請求範例</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">GET</span> /v1/assets?q=%E6%B5%B7%E9%9D%A2&amp;type=video&amp;limit=24&amp;cursor=P2
+<span class="code-key">Accept:</span> application/json, application/problem+json
+<span class="code-key">Authorization:</span> Bearer &lt;token&gt;</code></pre></div>
+    <label class="response-picker">回應範例<select data-response><option>200 · 成功</option><option>400 · BAD_FILTER</option><option>410 · CURSOR_EXPIRED</option><option>429 · RATE_LIMIT</option><option>503 · INDEX_BUSY</option><option>403 · SEARCH_DENIED</option><option>401 · SIGN_IN_REQUIRED</option></select></label>
+    <div data-variant="0"><div class="sample"><div class="sample-top"><b>200 · 成功</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">200</span>
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;items&quot;</span>: [
+    {
+      <span class="code-key">&quot;id&quot;</span>: &quot;A17&quot;,
+      <span class="code-key">&quot;title&quot;</span>: &quot;潮線 / 03&quot;,
+      <span class="code-key">&quot;durationMs&quot;</span>: <span class="code-number">12000</span>
+    }
+  ],
+  <span class="code-key">&quot;next&quot;</span>: &quot;P3&quot;
+}</code></pre></div>
+      </div><div data-variant="1" id="API-01-BAD_FILTER" hidden><div class="sample"><div class="sample-top"><b>400 · BAD_FILTER</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">400</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:bad-filter&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;類型不支援或頁長超界&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">400</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;BAD_FILTER&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;指向錯誤欄位，保留其他條件。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>類型不支援或頁長超界</b>　指向錯誤欄位，保留其他條件。</p></div><div data-variant="2" id="API-01-CURSOR_EXPIRED" hidden><div class="sample"><div class="sample-top"><b>410 · CURSOR_EXPIRED</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">410</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:cursor-expired&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;游標快照已失效&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">410</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;CURSOR_EXPIRED&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;保留既有清單，讓使用者重新搜尋。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>游標快照已失效</b>　保留既有清單，讓使用者重新搜尋。</p></div><div data-variant="3" id="API-01-RATE_LIMIT" hidden><div class="sample"><div class="sample-top"><b>429 · RATE_LIMIT</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">429</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+<span class="code-key">Retry-After:</span> 30
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:rate-limit&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;工作區查詢過於頻繁&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">429</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;RATE_LIMIT&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;依 Retry-After 秒數停用續查。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>工作區查詢過於頻繁</b>　依 Retry-After 秒數停用續查。</p></div><div data-variant="4" id="API-01-INDEX_BUSY" hidden><div class="sample"><div class="sample-top"><b>503 · INDEX_BUSY</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">503</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:index-busy&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;索引暫時不可讀&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">503</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;INDEX_BUSY&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;保留結果和當前游標，提供手動重試。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>索引暫時不可讀</b>　保留結果和當前游標，提供手動重試。</p></div><div data-variant="5" id="API-01-SEARCH_DENIED" hidden><div class="sample"><div class="sample-top"><b>403 · SEARCH_DENIED</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">403</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:search-denied&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;工作區檢視權已撤回&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">403</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;SEARCH_DENIED&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;清除已載入的結果、選取與縮圖，回到工作區選單。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>工作區檢視權已撤回</b>　清除已載入的結果、選取與縮圖，回到工作區選單。</p></div><div data-variant="6" id="API-01-SIGN_IN_REQUIRED" hidden><div class="sample"><div class="sample-top"><b>401 · SIGN_IN_REQUIRED</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">401</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+<span class="code-key">WWW-Authenticate:</span> Bearer
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:sign-in-required&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;缺少有效登入憑證&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">401</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;SIGN_IN_REQUIRED&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;暫停操作，重新登入後由同一帳號核對原資料。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>缺少有效登入憑證</b>　暫停操作，重新登入後由同一帳號核對原資料。</p></div>
+    <span class="meta" role="status" data-copy-status></span>
+  </div></div>
+    <table class="failures"><caption>例外處理　·　application/problem+json</caption>
+    <thead><tr><th scope="col">狀態與代碼</th><th scope="col">觸發條件</th><th scope="col">介面處置與恢復</th></tr></thead>
+    <tbody><tr><th scope="row"><button type="button" data-error="1" aria-label="查看 400 BAD_FILTER 回應">400</button>
+    <code>BAD_FILTER</code></th><td>類型不支援或頁長超界</td><td>指向錯誤欄位，保留其他條件。
+      </td></tr><tr><th scope="row"><button type="button" data-error="2" aria-label="查看 410 CURSOR_EXPIRED 回應">410</button>
+    <code>CURSOR_EXPIRED</code></th><td>游標快照已失效</td><td>保留既有清單，讓使用者重新搜尋。
+      <a class="id" href="acceptance.html#AC-07">AC-07</a></td></tr><tr><th scope="row"><button type="button" data-error="3" aria-label="查看 429 RATE_LIMIT 回應">429</button>
+    <code>RATE_LIMIT</code></th><td>工作區查詢過於頻繁</td><td>依 Retry-After 秒數停用續查。
+      <a class="id" href="acceptance.html#AC-08">AC-08</a></td></tr><tr><th scope="row"><button type="button" data-error="4" aria-label="查看 503 INDEX_BUSY 回應">503</button>
+    <code>INDEX_BUSY</code></th><td>索引暫時不可讀</td><td>保留結果和當前游標，提供手動重試。
+      <a class="id" href="acceptance.html#AC-04">AC-04</a></td></tr><tr><th scope="row"><button type="button" data-error="5" aria-label="查看 403 SEARCH_DENIED 回應">403</button>
+    <code>SEARCH_DENIED</code></th><td>工作區檢視權已撤回</td><td>清除已載入的結果、選取與縮圖，回到工作區選單。
+      </td></tr><tr><th scope="row"><button type="button" data-error="6" aria-label="查看 401 SIGN_IN_REQUIRED 回應">401</button>
+    <code>SIGN_IN_REQUIRED</code></th><td>缺少有效登入憑證</td><td>暫停操作，重新登入後由同一帳號核對原資料。
+      </td></tr></tbody></table>
+    <div class="chips op-links"><b>對應需求</b><a class="id" href="requirements.html#FR-01">FR-01</a> <a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-06">FR-06</a> <a class="id" href="requirements.html#FR-07">FR-07</a> <a class="id" href="requirements.html#FR-08">FR-08</a>
+      <b>驗收</b><a class="id" href="acceptance.html#AC-01">AC-01</a><a class="id" href="acceptance.html#AC-02">AC-02</a><a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-06">AC-06</a><a class="id" href="acceptance.html#AC-07">AC-07</a><a class="id" href="acceptance.html#AC-08">AC-08</a><a class="id" href="acceptance.html#AC-09">AC-09</a><a href="#_operations">回端點索引 ↑</a></div><div class="process-links"><strong>流程圖</strong><a href="workflows.html#FL-01-node-P01">P01 輸入搜尋條件</a><a href="workflows.html#FL-01-node-P02">P02 取得素材頁</a><a href="workflows.html#FL-01-node-P03">P03 游標有效？</a><a href="workflows.html#FL-01-node-B03">B03 重查第一頁</a><a href="workflows.html#FL-01-node-P04">P04 配額足夠？</a><a href="workflows.html#FL-01-node-B04">B04 等待重試</a><a href="workflows.html#FL-01-node-P05">P05 挑選素材</a></div></article><article class="panel api" id="API-02">
+      <div class="endpoint"><span class="id">API-02</span><h2>查核最新授權與預覽</h2><span class="tag GET">GET</span><code>/v1/assets/{id}</code></div>
+      <div class="op-policy"><strong>Bearer</strong><span>當前工作區可讀該素材的成員</span><strong>重送</strong><span>預覽逾時可重新讀取。遇到 410 不使用舊快取。</span></div>
+    <div class="op-split"><div class="op-tables"><table class="fields"><caption>請求參數</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>id</code><small>path</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>清單回傳的素材 ID。</td></tr></tbody></table>
+    <table class="fields"><caption>成功回應　200 · application/json</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>id</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>回應必須等於選中 ID。</td></tr><tr class="api-field"><th scope="row"><code>rights</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>目前授權。<code class="constraints">&quot;cleared&quot; | &quot;preview_only&quot;</code></td></tr><tr class="api-field"><th scope="row"><code>revision</code></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>授權版次。<code class="constraints">≥ 1</code></td></tr><tr class="api-field"><th scope="row"><code>preview</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>只提供縮圖，未就緒時為 null。<code class="constraints">可為 null</code></td></tr></tbody></table></div><div class="samples">
+    <div class="sample"><div class="sample-top"><b>請求範例</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">GET</span> /v1/assets/A17
+<span class="code-key">Accept:</span> application/json, application/problem+json
+<span class="code-key">Authorization:</span> Bearer &lt;token&gt;</code></pre></div>
+    <label class="response-picker">回應範例<select data-response><option>200 · 成功</option><option>403 · PRIVATE_ASSET</option><option>410 · ASSET_WITHDRAWN</option><option>401 · SIGN_IN_REQUIRED</option></select></label>
+    <div data-variant="0"><div class="sample"><div class="sample-top"><b>200 · 成功</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">200</span>
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;id&quot;</span>: &quot;A17&quot;,
+  <span class="code-key">&quot;rights&quot;</span>: &quot;cleared&quot;,
+  <span class="code-key">&quot;revision&quot;</span>: <span class="code-number">12</span>,
+  <span class="code-key">&quot;preview&quot;</span>: &quot;/media/A17/poster&quot;
+}</code></pre></div>
+      </div><div data-variant="1" id="API-02-PRIVATE_ASSET" hidden><div class="sample"><div class="sample-top"><b>403 · PRIVATE_ASSET</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">403</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:private-asset&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;素材不在可讀範圍&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">403</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;PRIVATE_ASSET&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;切換至可存取的素材，清除快取。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>素材不在可讀範圍</b>　切換至可存取的素材，清除快取。</p></div><div data-variant="2" id="API-02-ASSET_WITHDRAWN" hidden><div class="sample"><div class="sample-top"><b>410 · ASSET_WITHDRAWN</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">410</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:asset-withdrawn&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;發布者已下架&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">410</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;ASSET_WITHDRAWN&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;停用匯入與預覽，保留清單位置。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>發布者已下架</b>　停用匯入與預覽，保留清單位置。</p></div><div data-variant="3" id="API-02-SIGN_IN_REQUIRED" hidden><div class="sample"><div class="sample-top"><b>401 · SIGN_IN_REQUIRED</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">401</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+<span class="code-key">WWW-Authenticate:</span> Bearer
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:sign-in-required&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;缺少有效登入憑證&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">401</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;SIGN_IN_REQUIRED&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;暫停操作，重新登入後由同一帳號核對原資料。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>缺少有效登入憑證</b>　暫停操作，重新登入後由同一帳號核對原資料。</p></div>
+    <span class="meta" role="status" data-copy-status></span>
+  </div></div>
+    <table class="failures"><caption>例外處理　·　application/problem+json</caption>
+    <thead><tr><th scope="col">狀態與代碼</th><th scope="col">觸發條件</th><th scope="col">介面處置與恢復</th></tr></thead>
+    <tbody><tr><th scope="row"><button type="button" data-error="1" aria-label="查看 403 PRIVATE_ASSET 回應">403</button>
+    <code>PRIVATE_ASSET</code></th><td>素材不在可讀範圍</td><td>切換至可存取的素材，清除快取。
+      </td></tr><tr><th scope="row"><button type="button" data-error="2" aria-label="查看 410 ASSET_WITHDRAWN 回應">410</button>
+    <code>ASSET_WITHDRAWN</code></th><td>發布者已下架</td><td>停用匯入與預覽，保留清單位置。
+      <a class="id" href="acceptance.html#AC-03">AC-03</a></td></tr><tr><th scope="row"><button type="button" data-error="3" aria-label="查看 401 SIGN_IN_REQUIRED 回應">401</button>
+    <code>SIGN_IN_REQUIRED</code></th><td>缺少有效登入憑證</td><td>暫停操作，重新登入後由同一帳號核對原資料。
+      </td></tr></tbody></table>
+    <div class="chips op-links"><b>對應需求</b><a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-06">FR-06</a>
+      <b>驗收</b><a class="id" href="acceptance.html#AC-03">AC-03</a><a href="#_operations">回端點索引 ↑</a></div><div class="process-links"><strong>流程圖</strong><a href="workflows.html#FL-01-node-P06">P06 允許預覽？</a><a href="workflows.html#FL-01-node-B06">B06 移除預覽</a></div></article><article class="panel api" id="API-03">
+      <div class="endpoint"><span class="id">API-03</span><h2>將素材加入集合</h2><span class="tag POST">POST</span><code>/v1/collections/{id}/items</code></div>
+      <div class="op-policy"><strong>Bearer</strong><span>集合編輯者，同時具備素材使用權</span><strong>重送</strong><span>重試沿用原鍵。若另一使用者已加入則讀回既有項目。</span></div>
+    <div class="op-split"><div class="op-tables"><table class="fields"><caption>請求參數</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>id</code><small>path</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>可編輯集合。</td></tr><tr class="api-field"><th scope="row"><code>Idempotency-Key</code><small>header</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>本次操作唯一。原路徑、同一帳號和相同內容可在 24 小時內重送，沿用第一次成功結果。</td></tr><tr class="api-field"><th scope="row"><code>assetId</code><small>body</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>已選取的素材代碼。</td></tr><tr class="api-field"><th scope="row"><code>rightsRevision</code><small>body</small></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>詳情回傳的授權版次。<code class="constraints">≥ 1</code></td></tr></tbody></table>
+    <table class="fields"><caption>成功回應　200 · application/json</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>itemId</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>集合成員的唯一識別碼。</td></tr><tr class="api-field"><th scope="row"><code>added</code></th>
+      <td><code>boolean</code><small>必要</small></td>
+      <td>本次建立為 true，已有成員為 false。</td></tr><tr class="api-field"><th scope="row"><code>size</code></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>本次操作後的集合筆數。<code class="constraints">≥ 0</code></td></tr></tbody></table></div><div class="samples">
+    <div class="sample"><div class="sample-top"><b>請求範例</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">POST</span> /v1/collections/C9/items
+<span class="code-key">Accept:</span> application/json, application/problem+json
+<span class="code-key">Authorization:</span> Bearer &lt;token&gt;
+<span class="code-key">Idempotency-Key:</span> C9-A17-12
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;assetId&quot;</span>: &quot;A17&quot;,
+  <span class="code-key">&quot;rightsRevision&quot;</span>: <span class="code-number">12</span>
+}</code></pre></div>
+    <label class="response-picker">回應範例<select data-response><option>200 · 成功</option><option>403 · COLLECTION_READ_ONLY</option><option>409 · RIGHTS_CHANGED</option><option>410 · ASSET_WITHDRAWN</option><option>409 · KEY_REUSED</option><option>401 · SIGN_IN_REQUIRED</option></select></label>
+    <div data-variant="0"><div class="sample"><div class="sample-top"><b>200 · 成功</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">200</span>
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;itemId&quot;</span>: &quot;CI-17&quot;,
+  <span class="code-key">&quot;added&quot;</span>: <span class="code-number">true</span>,
+  <span class="code-key">&quot;size&quot;</span>: <span class="code-number">6</span>
+}</code></pre></div>
+      </div><div data-variant="1" id="API-03-COLLECTION_READ_ONLY" hidden><div class="sample"><div class="sample-top"><b>403 · COLLECTION_READ_ONLY</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">403</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:collection-read-only&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;沒有集合編輯權&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">403</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;COLLECTION_READ_ONLY&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;保留預覽，解除忙碌狀態。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>沒有集合編輯權</b>　保留預覽，解除忙碌狀態。</p></div><div data-variant="2" id="API-03-RIGHTS_CHANGED" hidden><div class="sample"><div class="sample-top"><b>409 · RIGHTS_CHANGED</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">409</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:rights-changed&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;授權更新，仍可查看&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">409</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;RIGHTS_CHANGED&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;重讀素材後再確認。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>授權更新，仍可查看</b>　重讀素材後再確認。</p></div><div data-variant="3" id="API-03-ASSET_WITHDRAWN" hidden><div class="sample"><div class="sample-top"><b>410 · ASSET_WITHDRAWN</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">410</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:asset-withdrawn&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;素材已撤回&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">410</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;ASSET_WITHDRAWN&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;取消新增並標記不可用。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>素材已撤回</b>　取消新增並標記不可用。</p></div><div data-variant="4" id="API-03-KEY_REUSED" hidden><div class="sample"><div class="sample-top"><b>409 · KEY_REUSED</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">409</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:key-reused&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;使用同一鍵送出不同內容&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">409</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;KEY_REUSED&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;先查原結果。若確實要新增一筆操作，重新確認並換鍵。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>使用同一鍵送出不同內容</b>　先查原結果。若確實要新增一筆操作，重新確認並換鍵。</p></div><div data-variant="5" id="API-03-SIGN_IN_REQUIRED" hidden><div class="sample"><div class="sample-top"><b>401 · SIGN_IN_REQUIRED</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">401</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+<span class="code-key">WWW-Authenticate:</span> Bearer
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:sign-in-required&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;缺少有效登入憑證&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">401</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;SIGN_IN_REQUIRED&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;暫停操作，重新登入後由同一帳號核對原資料。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>缺少有效登入憑證</b>　暫停操作，重新登入後由同一帳號核對原資料。</p></div>
+    <span class="meta" role="status" data-copy-status></span>
+  </div></div>
+    <table class="failures"><caption>例外處理　·　application/problem+json</caption>
+    <thead><tr><th scope="col">狀態與代碼</th><th scope="col">觸發條件</th><th scope="col">介面處置與恢復</th></tr></thead>
+    <tbody><tr><th scope="row"><button type="button" data-error="1" aria-label="查看 403 COLLECTION_READ_ONLY 回應">403</button>
+    <code>COLLECTION_READ_ONLY</code></th><td>沒有集合編輯權</td><td>保留預覽，解除忙碌狀態。
+      </td></tr><tr><th scope="row"><button type="button" data-error="2" aria-label="查看 409 RIGHTS_CHANGED 回應">409</button>
+    <code>RIGHTS_CHANGED</code></th><td>授權更新，仍可查看</td><td>重讀素材後再確認。
+      </td></tr><tr><th scope="row"><button type="button" data-error="3" aria-label="查看 410 ASSET_WITHDRAWN 回應">410</button>
+    <code>ASSET_WITHDRAWN</code></th><td>素材已撤回</td><td>取消新增並標記不可用。
+      <a class="id" href="acceptance.html#AC-10">AC-10</a></td></tr><tr><th scope="row"><button type="button" data-error="4" aria-label="查看 409 KEY_REUSED 回應">409</button>
+    <code>KEY_REUSED</code></th><td>使用同一鍵送出不同內容</td><td>先查原結果。若確實要新增一筆操作，重新確認並換鍵。
+      </td></tr><tr><th scope="row"><button type="button" data-error="5" aria-label="查看 401 SIGN_IN_REQUIRED 回應">401</button>
+    <code>SIGN_IN_REQUIRED</code></th><td>缺少有效登入憑證</td><td>暫停操作，重新登入後由同一帳號核對原資料。
+      </td></tr></tbody></table>
+    <div class="chips op-links"><b>對應需求</b><a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-05">FR-05</a>
+      <b>驗收</b><a class="id" href="acceptance.html#AC-05">AC-05</a><a class="id" href="acceptance.html#AC-10">AC-10</a><a href="#_operations">回端點索引 ↑</a></div><div class="process-links"><strong>流程圖</strong><a href="workflows.html#FL-01-node-P07">P07 仍能加入？</a><a href="workflows.html#FL-01-node-B07">B07 拒絕新增</a><a href="workflows.html#FL-01-node-P08">P08 查看集合項目</a></div></article>
+<footer class="tail row"><span class="meta">剪輯平台 · 素材服務　·　墨層 · 素材搜尋 API　v0.4.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

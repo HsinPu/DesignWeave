@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light" data-layout="SP-01">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>拾件 · 退貨工作台 · 系統架構</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>拾件 · 退貨工作台</strong><small>v0.4.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="4" aria-current="page"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1"><span class="num">05</span>操作流程</a><a href="api.html" data-size="3"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="10"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="4"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-01">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-01</span><span class="crumb">拾件 · 退貨工作台</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:DT-01" title="哪些退件可以送出？">決策表</a><a class="fast-link" href="workflows.html#FL-01-process">流程圖 ↗</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>系統架構</h1><p class="lead">模組分工、呼叫順序與資料約束。里程碑列出各階段交付範圍。</p></header>
+<section class="panel"><h2>模組與責任</h2><dl class="responsibilities"><div>
+  <dt><span class="num">01</span>交易查詢</dt><dd>以門市和訂單號定位訂單，僅傳可讀訂單的簽收日、品項與已占用數量。換單時清除舊選取與退貨原因。</dd></div><div>
+  <dt><span class="num">02</span>退件登記</dt><dd>以訂單明細行為鎖定單位。可退量取簽收量減去已驗收件與在途保留件。核對明細版本、建立退件及保留件數一次提交。</dd></div><div>
+  <dt><span class="num">03</span>倉庫回報</dt><dd>等倉庫核對實物。驗收通過的件數從在途轉已退，拒收的件數釋回。退款與入庫交由下游處理，本畫面只讀狀態。</dd></div><div>
+  <dt><span class="num">04</span>客服追查</dt><dd>以退件號查回原品項與理由。清單依建立時間倒序。逾時重送需取得既有退件號，不另占用數量。</dd></div></dl></section><section class="panel"><div class="row"><h2>服務時序</h2>
+    <a class="id" href="workflows.html#FL-01">FL-01　登記退件與倉庫回報 ↗</a></div><figure class="timeline"><figcaption>兩位客服同時申請最後一件</figcaption>
+    <div class="actors" aria-hidden="true"><b>訊息 / 端點</b><div><strong>客服</strong><strong>登記頁</strong><strong>退件服務</strong><strong>訂單明細</strong></div><span>類型</span></div>
+    <ol><li class="msg call"><div class="msg-caption"><span class="num">01</span>
+      <span><span class="from-to">客服 → 登記頁 · </span>查 TW-1048</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M50 18H150"/><circle cx="50" cy="18" r="3.5"/>
+        <polygon points="150,18 141,12.5 141,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">02</span>
+      <span><span class="from-to">登記頁 → 退件服務 · </span>要求可退量</span>
+      <a class="id" href="api.html#API-02">API-02</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H250"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="250,18 241,12.5 241,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg reply"><div class="msg-caption"><span class="num">03</span>
+      <span><span class="from-to">退件服務 → 登記頁 · </span>L1 可退 1 件，第 6 版</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H150"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="150,18 159,12.5 159,23.5"/></svg>
+      <span class="message-type">回應</span></li><li class="msg call"><div class="msg-caption"><span class="num">04</span>
+      <span><span class="from-to">客服 → 登記頁 · </span>確認退 1 件</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M50 18H150"/><circle cx="50" cy="18" r="3.5"/>
+        <polygon points="150,18 141,12.5 141,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">05</span>
+      <span><span class="from-to">登記頁 → 退件服務 · </span>帶入第 6 版</span>
+      <a class="id" href="api.html#API-01">API-01</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H250"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="250,18 241,12.5 241,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">06</span>
+      <span><span class="from-to">退件服務 → 訂單明細 · </span>鎖定行並讀回保留量</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H350"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="350,18 341,12.5 341,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg exception"><div class="msg-caption"><span class="num">07</span>
+      <span><span class="from-to">訂單明細 → 退件服務 · </span>另一人已保留，現在是第 7 版</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M350 18H250"/><circle cx="350" cy="18" r="3.5"/>
+        <polygon points="250,18 259,12.5 259,23.5"/></svg>
+      <span class="message-type">例外</span></li><li class="msg exception"><div class="msg-caption"><span class="num">08</span>
+      <span><span class="from-to">退件服務 → 登記頁 · </span>409，整筆不建立</span>
+      <a class="id problem-link" href="api.html#API-01-LINE_CHANGED">API-01 · LINE_CHANGED</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H150"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="150,18 159,12.5 159,23.5"/></svg>
+      <span class="message-type">例外</span></li><li class="msg reply"><div class="msg-caption"><span class="num">09</span>
+      <span><span class="from-to">登記頁 → 客服 · </span>保留理由，請重新核對</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H50"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="50,18 59,12.5 59,23.5"/></svg>
+      <span class="message-type">回應</span></li></ol></figure></section><section class="panel"><h2>資料欄位</h2><dl class="responsibilities"><div>
+  <dt><span class="num">01</span>OrderLine</dt><dd>以 orderId 和 lineId 唯一識別。即使同一商品分兩個價格，仍是兩筆明細。revision 在保留量異動時增加。</dd></div><div>
+  <dt><span class="num">02</span>Return</dt><dd>returnId 例如 RT-330。保存門市、原單、理由、建立人及建立時間。待驗收時沒有退款結論。</dd></div><div>
+  <dt><span class="num">03</span>ReturnItem</dt><dd>鍵為退件號及明細行。quantity 必須大於 0。accepted 加 rejected 不得大於申請量，未點收部分持續保留。</dd></div></dl></section><section class="panel"><h2>存取範圍</h2><div class="policies"><div>
+    <a class="id" href="api.html#API-01">API-01</a><strong>建立同一訂單的退件</strong><span>可受理該門市訂單的客服</span></div><div>
+    <a class="id" href="api.html#API-02">API-02</a><strong>可退件數與明細版本</strong><span>所屬門市客服</span></div><div>
+    <a class="id" href="api.html#API-03">API-03</a><strong>讀取倉庫點收結果</strong><span>原門市客服或指定倉庫</span></div></div></section><section class="panel"><h2>品質門檻</h2><p class="muted">以下是驗收目標。執行狀態與證據請查閱各項驗收條件。</p>
+    <div class="quality"><div>
+      <strong><a class="id" href="acceptance.html#AC-05">AC-05</a>　同行競爭</strong><p>以可退 1 件的 L2 建立兩筆獨立申請，讓兩位客服同時送出。失敗方還有未衝突的 L1。重設後做 20 輪。</p>
+      <p><b>門檻</b>　每輪僅一筆成功。另一筆為 409，敗方 L1 保留量為 0，不出現負庫存。</p></div><div>
+      <strong><a class="id" href="acceptance.html#AC-06">AC-06</a>　重送一致性</strong><p>固定帳號、訂單、內容與操作鍵，丟棄第一次成功回應。在 24 小時內重送 10 次，比對每張回單和在途件數。</p>
+      <p><b>門檻</b>　11 次送達共用一個退件號，只有 1 件在途。</p></div></div></section><section class="panel"><h2>里程碑</h2><ol class="stages"><li id="M0"><span class="id">M0</span><strong>確認可退清單</strong><span class="pill">已完成</span></li><li id="M1"><span class="id">M1</span><strong>登記退件</strong><span class="pill">進行中</span></li><li id="M2"><span class="id">M2</span><strong>處理數量衝突</strong><span class="pill">待開始</span></li></ol></section>
+<footer class="tail row"><span class="meta">售後服務組 · 客服與倉儲　·　拾件 · 退貨工作台　v0.4.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

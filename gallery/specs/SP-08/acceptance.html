@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light" data-layout="SP-08">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>晴空 · 表單文字規範 · 驗收追蹤</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>晴空 · 表單文字規範</strong><small>v0.4.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="4"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1"><span class="num">05</span>操作流程</a><a href="api.html" data-size="3"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="10" aria-current="page"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="4"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-08">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-08</span><span class="crumb">晴空 · 表單文字規範</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:DATA-01" title="表單輸入與地址寫入契約">資料字典</a><a class="fast-link" href="workflows.html#FL-01-process">流程圖 ↗</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>驗收追蹤</h1><p class="lead">依需求、情境或結果篩選。展開條件可查看前提、操作、預期結果與測試依據。</p></header>
+<div class="stats" aria-label="規格統計"><div><b>8</b><span>功能需求</span></div>
+  <div class="filled"><b>0 / 10</b><span>已通過 / 適用條件</span></div>
+  <div class=""><b>0</b><span>驗收失敗</span></div>
+  <div><b>10</b><span>仍需驗證</span></div></div><section data-filter>
+  <div class="row"><h2>驗收條件</h2><span data-count role="status">共 10 筆</span></div>
+
+  <div class="toolbar"><input type="search" aria-label="搜尋驗收條件" placeholder="搜尋編號、操作或預期結果"><select aria-label="驗收狀態"><option value="">所有狀態</option><option value="pending">未執行</option><option value="passed">通過</option><option value="failed">失敗</option><option value="unverified">未驗證</option><option value="excluded">不適用</option><option value="stale">待重驗</option></select><button type="button" data-expand>展開全部</button></div>
+  <div class="matrix"><div class="cols" aria-hidden="true"><span>編號</span><span>操作</span><span>預期結果</span><span>需求</span><span>狀態</span></div><details id="AC-01" class="record" data-result="pending">
+      <summary><span class="id">AC-01</span><strong>選 D1 並將焦點移到下一欄。</strong><span class="expect">「收件地區」和必填註記仍可讀。</span><span class="links mono muted">FR-01</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-01">FR-01</a>　固定標籤<a class="id" href="api.html#API-03">API-03</a></div><dl class="facts"><dt>前提</dt><dd>收件地區未選。</dd><dt>操作</dt><dd>選 D1 並將焦點移到下一欄。</dd><dt>預期</dt><dd>「收件地區」和必填註記仍可讀。</dd><dt>測試</dt><dd>尚未對應自動測試</dd></dl></div></details>
+<details id="AC-02" class="record" data-result="pending">
+      <summary><span class="id">AC-02</span><strong>送出表單。</strong><span class="expect">顯示 3 位數字的修正方式與 100 的例子，保留地區。</span><span class="links mono muted">FR-02</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-02">FR-02</a>　錯誤指引<a class="id problem-link" href="api.html#API-01-POSTAL_FORMAT">API-01 · POSTAL_FORMAT</a></div><dl class="facts"><dt>前提</dt><dd>D1 已選，郵遞區號為 10。</dd><dt>操作</dt><dd>送出表單。</dd><dt>預期</dt><dd>顯示 3 位數字的修正方式與 100 的例子，保留地區。</dd><dt>測試</dt><dd>尚未對應自動測試</dd></dl></div></details>
+<details id="AC-03" class="record" data-result="pending">
+      <summary><span class="id">AC-03</span><strong>以鍵盤儲存，等候成功。</strong><span class="expect">等待時無成功訊息，成功只宣告一次，焦點仍在儲存。</span><span class="links mono muted">FR-03</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-03">FR-03</a>　成功通知<a class="id" href="api.html#API-01">API-01</a></div><dl class="facts"><dt>前提</dt><dd>服務尚未回應。</dd><dt>操作</dt><dd>以鍵盤儲存，等候成功。</dd><dt>預期</dt><dd>等待時無成功訊息，成功只宣告一次，焦點仍在儲存。</dd><dt>測試</dt><dd>尚未對應自動測試</dd></dl></div></details>
+<details id="AC-04" class="record" data-result="pending">
+      <summary><span class="id">AC-04</span><strong>輸入 007 並送出。</strong><span class="expect">請求保留字串 007，沒有轉成 7。</span><span class="links mono muted">FR-02</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-02">FR-02</a>　錯誤指引<a class="id" href="api.html#API-01">API-01</a></div><dl class="facts"><dt>前提</dt><dd>D1 有效代碼包含 007。</dd><dt>操作</dt><dd>輸入 007 並送出。</dd><dt>預期</dt><dd>請求保留字串 007，沒有轉成 7。</dd><dt>測試</dt><dd>尚未對應自動測試</dd></dl></div></details>
+<details id="AC-05" class="record" data-result="pending">
+      <summary><span class="id">AC-05</span><strong>儲存，刪除一字後重試。</strong><span class="expect">先說明多一字，80 字可送出，沒有被程式截除。</span><span class="links mono muted">FR-04</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-04">FR-04</a>　長度與必填<a class="id problem-link" href="api.html#API-01-ADDRESS_LENGTH">API-01 · ADDRESS_LENGTH</a></div><dl class="facts"><dt>前提</dt><dd>地址行含 81 個有效碼點。</dd><dt>操作</dt><dd>儲存，刪除一字後重試。</dd><dt>預期</dt><dd>先說明多一字，80 字可送出，沒有被程式截除。</dd><dt>測試</dt><dd>尚未對應自動測試</dd><dt>品質指標</dt><dd>長度計算</dd><dt>量測方法</dt><dd>以同一地區與有效區號建立地址。輸入 79 個中文字再加 1 個非基本平面的 Unicode 碼點，接著多輸入 1 字。</dd><dt>通過門檻</dt><dd>80 個碼點可送出。81 個時保留全部輸入，清楚說明多 1 字，沒有送出請求。</dd></dl></div></details>
+<details id="AC-06" class="record" data-result="pending">
+      <summary><span class="id">AC-06</span><strong>送出後只選地區。</strong><span class="expect">首次聚焦地區，修正後只餘地址行錯誤，不強制跳焦。</span><span class="links mono muted">FR-05</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-05">FR-05</a>　多欄錯誤</div><dl class="facts"><dt>前提</dt><dd>收件地區和地址行均空白。</dd><dt>操作</dt><dd>送出後只選地區。</dd><dt>預期</dt><dd>首次聚焦地區，修正後只餘地址行錯誤，不強制跳焦。</dd><dt>測試</dt><dd>尚未對應自動測試</dd></dl></div></details>
+<details id="AC-07" class="record" data-result="pending">
+      <summary><span class="id">AC-07</span><strong>送出本頁草稿。</strong><span class="expect">回傳 409，列出兩份資料。未重新確認不得覆蓋第 5 版。</span><span class="links mono muted">FR-06</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-06">FR-06</a>　衝突文案<a class="id problem-link" href="api.html#API-01-ADDRESS_CHANGED">API-01 · ADDRESS_CHANGED</a></div><dl class="facts"><dt>前提</dt><dd>本頁載入第 4 版，另一分頁已儲存第 5 版。</dd><dt>操作</dt><dd>送出本頁草稿。</dd><dt>預期</dt><dd>回傳 409，列出兩份資料。未重新確認不得覆蓋第 5 版。</dd><dt>測試</dt><dd>尚未對應自動測試</dd></dl></div></details>
+<details id="AC-08" class="record" data-result="pending">
+      <summary><span class="id">AC-08</span><strong>網路恢復後重讀。</strong><span class="expect">比對內容及版次後顯示已儲存，不再提交相同地址。</span><span class="links mono muted">FR-07</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-07">FR-07</a>　服務失敗<a class="id" href="api.html#API-02">API-02</a></div><dl class="facts"><dt>前提</dt><dd>寫入已成功，回應傳輸中斷。</dd><dt>操作</dt><dd>網路恢復後重讀。</dd><dt>預期</dt><dd>比對內容及版次後顯示已儲存，不再提交相同地址。</dd><dt>測試</dt><dd>尚未對應自動測試</dd></dl></div></details>
+<details id="AC-09" class="record" data-result="pending">
+      <summary><span class="id">AC-09</span><strong>觸發區號和服務錯誤。</strong><span class="expect">錯誤摘要及診斷事件沒有街道、姓名或區號值。</span><span class="links mono muted">FR-08</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-08">FR-08</a>　文案隱私<a class="id" href="api.html#API-01">API-01</a></div><dl class="facts"><dt>前提</dt><dd>街道欄輸入「示例路 18 號」。</dd><dt>操作</dt><dd>觸發區號和服務錯誤。</dd><dt>預期</dt><dd>錯誤摘要及診斷事件沒有街道、姓名或區號值。</dd><dt>測試</dt><dd>尚未對應自動測試</dd><dt>品質指標</dt><dd>錯誤訊息資料最小化</dd><dt>量測方法</dt><dd>用含可識別測試字串的街道欄，分別觸發 422 及 503。檢查摘要、狀態區、診斷事件與應用程式錯誤紀錄。</dd><dt>通過門檻</dt><dd>四處都沒有地址原文、姓名或區號值。診斷只保留欄位代碼、錯誤代碼及追蹤編號。</dd></dl></div></details>
+<details id="AC-10" class="record" data-result="pending">
+      <summary><span class="id">AC-10</span><strong>按小螢幕的儲存。</strong><span class="expect">不宣告成功，草稿仍在，可見重試和狀態說明。</span><span class="links mono muted">FR-03 · FR-07</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-07">FR-07</a>　成功通知、服務失敗<a class="id problem-link" href="api.html#API-01-WRITE_PAUSED">API-01 · WRITE_PAUSED</a></div><dl class="facts"><dt>前提</dt><dd>服務明確拒絕修改並回覆 503。</dd><dt>操作</dt><dd>按小螢幕的儲存。</dd><dt>預期</dt><dd>不宣告成功，草稿仍在，可見重試和狀態說明。</dd><dt>測試</dt><dd>尚未對應自動測試</dd></dl></div></details></div>
+  <p class="empty" hidden>沒有符合的條件。<button type="button" data-clear>清除篩選</button></p>
+  </section>
+<footer class="tail row"><span class="meta">晴空 · 產品內容小組　·　晴空 · 表單文字規範　v0.4.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

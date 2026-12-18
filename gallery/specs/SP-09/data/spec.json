@@ -1,0 +1,1003 @@
+{
+  "schemaVersion": 1,
+  "id": "cedar",
+  "version": "0.1.0",
+  "layout": "SP-09",
+  "title": "杉市 · 折扣併用判定",
+  "summary": "顧客有會員價與折價券。試算要說明為何採用某個價格，結帳前若資格改變，保留購物車並重新取得同意。",
+  "phase": "review",
+  "theme": "light",
+  "example": true,
+  "owner": "購物車產品組",
+  "audience": [
+    "在手機結帳的會員",
+    "核對折扣來源的客服"
+  ],
+  "goals": [
+    "同一購物車、券碼和規則版次得到相同結果。",
+    "所有金額以新台幣整元表示，畫面列出折扣來源及總額。"
+  ],
+  "exclusions": [
+    "多幣別換算、信用卡回饋及運費折抵",
+    "實際刷卡或開立發票"
+  ],
+  "questions": [
+    "跨店券能否拆分，需由營運決定。",
+    "舊券的延期策略由行銷組確認。"
+  ],
+  "architecture": [
+    {
+      "title": "購物車",
+      "detail": "保存原價、合格品小計與版次。切換會員時廢止舊報價。"
+    },
+    {
+      "title": "促銷引擎",
+      "detail": "以服務時間和券規則判斷，傳回折抵金額、命中列與失效時刻。"
+    },
+    {
+      "title": "兌換帳本",
+      "detail": "同一交易核對券餘額及報價版次，成功後保存唯一的兌換明細。"
+    }
+  ],
+  "entities": [
+    {
+      "title": "cartVersion",
+      "detail": "品項、數量與會員身分任一變動都使前一版報價失效。"
+    },
+    {
+      "title": "eligibleTwd",
+      "detail": "不含運費和排除品的折前合計。滿 800 元即可用有效券。"
+    },
+    {
+      "title": "quoteId / receiptId",
+      "detail": "報價不是已兌換。只有取得 receiptId 的紀錄才能算入用券次數。"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M-01",
+      "title": "建立規則與試算",
+      "status": "active"
+    },
+    {
+      "id": "M-02",
+      "title": "加入兌換與競爭處理",
+      "status": "planned"
+    },
+    {
+      "id": "M-03",
+      "title": "上線前核對明細",
+      "status": "planned"
+    }
+  ],
+  "screens": [
+    {
+      "id": "UI-01",
+      "title": "折扣試算",
+      "detail": "以 1,000 元合格商品及 60 元運費示意。",
+      "regions": [
+        "合格小計",
+        "會員與券碼",
+        "折抵解釋",
+        "應付總額"
+      ]
+    },
+    {
+      "id": "UI-02",
+      "title": "確認兌換",
+      "detail": "確認前後金額與選擇依據要能一起核對。",
+      "regions": [
+        "有效期限",
+        "失效與重算",
+        "兌換結果",
+        "收據明細"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "FL-01",
+      "title": "試算到兌換",
+      "diagram": [
+        [
+          "購物車",
+          "試算中",
+          "待同意"
+        ],
+        [
+          null,
+          "待重算",
+          "兌換中"
+        ],
+        [
+          null,
+          null,
+          "已兌換"
+        ]
+      ],
+      "steps": [
+        {
+          "from": "購物車",
+          "event": "輸入候選",
+          "to": "試算中",
+          "actor": "顧客",
+          "guard": "購物車有商品",
+          "effect": "載入有效資格。",
+          "requirements": [
+            "FR-01",
+            "FR-02"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "試算中",
+          "event": "回傳明細",
+          "to": "待同意",
+          "actor": "引擎",
+          "guard": "回應版次仍為當前",
+          "effect": "顯示唯一折扣與算式。",
+          "requirements": [
+            "FR-03",
+            "FR-04"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "試算中",
+          "event": "購物車變更",
+          "to": "購物車",
+          "actor": "顧客",
+          "guard": "刪除品項",
+          "effect": "清除舊報價。",
+          "requirements": [
+            "FR-04",
+            "FR-06"
+          ]
+        },
+        {
+          "from": "待同意",
+          "event": "確認",
+          "to": "兌換中",
+          "actor": "顧客",
+          "guard": "已閱讀明細",
+          "effect": "凍結本次鍵值。",
+          "requirements": [
+            "FR-05",
+            "FR-07"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "待同意",
+          "event": "到期",
+          "to": "待重算",
+          "actor": "引擎",
+          "guard": "達到截止",
+          "effect": "取消原同意。",
+          "requirements": [
+            "FR-05",
+            "FR-06"
+          ],
+          "api": "API-02",
+          "error": "QUOTE_EXPIRED"
+        },
+        {
+          "from": "兌換中",
+          "event": "版本改變",
+          "to": "待重算",
+          "actor": "帳本",
+          "guard": "最新購物車不同",
+          "effect": "保留項目，重新試算。",
+          "requirements": [
+            "FR-06"
+          ],
+          "api": "API-02",
+          "error": "CART_MOVED"
+        },
+        {
+          "from": "兌換中",
+          "event": "券已耗用",
+          "to": "待重算",
+          "actor": "帳本",
+          "guard": "另一筆已完成",
+          "effect": "移除該券資格。",
+          "requirements": [
+            "FR-07"
+          ],
+          "api": "API-02",
+          "error": "VOUCHER_USED"
+        },
+        {
+          "from": "待重算",
+          "event": "再次試算",
+          "to": "試算中",
+          "actor": "顧客",
+          "guard": "已核對變動",
+          "effect": "重新取得報價。",
+          "requirements": [
+            "FR-06"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "兌換中",
+          "event": "入帳",
+          "to": "已兌換",
+          "actor": "帳本",
+          "guard": "報價和券有效",
+          "effect": "保留唯一收據。",
+          "requirements": [
+            "FR-07",
+            "FR-08"
+          ],
+          "api": "API-02"
+        }
+      ],
+      "sequence": {
+        "title": "兩個工作階段同時兌換",
+        "actors": [
+          "結帳頁",
+          "促銷引擎",
+          "兌換帳本"
+        ],
+        "messages": [
+          {
+            "from": "結帳頁",
+            "to": "促銷引擎",
+            "label": "提交購物車 C5 第 4 版與候選券",
+            "kind": "call",
+            "api": "API-01"
+          },
+          {
+            "from": "促銷引擎",
+            "to": "兌換帳本",
+            "label": "檢查本人券是否已耗用",
+            "kind": "call"
+          },
+          {
+            "from": "兌換帳本",
+            "to": "促銷引擎",
+            "label": "未耗用，僅讀取資格",
+            "kind": "reply"
+          },
+          {
+            "from": "促銷引擎",
+            "to": "結帳頁",
+            "label": "Q40 選擇券，應付 940",
+            "kind": "reply",
+            "api": "API-01"
+          },
+          {
+            "from": "結帳頁",
+            "to": "促銷引擎",
+            "label": "用新鍵確認 Q40",
+            "kind": "call",
+            "api": "API-02"
+          },
+          {
+            "from": "促銷引擎",
+            "to": "兌換帳本",
+            "label": "核對版次並原子扣券",
+            "kind": "call"
+          },
+          {
+            "from": "兌換帳本",
+            "to": "促銷引擎",
+            "label": "建立 R81，不寫第二筆",
+            "kind": "reply"
+          },
+          {
+            "from": "促銷引擎",
+            "to": "結帳頁",
+            "label": "顯示收據號 R81",
+            "kind": "reply",
+            "api": "API-02"
+          },
+          {
+            "from": "促銷引擎",
+            "to": "結帳頁",
+            "label": "另一報價兌換相同券，提示重算",
+            "kind": "exception",
+            "api": "API-02",
+            "error": "VOUCHER_USED"
+          },
+          {
+            "from": "結帳頁",
+            "to": "兌換帳本",
+            "label": "讀取本人收據",
+            "kind": "call",
+            "api": "API-03"
+          },
+          {
+            "from": "兌換帳本",
+            "to": "結帳頁",
+            "label": "回覆當時規則與折扣明細",
+            "kind": "reply",
+            "api": "API-03"
+          }
+        ]
+      },
+      "process": [
+        {
+          "id": "P01",
+          "actor": "顧客",
+          "title": "核對購物車",
+          "detail": "先確認合格小計和運費。",
+          "refs": [
+            "AC-01",
+            "AC-02"
+          ]
+        },
+        {
+          "id": "P02",
+          "actor": "促銷引擎",
+          "title": "決定唯一折扣",
+          "detail": "使用當前資格、門檻與比價結果選取唯一規則。",
+          "refs": [
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-10"
+          ]
+        },
+        {
+          "id": "P03",
+          "actor": "顧客",
+          "title": "同意金額？",
+          "detail": "檢查折扣來源、應付總額與報價期限。",
+          "refs": [
+            "AC-04",
+            "AC-06"
+          ],
+          "branch": {
+            "id": "B03",
+            "actor": "顧客",
+            "title": "調整品項",
+            "detail": "修改購物車就撤回原同意，重新試算。",
+            "pass": "同意",
+            "fail": "修改",
+            "refs": [
+              "AC-07"
+            ],
+            "returnTo": "P01"
+          }
+        },
+        {
+          "id": "P04",
+          "actor": "帳本",
+          "title": "報價有效？",
+          "detail": "同鍵回放先於期限檢查。新請求必須比對截止與版次。",
+          "refs": [
+            "AC-06",
+            "AC-07",
+            "AC-09"
+          ],
+          "branch": {
+            "id": "B04",
+            "actor": "顧客",
+            "title": "重新比價",
+            "detail": "保留券和品項，讀取原折扣與新折扣的差額。",
+            "pass": "有效",
+            "fail": "失效",
+            "refs": [
+              "AC-06",
+              "AC-07"
+            ],
+            "returnTo": "P02"
+          }
+        },
+        {
+          "id": "P05",
+          "actor": "帳本",
+          "title": "券可兌換？",
+          "detail": "只有判定使用券時才鎖定券額度。",
+          "refs": [
+            "AC-08"
+          ],
+          "branch": {
+            "id": "B05",
+            "actor": "顧客",
+            "title": "取消舊券",
+            "detail": "其他工作階段已使用時，移除該券後重新核對。",
+            "pass": "可結算",
+            "fail": "被使用",
+            "refs": [
+              "AC-08"
+            ],
+            "returnTo": "P02"
+          }
+        },
+        {
+          "id": "P06",
+          "actor": "帳本",
+          "title": "寫入兌換",
+          "detail": "報價、折抵與券耗用共同提交，不做第二次扣減。",
+          "refs": [
+            "AC-08",
+            "AC-09"
+          ]
+        },
+        {
+          "id": "P07",
+          "actor": "顧客",
+          "title": "查看收據",
+          "detail": "依收據號查回當時的規則及金額，不回傳券碼。",
+          "refs": [
+            "AC-09"
+          ]
+        }
+      ]
+    }
+  ],
+  "api": [
+    {
+      "id": "API-01",
+      "title": "試算唯一折扣",
+      "method": "POST",
+      "path": "/carts/{cartId}/quotes",
+      "contract": {
+        "auth": "bearer",
+        "access": "本人購物車，讀取有效優惠。",
+        "retry": "重算產生新報價，不占用券。棄置晚到的舊版結果。",
+        "status": 201,
+        "parameters": [
+          {
+            "name": "cartId",
+            "type": "string",
+            "required": true,
+            "rule": "當前購物車。",
+            "in": "path",
+            "example": "C5"
+          },
+          {
+            "name": "cartVersion",
+            "type": "integer",
+            "required": true,
+            "rule": "畫面快照版次。",
+            "in": "body",
+            "example": 4,
+            "min": 1
+          },
+          {
+            "name": "voucherRef",
+            "type": "string",
+            "required": false,
+            "rule": "本人券夾內的引用。",
+            "in": "body",
+            "example": "V7"
+          }
+        ],
+        "returns": [
+          {
+            "name": "quoteId",
+            "type": "string",
+            "required": true,
+            "rule": "本次報價。",
+            "example": "Q40"
+          },
+          {
+            "name": "rule",
+            "type": "string",
+            "required": true,
+            "rule": "命中的條件列。",
+            "example": "R05"
+          },
+          {
+            "name": "discountTwd",
+            "type": "integer",
+            "required": true,
+            "rule": "唯一折抵整元。",
+            "example": 120,
+            "min": 0
+          },
+          {
+            "name": "dueTwd",
+            "type": "integer",
+            "required": true,
+            "rule": "包含運費。",
+            "example": 940,
+            "min": 0
+          },
+          {
+            "name": "expiresAt",
+            "type": "string",
+            "required": true,
+            "rule": "回到頁面必須核對期限。",
+            "example": "2026-06-18T04:02:00Z"
+          }
+        ],
+        "failures": [
+          {
+            "status": 404,
+            "code": "CART_UNKNOWN",
+            "when": "購物車不屬於目前使用者",
+            "recover": "清除舊金額並回到本人清單。"
+          },
+          {
+            "status": 409,
+            "code": "CART_MOVED",
+            "when": "報價時商品版次已變",
+            "recover": "重新載入購物車再詢價。"
+          },
+          {
+            "status": 422,
+            "code": "EMPTY_CART",
+            "when": "未包含任何商品",
+            "recover": "顯示選購入口，不產生報價。"
+          }
+        ],
+        "requirements": [
+          "FR-01",
+          "FR-02",
+          "FR-03",
+          "FR-04",
+          "FR-05",
+          "FR-06"
+        ]
+      }
+    },
+    {
+      "id": "API-02",
+      "title": "確認並兌換",
+      "method": "POST",
+      "path": "/quotes/{quoteId}/redemptions",
+      "contract": {
+        "auth": "bearer",
+        "access": "原報價擁有者。",
+        "retry": "先查同鍵結果，再檢查期限。使用新報價必須換鍵。",
+        "status": 201,
+        "parameters": [
+          {
+            "name": "quoteId",
+            "type": "string",
+            "required": true,
+            "rule": "顧客最後確認的報價。",
+            "in": "path",
+            "example": "Q40"
+          },
+          {
+            "name": "Idempotency-Key",
+            "type": "string",
+            "required": true,
+            "rule": "同一個操作與相同內容沿用原鍵，更動資料後換新鍵。",
+            "in": "header",
+            "example": "redeem-q40"
+          },
+          {
+            "name": "cartVersion",
+            "type": "integer",
+            "required": true,
+            "rule": "同意的快照。",
+            "in": "body",
+            "example": 4,
+            "min": 1
+          }
+        ],
+        "returns": [
+          {
+            "name": "receiptId",
+            "type": "string",
+            "required": true,
+            "rule": "兌換收據號。",
+            "example": "R81"
+          },
+          {
+            "name": "dueTwd",
+            "type": "integer",
+            "required": true,
+            "rule": "確認時的應付金額。",
+            "example": 940,
+            "min": 0
+          }
+        ],
+        "failures": [
+          {
+            "status": 410,
+            "code": "QUOTE_EXPIRED",
+            "when": "已達報價截止",
+            "recover": "重新試算，不能自動確認。"
+          },
+          {
+            "status": 409,
+            "code": "CART_MOVED",
+            "when": "核對前商品已改變",
+            "recover": "提示差額，回到核對。"
+          },
+          {
+            "status": 409,
+            "code": "VOUCHER_USED",
+            "when": "另一筆已使用這張券",
+            "recover": "取消選券並重新試算。"
+          },
+          {
+            "status": 409,
+            "code": "KEY_REUSED",
+            "when": "同鍵攜帶不同內容",
+            "recover": "查回原收據後再決定是否另建。"
+          }
+        ],
+        "requirements": [
+          "FR-05",
+          "FR-06",
+          "FR-07"
+        ]
+      }
+    },
+    {
+      "id": "API-03",
+      "title": "讀取原收據",
+      "method": "GET",
+      "path": "/redemptions/{receiptId}",
+      "contract": {
+        "auth": "bearer",
+        "access": "本人或有權查單的客服。",
+        "retry": "讀取同一號碼不重新計價。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "receiptId",
+            "type": "string",
+            "required": true,
+            "rule": "帳本內的唯一代號。",
+            "in": "path",
+            "example": "R81"
+          }
+        ],
+        "returns": [
+          {
+            "name": "quoteId",
+            "type": "string",
+            "required": true,
+            "rule": "原報價。",
+            "example": "Q40"
+          },
+          {
+            "name": "rule",
+            "type": "string",
+            "required": true,
+            "rule": "當時規則列。",
+            "example": "R05"
+          },
+          {
+            "name": "policyVersion",
+            "type": "integer",
+            "required": true,
+            "rule": "規則版次。",
+            "example": 3,
+            "min": 1
+          },
+          {
+            "name": "discountTwd",
+            "type": "integer",
+            "required": true,
+            "rule": "已折金額。",
+            "example": 120,
+            "min": 0
+          },
+          {
+            "name": "dueTwd",
+            "type": "integer",
+            "required": true,
+            "rule": "當時的應付金額。",
+            "example": 940,
+            "min": 0
+          }
+        ],
+        "failures": [
+          {
+            "status": 404,
+            "code": "RECEIPT_UNKNOWN",
+            "when": "號碼不存在或不可讀",
+            "recover": "不保留上一次的收據資料。"
+          },
+          {
+            "status": 503,
+            "code": "LEDGER_BUSY",
+            "when": "帳本暫時無回應",
+            "recover": "保留收據號，提供重讀。"
+          }
+        ],
+        "requirements": [
+          "FR-07",
+          "FR-08"
+        ]
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FR-01",
+      "title": "門檻基數",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 1,
+      "milestone": "M-01",
+      "rule": "只把合格商品原價加總。門檻含 800，折扣和運費不參與判斷。",
+      "basis": "運費及贈品不能讓差一元的券變成可用。"
+    },
+    {
+      "id": "FR-02",
+      "title": "有效資格",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 2,
+      "milestone": "M-01",
+      "rule": "有效券須在效期、屬於本人且尚未用過。會員價只限有效會員，空券視同無券。",
+      "basis": "輸入券碼不能自行開啟會員資格。"
+    },
+    {
+      "id": "FR-03",
+      "title": "唯一命中",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 3,
+      "milestone": "M-01",
+      "rule": "會員折抵為合格小計的 10% 無條件捨去，符合門檻的券固定抵 120 元。兩者均可時取較大值，同額優先保留券並使用會員價。",
+      "basis": "一筆訂單至多有一種折扣，較優惠的會員價不應耗券。"
+    },
+    {
+      "id": "FR-04",
+      "title": "金額守恆",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 4,
+      "milestone": "M-01",
+      "rule": "應付為商品總額加運費減折扣，逐項顯示算式。每次只套用最後一個購物車版次。",
+      "basis": "顧客需要依明細自行復算。"
+    },
+    {
+      "id": "FR-05",
+      "title": "報價有效窗",
+      "priority": "P0",
+      "screen": "UI-02",
+      "region": 1,
+      "milestone": "M-02",
+      "rule": "報價最長保留 120 秒，或至券先行到期。服務時間等於截止點即失效。",
+      "basis": "客戶端倒數只用於提示。"
+    },
+    {
+      "id": "FR-06",
+      "title": "重新同意",
+      "priority": "P0",
+      "screen": "UI-02",
+      "region": 2,
+      "milestone": "M-02",
+      "rule": "報價失效或購物車改變時清除確認狀態，保留輸入，列出新舊金額後重新確認。",
+      "basis": "舊確認不能套用到較高金額。"
+    },
+    {
+      "id": "FR-07",
+      "title": "單次兌換",
+      "priority": "P0",
+      "screen": "UI-02",
+      "region": 3,
+      "milestone": "M-02",
+      "rule": "同一報價與請求鍵只保留一次兌換。並發耗用同一張券時只允許一筆成功。",
+      "basis": "回應逾時不代表帳本沒有寫入。"
+    },
+    {
+      "id": "FR-08",
+      "title": "收據可追溯",
+      "priority": "P1",
+      "screen": "UI-02",
+      "region": 4,
+      "milestone": "M-03",
+      "rule": "收據保留命中列與規則版本，不回傳完整券碼。沒有權限時不顯示金額。",
+      "basis": "客服能解釋當時選擇，不受當前活動影響。"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC-01",
+      "requirements": [
+        "FR-01"
+      ],
+      "given": "合格商品 799 元，運費 60 元，非會員有有效券。",
+      "when": "查詢試算。",
+      "then": "未達門檻，折抵 0 元，應付 859 元。失效券或空券同樣按原價計。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-02",
+      "requirements": [
+        "FR-01",
+        "FR-02"
+      ],
+      "given": "合格商品 800 元，非會員有有效券且免運。",
+      "when": "重新試算。",
+      "then": "使用券折 120 元，應付 680 元。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-03",
+      "requirements": [
+        "FR-02",
+        "FR-03"
+      ],
+      "given": "合格商品 999 元，會員的券已過期。",
+      "when": "移除不可用券後核對金額，再換成未滿額的合格購物車。",
+      "then": "會員價折 99 元，應付 900 元，不耗券。若改為 799 元且持有效券，則僅折會員價 79 元。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-04",
+      "requirements": [
+        "FR-03",
+        "FR-04"
+      ],
+      "given": "合格小計 1,000 元，運費 60 元，兩種資格有效。",
+      "when": "檢視折扣說明。",
+      "then": "會員可折 100，券可折 120。只取後者，應付 940。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-05",
+      "requirements": [
+        "FR-03"
+      ],
+      "given": "會員已有有效券，合格小計 1,200 元。",
+      "when": "比較同額折扣。",
+      "then": "採用會員價，顯示「已為您保留折價券」。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-06",
+      "requirements": [
+        "FR-05",
+        "FR-06"
+      ],
+      "given": "報價 12:00:00 建立，券還有一小時有效。",
+      "when": "於 12:02:00 確認。",
+      "then": "拒絕兌換，保留購物車和券，等待使用者重新核對。",
+      "api": "API-02",
+      "error": "QUOTE_EXPIRED"
+    },
+    {
+      "id": "AC-07",
+      "requirements": [
+        "FR-06"
+      ],
+      "given": "第 4 版報價尚未過期，另一頁已增加一件。",
+      "when": "按舊畫面的兌換鍵。",
+      "then": "拒絕第 4 版，呈現差額，確認鍵回到未同意。",
+      "api": "API-02",
+      "error": "CART_MOVED"
+    },
+    {
+      "id": "AC-08",
+      "requirements": [
+        "FR-07"
+      ],
+      "given": "兩份有效報價同時選到同一張券。",
+      "when": "兩個工作階段確認。",
+      "then": "只有一張收據，另一頁收到用券衝突並可重算。",
+      "api": "API-02",
+      "error": "VOUCHER_USED"
+    },
+    {
+      "id": "AC-09",
+      "requirements": [
+        "FR-07",
+        "FR-08"
+      ],
+      "given": "帳本寫入 R81 後回應逾時。",
+      "when": "原鍵重送 20 次再讀收據。",
+      "then": "同一收據 R81，券使用一次，明細不含完整券碼。",
+      "api": "API-03",
+      "quality": {
+        "metric": "兌換唯一性",
+        "procedure": "比較 20 次相同請求後的帳本與券狀態。",
+        "target": "成功收據 1 張，額外扣券 0 次。"
+      }
+    },
+    {
+      "id": "AC-10",
+      "requirements": [
+        "FR-03",
+        "FR-04"
+      ],
+      "given": "準備涵蓋四個布林條件的 16 組輸入，含理論上不需比較的組合。",
+      "when": "逐組核對決策表。",
+      "then": "每組各命中一列，沒有未決及重疊項。",
+      "api": "API-01",
+      "quality": {
+        "metric": "規則完整性",
+        "procedure": "列舉所有布林組合，統計每組命中列。",
+        "target": "16 組中每組恰 1 列。"
+      }
+    }
+  ],
+  "changes": [
+    {
+      "version": "0.1.0",
+      "note": "首份審閱稿。保留待決議的範圍與量測條件，所有驗收項目待執行。"
+    }
+  ],
+  "writing": [
+    {
+      "id": "DT-01",
+      "type": "rules",
+      "title": "折扣資格與比價規則",
+      "intent": "四個條件從左到右為會員資格、有效券、滿 800 元、券折扣嚴格大於會員價。沒有會員價時最後一欄不影響結果。",
+      "refs": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-10"
+      ],
+      "columns": [
+        "會員",
+        "有效券",
+        "滿額",
+        "券較優"
+      ],
+      "rules": [
+        {
+          "id": "R01",
+          "pattern": "00**",
+          "outcome": "原價",
+          "explanation": "兩種資格均不成立，應付為原價與運費。",
+          "refs": [
+            "AC-01"
+          ]
+        },
+        {
+          "id": "R02",
+          "pattern": "010*",
+          "outcome": "原價",
+          "explanation": "未達門檻。顯示還差多少，保留券。",
+          "refs": [
+            "AC-01"
+          ]
+        },
+        {
+          "id": "R03",
+          "pattern": "011*",
+          "outcome": "折價券",
+          "explanation": "非會員已符合用券門檻，固定折 120 元。",
+          "refs": [
+            "AC-02"
+          ]
+        },
+        {
+          "id": "R04",
+          "pattern": "10**",
+          "outcome": "會員價",
+          "explanation": "沒有有效券，會員折抵取整元。",
+          "refs": [
+            "AC-03"
+          ]
+        },
+        {
+          "id": "R05",
+          "pattern": "1111",
+          "outcome": "折價券",
+          "explanation": "兩者均適用，券折抵較高，會員價不重複折。",
+          "refs": [
+            "AC-04"
+          ]
+        },
+        {
+          "id": "R06",
+          "pattern": "110*",
+          "outcome": "會員價",
+          "explanation": "尚未滿 800，僅使用會員折抵。",
+          "refs": [
+            "AC-03"
+          ]
+        },
+        {
+          "id": "R07",
+          "pattern": "1110",
+          "outcome": "會員價",
+          "explanation": "同額或會員價更優惠，不消耗券。",
+          "refs": [
+            "AC-05"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light" data-layout="SP-04">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>北岸 · 票種選擇器 · 操作流程</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>北岸 · 票種選擇器</strong><small>v0.4.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="4"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1" aria-current="page"><span class="num">05</span>操作流程</a><a href="api.html" data-size="3"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="10"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="4"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-04">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-04</span><span class="crumb">北岸 · 票種選擇器</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:MET-01" title="可購票種的試算完成率">衡量計畫</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>操作流程</h1><p class="lead">流程圖看決策與退回路徑，狀態圖演練事件，時序圖追蹤服務呼叫。</p></header>
+<article class="panel flow-board" data-flow id="FL-01"><div class="row">
+      <div class="inline"><span class="id">FL-01</span><h2>票種選取與異動後的確認</h2></div><div class="switch no-print" role="group" aria-label="切換圖表">
+      <button type="button" data-mode="process" aria-pressed="true" id="FL-01-process">流程圖</button><button type="button" data-mode="map" aria-pressed="false" id="FL-01-map">狀態圖</button><button type="button" data-mode="sequence" aria-pressed="false" id="FL-01-sequence">時序圖</button></div></div>
+      <div data-mode-panel="process"><div data-procedure class="process">
+    <div class="pc-board"><figure>
+      <figcaption><b>10 個節點</b><span>◇ 判斷</span><span>┄ 返回</span>
+      <button type="button" data-svg class="no-print">下載 SVG</button></figcaption>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 545 612" role="group" class="process-chart pc-wide" aria-label="票種選取與異動後的確認 作業流程圖">
+    <title>票種選取與異動後的確認</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M134 53V73"/><polygon transform="translate(134 78)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M134 164V184"/><polygon transform="translate(134 189)" points="0,0 -5,-8 5,-8"/>
+      <text x="143" y="180">有票</text></g><g class="pc-edge across" data-pair="P02 B02">
+      <path d="M253 122H310"/><polygon transform="translate(315 122)" points="0,0 -8,-5 -8,5"/>
+      <text x="284" y="114">全售罄</text></g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M134 237V257"/><polygon transform="translate(134 262)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M134 348V368"/><polygon transform="translate(134 373)" points="0,0 -5,-8 5,-8"/>
+      <text x="143" y="364">可買</text></g><g class="pc-edge across" data-pair="P04 B04">
+      <path d="M253 306H310"/><polygon transform="translate(315 306)" points="0,0 -8,-5 -8,5"/>
+      <text x="284" y="298">售罄</text></g><g class="pc-edge loop" data-pair="B04 P03">
+      <path d="M515 306H528V214H240"/><polygon transform="translate(235 214)" points="0,0 8,-5 8,5"/>
+      <text x="416" y="209">返回 P03</text></g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M134 421V441"/><polygon transform="translate(134 446)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M134 532V552"/><polygon transform="translate(134 557)" points="0,0 -5,-8 5,-8"/>
+      <text x="143" y="548">相同</text></g><g class="pc-edge across" data-pair="P06 B06">
+      <path d="M253 490H310"/><polygon transform="translate(315 490)" points="0,0 -8,-5 -8,5"/>
+      <text x="284" y="482">改價</text></g><g class="pc-edge loop" data-pair="B06 P05">
+      <path d="M515 490H537V398H240"/><polygon transform="translate(235 398)" points="0,0 8,-5 8,5"/>
+      <text x="416" y="393">返回 P05</text></g><a href="#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 使用者 · 進入票種群組" class="pc-node terminus">
+      <title>P01 · 使用者 · 進入票種群組</title><g transform="translate(134 30)"><rect x="-99" y="-23" width="198" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 使用者</text><text y="12">進入票種群組</text></g></a><a href="#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 票務服務 · 有票可選？" class="pc-node fork">
+      <title>P02 · 票務服務 · 有票可選？</title><g transform="translate(134 122)"><path d="M0 -42 L119 0 0 42 -119 0Z"/>
+      <text y="-6" class="pc-meta">P02 · 票務服務</text><text y="12">有票可選？</text></g></a><a href="#FL-01-node-B02" data-pick-node="B02" aria-label="B02 · 介面 · 保留清單" class="pc-node exception">
+      <title>B02 · 介面 · 保留清單</title><g transform="translate(416 122)"><rect x="-99" y="-23" width="198" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B02 · 介面</text><text y="12">保留清單</text></g></a><a href="#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 使用者 · 移動並選票" class="pc-node task">
+      <title>P03 · 使用者 · 移動並選票</title><g transform="translate(134 214)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P03 · 使用者</text><text y="12">移動並選票</text></g></a><a href="#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 介面 · 仍可購買？" class="pc-node fork">
+      <title>P04 · 介面 · 仍可購買？</title><g transform="translate(134 306)"><path d="M0 -42 L119 0 0 42 -119 0Z"/>
+      <text y="-6" class="pc-meta">P04 · 介面</text><text y="12">仍可購買？</text></g></a><a href="#FL-01-node-B04" data-pick-node="B04" aria-label="B04 · 介面 · 清空並移焦" class="pc-node exception">
+      <title>B04 · 介面 · 清空並移焦</title><g transform="translate(416 306)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B04 · 介面</text><text y="12">清空並移焦</text></g></a><a href="#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 試算服務 · 試算當前版本" class="pc-node task">
+      <title>P05 · 試算服務 · 試算當前版本</title><g transform="translate(134 398)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P05 · 試算服務</text><text y="12">試算當前版本</text></g></a><a href="#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 介面 · 價格相同？" class="pc-node fork">
+      <title>P06 · 介面 · 價格相同？</title><g transform="translate(134 490)"><path d="M0 -42 L119 0 0 42 -119 0Z"/>
+      <text y="-6" class="pc-meta">P06 · 介面</text><text y="12">價格相同？</text></g></a><a href="#FL-01-node-B06" data-pick-node="B06" aria-label="B06 · 使用者 · 比較兩個價格" class="pc-node exception">
+      <title>B06 · 使用者 · 比較兩個價格</title><g transform="translate(416 490)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B06 · 使用者</text><text y="12">比較兩個價格</text></g></a><a href="#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 介面 · 呈現唯一小計" class="pc-node terminus">
+      <title>P07 · 介面 · 呈現唯一小計</title><g transform="translate(134 582)"><rect x="-99" y="-23" width="198" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P07 · 介面</text><text y="12">呈現唯一小計</text></g></a></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 636" role="group" class="process-chart pc-small" aria-label="票種選取與異動後的確認 作業流程圖">
+    <title>票種選取與異動後的確認</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M79 53V77"/><polygon transform="translate(79 82)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M79 168V192"/><polygon transform="translate(79 197)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="184">有票</text></g><g class="pc-edge across" data-pair="P02 B02">
+      <path d="M155 126H197"/><polygon transform="translate(202 126)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="118">全售罄</text></g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M79 245V269"/><polygon transform="translate(79 274)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M79 360V384"/><polygon transform="translate(79 389)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="376">可買</text></g><g class="pc-edge across" data-pair="P04 B04">
+      <path d="M155 318H197"/><polygon transform="translate(202 318)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="310">售罄</text></g><g class="pc-edge loop" data-pair="B04 P03">
+      <path d="M334 318H347V222H151"/><polygon transform="translate(146 222)" points="0,0 8,-5 8,5"/>
+      <text x="269" y="217">返回 P03</text></g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M79 437V461"/><polygon transform="translate(79 466)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M79 552V576"/><polygon transform="translate(79 581)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="568">相同</text></g><g class="pc-edge across" data-pair="P06 B06">
+      <path d="M155 510H197"/><polygon transform="translate(202 510)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="502">改價</text></g><g class="pc-edge loop" data-pair="B06 P05">
+      <path d="M334 510H356V414H151"/><polygon transform="translate(146 414)" points="0,0 8,-5 8,5"/>
+      <text x="269" y="409">返回 P05</text></g><a href="#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 使用者 · 進入票種群組" class="pc-node terminus">
+      <title>P01 · 使用者 · 進入票種群組</title><g transform="translate(79 30)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 使用者</text><text y="12">進入票種群組</text></g></a><a href="#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 票務服務 · 有票可選？" class="pc-node fork">
+      <title>P02 · 票務服務 · 有票可選？</title><g transform="translate(79 126)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P02 · 票務服務</text><text y="12">有票可選？</text></g></a><a href="#FL-01-node-B02" data-pick-node="B02" aria-label="B02 · 介面 · 保留清單" class="pc-node exception">
+      <title>B02 · 介面 · 保留清單</title><g transform="translate(269 126)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B02 · 介面</text><text y="12">保留清單</text></g></a><a href="#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 使用者 · 移動並選票" class="pc-node task">
+      <title>P03 · 使用者 · 移動並選票</title><g transform="translate(79 222)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P03 · 使用者</text><text y="12">移動並選票</text></g></a><a href="#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 介面 · 仍可購買？" class="pc-node fork">
+      <title>P04 · 介面 · 仍可購買？</title><g transform="translate(79 318)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P04 · 介面</text><text y="12">仍可購買？</text></g></a><a href="#FL-01-node-B04" data-pick-node="B04" aria-label="B04 · 介面 · 清空並移焦" class="pc-node exception">
+      <title>B04 · 介面 · 清空並移焦</title><g transform="translate(269 318)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B04 · 介面</text><text y="12">清空並移焦</text></g></a><a href="#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 試算服務 · 試算當前版本" class="pc-node task">
+      <title>P05 · 試算服務 · 試算當前版本</title><g transform="translate(79 414)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P05 · 試算服務</text><text y="12">試算當前版本</text></g></a><a href="#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 介面 · 價格相同？" class="pc-node fork">
+      <title>P06 · 介面 · 價格相同？</title><g transform="translate(79 510)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P06 · 介面</text><text y="12">價格相同？</text></g></a><a href="#FL-01-node-B06" data-pick-node="B06" aria-label="B06 · 使用者 · 比較兩個價格" class="pc-node exception">
+      <title>B06 · 使用者 · 比較兩個價格</title><g transform="translate(269 510)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B06 · 使用者</text><text y="12">比較兩個價格</text></g></a><a href="#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 介面 · 呈現唯一小計" class="pc-node terminus">
+      <title>P07 · 介面 · 呈現唯一小計</title><g transform="translate(79 606)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P07 · 介面</text><text y="12">呈現唯一小計</text></g></a></svg></figure>
+      <div class="pc-guide no-print">
+        <div class="row"><strong>路徑演練</strong><div class="actions"><button type="button" data-prev disabled>上一步</button><button type="button" data-restart>回起點</button></div></div>
+        <div class="pc-current" aria-live="polite"></div>
+        <div class="pc-path"><b>最近經過</b><output></output></div>
+        <p class="muted">點圖中的任一步可從該處開始。沿箭頭選擇下一步，只演練路徑，不更新驗收結果。</p>
+        <div class="pc-jumps"><b>選擇判斷點</b><a href="#FL-01-node-P02" data-pick-node="P02"><span>P02　有票可選？</span><span>全售罄 → 保留清單</span></a><a href="#FL-01-node-P04" data-pick-node="P04"><span>P04　仍可購買？</span><span>售罄 → 清空並移焦</span></a><a href="#FL-01-node-P06" data-pick-node="P06"><span>P06　價格相同？</span><span>改價 → 比較兩個價格</span></a></div>
+        <button type="button" data-ledger>逐步說明 ↓</button>
+      </div>
+    </div>
+    <section class="pc-ledger"><h3 tabindex="-1">逐步說明</h3><ol><li id="FL-01-node-P01" data-point="P01">
+      <h3><a href="#FL-01-node-P01" data-pick-node="P01">P01　進入票種群組</a><small>使用者 · 開始</small></h3>
+      <p>名稱、價格、資格與狀態同時可讀，Tab 進入第一個可用選項。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-01">FR-01</a> <a class="id" href="acceptance.html#AC-01">AC-01</a>
+   </div>
+      <div class="pc-out"><a href="#FL-01-node-P02" data-follow="P02">下一步 → P02 有票可選？</a></div>
+    </li><li id="FL-01-node-P02" data-point="P02">
+      <h3><a href="#FL-01-node-P02" data-pick-node="P02">P02　有票可選？</a><small>票務服務 · 判斷</small></h3>
+      <p>讀取可售項目與庫存更新時間。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-07">FR-07</a> <a class="id" href="acceptance.html#AC-03">AC-03</a> <a class="id" href="acceptance.html#AC-07">AC-07</a>
+    <a class="id" href="api.html#API-01">API-01</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P03" data-follow="P03">有票 → P03 移動並選票</a><a href="#FL-01-node-B02" data-follow="B02">全售罄 → B02 保留清單</a></div>
+    </li><li id="FL-01-node-B02" data-point="B02">
+      <h3><a href="#FL-01-node-B02" data-pick-node="B02">B02　保留清單</a><small>介面 · 結束</small></h3>
+      <p>移除前進操作，列出更新時間與重新查詢。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-07">FR-07</a> <a class="id" href="acceptance.html#AC-07">AC-07</a>
+   <a class="id" href="api.html#API-01">API-01</a></div>
+      <div class="pc-out">這條路徑到此結束。</div>
+    </li><li id="FL-01-node-P03" data-point="P03">
+      <h3><a href="#FL-01-node-P03" data-pick-node="P03">P03　移動並選票</a><small>使用者 · 處理</small></h3>
+      <p>方向鍵略過停用項目，整列可選，任一時間只有一張票被選中。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-01">FR-01</a> <a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="acceptance.html#AC-01">AC-01</a> <a class="id" href="acceptance.html#AC-02">AC-02</a> <a class="id" href="acceptance.html#AC-09">AC-09</a>
+    <a class="id" href="api.html#API-02">API-02</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P04" data-follow="P04">下一步 → P04 仍可購買？</a></div>
+    </li><li id="FL-01-node-P04" data-point="P04">
+      <h3><a href="#FL-01-node-P04" data-pick-node="P04">P04　仍可購買？</a><small>介面 · 判斷</small></h3>
+      <p>若選中項目被下架，先清空值與小計，再處理焦點。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="requirements.html#FR-06">FR-06</a> <a class="id" href="acceptance.html#AC-04">AC-04</a> <a class="id" href="acceptance.html#AC-06">AC-06</a>
+   <a class="id" href="api.html#API-03">API-03</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P05" data-follow="P05">可買 → P05 試算當前版本</a><a href="#FL-01-node-B04" data-follow="B04">售罄 → B04 清空並移焦</a></div>
+    </li><li id="FL-01-node-B04" data-point="B04">
+      <h3><a href="#FL-01-node-B04" data-pick-node="B04">B04　清空並移焦</a><small>介面 · 返回</small></h3>
+      <p>將焦點移到下一個可選項目，不自動計價，同一異動只宣告一次。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="requirements.html#FR-06">FR-06</a> <a class="id" href="acceptance.html#AC-04">AC-04</a> <a class="id" href="acceptance.html#AC-06">AC-06</a>
+   <a class="id" href="api.html#API-03">API-03</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P03" data-follow="P03">返回 → P03 移動並選票</a></div>
+    </li><li id="FL-01-node-P05" data-point="P05">
+      <h3><a href="#FL-01-node-P05" data-pick-node="P05">P05　試算當前版本</a><small>試算服務 · 處理</small></h3>
+      <p>以選擇序號與票種鎖定本次小計，忽略過時結果。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-08">FR-08</a> <a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="acceptance.html#AC-08">AC-08</a> <a class="id" href="acceptance.html#AC-10">AC-10</a>
+   <a class="id" href="api.html#API-02">API-02</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P06" data-follow="P06">下一步 → P06 價格相同？</a></div>
+    </li><li id="FL-01-node-P06" data-point="P06">
+      <h3><a href="#FL-01-node-P06" data-pick-node="P06">P06　價格相同？</a><small>介面 · 判斷</small></h3>
+      <p>回應必須對應最後選擇的版本與票價。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-08">FR-08</a> <a class="id" href="acceptance.html#AC-05">AC-05</a> <a class="id" href="acceptance.html#AC-08">AC-08</a>
+   <a class="id problem-link" href="api.html#API-02-PRICE_CHANGED">API-02 · PRICE_CHANGED</a> <a class="id" href="api.html#API-02">API-02</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P07" data-follow="P07">相同 → P07 呈現唯一小計</a><a href="#FL-01-node-B06" data-follow="B06">改價 → B06 比較兩個價格</a></div>
+    </li><li id="FL-01-node-B06" data-point="B06">
+      <h3><a href="#FL-01-node-B06" data-pick-node="B06">B06　比較兩個價格</a><small>使用者 · 返回</small></h3>
+      <p>保留票名並清除舊價，明確確認新版後再試算。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="acceptance.html#AC-05">AC-05</a>
+   <a class="id problem-link" href="api.html#API-02-PRICE_CHANGED">API-02 · PRICE_CHANGED</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P05" data-follow="P05">返回 → P05 試算當前版本</a></div>
+    </li><li id="FL-01-node-P07" data-point="P07">
+      <h3><a href="#FL-01-node-P07" data-pick-node="P07">P07　呈現唯一小計</a><small>介面 · 結束</small></h3>
+      <p>小計只對應本次選擇。網路失敗時保留輸入並提供重試。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="requirements.html#FR-08">FR-08</a> <a class="id" href="acceptance.html#AC-02">AC-02</a> <a class="id" href="acceptance.html#AC-10">AC-10</a>
+   <a class="id" href="api.html#API-02">API-02</a></div>
+      <div class="pc-out">這條路徑到此結束。</div>
+    </li></ol></section>
+  </div></div>
+      <div data-mode-panel="map" hidden class="simulation"><figure class="state-map">
+    <div class="diagram-scroll" role="region" aria-label="狀態圖"><svg class="diagram size-4 landscape" viewBox="0 0 709 174" role="group" aria-label="票種選取與異動後的確認，編號連到下方轉移規則"><a class="route" href="#FL-01-step-01" aria-label="01 · 未選取 → 已選取 · 選擇票種" data-route="0" data-active="true">
+      <title>01 · 未選取 → 已選取 · 選擇票種</title><path d="M121,35 L200,35"/>
+      <polygon points="205,35 196,40 196,30"/>
+      <g transform="translate(163.5,35)"><circle r="12"/><text text-anchor="middle" y="4">01</text></g></a><a class="route" href="#FL-01-step-02" aria-label="02 · 已選取 → 試算中 · 要求試算" data-route="1" data-active="false">
+      <title>02 · 已選取 → 試算中 · 要求試算</title><path d="M312,35 L391,35"/>
+      <polygon points="396,35 387,40 387,30"/>
+      <g transform="translate(354.5,35)"><circle r="12"/><text text-anchor="middle" y="4">02</text></g></a><a class="route" href="#FL-01-step-03" aria-label="03 · 試算中 → 已核價 · 價格一致" data-route="2" data-active="false">
+      <title>03 · 試算中 → 已核價 · 價格一致</title><path d="M503,35 L582,35"/>
+      <polygon points="587,35 578,40 578,30"/>
+      <g transform="translate(545.5,35)"><circle r="12"/><text text-anchor="middle" y="4">03</text></g></a><a class="route" href="#FL-01-step-04" aria-label="04 · 試算中 → 價格異動 · 版本落後" data-route="3" data-active="false">
+      <title>04 · 試算中 → 價格異動 · 版本落後</title><path d="M450,55 L450,113"/>
+      <polygon points="450,118 445,109 455,109"/>
+      <g transform="translate(450,87)"><circle r="12"/><text text-anchor="middle" y="4">04</text></g></a><a class="route" href="#FL-01-step-05" aria-label="05 · 價格異動 → 刷新票種 · 重讀門票" data-route="4" data-active="false">
+      <title>05 · 價格異動 → 刷新票種 · 重讀門票</title><path d="M397,139 L318,139"/>
+      <polygon points="313,139 322,134 322,144"/>
+      <g transform="translate(354.5,139)"><circle r="12"/><text text-anchor="middle" y="4">05</text></g></a><a class="route" href="#FL-01-step-06" aria-label="06 · 已選取 → 刷新票種 · 收到售罄" data-route="5" data-active="false">
+      <title>06 · 已選取 → 刷新票種 · 收到售罄</title><path d="M259,55 L259,113"/>
+      <polygon points="259,118 254,109 264,109"/>
+      <g transform="translate(259,87)"><circle r="12"/><text text-anchor="middle" y="4">06</text></g></a><a class="route" href="#FL-01-step-07" aria-label="07 · 刷新票種 → 未選取 · 仍可改選" data-route="6" data-active="false">
+      <title>07 · 刷新票種 → 未選取 · 仍可改選</title><path d="M223.23,119.52 L109.04,57.35"/>
+      <polygon points="104.65,54.96 114.95,54.87 110.16,63.65"/>
+      <g transform="translate(163.5,87)"><circle r="12"/><text text-anchor="middle" y="4">07</text></g></a><a class="route" href="#FL-01-step-08" aria-label="08 · 刷新票種 → 無可選票 · 全數售罄" data-route="7" data-active="false">
+      <title>08 · 刷新票種 → 無可選票 · 全數售罄</title><path d="M206,139 L127,139"/>
+      <polygon points="122,139 131,134 131,144"/>
+      <g transform="translate(163.5,139)"><circle r="12"/><text text-anchor="middle" y="4">08</text></g></a><a class="route" href="#FL-01-step-09" aria-label="09 · 無可選票 → 未選取 · 重新上架" data-route="8" data-active="false">
+      <title>09 · 無可選票 → 未選取 · 重新上架</title><path d="M68,119 L68,61"/>
+      <polygon points="68,56 73,65 63,65"/>
+      <g transform="translate(68,87)"><circle r="12"/><text text-anchor="middle" y="4">09</text></g></a><a class="route" href="#FL-01-step-10" aria-label="10 · 已核價 → 價格異動 · 狀態改變" data-route="9" data-active="false">
+      <title>10 · 已核價 → 價格異動 · 狀態改變</title><path d="M605.23,54.48 L491.04,116.65"/>
+      <polygon points="486.65,119.04 492.16,110.35 496.95,119.13"/>
+      <g transform="translate(545.5,87)"><circle r="12"/><text text-anchor="middle" y="4">10</text></g></a><g transform="translate(68,35)" class="vertex" data-state="未選取" data-active="true">
+      <title>未選取 起點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">未選取</text></g><g transform="translate(259,35)" class="vertex" data-state="已選取" data-active="false">
+      <title>已選取</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">已選取</text></g><g transform="translate(450,35)" class="vertex" data-state="試算中" data-active="false">
+      <title>試算中</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">試算中</text></g><g transform="translate(641,35)" class="vertex" data-state="已核價" data-active="false">
+      <title>已核價</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">已核價</text></g><g transform="translate(68,139)" class="vertex" data-state="無可選票" data-active="false">
+      <title>無可選票</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">無可選票</text></g><g transform="translate(259,139)" class="vertex" data-state="刷新票種" data-active="false">
+      <title>刷新票種</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">刷新票種</text></g><g transform="translate(450,139)" class="vertex" data-state="價格異動" data-active="false">
+      <title>價格異動</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">價格異動</text></g></svg><svg class="diagram size-2 portrait" viewBox="0 0 298 418" role="group" aria-label="票種選取與異動後的確認，編號連到下方轉移規則"><a class="route" href="#FL-01-step-01" aria-label="01 · 未選取 → 已選取 · 選擇票種" data-route="0" data-active="true">
+      <title>01 · 未選取 → 已選取 · 選擇票種</title><path d="M59,49 L59,123"/>
+      <polygon points="59,128 54,119 64,119"/>
+      <g transform="translate(59,89)"><circle r="12"/><text text-anchor="middle" y="4">01</text></g></a><a class="route" href="#FL-01-step-02" aria-label="02 · 已選取 → 試算中 · 要求試算" data-route="1" data-active="false">
+      <title>02 · 已選取 → 試算中 · 要求試算</title><path d="M59,169 L59,243"/>
+      <polygon points="59,248 54,239 64,239"/>
+      <g transform="translate(59,209)"><circle r="12"/><text text-anchor="middle" y="4">02</text></g></a><a class="route" href="#FL-01-step-03" aria-label="03 · 試算中 → 已核價 · 價格一致" data-route="2" data-active="false">
+      <title>03 · 試算中 → 已核價 · 價格一致</title><path d="M59,289 L59,363"/>
+      <polygon points="59,368 54,359 64,359"/>
+      <g transform="translate(59,329)"><circle r="12"/><text text-anchor="middle" y="4">03</text></g></a><a class="route" href="#FL-01-step-04" aria-label="04 · 試算中 → 價格異動 · 版本落後" data-route="3" data-active="false">
+      <title>04 · 試算中 → 價格異動 · 版本落後</title><path d="M112,269 L180,269"/>
+      <polygon points="185,269 176,274 176,264"/>
+      <g transform="translate(149,269)"><circle r="12"/><text text-anchor="middle" y="4">04</text></g></a><a class="route" href="#FL-01-step-05" aria-label="05 · 價格異動 → 刷新票種 · 重讀門票" data-route="4" data-active="false">
+      <title>05 · 價格異動 → 刷新票種 · 重讀門票</title><path d="M239,249 L239,175"/>
+      <polygon points="239,170 244,179 234,179"/>
+      <g transform="translate(239,209)"><circle r="12"/><text text-anchor="middle" y="4">05</text></g></a><a class="route" href="#FL-01-step-06" aria-label="06 · 已選取 → 刷新票種 · 收到售罄" data-route="5" data-active="false">
+      <title>06 · 已選取 → 刷新票種 · 收到售罄</title><path d="M112,149 L180,149"/>
+      <polygon points="185,149 176,154 176,144"/>
+      <g transform="translate(149,149)"><circle r="12"/><text text-anchor="middle" y="4">06</text></g></a><a class="route" href="#FL-01-step-07" aria-label="07 · 刷新票種 → 未選取 · 仍可改選" data-route="6" data-active="false">
+      <title>07 · 刷新票種 → 未選取 · 仍可改選</title><path d="M209.67,129.45 L93.32,51.88"/>
+      <polygon points="89.16,49.11 99.43,49.94 93.88,58.26"/>
+      <g transform="translate(149,89)"><circle r="12"/><text text-anchor="middle" y="4">07</text></g></a><a class="route" href="#FL-01-step-08" aria-label="08 · 刷新票種 → 無可選票 · 全數售罄" data-route="7" data-active="false">
+      <title>08 · 刷新票種 → 無可選票 · 全數售罄</title><path d="M239,129 L239,55"/>
+      <polygon points="239,50 244,59 234,59"/>
+      <g transform="translate(239,89)"><circle r="12"/><text text-anchor="middle" y="4">08</text></g></a><a class="route" href="#FL-01-step-09" aria-label="09 · 無可選票 → 未選取 · 重新上架" data-route="8" data-active="false">
+      <title>09 · 無可選票 → 未選取 · 重新上架</title><path d="M186,29 L118,29"/>
+      <polygon points="113,29 122,24 122,34"/>
+      <g transform="translate(149,29)"><circle r="12"/><text text-anchor="middle" y="4">09</text></g></a><a class="route" href="#FL-01-step-10" aria-label="10 · 已核價 → 價格異動 · 狀態改變" data-route="9" data-active="false">
+      <title>10 · 已核價 → 價格異動 · 狀態改變</title><path d="M88.33,369.45 L204.68,291.88"/>
+      <polygon points="208.84,289.11 204.12,298.26 198.57,289.94"/>
+      <g transform="translate(149,329)"><circle r="12"/><text text-anchor="middle" y="4">10</text></g></a><g transform="translate(59,29)" class="vertex" data-state="未選取" data-active="true">
+      <title>未選取 起點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">未選取</text></g><g transform="translate(59,149)" class="vertex" data-state="已選取" data-active="false">
+      <title>已選取</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">已選取</text></g><g transform="translate(59,269)" class="vertex" data-state="試算中" data-active="false">
+      <title>試算中</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">試算中</text></g><g transform="translate(59,389)" class="vertex" data-state="已核價" data-active="false">
+      <title>已核價</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">已核價</text></g><g transform="translate(239,29)" class="vertex" data-state="無可選票" data-active="false">
+      <title>無可選票</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">無可選票</text></g><g transform="translate(239,149)" class="vertex" data-state="刷新票種" data-active="false">
+      <title>刷新票種</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">刷新票種</text></g><g transform="translate(239,269)" class="vertex" data-state="價格異動" data-active="false">
+      <title>價格異動</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">價格異動</text></g></svg></div>
+    <figcaption><span><i class="filled"></i>目前狀態</span><span><i class="ring"></i>終點</span><span>點選編號查看規則</span><button type="button" class="no-print" data-zoom aria-pressed="false">放大圖表</button></figcaption></figure><div class="sim no-print">
+      <div class="row"><span class="meta">目前狀態</span><button type="button" data-reset>從頭開始</button></div>
+      <strong data-current>未選取</strong>
+      <div data-actions></div><div class="trail"><span class="meta">最近路徑</span><p data-trail role="status"></p></div></div></div>
+      <div data-mode-panel="sequence" hidden><figure class="timeline"><figcaption>晚到的試算不得蓋過最後選擇</figcaption>
+    <div class="actors" aria-hidden="true"><b>訊息 / 端點</b><div><strong>訪客</strong><strong>單選元件</strong><strong>計價服務</strong></div><span>類型</span></div>
+    <ol><li class="msg call"><div class="msg-caption"><span class="num">01</span>
+      <span><span class="from-to">訪客 → 單選元件 · </span>選擇一般票</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 300 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/>
+        <path d="M50 18H150"/><circle cx="50" cy="18" r="3.5"/>
+        <polygon points="150,18 141,12.5 141,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">02</span>
+      <span><span class="from-to">單選元件 → 計價服務 · </span>第 1 次試算，A</span>
+      <a class="id" href="api.html#API-02">API-02</a></div>
+      <svg aria-hidden="true" viewBox="0 0 300 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/>
+        <path d="M150 18H250"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="250,18 241,12.5 241,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">03</span>
+      <span><span class="from-to">訪客 → 單選元件 · </span>改選學生票</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 300 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/>
+        <path d="M50 18H150"/><circle cx="50" cy="18" r="3.5"/>
+        <polygon points="150,18 141,12.5 141,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">04</span>
+      <span><span class="from-to">單選元件 → 計價服務 · </span>第 2 次試算，S</span>
+      <a class="id" href="api.html#API-02">API-02</a></div>
+      <svg aria-hidden="true" viewBox="0 0 300 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/>
+        <path d="M150 18H250"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="250,18 241,12.5 241,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg reply"><div class="msg-caption"><span class="num">05</span>
+      <span><span class="from-to">計價服務 → 單選元件 · </span>S，180 元</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 300 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/>
+        <path d="M250 18H150"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="150,18 159,12.5 159,23.5"/></svg>
+      <span class="message-type">回應</span></li><li class="msg reply"><div class="msg-caption"><span class="num">06</span>
+      <span><span class="from-to">單選元件 → 訪客 · </span>勾選學生票，小計 180</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 300 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/>
+        <path d="M150 18H50"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="50,18 59,12.5 59,23.5"/></svg>
+      <span class="message-type">回應</span></li><li class="msg exception"><div class="msg-caption"><span class="num">07</span>
+      <span><span class="from-to">計價服務 → 單選元件 · </span>A，320 元晚到</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 300 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/>
+        <path d="M250 18H150"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="150,18 159,12.5 159,23.5"/></svg>
+      <span class="message-type">例外</span></li><li class="msg reply"><div class="msg-caption"><span class="num">08</span>
+      <span><span class="from-to">單選元件 → 訪客 · </span>略過舊資料，不重複播報</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 300 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/>
+        <path d="M150 18H50"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="50,18 59,12.5 59,23.5"/></svg>
+      <span class="message-type">回應</span></li></ol></figure></div>
+      <table class="transitions detailed"><caption>轉移規則　·　10 條</caption>
+    <thead><tr><th scope="col">#</th><th scope="col">來源</th><th scope="col">事件</th><th scope="col">到達</th>
+    <th scope="col">角色與前提</th><th scope="col">處理結果</th><th scope="col">對照</th></tr></thead>
+    <tbody><tr id="FL-01-step-01" data-edge data-active="true"><th scope="row" class="num">01</th>
+      <td>未選取</td><td>選擇票種</td><td>已選取</td><td class="guard"><strong>訪客</strong> 選項可用</td>
+      <td class="effect">同組先前選取清除。</td><td class="trace"><a class="id" href="requirements.html#FR-01">FR-01</a> <a class="id" href="requirements.html#FR-02">FR-02</a></td></tr><tr id="FL-01-step-02" data-edge data-active="false"><th scope="row" class="num">02</th>
+      <td>已選取</td><td>要求試算</td><td>試算中</td><td class="guard"><strong>表單</strong> 票種與版本有效</td>
+      <td class="effect">保留選取並清空舊數字。</td><td class="trace"><a class="id" href="api.html#API-02">API-02</a><a class="id" href="requirements.html#FR-08">FR-08</a></td></tr><tr id="FL-01-step-03" data-edge data-active="false"><th scope="row" class="num">03</th>
+      <td>試算中</td><td>價格一致</td><td>已核價</td><td class="guard"><strong>票務服務</strong> 類型及序號符合</td>
+      <td class="effect">顯示有效小計。</td><td class="trace"><a class="id" href="api.html#API-02">API-02</a><a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="requirements.html#FR-08">FR-08</a></td></tr><tr id="FL-01-step-04" data-edge data-active="false"><th scope="row" class="num">04</th>
+      <td>試算中</td><td>版本落後</td><td>價格異動</td><td class="guard"><strong>票務服務</strong> 票價已調整</td>
+      <td class="effect">停用下一步。</td><td class="trace"><a class="id problem-link" href="api.html#API-02-PRICE_CHANGED">API-02 · PRICE_CHANGED</a><a class="id" href="requirements.html#FR-04">FR-04</a></td></tr><tr id="FL-01-step-05" data-edge data-active="false"><th scope="row" class="num">05</th>
+      <td>價格異動</td><td>重讀門票</td><td>刷新票種</td><td class="guard"><strong>表單</strong> 回傳新價格</td>
+      <td class="effect">列出差異，必須再次選擇。</td><td class="trace"><a class="id" href="api.html#API-03">API-03</a><a class="id" href="requirements.html#FR-04">FR-04</a></td></tr><tr id="FL-01-step-06" data-edge data-active="false"><th scope="row" class="num">06</th>
+      <td>已選取</td><td>收到售罄</td><td>刷新票種</td><td class="guard"><strong>票務服務</strong> 選取項目售完</td>
+      <td class="effect">清空值，不自動改選。</td><td class="trace"><a class="id" href="api.html#API-03">API-03</a><a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="requirements.html#FR-06">FR-06</a></td></tr><tr id="FL-01-step-07" data-edge data-active="false"><th scope="row" class="num">07</th>
+      <td>刷新票種</td><td>仍可改選</td><td>未選取</td><td class="guard"><strong>表單</strong> 剩餘票種可售</td>
+      <td class="effect">把焦點移回群組。</td><td class="trace"><a class="id" href="requirements.html#FR-05">FR-05</a></td></tr><tr id="FL-01-step-08" data-edge data-active="false"><th scope="row" class="num">08</th>
+      <td>刷新票種</td><td>全數售罄</td><td>無可選票</td><td class="guard"><strong>表單</strong> 無可用選項</td>
+      <td class="effect">顯示最近查詢時間。</td><td class="trace"><a class="id" href="api.html#API-01">API-01</a><a class="id" href="requirements.html#FR-07">FR-07</a></td></tr><tr id="FL-01-step-09" data-edge data-active="false"><th scope="row" class="num">09</th>
+      <td>無可選票</td><td>重新上架</td><td>未選取</td><td class="guard"><strong>訪客</strong> 重查發現新名額</td>
+      <td class="effect">還原選取入口。</td><td class="trace"><a class="id" href="api.html#API-01">API-01</a><a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-07">FR-07</a></td></tr><tr id="FL-01-step-10" data-edge data-active="false"><th scope="row" class="num">10</th>
+      <td>已核價</td><td>狀態改變</td><td>價格異動</td><td class="guard"><strong>表單</strong> 開啟頁面時收到新版</td>
+      <td class="effect">作廢舊小計，再查明細。</td><td class="trace"><a class="id" href="api.html#API-03">API-03</a><a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-06">FR-06</a></td></tr></tbody></table></article>
+<footer class="tail row"><span class="meta">北岸展務 · 設計系統　·　北岸 · 票種選擇器　v0.4.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

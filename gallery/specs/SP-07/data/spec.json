@@ -1,0 +1,1278 @@
+{
+  "schemaVersion": 1,
+  "id": "harbor",
+  "version": "0.4.0",
+  "layout": "SP-07",
+  "title": "港灣機房 · 告警值班台",
+  "references": [
+    {
+      "caseId": "beacon",
+      "version": "1.0.0",
+      "state": "host-ack",
+      "reason": "比對單台主機確認前後的通知與健康狀態。交班流程另行設計。"
+    }
+  ],
+  "palette": {
+    "id": "deep-tide",
+    "version": "1.0.0"
+  },
+  "summary": "值班人員先辨識異常主機，再標記已讀或交給下一班。確認通知不改變健康狀態，取樣中斷也保留最後一次有值的時間。",
+  "phase": "review",
+  "theme": "light",
+  "example": true,
+  "audience": [
+    "機房值班人員",
+    "交班主管"
+  ],
+  "goals": [
+    "三座機房的異常主機可由同一頁追查。",
+    "每次交班能依主機名與取樣時間讀回負責人。"
+  ],
+  "exclusions": [
+    "自動重啟主機",
+    "簡訊與外部通知"
+  ],
+  "questions": [
+    "斷線多久需要升級為重大事件？"
+  ],
+  "architecture": [
+    {
+      "title": "取樣與健康度",
+      "detail": "收集器每 60 秒送一筆。機房和 hostId 組成主鍵，以 sampledAt 排序。連續兩輪缺樣顯示離線，保留最後成功時間。告警服務沒有寫入取樣表的權限。"
+    },
+    {
+      "title": "事件狀態與主機分離",
+      "detail": "事件以 incidentId 讀寫。告警門檻觸發後固定 hostId、規則與取樣時間。讀取通知只記錄讀者與時間，取樣值由另一條資料流更新。"
+    },
+    {
+      "title": "值班與交班交易",
+      "detail": "核對目前指派版本和班別，鎖定單筆事件，在同一交易更新負責人、版本及交班紀錄。若寫入失敗，三者都維持原值。"
+    },
+    {
+      "title": "值班台本機狀態",
+      "detail": "站點切換時取消舊請求，依查詢序號捨棄晚回應。重新同步期間保留已選事件與焦點，無法存取時顯示唯讀提示。"
+    }
+  ],
+  "entities": [
+    {
+      "title": "HostSample · 取樣",
+      "detail": "(site, hostId, sampledAt) 唯一。memoryPct 為 0–100 的整數或 null。缺樣用 null，0 代表確實量到零。時間傳 UTC，畫面顯示台北時間。"
+    },
+    {
+      "title": "Incident · 事件",
+      "detail": "I-204 固定對應 db-tpe-01。readAt 與 assigneeId 可以各自為空。revision 單調增加。health 來自取樣，待確認數依 readAt 計。"
+    },
+    {
+      "title": "Handoff · 交班歷程",
+      "detail": "(incidentId, revision) 唯一。保存前任、接任、原因、提交人、提交時間與當時取樣時間。歷史讀回不跟隨之後的改派。"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M0",
+      "title": "盤點主機與取樣",
+      "status": "done"
+    },
+    {
+      "id": "M1",
+      "title": "事件確認與交班",
+      "status": "active"
+    },
+    {
+      "id": "M2",
+      "title": "歷史查詢",
+      "status": "planned"
+    }
+  ],
+  "screens": [
+    {
+      "id": "UI-01",
+      "title": "機群總覽",
+      "detail": "三個機房共 9 台。桌機同列對照名稱、狀態及時間。窄版先列名稱，再排讀值與取樣時間。",
+      "regions": [
+        "機房篩選 · 9 台",
+        "db-tpe-01 · 警告 91%",
+        "nas-khh-01 · 離線 —",
+        "更新中 · 上次成功時間"
+      ]
+    },
+    {
+      "id": "UI-02",
+      "title": "異常事件",
+      "detail": "事件欄展示主機、取樣和處理人。切換列表時以事件編號維持所選項，避免用列位置比對。",
+      "regions": [
+        "I-204 · 確認已讀",
+        "I-205 · 另一台主機",
+        "負責人 · 選擇下一班",
+        "衝突 · 重讀最新版本"
+      ]
+    },
+    {
+      "id": "UI-03",
+      "title": "交班紀錄",
+      "detail": "依修訂版次倒序展示。手機收起原因，仍保留時間、機房與交接雙方。",
+      "regions": [
+        "H-041 · 值班甲 → 值班乙",
+        "本班可用操作"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "FL-01",
+      "title": "事件確認與跨班交接",
+      "diagram": [
+        [
+          "待確認",
+          "已確認",
+          "處理中",
+          "交班核對"
+        ],
+        [
+          "取樣過期",
+          null,
+          "指派衝突",
+          "已交班"
+        ]
+      ],
+      "steps": [
+        {
+          "from": "待確認",
+          "event": "確認已讀",
+          "to": "已確認",
+          "actor": "值班員",
+          "guard": "主機、事件和取樣相符",
+          "effect": "記錄讀者，健康度不變。",
+          "requirements": [
+            "FR-01",
+            "FR-02",
+            "FR-05"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "待確認",
+          "event": "版本已過期",
+          "to": "取樣過期",
+          "actor": "事件服務",
+          "guard": "取樣不再對應同一事件",
+          "effect": "拒絕舊操作，保留原數量。",
+          "requirements": [
+            "FR-01"
+          ],
+          "api": "API-02",
+          "error": "SAMPLE_CHANGED"
+        },
+        {
+          "from": "取樣過期",
+          "event": "更新清單",
+          "to": "待確認",
+          "actor": "值班員",
+          "guard": "重新取得有效事件",
+          "effect": "重新選定主機，禁止自動補送。",
+          "requirements": [
+            "FR-07"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "已確認",
+          "event": "認領事件",
+          "to": "處理中",
+          "actor": "值班員",
+          "guard": "未指派且可認領",
+          "effect": "登記為甲並回傳第 8 版。",
+          "requirements": [
+            "FR-09"
+          ],
+          "api": "API-03"
+        },
+        {
+          "from": "處理中",
+          "event": "選接班人",
+          "to": "交班核對",
+          "actor": "值班甲",
+          "guard": "乙仍在下一班名單",
+          "effect": "顯示前後人員，尚未提交。",
+          "requirements": [
+            "FR-04"
+          ]
+        },
+        {
+          "from": "交班核對",
+          "event": "取消",
+          "to": "處理中",
+          "actor": "值班甲",
+          "guard": "未送出",
+          "effect": "丟棄草稿，原負責人不變。",
+          "requirements": [
+            "FR-04"
+          ]
+        },
+        {
+          "from": "交班核對",
+          "event": "版本落後",
+          "to": "指派衝突",
+          "actor": "指派服務",
+          "guard": "伺服器版本較新",
+          "effect": "拒絕改派並保留說明。",
+          "requirements": [
+            "FR-06"
+          ],
+          "api": "API-03",
+          "error": "OWNER_CHANGED"
+        },
+        {
+          "from": "指派衝突",
+          "event": "重新核對",
+          "to": "處理中",
+          "actor": "主管",
+          "guard": "讀回最新負責人及版本",
+          "effect": "取消舊選取，再決定是否改派。",
+          "requirements": [
+            "FR-06"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "交班核對",
+          "event": "確認交接",
+          "to": "已交班",
+          "actor": "值班甲",
+          "guard": "資格有效且版本相符",
+          "effect": "更新負責人並新增 H-041。",
+          "requirements": [
+            "FR-04",
+            "FR-08",
+            "FR-09"
+          ],
+          "api": "API-03"
+        }
+      ],
+      "sequence": {
+        "title": "交班時發生競爭寫入",
+        "actors": [
+          "值班主管",
+          "值班台",
+          "指派服務",
+          "事件儲存"
+        ],
+        "messages": [
+          {
+            "from": "值班主管",
+            "to": "值班台",
+            "label": "選乙，先看交接摘要",
+            "kind": "call"
+          },
+          {
+            "from": "值班台",
+            "to": "指派服務",
+            "label": "I-204 · 送出第 8 版",
+            "kind": "call",
+            "api": "API-03"
+          },
+          {
+            "from": "指派服務",
+            "to": "事件儲存",
+            "label": "鎖定同一事件，比對版本",
+            "kind": "call"
+          },
+          {
+            "from": "事件儲存",
+            "to": "指派服務",
+            "label": "已是第 9 版，取消寫入",
+            "kind": "exception"
+          },
+          {
+            "from": "指派服務",
+            "to": "值班台",
+            "label": "409 · 保留說明，停用送出",
+            "kind": "exception",
+            "api": "API-03",
+            "error": "OWNER_CHANGED"
+          },
+          {
+            "from": "值班台",
+            "to": "指派服務",
+            "label": "重讀事件清單",
+            "kind": "call",
+            "api": "API-01"
+          },
+          {
+            "from": "指派服務",
+            "to": "值班台",
+            "label": "目前指派與第 9 版",
+            "kind": "reply"
+          },
+          {
+            "from": "值班台",
+            "to": "值班主管",
+            "label": "列出差異，等待再次確認",
+            "kind": "reply"
+          },
+          {
+            "from": "值班主管",
+            "to": "值班台",
+            "label": "主管確認新版本與交接人",
+            "kind": "call"
+          },
+          {
+            "from": "值班台",
+            "to": "指派服務",
+            "label": "新鍵提交第 9 版",
+            "kind": "call",
+            "api": "API-03"
+          },
+          {
+            "from": "指派服務",
+            "to": "事件儲存",
+            "label": "指派與交班單同一筆交易",
+            "kind": "call"
+          },
+          {
+            "from": "事件儲存",
+            "to": "指派服務",
+            "label": "提交成功 · 第 10 版",
+            "kind": "reply"
+          },
+          {
+            "from": "指派服務",
+            "to": "值班台",
+            "label": "200 · 更新單一事件",
+            "kind": "reply",
+            "api": "API-03"
+          }
+        ]
+      },
+      "process": [
+        {
+          "id": "P01",
+          "actor": "值班員",
+          "title": "選取異常主機",
+          "detail": "核對機房、事件編號、樣本時間。缺值不可當成 0%。",
+          "refs": [
+            "AC-03",
+            "AC-07",
+            "AC-10"
+          ]
+        },
+        {
+          "id": "P02",
+          "actor": "值班員",
+          "title": "核對事件快照",
+          "detail": "確認列表仍屬當前機房並保留同一事件的焦點。",
+          "refs": [
+            "AC-01",
+            "AC-02",
+            "AC-07"
+          ]
+        },
+        {
+          "id": "P03",
+          "actor": "通知服務",
+          "title": "樣本仍一致？",
+          "detail": "確認請求只作用於當前事件。連線恢復後先核對取樣代號。",
+          "refs": [
+            "AC-01",
+            "AC-11"
+          ],
+          "branch": {
+            "id": "B03",
+            "actor": "值班員",
+            "title": "重讀樣本",
+            "detail": "不扣待確認數。重新比對機房、主機和時間後再操作。",
+            "pass": "一致",
+            "fail": "已更新",
+            "refs": [
+              "AC-11"
+            ],
+            "returnTo": "P02"
+          }
+        },
+        {
+          "id": "P04",
+          "actor": "值班員",
+          "title": "確認一筆通知",
+          "detail": "已讀只改通知，不修改 91% 記憶體或警告狀態。同鍵只回放一次。",
+          "refs": [
+            "AC-01",
+            "AC-02",
+            "AC-05"
+          ]
+        },
+        {
+          "id": "P05",
+          "actor": "交班服務",
+          "title": "允許改派？",
+          "detail": "當班人員或值班主管才可選下一班成員。",
+          "refs": [
+            "AC-04",
+            "AC-09"
+          ],
+          "branch": {
+            "id": "B05",
+            "actor": "觀察者",
+            "title": "保留原指派",
+            "detail": "無送出入口，拒絕請求不變更負責人或歷史。",
+            "pass": "允許",
+            "fail": "唯讀",
+            "refs": [
+              "AC-09"
+            ]
+          }
+        },
+        {
+          "id": "P06",
+          "actor": "值班員",
+          "title": "確認接班人",
+          "detail": "逐一對照主機、原負責人與接班人。取消只清除預覽。",
+          "refs": [
+            "AC-04"
+          ]
+        },
+        {
+          "id": "P07",
+          "actor": "交班服務",
+          "title": "負責人未變？",
+          "detail": "在寫入交班單前比較畫面上的版本和目前負責人版本。",
+          "refs": [
+            "AC-06",
+            "AC-12"
+          ],
+          "branch": {
+            "id": "B07",
+            "actor": "值班員",
+            "title": "對照交班草稿",
+            "detail": "保留本次草稿，重讀最新指派。必須再次確認，不可自動改派。",
+            "pass": "相同",
+            "fail": "衝突",
+            "refs": [
+              "AC-06"
+            ],
+            "returnTo": "P06"
+          }
+        },
+        {
+          "id": "P08",
+          "actor": "交班服務",
+          "title": "寫入交班單",
+          "detail": "改派和歷史共同提交。任一步失敗時保留原負責人與版次。",
+          "refs": [
+            "AC-04",
+            "AC-12"
+          ]
+        },
+        {
+          "id": "P09",
+          "actor": "接班人",
+          "title": "讀回交班快照",
+          "detail": "依交班單號核對兩名值班員及當時的取樣時間。",
+          "refs": [
+            "AC-08"
+          ]
+        }
+      ]
+    }
+  ],
+  "api": [
+    {
+      "id": "API-01",
+      "method": "GET",
+      "path": "/hosts",
+      "title": "查詢機群快照",
+      "contract": {
+        "auth": "bearer",
+        "access": "具備機房讀取權限的當班人員與觀察者",
+        "retry": "逾時後可重讀同一機房，只採納最後一次查詢。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "site",
+            "required": false,
+            "type": "string",
+            "rule": "站點代碼。省略時列出所有可讀機房。",
+            "example": "tpe",
+            "in": "query",
+            "options": [
+              "tpe",
+              "khh",
+              "tyn"
+            ]
+          }
+        ],
+        "returns": [
+          {
+            "name": "asOf",
+            "required": true,
+            "type": "string",
+            "rule": "本輪截止時間，使用 UTC。",
+            "example": "2026-12-16T09:15:00Z"
+          },
+          {
+            "name": "hosts",
+            "type": "array",
+            "required": true,
+            "rule": "每台主機一筆，依主機代號穩定排序。",
+            "fields": [
+              {
+                "name": "hostId",
+                "required": true,
+                "type": "string",
+                "rule": "不可用列號代替。",
+                "example": "db-tpe-01"
+              },
+              {
+                "name": "memoryPct",
+                "required": true,
+                "type": "integer",
+                "rule": "當輪有效記憶體百分比，缺樣為 null。",
+                "example": 91,
+                "min": 0,
+                "max": 100,
+                "nullable": true
+              },
+              {
+                "name": "health",
+                "required": true,
+                "type": "string",
+                "rule": "取樣判定的狀態。",
+                "example": "warning",
+                "options": [
+                  "ok",
+                  "warning",
+                  "critical",
+                  "offline"
+                ]
+              },
+              {
+                "name": "lastSeen",
+                "required": true,
+                "type": "string",
+                "rule": "最後有效時間，從未回報時為 null。",
+                "example": "2026-12-16T09:15:00Z",
+                "nullable": true
+              },
+              {
+                "name": "incidentId",
+                "required": true,
+                "type": "string",
+                "rule": "本輪事件，正常時為 null。",
+                "example": "I-204",
+                "nullable": true
+              },
+              {
+                "name": "read",
+                "required": true,
+                "type": "boolean",
+                "rule": "僅表示本次通知已讀。",
+                "example": false
+              },
+              {
+                "name": "assigneeId",
+                "required": true,
+                "type": "string",
+                "rule": "負責人，尚未認領時為 null。",
+                "example": "duty-a",
+                "nullable": true
+              },
+              {
+                "name": "revision",
+                "required": true,
+                "type": "integer",
+                "rule": "指派版本。",
+                "example": 8,
+                "min": 1
+              }
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "status": 403,
+            "code": "SITE_DENIED",
+            "when": "帳號無該機房權限",
+            "recover": "清除無權讀取的快照，回到機房選單。"
+          },
+          {
+            "status": 503,
+            "code": "SAMPLE_PAUSED",
+            "when": "取樣同步暫停",
+            "recover": "顯示最後更新時間，30 秒後再試。"
+          },
+          {
+            "status": 401,
+            "code": "SIGN_IN_REQUIRED",
+            "when": "缺少有效登入憑證",
+            "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+          }
+        ],
+        "requirements": [
+          "FR-03",
+          "FR-06",
+          "FR-07"
+        ]
+      }
+    },
+    {
+      "id": "API-02",
+      "method": "POST",
+      "path": "/incidents/{id}/read",
+      "title": "標記單一通知已讀",
+      "contract": {
+        "auth": "bearer",
+        "access": "該機房值班員，無權修改主機狀態",
+        "retry": "結果不明時沿用原鍵。事件已更換時先重新查詢。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "rule": "指定事件編號。",
+            "example": "I-204",
+            "in": "path"
+          },
+          {
+            "name": "Idempotency-Key",
+            "required": true,
+            "type": "string",
+            "rule": "本次操作唯一。原路徑、同一帳號和相同內容可在 24 小時內重送，沿用第一次成功結果。",
+            "example": "read-204-7",
+            "in": "header"
+          },
+          {
+            "name": "hostId",
+            "required": true,
+            "type": "string",
+            "rule": "需與事件所屬主機相符。",
+            "example": "db-tpe-01",
+            "in": "body"
+          },
+          {
+            "name": "sampledAt",
+            "required": true,
+            "type": "string",
+            "rule": "原始取樣時間，禁止代入本機時間。",
+            "example": "2026-12-16T09:15:00Z",
+            "in": "body"
+          }
+        ],
+        "returns": [
+          {
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "rule": "供前端識別目標列。",
+            "example": "I-204"
+          },
+          {
+            "name": "readAt",
+            "required": true,
+            "type": "string",
+            "rule": "第一次確認的 UTC 時間。",
+            "example": "2026-12-16T09:15:21Z"
+          },
+          {
+            "name": "health",
+            "required": true,
+            "type": "string",
+            "rule": "只讀取既有狀態。",
+            "example": "warning"
+          },
+          {
+            "name": "memoryPct",
+            "required": true,
+            "type": "integer",
+            "rule": "百分比。缺值時不顯示 0。",
+            "example": 91,
+            "min": 0,
+            "max": 100,
+            "nullable": true
+          }
+        ],
+        "failures": [
+          {
+            "status": 409,
+            "code": "SAMPLE_CHANGED",
+            "when": "事件取樣已更換",
+            "recover": "重讀主機和事件再選，不扣除計數。"
+          },
+          {
+            "status": 422,
+            "code": "HOST_MISMATCH",
+            "when": "主機與事件不符",
+            "recover": "保留畫面並解除該列的忙碌狀態。"
+          },
+          {
+            "status": 409,
+            "code": "KEY_REUSED",
+            "when": "使用同一鍵送出不同內容",
+            "recover": "先查原結果。若確實要新增一筆操作，重新確認並換鍵。"
+          },
+          {
+            "status": 403,
+            "code": "READ_DENIED",
+            "when": "非該機房值班員",
+            "recover": "恢復未讀狀態並重讀權限，不允許代他人確認。"
+          },
+          {
+            "status": 401,
+            "code": "SIGN_IN_REQUIRED",
+            "when": "缺少有效登入憑證",
+            "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+          }
+        ],
+        "requirements": [
+          "FR-01",
+          "FR-02",
+          "FR-05",
+          "FR-10"
+        ]
+      }
+    },
+    {
+      "id": "API-03",
+      "method": "POST",
+      "path": "/incidents/{id}/assignment",
+      "title": "認領或交給下一班",
+      "contract": {
+        "auth": "bearer",
+        "access": "未認領由當班者自領。交班限現任負責人或主管。",
+        "retry": "逾時先讀取 revision。未取得結果可用同一鍵重送，修改人選必須換鍵。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "rule": "已讀事件。",
+            "example": "I-204",
+            "in": "path"
+          },
+          {
+            "name": "Idempotency-Key",
+            "required": true,
+            "type": "string",
+            "rule": "本次操作唯一。原路徑、同一帳號和相同內容可在 24 小時內重送，沿用第一次成功結果。",
+            "example": "shift-204-8",
+            "in": "header"
+          },
+          {
+            "name": "revision",
+            "required": true,
+            "type": "integer",
+            "rule": "前次讀取的指派版本。",
+            "example": 8,
+            "in": "body",
+            "min": 1
+          },
+          {
+            "name": "assigneeId",
+            "required": true,
+            "type": "string",
+            "rule": "自領傳本人，交班傳下一班成員。",
+            "example": "duty-b",
+            "in": "body"
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "type": "string",
+            "rule": "1 到 120 字，不寫入登入資料。",
+            "example": "下一班追查記憶體",
+            "in": "body"
+          }
+        ],
+        "returns": [
+          {
+            "name": "revision",
+            "required": true,
+            "type": "integer",
+            "rule": "新版本。",
+            "example": 9,
+            "min": 2
+          },
+          {
+            "name": "assigneeId",
+            "required": true,
+            "type": "string",
+            "rule": "交易提交後的負責人。",
+            "example": "duty-b"
+          },
+          {
+            "name": "handoffId",
+            "required": true,
+            "type": "string",
+            "rule": "交班單號，第一次自領時為 null。",
+            "example": "H-041",
+            "nullable": true
+          }
+        ],
+        "failures": [
+          {
+            "status": 403,
+            "code": "ASSIGN_DENIED",
+            "when": "非當班者或無權交班",
+            "recover": "鎖定設定，保留原受派人。"
+          },
+          {
+            "status": 409,
+            "code": "OWNER_CHANGED",
+            "when": "版本已被更新",
+            "recover": "重新載入，再由人員核對雙方。"
+          },
+          {
+            "status": 422,
+            "code": "SHIFT_ENDED",
+            "when": "接班人已下班",
+            "recover": "刷新值班表，保留原因。"
+          },
+          {
+            "status": 409,
+            "code": "KEY_REUSED",
+            "when": "使用同一鍵送出不同內容",
+            "recover": "先查原結果。若確實要新增一筆操作，重新確認並換鍵。"
+          },
+          {
+            "status": 503,
+            "code": "ASSIGN_ABORTED",
+            "when": "指派或歷程未能共同提交",
+            "recover": "查回事件並保留交班草稿，確認仍為原版本後再重試。"
+          },
+          {
+            "status": 401,
+            "code": "SIGN_IN_REQUIRED",
+            "when": "缺少有效登入憑證",
+            "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+          }
+        ],
+        "requirements": [
+          "FR-04",
+          "FR-06",
+          "FR-08",
+          "FR-09"
+        ]
+      }
+    },
+    {
+      "id": "API-04",
+      "method": "GET",
+      "path": "/handoffs/{id}",
+      "title": "讀回交班快照",
+      "contract": {
+        "auth": "bearer",
+        "access": "有原機房歷史檢視權的使用者",
+        "retry": "唯讀查詢可原樣重試。卡片不得從目前清單反填。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "rule": "交班單號。",
+            "example": "H-041",
+            "in": "path"
+          }
+        ],
+        "returns": [
+          {
+            "name": "hostId",
+            "required": true,
+            "type": "string",
+            "rule": "當時的主機。",
+            "example": "db-tpe-01"
+          },
+          {
+            "name": "previous",
+            "required": true,
+            "type": "string",
+            "rule": "交出者。",
+            "example": "duty-a"
+          },
+          {
+            "name": "next",
+            "required": true,
+            "type": "string",
+            "rule": "接手者。",
+            "example": "duty-b"
+          },
+          {
+            "name": "sampledAt",
+            "required": true,
+            "type": "string",
+            "rule": "交接時的取樣時間。",
+            "example": "2026-12-16T09:15:00Z"
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "type": "string",
+            "rule": "原始說明。",
+            "example": "下一班追查記憶體"
+          },
+          {
+            "name": "assignedAt",
+            "required": true,
+            "type": "string",
+            "rule": "交接交易時間。",
+            "example": "2026-12-16T09:18:11Z"
+          }
+        ],
+        "failures": [
+          {
+            "status": 404,
+            "code": "HANDOFF_NOT_FOUND",
+            "when": "找不到該交班單",
+            "recover": "顯示原單號，返回交班列表。"
+          },
+          {
+            "status": 403,
+            "code": "HISTORY_DENIED",
+            "when": "機房歷史權限已撤回",
+            "recover": "移除歷史明細，回到可讀清單。"
+          },
+          {
+            "status": 401,
+            "code": "SIGN_IN_REQUIRED",
+            "when": "缺少有效登入憑證",
+            "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+          }
+        ],
+        "requirements": [
+          "FR-08",
+          "FR-09"
+        ]
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FR-01",
+      "title": "只確認指定主機",
+      "priority": "P0",
+      "rule": "先比對事件編號與主機。只鎖定送出中的該列。收到成功回應才減少待確認數，同頁其他通知仍可操作。",
+      "basis": "列表排序會隨取樣變動，列號無法識別事件。",
+      "screen": "UI-02",
+      "region": 1,
+      "milestone": "M1"
+    },
+    {
+      "id": "FR-02",
+      "title": "已讀保留警告",
+      "priority": "P0",
+      "rule": "I-204 的已讀標記、91% 記憶體和警告各自呈現。下次成功取樣前，點選已讀不得把黃色警告改成健康。",
+      "basis": "已讀代表人員看過，健康度取決於監控值。",
+      "screen": "UI-01",
+      "region": 2,
+      "milestone": "M1"
+    },
+    {
+      "id": "FR-03",
+      "title": "離線時保留缺值",
+      "priority": "P0",
+      "rule": "超過兩輪未收到讀值，當下指標顯示破折號。平均只計算本輪有樣本的主機。全數缺樣時平均也顯示破折號。",
+      "basis": "歷史值不能補進本輪平均。",
+      "screen": "UI-01",
+      "region": 3,
+      "milestone": "M0"
+    },
+    {
+      "id": "FR-04",
+      "title": "交班不誤派",
+      "priority": "P0",
+      "rule": "選擇接班人只改預覽。確認時顯示主機與前後負責人，送出後依回傳版次更新。取消保留原指派。",
+      "basis": "避免選單切換即觸發改派。",
+      "screen": "UI-02",
+      "region": 3,
+      "milestone": "M1"
+    },
+    {
+      "id": "FR-05",
+      "title": "重複通知",
+      "priority": "P1",
+      "rule": "處理中的事件禁止重按。結果不明時用同一鍵重送，回放成功結果不得再減少數量或增加已讀紀錄。",
+      "basis": "弱網路下第一次成功回應可能遺失。",
+      "screen": "UI-02",
+      "region": 1,
+      "milestone": "M2"
+    },
+    {
+      "id": "FR-06",
+      "title": "交班版本衝突",
+      "priority": "P0",
+      "rule": "若送出版本落後，顯示最新負責人與舊草稿並停用送出。重新載入後要再次核對接班人，不自動蓋過別班的變更。",
+      "basis": "以事件 revision 判定先後。",
+      "screen": "UI-02",
+      "region": 4,
+      "milestone": "M2"
+    },
+    {
+      "id": "FR-07",
+      "title": "機房切換與斷線",
+      "priority": "P1",
+      "rule": "切換機房即遞增查詢序號。晚回應不可覆蓋當前清單或篩選。暫停更新時標出最後成功時間並提供重試。",
+      "basis": "清單與趨勢圖共用同一個取樣時點。",
+      "screen": "UI-01",
+      "region": 4,
+      "milestone": "M0"
+    },
+    {
+      "id": "FR-08",
+      "title": "交接稽核",
+      "priority": "P1",
+      "rule": "成功後依交班單號查回兩人、主機、原因與原取樣時間。新取樣與後續改派不能改寫舊單。",
+      "basis": "交班摘要用於事後釐清責任範圍。",
+      "screen": "UI-03",
+      "region": 1,
+      "milestone": "M2"
+    },
+    {
+      "id": "FR-09",
+      "title": "值班權限",
+      "priority": "P0",
+      "rule": "觀察者僅可讀取。接班人必須在下一班名單，當班負責人與值班主管才可送出。拒絕後保留原清單和通知。",
+      "basis": "前端停用和伺服器檢查需分開驗證。",
+      "screen": "UI-03",
+      "region": 2,
+      "milestone": "M2"
+    },
+    {
+      "id": "FR-10",
+      "title": "保留焦點與其他事件",
+      "priority": "P1",
+      "rule": "鍵盤確認後焦點移到該列的狀態文字並播報一次。重排時以事件 ID 找回焦點和選中狀態。",
+      "basis": "避免使用者接著誤按下一列。",
+      "screen": "UI-02",
+      "region": 2,
+      "milestone": "M2"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC-01",
+      "requirements": [
+        "FR-01",
+        "FR-02"
+      ],
+      "given": "三筆待確認。I-204 屬於 db-tpe-01，記憶體 91%。",
+      "when": "確認 db-tpe-01。",
+      "then": "該列已讀且仍為警告，記憶體維持 91%，待確認剩兩筆。",
+      "api": "API-02"
+    },
+    {
+      "id": "AC-02",
+      "requirements": [
+        "FR-01",
+        "FR-10"
+      ],
+      "given": "db-tpe-01 與 jobs-khh-02 均待確認。",
+      "when": "只以鍵盤確認 jobs-khh-02，再改變排序。",
+      "then": "僅 I-205 已讀，焦點跟隨 I-205。I-204 仍可操作。",
+      "api": "API-02",
+      "quality": {
+        "metric": "目標列與焦點",
+        "procedure": "固定兩筆待處理事件，以鍵盤確認第二筆。在等待回應期間按名稱、嚴重度各排序一次，比對讀取紀錄與作用中元素的事件編號。",
+        "target": "只改變 I-205 一筆。焦點仍指向 I-205，成功訊息播報 1 次，I-204 保留操作權。"
+      }
+    },
+    {
+      "id": "AC-03",
+      "requirements": [
+        "FR-03"
+      ],
+      "given": "nas-khh-01 上次成功是 17:13，其餘兩台本輪為 40% 和 60%。",
+      "when": "在 17:15 檢視當輪三台主機。",
+      "then": "離線列顯示 — 與 17:13，平均為 50%，分母為 2。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-04",
+      "requirements": [
+        "FR-04"
+      ],
+      "given": "甲已認領事件，乙在下一班。",
+      "when": "選乙，取消。再選乙並確認交班。",
+      "then": "取消後仍是甲。確認成功後改為乙，只新增一張交班單。",
+      "api": "API-03"
+    },
+    {
+      "id": "AC-05",
+      "requirements": [
+        "FR-05"
+      ],
+      "given": "I-204 已讀但回應在傳輸時遺失。",
+      "when": "用鍵 read-204-7 和原內容重試。",
+      "then": "讀取時間不變，待確認數只減一，重新整理後確認鍵仍停用。",
+      "api": "API-02"
+    },
+    {
+      "id": "AC-06",
+      "requirements": [
+        "FR-06"
+      ],
+      "given": "草稿使用第 8 版，另一位主管已改成第 9 版。",
+      "when": "提交舊版交班。",
+      "then": "顯示 409 及新負責人，草稿可查看。未再次確認前不會覆寫第 9 版。",
+      "api": "API-03",
+      "error": "OWNER_CHANGED"
+    },
+    {
+      "id": "AC-07",
+      "requirements": [
+        "FR-07"
+      ],
+      "given": "先選台北再選高雄，台北查詢最後才到。",
+      "when": "等待兩個請求結束。",
+      "then": "清單、標題與計數都留在高雄，主機不混入台北結果。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-08",
+      "requirements": [
+        "FR-08"
+      ],
+      "given": "H-041 完成後主機取樣由 91% 降到 42%。",
+      "when": "開啟 H-041。",
+      "then": "顯示 db-tpe-01、值班甲、值班乙及交班當時的 17:15，非最新取樣時間。",
+      "api": "API-04"
+    },
+    {
+      "id": "AC-09",
+      "requirements": [
+        "FR-09"
+      ],
+      "given": "只讀觀察者查看 I-204。",
+      "when": "檢查交班控制並直接以觀察者身分提出改派。",
+      "then": "頁面無可送出的改派操作，服務拒絕請求，負責人與歷史均不變。",
+      "api": "API-03",
+      "error": "ASSIGN_DENIED"
+    },
+    {
+      "id": "AC-10",
+      "requirements": [
+        "FR-03"
+      ],
+      "given": "同機房兩台讀值都是 null。",
+      "when": "重新取樣，其中一台成功回報 0%。",
+      "then": "先顯示 —，恢復後平均為 0%，有效台數為 1。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-11",
+      "requirements": [
+        "FR-01",
+        "FR-07"
+      ],
+      "given": "離線時 I-204 已由更新的事件取代。",
+      "when": "恢復連線並送出舊取樣。",
+      "then": "收到 409。不減少待確認數，重新讀取清單後再由值班員確認。",
+      "api": "API-02",
+      "error": "SAMPLE_CHANGED"
+    },
+    {
+      "id": "AC-12",
+      "requirements": [
+        "FR-04",
+        "FR-08"
+      ],
+      "given": "交班寫入時歷程儲存失敗。",
+      "when": "提交後重新讀取事件。",
+      "then": "負責人、版次與交班單數量全部保持原值。",
+      "api": "API-03",
+      "error": "ASSIGN_ABORTED",
+      "quality": {
+        "metric": "交班原子性",
+        "procedure": "各在改派完成但尚未寫歷程、歷程建立但尚未提交時中斷交易。另開值班頁查詢目前負責人、指派版本和交班單總數。",
+        "target": "兩輪均保持原值。沒有多出的交班單、通知或已生效的部分更新。"
+      }
+    }
+  ],
+  "changes": [
+    {
+      "version": "0.4.0",
+      "note": "補上分支流程與「通知已讀，主機仍在警告」，串聯控制點、例外及對應驗收。"
+    },
+    {
+      "version": "0.3.0",
+      "note": "加入改派版本衝突、逐台確認與交班紀錄查回。定義缺樣分母及跨機房回應順序。"
+    },
+    {
+      "version": "0.2.0",
+      "note": "分開核對主機狀態與確認動作，補上交班例外。"
+    },
+    {
+      "version": "0.1.0",
+      "note": "建立三座機房與事件清單的需求。"
+    }
+  ],
+  "owner": "平台維運組 · 輪值主管",
+  "writing": [
+    {
+      "id": "SLO-01",
+      "type": "playbook",
+      "title": "通知已讀，主機仍在警告",
+      "intent": "處理記憶體告警與交班衝突。先確認狀態來源，再判斷需不需要升級。下方目標只衡量交班服務回覆的完整性。",
+      "refs": [
+        "AC-01",
+        "AC-03",
+        "AC-06",
+        "AC-08",
+        "AC-11",
+        "AC-12"
+      ],
+      "owner": "機房值班員，第二線為值班主管",
+      "signal": "有權限且版次正確的交班請求中，5 秒內可讀回一致交班單的比例。重送依原鍵去重。",
+      "window": "滾動 7 天，排除觀察者及版本衝突",
+      "target": 99.9,
+      "total": 12500,
+      "bad": 9,
+      "steps": [
+        {
+          "check": "確認樣本新鮮度",
+          "evidence": "比對主機名稱、取樣時間與最後兩輪紀錄。",
+          "act": "晚到回應要捨棄。缺樣時查採集端，平均只算有效主機。",
+          "stop": "所有主機都缺樣時暫停依平均值改派。",
+          "refs": [
+            "AC-03",
+            "AC-07",
+            "AC-10"
+          ]
+        },
+        {
+          "check": "確認通知身分",
+          "evidence": "比較事件編號和目前取樣代號。",
+          "act": "只確認該筆。逾時用原鍵查回，記錄仍為警告的數值。",
+          "stop": "回覆 SAMPLE_CHANGED 時停止重送，重讀事件。",
+          "refs": [
+            "AC-01",
+            "AC-05",
+            "AC-11"
+          ]
+        },
+        {
+          "check": "交給下一班",
+          "evidence": "對照原負責人、接班人及當前版本。",
+          "act": "確認後依交班單號查回快照，保存單號。",
+          "stop": "收到 OWNER_CHANGED 時保留草稿，重新核對變更人。",
+          "refs": [
+            "AC-04",
+            "AC-06"
+          ]
+        },
+        {
+          "check": "核對一致性",
+          "evidence": "檢查責任人、交班紀錄與快照是否相符。",
+          "act": "只有通知已讀但負載仍高時，把排查交給主機維護者。",
+          "stop": "改派成功卻無交班單時停止操作並升級。",
+          "refs": [
+            "AC-01",
+            "AC-08",
+            "AC-12"
+          ]
+        }
+      ],
+      "escalation": "連續兩次查不到同一張交班單，或發現責任人不一致，五分鐘內交給值班主管。附事件號、樣本時間和交班版本。",
+      "resolve": "新負責人已核對交班單，清單與快照責任人一致。主機警告需獨立處理，不能因已讀而結案。"
+    }
+  ]
+}

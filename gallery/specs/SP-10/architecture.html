@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light" data-layout="SP-10">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>間奏 · 排練室訂位 · 系統架構</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>間奏 · 排練室訂位</strong><small>v0.1.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="3" aria-current="page"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1"><span class="num">05</span>操作流程</a><a href="api.html" data-size="3"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="10"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="1"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-10">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-10</span><span class="crumb">間奏 · 排練室訂位</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:BDD-01" title="六組時間邊界">情境大綱</a><a class="fast-link" href="workflows.html#FL-01-process">流程圖 ↗</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>系統架構</h1><p class="lead">模組分工、呼叫順序與資料約束。里程碑列出各階段交付範圍。</p></header>
+<section class="panel"><h2>模組與責任</h2><dl class="responsibilities"><div>
+  <dt><span class="num">01</span>空檔檢索</dt><dd>回覆指定空間與本地日期的有效占用，顯示時間統一為台北時間。</dd></div><div>
+  <dt><span class="num">02</span>排程服務</dt><dd>在同一間排練室內檢查衝突並建立 90 秒的暫留，過期紀錄不再阻擋。</dd></div><div>
+  <dt><span class="num">03</span>預約簿</dt><dd>以暫留號建立唯一訂位，持久保存開始、結束與確認時間。</dd></div></dl></section><section class="panel"><div class="row"><h2>服務時序</h2>
+    <a class="id" href="workflows.html#FL-01">FL-01　選擇時間到取得憑證 ↗</a></div><figure class="timeline"><figcaption>兩人競爭同一段時間</figcaption>
+    <div class="actors" aria-hidden="true"><b>訊息 / 端點</b><div><strong>樂手甲</strong><strong>排程服務</strong><strong>預約簿</strong><strong>樂手乙</strong></div><span>類型</span></div>
+    <ol><li class="msg call"><div class="msg-caption"><span class="num">01</span>
+      <span><span class="from-to">樂手甲 → 排程服務 · </span>查 R2 的空檔</span>
+      <a class="id" href="api.html#API-01">API-01</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M50 18H150"/><circle cx="50" cy="18" r="3.5"/>
+        <polygon points="150,18 141,12.5 141,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg reply"><div class="msg-caption"><span class="num">02</span>
+      <span><span class="from-to">排程服務 → 樂手甲 · </span>11:00 起可用</span>
+      <a class="id" href="api.html#API-01">API-01</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H50"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="50,18 59,12.5 59,23.5"/></svg>
+      <span class="message-type">回應</span></li><li class="msg call"><div class="msg-caption"><span class="num">03</span>
+      <span><span class="from-to">樂手甲 → 排程服務 · </span>提出暫留</span>
+      <a class="id" href="api.html#API-02">API-02</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M50 18H150"/><circle cx="50" cy="18" r="3.5"/>
+        <polygon points="150,18 141,12.5 141,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">04</span>
+      <span><span class="from-to">排程服務 → 預約簿 · </span>鎖定 R2，查重疊紀錄並寫 H7</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H250"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="250,18 241,12.5 241,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg reply"><div class="msg-caption"><span class="num">05</span>
+      <span><span class="from-to">預約簿 → 排程服務 · </span>保留至 09:01:30</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H150"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="150,18 159,12.5 159,23.5"/></svg>
+      <span class="message-type">回應</span></li><li class="msg reply"><div class="msg-caption"><span class="num">06</span>
+      <span><span class="from-to">排程服務 → 樂手甲 · </span>顯示剩餘時間</span>
+      <a class="id" href="api.html#API-02">API-02</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H50"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="50,18 59,12.5 59,23.5"/></svg>
+      <span class="message-type">回應</span></li><li class="msg call"><div class="msg-caption"><span class="num">07</span>
+      <span><span class="from-to">樂手乙 → 排程服務 · </span>也選 R2 11:00</span>
+      <a class="id" href="api.html#API-02">API-02</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M350 18H150"/><circle cx="350" cy="18" r="3.5"/>
+        <polygon points="150,18 159,12.5 159,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg exception"><div class="msg-caption"><span class="num">08</span>
+      <span><span class="from-to">排程服務 → 樂手乙 · </span>同室時段已被暫留</span>
+      <a class="id problem-link" href="api.html#API-02-TIME_TAKEN">API-02 · TIME_TAKEN</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H350"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="350,18 341,12.5 341,23.5"/></svg>
+      <span class="message-type">例外</span></li><li class="msg call"><div class="msg-caption"><span class="num">09</span>
+      <span><span class="from-to">樂手甲 → 排程服務 · </span>到期前確認</span>
+      <a class="id" href="api.html#API-03">API-03</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M50 18H150"/><circle cx="50" cy="18" r="3.5"/>
+        <polygon points="150,18 141,12.5 141,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">10</span>
+      <span><span class="from-to">排程服務 → 預約簿 · </span>以 H7 轉成正式訂位</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H250"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="250,18 241,12.5 241,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg reply"><div class="msg-caption"><span class="num">11</span>
+      <span><span class="from-to">排程服務 → 樂手甲 · </span>回傳 B52</span>
+      <a class="id" href="api.html#API-03">API-03</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H50"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="50,18 59,12.5 59,23.5"/></svg>
+      <span class="message-type">回應</span></li></ol></figure></section><section class="panel"><h2>資料欄位</h2><dl class="responsibilities"><div>
+  <dt><span class="num">01</span>[start, end)</dt><dd>含開始、不含結束。若 a.start 小於 b.end 且 b.start 小於 a.end 才算重疊。</dd></div><div>
+  <dt><span class="num">02</span>holdId</dt><dd>只對建立者可見。到期時刻由服務端回傳，重讀不延長。</dd></div><div>
+  <dt><span class="num">03</span>roomId + day</dt><dd>衝突的比較範圍。同時刻在另一間排練室不算衝突。</dd></div></dl></section><section class="panel"><h2>存取範圍</h2><div class="policies"><div>
+    <a class="id" href="api.html#API-01">API-01</a><strong>查看空間占用</strong><span>登入的場地會員。</span></div><div>
+    <a class="id" href="api.html#API-02">API-02</a><strong>暫留空檔</strong><span>可預約的會員。</span></div><div>
+    <a class="id" href="api.html#API-03">API-03</a><strong>確認本人暫留</strong><span>暫留持有人。</span></div></div></section><section class="panel"><h2>品質門檻</h2><p class="muted">以下是驗收目標。執行狀態與證據請查閱各項驗收條件。</p>
+    <div class="quality"><div>
+      <strong><a class="id" href="acceptance.html#AC-06">AC-06</a>　並行占用</strong><p>每輪以兩個帳號同時提交相同區間，檢查預約簿。</p>
+      <p><b>門檻</b>　50 輪中雙重成功為 0。</p></div><div>
+      <strong><a class="id" href="acceptance.html#AC-10">AC-10</a>　區間正確性</strong><p>固定時鐘與同一空間，逐列隔離資料。</p>
+      <p><b>門檻</b>　6 組預期皆相符。</p></div></div></section><section class="panel"><h2>里程碑</h2><ol class="stages"><li id="M-01"><span class="id">M-01</span><strong>訂出時間規則</strong><span class="pill">進行中</span></li><li id="M-02"><span class="id">M-02</span><strong>實作暫留與確認</strong><span class="pill">待開始</span></li><li id="M-03"><span class="id">M-03</span><strong>雙人競爭測試</strong><span class="pill">待開始</span></li></ol></section>
+<footer class="tail row"><span class="meta">空間營運組　·　間奏 · 排練室訂位　v0.1.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

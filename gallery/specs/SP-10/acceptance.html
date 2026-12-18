@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light" data-layout="SP-10">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>間奏 · 排練室訂位 · 驗收追蹤</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>間奏 · 排練室訂位</strong><small>v0.1.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="3"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1"><span class="num">05</span>操作流程</a><a href="api.html" data-size="3"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="10" aria-current="page"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="1"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-10">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-10</span><span class="crumb">間奏 · 排練室訂位</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:BDD-01" title="六組時間邊界">情境大綱</a><a class="fast-link" href="workflows.html#FL-01-process">流程圖 ↗</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>驗收追蹤</h1><p class="lead">依需求、情境或結果篩選。展開條件可查看前提、操作、預期結果與測試依據。</p></header>
+<div class="stats" aria-label="規格統計"><div><b>8</b><span>功能需求</span></div>
+  <div class="filled"><b>0 / 10</b><span>已通過 / 適用條件</span></div>
+  <div class=""><b>0</b><span>驗收失敗</span></div>
+  <div><b>10</b><span>仍需驗證</span></div></div><section data-filter>
+  <div class="row"><h2>驗收條件</h2><span data-count role="status">共 10 筆</span></div>
+
+  <div class="toolbar"><input type="search" aria-label="搜尋驗收條件" placeholder="搜尋編號、操作或預期結果"><select aria-label="驗收狀態"><option value="">所有狀態</option><option value="pending">未執行</option><option value="passed">通過</option><option value="failed">失敗</option><option value="unverified">未驗證</option><option value="excluded">不適用</option><option value="stale">待重驗</option></select><button type="button" data-expand>展開全部</button></div>
+  <div class="matrix"><div class="cols" aria-hidden="true"><span>編號</span><span>操作</span><span>預期結果</span><span>需求</span><span>狀態</span></div><details id="AC-01" class="record" data-result="pending">
+      <summary><span class="id">AC-01</span><strong>依序填 08:45–09:15、09:00–09:15、21:30–22:00。</strong><span class="expect">僅最後一組有效，前兩組不得進入確認頁。</span><span class="links mono muted">FR-01</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-01">FR-01</a>　時段粒度<a class="id problem-link" href="api.html#API-02-TIME_INVALID">API-02 · TIME_INVALID</a></div><dl class="facts"><dt>前提</dt><dd>日期為 6 月 18 日且 R2 空閒。</dd><dt>操作</dt><dd>依序填 08:45–09:15、09:00–09:15、21:30–22:00。</dd><dt>預期</dt><dd>僅最後一組有效，前兩組不得進入確認頁。</dd><dt>測試</dt><dd>尚未對應自動測試</dd></dl></div></details>
+<details id="AC-02" class="record" data-result="pending">
+      <summary><span class="id">AC-02</span><strong>暫留 09:30–10:00。</strong><span class="expect">通過，原訂位不變。</span><span class="links mono muted">FR-02</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-02">FR-02</a>　相鄰可用<a class="id" href="api.html#API-02">API-02</a></div><dl class="facts"><dt>前提</dt><dd>R2 已訂 10:00–11:00。</dd><dt>操作</dt><dd>暫留 09:30–10:00。</dd><dt>預期</dt><dd>通過，原訂位不變。</dd><dt>測試</dt><dd>尚未對應自動測試</dd></dl></div></details>
+<details id="AC-03" class="record" data-result="pending">
+      <summary><span class="id">AC-03</span><strong>暫留 11:00–11:30。</strong><span class="expect">通過，兩場可以交接。</span><span class="links mono muted">FR-02</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-02">FR-02</a>　相鄰可用<a class="id" href="api.html#API-02">API-02</a></div><dl class="facts"><dt>前提</dt><dd>R2 已訂 10:00–11:00。</dd><dt>操作</dt><dd>暫留 11:00–11:30。</dd><dt>預期</dt><dd>通過，兩場可以交接。</dd><dt>測試</dt><dd>尚未對應自動測試</dd></dl></div></details>
+<details id="AC-04" class="record" data-result="pending">
+      <summary><span class="id">AC-04</span><strong>分別試 09:45–10:15、10:00–11:00、09:30–11:30。</strong><span class="expect">三次都收到衝突，時間軸重讀，保留輸入。</span><span class="links mono muted">FR-02 · FR-04</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="requirements.html#FR-04">FR-04</a>　相鄰可用、暫留互斥<a class="id problem-link" href="api.html#API-02-TIME_TAKEN">API-02 · TIME_TAKEN</a></div><dl class="facts"><dt>前提</dt><dd>R2 已訂 10:00–11:00。</dd><dt>操作</dt><dd>分別試 09:45–10:15、10:00–11:00、09:30–11:30。</dd><dt>預期</dt><dd>三次都收到衝突，時間軸重讀，保留輸入。</dd><dt>測試</dt><dd>尚未對應自動測試</dd></dl></div></details>
+<details id="AC-05" class="record" data-result="pending">
+      <summary><span class="id">AC-05</span><strong>從 R1 切到 R2。</strong><span class="expect">R2 未顯示 R1 的占用，原時段仍可選。</span><span class="links mono muted">FR-03</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-03">FR-03</a>　空間隔離<a class="id" href="api.html#API-01">API-01</a></div><dl class="facts"><dt>前提</dt><dd>R1 已有 10:00–11:00，R2 同時段空閒。</dd><dt>操作</dt><dd>從 R1 切到 R2。</dd><dt>預期</dt><dd>R2 未顯示 R1 的占用，原時段仍可選。</dd><dt>測試</dt><dd>尚未對應自動測試</dd></dl></div></details>
+<details id="AC-06" class="record" data-result="pending">
+      <summary><span class="id">AC-06</span><strong>並行送出 50 次成對暫留，每輪用全新空間。</strong><span class="expect">每輪只有一筆成功，另一筆沒有暫留號。</span><span class="links mono muted">FR-04</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-04">FR-04</a>　暫留互斥<a class="id problem-link" href="api.html#API-02-TIME_TAKEN">API-02 · TIME_TAKEN</a></div><dl class="facts"><dt>前提</dt><dd>兩名使用者同時看到 11:00–11:30 可選。</dd><dt>操作</dt><dd>並行送出 50 次成對暫留，每輪用全新空間。</dd><dt>預期</dt><dd>每輪只有一筆成功，另一筆沒有暫留號。</dd><dt>測試</dt><dd>尚未對應自動測試</dd><dt>品質指標</dt><dd>並行占用</dd><dt>量測方法</dt><dd>每輪以兩個帳號同時提交相同區間，檢查預約簿。</dd><dt>通過門檻</dt><dd>50 輪中雙重成功為 0。</dd></dl></div></details>
+<details id="AC-07" class="record" data-result="pending">
+      <summary><span class="id">AC-07</span><strong>09:01:29 確認。</strong><span class="expect">建立一筆訂位，釋放原暫留狀態。</span><span class="links mono muted">FR-05 · FR-06</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="requirements.html#FR-06">FR-06</a>　期限判斷、只確認本人暫留<a class="id" href="api.html#API-03">API-03</a></div><dl class="facts"><dt>前提</dt><dd>在 09:00:00 取得有效暫留。</dd><dt>操作</dt><dd>09:01:29 確認。</dd><dt>預期</dt><dd>建立一筆訂位，釋放原暫留狀態。</dd><dt>測試</dt><dd>尚未對應自動測試</dd></dl></div></details>
+<details id="AC-08" class="record" data-result="pending">
+      <summary><span class="id">AC-08</span><strong>09:01:30 確認。</strong><span class="expect">收到 410，返回時間軸後保留 11:00 的選擇。</span><span class="links mono muted">FR-05 · FR-08</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="requirements.html#FR-08">FR-08</a>　期限判斷、逾時復原<a class="id problem-link" href="api.html#API-03-HOLD_EXPIRED">API-03 · HOLD_EXPIRED</a></div><dl class="facts"><dt>前提</dt><dd>暫留於 09:01:30 到期。</dd><dt>操作</dt><dd>09:01:30 確認。</dd><dt>預期</dt><dd>收到 410，返回時間軸後保留 11:00 的選擇。</dd><dt>測試</dt><dd>尚未對應自動測試</dd></dl></div></details>
+<details id="AC-09" class="record" data-result="pending">
+      <summary><span class="id">AC-09</span><strong>用相同鍵再次確認。</strong><span class="expect">仍顯示 B52、R2、6 月 18 日及 11:00–11:30，不再占用。</span><span class="links mono muted">FR-06 · FR-07</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-06">FR-06</a> <a class="id" href="requirements.html#FR-07">FR-07</a>　只確認本人暫留、憑證內容<a class="id" href="api.html#API-03">API-03</a></div><dl class="facts"><dt>前提</dt><dd>B52 已成立，但回應中斷。</dd><dt>操作</dt><dd>用相同鍵再次確認。</dd><dt>預期</dt><dd>仍顯示 B52、R2、6 月 18 日及 11:00–11:30，不再占用。</dd><dt>測試</dt><dd>尚未對應自動測試</dd></dl></div></details>
+<details id="AC-10" class="record" data-result="pending">
+      <summary><span class="id">AC-10</span><strong>逐列代入情境大綱的六組相鄰、重疊與包含案例。</strong><span class="expect">兩組可訂，四組衝突，邊界差異全部可重現。</span><span class="links mono muted">FR-01 · FR-02</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-01">FR-01</a> <a class="id" href="requirements.html#FR-02">FR-02</a>　時段粒度、相鄰可用<a class="id" href="api.html#API-02">API-02</a></div><dl class="facts"><dt>前提</dt><dd>固定既有 10:00–11:00 的占用。</dd><dt>操作</dt><dd>逐列代入情境大綱的六組相鄰、重疊與包含案例。</dd><dt>預期</dt><dd>兩組可訂，四組衝突，邊界差異全部可重現。</dd><dt>測試</dt><dd>尚未對應自動測試</dd><dt>品質指標</dt><dd>區間正確性</dd><dt>量測方法</dt><dd>固定時鐘與同一空間，逐列隔離資料。</dd><dt>通過門檻</dt><dd>6 組預期皆相符。</dd></dl></div></details></div>
+  <p class="empty" hidden>沒有符合的條件。<button type="button" data-clear>清除篩選</button></p>
+  </section>
+<footer class="tail row"><span class="meta">空間營運組　·　間奏 · 排練室訂位　v0.1.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

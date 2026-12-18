@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light" data-layout="SP-02">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>苔光 · 工作坊候補 · 畫面規格</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>苔光 · 工作坊候補</strong><small>v0.4.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="4"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2" aria-current="page"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1"><span class="num">05</span>操作流程</a><a href="api.html" data-size="4"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="10"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="4"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-02">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-02</span><span class="crumb">苔光 · 工作坊候補</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:BDD-01" title="四小時保留期的邊界">情境大綱</a><a class="fast-link" href="workflows.html#FL-01-process">流程圖 ↗</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>畫面規格</h1><p class="lead">點選畫面區域查看規則與驗收條件，選「全部規則」可還原清單。</p></header>
+<article class="panel layout" data-prototype id="UI-01">
+      <div class="row"><div class="inline"><span class="id">UI-01</span><h2>場次與候補</h2></div>
+      <button class="no-print" type="button" data-all>全部規則</button></div>
+      <p>場次名稱、剩餘名額、本人順位及取消操作相鄰。讀屏只播報順位異動。</p>
+      <div class="pair"><div class="mockup"><div class="window"><i></i><i></i><i></i><span>區域示意 · 01</span></div>
+      <div class="targets"><button type="button" data-pick="UI-01-1" aria-pressed="false"><span class="spot">01</span><span class="part">週末木作 · 額滿<small>辨識額滿</small></span></button><button type="button" data-pick="UI-01-2" aria-pressed="false"><span class="spot">02</span><span class="part">加入候補<small>避免重複</small></span></button><button type="button" data-pick="UI-01-3" aria-pressed="false"><span class="spot">03</span><span class="part">接受期限 · 14:00<small>保留四小時</small></span></button><button type="button" data-pick="UI-01-4" aria-pressed="false"><span class="spot">04</span><span class="part">離開隊列<small>取消候補</small></span></button></div>
+      </div>
+      <div class="notes" aria-live="polite"><div class="callout" data-for="UI-01-1"><span class="zone">01</span><a class="id" href="requirements.html#FR-01">FR-01</a><h3>辨識額滿</h3><p>剩餘名額為 0 且候補開放才顯示加入入口。若重新開放直接報名，先刷新場次。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-01">AC-01</a></div>
+      <div class="inspection"><p class="basis">避免有空位時仍把人排入隊列。</p>
+      <div><a class="id" href="acceptance.html#AC-01">AC-01</a><strong>載入場次 S18。</strong>
+        <p>木作課剩 0 位且候補開放。</p><p>看見額滿與加入候補，沒有直接報名入口。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M0">M0</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-01">AC-01</a></div></div></div><div class="callout" data-for="UI-01-2"><span class="zone">02</span><a class="id" href="requirements.html#FR-02">FR-02</a><h3>避免重複</h3><p>同一場次重複加入要讀回原隊列代碼及順位，不得移到隊尾。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-02">AC-02</a></div>
+      <div class="inspection"><p class="basis">學員可能在兩個分頁同時操作。</p>
+      <div><a class="id" href="acceptance.html#AC-02">AC-02</a><strong>兩個分頁先後點加入。</strong>
+        <p>同一學員以 W13 排第 3。</p><p>兩邊都讀回 W13 和第 3 位，隊列筆數不變。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M1">M1</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-01">API-01</a>
+    <a class="id" href="acceptance.html#AC-02">AC-02</a></div></div></div><div class="callout" data-for="UI-01-3"><span class="zone">03</span><a class="id" href="requirements.html#FR-03">FR-03</a><h3>保留四小時</h3><p>截止由服務端通知提交時間計算。顯示完整日期、台北時間及剩餘分鐘。當下等於截止就不可接受。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-03">AC-03</a><a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div>
+      <div class="inspection"><p class="basis">裝置時間不具決定權。</p>
+      <div><a class="id" href="acceptance.html#AC-03">AC-03</a><strong>伺服器在 13:59:59 收到接受。</strong>
+        <p>通知在 10:00 建立。</p><p>報名成立，留下一筆 E44，席位只扣一次。</p></div><div><a class="id" href="acceptance.html#AC-04">AC-04</a><strong>14:00:00 準時送達接受。</strong>
+        <p>通知在 10:00 建立，背景工作尚未清理。</p><p>回覆 410，席位不能給原學員，舊邀請無法重開。</p></div><div><a class="id" href="acceptance.html#AC-10">AC-10</a><strong>查看隔日截止日期。</strong>
+        <p>通知於 22:30 建立。</p><p>顯示隔日 02:30，不誤寫成同一天。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M1">M1</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:BDD-01">情境大綱</a><a class="id" href="api.html#API-02">API-02</a><a class="id" href="api.html#API-03">API-03</a>
+    <a class="id" href="acceptance.html#AC-03">AC-03</a><a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div></div></div><div class="callout" data-for="UI-01-4"><span class="zone">04</span><a class="id" href="requirements.html#FR-04">FR-04</a><h3>取消候補</h3><p>加入後可離隊。先說明會失去順位，確認後才釋放名額。重新加入視為新一筆。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-05">AC-05</a></div>
+      <div class="inspection"><p class="basis">避免關閉頁面即意外放棄。</p>
+      <div><a class="id" href="acceptance.html#AC-05">AC-05</a><strong>依次取消離隊對話、再次開啟並確認。</strong>
+        <p>W13 排第 3。</p><p>第一次保留第 3 位，第二次讀回已離隊，不顯示順位。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M1">M1</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-04">API-04</a>
+    <a class="id" href="acceptance.html#AC-05">AC-05</a></div></div></div><p data-none class="muted" hidden>尚無對應規則。</p></div></div></article><article class="panel layout" data-prototype id="UI-02">
+      <div class="row"><div class="inline"><span class="id">UI-02</span><h2>邀請核對</h2></div>
+      <button class="no-print" type="button" data-all>全部規則</button></div>
+      <p>顯示教室、場次開始與截止時間。窄版先列絕對時間再顯示倒數。</p>
+      <div class="pair"><div class="mockup"><div class="window"><i></i><i></i><i></i><span>區域示意 · 02</span></div>
+      <div class="targets"><button type="button" data-pick="UI-02-1" aria-pressed="false"><span class="spot">01</span><span class="part">接受名額<small>確認報名</small></span></button><button type="button" data-pick="UI-02-2" aria-pressed="false"><span class="spot">02</span><span class="part">逾時或已釋出<small>順延下一位</small></span></button><button type="button" data-pick="UI-02-3" aria-pressed="false"><span class="spot">03</span><span class="part">重複送達<small>重送結果</small></span></button><button type="button" data-pick="UI-02-4" aria-pressed="false"><span class="spot">04</span><span class="part">重新整理<small>背景同步</small></span></button></div>
+      </div>
+      <div class="notes" aria-live="polite"><div class="callout" data-for="UI-02-1"><span class="zone">01</span><a class="id" href="requirements.html#FR-05">FR-05</a><h3>確認報名</h3><p>持有效邀請且身分相符才能接受。完成時消耗保留並回傳同一場次的報名號。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-03">AC-03</a><a class="id" href="acceptance.html#AC-06">AC-06</a></div>
+      <div class="inspection"><p class="basis">不能用另一位學員的邀請入場。</p>
+      <div><a class="id" href="acceptance.html#AC-03">AC-03</a><strong>伺服器在 13:59:59 收到接受。</strong>
+        <p>通知在 10:00 建立。</p><p>報名成立，留下一筆 E44，席位只扣一次。</p></div><div><a class="id" href="acceptance.html#AC-06">AC-06</a><strong>以本帳號提交對方的邀請。</strong>
+        <p>邀請屬於另一學員。</p><p>回覆 403，兩人的報名狀態均不變。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:BDD-01">情境大綱</a><a class="id" href="api.html#API-03">API-03</a>
+    <a class="id" href="acceptance.html#AC-03">AC-03</a><a class="id" href="acceptance.html#AC-06">AC-06</a></div></div></div><div class="callout" data-for="UI-02-2"><span class="zone">02</span><a class="id" href="requirements.html#FR-06">FR-06</a><h3>順延下一位</h3><p>逾期或放棄後只遞補一人，前一份邀請失效，原順位不自動恢復。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-07">AC-07</a></div>
+      <div class="inspection"><p class="basis">清理工作可能重跑。</p>
+      <div><a class="id" href="acceptance.html#AC-04">AC-04</a><strong>14:00:00 準時送達接受。</strong>
+        <p>通知在 10:00 建立，背景工作尚未清理。</p><p>回覆 410，席位不能給原學員，舊邀請無法重開。</p></div><div><a class="id" href="acceptance.html#AC-07">AC-07</a><strong>清理工作連跑兩次。</strong>
+        <p>一席保留逾期且有兩位候補者。</p><p>只邀請最早的一位，另一位仍在隊列。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:BDD-01">情境大綱</a><a class="id" href="api.html#API-02">API-02</a><a class="id" href="api.html#API-03">API-03</a><a class="id" href="api.html#API-04">API-04</a>
+    <a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-07">AC-07</a></div></div></div><div class="callout" data-for="UI-02-3"><span class="zone">03</span><a class="id" href="requirements.html#FR-07">FR-07</a><h3>重送結果</h3><p>確認成功但結果不明時，可同鍵重送。頁面只產生一張報名憑證。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-08">AC-08</a></div>
+      <div class="inspection"><p class="basis">行動連線中斷後仍要查得結果。</p>
+      <div><a class="id" href="acceptance.html#AC-08">AC-08</a><strong>重送同一鍵。</strong>
+        <p>第一次接受已寫入 E44，傳輸中斷。</p><p>顯示原 E44，沒有第二筆報名或額外扣除席位。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-02">API-02</a><a class="id" href="api.html#API-03">API-03</a>
+    <a class="id" href="acceptance.html#AC-08">AC-08</a></div></div></div><div class="callout" data-for="UI-02-4"><span class="zone">04</span><a class="id" href="requirements.html#FR-08">FR-08</a><h3>背景同步</h3><p>回到分頁後先重讀伺服器時間和狀態。離線時禁用接受，保留已顯示的場次及最後更新時間。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-09">AC-09</a></div>
+      <div class="inspection"><p class="basis">舊倒數無法代表空位仍在。</p>
+      <div><a class="id" href="acceptance.html#AC-09">AC-09</a><strong>過截止後切回。</strong>
+        <p>裝置慢了十分鐘且分頁在背景。</p><p>更新前禁用接受。同步後顯示已失效，不能按舊倒數報名。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-09">AC-09</a></div></div></div><p data-none class="muted" hidden>尚無對應規則。</p></div></div></article>
+<footer class="tail row"><span class="meta">教室營運組 · 報名服務　·　苔光 · 工作坊候補　v0.4.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

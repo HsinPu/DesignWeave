@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light" data-layout="SP-16">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>分鏡課 · 跨裝置續看 · API 對照</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>分鏡課 · 跨裝置續看</strong><small>v0.1.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="3"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1"><span class="num">05</span>操作流程</a><a href="api.html" data-size="3" aria-current="page"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="10"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="1"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-16">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-16</span><span class="crumb">分鏡課 · 跨裝置續看</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:MET-01" title="有多少人真的接續播放？">衡量計畫</a><a class="fast-link" href="workflows.html#FL-01-process">流程圖 ↗</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>API 對照</h1><p class="lead">請求與回應皆為文件範例。本頁離線運作，所有操作均不連線至服務。</p></header>
+<section data-operations id="_operations">
+    <div class="op-top"><h2>端點索引 <span class="mono">3</span></h2><button type="button" data-oas="playhead">匯出 OpenAPI 3.1 ↓</button>
+    <script type="application/json" data-openapi>{"openapi":"3.1.1","info":{"title":"分鏡課 · 跨裝置續看","version":"0.1.0","description":"學員在手機停下課程，再用桌機從上次位置繼續。團隊想知道有多少人真正恢復播放，並排除預載、拖曳和背景分頁。"},"paths":{"/lessons/{lesson}/progress":{"get":{"operationId":"API-01","summary":"讀回進度","description":"已選課學員本人。\n\n切換單元後忽略前一單元的回應。","parameters":[{"name":"lesson","in":"path","required":true,"description":"單元代號。","schema":{"type":"string","description":"單元代號。"},"example":"L9"}],"security":[{"bearerAuth":[]}],"responses":{"200":{"description":"讀回進度","content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["progressSec","lengthSec","revision","completed"],"properties":{"progressSec":{"type":"integer","description":"最後確認秒數。","minimum":0},"lengthSec":{"type":"integer","description":"影片總長度。","minimum":1},"revision":{"type":"integer","description":"進度版次。","minimum":0},"completed":{"type":"boolean","description":"完課旗標。"}}},"example":{"progressSec":245,"lengthSec":600,"revision":3,"completed":false}}}},"403":{"description":"NO_ENROLMENT · 課程不可讀","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":403},"code":{"type":"string","enum":["NO_ENROLMENT"]},"detail":{"type":"string"}}},"examples":{"NO_ENROLMENT":{"summary":"課程不可讀","description":"返回個人課程。","value":{"type":"urn:designweave:problem:no-enrolment","title":"課程不可讀","status":403,"code":"NO_ENROLMENT","detail":"返回個人課程。"}}}}}},"503":{"description":"PROGRESS_BUSY · 服務暫停","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":503},"code":{"type":"string","enum":["PROGRESS_BUSY"]},"detail":{"type":"string"}}},"examples":{"PROGRESS_BUSY":{"summary":"服務暫停","description":"保留從頭播放及稍後重讀。","value":{"type":"urn:designweave:problem:progress-busy","title":"服務暫停","status":503,"code":"PROGRESS_BUSY","detail":"保留從頭播放及稍後重讀。"}}}}}}},"x-requirements":["FR-01","FR-02","FR-04"]},"put":{"operationId":"API-02","summary":"儲存目前位置","description":"學員本人，與分析同意無關。\n\n同鍵重查結果，選擇另一版後改用新鍵。","parameters":[{"name":"lesson","in":"path","required":true,"description":"單元。","schema":{"type":"string","description":"單元。"},"example":"L9"},{"name":"Idempotency-Key","in":"header","required":true,"description":"同一個操作與相同內容沿用原鍵，更動資料後換新鍵。","schema":{"type":"string","description":"同一個操作與相同內容沿用原鍵，更動資料後換新鍵。"},"example":"L9-rev3"}],"security":[{"bearerAuth":[]}],"responses":{"200":{"description":"儲存目前位置","content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["revision","progressSec"],"properties":{"revision":{"type":"integer","description":"成功後的新版本。","minimum":0},"progressSec":{"type":"integer","description":"實際保存值。","minimum":0}}},"example":{"revision":4,"progressSec":255}}}},"409":{"description":"NEWER_PROGRESS · 已有更新版本","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":409},"code":{"type":"string","enum":["NEWER_PROGRESS"]},"detail":{"type":"string"}}},"examples":{"NEWER_PROGRESS":{"summary":"已有更新版本","description":"查出兩個位置後讓學員決定。","value":{"type":"urn:designweave:problem:newer-progress","title":"已有更新版本","status":409,"code":"NEWER_PROGRESS","detail":"查出兩個位置後讓學員決定。"}}}}}},"422":{"description":"OUT_OF_MEDIA · 位置超過媒體範圍","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":422},"code":{"type":"string","enum":["OUT_OF_MEDIA"]},"detail":{"type":"string"}}},"examples":{"OUT_OF_MEDIA":{"summary":"位置超過媒體範圍","description":"重讀影片長度。","value":{"type":"urn:designweave:problem:out-of-media","title":"位置超過媒體範圍","status":422,"code":"OUT_OF_MEDIA","detail":"重讀影片長度。"}}}}}}},"x-requirements":["FR-04","FR-07"],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["expectedRevision","progressSec"],"properties":{"expectedRevision":{"type":"integer","description":"已讀版本。","minimum":0},"progressSec":{"type":"integer","description":"最新暫停位置。","minimum":0}}},"example":{"expectedRevision":3,"progressSec":255}}}}}},"/learning/events":{"post":{"operationId":"API-03","summary":"接收單一分析事件","description":"目前允許學習分析的工作階段。\n\n同一事件代號去重，撤回時即丟棄未傳資料。","parameters":[{"name":"Idempotency-Key","in":"header","required":true,"description":"同一個操作與相同內容沿用原鍵，更動資料後換新鍵。","schema":{"type":"string","description":"同一個操作與相同內容沿用原鍵，更動資料後換新鍵。"},"example":"S2-L9-resumed"}],"security":[{"bearerAuth":[]}],"responses":{"202":{"description":"接收單一分析事件","content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["counted"],"properties":{"counted":{"type":"boolean","description":"是否首次符合這個階段。"}}},"example":{"counted":true}}}},"403":{"description":"CONSENT_GONE · 同意已撤回","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":403},"code":{"type":"string","enum":["CONSENT_GONE"]},"detail":{"type":"string"}}},"examples":{"CONSENT_GONE":{"summary":"同意已撤回","description":"清空待傳事件，繼續播放。","value":{"type":"urn:designweave:problem:consent-gone","title":"同意已撤回","status":403,"code":"CONSENT_GONE","detail":"清空待傳事件，繼續播放。"}}}}}},"410":{"description":"SESSION_ENDED · 已達統計期限","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":410},"code":{"type":"string","enum":["SESSION_ENDED"]},"detail":{"type":"string"}}},"examples":{"SESSION_ENDED":{"summary":"已達統計期限","description":"停止重送，保留功能進度。","value":{"type":"urn:designweave:problem:session-ended","title":"已達統計期限","status":410,"code":"SESSION_ENDED","detail":"停止重送，保留功能進度。"}}}}}},"422":{"description":"OUT_OF_ORDER · 缺少先前事件或欄位不完整","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":422},"code":{"type":"string","enum":["OUT_OF_ORDER"]},"detail":{"type":"string"}}},"examples":{"OUT_OF_ORDER":{"summary":"缺少先前事件或欄位不完整","description":"不補造事件。","value":{"type":"urn:designweave:problem:out-of-order","title":"缺少先前事件或欄位不完整","status":422,"code":"OUT_OF_ORDER","detail":"不補造事件。"}}}}}}},"x-requirements":["FR-03","FR-05","FR-06","FR-07","FR-08"],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["sessionRef","lesson","event","elapsedMs"],"properties":{"sessionRef":{"type":"string","description":"短效識別碼。"},"lesson":{"type":"string","description":"單元代碼。"},"event":{"type":"string","description":"依序列入報表。","enum":["shown","chosen","located","resumed"]},"elapsedMs":{"type":"integer","description":"從本次曝光起的經過時間。","minimum":0},"activeMs":{"type":"integer","description":"只有達標事件提供。","minimum":0}}},"example":{"sessionRef":"S2","lesson":"L9","event":"resumed","elapsedMs":16240,"activeMs":10000}}}}}}},"components":{"securitySchemes":{"bearerAuth":{"type":"http","scheme":"bearer"}}}}</script></div>
+    <nav aria-label="API 端點"><a href="#API-01"><span class="tag GET">GET</span><code>/lessons/{lesson}/progress</code><span>讀回進度</span></a><a href="#API-02"><span class="tag PUT">PUT</span><code>/lessons/{lesson}/progress</code><span>儲存目前位置</span></a><a href="#API-03"><span class="tag POST">POST</span><code>/learning/events</code><span>接收單一分析事件</span></a></nav><details class="op-notes"><summary>共用格式與例外欄位</summary>
+    <dl class="facts">
+      <dt>編碼</dt><dd>範例使用相對路徑。查詢值以 UTF-8 編碼，JSON 鍵名區分大小寫。選填欄位可省略，只有標示可為 null 的欄位能傳入 null。</dd>
+      <dt>成功</dt><dd>以 HTTP 狀態與 application/json 本文為準。物件陣列只示範其中一筆，實際筆數依該欄規則。</dd>
+      <dt>失敗</dt><dd>application/problem+json 的 type 是問題類型 URI，title 摘要原因，status 對應 HTTP 狀態，detail 提供本次處置指引。程式以 code 判斷分支，不解析提示文字。</dd>
+      <dt>傳輸中斷</dt><dd>未收到回應時，寫入結果仍待確認。依該端點的重送規則處理，不把斷線解讀為交易失敗。</dd>
+    </dl></details></section>
+    <article class="panel api" id="API-01">
+      <div class="endpoint"><span class="id">API-01</span><h2>讀回進度</h2><span class="tag GET">GET</span><code>/lessons/{lesson}/progress</code></div>
+      <div class="op-policy"><strong>Bearer</strong><span>已選課學員本人。</span><strong>重送</strong><span>切換單元後忽略前一單元的回應。</span></div>
+    <div class="op-split"><div class="op-tables"><table class="fields"><caption>請求參數</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>lesson</code><small>path</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>單元代號。</td></tr></tbody></table>
+    <table class="fields"><caption>成功回應　200 · application/json</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>progressSec</code></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>最後確認秒數。<code class="constraints">≥ 0</code></td></tr><tr class="api-field"><th scope="row"><code>lengthSec</code></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>影片總長度。<code class="constraints">≥ 1</code></td></tr><tr class="api-field"><th scope="row"><code>revision</code></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>進度版次。<code class="constraints">≥ 0</code></td></tr><tr class="api-field"><th scope="row"><code>completed</code></th>
+      <td><code>boolean</code><small>必要</small></td>
+      <td>完課旗標。</td></tr></tbody></table></div><div class="samples">
+    <div class="sample"><div class="sample-top"><b>請求範例</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">GET</span> /lessons/L9/progress
+<span class="code-key">Accept:</span> application/json, application/problem+json
+<span class="code-key">Authorization:</span> Bearer &lt;token&gt;</code></pre></div>
+    <label class="response-picker">回應範例<select data-response><option>200 · 成功</option><option>403 · NO_ENROLMENT</option><option>503 · PROGRESS_BUSY</option></select></label>
+    <div data-variant="0"><div class="sample"><div class="sample-top"><b>200 · 成功</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">200</span>
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;progressSec&quot;</span>: <span class="code-number">245</span>,
+  <span class="code-key">&quot;lengthSec&quot;</span>: <span class="code-number">600</span>,
+  <span class="code-key">&quot;revision&quot;</span>: <span class="code-number">3</span>,
+  <span class="code-key">&quot;completed&quot;</span>: <span class="code-number">false</span>
+}</code></pre></div>
+      </div><div data-variant="1" id="API-01-NO_ENROLMENT" hidden><div class="sample"><div class="sample-top"><b>403 · NO_ENROLMENT</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">403</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:no-enrolment&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;課程不可讀&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">403</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;NO_ENROLMENT&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;返回個人課程。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>課程不可讀</b>　返回個人課程。</p></div><div data-variant="2" id="API-01-PROGRESS_BUSY" hidden><div class="sample"><div class="sample-top"><b>503 · PROGRESS_BUSY</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">503</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:progress-busy&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;服務暫停&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">503</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;PROGRESS_BUSY&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;保留從頭播放及稍後重讀。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>服務暫停</b>　保留從頭播放及稍後重讀。</p></div>
+    <span class="meta" role="status" data-copy-status></span>
+  </div></div>
+    <table class="failures"><caption>例外處理　·　application/problem+json</caption>
+    <thead><tr><th scope="col">狀態與代碼</th><th scope="col">觸發條件</th><th scope="col">介面處置與恢復</th></tr></thead>
+    <tbody><tr><th scope="row"><button type="button" data-error="1" aria-label="查看 403 NO_ENROLMENT 回應">403</button>
+    <code>NO_ENROLMENT</code></th><td>課程不可讀</td><td>返回個人課程。
+      </td></tr><tr><th scope="row"><button type="button" data-error="2" aria-label="查看 503 PROGRESS_BUSY 回應">503</button>
+    <code>PROGRESS_BUSY</code></th><td>服務暫停</td><td>保留從頭播放及稍後重讀。
+      </td></tr></tbody></table>
+    <div class="chips op-links"><b>對應需求</b><a class="id" href="requirements.html#FR-01">FR-01</a> <a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="requirements.html#FR-04">FR-04</a>
+      <b>驗收</b><a class="id" href="acceptance.html#AC-01">AC-01</a><a href="#_operations">回端點索引 ↑</a></div><div class="process-links"><strong>流程圖</strong><a href="workflows.html#FL-01-node-P01">P01 進入課程頁</a><a href="workflows.html#FL-01-node-P02">P02 可提供續看？</a><a href="workflows.html#FL-01-node-B02">B02 提供從頭播放</a></div></article><article class="panel api" id="API-02">
+      <div class="endpoint"><span class="id">API-02</span><h2>儲存目前位置</h2><span class="tag PUT">PUT</span><code>/lessons/{lesson}/progress</code></div>
+      <div class="op-policy"><strong>Bearer</strong><span>學員本人，與分析同意無關。</span><strong>重送</strong><span>同鍵重查結果，選擇另一版後改用新鍵。</span></div>
+    <div class="op-split"><div class="op-tables"><table class="fields"><caption>請求參數</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>lesson</code><small>path</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>單元。</td></tr><tr class="api-field"><th scope="row"><code>Idempotency-Key</code><small>header</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>同一個操作與相同內容沿用原鍵，更動資料後換新鍵。</td></tr><tr class="api-field"><th scope="row"><code>expectedRevision</code><small>body</small></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>已讀版本。<code class="constraints">≥ 0</code></td></tr><tr class="api-field"><th scope="row"><code>progressSec</code><small>body</small></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>最新暫停位置。<code class="constraints">≥ 0</code></td></tr></tbody></table>
+    <table class="fields"><caption>成功回應　200 · application/json</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>revision</code></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>成功後的新版本。<code class="constraints">≥ 0</code></td></tr><tr class="api-field"><th scope="row"><code>progressSec</code></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>實際保存值。<code class="constraints">≥ 0</code></td></tr></tbody></table></div><div class="samples">
+    <div class="sample"><div class="sample-top"><b>請求範例</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">PUT</span> /lessons/L9/progress
+<span class="code-key">Accept:</span> application/json, application/problem+json
+<span class="code-key">Authorization:</span> Bearer &lt;token&gt;
+<span class="code-key">Idempotency-Key:</span> L9-rev3
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;expectedRevision&quot;</span>: <span class="code-number">3</span>,
+  <span class="code-key">&quot;progressSec&quot;</span>: <span class="code-number">255</span>
+}</code></pre></div>
+    <label class="response-picker">回應範例<select data-response><option>200 · 成功</option><option>409 · NEWER_PROGRESS</option><option>422 · OUT_OF_MEDIA</option></select></label>
+    <div data-variant="0"><div class="sample"><div class="sample-top"><b>200 · 成功</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">200</span>
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;revision&quot;</span>: <span class="code-number">4</span>,
+  <span class="code-key">&quot;progressSec&quot;</span>: <span class="code-number">255</span>
+}</code></pre></div>
+      </div><div data-variant="1" id="API-02-NEWER_PROGRESS" hidden><div class="sample"><div class="sample-top"><b>409 · NEWER_PROGRESS</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">409</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:newer-progress&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;已有更新版本&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">409</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;NEWER_PROGRESS&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;查出兩個位置後讓學員決定。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>已有更新版本</b>　查出兩個位置後讓學員決定。</p></div><div data-variant="2" id="API-02-OUT_OF_MEDIA" hidden><div class="sample"><div class="sample-top"><b>422 · OUT_OF_MEDIA</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">422</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:out-of-media&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;位置超過媒體範圍&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">422</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;OUT_OF_MEDIA&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;重讀影片長度。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>位置超過媒體範圍</b>　重讀影片長度。</p></div>
+    <span class="meta" role="status" data-copy-status></span>
+  </div></div>
+    <table class="failures"><caption>例外處理　·　application/problem+json</caption>
+    <thead><tr><th scope="col">狀態與代碼</th><th scope="col">觸發條件</th><th scope="col">介面處置與恢復</th></tr></thead>
+    <tbody><tr><th scope="row"><button type="button" data-error="1" aria-label="查看 409 NEWER_PROGRESS 回應">409</button>
+    <code>NEWER_PROGRESS</code></th><td>已有更新版本</td><td>查出兩個位置後讓學員決定。
+      <a class="id" href="acceptance.html#AC-04">AC-04</a></td></tr><tr><th scope="row"><button type="button" data-error="2" aria-label="查看 422 OUT_OF_MEDIA 回應">422</button>
+    <code>OUT_OF_MEDIA</code></th><td>位置超過媒體範圍</td><td>重讀影片長度。
+      </td></tr></tbody></table>
+    <div class="chips op-links"><b>對應需求</b><a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-07">FR-07</a>
+      <b>驗收</b><a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-07">AC-07</a><a href="#_operations">回端點索引 ↑</a></div><div class="process-links"><strong>流程圖</strong><a href="workflows.html#FL-01-node-P05">P05 計算前景時間</a><a href="workflows.html#FL-01-node-P07">P07 分析仍獲同意？</a><a href="workflows.html#FL-01-node-B07">B07 清空待送事件</a></div></article><article class="panel api" id="API-03">
+      <div class="endpoint"><span class="id">API-03</span><h2>接收單一分析事件</h2><span class="tag POST">POST</span><code>/learning/events</code></div>
+      <div class="op-policy"><strong>Bearer</strong><span>目前允許學習分析的工作階段。</span><strong>重送</strong><span>同一事件代號去重，撤回時即丟棄未傳資料。</span></div>
+    <div class="op-split"><div class="op-tables"><table class="fields"><caption>請求參數</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>Idempotency-Key</code><small>header</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>同一個操作與相同內容沿用原鍵，更動資料後換新鍵。</td></tr><tr class="api-field"><th scope="row"><code>sessionRef</code><small>body</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>短效識別碼。</td></tr><tr class="api-field"><th scope="row"><code>lesson</code><small>body</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>單元代碼。</td></tr><tr class="api-field"><th scope="row"><code>event</code><small>body</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>依序列入報表。<code class="constraints">&quot;shown&quot; | &quot;chosen&quot; | &quot;located&quot; | &quot;resumed&quot;</code></td></tr><tr class="api-field"><th scope="row"><code>elapsedMs</code><small>body</small></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>從本次曝光起的經過時間。<code class="constraints">≥ 0</code></td></tr><tr class="api-field"><th scope="row"><code>activeMs</code><small>body</small></th>
+      <td><code>integer</code><small>選填</small></td>
+      <td>只有達標事件提供。<code class="constraints">≥ 0</code></td></tr></tbody></table>
+    <table class="fields"><caption>成功回應　202 · application/json</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>counted</code></th>
+      <td><code>boolean</code><small>必要</small></td>
+      <td>是否首次符合這個階段。</td></tr></tbody></table></div><div class="samples">
+    <div class="sample"><div class="sample-top"><b>請求範例</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">POST</span> /learning/events
+<span class="code-key">Accept:</span> application/json, application/problem+json
+<span class="code-key">Authorization:</span> Bearer &lt;token&gt;
+<span class="code-key">Idempotency-Key:</span> S2-L9-resumed
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;sessionRef&quot;</span>: &quot;S2&quot;,
+  <span class="code-key">&quot;lesson&quot;</span>: &quot;L9&quot;,
+  <span class="code-key">&quot;event&quot;</span>: &quot;resumed&quot;,
+  <span class="code-key">&quot;elapsedMs&quot;</span>: <span class="code-number">16240</span>,
+  <span class="code-key">&quot;activeMs&quot;</span>: <span class="code-number">10000</span>
+}</code></pre></div>
+    <label class="response-picker">回應範例<select data-response><option>202 · 成功</option><option>403 · CONSENT_GONE</option><option>422 · OUT_OF_ORDER</option><option>410 · SESSION_ENDED</option></select></label>
+    <div data-variant="0"><div class="sample"><div class="sample-top"><b>202 · 成功</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">202</span>
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;counted&quot;</span>: <span class="code-number">true</span>
+}</code></pre></div>
+      </div><div data-variant="1" id="API-03-CONSENT_GONE" hidden><div class="sample"><div class="sample-top"><b>403 · CONSENT_GONE</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">403</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:consent-gone&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;同意已撤回&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">403</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;CONSENT_GONE&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;清空待傳事件，繼續播放。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>同意已撤回</b>　清空待傳事件，繼續播放。</p></div><div data-variant="2" id="API-03-OUT_OF_ORDER" hidden><div class="sample"><div class="sample-top"><b>422 · OUT_OF_ORDER</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">422</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:out-of-order&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;缺少先前事件或欄位不完整&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">422</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;OUT_OF_ORDER&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;不補造事件。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>缺少先前事件或欄位不完整</b>　不補造事件。</p></div><div data-variant="3" id="API-03-SESSION_ENDED" hidden><div class="sample"><div class="sample-top"><b>410 · SESSION_ENDED</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">410</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:session-ended&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;已達統計期限&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">410</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;SESSION_ENDED&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;停止重送，保留功能進度。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>已達統計期限</b>　停止重送，保留功能進度。</p></div>
+    <span class="meta" role="status" data-copy-status></span>
+  </div></div>
+    <table class="failures"><caption>例外處理　·　application/problem+json</caption>
+    <thead><tr><th scope="col">狀態與代碼</th><th scope="col">觸發條件</th><th scope="col">介面處置與恢復</th></tr></thead>
+    <tbody><tr><th scope="row"><button type="button" data-error="1" aria-label="查看 403 CONSENT_GONE 回應">403</button>
+    <code>CONSENT_GONE</code></th><td>同意已撤回</td><td>清空待傳事件，繼續播放。
+      <a class="id" href="acceptance.html#AC-08">AC-08</a></td></tr><tr><th scope="row"><button type="button" data-error="2" aria-label="查看 422 OUT_OF_ORDER 回應">422</button>
+    <code>OUT_OF_ORDER</code></th><td>缺少先前事件或欄位不完整</td><td>不補造事件。
+      </td></tr><tr><th scope="row"><button type="button" data-error="3" aria-label="查看 410 SESSION_ENDED 回應">410</button>
+    <code>SESSION_ENDED</code></th><td>已達統計期限</td><td>停止重送，保留功能進度。
+      </td></tr></tbody></table>
+    <div class="chips op-links"><b>對應需求</b><a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="requirements.html#FR-06">FR-06</a> <a class="id" href="requirements.html#FR-07">FR-07</a> <a class="id" href="requirements.html#FR-08">FR-08</a>
+      <b>驗收</b><a class="id" href="acceptance.html#AC-05">AC-05</a><a class="id" href="acceptance.html#AC-06">AC-06</a><a class="id" href="acceptance.html#AC-08">AC-08</a><a class="id" href="acceptance.html#AC-09">AC-09</a><a href="#_operations">回端點索引 ↑</a></div><div class="process-links"><strong>流程圖</strong><a href="workflows.html#FL-01-node-P03">P03 選擇續看</a><a href="workflows.html#FL-01-node-P05">P05 計算前景時間</a><a href="workflows.html#FL-01-node-P06">P06 累積十秒？</a><a href="workflows.html#FL-01-node-B06">B06 等待有效播放</a><a href="workflows.html#FL-01-node-P07">P07 分析仍獲同意？</a><a href="workflows.html#FL-01-node-B07">B07 清空待送事件</a><a href="workflows.html#FL-01-node-P08">P08 核對順序及去重</a></div></article>
+<footer class="tail row"><span class="meta">學習體驗組　·　分鏡課 · 跨裝置續看　v0.1.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

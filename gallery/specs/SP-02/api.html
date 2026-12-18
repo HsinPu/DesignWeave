@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light" data-layout="SP-02">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>苔光 · 工作坊候補 · API 對照</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>苔光 · 工作坊候補</strong><small>v0.4.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="4"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1"><span class="num">05</span>操作流程</a><a href="api.html" data-size="4" aria-current="page"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="10"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="4"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-02">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-02</span><span class="crumb">苔光 · 工作坊候補</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:BDD-01" title="四小時保留期的邊界">情境大綱</a><a class="fast-link" href="workflows.html#FL-01-process">流程圖 ↗</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>API 對照</h1><p class="lead">請求與回應皆為文件範例。本頁離線運作，所有操作均不連線至服務。</p></header>
+<section data-operations id="_operations">
+    <div class="op-top"><h2>端點索引 <span class="mono">4</span></h2><button type="button" data-oas="moss">匯出 OpenAPI 3.1 ↓</button>
+    <script type="application/json" data-openapi>{"openapi":"3.1.1","info":{"title":"苔光 · 工作坊候補","version":"0.4.0","description":"課程額滿時，學員可以排入候補。名額釋出後依序通知，學員有四小時決定是否接受。"},"paths":{"/sessions/{id}/queue":{"post":{"operationId":"API-01","summary":"加入或讀回候補","description":"已登入學員，只能代表本人\n\n按場次與本人去重。重新開頁先查本人狀態。","parameters":[{"name":"id","in":"path","required":true,"description":"場次代號。","schema":{"type":"string","description":"場次代號。"},"example":"S18"},{"name":"Idempotency-Key","in":"header","required":true,"description":"本次操作唯一。原路徑、同一帳號和相同內容可在 24 小時內重送，沿用第一次成功結果。","schema":{"type":"string","description":"本次操作唯一。原路徑、同一帳號和相同內容可在 24 小時內重送，沿用第一次成功結果。"},"example":"queue-S18-13"}],"security":[{"bearerAuth":[]}],"responses":{"200":{"description":"加入或讀回候補","content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["entryId","position","state"],"properties":{"entryId":{"type":"string","description":"候補單號。"},"position":{"type":"integer","description":"從 1 起算的當前順位。","minimum":1},"state":{"type":"string","description":"尚未取得名額。"}}},"example":{"entryId":"W13","position":3,"state":"waiting"}}}},"401":{"description":"SIGN_IN_REQUIRED · 缺少有效登入憑證","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":401},"code":{"type":"string","enum":["SIGN_IN_REQUIRED"]},"detail":{"type":"string"}}},"examples":{"SIGN_IN_REQUIRED":{"summary":"缺少有效登入憑證","description":"暫停操作，重新登入後由同一帳號核對原資料。","value":{"type":"urn:designweave:problem:sign-in-required","title":"缺少有效登入憑證","status":401,"code":"SIGN_IN_REQUIRED","detail":"暫停操作，重新登入後由同一帳號核對原資料。"}}}}},"headers":{"WWW-Authenticate":{"description":"登入驗證方式","schema":{"type":"string"},"example":"Bearer"}}},"409":{"description":"SEATS_OPEN · 有可直接報名的席位\nKEY_REUSED · 使用同一鍵送出不同內容","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":409},"code":{"type":"string","enum":["SEATS_OPEN","KEY_REUSED"]},"detail":{"type":"string"}}},"examples":{"SEATS_OPEN":{"summary":"有可直接報名的席位","description":"同步場次並轉入正常報名。","value":{"type":"urn:designweave:problem:seats-open","title":"有可直接報名的席位","status":409,"code":"SEATS_OPEN","detail":"同步場次並轉入正常報名。"}},"KEY_REUSED":{"summary":"使用同一鍵送出不同內容","description":"先查原結果。若確實要新增一筆操作，重新確認並換鍵。","value":{"type":"urn:designweave:problem:key-reused","title":"使用同一鍵送出不同內容","status":409,"code":"KEY_REUSED","detail":"先查原結果。若確實要新增一筆操作，重新確認並換鍵。"}}}}}},"422":{"description":"NOT_CONFIRMED · 未同意候補規則","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":422},"code":{"type":"string","enum":["NOT_CONFIRMED"]},"detail":{"type":"string"}}},"examples":{"NOT_CONFIRMED":{"summary":"未同意候補規則","description":"聚焦同意欄。","value":{"type":"urn:designweave:problem:not-confirmed","title":"未同意候補規則","status":422,"code":"NOT_CONFIRMED","detail":"聚焦同意欄。"}}}}}}},"x-requirements":["FR-01","FR-02","FR-04"],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["acceptWait"],"properties":{"acceptWait":{"type":"boolean","description":"本人同意候補規則。","enum":[true]}}},"example":{"acceptWait":true}}}}}},"/sessions/{id}/queue/me":{"get":{"operationId":"API-02","summary":"讀取個人邀請及時間","description":"學員本人\n\n回到前景先刷新，不以離線副本決定截止。","parameters":[{"name":"id","in":"path","required":true,"description":"可讀取的場次。","schema":{"type":"string","description":"可讀取的場次。"},"example":"S18"}],"security":[{"bearerAuth":[]}],"responses":{"200":{"description":"讀取個人邀請及時間","content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["state","offerId","serverAt","expiresAt","enrollmentId","position"],"properties":{"state":{"type":"string","description":"目前狀態。","enum":["waiting","offered","expired","accepted","left"]},"offerId":{"type":["string","null"],"description":"有效邀請。"},"serverAt":{"type":"string","description":"同步用 UTC 時間。"},"expiresAt":{"type":["string","null"],"description":"截止瞬間即失效。"},"enrollmentId":{"type":["string","null"],"description":"成功報名才提供。"},"position":{"type":["integer","null"],"description":"僅等待中有值。","minimum":1}}},"example":{"state":"offered","offerId":"O44","serverAt":"2026-12-18T05:59:59Z","expiresAt":"2026-12-18T06:00:00Z","enrollmentId":null,"position":null}}}},"401":{"description":"SIGN_IN_REQUIRED · 缺少有效登入憑證","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":401},"code":{"type":"string","enum":["SIGN_IN_REQUIRED"]},"detail":{"type":"string"}}},"examples":{"SIGN_IN_REQUIRED":{"summary":"缺少有效登入憑證","description":"暫停操作，重新登入後由同一帳號核對原資料。","value":{"type":"urn:designweave:problem:sign-in-required","title":"缺少有效登入憑證","status":401,"code":"SIGN_IN_REQUIRED","detail":"暫停操作，重新登入後由同一帳號核對原資料。"}}}}},"headers":{"WWW-Authenticate":{"description":"登入驗證方式","schema":{"type":"string"},"example":"Bearer"}}},"404":{"description":"NO_ENTRY · 沒有本人候補","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":404},"code":{"type":"string","enum":["NO_ENTRY"]},"detail":{"type":"string"}}},"examples":{"NO_ENTRY":{"summary":"沒有本人候補","description":"返回場次並提供加入入口。","value":{"type":"urn:designweave:problem:no-entry","title":"沒有本人候補","status":404,"code":"NO_ENTRY","detail":"返回場次並提供加入入口。"}}}}}},"503":{"description":"QUEUE_BUSY · 隊列暫停","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":503},"code":{"type":"string","enum":["QUEUE_BUSY"]},"detail":{"type":"string"}}},"examples":{"QUEUE_BUSY":{"summary":"隊列暫停","description":"顯示上次更新時間，提供重試。","value":{"type":"urn:designweave:problem:queue-busy","title":"隊列暫停","status":503,"code":"QUEUE_BUSY","detail":"顯示上次更新時間，提供重試。"}}}}}}},"x-requirements":["FR-01","FR-03","FR-06","FR-07","FR-08"]}},"/offers/{id}/accept":{"post":{"operationId":"API-03","summary":"接受保留名額","description":"邀請對應的學員本人\n\n結果不明要保留同鍵，先查是否已有報名號。","parameters":[{"name":"id","in":"path","required":true,"description":"仍有效的邀請。","schema":{"type":"string","description":"仍有效的邀請。"},"example":"O44"},{"name":"Idempotency-Key","in":"header","required":true,"description":"本次操作唯一。原路徑、同一帳號和相同內容可在 24 小時內重送，沿用第一次成功結果。","schema":{"type":"string","description":"本次操作唯一。原路徑、同一帳號和相同內容可在 24 小時內重送，沿用第一次成功結果。"},"example":"accept-O44"}],"security":[{"bearerAuth":[]}],"responses":{"201":{"description":"接受保留名額","content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["enrollmentId","sessionId"],"properties":{"enrollmentId":{"type":"string","description":"唯一報名單號。"},"sessionId":{"type":"string","description":"場次。"}}},"example":{"enrollmentId":"E44","sessionId":"S18"}}}},"401":{"description":"SIGN_IN_REQUIRED · 缺少有效登入憑證","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":401},"code":{"type":"string","enum":["SIGN_IN_REQUIRED"]},"detail":{"type":"string"}}},"examples":{"SIGN_IN_REQUIRED":{"summary":"缺少有效登入憑證","description":"暫停操作，重新登入後由同一帳號核對原資料。","value":{"type":"urn:designweave:problem:sign-in-required","title":"缺少有效登入憑證","status":401,"code":"SIGN_IN_REQUIRED","detail":"暫停操作，重新登入後由同一帳號核對原資料。"}}}}},"headers":{"WWW-Authenticate":{"description":"登入驗證方式","schema":{"type":"string"},"example":"Bearer"}}},"403":{"description":"WRONG_MEMBER · 邀請對象不符","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":403},"code":{"type":"string","enum":["WRONG_MEMBER"]},"detail":{"type":"string"}}},"examples":{"WRONG_MEMBER":{"summary":"邀請對象不符","description":"停止提交，不顯示他人資料。","value":{"type":"urn:designweave:problem:wrong-member","title":"邀請對象不符","status":403,"code":"WRONG_MEMBER","detail":"停止提交，不顯示他人資料。"}}}}}},"409":{"description":"KEY_REUSED · 使用同一鍵送出不同內容","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":409},"code":{"type":"string","enum":["KEY_REUSED"]},"detail":{"type":"string"}}},"examples":{"KEY_REUSED":{"summary":"使用同一鍵送出不同內容","description":"先查原結果。若確實要新增一筆操作，重新確認並換鍵。","value":{"type":"urn:designweave:problem:key-reused","title":"使用同一鍵送出不同內容","status":409,"code":"KEY_REUSED","detail":"先查原結果。若確實要新增一筆操作，重新確認並換鍵。"}}}}}},"410":{"description":"OFFER_EXPIRED · 已達接受期限","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":410},"code":{"type":"string","enum":["OFFER_EXPIRED"]},"detail":{"type":"string"}}},"examples":{"OFFER_EXPIRED":{"summary":"已達接受期限","description":"禁用接受，重新讀取場次。","value":{"type":"urn:designweave:problem:offer-expired","title":"已達接受期限","status":410,"code":"OFFER_EXPIRED","detail":"禁用接受，重新讀取場次。"}}}}}}},"x-requirements":["FR-03","FR-05","FR-06","FR-07"],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["entryId"],"properties":{"entryId":{"type":"string","description":"原候補單號。"}}},"example":{"entryId":"W13"}}}}}},"/queue/{id}":{"delete":{"operationId":"API-04","summary":"放棄候補或邀請","description":"候補學員本人\n\n重複退出同一筆只讀回已離隊，不重發邀請。","parameters":[{"name":"id","in":"path","required":true,"description":"本人尚未成行的候補。","schema":{"type":"string","description":"本人尚未成行的候補。"},"example":"W13"}],"security":[{"bearerAuth":[]}],"responses":{"200":{"description":"放棄候補或邀請","content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["state"],"properties":{"state":{"type":"string","description":"不保留舊順位。"}}},"example":{"state":"left"}}}},"401":{"description":"SIGN_IN_REQUIRED · 缺少有效登入憑證","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":401},"code":{"type":"string","enum":["SIGN_IN_REQUIRED"]},"detail":{"type":"string"}}},"examples":{"SIGN_IN_REQUIRED":{"summary":"缺少有效登入憑證","description":"暫停操作，重新登入後由同一帳號核對原資料。","value":{"type":"urn:designweave:problem:sign-in-required","title":"缺少有效登入憑證","status":401,"code":"SIGN_IN_REQUIRED","detail":"暫停操作，重新登入後由同一帳號核對原資料。"}}}}},"headers":{"WWW-Authenticate":{"description":"登入驗證方式","schema":{"type":"string"},"example":"Bearer"}}},"403":{"description":"ENTRY_DENIED · 不是本人候補","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":403},"code":{"type":"string","enum":["ENTRY_DENIED"]},"detail":{"type":"string"}}},"examples":{"ENTRY_DENIED":{"summary":"不是本人候補","description":"重新載入個人狀態。","value":{"type":"urn:designweave:problem:entry-denied","title":"不是本人候補","status":403,"code":"ENTRY_DENIED","detail":"重新載入個人狀態。"}}}}}},"409":{"description":"ALREADY_ENROLLED · 報名已成立","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":409},"code":{"type":"string","enum":["ALREADY_ENROLLED"]},"detail":{"type":"string"}}},"examples":{"ALREADY_ENROLLED":{"summary":"報名已成立","description":"顯示報名資訊，不直接退課。","value":{"type":"urn:designweave:problem:already-enrolled","title":"報名已成立","status":409,"code":"ALREADY_ENROLLED","detail":"顯示報名資訊，不直接退課。"}}}}}}},"x-requirements":["FR-04","FR-06"]}}},"components":{"securitySchemes":{"bearerAuth":{"type":"http","scheme":"bearer"}}}}</script></div>
+    <nav aria-label="API 端點"><a href="#API-01"><span class="tag POST">POST</span><code>/sessions/{id}/queue</code><span>加入或讀回候補</span></a><a href="#API-02"><span class="tag GET">GET</span><code>/sessions/{id}/queue/me</code><span>讀取個人邀請及時間</span></a><a href="#API-03"><span class="tag POST">POST</span><code>/offers/{id}/accept</code><span>接受保留名額</span></a><a href="#API-04"><span class="tag DELETE">DELETE</span><code>/queue/{id}</code><span>放棄候補或邀請</span></a></nav><details class="op-notes"><summary>共用格式與例外欄位</summary>
+    <dl class="facts">
+      <dt>編碼</dt><dd>範例使用相對路徑。查詢值以 UTF-8 編碼，JSON 鍵名區分大小寫。選填欄位可省略，只有標示可為 null 的欄位能傳入 null。</dd>
+      <dt>成功</dt><dd>以 HTTP 狀態與 application/json 本文為準。物件陣列只示範其中一筆，實際筆數依該欄規則。</dd>
+      <dt>失敗</dt><dd>application/problem+json 的 type 是問題類型 URI，title 摘要原因，status 對應 HTTP 狀態，detail 提供本次處置指引。程式以 code 判斷分支，不解析提示文字。</dd>
+      <dt>傳輸中斷</dt><dd>未收到回應時，寫入結果仍待確認。依該端點的重送規則處理，不把斷線解讀為交易失敗。</dd>
+    </dl></details></section>
+    <article class="panel api" id="API-01">
+      <div class="endpoint"><span class="id">API-01</span><h2>加入或讀回候補</h2><span class="tag POST">POST</span><code>/sessions/{id}/queue</code></div>
+      <div class="op-policy"><strong>Bearer</strong><span>已登入學員，只能代表本人</span><strong>重送</strong><span>按場次與本人去重。重新開頁先查本人狀態。</span></div>
+    <div class="op-split"><div class="op-tables"><table class="fields"><caption>請求參數</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>id</code><small>path</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>場次代號。</td></tr><tr class="api-field"><th scope="row"><code>Idempotency-Key</code><small>header</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>本次操作唯一。原路徑、同一帳號和相同內容可在 24 小時內重送，沿用第一次成功結果。</td></tr><tr class="api-field"><th scope="row"><code>acceptWait</code><small>body</small></th>
+      <td><code>boolean</code><small>必要</small></td>
+      <td>本人同意候補規則。<code class="constraints">true</code></td></tr></tbody></table>
+    <table class="fields"><caption>成功回應　200 · application/json</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>entryId</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>候補單號。</td></tr><tr class="api-field"><th scope="row"><code>position</code></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>從 1 起算的當前順位。<code class="constraints">≥ 1</code></td></tr><tr class="api-field"><th scope="row"><code>state</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>尚未取得名額。</td></tr></tbody></table></div><div class="samples">
+    <div class="sample"><div class="sample-top"><b>請求範例</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">POST</span> /sessions/S18/queue
+<span class="code-key">Accept:</span> application/json, application/problem+json
+<span class="code-key">Authorization:</span> Bearer &lt;token&gt;
+<span class="code-key">Idempotency-Key:</span> queue-S18-13
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;acceptWait&quot;</span>: <span class="code-number">true</span>
+}</code></pre></div>
+    <label class="response-picker">回應範例<select data-response><option>200 · 成功</option><option>409 · SEATS_OPEN</option><option>422 · NOT_CONFIRMED</option><option>409 · KEY_REUSED</option><option>401 · SIGN_IN_REQUIRED</option></select></label>
+    <div data-variant="0"><div class="sample"><div class="sample-top"><b>200 · 成功</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">200</span>
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;entryId&quot;</span>: &quot;W13&quot;,
+  <span class="code-key">&quot;position&quot;</span>: <span class="code-number">3</span>,
+  <span class="code-key">&quot;state&quot;</span>: &quot;waiting&quot;
+}</code></pre></div>
+      </div><div data-variant="1" id="API-01-SEATS_OPEN" hidden><div class="sample"><div class="sample-top"><b>409 · SEATS_OPEN</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">409</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:seats-open&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;有可直接報名的席位&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">409</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;SEATS_OPEN&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;同步場次並轉入正常報名。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>有可直接報名的席位</b>　同步場次並轉入正常報名。</p></div><div data-variant="2" id="API-01-NOT_CONFIRMED" hidden><div class="sample"><div class="sample-top"><b>422 · NOT_CONFIRMED</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">422</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:not-confirmed&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;未同意候補規則&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">422</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;NOT_CONFIRMED&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;聚焦同意欄。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>未同意候補規則</b>　聚焦同意欄。</p></div><div data-variant="3" id="API-01-KEY_REUSED" hidden><div class="sample"><div class="sample-top"><b>409 · KEY_REUSED</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">409</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:key-reused&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;使用同一鍵送出不同內容&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">409</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;KEY_REUSED&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;先查原結果。若確實要新增一筆操作，重新確認並換鍵。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>使用同一鍵送出不同內容</b>　先查原結果。若確實要新增一筆操作，重新確認並換鍵。</p></div><div data-variant="4" id="API-01-SIGN_IN_REQUIRED" hidden><div class="sample"><div class="sample-top"><b>401 · SIGN_IN_REQUIRED</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">401</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+<span class="code-key">WWW-Authenticate:</span> Bearer
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:sign-in-required&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;缺少有效登入憑證&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">401</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;SIGN_IN_REQUIRED&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;暫停操作，重新登入後由同一帳號核對原資料。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>缺少有效登入憑證</b>　暫停操作，重新登入後由同一帳號核對原資料。</p></div>
+    <span class="meta" role="status" data-copy-status></span>
+  </div></div>
+    <table class="failures"><caption>例外處理　·　application/problem+json</caption>
+    <thead><tr><th scope="col">狀態與代碼</th><th scope="col">觸發條件</th><th scope="col">介面處置與恢復</th></tr></thead>
+    <tbody><tr><th scope="row"><button type="button" data-error="1" aria-label="查看 409 SEATS_OPEN 回應">409</button>
+    <code>SEATS_OPEN</code></th><td>有可直接報名的席位</td><td>同步場次並轉入正常報名。
+      </td></tr><tr><th scope="row"><button type="button" data-error="2" aria-label="查看 422 NOT_CONFIRMED 回應">422</button>
+    <code>NOT_CONFIRMED</code></th><td>未同意候補規則</td><td>聚焦同意欄。
+      </td></tr><tr><th scope="row"><button type="button" data-error="3" aria-label="查看 409 KEY_REUSED 回應">409</button>
+    <code>KEY_REUSED</code></th><td>使用同一鍵送出不同內容</td><td>先查原結果。若確實要新增一筆操作，重新確認並換鍵。
+      </td></tr><tr><th scope="row"><button type="button" data-error="4" aria-label="查看 401 SIGN_IN_REQUIRED 回應">401</button>
+    <code>SIGN_IN_REQUIRED</code></th><td>缺少有效登入憑證</td><td>暫停操作，重新登入後由同一帳號核對原資料。
+      </td></tr></tbody></table>
+    <div class="chips op-links"><b>對應需求</b><a class="id" href="requirements.html#FR-01">FR-01</a> <a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="requirements.html#FR-04">FR-04</a>
+      <b>驗收</b><a class="id" href="acceptance.html#AC-02">AC-02</a><a href="#_operations">回端點索引 ↑</a></div><div class="process-links"><strong>流程圖</strong><a href="workflows.html#FL-01-node-P02">P02 取回候補序號</a></div></article><article class="panel api" id="API-02">
+      <div class="endpoint"><span class="id">API-02</span><h2>讀取個人邀請及時間</h2><span class="tag GET">GET</span><code>/sessions/{id}/queue/me</code></div>
+      <div class="op-policy"><strong>Bearer</strong><span>學員本人</span><strong>重送</strong><span>回到前景先刷新，不以離線副本決定截止。</span></div>
+    <div class="op-split"><div class="op-tables"><table class="fields"><caption>請求參數</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>id</code><small>path</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>可讀取的場次。</td></tr></tbody></table>
+    <table class="fields"><caption>成功回應　200 · application/json</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>state</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>目前狀態。<code class="constraints">&quot;waiting&quot; | &quot;offered&quot; | &quot;expired&quot; | &quot;accepted&quot; | &quot;left&quot;</code></td></tr><tr class="api-field"><th scope="row"><code>offerId</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>有效邀請。<code class="constraints">可為 null</code></td></tr><tr class="api-field"><th scope="row"><code>serverAt</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>同步用 UTC 時間。</td></tr><tr class="api-field"><th scope="row"><code>expiresAt</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>截止瞬間即失效。<code class="constraints">可為 null</code></td></tr><tr class="api-field"><th scope="row"><code>enrollmentId</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>成功報名才提供。<code class="constraints">可為 null</code></td></tr><tr class="api-field"><th scope="row"><code>position</code></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>僅等待中有值。<code class="constraints">≥ 1 · 可為 null</code></td></tr></tbody></table></div><div class="samples">
+    <div class="sample"><div class="sample-top"><b>請求範例</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">GET</span> /sessions/S18/queue/me
+<span class="code-key">Accept:</span> application/json, application/problem+json
+<span class="code-key">Authorization:</span> Bearer &lt;token&gt;</code></pre></div>
+    <label class="response-picker">回應範例<select data-response><option>200 · 成功</option><option>404 · NO_ENTRY</option><option>503 · QUEUE_BUSY</option><option>401 · SIGN_IN_REQUIRED</option></select></label>
+    <div data-variant="0"><div class="sample"><div class="sample-top"><b>200 · 成功</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">200</span>
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;state&quot;</span>: &quot;offered&quot;,
+  <span class="code-key">&quot;offerId&quot;</span>: &quot;O44&quot;,
+  <span class="code-key">&quot;serverAt&quot;</span>: &quot;2026-12-18T05:59:59Z&quot;,
+  <span class="code-key">&quot;expiresAt&quot;</span>: &quot;2026-12-18T06:00:00Z&quot;,
+  <span class="code-key">&quot;enrollmentId&quot;</span>: <span class="code-number">null</span>,
+  <span class="code-key">&quot;position&quot;</span>: <span class="code-number">null</span>
+}</code></pre></div>
+      </div><div data-variant="1" id="API-02-NO_ENTRY" hidden><div class="sample"><div class="sample-top"><b>404 · NO_ENTRY</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">404</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:no-entry&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;沒有本人候補&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">404</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;NO_ENTRY&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;返回場次並提供加入入口。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>沒有本人候補</b>　返回場次並提供加入入口。</p></div><div data-variant="2" id="API-02-QUEUE_BUSY" hidden><div class="sample"><div class="sample-top"><b>503 · QUEUE_BUSY</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">503</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:queue-busy&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;隊列暫停&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">503</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;QUEUE_BUSY&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;顯示上次更新時間，提供重試。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>隊列暫停</b>　顯示上次更新時間，提供重試。</p></div><div data-variant="3" id="API-02-SIGN_IN_REQUIRED" hidden><div class="sample"><div class="sample-top"><b>401 · SIGN_IN_REQUIRED</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">401</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+<span class="code-key">WWW-Authenticate:</span> Bearer
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:sign-in-required&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;缺少有效登入憑證&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">401</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;SIGN_IN_REQUIRED&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;暫停操作，重新登入後由同一帳號核對原資料。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>缺少有效登入憑證</b>　暫停操作，重新登入後由同一帳號核對原資料。</p></div>
+    <span class="meta" role="status" data-copy-status></span>
+  </div></div>
+    <table class="failures"><caption>例外處理　·　application/problem+json</caption>
+    <thead><tr><th scope="col">狀態與代碼</th><th scope="col">觸發條件</th><th scope="col">介面處置與恢復</th></tr></thead>
+    <tbody><tr><th scope="row"><button type="button" data-error="1" aria-label="查看 404 NO_ENTRY 回應">404</button>
+    <code>NO_ENTRY</code></th><td>沒有本人候補</td><td>返回場次並提供加入入口。
+      </td></tr><tr><th scope="row"><button type="button" data-error="2" aria-label="查看 503 QUEUE_BUSY 回應">503</button>
+    <code>QUEUE_BUSY</code></th><td>隊列暫停</td><td>顯示上次更新時間，提供重試。
+      </td></tr><tr><th scope="row"><button type="button" data-error="3" aria-label="查看 401 SIGN_IN_REQUIRED 回應">401</button>
+    <code>SIGN_IN_REQUIRED</code></th><td>缺少有效登入憑證</td><td>暫停操作，重新登入後由同一帳號核對原資料。
+      </td></tr></tbody></table>
+    <div class="chips op-links"><b>對應需求</b><a class="id" href="requirements.html#FR-01">FR-01</a> <a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-06">FR-06</a> <a class="id" href="requirements.html#FR-07">FR-07</a> <a class="id" href="requirements.html#FR-08">FR-08</a>
+      <b>驗收</b><a class="id" href="acceptance.html#AC-07">AC-07</a><a class="id" href="acceptance.html#AC-09">AC-09</a><a class="id" href="acceptance.html#AC-10">AC-10</a><a href="#_operations">回端點索引 ↑</a></div><div class="process-links"><strong>流程圖</strong><a href="workflows.html#FL-01-node-P04">P04 保留並通知</a><a href="workflows.html#FL-01-node-P05">P05 核對邀請</a><a href="workflows.html#FL-01-node-B07">B07 遞補下一位</a></div></article><article class="panel api" id="API-03">
+      <div class="endpoint"><span class="id">API-03</span><h2>接受保留名額</h2><span class="tag POST">POST</span><code>/offers/{id}/accept</code></div>
+      <div class="op-policy"><strong>Bearer</strong><span>邀請對應的學員本人</span><strong>重送</strong><span>結果不明要保留同鍵，先查是否已有報名號。</span></div>
+    <div class="op-split"><div class="op-tables"><table class="fields"><caption>請求參數</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>id</code><small>path</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>仍有效的邀請。</td></tr><tr class="api-field"><th scope="row"><code>Idempotency-Key</code><small>header</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>本次操作唯一。原路徑、同一帳號和相同內容可在 24 小時內重送，沿用第一次成功結果。</td></tr><tr class="api-field"><th scope="row"><code>entryId</code><small>body</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>原候補單號。</td></tr></tbody></table>
+    <table class="fields"><caption>成功回應　201 · application/json</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>enrollmentId</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>唯一報名單號。</td></tr><tr class="api-field"><th scope="row"><code>sessionId</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>場次。</td></tr></tbody></table></div><div class="samples">
+    <div class="sample"><div class="sample-top"><b>請求範例</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">POST</span> /offers/O44/accept
+<span class="code-key">Accept:</span> application/json, application/problem+json
+<span class="code-key">Authorization:</span> Bearer &lt;token&gt;
+<span class="code-key">Idempotency-Key:</span> accept-O44
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;entryId&quot;</span>: &quot;W13&quot;
+}</code></pre></div>
+    <label class="response-picker">回應範例<select data-response><option>201 · 成功</option><option>403 · WRONG_MEMBER</option><option>410 · OFFER_EXPIRED</option><option>409 · KEY_REUSED</option><option>401 · SIGN_IN_REQUIRED</option></select></label>
+    <div data-variant="0"><div class="sample"><div class="sample-top"><b>201 · 成功</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">201</span>
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;enrollmentId&quot;</span>: &quot;E44&quot;,
+  <span class="code-key">&quot;sessionId&quot;</span>: &quot;S18&quot;
+}</code></pre></div>
+      </div><div data-variant="1" id="API-03-WRONG_MEMBER" hidden><div class="sample"><div class="sample-top"><b>403 · WRONG_MEMBER</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">403</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:wrong-member&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;邀請對象不符&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">403</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;WRONG_MEMBER&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;停止提交，不顯示他人資料。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>邀請對象不符</b>　停止提交，不顯示他人資料。</p></div><div data-variant="2" id="API-03-OFFER_EXPIRED" hidden><div class="sample"><div class="sample-top"><b>410 · OFFER_EXPIRED</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">410</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:offer-expired&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;已達接受期限&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">410</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;OFFER_EXPIRED&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;禁用接受，重新讀取場次。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>已達接受期限</b>　禁用接受，重新讀取場次。</p></div><div data-variant="3" id="API-03-KEY_REUSED" hidden><div class="sample"><div class="sample-top"><b>409 · KEY_REUSED</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">409</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:key-reused&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;使用同一鍵送出不同內容&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">409</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;KEY_REUSED&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;先查原結果。若確實要新增一筆操作，重新確認並換鍵。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>使用同一鍵送出不同內容</b>　先查原結果。若確實要新增一筆操作，重新確認並換鍵。</p></div><div data-variant="4" id="API-03-SIGN_IN_REQUIRED" hidden><div class="sample"><div class="sample-top"><b>401 · SIGN_IN_REQUIRED</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">401</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+<span class="code-key">WWW-Authenticate:</span> Bearer
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:sign-in-required&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;缺少有效登入憑證&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">401</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;SIGN_IN_REQUIRED&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;暫停操作，重新登入後由同一帳號核對原資料。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>缺少有效登入憑證</b>　暫停操作，重新登入後由同一帳號核對原資料。</p></div>
+    <span class="meta" role="status" data-copy-status></span>
+  </div></div>
+    <table class="failures"><caption>例外處理　·　application/problem+json</caption>
+    <thead><tr><th scope="col">狀態與代碼</th><th scope="col">觸發條件</th><th scope="col">介面處置與恢復</th></tr></thead>
+    <tbody><tr><th scope="row"><button type="button" data-error="1" aria-label="查看 403 WRONG_MEMBER 回應">403</button>
+    <code>WRONG_MEMBER</code></th><td>邀請對象不符</td><td>停止提交，不顯示他人資料。
+      <a class="id" href="acceptance.html#AC-06">AC-06</a></td></tr><tr><th scope="row"><button type="button" data-error="2" aria-label="查看 410 OFFER_EXPIRED 回應">410</button>
+    <code>OFFER_EXPIRED</code></th><td>已達接受期限</td><td>禁用接受，重新讀取場次。
+      <a class="id" href="acceptance.html#AC-04">AC-04</a></td></tr><tr><th scope="row"><button type="button" data-error="3" aria-label="查看 409 KEY_REUSED 回應">409</button>
+    <code>KEY_REUSED</code></th><td>使用同一鍵送出不同內容</td><td>先查原結果。若確實要新增一筆操作，重新確認並換鍵。
+      </td></tr><tr><th scope="row"><button type="button" data-error="4" aria-label="查看 401 SIGN_IN_REQUIRED 回應">401</button>
+    <code>SIGN_IN_REQUIRED</code></th><td>缺少有效登入憑證</td><td>暫停操作，重新登入後由同一帳號核對原資料。
+      </td></tr></tbody></table>
+    <div class="chips op-links"><b>對應需求</b><a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="requirements.html#FR-06">FR-06</a> <a class="id" href="requirements.html#FR-07">FR-07</a>
+      <b>驗收</b><a class="id" href="acceptance.html#AC-03">AC-03</a><a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-06">AC-06</a><a class="id" href="acceptance.html#AC-08">AC-08</a><a href="#_operations">回端點索引 ↑</a></div><div class="process-links"><strong>流程圖</strong><a href="workflows.html#FL-01-node-P06">P06 是本人嗎？</a><a href="workflows.html#FL-01-node-B06">B06 切回本人帳號</a><a href="workflows.html#FL-01-node-P07">P07 尚未到期？</a><a href="workflows.html#FL-01-node-B07">B07 遞補下一位</a><a href="workflows.html#FL-01-node-P08">P08 領取報名憑證</a></div></article><article class="panel api" id="API-04">
+      <div class="endpoint"><span class="id">API-04</span><h2>放棄候補或邀請</h2><span class="tag DELETE">DELETE</span><code>/queue/{id}</code></div>
+      <div class="op-policy"><strong>Bearer</strong><span>候補學員本人</span><strong>重送</strong><span>重複退出同一筆只讀回已離隊，不重發邀請。</span></div>
+    <div class="op-split"><div class="op-tables"><table class="fields"><caption>請求參數</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>id</code><small>path</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>本人尚未成行的候補。</td></tr></tbody></table>
+    <table class="fields"><caption>成功回應　200 · application/json</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>state</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>不保留舊順位。</td></tr></tbody></table></div><div class="samples">
+    <div class="sample"><div class="sample-top"><b>請求範例</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">DELETE</span> /queue/W13
+<span class="code-key">Accept:</span> application/json, application/problem+json
+<span class="code-key">Authorization:</span> Bearer &lt;token&gt;</code></pre></div>
+    <label class="response-picker">回應範例<select data-response><option>200 · 成功</option><option>403 · ENTRY_DENIED</option><option>409 · ALREADY_ENROLLED</option><option>401 · SIGN_IN_REQUIRED</option></select></label>
+    <div data-variant="0"><div class="sample"><div class="sample-top"><b>200 · 成功</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">200</span>
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;state&quot;</span>: &quot;left&quot;
+}</code></pre></div>
+      </div><div data-variant="1" id="API-04-ENTRY_DENIED" hidden><div class="sample"><div class="sample-top"><b>403 · ENTRY_DENIED</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">403</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:entry-denied&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;不是本人候補&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">403</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;ENTRY_DENIED&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;重新載入個人狀態。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>不是本人候補</b>　重新載入個人狀態。</p></div><div data-variant="2" id="API-04-ALREADY_ENROLLED" hidden><div class="sample"><div class="sample-top"><b>409 · ALREADY_ENROLLED</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">409</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:already-enrolled&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;報名已成立&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">409</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;ALREADY_ENROLLED&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;顯示報名資訊，不直接退課。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>報名已成立</b>　顯示報名資訊，不直接退課。</p></div><div data-variant="3" id="API-04-SIGN_IN_REQUIRED" hidden><div class="sample"><div class="sample-top"><b>401 · SIGN_IN_REQUIRED</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">401</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+<span class="code-key">WWW-Authenticate:</span> Bearer
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:sign-in-required&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;缺少有效登入憑證&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">401</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;SIGN_IN_REQUIRED&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;暫停操作，重新登入後由同一帳號核對原資料。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>缺少有效登入憑證</b>　暫停操作，重新登入後由同一帳號核對原資料。</p></div>
+    <span class="meta" role="status" data-copy-status></span>
+  </div></div>
+    <table class="failures"><caption>例外處理　·　application/problem+json</caption>
+    <thead><tr><th scope="col">狀態與代碼</th><th scope="col">觸發條件</th><th scope="col">介面處置與恢復</th></tr></thead>
+    <tbody><tr><th scope="row"><button type="button" data-error="1" aria-label="查看 403 ENTRY_DENIED 回應">403</button>
+    <code>ENTRY_DENIED</code></th><td>不是本人候補</td><td>重新載入個人狀態。
+      </td></tr><tr><th scope="row"><button type="button" data-error="2" aria-label="查看 409 ALREADY_ENROLLED 回應">409</button>
+    <code>ALREADY_ENROLLED</code></th><td>報名已成立</td><td>顯示報名資訊，不直接退課。
+      </td></tr><tr><th scope="row"><button type="button" data-error="3" aria-label="查看 401 SIGN_IN_REQUIRED 回應">401</button>
+    <code>SIGN_IN_REQUIRED</code></th><td>缺少有效登入憑證</td><td>暫停操作，重新登入後由同一帳號核對原資料。
+      </td></tr></tbody></table>
+    <div class="chips op-links"><b>對應需求</b><a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-06">FR-06</a>
+      <b>驗收</b><a class="id" href="acceptance.html#AC-05">AC-05</a><a href="#_operations">回端點索引 ↑</a></div><div class="process-links"><strong>流程圖</strong><a href="workflows.html#FL-01-node-P03">P03 留在隊列？</a><a href="workflows.html#FL-01-node-B03">B03 釋放順位</a></div></article>
+<footer class="tail row"><span class="meta">教室營運組 · 報名服務　·　苔光 · 工作坊候補　v0.4.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

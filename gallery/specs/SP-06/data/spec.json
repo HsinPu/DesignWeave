@@ -1,0 +1,1116 @@
+{
+  "schemaVersion": 1,
+  "id": "ink",
+  "version": "0.4.0",
+  "layout": "SP-06",
+  "title": "墨層 · 素材搜尋 API",
+  "summary": "剪輯工作區查詢已授權的素材。前端能依檔案類型取得縮圖、續查下一頁，或在素材已下架時保留搜尋條件。",
+  "phase": "review",
+  "theme": "dark",
+  "example": true,
+  "audience": [
+    "媒體編輯與前端工程師"
+  ],
+  "goals": [
+    "分頁載入不重複素材。",
+    "失敗時保留查詢與可用結果。"
+  ],
+  "exclusions": [
+    "傳輸原始影片與實際配額設定"
+  ],
+  "questions": [
+    "離線素材是否納入搜尋？"
+  ],
+  "architecture": [
+    {
+      "title": "搜尋控制器",
+      "detail": "輸入停止 300 毫秒後查詢。請求攜帶遞增序號，只有最新序號可更新畫面。條件變更會清空舊游標和已選素材。"
+    },
+    {
+      "title": "授權索引",
+      "detail": "以工作區會員身分限制結果，再依最近更新時間遞減及代碼遞增排序。續頁沿用快照。搜尋結果不是加入集合的授權憑證。"
+    },
+    {
+      "title": "集合服務",
+      "detail": "在寫入前再檢查授權與集合編輯權。以集合和素材組合鍵排除重複，在回應中區分新加入和原已存在。"
+    },
+    {
+      "title": "預覽快取",
+      "detail": "依工作區及資產版本快取縮圖。登出、撤權或 410 立即清空該素材快取，仍保留原列表捲動位置。"
+    }
+  ],
+  "entities": [
+    {
+      "title": "Asset",
+      "detail": "以 workspaceId 加 assetId 識別。durationMs 為整數毫秒，靜態圖片為 null。已下架項目不再提供預覽位置。"
+    },
+    {
+      "title": "SearchCursor",
+      "detail": "伺服器產生的不透明字串，綁定查詢、排序、工作區、操作者及快照。首筆查詢後 10 分鐘失效。終頁為 null。"
+    },
+    {
+      "title": "CollectionItem",
+      "detail": "(collectionId, assetId) 唯一。保存加入者和授權版次，素材原內容不複製到集合。"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M0",
+      "title": "資料欄位",
+      "status": "done"
+    },
+    {
+      "id": "M1",
+      "title": "搜尋與續查",
+      "status": "active"
+    },
+    {
+      "id": "M2",
+      "title": "例外與重試",
+      "status": "planned"
+    }
+  ],
+  "screens": [
+    {
+      "id": "UI-01",
+      "title": "素材檢索",
+      "detail": "桌機並排篩選與結果。手機以抽屜修改條件，關閉後回到搜尋按鈕。",
+      "regions": [
+        "關鍵詞 · 海面",
+        "繼續載入 · 24 筆",
+        "授權狀態",
+        "查無相符素材"
+      ]
+    },
+    {
+      "id": "UI-02",
+      "title": "預覽與加入集合",
+      "detail": "關閉預覽後回到選取列。只有可使用的素材才出現加入按鈕。",
+      "regions": [
+        "工作區與集合",
+        "載入狀態",
+        "游標失效",
+        "限制與重試"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "FL-01",
+      "title": "搜尋、續頁與加入集合",
+      "diagram": [
+        [
+          "尚未搜尋",
+          "載入中",
+          "結果清單",
+          "可預覽"
+        ],
+        [
+          "調整條件",
+          "等待重試",
+          "已下架",
+          "已加入"
+        ]
+      ],
+      "steps": [
+        {
+          "from": "尚未搜尋",
+          "event": "送出條件",
+          "to": "載入中",
+          "actor": "剪輯師",
+          "guard": "文字及類型合法",
+          "effect": "建立查詢序號。",
+          "requirements": [
+            "FR-01"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "載入中",
+          "event": "找到資料",
+          "to": "結果清單",
+          "actor": "搜尋服務",
+          "guard": "屬於最新序號",
+          "effect": "合併同 ID，保存 next。",
+          "requirements": [
+            "FR-02",
+            "FR-06"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "載入中",
+          "event": "沒有結果",
+          "to": "調整條件",
+          "actor": "搜尋服務",
+          "guard": "首批為空",
+          "effect": "顯示清除條件入口。",
+          "requirements": [
+            "FR-04"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "調整條件",
+          "event": "重新搜尋",
+          "to": "載入中",
+          "actor": "剪輯師",
+          "guard": "已更改條件",
+          "effect": "移除無效游標。",
+          "requirements": [
+            "FR-01"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "結果清單",
+          "event": "繼續載入",
+          "to": "載入中",
+          "actor": "剪輯師",
+          "guard": "仍有下一頁",
+          "effect": "保留目前清單與位置。",
+          "requirements": [
+            "FR-02"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "載入中",
+          "event": "逾時或限制",
+          "to": "等待重試",
+          "actor": "搜尋服務",
+          "guard": "連線失敗或 429",
+          "effect": "保留原查詢，不清空成功頁。",
+          "requirements": [
+            "FR-08"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "等待重試",
+          "event": "重新載入",
+          "to": "載入中",
+          "actor": "剪輯師",
+          "guard": "倒數完成或更換快照",
+          "effect": "重送未完成頁或從頭取回。",
+          "requirements": [
+            "FR-07",
+            "FR-08"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "結果清單",
+          "event": "查看授權",
+          "to": "可預覽",
+          "actor": "剪輯師",
+          "guard": "素材狀態允許",
+          "effect": "讀取預覽和授權版次。",
+          "requirements": [
+            "FR-03"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "結果清單",
+          "event": "已撤權",
+          "to": "已下架",
+          "actor": "授權服務",
+          "guard": "詳情回應 410",
+          "effect": "回收快取，停用預覽。",
+          "requirements": [
+            "FR-03"
+          ],
+          "api": "API-02",
+          "error": "ASSET_WITHDRAWN"
+        },
+        {
+          "from": "可預覽",
+          "event": "加入集合",
+          "to": "已加入",
+          "actor": "剪輯師",
+          "guard": "提交時再次授權成功",
+          "effect": "原有項目不重複增加。",
+          "requirements": [
+            "FR-05"
+          ],
+          "api": "API-03"
+        },
+        {
+          "from": "可預覽",
+          "event": "授權變更",
+          "to": "已下架",
+          "actor": "集合服務",
+          "guard": "送出後發現撤權",
+          "effect": "停止寫入，保留可讀清單。",
+          "requirements": [
+            "FR-03",
+            "FR-05"
+          ],
+          "api": "API-03",
+          "error": "ASSET_WITHDRAWN"
+        }
+      ],
+      "sequence": {
+        "title": "清單可見，匯入前素材被撤回",
+        "actors": [
+          "剪輯師",
+          "搜尋介面",
+          "素材服務",
+          "集合服務"
+        ],
+        "messages": [
+          {
+            "from": "剪輯師",
+            "to": "搜尋介面",
+            "label": "查詢海面影片",
+            "kind": "call"
+          },
+          {
+            "from": "搜尋介面",
+            "to": "素材服務",
+            "label": "文字、類型與頁長",
+            "kind": "call",
+            "api": "API-01"
+          },
+          {
+            "from": "素材服務",
+            "to": "搜尋介面",
+            "label": "回傳 A17 和游標 P2",
+            "kind": "reply",
+            "api": "API-01"
+          },
+          {
+            "from": "搜尋介面",
+            "to": "素材服務",
+            "label": "讀取 A17 授權",
+            "kind": "call",
+            "api": "API-02"
+          },
+          {
+            "from": "素材服務",
+            "to": "搜尋介面",
+            "label": "可預覽，版次 12",
+            "kind": "reply",
+            "api": "API-02"
+          },
+          {
+            "from": "剪輯師",
+            "to": "搜尋介面",
+            "label": "加入 C9",
+            "kind": "call"
+          },
+          {
+            "from": "搜尋介面",
+            "to": "集合服務",
+            "label": "要求新增 A17",
+            "kind": "call",
+            "api": "API-03"
+          },
+          {
+            "from": "集合服務",
+            "to": "素材服務",
+            "label": "重讀最新授權",
+            "kind": "call"
+          },
+          {
+            "from": "素材服務",
+            "to": "集合服務",
+            "label": "素材已下架",
+            "kind": "exception"
+          },
+          {
+            "from": "集合服務",
+            "to": "搜尋介面",
+            "label": "410，取消新增",
+            "kind": "exception",
+            "api": "API-03",
+            "error": "ASSET_WITHDRAWN"
+          },
+          {
+            "from": "搜尋介面",
+            "to": "剪輯師",
+            "label": "保留列表，停用該項",
+            "kind": "reply"
+          }
+        ]
+      },
+      "process": [
+        {
+          "id": "P01",
+          "actor": "剪輯師",
+          "title": "輸入搜尋條件",
+          "detail": "保留關鍵字與工作區，切換類型後清除上一個游標。",
+          "refs": [
+            "AC-01"
+          ]
+        },
+        {
+          "id": "P02",
+          "actor": "搜尋服務",
+          "title": "取得素材頁",
+          "detail": "同一工作區只接受最新查詢序號。空清單和暫時故障要分開處理。",
+          "refs": [
+            "AC-04",
+            "AC-06"
+          ]
+        },
+        {
+          "id": "P03",
+          "actor": "介面",
+          "title": "游標有效？",
+          "detail": "續查代碼必須屬於目前條件和有效快照。",
+          "refs": [
+            "AC-07"
+          ],
+          "branch": {
+            "id": "B03",
+            "actor": "剪輯師",
+            "title": "重查第一頁",
+            "detail": "先保留現有清單和位置。確認重新搜尋後移除舊游標。",
+            "pass": "有效",
+            "fail": "過期",
+            "refs": [
+              "AC-07"
+            ],
+            "returnTo": "P02"
+          }
+        },
+        {
+          "id": "P04",
+          "actor": "介面",
+          "title": "配額足夠？",
+          "detail": "被限流時沿用同一筆查詢，不搶先重送。",
+          "refs": [
+            "AC-08"
+          ],
+          "branch": {
+            "id": "B04",
+            "actor": "介面",
+            "title": "等待重試",
+            "detail": "根據 Retry-After 顯示剩餘時間，到期後才開放再查。",
+            "pass": "足夠",
+            "fail": "限流",
+            "refs": [
+              "AC-08"
+            ],
+            "returnTo": "P02"
+          }
+        },
+        {
+          "id": "P05",
+          "actor": "剪輯師",
+          "title": "挑選素材",
+          "detail": "合併每頁資料並依素材代號去重。沒有下一頁就停止自動載入。",
+          "refs": [
+            "AC-02",
+            "AC-09"
+          ]
+        },
+        {
+          "id": "P06",
+          "actor": "授權服務",
+          "title": "允許預覽？",
+          "detail": "打開縮圖前重查目前授權。",
+          "refs": [
+            "AC-03"
+          ],
+          "branch": {
+            "id": "B06",
+            "actor": "介面",
+            "title": "移除預覽",
+            "detail": "隱藏縮圖與加入按鈕，保留查詢和清單位置。",
+            "pass": "允許",
+            "fail": "下架",
+            "refs": [
+              "AC-03"
+            ],
+            "returnTo": "P05"
+          }
+        },
+        {
+          "id": "P07",
+          "actor": "集合服務",
+          "title": "仍能加入？",
+          "detail": "即將寫入集合前再檢查一次，防止預覽後才撤銷授權。",
+          "refs": [
+            "AC-05",
+            "AC-10"
+          ],
+          "branch": {
+            "id": "B07",
+            "actor": "介面",
+            "title": "拒絕新增",
+            "detail": "明確說明素材已撤銷，集合及下載權不變。",
+            "pass": "可用",
+            "fail": "撤銷",
+            "refs": [
+              "AC-10"
+            ]
+          }
+        },
+        {
+          "id": "P08",
+          "actor": "剪輯師",
+          "title": "查看集合項目",
+          "detail": "依集合與素材 ID 核對唯一項目。重送只回放，不增加數量。",
+          "refs": [
+            "AC-05"
+          ]
+        }
+      ]
+    }
+  ],
+  "api": [
+    {
+      "id": "API-01",
+      "method": "GET",
+      "path": "/v1/assets",
+      "title": "按條件搜尋素材",
+      "contract": {
+        "auth": "bearer",
+        "access": "工作區會員，具備素材檢視權",
+        "retry": "快照有效時沿用游標。遇到 429 等待 Retry-After，過期時由使用者重頭查詢。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "rule": "去除頭尾空白後 1–80 字，以 UTF-8 編碼。",
+            "example": "海面",
+            "in": "query"
+          },
+          {
+            "name": "type",
+            "required": false,
+            "type": "string",
+            "rule": "素材種類，省略時查全部。",
+            "example": "video",
+            "in": "query",
+            "options": [
+              "video",
+              "image",
+              "audio"
+            ]
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "type": "integer",
+            "rule": "每頁筆數，預設 24。",
+            "example": 24,
+            "in": "query",
+            "min": 1,
+            "max": 60
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "type": "string",
+            "rule": "續查代碼。第一次查詢必須省略。",
+            "example": "P2",
+            "in": "query"
+          }
+        ],
+        "returns": [
+          {
+            "name": "items",
+            "type": "array",
+            "required": true,
+            "rule": "依更新時間遞減，時間相同時用 ID 排序。",
+            "fields": [
+              {
+                "name": "id",
+                "required": true,
+                "type": "string",
+                "rule": "同工作區內穩定識別碼。",
+                "example": "A17"
+              },
+              {
+                "name": "title",
+                "required": true,
+                "type": "string",
+                "rule": "素材顯示名稱。",
+                "example": "潮線 / 03"
+              },
+              {
+                "name": "durationMs",
+                "required": true,
+                "type": "integer",
+                "rule": "毫秒，靜態圖為 null。",
+                "example": 12000,
+                "nullable": true,
+                "min": 0
+              }
+            ]
+          },
+          {
+            "name": "next",
+            "required": true,
+            "type": "string",
+            "rule": "後續游標，最後一頁為 null。",
+            "example": "P3",
+            "nullable": true
+          }
+        ],
+        "failures": [
+          {
+            "status": 400,
+            "code": "BAD_FILTER",
+            "when": "類型不支援或頁長超界",
+            "recover": "指向錯誤欄位，保留其他條件。"
+          },
+          {
+            "status": 410,
+            "code": "CURSOR_EXPIRED",
+            "when": "游標快照已失效",
+            "recover": "保留既有清單，讓使用者重新搜尋。"
+          },
+          {
+            "status": 429,
+            "code": "RATE_LIMIT",
+            "when": "工作區查詢過於頻繁",
+            "recover": "依 Retry-After 秒數停用續查。"
+          },
+          {
+            "status": 503,
+            "code": "INDEX_BUSY",
+            "when": "索引暫時不可讀",
+            "recover": "保留結果和當前游標，提供手動重試。"
+          },
+          {
+            "status": 403,
+            "code": "SEARCH_DENIED",
+            "when": "工作區檢視權已撤回",
+            "recover": "清除已載入的結果、選取與縮圖，回到工作區選單。"
+          },
+          {
+            "status": 401,
+            "code": "SIGN_IN_REQUIRED",
+            "when": "缺少有效登入憑證",
+            "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+          }
+        ],
+        "requirements": [
+          "FR-01",
+          "FR-02",
+          "FR-04",
+          "FR-06",
+          "FR-07",
+          "FR-08"
+        ]
+      }
+    },
+    {
+      "id": "API-02",
+      "method": "GET",
+      "path": "/v1/assets/{id}",
+      "title": "查核最新授權與預覽",
+      "contract": {
+        "auth": "bearer",
+        "access": "當前工作區可讀該素材的成員",
+        "retry": "預覽逾時可重新讀取。遇到 410 不使用舊快取。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "rule": "清單回傳的素材 ID。",
+            "example": "A17",
+            "in": "path"
+          }
+        ],
+        "returns": [
+          {
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "rule": "回應必須等於選中 ID。",
+            "example": "A17"
+          },
+          {
+            "name": "rights",
+            "required": true,
+            "type": "string",
+            "rule": "目前授權。",
+            "example": "cleared",
+            "options": [
+              "cleared",
+              "preview_only"
+            ]
+          },
+          {
+            "name": "revision",
+            "required": true,
+            "type": "integer",
+            "rule": "授權版次。",
+            "example": 12,
+            "min": 1
+          },
+          {
+            "name": "preview",
+            "required": true,
+            "type": "string",
+            "rule": "只提供縮圖，未就緒時為 null。",
+            "example": "/media/A17/poster",
+            "nullable": true
+          }
+        ],
+        "failures": [
+          {
+            "status": 403,
+            "code": "PRIVATE_ASSET",
+            "when": "素材不在可讀範圍",
+            "recover": "切換至可存取的素材，清除快取。"
+          },
+          {
+            "status": 410,
+            "code": "ASSET_WITHDRAWN",
+            "when": "發布者已下架",
+            "recover": "停用匯入與預覽，保留清單位置。"
+          },
+          {
+            "status": 401,
+            "code": "SIGN_IN_REQUIRED",
+            "when": "缺少有效登入憑證",
+            "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+          }
+        ],
+        "requirements": [
+          "FR-03",
+          "FR-06"
+        ]
+      }
+    },
+    {
+      "id": "API-03",
+      "method": "POST",
+      "path": "/v1/collections/{id}/items",
+      "title": "將素材加入集合",
+      "contract": {
+        "auth": "bearer",
+        "access": "集合編輯者，同時具備素材使用權",
+        "retry": "重試沿用原鍵。若另一使用者已加入則讀回既有項目。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "rule": "可編輯集合。",
+            "example": "C9",
+            "in": "path"
+          },
+          {
+            "name": "Idempotency-Key",
+            "required": true,
+            "type": "string",
+            "rule": "本次操作唯一。原路徑、同一帳號和相同內容可在 24 小時內重送，沿用第一次成功結果。",
+            "example": "C9-A17-12",
+            "in": "header"
+          },
+          {
+            "name": "assetId",
+            "required": true,
+            "type": "string",
+            "rule": "已選取的素材代碼。",
+            "example": "A17",
+            "in": "body"
+          },
+          {
+            "name": "rightsRevision",
+            "required": true,
+            "type": "integer",
+            "rule": "詳情回傳的授權版次。",
+            "example": 12,
+            "in": "body",
+            "min": 1
+          }
+        ],
+        "returns": [
+          {
+            "name": "itemId",
+            "required": true,
+            "type": "string",
+            "rule": "集合成員的唯一識別碼。",
+            "example": "CI-17"
+          },
+          {
+            "name": "added",
+            "required": true,
+            "type": "boolean",
+            "rule": "本次建立為 true，已有成員為 false。",
+            "example": true
+          },
+          {
+            "name": "size",
+            "required": true,
+            "type": "integer",
+            "rule": "本次操作後的集合筆數。",
+            "example": 6,
+            "min": 0
+          }
+        ],
+        "failures": [
+          {
+            "status": 403,
+            "code": "COLLECTION_READ_ONLY",
+            "when": "沒有集合編輯權",
+            "recover": "保留預覽，解除忙碌狀態。"
+          },
+          {
+            "status": 409,
+            "code": "RIGHTS_CHANGED",
+            "when": "授權更新，仍可查看",
+            "recover": "重讀素材後再確認。"
+          },
+          {
+            "status": 410,
+            "code": "ASSET_WITHDRAWN",
+            "when": "素材已撤回",
+            "recover": "取消新增並標記不可用。"
+          },
+          {
+            "status": 409,
+            "code": "KEY_REUSED",
+            "when": "使用同一鍵送出不同內容",
+            "recover": "先查原結果。若確實要新增一筆操作，重新確認並換鍵。"
+          },
+          {
+            "status": 401,
+            "code": "SIGN_IN_REQUIRED",
+            "when": "缺少有效登入憑證",
+            "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+          }
+        ],
+        "requirements": [
+          "FR-03",
+          "FR-05"
+        ]
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FR-01",
+      "title": "搜尋條件",
+      "priority": "P0",
+      "rule": "移除前後空白，保留字詞間隔。類型或文字改變後遞增查詢序號，清除游標並從第一頁查起。",
+      "basis": "使用不同條件會改變排序及結果集合。",
+      "screen": "UI-01",
+      "region": 1,
+      "milestone": "M0"
+    },
+    {
+      "id": "FR-02",
+      "title": "分頁去重",
+      "priority": "P0",
+      "rule": "只有 next 非空時顯示下一頁。依素材 ID 去重，重覆出現時更新既有列，已顯示的次序不變。",
+      "basis": "讀取期間素材可能更新。",
+      "screen": "UI-01",
+      "region": 2,
+      "milestone": "M1"
+    },
+    {
+      "id": "FR-03",
+      "title": "授權失效",
+      "priority": "P0",
+      "rule": "詳情或加入時收到 410，立即移除可用預覽並停用匯入。保留原標題、查詢和捲動位置。",
+      "basis": "搜尋時的權限不能保證寫入時仍有效。",
+      "screen": "UI-01",
+      "region": 3,
+      "milestone": "M1"
+    },
+    {
+      "id": "FR-04",
+      "title": "零筆與故障",
+      "priority": "P1",
+      "rule": "成功且 items 為空時提供清除條件。錯誤時提供重試，不顯示「查無資料」。",
+      "basis": "查無資料與服務不可達需採不同動作。",
+      "screen": "UI-01",
+      "region": 4,
+      "milestone": "M1"
+    },
+    {
+      "id": "FR-05",
+      "title": "不重複加入",
+      "priority": "P0",
+      "rule": "加入集合前重驗權限。相同素材已存在時回傳原項目的識別碼，集合總數不得再加一。",
+      "basis": "多人可同時編輯同一集合。",
+      "screen": "UI-02",
+      "region": 1,
+      "milestone": "M2"
+    },
+    {
+      "id": "FR-06",
+      "title": "舊回應隔離",
+      "priority": "P0",
+      "rule": "只接受最新查詢的結果、錯誤及載入結束事件。回應跨工作區一律捨棄。",
+      "basis": "取消請求仍可能收到先前在途資料。",
+      "screen": "UI-02",
+      "region": 2,
+      "milestone": "M2"
+    },
+    {
+      "id": "FR-07",
+      "title": "游標失效",
+      "priority": "P1",
+      "rule": "快照建立滿 10 分鐘後續查須顯示重新搜尋。保留條件與可讀結果，使用者確認後才用新快照取代。",
+      "basis": "新舊快照不可直接合併。",
+      "screen": "UI-02",
+      "region": 3,
+      "milestone": "M2"
+    },
+    {
+      "id": "FR-08",
+      "title": "限制重試",
+      "priority": "P1",
+      "rule": "收到 429，依 Retry-After 秒數停用載入，倒數結束後恢復按鈕。網路失敗時沿用未提交的游標。",
+      "basis": "防止同一頁被自動反覆請求。",
+      "screen": "UI-02",
+      "region": 4,
+      "milestone": "M2"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC-01",
+      "requirements": [
+        "FR-01"
+      ],
+      "given": "已在海面影片的第二頁。",
+      "when": "切換成照片。",
+      "then": "第一筆照片查詢沒有 cursor，保留海面，舊影片選取已清空。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-02",
+      "requirements": [
+        "FR-02"
+      ],
+      "given": "前頁 A17、A18，後頁 A18、A19。",
+      "when": "載入下一頁。",
+      "then": "依序為 A17、A18、A19，A18 只有一列。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-03",
+      "requirements": [
+        "FR-03"
+      ],
+      "given": "A17 在搜尋成功後下架。",
+      "when": "開啟預覽，服務回傳 410。",
+      "then": "移除縮圖與加入按鈕，保留原查詢和捲動位置。",
+      "api": "API-02",
+      "error": "ASSET_WITHDRAWN"
+    },
+    {
+      "id": "AC-04",
+      "requirements": [
+        "FR-04"
+      ],
+      "given": "關鍵詞為不存在的素材。",
+      "when": "分別模擬 200 空清單和 503。",
+      "then": "前者顯示清除條件，後者顯示重試，兩種文案互斥。",
+      "api": "API-01",
+      "error": "INDEX_BUSY"
+    },
+    {
+      "id": "AC-05",
+      "requirements": [
+        "FR-05"
+      ],
+      "given": "C9 已包含 A17。",
+      "when": "兩位編輯再次加入 A17。",
+      "then": "都讀到同一個項目，added 為 false，集合總量不變。",
+      "api": "API-03"
+    },
+    {
+      "id": "AC-06",
+      "requirements": [
+        "FR-06"
+      ],
+      "given": "先查海面再查森林，第二筆先回來。",
+      "when": "讓第一筆最後才回傳。",
+      "then": "結果仍是森林，舊回應無法清空或重排清單。",
+      "api": "API-01",
+      "quality": {
+        "metric": "結果與查詢相符",
+        "procedure": "連續輸入兩組關鍵字，固定第二筆先成功。讓第一筆晚到 1 秒，分別回傳成功、空集合與故障。",
+        "target": "三輪皆只顯示第二組結果，舊回應造成的閃回、載入狀態切換或錯誤訊息均為 0 次。"
+      }
+    },
+    {
+      "id": "AC-07",
+      "requirements": [
+        "FR-07"
+      ],
+      "given": "初次搜尋已過 600 秒，仍保留 P2。",
+      "when": "續查再點重新搜尋。",
+      "then": "先出現游標失效提示。重查移除 P2，第一頁成功後才替換畫面。",
+      "api": "API-01",
+      "error": "CURSOR_EXPIRED"
+    },
+    {
+      "id": "AC-08",
+      "requirements": [
+        "FR-08"
+      ],
+      "given": "P2 尚未完成，服務要求等 15 秒。",
+      "when": "第 14 秒與第 15 秒分別嘗試。",
+      "then": "前者無請求，後者可沿用 P2 發出一次。",
+      "api": "API-01",
+      "error": "RATE_LIMIT",
+      "quality": {
+        "metric": "限流恢復",
+        "procedure": "以 Retry-After 為 15 秒的 429 回應啟動計時，於第 14 秒與第 15 秒各點一次。檢查實際請求時間和游標。",
+        "target": "到期前送出 0 次。到期後僅允許當次點擊送出 1 次，仍查 P2。"
+      }
+    },
+    {
+      "id": "AC-09",
+      "requirements": [
+        "FR-02"
+      ],
+      "given": "伺服器回覆 next 為 null。",
+      "when": "捲到清單底部。",
+      "then": "不再自動送出查詢，鍵盤能到達結果末端提示。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-10",
+      "requirements": [
+        "FR-03",
+        "FR-05"
+      ],
+      "given": "預覽顯示 cleared，提交前授權被撤銷。",
+      "when": "把素材加到 C9。",
+      "then": "顯示授權已撤銷，集合不新增，也不提供下載。",
+      "api": "API-03",
+      "error": "ASSET_WITHDRAWN"
+    }
+  ],
+  "changes": [
+    {
+      "version": "0.4.0",
+      "note": "補上分支流程與「素材授權異動的接收契約」，串聯控制點、例外及對應驗收。"
+    },
+    {
+      "version": "0.3.0",
+      "note": "統一片長單位為毫秒。增加快照失效、最後一頁、撤權、請求競速與集合去重契約。"
+    },
+    {
+      "version": "0.2.0",
+      "note": "加入游標失效與下架回應。"
+    },
+    {
+      "version": "0.1.0",
+      "note": "整理「素材檢索」的使用情境與範圍。"
+    }
+  ],
+  "owner": "剪輯平台 · 素材服務",
+  "writing": [
+    {
+      "id": "EVT-01",
+      "type": "event",
+      "title": "素材授權異動的接收契約",
+      "intent": "搜尋工作區收到異動後清除失效的預覽。實際預覽和寫入仍須向授權服務確認。事件只提示重讀，不能授予權限。",
+      "refs": [
+        "AC-03",
+        "AC-05",
+        "AC-06",
+        "AC-10"
+      ],
+      "channel": "media.rights.v1",
+      "name": "RightsChanged",
+      "action": "receive",
+      "correlation": "assetId",
+      "fields": [
+        {
+          "name": "eventId",
+          "type": "string",
+          "required": true,
+          "rule": "來源產生的唯一投遞身分，重送不得更換。",
+          "example": "evt-18"
+        },
+        {
+          "name": "assetId",
+          "type": "string",
+          "required": true,
+          "rule": "與查詢列及預覽 API 的 id 對齊。",
+          "example": "A17"
+        },
+        {
+          "name": "revision",
+          "type": "integer",
+          "required": true,
+          "rule": "同一素材遞增的權限版次。",
+          "example": 13,
+          "min": 1
+        },
+        {
+          "name": "state",
+          "type": "string",
+          "required": true,
+          "rule": "撤銷立即清除縮圖，恢復只允許重新查詢。",
+          "example": "withdrawn",
+          "options": [
+            "withdrawn",
+            "restored"
+          ]
+        },
+        {
+          "name": "observedAt",
+          "type": "string",
+          "required": true,
+          "rule": "由授權來源提供的 UTC 時間，排序仍以版次為準。",
+          "example": "2026-06-18T08:32:00Z"
+        }
+      ],
+      "retry": "先記錄工作區與事件代號，再確認收到。回查失敗於 2、10、60 秒各試一次，仍失敗即標為授權待核對，禁止下載。",
+      "deliveries": [
+        {
+          "eventId": "evt-18",
+          "revision": 13,
+          "result": "套用",
+          "reason": "本機為第 12 版，收到撤銷後移除 A17 縮圖並取消加入操作。",
+          "refs": [
+            "AC-03",
+            "AC-10"
+          ]
+        },
+        {
+          "eventId": "evt-18",
+          "revision": 13,
+          "result": "忽略重複",
+          "reason": "相同事件已確認，回覆收到，不重複宣告。",
+          "refs": [
+            "AC-03"
+          ]
+        },
+        {
+          "eventId": "evt-17",
+          "revision": 12,
+          "result": "忽略晚到",
+          "reason": "舊版可預覽不能蓋掉最新撤銷。",
+          "refs": [
+            "AC-03",
+            "AC-06"
+          ]
+        },
+        {
+          "eventId": "evt-21",
+          "revision": 16,
+          "result": "回查快照",
+          "reason": "中間兩版未收到，先停用預覽，再讀回授權。",
+          "refs": [
+            "AC-03",
+            "AC-10"
+          ]
+        }
+      ]
+    }
+  ]
+}

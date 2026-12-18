@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="dark" data-layout="SP-12">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>映格 · 轉碼事件接收 · 驗收追蹤</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>映格 · 轉碼事件接收</strong><small>v0.1.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="3"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1"><span class="num">05</span>操作流程</a><a href="api.html" data-size="3"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="10" aria-current="page"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="1"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-12">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-12</span><span class="crumb">映格 · 轉碼事件接收</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:EVT-01" title="轉碼進度的接收端契約">事件契約</a><a class="fast-link" href="workflows.html#FL-01-process">流程圖 ↗</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>驗收追蹤</h1><p class="lead">依需求、情境或結果篩選。展開條件可查看前提、操作、預期結果與測試依據。</p></header>
+<div class="stats" aria-label="規格統計"><div><b>8</b><span>功能需求</span></div>
+  <div class="filled"><b>0 / 10</b><span>已通過 / 適用條件</span></div>
+  <div class=""><b>0</b><span>驗收失敗</span></div>
+  <div><b>10</b><span>仍需驗證</span></div></div><section data-filter>
+  <div class="row"><h2>驗收條件</h2><span data-count role="status">共 10 筆</span></div>
+
+  <div class="toolbar"><input type="search" aria-label="搜尋驗收條件" placeholder="搜尋編號、操作或預期結果"><select aria-label="驗收狀態"><option value="">所有狀態</option><option value="pending">未執行</option><option value="passed">通過</option><option value="failed">失敗</option><option value="unverified">未驗證</option><option value="excluded">不適用</option><option value="stale">待重驗</option></select><button type="button" data-expand>展開全部</button></div>
+  <div class="matrix"><div class="cols" aria-hidden="true"><span>編號</span><span>操作</span><span>預期結果</span><span>需求</span><span>狀態</span></div><details id="AC-01" class="record" data-result="pending">
+      <summary><span class="id">AC-01</span><strong>原鍵原內容再送。</strong><span class="expect">仍為 J81，工作清單只有一項。</span><span class="links mono muted">FR-01</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-01">FR-01</a>　建立身分<a class="id" href="api.html#API-01">API-01</a></div><dl class="facts"><dt>前提</dt><dd>已受理 J81，但畫面尚未收到結果。</dd><dt>操作</dt><dd>原鍵原內容再送。</dd><dt>預期</dt><dd>仍為 J81，工作清單只有一項。</dd><dt>測試</dt><dd>尚未對應自動測試</dd></dl></div></details>
+<details id="AC-02" class="record" data-result="pending">
+      <summary><span class="id">AC-02</span><strong>收到 J81 的 63% 更新。</strong><span class="expect">J82 不變，游標仍在 84 秒。</span><span class="links mono muted">FR-02</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-02">FR-02</a>　分流更新<a class="id" href="api.html#API-02">API-02</a></div><dl class="facts"><dt>前提</dt><dd>J81 和 J82 同時執行，播放游標在 84 秒。</dd><dt>操作</dt><dd>收到 J81 的 63% 更新。</dd><dt>預期</dt><dd>J82 不變，游標仍在 84 秒。</dd><dt>測試</dt><dd>尚未對應自動測試</dd></dl></div></details>
+<details id="AC-03" class="record" data-result="pending">
+      <summary><span class="id">AC-03</span><strong>重放 E7 100 次。</strong><span class="expect">只保留一次狀態轉移，重複訊息可確認。</span><span class="links mono muted">FR-03</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-03">FR-03</a>　去重與順序<a class="id" href="api.html#API-02">API-02</a></div><dl class="facts"><dt>前提</dt><dd>第 7 版 E7 已保存。</dd><dt>操作</dt><dd>重放 E7 100 次。</dd><dt>預期</dt><dd>只保留一次狀態轉移，重複訊息可確認。</dd><dt>測試</dt><dd>尚未對應自動測試</dd><dt>品質指標</dt><dd>重放去重</dd><dt>量測方法</dt><dd>從第 6 版開始投遞 E7 一次，之後以相同事件重送 100 次。</dd><dt>通過門檻</dt><dd>應用狀態轉移恰 1 次。</dd></dl></div></details>
+<details id="AC-04" class="record" data-result="pending">
+      <summary><span class="id">AC-04</span><strong>收到第 6 版 E6。</strong><span class="expect">進度不倒退，記錄晚到。</span><span class="links mono muted">FR-03 · FR-08</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-08">FR-08</a>　去重與順序、終態不可逆<a class="id" href="api.html#API-02">API-02</a></div><dl class="facts"><dt>前提</dt><dd>目前是第 7 版。</dd><dt>操作</dt><dd>收到第 6 版 E6。</dd><dt>預期</dt><dd>進度不倒退，記錄晚到。</dd><dt>測試</dt><dd>尚未對應自動測試</dd></dl></div></details>
+<details id="AC-05" class="record" data-result="pending">
+      <summary><span class="id">AC-05</span><strong>先收到第 9 版完成事件。</strong><span class="expect">顯示核對中並取回快照，不先加入成品。</span><span class="links mono muted">FR-04</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-04">FR-04</a>　補讀缺口<a class="id" href="api.html#API-02">API-02</a></div><dl class="facts"><dt>前提</dt><dd>已確認第 7 版，第 8 版未送達。</dd><dt>操作</dt><dd>先收到第 9 版完成事件。</dd><dt>預期</dt><dd>顯示核對中並取回快照，不先加入成品。</dd><dt>測試</dt><dd>尚未對應自動測試</dd></dl></div></details>
+<details id="AC-06" class="record" data-result="pending">
+      <summary><span class="id">AC-06</span><strong>嘗試開啟輸出。</strong><span class="expect">成品入口停用，直到快照為 ready 且含 O81。</span><span class="links mono muted">FR-05</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-05">FR-05</a>　完成條件<a class="id" href="api.html#API-02">API-02</a></div><dl class="facts"><dt>前提</dt><dd>進度為 100%，狀態仍為 running。</dd><dt>操作</dt><dd>嘗試開啟輸出。</dd><dt>預期</dt><dd>成品入口停用，直到快照為 ready 且含 O81。</dd><dt>測試</dt><dd>尚未對應自動測試</dd></dl></div></details>
+<details id="AC-07" class="record" data-result="pending">
+      <summary><span class="id">AC-07</span><strong>以舊版本取消。</strong><span class="expect">顯示衝突後重讀，保留成品 O81。</span><span class="links mono muted">FR-05 · FR-06</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="requirements.html#FR-06">FR-06</a>　完成條件、取消競爭<a class="id problem-link" href="api.html#API-03-ALREADY_FINISHED">API-03 · ALREADY_FINISHED</a></div><dl class="facts"><dt>前提</dt><dd>使用者看到第 7 版，服務已完成至 9。</dd><dt>操作</dt><dd>以舊版本取消。</dd><dt>預期</dt><dd>顯示衝突後重讀，保留成品 O81。</dd><dt>測試</dt><dd>尚未對應自動測試</dd></dl></div></details>
+<details id="AC-08" class="record" data-result="pending">
+      <summary><span class="id">AC-08</span><strong>晚到的第 7 版再宣告工作中。</strong><span class="expect">仍為已取消，沒有輸出入口。</span><span class="links mono muted">FR-06 · FR-08</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-06">FR-06</a> <a class="id" href="requirements.html#FR-08">FR-08</a>　取消競爭、終態不可逆<a class="id" href="api.html#API-03">API-03</a></div><dl class="facts"><dt>前提</dt><dd>已完成取消且版次為 8。</dd><dt>操作</dt><dd>晚到的第 7 版再宣告工作中。</dd><dt>預期</dt><dd>仍為已取消，沒有輸出入口。</dd><dt>測試</dt><dd>尚未對應自動測試</dd></dl></div></details>
+<details id="AC-09" class="record" data-result="pending">
+      <summary><span class="id">AC-09</span><strong>從首次失敗開始推進假時鐘。</strong><span class="expect">累計 1、6、36 秒各重試一次，之後只提供手動重讀。</span><span class="links mono muted">FR-04 · FR-07</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-07">FR-07</a>　補讀缺口、復原上限<a class="id problem-link" href="api.html#API-02-SNAPSHOT_BUSY">API-02 · SNAPSHOT_BUSY</a></div><dl class="facts"><dt>前提</dt><dd>快照服務連續回覆 503。</dd><dt>操作</dt><dd>從首次失敗開始推進假時鐘。</dd><dt>預期</dt><dd>累計 1、6、36 秒各重試一次，之後只提供手動重讀。</dd><dt>測試</dt><dd>尚未對應自動測試</dd><dt>品質指標</dt><dd>自動重讀上限</dd><dt>量測方法</dt><dd>固定失敗回應，觀察 60 秒內快照請求次數。</dd><dt>通過門檻</dt><dd>共 4 次含首次，不產生新工作。</dd></dl></div></details>
+<details id="AC-10" class="record" data-result="pending">
+      <summary><span class="id">AC-10</span><strong>重新整理並收到同一完成通知。</strong><span class="expect">僅顯示一份 O81 和一條工作歷史。</span><span class="links mono muted">FR-05 · FR-08</span><span class="badge pending">未執行</span></summary>
+      <div class="body"><div class="chips"><a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="requirements.html#FR-08">FR-08</a>　完成條件、終態不可逆<a class="id" href="api.html#API-02">API-02</a></div><dl class="facts"><dt>前提</dt><dd>快照已確認成品 O81。</dd><dt>操作</dt><dd>重新整理並收到同一完成通知。</dd><dt>預期</dt><dd>僅顯示一份 O81 和一條工作歷史。</dd><dt>測試</dt><dd>尚未對應自動測試</dd></dl></div></details></div>
+  <p class="empty" hidden>沒有符合的條件。<button type="button" data-clear>清除篩選</button></p>
+  </section>
+<footer class="tail row"><span class="meta">媒體平台組　·　映格 · 轉碼事件接收　v0.1.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

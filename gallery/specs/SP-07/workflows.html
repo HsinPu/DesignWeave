@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light" data-layout="SP-07">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>港灣機房 · 告警值班台 · 操作流程</title>
+<link rel="stylesheet" href="../spec-41990c5a90601c8e.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>港灣機房 · 告警值班台</strong><small>v0.4.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="10"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="4"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="3"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1" aria-current="page"><span class="num">05</span>操作流程</a><a href="api.html" data-size="4"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="12"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="4"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-07">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-07</span><span class="crumb">港灣機房 · 告警值班台</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:SLO-01" title="通知已讀，主機仍在警告">維運手冊</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>操作流程</h1><p class="lead">流程圖看決策與退回路徑，狀態圖演練事件，時序圖追蹤服務呼叫。</p></header>
+<article class="panel flow-board" data-flow id="FL-01"><div class="row">
+      <div class="inline"><span class="id">FL-01</span><h2>事件確認與跨班交接</h2></div><div class="switch no-print" role="group" aria-label="切換圖表">
+      <button type="button" data-mode="process" aria-pressed="true" id="FL-01-process">流程圖</button><button type="button" data-mode="map" aria-pressed="false" id="FL-01-map">狀態圖</button><button type="button" data-mode="sequence" aria-pressed="false" id="FL-01-sequence">時序圖</button></div></div>
+      <div data-mode-panel="process"><div data-procedure class="process">
+    <div class="pc-board"><figure>
+      <figcaption><b>12 個節點</b><span>◇ 判斷</span><span>┄ 返回</span>
+      <button type="button" data-svg class="no-print">下載 SVG</button></figcaption>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 545 758" role="group" class="process-chart pc-wide" aria-label="事件確認與跨班交接 作業流程圖">
+    <title>事件確認與跨班交接</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M134 53V73"/><polygon transform="translate(134 78)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M134 126V146"/><polygon transform="translate(134 151)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M134 237V257"/><polygon transform="translate(134 262)" points="0,0 -5,-8 5,-8"/>
+      <text x="143" y="253">一致</text></g><g class="pc-edge across" data-pair="P03 B03">
+      <path d="M253 195H310"/><polygon transform="translate(315 195)" points="0,0 -8,-5 -8,5"/>
+      <text x="284" y="187">已更新</text></g><g class="pc-edge loop" data-pair="B03 P02">
+      <path d="M515 195H528V103H240"/><polygon transform="translate(235 103)" points="0,0 8,-5 8,5"/>
+      <text x="416" y="98">返回 P02</text></g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M134 310V330"/><polygon transform="translate(134 335)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M134 421V441"/><polygon transform="translate(134 446)" points="0,0 -5,-8 5,-8"/>
+      <text x="143" y="437">允許</text></g><g class="pc-edge across" data-pair="P05 B05">
+      <path d="M253 379H310"/><polygon transform="translate(315 379)" points="0,0 -8,-5 -8,5"/>
+      <text x="284" y="371">唯讀</text></g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M134 494V514"/><polygon transform="translate(134 519)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P07 P08">
+      <path d="M134 605V625"/><polygon transform="translate(134 630)" points="0,0 -5,-8 5,-8"/>
+      <text x="143" y="621">相同</text></g><g class="pc-edge across" data-pair="P07 B07">
+      <path d="M253 563H310"/><polygon transform="translate(315 563)" points="0,0 -8,-5 -8,5"/>
+      <text x="284" y="555">衝突</text></g><g class="pc-edge loop" data-pair="B07 P06">
+      <path d="M515 563H537V471H240"/><polygon transform="translate(235 471)" points="0,0 8,-5 8,5"/>
+      <text x="416" y="466">返回 P06</text></g><g class="pc-edge" data-pair="P08 P09">
+      <path d="M134 678V698"/><polygon transform="translate(134 703)" points="0,0 -5,-8 5,-8"/>
+      </g><a href="#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 值班員 · 選取異常主機" class="pc-node terminus">
+      <title>P01 · 值班員 · 選取異常主機</title><g transform="translate(134 30)"><rect x="-99" y="-23" width="198" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 值班員</text><text y="12">選取異常主機</text></g></a><a href="#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 值班員 · 核對事件快照" class="pc-node task">
+      <title>P02 · 值班員 · 核對事件快照</title><g transform="translate(134 103)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P02 · 值班員</text><text y="12">核對事件快照</text></g></a><a href="#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 通知服務 · 樣本仍一致？" class="pc-node fork">
+      <title>P03 · 通知服務 · 樣本仍一致？</title><g transform="translate(134 195)"><path d="M0 -42 L119 0 0 42 -119 0Z"/>
+      <text y="-6" class="pc-meta">P03 · 通知服務</text><text y="12">樣本仍一致？</text></g></a><a href="#FL-01-node-B03" data-pick-node="B03" aria-label="B03 · 值班員 · 重讀樣本" class="pc-node exception">
+      <title>B03 · 值班員 · 重讀樣本</title><g transform="translate(416 195)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B03 · 值班員</text><text y="12">重讀樣本</text></g></a><a href="#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 值班員 · 確認一筆通知" class="pc-node task">
+      <title>P04 · 值班員 · 確認一筆通知</title><g transform="translate(134 287)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P04 · 值班員</text><text y="12">確認一筆通知</text></g></a><a href="#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 交班服務 · 允許改派？" class="pc-node fork">
+      <title>P05 · 交班服務 · 允許改派？</title><g transform="translate(134 379)"><path d="M0 -42 L119 0 0 42 -119 0Z"/>
+      <text y="-6" class="pc-meta">P05 · 交班服務</text><text y="12">允許改派？</text></g></a><a href="#FL-01-node-B05" data-pick-node="B05" aria-label="B05 · 觀察者 · 保留原指派" class="pc-node exception">
+      <title>B05 · 觀察者 · 保留原指派</title><g transform="translate(416 379)"><rect x="-99" y="-23" width="198" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B05 · 觀察者</text><text y="12">保留原指派</text></g></a><a href="#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 值班員 · 確認接班人" class="pc-node task">
+      <title>P06 · 值班員 · 確認接班人</title><g transform="translate(134 471)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P06 · 值班員</text><text y="12">確認接班人</text></g></a><a href="#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 交班服務 · 負責人未變？" class="pc-node fork">
+      <title>P07 · 交班服務 · 負責人未變？</title><g transform="translate(134 563)"><path d="M0 -42 L119 0 0 42 -119 0Z"/>
+      <text y="-6" class="pc-meta">P07 · 交班服務</text><text y="12">負責人未變？</text></g></a><a href="#FL-01-node-B07" data-pick-node="B07" aria-label="B07 · 值班員 · 對照交班草稿" class="pc-node exception">
+      <title>B07 · 值班員 · 對照交班草稿</title><g transform="translate(416 563)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B07 · 值班員</text><text y="12">對照交班草稿</text></g></a><a href="#FL-01-node-P08" data-pick-node="P08" aria-label="P08 · 交班服務 · 寫入交班單" class="pc-node task">
+      <title>P08 · 交班服務 · 寫入交班單</title><g transform="translate(134 655)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P08 · 交班服務</text><text y="12">寫入交班單</text></g></a><a href="#FL-01-node-P09" data-pick-node="P09" aria-label="P09 · 接班人 · 讀回交班快照" class="pc-node terminus">
+      <title>P09 · 接班人 · 讀回交班快照</title><g transform="translate(134 728)"><rect x="-99" y="-23" width="198" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P09 · 接班人</text><text y="12">讀回交班快照</text></g></a></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 790" role="group" class="process-chart pc-small" aria-label="事件確認與跨班交接 作業流程圖">
+    <title>事件確認與跨班交接</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M79 53V77"/><polygon transform="translate(79 82)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M79 130V154"/><polygon transform="translate(79 159)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M79 245V269"/><polygon transform="translate(79 274)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="261">一致</text></g><g class="pc-edge across" data-pair="P03 B03">
+      <path d="M155 203H197"/><polygon transform="translate(202 203)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="195">已更新</text></g><g class="pc-edge loop" data-pair="B03 P02">
+      <path d="M334 203H347V107H151"/><polygon transform="translate(146 107)" points="0,0 8,-5 8,5"/>
+      <text x="269" y="102">返回 P02</text></g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M79 322V346"/><polygon transform="translate(79 351)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M79 437V461"/><polygon transform="translate(79 466)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="453">允許</text></g><g class="pc-edge across" data-pair="P05 B05">
+      <path d="M155 395H197"/><polygon transform="translate(202 395)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="387">唯讀</text></g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M79 514V538"/><polygon transform="translate(79 543)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P07 P08">
+      <path d="M79 629V653"/><polygon transform="translate(79 658)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="645">相同</text></g><g class="pc-edge across" data-pair="P07 B07">
+      <path d="M155 587H197"/><polygon transform="translate(202 587)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="579">衝突</text></g><g class="pc-edge loop" data-pair="B07 P06">
+      <path d="M334 587H356V491H151"/><polygon transform="translate(146 491)" points="0,0 8,-5 8,5"/>
+      <text x="269" y="486">返回 P06</text></g><g class="pc-edge" data-pair="P08 P09">
+      <path d="M79 706V730"/><polygon transform="translate(79 735)" points="0,0 -5,-8 5,-8"/>
+      </g><a href="#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 值班員 · 選取異常主機" class="pc-node terminus">
+      <title>P01 · 值班員 · 選取異常主機</title><g transform="translate(79 30)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 值班員</text><text y="12">選取異常主機</text></g></a><a href="#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 值班員 · 核對事件快照" class="pc-node task">
+      <title>P02 · 值班員 · 核對事件快照</title><g transform="translate(79 107)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P02 · 值班員</text><text y="12">核對事件快照</text></g></a><a href="#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 通知服務 · 樣本仍一致？" class="pc-node fork">
+      <title>P03 · 通知服務 · 樣本仍一致？</title><g transform="translate(79 203)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P03 · 通知服務</text><text y="12">樣本仍一致？</text></g></a><a href="#FL-01-node-B03" data-pick-node="B03" aria-label="B03 · 值班員 · 重讀樣本" class="pc-node exception">
+      <title>B03 · 值班員 · 重讀樣本</title><g transform="translate(269 203)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B03 · 值班員</text><text y="12">重讀樣本</text></g></a><a href="#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 值班員 · 確認一筆通知" class="pc-node task">
+      <title>P04 · 值班員 · 確認一筆通知</title><g transform="translate(79 299)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P04 · 值班員</text><text y="12">確認一筆通知</text></g></a><a href="#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 交班服務 · 允許改派？" class="pc-node fork">
+      <title>P05 · 交班服務 · 允許改派？</title><g transform="translate(79 395)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P05 · 交班服務</text><text y="12">允許改派？</text></g></a><a href="#FL-01-node-B05" data-pick-node="B05" aria-label="B05 · 觀察者 · 保留原指派" class="pc-node exception">
+      <title>B05 · 觀察者 · 保留原指派</title><g transform="translate(269 395)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B05 · 觀察者</text><text y="12">保留原指派</text></g></a><a href="#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 值班員 · 確認接班人" class="pc-node task">
+      <title>P06 · 值班員 · 確認接班人</title><g transform="translate(79 491)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P06 · 值班員</text><text y="12">確認接班人</text></g></a><a href="#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 交班服務 · 負責人未變？" class="pc-node fork">
+      <title>P07 · 交班服務 · 負責人未變？</title><g transform="translate(79 587)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P07 · 交班服務</text><text y="12">負責人未變？</text></g></a><a href="#FL-01-node-B07" data-pick-node="B07" aria-label="B07 · 值班員 · 對照交班草稿" class="pc-node exception">
+      <title>B07 · 值班員 · 對照交班草稿</title><g transform="translate(269 587)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B07 · 值班員</text><text y="12">對照交班草稿</text></g></a><a href="#FL-01-node-P08" data-pick-node="P08" aria-label="P08 · 交班服務 · 寫入交班單" class="pc-node task">
+      <title>P08 · 交班服務 · 寫入交班單</title><g transform="translate(79 683)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P08 · 交班服務</text><text y="12">寫入交班單</text></g></a><a href="#FL-01-node-P09" data-pick-node="P09" aria-label="P09 · 接班人 · 讀回交班快照" class="pc-node terminus">
+      <title>P09 · 接班人 · 讀回交班快照</title><g transform="translate(79 760)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P09 · 接班人</text><text y="12">讀回交班快照</text></g></a></svg></figure>
+      <div class="pc-guide no-print">
+        <div class="row"><strong>路徑演練</strong><div class="actions"><button type="button" data-prev disabled>上一步</button><button type="button" data-restart>回起點</button></div></div>
+        <div class="pc-current" aria-live="polite"></div>
+        <div class="pc-path"><b>最近經過</b><output></output></div>
+        <p class="muted">點圖中的任一步可從該處開始。沿箭頭選擇下一步，只演練路徑，不更新驗收結果。</p>
+        <div class="pc-jumps"><b>選擇判斷點</b><a href="#FL-01-node-P03" data-pick-node="P03"><span>P03　樣本仍一致？</span><span>已更新 → 重讀樣本</span></a><a href="#FL-01-node-P05" data-pick-node="P05"><span>P05　允許改派？</span><span>唯讀 → 保留原指派</span></a><a href="#FL-01-node-P07" data-pick-node="P07"><span>P07　負責人未變？</span><span>衝突 → 對照交班草稿</span></a></div>
+        <button type="button" data-ledger>逐步說明 ↓</button>
+      </div>
+    </div>
+    <section class="pc-ledger"><h3 tabindex="-1">逐步說明</h3><ol><li id="FL-01-node-P01" data-point="P01">
+      <h3><a href="#FL-01-node-P01" data-pick-node="P01">P01　選取異常主機</a><small>值班員 · 開始</small></h3>
+      <p>核對機房、事件編號、樣本時間。缺值不可當成 0%。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-07">FR-07</a> <a class="id" href="acceptance.html#AC-03">AC-03</a> <a class="id" href="acceptance.html#AC-07">AC-07</a> <a class="id" href="acceptance.html#AC-10">AC-10</a>
+   <a class="id" href="api.html#API-01">API-01</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P02" data-follow="P02">下一步 → P02 核對事件快照</a></div>
+    </li><li id="FL-01-node-P02" data-point="P02">
+      <h3><a href="#FL-01-node-P02" data-pick-node="P02">P02　核對事件快照</a><small>值班員 · 處理</small></h3>
+      <p>確認列表仍屬當前機房並保留同一事件的焦點。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-01">FR-01</a> <a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="requirements.html#FR-10">FR-10</a> <a class="id" href="requirements.html#FR-07">FR-07</a> <a class="id" href="acceptance.html#AC-01">AC-01</a> <a class="id" href="acceptance.html#AC-02">AC-02</a> <a class="id" href="acceptance.html#AC-07">AC-07</a>
+   <a class="id" href="api.html#API-02">API-02</a> <a class="id" href="api.html#API-01">API-01</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P03" data-follow="P03">下一步 → P03 樣本仍一致？</a></div>
+    </li><li id="FL-01-node-P03" data-point="P03">
+      <h3><a href="#FL-01-node-P03" data-pick-node="P03">P03　樣本仍一致？</a><small>通知服務 · 判斷</small></h3>
+      <p>確認請求只作用於當前事件。連線恢復後先核對取樣代號。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-01">FR-01</a> <a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="requirements.html#FR-07">FR-07</a> <a class="id" href="acceptance.html#AC-01">AC-01</a> <a class="id" href="acceptance.html#AC-11">AC-11</a>
+   <a class="id" href="api.html#API-02">API-02</a> <a class="id problem-link" href="api.html#API-02-SAMPLE_CHANGED">API-02 · SAMPLE_CHANGED</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P04" data-follow="P04">一致 → P04 確認一筆通知</a><a href="#FL-01-node-B03" data-follow="B03">已更新 → B03 重讀樣本</a></div>
+    </li><li id="FL-01-node-B03" data-point="B03">
+      <h3><a href="#FL-01-node-B03" data-pick-node="B03">B03　重讀樣本</a><small>值班員 · 返回</small></h3>
+      <p>不扣待確認數。重新比對機房、主機和時間後再操作。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-01">FR-01</a> <a class="id" href="requirements.html#FR-07">FR-07</a> <a class="id" href="acceptance.html#AC-11">AC-11</a>
+   <a class="id problem-link" href="api.html#API-02-SAMPLE_CHANGED">API-02 · SAMPLE_CHANGED</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P02" data-follow="P02">返回 → P02 核對事件快照</a></div>
+    </li><li id="FL-01-node-P04" data-point="P04">
+      <h3><a href="#FL-01-node-P04" data-pick-node="P04">P04　確認一筆通知</a><small>值班員 · 處理</small></h3>
+      <p>已讀只改通知，不修改 91% 記憶體或警告狀態。同鍵只回放一次。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-01">FR-01</a> <a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="requirements.html#FR-10">FR-10</a> <a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="acceptance.html#AC-01">AC-01</a> <a class="id" href="acceptance.html#AC-02">AC-02</a> <a class="id" href="acceptance.html#AC-05">AC-05</a>
+   <a class="id" href="api.html#API-02">API-02</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P05" data-follow="P05">下一步 → P05 允許改派？</a></div>
+    </li><li id="FL-01-node-P05" data-point="P05">
+      <h3><a href="#FL-01-node-P05" data-pick-node="P05">P05　允許改派？</a><small>交班服務 · 判斷</small></h3>
+      <p>當班人員或值班主管才可選下一班成員。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-09">FR-09</a> <a class="id" href="acceptance.html#AC-04">AC-04</a> <a class="id" href="acceptance.html#AC-09">AC-09</a>
+   <a class="id" href="api.html#API-03">API-03</a> <a class="id problem-link" href="api.html#API-03-ASSIGN_DENIED">API-03 · ASSIGN_DENIED</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P06" data-follow="P06">允許 → P06 確認接班人</a><a href="#FL-01-node-B05" data-follow="B05">唯讀 → B05 保留原指派</a></div>
+    </li><li id="FL-01-node-B05" data-point="B05">
+      <h3><a href="#FL-01-node-B05" data-pick-node="B05">B05　保留原指派</a><small>觀察者 · 結束</small></h3>
+      <p>無送出入口，拒絕請求不變更負責人或歷史。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-09">FR-09</a> <a class="id" href="acceptance.html#AC-09">AC-09</a>
+   <a class="id problem-link" href="api.html#API-03-ASSIGN_DENIED">API-03 · ASSIGN_DENIED</a></div>
+      <div class="pc-out">這條路徑到此結束。</div>
+    </li><li id="FL-01-node-P06" data-point="P06">
+      <h3><a href="#FL-01-node-P06" data-pick-node="P06">P06　確認接班人</a><small>值班員 · 處理</small></h3>
+      <p>逐一對照主機、原負責人與接班人。取消只清除預覽。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="acceptance.html#AC-04">AC-04</a>
+   <a class="id" href="api.html#API-03">API-03</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P07" data-follow="P07">下一步 → P07 負責人未變？</a></div>
+    </li><li id="FL-01-node-P07" data-point="P07">
+      <h3><a href="#FL-01-node-P07" data-pick-node="P07">P07　負責人未變？</a><small>交班服務 · 判斷</small></h3>
+      <p>在寫入交班單前比較畫面上的版本和目前負責人版本。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-06">FR-06</a> <a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-08">FR-08</a> <a class="id" href="acceptance.html#AC-06">AC-06</a> <a class="id" href="acceptance.html#AC-12">AC-12</a>
+   <a class="id problem-link" href="api.html#API-03-OWNER_CHANGED">API-03 · OWNER_CHANGED</a> <a class="id problem-link" href="api.html#API-03-ASSIGN_ABORTED">API-03 · ASSIGN_ABORTED</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P08" data-follow="P08">相同 → P08 寫入交班單</a><a href="#FL-01-node-B07" data-follow="B07">衝突 → B07 對照交班草稿</a></div>
+    </li><li id="FL-01-node-B07" data-point="B07">
+      <h3><a href="#FL-01-node-B07" data-pick-node="B07">B07　對照交班草稿</a><small>值班員 · 返回</small></h3>
+      <p>保留本次草稿，重讀最新指派。必須再次確認，不可自動改派。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-06">FR-06</a> <a class="id" href="acceptance.html#AC-06">AC-06</a>
+   <a class="id problem-link" href="api.html#API-03-OWNER_CHANGED">API-03 · OWNER_CHANGED</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P06" data-follow="P06">返回 → P06 確認接班人</a></div>
+    </li><li id="FL-01-node-P08" data-point="P08">
+      <h3><a href="#FL-01-node-P08" data-pick-node="P08">P08　寫入交班單</a><small>交班服務 · 處理</small></h3>
+      <p>改派和歷史共同提交。任一步失敗時保留原負責人與版次。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-08">FR-08</a> <a class="id" href="acceptance.html#AC-04">AC-04</a> <a class="id" href="acceptance.html#AC-12">AC-12</a>
+   <a class="id" href="api.html#API-03">API-03</a> <a class="id problem-link" href="api.html#API-03-ASSIGN_ABORTED">API-03 · ASSIGN_ABORTED</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P09" data-follow="P09">下一步 → P09 讀回交班快照</a></div>
+    </li><li id="FL-01-node-P09" data-point="P09">
+      <h3><a href="#FL-01-node-P09" data-pick-node="P09">P09　讀回交班快照</a><small>接班人 · 結束</small></h3>
+      <p>依交班單號核對兩名值班員及當時的取樣時間。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-08">FR-08</a> <a class="id" href="acceptance.html#AC-08">AC-08</a>
+   <a class="id" href="api.html#API-04">API-04</a></div>
+      <div class="pc-out">這條路徑到此結束。</div>
+    </li></ol></section>
+  </div></div>
+      <div data-mode-panel="map" hidden class="simulation"><figure class="state-map">
+    <div class="diagram-scroll" role="region" aria-label="狀態圖"><svg class="diagram size-4 landscape" viewBox="0 0 709 174" role="group" aria-label="事件確認與跨班交接，編號連到下方轉移規則"><a class="route" href="#FL-01-step-01" aria-label="01 · 待確認 → 已確認 · 確認已讀" data-route="0" data-active="true">
+      <title>01 · 待確認 → 已確認 · 確認已讀</title><path d="M121,35 L200,35"/>
+      <polygon points="205,35 196,40 196,30"/>
+      <g transform="translate(163.5,35)"><circle r="12"/><text text-anchor="middle" y="4">01</text></g></a><a class="route" href="#FL-01-step-02" aria-label="02 · 待確認 → 取樣過期 · 版本已過期" data-route="1" data-active="true">
+      <title>02 · 待確認 → 取樣過期 · 版本已過期</title><path d="M82,55 L82,113"/>
+      <polygon points="82,118 77,109 87,109"/>
+      <g transform="translate(82,87)"><circle r="12"/><text text-anchor="middle" y="4">02</text></g></a><a class="route" href="#FL-01-step-03" aria-label="03 · 取樣過期 → 待確認 · 更新清單" data-route="2" data-active="false">
+      <title>03 · 取樣過期 → 待確認 · 更新清單</title><path d="M54,119 L54,61"/>
+      <polygon points="54,56 59,65 49,65"/>
+      <g transform="translate(54,87)"><circle r="12"/><text text-anchor="middle" y="4">03</text></g></a><a class="route" href="#FL-01-step-04" aria-label="04 · 已確認 → 處理中 · 認領事件" data-route="3" data-active="false">
+      <title>04 · 已確認 → 處理中 · 認領事件</title><path d="M312,35 L391,35"/>
+      <polygon points="396,35 387,40 387,30"/>
+      <g transform="translate(354.5,35)"><circle r="12"/><text text-anchor="middle" y="4">04</text></g></a><a class="route" href="#FL-01-step-05" aria-label="05 · 處理中 → 交班核對 · 選接班人" data-route="4" data-active="false">
+      <title>05 · 處理中 → 交班核對 · 選接班人</title><path d="M503,21 L582,21"/>
+      <polygon points="587,21 578,26 578,16"/>
+      <g transform="translate(545.5,21)"><circle r="12"/><text text-anchor="middle" y="4">05</text></g></a><a class="route" href="#FL-01-step-06" aria-label="06 · 交班核對 → 處理中 · 取消" data-route="5" data-active="false">
+      <title>06 · 交班核對 → 處理中 · 取消</title><path d="M588,49 L509,49"/>
+      <polygon points="504,49 513,44 513,54"/>
+      <g transform="translate(545.5,49)"><circle r="12"/><text text-anchor="middle" y="4">06</text></g></a><a class="route" href="#FL-01-step-07" aria-label="07 · 交班核對 → 指派衝突 · 版本落後" data-route="6" data-active="false">
+      <title>07 · 交班核對 → 指派衝突 · 版本落後</title><path d="M605.23,54.48 L491.04,116.65"/>
+      <polygon points="486.65,119.04 492.16,110.35 496.95,119.13"/>
+      <g transform="translate(545.5,87)"><circle r="12"/><text text-anchor="middle" y="4">07</text></g></a><a class="route" href="#FL-01-step-08" aria-label="08 · 指派衝突 → 處理中 · 重新核對" data-route="7" data-active="false">
+      <title>08 · 指派衝突 → 處理中 · 重新核對</title><path d="M450,119 L450,61"/>
+      <polygon points="450,56 455,65 445,65"/>
+      <g transform="translate(450,87)"><circle r="12"/><text text-anchor="middle" y="4">08</text></g></a><a class="route" href="#FL-01-step-09" aria-label="09 · 交班核對 → 已交班 · 確認交接" data-route="8" data-active="false">
+      <title>09 · 交班核對 → 已交班 · 確認交接</title><path d="M641,55 L641,113"/>
+      <polygon points="641,118 636,109 646,109"/>
+      <g transform="translate(641,87)"><circle r="12"/><text text-anchor="middle" y="4">09</text></g></a><g transform="translate(68,35)" class="vertex" data-state="待確認" data-active="true">
+      <title>待確認 起點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">待確認</text></g><g transform="translate(259,35)" class="vertex" data-state="已確認" data-active="false">
+      <title>已確認</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">已確認</text></g><g transform="translate(450,35)" class="vertex" data-state="處理中" data-active="false">
+      <title>處理中</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">處理中</text></g><g transform="translate(641,35)" class="vertex" data-state="交班核對" data-active="false">
+      <title>交班核對</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">交班核對</text></g><g transform="translate(68,139)" class="vertex" data-state="取樣過期" data-active="false">
+      <title>取樣過期</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">取樣過期</text></g><g transform="translate(450,139)" class="vertex" data-state="指派衝突" data-active="false">
+      <title>指派衝突</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">指派衝突</text></g><g transform="translate(641,139)" class="vertex terminal" data-state="已交班" data-active="false">
+      <title>已交班 終點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+      <rect x="-48" y="-15" width="96" height="30" rx="4"/>
+      <text text-anchor="middle" y="5">已交班</text></g></svg><svg class="diagram size-2 portrait" viewBox="0 0 298 418" role="group" aria-label="事件確認與跨班交接，編號連到下方轉移規則"><a class="route" href="#FL-01-step-01" aria-label="01 · 待確認 → 已確認 · 確認已讀" data-route="0" data-active="true">
+      <title>01 · 待確認 → 已確認 · 確認已讀</title><path d="M59,49 L59,123"/>
+      <polygon points="59,128 54,119 64,119"/>
+      <g transform="translate(59,89)"><circle r="12"/><text text-anchor="middle" y="4">01</text></g></a><a class="route" href="#FL-01-step-02" aria-label="02 · 待確認 → 取樣過期 · 版本已過期" data-route="1" data-active="true">
+      <title>02 · 待確認 → 取樣過期 · 版本已過期</title><path d="M112,15 L180,15"/>
+      <polygon points="185,15 176,20 176,10"/>
+      <g transform="translate(149,15)"><circle r="12"/><text text-anchor="middle" y="4">02</text></g></a><a class="route" href="#FL-01-step-03" aria-label="03 · 取樣過期 → 待確認 · 更新清單" data-route="2" data-active="false">
+      <title>03 · 取樣過期 → 待確認 · 更新清單</title><path d="M186,43 L118,43"/>
+      <polygon points="113,43 122,38 122,48"/>
+      <g transform="translate(149,43)"><circle r="12"/><text text-anchor="middle" y="4">03</text></g></a><a class="route" href="#FL-01-step-04" aria-label="04 · 已確認 → 處理中 · 認領事件" data-route="3" data-active="false">
+      <title>04 · 已確認 → 處理中 · 認領事件</title><path d="M59,169 L59,243"/>
+      <polygon points="59,248 54,239 64,239"/>
+      <g transform="translate(59,209)"><circle r="12"/><text text-anchor="middle" y="4">04</text></g></a><a class="route" href="#FL-01-step-05" aria-label="05 · 處理中 → 交班核對 · 選接班人" data-route="4" data-active="false">
+      <title>05 · 處理中 → 交班核對 · 選接班人</title><path d="M73,289 L73,363"/>
+      <polygon points="73,368 68,359 78,359"/>
+      <g transform="translate(73,329)"><circle r="12"/><text text-anchor="middle" y="4">05</text></g></a><a class="route" href="#FL-01-step-06" aria-label="06 · 交班核對 → 處理中 · 取消" data-route="5" data-active="false">
+      <title>06 · 交班核對 → 處理中 · 取消</title><path d="M45,369 L45,295"/>
+      <polygon points="45,290 50,299 40,299"/>
+      <g transform="translate(45,329)"><circle r="12"/><text text-anchor="middle" y="4">06</text></g></a><a class="route" href="#FL-01-step-07" aria-label="07 · 交班核對 → 指派衝突 · 版本落後" data-route="6" data-active="false">
+      <title>07 · 交班核對 → 指派衝突 · 版本落後</title><path d="M88.33,369.45 L204.68,291.88"/>
+      <polygon points="208.84,289.11 204.12,298.26 198.57,289.94"/>
+      <g transform="translate(149,329)"><circle r="12"/><text text-anchor="middle" y="4">07</text></g></a><a class="route" href="#FL-01-step-08" aria-label="08 · 指派衝突 → 處理中 · 重新核對" data-route="7" data-active="false">
+      <title>08 · 指派衝突 → 處理中 · 重新核對</title><path d="M186,269 L118,269"/>
+      <polygon points="113,269 122,264 122,274"/>
+      <g transform="translate(149,269)"><circle r="12"/><text text-anchor="middle" y="4">08</text></g></a><a class="route" href="#FL-01-step-09" aria-label="09 · 交班核對 → 已交班 · 確認交接" data-route="8" data-active="false">
+      <title>09 · 交班核對 → 已交班 · 確認交接</title><path d="M112,389 L180,389"/>
+      <polygon points="185,389 176,394 176,384"/>
+      <g transform="translate(149,389)"><circle r="12"/><text text-anchor="middle" y="4">09</text></g></a><g transform="translate(59,29)" class="vertex" data-state="待確認" data-active="true">
+      <title>待確認 起點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">待確認</text></g><g transform="translate(59,149)" class="vertex" data-state="已確認" data-active="false">
+      <title>已確認</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">已確認</text></g><g transform="translate(59,269)" class="vertex" data-state="處理中" data-active="false">
+      <title>處理中</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">處理中</text></g><g transform="translate(59,389)" class="vertex" data-state="交班核對" data-active="false">
+      <title>交班核對</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">交班核對</text></g><g transform="translate(239,29)" class="vertex" data-state="取樣過期" data-active="false">
+      <title>取樣過期</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">取樣過期</text></g><g transform="translate(239,269)" class="vertex" data-state="指派衝突" data-active="false">
+      <title>指派衝突</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">指派衝突</text></g><g transform="translate(239,389)" class="vertex terminal" data-state="已交班" data-active="false">
+      <title>已交班 終點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+      <rect x="-48" y="-15" width="96" height="30" rx="4"/>
+      <text text-anchor="middle" y="5">已交班</text></g></svg></div>
+    <figcaption><span><i class="filled"></i>目前狀態</span><span><i class="ring"></i>終點</span><span>點選編號查看規則</span><button type="button" class="no-print" data-zoom aria-pressed="false">放大圖表</button></figcaption></figure><div class="sim no-print">
+      <div class="row"><span class="meta">目前狀態</span><button type="button" data-reset>從頭開始</button></div>
+      <strong data-current>待確認</strong>
+      <div data-actions></div><div class="trail"><span class="meta">最近路徑</span><p data-trail role="status"></p></div></div></div>
+      <div data-mode-panel="sequence" hidden><figure class="timeline"><figcaption>交班時發生競爭寫入</figcaption>
+    <div class="actors" aria-hidden="true"><b>訊息 / 端點</b><div><strong>值班主管</strong><strong>值班台</strong><strong>指派服務</strong><strong>事件儲存</strong></div><span>類型</span></div>
+    <ol><li class="msg call"><div class="msg-caption"><span class="num">01</span>
+      <span><span class="from-to">值班主管 → 值班台 · </span>選乙，先看交接摘要</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M50 18H150"/><circle cx="50" cy="18" r="3.5"/>
+        <polygon points="150,18 141,12.5 141,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">02</span>
+      <span><span class="from-to">值班台 → 指派服務 · </span>I-204 · 送出第 8 版</span>
+      <a class="id" href="api.html#API-03">API-03</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H250"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="250,18 241,12.5 241,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">03</span>
+      <span><span class="from-to">指派服務 → 事件儲存 · </span>鎖定同一事件，比對版本</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H350"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="350,18 341,12.5 341,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg exception"><div class="msg-caption"><span class="num">04</span>
+      <span><span class="from-to">事件儲存 → 指派服務 · </span>已是第 9 版，取消寫入</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M350 18H250"/><circle cx="350" cy="18" r="3.5"/>
+        <polygon points="250,18 259,12.5 259,23.5"/></svg>
+      <span class="message-type">例外</span></li><li class="msg exception"><div class="msg-caption"><span class="num">05</span>
+      <span><span class="from-to">指派服務 → 值班台 · </span>409 · 保留說明，停用送出</span>
+      <a class="id problem-link" href="api.html#API-03-OWNER_CHANGED">API-03 · OWNER_CHANGED</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H150"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="150,18 159,12.5 159,23.5"/></svg>
+      <span class="message-type">例外</span></li><li class="msg call"><div class="msg-caption"><span class="num">06</span>
+      <span><span class="from-to">值班台 → 指派服務 · </span>重讀事件清單</span>
+      <a class="id" href="api.html#API-01">API-01</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H250"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="250,18 241,12.5 241,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg reply"><div class="msg-caption"><span class="num">07</span>
+      <span><span class="from-to">指派服務 → 值班台 · </span>目前指派與第 9 版</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H150"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="150,18 159,12.5 159,23.5"/></svg>
+      <span class="message-type">回應</span></li><li class="msg reply"><div class="msg-caption"><span class="num">08</span>
+      <span><span class="from-to">值班台 → 值班主管 · </span>列出差異，等待再次確認</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H50"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="50,18 59,12.5 59,23.5"/></svg>
+      <span class="message-type">回應</span></li><li class="msg call"><div class="msg-caption"><span class="num">09</span>
+      <span><span class="from-to">值班主管 → 值班台 · </span>主管確認新版本與交接人</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M50 18H150"/><circle cx="50" cy="18" r="3.5"/>
+        <polygon points="150,18 141,12.5 141,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">10</span>
+      <span><span class="from-to">值班台 → 指派服務 · </span>新鍵提交第 9 版</span>
+      <a class="id" href="api.html#API-03">API-03</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H250"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="250,18 241,12.5 241,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">11</span>
+      <span><span class="from-to">指派服務 → 事件儲存 · </span>指派與交班單同一筆交易</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H350"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="350,18 341,12.5 341,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg reply"><div class="msg-caption"><span class="num">12</span>
+      <span><span class="from-to">事件儲存 → 指派服務 · </span>提交成功 · 第 10 版</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M350 18H250"/><circle cx="350" cy="18" r="3.5"/>
+        <polygon points="250,18 259,12.5 259,23.5"/></svg>
+      <span class="message-type">回應</span></li><li class="msg reply"><div class="msg-caption"><span class="num">13</span>
+      <span><span class="from-to">指派服務 → 值班台 · </span>200 · 更新單一事件</span>
+      <a class="id" href="api.html#API-03">API-03</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H150"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="150,18 159,12.5 159,23.5"/></svg>
+      <span class="message-type">回應</span></li></ol></figure></div>
+      <table class="transitions detailed"><caption>轉移規則　·　9 條</caption>
+    <thead><tr><th scope="col">#</th><th scope="col">來源</th><th scope="col">事件</th><th scope="col">到達</th>
+    <th scope="col">角色與前提</th><th scope="col">處理結果</th><th scope="col">對照</th></tr></thead>
+    <tbody><tr id="FL-01-step-01" data-edge data-active="true"><th scope="row" class="num">01</th>
+      <td>待確認</td><td>確認已讀</td><td>已確認</td><td class="guard"><strong>值班員</strong> 主機、事件和取樣相符</td>
+      <td class="effect">記錄讀者，健康度不變。</td><td class="trace"><a class="id" href="api.html#API-02">API-02</a><a class="id" href="requirements.html#FR-01">FR-01</a> <a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="requirements.html#FR-05">FR-05</a></td></tr><tr id="FL-01-step-02" data-edge data-active="true"><th scope="row" class="num">02</th>
+      <td>待確認</td><td>版本已過期</td><td>取樣過期</td><td class="guard"><strong>事件服務</strong> 取樣不再對應同一事件</td>
+      <td class="effect">拒絕舊操作，保留原數量。</td><td class="trace"><a class="id problem-link" href="api.html#API-02-SAMPLE_CHANGED">API-02 · SAMPLE_CHANGED</a><a class="id" href="requirements.html#FR-01">FR-01</a></td></tr><tr id="FL-01-step-03" data-edge data-active="false"><th scope="row" class="num">03</th>
+      <td>取樣過期</td><td>更新清單</td><td>待確認</td><td class="guard"><strong>值班員</strong> 重新取得有效事件</td>
+      <td class="effect">重新選定主機，禁止自動補送。</td><td class="trace"><a class="id" href="api.html#API-01">API-01</a><a class="id" href="requirements.html#FR-07">FR-07</a></td></tr><tr id="FL-01-step-04" data-edge data-active="false"><th scope="row" class="num">04</th>
+      <td>已確認</td><td>認領事件</td><td>處理中</td><td class="guard"><strong>值班員</strong> 未指派且可認領</td>
+      <td class="effect">登記為甲並回傳第 8 版。</td><td class="trace"><a class="id" href="api.html#API-03">API-03</a><a class="id" href="requirements.html#FR-09">FR-09</a></td></tr><tr id="FL-01-step-05" data-edge data-active="false"><th scope="row" class="num">05</th>
+      <td>處理中</td><td>選接班人</td><td>交班核對</td><td class="guard"><strong>值班甲</strong> 乙仍在下一班名單</td>
+      <td class="effect">顯示前後人員，尚未提交。</td><td class="trace"><a class="id" href="requirements.html#FR-04">FR-04</a></td></tr><tr id="FL-01-step-06" data-edge data-active="false"><th scope="row" class="num">06</th>
+      <td>交班核對</td><td>取消</td><td>處理中</td><td class="guard"><strong>值班甲</strong> 未送出</td>
+      <td class="effect">丟棄草稿，原負責人不變。</td><td class="trace"><a class="id" href="requirements.html#FR-04">FR-04</a></td></tr><tr id="FL-01-step-07" data-edge data-active="false"><th scope="row" class="num">07</th>
+      <td>交班核對</td><td>版本落後</td><td>指派衝突</td><td class="guard"><strong>指派服務</strong> 伺服器版本較新</td>
+      <td class="effect">拒絕改派並保留說明。</td><td class="trace"><a class="id problem-link" href="api.html#API-03-OWNER_CHANGED">API-03 · OWNER_CHANGED</a><a class="id" href="requirements.html#FR-06">FR-06</a></td></tr><tr id="FL-01-step-08" data-edge data-active="false"><th scope="row" class="num">08</th>
+      <td>指派衝突</td><td>重新核對</td><td>處理中</td><td class="guard"><strong>主管</strong> 讀回最新負責人及版本</td>
+      <td class="effect">取消舊選取，再決定是否改派。</td><td class="trace"><a class="id" href="api.html#API-01">API-01</a><a class="id" href="requirements.html#FR-06">FR-06</a></td></tr><tr id="FL-01-step-09" data-edge data-active="false"><th scope="row" class="num">09</th>
+      <td>交班核對</td><td>確認交接</td><td>已交班</td><td class="guard"><strong>值班甲</strong> 資格有效且版本相符</td>
+      <td class="effect">更新負責人並新增 H-041。</td><td class="trace"><a class="id" href="api.html#API-03">API-03</a><a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-08">FR-08</a> <a class="id" href="requirements.html#FR-09">FR-09</a></td></tr></tbody></table></article>
+<footer class="tail row"><span class="meta">平台維運組 · 輪值主管　·　港灣機房 · 告警值班台　v0.4.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

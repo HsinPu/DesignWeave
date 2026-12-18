@@ -6,7 +6,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from tools.release import ROOT, SKILL, MANIFEST, build, output, sha, load
-from tools import spec_package
+from tools import collection, spec_package
 
 
 class ReleaseTests(unittest.TestCase):
@@ -50,6 +50,32 @@ class ReleaseTests(unittest.TestCase):
             for name in archive.namelist():
                 self.assertRegex(name, r"^designweave/(SKILL\.md|LICENSE|(?:agents|assets|references|scripts)/[\w.-]+)$")
                 self.assertEqual(sha(archive.read(name)), expected[name.split("/", 1)[1]])
+
+    def test_collection_opens_from_root_and_rejects_stale_reader_pages(self):
+        root = self.fresh()
+        name = self.prefix + "-gallery.zip"
+        packages = collection.build(root)
+        self.assertEqual(packages[name + ".sha256"], (sha(packages[name]) + "  " + name + "\n").encode())
+        with ZipFile(io.BytesIO(packages[name])) as gallery:
+            names = set(gallery.namelist())
+            self.assertEqual({n.split("/")[0] for n in names}, {
+                "index.html", "gallery", "examples", "library", "docs", "LICENSE", "THIRD_PARTY_NOTICES.md"})
+            self.assertTrue({"index.html", "gallery/data.js", "gallery/specs/index.html",
+                             "examples/CREDITS.txt", "library/flagships/shared/palettes.js"} <= names)
+            for path in names:
+                if path.startswith("docs/"):
+                    self.assertIn(path, {"docs/planning/spec/" + image for image in spec_package.IMAGES})
+                if path.startswith("library/"):
+                    self.assertTrue(path.startswith("library/flagships/"))
+            for key in spec_package.LAYOUTS:
+                for page in spec_package.PAGES:
+                    file = "gallery/specs/" + key + "/" + page + ".html"
+                    self.assertEqual(gallery.read(file), (root / file).read_bytes())
+                    self.assertIn(b"../../../index.html?view=spec#", gallery.read(file))
+        wrong = root / "gallery/specs/SP-06/api.html"
+        wrong.write_bytes((root / "gallery/specs/SP-07/api.html").read_bytes())
+        with self.assertRaisesRegex(ValueError, "Stale gallery file gallery/specs/SP-06/api.html"):
+            collection.build(root)
 
     def test_optional_specs_archive_is_portable_and_bound_to_approved_views(self):
         root = self.fresh()

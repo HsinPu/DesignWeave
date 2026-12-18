@@ -20,8 +20,8 @@ MANIFEST = "tools/release.json"
 SKILL = "skills/designweave/"
 ROOT_FILES = {".gitattributes", ".gitignore", "LICENSE", "CHANGELOG.md", "README.md", "README.zh-TW.md",
               "AGENTS.md", "MEMORY.md", "DESIGN.md", "THIRD_PARTY_NOTICES.md",
-              "package.json", "package-lock.json"}
-DIRS = {"skills", "benchmarks", "docs", "examples", "tests", "tools", "library"}
+              "package.json", "package-lock.json", "index.html"}
+DIRS = {"skills", "benchmarks", "docs", "examples", "tests", "tools", "library", "gallery"}
 FORMATS = {".md", ".html", ".mjs", ".js", ".jsx", ".css", ".txt", ".py", ".json", ".yaml"}
 
 

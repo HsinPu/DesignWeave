@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light" data-layout="SP-15">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>轉轍 · 公告訂閱遷移 · 操作流程</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>轉轍 · 公告訂閱遷移</strong><small>v0.1.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="3"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1" aria-current="page"><span class="num">05</span>操作流程</a><a href="api.html" data-size="3"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="10"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="1"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-15">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-15</span><span class="crumb">轉轍 · 公告訂閱遷移</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:REL-01" title="工作區分批啟用與回退界線">上線計畫</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>操作流程</h1><p class="lead">流程圖看決策與退回路徑，狀態圖演練事件，時序圖追蹤服務呼叫。</p></header>
+<article class="panel flow-board" data-flow id="FL-01"><div class="row">
+      <div class="inline"><span class="id">FL-01</span><h2>從旁路驗證到全量或回退</h2></div><div class="switch no-print" role="group" aria-label="切換圖表">
+      <button type="button" data-mode="process" aria-pressed="true" id="FL-01-process">流程圖</button><button type="button" data-mode="map" aria-pressed="false" id="FL-01-map">狀態圖</button><button type="button" data-mode="sequence" aria-pressed="false" id="FL-01-sequence">時序圖</button></div></div>
+      <div data-mode-panel="process"><div data-procedure class="process">
+    <div class="pc-board"><figure>
+      <figcaption><b>11 個節點</b><span>◇ 判斷</span><span>┄ 返回</span>
+      <button type="button" data-svg class="no-print">下載 SVG</button></figcaption>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 554 685" role="group" class="process-chart pc-wide" aria-label="從旁路驗證到全量或回退 作業流程圖">
+    <title>從旁路驗證到全量或回退</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M134 53V73"/><polygon transform="translate(134 78)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M134 126V146"/><polygon transform="translate(134 151)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M134 237V257"/><polygon transform="translate(134 262)" points="0,0 -5,-8 5,-8"/>
+      <text x="143" y="253">通過</text></g><g class="pc-edge across" data-pair="P03 B03">
+      <path d="M253 195H310"/><polygon transform="translate(315 195)" points="0,0 -8,-5 -8,5"/>
+      <text x="284" y="187">差異</text></g><g class="pc-edge loop" data-pair="B03 P02">
+      <path d="M515 195H528V108.5H240"/><polygon transform="translate(235 108.5)" points="0,0 8,-5 8,5"/>
+      </g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M134 310V330"/><polygon transform="translate(134 335)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M134 421V441"/><polygon transform="translate(134 446)" points="0,0 -5,-8 5,-8"/>
+      <text x="143" y="437">相同</text></g><g class="pc-edge across" data-pair="P05 B05">
+      <path d="M253 379H310"/><polygon transform="translate(315 379)" points="0,0 -8,-5 -8,5"/>
+      <text x="284" y="371">不同</text></g><g class="pc-edge loop" data-pair="B05 P04">
+      <path d="M515 379H537V287H240"/><polygon transform="translate(235 287)" points="0,0 8,-5 8,5"/>
+      <text x="416" y="282">返回 P04</text></g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M134 494V514"/><polygon transform="translate(134 519)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P07 P08">
+      <path d="M134 605V625"/><polygon transform="translate(134 630)" points="0,0 -5,-8 5,-8"/>
+      <text x="143" y="621">已穩定</text></g><g class="pc-edge across" data-pair="P07 B07">
+      <path d="M253 563H310"/><polygon transform="translate(315 563)" points="0,0 -8,-5 -8,5"/>
+      <text x="284" y="555">未完成</text></g><g class="pc-edge loop" data-pair="B07 P02">
+      <path d="M515 563H546V97.5H240"/><polygon transform="translate(235 97.5)" points="0,0 8,-5 8,5"/>
+      <text x="416" y="92.5">返回 P02</text></g><a href="#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 工程師 · 比對舊設定" class="pc-node terminus">
+      <title>P01 · 工程師 · 比對舊設定</title><g transform="translate(134 30)"><rect x="-99" y="-23" width="198" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 工程師</text><text y="12">比對舊設定</text></g></a><a href="#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 值班員 · 收集觀察窗" class="pc-node task">
+      <title>P02 · 值班員 · 收集觀察窗</title><g transform="translate(134 103)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P02 · 值班員</text><text y="12">收集觀察窗</text></g></a><a href="#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 策略服務 · 門檻通過？" class="pc-node fork">
+      <title>P03 · 策略服務 · 門檻通過？</title><g transform="translate(134 195)"><path d="M0 -42 L119 0 0 42 -119 0Z"/>
+      <text y="-6" class="pc-meta">P03 · 策略服務</text><text y="12">門檻通過？</text></g></a><a href="#FL-01-node-B03" data-pick-node="B03" aria-label="B03 · 主管 · 凍結並復查" class="pc-node exception">
+      <title>B03 · 主管 · 凍結並復查</title><g transform="translate(416 195)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B03 · 主管</text><text y="12">凍結並復查</text></g></a><a href="#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 發布主管 · 選下一級" class="pc-node task">
+      <title>P04 · 發布主管 · 選下一級</title><g transform="translate(134 287)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P04 · 發布主管</text><text y="12">選下一級</text></g></a><a href="#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 策略服務 · 版次相同？" class="pc-node fork">
+      <title>P05 · 策略服務 · 版次相同？</title><g transform="translate(134 379)"><path d="M0 -42 L119 0 0 42 -119 0Z"/>
+      <text y="-6" class="pc-meta">P05 · 策略服務</text><text y="12">版次相同？</text></g></a><a href="#FL-01-node-B05" data-pick-node="B05" aria-label="B05 · 主管 · 重讀策略" class="pc-node exception">
+      <title>B05 · 主管 · 重讀策略</title><g transform="translate(416 379)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B05 · 主管</text><text y="12">重讀策略</text></g></a><a href="#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 值班員 · 比較真實投遞" class="pc-node task">
+      <title>P06 · 值班員 · 比較真實投遞</title><g transform="translate(134 471)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P06 · 值班員</text><text y="12">比較真實投遞</text></g></a><a href="#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 值班員 · 已全量穩定？" class="pc-node fork">
+      <title>P07 · 值班員 · 已全量穩定？</title><g transform="translate(134 563)"><path d="M0 -42 L119 0 0 42 -119 0Z"/>
+      <text y="-6" class="pc-meta">P07 · 值班員</text><text y="12">已全量穩定？</text></g></a><a href="#FL-01-node-B07" data-pick-node="B07" aria-label="B07 · 工程師 · 評估下一批" class="pc-node exception">
+      <title>B07 · 工程師 · 評估下一批</title><g transform="translate(416 563)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B07 · 工程師</text><text y="12">評估下一批</text></g></a><a href="#FL-01-node-P08" data-pick-node="P08" aria-label="P08 · 主管 · 保留相容讀取" class="pc-node terminus">
+      <title>P08 · 主管 · 保留相容讀取</title><g transform="translate(134 655)"><rect x="-99" y="-23" width="198" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P08 · 主管</text><text y="12">保留相容讀取</text></g></a></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 373 713" role="group" class="process-chart pc-small" aria-label="從旁路驗證到全量或回退 作業流程圖">
+    <title>從旁路驗證到全量或回退</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M79 53V77"/><polygon transform="translate(79 82)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M79 130V154"/><polygon transform="translate(79 159)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M79 245V269"/><polygon transform="translate(79 274)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="261">通過</text></g><g class="pc-edge across" data-pair="P03 B03">
+      <path d="M155 203H197"/><polygon transform="translate(202 203)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="195">差異</text></g><g class="pc-edge loop" data-pair="B03 P02">
+      <path d="M334 203H347V112.5H151"/><polygon transform="translate(146 112.5)" points="0,0 8,-5 8,5"/>
+      </g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M79 322V346"/><polygon transform="translate(79 351)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M79 437V461"/><polygon transform="translate(79 466)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="453">相同</text></g><g class="pc-edge across" data-pair="P05 B05">
+      <path d="M155 395H197"/><polygon transform="translate(202 395)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="387">不同</text></g><g class="pc-edge loop" data-pair="B05 P04">
+      <path d="M334 395H356V299H151"/><polygon transform="translate(146 299)" points="0,0 8,-5 8,5"/>
+      <text x="269" y="294">返回 P04</text></g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M79 514V538"/><polygon transform="translate(79 543)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P07 P08">
+      <path d="M79 629V653"/><polygon transform="translate(79 658)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="645">已穩定</text></g><g class="pc-edge across" data-pair="P07 B07">
+      <path d="M155 587H197"/><polygon transform="translate(202 587)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="579">未完成</text></g><g class="pc-edge loop" data-pair="B07 P02">
+      <path d="M334 587H365V101.5H151"/><polygon transform="translate(146 101.5)" points="0,0 8,-5 8,5"/>
+      <text x="269" y="96.5">返回 P02</text></g><a href="#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 工程師 · 比對舊設定" class="pc-node terminus">
+      <title>P01 · 工程師 · 比對舊設定</title><g transform="translate(79 30)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 工程師</text><text y="12">比對舊設定</text></g></a><a href="#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 值班員 · 收集觀察窗" class="pc-node task">
+      <title>P02 · 值班員 · 收集觀察窗</title><g transform="translate(79 107)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P02 · 值班員</text><text y="12">收集觀察窗</text></g></a><a href="#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 策略服務 · 門檻通過？" class="pc-node fork">
+      <title>P03 · 策略服務 · 門檻通過？</title><g transform="translate(79 203)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P03 · 策略服務</text><text y="12">門檻通過？</text></g></a><a href="#FL-01-node-B03" data-pick-node="B03" aria-label="B03 · 主管 · 凍結並復查" class="pc-node exception">
+      <title>B03 · 主管 · 凍結並復查</title><g transform="translate(269 203)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B03 · 主管</text><text y="12">凍結並復查</text></g></a><a href="#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 發布主管 · 選下一級" class="pc-node task">
+      <title>P04 · 發布主管 · 選下一級</title><g transform="translate(79 299)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P04 · 發布主管</text><text y="12">選下一級</text></g></a><a href="#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 策略服務 · 版次相同？" class="pc-node fork">
+      <title>P05 · 策略服務 · 版次相同？</title><g transform="translate(79 395)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P05 · 策略服務</text><text y="12">版次相同？</text></g></a><a href="#FL-01-node-B05" data-pick-node="B05" aria-label="B05 · 主管 · 重讀策略" class="pc-node exception">
+      <title>B05 · 主管 · 重讀策略</title><g transform="translate(269 395)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B05 · 主管</text><text y="12">重讀策略</text></g></a><a href="#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 值班員 · 比較真實投遞" class="pc-node task">
+      <title>P06 · 值班員 · 比較真實投遞</title><g transform="translate(79 491)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P06 · 值班員</text><text y="12">比較真實投遞</text></g></a><a href="#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 值班員 · 已全量穩定？" class="pc-node fork">
+      <title>P07 · 值班員 · 已全量穩定？</title><g transform="translate(79 587)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P07 · 值班員</text><text y="12">已全量穩定？</text></g></a><a href="#FL-01-node-B07" data-pick-node="B07" aria-label="B07 · 工程師 · 評估下一批" class="pc-node exception">
+      <title>B07 · 工程師 · 評估下一批</title><g transform="translate(269 587)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B07 · 工程師</text><text y="12">評估下一批</text></g></a><a href="#FL-01-node-P08" data-pick-node="P08" aria-label="P08 · 主管 · 保留相容讀取" class="pc-node terminus">
+      <title>P08 · 主管 · 保留相容讀取</title><g transform="translate(79 683)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P08 · 主管</text><text y="12">保留相容讀取</text></g></a></svg></figure>
+      <div class="pc-guide no-print">
+        <div class="row"><strong>路徑演練</strong><div class="actions"><button type="button" data-prev disabled>上一步</button><button type="button" data-restart>回起點</button></div></div>
+        <div class="pc-current" aria-live="polite"></div>
+        <div class="pc-path"><b>最近經過</b><output></output></div>
+        <p class="muted">點圖中的任一步可從該處開始。沿箭頭選擇下一步，只演練路徑，不更新驗收結果。</p>
+        <div class="pc-jumps"><b>選擇判斷點</b><a href="#FL-01-node-P03" data-pick-node="P03"><span>P03　門檻通過？</span><span>差異 → 凍結並復查</span></a><a href="#FL-01-node-P05" data-pick-node="P05"><span>P05　版次相同？</span><span>不同 → 重讀策略</span></a><a href="#FL-01-node-P07" data-pick-node="P07"><span>P07　已全量穩定？</span><span>未完成 → 評估下一批</span></a></div>
+        <button type="button" data-ledger>逐步說明 ↓</button>
+      </div>
+    </div>
+    <section class="pc-ledger"><h3 tabindex="-1">逐步說明</h3><ol><li id="FL-01-node-P01" data-point="P01">
+      <h3><a href="#FL-01-node-P01" data-pick-node="P01">P01　比對舊設定</a><small>工程師 · 開始</small></h3>
+      <p>先讀分類設定，僅在尚未建立時展開舊值。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-01">FR-01</a> <a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="requirements.html#FR-07">FR-07</a> <a class="id" href="acceptance.html#AC-01">AC-01</a> <a class="id" href="acceptance.html#AC-02">AC-02</a>
+   <a class="id" href="api.html#API-01">API-01</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P02" data-follow="P02">下一步 → P02 收集觀察窗</a></div>
+    </li><li id="FL-01-node-P02" data-point="P02">
+      <h3><a href="#FL-01-node-P02" data-pick-node="P02">P02　收集觀察窗</a><small>值班員 · 處理</small></h3>
+      <p>取得有效樣本、缺漏、誤送與重複數。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="requirements.html#FR-08">FR-08</a> <a class="id" href="acceptance.html#AC-03">AC-03</a> <a class="id" href="acceptance.html#AC-05">AC-05</a> <a class="id" href="acceptance.html#AC-10">AC-10</a>
+   <a class="id problem-link" href="api.html#API-02-GATE_CLOSED">API-02 · GATE_CLOSED</a> <a class="id" href="api.html#API-01">API-01</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P03" data-follow="P03">下一步 → P03 門檻通過？</a></div>
+    </li><li id="FL-01-node-P03" data-point="P03">
+      <h3><a href="#FL-01-node-P03" data-pick-node="P03">P03　門檻通過？</a><small>策略服務 · 判斷</small></h3>
+      <p>資料完整且觀察窗充足，不能有任何未核對差異。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="acceptance.html#AC-03">AC-03</a> <a class="id" href="acceptance.html#AC-05">AC-05</a>
+   <a class="id problem-link" href="api.html#API-02-GATE_CLOSED">API-02 · GATE_CLOSED</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P04" data-follow="P04">通過 → P04 選下一級</a><a href="#FL-01-node-B03" data-follow="B03">差異 → B03 凍結並復查</a></div>
+    </li><li id="FL-01-node-B03" data-point="B03">
+      <h3><a href="#FL-01-node-B03" data-pick-node="B03">B03　凍結並復查</a><small>主管 · 返回</small></h3>
+      <p>保留原群組，修復後重新收滿觀察窗。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-06">FR-06</a> <a class="id" href="acceptance.html#AC-08">AC-08</a>
+   <a class="id" href="api.html#API-03">API-03</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P02" data-follow="P02">返回 → P02 收集觀察窗</a></div>
+    </li><li id="FL-01-node-P04" data-point="P04">
+      <h3><a href="#FL-01-node-P04" data-pick-node="P04">P04　選下一級</a><small>發布主管 · 處理</small></h3>
+      <p>先核對目前百分比和策略版號，不可跳級。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="acceptance.html#AC-04">AC-04</a> <a class="id" href="acceptance.html#AC-07">AC-07</a>
+   <a class="id" href="api.html#API-01">API-01</a> <a class="id problem-link" href="api.html#API-02-STEP_SKIPPED">API-02 · STEP_SKIPPED</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P05" data-follow="P05">下一步 → P05 版次相同？</a></div>
+    </li><li id="FL-01-node-P05" data-point="P05">
+      <h3><a href="#FL-01-node-P05" data-pick-node="P05">P05　版次相同？</a><small>策略服務 · 判斷</small></h3>
+      <p>另一位主管已操作時不得覆寫。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="acceptance.html#AC-06">AC-06</a>
+   <a class="id problem-link" href="api.html#API-02-POLICY_MOVED">API-02 · POLICY_MOVED</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P06" data-follow="P06">相同 → P06 比較真實投遞</a><a href="#FL-01-node-B05" data-follow="B05">不同 → B05 重讀策略</a></div>
+    </li><li id="FL-01-node-B05" data-point="B05">
+      <h3><a href="#FL-01-node-B05" data-pick-node="B05">B05　重讀策略</a><small>主管 · 返回</small></h3>
+      <p>確認最新群組和下一級比例。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="acceptance.html#AC-06">AC-06</a>
+   <a class="id problem-link" href="api.html#API-02-POLICY_MOVED">API-02 · POLICY_MOVED</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P04" data-follow="P04">返回 → P04 選下一級</a></div>
+    </li><li id="FL-01-node-P06" data-point="P06">
+      <h3><a href="#FL-01-node-P06" data-pick-node="P06">P06　比較真實投遞</a><small>值班員 · 處理</small></h3>
+      <p>影子計算不得排入正式寄送管道。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-08">FR-08</a> <a class="id" href="acceptance.html#AC-10">AC-10</a>
+   <a class="id" href="api.html#API-01">API-01</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P07" data-follow="P07">下一步 → P07 已全量穩定？</a></div>
+    </li><li id="FL-01-node-P07" data-point="P07">
+      <h3><a href="#FL-01-node-P07" data-pick-node="P07">P07　已全量穩定？</a><small>值班員 · 判斷</small></h3>
+      <p>100% 觀察通過且三類設定完整才能收尾。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-07">FR-07</a> <a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-08">FR-08</a> <a class="id" href="acceptance.html#AC-09">AC-09</a> <a class="id" href="acceptance.html#AC-10">AC-10</a>
+   <a class="id" href="api.html#API-03">API-03</a> <a class="id" href="api.html#API-01">API-01</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P08" data-follow="P08">已穩定 → P08 保留相容讀取</a><a href="#FL-01-node-B07" data-follow="B07">未完成 → B07 評估下一批</a></div>
+    </li><li id="FL-01-node-B07" data-point="B07">
+      <h3><a href="#FL-01-node-B07" data-pick-node="B07">B07　評估下一批</a><small>工程師 · 返回</small></h3>
+      <p>若有誤送先凍結，必要時切回相容層。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="requirements.html#FR-06">FR-06</a> <a class="id" href="requirements.html#FR-07">FR-07</a> <a class="id" href="acceptance.html#AC-05">AC-05</a> <a class="id" href="acceptance.html#AC-08">AC-08</a> <a class="id" href="acceptance.html#AC-09">AC-09</a>
+   <a class="id problem-link" href="api.html#API-02-GATE_CLOSED">API-02 · GATE_CLOSED</a> <a class="id" href="api.html#API-03">API-03</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P02" data-follow="P02">返回 → P02 收集觀察窗</a></div>
+    </li><li id="FL-01-node-P08" data-point="P08">
+      <h3><a href="#FL-01-node-P08" data-pick-node="P08">P08　保留相容讀取</a><small>主管 · 結束</small></h3>
+      <p>停用舊寫入，核對八組偏好不變，保留比對報告。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-07">FR-07</a> <a class="id" href="acceptance.html#AC-09">AC-09</a>
+   <a class="id" href="api.html#API-03">API-03</a></div>
+      <div class="pc-out">這條路徑到此結束。</div>
+    </li></ol></section>
+  </div></div>
+      <div data-mode-panel="map" hidden class="simulation"><figure class="state-map">
+    <div class="diagram-scroll" role="region" aria-label="狀態圖"><svg class="diagram size-3 landscape" viewBox="0 0 596 174" role="group" aria-label="從旁路驗證到全量或回退，編號連到下方轉移規則"><a class="route" href="#FL-01-step-01" aria-label="01 · 旁路 → 待核對 · 完成轉換" data-route="0" data-active="true">
+      <title>01 · 旁路 → 待核對 · 完成轉換</title><path d="M121,35 L239,35"/>
+      <polygon points="244,35 235,40 235,30"/>
+      <g transform="translate(183,35)"><circle r="12"/><text text-anchor="middle" y="4">01</text></g></a><a class="route" href="#FL-01-step-02" aria-label="02 · 待核對 → 分批中 · 過門檻" data-route="1" data-active="false">
+      <title>02 · 待核對 → 分批中 · 過門檻</title><path d="M312,55 L312,113"/>
+      <polygon points="312,118 307,109 317,109"/>
+      <g transform="translate(312,87)"><circle r="12"/><text text-anchor="middle" y="4">02</text></g></a><a class="route" href="#FL-01-step-03" aria-label="03 · 分批中 → 待核對 · 觀察下一批" data-route="2" data-active="false">
+      <title>03 · 分批中 → 待核對 · 觀察下一批</title><path d="M284,119 L284,61"/>
+      <polygon points="284,56 289,65 279,65"/>
+      <g transform="translate(284,87)"><circle r="12"/><text text-anchor="middle" y="4">03</text></g></a><a class="route" href="#FL-01-step-04" aria-label="04 · 待核對 → 凍結 · 門檻不符" data-route="3" data-active="false">
+      <title>04 · 待核對 → 凍結 · 門檻不符</title><path d="M340.93,54.41 L479.6,117.12"/>
+      <polygon points="484.16,119.18 473.9,120.02 478.02,110.91"/>
+      <g transform="translate(413,87)"><circle r="12"/><text text-anchor="middle" y="4">04</text></g></a><a class="route" href="#FL-01-step-05" aria-label="05 · 分批中 → 凍結 · 異常" data-route="4" data-active="false">
+      <title>05 · 分批中 → 凍結 · 異常</title><path d="M351,139 L469,139"/>
+      <polygon points="474,139 465,144 465,134"/>
+      <g transform="translate(413,139)"><circle r="12"/><text text-anchor="middle" y="4">05</text></g></a><a class="route" href="#FL-01-step-06" aria-label="06 · 凍結 → 相容模式 · 退回顯示" data-route="5" data-active="false">
+      <title>06 · 凍結 → 相容模式 · 退回顯示</title><path d="M528,119 L528,61"/>
+      <polygon points="528,56 533,65 523,65"/>
+      <g transform="translate(528,87)"><circle r="12"/><text text-anchor="middle" y="4">06</text></g></a><a class="route" href="#FL-01-step-07" aria-label="07 · 相容模式 → 待核對 · 比對完成" data-route="6" data-active="false">
+      <title>07 · 相容模式 → 待核對 · 比對完成</title><path d="M475,35 L357,35"/>
+      <polygon points="352,35 361,30 361,40"/>
+      <g transform="translate(413,35)"><circle r="12"/><text text-anchor="middle" y="4">07</text></g></a><a class="route" href="#FL-01-step-08" aria-label="08 · 分批中 → 完成 · 全量穩定" data-route="7" data-active="false">
+      <title>08 · 分批中 → 完成 · 全量穩定</title><path d="M245,139 L127,139"/>
+      <polygon points="122,139 131,134 131,144"/>
+      <g transform="translate(183,139)"><circle r="12"/><text text-anchor="middle" y="4">08</text></g></a><g transform="translate(68,35)" class="vertex" data-state="旁路" data-active="true">
+      <title>旁路 起點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">旁路</text></g><g transform="translate(298,35)" class="vertex" data-state="待核對" data-active="false">
+      <title>待核對</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">待核對</text></g><g transform="translate(528,35)" class="vertex" data-state="相容模式" data-active="false">
+      <title>相容模式</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">相容模式</text></g><g transform="translate(68,139)" class="vertex terminal" data-state="完成" data-active="false">
+      <title>完成 終點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+      <rect x="-48" y="-15" width="96" height="30" rx="4"/>
+      <text text-anchor="middle" y="5">完成</text></g><g transform="translate(298,139)" class="vertex" data-state="分批中" data-active="false">
+      <title>分批中</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">分批中</text></g><g transform="translate(528,139)" class="vertex" data-state="凍結" data-active="false">
+      <title>凍結</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">凍結</text></g></svg><svg class="diagram size-2 portrait" viewBox="0 0 298 298" role="group" aria-label="從旁路驗證到全量或回退，編號連到下方轉移規則"><a class="route" href="#FL-01-step-01" aria-label="01 · 旁路 → 待核對 · 完成轉換" data-route="0" data-active="true">
+      <title>01 · 旁路 → 待核對 · 完成轉換</title><path d="M59,49 L59,123"/>
+      <polygon points="59,128 54,119 64,119"/>
+      <g transform="translate(59,89)"><circle r="12"/><text text-anchor="middle" y="4">01</text></g></a><a class="route" href="#FL-01-step-02" aria-label="02 · 待核對 → 分批中 · 過門檻" data-route="1" data-active="false">
+      <title>02 · 待核對 → 分批中 · 過門檻</title><path d="M112,135 L180,135"/>
+      <polygon points="185,135 176,140 176,130"/>
+      <g transform="translate(149,135)"><circle r="12"/><text text-anchor="middle" y="4">02</text></g></a><a class="route" href="#FL-01-step-03" aria-label="03 · 分批中 → 待核對 · 觀察下一批" data-route="2" data-active="false">
+      <title>03 · 分批中 → 待核對 · 觀察下一批</title><path d="M186,163 L118,163"/>
+      <polygon points="113,163 122,158 122,168"/>
+      <g transform="translate(149,163)"><circle r="12"/><text text-anchor="middle" y="4">03</text></g></a><a class="route" href="#FL-01-step-04" aria-label="04 · 待核對 → 凍結 · 門檻不符" data-route="3" data-active="false">
+      <title>04 · 待核對 → 凍結 · 門檻不符</title><path d="M88.33,168.55 L204.68,246.12"/>
+      <polygon points="208.84,248.89 198.57,248.06 204.12,239.74"/>
+      <g transform="translate(149,209)"><circle r="12"/><text text-anchor="middle" y="4">04</text></g></a><a class="route" href="#FL-01-step-05" aria-label="05 · 分批中 → 凍結 · 異常" data-route="4" data-active="false">
+      <title>05 · 分批中 → 凍結 · 異常</title><path d="M239,169 L239,243"/>
+      <polygon points="239,248 234,239 244,239"/>
+      <g transform="translate(239,209)"><circle r="12"/><text text-anchor="middle" y="4">05</text></g></a><a class="route" href="#FL-01-step-06" aria-label="06 · 凍結 → 相容模式 · 退回顯示" data-route="5" data-active="false">
+      <title>06 · 凍結 → 相容模式 · 退回顯示</title><path d="M186,269 L118,269"/>
+      <polygon points="113,269 122,264 122,274"/>
+      <g transform="translate(149,269)"><circle r="12"/><text text-anchor="middle" y="4">06</text></g></a><a class="route" href="#FL-01-step-07" aria-label="07 · 相容模式 → 待核對 · 比對完成" data-route="6" data-active="false">
+      <title>07 · 相容模式 → 待核對 · 比對完成</title><path d="M59,249 L59,175"/>
+      <polygon points="59,170 64,179 54,179"/>
+      <g transform="translate(59,209)"><circle r="12"/><text text-anchor="middle" y="4">07</text></g></a><a class="route" href="#FL-01-step-08" aria-label="08 · 分批中 → 完成 · 全量穩定" data-route="7" data-active="false">
+      <title>08 · 分批中 → 完成 · 全量穩定</title><path d="M239,129 L239,55"/>
+      <polygon points="239,50 244,59 234,59"/>
+      <g transform="translate(239,89)"><circle r="12"/><text text-anchor="middle" y="4">08</text></g></a><g transform="translate(59,29)" class="vertex" data-state="旁路" data-active="true">
+      <title>旁路 起點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">旁路</text></g><g transform="translate(59,149)" class="vertex" data-state="待核對" data-active="false">
+      <title>待核對</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">待核對</text></g><g transform="translate(59,269)" class="vertex" data-state="相容模式" data-active="false">
+      <title>相容模式</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">相容模式</text></g><g transform="translate(239,29)" class="vertex terminal" data-state="完成" data-active="false">
+      <title>完成 終點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+      <rect x="-48" y="-15" width="96" height="30" rx="4"/>
+      <text text-anchor="middle" y="5">完成</text></g><g transform="translate(239,149)" class="vertex" data-state="分批中" data-active="false">
+      <title>分批中</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">分批中</text></g><g transform="translate(239,269)" class="vertex" data-state="凍結" data-active="false">
+      <title>凍結</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">凍結</text></g></svg></div>
+    <figcaption><span><i class="filled"></i>目前狀態</span><span><i class="ring"></i>終點</span><span>點選編號查看規則</span><button type="button" class="no-print" data-zoom aria-pressed="false">放大圖表</button></figcaption></figure><div class="sim no-print">
+      <div class="row"><span class="meta">目前狀態</span><button type="button" data-reset>從頭開始</button></div>
+      <strong data-current>旁路</strong>
+      <div data-actions></div><div class="trail"><span class="meta">最近路徑</span><p data-trail role="status"></p></div></div></div>
+      <div data-mode-panel="sequence" hidden><figure class="timeline"><figcaption>兩位主管同時提升比例</figcaption>
+    <div class="actors" aria-hidden="true"><b>訊息 / 端點</b><div><strong>發布介面</strong><strong>策略服務</strong><strong>比對作業</strong><strong>相容層</strong></div><span>類型</span></div>
+    <ol><li class="msg call"><div class="msg-caption"><span class="num">01</span>
+      <span><span class="from-to">發布介面 → 策略服務 · </span>讀取目前策略</span>
+      <a class="id" href="api.html#API-01">API-01</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M50 18H150"/><circle cx="50" cy="18" r="3.5"/>
+        <polygon points="150,18 141,12.5 141,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">02</span>
+      <span><span class="from-to">策略服務 → 比對作業 · </span>查樣本、差異及等待時間</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H250"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="250,18 241,12.5 241,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg reply"><div class="msg-caption"><span class="num">03</span>
+      <span><span class="from-to">比對作業 → 策略服務 · </span>已滿一小時，誤送和重複均為零</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H150"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="150,18 159,12.5 159,23.5"/></svg>
+      <span class="message-type">回應</span></li><li class="msg reply"><div class="msg-caption"><span class="num">04</span>
+      <span><span class="from-to">策略服務 → 發布介面 · </span>第 8 版，目前 5%</span>
+      <a class="id" href="api.html#API-01">API-01</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H50"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="50,18 59,12.5 59,23.5"/></svg>
+      <span class="message-type">回應</span></li><li class="msg call"><div class="msg-caption"><span class="num">05</span>
+      <span><span class="from-to">發布介面 → 策略服務 · </span>升到下一級 25%</span>
+      <a class="id" href="api.html#API-02">API-02</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M50 18H150"/><circle cx="50" cy="18" r="3.5"/>
+        <polygon points="150,18 141,12.5 141,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg reply"><div class="msg-caption"><span class="num">06</span>
+      <span><span class="from-to">策略服務 → 發布介面 · </span>策略更新為第 9 版</span>
+      <a class="id" href="api.html#API-02">API-02</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H50"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="50,18 59,12.5 59,23.5"/></svg>
+      <span class="message-type">回應</span></li><li class="msg exception"><div class="msg-caption"><span class="num">07</span>
+      <span><span class="from-to">策略服務 → 發布介面 · </span>另一人使用第 8 版，拒絕覆寫</span>
+      <a class="id problem-link" href="api.html#API-02-POLICY_MOVED">API-02 · POLICY_MOVED</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H50"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="50,18 59,12.5 59,23.5"/></svg>
+      <span class="message-type">例外</span></li><li class="msg call"><div class="msg-caption"><span class="num">08</span>
+      <span><span class="from-to">發布介面 → 策略服務 · </span>發現新誤送，凍結第 9 版</span>
+      <a class="id" href="api.html#API-03">API-03</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M50 18H150"/><circle cx="50" cy="18" r="3.5"/>
+        <polygon points="150,18 141,12.5 141,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">09</span>
+      <span><span class="from-to">策略服務 → 相容層 · </span>保留分類值和目前群組</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H350"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="350,18 341,12.5 341,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg reply"><div class="msg-caption"><span class="num">10</span>
+      <span><span class="from-to">相容層 → 策略服務 · </span>舊開關禁止寫入</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M350 18H150"/><circle cx="350" cy="18" r="3.5"/>
+        <polygon points="150,18 159,12.5 159,23.5"/></svg>
+      <span class="message-type">回應</span></li><li class="msg reply"><div class="msg-caption"><span class="num">11</span>
+      <span><span class="from-to">策略服務 → 發布介面 · </span>第 10 版凍結</span>
+      <a class="id" href="api.html#API-03">API-03</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H50"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="50,18 59,12.5 59,23.5"/></svg>
+      <span class="message-type">回應</span></li></ol></figure></div>
+      <table class="transitions detailed"><caption>轉移規則　·　8 條</caption>
+    <thead><tr><th scope="col">#</th><th scope="col">來源</th><th scope="col">事件</th><th scope="col">到達</th>
+    <th scope="col">角色與前提</th><th scope="col">處理結果</th><th scope="col">對照</th></tr></thead>
+    <tbody><tr id="FL-01-step-01" data-edge data-active="true"><th scope="row" class="num">01</th>
+      <td>旁路</td><td>完成轉換</td><td>待核對</td><td class="guard"><strong>工程師</strong> 三類來源齊全</td>
+      <td class="effect">查比對報告。</td><td class="trace"><a class="id" href="api.html#API-01">API-01</a><a class="id" href="requirements.html#FR-01">FR-01</a> <a class="id" href="requirements.html#FR-02">FR-02</a></td></tr><tr id="FL-01-step-02" data-edge data-active="false"><th scope="row" class="num">02</th>
+      <td>待核對</td><td>過門檻</td><td>分批中</td><td class="guard"><strong>主管</strong> 版次有效</td>
+      <td class="effect">只提高一級。</td><td class="trace"><a class="id" href="api.html#API-02">API-02</a><a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-05">FR-05</a></td></tr><tr id="FL-01-step-03" data-edge data-active="false"><th scope="row" class="num">03</th>
+      <td>分批中</td><td>觀察下一批</td><td>待核對</td><td class="guard"><strong>值班員</strong> 已取得本批樣本</td>
+      <td class="effect">重新檢查門檻。</td><td class="trace"><a class="id" href="api.html#API-01">API-01</a><a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-08">FR-08</a></td></tr><tr id="FL-01-step-04" data-edge data-active="false"><th scope="row" class="num">04</th>
+      <td>待核對</td><td>門檻不符</td><td>凍結</td><td class="guard"><strong>主管</strong> 存在誤送或缺值</td>
+      <td class="effect">停止擴大。</td><td class="trace"><a class="id" href="api.html#API-03">API-03</a><a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-06">FR-06</a></td></tr><tr id="FL-01-step-05" data-edge data-active="false"><th scope="row" class="num">05</th>
+      <td>分批中</td><td>異常</td><td>凍結</td><td class="guard"><strong>主管</strong> 發現重複投遞</td>
+      <td class="effect">保留原分組。</td><td class="trace"><a class="id" href="api.html#API-03">API-03</a><a class="id" href="requirements.html#FR-06">FR-06</a></td></tr><tr id="FL-01-step-06" data-edge data-active="false"><th scope="row" class="num">06</th>
+      <td>凍結</td><td>退回顯示</td><td>相容模式</td><td class="guard"><strong>主管</strong> 已保全分類值</td>
+      <td class="effect">禁止舊介面寫入。</td><td class="trace"><a class="id" href="api.html#API-03">API-03</a><a class="id" href="requirements.html#FR-07">FR-07</a></td></tr><tr id="FL-01-step-07" data-edge data-active="false"><th scope="row" class="num">07</th>
+      <td>相容模式</td><td>比對完成</td><td>待核對</td><td class="guard"><strong>工程師</strong> 缺漏已修復</td>
+      <td class="effect">重新收滿觀察窗。</td><td class="trace"><a class="id" href="api.html#API-01">API-01</a><a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="requirements.html#FR-07">FR-07</a></td></tr><tr id="FL-01-step-08" data-edge data-active="false"><th scope="row" class="num">08</th>
+      <td>分批中</td><td>全量穩定</td><td>完成</td><td class="guard"><strong>主管</strong> 100% 觀察通過</td>
+      <td class="effect">停用舊寫入，保留相容讀取層。</td><td class="trace"><a class="id" href="api.html#API-01">API-01</a><a class="id" href="requirements.html#FR-07">FR-07</a> <a class="id" href="requirements.html#FR-08">FR-08</a></td></tr></tbody></table></article>
+<footer class="tail row"><span class="meta">發布工程組　·　轉轍 · 公告訂閱遷移　v0.1.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

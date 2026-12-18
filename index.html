@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+  <title>案例總覽 · DesignWeave</title>
+  <link rel="stylesheet" href="gallery/style.css">
+  <script defer src="examples/extended/catalog.js"></script>
+  <script defer src="library/flagships/catalog.js"></script>
+  <script defer src="gallery/data.js"></script>
+  <script defer src="gallery/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#results">跳到搜尋結果</a>
+  <header id="top">
+    <div class="wrap head">
+      <a href="index.html" class="brand" aria-label="DesignWeave 案例總覽首頁">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+          <path fill="#08735e" d="M1 9 18 0l17 9-17 9z"/>
+          <path fill="#11504a" d="m1 14 17 9 17-9v5l-17 9L1 19z"/>
+          <path fill="#30ad89" d="m1 23 17 9 17-9v4l-17 9L1 27z"/>
+        </svg>
+        <span>DesignWeave</span>
+      </a>
+      <h1>案例總覽</h1><span class="version" id="version"></span>
+      <div class="search js">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+        <input type="search" id="query" aria-label="搜尋所有案例與配色" placeholder="搜尋案例、風格、Spec 或色碼" autocomplete="off" maxlength="100">
+        <kbd>/</kbd>
+      </div>
+      <button class="save-filter js" data-icon="bookmark" id="saved" type="button" aria-pressed="false">
+        <span>收藏</span><span class="num" id="n-saved">0</span>
+      </button>
+    </div>
+    <div class="bar js">
+      <div class="wrap bar-inner">
+        <div role="group" aria-label="案例類型" class="tabs">
+          <button data-view="all" aria-pressed="true">全部</button>
+          <button data-view="site" aria-pressed="false">網站原版</button>
+          <button data-view="advanced" aria-pressed="false">進階操作</button>
+          <button data-view="flag" aria-pressed="false">旗艦案例</button>
+          <button data-view="spec" aria-pressed="false">Spec 規格書</button>
+          <button data-view="color" aria-pressed="false">配色</button>
+        </div>
+        <div class="tools">
+          <label class="select"><select aria-label="篩選系列" id="series"></select>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </label>
+          <div class="switch" role="group" aria-label="預覽方式" id="screens">
+            <button data-screen="desktop" data-icon="desktop" aria-label="桌機預覽" title="桌機預覽" aria-pressed="true"></button>
+            <button data-screen="mobile" data-icon="mobile" aria-label="手機預覽" title="手機預覽" aria-pressed="false"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="results" tabindex="-1">
+    <div class="summary js">
+      <output id="count" role="status" aria-atomic="true"></output>
+      <a id="more" hidden></a>
+      <button type="button" id="reset" hidden>清除篩選</button>
+    </div>
+    <section id="grid" aria-label="案例清單"></section>
+    <div id="empty" hidden><h2>找不到符合的案例</h2><p></p><button type="button">查看全部</button></div>
+    <nav id="fallback" aria-label="個別圖鑑">
+      <p>如未顯示完整案例，請確認已解開整個資料夾並允許本機 JavaScript。</p>
+      <a href="examples/index.html">網站原版</a>
+      <a href="examples/extended/index.html">進階操作</a>
+      <a href="library/flagships/index.html">旗艦案例</a>
+      <a href="gallery/specs/index.html">Spec 規格書</a>
+    </nav>
+  </main>
+  <footer class="wrap"><span>DesignWeave　／　離線案例庫</span><a href="#top">回到頂端 ↑</a></footer>
+  <dialog aria-labelledby="title">
+    <div class="dialog-bar">
+      <span id="position"></span>
+      <button type="button" data-icon="prev" aria-label="上一筆" title="上一筆（←）" id="prev"></button>
+      <button type="button" data-icon="next" aria-label="下一筆" title="下一筆（→）" id="next"></button>
+      <button type="button" data-icon="close" aria-label="關閉預覽" title="關閉（Esc）" id="close" autofocus></button>
+    </div>
+    <div class="detail">
+      <div id="visual"></div>
+      <section class="info">
+        <p id="category"></p>
+        <h2 id="title"></h2>
+        <p id="description"></p>
+        <div id="actions"></div>
+        <p id="feedback" role="status"></p>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>

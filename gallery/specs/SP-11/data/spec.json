@@ -1,0 +1,916 @@
+{
+  "schemaVersion": 1,
+  "id": "folio",
+  "version": "0.1.0",
+  "layout": "SP-11",
+  "title": "底稿 · 離線筆記同步",
+  "summary": "外勤編輯在斷線時修改段落。同事已在網頁改寫同一段時，如何保留兩份內容並讓作者決定送出哪一份？",
+  "phase": "review",
+  "theme": "light",
+  "example": true,
+  "owner": "編輯器平台小組",
+  "audience": [
+    "使用平板的外勤編輯",
+    "負責同步和復原的工程師"
+  ],
+  "goals": [
+    "斷線後可讀回本機草稿，重連後逐段核對。",
+    "同一段落發生競爭時可保留雙方內容並停止自動寫入。"
+  ],
+  "exclusions": [
+    "逐字即時共編、附件離線同步",
+    "替作者判斷兩段文字語意是否相同"
+  ],
+  "questions": [
+    "共用裝置的草稿保留期限要由管理者設定多久？"
+  ],
+  "architecture": [
+    {
+      "title": "草稿庫",
+      "detail": "以帳號、文件與段落三項分區，先在同一個本機交易保存內容和待送操作。"
+    },
+    {
+      "title": "同步協調器",
+      "detail": "同一段一次送一筆。不以裝置時鐘裁定先後，重連先取伺服器版本。"
+    },
+    {
+      "title": "段落版本庫",
+      "detail": "比對 baseRevision，寫成後一併保存操作鍵和新版本。同鍵重送回傳原結果。"
+    }
+  ],
+  "entities": [
+    {
+      "title": "baseRevision",
+      "detail": "上次讀取時的整數版本，不隨本機修訂直接增加。"
+    },
+    {
+      "title": "draftKey",
+      "detail": "只在本機識別一份草稿，不把另一帳號的草稿當成自己的待送紀錄。"
+    },
+    {
+      "title": "operationKey",
+      "detail": "同一段、相同內容、同一基準的重送身分。選定合併結果後換鍵。"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M-01",
+      "title": "保全草稿",
+      "status": "active"
+    },
+    {
+      "id": "M-02",
+      "title": "逐段檢查版本",
+      "status": "planned"
+    },
+    {
+      "id": "M-03",
+      "title": "演練復原",
+      "status": "planned"
+    }
+  ],
+  "screens": [
+    {
+      "id": "UI-01",
+      "title": "段落編輯器",
+      "detail": "D7 文件第 3 段，區分儲存在裝置及寫入共享文件。",
+      "regions": [
+        "草稿標籤",
+        "同步佇列",
+        "服務版本",
+        "帳號切換"
+      ]
+    },
+    {
+      "id": "UI-02",
+      "title": "差異檢視",
+      "detail": "並列本機和已發布版本，提供獨立的送出預覽。",
+      "regions": [
+        "雙欄差異",
+        "採用方式",
+        "提交結果",
+        "歷次內容"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "FL-01",
+      "title": "中斷後恢復與合併",
+      "diagram": [
+        [
+          "編輯",
+          "待同步",
+          "核對"
+        ],
+        [
+          null,
+          "有差異",
+          "傳送中"
+        ],
+        [
+          null,
+          null,
+          "已同步"
+        ]
+      ],
+      "steps": [
+        {
+          "from": "編輯",
+          "event": "本機完成",
+          "to": "待同步",
+          "actor": "裝置",
+          "guard": "兩份記錄都已存妥",
+          "effect": "顯示裝置保存。",
+          "requirements": [
+            "FR-01"
+          ]
+        },
+        {
+          "from": "待同步",
+          "event": "取回版本",
+          "to": "核對",
+          "actor": "同步器",
+          "guard": "帳號相符且連線恢復",
+          "effect": "讀取基準。",
+          "requirements": [
+            "FR-03",
+            "FR-04"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "核對",
+          "event": "版次不同",
+          "to": "有差異",
+          "actor": "同步器",
+          "guard": "服務端有新版本",
+          "effect": "停止送出。",
+          "requirements": [
+            "FR-05"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "核對",
+          "event": "版本相同",
+          "to": "傳送中",
+          "actor": "同步器",
+          "guard": "基準未變",
+          "effect": "以原鍵寫入。",
+          "requirements": [
+            "FR-03",
+            "FR-07"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "有差異",
+          "event": "比較並合併",
+          "to": "傳送中",
+          "actor": "作者",
+          "guard": "已確認預覽",
+          "effect": "改用新鍵。",
+          "requirements": [
+            "FR-06"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "傳送中",
+          "event": "版本再變",
+          "to": "有差異",
+          "actor": "版本庫",
+          "guard": "他人先發布",
+          "effect": "保留合併稿。",
+          "requirements": [
+            "FR-05"
+          ],
+          "api": "API-02",
+          "error": "REVISION_MOVED"
+        },
+        {
+          "from": "傳送中",
+          "event": "取得確認",
+          "to": "已同步",
+          "actor": "同步器",
+          "guard": "回應鍵相符",
+          "effect": "清除該筆操作。",
+          "requirements": [
+            "FR-07"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "有差異",
+          "event": "採納遠端",
+          "to": "已同步",
+          "actor": "作者",
+          "guard": "已確認捨棄本機這一版",
+          "effect": "以已讀遠端為準。",
+          "requirements": [
+            "FR-06"
+          ],
+          "api": "API-01"
+        }
+      ],
+      "sequence": {
+        "title": "檢查與送出之間仍有競爭",
+        "actors": [
+          "編輯器",
+          "草稿庫",
+          "版本服務"
+        ],
+        "messages": [
+          {
+            "from": "編輯器",
+            "to": "草稿庫",
+            "label": "原子保存 K2 與基準 12",
+            "kind": "call"
+          },
+          {
+            "from": "草稿庫",
+            "to": "編輯器",
+            "label": "僅本機完成",
+            "kind": "reply"
+          },
+          {
+            "from": "編輯器",
+            "to": "版本服務",
+            "label": "重新取得 D7 的段落 P3",
+            "kind": "call",
+            "api": "API-01"
+          },
+          {
+            "from": "版本服務",
+            "to": "編輯器",
+            "label": "第 12 版，允許嘗試",
+            "kind": "reply",
+            "api": "API-01"
+          },
+          {
+            "from": "編輯器",
+            "to": "版本服務",
+            "label": "提交 K2，基準 12",
+            "kind": "call",
+            "api": "API-02"
+          },
+          {
+            "from": "版本服務",
+            "to": "編輯器",
+            "label": "已被另一作者升為 13，顯示差異",
+            "kind": "exception",
+            "api": "API-02",
+            "error": "REVISION_MOVED"
+          },
+          {
+            "from": "編輯器",
+            "to": "版本服務",
+            "label": "按需檢視原第 12 版",
+            "kind": "call",
+            "api": "API-03"
+          },
+          {
+            "from": "版本服務",
+            "to": "編輯器",
+            "label": "讀回原文，沒有寫入",
+            "kind": "reply",
+            "api": "API-03"
+          },
+          {
+            "from": "編輯器",
+            "to": "版本服務",
+            "label": "明示合併後送 K3，基準 13",
+            "kind": "call",
+            "api": "API-02"
+          },
+          {
+            "from": "版本服務",
+            "to": "編輯器",
+            "label": "確認為 14",
+            "kind": "reply",
+            "api": "API-02"
+          },
+          {
+            "from": "編輯器",
+            "to": "草稿庫",
+            "label": "只移除所確認的待送內容",
+            "kind": "call"
+          }
+        ]
+      },
+      "process": [
+        {
+          "id": "P01",
+          "actor": "作者",
+          "title": "編輯段落",
+          "detail": "修改先保留在目前帳號的編輯區。",
+          "refs": [
+            "AC-01",
+            "AC-05"
+          ]
+        },
+        {
+          "id": "P02",
+          "actor": "裝置",
+          "title": "保存草稿",
+          "detail": "內容和待送項目一起寫入，失敗時不得提示成功。",
+          "refs": [
+            "AC-01",
+            "AC-02"
+          ]
+        },
+        {
+          "id": "P03",
+          "actor": "同步器",
+          "title": "帳號一致？",
+          "detail": "重連先核對登入身分。",
+          "refs": [
+            "AC-05"
+          ],
+          "branch": {
+            "id": "B03",
+            "actor": "裝置",
+            "title": "隔離佇列",
+            "detail": "停止原佇列，不在新帳號顯示或送出舊草稿。",
+            "pass": "相同",
+            "fail": "不同",
+            "refs": [
+              "AC-05"
+            ]
+          }
+        },
+        {
+          "id": "P04",
+          "actor": "同步器",
+          "title": "取回最新版本",
+          "detail": "按段落取回目前版次，不以裝置時間判斷。",
+          "refs": [
+            "AC-04"
+          ]
+        },
+        {
+          "id": "P05",
+          "actor": "作者",
+          "title": "基準一致？",
+          "detail": "核對目前共享內容是否仍與編輯起點一致。",
+          "refs": [
+            "AC-04",
+            "AC-06"
+          ],
+          "branch": {
+            "id": "B05",
+            "actor": "作者",
+            "title": "核對差異",
+            "detail": "保留本機與遠端內容，可唯讀對照舊版。撤權時隱藏該版並停止對照。確認合併後以最新基準保存新操作。",
+            "pass": "一致",
+            "fail": "不同",
+            "refs": [
+              "AC-04",
+              "AC-07",
+              "AC-09"
+            ],
+            "returnTo": "P02"
+          }
+        },
+        {
+          "id": "P06",
+          "actor": "版本庫",
+          "title": "提交時仍相同？",
+          "detail": "在提交瞬間再次核對，防止差異頁開啟期間其他人先提交。",
+          "refs": [
+            "AC-06",
+            "AC-10"
+          ],
+          "branch": {
+            "id": "B06",
+            "actor": "同步器",
+            "title": "重新讀取",
+            "detail": "保留合併稿，不自動換版提交。",
+            "pass": "相同",
+            "fail": "又有變動",
+            "refs": [
+              "AC-06"
+            ],
+            "returnTo": "P04"
+          }
+        },
+        {
+          "id": "P07",
+          "actor": "裝置",
+          "title": "移除已確認項",
+          "detail": "確認回應鍵後只清除同一筆，新編輯仍待送。",
+          "refs": [
+            "AC-03",
+            "AC-08"
+          ]
+        }
+      ]
+    }
+  ],
+  "api": [
+    {
+      "id": "API-01",
+      "title": "讀取最新段落",
+      "method": "GET",
+      "path": "/notes/{note}/blocks/{block}",
+      "contract": {
+        "auth": "bearer",
+        "access": "文件成員。",
+        "retry": "相同識別碼可重讀。帳號切換後捨棄舊回覆。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "note",
+            "type": "string",
+            "required": true,
+            "rule": "文件。",
+            "in": "path",
+            "example": "D7"
+          },
+          {
+            "name": "block",
+            "type": "string",
+            "required": true,
+            "rule": "段落。",
+            "in": "path",
+            "example": "P3"
+          }
+        ],
+        "returns": [
+          {
+            "name": "revision",
+            "type": "integer",
+            "required": true,
+            "rule": "目前版次。",
+            "example": 13,
+            "min": 1
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "required": true,
+            "rule": "目前共享內容。",
+            "example": "港邊起霧"
+          }
+        ],
+        "failures": [
+          {
+            "status": 403,
+            "code": "MEMBERSHIP_LOST",
+            "when": "已撤權",
+            "recover": "隱藏共享內容並停止同步。"
+          },
+          {
+            "status": 404,
+            "code": "BLOCK_GONE",
+            "when": "段落已移除",
+            "recover": "保留自己的草稿供複製，不重建段落。"
+          }
+        ],
+        "requirements": [
+          "FR-02",
+          "FR-03",
+          "FR-04",
+          "FR-05"
+        ]
+      }
+    },
+    {
+      "id": "API-02",
+      "title": "條件式發布",
+      "method": "PUT",
+      "path": "/notes/{note}/blocks/{block}",
+      "contract": {
+        "auth": "bearer",
+        "access": "可編輯該文件的成員。",
+        "retry": "相同鍵同一基準只寫一次。合併後換鍵，衝突時不自動改版。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "note",
+            "type": "string",
+            "required": true,
+            "rule": "文件。",
+            "in": "path",
+            "example": "D7"
+          },
+          {
+            "name": "block",
+            "type": "string",
+            "required": true,
+            "rule": "段落。",
+            "in": "path",
+            "example": "P3"
+          },
+          {
+            "name": "Idempotency-Key",
+            "type": "string",
+            "required": true,
+            "rule": "同一個操作與相同內容沿用原鍵，更動資料後換新鍵。",
+            "in": "header",
+            "example": "K3"
+          },
+          {
+            "name": "baseRevision",
+            "type": "integer",
+            "required": true,
+            "rule": "確認過的伺服器版次。",
+            "in": "body",
+            "example": 13,
+            "min": 1
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "required": true,
+            "rule": "預覽後確認的段落。",
+            "in": "body",
+            "example": "港邊起霧，渡船停靠二號碼頭。"
+          }
+        ],
+        "returns": [
+          {
+            "name": "revision",
+            "type": "integer",
+            "required": true,
+            "rule": "新版本。",
+            "example": 14,
+            "min": 1
+          },
+          {
+            "name": "operationKey",
+            "type": "string",
+            "required": true,
+            "rule": "對應本機操作。",
+            "example": "K3"
+          }
+        ],
+        "failures": [
+          {
+            "status": 409,
+            "code": "REVISION_MOVED",
+            "when": "基準已過時",
+            "recover": "保留草稿並重讀差異。"
+          },
+          {
+            "status": 409,
+            "code": "OP_CHANGED",
+            "when": "同鍵內容不同",
+            "recover": "核對已確認的操作。"
+          },
+          {
+            "status": 403,
+            "code": "EDIT_DENIED",
+            "when": "角色改為唯讀",
+            "recover": "停止自動提交，保留個人草稿。"
+          }
+        ],
+        "requirements": [
+          "FR-02",
+          "FR-03",
+          "FR-05",
+          "FR-06",
+          "FR-07"
+        ]
+      }
+    },
+    {
+      "id": "API-03",
+      "title": "唯讀對照舊版",
+      "method": "GET",
+      "path": "/notes/{note}/blocks/{block}/revisions/{revision}",
+      "contract": {
+        "auth": "bearer",
+        "access": "目前仍有歷史檢視權限的成員。",
+        "retry": "只重讀所選版次，禁止回退。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "note",
+            "type": "string",
+            "required": true,
+            "rule": "文件。",
+            "in": "path",
+            "example": "D7"
+          },
+          {
+            "name": "block",
+            "type": "string",
+            "required": true,
+            "rule": "段落。",
+            "in": "path",
+            "example": "P3"
+          },
+          {
+            "name": "revision",
+            "type": "integer",
+            "required": true,
+            "rule": "正整數版號。",
+            "in": "path",
+            "example": 12,
+            "min": 1
+          }
+        ],
+        "returns": [
+          {
+            "name": "text",
+            "type": "string",
+            "required": true,
+            "rule": "指定版本的文字。",
+            "example": "港邊"
+          },
+          {
+            "name": "revision",
+            "type": "integer",
+            "required": true,
+            "rule": "讀取版次。",
+            "example": 12,
+            "min": 1
+          }
+        ],
+        "failures": [
+          {
+            "status": 404,
+            "code": "REVISION_UNAVAILABLE",
+            "when": "這個版次不存在或不可讀",
+            "recover": "隱藏歷史內容並返回。"
+          },
+          {
+            "status": 503,
+            "code": "ARCHIVE_BUSY",
+            "when": "歷史索引暫停",
+            "recover": "保留版本選擇，稍後重讀。"
+          }
+        ],
+        "requirements": [
+          "FR-05",
+          "FR-08"
+        ]
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FR-01",
+      "title": "保存後才提示",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 1,
+      "milestone": "M-01",
+      "rule": "本機內容和待送操作都寫入後才顯示「已存於這部裝置」。空間不足時保留畫面內容並警告。",
+      "basis": "關閉頁面可能遺失尚未持久化的變更。"
+    },
+    {
+      "id": "FR-02",
+      "title": "佇列次序",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 2,
+      "milestone": "M-01",
+      "rule": "同一段已送出的內容保持不變，新編輯另存一筆。其他段可以單獨完成。",
+      "basis": "舊回應不應清除尚未送出的新字。"
+    },
+    {
+      "id": "FR-03",
+      "title": "重連核對",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 3,
+      "milestone": "M-02",
+      "rule": "連線恢復先取段落版次。相同才提交原草稿，不同則打開差異。",
+      "basis": "裝置時間不代表伺服器更新順序。"
+    },
+    {
+      "id": "FR-04",
+      "title": "隔離帳號",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 4,
+      "milestone": "M-01",
+      "rule": "離開帳號立即隱藏草稿和待送數，下一個帳號不能讀取或送出原佇列。",
+      "basis": "共用裝置必須隔開兩位作者。"
+    },
+    {
+      "id": "FR-05",
+      "title": "禁止隱性覆寫",
+      "priority": "P0",
+      "screen": "UI-02",
+      "region": 1,
+      "milestone": "M-02",
+      "rule": "版本衝突時並列本機文字與遠端文字，不自動挑選。保留基準版號。",
+      "basis": "兩份都有使用價值，最後送達不等於正確。"
+    },
+    {
+      "id": "FR-06",
+      "title": "作者明示採用",
+      "priority": "P0",
+      "screen": "UI-02",
+      "region": 2,
+      "milestone": "M-02",
+      "rule": "選本機、採遠端或編輯合併稿。採遠端先確認捨棄，合併以最新基準及新鍵送出。",
+      "basis": "當事人應能預覽即將共享的內容。"
+    },
+    {
+      "id": "FR-07",
+      "title": "確認版本才清除",
+      "priority": "P0",
+      "screen": "UI-02",
+      "region": 3,
+      "milestone": "M-03",
+      "rule": "同鍵重放讀回原提交。只移除與回應鍵一致的待送項目。",
+      "basis": "逾時時服務可能已經提交。"
+    },
+    {
+      "id": "FR-08",
+      "title": "依版次重讀",
+      "priority": "P1",
+      "screen": "UI-02",
+      "region": 4,
+      "milestone": "M-03",
+      "rule": "選舊版只開唯讀內容。無權或已撤銷時不顯示快取文字。",
+      "basis": "對照不應觸發還原或寫入。"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC-01",
+      "requirements": [
+        "FR-01"
+      ],
+      "given": "斷線時本機仍有可用空間。",
+      "when": "編輯後關閉再開啟 D7。",
+      "then": "原字串仍在，僅標示已存於裝置。同步佇列有一筆。"
+    },
+    {
+      "id": "AC-02",
+      "requirements": [
+        "FR-01"
+      ],
+      "given": "故意令本機寫入失敗。",
+      "when": "輸入「碼頭」後儲存。",
+      "then": "文字仍在編輯器，可另行複製，沒有持久化成功提示。"
+    },
+    {
+      "id": "AC-03",
+      "requirements": [
+        "FR-02",
+        "FR-07"
+      ],
+      "given": "先送 K1，等待時再輸入五個字形成 K2。",
+      "when": "K1 成功回覆。",
+      "then": "保留 K2 和新增文字，畫面仍顯示一筆待同步。",
+      "api": "API-02"
+    },
+    {
+      "id": "AC-04",
+      "requirements": [
+        "FR-03",
+        "FR-05"
+      ],
+      "given": "草稿基準是 12，服務端現為 13。",
+      "when": "恢復連線。",
+      "then": "顯示雙欄差異，寫入請求為零。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-05",
+      "requirements": [
+        "FR-04"
+      ],
+      "given": "甲有一筆尚未送出的草稿。",
+      "when": "切換至同機乙帳號。",
+      "then": "乙看不到原文與計數，甲的操作不會以乙名義送出。"
+    },
+    {
+      "id": "AC-06",
+      "requirements": [
+        "FR-05",
+        "FR-06"
+      ],
+      "given": "已讀第 13 版並撰好合併稿，送出前另一人更新至 14。",
+      "when": "按發布。",
+      "then": "收到 409 並保留合併稿，差異右欄改為 14。",
+      "api": "API-02",
+      "error": "REVISION_MOVED"
+    },
+    {
+      "id": "AC-07",
+      "requirements": [
+        "FR-06",
+        "FR-07"
+      ],
+      "given": "右欄仍為 13，作者已確認合併結果。",
+      "when": "以基準 13 和新鍵 K3 發布。",
+      "then": "回覆 14，只清除 K3。共享段落是預覽所列的合併文字。",
+      "api": "API-02"
+    },
+    {
+      "id": "AC-08",
+      "requirements": [
+        "FR-07"
+      ],
+      "given": "服務已寫入 K3，回覆尚未到達。",
+      "when": "相同鍵重送五次。",
+      "then": "五次均讀到第 14 版，版本庫只有一次新增。",
+      "api": "API-02",
+      "quality": {
+        "metric": "回放安全",
+        "procedure": "對每一份確認紀錄核對操作鍵和段落版本。",
+        "target": "重送 5 次仍只新增 1 版。"
+      }
+    },
+    {
+      "id": "AC-09",
+      "requirements": [
+        "FR-08"
+      ],
+      "given": "曾是成員，現已撤權。",
+      "when": "查詢第 12 版。",
+      "then": "回到無法讀取狀態，不再顯示該版內容。",
+      "api": "API-03",
+      "error": "REVISION_UNAVAILABLE"
+    },
+    {
+      "id": "AC-10",
+      "requirements": [
+        "FR-03",
+        "FR-05"
+      ],
+      "given": "兩位作者以相同基準修改同段。",
+      "when": "在 100 組不同延遲下交錯提交。",
+      "then": "每組只有一筆直接提交，另一筆保留草稿且可開啟差異。",
+      "api": "API-02",
+      "error": "REVISION_MOVED",
+      "quality": {
+        "metric": "無聲覆寫率",
+        "procedure": "100 組並行寫入後比對版本歷史和本機佇列。",
+        "target": "未提示而遺失內容的組數為 0。"
+      }
+    }
+  ],
+  "changes": [
+    {
+      "version": "0.1.0",
+      "note": "首份審閱稿。保留待決議的範圍與量測條件，所有驗收項目待執行。"
+    }
+  ],
+  "writing": [
+    {
+      "id": "ADR-01",
+      "type": "adr",
+      "title": "以段落版本比對保留並行編輯",
+      "intent": "決議處理斷線後的兩份文字。範圍限於段落發布，沒有要求逐字協作。",
+      "refs": [
+        "AC-01",
+        "AC-03",
+        "AC-04",
+        "AC-06",
+        "AC-07",
+        "AC-10"
+      ],
+      "drivers": [
+        "不得靜默丟棄文字",
+        "作者能解釋誰改了哪一版",
+        "離線期間仍可單機編輯"
+      ],
+      "choice": "ALT-02",
+      "options": [
+        {
+          "name": "最後寫入優先",
+          "pro": "資料格式簡單，重連後很少需要選擇。",
+          "con": "晚到的舊稿會蓋掉同事的新字，裝置時間也不可靠。",
+          "refs": [
+            "AC-04",
+            "AC-10"
+          ],
+          "id": "ALT-01"
+        },
+        {
+          "name": "逐段樂觀版本控制",
+          "pro": "以整數版號檢查同段競爭，能顯示共同起點與兩份差異。",
+          "con": "高頻同段協作時需要作者反覆確認。",
+          "refs": [
+            "AC-04",
+            "AC-06",
+            "AC-07"
+          ],
+          "id": "ALT-02"
+        },
+        {
+          "name": "逐字合併資料結構",
+          "pro": "可以讓多台裝置交換增量並保留同時插入的內容。",
+          "con": "需要操作歷史、相容客戶端及清理機制。文字合併後仍可能語意衝突。",
+          "refs": [
+            "AC-01",
+            "AC-03",
+            "AC-10"
+          ],
+          "id": "ALT-03"
+        }
+      ],
+      "consequences": "離線保存本機副本與基準版次。服務以單筆條件更新發布，競爭者始終進入雙欄差異。帳號登出要隔離本機佇列。",
+      "revisit": "若同段併發改寫成為主要用途，連續兩週超過每百次發布五次人工合併，重開逐字協作評估。"
+    }
+  ]
+}

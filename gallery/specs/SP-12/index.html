@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="dark" data-layout="SP-12">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>映格 · 轉碼事件接收 · 事件契約</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>映格 · 轉碼事件接收</strong><small>v0.1.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html" aria-current="page"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="3"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1"><span class="num">05</span>操作流程</a><a href="api.html" data-size="3"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="10"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="1"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-12">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-12</span><span class="crumb">事件契約</span></span>
+<div class="actions"><a class="fast-link" href="workflows.html#FL-01-process">流程圖 ↗</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>映格 · 轉碼事件接收</h1><p class="lead">剪輯師排入一支影片，背景轉碼完成或失敗時要留在原時間軸。即使通知重複、跳號或比取消回覆晚到，也不能出現兩支成品。</p></header>
+<section id="doc:EVT-01" class="panel written wr-event" data-writing="event">
+      <div class="row"><div class="inline"><span class="num">EVT-01　/　事件契約</span><h2>轉碼進度的接收端契約</h2></div></div>
+      <p>消費端為剪輯工作區。先按工作關聯，再決定要更新、略過還是重讀快照。所有投遞均為離線例子。</p><div class="wr-choice"><span class="inline"><b>接收</b><code>studio.jobs.progress.v1</code> → <code>JobProgress</code></span>
+      <button type="button" data-file="reelrelay-EVT-01-asyncapi.json" class="no-print">下載 AsyncAPI 3.1</button><script type="application/json" data-attachment>{"asyncapi":"3.1.0","info":{"title":"映格 · 轉碼事件接收","version":"0.1.0"},"channels":{"stream":{"address":"studio.jobs.progress.v1","messages":{"JobProgress":{"name":"JobProgress","title":"轉碼進度的接收端契約","description":"消費端為剪輯工作區。先按工作關聯，再決定要更新、略過還是重讀快照。所有投遞均為離線例子。","contentType":"application/json","correlationId":{"location":"$message.payload#/jobId"},"payload":{"type":"object","additionalProperties":false,"required":["eventId","jobId","revision","state","percent","outputId"],"properties":{"eventId":{"type":"string","description":"同一投遞的重試代碼固定。"},"jobId":{"type":"string","description":"對應工作列的關聯鍵。"},"revision":{"type":"integer","description":"同一工作內嚴格遞增。","minimum":1},"state":{"type":"string","description":"通知觀察到的狀態。","enum":["queued","running","ready","failed","cancelled"]},"percent":{"type":"integer","description":"非完成判定依據。","minimum":0,"maximum":100},"outputId":{"type":["string","null"],"description":"只有完成時提供成品編號。"}}},"examples":[{"payload":{"eventId":"E7","jobId":"J81","revision":7,"state":"running","percent":63,"outputId":null}}]}}}},"operations":{"receiveJobProgress":{"action":"receive","channel":{"$ref":"#/channels/stream"},"messages":[{"$ref":"#/channels/stream/messages/JobProgress"}],"description":"消費者先持久化處置再確認收到。快照讀取失敗於 1、5、30 秒後重試，超過上限移交人工，保留最後可信版本。"}}}</script></div>
+    <div class="wr-wire"><table class="wr-table wr-schema"><caption>訊息欄位　/　關聯鍵 jobId</caption>
+  <thead><tr><th scope="col">欄位</th><th scope="col">型別</th><th scope="col">判定規則</th></tr></thead>
+  <tbody><tr data-index="0"><th scope="row" data-key="欄位"><code>eventId</code></th><td data-key="型別"><code>string</code><small>必要</small></td><td data-key="判定規則">同一投遞的重試代碼固定。</td></tr><tr data-index="1"><th scope="row" data-key="欄位"><code>jobId</code></th><td data-key="型別"><code>string</code><small>必要</small></td><td data-key="判定規則">對應工作列的關聯鍵。</td></tr><tr data-index="2"><th scope="row" data-key="欄位"><code>revision</code></th><td data-key="型別"><code>integer</code><small>必要</small></td><td data-key="判定規則">同一工作內嚴格遞增。<small>≥ 1</small></td></tr><tr data-index="3"><th scope="row" data-key="欄位"><code>state</code></th><td data-key="型別"><code>string</code><small>必要</small></td><td data-key="判定規則">通知觀察到的狀態。<small>&quot;queued&quot; / &quot;running&quot; / &quot;ready&quot; / &quot;failed&quot; / &quot;cancelled&quot;</small></td></tr><tr data-index="4"><th scope="row" data-key="欄位"><code>percent</code></th><td data-key="型別"><code>integer</code><small>必要</small></td><td data-key="判定規則">非完成判定依據。<small>≥ 0 · ≤ 100</small></td></tr><tr data-index="5"><th scope="row" data-key="欄位"><code>outputId</code></th><td data-key="型別"><code>string</code> | null<small>必要</small></td><td data-key="判定規則">只有完成時提供成品編號。</td></tr></tbody></table>
+      <div class="wr-dark"><h3>訊息範例</h3><pre>{
+  &quot;eventId&quot;: &quot;E7&quot;,
+  &quot;jobId&quot;: &quot;J81&quot;,
+  &quot;revision&quot;: 7,
+  &quot;state&quot;: &quot;running&quot;,
+  &quot;percent&quot;: 63,
+  &quot;outputId&quot;: null
+}
+</pre><h3>重送策略</h3><p>消費者先持久化處置再確認收到。快照讀取失敗於 1、5、30 秒後重試，超過上限移交人工，保留最後可信版本。</p></div></div>
+    <div class="wr-choice no-print"><output aria-live="polite"></output><button type="button" data-advance>下一次投遞 →</button></div>
+    <table class="wr-table wr-delivery"><caption>投遞時序　/　依實際收到的順序排列</caption>
+  <thead><tr><th scope="col">事件</th><th scope="col">版次</th><th scope="col">處理</th><th scope="col">原因</th><th scope="col">驗收</th></tr></thead>
+  <tbody><tr data-index="0"><th scope="row" data-key="事件"><button type="button" data-inspect="0" aria-pressed="true">E7</button></th><td data-key="版次">7</td><td data-key="處理">套用</td><td data-key="原因">前一版為 6，將 J81 更新為 63%。</td><td data-key="驗收"><span class="wr-refs"><a class="id" href="acceptance.html#AC-02">AC-02</a></span></td></tr><tr data-index="1"><th scope="row" data-key="事件"><button type="button" data-inspect="1" aria-pressed="false">E7</button></th><td data-key="版次">7</td><td data-key="處理">重複</td><td data-key="原因">已記錄 E7，再次確認接收，不改進度。</td><td data-key="驗收"><span class="wr-refs"><a class="id" href="acceptance.html#AC-03">AC-03</a></span></td></tr><tr data-index="2"><th scope="row" data-key="事件"><button type="button" data-inspect="2" aria-pressed="false">E6</button></th><td data-key="版次">6</td><td data-key="處理">過時</td><td data-key="原因">舊快照不得使目前狀態退回。</td><td data-key="驗收"><span class="wr-refs"><a class="id" href="acceptance.html#AC-04">AC-04</a></span></td></tr><tr data-index="3"><th scope="row" data-key="事件"><button type="button" data-inspect="3" aria-pressed="false">E9</button></th><td data-key="版次">9</td><td data-key="處理">補讀</td><td data-key="原因">遺漏第 8 版，先查快照，再開放成品。</td><td data-key="驗收"><span class="wr-refs"><a class="id" href="acceptance.html#AC-05">AC-05</a> <a class="id" href="acceptance.html#AC-06">AC-06</a></span></td></tr><tr data-index="4"><th scope="row" data-key="事件"><button type="button" data-inspect="4" aria-pressed="false">E8</button></th><td data-key="版次">8</td><td data-key="處理">忽略</td><td data-key="原因">快照已確認第 9 版，封裝通知不能重開工作。</td><td data-key="驗收"><span class="wr-refs"><a class="id" href="acceptance.html#AC-08">AC-08</a> <a class="id" href="acceptance.html#AC-10">AC-10</a></span></td></tr></tbody></table>
+      <div class="wr-end"><b>對應驗收</b><span class="wr-refs"><a class="id" href="acceptance.html#AC-02">AC-02</a> <a class="id" href="acceptance.html#AC-03">AC-03</a> <a class="id" href="acceptance.html#AC-04">AC-04</a> <a class="id" href="acceptance.html#AC-05">AC-05</a> <a class="id" href="acceptance.html#AC-08">AC-08</a> <a class="id" href="acceptance.html#AC-09">AC-09</a> <a class="id" href="acceptance.html#AC-10">AC-10</a></span><a href="requirements.html">需求總表 ↗</a></div>
+    </section><section class="grid"><section class="panel"><h2>使用對象</h2><ul><li>同時編輯多支影片的剪輯師</li><li>維護轉碼佇列與通知消費者的人員</li></ul></section><section class="panel"><h2>成功條件</h2><ul><li>以工作識別碼追蹤單一來源，收斂到服務端快照。</li><li>事件異常不觸發重複轉碼，只有已完成工作可以取得成品。</li></ul></section>
+  <section class="panel"><h2>排除範圍</h2><ul><li>影片編碼器效能、媒體串流、原檔儲存與計費</li></ul></section><section class="panel"><h2>待確認事項</h2><ul><li>不同方案的最大並行工作數仍待確認。</li></ul></section></section>
+<footer class="tail row"><span class="meta">媒體平台組　·　映格 · 轉碼事件接收　v0.1.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

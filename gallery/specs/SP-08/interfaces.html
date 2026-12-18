@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light" data-layout="SP-08">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>晴空 · 表單文字規範 · 畫面規格</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>晴空 · 表單文字規範</strong><small>v0.4.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="4"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2" aria-current="page"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1"><span class="num">05</span>操作流程</a><a href="api.html" data-size="3"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="10"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="4"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-08">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-08</span><span class="crumb">晴空 · 表單文字規範</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:DATA-01" title="表單輸入與地址寫入契約">資料字典</a><a class="fast-link" href="workflows.html#FL-01-process">流程圖 ↗</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>畫面規格</h1><p class="lead">點選畫面區域查看規則與驗收條件，選「全部規則」可還原清單。</p></header>
+<article class="panel layout" data-prototype id="UI-01">
+      <div class="row"><div class="inline"><span class="id">UI-01</span><h2>寄送地址</h2></div>
+      <button class="no-print" type="button" data-all>全部規則</button></div>
+      <p>示範地區只使用本產品的測試格式。欄名固定在輸入上方，提示與錯誤各有位置。</p>
+      <div class="pair"><div class="mockup"><div class="window"><i></i><i></i><i></i><span>區域示意 · 01</span></div>
+      <div class="targets"><button type="button" data-pick="UI-01-1" aria-pressed="false"><span class="spot">01</span><span class="part">收件地區 · 必填<small>固定標籤</small></span></button><button type="button" data-pick="UI-01-2" aria-pressed="false"><span class="spot">02</span><span class="part">郵遞區號 · 格式錯誤<small>錯誤指引</small></span></button><button type="button" data-pick="UI-01-3" aria-pressed="false"><span class="spot">03</span><span class="part">地址已儲存<small>成功通知</small></span></button><button type="button" data-pick="UI-01-4" aria-pressed="false"><span class="spot">04</span><span class="part">地址行 · 80 字<small>長度與必填</small></span></button></div>
+      </div>
+      <div class="notes" aria-live="polite"><div class="callout" data-for="UI-01-1"><span class="zone">01</span><a class="id" href="requirements.html#FR-01">FR-01</a><h3>固定標籤</h3><p>欄名使用「收件地區」，名稱與必填狀態在輸入前後都可見。禁止用佔位文字取代欄名。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-01">AC-01</a></div>
+      <div class="inspection"><p class="basis">讀者輸入後仍要辨認欄位用途。</p>
+      <div><a class="id" href="acceptance.html#AC-01">AC-01</a><strong>選 D1 並將焦點移到下一欄。</strong>
+        <p>收件地區未選。</p><p>「收件地區」和必填註記仍可讀。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M0">M0</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:DATA-01">資料字典</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-03">API-03</a>
+    <a class="id" href="acceptance.html#AC-01">AC-01</a></div></div></div><div class="callout" data-for="UI-01-2"><span class="zone">02</span><a class="id" href="requirements.html#FR-02">FR-02</a><h3>錯誤指引</h3><p>區號格式錯誤時寫「郵遞區號請輸入 3 位數字，例如 100」。區號以字串保存，保留前導零。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-02">AC-02</a><a class="id" href="acceptance.html#AC-04">AC-04</a></div>
+      <div class="inspection"><p class="basis">本例限定示範區域 D1，其他地區讀取自己的格式。</p>
+      <div><a class="id" href="acceptance.html#AC-02">AC-02</a><strong>送出表單。</strong>
+        <p>D1 已選，郵遞區號為 10。</p><p>顯示 3 位數字的修正方式與 100 的例子，保留地區。</p></div><div><a class="id" href="acceptance.html#AC-04">AC-04</a><strong>輸入 007 並送出。</strong>
+        <p>D1 有效代碼包含 007。</p><p>請求保留字串 007，沒有轉成 7。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M1">M1</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:DATA-01">資料字典</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-03">API-03</a>
+    <a class="id" href="acceptance.html#AC-02">AC-02</a><a class="id" href="acceptance.html#AC-04">AC-04</a></div></div></div><div class="callout" data-for="UI-01-3"><span class="zone">03</span><a class="id" href="requirements.html#FR-03">FR-03</a><h3>成功通知</h3><p>僅在服務確認儲存後顯示「地址已儲存」，透過單一 status 宣告一次。鍵盤焦點維持在送出鍵。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-03">AC-03</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div>
+      <div class="inspection"><p class="basis">避免未完成時暗示已成功。</p>
+      <div><a class="id" href="acceptance.html#AC-03">AC-03</a><strong>以鍵盤儲存，等候成功。</strong>
+        <p>服務尚未回應。</p><p>等待時無成功訊息，成功只宣告一次，焦點仍在儲存。</p></div><div><a class="id" href="acceptance.html#AC-10">AC-10</a><strong>按小螢幕的儲存。</strong>
+        <p>服務明確拒絕修改並回覆 503。</p><p>不宣告成功，草稿仍在，可見重試和狀態說明。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M1">M1</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-03">AC-03</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div></div></div><div class="callout" data-for="UI-01-4"><span class="zone">04</span><a class="id" href="requirements.html#FR-04">FR-04</a><h3>長度與必填</h3><p>地址行去除前後空白後計算 Unicode 碼點。必填且最多 80 字。超限時說明需刪減的字數，不截斷內容。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-05">AC-05</a></div>
+      <div class="inspection"><p class="basis">保留完整原文方便自行修正。</p>
+      <div><a class="id" href="acceptance.html#AC-05">AC-05</a><strong>儲存，刪除一字後重試。</strong>
+        <p>地址行含 81 個有效碼點。</p><p>先說明多一字，80 字可送出，沒有被程式截除。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M1">M1</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:DATA-01">資料字典</a><a class="id" href="api.html#API-01">API-01</a>
+    <a class="id" href="acceptance.html#AC-05">AC-05</a></div></div></div><p data-none class="muted" hidden>尚無對應規則。</p></div></div></article><article class="panel layout" data-prototype id="UI-02">
+      <div class="row"><div class="inline"><span class="id">UI-02</span><h2>衝突與復原</h2></div>
+      <button class="no-print" type="button" data-all>全部規則</button></div>
+      <p>標示「目前已儲存」及「本次輸入」。由使用者確認保留哪一份，再次送出。</p>
+      <div class="pair"><div class="mockup"><div class="window"><i></i><i></i><i></i><span>區域示意 · 02</span></div>
+      <div class="targets"><button type="button" data-pick="UI-02-1" aria-pressed="false"><span class="spot">01</span><span class="part">多欄錯誤<small>多欄錯誤</small></span></button><button type="button" data-pick="UI-02-2" aria-pressed="false"><span class="spot">02</span><span class="part">版本衝突<small>衝突文案</small></span></button><button type="button" data-pick="UI-02-3" aria-pressed="false"><span class="spot">03</span><span class="part">連線暫停<small>服務失敗</small></span></button><button type="button" data-pick="UI-02-4" aria-pressed="false"><span class="spot">04</span><span class="part">隱私限制<small>文案隱私</small></span></button></div>
+      </div>
+      <div class="notes" aria-live="polite"><div class="callout" data-for="UI-02-1"><span class="zone">01</span><a class="id" href="requirements.html#FR-05">FR-05</a><h3>多欄錯誤</h3><p>送出後依畫面順序摘要所有錯誤並聚焦第一個錯誤欄。修好單一欄位只清除該項，其他輸入保持原樣。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-06">AC-06</a></div>
+      <div class="inspection"><p class="basis">避免焦點在不同欄位間反覆跳動。</p>
+      <div><a class="id" href="acceptance.html#AC-06">AC-06</a><strong>送出後只選地區。</strong>
+        <p>收件地區和地址行均空白。</p><p>首次聚焦地區，修正後只餘地址行錯誤，不強制跳焦。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-03">API-03</a>
+    <a class="id" href="acceptance.html#AC-06">AC-06</a></div></div></div><div class="callout" data-for="UI-02-2"><span class="zone">02</span><a class="id" href="requirements.html#FR-06">FR-06</a><h3>衝突文案</h3><p>伺服器版本較新時顯示「其他分頁已更新地址」。對照兩份值後再儲存，不預選覆寫。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-07">AC-07</a></div>
+      <div class="inspection"><p class="basis">新版本可能已包含使用者希望保留的修正。</p>
+      <div><a class="id" href="acceptance.html#AC-07">AC-07</a><strong>送出本頁草稿。</strong>
+        <p>本頁載入第 4 版，另一分頁已儲存第 5 版。</p><p>回傳 409，列出兩份資料。未重新確認不得覆蓋第 5 版。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:DATA-01">資料字典</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-07">AC-07</a></div></div></div><div class="callout" data-for="UI-02-3"><span class="zone">03</span><a class="id" href="requirements.html#FR-07">FR-07</a><h3>服務失敗</h3><p>寫入失敗需說明資料尚未確認，保留本次輸入。連線恢復先讀回並比較版本，不能直接送出第二筆。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-08">AC-08</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div>
+      <div class="inspection"><p class="basis">逾時不代表儲存失敗。</p>
+      <div><a class="id" href="acceptance.html#AC-08">AC-08</a><strong>網路恢復後重讀。</strong>
+        <p>寫入已成功，回應傳輸中斷。</p><p>比對內容及版次後顯示已儲存，不再提交相同地址。</p></div><div><a class="id" href="acceptance.html#AC-10">AC-10</a><strong>按小螢幕的儲存。</strong>
+        <p>服務明確拒絕修改並回覆 503。</p><p>不宣告成功，草稿仍在，可見重試和狀態說明。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-08">AC-08</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div></div></div><div class="callout" data-for="UI-02-4"><span class="zone">04</span><a class="id" href="requirements.html#FR-08">FR-08</a><h3>文案隱私</h3><p>狀態通知和診斷資料只列欄位代號及錯誤類型。禁止將使用者地址重複寫在頁首錯誤摘要或記錄服務。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-09">AC-09</a></div>
+      <div class="inspection"><p class="basis">輸入欄和刻意展開的版本對照除外。</p>
+      <div><a class="id" href="acceptance.html#AC-09">AC-09</a><strong>觸發區號和服務錯誤。</strong>
+        <p>街道欄輸入「示例路 18 號」。</p><p>錯誤摘要及診斷事件沒有街道、姓名或區號值。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:DATA-01">資料字典</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-09">AC-09</a></div></div></div><p data-none class="muted" hidden>尚無對應規則。</p></div></div></article>
+<footer class="tail row"><span class="meta">晴空 · 產品內容小組　·　晴空 · 表單文字規範　v0.4.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

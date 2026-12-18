@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light" data-layout="SP-04">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>北岸 · 票種選擇器 · API 對照</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>北岸 · 票種選擇器</strong><small>v0.4.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="4"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1"><span class="num">05</span>操作流程</a><a href="api.html" data-size="3" aria-current="page"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="10"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="4"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-04">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-04</span><span class="crumb">北岸 · 票種選擇器</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:MET-01" title="可購票種的試算完成率">衡量計畫</a><a class="fast-link" href="workflows.html#FL-01-process">流程圖 ↗</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>API 對照</h1><p class="lead">請求與回應皆為文件範例。本頁離線運作，所有操作均不連線至服務。</p></header>
+<section data-operations id="_operations">
+    <div class="op-top"><h2>端點索引 <span class="mono">3</span></h2><button type="button" data-oas="shore">匯出 OpenAPI 3.1 ↓</button>
+    <script type="application/json" data-openapi>{"openapi":"3.1.1","info":{"title":"北岸 · 票種選擇器","version":"0.4.0","description":"展覽報名頁要讓鍵盤、觸控和讀屏使用者分辨可選、已選與售罄三種票券狀態。"},"paths":{"/shows/{id}/tickets":{"get":{"operationId":"API-01","summary":"讀取可售票種","description":"公開展覽頁，只列已發布票種\n\n更新失敗顯示原清單為唯讀，重試不改變選取。","parameters":[{"name":"id","in":"path","required":true,"description":"公開展覽編號。","schema":{"type":"string","description":"公開展覽編號。"},"example":"N14"},{"name":"day","in":"query","required":true,"description":"指定入場日。","schema":{"type":"string","description":"指定入場日。"},"example":"2026-12-26"}],"security":[],"responses":{"200":{"description":"讀取可售票種","content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["revision","types"],"properties":{"revision":{"type":"integer","description":"本次清單版次。"},"types":{"type":"array","description":"依展方指定順序排列。","items":{"type":"object","additionalProperties":false,"required":["typeId","name","priceTwd","status"],"properties":{"typeId":{"type":"string","description":"票種代碼。"},"name":{"type":"string","description":"可讀名稱。"},"priceTwd":{"type":"integer","description":"新臺幣整元。","minimum":0},"status":{"type":"string","description":"可選狀態。","enum":["available","sold_out","suspended"]}}}}}},"example":{"revision":7,"types":[{"typeId":"S","name":"學生票","priceTwd":180,"status":"available"}]}}}},"404":{"description":"SHOW_NOT_FOUND · 展覽未公開","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":404},"code":{"type":"string","enum":["SHOW_NOT_FOUND"]},"detail":{"type":"string"}}},"examples":{"SHOW_NOT_FOUND":{"summary":"展覽未公開","description":"回到展覽清單。","value":{"type":"urn:designweave:problem:show-not-found","title":"展覽未公開","status":404,"code":"SHOW_NOT_FOUND","detail":"回到展覽清單。"}}}}}},"422":{"description":"INVALID_DAY · 非開放日","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":422},"code":{"type":"string","enum":["INVALID_DAY"]},"detail":{"type":"string"}}},"examples":{"INVALID_DAY":{"summary":"非開放日","description":"聚焦入場日。","value":{"type":"urn:designweave:problem:invalid-day","title":"非開放日","status":422,"code":"INVALID_DAY","detail":"聚焦入場日。"}}}}}}},"x-requirements":["FR-01","FR-03","FR-05","FR-07"]}},"/shows/{id}/quotes":{"post":{"operationId":"API-02","summary":"試算目前單一票種","description":"公開場次，不涉及扣款與保留\n\n僅重新試算最新選項，對舊序號沒有更新權。","parameters":[{"name":"id","in":"path","required":true,"description":"展覽編號。","schema":{"type":"string","description":"展覽編號。"},"example":"N14"}],"security":[],"responses":{"200":{"description":"試算目前單一票種","content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["typeId","priceTwd","revision"],"properties":{"typeId":{"type":"string","description":"核對原選項。"},"priceTwd":{"type":"integer","description":"單張票價。","minimum":0},"revision":{"type":"integer","description":"核價版本。"}}},"example":{"typeId":"S","priceTwd":180,"revision":7}}}},"409":{"description":"PRICE_CHANGED · 清單版次已變\nSOLD_OUT · 本票種已售罄","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":409},"code":{"type":"string","enum":["PRICE_CHANGED","SOLD_OUT"]},"detail":{"type":"string"}}},"examples":{"PRICE_CHANGED":{"summary":"清單版次已變","description":"重新查詢後要求再次確認。","value":{"type":"urn:designweave:problem:price-changed","title":"清單版次已變","status":409,"code":"PRICE_CHANGED","detail":"重新查詢後要求再次確認。"}},"SOLD_OUT":{"summary":"本票種已售罄","description":"取消選取並通知原因。","value":{"type":"urn:designweave:problem:sold-out","title":"本票種已售罄","status":409,"code":"SOLD_OUT","detail":"取消選取並通知原因。"}}}}}},"422":{"description":"BAD_TYPE · 不屬於本場的票種","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":422},"code":{"type":"string","enum":["BAD_TYPE"]},"detail":{"type":"string"}}},"examples":{"BAD_TYPE":{"summary":"不屬於本場的票種","description":"讀回合法清單。","value":{"type":"urn:designweave:problem:bad-type","title":"不屬於本場的票種","status":422,"code":"BAD_TYPE","detail":"讀回合法清單。"}}}}}}},"x-requirements":["FR-02","FR-03","FR-04","FR-08"],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["typeId","revision","day"],"properties":{"typeId":{"type":"string","description":"一個可用票種。"},"revision":{"type":"integer","description":"清單版次。"},"day":{"type":"string","description":"門票入場日。"}}},"example":{"typeId":"S","revision":7,"day":"2026-12-26"}}}}}},"/shows/{id}/tickets/{typeId}":{"get":{"operationId":"API-03","summary":"檢查單一票種異動","description":"已公開場次\n\n可重讀。相同版次不得重複宣告。","parameters":[{"name":"id","in":"path","required":true,"description":"展覽。","schema":{"type":"string","description":"展覽。"},"example":"N14"},{"name":"typeId","in":"path","required":true,"description":"選取代碼。","schema":{"type":"string","description":"選取代碼。"},"example":"S"},{"name":"day","in":"query","required":true,"description":"入場日期。","schema":{"type":"string","description":"入場日期。"},"example":"2026-12-26"}],"security":[],"responses":{"200":{"description":"檢查單一票種異動","content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["revision","priceTwd","status"],"properties":{"revision":{"type":"integer","description":"目前版次。"},"priceTwd":{"type":"integer","description":"新票價。","minimum":0},"status":{"type":"string","description":"可售狀態。","enum":["available","sold_out","suspended"]}}},"example":{"revision":8,"priceTwd":200,"status":"available"}}}},"410":{"description":"TYPE_REMOVED · 票種已撤銷","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":410},"code":{"type":"string","enum":["TYPE_REMOVED"]},"detail":{"type":"string"}}},"examples":{"TYPE_REMOVED":{"summary":"票種已撤銷","description":"清除選取並提示。","value":{"type":"urn:designweave:problem:type-removed","title":"票種已撤銷","status":410,"code":"TYPE_REMOVED","detail":"清除選取並提示。"}}}}}},"503":{"description":"CHECK_DELAY · 查詢暫停","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":503},"code":{"type":"string","enum":["CHECK_DELAY"]},"detail":{"type":"string"}}},"examples":{"CHECK_DELAY":{"summary":"查詢暫停","description":"暫時停用下一步。","value":{"type":"urn:designweave:problem:check-delay","title":"查詢暫停","status":503,"code":"CHECK_DELAY","detail":"暫時停用下一步。"}}}}}}},"x-requirements":["FR-04","FR-05","FR-06"]}}}}</script></div>
+    <nav aria-label="API 端點"><a href="#API-01"><span class="tag GET">GET</span><code>/shows/{id}/tickets</code><span>讀取可售票種</span></a><a href="#API-02"><span class="tag POST">POST</span><code>/shows/{id}/quotes</code><span>試算目前單一票種</span></a><a href="#API-03"><span class="tag GET">GET</span><code>/shows/{id}/tickets/{typeId}</code><span>檢查單一票種異動</span></a></nav><details class="op-notes"><summary>共用格式與例外欄位</summary>
+    <dl class="facts">
+      <dt>編碼</dt><dd>範例使用相對路徑。查詢值以 UTF-8 編碼，JSON 鍵名區分大小寫。選填欄位可省略，只有標示可為 null 的欄位能傳入 null。</dd>
+      <dt>成功</dt><dd>以 HTTP 狀態與 application/json 本文為準。物件陣列只示範其中一筆，實際筆數依該欄規則。</dd>
+      <dt>失敗</dt><dd>application/problem+json 的 type 是問題類型 URI，title 摘要原因，status 對應 HTTP 狀態，detail 提供本次處置指引。程式以 code 判斷分支，不解析提示文字。</dd>
+      <dt>傳輸中斷</dt><dd>未收到回應時，寫入結果仍待確認。依該端點的重送規則處理，不把斷線解讀為交易失敗。</dd>
+    </dl></details></section>
+    <article class="panel api" id="API-01">
+      <div class="endpoint"><span class="id">API-01</span><h2>讀取可售票種</h2><span class="tag GET">GET</span><code>/shows/{id}/tickets</code></div>
+      <div class="op-policy"><strong>免登入</strong><span>公開展覽頁，只列已發布票種</span><strong>重送</strong><span>更新失敗顯示原清單為唯讀，重試不改變選取。</span></div>
+    <div class="op-split"><div class="op-tables"><table class="fields"><caption>請求參數</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>id</code><small>path</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>公開展覽編號。</td></tr><tr class="api-field"><th scope="row"><code>day</code><small>query</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>指定入場日。</td></tr></tbody></table>
+    <table class="fields"><caption>成功回應　200 · application/json</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>revision</code></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>本次清單版次。</td></tr><tr class="api-field"><th scope="row"><code>types</code></th>
+      <td><code>object[]</code><small>必要</small></td>
+      <td>依展方指定順序排列。</td></tr><tr class="api-field"><th scope="row"><code>types[].typeId</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>票種代碼。</td></tr><tr class="api-field"><th scope="row"><code>types[].name</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>可讀名稱。</td></tr><tr class="api-field"><th scope="row"><code>types[].priceTwd</code></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>新臺幣整元。<code class="constraints">≥ 0</code></td></tr><tr class="api-field"><th scope="row"><code>types[].status</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>可選狀態。<code class="constraints">&quot;available&quot; | &quot;sold_out&quot; | &quot;suspended&quot;</code></td></tr></tbody></table></div><div class="samples">
+    <div class="sample"><div class="sample-top"><b>請求範例</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">GET</span> /shows/N14/tickets?day=2026-12-26
+<span class="code-key">Accept:</span> application/json, application/problem+json</code></pre></div>
+    <label class="response-picker">回應範例<select data-response><option>200 · 成功</option><option>404 · SHOW_NOT_FOUND</option><option>422 · INVALID_DAY</option></select></label>
+    <div data-variant="0"><div class="sample"><div class="sample-top"><b>200 · 成功</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">200</span>
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;revision&quot;</span>: <span class="code-number">7</span>,
+  <span class="code-key">&quot;types&quot;</span>: [
+    {
+      <span class="code-key">&quot;typeId&quot;</span>: &quot;S&quot;,
+      <span class="code-key">&quot;name&quot;</span>: &quot;學生票&quot;,
+      <span class="code-key">&quot;priceTwd&quot;</span>: <span class="code-number">180</span>,
+      <span class="code-key">&quot;status&quot;</span>: &quot;available&quot;
+    }
+  ]
+}</code></pre></div>
+      </div><div data-variant="1" id="API-01-SHOW_NOT_FOUND" hidden><div class="sample"><div class="sample-top"><b>404 · SHOW_NOT_FOUND</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">404</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:show-not-found&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;展覽未公開&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">404</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;SHOW_NOT_FOUND&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;回到展覽清單。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>展覽未公開</b>　回到展覽清單。</p></div><div data-variant="2" id="API-01-INVALID_DAY" hidden><div class="sample"><div class="sample-top"><b>422 · INVALID_DAY</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">422</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:invalid-day&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;非開放日&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">422</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;INVALID_DAY&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;聚焦入場日。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>非開放日</b>　聚焦入場日。</p></div>
+    <span class="meta" role="status" data-copy-status></span>
+  </div></div>
+    <table class="failures"><caption>例外處理　·　application/problem+json</caption>
+    <thead><tr><th scope="col">狀態與代碼</th><th scope="col">觸發條件</th><th scope="col">介面處置與恢復</th></tr></thead>
+    <tbody><tr><th scope="row"><button type="button" data-error="1" aria-label="查看 404 SHOW_NOT_FOUND 回應">404</button>
+    <code>SHOW_NOT_FOUND</code></th><td>展覽未公開</td><td>回到展覽清單。
+      </td></tr><tr><th scope="row"><button type="button" data-error="2" aria-label="查看 422 INVALID_DAY 回應">422</button>
+    <code>INVALID_DAY</code></th><td>非開放日</td><td>聚焦入場日。
+      </td></tr></tbody></table>
+    <div class="chips op-links"><b>對應需求</b><a class="id" href="requirements.html#FR-01">FR-01</a> <a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="requirements.html#FR-07">FR-07</a>
+      <b>驗收</b><a class="id" href="acceptance.html#AC-07">AC-07</a><a href="#_operations">回端點索引 ↑</a></div><div class="process-links"><strong>流程圖</strong><a href="workflows.html#FL-01-node-P02">P02 有票可選？</a><a href="workflows.html#FL-01-node-B02">B02 保留清單</a></div></article><article class="panel api" id="API-02">
+      <div class="endpoint"><span class="id">API-02</span><h2>試算目前單一票種</h2><span class="tag POST">POST</span><code>/shows/{id}/quotes</code></div>
+      <div class="op-policy"><strong>免登入</strong><span>公開場次，不涉及扣款與保留</span><strong>重送</strong><span>僅重新試算最新選項，對舊序號沒有更新權。</span></div>
+    <div class="op-split"><div class="op-tables"><table class="fields"><caption>請求參數</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>id</code><small>path</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>展覽編號。</td></tr><tr class="api-field"><th scope="row"><code>typeId</code><small>body</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>一個可用票種。</td></tr><tr class="api-field"><th scope="row"><code>revision</code><small>body</small></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>清單版次。</td></tr><tr class="api-field"><th scope="row"><code>day</code><small>body</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>門票入場日。</td></tr></tbody></table>
+    <table class="fields"><caption>成功回應　200 · application/json</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>typeId</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>核對原選項。</td></tr><tr class="api-field"><th scope="row"><code>priceTwd</code></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>單張票價。<code class="constraints">≥ 0</code></td></tr><tr class="api-field"><th scope="row"><code>revision</code></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>核價版本。</td></tr></tbody></table></div><div class="samples">
+    <div class="sample"><div class="sample-top"><b>請求範例</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">POST</span> /shows/N14/quotes
+<span class="code-key">Accept:</span> application/json, application/problem+json
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;typeId&quot;</span>: &quot;S&quot;,
+  <span class="code-key">&quot;revision&quot;</span>: <span class="code-number">7</span>,
+  <span class="code-key">&quot;day&quot;</span>: &quot;2026-12-26&quot;
+}</code></pre></div>
+    <label class="response-picker">回應範例<select data-response><option>200 · 成功</option><option>409 · PRICE_CHANGED</option><option>409 · SOLD_OUT</option><option>422 · BAD_TYPE</option></select></label>
+    <div data-variant="0"><div class="sample"><div class="sample-top"><b>200 · 成功</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">200</span>
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;typeId&quot;</span>: &quot;S&quot;,
+  <span class="code-key">&quot;priceTwd&quot;</span>: <span class="code-number">180</span>,
+  <span class="code-key">&quot;revision&quot;</span>: <span class="code-number">7</span>
+}</code></pre></div>
+      </div><div data-variant="1" id="API-02-PRICE_CHANGED" hidden><div class="sample"><div class="sample-top"><b>409 · PRICE_CHANGED</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">409</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:price-changed&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;清單版次已變&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">409</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;PRICE_CHANGED&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;重新查詢後要求再次確認。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>清單版次已變</b>　重新查詢後要求再次確認。</p></div><div data-variant="2" id="API-02-SOLD_OUT" hidden><div class="sample"><div class="sample-top"><b>409 · SOLD_OUT</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">409</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:sold-out&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;本票種已售罄&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">409</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;SOLD_OUT&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;取消選取並通知原因。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>本票種已售罄</b>　取消選取並通知原因。</p></div><div data-variant="3" id="API-02-BAD_TYPE" hidden><div class="sample"><div class="sample-top"><b>422 · BAD_TYPE</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">422</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:bad-type&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;不屬於本場的票種&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">422</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;BAD_TYPE&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;讀回合法清單。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>不屬於本場的票種</b>　讀回合法清單。</p></div>
+    <span class="meta" role="status" data-copy-status></span>
+  </div></div>
+    <table class="failures"><caption>例外處理　·　application/problem+json</caption>
+    <thead><tr><th scope="col">狀態與代碼</th><th scope="col">觸發條件</th><th scope="col">介面處置與恢復</th></tr></thead>
+    <tbody><tr><th scope="row"><button type="button" data-error="1" aria-label="查看 409 PRICE_CHANGED 回應">409</button>
+    <code>PRICE_CHANGED</code></th><td>清單版次已變</td><td>重新查詢後要求再次確認。
+      <a class="id" href="acceptance.html#AC-05">AC-05</a></td></tr><tr><th scope="row"><button type="button" data-error="2" aria-label="查看 409 SOLD_OUT 回應">409</button>
+    <code>SOLD_OUT</code></th><td>本票種已售罄</td><td>取消選取並通知原因。
+      </td></tr><tr><th scope="row"><button type="button" data-error="3" aria-label="查看 422 BAD_TYPE 回應">422</button>
+    <code>BAD_TYPE</code></th><td>不屬於本場的票種</td><td>讀回合法清單。
+      </td></tr></tbody></table>
+    <div class="chips op-links"><b>對應需求</b><a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-08">FR-08</a>
+      <b>驗收</b><a class="id" href="acceptance.html#AC-02">AC-02</a><a class="id" href="acceptance.html#AC-05">AC-05</a><a class="id" href="acceptance.html#AC-08">AC-08</a><a class="id" href="acceptance.html#AC-10">AC-10</a><a href="#_operations">回端點索引 ↑</a></div><div class="process-links"><strong>流程圖</strong><a href="workflows.html#FL-01-node-P03">P03 移動並選票</a><a href="workflows.html#FL-01-node-P05">P05 試算當前版本</a><a href="workflows.html#FL-01-node-P06">P06 價格相同？</a><a href="workflows.html#FL-01-node-B06">B06 比較兩個價格</a><a href="workflows.html#FL-01-node-P07">P07 呈現唯一小計</a></div></article><article class="panel api" id="API-03">
+      <div class="endpoint"><span class="id">API-03</span><h2>檢查單一票種異動</h2><span class="tag GET">GET</span><code>/shows/{id}/tickets/{typeId}</code></div>
+      <div class="op-policy"><strong>免登入</strong><span>已公開場次</span><strong>重送</strong><span>可重讀。相同版次不得重複宣告。</span></div>
+    <div class="op-split"><div class="op-tables"><table class="fields"><caption>請求參數</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>id</code><small>path</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>展覽。</td></tr><tr class="api-field"><th scope="row"><code>typeId</code><small>path</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>選取代碼。</td></tr><tr class="api-field"><th scope="row"><code>day</code><small>query</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>入場日期。</td></tr></tbody></table>
+    <table class="fields"><caption>成功回應　200 · application/json</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>revision</code></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>目前版次。</td></tr><tr class="api-field"><th scope="row"><code>priceTwd</code></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>新票價。<code class="constraints">≥ 0</code></td></tr><tr class="api-field"><th scope="row"><code>status</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>可售狀態。<code class="constraints">&quot;available&quot; | &quot;sold_out&quot; | &quot;suspended&quot;</code></td></tr></tbody></table></div><div class="samples">
+    <div class="sample"><div class="sample-top"><b>請求範例</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">GET</span> /shows/N14/tickets/S?day=2026-12-26
+<span class="code-key">Accept:</span> application/json, application/problem+json</code></pre></div>
+    <label class="response-picker">回應範例<select data-response><option>200 · 成功</option><option>410 · TYPE_REMOVED</option><option>503 · CHECK_DELAY</option></select></label>
+    <div data-variant="0"><div class="sample"><div class="sample-top"><b>200 · 成功</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">200</span>
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;revision&quot;</span>: <span class="code-number">8</span>,
+  <span class="code-key">&quot;priceTwd&quot;</span>: <span class="code-number">200</span>,
+  <span class="code-key">&quot;status&quot;</span>: &quot;available&quot;
+}</code></pre></div>
+      </div><div data-variant="1" id="API-03-TYPE_REMOVED" hidden><div class="sample"><div class="sample-top"><b>410 · TYPE_REMOVED</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">410</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:type-removed&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;票種已撤銷&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">410</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;TYPE_REMOVED&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;清除選取並提示。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>票種已撤銷</b>　清除選取並提示。</p></div><div data-variant="2" id="API-03-CHECK_DELAY" hidden><div class="sample"><div class="sample-top"><b>503 · CHECK_DELAY</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">503</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:check-delay&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;查詢暫停&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">503</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;CHECK_DELAY&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;暫時停用下一步。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>查詢暫停</b>　暫時停用下一步。</p></div>
+    <span class="meta" role="status" data-copy-status></span>
+  </div></div>
+    <table class="failures"><caption>例外處理　·　application/problem+json</caption>
+    <thead><tr><th scope="col">狀態與代碼</th><th scope="col">觸發條件</th><th scope="col">介面處置與恢復</th></tr></thead>
+    <tbody><tr><th scope="row"><button type="button" data-error="1" aria-label="查看 410 TYPE_REMOVED 回應">410</button>
+    <code>TYPE_REMOVED</code></th><td>票種已撤銷</td><td>清除選取並提示。
+      </td></tr><tr><th scope="row"><button type="button" data-error="2" aria-label="查看 503 CHECK_DELAY 回應">503</button>
+    <code>CHECK_DELAY</code></th><td>查詢暫停</td><td>暫時停用下一步。
+      </td></tr></tbody></table>
+    <div class="chips op-links"><b>對應需求</b><a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="requirements.html#FR-06">FR-06</a>
+      <b>驗收</b><a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-06">AC-06</a><a href="#_operations">回端點索引 ↑</a></div><div class="process-links"><strong>流程圖</strong><a href="workflows.html#FL-01-node-P04">P04 仍可購買？</a><a href="workflows.html#FL-01-node-B04">B04 清空並移焦</a></div></article>
+<footer class="tail row"><span class="meta">北岸展務 · 設計系統　·　北岸 · 票種選擇器　v0.4.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

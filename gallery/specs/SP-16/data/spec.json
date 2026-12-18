@@ -1,0 +1,977 @@
+{
+  "schemaVersion": 1,
+  "id": "playhead",
+  "version": "0.1.0",
+  "layout": "SP-16",
+  "title": "分鏡課 · 跨裝置續看",
+  "summary": "學員在手機停下課程，再用桌機從上次位置繼續。團隊想知道有多少人真正恢復播放，並排除預載、拖曳和背景分頁。",
+  "phase": "review",
+  "theme": "light",
+  "example": true,
+  "owner": "學習體驗組",
+  "audience": [
+    "跨裝置上課的學員",
+    "分析續看體驗的產品與資料團隊"
+  ],
+  "goals": [
+    "以實際前景播放滿十秒衡量續看，定義固定分母。",
+    "不同意分析的學員仍能使用續看。"
+  ],
+  "exclusions": [
+    "跨站追蹤、推薦模型與完整完課率"
+  ],
+  "questions": [
+    "沒有網路時的跨裝置合併策略，留待另一份提案。"
+  ],
+  "architecture": [
+    {
+      "title": "進度服務",
+      "detail": "以學員與單元保留最後確認的位置和版次，獨立於分析同意。"
+    },
+    {
+      "title": "播放器",
+      "detail": "等媒體可定位才套用秒數，前景有效播放獨立計時，拖曳不增加有效時長。"
+    },
+    {
+      "title": "事件接收端",
+      "detail": "只受理已同意的匿名工作階段，依單元、事件與工作階段去重，過期事件不補入漏斗。"
+    }
+  ],
+  "entities": [
+    {
+      "title": "progressSec",
+      "detail": "停下的位置，整秒記錄。至少 30 秒且離末端大於 15 秒才提供續看。"
+    },
+    {
+      "title": "activeMs",
+      "detail": "使用單調時鐘累計前景播放的牆鐘時間，暫停、緩衝、背景和拖曳不計。"
+    },
+    {
+      "title": "sessionRef",
+      "detail": "本次課程內短效識別碼，與學員帳號分離。新工作階段不可沿用。"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M-01",
+      "title": "顯示有效進度",
+      "status": "active"
+    },
+    {
+      "id": "M-02",
+      "title": "紀錄播放行為",
+      "status": "planned"
+    },
+    {
+      "id": "M-03",
+      "title": "核對分析事件",
+      "status": "planned"
+    }
+  ],
+  "screens": [
+    {
+      "id": "UI-01",
+      "title": "課程頁",
+      "detail": "片長 600 秒，符合範圍時顯示明確起點及從頭播放動作。",
+      "regions": [
+        "有效進度",
+        "續看選擇",
+        "定位確認",
+        "多裝置狀態"
+      ]
+    },
+    {
+      "id": "UI-02",
+      "title": "衡量檢視",
+      "detail": "用匿名事件核對哪些階段可以列入報表。",
+      "regions": [
+        "可見曝光",
+        "有效時長",
+        "同意狀態",
+        "去重與期限"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "FL-01",
+      "title": "顯示入口到有效播放",
+      "diagram": [
+        [
+          "開啟",
+          "可續看",
+          "定位中"
+        ],
+        [
+          "從頭播放",
+          "暫停計時",
+          "計時中"
+        ],
+        [
+          null,
+          null,
+          "已達標"
+        ]
+      ],
+      "steps": [
+        {
+          "from": "開啟",
+          "event": "讀回位置",
+          "to": "可續看",
+          "actor": "進度服務",
+          "guard": "位置符合門檻",
+          "effect": "提供兩種起點。",
+          "requirements": [
+            "FR-01"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "開啟",
+          "event": "不符門檻",
+          "to": "從頭播放",
+          "actor": "介面",
+          "guard": "已完成或在片尾",
+          "effect": "不顯示續看。",
+          "requirements": [
+            "FR-01"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "可續看",
+          "event": "選擇從頭",
+          "to": "從頭播放",
+          "actor": "學員",
+          "guard": "放棄舊起點",
+          "effect": "不發續看點擊。",
+          "requirements": [
+            "FR-02"
+          ]
+        },
+        {
+          "from": "可續看",
+          "event": "選擇續看",
+          "to": "定位中",
+          "actor": "學員",
+          "guard": "媒體可定位",
+          "effect": "等待完成事件。",
+          "requirements": [
+            "FR-02",
+            "FR-03"
+          ]
+        },
+        {
+          "from": "定位中",
+          "event": "偏移過大",
+          "to": "可續看",
+          "actor": "播放器",
+          "guard": "超過兩秒",
+          "effect": "允許重試。",
+          "requirements": [
+            "FR-03"
+          ]
+        },
+        {
+          "from": "定位中",
+          "event": "定位正確",
+          "to": "計時中",
+          "actor": "播放器",
+          "guard": "前景播放",
+          "effect": "開始累加。",
+          "requirements": [
+            "FR-03",
+            "FR-06"
+          ]
+        },
+        {
+          "from": "計時中",
+          "event": "轉至背景",
+          "to": "暫停計時",
+          "actor": "播放器",
+          "guard": "頁面不可見",
+          "effect": "凍結有效時長。",
+          "requirements": [
+            "FR-06"
+          ]
+        },
+        {
+          "from": "暫停計時",
+          "event": "回到前景",
+          "to": "計時中",
+          "actor": "播放器",
+          "guard": "恢復播放",
+          "effect": "繼續累加。",
+          "requirements": [
+            "FR-06"
+          ]
+        },
+        {
+          "from": "計時中",
+          "event": "累計十秒",
+          "to": "已達標",
+          "actor": "介面",
+          "guard": "已滿一萬毫秒",
+          "effect": "符合條件且有同意才記錄。",
+          "requirements": [
+            "FR-06",
+            "FR-07",
+            "FR-08"
+          ],
+          "api": "API-03"
+        }
+      ],
+      "sequence": {
+        "title": "功能進度與分析事件分離",
+        "actors": [
+          "課程頁",
+          "進度服務",
+          "播放器",
+          "事件接收端"
+        ],
+        "messages": [
+          {
+            "from": "課程頁",
+            "to": "進度服務",
+            "label": "查單元 L9 進度",
+            "kind": "call",
+            "api": "API-01"
+          },
+          {
+            "from": "進度服務",
+            "to": "課程頁",
+            "label": "回傳 245 秒，版次 3",
+            "kind": "reply",
+            "api": "API-01"
+          },
+          {
+            "from": "課程頁",
+            "to": "事件接收端",
+            "label": "取得同意且可見一秒才記錄曝光",
+            "kind": "call",
+            "api": "API-03"
+          },
+          {
+            "from": "課程頁",
+            "to": "播放器",
+            "label": "學員選擇續看，設定位置 245",
+            "kind": "call"
+          },
+          {
+            "from": "課程頁",
+            "to": "事件接收端",
+            "kind": "call",
+            "label": "記錄選擇續看",
+            "api": "API-03"
+          },
+          {
+            "from": "播放器",
+            "to": "課程頁",
+            "label": "實際位置 246 秒",
+            "kind": "reply"
+          },
+          {
+            "from": "課程頁",
+            "to": "事件接收端",
+            "label": "已同意，記錄成功定位",
+            "kind": "call",
+            "api": "API-03"
+          },
+          {
+            "from": "播放器",
+            "to": "課程頁",
+            "label": "前景累積 10 秒",
+            "kind": "reply"
+          },
+          {
+            "from": "課程頁",
+            "to": "事件接收端",
+            "label": "回報首次達標",
+            "kind": "call",
+            "api": "API-03"
+          },
+          {
+            "from": "課程頁",
+            "to": "進度服務",
+            "label": "暫停後嘗試以版次 3 儲存",
+            "kind": "call",
+            "api": "API-02"
+          },
+          {
+            "from": "進度服務",
+            "to": "課程頁",
+            "label": "另一裝置已更新，請選擇要保留的位置",
+            "kind": "exception",
+            "api": "API-02",
+            "error": "NEWER_PROGRESS"
+          }
+        ]
+      },
+      "process": [
+        {
+          "id": "P01",
+          "actor": "學員",
+          "title": "進入課程頁",
+          "detail": "先取得已確認位置，尚未點選就不自動播放。",
+          "refs": [
+            "AC-01",
+            "AC-02"
+          ]
+        },
+        {
+          "id": "P02",
+          "actor": "介面",
+          "title": "可提供續看？",
+          "detail": "依已完成旗標、起點、離片尾秒數判斷。",
+          "refs": [
+            "AC-01"
+          ],
+          "branch": {
+            "id": "B02",
+            "actor": "播放器",
+            "title": "提供從頭播放",
+            "detail": "本次不計入續看曝光與完成分母。",
+            "pass": "符合",
+            "fail": "不符",
+            "refs": [
+              "AC-01",
+              "AC-02"
+            ]
+          }
+        },
+        {
+          "id": "P03",
+          "actor": "學員",
+          "title": "選擇續看",
+          "detail": "視同意及可見門檻記錄曝光，學員可決定是否沿用位置。",
+          "refs": [
+            "AC-02",
+            "AC-05"
+          ]
+        },
+        {
+          "id": "P04",
+          "actor": "播放器",
+          "title": "定位正確？",
+          "detail": "實際回應和目標位置相差最多兩秒才繼續。",
+          "refs": [
+            "AC-03"
+          ],
+          "branch": {
+            "id": "B04",
+            "actor": "學員",
+            "title": "再次定位",
+            "detail": "保留目標與重試操作，避免記錄假成功。",
+            "pass": "正確",
+            "fail": "偏移",
+            "refs": [
+              "AC-03"
+            ],
+            "returnTo": "P03"
+          }
+        },
+        {
+          "id": "P05",
+          "actor": "播放器",
+          "title": "計算前景時間",
+          "detail": "暫停、隱藏與拖曳都不計，恢復後接續前值。暫停儲存時若另一裝置已有新版，先顯示雙方位置，等確認才覆寫。",
+          "refs": [
+            "AC-04",
+            "AC-06"
+          ]
+        },
+        {
+          "id": "P06",
+          "actor": "介面",
+          "title": "累積十秒？",
+          "detail": "以實際有效播放時間計算。",
+          "refs": [
+            "AC-06"
+          ],
+          "branch": {
+            "id": "B06",
+            "actor": "播放器",
+            "title": "等待有效播放",
+            "detail": "不由媒體時間的跳動增加已看秒數。",
+            "pass": "達標",
+            "fail": "不足",
+            "refs": [
+              "AC-06"
+            ],
+            "returnTo": "P05"
+          }
+        },
+        {
+          "id": "P07",
+          "actor": "介面",
+          "title": "分析仍獲同意？",
+          "detail": "重查目前同意，不影響進度保存。",
+          "refs": [
+            "AC-07",
+            "AC-08"
+          ],
+          "branch": {
+            "id": "B07",
+            "actor": "介面",
+            "title": "清空待送事件",
+            "detail": "不補傳分析列，學員能繼續上課。",
+            "pass": "同意",
+            "fail": "撤回",
+            "refs": [
+              "AC-07",
+              "AC-08"
+            ]
+          }
+        },
+        {
+          "id": "P08",
+          "actor": "分析服務",
+          "title": "核對順序及去重",
+          "detail": "每個單元、工作階段只計一次，關窗後不補入。",
+          "refs": [
+            "AC-09",
+            "AC-10"
+          ]
+        }
+      ]
+    }
+  ],
+  "api": [
+    {
+      "id": "API-01",
+      "title": "讀回進度",
+      "method": "GET",
+      "path": "/lessons/{lesson}/progress",
+      "contract": {
+        "auth": "bearer",
+        "access": "已選課學員本人。",
+        "retry": "切換單元後忽略前一單元的回應。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "lesson",
+            "type": "string",
+            "required": true,
+            "rule": "單元代號。",
+            "in": "path",
+            "example": "L9"
+          }
+        ],
+        "returns": [
+          {
+            "name": "progressSec",
+            "type": "integer",
+            "required": true,
+            "rule": "最後確認秒數。",
+            "example": 245,
+            "min": 0
+          },
+          {
+            "name": "lengthSec",
+            "type": "integer",
+            "required": true,
+            "rule": "影片總長度。",
+            "example": 600,
+            "min": 1
+          },
+          {
+            "name": "revision",
+            "type": "integer",
+            "required": true,
+            "rule": "進度版次。",
+            "example": 3,
+            "min": 0
+          },
+          {
+            "name": "completed",
+            "type": "boolean",
+            "required": true,
+            "rule": "完課旗標。",
+            "example": false
+          }
+        ],
+        "failures": [
+          {
+            "status": 403,
+            "code": "NO_ENROLMENT",
+            "when": "課程不可讀",
+            "recover": "返回個人課程。"
+          },
+          {
+            "status": 503,
+            "code": "PROGRESS_BUSY",
+            "when": "服務暫停",
+            "recover": "保留從頭播放及稍後重讀。"
+          }
+        ],
+        "requirements": [
+          "FR-01",
+          "FR-02",
+          "FR-04"
+        ]
+      }
+    },
+    {
+      "id": "API-02",
+      "title": "儲存目前位置",
+      "method": "PUT",
+      "path": "/lessons/{lesson}/progress",
+      "contract": {
+        "auth": "bearer",
+        "access": "學員本人，與分析同意無關。",
+        "retry": "同鍵重查結果，選擇另一版後改用新鍵。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "lesson",
+            "type": "string",
+            "required": true,
+            "rule": "單元。",
+            "in": "path",
+            "example": "L9"
+          },
+          {
+            "name": "Idempotency-Key",
+            "type": "string",
+            "required": true,
+            "rule": "同一個操作與相同內容沿用原鍵，更動資料後換新鍵。",
+            "in": "header",
+            "example": "L9-rev3"
+          },
+          {
+            "name": "expectedRevision",
+            "type": "integer",
+            "required": true,
+            "rule": "已讀版本。",
+            "in": "body",
+            "example": 3,
+            "min": 0
+          },
+          {
+            "name": "progressSec",
+            "type": "integer",
+            "required": true,
+            "rule": "最新暫停位置。",
+            "in": "body",
+            "example": 255,
+            "min": 0
+          }
+        ],
+        "returns": [
+          {
+            "name": "revision",
+            "type": "integer",
+            "required": true,
+            "rule": "成功後的新版本。",
+            "example": 4,
+            "min": 0
+          },
+          {
+            "name": "progressSec",
+            "type": "integer",
+            "required": true,
+            "rule": "實際保存值。",
+            "example": 255,
+            "min": 0
+          }
+        ],
+        "failures": [
+          {
+            "status": 409,
+            "code": "NEWER_PROGRESS",
+            "when": "已有更新版本",
+            "recover": "查出兩個位置後讓學員決定。"
+          },
+          {
+            "status": 422,
+            "code": "OUT_OF_MEDIA",
+            "when": "位置超過媒體範圍",
+            "recover": "重讀影片長度。"
+          }
+        ],
+        "requirements": [
+          "FR-04",
+          "FR-07"
+        ]
+      }
+    },
+    {
+      "id": "API-03",
+      "title": "接收單一分析事件",
+      "method": "POST",
+      "path": "/learning/events",
+      "contract": {
+        "auth": "bearer",
+        "access": "目前允許學習分析的工作階段。",
+        "retry": "同一事件代號去重，撤回時即丟棄未傳資料。",
+        "status": 202,
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "type": "string",
+            "required": true,
+            "rule": "同一個操作與相同內容沿用原鍵，更動資料後換新鍵。",
+            "in": "header",
+            "example": "S2-L9-resumed"
+          },
+          {
+            "name": "sessionRef",
+            "type": "string",
+            "required": true,
+            "rule": "短效識別碼。",
+            "in": "body",
+            "example": "S2"
+          },
+          {
+            "name": "lesson",
+            "type": "string",
+            "required": true,
+            "rule": "單元代碼。",
+            "in": "body",
+            "example": "L9"
+          },
+          {
+            "name": "event",
+            "type": "string",
+            "required": true,
+            "rule": "依序列入報表。",
+            "in": "body",
+            "example": "resumed",
+            "options": [
+              "shown",
+              "chosen",
+              "located",
+              "resumed"
+            ]
+          },
+          {
+            "name": "elapsedMs",
+            "type": "integer",
+            "required": true,
+            "rule": "從本次曝光起的經過時間。",
+            "in": "body",
+            "example": 16240,
+            "min": 0
+          },
+          {
+            "name": "activeMs",
+            "type": "integer",
+            "required": false,
+            "rule": "只有達標事件提供。",
+            "in": "body",
+            "example": 10000,
+            "min": 0
+          }
+        ],
+        "returns": [
+          {
+            "name": "counted",
+            "type": "boolean",
+            "required": true,
+            "rule": "是否首次符合這個階段。",
+            "example": true
+          }
+        ],
+        "failures": [
+          {
+            "status": 403,
+            "code": "CONSENT_GONE",
+            "when": "同意已撤回",
+            "recover": "清空待傳事件，繼續播放。"
+          },
+          {
+            "status": 422,
+            "code": "OUT_OF_ORDER",
+            "when": "缺少先前事件或欄位不完整",
+            "recover": "不補造事件。"
+          },
+          {
+            "status": 410,
+            "code": "SESSION_ENDED",
+            "when": "已達統計期限",
+            "recover": "停止重送，保留功能進度。"
+          }
+        ],
+        "requirements": [
+          "FR-03",
+          "FR-05",
+          "FR-06",
+          "FR-07",
+          "FR-08"
+        ]
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FR-01",
+      "title": "判斷續看範圍",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 1,
+      "milestone": "M-01",
+      "rule": "只在進度至少 30 秒、未完成且剩餘大於 15 秒時提供續看。",
+      "basis": "不要將開場或片尾誤當中斷。"
+    },
+    {
+      "id": "FR-02",
+      "title": "保留選擇",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 2,
+      "milestone": "M-01",
+      "rule": "按續看前不自動播放，選擇從頭開始不計入續看點擊。",
+      "basis": "頁面預載不代表願意續看。"
+    },
+    {
+      "id": "FR-03",
+      "title": "確認定位",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 3,
+      "milestone": "M-02",
+      "rule": "取得播放器定位成功事件後，實際位置與目標相差不得超過 2 秒。失敗時保留重試及從頭入口。",
+      "basis": "按下按鈕不表示媒體已恢復。"
+    },
+    {
+      "id": "FR-04",
+      "title": "保護新進度",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 4,
+      "milestone": "M-02",
+      "rule": "寫入時比對進度版本。另一台已改變時先顯示兩個位置，由學員選擇。",
+      "basis": "最後抵達的封包不一定來自最新裝置。"
+    },
+    {
+      "id": "FR-05",
+      "title": "計入曝光",
+      "priority": "P1",
+      "screen": "UI-02",
+      "region": 1,
+      "milestone": "M-02",
+      "rule": "續看按鈕至少半數面積持續可見一秒才列為曝光，預載與隱藏頁不算。",
+      "basis": "分母必須真的有機會看見入口。"
+    },
+    {
+      "id": "FR-06",
+      "title": "累積有效秒數",
+      "priority": "P0",
+      "screen": "UI-02",
+      "region": 2,
+      "milestone": "M-02",
+      "rule": "定位後累計一萬毫秒前景播放時間，暫停、緩衝和拖曳均不累加。倍速不改計時速率。",
+      "basis": "媒體時間跳躍不是實際觀看。"
+    },
+    {
+      "id": "FR-07",
+      "title": "分析同意獨立",
+      "priority": "P0",
+      "screen": "UI-02",
+      "region": 3,
+      "milestone": "M-02",
+      "rule": "未同意或已撤回時不建立分析事件，清除待傳分析列。進度讀寫與重試仍可操作。",
+      "basis": "使用續看不需要提供分析資料。"
+    },
+    {
+      "id": "FR-08",
+      "title": "順序與期限",
+      "priority": "P1",
+      "screen": "UI-02",
+      "region": 4,
+      "milestone": "M-03",
+      "rule": "每工作階段與單元每步只取首次。以曝光為起點，後續依序且在 30 分鐘內，等於截止不算。",
+      "basis": "晚到、缺步或重播均不能抬高完成率。"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC-01",
+      "requirements": [
+        "FR-01"
+      ],
+      "given": "影片長度 600 秒且未完成。",
+      "when": "依序載入 29、30、584、585 秒。",
+      "then": "只有 30 與 584 出現續看入口。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-02",
+      "requirements": [
+        "FR-02"
+      ],
+      "given": "進度停在 245 秒。",
+      "when": "選擇從頭播放。",
+      "then": "從 0 起播，沒有續看點擊事件。"
+    },
+    {
+      "id": "AC-03",
+      "requirements": [
+        "FR-03"
+      ],
+      "given": "目標在 245 秒，播放器回報已定位。",
+      "when": "依次回傳 247 與 248 秒。",
+      "then": "前者達標，後者提示重新定位，不能發成功事件。"
+    },
+    {
+      "id": "AC-04",
+      "requirements": [
+        "FR-04"
+      ],
+      "given": "桌機持有第 3 版，手機已寫第 4 版。",
+      "when": "桌機按暫停並儲存。",
+      "then": "顯示兩端位置，未經確認不得覆蓋。",
+      "api": "API-02",
+      "error": "NEWER_PROGRESS"
+    },
+    {
+      "id": "AC-05",
+      "requirements": [
+        "FR-05"
+      ],
+      "given": "預載完成但頁面在背景。",
+      "when": "切回後按鈕露出 50%，持續 999 毫秒再過 1 毫秒。",
+      "then": "先無曝光，滿一秒後才送一次。",
+      "api": "API-03"
+    },
+    {
+      "id": "AC-06",
+      "requirements": [
+        "FR-06"
+      ],
+      "given": "已定位並由前景播放 6 秒。",
+      "when": "拖曳 60 秒、背景 20 秒，回到前景播放 4 秒。",
+      "then": "最後一刻才送達標事件，activeMs 為 10000。",
+      "api": "API-03",
+      "quality": {
+        "metric": "有效時間誤差",
+        "procedure": "用可控時鐘模擬播放、拖曳與背景交錯，逐步觀察事件。",
+        "target": "10000 毫秒以前不得達標，達標僅送 1 次。"
+      }
+    },
+    {
+      "id": "AC-07",
+      "requirements": [
+        "FR-07"
+      ],
+      "given": "未提供分析同意。",
+      "when": "按續看並儲存進度。",
+      "then": "進度可正常更新，分析請求為 0 筆。",
+      "api": "API-02"
+    },
+    {
+      "id": "AC-08",
+      "requirements": [
+        "FR-07",
+        "FR-08"
+      ],
+      "given": "兩筆分析事件仍待送，使用者已撤回同意。",
+      "when": "恢復連線。",
+      "then": "待送項目清空。服務拒絕任何在途的無效授權事件。",
+      "api": "API-03",
+      "error": "CONSENT_GONE"
+    },
+    {
+      "id": "AC-09",
+      "requirements": [
+        "FR-08"
+      ],
+      "given": "同一工作階段已收到完整四步事件。",
+      "when": "重送每步十次，再送一筆剛好第 30 分鐘的達標事件。",
+      "then": "四步各計一次，過期事件不增加完成數。",
+      "api": "API-03"
+    },
+    {
+      "id": "AC-10",
+      "requirements": [
+        "FR-05",
+        "FR-06",
+        "FR-08"
+      ],
+      "given": "合格曝光 500、點擊 360、定位 324、有效播放 270。",
+      "when": "依曝光為分母建報表。",
+      "then": "整體完成率 54%，從定位到達標為 83.33%，不採用點擊作總分母。",
+      "quality": {
+        "metric": "報表正確性",
+        "procedure": "以同單元、同工作階段、固定視窗重算每一步，四捨五入到小數點後兩位。",
+        "target": "總轉換 54.00%，最後一步 83.33%。"
+      }
+    }
+  ],
+  "changes": [
+    {
+      "version": "0.1.0",
+      "note": "首份審閱稿。保留待決議的範圍與量測條件，所有驗收項目待執行。"
+    }
+  ],
+  "writing": [
+    {
+      "id": "MET-01",
+      "type": "funnel",
+      "title": "有多少人真的接續播放？",
+      "intent": "用一組假想工作階段拆解曝光後的流失。整體比率從第一次可見曝光算起，單步比率則以上一步為分母。",
+      "refs": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-09",
+        "AC-10"
+      ],
+      "unit": "同一短效工作階段與同一單元",
+      "window": "首次可見曝光至未滿 30 分鐘，依時間順序完成",
+      "exclude": "未同意分析、預覽課程、背景預載、已完課及未達可見門檻的工作階段不進分母。",
+      "privacy": "只用短效碼和單元識別碼，禁止收集帳號、影片網址、姓名和逐秒觀看紀錄。",
+      "events": [
+        {
+          "name": "shown",
+          "trigger": "入口至少半數面積連續可見一秒",
+          "properties": "sessionRef, lesson, elapsedMs",
+          "dedupe": "本次有效曝光取首次",
+          "count": 500,
+          "refs": [
+            "AC-01",
+            "AC-05"
+          ]
+        },
+        {
+          "name": "chosen",
+          "trigger": "使用者明確點擊續看",
+          "properties": "sessionRef, lesson, elapsedMs",
+          "dedupe": "從頭播放及重複點擊不計",
+          "count": 360,
+          "refs": [
+            "AC-02",
+            "AC-09"
+          ]
+        },
+        {
+          "name": "located",
+          "trigger": "實際起點與目標相差不超過兩秒",
+          "properties": "sessionRef, lesson, elapsedMs",
+          "dedupe": "重試成功僅計第一次",
+          "count": 324,
+          "refs": [
+            "AC-03"
+          ]
+        },
+        {
+          "name": "resumed",
+          "trigger": "累積滿十秒有效前景播放",
+          "properties": "sessionRef, lesson, elapsedMs, activeMs",
+          "dedupe": "剔除關窗後和缺步事件",
+          "count": 270,
+          "refs": [
+            "AC-06",
+            "AC-09",
+            "AC-10"
+          ]
+        }
+      ],
+      "guardrail": "核對未同意分析的裝置仍能儲存進度，且分析請求一定為零。"
+    }
+  ]
+}

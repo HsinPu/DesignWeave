@@ -1,5 +1,12 @@
 # DesignWeave 維護規範
 
+## 案例總覽
+
+- 根目錄 `index.html` 和 `gallery/app.js`、`gallery/style.css` 為整合入口。原版與進階以相同 ID 配對，旗艦與 Spec 各有獨立入口。配色另外計數。維持本機檔案可直接開啟，不改寫各獨立圖鑑或在 Skill 內加入畫面。
+- 專案升版、原始目錄或規格更新後跑 `npm run gallery:refresh`，檢查 `gallery/data.js` 與 `gallery/specs/` 的生成差異，移除經確認不再引用的舊資產。更新發布清單後跑 `npm run build:gallery`、`npm run check:gallery`。驗證時不可自動重建已追蹤檔。用 `DESIGNWEAVE_COLLECTION` 指定乾淨解壓的根目錄，`DESIGNWEAVE_GALLERY_ALL=1` 執行 `npm run test:collection` 逐頁確認入口。
+
+## 專案工作流程
+
 - 開始與結束任務時檢查本檔、MEMORY.md、英文 README.md 與繁體中文 README.zh-TW.md。兩版相互連結，同步版本、功能、案例、操作指令與驗收限制。其餘開發文件沿用繁體中文。檔案使用 UTF-8 與相對內部連結。
 - 兩版 README 面向讀者，MEMORY.md 保存經驗與決策依據。docs/research/ 使用 GitHub Flavored Markdown，僅放來源、方法、參考價值與限制，由 README.md 索引。
 - 架構、規劃、優先順序和待執行的評測只在 docs/planning/ 維護為離線 HTML，不另存 Markdown 版。原版、cases/ 案例庫、colors/ 配色、site-colors/ 整站換色、spec/ 網頁規格書、redesign/ 既有網站重構、qa/ 設計品質檢查、auto-redesign/ 全自動重構、flagships/ 旗艦案例與 auto-spec/ 全自動 Spec 各四頁，入口皆為 index.html。調整跨組導覽時同步十組頁首、研究索引與兩版 README，分開標示已交付功能和提案。

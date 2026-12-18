@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="dark" data-layout="SP-12">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>映格 · 轉碼事件接收 · API 對照</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>映格 · 轉碼事件接收</strong><small>v0.1.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="3"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1"><span class="num">05</span>操作流程</a><a href="api.html" data-size="3" aria-current="page"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="10"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="1"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-12">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-12</span><span class="crumb">映格 · 轉碼事件接收</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:EVT-01" title="轉碼進度的接收端契約">事件契約</a><a class="fast-link" href="workflows.html#FL-01-process">流程圖 ↗</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>API 對照</h1><p class="lead">請求與回應皆為文件範例。本頁離線運作，所有操作均不連線至服務。</p></header>
+<section data-operations id="_operations">
+    <div class="op-top"><h2>端點索引 <span class="mono">3</span></h2><button type="button" data-oas="reelrelay">匯出 OpenAPI 3.1 ↓</button>
+    <script type="application/json" data-openapi>{"openapi":"3.1.1","info":{"title":"映格 · 轉碼事件接收","version":"0.1.0","description":"剪輯師排入一支影片，背景轉碼完成或失敗時要留在原時間軸。即使通知重複、跳號或比取消回覆晚到，也不能出現兩支成品。"},"paths":{"/projects/{project}/jobs":{"post":{"operationId":"API-01","summary":"排入轉碼","description":"專案剪輯者。\n\n同鍵回傳既有工作，調整預設後必須更換鍵。","parameters":[{"name":"project","in":"path","required":true,"description":"專案。","schema":{"type":"string","description":"專案。"},"example":"P9"},{"name":"Idempotency-Key","in":"header","required":true,"description":"同一個操作與相同內容沿用原鍵，更動資料後換新鍵。","schema":{"type":"string","description":"同一個操作與相同內容沿用原鍵，更動資料後換新鍵。"},"example":"encode-M17-review"}],"security":[{"bearerAuth":[]}],"responses":{"202":{"description":"排入轉碼","content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["jobId","revision"],"properties":{"jobId":{"type":"string","description":"入列的工作。"},"revision":{"type":"integer","description":"工作起始版本。","minimum":1}}},"example":{"jobId":"J81","revision":1}}}},"409":{"description":"PRESET_CHANGED · 同鍵設定不同","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":409},"code":{"type":"string","enum":["PRESET_CHANGED"]},"detail":{"type":"string"}}},"examples":{"PRESET_CHANGED":{"summary":"同鍵設定不同","description":"提示使用新的工作鍵。","value":{"type":"urn:designweave:problem:preset-changed","title":"同鍵設定不同","status":409,"code":"PRESET_CHANGED","detail":"提示使用新的工作鍵。"}}}}}},"422":{"description":"SOURCE_MISSING · 目前無法讀取來源","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":422},"code":{"type":"string","enum":["SOURCE_MISSING"]},"detail":{"type":"string"}}},"examples":{"SOURCE_MISSING":{"summary":"目前無法讀取來源","description":"回到素材清單。","value":{"type":"urn:designweave:problem:source-missing","title":"目前無法讀取來源","status":422,"code":"SOURCE_MISSING","detail":"回到素材清單。"}}}}}}},"x-requirements":["FR-01","FR-02"],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["sourceId","preset"],"properties":{"sourceId":{"type":"string","description":"來源識別碼。"},"preset":{"type":"string","description":"交付設定。","enum":["review","master"]}}},"example":{"sourceId":"M17","preset":"review"}}}}}},"/jobs/{jobId}":{"get":{"operationId":"API-02","summary":"查詢權威快照","description":"專案內可讀該素材的成員。\n\n補讀最多三次，手動重試不建立新工作。","parameters":[{"name":"jobId","in":"path","required":true,"description":"工作。","schema":{"type":"string","description":"工作。"},"example":"J81"}],"security":[{"bearerAuth":[]}],"responses":{"200":{"description":"查詢權威快照","content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["revision","state","percent","outputId"],"properties":{"revision":{"type":"integer","description":"以此更新接收檢查點。","minimum":1},"state":{"type":"string","description":"工作生命週期。","enum":["queued","running","ready","failed","cancelled"]},"percent":{"type":"integer","description":"包含封裝階段。","minimum":0,"maximum":100},"outputId":{"type":["string","null"],"description":"尚未完成則為 null。"}}},"example":{"revision":9,"state":"ready","percent":100,"outputId":"O81"}}}},"404":{"description":"JOB_UNKNOWN · 工作不存在或不可讀","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":404},"code":{"type":"string","enum":["JOB_UNKNOWN"]},"detail":{"type":"string"}}},"examples":{"JOB_UNKNOWN":{"summary":"工作不存在或不可讀","description":"清除輸出入口和選取。","value":{"type":"urn:designweave:problem:job-unknown","title":"工作不存在或不可讀","status":404,"code":"JOB_UNKNOWN","detail":"清除輸出入口和選取。"}}}}}},"503":{"description":"SNAPSHOT_BUSY · 暫時查不到狀態","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":503},"code":{"type":"string","enum":["SNAPSHOT_BUSY"]},"detail":{"type":"string"}}},"examples":{"SNAPSHOT_BUSY":{"summary":"暫時查不到狀態","description":"依補讀退避規則處理。","value":{"type":"urn:designweave:problem:snapshot-busy","title":"暫時查不到狀態","status":503,"code":"SNAPSHOT_BUSY","detail":"依補讀退避規則處理。"}}}}}}},"x-requirements":["FR-02","FR-03","FR-04","FR-05","FR-07","FR-08"]}},"/jobs/{jobId}/cancel":{"post":{"operationId":"API-03","summary":"取消指定工作","description":"工作建立者或專案主管。\n\n同鍵只回放原取消，不重建任務。","parameters":[{"name":"jobId","in":"path","required":true,"description":"工作。","schema":{"type":"string","description":"工作。"},"example":"J81"},{"name":"Idempotency-Key","in":"header","required":true,"description":"同一個操作與相同內容沿用原鍵，更動資料後換新鍵。","schema":{"type":"string","description":"同一個操作與相同內容沿用原鍵，更動資料後換新鍵。"},"example":"stop-J81"}],"security":[{"bearerAuth":[]}],"responses":{"200":{"description":"取消指定工作","content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["state","revision"],"properties":{"state":{"type":"string","description":"成功取消後的狀態。"},"revision":{"type":"integer","description":"取消後確認的版號。","minimum":0}}},"example":{"state":"cancelled","revision":8}}}},"403":{"description":"CANCEL_DENIED · 使用者僅可檢視","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":403},"code":{"type":"string","enum":["CANCEL_DENIED"]},"detail":{"type":"string"}}},"examples":{"CANCEL_DENIED":{"summary":"使用者僅可檢視","description":"保留原工作，不提供再試。","value":{"type":"urn:designweave:problem:cancel-denied","title":"使用者僅可檢視","status":403,"code":"CANCEL_DENIED","detail":"保留原工作，不提供再試。"}}}}}},"409":{"description":"ALREADY_FINISHED · 已完成或失敗\nNEW_PROGRESS · 非終態但版本不同","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":409},"code":{"type":"string","enum":["ALREADY_FINISHED","NEW_PROGRESS"]},"detail":{"type":"string"}}},"examples":{"ALREADY_FINISHED":{"summary":"已完成或失敗","description":"回查最終結果。","value":{"type":"urn:designweave:problem:already-finished","title":"已完成或失敗","status":409,"code":"ALREADY_FINISHED","detail":"回查最終結果。"}},"NEW_PROGRESS":{"summary":"非終態但版本不同","description":"重讀再確認取消。","value":{"type":"urn:designweave:problem:new-progress","title":"非終態但版本不同","status":409,"code":"NEW_PROGRESS","detail":"重讀再確認取消。"}}}}}}},"x-requirements":["FR-06","FR-08"],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["expectedRevision"],"properties":{"expectedRevision":{"type":"integer","description":"使用者最後看到的版本。","minimum":1}}},"example":{"expectedRevision":7}}}}}}},"components":{"securitySchemes":{"bearerAuth":{"type":"http","scheme":"bearer"}}}}</script></div>
+    <nav aria-label="API 端點"><a href="#API-01"><span class="tag POST">POST</span><code>/projects/{project}/jobs</code><span>排入轉碼</span></a><a href="#API-02"><span class="tag GET">GET</span><code>/jobs/{jobId}</code><span>查詢權威快照</span></a><a href="#API-03"><span class="tag POST">POST</span><code>/jobs/{jobId}/cancel</code><span>取消指定工作</span></a></nav><details class="op-notes"><summary>共用格式與例外欄位</summary>
+    <dl class="facts">
+      <dt>編碼</dt><dd>範例使用相對路徑。查詢值以 UTF-8 編碼，JSON 鍵名區分大小寫。選填欄位可省略，只有標示可為 null 的欄位能傳入 null。</dd>
+      <dt>成功</dt><dd>以 HTTP 狀態與 application/json 本文為準。物件陣列只示範其中一筆，實際筆數依該欄規則。</dd>
+      <dt>失敗</dt><dd>application/problem+json 的 type 是問題類型 URI，title 摘要原因，status 對應 HTTP 狀態，detail 提供本次處置指引。程式以 code 判斷分支，不解析提示文字。</dd>
+      <dt>傳輸中斷</dt><dd>未收到回應時，寫入結果仍待確認。依該端點的重送規則處理，不把斷線解讀為交易失敗。</dd>
+    </dl></details></section>
+    <article class="panel api" id="API-01">
+      <div class="endpoint"><span class="id">API-01</span><h2>排入轉碼</h2><span class="tag POST">POST</span><code>/projects/{project}/jobs</code></div>
+      <div class="op-policy"><strong>Bearer</strong><span>專案剪輯者。</span><strong>重送</strong><span>同鍵回傳既有工作，調整預設後必須更換鍵。</span></div>
+    <div class="op-split"><div class="op-tables"><table class="fields"><caption>請求參數</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>project</code><small>path</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>專案。</td></tr><tr class="api-field"><th scope="row"><code>Idempotency-Key</code><small>header</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>同一個操作與相同內容沿用原鍵，更動資料後換新鍵。</td></tr><tr class="api-field"><th scope="row"><code>sourceId</code><small>body</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>來源識別碼。</td></tr><tr class="api-field"><th scope="row"><code>preset</code><small>body</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>交付設定。<code class="constraints">&quot;review&quot; | &quot;master&quot;</code></td></tr></tbody></table>
+    <table class="fields"><caption>成功回應　202 · application/json</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>jobId</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>入列的工作。</td></tr><tr class="api-field"><th scope="row"><code>revision</code></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>工作起始版本。<code class="constraints">≥ 1</code></td></tr></tbody></table></div><div class="samples">
+    <div class="sample"><div class="sample-top"><b>請求範例</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">POST</span> /projects/P9/jobs
+<span class="code-key">Accept:</span> application/json, application/problem+json
+<span class="code-key">Authorization:</span> Bearer &lt;token&gt;
+<span class="code-key">Idempotency-Key:</span> encode-M17-review
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;sourceId&quot;</span>: &quot;M17&quot;,
+  <span class="code-key">&quot;preset&quot;</span>: &quot;review&quot;
+}</code></pre></div>
+    <label class="response-picker">回應範例<select data-response><option>202 · 成功</option><option>409 · PRESET_CHANGED</option><option>422 · SOURCE_MISSING</option></select></label>
+    <div data-variant="0"><div class="sample"><div class="sample-top"><b>202 · 成功</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">202</span>
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;jobId&quot;</span>: &quot;J81&quot;,
+  <span class="code-key">&quot;revision&quot;</span>: <span class="code-number">1</span>
+}</code></pre></div>
+      </div><div data-variant="1" id="API-01-PRESET_CHANGED" hidden><div class="sample"><div class="sample-top"><b>409 · PRESET_CHANGED</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">409</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:preset-changed&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;同鍵設定不同&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">409</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;PRESET_CHANGED&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;提示使用新的工作鍵。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>同鍵設定不同</b>　提示使用新的工作鍵。</p></div><div data-variant="2" id="API-01-SOURCE_MISSING" hidden><div class="sample"><div class="sample-top"><b>422 · SOURCE_MISSING</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">422</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:source-missing&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;目前無法讀取來源&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">422</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;SOURCE_MISSING&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;回到素材清單。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>目前無法讀取來源</b>　回到素材清單。</p></div>
+    <span class="meta" role="status" data-copy-status></span>
+  </div></div>
+    <table class="failures"><caption>例外處理　·　application/problem+json</caption>
+    <thead><tr><th scope="col">狀態與代碼</th><th scope="col">觸發條件</th><th scope="col">介面處置與恢復</th></tr></thead>
+    <tbody><tr><th scope="row"><button type="button" data-error="1" aria-label="查看 409 PRESET_CHANGED 回應">409</button>
+    <code>PRESET_CHANGED</code></th><td>同鍵設定不同</td><td>提示使用新的工作鍵。
+      </td></tr><tr><th scope="row"><button type="button" data-error="2" aria-label="查看 422 SOURCE_MISSING 回應">422</button>
+    <code>SOURCE_MISSING</code></th><td>目前無法讀取來源</td><td>回到素材清單。
+      </td></tr></tbody></table>
+    <div class="chips op-links"><b>對應需求</b><a class="id" href="requirements.html#FR-01">FR-01</a> <a class="id" href="requirements.html#FR-02">FR-02</a>
+      <b>驗收</b><a class="id" href="acceptance.html#AC-01">AC-01</a><a href="#_operations">回端點索引 ↑</a></div><div class="process-links"><strong>流程圖</strong><a href="workflows.html#FL-01-node-P01">P01 排入轉碼</a></div></article><article class="panel api" id="API-02">
+      <div class="endpoint"><span class="id">API-02</span><h2>查詢權威快照</h2><span class="tag GET">GET</span><code>/jobs/{jobId}</code></div>
+      <div class="op-policy"><strong>Bearer</strong><span>專案內可讀該素材的成員。</span><strong>重送</strong><span>補讀最多三次，手動重試不建立新工作。</span></div>
+    <div class="op-split"><div class="op-tables"><table class="fields"><caption>請求參數</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>jobId</code><small>path</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>工作。</td></tr></tbody></table>
+    <table class="fields"><caption>成功回應　200 · application/json</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>revision</code></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>以此更新接收檢查點。<code class="constraints">≥ 1</code></td></tr><tr class="api-field"><th scope="row"><code>state</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>工作生命週期。<code class="constraints">&quot;queued&quot; | &quot;running&quot; | &quot;ready&quot; | &quot;failed&quot; | &quot;cancelled&quot;</code></td></tr><tr class="api-field"><th scope="row"><code>percent</code></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>包含封裝階段。<code class="constraints">≥ 0 · ≤ 100</code></td></tr><tr class="api-field"><th scope="row"><code>outputId</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>尚未完成則為 null。<code class="constraints">可為 null</code></td></tr></tbody></table></div><div class="samples">
+    <div class="sample"><div class="sample-top"><b>請求範例</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">GET</span> /jobs/J81
+<span class="code-key">Accept:</span> application/json, application/problem+json
+<span class="code-key">Authorization:</span> Bearer &lt;token&gt;</code></pre></div>
+    <label class="response-picker">回應範例<select data-response><option>200 · 成功</option><option>503 · SNAPSHOT_BUSY</option><option>404 · JOB_UNKNOWN</option></select></label>
+    <div data-variant="0"><div class="sample"><div class="sample-top"><b>200 · 成功</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">200</span>
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;revision&quot;</span>: <span class="code-number">9</span>,
+  <span class="code-key">&quot;state&quot;</span>: &quot;ready&quot;,
+  <span class="code-key">&quot;percent&quot;</span>: <span class="code-number">100</span>,
+  <span class="code-key">&quot;outputId&quot;</span>: &quot;O81&quot;
+}</code></pre></div>
+      </div><div data-variant="1" id="API-02-SNAPSHOT_BUSY" hidden><div class="sample"><div class="sample-top"><b>503 · SNAPSHOT_BUSY</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">503</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:snapshot-busy&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;暫時查不到狀態&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">503</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;SNAPSHOT_BUSY&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;依補讀退避規則處理。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>暫時查不到狀態</b>　依補讀退避規則處理。</p></div><div data-variant="2" id="API-02-JOB_UNKNOWN" hidden><div class="sample"><div class="sample-top"><b>404 · JOB_UNKNOWN</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">404</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:job-unknown&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;工作不存在或不可讀&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">404</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;JOB_UNKNOWN&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;清除輸出入口和選取。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>工作不存在或不可讀</b>　清除輸出入口和選取。</p></div>
+    <span class="meta" role="status" data-copy-status></span>
+  </div></div>
+    <table class="failures"><caption>例外處理　·　application/problem+json</caption>
+    <thead><tr><th scope="col">狀態與代碼</th><th scope="col">觸發條件</th><th scope="col">介面處置與恢復</th></tr></thead>
+    <tbody><tr><th scope="row"><button type="button" data-error="1" aria-label="查看 503 SNAPSHOT_BUSY 回應">503</button>
+    <code>SNAPSHOT_BUSY</code></th><td>暫時查不到狀態</td><td>依補讀退避規則處理。
+      <a class="id" href="acceptance.html#AC-09">AC-09</a></td></tr><tr><th scope="row"><button type="button" data-error="2" aria-label="查看 404 JOB_UNKNOWN 回應">404</button>
+    <code>JOB_UNKNOWN</code></th><td>工作不存在或不可讀</td><td>清除輸出入口和選取。
+      </td></tr></tbody></table>
+    <div class="chips op-links"><b>對應需求</b><a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="requirements.html#FR-07">FR-07</a> <a class="id" href="requirements.html#FR-08">FR-08</a>
+      <b>驗收</b><a class="id" href="acceptance.html#AC-02">AC-02</a><a class="id" href="acceptance.html#AC-03">AC-03</a><a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-05">AC-05</a><a class="id" href="acceptance.html#AC-06">AC-06</a><a class="id" href="acceptance.html#AC-09">AC-09</a><a class="id" href="acceptance.html#AC-10">AC-10</a><a href="#_operations">回端點索引 ↑</a></div><div class="process-links"><strong>流程圖</strong><a href="workflows.html#FL-01-node-P02">P02 依工作分流</a><a href="workflows.html#FL-01-node-P03">P03 是新訊息？</a><a href="workflows.html#FL-01-node-B03">B03 確認並略過</a><a href="workflows.html#FL-01-node-P04">P04 版本連續？</a><a href="workflows.html#FL-01-node-B04">B04 重讀快照</a><a href="workflows.html#FL-01-node-P05">P05 查核成品</a><a href="workflows.html#FL-01-node-P06">P06 已可交付？</a><a href="workflows.html#FL-01-node-B06">B06 僅更新狀態</a><a href="workflows.html#FL-01-node-P07">P07 查看唯一成品</a></div></article><article class="panel api" id="API-03">
+      <div class="endpoint"><span class="id">API-03</span><h2>取消指定工作</h2><span class="tag POST">POST</span><code>/jobs/{jobId}/cancel</code></div>
+      <div class="op-policy"><strong>Bearer</strong><span>工作建立者或專案主管。</span><strong>重送</strong><span>同鍵只回放原取消，不重建任務。</span></div>
+    <div class="op-split"><div class="op-tables"><table class="fields"><caption>請求參數</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>jobId</code><small>path</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>工作。</td></tr><tr class="api-field"><th scope="row"><code>Idempotency-Key</code><small>header</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>同一個操作與相同內容沿用原鍵，更動資料後換新鍵。</td></tr><tr class="api-field"><th scope="row"><code>expectedRevision</code><small>body</small></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>使用者最後看到的版本。<code class="constraints">≥ 1</code></td></tr></tbody></table>
+    <table class="fields"><caption>成功回應　200 · application/json</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>state</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>成功取消後的狀態。</td></tr><tr class="api-field"><th scope="row"><code>revision</code></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>取消後確認的版號。<code class="constraints">≥ 0</code></td></tr></tbody></table></div><div class="samples">
+    <div class="sample"><div class="sample-top"><b>請求範例</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">POST</span> /jobs/J81/cancel
+<span class="code-key">Accept:</span> application/json, application/problem+json
+<span class="code-key">Authorization:</span> Bearer &lt;token&gt;
+<span class="code-key">Idempotency-Key:</span> stop-J81
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;expectedRevision&quot;</span>: <span class="code-number">7</span>
+}</code></pre></div>
+    <label class="response-picker">回應範例<select data-response><option>200 · 成功</option><option>409 · ALREADY_FINISHED</option><option>409 · NEW_PROGRESS</option><option>403 · CANCEL_DENIED</option></select></label>
+    <div data-variant="0"><div class="sample"><div class="sample-top"><b>200 · 成功</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">200</span>
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;state&quot;</span>: &quot;cancelled&quot;,
+  <span class="code-key">&quot;revision&quot;</span>: <span class="code-number">8</span>
+}</code></pre></div>
+      </div><div data-variant="1" id="API-03-ALREADY_FINISHED" hidden><div class="sample"><div class="sample-top"><b>409 · ALREADY_FINISHED</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">409</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:already-finished&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;已完成或失敗&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">409</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;ALREADY_FINISHED&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;回查最終結果。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>已完成或失敗</b>　回查最終結果。</p></div><div data-variant="2" id="API-03-NEW_PROGRESS" hidden><div class="sample"><div class="sample-top"><b>409 · NEW_PROGRESS</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">409</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:new-progress&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;非終態但版本不同&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">409</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;NEW_PROGRESS&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;重讀再確認取消。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>非終態但版本不同</b>　重讀再確認取消。</p></div><div data-variant="3" id="API-03-CANCEL_DENIED" hidden><div class="sample"><div class="sample-top"><b>403 · CANCEL_DENIED</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">403</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:cancel-denied&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;使用者僅可檢視&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">403</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;CANCEL_DENIED&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;保留原工作，不提供再試。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>使用者僅可檢視</b>　保留原工作，不提供再試。</p></div>
+    <span class="meta" role="status" data-copy-status></span>
+  </div></div>
+    <table class="failures"><caption>例外處理　·　application/problem+json</caption>
+    <thead><tr><th scope="col">狀態與代碼</th><th scope="col">觸發條件</th><th scope="col">介面處置與恢復</th></tr></thead>
+    <tbody><tr><th scope="row"><button type="button" data-error="1" aria-label="查看 409 ALREADY_FINISHED 回應">409</button>
+    <code>ALREADY_FINISHED</code></th><td>已完成或失敗</td><td>回查最終結果。
+      <a class="id" href="acceptance.html#AC-07">AC-07</a></td></tr><tr><th scope="row"><button type="button" data-error="2" aria-label="查看 409 NEW_PROGRESS 回應">409</button>
+    <code>NEW_PROGRESS</code></th><td>非終態但版本不同</td><td>重讀再確認取消。
+      </td></tr><tr><th scope="row"><button type="button" data-error="3" aria-label="查看 403 CANCEL_DENIED 回應">403</button>
+    <code>CANCEL_DENIED</code></th><td>使用者僅可檢視</td><td>保留原工作，不提供再試。
+      </td></tr></tbody></table>
+    <div class="chips op-links"><b>對應需求</b><a class="id" href="requirements.html#FR-06">FR-06</a> <a class="id" href="requirements.html#FR-08">FR-08</a>
+      <b>驗收</b><a class="id" href="acceptance.html#AC-07">AC-07</a><a class="id" href="acceptance.html#AC-08">AC-08</a><a href="#_operations">回端點索引 ↑</a></div><div class="process-links"><strong>流程圖</strong><a href="workflows.html#FL-01-node-P03">P03 是新訊息？</a><a href="workflows.html#FL-01-node-P05">P05 查核成品</a><a href="workflows.html#FL-01-node-P06">P06 已可交付？</a><a href="workflows.html#FL-01-node-B06">B06 僅更新狀態</a></div></article>
+<footer class="tail row"><span class="meta">媒體平台組　·　映格 · 轉碼事件接收　v0.1.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

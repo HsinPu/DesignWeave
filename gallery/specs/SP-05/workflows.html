@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light" data-layout="SP-05">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>行旅 · 請假簽核 · 操作流程</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>行旅 · 請假簽核</strong><small>v0.4.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="4"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1" aria-current="page"><span class="num">05</span>操作流程</a><a href="api.html" data-size="4"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="13"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="4"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-05">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-05</span><span class="crumb">行旅 · 請假簽核</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:REL-01" title="將核准與扣假改為同一筆交易">上線計畫</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>操作流程</h1><p class="lead">流程圖看決策與退回路徑，狀態圖演練事件，時序圖追蹤服務呼叫。</p></header>
+<article class="panel flow-board" data-flow id="FL-01"><div class="row">
+      <div class="inline"><span class="id">FL-01</span><h2>送審、補件與終態競爭</h2></div><div class="switch no-print" role="group" aria-label="切換圖表">
+      <button type="button" data-mode="process" aria-pressed="true" id="FL-01-process">流程圖</button><button type="button" data-mode="map" aria-pressed="false" id="FL-01-map">狀態圖</button><button type="button" data-mode="sequence" aria-pressed="false" id="FL-01-sequence">時序圖</button></div></div>
+      <div data-mode-panel="process"><div data-procedure class="process">
+    <div class="pc-board"><figure>
+      <figcaption><b>12 個節點</b><span>◇ 判斷</span><span>┄ 返回</span>
+      <button type="button" data-svg class="no-print">下載 SVG</button></figcaption>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 536 723" role="group" class="process-chart pc-wide" aria-label="送審、補件與終態競爭 作業流程圖">
+    <title>送審、補件與終態競爭</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M134 53V73"/><polygon transform="translate(134 78)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M134 126V146"/><polygon transform="translate(134 151)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M134 237V257"/><polygon transform="translate(134 262)" points="0,0 -5,-8 5,-8"/>
+      <text x="143" y="253">完整</text></g><g class="pc-edge across" data-pair="P03 B03">
+      <path d="M253 195H310"/><polygon transform="translate(315 195)" points="0,0 -8,-5 -8,5"/>
+      <text x="284" y="187">缺件</text></g><g class="pc-edge loop" data-pair="B03 P02">
+      <path d="M515 195H528V103H240"/><polygon transform="translate(235 103)" points="0,0 8,-5 8,5"/>
+      <text x="416" y="98">返回 P02</text></g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M134 348V368"/><polygon transform="translate(134 373)" points="0,0 -5,-8 5,-8"/>
+      <text x="143" y="364">核准</text></g><g class="pc-edge across" data-pair="P04 B04">
+      <path d="M253 306H310"/><polygon transform="translate(315 306)" points="0,0 -8,-5 -8,5"/>
+      <text x="284" y="298">退回</text></g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M134 459V479"/><polygon transform="translate(134 484)" points="0,0 -5,-8 5,-8"/>
+      <text x="143" y="475">有效</text></g><g class="pc-edge across" data-pair="P05 B05">
+      <path d="M253 417H310"/><polygon transform="translate(315 417)" points="0,0 -8,-5 -8,5"/>
+      <text x="284" y="409">已撤回</text></g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M134 570V590"/><polygon transform="translate(134 595)" points="0,0 -5,-8 5,-8"/>
+      <text x="143" y="586">足夠</text></g><g class="pc-edge across" data-pair="P06 B06">
+      <path d="M253 528H310"/><polygon transform="translate(315 528)" points="0,0 -8,-5 -8,5"/>
+      <text x="284" y="520">不足</text></g><g class="pc-edge" data-pair="P07 P08">
+      <path d="M134 643V663"/><polygon transform="translate(134 668)" points="0,0 -5,-8 5,-8"/>
+      </g><a href="#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 員工 · 建立請假單" class="pc-node terminus">
+      <title>P01 · 員工 · 建立請假單</title><g transform="translate(134 30)"><rect x="-99" y="-23" width="198" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 員工</text><text y="12">建立請假單</text></g></a><a href="#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 員工 · 送審並鎖定版本" class="pc-node task">
+      <title>P02 · 員工 · 送審並鎖定版本</title><g transform="translate(134 103)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P02 · 員工</text><text y="12">送審並鎖定版本</text></g></a><a href="#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 主管 · 資料齊全？" class="pc-node fork">
+      <title>P03 · 主管 · 資料齊全？</title><g transform="translate(134 195)"><path d="M0 -42 L119 0 0 42 -119 0Z"/>
+      <text y="-6" class="pc-meta">P03 · 主管</text><text y="12">資料齊全？</text></g></a><a href="#FL-01-node-B03" data-pick-node="B03" aria-label="B03 · 員工 · 附證明補件" class="pc-node exception">
+      <title>B03 · 員工 · 附證明補件</title><g transform="translate(416 195)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B03 · 員工</text><text y="12">附證明補件</text></g></a><a href="#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 主管 · 決定核准？" class="pc-node fork">
+      <title>P04 · 主管 · 決定核准？</title><g transform="translate(134 306)"><path d="M0 -42 L119 0 0 42 -119 0Z"/>
+      <text y="-6" class="pc-meta">P04 · 主管</text><text y="12">決定核准？</text></g></a><a href="#FL-01-node-B04" data-pick-node="B04" aria-label="B04 · 主管 · 填寫退回理由" class="pc-node exception">
+      <title>B04 · 主管 · 填寫退回理由</title><g transform="translate(416 306)"><rect x="-99" y="-23" width="198" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B04 · 主管</text><text y="12">填寫退回理由</text></g></a><a href="#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 審核服務 · 版本仍有效？" class="pc-node fork">
+      <title>P05 · 審核服務 · 版本仍有效？</title><g transform="translate(134 417)"><path d="M0 -42 L119 0 0 42 -119 0Z"/>
+      <text y="-6" class="pc-meta">P05 · 審核服務</text><text y="12">版本仍有效？</text></g></a><a href="#FL-01-node-B05" data-pick-node="B05" aria-label="B05 · 主管 · 顯示撤回紀錄" class="pc-node exception">
+      <title>B05 · 主管 · 顯示撤回紀錄</title><g transform="translate(416 417)"><rect x="-99" y="-23" width="198" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B05 · 主管</text><text y="12">顯示撤回紀錄</text></g></a><a href="#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 額度服務 · 餘額足夠？" class="pc-node fork">
+      <title>P06 · 額度服務 · 餘額足夠？</title><g transform="translate(134 528)"><path d="M0 -42 L119 0 0 42 -119 0Z"/>
+      <text y="-6" class="pc-meta">P06 · 額度服務</text><text y="12">餘額足夠？</text></g></a><a href="#FL-01-node-B06" data-pick-node="B06" aria-label="B06 · 主管 · 保留待審" class="pc-node exception">
+      <title>B06 · 主管 · 保留待審</title><g transform="translate(416 528)"><rect x="-99" y="-23" width="198" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B06 · 主管</text><text y="12">保留待審</text></g></a><a href="#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 審核服務 · 原子提交決定" class="pc-node task">
+      <title>P07 · 審核服務 · 原子提交決定</title><g transform="translate(134 620)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P07 · 審核服務</text><text y="12">原子提交決定</text></g></a><a href="#FL-01-node-P08" data-pick-node="P08" aria-label="P08 · 員工 · 查看結果" class="pc-node terminus">
+      <title>P08 · 員工 · 查看結果</title><g transform="translate(134 693)"><rect x="-99" y="-23" width="198" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P08 · 員工</text><text y="12">查看結果</text></g></a></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 355 751" role="group" class="process-chart pc-small" aria-label="送審、補件與終態競爭 作業流程圖">
+    <title>送審、補件與終態競爭</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M79 53V77"/><polygon transform="translate(79 82)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M79 130V154"/><polygon transform="translate(79 159)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M79 245V269"/><polygon transform="translate(79 274)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="261">完整</text></g><g class="pc-edge across" data-pair="P03 B03">
+      <path d="M155 203H197"/><polygon transform="translate(202 203)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="195">缺件</text></g><g class="pc-edge loop" data-pair="B03 P02">
+      <path d="M334 203H347V107H151"/><polygon transform="translate(146 107)" points="0,0 8,-5 8,5"/>
+      <text x="269" y="102">返回 P02</text></g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M79 360V384"/><polygon transform="translate(79 389)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="376">核准</text></g><g class="pc-edge across" data-pair="P04 B04">
+      <path d="M155 318H197"/><polygon transform="translate(202 318)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="310">退回</text></g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M79 475V499"/><polygon transform="translate(79 504)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="491">有效</text></g><g class="pc-edge across" data-pair="P05 B05">
+      <path d="M155 433H197"/><polygon transform="translate(202 433)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="425">已撤回</text></g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M79 590V614"/><polygon transform="translate(79 619)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="606">足夠</text></g><g class="pc-edge across" data-pair="P06 B06">
+      <path d="M155 548H197"/><polygon transform="translate(202 548)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="540">不足</text></g><g class="pc-edge" data-pair="P07 P08">
+      <path d="M79 667V691"/><polygon transform="translate(79 696)" points="0,0 -5,-8 5,-8"/>
+      </g><a href="#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 員工 · 建立請假單" class="pc-node terminus">
+      <title>P01 · 員工 · 建立請假單</title><g transform="translate(79 30)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 員工</text><text y="12">建立請假單</text></g></a><a href="#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 員工 · 送審並鎖定版本" class="pc-node task">
+      <title>P02 · 員工 · 送審並鎖定版本</title><g transform="translate(79 107)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P02 · 員工</text><text y="12">送審並鎖定版本</text></g></a><a href="#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 主管 · 資料齊全？" class="pc-node fork">
+      <title>P03 · 主管 · 資料齊全？</title><g transform="translate(79 203)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P03 · 主管</text><text y="12">資料齊全？</text></g></a><a href="#FL-01-node-B03" data-pick-node="B03" aria-label="B03 · 員工 · 附證明補件" class="pc-node exception">
+      <title>B03 · 員工 · 附證明補件</title><g transform="translate(269 203)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B03 · 員工</text><text y="12">附證明補件</text></g></a><a href="#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 主管 · 決定核准？" class="pc-node fork">
+      <title>P04 · 主管 · 決定核准？</title><g transform="translate(79 318)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P04 · 主管</text><text y="12">決定核准？</text></g></a><a href="#FL-01-node-B04" data-pick-node="B04" aria-label="B04 · 主管 · 填寫退回理由" class="pc-node exception">
+      <title>B04 · 主管 · 填寫退回理由</title><g transform="translate(269 318)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B04 · 主管</text><text y="12">填寫退回理由</text></g></a><a href="#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 審核服務 · 版本仍有效？" class="pc-node fork">
+      <title>P05 · 審核服務 · 版本仍有效？</title><g transform="translate(79 433)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P05 · 審核服務</text><text y="12">版本仍有效？</text></g></a><a href="#FL-01-node-B05" data-pick-node="B05" aria-label="B05 · 主管 · 顯示撤回紀錄" class="pc-node exception">
+      <title>B05 · 主管 · 顯示撤回紀錄</title><g transform="translate(269 433)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B05 · 主管</text><text y="12">顯示撤回紀錄</text></g></a><a href="#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 額度服務 · 餘額足夠？" class="pc-node fork">
+      <title>P06 · 額度服務 · 餘額足夠？</title><g transform="translate(79 548)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P06 · 額度服務</text><text y="12">餘額足夠？</text></g></a><a href="#FL-01-node-B06" data-pick-node="B06" aria-label="B06 · 主管 · 保留待審" class="pc-node exception">
+      <title>B06 · 主管 · 保留待審</title><g transform="translate(269 548)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B06 · 主管</text><text y="12">保留待審</text></g></a><a href="#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 審核服務 · 原子提交決定" class="pc-node task">
+      <title>P07 · 審核服務 · 原子提交決定</title><g transform="translate(79 644)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P07 · 審核服務</text><text y="12">原子提交決定</text></g></a><a href="#FL-01-node-P08" data-pick-node="P08" aria-label="P08 · 員工 · 查看結果" class="pc-node terminus">
+      <title>P08 · 員工 · 查看結果</title><g transform="translate(79 721)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P08 · 員工</text><text y="12">查看結果</text></g></a></svg></figure>
+      <div class="pc-guide no-print">
+        <div class="row"><strong>路徑演練</strong><div class="actions"><button type="button" data-prev disabled>上一步</button><button type="button" data-restart>回起點</button></div></div>
+        <div class="pc-current" aria-live="polite"></div>
+        <div class="pc-path"><b>最近經過</b><output></output></div>
+        <p class="muted">點圖中的任一步可從該處開始。沿箭頭選擇下一步，只演練路徑，不更新驗收結果。</p>
+        <div class="pc-jumps"><b>選擇判斷點</b><a href="#FL-01-node-P03" data-pick-node="P03"><span>P03　資料齊全？</span><span>缺件 → 附證明補件</span></a><a href="#FL-01-node-P04" data-pick-node="P04"><span>P04　決定核准？</span><span>退回 → 填寫退回理由</span></a><a href="#FL-01-node-P05" data-pick-node="P05"><span>P05　版本仍有效？</span><span>已撤回 → 顯示撤回紀錄</span></a><a href="#FL-01-node-P06" data-pick-node="P06"><span>P06　餘額足夠？</span><span>不足 → 保留待審</span></a></div>
+        <button type="button" data-ledger>逐步說明 ↓</button>
+      </div>
+    </div>
+    <section class="pc-ledger"><h3 tabindex="-1">逐步說明</h3><ol><li id="FL-01-node-P01" data-point="P01">
+      <h3><a href="#FL-01-node-P01" data-pick-node="P01">P01　建立請假單</a><small>員工 · 開始</small></h3>
+      <p>選擇日期、假別及時數。半小時為一個單位。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-01">FR-01</a> <a class="id" href="acceptance.html#AC-01">AC-01</a> <a class="id" href="acceptance.html#AC-08">AC-08</a>
+    <a class="id" href="api.html#API-01">API-01</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P02" data-follow="P02">下一步 → P02 送審並鎖定版本</a></div>
+    </li><li id="FL-01-node-P02" data-point="P02">
+      <h3><a href="#FL-01-node-P02" data-pick-node="P02">P02　送審並鎖定版本</a><small>員工 · 處理</small></h3>
+      <p>只提交合法時數與附件。若已退回，舊分頁不得重新開單。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-01">FR-01</a> <a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="acceptance.html#AC-01">AC-01</a> <a class="id" href="acceptance.html#AC-08">AC-08</a> <a class="id" href="acceptance.html#AC-10">AC-10</a>
+    <a class="id" href="api.html#API-01">API-01</a> <a class="id problem-link" href="api.html#API-01-CLOSED">API-01 · CLOSED</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P03" data-follow="P03">下一步 → P03 資料齊全？</a></div>
+    </li><li id="FL-01-node-P03" data-point="P03">
+      <h3><a href="#FL-01-node-P03" data-pick-node="P03">P03　資料齊全？</a><small>主管 · 判斷</small></h3>
+      <p>對照假別需要的證明。補件後沿用原單號和歷次紀錄。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="acceptance.html#AC-02">AC-02</a>
+   <a class="id" href="api.html#API-01">API-01</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P04" data-follow="P04">完整 → P04 決定核准？</a><a href="#FL-01-node-B03" data-follow="B03">缺件 → B03 附證明補件</a></div>
+    </li><li id="FL-01-node-B03" data-point="B03">
+      <h3><a href="#FL-01-node-B03" data-pick-node="B03">B03　附證明補件</a><small>員工 · 返回</small></h3>
+      <p>依照主管說明補齊資料，再次送審會產生新版本。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="acceptance.html#AC-02">AC-02</a>
+   <a class="id" href="api.html#API-01">API-01</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P02" data-follow="P02">返回 → P02 送審並鎖定版本</a></div>
+    </li><li id="FL-01-node-P04" data-point="P04">
+      <h3><a href="#FL-01-node-P04" data-pick-node="P04">P04　決定核准？</a><small>主管 · 判斷</small></h3>
+      <p>只有指定且非申請人本人的審核者可決定。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="requirements.html#FR-08">FR-08</a> <a class="id" href="acceptance.html#AC-05">AC-05</a> <a class="id" href="acceptance.html#AC-07">AC-07</a>
+   <a class="id" href="api.html#API-02">API-02</a> <a class="id problem-link" href="api.html#API-02-NOT_REVIEWER">API-02 · NOT_REVIEWER</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P05" data-follow="P05">核准 → P05 版本仍有效？</a><a href="#FL-01-node-B04" data-follow="B04">退回 → B04 填寫退回理由</a></div>
+    </li><li id="FL-01-node-B04" data-point="B04">
+      <h3><a href="#FL-01-node-B04" data-pick-node="B04">B04　填寫退回理由</a><small>主管 · 結束</small></h3>
+      <p>空白時保留待審，填入明確理由後退回並關閉補件入口。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="acceptance.html#AC-05">AC-05</a> <a class="id" href="acceptance.html#AC-10">AC-10</a>
+   <a class="id" href="api.html#API-02">API-02</a> <a class="id problem-link" href="api.html#API-01-CLOSED">API-01 · CLOSED</a></div>
+      <div class="pc-out">這條路徑到此結束。</div>
+    </li><li id="FL-01-node-P05" data-point="P05">
+      <h3><a href="#FL-01-node-P05" data-pick-node="P05">P05　版本仍有效？</a><small>審核服務 · 判斷</small></h3>
+      <p>在交易中重讀單號、版次與目前狀態。員工也可以在核准前撤回，先成功的一方決定終態。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-06">FR-06</a> <a class="id" href="acceptance.html#AC-04">AC-04</a> <a class="id" href="acceptance.html#AC-11">AC-11</a> <a class="id" href="acceptance.html#AC-12">AC-12</a>
+   <a class="id problem-link" href="api.html#API-02-STALE_DECISION">API-02 · STALE_DECISION</a> <a class="id" href="api.html#API-03">API-03</a> <a class="id problem-link" href="api.html#API-03-DECIDED">API-03 · DECIDED</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P06" data-follow="P06">有效 → P06 餘額足夠？</a><a href="#FL-01-node-B05" data-follow="B05">已撤回 → B05 顯示撤回紀錄</a></div>
+    </li><li id="FL-01-node-B05" data-point="B05">
+      <h3><a href="#FL-01-node-B05" data-pick-node="B05">B05　顯示撤回紀錄</a><small>主管 · 結束</small></h3>
+      <p>載入最新版本，停用之前的核准動作，不扣假。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-06">FR-06</a> <a class="id" href="acceptance.html#AC-04">AC-04</a> <a class="id" href="acceptance.html#AC-11">AC-11</a>
+   <a class="id problem-link" href="api.html#API-02-STALE_DECISION">API-02 · STALE_DECISION</a> <a class="id" href="api.html#API-03">API-03</a></div>
+      <div class="pc-out">這條路徑到此結束。</div>
+    </li><li id="FL-01-node-P06" data-point="P06">
+      <h3><a href="#FL-01-node-P06" data-pick-node="P06">P06　餘額足夠？</a><small>額度服務 · 判斷</small></h3>
+      <p>用相同單位比對目前可用額度和申請量。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-07">FR-07</a> <a class="id" href="acceptance.html#AC-06">AC-06</a>
+   <a class="id problem-link" href="api.html#API-02-INSUFFICIENT_UNITS">API-02 · INSUFFICIENT_UNITS</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P07" data-follow="P07">足夠 → P07 原子提交決定</a><a href="#FL-01-node-B06" data-follow="B06">不足 → B06 保留待審</a></div>
+    </li><li id="FL-01-node-B06" data-point="B06">
+      <h3><a href="#FL-01-node-B06" data-pick-node="B06">B06　保留待審</a><small>主管 · 結束</small></h3>
+      <p>列出還缺的時數，不寫負值。待額度處理妥當後重新審核。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-07">FR-07</a> <a class="id" href="acceptance.html#AC-06">AC-06</a>
+   <a class="id problem-link" href="api.html#API-02-INSUFFICIENT_UNITS">API-02 · INSUFFICIENT_UNITS</a></div>
+      <div class="pc-out">這條路徑到此結束。</div>
+    </li><li id="FL-01-node-P07" data-point="P07">
+      <h3><a href="#FL-01-node-P07" data-pick-node="P07">P07　原子提交決定</a><small>審核服務 · 處理</small></h3>
+      <p>決定與扣抵任一失敗則全部回復。結果不明時先查紀錄。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-07">FR-07</a> <a class="id" href="acceptance.html#AC-03">AC-03</a> <a class="id" href="acceptance.html#AC-09">AC-09</a>
+   <a class="id" href="api.html#API-02">API-02</a> <a class="id problem-link" href="api.html#API-02-DECISION_ABORTED">API-02 · DECISION_ABORTED</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P08" data-follow="P08">下一步 → P08 查看結果</a></div>
+    </li><li id="FL-01-node-P08" data-point="P08">
+      <h3><a href="#FL-01-node-P08" data-pick-node="P08">P08　查看結果</a><small>員工 · 結束</small></h3>
+      <p>重讀版次、審核者、時間及餘額。若撤回晚於核准，依實際決定更新，不能回補時數。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-06">FR-06</a> <a class="id" href="acceptance.html#AC-03">AC-03</a> <a class="id" href="acceptance.html#AC-12">AC-12</a> <a class="id" href="acceptance.html#AC-13">AC-13</a>
+   <a class="id" href="api.html#API-02">API-02</a> <a class="id problem-link" href="api.html#API-03-DECIDED">API-03 · DECIDED</a> <a class="id" href="api.html#API-04">API-04</a></div>
+      <div class="pc-out">這條路徑到此結束。</div>
+    </li></ol></section>
+  </div></div>
+      <div data-mode-panel="map" hidden class="simulation"><figure class="state-map">
+    <div class="diagram-scroll" role="region" aria-label="狀態圖"><svg class="diagram size-3 landscape" viewBox="0 0 596 278" role="group" aria-label="送審、補件與終態競爭，編號連到下方轉移規則"><a class="route" href="#FL-01-step-01" aria-label="01 · 草稿 → 待審 · 提交申請" data-route="0" data-active="true">
+      <title>01 · 草稿 → 待審 · 提交申請</title><path d="M121,139 L239,139"/>
+      <polygon points="244,139 235,144 235,134"/>
+      <g transform="translate(183,139)"><circle r="12"/><text text-anchor="middle" y="4">01</text></g></a><a class="route" href="#FL-01-step-02" aria-label="02 · 待審 → 待補件 · 缺少證明" data-route="1" data-active="false">
+      <title>02 · 待審 → 待補件 · 缺少證明</title><path d="M312,119 L312,61"/>
+      <polygon points="312,56 317,65 307,65"/>
+      <g transform="translate(312,87)"><circle r="12"/><text text-anchor="middle" y="4">02</text></g></a><a class="route" href="#FL-01-step-03" aria-label="03 · 待補件 → 待審 · 補齊資料" data-route="2" data-active="false">
+      <title>03 · 待補件 → 待審 · 補齊資料</title><path d="M284,55 L284,113"/>
+      <polygon points="284,118 279,109 289,109"/>
+      <g transform="translate(284,87)"><circle r="12"/><text text-anchor="middle" y="4">03</text></g></a><a class="route" href="#FL-01-step-04" aria-label="04 · 待審 → 已核准 · 核准" data-route="3" data-active="false">
+      <title>04 · 待審 → 已核准 · 核准</title><path d="M351,139 L469,139"/>
+      <polygon points="474,139 465,144 465,134"/>
+      <g transform="translate(413,139)"><circle r="12"/><text text-anchor="middle" y="4">04</text></g></a><a class="route" href="#FL-01-step-05" aria-label="05 · 待審 → 已退回 · 填寫退回理由" data-route="4" data-active="false">
+      <title>05 · 待審 → 已退回 · 填寫退回理由</title><path d="M340.93,119.59 L479.6,56.88"/>
+      <polygon points="484.16,54.82 478.02,63.09 473.9,53.98"/>
+      <g transform="translate(413,87)"><circle r="12"/><text text-anchor="middle" y="4">05</text></g></a><a class="route" href="#FL-01-step-06" aria-label="06 · 待審 → 已撤回 · 員工撤回" data-route="5" data-active="false">
+      <title>06 · 待審 → 已撤回 · 員工撤回</title><path d="M298,159 L298,217"/>
+      <polygon points="298,222 293,213 303,213"/>
+      <g transform="translate(298,191)"><circle r="12"/><text text-anchor="middle" y="4">06</text></g></a><a class="route" href="#FL-01-step-07" aria-label="07 · 待審 → 餘額不足 · 額度不足" data-route="6" data-active="false">
+      <title>07 · 待審 → 餘額不足 · 額度不足</title><path d="M350.91,143.72 L522.08,221.12"/>
+      <polygon points="526.63,223.18 516.37,224.02 520.49,214.91"/>
+      <g transform="translate(420.21,175.05)"><circle r="12"/><text text-anchor="middle" y="4">07</text></g></a><a class="route" href="#FL-01-step-08" aria-label="08 · 餘額不足 → 待審 · 刷新額度" data-route="7" data-active="false">
+      <title>08 · 餘額不足 → 待審 · 刷新額度</title><path d="M475.09,238.28 L303.92,160.88"/>
+      <polygon points="299.37,158.82 309.63,157.98 305.51,167.09"/>
+      <g transform="translate(405.79,206.95)"><circle r="12"/><text text-anchor="middle" y="4">08</text></g></a><g transform="translate(298,35)" class="vertex" data-state="待補件" data-active="false">
+      <title>待補件</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">待補件</text></g><g transform="translate(528,35)" class="vertex terminal" data-state="已退回" data-active="false">
+      <title>已退回 終點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+      <rect x="-48" y="-15" width="96" height="30" rx="4"/>
+      <text text-anchor="middle" y="5">已退回</text></g><g transform="translate(68,139)" class="vertex" data-state="草稿" data-active="true">
+      <title>草稿 起點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">草稿</text></g><g transform="translate(298,139)" class="vertex" data-state="待審" data-active="false">
+      <title>待審</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">待審</text></g><g transform="translate(528,139)" class="vertex terminal" data-state="已核准" data-active="false">
+      <title>已核准 終點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+      <rect x="-48" y="-15" width="96" height="30" rx="4"/>
+      <text text-anchor="middle" y="5">已核准</text></g><g transform="translate(298,243)" class="vertex terminal" data-state="已撤回" data-active="false">
+      <title>已撤回 終點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+      <rect x="-48" y="-15" width="96" height="30" rx="4"/>
+      <text text-anchor="middle" y="5">已撤回</text></g><g transform="translate(528,243)" class="vertex" data-state="餘額不足" data-active="false">
+      <title>餘額不足</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">餘額不足</text></g></svg><svg class="diagram size-3 portrait" viewBox="0 0 420 250" role="group" aria-label="送審、補件與終態競爭，編號連到下方轉移規則"><a class="route" href="#FL-01-step-01" aria-label="01 · 草稿 → 待審 · 提交申請" data-route="0" data-active="true">
+      <title>01 · 草稿 → 待審 · 提交申請</title><path d="M112,125 L151,125"/>
+      <polygon points="156,125 147,130 147,120"/>
+      <g transform="translate(134.5,125)"><circle r="12"/><text text-anchor="middle" y="4">01</text></g></a><a class="route" href="#FL-01-step-02" aria-label="02 · 待審 → 待補件 · 缺少證明" data-route="1" data-active="false">
+      <title>02 · 待審 → 待補件 · 缺少證明</title><path d="M224,105 L224,55"/>
+      <polygon points="224,50 229,59 219,59"/>
+      <g transform="translate(224,77)"><circle r="12"/><text text-anchor="middle" y="4">02</text></g></a><a class="route" href="#FL-01-step-03" aria-label="03 · 待補件 → 待審 · 補齊資料" data-route="2" data-active="false">
+      <title>03 · 待補件 → 待審 · 補齊資料</title><path d="M196,49 L196,99"/>
+      <polygon points="196,104 191,95 201,95"/>
+      <g transform="translate(196,77)"><circle r="12"/><text text-anchor="middle" y="4">03</text></g></a><a class="route" href="#FL-01-step-04" aria-label="04 · 待審 → 已核准 · 核准" data-route="3" data-active="false">
+      <title>04 · 待審 → 已核准 · 核准</title><path d="M263,125 L302,125"/>
+      <polygon points="307,125 298,130 298,120"/>
+      <g transform="translate(285.5,125)"><circle r="12"/><text text-anchor="middle" y="4">04</text></g></a><a class="route" href="#FL-01-step-05" aria-label="05 · 待審 → 已退回 · 填寫退回理由" data-route="4" data-active="false">
+      <title>05 · 待審 → 已退回 · 填寫退回理由</title><path d="M240.73,105.46 L325.21,51.76"/>
+      <polygon points="329.43,49.07 324.51,58.12 319.15,49.68"/>
+      <g transform="translate(285.5,77)"><circle r="12"/><text text-anchor="middle" y="4">05</text></g></a><a class="route" href="#FL-01-step-06" aria-label="06 · 待審 → 已撤回 · 員工撤回" data-route="5" data-active="false">
+      <title>06 · 待審 → 已撤回 · 員工撤回</title><path d="M210,145 L210,195"/>
+      <polygon points="210,200 205,191 215,191"/>
+      <g transform="translate(210,173)"><circle r="12"/><text text-anchor="middle" y="4">06</text></g></a><a class="route" href="#FL-01-step-07" aria-label="07 · 待審 → 餘額不足 · 額度不足" data-route="6" data-active="false">
+      <title>07 · 待審 → 餘額不足 · 額度不足</title><path d="M262.84,137.86 L357.83,198.24"/>
+      <polygon points="362.04,200.93 351.77,200.32 357.13,191.88"/>
+      <g transform="translate(294.89,158.23)"><circle r="12"/><text text-anchor="middle" y="4">07</text></g></a><a class="route" href="#FL-01-step-08" aria-label="08 · 餘額不足 → 待審 · 刷新額度" data-route="7" data-active="false">
+      <title>08 · 餘額不足 → 待審 · 刷新額度</title><path d="M308.16,208.14 L213.17,147.76"/>
+      <polygon points="208.96,145.07 219.23,145.68 213.87,154.12"/>
+      <g transform="translate(276.11,187.77)"><circle r="12"/><text text-anchor="middle" y="4">08</text></g></a><g transform="translate(210,29)" class="vertex" data-state="待補件" data-active="false">
+      <title>待補件</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">待補件</text></g><g transform="translate(361,29)" class="vertex terminal" data-state="已退回" data-active="false">
+      <title>已退回 終點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+      <rect x="-48" y="-15" width="96" height="30" rx="4"/>
+      <text text-anchor="middle" y="5">已退回</text></g><g transform="translate(59,125)" class="vertex" data-state="草稿" data-active="true">
+      <title>草稿 起點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">草稿</text></g><g transform="translate(210,125)" class="vertex" data-state="待審" data-active="false">
+      <title>待審</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">待審</text></g><g transform="translate(361,125)" class="vertex terminal" data-state="已核准" data-active="false">
+      <title>已核准 終點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+      <rect x="-48" y="-15" width="96" height="30" rx="4"/>
+      <text text-anchor="middle" y="5">已核准</text></g><g transform="translate(210,221)" class="vertex terminal" data-state="已撤回" data-active="false">
+      <title>已撤回 終點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+      <rect x="-48" y="-15" width="96" height="30" rx="4"/>
+      <text text-anchor="middle" y="5">已撤回</text></g><g transform="translate(361,221)" class="vertex" data-state="餘額不足" data-active="false">
+      <title>餘額不足</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">餘額不足</text></g></svg></div>
+    <figcaption><span><i class="filled"></i>目前狀態</span><span><i class="ring"></i>終點</span><span>點選編號查看規則</span><button type="button" class="no-print" data-zoom aria-pressed="false">放大圖表</button></figcaption></figure><div class="sim no-print">
+      <div class="row"><span class="meta">目前狀態</span><button type="button" data-reset>從頭開始</button></div>
+      <strong data-current>草稿</strong>
+      <div data-actions></div><div class="trail"><span class="meta">最近路徑</span><p data-trail role="status"></p></div></div></div>
+      <div data-mode-panel="sequence" hidden><figure class="timeline"><figcaption>核准交易與回應遺失後的重送</figcaption>
+    <div class="actors" aria-hidden="true"><b>訊息 / 端點</b><div><strong>主管</strong><strong>審核頁</strong><strong>假勤服務</strong><strong>額度帳本</strong></div><span>類型</span></div>
+    <ol><li class="msg call"><div class="msg-caption"><span class="num">01</span>
+      <span><span class="from-to">主管 → 審核頁 · </span>核准 L4 · 8 小時</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M50 18H150"/><circle cx="50" cy="18" r="3.5"/>
+        <polygon points="150,18 141,12.5 141,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">02</span>
+      <span><span class="from-to">審核頁 → 假勤服務 · </span>帶入版次 3 與決定鍵</span>
+      <a class="id" href="api.html#API-02">API-02</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H250"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="250,18 241,12.5 241,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">03</span>
+      <span><span class="from-to">假勤服務 → 額度帳本 · </span>檢查尚有 24 個單位</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H350"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="350,18 341,12.5 341,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg reply"><div class="msg-caption"><span class="num">04</span>
+      <span><span class="from-to">額度帳本 → 假勤服務 · </span>足額，扣抵 16 單位</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M350 18H250"/><circle cx="350" cy="18" r="3.5"/>
+        <polygon points="250,18 259,12.5 259,23.5"/></svg>
+      <span class="message-type">回應</span></li><li class="msg exception"><div class="msg-caption"><span class="num">05</span>
+      <span><span class="from-to">假勤服務 → 審核頁 · </span>提交成功但回應中斷</span>
+      <a class="id" href="api.html#API-02">API-02</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H150"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="150,18 159,12.5 159,23.5"/></svg>
+      <span class="message-type">例外</span></li><li class="msg call"><div class="msg-caption"><span class="num">06</span>
+      <span><span class="from-to">審核頁 → 假勤服務 · </span>沿用相同決定鍵</span>
+      <a class="id" href="api.html#API-02">API-02</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H250"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="250,18 241,12.5 241,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg reply"><div class="msg-caption"><span class="num">07</span>
+      <span><span class="from-to">假勤服務 → 審核頁 · </span>回放第 4 版，無第二次扣抵</span>
+      <a class="id" href="api.html#API-02">API-02</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H150"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="150,18 159,12.5 159,23.5"/></svg>
+      <span class="message-type">回應</span></li><li class="msg reply"><div class="msg-caption"><span class="num">08</span>
+      <span><span class="from-to">審核頁 → 主管 · </span>顯示已核准與剩餘 4 小時</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H50"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="50,18 59,12.5 59,23.5"/></svg>
+      <span class="message-type">回應</span></li></ol></figure></div>
+      <table class="transitions detailed"><caption>轉移規則　·　8 條</caption>
+    <thead><tr><th scope="col">#</th><th scope="col">來源</th><th scope="col">事件</th><th scope="col">到達</th>
+    <th scope="col">角色與前提</th><th scope="col">處理結果</th><th scope="col">對照</th></tr></thead>
+    <tbody><tr id="FL-01-step-01" data-edge data-active="true"><th scope="row" class="num">01</th>
+      <td>草稿</td><td>提交申請</td><td>待審</td><td class="guard"><strong>員工</strong> 日期、假別、時數合法</td>
+      <td class="effect">固定當前版次，等待主管審核。</td><td class="trace"><a class="id" href="api.html#API-01">API-01</a><a class="id" href="requirements.html#FR-01">FR-01</a></td></tr><tr id="FL-01-step-02" data-edge data-active="false"><th scope="row" class="num">02</th>
+      <td>待審</td><td>缺少證明</td><td>待補件</td><td class="guard"><strong>主管</strong> 有具體補件要求</td>
+      <td class="effect">記錄意見，不扣抵。</td><td class="trace"><a class="id" href="api.html#API-02">API-02</a><a class="id" href="requirements.html#FR-02">FR-02</a></td></tr><tr id="FL-01-step-03" data-edge data-active="false"><th scope="row" class="num">03</th>
+      <td>待補件</td><td>補齊資料</td><td>待審</td><td class="guard"><strong>員工</strong> 附上有效證明</td>
+      <td class="effect">原單升版，保留歷程。</td><td class="trace"><a class="id" href="api.html#API-01">API-01</a><a class="id" href="requirements.html#FR-02">FR-02</a></td></tr><tr id="FL-01-step-04" data-edge data-active="false"><th scope="row" class="num">04</th>
+      <td>待審</td><td>核准</td><td>已核准</td><td class="guard"><strong>主管</strong> 版本相符且餘額足夠</td>
+      <td class="effect">扣假一次，結束申請。</td><td class="trace"><a class="id" href="api.html#API-02">API-02</a><a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-08">FR-08</a></td></tr><tr id="FL-01-step-05" data-edge data-active="false"><th scope="row" class="num">05</th>
+      <td>待審</td><td>填寫退回理由</td><td>已退回</td><td class="guard"><strong>主管</strong> 理由非空白</td>
+      <td class="effect">記錄終態，不再接受補件。</td><td class="trace"><a class="id" href="api.html#API-02">API-02</a><a class="id" href="requirements.html#FR-05">FR-05</a></td></tr><tr id="FL-01-step-06" data-edge data-active="false"><th scope="row" class="num">06</th>
+      <td>待審</td><td>員工撤回</td><td>已撤回</td><td class="guard"><strong>申請人</strong> 核准尚未提交</td>
+      <td class="effect">移出主管工作列。</td><td class="trace"><a class="id" href="api.html#API-03">API-03</a><a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-06">FR-06</a></td></tr><tr id="FL-01-step-07" data-edge data-active="false"><th scope="row" class="num">07</th>
+      <td>待審</td><td>額度不足</td><td>餘額不足</td><td class="guard"><strong>假勤服務</strong> 核准時餘額小於實扣</td>
+      <td class="effect">只顯示警示，原單仍待審。</td><td class="trace"><a class="id problem-link" href="api.html#API-02-INSUFFICIENT_UNITS">API-02 · INSUFFICIENT_UNITS</a><a class="id" href="requirements.html#FR-07">FR-07</a></td></tr><tr id="FL-01-step-08" data-edge data-active="false"><th scope="row" class="num">08</th>
+      <td>餘額不足</td><td>刷新額度</td><td>待審</td><td class="guard"><strong>主管</strong> 重讀申請及額度</td>
+      <td class="effect">回到核對畫面，不自動核准。</td><td class="trace"><a class="id" href="api.html#API-04">API-04</a><a class="id" href="requirements.html#FR-06">FR-06</a> <a class="id" href="requirements.html#FR-07">FR-07</a></td></tr></tbody></table></article>
+<footer class="tail row"><span class="meta">人事系統 · 假勤管理　·　行旅 · 請假簽核　v0.4.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

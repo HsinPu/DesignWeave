@@ -1,0 +1,993 @@
+{
+  "schemaVersion": 1,
+  "id": "switchyard",
+  "version": "0.1.0",
+  "layout": "SP-15",
+  "title": "轉轍 · 公告訂閱遷移",
+  "summary": "公告中心將單一開關拆成分類訂閱。團隊先比對舊資料，再按工作區分批啟用，遇到漏送或重送時可停在相容版本。",
+  "phase": "review",
+  "theme": "light",
+  "example": true,
+  "owner": "發布工程組",
+  "audience": [
+    "負責發布的工程師",
+    "工作區管理者與客服"
+  ],
+  "goals": [
+    "原本停用通知的人在切換後仍停用。",
+    "新版可保留每一類選擇，回退也不把多個設定壓成一個值。"
+  ],
+  "exclusions": [
+    "簡訊推播、寄件商切換、修改公告正文"
+  ],
+  "questions": [
+    "相容讀取層保留多久？移除時另開一次審查。"
+  ],
+  "architecture": [
+    {
+      "title": "版本轉換器",
+      "detail": "舊值只在尚無新紀錄時展開為三個相同布林值，遇到部分分類紀錄即停止推導。"
+    },
+    {
+      "title": "分批控制台",
+      "detail": "以工作區固定分組，更新策略時先比對目前版次。保留原群組以便停止擴大。"
+    },
+    {
+      "title": "投遞仲裁",
+      "detail": "每個公告、接收者與管道只允許一次正式投遞。影子計算只寫差異數，不寫待寄佇列。"
+    }
+  ],
+  "entities": [
+    {
+      "title": "legacy.enabled",
+      "detail": "單一全域開關，關閉時三個分類的初始值均為 false。"
+    },
+    {
+      "title": "categories",
+      "detail": "完整的 product、maintenance 與 learning 三項選擇。出現有效分類後以此為唯一設定來源。"
+    },
+    {
+      "title": "cohort",
+      "detail": "穩定工作區桶號 0 到 99。桶號小於啟用百分比才加入新介面。"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M-01",
+      "title": "旁路比對",
+      "status": "active"
+    },
+    {
+      "id": "M-02",
+      "title": "分批放量",
+      "status": "planned"
+    },
+    {
+      "id": "M-03",
+      "title": "移除舊寫入",
+      "status": "planned"
+    }
+  ],
+  "screens": [
+    {
+      "id": "UI-01",
+      "title": "發布看板",
+      "detail": "並列策略版本、覆蓋率、兩套接收清單的差異數。",
+      "regions": [
+        "舊值展開",
+        "分類優先",
+        "工作區取樣",
+        "風險門檻"
+      ]
+    },
+    {
+      "id": "UI-02",
+      "title": "批次操作",
+      "detail": "顯示本批範圍、操作者及回退後仍可寫入的欄位。",
+      "regions": [
+        "更新策略",
+        "暫停",
+        "相容讀取",
+        "核對報告"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "FL-01",
+      "title": "從旁路驗證到全量或回退",
+      "diagram": [
+        [
+          "旁路",
+          "待核對",
+          "相容模式"
+        ],
+        [
+          "完成",
+          "分批中",
+          "凍結"
+        ]
+      ],
+      "steps": [
+        {
+          "from": "旁路",
+          "event": "完成轉換",
+          "to": "待核對",
+          "actor": "工程師",
+          "guard": "三類來源齊全",
+          "effect": "查比對報告。",
+          "requirements": [
+            "FR-01",
+            "FR-02"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "待核對",
+          "event": "過門檻",
+          "to": "分批中",
+          "actor": "主管",
+          "guard": "版次有效",
+          "effect": "只提高一級。",
+          "requirements": [
+            "FR-03",
+            "FR-04",
+            "FR-05"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "分批中",
+          "event": "觀察下一批",
+          "to": "待核對",
+          "actor": "值班員",
+          "guard": "已取得本批樣本",
+          "effect": "重新檢查門檻。",
+          "requirements": [
+            "FR-04",
+            "FR-08"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "待核對",
+          "event": "門檻不符",
+          "to": "凍結",
+          "actor": "主管",
+          "guard": "存在誤送或缺值",
+          "effect": "停止擴大。",
+          "requirements": [
+            "FR-04",
+            "FR-06"
+          ],
+          "api": "API-03"
+        },
+        {
+          "from": "分批中",
+          "event": "異常",
+          "to": "凍結",
+          "actor": "主管",
+          "guard": "發現重複投遞",
+          "effect": "保留原分組。",
+          "requirements": [
+            "FR-06"
+          ],
+          "api": "API-03"
+        },
+        {
+          "from": "凍結",
+          "event": "退回顯示",
+          "to": "相容模式",
+          "actor": "主管",
+          "guard": "已保全分類值",
+          "effect": "禁止舊介面寫入。",
+          "requirements": [
+            "FR-07"
+          ],
+          "api": "API-03"
+        },
+        {
+          "from": "相容模式",
+          "event": "比對完成",
+          "to": "待核對",
+          "actor": "工程師",
+          "guard": "缺漏已修復",
+          "effect": "重新收滿觀察窗。",
+          "requirements": [
+            "FR-02",
+            "FR-07"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "分批中",
+          "event": "全量穩定",
+          "to": "完成",
+          "actor": "主管",
+          "guard": "100% 觀察通過",
+          "effect": "停用舊寫入，保留相容讀取層。",
+          "requirements": [
+            "FR-07",
+            "FR-08"
+          ],
+          "api": "API-01"
+        }
+      ],
+      "sequence": {
+        "title": "兩位主管同時提升比例",
+        "actors": [
+          "發布介面",
+          "策略服務",
+          "比對作業",
+          "相容層"
+        ],
+        "messages": [
+          {
+            "from": "發布介面",
+            "to": "策略服務",
+            "label": "讀取目前策略",
+            "kind": "call",
+            "api": "API-01"
+          },
+          {
+            "from": "策略服務",
+            "to": "比對作業",
+            "label": "查樣本、差異及等待時間",
+            "kind": "call"
+          },
+          {
+            "from": "比對作業",
+            "to": "策略服務",
+            "label": "已滿一小時，誤送和重複均為零",
+            "kind": "reply"
+          },
+          {
+            "from": "策略服務",
+            "to": "發布介面",
+            "label": "第 8 版，目前 5%",
+            "kind": "reply",
+            "api": "API-01"
+          },
+          {
+            "from": "發布介面",
+            "to": "策略服務",
+            "label": "升到下一級 25%",
+            "kind": "call",
+            "api": "API-02"
+          },
+          {
+            "from": "策略服務",
+            "to": "發布介面",
+            "label": "策略更新為第 9 版",
+            "kind": "reply",
+            "api": "API-02"
+          },
+          {
+            "from": "策略服務",
+            "to": "發布介面",
+            "label": "另一人使用第 8 版，拒絕覆寫",
+            "kind": "exception",
+            "api": "API-02",
+            "error": "POLICY_MOVED"
+          },
+          {
+            "from": "發布介面",
+            "to": "策略服務",
+            "label": "發現新誤送，凍結第 9 版",
+            "kind": "call",
+            "api": "API-03"
+          },
+          {
+            "from": "策略服務",
+            "to": "相容層",
+            "label": "保留分類值和目前群組",
+            "kind": "call"
+          },
+          {
+            "from": "相容層",
+            "to": "策略服務",
+            "label": "舊開關禁止寫入",
+            "kind": "reply"
+          },
+          {
+            "from": "策略服務",
+            "to": "發布介面",
+            "label": "第 10 版凍結",
+            "kind": "reply",
+            "api": "API-03"
+          }
+        ]
+      },
+      "process": [
+        {
+          "id": "P01",
+          "actor": "工程師",
+          "title": "比對舊設定",
+          "detail": "先讀分類設定，僅在尚未建立時展開舊值。",
+          "refs": [
+            "AC-01",
+            "AC-02"
+          ]
+        },
+        {
+          "id": "P02",
+          "actor": "值班員",
+          "title": "收集觀察窗",
+          "detail": "取得有效樣本、缺漏、誤送與重複數。",
+          "refs": [
+            "AC-03",
+            "AC-05",
+            "AC-10"
+          ]
+        },
+        {
+          "id": "P03",
+          "actor": "策略服務",
+          "title": "門檻通過？",
+          "detail": "資料完整且觀察窗充足，不能有任何未核對差異。",
+          "refs": [
+            "AC-03",
+            "AC-05"
+          ],
+          "branch": {
+            "id": "B03",
+            "actor": "主管",
+            "title": "凍結並復查",
+            "detail": "保留原群組，修復後重新收滿觀察窗。",
+            "pass": "通過",
+            "fail": "差異",
+            "refs": [
+              "AC-08"
+            ],
+            "returnTo": "P02"
+          }
+        },
+        {
+          "id": "P04",
+          "actor": "發布主管",
+          "title": "選下一級",
+          "detail": "先核對目前百分比和策略版號，不可跳級。",
+          "refs": [
+            "AC-04",
+            "AC-07"
+          ]
+        },
+        {
+          "id": "P05",
+          "actor": "策略服務",
+          "title": "版次相同？",
+          "detail": "另一位主管已操作時不得覆寫。",
+          "refs": [
+            "AC-06"
+          ],
+          "branch": {
+            "id": "B05",
+            "actor": "主管",
+            "title": "重讀策略",
+            "detail": "確認最新群組和下一級比例。",
+            "pass": "相同",
+            "fail": "不同",
+            "refs": [
+              "AC-06"
+            ],
+            "returnTo": "P04"
+          }
+        },
+        {
+          "id": "P06",
+          "actor": "值班員",
+          "title": "比較真實投遞",
+          "detail": "影子計算不得排入正式寄送管道。",
+          "refs": [
+            "AC-10"
+          ]
+        },
+        {
+          "id": "P07",
+          "actor": "值班員",
+          "title": "已全量穩定？",
+          "detail": "100% 觀察通過且三類設定完整才能收尾。",
+          "refs": [
+            "AC-09",
+            "AC-10"
+          ],
+          "branch": {
+            "id": "B07",
+            "actor": "工程師",
+            "title": "評估下一批",
+            "detail": "若有誤送先凍結，必要時切回相容層。",
+            "pass": "已穩定",
+            "fail": "未完成",
+            "refs": [
+              "AC-05",
+              "AC-08",
+              "AC-09"
+            ],
+            "returnTo": "P02"
+          }
+        },
+        {
+          "id": "P08",
+          "actor": "主管",
+          "title": "保留相容讀取",
+          "detail": "停用舊寫入，核對八組偏好不變，保留比對報告。",
+          "refs": [
+            "AC-09"
+          ]
+        }
+      ]
+    }
+  ],
+  "api": [
+    {
+      "id": "API-01",
+      "title": "取得策略及觀察窗",
+      "method": "GET",
+      "path": "/subscription-rollout",
+      "contract": {
+        "auth": "bearer",
+        "access": "發布與客服可讀匿名統計。",
+        "retry": "以較新版次為準，樣本不足明示未知。",
+        "status": 200,
+        "parameters": [],
+        "returns": [
+          {
+            "name": "revision",
+            "type": "integer",
+            "required": true,
+            "rule": "目前策略版次。",
+            "example": 8,
+            "min": 1
+          },
+          {
+            "name": "percent",
+            "type": "integer",
+            "required": true,
+            "rule": "啟用比例。",
+            "example": 5,
+            "min": 0,
+            "max": 100
+          },
+          {
+            "name": "observedMinutes",
+            "type": "integer",
+            "required": true,
+            "rule": "這批完整觀察時間。",
+            "example": 60,
+            "min": 0
+          },
+          {
+            "name": "eligible",
+            "type": "integer",
+            "required": true,
+            "rule": "已比較的收件鍵數。",
+            "example": 800,
+            "min": 0
+          },
+          {
+            "name": "mismatches",
+            "type": "integer",
+            "required": true,
+            "rule": "無有效資料時為 null。",
+            "example": 0,
+            "nullable": true,
+            "min": 0
+          },
+          {
+            "name": "duplicates",
+            "type": "integer",
+            "required": true,
+            "rule": "正式投遞重複數。",
+            "example": 0,
+            "min": 0
+          }
+        ],
+        "failures": [
+          {
+            "status": 503,
+            "code": "NO_METRICS",
+            "when": "觀測暫停",
+            "recover": "顯示未知並停用提升。"
+          },
+          {
+            "status": 403,
+            "code": "READ_DENIED",
+            "when": "無發布或客服權限",
+            "recover": "不顯示群組範圍。"
+          }
+        ],
+        "requirements": [
+          "FR-01",
+          "FR-02",
+          "FR-03",
+          "FR-04",
+          "FR-08"
+        ]
+      }
+    },
+    {
+      "id": "API-02",
+      "title": "提升一批",
+      "method": "POST",
+      "path": "/subscription-rollout/advance",
+      "contract": {
+        "auth": "bearer",
+        "access": "發布主管。",
+        "retry": "同鍵只回放同一級，下一批須重讀版本並換鍵。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "type": "string",
+            "required": true,
+            "rule": "同一個操作與相同內容沿用原鍵，更動資料後換新鍵。",
+            "in": "header",
+            "example": "policy-8-25"
+          },
+          {
+            "name": "revision",
+            "type": "integer",
+            "required": true,
+            "rule": "預期策略版本。",
+            "in": "body",
+            "example": 8,
+            "min": 1
+          },
+          {
+            "name": "percent",
+            "type": "integer",
+            "required": true,
+            "rule": "只可選下一級。",
+            "in": "body",
+            "example": 25,
+            "options": [
+              5,
+              25,
+              50,
+              100
+            ]
+          }
+        ],
+        "returns": [
+          {
+            "name": "revision",
+            "type": "integer",
+            "required": true,
+            "rule": "新策略版本。",
+            "example": 9,
+            "min": 0
+          },
+          {
+            "name": "percent",
+            "type": "integer",
+            "required": true,
+            "rule": "實際覆蓋。",
+            "example": 25,
+            "min": 0,
+            "max": 100
+          }
+        ],
+        "failures": [
+          {
+            "status": 409,
+            "code": "GATE_CLOSED",
+            "when": "觀察未滿或有差異",
+            "recover": "保留比例並查看原因。"
+          },
+          {
+            "status": 409,
+            "code": "POLICY_MOVED",
+            "when": "其他人已變更",
+            "recover": "重新核對。"
+          },
+          {
+            "status": 422,
+            "code": "STEP_SKIPPED",
+            "when": "略過一級",
+            "recover": "只提供下一個合法比例。"
+          },
+          {
+            "status": 403,
+            "code": "OWNER_REQUIRED",
+            "when": "無發布角色",
+            "recover": "保留唯讀檢視。"
+          }
+        ],
+        "requirements": [
+          "FR-03",
+          "FR-04",
+          "FR-05"
+        ]
+      }
+    },
+    {
+      "id": "API-03",
+      "title": "凍結或退回相容檢視",
+      "method": "POST",
+      "path": "/subscription-rollout/hold",
+      "contract": {
+        "auth": "bearer",
+        "access": "當班發布主管。",
+        "retry": "僅在相同動作下使用同鍵，不刪除任何偏好。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "type": "string",
+            "required": true,
+            "rule": "同一個操作與相同內容沿用原鍵，更動資料後換新鍵。",
+            "in": "header",
+            "example": "pause-r9"
+          },
+          {
+            "name": "revision",
+            "type": "integer",
+            "required": true,
+            "rule": "當前策略。",
+            "in": "body",
+            "example": 9,
+            "min": 1
+          },
+          {
+            "name": "action",
+            "type": "string",
+            "required": true,
+            "rule": "先凍結才能退回顯示。",
+            "in": "body",
+            "example": "freeze",
+            "options": [
+              "freeze",
+              "compat"
+            ]
+          }
+        ],
+        "returns": [
+          {
+            "name": "state",
+            "type": "string",
+            "required": true,
+            "rule": "當前模式。",
+            "example": "frozen",
+            "options": [
+              "frozen",
+              "compat"
+            ]
+          },
+          {
+            "name": "revision",
+            "type": "integer",
+            "required": true,
+            "rule": "變更後版本。",
+            "example": 10,
+            "min": 0
+          },
+          {
+            "name": "percent",
+            "type": "integer",
+            "required": true,
+            "rule": "保留原群組供稽核。",
+            "example": 25,
+            "min": 0,
+            "max": 100
+          }
+        ],
+        "failures": [
+          {
+            "status": 409,
+            "code": "POLICY_MOVED",
+            "when": "策略已更新",
+            "recover": "讀回最新範圍後再確認。"
+          },
+          {
+            "status": 409,
+            "code": "FREEZE_FIRST",
+            "when": "還沒有凍結",
+            "recover": "先凍結並保存快照。"
+          }
+        ],
+        "requirements": [
+          "FR-06",
+          "FR-07"
+        ]
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FR-01",
+      "title": "展開原值",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 1,
+      "milestone": "M-01",
+      "rule": "沒有分類設定時才把舊開關複製到三類。舊值為 false 時不得自動開啟任何一類。",
+      "basis": "遷移不能取得額外的通知意願。"
+    },
+    {
+      "id": "FR-02",
+      "title": "保留分類選擇",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 2,
+      "milestone": "M-01",
+      "rule": "已有三個分類值就不套用舊值。缺一類先標成待核對，禁止推算並擴大批次。",
+      "basis": "單一布林值無法完整代表不同偏好。"
+    },
+    {
+      "id": "FR-03",
+      "title": "穩定分組",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 3,
+      "milestone": "M-02",
+      "rule": "依工作區固定桶號，嚴格小於百分比才入組，同一工作區所有裝置一致。",
+      "basis": "中途切換裝置不能得到不同控制項。"
+    },
+    {
+      "id": "FR-04",
+      "title": "停止條件",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 4,
+      "milestone": "M-02",
+      "rule": "每批必須滿足指定觀察窗、誤送為零與重複為零。資料不足或收件清單不明時不可放量。",
+      "basis": "不完整資料不能當作零偏差。"
+    },
+    {
+      "id": "FR-05",
+      "title": "僅升一級",
+      "priority": "P0",
+      "screen": "UI-02",
+      "region": 1,
+      "milestone": "M-02",
+      "rule": "策略只能由 0 至 5、25、50、100 逐級提升，核對策略版次，先過門檻再寫入。",
+      "basis": "多個操作者不能覆寫彼此的放量決定。"
+    },
+    {
+      "id": "FR-06",
+      "title": "立即暫停",
+      "priority": "P0",
+      "screen": "UI-02",
+      "region": 2,
+      "milestone": "M-02",
+      "rule": "發布主管可在任一階段凍結目前群組，不影響已保存分類，不再放大範圍。",
+      "basis": "先穩定影響面才能可靠核對。"
+    },
+    {
+      "id": "FR-07",
+      "title": "相容回退",
+      "priority": "P0",
+      "screen": "UI-02",
+      "region": 3,
+      "milestone": "M-03",
+      "rule": "切回相容顯示時仍以完整分類值決定投遞，禁止舊介面把所有分類一起改寫。",
+      "basis": "分類首次被分開設定後，回到單一開關會丟失資訊。"
+    },
+    {
+      "id": "FR-08",
+      "title": "比對有效收件人",
+      "priority": "P1",
+      "screen": "UI-02",
+      "region": 4,
+      "milestone": "M-03",
+      "rule": "按公告及接收者去重，影子管道不得投遞。每一批結束前保留兩版差異與樣本數。",
+      "basis": "同一封公告不能因同時執行兩套邏輯而寄兩次。"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC-01",
+      "requirements": [
+        "FR-01"
+      ],
+      "given": "舊開關關閉且沒有任何分類值。",
+      "when": "在旁路轉換一次後再讀設定。",
+      "then": "三個分類均關閉，沒有投遞請求。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-02",
+      "requirements": [
+        "FR-02",
+        "FR-07"
+      ],
+      "given": "舊值開啟，但分類僅 product 開啟。",
+      "when": "切回相容介面。",
+      "then": "只有 product 仍開啟，其他選擇維持關閉。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-03",
+      "requirements": [
+        "FR-02",
+        "FR-04"
+      ],
+      "given": "只有兩類有值。",
+      "when": "檢查能否進入下一批。",
+      "then": "顯示缺少分類並阻止放量，不自動填入 true。",
+      "api": "API-02",
+      "error": "GATE_CLOSED"
+    },
+    {
+      "id": "AC-04",
+      "requirements": [
+        "FR-03"
+      ],
+      "given": "啟用比例為 5%，工作區桶號分別為 4 與 5。",
+      "when": "在兩台裝置分別進入。",
+      "then": "只有桶號 4 顯示新版，兩台結果一致。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-05",
+      "requirements": [
+        "FR-04",
+        "FR-05"
+      ],
+      "given": "目前 5%，監控窗只有 20 分鐘。",
+      "when": "要求提升至 25%。",
+      "then": "拒絕操作並列出缺少的觀察時間。",
+      "api": "API-02",
+      "error": "GATE_CLOSED"
+    },
+    {
+      "id": "AC-06",
+      "requirements": [
+        "FR-05"
+      ],
+      "given": "A 和 B 都開啟第 8 版。",
+      "when": "A 放量後，B 仍以第 8 版提交。",
+      "then": "只接受 A，提示 B 重新讀取範圍。",
+      "api": "API-02",
+      "error": "POLICY_MOVED"
+    },
+    {
+      "id": "AC-07",
+      "requirements": [
+        "FR-05"
+      ],
+      "given": "目前 5% 且資料完整。",
+      "when": "直接要求 50%。",
+      "then": "拒絕跨級，下個允許的比例仍是 25%。",
+      "api": "API-02",
+      "error": "STEP_SKIPPED"
+    },
+    {
+      "id": "AC-08",
+      "requirements": [
+        "FR-06"
+      ],
+      "given": "已有 25% 群組且出現一筆誤送。",
+      "when": "主管暫停後再次讀回。",
+      "then": "群組維持原範圍，狀態 frozen，不再放量。",
+      "api": "API-03"
+    },
+    {
+      "id": "AC-09",
+      "requirements": [
+        "FR-07"
+      ],
+      "given": "備妥三類布林值全部八種組合。",
+      "when": "依次切回相容顯示再讀回。",
+      "then": "八組皆與切換前相同。舊寫入控制停用。",
+      "api": "API-03",
+      "quality": {
+        "metric": "分類保真度",
+        "procedure": "固定其他條件，對三個二元偏好做完整排列。",
+        "target": "8 / 8 組逐欄相等。"
+      }
+    },
+    {
+      "id": "AC-10",
+      "requirements": [
+        "FR-04",
+        "FR-08"
+      ],
+      "given": "一萬筆測試公告中，影子與正式路徑收件人一致。",
+      "when": "比較實際排入待寄佇列的鍵值。",
+      "then": "每個合法鍵恰為一筆，影子路徑投遞數 0。",
+      "api": "API-01",
+      "quality": {
+        "metric": "投遞唯一性",
+        "procedure": "依公告、收件人、管道分組，比對一萬個待寄鍵。",
+        "target": "誤送 0、重複 0、旁路實際排程 0。"
+      }
+    }
+  ],
+  "changes": [
+    {
+      "version": "0.1.0",
+      "note": "首份審閱稿。保留待決議的範圍與量測條件，所有驗收項目待執行。"
+    }
+  ],
+  "writing": [
+    {
+      "id": "REL-01",
+      "type": "release",
+      "title": "工作區分批啟用與回退界線",
+      "intent": "用穩定桶號決定介面版本。每一階段都需滿足本列條件才可繼續，兩套計算只有正式管道允許寫入。",
+      "refs": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-09",
+        "AC-10"
+      ],
+      "unit": "工作區，桶號範圍 0–99",
+      "invariant": "不得把關閉的類別改成開啟。公告、接收者與管道三項合併後最多投遞一次。",
+      "rollbackLimit": "首筆分類設定寫入後，不能把三個值壓回單一舊開關。回退只改呈現與路由，分類仍由相容層保留。",
+      "stages": [
+        {
+          "name": "旁路",
+          "share": 0,
+          "owner": "資料工程師",
+          "change": "只做展開與收件比對。",
+          "gate": "完整一天、1,000 個鍵，差異及重複皆為 0。",
+          "stop": "缺值或舊停用者進入收件名單。",
+          "rollback": "停用轉換器，保留原值。",
+          "refs": [
+            "AC-01",
+            "AC-03"
+          ]
+        },
+        {
+          "name": "內測",
+          "share": 5,
+          "owner": "服務值班",
+          "change": "桶號 0–4 開啟新介面。",
+          "gate": "60 分鐘、500 個鍵，誤送和重複為 0。",
+          "stop": "跨裝置分組不一致。",
+          "rollback": "凍結目前群組，回讀桶號。",
+          "refs": [
+            "AC-04",
+            "AC-05"
+          ]
+        },
+        {
+          "name": "小批",
+          "share": 25,
+          "owner": "發布主管",
+          "change": "桶號 0–24，禁止舊寫入。",
+          "gate": "4 小時、2,000 個鍵，分類差異與重複為 0。",
+          "stop": "任一收件人未同意卻被排入。",
+          "rollback": "立即凍結，按公告鍵隔離並保留分類值。",
+          "refs": [
+            "AC-06",
+            "AC-08"
+          ]
+        },
+        {
+          "name": "半量",
+          "share": 50,
+          "owner": "值班主管",
+          "change": "桶號 0–49，檢查相容回退。",
+          "gate": "24 小時、5,000 個鍵，零差異且八組偏好完整。",
+          "stop": "相容讀取漏掉任何一類。",
+          "rollback": "凍結後切回相容檢視，停用批次編輯。",
+          "refs": [
+            "AC-07",
+            "AC-09"
+          ]
+        },
+        {
+          "name": "全量",
+          "share": 100,
+          "owner": "產品負責人",
+          "change": "全部工作區改讀分類設定。",
+          "gate": "48 小時、10,000 個鍵，誤送和重複均為 0。",
+          "stop": "影子路徑出現實際投遞。",
+          "rollback": "停止該路徑並凍結後續移除作業，不刪資料。",
+          "refs": [
+            "AC-09",
+            "AC-10"
+          ]
+        }
+      ]
+    }
+  ]
+}

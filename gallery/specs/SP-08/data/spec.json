@@ -1,0 +1,999 @@
+{
+  "schemaVersion": 1,
+  "id": "plain",
+  "version": "0.4.0",
+  "layout": "SP-08",
+  "title": "晴空 · 表單文字規範",
+  "summary": "跨產品表單採用一致的欄位名稱、修正指引與完成訊息。每段條文都能獨立引用，供文案審閱與介面驗收使用。",
+  "phase": "review",
+  "theme": "light",
+  "example": true,
+  "audience": [
+    "產品設計師、內容編輯與開發者"
+  ],
+  "goals": [
+    "輸入前能辨識各欄用途。",
+    "送出失敗後可理解修正方式。"
+  ],
+  "exclusions": [
+    "後台審核流程與翻譯詞庫"
+  ],
+  "questions": [
+    "地址範例如何配合不同地區？"
+  ],
+  "architecture": [
+    {
+      "title": "文字規範庫",
+      "detail": "文案以欄位和錯誤代碼索引。固定顯示欄名和必填文字，提示可另舉例。錯誤顯示具體修正動作，不回傳使用者輸入值。"
+    },
+    {
+      "title": "表單驗證",
+      "detail": "送出時先跑欄位必填與地區格式，再對照伺服器結果。欄位錯誤以 aria-describedby 連結，整體結果由一處狀態區宣告。"
+    },
+    {
+      "title": "地址服務",
+      "detail": "從登入帳號取得資料歸屬。校驗格式與修改版本後整筆儲存。成功才更新本機「已保存」快照，其他狀態保留草稿。"
+    },
+    {
+      "title": "草稿回復",
+      "detail": "草稿只存在當前分頁記憶體。重新讀取衝突版本時區分伺服器值與本次修改。離開未儲存畫面前提供確認。"
+    }
+  ],
+  "entities": [
+    {
+      "title": "FieldMessage",
+      "detail": "鍵為 locale、field 和 code。包含 label、hint 與 correction。不得用完整地址、郵遞區號或姓名組成診斷記錄。"
+    },
+    {
+      "title": "Address",
+      "detail": "每個帳號一筆。region 取自服務清單，postalCode 為字串且保留前導零。addressLine1 為 1–80 字，去除首尾空白。"
+    },
+    {
+      "title": "Revision",
+      "detail": "每次成功寫入改變 revision。以同一資源的最新版本核對編輯，不同分頁不得靜默覆蓋。"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M0",
+      "title": "命名規則",
+      "status": "done"
+    },
+    {
+      "id": "M1",
+      "title": "送出與修正",
+      "status": "active"
+    },
+    {
+      "id": "M2",
+      "title": "無障礙複核",
+      "status": "planned"
+    }
+  ],
+  "screens": [
+    {
+      "id": "UI-01",
+      "title": "寄送地址",
+      "detail": "示範地區只使用本產品的測試格式。欄名固定在輸入上方，提示與錯誤各有位置。",
+      "regions": [
+        "收件地區 · 必填",
+        "郵遞區號 · 格式錯誤",
+        "地址已儲存",
+        "地址行 · 80 字"
+      ]
+    },
+    {
+      "id": "UI-02",
+      "title": "衝突與復原",
+      "detail": "標示「目前已儲存」及「本次輸入」。由使用者確認保留哪一份，再次送出。",
+      "regions": [
+        "多欄錯誤",
+        "版本衝突",
+        "連線暫停",
+        "隱私限制"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "FL-01",
+      "title": "欄位修正、版本衝突與保存",
+      "diagram": [
+        [
+          "編輯中",
+          "儲存中",
+          "已儲存"
+        ],
+        [
+          "待修正",
+          "保留草稿",
+          "版本對照"
+        ]
+      ],
+      "steps": [
+        {
+          "from": "編輯中",
+          "event": "未通過驗證",
+          "to": "待修正",
+          "actor": "使用者",
+          "guard": "必填或格式不符",
+          "effect": "聚焦第一個錯誤欄。",
+          "requirements": [
+            "FR-01",
+            "FR-02",
+            "FR-04",
+            "FR-05"
+          ]
+        },
+        {
+          "from": "待修正",
+          "event": "修正輸入",
+          "to": "編輯中",
+          "actor": "使用者",
+          "guard": "欄位重新合法",
+          "effect": "只清除該欄錯誤。",
+          "requirements": [
+            "FR-05"
+          ]
+        },
+        {
+          "from": "編輯中",
+          "event": "送出資料",
+          "to": "儲存中",
+          "actor": "使用者",
+          "guard": "本機格式正確",
+          "effect": "保留當前輸入。",
+          "requirements": [
+            "FR-03"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "儲存中",
+          "event": "欄位不符",
+          "to": "待修正",
+          "actor": "地址服務",
+          "guard": "伺服器規則已更新",
+          "effect": "對應欄名，不回顯值。",
+          "requirements": [
+            "FR-02",
+            "FR-08"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "儲存中",
+          "event": "儲存成功",
+          "to": "已儲存",
+          "actor": "地址服務",
+          "guard": "版本相符且整筆寫入",
+          "effect": "更新版次，宣告成功一次。",
+          "requirements": [
+            "FR-03"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "儲存中",
+          "event": "連線中斷",
+          "to": "保留草稿",
+          "actor": "表單",
+          "guard": "結果未知",
+          "effect": "不送出第二筆。",
+          "requirements": [
+            "FR-07"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "儲存中",
+          "event": "版本過期",
+          "to": "版本對照",
+          "actor": "地址服務",
+          "guard": "最新版本已改變",
+          "effect": "保留兩份資料等待挑選。",
+          "requirements": [
+            "FR-06"
+          ],
+          "api": "API-01",
+          "error": "ADDRESS_CHANGED"
+        },
+        {
+          "from": "保留草稿",
+          "event": "重讀最新",
+          "to": "版本對照",
+          "actor": "使用者",
+          "guard": "已恢復連線",
+          "effect": "對照原先內容與回傳值。",
+          "requirements": [
+            "FR-07"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "版本對照",
+          "event": "內容已相符",
+          "to": "已儲存",
+          "actor": "表單",
+          "guard": "讀回內容和本次輸入一致",
+          "effect": "更新本機快照，不重送。",
+          "requirements": [
+            "FR-03",
+            "FR-07"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "版本對照",
+          "event": "確認再存",
+          "to": "儲存中",
+          "actor": "使用者",
+          "guard": "核對新內容後明確提交",
+          "effect": "帶入最新版本送出。",
+          "requirements": [
+            "FR-06"
+          ],
+          "api": "API-01"
+        }
+      ],
+      "sequence": {
+        "title": "另一分頁已先寫入",
+        "actors": [
+          "填表人",
+          "地址表單",
+          "地址服務",
+          "地址簿"
+        ],
+        "messages": [
+          {
+            "from": "填表人",
+            "to": "地址表單",
+            "label": "確認本次輸入",
+            "kind": "call"
+          },
+          {
+            "from": "地址表單",
+            "to": "地址服務",
+            "label": "提交第 4 版",
+            "kind": "call",
+            "api": "API-01"
+          },
+          {
+            "from": "地址服務",
+            "to": "地址簿",
+            "label": "比對帳號和版次",
+            "kind": "call"
+          },
+          {
+            "from": "地址簿",
+            "to": "地址服務",
+            "label": "第 5 版已存在",
+            "kind": "exception"
+          },
+          {
+            "from": "地址服務",
+            "to": "地址表單",
+            "label": "409，不更新地址",
+            "kind": "exception",
+            "api": "API-01",
+            "error": "ADDRESS_CHANGED"
+          },
+          {
+            "from": "地址表單",
+            "to": "地址服務",
+            "label": "讀回目前已儲存的值",
+            "kind": "call",
+            "api": "API-02"
+          },
+          {
+            "from": "地址服務",
+            "to": "地址表單",
+            "label": "最新版本和欄位",
+            "kind": "reply"
+          },
+          {
+            "from": "地址表單",
+            "to": "填表人",
+            "label": "呈現差異，等待確認",
+            "kind": "reply"
+          },
+          {
+            "from": "填表人",
+            "to": "地址表單",
+            "label": "明確選取保留的內容",
+            "kind": "call"
+          },
+          {
+            "from": "地址表單",
+            "to": "地址服務",
+            "label": "以第 5 版重新提交",
+            "kind": "call",
+            "api": "API-01"
+          },
+          {
+            "from": "地址服務",
+            "to": "地址表單",
+            "label": "儲存完成，第 6 版",
+            "kind": "reply"
+          }
+        ]
+      },
+      "process": [
+        {
+          "id": "P01",
+          "actor": "填表人",
+          "title": "開啟收件資料",
+          "detail": "讀取已存版本與地區清單，欄名常駐。",
+          "refs": [
+            "AC-01",
+            "AC-08"
+          ]
+        },
+        {
+          "id": "P02",
+          "actor": "填表人",
+          "title": "編輯地址",
+          "detail": "地址去除首尾空白後以 Unicode 碼點計數，區號保留前導零。",
+          "refs": [
+            "AC-02",
+            "AC-04",
+            "AC-05"
+          ]
+        },
+        {
+          "id": "P03",
+          "actor": "表單",
+          "title": "格式正確？",
+          "detail": "地區、郵遞區號、地址行須同時合法。",
+          "refs": [
+            "AC-02",
+            "AC-05",
+            "AC-06"
+          ],
+          "branch": {
+            "id": "B03",
+            "actor": "填表人",
+            "title": "依序修正",
+            "detail": "摘要依畫面順序列出欄位名與修正方式，不重複顯示輸入值。",
+            "pass": "正確",
+            "fail": "有誤",
+            "refs": [
+              "AC-06",
+              "AC-09"
+            ],
+            "returnTo": "P02"
+          }
+        },
+        {
+          "id": "P04",
+          "actor": "表單",
+          "title": "提交當前版本",
+          "detail": "等待時不宣告成功。保留本次草稿和讀取的版號。",
+          "refs": [
+            "AC-03",
+            "AC-07",
+            "AC-10"
+          ]
+        },
+        {
+          "id": "P05",
+          "actor": "地址服務",
+          "title": "版本相同？",
+          "detail": "比較服務端版本，較新的資料不能被舊分頁直接覆寫。",
+          "refs": [
+            "AC-07"
+          ],
+          "branch": {
+            "id": "B05",
+            "actor": "填表人",
+            "title": "比較兩版地址",
+            "detail": "對照差異，重新取回版本及確認資料後再送出。",
+            "pass": "相同",
+            "fail": "衝突",
+            "refs": [
+              "AC-07"
+            ],
+            "returnTo": "P02"
+          }
+        },
+        {
+          "id": "P06",
+          "actor": "表單",
+          "title": "有成功回覆？",
+          "detail": "只用服務確認或重讀結果判斷是否寫入。",
+          "refs": [
+            "AC-03",
+            "AC-08"
+          ],
+          "branch": {
+            "id": "B06",
+            "actor": "填表人",
+            "title": "保留草稿重讀",
+            "detail": "服務暫停時明示未確認，恢復後比較內容與版本，不自動重送。",
+            "pass": "成功",
+            "fail": "不明",
+            "refs": [
+              "AC-08",
+              "AC-10"
+            ]
+          }
+        },
+        {
+          "id": "P07",
+          "actor": "表單",
+          "title": "宣告一次成功",
+          "detail": "焦點留在儲存按鈕，狀態與診斷紀錄都不含地址值。",
+          "refs": [
+            "AC-03",
+            "AC-09"
+          ]
+        }
+      ]
+    }
+  ],
+  "api": [
+    {
+      "id": "API-01",
+      "method": "PUT",
+      "path": "/delivery/address",
+      "title": "儲存本人地址",
+      "contract": {
+        "auth": "bearer",
+        "access": "帳號本人，服務端決定帳號識別碼",
+        "retry": "逾時先讀回，版本改變則比較後再送。不得以舊草稿自動覆寫。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "region",
+            "required": true,
+            "type": "string",
+            "rule": "由地區清單選取。",
+            "example": "D1",
+            "in": "body"
+          },
+          {
+            "name": "postalCode",
+            "required": true,
+            "type": "string",
+            "rule": "示範 D1 限 3 位數字。必須是字串。",
+            "example": "100",
+            "in": "body"
+          },
+          {
+            "name": "addressLine1",
+            "required": true,
+            "type": "string",
+            "rule": "去除前後空白，1–80 字。",
+            "example": "示例路 18 號",
+            "in": "body"
+          },
+          {
+            "name": "revision",
+            "required": true,
+            "type": "integer",
+            "rule": "開啟表單讀到的版本。",
+            "example": 4,
+            "in": "body",
+            "min": 0
+          }
+        ],
+        "returns": [
+          {
+            "name": "saved",
+            "required": true,
+            "type": "boolean",
+            "rule": "整筆資料已儲存。",
+            "example": true
+          },
+          {
+            "name": "revision",
+            "required": true,
+            "type": "integer",
+            "rule": "用於下一次存檔。",
+            "example": 5
+          }
+        ],
+        "failures": [
+          {
+            "status": 409,
+            "code": "ADDRESS_CHANGED",
+            "when": "其他分頁已儲存",
+            "recover": "讀取新版本，讓本人選擇。"
+          },
+          {
+            "status": 422,
+            "code": "POSTAL_FORMAT",
+            "when": "區號不符合地區規則",
+            "recover": "聚焦郵遞區號，保留地區。"
+          },
+          {
+            "status": 422,
+            "code": "ADDRESS_LENGTH",
+            "when": "地址長度不符",
+            "recover": "提示需刪減的字數。"
+          },
+          {
+            "status": 503,
+            "code": "WRITE_PAUSED",
+            "when": "暫時無法保存",
+            "recover": "保留草稿，讓使用者重試。"
+          },
+          {
+            "status": 401,
+            "code": "SIGN_IN_REQUIRED",
+            "when": "缺少有效登入憑證",
+            "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+          }
+        ],
+        "requirements": [
+          "FR-01",
+          "FR-02",
+          "FR-03",
+          "FR-04",
+          "FR-05",
+          "FR-06",
+          "FR-07",
+          "FR-08"
+        ]
+      }
+    },
+    {
+      "id": "API-02",
+      "method": "GET",
+      "path": "/delivery/address",
+      "title": "查核已儲存的版本",
+      "contract": {
+        "auth": "bearer",
+        "access": "僅限本人，切換帳號時移除快照",
+        "retry": "可重新讀取，不直接修改輸入欄。",
+        "status": 200,
+        "parameters": [],
+        "returns": [
+          {
+            "name": "region",
+            "required": true,
+            "type": "string",
+            "rule": "已儲存的區域。",
+            "example": "D1"
+          },
+          {
+            "name": "postalCode",
+            "required": true,
+            "type": "string",
+            "rule": "保留前導零。",
+            "example": "007"
+          },
+          {
+            "name": "addressLine1",
+            "required": true,
+            "type": "string",
+            "rule": "只呈現在本人核對畫面。",
+            "example": "示例巷 3 號"
+          },
+          {
+            "name": "revision",
+            "required": true,
+            "type": "integer",
+            "rule": "單調遞增。",
+            "example": 5
+          }
+        ],
+        "failures": [
+          {
+            "status": 404,
+            "code": "NO_ADDRESS",
+            "when": "尚無地址",
+            "recover": "提供空白表單與版次 0。"
+          },
+          {
+            "status": 503,
+            "code": "READ_PAUSED",
+            "when": "無法取得最新資料",
+            "recover": "停用覆寫，保留本機版本。"
+          },
+          {
+            "status": 401,
+            "code": "SIGN_IN_REQUIRED",
+            "when": "缺少有效登入憑證",
+            "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+          }
+        ],
+        "requirements": [
+          "FR-03",
+          "FR-06",
+          "FR-07",
+          "FR-08"
+        ]
+      }
+    },
+    {
+      "id": "API-03",
+      "method": "GET",
+      "path": "/delivery/regions",
+      "title": "查詢示範地區與格式提示",
+      "contract": {
+        "auth": "none",
+        "access": "公開測試資料",
+        "retry": "讀取失敗時保留欄名，禁止假定所有地區格式相同。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "locale",
+            "required": true,
+            "type": "string",
+            "rule": "顯示語系。",
+            "example": "zh-Hant-TW",
+            "in": "query"
+          }
+        ],
+        "returns": [
+          {
+            "name": "regions",
+            "type": "array",
+            "required": true,
+            "rule": "依顯示名稱排列。",
+            "fields": [
+              {
+                "name": "id",
+                "required": true,
+                "type": "string",
+                "rule": "示範區域。",
+                "example": "D1"
+              },
+              {
+                "name": "label",
+                "required": true,
+                "type": "string",
+                "rule": "選項名稱。",
+                "example": "示範北區"
+              },
+              {
+                "name": "digits",
+                "required": true,
+                "type": "integer",
+                "rule": "所需數字長度。",
+                "example": 3,
+                "min": 1
+              },
+              {
+                "name": "example",
+                "required": true,
+                "type": "string",
+                "rule": "格式說明用的合成資料。",
+                "example": "100"
+              }
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "status": 400,
+            "code": "LOCALE_UNKNOWN",
+            "when": "語系不支援",
+            "recover": "提示改選已提供語系。"
+          },
+          {
+            "status": 503,
+            "code": "REGIONS_PAUSED",
+            "when": "清單載入失敗",
+            "recover": "保留已填欄位，顯示重試。"
+          }
+        ],
+        "requirements": [
+          "FR-01",
+          "FR-02",
+          "FR-05"
+        ]
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FR-01",
+      "title": "固定標籤",
+      "priority": "P0",
+      "rule": "欄名使用「收件地區」，名稱與必填狀態在輸入前後都可見。禁止用佔位文字取代欄名。",
+      "basis": "讀者輸入後仍要辨認欄位用途。",
+      "screen": "UI-01",
+      "region": 1,
+      "milestone": "M0"
+    },
+    {
+      "id": "FR-02",
+      "title": "錯誤指引",
+      "priority": "P0",
+      "rule": "區號格式錯誤時寫「郵遞區號請輸入 3 位數字，例如 100」。區號以字串保存，保留前導零。",
+      "basis": "本例限定示範區域 D1，其他地區讀取自己的格式。",
+      "screen": "UI-01",
+      "region": 2,
+      "milestone": "M1"
+    },
+    {
+      "id": "FR-03",
+      "title": "成功通知",
+      "priority": "P0",
+      "rule": "僅在服務確認儲存後顯示「地址已儲存」，透過單一 status 宣告一次。鍵盤焦點維持在送出鍵。",
+      "basis": "避免未完成時暗示已成功。",
+      "screen": "UI-01",
+      "region": 3,
+      "milestone": "M1"
+    },
+    {
+      "id": "FR-04",
+      "title": "長度與必填",
+      "priority": "P1",
+      "rule": "地址行去除前後空白後計算 Unicode 碼點。必填且最多 80 字。超限時說明需刪減的字數，不截斷內容。",
+      "basis": "保留完整原文方便自行修正。",
+      "screen": "UI-01",
+      "region": 4,
+      "milestone": "M1"
+    },
+    {
+      "id": "FR-05",
+      "title": "多欄錯誤",
+      "priority": "P0",
+      "rule": "送出後依畫面順序摘要所有錯誤並聚焦第一個錯誤欄。修好單一欄位只清除該項，其他輸入保持原樣。",
+      "basis": "避免焦點在不同欄位間反覆跳動。",
+      "screen": "UI-02",
+      "region": 1,
+      "milestone": "M2"
+    },
+    {
+      "id": "FR-06",
+      "title": "衝突文案",
+      "priority": "P0",
+      "rule": "伺服器版本較新時顯示「其他分頁已更新地址」。對照兩份值後再儲存，不預選覆寫。",
+      "basis": "新版本可能已包含使用者希望保留的修正。",
+      "screen": "UI-02",
+      "region": 2,
+      "milestone": "M2"
+    },
+    {
+      "id": "FR-07",
+      "title": "服務失敗",
+      "priority": "P0",
+      "rule": "寫入失敗需說明資料尚未確認，保留本次輸入。連線恢復先讀回並比較版本，不能直接送出第二筆。",
+      "basis": "逾時不代表儲存失敗。",
+      "screen": "UI-02",
+      "region": 3,
+      "milestone": "M2"
+    },
+    {
+      "id": "FR-08",
+      "title": "文案隱私",
+      "priority": "P1",
+      "rule": "狀態通知和診斷資料只列欄位代號及錯誤類型。禁止將使用者地址重複寫在頁首錯誤摘要或記錄服務。",
+      "basis": "輸入欄和刻意展開的版本對照除外。",
+      "screen": "UI-02",
+      "region": 4,
+      "milestone": "M2"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC-01",
+      "requirements": [
+        "FR-01"
+      ],
+      "given": "收件地區未選。",
+      "when": "選 D1 並將焦點移到下一欄。",
+      "then": "「收件地區」和必填註記仍可讀。",
+      "api": "API-03"
+    },
+    {
+      "id": "AC-02",
+      "requirements": [
+        "FR-02"
+      ],
+      "given": "D1 已選，郵遞區號為 10。",
+      "when": "送出表單。",
+      "then": "顯示 3 位數字的修正方式與 100 的例子，保留地區。",
+      "api": "API-01",
+      "error": "POSTAL_FORMAT"
+    },
+    {
+      "id": "AC-03",
+      "requirements": [
+        "FR-03"
+      ],
+      "given": "服務尚未回應。",
+      "when": "以鍵盤儲存，等候成功。",
+      "then": "等待時無成功訊息，成功只宣告一次，焦點仍在儲存。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-04",
+      "requirements": [
+        "FR-02"
+      ],
+      "given": "D1 有效代碼包含 007。",
+      "when": "輸入 007 並送出。",
+      "then": "請求保留字串 007，沒有轉成 7。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-05",
+      "requirements": [
+        "FR-04"
+      ],
+      "given": "地址行含 81 個有效碼點。",
+      "when": "儲存，刪除一字後重試。",
+      "then": "先說明多一字，80 字可送出，沒有被程式截除。",
+      "api": "API-01",
+      "error": "ADDRESS_LENGTH",
+      "quality": {
+        "metric": "長度計算",
+        "procedure": "以同一地區與有效區號建立地址。輸入 79 個中文字再加 1 個非基本平面的 Unicode 碼點，接著多輸入 1 字。",
+        "target": "80 個碼點可送出。81 個時保留全部輸入，清楚說明多 1 字，沒有送出請求。"
+      }
+    },
+    {
+      "id": "AC-06",
+      "requirements": [
+        "FR-05"
+      ],
+      "given": "收件地區和地址行均空白。",
+      "when": "送出後只選地區。",
+      "then": "首次聚焦地區，修正後只餘地址行錯誤，不強制跳焦。"
+    },
+    {
+      "id": "AC-07",
+      "requirements": [
+        "FR-06"
+      ],
+      "given": "本頁載入第 4 版，另一分頁已儲存第 5 版。",
+      "when": "送出本頁草稿。",
+      "then": "回傳 409，列出兩份資料。未重新確認不得覆蓋第 5 版。",
+      "api": "API-01",
+      "error": "ADDRESS_CHANGED"
+    },
+    {
+      "id": "AC-08",
+      "requirements": [
+        "FR-07"
+      ],
+      "given": "寫入已成功，回應傳輸中斷。",
+      "when": "網路恢復後重讀。",
+      "then": "比對內容及版次後顯示已儲存，不再提交相同地址。",
+      "api": "API-02"
+    },
+    {
+      "id": "AC-09",
+      "requirements": [
+        "FR-08"
+      ],
+      "given": "街道欄輸入「示例路 18 號」。",
+      "when": "觸發區號和服務錯誤。",
+      "then": "錯誤摘要及診斷事件沒有街道、姓名或區號值。",
+      "api": "API-01",
+      "quality": {
+        "metric": "錯誤訊息資料最小化",
+        "procedure": "用含可識別測試字串的街道欄，分別觸發 422 及 503。檢查摘要、狀態區、診斷事件與應用程式錯誤紀錄。",
+        "target": "四處都沒有地址原文、姓名或區號值。診斷只保留欄位代碼、錯誤代碼及追蹤編號。"
+      }
+    },
+    {
+      "id": "AC-10",
+      "requirements": [
+        "FR-03",
+        "FR-07"
+      ],
+      "given": "服務明確拒絕修改並回覆 503。",
+      "when": "按小螢幕的儲存。",
+      "then": "不宣告成功，草稿仍在，可見重試和狀態說明。",
+      "api": "API-01",
+      "error": "WRITE_PAUSED"
+    }
+  ],
+  "changes": [
+    {
+      "version": "0.4.0",
+      "note": "補上分支流程與「表單輸入與地址寫入契約」，串聯控制點、例外及對應驗收。"
+    },
+    {
+      "version": "0.3.0",
+      "note": "補上失敗後的焦點、錯誤文案、服務逾時與版本衝突，界定測試地區 D1 的輸入規則。"
+    },
+    {
+      "version": "0.2.0",
+      "note": "明訂完成通知與焦點位置。"
+    },
+    {
+      "version": "0.1.0",
+      "note": "整理「寄送地址」的使用情境與範圍。"
+    }
+  ],
+  "owner": "晴空 · 產品內容小組",
+  "writing": [
+    {
+      "id": "DATA-01",
+      "type": "record",
+      "title": "表單輸入與地址寫入契約",
+      "intent": "資料表描述送入儲存端點的值。檢查結構之後，仍須依所選地區套用字數、區號及版次規則。",
+      "refs": [
+        "AC-01",
+        "AC-02",
+        "AC-04",
+        "AC-05",
+        "AC-07",
+        "AC-09"
+      ],
+      "source": "本人收件表單草稿",
+      "destination": "儲存地址請求 body",
+      "retention": "已確認後移除暫存，離開帳號即清空畫面。錯誤紀錄只留欄位代號與原因。",
+      "fields": [
+        {
+          "name": "region",
+          "type": "string",
+          "required": true,
+          "rule": "選取有效地區，D1 為本例格式。",
+          "example": "D1"
+        },
+        {
+          "name": "postalCode",
+          "type": "string",
+          "required": true,
+          "rule": "D1 的區號固定為三位數字，保留前導零。",
+          "example": "007"
+        },
+        {
+          "name": "addressLine1",
+          "type": "string",
+          "required": true,
+          "rule": "去除首尾空白後長度為 1 至 80 個 Unicode 碼點。",
+          "example": "示例路 8 號"
+        },
+        {
+          "name": "revision",
+          "type": "integer",
+          "required": true,
+          "rule": "開啟表單時讀到的版次。",
+          "example": 4,
+          "min": 0
+        }
+      ],
+      "mappings": [
+        {
+          "name": "region",
+          "origin": "地區選單",
+          "transform": "取選項代碼，名稱保留在畫面。",
+          "invalid": "缺少時把焦點移到選單。",
+          "refs": [
+            "AC-01",
+            "AC-06"
+          ]
+        },
+        {
+          "name": "postalCode",
+          "origin": "區號輸入",
+          "transform": "原樣保留字串，不做數值轉換。",
+          "invalid": "D1 格式不符時用三位樣本提示，禁止寫入日誌。",
+          "refs": [
+            "AC-02",
+            "AC-04",
+            "AC-09"
+          ]
+        },
+        {
+          "name": "addressLine1",
+          "origin": "地址欄",
+          "transform": "去頭尾空白後依碼點計算長度。",
+          "invalid": "提示需刪減的字數，不截斷資料。",
+          "refs": [
+            "AC-05",
+            "AC-09"
+          ]
+        },
+        {
+          "name": "revision",
+          "origin": "本人地址快照",
+          "transform": "沿用讀回版次，不能在前端自行遞增。",
+          "invalid": "衝突時顯示兩版差異，等使用者確認。",
+          "refs": [
+            "AC-07"
+          ]
+        }
+      ]
+    }
+  ]
+}

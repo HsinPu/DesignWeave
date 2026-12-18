@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light" data-layout="SP-02">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>苔光 · 工作坊候補 · 操作流程</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>苔光 · 工作坊候補</strong><small>v0.4.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="4"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1" aria-current="page"><span class="num">05</span>操作流程</a><a href="api.html" data-size="4"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="10"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="4"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-02">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-02</span><span class="crumb">苔光 · 工作坊候補</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:BDD-01" title="四小時保留期的邊界">情境大綱</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>操作流程</h1><p class="lead">流程圖看決策與退回路徑，狀態圖演練事件，時序圖追蹤服務呼叫。</p></header>
+<article class="panel flow-board" data-flow id="FL-01"><div class="row">
+      <div class="inline"><span class="id">FL-01</span><h2>候補順位與四小時保留</h2></div><div class="switch no-print" role="group" aria-label="切換圖表">
+      <button type="button" data-mode="process" aria-pressed="true" id="FL-01-process">流程圖</button><button type="button" data-mode="map" aria-pressed="false" id="FL-01-map">狀態圖</button><button type="button" data-mode="sequence" aria-pressed="false" id="FL-01-sequence">時序圖</button></div></div>
+      <div data-mode-panel="process"><div data-procedure class="process">
+    <div class="pc-board"><figure>
+      <figcaption><b>11 個節點</b><span>◇ 判斷</span><span>┄ 返回</span>
+      <button type="button" data-svg class="no-print">下載 SVG</button></figcaption>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 536 685" role="group" class="process-chart pc-wide" aria-label="候補順位與四小時保留 作業流程圖">
+    <title>候補順位與四小時保留</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M134 53V73"/><polygon transform="translate(134 78)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M134 126V146"/><polygon transform="translate(134 151)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M134 237V257"/><polygon transform="translate(134 262)" points="0,0 -5,-8 5,-8"/>
+      <text x="143" y="253">等待</text></g><g class="pc-edge across" data-pair="P03 B03">
+      <path d="M253 195H310"/><polygon transform="translate(315 195)" points="0,0 -8,-5 -8,5"/>
+      <text x="284" y="187">離隊</text></g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M134 310V330"/><polygon transform="translate(134 335)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M134 383V403"/><polygon transform="translate(134 408)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M134 494V514"/><polygon transform="translate(134 519)" points="0,0 -5,-8 5,-8"/>
+      <text x="143" y="510">本人</text></g><g class="pc-edge across" data-pair="P06 B06">
+      <path d="M253 452H310"/><polygon transform="translate(315 452)" points="0,0 -8,-5 -8,5"/>
+      <text x="284" y="444">不符</text></g><g class="pc-edge loop" data-pair="B06 P05">
+      <path d="M515 452H528V360H240"/><polygon transform="translate(235 360)" points="0,0 8,-5 8,5"/>
+      <text x="416" y="355">返回 P05</text></g><g class="pc-edge" data-pair="P07 P08">
+      <path d="M134 605V625"/><polygon transform="translate(134 630)" points="0,0 -5,-8 5,-8"/>
+      <text x="143" y="621">有效</text></g><g class="pc-edge across" data-pair="P07 B07">
+      <path d="M253 563H310"/><polygon transform="translate(315 563)" points="0,0 -8,-5 -8,5"/>
+      <text x="284" y="555">到期</text></g><a href="#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 學員 · 開啟場次" class="pc-node terminus">
+      <title>P01 · 學員 · 開啟場次</title><g transform="translate(134 30)"><rect x="-99" y="-23" width="198" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 學員</text><text y="12">開啟場次</text></g></a><a href="#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 場次服務 · 取回候補序號" class="pc-node task">
+      <title>P02 · 場次服務 · 取回候補序號</title><g transform="translate(134 103)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P02 · 場次服務</text><text y="12">取回候補序號</text></g></a><a href="#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 學員 · 留在隊列？" class="pc-node fork">
+      <title>P03 · 學員 · 留在隊列？</title><g transform="translate(134 195)"><path d="M0 -42 L119 0 0 42 -119 0Z"/>
+      <text y="-6" class="pc-meta">P03 · 學員</text><text y="12">留在隊列？</text></g></a><a href="#FL-01-node-B03" data-pick-node="B03" aria-label="B03 · 場次服務 · 釋放順位" class="pc-node exception">
+      <title>B03 · 場次服務 · 釋放順位</title><g transform="translate(416 195)"><rect x="-99" y="-23" width="198" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B03 · 場次服務</text><text y="12">釋放順位</text></g></a><a href="#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 場次服務 · 保留並通知" class="pc-node task">
+      <title>P04 · 場次服務 · 保留並通知</title><g transform="translate(134 287)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P04 · 場次服務</text><text y="12">保留並通知</text></g></a><a href="#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 學員 · 核對邀請" class="pc-node task">
+      <title>P05 · 學員 · 核對邀請</title><g transform="translate(134 360)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P05 · 學員</text><text y="12">核對邀請</text></g></a><a href="#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 場次服務 · 是本人嗎？" class="pc-node fork">
+      <title>P06 · 場次服務 · 是本人嗎？</title><g transform="translate(134 452)"><path d="M0 -42 L119 0 0 42 -119 0Z"/>
+      <text y="-6" class="pc-meta">P06 · 場次服務</text><text y="12">是本人嗎？</text></g></a><a href="#FL-01-node-B06" data-pick-node="B06" aria-label="B06 · 學員 · 切回本人帳號" class="pc-node exception">
+      <title>B06 · 學員 · 切回本人帳號</title><g transform="translate(416 452)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B06 · 學員</text><text y="12">切回本人帳號</text></g></a><a href="#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 場次服務 · 尚未到期？" class="pc-node fork">
+      <title>P07 · 場次服務 · 尚未到期？</title><g transform="translate(134 563)"><path d="M0 -42 L119 0 0 42 -119 0Z"/>
+      <text y="-6" class="pc-meta">P07 · 場次服務</text><text y="12">尚未到期？</text></g></a><a href="#FL-01-node-B07" data-pick-node="B07" aria-label="B07 · 場次服務 · 遞補下一位" class="pc-node exception">
+      <title>B07 · 場次服務 · 遞補下一位</title><g transform="translate(416 563)"><rect x="-99" y="-23" width="198" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B07 · 場次服務</text><text y="12">遞補下一位</text></g></a><a href="#FL-01-node-P08" data-pick-node="P08" aria-label="P08 · 學員 · 領取報名憑證" class="pc-node terminus">
+      <title>P08 · 學員 · 領取報名憑證</title><g transform="translate(134 655)"><rect x="-99" y="-23" width="198" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P08 · 學員</text><text y="12">領取報名憑證</text></g></a></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 345 713" role="group" class="process-chart pc-small" aria-label="候補順位與四小時保留 作業流程圖">
+    <title>候補順位與四小時保留</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M79 53V77"/><polygon transform="translate(79 82)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M79 130V154"/><polygon transform="translate(79 159)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M79 245V269"/><polygon transform="translate(79 274)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="261">等待</text></g><g class="pc-edge across" data-pair="P03 B03">
+      <path d="M155 203H187"/><polygon transform="translate(192 203)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="195">離隊</text></g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M79 322V346"/><polygon transform="translate(79 351)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M79 399V423"/><polygon transform="translate(79 428)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M79 514V538"/><polygon transform="translate(79 543)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="530">本人</text></g><g class="pc-edge across" data-pair="P06 B06">
+      <path d="M155 472H187"/><polygon transform="translate(192 472)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="464">不符</text></g><g class="pc-edge loop" data-pair="B06 P05">
+      <path d="M324 472H337V376H151"/><polygon transform="translate(146 376)" points="0,0 8,-5 8,5"/>
+      <text x="259" y="371">返回 P05</text></g><g class="pc-edge" data-pair="P07 P08">
+      <path d="M79 629V653"/><polygon transform="translate(79 658)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="645">有效</text></g><g class="pc-edge across" data-pair="P07 B07">
+      <path d="M155 587H187"/><polygon transform="translate(192 587)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="579">到期</text></g><a href="#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 學員 · 開啟場次" class="pc-node terminus">
+      <title>P01 · 學員 · 開啟場次</title><g transform="translate(79 30)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 學員</text><text y="12">開啟場次</text></g></a><a href="#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 場次服務 · 取回候補序號" class="pc-node task">
+      <title>P02 · 場次服務 · 取回候補序號</title><g transform="translate(79 107)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P02 · 場次服務</text><text y="12">取回候補序號</text></g></a><a href="#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 學員 · 留在隊列？" class="pc-node fork">
+      <title>P03 · 學員 · 留在隊列？</title><g transform="translate(79 203)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P03 · 學員</text><text y="12">留在隊列？</text></g></a><a href="#FL-01-node-B03" data-pick-node="B03" aria-label="B03 · 場次服務 · 釋放順位" class="pc-node exception">
+      <title>B03 · 場次服務 · 釋放順位</title><g transform="translate(259 203)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B03 · 場次服務</text><text y="12">釋放順位</text></g></a><a href="#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 場次服務 · 保留並通知" class="pc-node task">
+      <title>P04 · 場次服務 · 保留並通知</title><g transform="translate(79 299)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P04 · 場次服務</text><text y="12">保留並通知</text></g></a><a href="#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 學員 · 核對邀請" class="pc-node task">
+      <title>P05 · 學員 · 核對邀請</title><g transform="translate(79 376)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P05 · 學員</text><text y="12">核對邀請</text></g></a><a href="#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 場次服務 · 是本人嗎？" class="pc-node fork">
+      <title>P06 · 場次服務 · 是本人嗎？</title><g transform="translate(79 472)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P06 · 場次服務</text><text y="12">是本人嗎？</text></g></a><a href="#FL-01-node-B06" data-pick-node="B06" aria-label="B06 · 學員 · 切回本人帳號" class="pc-node exception">
+      <title>B06 · 學員 · 切回本人帳號</title><g transform="translate(259 472)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B06 · 學員</text><text y="12">切回本人帳號</text></g></a><a href="#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 場次服務 · 尚未到期？" class="pc-node fork">
+      <title>P07 · 場次服務 · 尚未到期？</title><g transform="translate(79 587)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P07 · 場次服務</text><text y="12">尚未到期？</text></g></a><a href="#FL-01-node-B07" data-pick-node="B07" aria-label="B07 · 場次服務 · 遞補下一位" class="pc-node exception">
+      <title>B07 · 場次服務 · 遞補下一位</title><g transform="translate(259 587)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B07 · 場次服務</text><text y="12">遞補下一位</text></g></a><a href="#FL-01-node-P08" data-pick-node="P08" aria-label="P08 · 學員 · 領取報名憑證" class="pc-node terminus">
+      <title>P08 · 學員 · 領取報名憑證</title><g transform="translate(79 683)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P08 · 學員</text><text y="12">領取報名憑證</text></g></a></svg></figure>
+      <div class="pc-guide no-print">
+        <div class="row"><strong>路徑演練</strong><div class="actions"><button type="button" data-prev disabled>上一步</button><button type="button" data-restart>回起點</button></div></div>
+        <div class="pc-current" aria-live="polite"></div>
+        <div class="pc-path"><b>最近經過</b><output></output></div>
+        <p class="muted">點圖中的任一步可從該處開始。沿箭頭選擇下一步，只演練路徑，不更新驗收結果。</p>
+        <div class="pc-jumps"><b>選擇判斷點</b><a href="#FL-01-node-P03" data-pick-node="P03"><span>P03　留在隊列？</span><span>離隊 → 釋放順位</span></a><a href="#FL-01-node-P06" data-pick-node="P06"><span>P06　是本人嗎？</span><span>不符 → 切回本人帳號</span></a><a href="#FL-01-node-P07" data-pick-node="P07"><span>P07　尚未到期？</span><span>到期 → 遞補下一位</span></a></div>
+        <button type="button" data-ledger>逐步說明 ↓</button>
+      </div>
+    </div>
+    <section class="pc-ledger"><h3 tabindex="-1">逐步說明</h3><ol><li id="FL-01-node-P01" data-point="P01">
+      <h3><a href="#FL-01-node-P01" data-pick-node="P01">P01　開啟場次</a><small>學員 · 開始</small></h3>
+      <p>確認已額滿、候補開放，再加入隊列。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-01">FR-01</a> <a class="id" href="acceptance.html#AC-01">AC-01</a>
+   </div>
+      <div class="pc-out"><a href="#FL-01-node-P02" data-follow="P02">下一步 → P02 取回候補序號</a></div>
+    </li><li id="FL-01-node-P02" data-point="P02">
+      <h3><a href="#FL-01-node-P02" data-pick-node="P02">P02　取回候補序號</a><small>場次服務 · 處理</small></h3>
+      <p>同一使用者兩頁同時加入，回傳相同序號與順位。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="acceptance.html#AC-02">AC-02</a>
+   <a class="id" href="api.html#API-01">API-01</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P03" data-follow="P03">下一步 → P03 留在隊列？</a></div>
+    </li><li id="FL-01-node-P03" data-point="P03">
+      <h3><a href="#FL-01-node-P03" data-pick-node="P03">P03　留在隊列？</a><small>學員 · 判斷</small></h3>
+      <p>離隊前顯示將失去原順位，取消對話則繼續等待。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="acceptance.html#AC-05">AC-05</a>
+   <a class="id" href="api.html#API-04">API-04</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P04" data-follow="P04">等待 → P04 保留並通知</a><a href="#FL-01-node-B03" data-follow="B03">離隊 → B03 釋放順位</a></div>
+    </li><li id="FL-01-node-B03" data-point="B03">
+      <h3><a href="#FL-01-node-B03" data-pick-node="B03">B03　釋放順位</a><small>場次服務 · 結束</small></h3>
+      <p>在確認後移除這一位，回傳已離隊。重新加入會排在隊尾。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="acceptance.html#AC-05">AC-05</a>
+   <a class="id" href="api.html#API-04">API-04</a></div>
+      <div class="pc-out">這條路徑到此結束。</div>
+    </li><li id="FL-01-node-P04" data-point="P04">
+      <h3><a href="#FL-01-node-P04" data-pick-node="P04">P04　保留並通知</a><small>場次服務 · 處理</small></h3>
+      <p>空位出現只邀請最早的一位，通知提交時開始計時四小時。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-06">FR-06</a> <a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="acceptance.html#AC-07">AC-07</a> <a class="id" href="acceptance.html#AC-10">AC-10</a>
+   <a class="id" href="api.html#API-02">API-02</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P05" data-follow="P05">下一步 → P05 核對邀請</a></div>
+    </li><li id="FL-01-node-P05" data-point="P05">
+      <h3><a href="#FL-01-node-P05" data-pick-node="P05">P05　核對邀請</a><small>學員 · 處理</small></h3>
+      <p>回到頁面先重新整理場次、帳號和服務時間。同步期間禁用接受。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-08">FR-08</a> <a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="acceptance.html#AC-09">AC-09</a> <a class="id" href="acceptance.html#AC-10">AC-10</a>
+   <a class="id" href="api.html#API-02">API-02</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P06" data-follow="P06">下一步 → P06 是本人嗎？</a></div>
+    </li><li id="FL-01-node-P06" data-point="P06">
+      <h3><a href="#FL-01-node-P06" data-pick-node="P06">P06　是本人嗎？</a><small>場次服務 · 判斷</small></h3>
+      <p>核對持有人與登入帳號，先驗身分再變更保留席。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="acceptance.html#AC-06">AC-06</a>
+   <a class="id problem-link" href="api.html#API-03-WRONG_MEMBER">API-03 · WRONG_MEMBER</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P07" data-follow="P07">本人 → P07 尚未到期？</a><a href="#FL-01-node-B06" data-follow="B06">不符 → B06 切回本人帳號</a></div>
+    </li><li id="FL-01-node-B06" data-point="B06">
+      <h3><a href="#FL-01-node-B06" data-pick-node="B06">B06　切回本人帳號</a><small>學員 · 返回</small></h3>
+      <p>保留邀請與隊列狀態，不顯示他人的報名資料。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="acceptance.html#AC-06">AC-06</a>
+   <a class="id problem-link" href="api.html#API-03-WRONG_MEMBER">API-03 · WRONG_MEMBER</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P05" data-follow="P05">返回 → P05 核對邀請</a></div>
+    </li><li id="FL-01-node-P07" data-point="P07">
+      <h3><a href="#FL-01-node-P07" data-pick-node="P07">P07　尚未到期？</a><small>場次服務 · 判斷</small></h3>
+      <p>以接受送達服務的瞬間為準，等於截止即失效。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="requirements.html#FR-06">FR-06</a> <a class="id" href="acceptance.html#AC-03">AC-03</a> <a class="id" href="acceptance.html#AC-04">AC-04</a>
+   <a class="id" href="api.html#API-03">API-03</a> <a class="id problem-link" href="api.html#API-03-OFFER_EXPIRED">API-03 · OFFER_EXPIRED</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P08" data-follow="P08">有效 → P08 領取報名憑證</a><a href="#FL-01-node-B07" data-follow="B07">到期 → B07 遞補下一位</a></div>
+    </li><li id="FL-01-node-B07" data-point="B07">
+      <h3><a href="#FL-01-node-B07" data-pick-node="B07">B07　遞補下一位</a><small>場次服務 · 結束</small></h3>
+      <p>原邀請不可重開。兩次清理也只會通知一名候補者。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-06">FR-06</a> <a class="id" href="acceptance.html#AC-04">AC-04</a> <a class="id" href="acceptance.html#AC-07">AC-07</a>
+   <a class="id problem-link" href="api.html#API-03-OFFER_EXPIRED">API-03 · OFFER_EXPIRED</a> <a class="id" href="api.html#API-02">API-02</a></div>
+      <div class="pc-out">這條路徑到此結束。</div>
+    </li><li id="FL-01-node-P08" data-point="P08">
+      <h3><a href="#FL-01-node-P08" data-pick-node="P08">P08　領取報名憑證</a><small>學員 · 結束</small></h3>
+      <p>報名成立時扣一次席位，網路中斷後同鍵查回原憑證。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="requirements.html#FR-07">FR-07</a> <a class="id" href="acceptance.html#AC-03">AC-03</a> <a class="id" href="acceptance.html#AC-08">AC-08</a>
+   <a class="id" href="api.html#API-03">API-03</a></div>
+      <div class="pc-out">這條路徑到此結束。</div>
+    </li></ol></section>
+  </div></div>
+      <div data-mode-panel="map" hidden class="simulation"><figure class="state-map">
+    <div class="diagram-scroll" role="region" aria-label="狀態圖"><svg class="diagram size-4 landscape" viewBox="0 0 709 174" role="group" aria-label="候補順位與四小時保留，編號連到下方轉移規則"><a class="route" href="#FL-01-step-01" aria-label="01 · 額滿 → 候補中 · 加入候補" data-route="0" data-active="true">
+      <title>01 · 額滿 → 候補中 · 加入候補</title><path d="M121,35 L200,35"/>
+      <polygon points="205,35 196,40 196,30"/>
+      <g transform="translate(163.5,35)"><circle r="12"/><text text-anchor="middle" y="4">01</text></g></a><a class="route" href="#FL-01-step-02" aria-label="02 · 候補中 → 保留名額 · 釋出一席" data-route="1" data-active="false">
+      <title>02 · 候補中 → 保留名額 · 釋出一席</title><path d="M312,35 L391,35"/>
+      <polygon points="396,35 387,40 387,30"/>
+      <g transform="translate(354.5,35)"><circle r="12"/><text text-anchor="middle" y="4">02</text></g></a><a class="route" href="#FL-01-step-03" aria-label="03 · 候補中 → 已離隊 · 確認離隊" data-route="2" data-active="false">
+      <title>03 · 候補中 → 已離隊 · 確認離隊</title><path d="M273,55 L273,113"/>
+      <polygon points="273,118 268,109 278,109"/>
+      <g transform="translate(273,87)"><circle r="12"/><text text-anchor="middle" y="4">03</text></g></a><a class="route" href="#FL-01-step-04" aria-label="04 · 已離隊 → 候補中 · 重新加入" data-route="3" data-active="false">
+      <title>04 · 已離隊 → 候補中 · 重新加入</title><path d="M245,119 L245,61"/>
+      <polygon points="245,56 250,65 240,65"/>
+      <g transform="translate(245,87)"><circle r="12"/><text text-anchor="middle" y="4">04</text></g></a><a class="route" href="#FL-01-step-05" aria-label="05 · 保留名額 → 已報名 · 接受" data-route="4" data-active="false">
+      <title>05 · 保留名額 → 已報名 · 接受</title><path d="M503,35 L582,35"/>
+      <polygon points="587,35 578,40 578,30"/>
+      <g transform="translate(545.5,35)"><circle r="12"/><text text-anchor="middle" y="4">05</text></g></a><a class="route" href="#FL-01-step-06" aria-label="06 · 保留名額 → 逾期 · 已截止" data-route="5" data-active="false">
+      <title>06 · 保留名額 → 逾期 · 已截止</title><path d="M450,55 L450,113"/>
+      <polygon points="450,118 445,109 455,109"/>
+      <g transform="translate(450,87)"><circle r="12"/><text text-anchor="middle" y="4">06</text></g></a><a class="route" href="#FL-01-step-07" aria-label="07 · 保留名額 → 已離隊 · 主動放棄" data-route="6" data-active="false">
+      <title>07 · 保留名額 → 已離隊 · 主動放棄</title><path d="M414.23,54.48 L300.04,116.65"/>
+      <polygon points="295.65,119.04 301.16,110.35 305.95,119.13"/>
+      <g transform="translate(354.5,87)"><circle r="12"/><text text-anchor="middle" y="4">07</text></g></a><a class="route" href="#FL-01-step-08" aria-label="08 · 保留名額 → 待同步 · 結果不明" data-route="7" data-active="false">
+      <title>08 · 保留名額 → 待同步 · 結果不明</title><path d="M485.77,54.48 L599.96,116.65"/>
+      <polygon points="604.35,119.04 594.05,119.13 598.84,110.35"/>
+      <g transform="translate(545.5,87)"><circle r="12"/><text text-anchor="middle" y="4">08</text></g></a><a class="route" href="#FL-01-step-09" aria-label="09 · 待同步 → 已報名 · 回查成功" data-route="8" data-active="false">
+      <title>09 · 待同步 → 已報名 · 回查成功</title><path d="M641,119 L641,61"/>
+      <polygon points="641,56 646,65 636,65"/>
+      <g transform="translate(641,87)"><circle r="12"/><text text-anchor="middle" y="4">09</text></g></a><a class="route" href="#FL-01-step-10" aria-label="10 · 待同步 → 逾期 · 查回逾期" data-route="9" data-active="false">
+      <title>10 · 待同步 → 逾期 · 查回逾期</title><path d="M588,139 L509,139"/>
+      <polygon points="504,139 513,134 513,144"/>
+      <g transform="translate(545.5,139)"><circle r="12"/><text text-anchor="middle" y="4">10</text></g></a><g transform="translate(68,35)" class="vertex" data-state="額滿" data-active="true">
+      <title>額滿 起點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">額滿</text></g><g transform="translate(259,35)" class="vertex" data-state="候補中" data-active="false">
+      <title>候補中</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">候補中</text></g><g transform="translate(450,35)" class="vertex" data-state="保留名額" data-active="false">
+      <title>保留名額</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">保留名額</text></g><g transform="translate(641,35)" class="vertex terminal" data-state="已報名" data-active="false">
+      <title>已報名 終點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+      <rect x="-48" y="-15" width="96" height="30" rx="4"/>
+      <text text-anchor="middle" y="5">已報名</text></g><g transform="translate(259,139)" class="vertex" data-state="已離隊" data-active="false">
+      <title>已離隊</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">已離隊</text></g><g transform="translate(450,139)" class="vertex terminal" data-state="逾期" data-active="false">
+      <title>逾期 終點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+      <rect x="-48" y="-15" width="96" height="30" rx="4"/>
+      <text text-anchor="middle" y="5">逾期</text></g><g transform="translate(641,139)" class="vertex" data-state="待同步" data-active="false">
+      <title>待同步</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">待同步</text></g></svg><svg class="diagram size-2 portrait" viewBox="0 0 298 418" role="group" aria-label="候補順位與四小時保留，編號連到下方轉移規則"><a class="route" href="#FL-01-step-01" aria-label="01 · 額滿 → 候補中 · 加入候補" data-route="0" data-active="true">
+      <title>01 · 額滿 → 候補中 · 加入候補</title><path d="M59,49 L59,123"/>
+      <polygon points="59,128 54,119 64,119"/>
+      <g transform="translate(59,89)"><circle r="12"/><text text-anchor="middle" y="4">01</text></g></a><a class="route" href="#FL-01-step-02" aria-label="02 · 候補中 → 保留名額 · 釋出一席" data-route="1" data-active="false">
+      <title>02 · 候補中 → 保留名額 · 釋出一席</title><path d="M59,169 L59,243"/>
+      <polygon points="59,248 54,239 64,239"/>
+      <g transform="translate(59,209)"><circle r="12"/><text text-anchor="middle" y="4">02</text></g></a><a class="route" href="#FL-01-step-03" aria-label="03 · 候補中 → 已離隊 · 確認離隊" data-route="2" data-active="false">
+      <title>03 · 候補中 → 已離隊 · 確認離隊</title><path d="M112,135 L180,135"/>
+      <polygon points="185,135 176,140 176,130"/>
+      <g transform="translate(149,135)"><circle r="12"/><text text-anchor="middle" y="4">03</text></g></a><a class="route" href="#FL-01-step-04" aria-label="04 · 已離隊 → 候補中 · 重新加入" data-route="3" data-active="false">
+      <title>04 · 已離隊 → 候補中 · 重新加入</title><path d="M186,163 L118,163"/>
+      <polygon points="113,163 122,158 122,168"/>
+      <g transform="translate(149,163)"><circle r="12"/><text text-anchor="middle" y="4">04</text></g></a><a class="route" href="#FL-01-step-05" aria-label="05 · 保留名額 → 已報名 · 接受" data-route="4" data-active="false">
+      <title>05 · 保留名額 → 已報名 · 接受</title><path d="M59,289 L59,363"/>
+      <polygon points="59,368 54,359 64,359"/>
+      <g transform="translate(59,329)"><circle r="12"/><text text-anchor="middle" y="4">05</text></g></a><a class="route" href="#FL-01-step-06" aria-label="06 · 保留名額 → 逾期 · 已截止" data-route="5" data-active="false">
+      <title>06 · 保留名額 → 逾期 · 已截止</title><path d="M112,269 L180,269"/>
+      <polygon points="185,269 176,274 176,264"/>
+      <g transform="translate(149,269)"><circle r="12"/><text text-anchor="middle" y="4">06</text></g></a><a class="route" href="#FL-01-step-07" aria-label="07 · 保留名額 → 已離隊 · 主動放棄" data-route="6" data-active="false">
+      <title>07 · 保留名額 → 已離隊 · 主動放棄</title><path d="M88.33,249.45 L204.68,171.88"/>
+      <polygon points="208.84,169.11 204.12,178.26 198.57,169.94"/>
+      <g transform="translate(149,209)"><circle r="12"/><text text-anchor="middle" y="4">07</text></g></a><a class="route" href="#FL-01-step-08" aria-label="08 · 保留名額 → 待同步 · 結果不明" data-route="7" data-active="false">
+      <title>08 · 保留名額 → 待同步 · 結果不明</title><path d="M88.33,288.55 L204.68,366.12"/>
+      <polygon points="208.84,368.89 198.57,368.06 204.12,359.74"/>
+      <g transform="translate(149,329)"><circle r="12"/><text text-anchor="middle" y="4">08</text></g></a><a class="route" href="#FL-01-step-09" aria-label="09 · 待同步 → 已報名 · 回查成功" data-route="8" data-active="false">
+      <title>09 · 待同步 → 已報名 · 回查成功</title><path d="M186,389 L118,389"/>
+      <polygon points="113,389 122,384 122,394"/>
+      <g transform="translate(149,389)"><circle r="12"/><text text-anchor="middle" y="4">09</text></g></a><a class="route" href="#FL-01-step-10" aria-label="10 · 待同步 → 逾期 · 查回逾期" data-route="9" data-active="false">
+      <title>10 · 待同步 → 逾期 · 查回逾期</title><path d="M239,369 L239,295"/>
+      <polygon points="239,290 244,299 234,299"/>
+      <g transform="translate(239,329)"><circle r="12"/><text text-anchor="middle" y="4">10</text></g></a><g transform="translate(59,29)" class="vertex" data-state="額滿" data-active="true">
+      <title>額滿 起點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">額滿</text></g><g transform="translate(59,149)" class="vertex" data-state="候補中" data-active="false">
+      <title>候補中</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">候補中</text></g><g transform="translate(59,269)" class="vertex" data-state="保留名額" data-active="false">
+      <title>保留名額</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">保留名額</text></g><g transform="translate(59,389)" class="vertex terminal" data-state="已報名" data-active="false">
+      <title>已報名 終點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+      <rect x="-48" y="-15" width="96" height="30" rx="4"/>
+      <text text-anchor="middle" y="5">已報名</text></g><g transform="translate(239,149)" class="vertex" data-state="已離隊" data-active="false">
+      <title>已離隊</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">已離隊</text></g><g transform="translate(239,269)" class="vertex terminal" data-state="逾期" data-active="false">
+      <title>逾期 終點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+      <rect x="-48" y="-15" width="96" height="30" rx="4"/>
+      <text text-anchor="middle" y="5">逾期</text></g><g transform="translate(239,389)" class="vertex" data-state="待同步" data-active="false">
+      <title>待同步</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">待同步</text></g></svg></div>
+    <figcaption><span><i class="filled"></i>目前狀態</span><span><i class="ring"></i>終點</span><span>點選編號查看規則</span><button type="button" class="no-print" data-zoom aria-pressed="false">放大圖表</button></figcaption></figure><div class="sim no-print">
+      <div class="row"><span class="meta">目前狀態</span><button type="button" data-reset>從頭開始</button></div>
+      <strong data-current>額滿</strong>
+      <div data-actions></div><div class="trail"><span class="meta">最近路徑</span><p data-trail role="status"></p></div></div></div>
+      <div data-mode-panel="sequence" hidden><figure class="timeline"><figcaption>同一席位的截止判定</figcaption>
+    <div class="actors" aria-hidden="true"><b>訊息 / 端點</b><div><strong>學員</strong><strong>場次頁</strong><strong>報名服務</strong><strong>隊列</strong></div><span>類型</span></div>
+    <ol><li class="msg call"><div class="msg-caption"><span class="num">01</span>
+      <span><span class="from-to">學員 → 場次頁 · </span>打開保留通知</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M50 18H150"/><circle cx="50" cy="18" r="3.5"/>
+        <polygon points="150,18 141,12.5 141,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">02</span>
+      <span><span class="from-to">場次頁 → 報名服務 · </span>同步本人與伺服器時間</span>
+      <a class="id" href="api.html#API-02">API-02</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H250"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="250,18 241,12.5 241,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg reply"><div class="msg-caption"><span class="num">03</span>
+      <span><span class="from-to">報名服務 → 場次頁 · </span>14:00 到期</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H150"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="150,18 159,12.5 159,23.5"/></svg>
+      <span class="message-type">回應</span></li><li class="msg call"><div class="msg-caption"><span class="num">04</span>
+      <span><span class="from-to">學員 → 場次頁 · </span>按接受</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M50 18H150"/><circle cx="50" cy="18" r="3.5"/>
+        <polygon points="150,18 141,12.5 141,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">05</span>
+      <span><span class="from-to">場次頁 → 報名服務 · </span>送出 O44</span>
+      <a class="id" href="api.html#API-03">API-03</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H250"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="250,18 241,12.5 241,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">06</span>
+      <span><span class="from-to">報名服務 → 隊列 · </span>鎖定名額，核對接收時刻</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H350"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="350,18 341,12.5 341,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg exception"><div class="msg-caption"><span class="num">07</span>
+      <span><span class="from-to">隊列 → 報名服務 · </span>剛好截止，不能消耗</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M350 18H250"/><circle cx="350" cy="18" r="3.5"/>
+        <polygon points="250,18 259,12.5 259,23.5"/></svg>
+      <span class="message-type">例外</span></li><li class="msg exception"><div class="msg-caption"><span class="num">08</span>
+      <span><span class="from-to">報名服務 → 場次頁 · </span>410，通知已失效</span>
+      <a class="id problem-link" href="api.html#API-03-OFFER_EXPIRED">API-03 · OFFER_EXPIRED</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H150"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="150,18 159,12.5 159,23.5"/></svg>
+      <span class="message-type">例外</span></li><li class="msg call"><div class="msg-caption"><span class="num">09</span>
+      <span><span class="from-to">報名服務 → 隊列 · </span>依序邀請下一人</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H350"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="350,18 341,12.5 341,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg reply"><div class="msg-caption"><span class="num">10</span>
+      <span><span class="from-to">場次頁 → 學員 · </span>顯示已截止，移除確認鍵</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H50"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="50,18 59,12.5 59,23.5"/></svg>
+      <span class="message-type">回應</span></li></ol></figure></div>
+      <table class="transitions detailed"><caption>轉移規則　·　10 條</caption>
+    <thead><tr><th scope="col">#</th><th scope="col">來源</th><th scope="col">事件</th><th scope="col">到達</th>
+    <th scope="col">角色與前提</th><th scope="col">處理結果</th><th scope="col">對照</th></tr></thead>
+    <tbody><tr id="FL-01-step-01" data-edge data-active="true"><th scope="row" class="num">01</th>
+      <td>額滿</td><td>加入候補</td><td>候補中</td><td class="guard"><strong>學員</strong> 同場未報名</td>
+      <td class="effect">保留最早有效順位。</td><td class="trace"><a class="id" href="api.html#API-01">API-01</a><a class="id" href="requirements.html#FR-01">FR-01</a> <a class="id" href="requirements.html#FR-02">FR-02</a></td></tr><tr id="FL-01-step-02" data-edge data-active="false"><th scope="row" class="num">02</th>
+      <td>候補中</td><td>釋出一席</td><td>保留名額</td><td class="guard"><strong>隊列服務</strong> 目前為第一位</td>
+      <td class="effect">建立邀請並開始四小時。</td><td class="trace"><a class="id" href="api.html#API-02">API-02</a><a class="id" href="requirements.html#FR-03">FR-03</a></td></tr><tr id="FL-01-step-03" data-edge data-active="false"><th scope="row" class="num">03</th>
+      <td>候補中</td><td>確認離隊</td><td>已離隊</td><td class="guard"><strong>學員</strong> 確認放棄順位</td>
+      <td class="effect">移出有效隊列。</td><td class="trace"><a class="id" href="api.html#API-04">API-04</a><a class="id" href="requirements.html#FR-04">FR-04</a></td></tr><tr id="FL-01-step-04" data-edge data-active="false"><th scope="row" class="num">04</th>
+      <td>已離隊</td><td>重新加入</td><td>候補中</td><td class="guard"><strong>學員</strong> 仍額滿且開放</td>
+      <td class="effect">重新排至隊尾。</td><td class="trace"><a class="id" href="api.html#API-01">API-01</a><a class="id" href="requirements.html#FR-04">FR-04</a></td></tr><tr id="FL-01-step-05" data-edge data-active="false"><th scope="row" class="num">05</th>
+      <td>保留名額</td><td>接受</td><td>已報名</td><td class="guard"><strong>學員</strong> 到期前且身分相符</td>
+      <td class="effect">產生一張正式報名單。</td><td class="trace"><a class="id" href="api.html#API-03">API-03</a><a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="requirements.html#FR-07">FR-07</a></td></tr><tr id="FL-01-step-06" data-edge data-active="false"><th scope="row" class="num">06</th>
+      <td>保留名額</td><td>已截止</td><td>逾期</td><td class="guard"><strong>隊列服務</strong> 服務時間已達截止</td>
+      <td class="effect">釋出席位，交給下一人。</td><td class="trace"><a class="id problem-link" href="api.html#API-03-OFFER_EXPIRED">API-03 · OFFER_EXPIRED</a><a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-06">FR-06</a></td></tr><tr id="FL-01-step-07" data-edge data-active="false"><th scope="row" class="num">07</th>
+      <td>保留名額</td><td>主動放棄</td><td>已離隊</td><td class="guard"><strong>學員</strong> 確認放棄邀請</td>
+      <td class="effect">立即失效，不等到倒數完畢。</td><td class="trace"><a class="id" href="api.html#API-04">API-04</a><a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-06">FR-06</a></td></tr><tr id="FL-01-step-08" data-edge data-active="false"><th scope="row" class="num">08</th>
+      <td>保留名額</td><td>結果不明</td><td>待同步</td><td class="guard"><strong>學員端</strong> 確認時斷線</td>
+      <td class="effect">鎖住重複操作。</td><td class="trace"><a class="id" href="api.html#API-03">API-03</a><a class="id" href="requirements.html#FR-07">FR-07</a> <a class="id" href="requirements.html#FR-08">FR-08</a></td></tr><tr id="FL-01-step-09" data-edge data-active="false"><th scope="row" class="num">09</th>
+      <td>待同步</td><td>回查成功</td><td>已報名</td><td class="guard"><strong>學員端</strong> 已取得報名號</td>
+      <td class="effect">還原正式憑證。</td><td class="trace"><a class="id" href="api.html#API-02">API-02</a><a class="id" href="requirements.html#FR-07">FR-07</a></td></tr><tr id="FL-01-step-10" data-edge data-active="false"><th scope="row" class="num">10</th>
+      <td>待同步</td><td>查回逾期</td><td>逾期</td><td class="guard"><strong>學員端</strong> 本次未成功且已過期</td>
+      <td class="effect">更新說明，停用確認。</td><td class="trace"><a class="id" href="api.html#API-02">API-02</a><a class="id" href="requirements.html#FR-08">FR-08</a></td></tr></tbody></table></article>
+<footer class="tail row"><span class="meta">教室營運組 · 報名服務　·　苔光 · 工作坊候補　v0.4.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light" data-layout="SP-04">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>北岸 · 票種選擇器 · 系統架構</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>北岸 · 票種選擇器</strong><small>v0.4.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="4" aria-current="page"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1"><span class="num">05</span>操作流程</a><a href="api.html" data-size="3"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="10"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="4"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-04">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-04</span><span class="crumb">北岸 · 票種選擇器</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:MET-01" title="可購票種的試算完成率">衡量計畫</a><a class="fast-link" href="workflows.html#FL-01-process">流程圖 ↗</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>系統架構</h1><p class="lead">模組分工、呼叫順序與資料約束。里程碑列出各階段交付範圍。</p></header>
+<section class="panel"><h2>模組與責任</h2><dl class="responsibilities"><div>
+  <dt><span class="num">01</span>票種資料層</dt><dd>展覽與入場日共同決定可選票種。回應含票價最小整數單位、可售狀態及版次。顯示順序由清單決定，選擇狀態以票種 ID 保存。</dd></div><div>
+  <dt><span class="num">02</span>單選元件</dt><dd>優先使用原生 fieldset、legend 和同名 radio。鍵盤焦點、讀屏名稱和選取值同源。disabled 選項仍呈現狀態文字，不能取得單選焦點。</dd></div><div>
+  <dt><span class="num">03</span>即時計價</dt><dd>將選定票種送往試算端點。只有與最近選擇及版次一致的結果可更新小計。送出試算不會占用名額。</dd></div><div>
+  <dt><span class="num">04</span>狀態同步</dt><dd>背景更新發現售罄先清除小計，再播報一次。失焦或網路中斷不替使用者改選其他票種。</dd></div></dl></section><section class="panel"><div class="row"><h2>服務時序</h2>
+    <a class="id" href="workflows.html#FL-01">FL-01　票種選取與異動後的確認 ↗</a></div><figure class="timeline"><figcaption>晚到的試算不得蓋過最後選擇</figcaption>
+    <div class="actors" aria-hidden="true"><b>訊息 / 端點</b><div><strong>訪客</strong><strong>單選元件</strong><strong>計價服務</strong></div><span>類型</span></div>
+    <ol><li class="msg call"><div class="msg-caption"><span class="num">01</span>
+      <span><span class="from-to">訪客 → 單選元件 · </span>選擇一般票</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 300 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/>
+        <path d="M50 18H150"/><circle cx="50" cy="18" r="3.5"/>
+        <polygon points="150,18 141,12.5 141,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">02</span>
+      <span><span class="from-to">單選元件 → 計價服務 · </span>第 1 次試算，A</span>
+      <a class="id" href="api.html#API-02">API-02</a></div>
+      <svg aria-hidden="true" viewBox="0 0 300 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/>
+        <path d="M150 18H250"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="250,18 241,12.5 241,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">03</span>
+      <span><span class="from-to">訪客 → 單選元件 · </span>改選學生票</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 300 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/>
+        <path d="M50 18H150"/><circle cx="50" cy="18" r="3.5"/>
+        <polygon points="150,18 141,12.5 141,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">04</span>
+      <span><span class="from-to">單選元件 → 計價服務 · </span>第 2 次試算，S</span>
+      <a class="id" href="api.html#API-02">API-02</a></div>
+      <svg aria-hidden="true" viewBox="0 0 300 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/>
+        <path d="M150 18H250"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="250,18 241,12.5 241,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg reply"><div class="msg-caption"><span class="num">05</span>
+      <span><span class="from-to">計價服務 → 單選元件 · </span>S，180 元</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 300 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/>
+        <path d="M250 18H150"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="150,18 159,12.5 159,23.5"/></svg>
+      <span class="message-type">回應</span></li><li class="msg reply"><div class="msg-caption"><span class="num">06</span>
+      <span><span class="from-to">單選元件 → 訪客 · </span>勾選學生票，小計 180</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 300 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/>
+        <path d="M150 18H50"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="50,18 59,12.5 59,23.5"/></svg>
+      <span class="message-type">回應</span></li><li class="msg exception"><div class="msg-caption"><span class="num">07</span>
+      <span><span class="from-to">計價服務 → 單選元件 · </span>A，320 元晚到</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 300 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/>
+        <path d="M250 18H150"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="150,18 159,12.5 159,23.5"/></svg>
+      <span class="message-type">例外</span></li><li class="msg reply"><div class="msg-caption"><span class="num">08</span>
+      <span><span class="from-to">單選元件 → 訪客 · </span>略過舊資料，不重複播報</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 300 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/>
+        <path d="M150 18H50"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="50,18 59,12.5 59,23.5"/></svg>
+      <span class="message-type">回應</span></li></ol></figure></section><section class="panel"><h2>資料欄位</h2><dl class="responsibilities"><div>
+  <dt><span class="num">01</span>TicketType</dt><dd>typeId 只在同一 showId 內唯一。priceTwd 採新臺幣整元。status 為 available、sold_out 或 suspended。</dd></div><div>
+  <dt><span class="num">02</span>Selection</dt><dd>選取值為空或一個 typeId。focusedId 可與選取不同。手動重選和售罄清除都需通知外層表單。</dd></div><div>
+  <dt><span class="num">03</span>Quote</dt><dd>綁定場次、票種與 revision。金額只在該快照有效。票價變動時須重新讓使用者確認。</dd></div></dl></section><section class="panel"><h2>存取範圍</h2><div class="policies"><div>
+    <a class="id" href="api.html#API-01">API-01</a><strong>讀取可售票種</strong><span>公開展覽頁，只列已發布票種</span></div><div>
+    <a class="id" href="api.html#API-02">API-02</a><strong>試算目前單一票種</strong><span>公開場次，不涉及扣款與保留</span></div><div>
+    <a class="id" href="api.html#API-03">API-03</a><strong>檢查單一票種異動</strong><span>已公開場次</span></div></div></section><section class="panel"><h2>品質門檻</h2><p class="muted">以下是驗收目標。執行狀態與證據請查閱各項驗收條件。</p>
+    <div class="quality"><div>
+      <strong><a class="id" href="acceptance.html#AC-06">AC-06</a>　狀態通知次數</strong><p>選取學生票並保留焦點，重播兩次相同售罄版次。記錄群組值、外部變更事件、狀態區文字更新與焦點位置。</p>
+      <p><b>門檻</b>　變更事件 1 次，狀態播報 1 次。群組無選值，焦點留在可操作區。</p></div><div>
+      <strong><a class="id" href="acceptance.html#AC-08">AC-08</a>　過期試算隔離</strong><p>交替點選兩種票，分別讓舊試算晚到 50、300、1500 毫秒。逐次記錄選取值、小計與送出內容。</p>
+      <p><b>門檻</b>　三種延遲下，舊價覆寫次數均為 0。送出只使用最後確認的票種和版次。</p></div></div></section><section class="panel"><h2>里程碑</h2><ol class="stages"><li id="M0"><span class="id">M0</span><strong>定義票種</strong><span class="pill">已完成</span></li><li id="M1"><span class="id">M1</span><strong>鍵盤選取</strong><span class="pill">進行中</span></li><li id="M2"><span class="id">M2</span><strong>驗證售罄</strong><span class="pill">待開始</span></li></ol></section>
+<footer class="tail row"><span class="meta">北岸展務 · 設計系統　·　北岸 · 票種選擇器　v0.4.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

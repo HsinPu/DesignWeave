@@ -1,0 +1,1168 @@
+{
+  "schemaVersion": 1,
+  "id": "noon",
+  "version": "0.4.0",
+  "layout": "SP-03",
+  "title": "午日 · 午餐預訂",
+  "summary": "辦公區的午餐尖峰只有四十分鐘。把選餐與領餐分開，讓每個時段的可接單量和取餐時間都看得見。",
+  "phase": "review",
+  "theme": "light",
+  "example": true,
+  "audience": [
+    "預先訂餐的上班族、門市備餐人員"
+  ],
+  "goals": [
+    "試營運四週，九成預訂餐點在取餐時段內交付。",
+    "尖峰排隊中位時間低於五分鐘。"
+  ],
+  "exclusions": [
+    "外送、會員點數與跨店轉單"
+  ],
+  "questions": [
+    "未到店餐點要保留多久？"
+  ],
+  "architecture": [
+    {
+      "title": "菜單與時段",
+      "detail": "依門市營業日查詢。每十分鐘一個領餐區段。餐點以份數扣抵，時段容量按訂單數計算。台北時間 10:30 開放當日預訂。"
+    },
+    {
+      "title": "預訂交易",
+      "detail": "檢查餐點與時段版本後一次保留。餐點不足或時段額滿均整筆回滾。成功建立訂單和當店當日唯一取餐碼。"
+    },
+    {
+      "title": "門市交付",
+      "detail": "核對門市、日期與取餐碼，顯示餐點及份數後再確認。記錄交付時間，同一筆只可結案一次。"
+    },
+    {
+      "title": "試辦量測",
+      "detail": "試辦四週。準時率分母為已交付單，分子為時段內交付的單數。等候時間取交付與到店登記時間差的中位數，漏登記另計，不能填 0。"
+    }
+  ],
+  "entities": [
+    {
+      "title": "MealStock",
+      "detail": "鍵為門市、營業日、餐點。remaining 等於可售份數減成功預訂份數，下限為 0。"
+    },
+    {
+      "title": "Slot",
+      "detail": "由 storeId、day、slotId 識別。開始含當刻，結束不含當刻。剩餘可接單數與餐點庫存分開。"
+    },
+    {
+      "title": "Pickup",
+      "detail": "pickupId 是跨日唯一主鍵。短碼只用於當店當日核對。包含 count、slotId、arrivedAt 及 deliveredAt。"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M0",
+      "title": "門市試吃",
+      "status": "done"
+    },
+    {
+      "id": "M1",
+      "title": "預訂到店取餐",
+      "status": "active"
+    },
+    {
+      "id": "M2",
+      "title": "檢查交付時間",
+      "status": "planned"
+    }
+  ],
+  "screens": [
+    {
+      "id": "UI-01",
+      "title": "預訂午餐",
+      "detail": "單店菜單以可售量排序。領餐時段永遠顯示完整起訖，手機固定確認區不得遮住最後一個時段。",
+      "regions": [
+        "今日便當 · 剩 8 份",
+        "12:10–12:20 · 尚有 2 單",
+        "取餐碼 · B12",
+        "份數衝突"
+      ]
+    },
+    {
+      "id": "UI-02",
+      "title": "門市交付",
+      "detail": "門市核對頁預設不揭露客人資料。以日期、短碼和品項核對。",
+      "regions": [
+        "到店時間",
+        "確認交付",
+        "已領取紀錄",
+        "營運報表"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "FL-01",
+      "title": "預訂、重選及門市交付",
+      "diagram": [
+        [
+          "選餐",
+          "待送出",
+          "待取餐",
+          "已到店"
+        ],
+        [
+          "調整份數",
+          "重選時段",
+          "待查回",
+          "已交付"
+        ]
+      ],
+      "steps": [
+        {
+          "from": "選餐",
+          "event": "挑選時段",
+          "to": "待送出",
+          "actor": "顧客",
+          "guard": "兩種容量皆可用",
+          "effect": "摘要列出餐品和領取時間。",
+          "requirements": [
+            "FR-01"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "待送出",
+          "event": "餐量不足",
+          "to": "調整份數",
+          "actor": "訂單服務",
+          "guard": "庫存版本已變",
+          "effect": "不占領餐名額。",
+          "requirements": [
+            "FR-04"
+          ],
+          "api": "API-02",
+          "error": "MEAL_SHORT"
+        },
+        {
+          "from": "調整份數",
+          "event": "改選數量",
+          "to": "選餐",
+          "actor": "顧客",
+          "guard": "刷新剩餘份數",
+          "effect": "等待確認新數量。",
+          "requirements": [
+            "FR-01"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "待送出",
+          "event": "時段額滿",
+          "to": "重選時段",
+          "actor": "訂單服務",
+          "guard": "已無剩餘接單位",
+          "effect": "保留顧客所選品項。",
+          "requirements": [
+            "FR-02"
+          ],
+          "api": "API-02",
+          "error": "SLOT_FULL"
+        },
+        {
+          "from": "重選時段",
+          "event": "確認新時段",
+          "to": "待送出",
+          "actor": "顧客",
+          "guard": "替代時段仍可用",
+          "effect": "更新版本與預訂鍵。",
+          "requirements": [
+            "FR-02"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "待送出",
+          "event": "建立成功",
+          "to": "待取餐",
+          "actor": "訂單服務",
+          "guard": "雙容量同步扣抵",
+          "effect": "顯示 B12。",
+          "requirements": [
+            "FR-03",
+            "FR-04"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "待送出",
+          "event": "回應中斷",
+          "to": "待查回",
+          "actor": "訂單服務",
+          "guard": "結果不明",
+          "effect": "保留原鍵。",
+          "requirements": [
+            "FR-03"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "待查回",
+          "event": "同鍵查回",
+          "to": "待取餐",
+          "actor": "顧客",
+          "guard": "已存在預訂單",
+          "effect": "沿用原取餐碼。",
+          "requirements": [
+            "FR-03"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "待取餐",
+          "event": "登記到店",
+          "to": "已到店",
+          "actor": "門市",
+          "guard": "核對當日及門市",
+          "effect": "保留第一個到店時間。",
+          "requirements": [
+            "FR-05"
+          ],
+          "api": "API-03"
+        },
+        {
+          "from": "已到店",
+          "event": "確認領餐",
+          "to": "已交付",
+          "actor": "門市",
+          "guard": "餐點與份數相符",
+          "effect": "寫入交付時間。",
+          "requirements": [
+            "FR-06",
+            "FR-07",
+            "FR-08"
+          ],
+          "api": "API-03"
+        }
+      ],
+      "sequence": {
+        "title": "確認前原時段額滿",
+        "actors": [
+          "顧客",
+          "預訂頁",
+          "訂單服務",
+          "門市容量"
+        ],
+        "messages": [
+          {
+            "from": "顧客",
+            "to": "預訂頁",
+            "label": "選 2 份、12:10",
+            "kind": "call"
+          },
+          {
+            "from": "預訂頁",
+            "to": "訂單服務",
+            "label": "送出時段版本 7",
+            "kind": "call",
+            "api": "API-02"
+          },
+          {
+            "from": "訂單服務",
+            "to": "門市容量",
+            "label": "檢查餐量和時段",
+            "kind": "call"
+          },
+          {
+            "from": "門市容量",
+            "to": "訂單服務",
+            "label": "時段額滿，未扣餐量",
+            "kind": "exception"
+          },
+          {
+            "from": "訂單服務",
+            "to": "預訂頁",
+            "label": "409，保留餐品",
+            "kind": "exception",
+            "api": "API-02",
+            "error": "SLOT_FULL"
+          },
+          {
+            "from": "預訂頁",
+            "to": "訂單服務",
+            "label": "查可替代的時段",
+            "kind": "call",
+            "api": "API-01"
+          },
+          {
+            "from": "預訂頁",
+            "to": "顧客",
+            "label": "請改選 12:20",
+            "kind": "reply"
+          },
+          {
+            "from": "顧客",
+            "to": "預訂頁",
+            "label": "確認替代時段",
+            "kind": "call"
+          },
+          {
+            "from": "預訂頁",
+            "to": "訂單服務",
+            "label": "新鍵送出",
+            "kind": "call",
+            "api": "API-02"
+          },
+          {
+            "from": "訂單服務",
+            "to": "門市容量",
+            "label": "保留 2 份和 1 單",
+            "kind": "call"
+          },
+          {
+            "from": "訂單服務",
+            "to": "預訂頁",
+            "label": "201，顯示新時段與短碼",
+            "kind": "reply",
+            "api": "API-02"
+          }
+        ]
+      },
+      "process": [
+        {
+          "id": "P01",
+          "actor": "顧客",
+          "title": "查看菜單",
+          "detail": "載入當日門市餐量與可選時間。",
+          "refs": [
+            "AC-01"
+          ]
+        },
+        {
+          "id": "P02",
+          "actor": "顧客",
+          "title": "輸入份數",
+          "detail": "只選仍有庫存的餐點，份數在 1 到 8 之間。",
+          "refs": [
+            "AC-01"
+          ]
+        },
+        {
+          "id": "P03",
+          "actor": "顧客",
+          "title": "核對領餐時段",
+          "detail": "確認店別、日期、單價和預估取餐時間。變更時段不改餐點。",
+          "refs": [
+            "AC-02"
+          ]
+        },
+        {
+          "id": "P04",
+          "actor": "訂單服務",
+          "title": "時段有空位？",
+          "detail": "在保留交易中核對所選時段可接單量。",
+          "refs": [
+            "AC-02"
+          ],
+          "branch": {
+            "id": "B04",
+            "actor": "顧客",
+            "title": "改選時間",
+            "detail": "回到時段清單，保留餐品和份數，換鍵提交。",
+            "pass": "有",
+            "fail": "滿額",
+            "refs": [
+              "AC-02"
+            ],
+            "returnTo": "P03"
+          }
+        },
+        {
+          "id": "P05",
+          "actor": "訂單服務",
+          "title": "餐量足夠？",
+          "detail": "競爭最後一份時只允許一人扣減。",
+          "refs": [
+            "AC-04"
+          ],
+          "branch": {
+            "id": "B05",
+            "actor": "顧客",
+            "title": "調整餐點",
+            "detail": "還原這筆交易占用的時段名額，重新選擇份數或餐點。",
+            "pass": "足夠",
+            "fail": "不足",
+            "refs": [
+              "AC-04"
+            ],
+            "returnTo": "P02"
+          }
+        },
+        {
+          "id": "P06",
+          "actor": "訂單服務",
+          "title": "發出取餐碼",
+          "detail": "儲存同一份預訂及代碼，同鍵重試只回放。",
+          "refs": [
+            "AC-03",
+            "AC-05"
+          ]
+        },
+        {
+          "id": "P07",
+          "actor": "店員",
+          "title": "核對到店",
+          "detail": "記錄第一次到店時間。重掃不重設等待起點。",
+          "refs": [
+            "AC-06"
+          ]
+        },
+        {
+          "id": "P08",
+          "actor": "店員",
+          "title": "店別日期相符？",
+          "detail": "比較發碼門市、當日日期和目前狀態。",
+          "refs": [
+            "AC-07"
+          ],
+          "branch": {
+            "id": "B08",
+            "actor": "店員",
+            "title": "拒絕交付",
+            "detail": "保留原訂單，指引顧客確認正確門市與日期。",
+            "pass": "相符",
+            "fail": "不符",
+            "refs": [
+              "AC-07"
+            ]
+          }
+        },
+        {
+          "id": "P09",
+          "actor": "店員",
+          "title": "交付並結案",
+          "detail": "重複交付不改首次完成時刻。只用有效資料計算準時率和等候中位數。",
+          "refs": [
+            "AC-08",
+            "AC-09",
+            "AC-10"
+          ]
+        }
+      ]
+    }
+  ],
+  "api": [
+    {
+      "id": "API-01",
+      "method": "GET",
+      "path": "/stores/{storeId}/menu",
+      "title": "讀取可售量與領餐時段",
+      "contract": {
+        "auth": "bearer",
+        "access": "試辦門市的顧客",
+        "retry": "可重新讀取當日資料，不預占任何名額。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "storeId",
+            "required": true,
+            "type": "string",
+            "rule": "試辦門市。",
+            "example": "T1",
+            "in": "path"
+          },
+          {
+            "name": "day",
+            "required": true,
+            "type": "string",
+            "rule": "門市當地營業日期。",
+            "example": "2026-12-18",
+            "in": "query"
+          }
+        ],
+        "returns": [
+          {
+            "name": "revision",
+            "required": true,
+            "type": "integer",
+            "rule": "本次容量快照。",
+            "example": 7
+          },
+          {
+            "name": "meals",
+            "type": "array",
+            "required": true,
+            "rule": "今日餐點。",
+            "fields": [
+              {
+                "name": "mealId",
+                "required": true,
+                "type": "string",
+                "rule": "餐點代碼。",
+                "example": "M3"
+              },
+              {
+                "name": "remaining",
+                "required": true,
+                "type": "integer",
+                "rule": "可售份數。",
+                "example": 8,
+                "min": 0
+              }
+            ]
+          },
+          {
+            "name": "slots",
+            "type": "array",
+            "required": true,
+            "rule": "按開始時間排列。",
+            "fields": [
+              {
+                "name": "slotId",
+                "required": true,
+                "type": "string",
+                "rule": "當日時段代碼。",
+                "example": "S1210"
+              },
+              {
+                "name": "start",
+                "required": true,
+                "type": "string",
+                "rule": "當地起點，時段長十分鐘。",
+                "example": "12:10"
+              },
+              {
+                "name": "available",
+                "required": true,
+                "type": "integer",
+                "rule": "尚可接單數。",
+                "example": 2,
+                "min": 0
+              }
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "status": 400,
+            "code": "INVALID_DAY",
+            "when": "日期不在本日",
+            "recover": "改讀門市當日。"
+          },
+          {
+            "status": 503,
+            "code": "MENU_UNAVAILABLE",
+            "when": "容量同步失敗",
+            "recover": "鎖住預訂，提供重新整理。"
+          },
+          {
+            "status": 401,
+            "code": "SIGN_IN_REQUIRED",
+            "when": "缺少有效登入憑證",
+            "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+          }
+        ],
+        "requirements": [
+          "FR-01",
+          "FR-02",
+          "FR-04"
+        ]
+      }
+    },
+    {
+      "id": "API-02",
+      "method": "POST",
+      "path": "/pickups",
+      "title": "一次保留餐點與時段",
+      "contract": {
+        "auth": "bearer",
+        "access": "顧客本人",
+        "retry": "同內容逾時用原鍵。選擇其他時段前先確認原請求結果。",
+        "status": 201,
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "required": true,
+            "type": "string",
+            "rule": "本次操作唯一。原路徑、同一帳號和相同內容可在 24 小時內重送，沿用第一次成功結果。",
+            "example": "T1-1210-order88",
+            "in": "header"
+          },
+          {
+            "name": "storeId",
+            "required": true,
+            "type": "string",
+            "rule": "門市代碼。",
+            "example": "T1",
+            "in": "body"
+          },
+          {
+            "name": "mealId",
+            "required": true,
+            "type": "string",
+            "rule": "餐點。",
+            "example": "M3",
+            "in": "body"
+          },
+          {
+            "name": "count",
+            "required": true,
+            "type": "integer",
+            "rule": "本單份數。",
+            "example": 2,
+            "in": "body",
+            "min": 1,
+            "max": 8
+          },
+          {
+            "name": "slotId",
+            "required": true,
+            "type": "string",
+            "rule": "當日可用時段。",
+            "example": "S1210",
+            "in": "body"
+          },
+          {
+            "name": "revision",
+            "required": true,
+            "type": "integer",
+            "rule": "菜單快照版本。",
+            "example": 7,
+            "in": "body"
+          }
+        ],
+        "returns": [
+          {
+            "name": "pickupId",
+            "required": true,
+            "type": "string",
+            "rule": "正式訂單主鍵。",
+            "example": "P88"
+          },
+          {
+            "name": "code",
+            "required": true,
+            "type": "string",
+            "rule": "當店當日短碼。",
+            "example": "B12"
+          },
+          {
+            "name": "window",
+            "required": true,
+            "type": "string",
+            "rule": "門市領餐時間。",
+            "example": "12:10–12:20"
+          },
+          {
+            "name": "storeId",
+            "required": true,
+            "type": "string",
+            "rule": "原門市。",
+            "example": "T1"
+          },
+          {
+            "name": "count",
+            "required": true,
+            "type": "integer",
+            "rule": "已保留份數。",
+            "example": 2
+          }
+        ],
+        "failures": [
+          {
+            "status": 409,
+            "code": "SLOT_FULL",
+            "when": "時段額滿",
+            "recover": "只重選時段。"
+          },
+          {
+            "status": 409,
+            "code": "MEAL_SHORT",
+            "when": "餐量不足",
+            "recover": "更新份數上限。"
+          },
+          {
+            "status": 409,
+            "code": "REVISION_CHANGED",
+            "when": "容量快照過期",
+            "recover": "重新核對可售量。"
+          },
+          {
+            "status": 409,
+            "code": "KEY_REUSED",
+            "when": "使用同一鍵送出不同內容",
+            "recover": "先查原結果。若確實要新增一筆操作，重新確認並換鍵。"
+          },
+          {
+            "status": 401,
+            "code": "SIGN_IN_REQUIRED",
+            "when": "缺少有效登入憑證",
+            "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+          }
+        ],
+        "requirements": [
+          "FR-01",
+          "FR-02",
+          "FR-03",
+          "FR-04"
+        ]
+      }
+    },
+    {
+      "id": "API-03",
+      "method": "POST",
+      "path": "/pickups/{id}/events",
+      "title": "登記到店或完成交付",
+      "contract": {
+        "auth": "bearer",
+        "access": "該門市當日排班人員",
+        "retry": "同一事件僅保存首次有效時間，重送讀回原值。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "rule": "當日訂單主鍵。",
+            "example": "P88",
+            "in": "path"
+          },
+          {
+            "name": "code",
+            "required": true,
+            "type": "string",
+            "rule": "核對單號與短碼。",
+            "example": "B12",
+            "in": "body"
+          },
+          {
+            "name": "event",
+            "required": true,
+            "type": "string",
+            "rule": "須先登記到店。",
+            "example": "deliver",
+            "in": "body",
+            "options": [
+              "arrive",
+              "deliver"
+            ]
+          }
+        ],
+        "returns": [
+          {
+            "name": "state",
+            "required": true,
+            "type": "string",
+            "rule": "處理後狀態。",
+            "example": "delivered"
+          },
+          {
+            "name": "arrivedAt",
+            "required": true,
+            "type": "string",
+            "rule": "首次到店時間。",
+            "example": "2026-12-18T04:09:00Z"
+          },
+          {
+            "name": "deliveredAt",
+            "required": true,
+            "type": "string",
+            "rule": "尚未交付為 null。",
+            "example": "2026-12-18T04:13:00Z",
+            "nullable": true
+          }
+        ],
+        "failures": [
+          {
+            "status": 403,
+            "code": "WRONG_STORE",
+            "when": "門市不符",
+            "recover": "不回傳品項資訊。"
+          },
+          {
+            "status": 409,
+            "code": "NOT_ARRIVED",
+            "when": "尚未登記到店",
+            "recover": "先核對顧客是否到店。"
+          },
+          {
+            "status": 422,
+            "code": "CODE_MISMATCH",
+            "when": "日期或短碼不符",
+            "recover": "清空短碼後重新掃描。"
+          },
+          {
+            "status": 401,
+            "code": "SIGN_IN_REQUIRED",
+            "when": "缺少有效登入憑證",
+            "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+          }
+        ],
+        "requirements": [
+          "FR-05",
+          "FR-06",
+          "FR-07",
+          "FR-08"
+        ]
+      }
+    },
+    {
+      "id": "API-04",
+      "method": "GET",
+      "path": "/pickups/{id}",
+      "title": "重開取餐憑證",
+      "contract": {
+        "auth": "bearer",
+        "access": "訂單本人或當班店員",
+        "retry": "重新整理不變更任何交付狀態。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "rule": "已建立的訂單號。",
+            "example": "P88",
+            "in": "path"
+          }
+        ],
+        "returns": [
+          {
+            "name": "code",
+            "required": true,
+            "type": "string",
+            "rule": "當日取餐碼。",
+            "example": "B12"
+          },
+          {
+            "name": "storeId",
+            "required": true,
+            "type": "string",
+            "rule": "取餐門市。",
+            "example": "T1"
+          },
+          {
+            "name": "day",
+            "required": true,
+            "type": "string",
+            "rule": "日期。",
+            "example": "2026-12-18"
+          },
+          {
+            "name": "window",
+            "required": true,
+            "type": "string",
+            "rule": "領餐時段。",
+            "example": "12:10–12:20"
+          },
+          {
+            "name": "count",
+            "required": true,
+            "type": "integer",
+            "rule": "份數。",
+            "example": 2
+          },
+          {
+            "name": "state",
+            "required": true,
+            "type": "string",
+            "rule": "狀態。",
+            "example": "reserved",
+            "options": [
+              "reserved",
+              "arrived",
+              "delivered"
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "status": 403,
+            "code": "NO_PICKUP_ACCESS",
+            "when": "無權檢視",
+            "recover": "關閉憑證。"
+          },
+          {
+            "status": 404,
+            "code": "ORDER_UNKNOWN",
+            "when": "查無此單",
+            "recover": "回到訂單清單。"
+          },
+          {
+            "status": 401,
+            "code": "SIGN_IN_REQUIRED",
+            "when": "缺少有效登入憑證",
+            "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+          }
+        ],
+        "requirements": [
+          "FR-03",
+          "FR-07"
+        ]
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FR-01",
+      "title": "可售份數",
+      "priority": "P0",
+      "rule": "每單 1 至 8 份且不得超過當日剩餘量。不足時保留選取品項並顯示新的上限。",
+      "basis": "份數與可接單數是兩種容量。",
+      "screen": "UI-01",
+      "region": 1,
+      "milestone": "M0"
+    },
+    {
+      "id": "FR-02",
+      "title": "額滿重選",
+      "priority": "P0",
+      "rule": "時段額滿時不扣餐量。提供後續可用時段，保留餐點及數量，改選後才可重新確認。",
+      "basis": "領餐尖峰不能超賣。",
+      "screen": "UI-01",
+      "region": 2,
+      "milestone": "M1"
+    },
+    {
+      "id": "FR-03",
+      "title": "一單一碼",
+      "priority": "P0",
+      "rule": "建立成功才顯示取餐碼、門市、日期、時段和份數。原鍵重送須取回原訂單，不能多扣容量。",
+      "basis": "付款與會員資料均不在本次範圍。",
+      "screen": "UI-01",
+      "region": 3,
+      "milestone": "M1"
+    },
+    {
+      "id": "FR-04",
+      "title": "庫存一致",
+      "priority": "P0",
+      "rule": "在送出當下重查兩種容量。任一不足，餐量與時段都保持原值，回傳明確不足類型。",
+      "basis": "兩位顧客可能同時看到最後一份。",
+      "screen": "UI-01",
+      "region": 4,
+      "milestone": "M1"
+    },
+    {
+      "id": "FR-05",
+      "title": "到店登記",
+      "priority": "P1",
+      "rule": "核對門市與當日短碼後登記第一次到店時間，重刷保留原時間。",
+      "basis": "用於評估實際等候時間。",
+      "screen": "UI-02",
+      "region": 1,
+      "milestone": "M2"
+    },
+    {
+      "id": "FR-06",
+      "title": "確認交付",
+      "priority": "P0",
+      "rule": "顯示品項及數量，需門市人員二次確認。只有已到店且未交付的訂單可完成。",
+      "basis": "短碼輸入錯誤時仍能取消核對。",
+      "screen": "UI-02",
+      "region": 2,
+      "milestone": "M2"
+    },
+    {
+      "id": "FR-07",
+      "title": "重複領餐",
+      "priority": "P0",
+      "rule": "已交付的訂單再次查詢只顯示原交付時間。不能重新領取或增加交付計數。",
+      "basis": "櫃檯可能由多人同時操作。",
+      "screen": "UI-02",
+      "region": 3,
+      "milestone": "M2"
+    },
+    {
+      "id": "FR-08",
+      "title": "試辦門檻",
+      "priority": "P1",
+      "rule": "四週結束後，時段內交付占比至少 90%，有效等候時間中位數小於 5 分鐘。無資料以未計算顯示。",
+      "basis": "這兩個值是試辦目標，不代表營運實績。",
+      "screen": "UI-02",
+      "region": 4,
+      "milestone": "M2"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC-01",
+      "requirements": [
+        "FR-01"
+      ],
+      "given": "招牌便當可訂 8 份。",
+      "when": "先輸入 9，再改成 8。",
+      "then": "9 被阻擋且顯示上限，8 可以核對。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-02",
+      "requirements": [
+        "FR-02"
+      ],
+      "given": "選定午餐 2 份，送出前 12:10 額滿。",
+      "when": "重新選 12:20。",
+      "then": "原餐品與份數不變，只有時段改變。",
+      "api": "API-02",
+      "error": "SLOT_FULL"
+    },
+    {
+      "id": "AC-03",
+      "requirements": [
+        "FR-03"
+      ],
+      "given": "顧客完成訂單 P88。",
+      "when": "在確認頁重整並取回訂單。",
+      "then": "仍為 B12，顯示原店和 12:10–12:20。",
+      "api": "API-04"
+    },
+    {
+      "id": "AC-04",
+      "requirements": [
+        "FR-04"
+      ],
+      "given": "剩 1 份餐、2 個訂單位。",
+      "when": "兩人同時各訂 1 份。",
+      "then": "一人成功，另一人收到庫存衝突。最後餐量 0、時段仍可接 1 單。",
+      "api": "API-02",
+      "error": "MEAL_SHORT"
+    },
+    {
+      "id": "AC-05",
+      "requirements": [
+        "FR-03",
+        "FR-04"
+      ],
+      "given": "第一次送出成功但逾時。",
+      "when": "同鍵再次送出。",
+      "then": "取得同一個 P88 和 B12，剩餘容量只減一次。",
+      "api": "API-02"
+    },
+    {
+      "id": "AC-06",
+      "requirements": [
+        "FR-05"
+      ],
+      "given": "12:09 首次登記到店。",
+      "when": "12:11 再刷一次。",
+      "then": "到店時間仍為 12:09，等候分鐘未歸零。",
+      "api": "API-03"
+    },
+    {
+      "id": "AC-07",
+      "requirements": [
+        "FR-06"
+      ],
+      "given": "使用另一家門市當日的 B12。",
+      "when": "確認發餐。",
+      "then": "拒絕交付，不改動今日同碼訂單。",
+      "api": "API-03",
+      "error": "WRONG_STORE"
+    },
+    {
+      "id": "AC-08",
+      "requirements": [
+        "FR-07"
+      ],
+      "given": "P88 已於 12:13 交付。",
+      "when": "第二位店員點交付。",
+      "then": "只讀回原時間，總交付單數不增加。",
+      "api": "API-03"
+    },
+    {
+      "id": "AC-09",
+      "requirements": [
+        "FR-08"
+      ],
+      "given": "10 筆已交付，9 筆在時段內，1 筆剛好是結束秒。",
+      "when": "產生準時率。",
+      "then": "只計 9 筆，準時率 90%。無已交付單時顯示未計算。",
+      "quality": {
+        "metric": "時段內交付率",
+        "procedure": "彙整試辦四週已交付的獨立單號。門市當地時間以開始秒為含、結束秒為不含。分子為區間內交付單，分母為全部已交付單。",
+        "target": "達 90% 即通過。分母為 0 時列為未計算，不能判定通過。"
+      }
+    },
+    {
+      "id": "AC-10",
+      "requirements": [
+        "FR-08"
+      ],
+      "given": "有效等候為 2、4、6、9 分鐘，另有 1 筆缺到店時間。",
+      "when": "計算等候中位數。",
+      "then": "中位數 5 分鐘，未達小於 5 分鐘的門檻。缺值另列 1 筆。",
+      "quality": {
+        "metric": "尖峰等候中位數",
+        "procedure": "四週內以每筆首次到店至交付的秒數排序。偶數筆取中間兩筆平均，再換算為分鐘。缺少時間戳的單獨列示。",
+        "target": "中位數須小於 5 分鐘。剛好 300 秒未達標，無有效樣本時列為未計算。"
+      }
+    }
+  ],
+  "changes": [
+    {
+      "version": "0.4.0",
+      "note": "補上分支流程與「餐點與時段應該一起保留嗎？」，串聯控制點、例外及對應驗收。"
+    },
+    {
+      "version": "0.3.0",
+      "note": "明訂餐量和接單數的差別、交付步驟、準時率分母與等候時間中位數。"
+    },
+    {
+      "version": "0.2.0",
+      "note": "限定單店試辦並補上取餐指標。"
+    },
+    {
+      "version": "0.1.0",
+      "note": "整理「預訂午餐」的使用情境與範圍。"
+    }
+  ],
+  "owner": "午日試辦小組 · 門市營運",
+  "writing": [
+    {
+      "id": "ADR-01",
+      "type": "adr",
+      "title": "餐點與時段應該一起保留嗎？",
+      "intent": "最後一份餐和最後一個時段可能同時被兩筆訂單看見。任一資源失敗，顧客都需要一個能修正的結果。",
+      "refs": [
+        "AC-02",
+        "AC-04",
+        "AC-05"
+      ],
+      "drivers": [
+        "兩種餘額都不能變成負數",
+        "尖峰時不能留下孤立占位",
+        "逾時重送只能取回同一張單"
+      ],
+      "choice": "ALT-02",
+      "options": [
+        {
+          "name": "先扣時段，再扣餐量",
+          "pro": "容易接上既有時段查詢。",
+          "con": "第二步失敗需要補回，補回前其他人會看到假性滿額。",
+          "refs": [
+            "AC-02",
+            "AC-04"
+          ],
+          "id": "ALT-01"
+        },
+        {
+          "name": "同一交易保留兩者",
+          "pro": "訂單、額度與回放紀錄共同提交，能區分時段滿和餐量不足。",
+          "con": "尖峰時需固定鎖定順序，任何一個資源衝突都要重讀。",
+          "refs": [
+            "AC-02",
+            "AC-04",
+            "AC-05"
+          ],
+          "id": "ALT-02"
+        },
+        {
+          "name": "先開短效預約單",
+          "pro": "能跨服務等待顧客最後確認。",
+          "con": "離開頁面後須清理過期占位，還要解釋剩餘秒數。",
+          "refs": [
+            "AC-03",
+            "AC-04"
+          ],
+          "id": "ALT-03"
+        }
+      ],
+      "consequences": "同店資料放在同一交易範圍。先檢查是否已有同鍵結果，再依時段、餐品順序核對。兩種 409 均不留下部分扣量。",
+      "revisit": "若一次可訂多家店，或時段與餐點分屬不同資料庫，重新評估短效占位與補償流程。"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light" data-layout="SP-03">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>午日 · 午餐預訂 · 畫面規格</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>午日 · 午餐預訂</strong><small>v0.4.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="4"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2" aria-current="page"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1"><span class="num">05</span>操作流程</a><a href="api.html" data-size="4"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="10"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="4"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-03">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-03</span><span class="crumb">午日 · 午餐預訂</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:ADR-01" title="餐點與時段應該一起保留嗎？">架構決策</a><a class="fast-link" href="workflows.html#FL-01-process">流程圖 ↗</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>畫面規格</h1><p class="lead">點選畫面區域查看規則與驗收條件，選「全部規則」可還原清單。</p></header>
+<article class="panel layout" data-prototype id="UI-01">
+      <div class="row"><div class="inline"><span class="id">UI-01</span><h2>預訂午餐</h2></div>
+      <button class="no-print" type="button" data-all>全部規則</button></div>
+      <p>單店菜單以可售量排序。領餐時段永遠顯示完整起訖，手機固定確認區不得遮住最後一個時段。</p>
+      <div class="pair"><div class="mockup"><div class="window"><i></i><i></i><i></i><span>區域示意 · 01</span></div>
+      <div class="targets"><button type="button" data-pick="UI-01-1" aria-pressed="false"><span class="spot">01</span><span class="part">今日便當 · 剩 8 份<small>可售份數</small></span></button><button type="button" data-pick="UI-01-2" aria-pressed="false"><span class="spot">02</span><span class="part">12:10–12:20 · 尚有 2 單<small>額滿重選</small></span></button><button type="button" data-pick="UI-01-3" aria-pressed="false"><span class="spot">03</span><span class="part">取餐碼 · B12<small>一單一碼</small></span></button><button type="button" data-pick="UI-01-4" aria-pressed="false"><span class="spot">04</span><span class="part">份數衝突<small>庫存一致</small></span></button></div>
+      </div>
+      <div class="notes" aria-live="polite"><div class="callout" data-for="UI-01-1"><span class="zone">01</span><a class="id" href="requirements.html#FR-01">FR-01</a><h3>可售份數</h3><p>每單 1 至 8 份且不得超過當日剩餘量。不足時保留選取品項並顯示新的上限。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-01">AC-01</a></div>
+      <div class="inspection"><p class="basis">份數與可接單數是兩種容量。</p>
+      <div><a class="id" href="acceptance.html#AC-01">AC-01</a><strong>先輸入 9，再改成 8。</strong>
+        <p>招牌便當可訂 8 份。</p><p>9 被阻擋且顯示上限，8 可以核對。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M0">M0</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-01">AC-01</a></div></div></div><div class="callout" data-for="UI-01-2"><span class="zone">02</span><a class="id" href="requirements.html#FR-02">FR-02</a><h3>額滿重選</h3><p>時段額滿時不扣餐量。提供後續可用時段，保留餐點及數量，改選後才可重新確認。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-02">AC-02</a></div>
+      <div class="inspection"><p class="basis">領餐尖峰不能超賣。</p>
+      <div><a class="id" href="acceptance.html#AC-02">AC-02</a><strong>重新選 12:20。</strong>
+        <p>選定午餐 2 份，送出前 12:10 額滿。</p><p>原餐品與份數不變，只有時段改變。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M1">M1</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:ADR-01">架構決策</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-02">AC-02</a></div></div></div><div class="callout" data-for="UI-01-3"><span class="zone">03</span><a class="id" href="requirements.html#FR-03">FR-03</a><h3>一單一碼</h3><p>建立成功才顯示取餐碼、門市、日期、時段和份數。原鍵重送須取回原訂單，不能多扣容量。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-03">AC-03</a><a class="id" href="acceptance.html#AC-05">AC-05</a></div>
+      <div class="inspection"><p class="basis">付款與會員資料均不在本次範圍。</p>
+      <div><a class="id" href="acceptance.html#AC-03">AC-03</a><strong>在確認頁重整並取回訂單。</strong>
+        <p>顧客完成訂單 P88。</p><p>仍為 B12，顯示原店和 12:10–12:20。</p></div><div><a class="id" href="acceptance.html#AC-05">AC-05</a><strong>同鍵再次送出。</strong>
+        <p>第一次送出成功但逾時。</p><p>取得同一個 P88 和 B12，剩餘容量只減一次。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M1">M1</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:ADR-01">架構決策</a><a class="id" href="api.html#API-02">API-02</a><a class="id" href="api.html#API-04">API-04</a>
+    <a class="id" href="acceptance.html#AC-03">AC-03</a><a class="id" href="acceptance.html#AC-05">AC-05</a></div></div></div><div class="callout" data-for="UI-01-4"><span class="zone">04</span><a class="id" href="requirements.html#FR-04">FR-04</a><h3>庫存一致</h3><p>在送出當下重查兩種容量。任一不足，餐量與時段都保持原值，回傳明確不足類型。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-05">AC-05</a></div>
+      <div class="inspection"><p class="basis">兩位顧客可能同時看到最後一份。</p>
+      <div><a class="id" href="acceptance.html#AC-04">AC-04</a><strong>兩人同時各訂 1 份。</strong>
+        <p>剩 1 份餐、2 個訂單位。</p><p>一人成功，另一人收到庫存衝突。最後餐量 0、時段仍可接 1 單。</p></div><div><a class="id" href="acceptance.html#AC-05">AC-05</a><strong>同鍵再次送出。</strong>
+        <p>第一次送出成功但逾時。</p><p>取得同一個 P88 和 B12，剩餘容量只減一次。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M1">M1</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:ADR-01">架構決策</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-05">AC-05</a></div></div></div><p data-none class="muted" hidden>尚無對應規則。</p></div></div></article><article class="panel layout" data-prototype id="UI-02">
+      <div class="row"><div class="inline"><span class="id">UI-02</span><h2>門市交付</h2></div>
+      <button class="no-print" type="button" data-all>全部規則</button></div>
+      <p>門市核對頁預設不揭露客人資料。以日期、短碼和品項核對。</p>
+      <div class="pair"><div class="mockup"><div class="window"><i></i><i></i><i></i><span>區域示意 · 02</span></div>
+      <div class="targets"><button type="button" data-pick="UI-02-1" aria-pressed="false"><span class="spot">01</span><span class="part">到店時間<small>到店登記</small></span></button><button type="button" data-pick="UI-02-2" aria-pressed="false"><span class="spot">02</span><span class="part">確認交付<small>確認交付</small></span></button><button type="button" data-pick="UI-02-3" aria-pressed="false"><span class="spot">03</span><span class="part">已領取紀錄<small>重複領餐</small></span></button><button type="button" data-pick="UI-02-4" aria-pressed="false"><span class="spot">04</span><span class="part">營運報表<small>試辦門檻</small></span></button></div>
+      </div>
+      <div class="notes" aria-live="polite"><div class="callout" data-for="UI-02-1"><span class="zone">01</span><a class="id" href="requirements.html#FR-05">FR-05</a><h3>到店登記</h3><p>核對門市與當日短碼後登記第一次到店時間，重刷保留原時間。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-06">AC-06</a></div>
+      <div class="inspection"><p class="basis">用於評估實際等候時間。</p>
+      <div><a class="id" href="acceptance.html#AC-06">AC-06</a><strong>12:11 再刷一次。</strong>
+        <p>12:09 首次登記到店。</p><p>到店時間仍為 12:09，等候分鐘未歸零。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-03">API-03</a>
+    <a class="id" href="acceptance.html#AC-06">AC-06</a></div></div></div><div class="callout" data-for="UI-02-2"><span class="zone">02</span><a class="id" href="requirements.html#FR-06">FR-06</a><h3>確認交付</h3><p>顯示品項及數量，需門市人員二次確認。只有已到店且未交付的訂單可完成。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-07">AC-07</a></div>
+      <div class="inspection"><p class="basis">短碼輸入錯誤時仍能取消核對。</p>
+      <div><a class="id" href="acceptance.html#AC-07">AC-07</a><strong>確認發餐。</strong>
+        <p>使用另一家門市當日的 B12。</p><p>拒絕交付，不改動今日同碼訂單。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-03">API-03</a>
+    <a class="id" href="acceptance.html#AC-07">AC-07</a></div></div></div><div class="callout" data-for="UI-02-3"><span class="zone">03</span><a class="id" href="requirements.html#FR-07">FR-07</a><h3>重複領餐</h3><p>已交付的訂單再次查詢只顯示原交付時間。不能重新領取或增加交付計數。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-08">AC-08</a></div>
+      <div class="inspection"><p class="basis">櫃檯可能由多人同時操作。</p>
+      <div><a class="id" href="acceptance.html#AC-08">AC-08</a><strong>第二位店員點交付。</strong>
+        <p>P88 已於 12:13 交付。</p><p>只讀回原時間，總交付單數不增加。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-03">API-03</a><a class="id" href="api.html#API-04">API-04</a>
+    <a class="id" href="acceptance.html#AC-08">AC-08</a></div></div></div><div class="callout" data-for="UI-02-4"><span class="zone">04</span><a class="id" href="requirements.html#FR-08">FR-08</a><h3>試辦門檻</h3><p>四週結束後，時段內交付占比至少 90%，有效等候時間中位數小於 5 分鐘。無資料以未計算顯示。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-09">AC-09</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div>
+      <div class="inspection"><p class="basis">這兩個值是試辦目標，不代表營運實績。</p>
+      <div><a class="id" href="acceptance.html#AC-09">AC-09</a><strong>產生準時率。</strong>
+        <p>10 筆已交付，9 筆在時段內，1 筆剛好是結束秒。</p><p>只計 9 筆，準時率 90%。無已交付單時顯示未計算。</p></div><div><a class="id" href="acceptance.html#AC-10">AC-10</a><strong>計算等候中位數。</strong>
+        <p>有效等候為 2、4、6、9 分鐘，另有 1 筆缺到店時間。</p><p>中位數 5 分鐘，未達小於 5 分鐘的門檻。缺值另列 1 筆。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-03">API-03</a>
+    <a class="id" href="acceptance.html#AC-09">AC-09</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div></div></div><p data-none class="muted" hidden>尚無對應規則。</p></div></div></article>
+<footer class="tail row"><span class="meta">午日試辦小組 · 門市營運　·　午日 · 午餐預訂　v0.4.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

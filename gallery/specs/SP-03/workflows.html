@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light" data-layout="SP-03">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>午日 · 午餐預訂 · 操作流程</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>午日 · 午餐預訂</strong><small>v0.4.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="4"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1" aria-current="page"><span class="num">05</span>操作流程</a><a href="api.html" data-size="4"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="10"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="4"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-03">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-03</span><span class="crumb">午日 · 午餐預訂</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:ADR-01" title="餐點與時段應該一起保留嗎？">架構決策</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>操作流程</h1><p class="lead">流程圖看決策與退回路徑，狀態圖演練事件，時序圖追蹤服務呼叫。</p></header>
+<article class="panel flow-board" data-flow id="FL-01"><div class="row">
+      <div class="inline"><span class="id">FL-01</span><h2>預訂、重選及門市交付</h2></div><div class="switch no-print" role="group" aria-label="切換圖表">
+      <button type="button" data-mode="process" aria-pressed="true" id="FL-01-process">流程圖</button><button type="button" data-mode="map" aria-pressed="false" id="FL-01-map">狀態圖</button><button type="button" data-mode="sequence" aria-pressed="false" id="FL-01-sequence">時序圖</button></div></div>
+      <div data-mode-panel="process"><div data-procedure class="process">
+    <div class="pc-board"><figure>
+      <figcaption><b>12 個節點</b><span>◇ 判斷</span><span>┄ 返回</span>
+      <button type="button" data-svg class="no-print">下載 SVG</button></figcaption>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 545 758" role="group" class="process-chart pc-wide" aria-label="預訂、重選及門市交付 作業流程圖">
+    <title>預訂、重選及門市交付</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M134 53V73"/><polygon transform="translate(134 78)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M134 126V146"/><polygon transform="translate(134 151)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M134 199V219"/><polygon transform="translate(134 224)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M134 310V330"/><polygon transform="translate(134 335)" points="0,0 -5,-8 5,-8"/>
+      <text x="143" y="326">有</text></g><g class="pc-edge across" data-pair="P04 B04">
+      <path d="M253 268H310"/><polygon transform="translate(315 268)" points="0,0 -8,-5 -8,5"/>
+      <text x="284" y="260">滿額</text></g><g class="pc-edge loop" data-pair="B04 P03">
+      <path d="M515 268H528V176H240"/><polygon transform="translate(235 176)" points="0,0 8,-5 8,5"/>
+      <text x="416" y="171">返回 P03</text></g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M134 421V441"/><polygon transform="translate(134 446)" points="0,0 -5,-8 5,-8"/>
+      <text x="143" y="437">足夠</text></g><g class="pc-edge across" data-pair="P05 B05">
+      <path d="M253 379H310"/><polygon transform="translate(315 379)" points="0,0 -8,-5 -8,5"/>
+      <text x="284" y="371">不足</text></g><g class="pc-edge loop" data-pair="B05 P02">
+      <path d="M515 379H537V103H240"/><polygon transform="translate(235 103)" points="0,0 8,-5 8,5"/>
+      <text x="416" y="98">返回 P02</text></g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M134 494V514"/><polygon transform="translate(134 519)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P07 P08">
+      <path d="M134 567V587"/><polygon transform="translate(134 592)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P08 P09">
+      <path d="M134 678V698"/><polygon transform="translate(134 703)" points="0,0 -5,-8 5,-8"/>
+      <text x="143" y="694">相符</text></g><g class="pc-edge across" data-pair="P08 B08">
+      <path d="M253 636H310"/><polygon transform="translate(315 636)" points="0,0 -8,-5 -8,5"/>
+      <text x="284" y="628">不符</text></g><a href="#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 顧客 · 查看菜單" class="pc-node terminus">
+      <title>P01 · 顧客 · 查看菜單</title><g transform="translate(134 30)"><rect x="-99" y="-23" width="198" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 顧客</text><text y="12">查看菜單</text></g></a><a href="#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 顧客 · 輸入份數" class="pc-node task">
+      <title>P02 · 顧客 · 輸入份數</title><g transform="translate(134 103)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P02 · 顧客</text><text y="12">輸入份數</text></g></a><a href="#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 顧客 · 核對領餐時段" class="pc-node task">
+      <title>P03 · 顧客 · 核對領餐時段</title><g transform="translate(134 176)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P03 · 顧客</text><text y="12">核對領餐時段</text></g></a><a href="#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 訂單服務 · 時段有空位？" class="pc-node fork">
+      <title>P04 · 訂單服務 · 時段有空位？</title><g transform="translate(134 268)"><path d="M0 -42 L119 0 0 42 -119 0Z"/>
+      <text y="-6" class="pc-meta">P04 · 訂單服務</text><text y="12">時段有空位？</text></g></a><a href="#FL-01-node-B04" data-pick-node="B04" aria-label="B04 · 顧客 · 改選時間" class="pc-node exception">
+      <title>B04 · 顧客 · 改選時間</title><g transform="translate(416 268)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B04 · 顧客</text><text y="12">改選時間</text></g></a><a href="#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 訂單服務 · 餐量足夠？" class="pc-node fork">
+      <title>P05 · 訂單服務 · 餐量足夠？</title><g transform="translate(134 379)"><path d="M0 -42 L119 0 0 42 -119 0Z"/>
+      <text y="-6" class="pc-meta">P05 · 訂單服務</text><text y="12">餐量足夠？</text></g></a><a href="#FL-01-node-B05" data-pick-node="B05" aria-label="B05 · 顧客 · 調整餐點" class="pc-node exception">
+      <title>B05 · 顧客 · 調整餐點</title><g transform="translate(416 379)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B05 · 顧客</text><text y="12">調整餐點</text></g></a><a href="#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 訂單服務 · 發出取餐碼" class="pc-node task">
+      <title>P06 · 訂單服務 · 發出取餐碼</title><g transform="translate(134 471)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P06 · 訂單服務</text><text y="12">發出取餐碼</text></g></a><a href="#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 店員 · 核對到店" class="pc-node task">
+      <title>P07 · 店員 · 核對到店</title><g transform="translate(134 544)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P07 · 店員</text><text y="12">核對到店</text></g></a><a href="#FL-01-node-P08" data-pick-node="P08" aria-label="P08 · 店員 · 店別日期相符？" class="pc-node fork">
+      <title>P08 · 店員 · 店別日期相符？</title><g transform="translate(134 636)"><path d="M0 -42 L119 0 0 42 -119 0Z"/>
+      <text y="-6" class="pc-meta">P08 · 店員</text><text y="12">店別日期相符？</text></g></a><a href="#FL-01-node-B08" data-pick-node="B08" aria-label="B08 · 店員 · 拒絕交付" class="pc-node exception">
+      <title>B08 · 店員 · 拒絕交付</title><g transform="translate(416 636)"><rect x="-99" y="-23" width="198" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B08 · 店員</text><text y="12">拒絕交付</text></g></a><a href="#FL-01-node-P09" data-pick-node="P09" aria-label="P09 · 店員 · 交付並結案" class="pc-node terminus">
+      <title>P09 · 店員 · 交付並結案</title><g transform="translate(134 728)"><rect x="-99" y="-23" width="198" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P09 · 店員</text><text y="12">交付並結案</text></g></a></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 354 790" role="group" class="process-chart pc-small" aria-label="預訂、重選及門市交付 作業流程圖">
+    <title>預訂、重選及門市交付</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M79 53V77"/><polygon transform="translate(79 82)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M79 130V154"/><polygon transform="translate(79 159)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M79 207V231"/><polygon transform="translate(79 236)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M79 322V346"/><polygon transform="translate(79 351)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="338">有</text></g><g class="pc-edge across" data-pair="P04 B04">
+      <path d="M155 280H187"/><polygon transform="translate(192 280)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="272">滿額</text></g><g class="pc-edge loop" data-pair="B04 P03">
+      <path d="M324 280H337V184H151"/><polygon transform="translate(146 184)" points="0,0 8,-5 8,5"/>
+      <text x="259" y="179">返回 P03</text></g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M79 437V461"/><polygon transform="translate(79 466)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="453">足夠</text></g><g class="pc-edge across" data-pair="P05 B05">
+      <path d="M155 395H187"/><polygon transform="translate(192 395)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="387">不足</text></g><g class="pc-edge loop" data-pair="B05 P02">
+      <path d="M324 395H346V107H151"/><polygon transform="translate(146 107)" points="0,0 8,-5 8,5"/>
+      <text x="259" y="102">返回 P02</text></g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M79 514V538"/><polygon transform="translate(79 543)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P07 P08">
+      <path d="M79 591V615"/><polygon transform="translate(79 620)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P08 P09">
+      <path d="M79 706V730"/><polygon transform="translate(79 735)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="722">相符</text></g><g class="pc-edge across" data-pair="P08 B08">
+      <path d="M155 664H187"/><polygon transform="translate(192 664)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="656">不符</text></g><a href="#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 顧客 · 查看菜單" class="pc-node terminus">
+      <title>P01 · 顧客 · 查看菜單</title><g transform="translate(79 30)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 顧客</text><text y="12">查看菜單</text></g></a><a href="#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 顧客 · 輸入份數" class="pc-node task">
+      <title>P02 · 顧客 · 輸入份數</title><g transform="translate(79 107)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P02 · 顧客</text><text y="12">輸入份數</text></g></a><a href="#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 顧客 · 核對領餐時段" class="pc-node task">
+      <title>P03 · 顧客 · 核對領餐時段</title><g transform="translate(79 184)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P03 · 顧客</text><text y="12">核對領餐時段</text></g></a><a href="#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 訂單服務 · 時段有空位？" class="pc-node fork">
+      <title>P04 · 訂單服務 · 時段有空位？</title><g transform="translate(79 280)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P04 · 訂單服務</text><text y="12">時段有空位？</text></g></a><a href="#FL-01-node-B04" data-pick-node="B04" aria-label="B04 · 顧客 · 改選時間" class="pc-node exception">
+      <title>B04 · 顧客 · 改選時間</title><g transform="translate(259 280)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B04 · 顧客</text><text y="12">改選時間</text></g></a><a href="#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 訂單服務 · 餐量足夠？" class="pc-node fork">
+      <title>P05 · 訂單服務 · 餐量足夠？</title><g transform="translate(79 395)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P05 · 訂單服務</text><text y="12">餐量足夠？</text></g></a><a href="#FL-01-node-B05" data-pick-node="B05" aria-label="B05 · 顧客 · 調整餐點" class="pc-node exception">
+      <title>B05 · 顧客 · 調整餐點</title><g transform="translate(259 395)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B05 · 顧客</text><text y="12">調整餐點</text></g></a><a href="#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 訂單服務 · 發出取餐碼" class="pc-node task">
+      <title>P06 · 訂單服務 · 發出取餐碼</title><g transform="translate(79 491)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P06 · 訂單服務</text><text y="12">發出取餐碼</text></g></a><a href="#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 店員 · 核對到店" class="pc-node task">
+      <title>P07 · 店員 · 核對到店</title><g transform="translate(79 568)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P07 · 店員</text><text y="12">核對到店</text></g></a><a href="#FL-01-node-P08" data-pick-node="P08" aria-label="P08 · 店員 · 店別日期相符？" class="pc-node fork">
+      <title>P08 · 店員 · 店別日期相符？</title><g transform="translate(79 664)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P08 · 店員</text><text y="12">店別日期相符？</text></g></a><a href="#FL-01-node-B08" data-pick-node="B08" aria-label="B08 · 店員 · 拒絕交付" class="pc-node exception">
+      <title>B08 · 店員 · 拒絕交付</title><g transform="translate(259 664)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B08 · 店員</text><text y="12">拒絕交付</text></g></a><a href="#FL-01-node-P09" data-pick-node="P09" aria-label="P09 · 店員 · 交付並結案" class="pc-node terminus">
+      <title>P09 · 店員 · 交付並結案</title><g transform="translate(79 760)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P09 · 店員</text><text y="12">交付並結案</text></g></a></svg></figure>
+      <div class="pc-guide no-print">
+        <div class="row"><strong>路徑演練</strong><div class="actions"><button type="button" data-prev disabled>上一步</button><button type="button" data-restart>回起點</button></div></div>
+        <div class="pc-current" aria-live="polite"></div>
+        <div class="pc-path"><b>最近經過</b><output></output></div>
+        <p class="muted">點圖中的任一步可從該處開始。沿箭頭選擇下一步，只演練路徑，不更新驗收結果。</p>
+        <div class="pc-jumps"><b>選擇判斷點</b><a href="#FL-01-node-P04" data-pick-node="P04"><span>P04　時段有空位？</span><span>滿額 → 改選時間</span></a><a href="#FL-01-node-P05" data-pick-node="P05"><span>P05　餐量足夠？</span><span>不足 → 調整餐點</span></a><a href="#FL-01-node-P08" data-pick-node="P08"><span>P08　店別日期相符？</span><span>不符 → 拒絕交付</span></a></div>
+        <button type="button" data-ledger>逐步說明 ↓</button>
+      </div>
+    </div>
+    <section class="pc-ledger"><h3 tabindex="-1">逐步說明</h3><ol><li id="FL-01-node-P01" data-point="P01">
+      <h3><a href="#FL-01-node-P01" data-pick-node="P01">P01　查看菜單</a><small>顧客 · 開始</small></h3>
+      <p>載入當日門市餐量與可選時間。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-01">FR-01</a> <a class="id" href="acceptance.html#AC-01">AC-01</a>
+   <a class="id" href="api.html#API-01">API-01</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P02" data-follow="P02">下一步 → P02 輸入份數</a></div>
+    </li><li id="FL-01-node-P02" data-point="P02">
+      <h3><a href="#FL-01-node-P02" data-pick-node="P02">P02　輸入份數</a><small>顧客 · 處理</small></h3>
+      <p>只選仍有庫存的餐點，份數在 1 到 8 之間。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-01">FR-01</a> <a class="id" href="acceptance.html#AC-01">AC-01</a>
+   <a class="id" href="api.html#API-01">API-01</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P03" data-follow="P03">下一步 → P03 核對領餐時段</a></div>
+    </li><li id="FL-01-node-P03" data-point="P03">
+      <h3><a href="#FL-01-node-P03" data-pick-node="P03">P03　核對領餐時段</a><small>顧客 · 處理</small></h3>
+      <p>確認店別、日期、單價和預估取餐時間。變更時段不改餐點。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="acceptance.html#AC-02">AC-02</a>
+   <a class="id problem-link" href="api.html#API-02-SLOT_FULL">API-02 · SLOT_FULL</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P04" data-follow="P04">下一步 → P04 時段有空位？</a></div>
+    </li><li id="FL-01-node-P04" data-point="P04">
+      <h3><a href="#FL-01-node-P04" data-pick-node="P04">P04　時段有空位？</a><small>訂單服務 · 判斷</small></h3>
+      <p>在保留交易中核對所選時段可接單量。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="acceptance.html#AC-02">AC-02</a>
+   <a class="id problem-link" href="api.html#API-02-SLOT_FULL">API-02 · SLOT_FULL</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P05" data-follow="P05">有 → P05 餐量足夠？</a><a href="#FL-01-node-B04" data-follow="B04">滿額 → B04 改選時間</a></div>
+    </li><li id="FL-01-node-B04" data-point="B04">
+      <h3><a href="#FL-01-node-B04" data-pick-node="B04">B04　改選時間</a><small>顧客 · 返回</small></h3>
+      <p>回到時段清單，保留餐品和份數，換鍵提交。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="acceptance.html#AC-02">AC-02</a>
+   <a class="id problem-link" href="api.html#API-02-SLOT_FULL">API-02 · SLOT_FULL</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P03" data-follow="P03">返回 → P03 核對領餐時段</a></div>
+    </li><li id="FL-01-node-P05" data-point="P05">
+      <h3><a href="#FL-01-node-P05" data-pick-node="P05">P05　餐量足夠？</a><small>訂單服務 · 判斷</small></h3>
+      <p>競爭最後一份時只允許一人扣減。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="acceptance.html#AC-04">AC-04</a>
+   <a class="id problem-link" href="api.html#API-02-MEAL_SHORT">API-02 · MEAL_SHORT</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P06" data-follow="P06">足夠 → P06 發出取餐碼</a><a href="#FL-01-node-B05" data-follow="B05">不足 → B05 調整餐點</a></div>
+    </li><li id="FL-01-node-B05" data-point="B05">
+      <h3><a href="#FL-01-node-B05" data-pick-node="B05">B05　調整餐點</a><small>顧客 · 返回</small></h3>
+      <p>還原這筆交易占用的時段名額，重新選擇份數或餐點。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="acceptance.html#AC-04">AC-04</a>
+   <a class="id problem-link" href="api.html#API-02-MEAL_SHORT">API-02 · MEAL_SHORT</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P02" data-follow="P02">返回 → P02 輸入份數</a></div>
+    </li><li id="FL-01-node-P06" data-point="P06">
+      <h3><a href="#FL-01-node-P06" data-pick-node="P06">P06　發出取餐碼</a><small>訂單服務 · 處理</small></h3>
+      <p>儲存同一份預訂及代碼，同鍵重試只回放。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="acceptance.html#AC-03">AC-03</a> <a class="id" href="acceptance.html#AC-05">AC-05</a>
+   <a class="id" href="api.html#API-04">API-04</a> <a class="id" href="api.html#API-02">API-02</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P07" data-follow="P07">下一步 → P07 核對到店</a></div>
+    </li><li id="FL-01-node-P07" data-point="P07">
+      <h3><a href="#FL-01-node-P07" data-pick-node="P07">P07　核對到店</a><small>店員 · 處理</small></h3>
+      <p>記錄第一次到店時間。重掃不重設等待起點。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="acceptance.html#AC-06">AC-06</a>
+   <a class="id" href="api.html#API-03">API-03</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P08" data-follow="P08">下一步 → P08 店別日期相符？</a></div>
+    </li><li id="FL-01-node-P08" data-point="P08">
+      <h3><a href="#FL-01-node-P08" data-pick-node="P08">P08　店別日期相符？</a><small>店員 · 判斷</small></h3>
+      <p>比較發碼門市、當日日期和目前狀態。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-06">FR-06</a> <a class="id" href="acceptance.html#AC-07">AC-07</a>
+   <a class="id problem-link" href="api.html#API-03-WRONG_STORE">API-03 · WRONG_STORE</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P09" data-follow="P09">相符 → P09 交付並結案</a><a href="#FL-01-node-B08" data-follow="B08">不符 → B08 拒絕交付</a></div>
+    </li><li id="FL-01-node-B08" data-point="B08">
+      <h3><a href="#FL-01-node-B08" data-pick-node="B08">B08　拒絕交付</a><small>店員 · 結束</small></h3>
+      <p>保留原訂單，指引顧客確認正確門市與日期。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-06">FR-06</a> <a class="id" href="acceptance.html#AC-07">AC-07</a>
+   <a class="id problem-link" href="api.html#API-03-WRONG_STORE">API-03 · WRONG_STORE</a></div>
+      <div class="pc-out">這條路徑到此結束。</div>
+    </li><li id="FL-01-node-P09" data-point="P09">
+      <h3><a href="#FL-01-node-P09" data-pick-node="P09">P09　交付並結案</a><small>店員 · 結束</small></h3>
+      <p>重複交付不改首次完成時刻。只用有效資料計算準時率和等候中位數。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-07">FR-07</a> <a class="id" href="requirements.html#FR-08">FR-08</a> <a class="id" href="acceptance.html#AC-08">AC-08</a> <a class="id" href="acceptance.html#AC-09">AC-09</a> <a class="id" href="acceptance.html#AC-10">AC-10</a>
+   <a class="id" href="api.html#API-03">API-03</a> </div>
+      <div class="pc-out">這條路徑到此結束。</div>
+    </li></ol></section>
+  </div></div>
+      <div data-mode-panel="map" hidden class="simulation"><figure class="state-map">
+    <div class="diagram-scroll" role="region" aria-label="狀態圖"><svg class="diagram size-4 landscape" viewBox="0 0 709 174" role="group" aria-label="預訂、重選及門市交付，編號連到下方轉移規則"><a class="route" href="#FL-01-step-01" aria-label="01 · 選餐 → 待送出 · 挑選時段" data-route="0" data-active="true">
+      <title>01 · 選餐 → 待送出 · 挑選時段</title><path d="M121,35 L200,35"/>
+      <polygon points="205,35 196,40 196,30"/>
+      <g transform="translate(163.5,35)"><circle r="12"/><text text-anchor="middle" y="4">01</text></g></a><a class="route" href="#FL-01-step-02" aria-label="02 · 待送出 → 調整份數 · 餐量不足" data-route="1" data-active="false">
+      <title>02 · 待送出 → 調整份數 · 餐量不足</title><path d="M223.23,54.48 L109.04,116.65"/>
+      <polygon points="104.65,119.04 110.16,110.35 114.95,119.13"/>
+      <g transform="translate(163.5,87)"><circle r="12"/><text text-anchor="middle" y="4">02</text></g></a><a class="route" href="#FL-01-step-03" aria-label="03 · 調整份數 → 選餐 · 改選數量" data-route="2" data-active="false">
+      <title>03 · 調整份數 → 選餐 · 改選數量</title><path d="M68,119 L68,61"/>
+      <polygon points="68,56 73,65 63,65"/>
+      <g transform="translate(68,87)"><circle r="12"/><text text-anchor="middle" y="4">03</text></g></a><a class="route" href="#FL-01-step-04" aria-label="04 · 待送出 → 重選時段 · 時段額滿" data-route="3" data-active="false">
+      <title>04 · 待送出 → 重選時段 · 時段額滿</title><path d="M273,55 L273,113"/>
+      <polygon points="273,118 268,109 278,109"/>
+      <g transform="translate(273,87)"><circle r="12"/><text text-anchor="middle" y="4">04</text></g></a><a class="route" href="#FL-01-step-05" aria-label="05 · 重選時段 → 待送出 · 確認新時段" data-route="4" data-active="false">
+      <title>05 · 重選時段 → 待送出 · 確認新時段</title><path d="M245,119 L245,61"/>
+      <polygon points="245,56 250,65 240,65"/>
+      <g transform="translate(245,87)"><circle r="12"/><text text-anchor="middle" y="4">05</text></g></a><a class="route" href="#FL-01-step-06" aria-label="06 · 待送出 → 待取餐 · 建立成功" data-route="5" data-active="false">
+      <title>06 · 待送出 → 待取餐 · 建立成功</title><path d="M312,35 L391,35"/>
+      <polygon points="396,35 387,40 387,30"/>
+      <g transform="translate(354.5,35)"><circle r="12"/><text text-anchor="middle" y="4">06</text></g></a><a class="route" href="#FL-01-step-07" aria-label="07 · 待送出 → 待查回 · 回應中斷" data-route="6" data-active="false">
+      <title>07 · 待送出 → 待查回 · 回應中斷</title><path d="M294.77,54.48 L408.96,116.65"/>
+      <polygon points="413.35,119.04 403.05,119.13 407.84,110.35"/>
+      <g transform="translate(354.5,87)"><circle r="12"/><text text-anchor="middle" y="4">07</text></g></a><a class="route" href="#FL-01-step-08" aria-label="08 · 待查回 → 待取餐 · 同鍵查回" data-route="7" data-active="false">
+      <title>08 · 待查回 → 待取餐 · 同鍵查回</title><path d="M450,119 L450,61"/>
+      <polygon points="450,56 455,65 445,65"/>
+      <g transform="translate(450,87)"><circle r="12"/><text text-anchor="middle" y="4">08</text></g></a><a class="route" href="#FL-01-step-09" aria-label="09 · 待取餐 → 已到店 · 登記到店" data-route="8" data-active="false">
+      <title>09 · 待取餐 → 已到店 · 登記到店</title><path d="M503,35 L582,35"/>
+      <polygon points="587,35 578,40 578,30"/>
+      <g transform="translate(545.5,35)"><circle r="12"/><text text-anchor="middle" y="4">09</text></g></a><a class="route" href="#FL-01-step-10" aria-label="10 · 已到店 → 已交付 · 確認領餐" data-route="9" data-active="false">
+      <title>10 · 已到店 → 已交付 · 確認領餐</title><path d="M641,55 L641,113"/>
+      <polygon points="641,118 636,109 646,109"/>
+      <g transform="translate(641,87)"><circle r="12"/><text text-anchor="middle" y="4">10</text></g></a><g transform="translate(68,35)" class="vertex" data-state="選餐" data-active="true">
+      <title>選餐 起點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">選餐</text></g><g transform="translate(259,35)" class="vertex" data-state="待送出" data-active="false">
+      <title>待送出</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">待送出</text></g><g transform="translate(450,35)" class="vertex" data-state="待取餐" data-active="false">
+      <title>待取餐</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">待取餐</text></g><g transform="translate(641,35)" class="vertex" data-state="已到店" data-active="false">
+      <title>已到店</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">已到店</text></g><g transform="translate(68,139)" class="vertex" data-state="調整份數" data-active="false">
+      <title>調整份數</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">調整份數</text></g><g transform="translate(259,139)" class="vertex" data-state="重選時段" data-active="false">
+      <title>重選時段</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">重選時段</text></g><g transform="translate(450,139)" class="vertex" data-state="待查回" data-active="false">
+      <title>待查回</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">待查回</text></g><g transform="translate(641,139)" class="vertex terminal" data-state="已交付" data-active="false">
+      <title>已交付 終點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+      <rect x="-48" y="-15" width="96" height="30" rx="4"/>
+      <text text-anchor="middle" y="5">已交付</text></g></svg><svg class="diagram size-2 portrait" viewBox="0 0 298 418" role="group" aria-label="預訂、重選及門市交付，編號連到下方轉移規則"><a class="route" href="#FL-01-step-01" aria-label="01 · 選餐 → 待送出 · 挑選時段" data-route="0" data-active="true">
+      <title>01 · 選餐 → 待送出 · 挑選時段</title><path d="M59,49 L59,123"/>
+      <polygon points="59,128 54,119 64,119"/>
+      <g transform="translate(59,89)"><circle r="12"/><text text-anchor="middle" y="4">01</text></g></a><a class="route" href="#FL-01-step-02" aria-label="02 · 待送出 → 調整份數 · 餐量不足" data-route="1" data-active="false">
+      <title>02 · 待送出 → 調整份數 · 餐量不足</title><path d="M88.33,129.45 L204.68,51.88"/>
+      <polygon points="208.84,49.11 204.12,58.26 198.57,49.94"/>
+      <g transform="translate(149,89)"><circle r="12"/><text text-anchor="middle" y="4">02</text></g></a><a class="route" href="#FL-01-step-03" aria-label="03 · 調整份數 → 選餐 · 改選數量" data-route="2" data-active="false">
+      <title>03 · 調整份數 → 選餐 · 改選數量</title><path d="M186,29 L118,29"/>
+      <polygon points="113,29 122,24 122,34"/>
+      <g transform="translate(149,29)"><circle r="12"/><text text-anchor="middle" y="4">03</text></g></a><a class="route" href="#FL-01-step-04" aria-label="04 · 待送出 → 重選時段 · 時段額滿" data-route="3" data-active="false">
+      <title>04 · 待送出 → 重選時段 · 時段額滿</title><path d="M112,135 L180,135"/>
+      <polygon points="185,135 176,140 176,130"/>
+      <g transform="translate(149,135)"><circle r="12"/><text text-anchor="middle" y="4">04</text></g></a><a class="route" href="#FL-01-step-05" aria-label="05 · 重選時段 → 待送出 · 確認新時段" data-route="4" data-active="false">
+      <title>05 · 重選時段 → 待送出 · 確認新時段</title><path d="M186,163 L118,163"/>
+      <polygon points="113,163 122,158 122,168"/>
+      <g transform="translate(149,163)"><circle r="12"/><text text-anchor="middle" y="4">05</text></g></a><a class="route" href="#FL-01-step-06" aria-label="06 · 待送出 → 待取餐 · 建立成功" data-route="5" data-active="false">
+      <title>06 · 待送出 → 待取餐 · 建立成功</title><path d="M59,169 L59,243"/>
+      <polygon points="59,248 54,239 64,239"/>
+      <g transform="translate(59,209)"><circle r="12"/><text text-anchor="middle" y="4">06</text></g></a><a class="route" href="#FL-01-step-07" aria-label="07 · 待送出 → 待查回 · 回應中斷" data-route="6" data-active="false">
+      <title>07 · 待送出 → 待查回 · 回應中斷</title><path d="M88.33,168.55 L204.68,246.12"/>
+      <polygon points="208.84,248.89 198.57,248.06 204.12,239.74"/>
+      <g transform="translate(149,209)"><circle r="12"/><text text-anchor="middle" y="4">07</text></g></a><a class="route" href="#FL-01-step-08" aria-label="08 · 待查回 → 待取餐 · 同鍵查回" data-route="7" data-active="false">
+      <title>08 · 待查回 → 待取餐 · 同鍵查回</title><path d="M186,269 L118,269"/>
+      <polygon points="113,269 122,264 122,274"/>
+      <g transform="translate(149,269)"><circle r="12"/><text text-anchor="middle" y="4">08</text></g></a><a class="route" href="#FL-01-step-09" aria-label="09 · 待取餐 → 已到店 · 登記到店" data-route="8" data-active="false">
+      <title>09 · 待取餐 → 已到店 · 登記到店</title><path d="M59,289 L59,363"/>
+      <polygon points="59,368 54,359 64,359"/>
+      <g transform="translate(59,329)"><circle r="12"/><text text-anchor="middle" y="4">09</text></g></a><a class="route" href="#FL-01-step-10" aria-label="10 · 已到店 → 已交付 · 確認領餐" data-route="9" data-active="false">
+      <title>10 · 已到店 → 已交付 · 確認領餐</title><path d="M112,389 L180,389"/>
+      <polygon points="185,389 176,394 176,384"/>
+      <g transform="translate(149,389)"><circle r="12"/><text text-anchor="middle" y="4">10</text></g></a><g transform="translate(59,29)" class="vertex" data-state="選餐" data-active="true">
+      <title>選餐 起點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">選餐</text></g><g transform="translate(59,149)" class="vertex" data-state="待送出" data-active="false">
+      <title>待送出</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">待送出</text></g><g transform="translate(59,269)" class="vertex" data-state="待取餐" data-active="false">
+      <title>待取餐</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">待取餐</text></g><g transform="translate(59,389)" class="vertex" data-state="已到店" data-active="false">
+      <title>已到店</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">已到店</text></g><g transform="translate(239,29)" class="vertex" data-state="調整份數" data-active="false">
+      <title>調整份數</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">調整份數</text></g><g transform="translate(239,149)" class="vertex" data-state="重選時段" data-active="false">
+      <title>重選時段</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">重選時段</text></g><g transform="translate(239,269)" class="vertex" data-state="待查回" data-active="false">
+      <title>待查回</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">待查回</text></g><g transform="translate(239,389)" class="vertex terminal" data-state="已交付" data-active="false">
+      <title>已交付 終點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+      <rect x="-48" y="-15" width="96" height="30" rx="4"/>
+      <text text-anchor="middle" y="5">已交付</text></g></svg></div>
+    <figcaption><span><i class="filled"></i>目前狀態</span><span><i class="ring"></i>終點</span><span>點選編號查看規則</span><button type="button" class="no-print" data-zoom aria-pressed="false">放大圖表</button></figcaption></figure><div class="sim no-print">
+      <div class="row"><span class="meta">目前狀態</span><button type="button" data-reset>從頭開始</button></div>
+      <strong data-current>選餐</strong>
+      <div data-actions></div><div class="trail"><span class="meta">最近路徑</span><p data-trail role="status"></p></div></div></div>
+      <div data-mode-panel="sequence" hidden><figure class="timeline"><figcaption>確認前原時段額滿</figcaption>
+    <div class="actors" aria-hidden="true"><b>訊息 / 端點</b><div><strong>顧客</strong><strong>預訂頁</strong><strong>訂單服務</strong><strong>門市容量</strong></div><span>類型</span></div>
+    <ol><li class="msg call"><div class="msg-caption"><span class="num">01</span>
+      <span><span class="from-to">顧客 → 預訂頁 · </span>選 2 份、12:10</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M50 18H150"/><circle cx="50" cy="18" r="3.5"/>
+        <polygon points="150,18 141,12.5 141,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">02</span>
+      <span><span class="from-to">預訂頁 → 訂單服務 · </span>送出時段版本 7</span>
+      <a class="id" href="api.html#API-02">API-02</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H250"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="250,18 241,12.5 241,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">03</span>
+      <span><span class="from-to">訂單服務 → 門市容量 · </span>檢查餐量和時段</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H350"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="350,18 341,12.5 341,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg exception"><div class="msg-caption"><span class="num">04</span>
+      <span><span class="from-to">門市容量 → 訂單服務 · </span>時段額滿，未扣餐量</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M350 18H250"/><circle cx="350" cy="18" r="3.5"/>
+        <polygon points="250,18 259,12.5 259,23.5"/></svg>
+      <span class="message-type">例外</span></li><li class="msg exception"><div class="msg-caption"><span class="num">05</span>
+      <span><span class="from-to">訂單服務 → 預訂頁 · </span>409，保留餐品</span>
+      <a class="id problem-link" href="api.html#API-02-SLOT_FULL">API-02 · SLOT_FULL</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H150"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="150,18 159,12.5 159,23.5"/></svg>
+      <span class="message-type">例外</span></li><li class="msg call"><div class="msg-caption"><span class="num">06</span>
+      <span><span class="from-to">預訂頁 → 訂單服務 · </span>查可替代的時段</span>
+      <a class="id" href="api.html#API-01">API-01</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H250"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="250,18 241,12.5 241,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg reply"><div class="msg-caption"><span class="num">07</span>
+      <span><span class="from-to">預訂頁 → 顧客 · </span>請改選 12:20</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H50"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="50,18 59,12.5 59,23.5"/></svg>
+      <span class="message-type">回應</span></li><li class="msg call"><div class="msg-caption"><span class="num">08</span>
+      <span><span class="from-to">顧客 → 預訂頁 · </span>確認替代時段</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M50 18H150"/><circle cx="50" cy="18" r="3.5"/>
+        <polygon points="150,18 141,12.5 141,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">09</span>
+      <span><span class="from-to">預訂頁 → 訂單服務 · </span>新鍵送出</span>
+      <a class="id" href="api.html#API-02">API-02</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H250"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="250,18 241,12.5 241,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">10</span>
+      <span><span class="from-to">訂單服務 → 門市容量 · </span>保留 2 份和 1 單</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H350"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="350,18 341,12.5 341,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg reply"><div class="msg-caption"><span class="num">11</span>
+      <span><span class="from-to">訂單服務 → 預訂頁 · </span>201，顯示新時段與短碼</span>
+      <a class="id" href="api.html#API-02">API-02</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H150"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="150,18 159,12.5 159,23.5"/></svg>
+      <span class="message-type">回應</span></li></ol></figure></div>
+      <table class="transitions detailed"><caption>轉移規則　·　10 條</caption>
+    <thead><tr><th scope="col">#</th><th scope="col">來源</th><th scope="col">事件</th><th scope="col">到達</th>
+    <th scope="col">角色與前提</th><th scope="col">處理結果</th><th scope="col">對照</th></tr></thead>
+    <tbody><tr id="FL-01-step-01" data-edge data-active="true"><th scope="row" class="num">01</th>
+      <td>選餐</td><td>挑選時段</td><td>待送出</td><td class="guard"><strong>顧客</strong> 兩種容量皆可用</td>
+      <td class="effect">摘要列出餐品和領取時間。</td><td class="trace"><a class="id" href="api.html#API-01">API-01</a><a class="id" href="requirements.html#FR-01">FR-01</a></td></tr><tr id="FL-01-step-02" data-edge data-active="false"><th scope="row" class="num">02</th>
+      <td>待送出</td><td>餐量不足</td><td>調整份數</td><td class="guard"><strong>訂單服務</strong> 庫存版本已變</td>
+      <td class="effect">不占領餐名額。</td><td class="trace"><a class="id problem-link" href="api.html#API-02-MEAL_SHORT">API-02 · MEAL_SHORT</a><a class="id" href="requirements.html#FR-04">FR-04</a></td></tr><tr id="FL-01-step-03" data-edge data-active="false"><th scope="row" class="num">03</th>
+      <td>調整份數</td><td>改選數量</td><td>選餐</td><td class="guard"><strong>顧客</strong> 刷新剩餘份數</td>
+      <td class="effect">等待確認新數量。</td><td class="trace"><a class="id" href="api.html#API-01">API-01</a><a class="id" href="requirements.html#FR-01">FR-01</a></td></tr><tr id="FL-01-step-04" data-edge data-active="false"><th scope="row" class="num">04</th>
+      <td>待送出</td><td>時段額滿</td><td>重選時段</td><td class="guard"><strong>訂單服務</strong> 已無剩餘接單位</td>
+      <td class="effect">保留顧客所選品項。</td><td class="trace"><a class="id problem-link" href="api.html#API-02-SLOT_FULL">API-02 · SLOT_FULL</a><a class="id" href="requirements.html#FR-02">FR-02</a></td></tr><tr id="FL-01-step-05" data-edge data-active="false"><th scope="row" class="num">05</th>
+      <td>重選時段</td><td>確認新時段</td><td>待送出</td><td class="guard"><strong>顧客</strong> 替代時段仍可用</td>
+      <td class="effect">更新版本與預訂鍵。</td><td class="trace"><a class="id" href="api.html#API-01">API-01</a><a class="id" href="requirements.html#FR-02">FR-02</a></td></tr><tr id="FL-01-step-06" data-edge data-active="false"><th scope="row" class="num">06</th>
+      <td>待送出</td><td>建立成功</td><td>待取餐</td><td class="guard"><strong>訂單服務</strong> 雙容量同步扣抵</td>
+      <td class="effect">顯示 B12。</td><td class="trace"><a class="id" href="api.html#API-02">API-02</a><a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-04">FR-04</a></td></tr><tr id="FL-01-step-07" data-edge data-active="false"><th scope="row" class="num">07</th>
+      <td>待送出</td><td>回應中斷</td><td>待查回</td><td class="guard"><strong>訂單服務</strong> 結果不明</td>
+      <td class="effect">保留原鍵。</td><td class="trace"><a class="id" href="api.html#API-02">API-02</a><a class="id" href="requirements.html#FR-03">FR-03</a></td></tr><tr id="FL-01-step-08" data-edge data-active="false"><th scope="row" class="num">08</th>
+      <td>待查回</td><td>同鍵查回</td><td>待取餐</td><td class="guard"><strong>顧客</strong> 已存在預訂單</td>
+      <td class="effect">沿用原取餐碼。</td><td class="trace"><a class="id" href="api.html#API-02">API-02</a><a class="id" href="requirements.html#FR-03">FR-03</a></td></tr><tr id="FL-01-step-09" data-edge data-active="false"><th scope="row" class="num">09</th>
+      <td>待取餐</td><td>登記到店</td><td>已到店</td><td class="guard"><strong>門市</strong> 核對當日及門市</td>
+      <td class="effect">保留第一個到店時間。</td><td class="trace"><a class="id" href="api.html#API-03">API-03</a><a class="id" href="requirements.html#FR-05">FR-05</a></td></tr><tr id="FL-01-step-10" data-edge data-active="false"><th scope="row" class="num">10</th>
+      <td>已到店</td><td>確認領餐</td><td>已交付</td><td class="guard"><strong>門市</strong> 餐點與份數相符</td>
+      <td class="effect">寫入交付時間。</td><td class="trace"><a class="id" href="api.html#API-03">API-03</a><a class="id" href="requirements.html#FR-06">FR-06</a> <a class="id" href="requirements.html#FR-07">FR-07</a> <a class="id" href="requirements.html#FR-08">FR-08</a></td></tr></tbody></table></article>
+<footer class="tail row"><span class="meta">午日試辦小組 · 門市營運　·　午日 · 午餐預訂　v0.4.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

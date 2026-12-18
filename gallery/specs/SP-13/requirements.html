@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light" data-layout="SP-13">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>瓦時計 · 站點讀值匯入 · 功能需求</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>瓦時計 · 站點讀值匯入</strong><small>v0.1.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8" aria-current="page"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="3"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1"><span class="num">05</span>操作流程</a><a href="api.html" data-size="3"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="10"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="1"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-13">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-13</span><span class="crumb">瓦時計 · 站點讀值匯入</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:DATA-01" title="區間讀值的入庫字典">資料字典</a><a class="fast-link" href="workflows.html#FL-01-process">流程圖 ↗</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>功能需求</h1><p class="lead">按需求編號對照畫面、流程、端點與驗收。每條規則都可個別引用。</p></header>
+<section class="rule-book">
+    <div class="toolbar"><input type="search" aria-label="搜尋需求" placeholder="搜尋需求、理由、API 或驗收編號">
+    <select aria-label="優先順序"><option value="">所有優先順序</option><option>P0</option><option>P1</option><option>P2</option></select>
+    <span role="status" class="meta" data-total></span></div>
+    <div class="rule-head" aria-hidden="true"><span>編號 / 需求</span><span>行為、限制與決策依據</span><span>對應章節</span></div>
+    <article class="spec-rule" id="FR-01" data-priority="P0">
+    <div><a class="id" href="#FR-01">FR-01</a><span class="pill">P0</span><h2>區間身分</h2></div>
+    <div><p class="copy">站號為字串，不去掉前導零。來源帶時區後轉為 UTC，分鐘限 00、15、30、45，秒必須為 00。</p><p class="basis">依據　兩個不同時區輸入可能指向同一區間。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M-01">M-01</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:DATA-01">資料字典</a><a class="id" href="api.html#API-01">API-01</a>
+    <a class="id" href="acceptance.html#AC-01">AC-01</a><a class="id" href="acceptance.html#AC-02">AC-02</a></div></article><article class="spec-rule" id="FR-02" data-priority="P0">
+    <div><a class="id" href="#FR-02">FR-02</a><span class="pill">P0</span><h2>單位轉換</h2></div>
+    <div><p class="copy">以十進位數乘 1000 將 kWh 轉為 Wh。最多三位小數，不接受負數或四捨五入。</p><p class="basis">依據　避免讀值在重送時因浮點誤差改變。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M-01">M-01</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:DATA-01">資料字典</a><a class="id" href="api.html#API-01">API-01</a>
+    <a class="id" href="acceptance.html#AC-03">AC-03</a></div></article><article class="spec-rule" id="FR-03" data-priority="P0">
+    <div><a class="id" href="#FR-03">FR-03</a><span class="pill">P0</span><h2>零與缺報</h2></div>
+    <div><p class="copy">measured 要求非負整數，missing 要求明示 null。欄位未提供一律退回。</p><p class="basis">依據　零用量也必須納入有效區間數。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M-01">M-01</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:DATA-01">資料字典</a><a class="id" href="api.html#API-01">API-01</a>
+    <a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-09">AC-09</a></div></article><article class="spec-rule" id="FR-04" data-priority="P1">
+    <div><a class="id" href="#FR-04">FR-04</a><span class="pill">P1</span><h2>定位壞列</h2></div>
+    <div><p class="copy">同列可有多個代碼，最終只算一筆退回。依來源列號排序，不暴露其他站的原始資料。</p><p class="basis">依據　批次統計須能和來源行數相加。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M-02">M-02</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:DATA-01">資料字典</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-02">API-02</a><a class="id" href="api.html#API-03">API-03</a>
+    <a class="id" href="acceptance.html#AC-02">AC-02</a><a class="id" href="acceptance.html#AC-08">AC-08</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div></article><article class="spec-rule" id="FR-05" data-priority="P0">
+    <div><a class="id" href="#FR-05">FR-05</a><span class="pill">P0</span><h2>批次重放</h2></div>
+    <div><p class="copy">批次鍵相同且內容一致回放既有報告。同鍵不同內容拒絕整批。</p><p class="basis">依據　重送不能消耗第二次配額或寫入。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M-02">M-02</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-05">AC-05</a><a class="id" href="acceptance.html#AC-06">AC-06</a></div></article><article class="spec-rule" id="FR-06" data-priority="P0">
+    <div><a class="id" href="#FR-06">FR-06</a><span class="pill">P0</span><h2>區間去重</h2></div>
+    <div><p class="copy">同鍵同值標為已見，不重寫。相同區間不同值則隔離該列。</p><p class="basis">依據　裝置補傳可能與先前資料衝突。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M-02">M-02</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:DATA-01">資料字典</a><a class="id" href="api.html#API-02">API-02</a><a class="id" href="api.html#API-03">API-03</a>
+    <a class="id" href="acceptance.html#AC-07">AC-07</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div></article><article class="spec-rule" id="FR-07" data-priority="P1">
+    <div><a class="id" href="#FR-07">FR-07</a><span class="pill">P1</span><h2>僅補錯列</h2></div>
+    <div><p class="copy">修正未入庫列時帶原批號和原列號，建立新批次，不修改舊報告。</p><p class="basis">依據　保留可稽核的前後關係。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M-03">M-03</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-02">API-02</a><a class="id" href="api.html#API-03">API-03</a>
+    <a class="id" href="acceptance.html#AC-08">AC-08</a></div></article><article class="spec-rule" id="FR-08" data-priority="P0">
+    <div><a class="id" href="#FR-08">FR-08</a><span class="pill">P0</span><h2>總量守恆</h2></div>
+    <div><p class="copy">各列互斥歸類為新寫入、重複、退回。總 Wh 只加總新寫入的 measured，用量全缺時顯示無有效用量。</p><p class="basis">依據　避免缺報被當成零排入比較。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M-03">M-03</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:DATA-01">資料字典</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-03">API-03</a>
+    <a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-09">AC-09</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div></article><p class="empty" hidden>沒有符合的需求。<button type="button" data-reset-filter>清除篩選</button></p>
+  </section>
+<footer class="tail row"><span class="meta">資料品質小組　·　瓦時計 · 站點讀值匯入　v0.1.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

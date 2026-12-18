@@ -1,0 +1,969 @@
+{
+  "schemaVersion": 1,
+  "id": "nightshift",
+  "version": "0.1.0",
+  "layout": "SP-14",
+  "title": "夜航 · 報表佇列值班",
+  "summary": "月底匯出排隊時間變長。值班員須辨別真的積壓、觀測中斷與單一作業失敗，並在不重複寄送報表的前提下交接。",
+  "phase": "review",
+  "theme": "dark",
+  "example": true,
+  "owner": "報表可靠度組",
+  "audience": [
+    "報表平台一線值班員",
+    "支援主管、服務負責人"
+  ],
+  "goals": [
+    "找出受影響的佇列、期間和作業類型。",
+    "所有人工處置均能回查單一作業與處置紀錄。"
+  ],
+  "exclusions": [
+    "直接修改任務資料庫、批次重送、額外寄發電子郵件"
+  ],
+  "questions": [
+    "維護時段是否算入季度目標？本案先不排除。"
+  ],
+  "architecture": [
+    {
+      "title": "觀測彙總",
+      "detail": "每 30 秒更新區域快照。最近 28 日目標只計算有完整五分鐘觀察窗的正式作業。"
+    },
+    {
+      "title": "作業協調器",
+      "detail": "依任務狀態判斷是否可重排，舊作業與新嘗試共用同一個業務代號。"
+    },
+    {
+      "title": "值班日誌",
+      "detail": "保存取樣時間、值班人、處置鍵與交接說明，不保存報表內容或收件資料。"
+    }
+  ],
+  "entities": [
+    {
+      "title": "oldestSec",
+      "detail": "當前待處理作業的最長等待秒數。無工作為 0，無有效觀測為 null。"
+    },
+    {
+      "title": "jobId / attempt",
+      "detail": "重新排程沿用工作號，只增加嘗試次數，不增加正式工作總數。"
+    },
+    {
+      "title": "eligible / missed",
+      "detail": "分母為觀察期內到達判定時刻的正式作業。分子為超過 300 秒仍未提供成品的作業。"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M-01",
+      "title": "定義儀表與門檻",
+      "status": "active"
+    },
+    {
+      "id": "M-02",
+      "title": "允許單筆處置",
+      "status": "planned"
+    },
+    {
+      "id": "M-03",
+      "title": "完成交接演練",
+      "status": "planned"
+    }
+  ],
+  "screens": [
+    {
+      "id": "UI-01",
+      "title": "營運概覽",
+      "detail": "分開顯示資料更新時間、排隊長度與服務目標。",
+      "regions": [
+        "區域樣本",
+        "積壓趨勢",
+        "剩餘預算",
+        "缺報狀態"
+      ]
+    },
+    {
+      "id": "UI-02",
+      "title": "單筆處置",
+      "detail": "從影響範圍進入一份作業，只能確認授權內的操作。",
+      "regions": [
+        "任務狀態",
+        "重排確認",
+        "交接日誌",
+        "結案核對"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "FL-01",
+      "title": "辨識積壓與單筆復原",
+      "diagram": [
+        [
+          "缺樣",
+          "觀測",
+          "積壓"
+        ],
+        [
+          null,
+          "升級",
+          "處置中"
+        ],
+        [
+          null,
+          "待核對",
+          "恢復"
+        ]
+      ],
+      "steps": [
+        {
+          "from": "觀測",
+          "event": "過期",
+          "to": "缺樣",
+          "actor": "值班員",
+          "guard": "延遲超過 90 秒",
+          "effect": "停止操作。",
+          "requirements": [
+            "FR-01",
+            "FR-04"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "缺樣",
+          "event": "樣本恢復",
+          "to": "觀測",
+          "actor": "值班員",
+          "guard": "快照有效",
+          "effect": "重置累計。",
+          "requirements": [
+            "FR-01"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "觀測",
+          "event": "三次超時",
+          "to": "積壓",
+          "actor": "彙總器",
+          "guard": "連續等待大於 180 秒",
+          "effect": "打開影響清單。",
+          "requirements": [
+            "FR-02",
+            "FR-03"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "積壓",
+          "event": "提交重排",
+          "to": "處置中",
+          "actor": "值班員",
+          "guard": "單筆符合資格",
+          "effect": "鎖定原編號。",
+          "requirements": [
+            "FR-05",
+            "FR-06"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "處置中",
+          "event": "已交付",
+          "to": "待核對",
+          "actor": "協調器",
+          "guard": "發現既有成品",
+          "effect": "停止重送。",
+          "requirements": [
+            "FR-05"
+          ],
+          "api": "API-02",
+          "error": "OUTPUT_EXISTS"
+        },
+        {
+          "from": "處置中",
+          "event": "重排成功",
+          "to": "待核對",
+          "actor": "協調器",
+          "guard": "增加一次嘗試",
+          "effect": "追蹤原編號。",
+          "requirements": [
+            "FR-06"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "積壓",
+          "event": "跨區",
+          "to": "升級",
+          "actor": "值班員",
+          "guard": "兩區皆有影響",
+          "effect": "附上處置紀錄。",
+          "requirements": [
+            "FR-07"
+          ],
+          "api": "API-03"
+        },
+        {
+          "from": "待核對",
+          "event": "未改善",
+          "to": "升級",
+          "actor": "值班員",
+          "guard": "持續十分鐘",
+          "effect": "交給第二線。",
+          "requirements": [
+            "FR-07"
+          ],
+          "api": "API-03"
+        },
+        {
+          "from": "待核對",
+          "event": "穩定",
+          "to": "恢復",
+          "actor": "主管",
+          "guard": "五筆穩定且無重送",
+          "effect": "完成結案。",
+          "requirements": [
+            "FR-08"
+          ],
+          "api": "API-01"
+        }
+      ],
+      "sequence": {
+        "title": "作業狀態在確認前改變",
+        "actors": [
+          "值班台",
+          "觀測彙總",
+          "協調器",
+          "日誌"
+        ],
+        "messages": [
+          {
+            "from": "值班台",
+            "to": "觀測彙總",
+            "label": "取北區快照",
+            "kind": "call",
+            "api": "API-01"
+          },
+          {
+            "from": "觀測彙總",
+            "to": "值班台",
+            "label": "三輪超過 180 秒",
+            "kind": "reply",
+            "api": "API-01"
+          },
+          {
+            "from": "值班台",
+            "to": "協調器",
+            "label": "請求重排 J9",
+            "kind": "call",
+            "api": "API-02"
+          },
+          {
+            "from": "協調器",
+            "to": "日誌",
+            "label": "查閱先前處置和輸出索引",
+            "kind": "call"
+          },
+          {
+            "from": "日誌",
+            "to": "協調器",
+            "label": "已完成交付",
+            "kind": "reply"
+          },
+          {
+            "from": "協調器",
+            "to": "值班台",
+            "label": "禁止再次排入",
+            "kind": "exception",
+            "api": "API-02",
+            "error": "OUTPUT_EXISTS"
+          },
+          {
+            "from": "值班台",
+            "to": "日誌",
+            "label": "以 J9 查處置歷史",
+            "kind": "call",
+            "api": "API-03"
+          },
+          {
+            "from": "日誌",
+            "to": "值班台",
+            "label": "核對交付時間及處置號",
+            "kind": "reply",
+            "api": "API-03"
+          },
+          {
+            "from": "值班台",
+            "to": "觀測彙總",
+            "label": "繼續取樣",
+            "kind": "call",
+            "api": "API-01"
+          },
+          {
+            "from": "觀測彙總",
+            "to": "值班台",
+            "label": "連續五輪低於 60 秒",
+            "kind": "reply",
+            "api": "API-01"
+          }
+        ]
+      },
+      "process": [
+        {
+          "id": "P01",
+          "actor": "值班員",
+          "title": "選擇區域",
+          "detail": "比較機房範圍、取樣時間與待處理數量。",
+          "refs": [
+            "AC-01",
+            "AC-09"
+          ]
+        },
+        {
+          "id": "P02",
+          "actor": "觀測彙總",
+          "title": "樣本有效？",
+          "detail": "快照超過 90 秒不進入處置。",
+          "refs": [
+            "AC-01",
+            "AC-04"
+          ],
+          "branch": {
+            "id": "B02",
+            "actor": "值班員",
+            "title": "查觀測中斷",
+            "detail": "保留最後時間，先恢復取樣，再重新檢查。",
+            "pass": "有效",
+            "fail": "過期",
+            "refs": [
+              "AC-01"
+            ],
+            "returnTo": "P01"
+          }
+        },
+        {
+          "id": "P03",
+          "actor": "值班員",
+          "title": "圈定影響",
+          "detail": "檢查連續三輪積壓，核對成熟作業的錯誤預算。",
+          "refs": [
+            "AC-02",
+            "AC-03"
+          ]
+        },
+        {
+          "id": "P04",
+          "actor": "值班員",
+          "title": "單區可處理？",
+          "detail": "跨區、未能確定範圍或長時間未改善即升級。",
+          "refs": [
+            "AC-09"
+          ],
+          "branch": {
+            "id": "B04",
+            "actor": "主管",
+            "title": "接收交接",
+            "detail": "保存區域、起始時間與停止理由。",
+            "pass": "單區",
+            "fail": "跨區",
+            "refs": [
+              "AC-09"
+            ]
+          }
+        },
+        {
+          "id": "P05",
+          "actor": "協調器",
+          "title": "可以重排？",
+          "detail": "比對嘗試次數、失敗狀態與輸出。",
+          "refs": [
+            "AC-05",
+            "AC-07"
+          ],
+          "branch": {
+            "id": "B05",
+            "actor": "值班員",
+            "title": "停止重送",
+            "detail": "已有輸出先查日誌，達上限則升級。",
+            "pass": "可重排",
+            "fail": "禁止",
+            "refs": [
+              "AC-05",
+              "AC-07"
+            ]
+          }
+        },
+        {
+          "id": "P06",
+          "actor": "值班員",
+          "title": "查回處置",
+          "detail": "只重排一份，核對處置號和原業務號。",
+          "refs": [
+            "AC-06",
+            "AC-08"
+          ]
+        },
+        {
+          "id": "P07",
+          "actor": "值班員",
+          "title": "連續穩定？",
+          "detail": "五輪都小於 60 秒才可結案。",
+          "refs": [
+            "AC-10"
+          ],
+          "branch": {
+            "id": "B07",
+            "actor": "值班員",
+            "title": "繼續取樣",
+            "detail": "重算連續性。十分鐘無改善即升級。",
+            "pass": "穩定",
+            "fail": "未達",
+            "refs": [
+              "AC-09",
+              "AC-10"
+            ],
+            "returnTo": "P03"
+          }
+        },
+        {
+          "id": "P08",
+          "actor": "主管",
+          "title": "核對後結案",
+          "detail": "記下原工作號、交付次數與恢復樣本時間。",
+          "refs": [
+            "AC-08",
+            "AC-10"
+          ]
+        }
+      ]
+    }
+  ],
+  "api": [
+    {
+      "id": "API-01",
+      "title": "區域佇列快照",
+      "method": "GET",
+      "path": "/regions/{region}/queue",
+      "contract": {
+        "auth": "bearer",
+        "access": "當班與支援主管。",
+        "retry": "只更新目前區域。過期資料不可驅動處置。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "region",
+            "type": "string",
+            "required": true,
+            "rule": "區域識別碼。",
+            "in": "path",
+            "example": "north"
+          }
+        ],
+        "returns": [
+          {
+            "name": "sampledAt",
+            "type": "string",
+            "required": true,
+            "rule": "取樣時刻。",
+            "example": "2026-06-18T02:03:00Z"
+          },
+          {
+            "name": "oldestSec",
+            "type": "integer",
+            "required": true,
+            "rule": "無有效樣本為 null。",
+            "example": 196,
+            "min": 0,
+            "nullable": true
+          },
+          {
+            "name": "eligible",
+            "type": "integer",
+            "required": true,
+            "rule": "成熟正式作業數。",
+            "example": 20000,
+            "min": 0
+          },
+          {
+            "name": "missed",
+            "type": "integer",
+            "required": true,
+            "rule": "未在 300 秒內完成的筆數。",
+            "example": 73,
+            "min": 0
+          }
+        ],
+        "failures": [
+          {
+            "status": 404,
+            "code": "REGION_GONE",
+            "when": "區域不存在",
+            "recover": "回到區域選單。"
+          },
+          {
+            "status": 503,
+            "code": "METRICS_OFFLINE",
+            "when": "未能取樣",
+            "recover": "顯示最後時間並停止處置。"
+          }
+        ],
+        "requirements": [
+          "FR-01",
+          "FR-02",
+          "FR-03",
+          "FR-04",
+          "FR-08"
+        ]
+      }
+    },
+    {
+      "id": "API-02",
+      "title": "重排單一失敗作業",
+      "method": "POST",
+      "path": "/reports/{jobId}/requeue",
+      "contract": {
+        "auth": "bearer",
+        "access": "當區值班員。",
+        "retry": "同鍵讀回原處置，任何結果不明先查日誌。",
+        "status": 202,
+        "parameters": [
+          {
+            "name": "jobId",
+            "type": "string",
+            "required": true,
+            "rule": "原工作號。",
+            "in": "path",
+            "example": "J9"
+          },
+          {
+            "name": "Idempotency-Key",
+            "type": "string",
+            "required": true,
+            "rule": "同一個操作與相同內容沿用原鍵，更動資料後換新鍵。",
+            "in": "header",
+            "example": "J9-try2"
+          },
+          {
+            "name": "attempt",
+            "type": "integer",
+            "required": true,
+            "rule": "最後已知次數。",
+            "in": "body",
+            "example": 1,
+            "min": 1,
+            "max": 3
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "required": true,
+            "rule": "原失敗類型。",
+            "in": "body",
+            "example": "worker_lost"
+          }
+        ],
+        "returns": [
+          {
+            "name": "actionId",
+            "type": "string",
+            "required": true,
+            "rule": "這次處置。",
+            "example": "A73"
+          },
+          {
+            "name": "attempt",
+            "type": "integer",
+            "required": true,
+            "rule": "新嘗試次數。",
+            "example": 2,
+            "min": 2,
+            "max": 3
+          }
+        ],
+        "failures": [
+          {
+            "status": 409,
+            "code": "OUTPUT_EXISTS",
+            "when": "已有輸出或交付",
+            "recover": "停止並回查日誌。"
+          },
+          {
+            "status": 409,
+            "code": "RETRY_LIMIT",
+            "when": "次數達上限",
+            "recover": "交由服務負責人。"
+          },
+          {
+            "status": 409,
+            "code": "NOT_FAILED",
+            "when": "工作執行中或已取消",
+            "recover": "刷新清單，不重排。"
+          },
+          {
+            "status": 403,
+            "code": "OFF_SHIFT",
+            "when": "不在當班名單",
+            "recover": "只讀檢視。"
+          }
+        ],
+        "requirements": [
+          "FR-05",
+          "FR-06"
+        ]
+      }
+    },
+    {
+      "id": "API-03",
+      "title": "讀回作業處置",
+      "method": "GET",
+      "path": "/reports/{jobId}/actions",
+      "contract": {
+        "auth": "bearer",
+        "access": "當班員與服務負責人。",
+        "retry": "唯讀，只重查同一工作。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "jobId",
+            "type": "string",
+            "required": true,
+            "rule": "用於交接。",
+            "in": "path",
+            "example": "J9"
+          }
+        ],
+        "returns": [
+          {
+            "name": "entries",
+            "type": "array",
+            "required": true,
+            "rule": "依發生時間排列。",
+            "fields": [
+              {
+                "name": "actionId",
+                "type": "string",
+                "required": true,
+                "rule": "處置號。",
+                "example": "A73"
+              },
+              {
+                "name": "reason",
+                "type": "string",
+                "required": true,
+                "rule": "失敗分類。",
+                "example": "worker_lost"
+              },
+              {
+                "name": "at",
+                "type": "string",
+                "required": true,
+                "rule": "處理時間。",
+                "example": "2026-06-18T02:03:12Z"
+              }
+            ]
+          },
+          {
+            "name": "delivered",
+            "type": "boolean",
+            "required": true,
+            "rule": "是否已完成交付。",
+            "example": false
+          }
+        ],
+        "failures": [
+          {
+            "status": 404,
+            "code": "JOB_UNKNOWN",
+            "when": "原作業不可讀",
+            "recover": "不透露收件人或檔名。"
+          },
+          {
+            "status": 503,
+            "code": "LOG_BUSY",
+            "when": "目前讀不到日誌",
+            "recover": "暫停重排，交班註明結果不明。"
+          }
+        ],
+        "requirements": [
+          "FR-06",
+          "FR-07",
+          "FR-08"
+        ]
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FR-01",
+      "title": "辨認樣本",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 1,
+      "milestone": "M-01",
+      "rule": "每 30 秒讀取，快照距目前超過 90 秒即標記過期。切區域丟棄先前回應。",
+      "basis": "觀測中斷時不應改動正常工作。"
+    },
+    {
+      "id": "FR-02",
+      "title": "確認積壓",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 2,
+      "milestone": "M-01",
+      "rule": "同一區域連續三個有效樣本最老等待超過 180 秒才提示積壓，期間遇缺報重新計數。",
+      "basis": "單次尖峰不夠支持人工處置。"
+    },
+    {
+      "id": "FR-03",
+      "title": "計算目標",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 3,
+      "milestone": "M-01",
+      "rule": "28 天內 99.5% 的合格報表要在 300 秒內就緒。依原工作號去重，剔除測試和使用者主動取消。",
+      "basis": "重排不能放大分母。"
+    },
+    {
+      "id": "FR-04",
+      "title": "分母缺失",
+      "priority": "P1",
+      "screen": "UI-01",
+      "region": 4,
+      "milestone": "M-01",
+      "rule": "分母為 0 時顯示無樣本，不顯示 100%。狀態未知和正常零佇列分開。",
+      "basis": "無資料無法證明可靠度。"
+    },
+    {
+      "id": "FR-05",
+      "title": "單筆資格",
+      "priority": "P0",
+      "screen": "UI-02",
+      "region": 1,
+      "milestone": "M-02",
+      "rule": "僅當工作已失敗、嘗試不足 3 次、沒有輸出且未交付才能重排。處理中或已交付一律禁止。",
+      "basis": "重排可能導致重複寄送。"
+    },
+    {
+      "id": "FR-06",
+      "title": "保留身分",
+      "priority": "P0",
+      "screen": "UI-02",
+      "region": 2,
+      "milestone": "M-02",
+      "rule": "值班員核對原號與失敗類型後才能以同鍵要求一次新嘗試。結果不明時先查處置紀錄。",
+      "basis": "不得因本機逾時重建一份報表。"
+    },
+    {
+      "id": "FR-07",
+      "title": "升級範圍",
+      "priority": "P1",
+      "screen": "UI-02",
+      "region": 3,
+      "milestone": "M-03",
+      "rule": "跨區積壓或連續十分鐘沒有改善交給服務負責人。交班紀錄列時間、區域、影響及停止理由。",
+      "basis": "下一位值班者要知道哪些處置已試過。"
+    },
+    {
+      "id": "FR-08",
+      "title": "恢復條件",
+      "priority": "P0",
+      "screen": "UI-02",
+      "region": 4,
+      "milestone": "M-03",
+      "rule": "同一區域連續五個有效樣本最老等待低於 60 秒，且已核對沒有重複交付，才允許記為已恢復。",
+      "basis": "清掉一項失敗工作不足以關閉事件。"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC-01",
+      "requirements": [
+        "FR-01",
+        "FR-04"
+      ],
+      "given": "現在 10:03:00，樣本來自 10:01:29。",
+      "when": "打開區域概覽。",
+      "then": "標記過期，等待顯示破折號，不提供重排。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-02",
+      "requirements": [
+        "FR-02"
+      ],
+      "given": "依序取得 181、182、180、181、182、183 秒。",
+      "when": "逐筆刷新。",
+      "then": "180 中斷連續性，僅最後一筆首次觸發積壓提示。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-03",
+      "requirements": [
+        "FR-03"
+      ],
+      "given": "合格工作 20000 筆，未達標 73 筆。",
+      "when": "計算剩餘錯誤預算。",
+      "then": "可容許 100 筆，剩 27 筆，達成率 99.635%。",
+      "api": "API-01",
+      "quality": {
+        "metric": "五分鐘就緒率",
+        "procedure": "對成熟的正式 jobId 去重後計算 1 − missed / eligible，無分母不計。",
+        "target": "滾動 28 天至少 99.5%。"
+      }
+    },
+    {
+      "id": "AC-04",
+      "requirements": [
+        "FR-03",
+        "FR-04"
+      ],
+      "given": "只有取消和測試作業。",
+      "when": "開啟本期目標。",
+      "then": "顯示無樣本，百分比和預算無值。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-05",
+      "requirements": [
+        "FR-05"
+      ],
+      "given": "J9 已交付，瀏覽器仍顯示失敗。",
+      "when": "提交重排。",
+      "then": "回覆 409，清除重排鍵並重讀處置紀錄。",
+      "api": "API-02",
+      "error": "OUTPUT_EXISTS"
+    },
+    {
+      "id": "AC-06",
+      "requirements": [
+        "FR-05",
+        "FR-06"
+      ],
+      "given": "J9 第一次失敗，沒有輸出且未交付。",
+      "when": "確認後同鍵重送。",
+      "then": "J9 嘗試次數為 2，同一處置號，不新增原始作業。",
+      "api": "API-02"
+    },
+    {
+      "id": "AC-07",
+      "requirements": [
+        "FR-05"
+      ],
+      "given": "同一工作已嘗試三次。",
+      "when": "再要求重排。",
+      "then": "服務拒絕，顯示升級指引。",
+      "api": "API-02",
+      "error": "RETRY_LIMIT"
+    },
+    {
+      "id": "AC-08",
+      "requirements": [
+        "FR-06",
+        "FR-07"
+      ],
+      "given": "送出後連線中斷。",
+      "when": "查詢原工作處置歷史。",
+      "then": "找到 A73 就停止重送。日誌無檔案內容或收件人。",
+      "api": "API-03"
+    },
+    {
+      "id": "AC-09",
+      "requirements": [
+        "FR-07"
+      ],
+      "given": "北區和南區都達積壓門檻。",
+      "when": "建立交接說明。",
+      "then": "標出兩區、第一個異常時間、處置號與未再重排的原因。",
+      "api": "API-03"
+    },
+    {
+      "id": "AC-10",
+      "requirements": [
+        "FR-08"
+      ],
+      "given": "恢復樣本為 59、58、60、59、58、55、54、52，且無重複交付。",
+      "when": "檢查每一筆是否可結案。",
+      "then": "60 重新起算，只在第八筆顯示符合恢復條件。",
+      "api": "API-01",
+      "quality": {
+        "metric": "恢復防誤判",
+        "procedure": "固定同一區域，按 30 秒順序放入八個樣本。",
+        "target": "第 8 個樣本前不得結案。"
+      }
+    }
+  ],
+  "changes": [
+    {
+      "version": "0.1.0",
+      "note": "首份審閱稿。保留待決議的範圍與量測條件，所有驗收項目待執行。"
+    }
+  ],
+  "writing": [
+    {
+      "id": "SLO-01",
+      "type": "playbook",
+      "title": "報表超過五分鐘未就緒",
+      "intent": "先判斷監控資料是否可信。預算足夠不表示可以重排任何工作，單筆仍須符合處置資格。",
+      "refs": [
+        "AC-01",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-09",
+        "AC-10"
+      ],
+      "owner": "當區值班員，跨區異常由服務負責人統籌",
+      "signal": "成熟正式報表在 300 秒內就緒的比例，以 jobId 去重。",
+      "window": "滾動 28 天，排除主動取消、測試及觀察不足五分鐘的作業",
+      "target": 99.5,
+      "total": 20000,
+      "bad": 73,
+      "steps": [
+        {
+          "check": "確認時間",
+          "evidence": "快照延遲與最新成功取樣時間。",
+          "act": "先比較兩個機房的取樣時鐘。",
+          "stop": "超過 90 秒，停止重排並檢查觀測鏈。",
+          "refs": [
+            "AC-01",
+            "AC-04"
+          ]
+        },
+        {
+          "check": "劃定影響",
+          "evidence": "連續三個有效樣本，最老等待均超過 180 秒。",
+          "act": "記下第一筆異常與地區。",
+          "stop": "跨區直接升級，勿逐筆重送。",
+          "refs": [
+            "AC-02",
+            "AC-09"
+          ]
+        },
+        {
+          "check": "重排一份",
+          "evidence": "狀態失敗、嘗試小於三次、無成品且未交付。",
+          "act": "寫下原工作號與操作鍵，只發一次。",
+          "stop": "已交付或已達上限時立即停止。",
+          "refs": [
+            "AC-05",
+            "AC-06",
+            "AC-07"
+          ]
+        },
+        {
+          "check": "確認恢復",
+          "evidence": "對照處置日誌與最近五個有效樣本。",
+          "act": "確認次數加一、交付不重複、等待持續下降。",
+          "stop": "結果不明先查日誌，不能改用另一把鍵。",
+          "refs": [
+            "AC-08",
+            "AC-10"
+          ]
+        }
+      ],
+      "escalation": "影響跨區或十分鐘未緩解，提供區域、取樣窗、受影響工作數、已作處置及停止原因。",
+      "resolve": "五次連續有效讀值均低於 60 秒，無重複交付，交接人已確認日誌。"
+    }
+  ]
+}

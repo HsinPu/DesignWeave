@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light" data-layout="SP-08">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>晴空 · 表單文字規範 · 操作流程</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>晴空 · 表單文字規範</strong><small>v0.4.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="4"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1" aria-current="page"><span class="num">05</span>操作流程</a><a href="api.html" data-size="3"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="10"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="4"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-08">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-08</span><span class="crumb">晴空 · 表單文字規範</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:DATA-01" title="表單輸入與地址寫入契約">資料字典</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>操作流程</h1><p class="lead">流程圖看決策與退回路徑，狀態圖演練事件，時序圖追蹤服務呼叫。</p></header>
+<article class="panel flow-board" data-flow id="FL-01"><div class="row">
+      <div class="inline"><span class="id">FL-01</span><h2>欄位修正、版本衝突與保存</h2></div><div class="switch no-print" role="group" aria-label="切換圖表">
+      <button type="button" data-mode="process" aria-pressed="true" id="FL-01-process">流程圖</button><button type="button" data-mode="map" aria-pressed="false" id="FL-01-map">狀態圖</button><button type="button" data-mode="sequence" aria-pressed="false" id="FL-01-sequence">時序圖</button></div></div>
+      <div data-mode-panel="process"><div data-procedure class="process">
+    <div class="pc-board"><figure>
+      <figcaption><b>10 個節點</b><span>◇ 判斷</span><span>┄ 返回</span>
+      <button type="button" data-svg class="no-print">下載 SVG</button></figcaption>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 545 612" role="group" class="process-chart pc-wide" aria-label="欄位修正、版本衝突與保存 作業流程圖">
+    <title>欄位修正、版本衝突與保存</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M134 53V73"/><polygon transform="translate(134 78)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M134 126V146"/><polygon transform="translate(134 151)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M134 237V257"/><polygon transform="translate(134 262)" points="0,0 -5,-8 5,-8"/>
+      <text x="143" y="253">正確</text></g><g class="pc-edge across" data-pair="P03 B03">
+      <path d="M253 195H310"/><polygon transform="translate(315 195)" points="0,0 -8,-5 -8,5"/>
+      <text x="284" y="187">有誤</text></g><g class="pc-edge loop" data-pair="B03 P02">
+      <path d="M515 195H528V108.5H240"/><polygon transform="translate(235 108.5)" points="0,0 8,-5 8,5"/>
+      </g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M134 310V330"/><polygon transform="translate(134 335)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M134 421V441"/><polygon transform="translate(134 446)" points="0,0 -5,-8 5,-8"/>
+      <text x="143" y="437">相同</text></g><g class="pc-edge across" data-pair="P05 B05">
+      <path d="M253 379H310"/><polygon transform="translate(315 379)" points="0,0 -8,-5 -8,5"/>
+      <text x="284" y="371">衝突</text></g><g class="pc-edge loop" data-pair="B05 P02">
+      <path d="M515 379H537V97.5H240"/><polygon transform="translate(235 97.5)" points="0,0 8,-5 8,5"/>
+      <text x="416" y="92.5">返回 P02</text></g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M134 532V552"/><polygon transform="translate(134 557)" points="0,0 -5,-8 5,-8"/>
+      <text x="143" y="548">成功</text></g><g class="pc-edge across" data-pair="P06 B06">
+      <path d="M253 490H310"/><polygon transform="translate(315 490)" points="0,0 -8,-5 -8,5"/>
+      <text x="284" y="482">不明</text></g><a href="#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 填表人 · 開啟收件資料" class="pc-node terminus">
+      <title>P01 · 填表人 · 開啟收件資料</title><g transform="translate(134 30)"><rect x="-99" y="-23" width="198" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 填表人</text><text y="12">開啟收件資料</text></g></a><a href="#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 填表人 · 編輯地址" class="pc-node task">
+      <title>P02 · 填表人 · 編輯地址</title><g transform="translate(134 103)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P02 · 填表人</text><text y="12">編輯地址</text></g></a><a href="#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 表單 · 格式正確？" class="pc-node fork">
+      <title>P03 · 表單 · 格式正確？</title><g transform="translate(134 195)"><path d="M0 -42 L119 0 0 42 -119 0Z"/>
+      <text y="-6" class="pc-meta">P03 · 表單</text><text y="12">格式正確？</text></g></a><a href="#FL-01-node-B03" data-pick-node="B03" aria-label="B03 · 填表人 · 依序修正" class="pc-node exception">
+      <title>B03 · 填表人 · 依序修正</title><g transform="translate(416 195)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B03 · 填表人</text><text y="12">依序修正</text></g></a><a href="#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 表單 · 提交當前版本" class="pc-node task">
+      <title>P04 · 表單 · 提交當前版本</title><g transform="translate(134 287)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P04 · 表單</text><text y="12">提交當前版本</text></g></a><a href="#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 地址服務 · 版本相同？" class="pc-node fork">
+      <title>P05 · 地址服務 · 版本相同？</title><g transform="translate(134 379)"><path d="M0 -42 L119 0 0 42 -119 0Z"/>
+      <text y="-6" class="pc-meta">P05 · 地址服務</text><text y="12">版本相同？</text></g></a><a href="#FL-01-node-B05" data-pick-node="B05" aria-label="B05 · 填表人 · 比較兩版地址" class="pc-node exception">
+      <title>B05 · 填表人 · 比較兩版地址</title><g transform="translate(416 379)"><rect x="-99" y="-23" width="198" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B05 · 填表人</text><text y="12">比較兩版地址</text></g></a><a href="#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 表單 · 有成功回覆？" class="pc-node fork">
+      <title>P06 · 表單 · 有成功回覆？</title><g transform="translate(134 490)"><path d="M0 -42 L119 0 0 42 -119 0Z"/>
+      <text y="-6" class="pc-meta">P06 · 表單</text><text y="12">有成功回覆？</text></g></a><a href="#FL-01-node-B06" data-pick-node="B06" aria-label="B06 · 填表人 · 保留草稿重讀" class="pc-node exception">
+      <title>B06 · 填表人 · 保留草稿重讀</title><g transform="translate(416 490)"><rect x="-99" y="-23" width="198" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B06 · 填表人</text><text y="12">保留草稿重讀</text></g></a><a href="#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 表單 · 宣告一次成功" class="pc-node terminus">
+      <title>P07 · 表單 · 宣告一次成功</title><g transform="translate(134 582)"><rect x="-99" y="-23" width="198" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P07 · 表單</text><text y="12">宣告一次成功</text></g></a></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 354 636" role="group" class="process-chart pc-small" aria-label="欄位修正、版本衝突與保存 作業流程圖">
+    <title>欄位修正、版本衝突與保存</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M79 53V77"/><polygon transform="translate(79 82)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M79 130V154"/><polygon transform="translate(79 159)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M79 245V269"/><polygon transform="translate(79 274)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="261">正確</text></g><g class="pc-edge across" data-pair="P03 B03">
+      <path d="M155 203H187"/><polygon transform="translate(192 203)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="195">有誤</text></g><g class="pc-edge loop" data-pair="B03 P02">
+      <path d="M324 203H337V112.5H151"/><polygon transform="translate(146 112.5)" points="0,0 8,-5 8,5"/>
+      </g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M79 322V346"/><polygon transform="translate(79 351)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M79 437V461"/><polygon transform="translate(79 466)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="453">相同</text></g><g class="pc-edge across" data-pair="P05 B05">
+      <path d="M155 395H187"/><polygon transform="translate(192 395)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="387">衝突</text></g><g class="pc-edge loop" data-pair="B05 P02">
+      <path d="M324 395H346V101.5H151"/><polygon transform="translate(146 101.5)" points="0,0 8,-5 8,5"/>
+      <text x="259" y="96.5">返回 P02</text></g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M79 552V576"/><polygon transform="translate(79 581)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="568">成功</text></g><g class="pc-edge across" data-pair="P06 B06">
+      <path d="M155 510H187"/><polygon transform="translate(192 510)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="502">不明</text></g><a href="#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 填表人 · 開啟收件資料" class="pc-node terminus">
+      <title>P01 · 填表人 · 開啟收件資料</title><g transform="translate(79 30)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 填表人</text><text y="12">開啟收件資料</text></g></a><a href="#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 填表人 · 編輯地址" class="pc-node task">
+      <title>P02 · 填表人 · 編輯地址</title><g transform="translate(79 107)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P02 · 填表人</text><text y="12">編輯地址</text></g></a><a href="#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 表單 · 格式正確？" class="pc-node fork">
+      <title>P03 · 表單 · 格式正確？</title><g transform="translate(79 203)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P03 · 表單</text><text y="12">格式正確？</text></g></a><a href="#FL-01-node-B03" data-pick-node="B03" aria-label="B03 · 填表人 · 依序修正" class="pc-node exception">
+      <title>B03 · 填表人 · 依序修正</title><g transform="translate(259 203)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B03 · 填表人</text><text y="12">依序修正</text></g></a><a href="#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 表單 · 提交當前版本" class="pc-node task">
+      <title>P04 · 表單 · 提交當前版本</title><g transform="translate(79 299)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P04 · 表單</text><text y="12">提交當前版本</text></g></a><a href="#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 地址服務 · 版本相同？" class="pc-node fork">
+      <title>P05 · 地址服務 · 版本相同？</title><g transform="translate(79 395)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P05 · 地址服務</text><text y="12">版本相同？</text></g></a><a href="#FL-01-node-B05" data-pick-node="B05" aria-label="B05 · 填表人 · 比較兩版地址" class="pc-node exception">
+      <title>B05 · 填表人 · 比較兩版地址</title><g transform="translate(259 395)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B05 · 填表人</text><text y="12">比較兩版地址</text></g></a><a href="#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 表單 · 有成功回覆？" class="pc-node fork">
+      <title>P06 · 表單 · 有成功回覆？</title><g transform="translate(79 510)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P06 · 表單</text><text y="12">有成功回覆？</text></g></a><a href="#FL-01-node-B06" data-pick-node="B06" aria-label="B06 · 填表人 · 保留草稿重讀" class="pc-node exception">
+      <title>B06 · 填表人 · 保留草稿重讀</title><g transform="translate(259 510)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B06 · 填表人</text><text y="12">保留草稿重讀</text></g></a><a href="#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 表單 · 宣告一次成功" class="pc-node terminus">
+      <title>P07 · 表單 · 宣告一次成功</title><g transform="translate(79 606)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P07 · 表單</text><text y="12">宣告一次成功</text></g></a></svg></figure>
+      <div class="pc-guide no-print">
+        <div class="row"><strong>路徑演練</strong><div class="actions"><button type="button" data-prev disabled>上一步</button><button type="button" data-restart>回起點</button></div></div>
+        <div class="pc-current" aria-live="polite"></div>
+        <div class="pc-path"><b>最近經過</b><output></output></div>
+        <p class="muted">點圖中的任一步可從該處開始。沿箭頭選擇下一步，只演練路徑，不更新驗收結果。</p>
+        <div class="pc-jumps"><b>選擇判斷點</b><a href="#FL-01-node-P03" data-pick-node="P03"><span>P03　格式正確？</span><span>有誤 → 依序修正</span></a><a href="#FL-01-node-P05" data-pick-node="P05"><span>P05　版本相同？</span><span>衝突 → 比較兩版地址</span></a><a href="#FL-01-node-P06" data-pick-node="P06"><span>P06　有成功回覆？</span><span>不明 → 保留草稿重讀</span></a></div>
+        <button type="button" data-ledger>逐步說明 ↓</button>
+      </div>
+    </div>
+    <section class="pc-ledger"><h3 tabindex="-1">逐步說明</h3><ol><li id="FL-01-node-P01" data-point="P01">
+      <h3><a href="#FL-01-node-P01" data-pick-node="P01">P01　開啟收件資料</a><small>填表人 · 開始</small></h3>
+      <p>讀取已存版本與地區清單，欄名常駐。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-01">FR-01</a> <a class="id" href="requirements.html#FR-07">FR-07</a> <a class="id" href="acceptance.html#AC-01">AC-01</a> <a class="id" href="acceptance.html#AC-08">AC-08</a>
+   <a class="id" href="api.html#API-03">API-03</a> <a class="id" href="api.html#API-02">API-02</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P02" data-follow="P02">下一步 → P02 編輯地址</a></div>
+    </li><li id="FL-01-node-P02" data-point="P02">
+      <h3><a href="#FL-01-node-P02" data-pick-node="P02">P02　編輯地址</a><small>填表人 · 處理</small></h3>
+      <p>地址去除首尾空白後以 Unicode 碼點計數，區號保留前導零。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="acceptance.html#AC-02">AC-02</a> <a class="id" href="acceptance.html#AC-04">AC-04</a> <a class="id" href="acceptance.html#AC-05">AC-05</a>
+   <a class="id problem-link" href="api.html#API-01-POSTAL_FORMAT">API-01 · POSTAL_FORMAT</a> <a class="id" href="api.html#API-01">API-01</a> <a class="id problem-link" href="api.html#API-01-ADDRESS_LENGTH">API-01 · ADDRESS_LENGTH</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P03" data-follow="P03">下一步 → P03 格式正確？</a></div>
+    </li><li id="FL-01-node-P03" data-point="P03">
+      <h3><a href="#FL-01-node-P03" data-pick-node="P03">P03　格式正確？</a><small>表單 · 判斷</small></h3>
+      <p>地區、郵遞區號、地址行須同時合法。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="acceptance.html#AC-02">AC-02</a> <a class="id" href="acceptance.html#AC-05">AC-05</a> <a class="id" href="acceptance.html#AC-06">AC-06</a>
+   <a class="id problem-link" href="api.html#API-01-POSTAL_FORMAT">API-01 · POSTAL_FORMAT</a> <a class="id problem-link" href="api.html#API-01-ADDRESS_LENGTH">API-01 · ADDRESS_LENGTH</a> </div>
+      <div class="pc-out"><a href="#FL-01-node-P04" data-follow="P04">正確 → P04 提交當前版本</a><a href="#FL-01-node-B03" data-follow="B03">有誤 → B03 依序修正</a></div>
+    </li><li id="FL-01-node-B03" data-point="B03">
+      <h3><a href="#FL-01-node-B03" data-pick-node="B03">B03　依序修正</a><small>填表人 · 返回</small></h3>
+      <p>摘要依畫面順序列出欄位名與修正方式，不重複顯示輸入值。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="requirements.html#FR-08">FR-08</a> <a class="id" href="acceptance.html#AC-06">AC-06</a> <a class="id" href="acceptance.html#AC-09">AC-09</a>
+    <a class="id" href="api.html#API-01">API-01</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P02" data-follow="P02">返回 → P02 編輯地址</a></div>
+    </li><li id="FL-01-node-P04" data-point="P04">
+      <h3><a href="#FL-01-node-P04" data-pick-node="P04">P04　提交當前版本</a><small>表單 · 處理</small></h3>
+      <p>等待時不宣告成功。保留本次草稿和讀取的版號。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-06">FR-06</a> <a class="id" href="requirements.html#FR-07">FR-07</a> <a class="id" href="acceptance.html#AC-03">AC-03</a> <a class="id" href="acceptance.html#AC-07">AC-07</a> <a class="id" href="acceptance.html#AC-10">AC-10</a>
+   <a class="id" href="api.html#API-01">API-01</a> <a class="id problem-link" href="api.html#API-01-ADDRESS_CHANGED">API-01 · ADDRESS_CHANGED</a> <a class="id problem-link" href="api.html#API-01-WRITE_PAUSED">API-01 · WRITE_PAUSED</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P05" data-follow="P05">下一步 → P05 版本相同？</a></div>
+    </li><li id="FL-01-node-P05" data-point="P05">
+      <h3><a href="#FL-01-node-P05" data-pick-node="P05">P05　版本相同？</a><small>地址服務 · 判斷</small></h3>
+      <p>比較服務端版本，較新的資料不能被舊分頁直接覆寫。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-06">FR-06</a> <a class="id" href="acceptance.html#AC-07">AC-07</a>
+   <a class="id problem-link" href="api.html#API-01-ADDRESS_CHANGED">API-01 · ADDRESS_CHANGED</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P06" data-follow="P06">相同 → P06 有成功回覆？</a><a href="#FL-01-node-B05" data-follow="B05">衝突 → B05 比較兩版地址</a></div>
+    </li><li id="FL-01-node-B05" data-point="B05">
+      <h3><a href="#FL-01-node-B05" data-pick-node="B05">B05　比較兩版地址</a><small>填表人 · 返回</small></h3>
+      <p>對照差異，重新取回版本及確認資料後再送出。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-06">FR-06</a> <a class="id" href="acceptance.html#AC-07">AC-07</a>
+   <a class="id problem-link" href="api.html#API-01-ADDRESS_CHANGED">API-01 · ADDRESS_CHANGED</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P02" data-follow="P02">返回 → P02 編輯地址</a></div>
+    </li><li id="FL-01-node-P06" data-point="P06">
+      <h3><a href="#FL-01-node-P06" data-pick-node="P06">P06　有成功回覆？</a><small>表單 · 判斷</small></h3>
+      <p>只用服務確認或重讀結果判斷是否寫入。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-07">FR-07</a> <a class="id" href="acceptance.html#AC-03">AC-03</a> <a class="id" href="acceptance.html#AC-08">AC-08</a>
+   <a class="id" href="api.html#API-01">API-01</a> <a class="id" href="api.html#API-02">API-02</a></div>
+      <div class="pc-out"><a href="#FL-01-node-P07" data-follow="P07">成功 → P07 宣告一次成功</a><a href="#FL-01-node-B06" data-follow="B06">不明 → B06 保留草稿重讀</a></div>
+    </li><li id="FL-01-node-B06" data-point="B06">
+      <h3><a href="#FL-01-node-B06" data-pick-node="B06">B06　保留草稿重讀</a><small>填表人 · 結束</small></h3>
+      <p>服務暫停時明示未確認，恢復後比較內容與版本，不自動重送。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-07">FR-07</a> <a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="acceptance.html#AC-08">AC-08</a> <a class="id" href="acceptance.html#AC-10">AC-10</a>
+   <a class="id" href="api.html#API-02">API-02</a> <a class="id problem-link" href="api.html#API-01-WRITE_PAUSED">API-01 · WRITE_PAUSED</a></div>
+      <div class="pc-out">這條路徑到此結束。</div>
+    </li><li id="FL-01-node-P07" data-point="P07">
+      <h3><a href="#FL-01-node-P07" data-pick-node="P07">P07　宣告一次成功</a><small>表單 · 結束</small></h3>
+      <p>焦點留在儲存按鈕，狀態與診斷紀錄都不含地址值。</p><div class="pc-refs"><a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-08">FR-08</a> <a class="id" href="acceptance.html#AC-03">AC-03</a> <a class="id" href="acceptance.html#AC-09">AC-09</a>
+   <a class="id" href="api.html#API-01">API-01</a></div>
+      <div class="pc-out">這條路徑到此結束。</div>
+    </li></ol></section>
+  </div></div>
+      <div data-mode-panel="map" hidden class="simulation"><figure class="state-map">
+    <div class="diagram-scroll" role="region" aria-label="狀態圖"><svg class="diagram size-3 landscape" viewBox="0 0 596 174" role="group" aria-label="欄位修正、版本衝突與保存，編號連到下方轉移規則"><a class="route" href="#FL-01-step-01" aria-label="01 · 編輯中 → 待修正 · 未通過驗證" data-route="0" data-active="true">
+      <title>01 · 編輯中 → 待修正 · 未通過驗證</title><path d="M82,55 L82,113"/>
+      <polygon points="82,118 77,109 87,109"/>
+      <g transform="translate(82,87)"><circle r="12"/><text text-anchor="middle" y="4">01</text></g></a><a class="route" href="#FL-01-step-02" aria-label="02 · 待修正 → 編輯中 · 修正輸入" data-route="1" data-active="false">
+      <title>02 · 待修正 → 編輯中 · 修正輸入</title><path d="M54,119 L54,61"/>
+      <polygon points="54,56 59,65 49,65"/>
+      <g transform="translate(54,87)"><circle r="12"/><text text-anchor="middle" y="4">02</text></g></a><a class="route" href="#FL-01-step-03" aria-label="03 · 編輯中 → 儲存中 · 送出資料" data-route="2" data-active="true">
+      <title>03 · 編輯中 → 儲存中 · 送出資料</title><path d="M121,35 L239,35"/>
+      <polygon points="244,35 235,40 235,30"/>
+      <g transform="translate(183,35)"><circle r="12"/><text text-anchor="middle" y="4">03</text></g></a><a class="route" href="#FL-01-step-04" aria-label="04 · 儲存中 → 待修正 · 欄位不符" data-route="3" data-active="false">
+      <title>04 · 儲存中 → 待修正 · 欄位不符</title><path d="M255.07,54.41 L116.4,117.12"/>
+      <polygon points="111.84,119.18 117.98,110.91 122.1,120.02"/>
+      <g transform="translate(183,87)"><circle r="12"/><text text-anchor="middle" y="4">04</text></g></a><a class="route" href="#FL-01-step-05" aria-label="05 · 儲存中 → 已儲存 · 儲存成功" data-route="4" data-active="false">
+      <title>05 · 儲存中 → 已儲存 · 儲存成功</title><path d="M351,35 L469,35"/>
+      <polygon points="474,35 465,40 465,30"/>
+      <g transform="translate(413,35)"><circle r="12"/><text text-anchor="middle" y="4">05</text></g></a><a class="route" href="#FL-01-step-06" aria-label="06 · 儲存中 → 保留草稿 · 連線中斷" data-route="5" data-active="false">
+      <title>06 · 儲存中 → 保留草稿 · 連線中斷</title><path d="M298,55 L298,113"/>
+      <polygon points="298,118 293,109 303,109"/>
+      <g transform="translate(298,87)"><circle r="12"/><text text-anchor="middle" y="4">06</text></g></a><a class="route" href="#FL-01-step-07" aria-label="07 · 儲存中 → 版本對照 · 版本過期" data-route="6" data-active="false">
+      <title>07 · 儲存中 → 版本對照 · 版本過期</title><path d="M350.91,39.72 L522.08,117.12"/>
+      <polygon points="526.63,119.18 516.37,120.02 520.49,110.91"/>
+      <g transform="translate(420.21,71.05)"><circle r="12"/><text text-anchor="middle" y="4">07</text></g></a><a class="route" href="#FL-01-step-08" aria-label="08 · 保留草稿 → 版本對照 · 重讀最新" data-route="7" data-active="false">
+      <title>08 · 保留草稿 → 版本對照 · 重讀最新</title><path d="M351,139 L469,139"/>
+      <polygon points="474,139 465,144 465,134"/>
+      <g transform="translate(413,139)"><circle r="12"/><text text-anchor="middle" y="4">08</text></g></a><a class="route" href="#FL-01-step-09" aria-label="09 · 版本對照 → 已儲存 · 內容已相符" data-route="8" data-active="false">
+      <title>09 · 版本對照 → 已儲存 · 內容已相符</title><path d="M528,119 L528,61"/>
+      <polygon points="528,56 533,65 523,65"/>
+      <g transform="translate(528,87)"><circle r="12"/><text text-anchor="middle" y="4">09</text></g></a><a class="route" href="#FL-01-step-10" aria-label="10 · 版本對照 → 儲存中 · 確認再存" data-route="9" data-active="false">
+      <title>10 · 版本對照 → 儲存中 · 確認再存</title><path d="M475.09,134.28 L303.92,56.88"/>
+      <polygon points="299.37,54.82 309.63,53.98 305.51,63.09"/>
+      <g transform="translate(405.79,102.95)"><circle r="12"/><text text-anchor="middle" y="4">10</text></g></a><g transform="translate(68,35)" class="vertex" data-state="編輯中" data-active="true">
+      <title>編輯中 起點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">編輯中</text></g><g transform="translate(298,35)" class="vertex" data-state="儲存中" data-active="false">
+      <title>儲存中</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">儲存中</text></g><g transform="translate(528,35)" class="vertex terminal" data-state="已儲存" data-active="false">
+      <title>已儲存 終點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+      <rect x="-48" y="-15" width="96" height="30" rx="4"/>
+      <text text-anchor="middle" y="5">已儲存</text></g><g transform="translate(68,139)" class="vertex" data-state="待修正" data-active="false">
+      <title>待修正</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">待修正</text></g><g transform="translate(298,139)" class="vertex" data-state="保留草稿" data-active="false">
+      <title>保留草稿</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">保留草稿</text></g><g transform="translate(528,139)" class="vertex" data-state="版本對照" data-active="false">
+      <title>版本對照</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">版本對照</text></g></svg><svg class="diagram size-2 portrait" viewBox="0 0 298 298" role="group" aria-label="欄位修正、版本衝突與保存，編號連到下方轉移規則"><a class="route" href="#FL-01-step-01" aria-label="01 · 編輯中 → 待修正 · 未通過驗證" data-route="0" data-active="true">
+      <title>01 · 編輯中 → 待修正 · 未通過驗證</title><path d="M112,15 L180,15"/>
+      <polygon points="185,15 176,20 176,10"/>
+      <g transform="translate(149,15)"><circle r="12"/><text text-anchor="middle" y="4">01</text></g></a><a class="route" href="#FL-01-step-02" aria-label="02 · 待修正 → 編輯中 · 修正輸入" data-route="1" data-active="false">
+      <title>02 · 待修正 → 編輯中 · 修正輸入</title><path d="M186,43 L118,43"/>
+      <polygon points="113,43 122,38 122,48"/>
+      <g transform="translate(149,43)"><circle r="12"/><text text-anchor="middle" y="4">02</text></g></a><a class="route" href="#FL-01-step-03" aria-label="03 · 編輯中 → 儲存中 · 送出資料" data-route="2" data-active="true">
+      <title>03 · 編輯中 → 儲存中 · 送出資料</title><path d="M59,49 L59,123"/>
+      <polygon points="59,128 54,119 64,119"/>
+      <g transform="translate(59,89)"><circle r="12"/><text text-anchor="middle" y="4">03</text></g></a><a class="route" href="#FL-01-step-04" aria-label="04 · 儲存中 → 待修正 · 欄位不符" data-route="3" data-active="false">
+      <title>04 · 儲存中 → 待修正 · 欄位不符</title><path d="M88.33,129.45 L204.68,51.88"/>
+      <polygon points="208.84,49.11 204.12,58.26 198.57,49.94"/>
+      <g transform="translate(149,89)"><circle r="12"/><text text-anchor="middle" y="4">04</text></g></a><a class="route" href="#FL-01-step-05" aria-label="05 · 儲存中 → 已儲存 · 儲存成功" data-route="4" data-active="false">
+      <title>05 · 儲存中 → 已儲存 · 儲存成功</title><path d="M59,169 L59,243"/>
+      <polygon points="59,248 54,239 64,239"/>
+      <g transform="translate(59,209)"><circle r="12"/><text text-anchor="middle" y="4">05</text></g></a><a class="route" href="#FL-01-step-06" aria-label="06 · 儲存中 → 保留草稿 · 連線中斷" data-route="5" data-active="false">
+      <title>06 · 儲存中 → 保留草稿 · 連線中斷</title><path d="M112,149 L180,149"/>
+      <polygon points="185,149 176,154 176,144"/>
+      <g transform="translate(149,149)"><circle r="12"/><text text-anchor="middle" y="4">06</text></g></a><a class="route" href="#FL-01-step-07" aria-label="07 · 儲存中 → 版本對照 · 版本過期" data-route="6" data-active="false">
+      <title>07 · 儲存中 → 版本對照 · 版本過期</title><path d="M111.83,163.19 L236.22,246.12"/>
+      <polygon points="240.38,248.89 230.12,248.06 235.67,239.74"/>
+      <g transform="translate(158.71,194.44)"><circle r="12"/><text text-anchor="middle" y="4">07</text></g></a><a class="route" href="#FL-01-step-08" aria-label="08 · 保留草稿 → 版本對照 · 重讀最新" data-route="7" data-active="false">
+      <title>08 · 保留草稿 → 版本對照 · 重讀最新</title><path d="M239,169 L239,243"/>
+      <polygon points="239,248 234,239 244,239"/>
+      <g transform="translate(239,209)"><circle r="12"/><text text-anchor="middle" y="4">08</text></g></a><a class="route" href="#FL-01-step-09" aria-label="09 · 版本對照 → 已儲存 · 內容已相符" data-route="8" data-active="false">
+      <title>09 · 版本對照 → 已儲存 · 內容已相符</title><path d="M186,269 L118,269"/>
+      <polygon points="113,269 122,264 122,274"/>
+      <g transform="translate(149,269)"><circle r="12"/><text text-anchor="middle" y="4">09</text></g></a><a class="route" href="#FL-01-step-10" aria-label="10 · 版本對照 → 儲存中 · 確認再存" data-route="9" data-active="false">
+      <title>10 · 版本對照 → 儲存中 · 確認再存</title><path d="M186.17,254.81 L61.78,171.88"/>
+      <polygon points="57.62,169.11 67.88,169.94 62.33,178.26"/>
+      <g transform="translate(139.29,223.56)"><circle r="12"/><text text-anchor="middle" y="4">10</text></g></a><g transform="translate(59,29)" class="vertex" data-state="編輯中" data-active="true">
+      <title>編輯中 起點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">編輯中</text></g><g transform="translate(59,149)" class="vertex" data-state="儲存中" data-active="false">
+      <title>儲存中</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">儲存中</text></g><g transform="translate(59,269)" class="vertex terminal" data-state="已儲存" data-active="false">
+      <title>已儲存 終點</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+      <rect x="-48" y="-15" width="96" height="30" rx="4"/>
+      <text text-anchor="middle" y="5">已儲存</text></g><g transform="translate(239,29)" class="vertex" data-state="待修正" data-active="false">
+      <title>待修正</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">待修正</text></g><g transform="translate(239,149)" class="vertex" data-state="保留草稿" data-active="false">
+      <title>保留草稿</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">保留草稿</text></g><g transform="translate(239,269)" class="vertex" data-state="版本對照" data-active="false">
+      <title>版本對照</title><rect x="-52" y="-19" width="104" height="38" rx="7"/>
+
+      <text text-anchor="middle" y="5">版本對照</text></g></svg></div>
+    <figcaption><span><i class="filled"></i>目前狀態</span><span><i class="ring"></i>終點</span><span>點選編號查看規則</span><button type="button" class="no-print" data-zoom aria-pressed="false">放大圖表</button></figcaption></figure><div class="sim no-print">
+      <div class="row"><span class="meta">目前狀態</span><button type="button" data-reset>從頭開始</button></div>
+      <strong data-current>編輯中</strong>
+      <div data-actions></div><div class="trail"><span class="meta">最近路徑</span><p data-trail role="status"></p></div></div></div>
+      <div data-mode-panel="sequence" hidden><figure class="timeline"><figcaption>另一分頁已先寫入</figcaption>
+    <div class="actors" aria-hidden="true"><b>訊息 / 端點</b><div><strong>填表人</strong><strong>地址表單</strong><strong>地址服務</strong><strong>地址簿</strong></div><span>類型</span></div>
+    <ol><li class="msg call"><div class="msg-caption"><span class="num">01</span>
+      <span><span class="from-to">填表人 → 地址表單 · </span>確認本次輸入</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M50 18H150"/><circle cx="50" cy="18" r="3.5"/>
+        <polygon points="150,18 141,12.5 141,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">02</span>
+      <span><span class="from-to">地址表單 → 地址服務 · </span>提交第 4 版</span>
+      <a class="id" href="api.html#API-01">API-01</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H250"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="250,18 241,12.5 241,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">03</span>
+      <span><span class="from-to">地址服務 → 地址簿 · </span>比對帳號和版次</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H350"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="350,18 341,12.5 341,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg exception"><div class="msg-caption"><span class="num">04</span>
+      <span><span class="from-to">地址簿 → 地址服務 · </span>第 5 版已存在</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M350 18H250"/><circle cx="350" cy="18" r="3.5"/>
+        <polygon points="250,18 259,12.5 259,23.5"/></svg>
+      <span class="message-type">例外</span></li><li class="msg exception"><div class="msg-caption"><span class="num">05</span>
+      <span><span class="from-to">地址服務 → 地址表單 · </span>409，不更新地址</span>
+      <a class="id problem-link" href="api.html#API-01-ADDRESS_CHANGED">API-01 · ADDRESS_CHANGED</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H150"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="150,18 159,12.5 159,23.5"/></svg>
+      <span class="message-type">例外</span></li><li class="msg call"><div class="msg-caption"><span class="num">06</span>
+      <span><span class="from-to">地址表單 → 地址服務 · </span>讀回目前已儲存的值</span>
+      <a class="id" href="api.html#API-02">API-02</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H250"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="250,18 241,12.5 241,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg reply"><div class="msg-caption"><span class="num">07</span>
+      <span><span class="from-to">地址服務 → 地址表單 · </span>最新版本和欄位</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H150"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="150,18 159,12.5 159,23.5"/></svg>
+      <span class="message-type">回應</span></li><li class="msg reply"><div class="msg-caption"><span class="num">08</span>
+      <span><span class="from-to">地址表單 → 填表人 · </span>呈現差異，等待確認</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H50"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="50,18 59,12.5 59,23.5"/></svg>
+      <span class="message-type">回應</span></li><li class="msg call"><div class="msg-caption"><span class="num">09</span>
+      <span><span class="from-to">填表人 → 地址表單 · </span>明確選取保留的內容</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M50 18H150"/><circle cx="50" cy="18" r="3.5"/>
+        <polygon points="150,18 141,12.5 141,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">10</span>
+      <span><span class="from-to">地址表單 → 地址服務 · </span>以第 5 版重新提交</span>
+      <a class="id" href="api.html#API-01">API-01</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H250"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="250,18 241,12.5 241,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg reply"><div class="msg-caption"><span class="num">11</span>
+      <span><span class="from-to">地址服務 → 地址表單 · </span>儲存完成，第 6 版</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H150"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="150,18 159,12.5 159,23.5"/></svg>
+      <span class="message-type">回應</span></li></ol></figure></div>
+      <table class="transitions detailed"><caption>轉移規則　·　10 條</caption>
+    <thead><tr><th scope="col">#</th><th scope="col">來源</th><th scope="col">事件</th><th scope="col">到達</th>
+    <th scope="col">角色與前提</th><th scope="col">處理結果</th><th scope="col">對照</th></tr></thead>
+    <tbody><tr id="FL-01-step-01" data-edge data-active="true"><th scope="row" class="num">01</th>
+      <td>編輯中</td><td>未通過驗證</td><td>待修正</td><td class="guard"><strong>使用者</strong> 必填或格式不符</td>
+      <td class="effect">聚焦第一個錯誤欄。</td><td class="trace"><a class="id" href="requirements.html#FR-01">FR-01</a> <a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-05">FR-05</a></td></tr><tr id="FL-01-step-02" data-edge data-active="false"><th scope="row" class="num">02</th>
+      <td>待修正</td><td>修正輸入</td><td>編輯中</td><td class="guard"><strong>使用者</strong> 欄位重新合法</td>
+      <td class="effect">只清除該欄錯誤。</td><td class="trace"><a class="id" href="requirements.html#FR-05">FR-05</a></td></tr><tr id="FL-01-step-03" data-edge data-active="true"><th scope="row" class="num">03</th>
+      <td>編輯中</td><td>送出資料</td><td>儲存中</td><td class="guard"><strong>使用者</strong> 本機格式正確</td>
+      <td class="effect">保留當前輸入。</td><td class="trace"><a class="id" href="api.html#API-01">API-01</a><a class="id" href="requirements.html#FR-03">FR-03</a></td></tr><tr id="FL-01-step-04" data-edge data-active="false"><th scope="row" class="num">04</th>
+      <td>儲存中</td><td>欄位不符</td><td>待修正</td><td class="guard"><strong>地址服務</strong> 伺服器規則已更新</td>
+      <td class="effect">對應欄名，不回顯值。</td><td class="trace"><a class="id" href="api.html#API-01">API-01</a><a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="requirements.html#FR-08">FR-08</a></td></tr><tr id="FL-01-step-05" data-edge data-active="false"><th scope="row" class="num">05</th>
+      <td>儲存中</td><td>儲存成功</td><td>已儲存</td><td class="guard"><strong>地址服務</strong> 版本相符且整筆寫入</td>
+      <td class="effect">更新版次，宣告成功一次。</td><td class="trace"><a class="id" href="api.html#API-01">API-01</a><a class="id" href="requirements.html#FR-03">FR-03</a></td></tr><tr id="FL-01-step-06" data-edge data-active="false"><th scope="row" class="num">06</th>
+      <td>儲存中</td><td>連線中斷</td><td>保留草稿</td><td class="guard"><strong>表單</strong> 結果未知</td>
+      <td class="effect">不送出第二筆。</td><td class="trace"><a class="id" href="api.html#API-01">API-01</a><a class="id" href="requirements.html#FR-07">FR-07</a></td></tr><tr id="FL-01-step-07" data-edge data-active="false"><th scope="row" class="num">07</th>
+      <td>儲存中</td><td>版本過期</td><td>版本對照</td><td class="guard"><strong>地址服務</strong> 最新版本已改變</td>
+      <td class="effect">保留兩份資料等待挑選。</td><td class="trace"><a class="id problem-link" href="api.html#API-01-ADDRESS_CHANGED">API-01 · ADDRESS_CHANGED</a><a class="id" href="requirements.html#FR-06">FR-06</a></td></tr><tr id="FL-01-step-08" data-edge data-active="false"><th scope="row" class="num">08</th>
+      <td>保留草稿</td><td>重讀最新</td><td>版本對照</td><td class="guard"><strong>使用者</strong> 已恢復連線</td>
+      <td class="effect">對照原先內容與回傳值。</td><td class="trace"><a class="id" href="api.html#API-02">API-02</a><a class="id" href="requirements.html#FR-07">FR-07</a></td></tr><tr id="FL-01-step-09" data-edge data-active="false"><th scope="row" class="num">09</th>
+      <td>版本對照</td><td>內容已相符</td><td>已儲存</td><td class="guard"><strong>表單</strong> 讀回內容和本次輸入一致</td>
+      <td class="effect">更新本機快照，不重送。</td><td class="trace"><a class="id" href="api.html#API-02">API-02</a><a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-07">FR-07</a></td></tr><tr id="FL-01-step-10" data-edge data-active="false"><th scope="row" class="num">10</th>
+      <td>版本對照</td><td>確認再存</td><td>儲存中</td><td class="guard"><strong>使用者</strong> 核對新內容後明確提交</td>
+      <td class="effect">帶入最新版本送出。</td><td class="trace"><a class="id" href="api.html#API-01">API-01</a><a class="id" href="requirements.html#FR-06">FR-06</a></td></tr></tbody></table></article>
+<footer class="tail row"><span class="meta">晴空 · 產品內容小組　·　晴空 · 表單文字規範　v0.4.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

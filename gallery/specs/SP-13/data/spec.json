@@ -1,0 +1,997 @@
+{
+  "schemaVersion": 1,
+  "id": "wattlog",
+  "version": "0.1.0",
+  "layout": "SP-13",
+  "title": "瓦時計 · 站點讀值匯入",
+  "summary": "場站每 15 分鐘上傳一批電表讀值。匯入人員要能分辨零用量、儀表缺報和缺少欄位，並修正單列資料而不重複計量。",
+  "phase": "review",
+  "theme": "light",
+  "example": true,
+  "owner": "資料品質小組",
+  "audience": [
+    "場站聯絡人",
+    "資料倉儲維護者"
+  ],
+  "goals": [
+    "用可回溯的列號查到來源、轉換和退回原因。",
+    "正式匯入與重送批次都能依區間鍵核對。"
+  ],
+  "exclusions": [
+    "估算遺失度數、費率換算與電費結算"
+  ],
+  "questions": [
+    "離線補傳允許回補到幾天以前？"
+  ],
+  "architecture": [
+    {
+      "title": "接收閘道",
+      "detail": "先保存批次摘要與來源列號，以半開區間驗證 UTC 邊界，不負責估算。"
+    },
+    {
+      "title": "清洗作業",
+      "detail": "保留文字代碼，正規化度數和品質旗標。先檢查欄位再檢查組合。"
+    },
+    {
+      "title": "區間儲存",
+      "detail": "依站號與區間開始時間唯一寫入。衝突資料另行隔離，既有讀值不被覆寫。"
+    }
+  ],
+  "entities": [
+    {
+      "title": "stationId + startUtc",
+      "detail": "站號保留前導零。區間起點須是 UTC 整刻鐘，涵蓋接下來 15 分鐘。"
+    },
+    {
+      "title": "wattHours",
+      "detail": "以整數 Wh 儲存。0 是有效讀值，null 搭配 missing 是缺報，缺鍵是來源格式錯誤。"
+    },
+    {
+      "title": "sourceRow",
+      "detail": "原始檔第一筆資料為第 1 列，不計標題。退回報告只引用列號及代碼。"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M-01",
+      "title": "定義欄位",
+      "status": "active"
+    },
+    {
+      "id": "M-02",
+      "title": "隔離壞列",
+      "status": "planned"
+    },
+    {
+      "id": "M-03",
+      "title": "核對匯入總量",
+      "status": "planned"
+    }
+  ],
+  "screens": [
+    {
+      "id": "UI-01",
+      "title": "批次預檢",
+      "detail": "每列原值與正規化結果並排顯示。",
+      "regions": [
+        "站號與時區",
+        "用量欄",
+        "品質旗標",
+        "退回原因"
+      ]
+    },
+    {
+      "id": "UI-02",
+      "title": "入庫核對",
+      "detail": "用同一批次號比對來源與最終筆數。",
+      "regions": [
+        "批次指紋",
+        "重複項",
+        "修正入口",
+        "總量摘要"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "FL-01",
+      "title": "批次預檢、入庫和修正",
+      "diagram": [
+        [
+          "原始檔",
+          "預檢中",
+          "待匯入"
+        ],
+        [
+          null,
+          "待修正",
+          "寫入中"
+        ],
+        [
+          null,
+          "已結算"
+        ]
+      ],
+      "steps": [
+        {
+          "from": "原始檔",
+          "event": "上傳摘要",
+          "to": "預檢中",
+          "actor": "站務",
+          "guard": "有來源指紋",
+          "effect": "逐列判定。",
+          "requirements": [
+            "FR-01",
+            "FR-02",
+            "FR-03"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "預檢中",
+          "event": "有壞列",
+          "to": "待修正",
+          "actor": "作業",
+          "guard": "全部列皆無效",
+          "effect": "提供列號。",
+          "requirements": [
+            "FR-04"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "待修正",
+          "event": "改正",
+          "to": "預檢中",
+          "actor": "站務",
+          "guard": "新檔已備妥",
+          "effect": "重新檢查。",
+          "requirements": [
+            "FR-07"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "預檢中",
+          "event": "有可寫資料",
+          "to": "待匯入",
+          "actor": "作業",
+          "guard": "至少一列合格",
+          "effect": "顯示分類。",
+          "requirements": [
+            "FR-04",
+            "FR-08"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "待匯入",
+          "event": "確認",
+          "to": "寫入中",
+          "actor": "站務",
+          "guard": "預檢摘要未變",
+          "effect": "核對批次。",
+          "requirements": [
+            "FR-05"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "寫入中",
+          "event": "同鍵異檔",
+          "to": "待修正",
+          "actor": "閘道",
+          "guard": "來源指紋不同",
+          "effect": "拒絕整批。",
+          "requirements": [
+            "FR-05"
+          ],
+          "api": "API-02",
+          "error": "BATCH_CHANGED"
+        },
+        {
+          "from": "寫入中",
+          "event": "完成",
+          "to": "已結算",
+          "actor": "倉儲",
+          "guard": "分類相加相符",
+          "effect": "鎖定報告。",
+          "requirements": [
+            "FR-06",
+            "FR-08"
+          ],
+          "api": "API-03"
+        },
+        {
+          "from": "已結算",
+          "event": "補送退回列",
+          "to": "待修正",
+          "actor": "站務",
+          "guard": "仍有未入庫列",
+          "effect": "建立關聯新批次。",
+          "requirements": [
+            "FR-07"
+          ],
+          "api": "API-03"
+        }
+      ],
+      "sequence": {
+        "title": "同批次重送及修正",
+        "actors": [
+          "操作者",
+          "接收閘道",
+          "區間儲存"
+        ],
+        "messages": [
+          {
+            "from": "操作者",
+            "to": "接收閘道",
+            "label": "預檢檔案 F9",
+            "kind": "call",
+            "api": "API-01"
+          },
+          {
+            "from": "接收閘道",
+            "to": "操作者",
+            "label": "回傳預檢 P9 和第 8 列錯誤",
+            "kind": "reply",
+            "api": "API-01"
+          },
+          {
+            "from": "操作者",
+            "to": "接收閘道",
+            "label": "確認可寫入的七列",
+            "kind": "call",
+            "api": "API-02"
+          },
+          {
+            "from": "接收閘道",
+            "to": "區間儲存",
+            "label": "比較站號和 UTC 鍵",
+            "kind": "call"
+          },
+          {
+            "from": "區間儲存",
+            "to": "接收閘道",
+            "label": "保存七列並封存報告",
+            "kind": "reply"
+          },
+          {
+            "from": "接收閘道",
+            "to": "操作者",
+            "label": "回傳 W9",
+            "kind": "reply",
+            "api": "API-02"
+          },
+          {
+            "from": "操作者",
+            "to": "接收閘道",
+            "label": "以舊鍵提交不同內容",
+            "kind": "call",
+            "api": "API-02"
+          },
+          {
+            "from": "接收閘道",
+            "to": "操作者",
+            "label": "批次內容不符",
+            "kind": "exception",
+            "api": "API-02",
+            "error": "BATCH_CHANGED"
+          },
+          {
+            "from": "操作者",
+            "to": "接收閘道",
+            "label": "讀回 W9，定位原第 8 列",
+            "kind": "call",
+            "api": "API-03"
+          },
+          {
+            "from": "接收閘道",
+            "to": "操作者",
+            "label": "列號與原因代碼",
+            "kind": "reply",
+            "api": "API-03"
+          }
+        ]
+      },
+      "process": [
+        {
+          "id": "P01",
+          "actor": "站務",
+          "title": "選擇來源批次",
+          "detail": "記下檔案指紋、站號及單位。",
+          "refs": [
+            "AC-01"
+          ]
+        },
+        {
+          "id": "P02",
+          "actor": "接收閘道",
+          "title": "逐列正規化",
+          "detail": "核對文字站號、時間與精度，保留原始列號。",
+          "refs": [
+            "AC-01",
+            "AC-02",
+            "AC-03"
+          ]
+        },
+        {
+          "id": "P03",
+          "actor": "清洗作業",
+          "title": "至少一列有效？",
+          "detail": "區分零值、缺報和格式錯誤。",
+          "refs": [
+            "AC-04",
+            "AC-09"
+          ],
+          "branch": {
+            "id": "B03",
+            "actor": "站務",
+            "title": "修正來源",
+            "detail": "顯示每行的所有原因，修正後重新上傳。",
+            "pass": "有",
+            "fail": "全錯",
+            "refs": [
+              "AC-02",
+              "AC-03"
+            ],
+            "returnTo": "P01"
+          }
+        },
+        {
+          "id": "P04",
+          "actor": "站務",
+          "title": "核對待寫報告",
+          "detail": "確認退回列與可寫筆數，不讓壞列消失。",
+          "refs": [
+            "AC-02",
+            "AC-10"
+          ]
+        },
+        {
+          "id": "P05",
+          "actor": "接收閘道",
+          "title": "批次內容一致？",
+          "detail": "以操作鍵和凍結預檢辨認同鍵換檔。",
+          "refs": [
+            "AC-05",
+            "AC-06"
+          ],
+          "branch": {
+            "id": "B05",
+            "actor": "站務",
+            "title": "另建補件批次",
+            "detail": "先查原報告，新內容使用新鍵，帶上原批號。",
+            "pass": "一致",
+            "fail": "不同",
+            "refs": [
+              "AC-06",
+              "AC-08"
+            ],
+            "returnTo": "P01"
+          }
+        },
+        {
+          "id": "P06",
+          "actor": "區間儲存",
+          "title": "核對區間鍵",
+          "detail": "同值不另寫，異值不可覆蓋。",
+          "refs": [
+            "AC-07"
+          ]
+        },
+        {
+          "id": "P07",
+          "actor": "站務",
+          "title": "核對最終報告",
+          "detail": "逐筆比對分類、來源列數和有效用量。",
+          "refs": [
+            "AC-08",
+            "AC-09",
+            "AC-10"
+          ]
+        }
+      ]
+    }
+  ],
+  "api": [
+    {
+      "id": "API-01",
+      "title": "預檢已上傳批次",
+      "method": "POST",
+      "path": "/meter/previews",
+      "contract": {
+        "auth": "bearer",
+        "access": "已獲授權的站務。",
+        "retry": "檔案不變可重跑，回覆不寫正式用量。",
+        "status": 201,
+        "parameters": [
+          {
+            "name": "fileId",
+            "type": "string",
+            "required": true,
+            "rule": "已上傳的唯讀檔案。",
+            "in": "body",
+            "example": "F9"
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "required": true,
+            "rule": "來源單位。",
+            "in": "body",
+            "example": "kWh",
+            "options": [
+              "kWh",
+              "Wh"
+            ]
+          }
+        ],
+        "returns": [
+          {
+            "name": "previewId",
+            "type": "string",
+            "required": true,
+            "rule": "凍結檔案與欄位版本。",
+            "example": "P9"
+          },
+          {
+            "name": "rows",
+            "type": "integer",
+            "required": true,
+            "rule": "來源列數。",
+            "example": 8,
+            "min": 0
+          },
+          {
+            "name": "rejected",
+            "type": "array",
+            "required": true,
+            "rule": "同列可以有多個原因。",
+            "fields": [
+              {
+                "name": "row",
+                "type": "integer",
+                "required": true,
+                "rule": "來源序號。",
+                "example": 8,
+                "min": 1
+              },
+              {
+                "name": "code",
+                "type": "string",
+                "required": true,
+                "rule": "格式原因。",
+                "example": "PRECISION"
+              }
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "status": 404,
+            "code": "FILE_UNAVAILABLE",
+            "when": "檔案已移除",
+            "recover": "重新選檔。"
+          },
+          {
+            "status": 422,
+            "code": "HEADER_INVALID",
+            "when": "缺少必要欄名",
+            "recover": "列出缺漏，不進行部分推測。"
+          }
+        ],
+        "requirements": [
+          "FR-01",
+          "FR-02",
+          "FR-03",
+          "FR-04",
+          "FR-08"
+        ]
+      }
+    },
+    {
+      "id": "API-02",
+      "title": "確認匯入",
+      "method": "POST",
+      "path": "/meter/imports",
+      "contract": {
+        "auth": "bearer",
+        "access": "具寫入權限的站務。",
+        "retry": "檔案與預檢不變沿用原鍵。補送必須用新鍵。",
+        "status": 201,
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "type": "string",
+            "required": true,
+            "rule": "同一個操作與相同內容沿用原鍵，更動資料後換新鍵。",
+            "in": "header",
+            "example": "batch-F9"
+          },
+          {
+            "name": "previewId",
+            "type": "string",
+            "required": true,
+            "rule": "對應預檢結果。",
+            "in": "body",
+            "example": "P9"
+          },
+          {
+            "name": "parent",
+            "type": "string",
+            "example": "W8",
+            "rule": "只有補件批次提供，例如 W8。原列對照取自上傳時附帶的列號。",
+            "in": "body",
+            "required": false
+          }
+        ],
+        "returns": [
+          {
+            "name": "batchId",
+            "type": "string",
+            "required": true,
+            "rule": "不可變的批次報告。",
+            "example": "W9"
+          },
+          {
+            "name": "inserted",
+            "type": "integer",
+            "required": true,
+            "rule": "成功寫入的列數。",
+            "example": 7,
+            "min": 0
+          }
+        ],
+        "failures": [
+          {
+            "status": 409,
+            "code": "BATCH_CHANGED",
+            "when": "同鍵內容不一致",
+            "recover": "比對原檔與修正內容。"
+          },
+          {
+            "status": 410,
+            "code": "PREVIEW_STALE",
+            "when": "預檢已失效",
+            "recover": "重新預檢再確認。"
+          },
+          {
+            "status": 403,
+            "code": "STATION_DENIED",
+            "when": "包含未授權站號",
+            "recover": "拒絕整批並清除原檔預覽。"
+          }
+        ],
+        "requirements": [
+          "FR-04",
+          "FR-05",
+          "FR-06",
+          "FR-07"
+        ]
+      }
+    },
+    {
+      "id": "API-03",
+      "title": "核對批次摘要",
+      "method": "GET",
+      "path": "/meter/imports/{batchId}",
+      "contract": {
+        "auth": "bearer",
+        "access": "有權讀取這一批的稽核人員。",
+        "retry": "同一批次唯讀，補件另取新批號。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "batchId",
+            "type": "string",
+            "required": true,
+            "rule": "已完成的匯入識別碼。",
+            "in": "path",
+            "example": "W9"
+          }
+        ],
+        "returns": [
+          {
+            "name": "inserted",
+            "type": "integer",
+            "required": true,
+            "rule": "含明示缺報。",
+            "example": 7,
+            "min": 0
+          },
+          {
+            "name": "repeated",
+            "type": "integer",
+            "required": true,
+            "rule": "未再寫入。",
+            "example": 0,
+            "min": 0
+          },
+          {
+            "name": "rejected",
+            "type": "integer",
+            "required": true,
+            "rule": "按來源列去重。",
+            "example": 1,
+            "min": 0
+          },
+          {
+            "name": "totalWh",
+            "type": "integer",
+            "required": true,
+            "rule": "僅統計新寫入的有效用量，無有效讀值則為 null。",
+            "example": 7260,
+            "nullable": true,
+            "min": 0
+          },
+          {
+            "name": "issues",
+            "type": "array",
+            "required": true,
+            "rule": "供補送錯列。",
+            "fields": [
+              {
+                "name": "row",
+                "type": "integer",
+                "required": true,
+                "rule": "原始列號。",
+                "example": 8,
+                "min": 1
+              },
+              {
+                "name": "code",
+                "type": "string",
+                "required": true,
+                "rule": "退回原因。",
+                "example": "PRECISION"
+              }
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "status": 404,
+            "code": "REPORT_UNKNOWN",
+            "when": "批號不存在或不可讀",
+            "recover": "清空舊結果。"
+          },
+          {
+            "status": 503,
+            "code": "REPORT_OFFLINE",
+            "when": "目前無法連線",
+            "recover": "保留批號供稍後重查。"
+          }
+        ],
+        "requirements": [
+          "FR-04",
+          "FR-06",
+          "FR-07",
+          "FR-08"
+        ]
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FR-01",
+      "title": "區間身分",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 1,
+      "milestone": "M-01",
+      "rule": "站號為字串，不去掉前導零。來源帶時區後轉為 UTC，分鐘限 00、15、30、45，秒必須為 00。",
+      "basis": "兩個不同時區輸入可能指向同一區間。"
+    },
+    {
+      "id": "FR-02",
+      "title": "單位轉換",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 2,
+      "milestone": "M-01",
+      "rule": "以十進位數乘 1000 將 kWh 轉為 Wh。最多三位小數，不接受負數或四捨五入。",
+      "basis": "避免讀值在重送時因浮點誤差改變。"
+    },
+    {
+      "id": "FR-03",
+      "title": "零與缺報",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 3,
+      "milestone": "M-01",
+      "rule": "measured 要求非負整數，missing 要求明示 null。欄位未提供一律退回。",
+      "basis": "零用量也必須納入有效區間數。"
+    },
+    {
+      "id": "FR-04",
+      "title": "定位壞列",
+      "priority": "P1",
+      "screen": "UI-01",
+      "region": 4,
+      "milestone": "M-02",
+      "rule": "同列可有多個代碼，最終只算一筆退回。依來源列號排序，不暴露其他站的原始資料。",
+      "basis": "批次統計須能和來源行數相加。"
+    },
+    {
+      "id": "FR-05",
+      "title": "批次重放",
+      "priority": "P0",
+      "screen": "UI-02",
+      "region": 1,
+      "milestone": "M-02",
+      "rule": "批次鍵相同且內容一致回放既有報告。同鍵不同內容拒絕整批。",
+      "basis": "重送不能消耗第二次配額或寫入。"
+    },
+    {
+      "id": "FR-06",
+      "title": "區間去重",
+      "priority": "P0",
+      "screen": "UI-02",
+      "region": 2,
+      "milestone": "M-02",
+      "rule": "同鍵同值標為已見，不重寫。相同區間不同值則隔離該列。",
+      "basis": "裝置補傳可能與先前資料衝突。"
+    },
+    {
+      "id": "FR-07",
+      "title": "僅補錯列",
+      "priority": "P1",
+      "screen": "UI-02",
+      "region": 3,
+      "milestone": "M-03",
+      "rule": "修正未入庫列時帶原批號和原列號，建立新批次，不修改舊報告。",
+      "basis": "保留可稽核的前後關係。"
+    },
+    {
+      "id": "FR-08",
+      "title": "總量守恆",
+      "priority": "P0",
+      "screen": "UI-02",
+      "region": 4,
+      "milestone": "M-03",
+      "rule": "各列互斥歸類為新寫入、重複、退回。總 Wh 只加總新寫入的 measured，用量全缺時顯示無有效用量。",
+      "basis": "避免缺報被當成零排入比較。"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC-01",
+      "requirements": [
+        "FR-01"
+      ],
+      "given": "站號 007，時間 2026-06-18T16:15:00+08:00。",
+      "when": "預檢資料。",
+      "then": "站號維持 007，起點為 08:15:00Z。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-02",
+      "requirements": [
+        "FR-01",
+        "FR-04"
+      ],
+      "given": "同一列站號空白且起點為 08:16:00Z。",
+      "when": "檢視預檢報告。",
+      "then": "列號出現一次，同列呈現兩個原因。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-03",
+      "requirements": [
+        "FR-02"
+      ],
+      "given": "來源依序為 0、1.025、0.0005、負 1 kWh。",
+      "when": "進行單位轉換。",
+      "then": "前兩筆為 0 和 1025 Wh，後兩筆退回，不進行取整。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-04",
+      "requirements": [
+        "FR-03",
+        "FR-08"
+      ],
+      "given": "有 measured 0、missing null、未提供 wattHours 三列。",
+      "when": "計算有效筆數。",
+      "then": "有效 1、缺報 1、退回 1，合計 0 Wh。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-05",
+      "requirements": [
+        "FR-05"
+      ],
+      "given": "批次 W9 已完成。",
+      "when": "原鍵和相同內容重送 10 次。",
+      "then": "全部指向報告 W9，沒有新增列。",
+      "api": "API-02",
+      "quality": {
+        "metric": "批次重放",
+        "procedure": "連續重送 10 次，對照站點和區間複合鍵。",
+        "target": "同一批次新增資料為 0 列。"
+      }
+    },
+    {
+      "id": "AC-06",
+      "requirements": [
+        "FR-05"
+      ],
+      "given": "持有 W9 的原請求鍵。",
+      "when": "更動第 3 列後仍用舊鍵。",
+      "then": "整批拒絕，舊報告與讀值均不變。",
+      "api": "API-02",
+      "error": "BATCH_CHANGED"
+    },
+    {
+      "id": "AC-07",
+      "requirements": [
+        "FR-06"
+      ],
+      "given": "007 於 08:15 已存 1025 Wh。",
+      "when": "先送相同值，再送 1026。",
+      "then": "第一列標記已見，第二列隔離，原值仍為 1025。",
+      "api": "API-02"
+    },
+    {
+      "id": "AC-08",
+      "requirements": [
+        "FR-04",
+        "FR-07"
+      ],
+      "given": "W9 第 8 列格式錯誤未入庫。",
+      "when": "只將該列修正後送 W10。",
+      "then": "W10 可追到 W9 第 8 列，W9 報告仍顯示原始錯誤。",
+      "api": "API-03"
+    },
+    {
+      "id": "AC-09",
+      "requirements": [
+        "FR-03",
+        "FR-08"
+      ],
+      "given": "全部三筆都是 missing 與明示 null。",
+      "when": "查閱批次總量。",
+      "then": "缺報為 3，總用量顯示無有效用量，沒有 0 Wh。",
+      "api": "API-03"
+    },
+    {
+      "id": "AC-10",
+      "requirements": [
+        "FR-04",
+        "FR-06",
+        "FR-08"
+      ],
+      "given": "一萬列中 9700 筆新資料、200 筆重複、100 筆錯誤。",
+      "when": "核對匯入報告。",
+      "then": "三類合計一萬，錯誤不按原因次數重複計數。",
+      "api": "API-03",
+      "quality": {
+        "metric": "分類覆蓋",
+        "procedure": "製造多重錯誤列，比對原始列號與三類結果。",
+        "target": "100% 列恰落在一類。"
+      }
+    }
+  ],
+  "changes": [
+    {
+      "version": "0.1.0",
+      "note": "首份審閱稿。保留待決議的範圍與量測條件，所有驗收項目待執行。"
+    }
+  ],
+  "writing": [
+    {
+      "id": "DATA-01",
+      "type": "record",
+      "title": "區間讀值的入庫字典",
+      "intent": "本表描述標準化後的一筆讀值。結構通過後還需比對時間刻度與品質旗標的組合，通過結構檢查不會直接寫入。",
+      "refs": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-07",
+        "AC-09"
+      ],
+      "source": "電表匯出檔的來源列",
+      "destination": "interval_reading.v1",
+      "retention": "原檔在批次對帳完成七日後移除。只留下指紋與退回原因，另依站點政策保存正式讀值。",
+      "fields": [
+        {
+          "name": "stationId",
+          "type": "string",
+          "required": true,
+          "rule": "保留前導零，與 UTC 時間構成複合鍵。",
+          "example": "007"
+        },
+        {
+          "name": "startUtc",
+          "type": "string",
+          "required": true,
+          "rule": "UTC 的 15 分鐘邊界。",
+          "example": "2026-06-18T08:15:00Z"
+        },
+        {
+          "name": "wattHours",
+          "type": "integer",
+          "required": true,
+          "rule": "measured 不可為 null，missing 必須為 null。",
+          "example": 1025,
+          "min": 0,
+          "nullable": true
+        },
+        {
+          "name": "quality",
+          "type": "string",
+          "required": true,
+          "rule": "有效和缺報為兩種不同狀態。",
+          "example": "measured",
+          "options": [
+            "measured",
+            "missing"
+          ]
+        },
+        {
+          "name": "sourceRow",
+          "type": "integer",
+          "required": true,
+          "rule": "來源檔資料列序。",
+          "example": 8,
+          "min": 1
+        }
+      ],
+      "mappings": [
+        {
+          "name": "stationId",
+          "origin": "站點編號",
+          "transform": "以文字型別讀取，僅去除首尾空白。",
+          "invalid": "無值時退回，不自動填入上一列站號。",
+          "refs": [
+            "AC-01",
+            "AC-02"
+          ]
+        },
+        {
+          "name": "startUtc",
+          "origin": "時間與偏移",
+          "transform": "轉成 UTC 後核對整刻鐘，秒必須為零。",
+          "invalid": "缺少時區不猜測本地時間。",
+          "refs": [
+            "AC-01",
+            "AC-02"
+          ]
+        },
+        {
+          "name": "wattHours",
+          "origin": "本期千瓦時",
+          "transform": "十進位乘 1000，保留 0，缺報須明示 null。",
+          "invalid": "精度超界或缺欄時退回。",
+          "refs": [
+            "AC-03",
+            "AC-04"
+          ]
+        },
+        {
+          "name": "quality",
+          "origin": "儀表旗標",
+          "transform": "正常對應 measured，斷訊對應 missing。",
+          "invalid": "缺報但帶數值時隔離，不納入總量。",
+          "refs": [
+            "AC-04",
+            "AC-09"
+          ]
+        },
+        {
+          "name": "sourceRow",
+          "origin": "來源位置",
+          "transform": "從標題後的第一筆開始編 1。",
+          "invalid": "重複或缺號時核對原檔，停止補送。",
+          "refs": [
+            "AC-02",
+            "AC-08"
+          ]
+        }
+      ]
+    }
+  ]
+}

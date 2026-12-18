@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light" data-layout="SP-01">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>拾件 · 退貨工作台 · 功能需求</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>拾件 · 退貨工作台</strong><small>v0.4.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8" aria-current="page"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="4"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1"><span class="num">05</span>操作流程</a><a href="api.html" data-size="3"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="10"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="4"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-01">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-01</span><span class="crumb">拾件 · 退貨工作台</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:DT-01" title="哪些退件可以送出？">決策表</a><a class="fast-link" href="workflows.html#FL-01-process">流程圖 ↗</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>功能需求</h1><p class="lead">按需求編號對照畫面、流程、端點與驗收。每條規則都可個別引用。</p></header>
+<section class="rule-book">
+    <div class="toolbar"><input type="search" aria-label="搜尋需求" placeholder="搜尋需求、理由、API 或驗收編號">
+    <select aria-label="優先順序"><option value="">所有優先順序</option><option>P0</option><option>P1</option><option>P2</option></select>
+    <span role="status" class="meta" data-total></span></div>
+    <div class="rule-head" aria-hidden="true"><span>編號 / 需求</span><span>行為、限制與決策依據</span><span>對應章節</span></div>
+    <article class="spec-rule" id="FR-01" data-priority="P0">
+    <div><a class="id" href="#FR-01">FR-01</a><span class="pill">P0</span><h2>只顯示本筆交易</h2></div>
+    <div><p class="copy">顯示門市、訂單號與簽收狀態。換單時先清除前筆明細，舊請求晚到不得恢復已選項目。</p><p class="basis">依據　兩筆訂單可能包含同一商品。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M0">M0</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-01">AC-01</a></div></article><article class="spec-rule" id="FR-02" data-priority="P0">
+    <div><a class="id" href="#FR-02">FR-02</a><span class="pill">P0</span><h2>限制可退數量</h2></div>
+    <div><p class="copy">可退量等於已簽收減在途及已驗收件數。數量須為整數且介於 1 與可退量之間。為零時停用。</p><p class="basis">依據　避免已申請的件數重複占用。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M1">M1</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:DT-01">決策表</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-02">AC-02</a><a class="id" href="acceptance.html#AC-09">AC-09</a></div></article><article class="spec-rule" id="FR-03" data-priority="P1">
+    <div><a class="id" href="#FR-03">FR-03</a><span class="pill">P1</span><h2>保留理由</h2></div>
+    <div><p class="copy">去除前後空白，原因必填 1 到 200 字。同一單重新核對上限時保留原因，換單時清除。</p><p class="basis">依據　客服可能已記錄外觀瑕疵。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M1">M1</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:DT-01">決策表</a><a class="id" href="api.html#API-01">API-01</a>
+    <a class="id" href="acceptance.html#AC-03">AC-03</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div></article><article class="spec-rule" id="FR-04" data-priority="P0">
+    <div><a class="id" href="#FR-04">FR-04</a><span class="pill">P0</span><h2>等待倉庫驗收</h2></div>
+    <div><p class="copy">全部明細合法才可送出。成功顯示退件號與待驗收，不增加可售庫存，不宣告已退款。</p><p class="basis">依據　建立退件與收到實品分屬兩個階段。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M1">M1</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:DT-01">決策表</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-03">API-03</a>
+    <a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-09">AC-09</a></div></article><article class="spec-rule" id="FR-05" data-priority="P0">
+    <div><a class="id" href="#FR-05">FR-05</a><span class="pill">P0</span><h2>同步退件衝突</h2></div>
+    <div><p class="copy">若一行版本或數量已變，整筆拒絕。標示衝突行及新上限，保留其他行與理由，重新確認後換鍵送出。</p><p class="basis">依據　多位客服可同時處理同筆訂單。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:DT-01">決策表</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-05">AC-05</a></div></article><article class="spec-rule" id="FR-06" data-priority="P0">
+    <div><a class="id" href="#FR-06">FR-06</a><span class="pill">P0</span><h2>結果不明</h2></div>
+    <div><p class="copy">回應逾時先鎖住原內容。只讓同一人以同一鍵查回結果，成功後回填原退件號。</p><p class="basis">依據　無法從網路錯誤推論交易失敗。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-01">API-01</a>
+    <a class="id" href="acceptance.html#AC-06">AC-06</a></div></article><article class="spec-rule" id="FR-07" data-priority="P1">
+    <div><a class="id" href="#FR-07">FR-07</a><span class="pill">P1</span><h2>部分點收</h2></div>
+    <div><p class="copy">逐行顯示已收、拒收與未點收。全部點收完成前維持進行中，拒收量才能釋回可退額度。</p><p class="basis">依據　不能以其中一件的結果結束整張退件。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-03">API-03</a>
+    <a class="id" href="acceptance.html#AC-07">AC-07</a></div></article><article class="spec-rule" id="FR-08" data-priority="P0">
+    <div><a class="id" href="#FR-08">FR-08</a><span class="pill">P0</span><h2>門市隔離</h2></div>
+    <div><p class="copy">無權門市不顯示品項、收件資訊或理由。切出門市即清除先前交易明細。</p><p class="basis">依據　門市客服只需讀取自己可處理的訂單。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-02">API-02</a><a class="id" href="api.html#API-03">API-03</a>
+    <a class="id" href="acceptance.html#AC-08">AC-08</a></div></article><p class="empty" hidden>沒有符合的需求。<button type="button" data-reset-filter>清除篩選</button></p>
+  </section>
+<footer class="tail row"><span class="meta">售後服務組 · 客服與倉儲　·　拾件 · 退貨工作台　v0.4.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

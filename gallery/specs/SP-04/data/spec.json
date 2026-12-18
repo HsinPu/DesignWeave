@@ -1,0 +1,967 @@
+{
+  "schemaVersion": 1,
+  "id": "shore",
+  "version": "0.4.0",
+  "layout": "SP-04",
+  "title": "北岸 · 票種選擇器",
+  "summary": "展覽報名頁要讓鍵盤、觸控和讀屏使用者分辨可選、已選與售罄三種票券狀態。",
+  "phase": "review",
+  "theme": "light",
+  "example": true,
+  "audience": [
+    "展覽訪客與介面開發者"
+  ],
+  "goals": [
+    "單次只選一種票。",
+    "額滿原因可透過文字辨識。"
+  ],
+  "exclusions": [
+    "結帳及座位保留"
+  ],
+  "questions": [
+    "售罄後是否開放候補？"
+  ],
+  "architecture": [
+    {
+      "title": "票種資料層",
+      "detail": "展覽與入場日共同決定可選票種。回應含票價最小整數單位、可售狀態及版次。顯示順序由清單決定，選擇狀態以票種 ID 保存。"
+    },
+    {
+      "title": "單選元件",
+      "detail": "優先使用原生 fieldset、legend 和同名 radio。鍵盤焦點、讀屏名稱和選取值同源。disabled 選項仍呈現狀態文字，不能取得單選焦點。"
+    },
+    {
+      "title": "即時計價",
+      "detail": "將選定票種送往試算端點。只有與最近選擇及版次一致的結果可更新小計。送出試算不會占用名額。"
+    },
+    {
+      "title": "狀態同步",
+      "detail": "背景更新發現售罄先清除小計，再播報一次。失焦或網路中斷不替使用者改選其他票種。"
+    }
+  ],
+  "entities": [
+    {
+      "title": "TicketType",
+      "detail": "typeId 只在同一 showId 內唯一。priceTwd 採新臺幣整元。status 為 available、sold_out 或 suspended。"
+    },
+    {
+      "title": "Selection",
+      "detail": "選取值為空或一個 typeId。focusedId 可與選取不同。手動重選和售罄清除都需通知外層表單。"
+    },
+    {
+      "title": "Quote",
+      "detail": "綁定場次、票種與 revision。金額只在該快照有效。票價變動時須重新讓使用者確認。"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M0",
+      "title": "定義票種",
+      "status": "done"
+    },
+    {
+      "id": "M1",
+      "title": "鍵盤選取",
+      "status": "active"
+    },
+    {
+      "id": "M2",
+      "title": "驗證售罄",
+      "status": "planned"
+    }
+  ],
+  "screens": [
+    {
+      "id": "UI-01",
+      "title": "票種選擇",
+      "detail": "單選群組以「入場票種」為名稱。游標與觸控皆可使用整列標籤切換。",
+      "regions": [
+        "一般票 · NT$ 320",
+        "學生票 · NT$ 180",
+        "雙人套票 · 已售罄",
+        "調整票價"
+      ]
+    },
+    {
+      "id": "UI-02",
+      "title": "表單摘要",
+      "detail": "未選、更新中、已選及全部售罄需有可辨識的文字。手機保持單欄並保留票名。",
+      "regions": [
+        "焦點移動",
+        "即時售罄",
+        "無可選票",
+        "計價狀態"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "FL-01",
+      "title": "票種選取與異動後的確認",
+      "diagram": [
+        [
+          "未選取",
+          "已選取",
+          "試算中",
+          "已核價"
+        ],
+        [
+          "無可選票",
+          "刷新票種",
+          "價格異動",
+          null
+        ]
+      ],
+      "steps": [
+        {
+          "from": "未選取",
+          "event": "選擇票種",
+          "to": "已選取",
+          "actor": "訪客",
+          "guard": "選項可用",
+          "effect": "同組先前選取清除。",
+          "requirements": [
+            "FR-01",
+            "FR-02"
+          ]
+        },
+        {
+          "from": "已選取",
+          "event": "要求試算",
+          "to": "試算中",
+          "actor": "表單",
+          "guard": "票種與版本有效",
+          "effect": "保留選取並清空舊數字。",
+          "requirements": [
+            "FR-08"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "試算中",
+          "event": "價格一致",
+          "to": "已核價",
+          "actor": "票務服務",
+          "guard": "類型及序號符合",
+          "effect": "顯示有效小計。",
+          "requirements": [
+            "FR-02",
+            "FR-08"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "試算中",
+          "event": "版本落後",
+          "to": "價格異動",
+          "actor": "票務服務",
+          "guard": "票價已調整",
+          "effect": "停用下一步。",
+          "requirements": [
+            "FR-04"
+          ],
+          "api": "API-02",
+          "error": "PRICE_CHANGED"
+        },
+        {
+          "from": "價格異動",
+          "event": "重讀門票",
+          "to": "刷新票種",
+          "actor": "表單",
+          "guard": "回傳新價格",
+          "effect": "列出差異，必須再次選擇。",
+          "requirements": [
+            "FR-04"
+          ],
+          "api": "API-03"
+        },
+        {
+          "from": "已選取",
+          "event": "收到售罄",
+          "to": "刷新票種",
+          "actor": "票務服務",
+          "guard": "選取項目售完",
+          "effect": "清空值，不自動改選。",
+          "requirements": [
+            "FR-05",
+            "FR-06"
+          ],
+          "api": "API-03"
+        },
+        {
+          "from": "刷新票種",
+          "event": "仍可改選",
+          "to": "未選取",
+          "actor": "表單",
+          "guard": "剩餘票種可售",
+          "effect": "把焦點移回群組。",
+          "requirements": [
+            "FR-05"
+          ]
+        },
+        {
+          "from": "刷新票種",
+          "event": "全數售罄",
+          "to": "無可選票",
+          "actor": "表單",
+          "guard": "無可用選項",
+          "effect": "顯示最近查詢時間。",
+          "requirements": [
+            "FR-07"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "無可選票",
+          "event": "重新上架",
+          "to": "未選取",
+          "actor": "訪客",
+          "guard": "重查發現新名額",
+          "effect": "還原選取入口。",
+          "requirements": [
+            "FR-03",
+            "FR-07"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "已核價",
+          "event": "狀態改變",
+          "to": "價格異動",
+          "actor": "表單",
+          "guard": "開啟頁面時收到新版",
+          "effect": "作廢舊小計，再查明細。",
+          "requirements": [
+            "FR-04",
+            "FR-06"
+          ],
+          "api": "API-03"
+        }
+      ],
+      "sequence": {
+        "title": "晚到的試算不得蓋過最後選擇",
+        "actors": [
+          "訪客",
+          "單選元件",
+          "計價服務"
+        ],
+        "messages": [
+          {
+            "from": "訪客",
+            "to": "單選元件",
+            "label": "選擇一般票",
+            "kind": "call"
+          },
+          {
+            "from": "單選元件",
+            "to": "計價服務",
+            "label": "第 1 次試算，A",
+            "kind": "call",
+            "api": "API-02"
+          },
+          {
+            "from": "訪客",
+            "to": "單選元件",
+            "label": "改選學生票",
+            "kind": "call"
+          },
+          {
+            "from": "單選元件",
+            "to": "計價服務",
+            "label": "第 2 次試算，S",
+            "kind": "call",
+            "api": "API-02"
+          },
+          {
+            "from": "計價服務",
+            "to": "單選元件",
+            "label": "S，180 元",
+            "kind": "reply"
+          },
+          {
+            "from": "單選元件",
+            "to": "訪客",
+            "label": "勾選學生票，小計 180",
+            "kind": "reply"
+          },
+          {
+            "from": "計價服務",
+            "to": "單選元件",
+            "label": "A，320 元晚到",
+            "kind": "exception"
+          },
+          {
+            "from": "單選元件",
+            "to": "訪客",
+            "label": "略過舊資料，不重複播報",
+            "kind": "reply"
+          }
+        ]
+      },
+      "process": [
+        {
+          "id": "P01",
+          "actor": "使用者",
+          "title": "進入票種群組",
+          "detail": "名稱、價格、資格與狀態同時可讀，Tab 進入第一個可用選項。",
+          "refs": [
+            "AC-01"
+          ]
+        },
+        {
+          "id": "P02",
+          "actor": "票務服務",
+          "title": "有票可選？",
+          "detail": "讀取可售項目與庫存更新時間。",
+          "refs": [
+            "AC-03",
+            "AC-07"
+          ],
+          "branch": {
+            "id": "B02",
+            "actor": "介面",
+            "title": "保留清單",
+            "detail": "移除前進操作，列出更新時間與重新查詢。",
+            "pass": "有票",
+            "fail": "全售罄",
+            "refs": [
+              "AC-07"
+            ]
+          }
+        },
+        {
+          "id": "P03",
+          "actor": "使用者",
+          "title": "移動並選票",
+          "detail": "方向鍵略過停用項目，整列可選，任一時間只有一張票被選中。",
+          "refs": [
+            "AC-01",
+            "AC-02",
+            "AC-09"
+          ]
+        },
+        {
+          "id": "P04",
+          "actor": "介面",
+          "title": "仍可購買？",
+          "detail": "若選中項目被下架，先清空值與小計，再處理焦點。",
+          "refs": [
+            "AC-04",
+            "AC-06"
+          ],
+          "branch": {
+            "id": "B04",
+            "actor": "介面",
+            "title": "清空並移焦",
+            "detail": "將焦點移到下一個可選項目，不自動計價，同一異動只宣告一次。",
+            "pass": "可買",
+            "fail": "售罄",
+            "refs": [
+              "AC-04",
+              "AC-06"
+            ],
+            "returnTo": "P03"
+          }
+        },
+        {
+          "id": "P05",
+          "actor": "試算服務",
+          "title": "試算當前版本",
+          "detail": "以選擇序號與票種鎖定本次小計，忽略過時結果。",
+          "refs": [
+            "AC-08",
+            "AC-10"
+          ]
+        },
+        {
+          "id": "P06",
+          "actor": "介面",
+          "title": "價格相同？",
+          "detail": "回應必須對應最後選擇的版本與票價。",
+          "refs": [
+            "AC-05",
+            "AC-08"
+          ],
+          "branch": {
+            "id": "B06",
+            "actor": "使用者",
+            "title": "比較兩個價格",
+            "detail": "保留票名並清除舊價，明確確認新版後再試算。",
+            "pass": "相同",
+            "fail": "改價",
+            "refs": [
+              "AC-05"
+            ],
+            "returnTo": "P05"
+          }
+        },
+        {
+          "id": "P07",
+          "actor": "介面",
+          "title": "呈現唯一小計",
+          "detail": "小計只對應本次選擇。網路失敗時保留輸入並提供重試。",
+          "refs": [
+            "AC-02",
+            "AC-10"
+          ]
+        }
+      ]
+    }
+  ],
+  "api": [
+    {
+      "id": "API-01",
+      "method": "GET",
+      "path": "/shows/{id}/tickets",
+      "title": "讀取可售票種",
+      "contract": {
+        "auth": "none",
+        "access": "公開展覽頁，只列已發布票種",
+        "retry": "更新失敗顯示原清單為唯讀，重試不改變選取。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "rule": "公開展覽編號。",
+            "example": "N14",
+            "in": "path"
+          },
+          {
+            "name": "day",
+            "required": true,
+            "type": "string",
+            "rule": "指定入場日。",
+            "example": "2026-12-26",
+            "in": "query"
+          }
+        ],
+        "returns": [
+          {
+            "name": "revision",
+            "required": true,
+            "type": "integer",
+            "rule": "本次清單版次。",
+            "example": 7
+          },
+          {
+            "name": "types",
+            "type": "array",
+            "required": true,
+            "rule": "依展方指定順序排列。",
+            "fields": [
+              {
+                "name": "typeId",
+                "required": true,
+                "type": "string",
+                "rule": "票種代碼。",
+                "example": "S"
+              },
+              {
+                "name": "name",
+                "required": true,
+                "type": "string",
+                "rule": "可讀名稱。",
+                "example": "學生票"
+              },
+              {
+                "name": "priceTwd",
+                "required": true,
+                "type": "integer",
+                "rule": "新臺幣整元。",
+                "example": 180,
+                "min": 0
+              },
+              {
+                "name": "status",
+                "required": true,
+                "type": "string",
+                "rule": "可選狀態。",
+                "example": "available",
+                "options": [
+                  "available",
+                  "sold_out",
+                  "suspended"
+                ]
+              }
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "status": 404,
+            "code": "SHOW_NOT_FOUND",
+            "when": "展覽未公開",
+            "recover": "回到展覽清單。"
+          },
+          {
+            "status": 422,
+            "code": "INVALID_DAY",
+            "when": "非開放日",
+            "recover": "聚焦入場日。"
+          }
+        ],
+        "requirements": [
+          "FR-01",
+          "FR-03",
+          "FR-05",
+          "FR-07"
+        ]
+      }
+    },
+    {
+      "id": "API-02",
+      "method": "POST",
+      "path": "/shows/{id}/quotes",
+      "title": "試算目前單一票種",
+      "contract": {
+        "auth": "none",
+        "access": "公開場次，不涉及扣款與保留",
+        "retry": "僅重新試算最新選項，對舊序號沒有更新權。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "rule": "展覽編號。",
+            "example": "N14",
+            "in": "path"
+          },
+          {
+            "name": "typeId",
+            "required": true,
+            "type": "string",
+            "rule": "一個可用票種。",
+            "example": "S",
+            "in": "body"
+          },
+          {
+            "name": "revision",
+            "required": true,
+            "type": "integer",
+            "rule": "清單版次。",
+            "example": 7,
+            "in": "body"
+          },
+          {
+            "name": "day",
+            "required": true,
+            "type": "string",
+            "rule": "門票入場日。",
+            "example": "2026-12-26",
+            "in": "body"
+          }
+        ],
+        "returns": [
+          {
+            "name": "typeId",
+            "required": true,
+            "type": "string",
+            "rule": "核對原選項。",
+            "example": "S"
+          },
+          {
+            "name": "priceTwd",
+            "required": true,
+            "type": "integer",
+            "rule": "單張票價。",
+            "example": 180,
+            "min": 0
+          },
+          {
+            "name": "revision",
+            "required": true,
+            "type": "integer",
+            "rule": "核價版本。",
+            "example": 7
+          }
+        ],
+        "failures": [
+          {
+            "status": 409,
+            "code": "PRICE_CHANGED",
+            "when": "清單版次已變",
+            "recover": "重新查詢後要求再次確認。"
+          },
+          {
+            "status": 409,
+            "code": "SOLD_OUT",
+            "when": "本票種已售罄",
+            "recover": "取消選取並通知原因。"
+          },
+          {
+            "status": 422,
+            "code": "BAD_TYPE",
+            "when": "不屬於本場的票種",
+            "recover": "讀回合法清單。"
+          }
+        ],
+        "requirements": [
+          "FR-02",
+          "FR-03",
+          "FR-04",
+          "FR-08"
+        ]
+      }
+    },
+    {
+      "id": "API-03",
+      "method": "GET",
+      "path": "/shows/{id}/tickets/{typeId}",
+      "title": "檢查單一票種異動",
+      "contract": {
+        "auth": "none",
+        "access": "已公開場次",
+        "retry": "可重讀。相同版次不得重複宣告。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "rule": "展覽。",
+            "example": "N14",
+            "in": "path"
+          },
+          {
+            "name": "typeId",
+            "required": true,
+            "type": "string",
+            "rule": "選取代碼。",
+            "example": "S",
+            "in": "path"
+          },
+          {
+            "name": "day",
+            "required": true,
+            "type": "string",
+            "rule": "入場日期。",
+            "example": "2026-12-26",
+            "in": "query"
+          }
+        ],
+        "returns": [
+          {
+            "name": "revision",
+            "required": true,
+            "type": "integer",
+            "rule": "目前版次。",
+            "example": 8
+          },
+          {
+            "name": "priceTwd",
+            "required": true,
+            "type": "integer",
+            "rule": "新票價。",
+            "example": 200,
+            "min": 0
+          },
+          {
+            "name": "status",
+            "required": true,
+            "type": "string",
+            "rule": "可售狀態。",
+            "example": "available",
+            "options": [
+              "available",
+              "sold_out",
+              "suspended"
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "status": 410,
+            "code": "TYPE_REMOVED",
+            "when": "票種已撤銷",
+            "recover": "清除選取並提示。"
+          },
+          {
+            "status": 503,
+            "code": "CHECK_DELAY",
+            "when": "查詢暫停",
+            "recover": "暫時停用下一步。"
+          }
+        ],
+        "requirements": [
+          "FR-04",
+          "FR-05",
+          "FR-06"
+        ]
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FR-01",
+      "title": "可選",
+      "priority": "P0",
+      "rule": "票名和價格構成可讀標籤，附購買資格文字。按 Tab 進入群組後，方向鍵在可用票種間移動。",
+      "basis": "單一群組只占一個 Tab 停靠位置。",
+      "screen": "UI-01",
+      "region": 1,
+      "milestone": "M0"
+    },
+    {
+      "id": "FR-02",
+      "title": "已選",
+      "priority": "P0",
+      "rule": "按空白鍵或點整列標籤只選一張票。外框、勾選與文字同步，小計以最後選取的票種為準。",
+      "basis": "選取需能在單色畫面辨識。",
+      "screen": "UI-01",
+      "region": 2,
+      "milestone": "M1"
+    },
+    {
+      "id": "FR-03",
+      "title": "售罄",
+      "priority": "P0",
+      "rule": "顯示「已售罄」及不可選原因，停用輸入，不參與計價，方向鍵略過。",
+      "basis": "停用文字仍需讓人閱讀。",
+      "screen": "UI-01",
+      "region": 3,
+      "milestone": "M1"
+    },
+    {
+      "id": "FR-04",
+      "title": "票價變動",
+      "priority": "P0",
+      "rule": "試算若收到舊版錯誤，保留票名、清除舊小計，標示新舊票價。再次確認前不可繼續。",
+      "basis": "避免把過期票價當成有效結果。",
+      "screen": "UI-01",
+      "region": 4,
+      "milestone": "M1"
+    },
+    {
+      "id": "FR-05",
+      "title": "焦點復原",
+      "priority": "P1",
+      "rule": "原焦點選項售罄後，將焦點移至下一個可用票種，沒有則回到群組說明。不得自動計價或改變其他欄位。",
+      "basis": "重新聚焦不代表使用者同意替代品。",
+      "screen": "UI-02",
+      "region": 1,
+      "milestone": "M2"
+    },
+    {
+      "id": "FR-06",
+      "title": "動態取消選取",
+      "priority": "P0",
+      "rule": "已選票種轉售罄時將值改為空、清除小計並播報一次。連續相同推送不得重複播報。",
+      "basis": "選中後仍可能售罄。",
+      "screen": "UI-02",
+      "region": 2,
+      "milestone": "M2"
+    },
+    {
+      "id": "FR-07",
+      "title": "全數售罄",
+      "priority": "P1",
+      "rule": "沒有可售票時保留所有名稱與狀態，顯示更新時間和重新查詢，移除前進操作。",
+      "basis": "使用者仍需瞭解無法購買的原因。",
+      "screen": "UI-02",
+      "region": 3,
+      "milestone": "M2"
+    },
+    {
+      "id": "FR-08",
+      "title": "試算順序",
+      "priority": "P0",
+      "rule": "切換後取消舊請求。以選擇序號和 typeId 檢查回應，忽略晚到結果。失敗只清除小計。",
+      "basis": "網路先後不等於選取順序。",
+      "screen": "UI-02",
+      "region": 4,
+      "milestone": "M2"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC-01",
+      "requirements": [
+        "FR-01"
+      ],
+      "given": "一般票和學生票可用，套票售罄。",
+      "when": "正向 Tab 進入，再按向右鍵。",
+      "then": "先聚焦第一個可選項，再切到學生票。讀出名稱及 180 元。"
+    },
+    {
+      "id": "AC-02",
+      "requirements": [
+        "FR-02"
+      ],
+      "given": "一般票已選。",
+      "when": "點學生票整列標籤。",
+      "then": "僅學生票為已選，小計 180 元，一般票取消勾選。",
+      "api": "API-02"
+    },
+    {
+      "id": "AC-03",
+      "requirements": [
+        "FR-03"
+      ],
+      "given": "雙人套票售罄。",
+      "when": "點擊其價格及文字。",
+      "then": "無法選取，保留「已售罄」，不發試算。"
+    },
+    {
+      "id": "AC-04",
+      "requirements": [
+        "FR-05",
+        "FR-06"
+      ],
+      "given": "學生票已選且有焦點，一般票仍有效。",
+      "when": "更新學生票為售罄。",
+      "then": "焦點落到可選的一般票，群組值仍空白，無替代計價。",
+      "api": "API-03"
+    },
+    {
+      "id": "AC-05",
+      "requirements": [
+        "FR-04"
+      ],
+      "given": "學生票試算使用第 7 版，已漲到 200 元。",
+      "when": "送出試算。",
+      "then": "顯示 180 與 200 的差異，舊小計無效，需重新確認。",
+      "api": "API-02",
+      "error": "PRICE_CHANGED"
+    },
+    {
+      "id": "AC-06",
+      "requirements": [
+        "FR-06"
+      ],
+      "given": "學生票由可售轉為售罄。",
+      "when": "連續收到兩次相同更新。",
+      "then": "只宣告一次變更，外層只收到一次清空事件。",
+      "api": "API-03",
+      "quality": {
+        "metric": "狀態通知次數",
+        "procedure": "選取學生票並保留焦點，重播兩次相同售罄版次。記錄群組值、外部變更事件、狀態區文字更新與焦點位置。",
+        "target": "變更事件 1 次，狀態播報 1 次。群組無選值，焦點留在可操作區。"
+      }
+    },
+    {
+      "id": "AC-07",
+      "requirements": [
+        "FR-07"
+      ],
+      "given": "最後一張一般票已售罄。",
+      "when": "重新整理。",
+      "then": "保留票種與狀態，顯示重新查詢，不可送出。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-08",
+      "requirements": [
+        "FR-08"
+      ],
+      "given": "先選一般票，再迅速選學生票。",
+      "when": "讓一般票的 320 元最後才回來。",
+      "then": "小計仍是學生票 180 元，不發生金額回跳。",
+      "api": "API-02",
+      "quality": {
+        "metric": "過期試算隔離",
+        "procedure": "交替點選兩種票，分別讓舊試算晚到 50、300、1500 毫秒。逐次記錄選取值、小計與送出內容。",
+        "target": "三種延遲下，舊價覆寫次數均為 0。送出只使用最後確認的票種和版次。"
+      }
+    },
+    {
+      "id": "AC-09",
+      "requirements": [
+        "FR-01",
+        "FR-03"
+      ],
+      "given": "焦點在學生票，下一項售罄。",
+      "when": "按右鍵，再以 Tab 離開。",
+      "then": "跳過套票，循環到一般票，再移到群組外下一個控制項。"
+    },
+    {
+      "id": "AC-10",
+      "requirements": [
+        "FR-02",
+        "FR-08"
+      ],
+      "given": "390 像素寬，網路暫停。",
+      "when": "點選學生票並重試。",
+      "then": "選取狀態可見，失敗期間小計不顯示舊價。恢復後只更新現有票種。",
+      "api": "API-02"
+    }
+  ],
+  "changes": [
+    {
+      "version": "0.4.0",
+      "note": "補上分支流程與「可購票種的試算完成率」，串聯控制點、例外及對應驗收。"
+    },
+    {
+      "version": "0.3.0",
+      "note": "增加同群組鍵盤規則、動態售罄與試算回應順序。價格以新臺幣整元傳遞。"
+    },
+    {
+      "version": "0.2.0",
+      "note": "補上庫存變動及鍵盤使用方式。"
+    },
+    {
+      "version": "0.1.0",
+      "note": "整理「票種選擇」的使用情境與範圍。"
+    }
+  ],
+  "owner": "北岸展務 · 設計系統",
+  "writing": [
+    {
+      "id": "MET-01",
+      "type": "funnel",
+      "title": "可購票種的試算完成率",
+      "intent": "回答已經看到可售票種的人，有多少在同一次選票過程中看見有效小計。下列人次為假想樣本。",
+      "refs": [
+        "AC-01",
+        "AC-02",
+        "AC-05",
+        "AC-07",
+        "AC-08",
+        "AC-10"
+      ],
+      "unit": "一次表單工作階段，第一次出現可售票時進入",
+      "window": "起算後 10 分鐘，依序發生才計入下一步",
+      "exclude": "第一屏即全數售罄、預覽及測試工作階段不進分母。",
+      "privacy": "只傳短效工作階段代號、場次代碼與事件種類，不收姓名、輸入值及完整網址。",
+      "events": [
+        {
+          "name": "offer_seen",
+          "trigger": "選擇器第一次呈現可售票種",
+          "properties": "session, show",
+          "dedupe": "同一場次只取首次出現",
+          "count": 240,
+          "refs": [
+            "AC-01",
+            "AC-07"
+          ]
+        },
+        {
+          "name": "ticket_chosen",
+          "trigger": "可用票種被使用者選定",
+          "properties": "session, show, typeId",
+          "dedupe": "切換選項不增加人次",
+          "count": 198,
+          "refs": [
+            "AC-02",
+            "AC-04"
+          ]
+        },
+        {
+          "name": "quote_ready",
+          "trigger": "目前選擇已有可用小計",
+          "properties": "session, show, choiceSeq",
+          "dedupe": "忽略晚回覆與舊價格，重試成功只算一次",
+          "count": 171,
+          "refs": [
+            "AC-05",
+            "AC-08",
+            "AC-10"
+          ]
+        }
+      ],
+      "guardrail": "同步檢查已售罄項目觸發試算的次數，目標為 0。不得以預選票種提高完成率。"
+    }
+  ]
+}

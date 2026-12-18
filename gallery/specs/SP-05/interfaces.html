@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light" data-layout="SP-05">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>行旅 · 請假簽核 · 畫面規格</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>行旅 · 請假簽核</strong><small>v0.4.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="4"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2" aria-current="page"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1"><span class="num">05</span>操作流程</a><a href="api.html" data-size="4"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="13"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="4"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-05">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-05</span><span class="crumb">行旅 · 請假簽核</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:REL-01" title="將核准與扣假改為同一筆交易">上線計畫</a><a class="fast-link" href="workflows.html#FL-01-process">流程圖 ↗</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>畫面規格</h1><p class="lead">點選畫面區域查看規則與驗收條件，選「全部規則」可還原清單。</p></header>
+<article class="panel layout" data-prototype id="UI-01">
+      <div class="row"><div class="inline"><span class="id">UI-01</span><h2>申請歷程</h2></div>
+      <button class="no-print" type="button" data-all>全部規則</button></div>
+      <p>員工可修改草稿和待補件資料。送出前核對假別、工作日、起訖及可用額度。</p>
+      <div class="pair"><div class="mockup"><div class="window"><i></i><i></i><i></i><span>區域示意 · 01</span></div>
+      <div class="targets"><button type="button" data-pick="UI-01-1" aria-pressed="false"><span class="spot">01</span><span class="part">草稿 · 8 小時<small>送審</small></span></button><button type="button" data-pick="UI-01-2" aria-pressed="false"><span class="spot">02</span><span class="part">待補件 · 主管意見<small>補件</small></span></button><button type="button" data-pick="UI-01-3" aria-pressed="false"><span class="spot">03</span><span class="part">已核准 · 額度異動<small>核准</small></span></button><button type="button" data-pick="UI-01-4" aria-pressed="false"><span class="spot">04</span><span class="part">申請人撤回<small>撤回</small></span></button></div>
+      </div>
+      <div class="notes" aria-live="polite"><div class="callout" data-for="UI-01-1"><span class="zone">01</span><a class="id" href="requirements.html#FR-01">FR-01</a><h3>送審</h3><p>送審要求日期、假別和 0.5 到 8 小時，限半小時倍數。只送出一次，第一個錯誤欄取得焦點。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-01">AC-01</a><a class="id" href="acceptance.html#AC-08">AC-08</a></div>
+      <div class="inspection"><p class="basis">半小時是最小記帳單位。</p>
+      <div><a class="id" href="acceptance.html#AC-01">AC-01</a><strong>按送審。</strong>
+        <p>員工選定 12 月 22 日，時數為空。</p><p>保留日期，焦點回時數欄，沒有新待審單。</p></div><div><a class="id" href="acceptance.html#AC-08">AC-08</a><strong>依序試 0.25、0.5、8、8.5 小時。</strong>
+        <p>當班日可申請 8 小時。</p><p>只接受中間兩值，分別傳送 1 和 16 個單位。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M0">M0</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-01">API-01</a>
+    <a class="id" href="acceptance.html#AC-01">AC-01</a><a class="id" href="acceptance.html#AC-08">AC-08</a></div></div></div><div class="callout" data-for="UI-01-2"><span class="zone">02</span><a class="id" href="requirements.html#FR-02">FR-02</a><h3>補件</h3><p>主管填寫缺漏後轉待補件。員工重新送出時保留單號與前次意見，新附件另存識別碼。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-02">AC-02</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div>
+      <div class="inspection"><p class="basis">退回和補件有不同終止條件。</p>
+      <div><a class="id" href="acceptance.html#AC-02">AC-02</a><strong>附上 DOC-18 後重新送審。</strong>
+        <p>L4 因證明過期轉待補件。</p><p>仍為 L4，狀態待審，歷程列出兩次送審和一次補件要求。</p></div><div><a class="id" href="acceptance.html#AC-10">AC-10</a><strong>使用舊分頁提交補件。</strong>
+        <p>L4 已正式退回。</p><p>服務拒絕重開，提供建立新申請的方向。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M1">M1</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:REL-01">上線計畫</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-02">API-02</a><a class="id" href="api.html#API-04">API-04</a>
+    <a class="id" href="acceptance.html#AC-02">AC-02</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div></div></div><div class="callout" data-for="UI-01-3"><span class="zone">03</span><a class="id" href="requirements.html#FR-03">FR-03</a><h3>核准</h3><p>核准需核對最新餘額，扣抵與決定在同筆交易。回應遺失時原鍵重試不得重扣。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-03">AC-03</a><a class="id" href="acceptance.html#AC-09">AC-09</a><a class="id" href="acceptance.html#AC-13">AC-13</a></div>
+      <div class="inspection"><p class="basis">一張 L4 只能有一筆額度異動。</p>
+      <div><a class="id" href="acceptance.html#AC-03">AC-03</a><strong>同鍵連續送達兩次核准。</strong>
+        <p>L4 申請 8 小時，可用 12 小時。</p><p>餘額為 4 小時，額度表與決定各新增一筆。</p></div><div><a class="id" href="acceptance.html#AC-09">AC-09</a><strong>讀回 L4 和餘額。</strong>
+        <p>決定已驗證，寫入額度時服務中斷。</p><p>兩者都回到提交前，沒有可見的半筆核准。</p></div><div><a class="id" href="acceptance.html#AC-13">AC-13</a><strong>主管重新載入 L4，核對目前版次、歷程和額度。</strong>
+        <p>L4 由待審第 3 版核准為第 4 版。原本有 24 單位，本次申請 16 單位。</p><p>讀到第 4 版已核准，餘額 8 單位，主管與核准時間在最後一筆。再次查詢不增加歷程。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M1">M1</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:REL-01">上線計畫</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-03">AC-03</a><a class="id" href="acceptance.html#AC-09">AC-09</a><a class="id" href="acceptance.html#AC-13">AC-13</a></div></div></div><div class="callout" data-for="UI-01-4"><span class="zone">04</span><a class="id" href="requirements.html#FR-04">FR-04</a><h3>撤回</h3><p>只允許本人撤回仍在待審的申請。已核准或退回時移除撤回入口。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-11">AC-11</a><a class="id" href="acceptance.html#AC-12">AC-12</a></div>
+      <div class="inspection"><p class="basis">避免主管與員工各自看到不同的終態。</p>
+      <div><a class="id" href="acceptance.html#AC-04">AC-04</a><strong>主管以第 3 版核准。</strong>
+        <p>主管打開第 3 版，員工先撤回。</p><p>回傳 409。重讀後顯示已撤回，不可再核准也沒有扣抵。</p></div><div><a class="id" href="acceptance.html#AC-11">AC-11</a><strong>本人用 withdraw-L4-3 撤回，回應逾時後以同鍵重送。</strong>
+        <p>L4 待審第 3 版。員工有 24 個半小時單位，主管尚未提交決定。</p><p>同鍵重送回傳已撤回第 4 版，歷程只記一次，餘額仍為 24 單位。</p></div><div><a class="id" href="acceptance.html#AC-12">AC-12</a><strong>員工從舊分頁送出撤回。</strong>
+        <p>同一筆 L4 已核准為第 4 版，8 小時剛剛扣抵。員工仍看見第 3 版。</p><p>顯示 409 DECIDED，移除撤回入口，刷新核准結果。不得回補已扣的 16 單位。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M1">M1</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:REL-01">上線計畫</a><a class="id" href="api.html#API-03">API-03</a>
+    <a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-11">AC-11</a><a class="id" href="acceptance.html#AC-12">AC-12</a></div></div></div><p data-none class="muted" hidden>尚無對應規則。</p></div></div></article><article class="panel layout" data-prototype id="UI-02">
+      <div class="row"><div class="inline"><span class="id">UI-02</span><h2>主管待審</h2></div>
+      <button class="no-print" type="button" data-all>全部規則</button></div>
+      <p>左側列出申請，右側核對附件、版次與前次意見。手機先讀內容再選動作。</p>
+      <div class="pair"><div class="mockup"><div class="window"><i></i><i></i><i></i><span>區域示意 · 02</span></div>
+      <div class="targets"><button type="button" data-pick="UI-02-1" aria-pressed="false"><span class="spot">01</span><span class="part">退回並填寫理由<small>退回</small></span></button><button type="button" data-pick="UI-02-2" aria-pressed="false"><span class="spot">02</span><span class="part">狀態衝突<small>並行處理</small></span></button><button type="button" data-pick="UI-02-3" aria-pressed="false"><span class="spot">03</span><span class="part">核對餘額<small>餘額不足</small></span></button><button type="button" data-pick="UI-02-4" aria-pressed="false"><span class="spot">04</span><span class="part">權限限制<small>身分範圍</small></span></button></div>
+      </div>
+      <div class="notes" aria-live="polite"><div class="callout" data-for="UI-02-1"><span class="zone">01</span><a class="id" href="requirements.html#FR-05">FR-05</a><h3>退回</h3><p>原因去除首尾空白後需有 1–200 字。正式退回後不能補件或再次核准。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-05">AC-05</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div>
+      <div class="inspection"><p class="basis">員工需另建新申請。</p>
+      <div><a class="id" href="acceptance.html#AC-05">AC-05</a><strong>先送出，再輸入「重複日期」送出。</strong>
+        <p>主管選退回，理由只有空格。</p><p>第一次仍待審。第二次轉已退回，理由可讀，補件入口消失。</p></div><div><a class="id" href="acceptance.html#AC-10">AC-10</a><strong>使用舊分頁提交補件。</strong>
+        <p>L4 已正式退回。</p><p>服務拒絕重開，提供建立新申請的方向。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-05">AC-05</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div></div></div><div class="callout" data-for="UI-02-2"><span class="zone">02</span><a class="id" href="requirements.html#FR-06">FR-06</a><h3>並行處理</h3><p>提交審核時必須帶入開啟當下的版次。版本不同則顯示最新審核者、時間與結果，要求重新載入。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-11">AC-11</a><a class="id" href="acceptance.html#AC-12">AC-12</a><a class="id" href="acceptance.html#AC-13">AC-13</a></div>
+      <div class="inspection"><p class="basis">不接受用較晚的點擊覆蓋已提交的決定。</p>
+      <div><a class="id" href="acceptance.html#AC-04">AC-04</a><strong>主管以第 3 版核准。</strong>
+        <p>主管打開第 3 版，員工先撤回。</p><p>回傳 409。重讀後顯示已撤回，不可再核准也沒有扣抵。</p></div><div><a class="id" href="acceptance.html#AC-11">AC-11</a><strong>本人用 withdraw-L4-3 撤回，回應逾時後以同鍵重送。</strong>
+        <p>L4 待審第 3 版。員工有 24 個半小時單位，主管尚未提交決定。</p><p>同鍵重送回傳已撤回第 4 版，歷程只記一次，餘額仍為 24 單位。</p></div><div><a class="id" href="acceptance.html#AC-12">AC-12</a><strong>員工從舊分頁送出撤回。</strong>
+        <p>同一筆 L4 已核准為第 4 版，8 小時剛剛扣抵。員工仍看見第 3 版。</p><p>顯示 409 DECIDED，移除撤回入口，刷新核准結果。不得回補已扣的 16 單位。</p></div><div><a class="id" href="acceptance.html#AC-13">AC-13</a><strong>主管重新載入 L4，核對目前版次、歷程和額度。</strong>
+        <p>L4 由待審第 3 版核准為第 4 版。原本有 24 單位，本次申請 16 單位。</p><p>讀到第 4 版已核准，餘額 8 單位，主管與核准時間在最後一筆。再次查詢不增加歷程。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:REL-01">上線計畫</a><a class="id" href="api.html#API-02">API-02</a><a class="id" href="api.html#API-03">API-03</a><a class="id" href="api.html#API-04">API-04</a>
+    <a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-11">AC-11</a><a class="id" href="acceptance.html#AC-12">AC-12</a><a class="id" href="acceptance.html#AC-13">AC-13</a></div></div></div><div class="callout" data-for="UI-02-3"><span class="zone">03</span><a class="id" href="requirements.html#FR-07">FR-07</a><h3>餘額不足</h3><p>核准當下不足時，維持待審，列出缺少的時數。不得留下已核准紀錄，提供補件方向。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-06">AC-06</a><a class="id" href="acceptance.html#AC-09">AC-09</a></div>
+      <div class="inspection"><p class="basis">送審時間和簽核時間可能跨越另一次核准。</p>
+      <div><a class="id" href="acceptance.html#AC-06">AC-06</a><strong>主管核准。</strong>
+        <p>原申請 8 小時，餘額已降到 6 小時。</p><p>停在待審，標出不足 2 小時，不寫入負額度或核准歷程。</p></div><div><a class="id" href="acceptance.html#AC-09">AC-09</a><strong>讀回 L4 和餘額。</strong>
+        <p>決定已驗證，寫入額度時服務中斷。</p><p>兩者都回到提交前，沒有可見的半筆核准。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:REL-01">上線計畫</a><a class="id" href="api.html#API-02">API-02</a><a class="id" href="api.html#API-04">API-04</a>
+    <a class="id" href="acceptance.html#AC-06">AC-06</a><a class="id" href="acceptance.html#AC-09">AC-09</a></div></div></div><div class="callout" data-for="UI-02-4"><span class="zone">04</span><a class="id" href="requirements.html#FR-08">FR-08</a><h3>身分範圍</h3><p>申請人無審核權，主管只可處理自己名下的待審單。無權人員不取得附件名稱與內容。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-07">AC-07</a></div>
+      <div class="inspection"><p class="basis">列表隱藏之外還要檢查服務回應。</p>
+      <div><a class="id" href="acceptance.html#AC-07">AC-07</a><strong>用本人帳號審核自己的 L4。</strong>
+        <p>申請人同時具有主管角色。</p><p>回傳 403，原單與餘額均未變。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-02">API-02</a><a class="id" href="api.html#API-04">API-04</a>
+    <a class="id" href="acceptance.html#AC-07">AC-07</a></div></div></div><p data-none class="muted" hidden>尚無對應規則。</p></div></div></article>
+<footer class="tail row"><span class="meta">人事系統 · 假勤管理　·　行旅 · 請假簽核　v0.4.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

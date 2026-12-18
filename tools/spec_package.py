@@ -41,12 +41,8 @@ def review(folder):
     return {"capture": capture, "views": views(folder)}
 
 
-def build(root=ROOT):
-    version = metadata(root)
-    manifest = json.loads(load(root, MANIFEST))
-    check(version == manifest["version"], "Stale release manifest")
-    for name, expected in manifest["skill"].items():
-        check(sha(load(root, SKILL + name)) == expected, "Changed skill file " + name)
+def render_gallery(root):
+    """Render and check the same approved views for both offline galleries."""
     approved = json.loads(load(root, "tools/spec-previews.json"))
     capture = approved["capture"]
     check(set(capture["images"]) == set(IMAGES), "Unexpected spec preview list")
@@ -67,6 +63,16 @@ def build(root=ROOT):
             path = folder / name
             check(path.is_file() and path.resolve() == path and path.stat().st_nlink == 1, "Invalid gallery file " + name)
             files[name] = path.read_bytes()
+    return files
+
+
+def build(root=ROOT):
+    version = metadata(root)
+    manifest = json.loads(load(root, MANIFEST))
+    check(version == manifest["version"], "Stale release manifest")
+    for name, expected in manifest["skill"].items():
+        check(sha(load(root, SKILL + name)) == expected, "Changed skill file " + name)
+    files = render_gallery(root)
     name = f"DesignWeave-{version}-specs.zip"
     bundle = archive(files)
     return {name: bundle, name + ".sha256": f"{sha(bundle)}  {name}\n".encode()}

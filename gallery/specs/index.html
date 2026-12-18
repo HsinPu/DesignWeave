@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-screen="desktop"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; frame-src 'self' file:; img-src 'self' file:; base-uri 'none'">
+<title>網頁規格書圖鑑 · DesignWeave</title>
+<link rel="stylesheet" href="gallery.css"><script src="gallery.js" defer></script></head>
+<body><header><div class="wrap"><div class="brand"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave <h1>網頁規格書圖鑑</h1><small>SPEC LIBRARY　/　16</small></div>
+<p><a class="collection" href="../../index.html?view=spec">← 案例總覽</a>　每案八章。點縮圖看完整規格，切到「流程圖」可選節點演練分支，再由驗收編號回查 API。</p></div></header>
+<main><div class="tools"><input type="search" placeholder="找版型、用途或案例名稱" aria-label="搜尋版型"><output role="status"></output>
+<div class="switch" role="group" aria-label="版型分類"><button data-scope="all">全部</button><button data-scope="classic">原版增補</button><button data-scope="special">新寫法</button></div>
+<div class="switch" role="group" aria-label="預覽方式"><button data-device="desktop">桌面</button><button data-device="mobile">手機</button><button data-device="flow">流程圖</button></div>
+<button data-reset hidden>清除搜尋</button></div>
+<div class="catalog"><article data-nodes="事件確認與跨班交接 值班員 選取異常主機 值班員 核對事件快照 通知服務 樣本仍一致？ 值班員 重讀樣本 值班員 確認一筆通知 交班服務 允許改派？ 觀察者 保留原指派 值班員 確認接班人 交班服務 負責人未變？ 值班員 對照交班草稿 交班服務 寫入交班單 接班人 讀回交班快照" data-group="classic" data-terms="sp-07 驗收追蹤 從需求回查條件與證據 港灣機房 · 告警值班台 classic 維運手冊 驗收 測試 qa acceptance tracking test 流程圖 flowchart 通知已讀，主機仍在警告"><a class="case" href="SP-07/index.html"><figure aria-hidden="true"><div class="preview"><img src="../../docs/planning/spec/previews/SP-07-desktop.webp" data-desktop="../../docs/planning/spec/previews/SP-07-desktop.webp" data-mobile="../../docs/planning/spec/previews/SP-07-mobile.webp" alt=""></div></figure>
+     <div class="content"><div class="label">SP-07　/　驗收追蹤<span>附 維運手冊</span></div><div class="cap"><h2>港灣機房 · 告警值班台</h2><span aria-hidden="true">↗</span></div><p>從需求回查條件與證據</p></div></a><figure class="flow-sheet"><figcaption><b>事件確認與跨班交接</b>
+        <span>3 個判斷 · 2 條返回</span></figcaption>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 790" role="group" class="process-chart pc-small" aria-label="事件確認與跨班交接 作業流程圖">
+    <title>事件確認與跨班交接</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M79 53V77"/><polygon transform="translate(79 82)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M79 130V154"/><polygon transform="translate(79 159)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M79 245V269"/><polygon transform="translate(79 274)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="261">一致</text></g><g class="pc-edge across" data-pair="P03 B03">
+      <path d="M155 203H197"/><polygon transform="translate(202 203)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="195">已更新</text></g><g class="pc-edge loop" data-pair="B03 P02">
+      <path d="M334 203H347V107H151"/><polygon transform="translate(146 107)" points="0,0 8,-5 8,5"/>
+      <text x="269" y="102">返回 P02</text></g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M79 322V346"/><polygon transform="translate(79 351)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M79 437V461"/><polygon transform="translate(79 466)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="453">允許</text></g><g class="pc-edge across" data-pair="P05 B05">
+      <path d="M155 395H197"/><polygon transform="translate(202 395)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="387">唯讀</text></g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M79 514V538"/><polygon transform="translate(79 543)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P07 P08">
+      <path d="M79 629V653"/><polygon transform="translate(79 658)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="645">相同</text></g><g class="pc-edge across" data-pair="P07 B07">
+      <path d="M155 587H197"/><polygon transform="translate(202 587)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="579">衝突</text></g><g class="pc-edge loop" data-pair="B07 P06">
+      <path d="M334 587H356V491H151"/><polygon transform="translate(146 491)" points="0,0 8,-5 8,5"/>
+      <text x="269" y="486">返回 P06</text></g><g class="pc-edge" data-pair="P08 P09">
+      <path d="M79 706V730"/><polygon transform="translate(79 735)" points="0,0 -5,-8 5,-8"/>
+      </g><a href="SP-07/workflows.html#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 值班員 · 選取異常主機" class="pc-node terminus">
+      <title>P01 · 值班員 · 選取異常主機</title><g transform="translate(79 30)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 值班員</text><text y="12">選取異常主機</text></g></a><a href="SP-07/workflows.html#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 值班員 · 核對事件快照" class="pc-node task">
+      <title>P02 · 值班員 · 核對事件快照</title><g transform="translate(79 107)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P02 · 值班員</text><text y="12">核對事件快照</text></g></a><a href="SP-07/workflows.html#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 通知服務 · 樣本仍一致？" class="pc-node fork">
+      <title>P03 · 通知服務 · 樣本仍一致？</title><g transform="translate(79 203)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P03 · 通知服務</text><text y="12">樣本仍一致？</text></g></a><a href="SP-07/workflows.html#FL-01-node-B03" data-pick-node="B03" aria-label="B03 · 值班員 · 重讀樣本" class="pc-node exception">
+      <title>B03 · 值班員 · 重讀樣本</title><g transform="translate(269 203)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B03 · 值班員</text><text y="12">重讀樣本</text></g></a><a href="SP-07/workflows.html#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 值班員 · 確認一筆通知" class="pc-node task">
+      <title>P04 · 值班員 · 確認一筆通知</title><g transform="translate(79 299)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P04 · 值班員</text><text y="12">確認一筆通知</text></g></a><a href="SP-07/workflows.html#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 交班服務 · 允許改派？" class="pc-node fork">
+      <title>P05 · 交班服務 · 允許改派？</title><g transform="translate(79 395)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P05 · 交班服務</text><text y="12">允許改派？</text></g></a><a href="SP-07/workflows.html#FL-01-node-B05" data-pick-node="B05" aria-label="B05 · 觀察者 · 保留原指派" class="pc-node exception">
+      <title>B05 · 觀察者 · 保留原指派</title><g transform="translate(269 395)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B05 · 觀察者</text><text y="12">保留原指派</text></g></a><a href="SP-07/workflows.html#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 值班員 · 確認接班人" class="pc-node task">
+      <title>P06 · 值班員 · 確認接班人</title><g transform="translate(79 491)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P06 · 值班員</text><text y="12">確認接班人</text></g></a><a href="SP-07/workflows.html#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 交班服務 · 負責人未變？" class="pc-node fork">
+      <title>P07 · 交班服務 · 負責人未變？</title><g transform="translate(79 587)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P07 · 交班服務</text><text y="12">負責人未變？</text></g></a><a href="SP-07/workflows.html#FL-01-node-B07" data-pick-node="B07" aria-label="B07 · 值班員 · 對照交班草稿" class="pc-node exception">
+      <title>B07 · 值班員 · 對照交班草稿</title><g transform="translate(269 587)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B07 · 值班員</text><text y="12">對照交班草稿</text></g></a><a href="SP-07/workflows.html#FL-01-node-P08" data-pick-node="P08" aria-label="P08 · 交班服務 · 寫入交班單" class="pc-node task">
+      <title>P08 · 交班服務 · 寫入交班單</title><g transform="translate(79 683)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P08 · 交班服務</text><text y="12">寫入交班單</text></g></a><a href="SP-07/workflows.html#FL-01-node-P09" data-pick-node="P09" aria-label="P09 · 接班人 · 讀回交班快照" class="pc-node terminus">
+      <title>P09 · 接班人 · 讀回交班快照</title><g transform="translate(79 760)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P09 · 接班人</text><text y="12">讀回交班快照</text></g></a></svg></figure>
+     <nav aria-label="港灣機房 · 告警值班台 章節">
+       <a href="SP-07/requirements.html">需求 <b>10</b></a><a href="SP-07/workflows.html">流程圖 <b>12 節點</b></a>
+       <a href="SP-07/api.html">API <b>4</b></a><a href="SP-07/acceptance.html">驗收 <b>12</b></a>
+     </nav></article>
+<article data-nodes="試算到兌換 顧客 核對購物車 促銷引擎 決定唯一折扣 顧客 同意金額？ 顧客 調整品項 帳本 報價有效？ 顧客 重新比價 帳本 券可兌換？ 顧客 取消舊券 帳本 寫入兌換 顧客 查看收據" data-group="special" data-terms="sp-09 決策表 列舉輸入組合，核對唯一判定 杉市 · 折扣併用判定 special 決策表 條件 優惠 互斥 dmn rules decision table 流程圖 flowchart 折扣資格與比價規則"><a class="case" href="SP-09/index.html"><figure aria-hidden="true"><div class="preview"><img src="../../docs/planning/spec/previews/SP-09-desktop.webp" data-desktop="../../docs/planning/spec/previews/SP-09-desktop.webp" data-mobile="../../docs/planning/spec/previews/SP-09-mobile.webp" alt=""></div></figure>
+     <div class="content"><div class="label">SP-09　/　決策表<span>專題版型</span></div><div class="cap"><h2>杉市 · 折扣併用判定</h2><span aria-hidden="true">↗</span></div><p>列舉輸入組合，核對唯一判定</p></div></a><figure class="flow-sheet"><figcaption><b>試算到兌換</b>
+        <span>3 個判斷 · 3 條返回</span></figcaption>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 373 636" role="group" class="process-chart pc-small" aria-label="試算到兌換 作業流程圖">
+    <title>試算到兌換</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M79 53V77"/><polygon transform="translate(79 82)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M79 130V154"/><polygon transform="translate(79 159)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M79 245V269"/><polygon transform="translate(79 274)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="261">同意</text></g><g class="pc-edge across" data-pair="P03 B03">
+      <path d="M155 203H197"/><polygon transform="translate(202 203)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="195">修改</text></g><g class="pc-edge loop" data-pair="B03 P01">
+      <path d="M334 203H347V30H151"/><polygon transform="translate(146 30)" points="0,0 8,-5 8,5"/>
+      <text x="269" y="25">返回 P01</text></g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M79 360V384"/><polygon transform="translate(79 389)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="376">有效</text></g><g class="pc-edge across" data-pair="P04 B04">
+      <path d="M155 318H197"/><polygon transform="translate(202 318)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="310">失效</text></g><g class="pc-edge loop" data-pair="B04 P02">
+      <path d="M334 318H356V112.5H151"/><polygon transform="translate(146 112.5)" points="0,0 8,-5 8,5"/>
+      </g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M79 475V499"/><polygon transform="translate(79 504)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="491">可結算</text></g><g class="pc-edge across" data-pair="P05 B05">
+      <path d="M155 433H197"/><polygon transform="translate(202 433)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="425">被使用</text></g><g class="pc-edge loop" data-pair="B05 P02">
+      <path d="M334 433H365V101.5H151"/><polygon transform="translate(146 101.5)" points="0,0 8,-5 8,5"/>
+      <text x="269" y="96.5">返回 P02</text></g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M79 552V576"/><polygon transform="translate(79 581)" points="0,0 -5,-8 5,-8"/>
+      </g><a href="SP-09/workflows.html#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 顧客 · 核對購物車" class="pc-node terminus">
+      <title>P01 · 顧客 · 核對購物車</title><g transform="translate(79 30)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 顧客</text><text y="12">核對購物車</text></g></a><a href="SP-09/workflows.html#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 促銷引擎 · 決定唯一折扣" class="pc-node task">
+      <title>P02 · 促銷引擎 · 決定唯一折扣</title><g transform="translate(79 107)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P02 · 促銷引擎</text><text y="12">決定唯一折扣</text></g></a><a href="SP-09/workflows.html#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 顧客 · 同意金額？" class="pc-node fork">
+      <title>P03 · 顧客 · 同意金額？</title><g transform="translate(79 203)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P03 · 顧客</text><text y="12">同意金額？</text></g></a><a href="SP-09/workflows.html#FL-01-node-B03" data-pick-node="B03" aria-label="B03 · 顧客 · 調整品項" class="pc-node exception">
+      <title>B03 · 顧客 · 調整品項</title><g transform="translate(269 203)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B03 · 顧客</text><text y="12">調整品項</text></g></a><a href="SP-09/workflows.html#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 帳本 · 報價有效？" class="pc-node fork">
+      <title>P04 · 帳本 · 報價有效？</title><g transform="translate(79 318)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P04 · 帳本</text><text y="12">報價有效？</text></g></a><a href="SP-09/workflows.html#FL-01-node-B04" data-pick-node="B04" aria-label="B04 · 顧客 · 重新比價" class="pc-node exception">
+      <title>B04 · 顧客 · 重新比價</title><g transform="translate(269 318)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B04 · 顧客</text><text y="12">重新比價</text></g></a><a href="SP-09/workflows.html#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 帳本 · 券可兌換？" class="pc-node fork">
+      <title>P05 · 帳本 · 券可兌換？</title><g transform="translate(79 433)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P05 · 帳本</text><text y="12">券可兌換？</text></g></a><a href="SP-09/workflows.html#FL-01-node-B05" data-pick-node="B05" aria-label="B05 · 顧客 · 取消舊券" class="pc-node exception">
+      <title>B05 · 顧客 · 取消舊券</title><g transform="translate(269 433)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B05 · 顧客</text><text y="12">取消舊券</text></g></a><a href="SP-09/workflows.html#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 帳本 · 寫入兌換" class="pc-node task">
+      <title>P06 · 帳本 · 寫入兌換</title><g transform="translate(79 529)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P06 · 帳本</text><text y="12">寫入兌換</text></g></a><a href="SP-09/workflows.html#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 顧客 · 查看收據" class="pc-node terminus">
+      <title>P07 · 顧客 · 查看收據</title><g transform="translate(79 606)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P07 · 顧客</text><text y="12">查看收據</text></g></a></svg></figure>
+     <nav aria-label="杉市 · 折扣併用判定 章節">
+       <a href="SP-09/requirements.html">需求 <b>8</b></a><a href="SP-09/workflows.html">流程圖 <b>10 節點</b></a>
+       <a href="SP-09/api.html">API <b>3</b></a><a href="SP-09/acceptance.html">驗收 <b>10</b></a>
+     </nav></article>
+<article data-nodes="選擇時間到取得憑證 樂手 選擇排練室 樂手 輸入起訖 排程 時段合法？ 樂手 修正起訖 排程 仍為空檔？ 樂手 調整時段 排程 建立暫留 預約簿 仍在時限內？ 樂手 查看新空檔 樂手 取得訂位號" data-group="special" data-terms="sp-10 情境大綱 用可替換的資料列核對邊界 間奏 · 排練室訂位 special 情境大綱 情境 行為 規則 邊界 bdd gherkin cucumber examples 流程圖 flowchart 六組時間邊界"><a class="case" href="SP-10/index.html"><figure aria-hidden="true"><div class="preview"><img src="../../docs/planning/spec/previews/SP-10-desktop.webp" data-desktop="../../docs/planning/spec/previews/SP-10-desktop.webp" data-mobile="../../docs/planning/spec/previews/SP-10-mobile.webp" alt=""></div></figure>
+     <div class="content"><div class="label">SP-10　/　情境大綱<span>專題版型</span></div><div class="cap"><h2>間奏 · 排練室訂位</h2><span aria-hidden="true">↗</span></div><p>用可替換的資料列核對邊界</p></div></a><figure class="flow-sheet"><figcaption><b>選擇時間到取得憑證</b>
+        <span>3 個判斷 · 3 條返回</span></figcaption>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 373 636" role="group" class="process-chart pc-small" aria-label="選擇時間到取得憑證 作業流程圖">
+    <title>選擇時間到取得憑證</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M79 53V77"/><polygon transform="translate(79 82)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M79 130V154"/><polygon transform="translate(79 159)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M79 245V269"/><polygon transform="translate(79 274)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="261">合法</text></g><g class="pc-edge across" data-pair="P03 B03">
+      <path d="M155 203H197"/><polygon transform="translate(202 203)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="195">不合法</text></g><g class="pc-edge loop" data-pair="B03 P02">
+      <path d="M334 203H347V118H151"/><polygon transform="translate(146 118)" points="0,0 8,-5 8,5"/>
+      </g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M79 360V384"/><polygon transform="translate(79 389)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="376">可用</text></g><g class="pc-edge across" data-pair="P04 B04">
+      <path d="M155 318H197"/><polygon transform="translate(202 318)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="310">被占用</text></g><g class="pc-edge loop" data-pair="B04 P02">
+      <path d="M334 318H356V107H151"/><polygon transform="translate(146 107)" points="0,0 8,-5 8,5"/>
+      </g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M79 437V461"/><polygon transform="translate(79 466)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M79 552V576"/><polygon transform="translate(79 581)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="568">有效</text></g><g class="pc-edge across" data-pair="P06 B06">
+      <path d="M155 510H197"/><polygon transform="translate(202 510)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="502">逾期</text></g><g class="pc-edge loop" data-pair="B06 P02">
+      <path d="M334 510H365V96H151"/><polygon transform="translate(146 96)" points="0,0 8,-5 8,5"/>
+      <text x="269" y="91">返回 P02</text></g><a href="SP-10/workflows.html#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 樂手 · 選擇排練室" class="pc-node terminus">
+      <title>P01 · 樂手 · 選擇排練室</title><g transform="translate(79 30)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 樂手</text><text y="12">選擇排練室</text></g></a><a href="SP-10/workflows.html#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 樂手 · 輸入起訖" class="pc-node task">
+      <title>P02 · 樂手 · 輸入起訖</title><g transform="translate(79 107)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P02 · 樂手</text><text y="12">輸入起訖</text></g></a><a href="SP-10/workflows.html#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 排程 · 時段合法？" class="pc-node fork">
+      <title>P03 · 排程 · 時段合法？</title><g transform="translate(79 203)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P03 · 排程</text><text y="12">時段合法？</text></g></a><a href="SP-10/workflows.html#FL-01-node-B03" data-pick-node="B03" aria-label="B03 · 樂手 · 修正起訖" class="pc-node exception">
+      <title>B03 · 樂手 · 修正起訖</title><g transform="translate(269 203)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B03 · 樂手</text><text y="12">修正起訖</text></g></a><a href="SP-10/workflows.html#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 排程 · 仍為空檔？" class="pc-node fork">
+      <title>P04 · 排程 · 仍為空檔？</title><g transform="translate(79 318)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P04 · 排程</text><text y="12">仍為空檔？</text></g></a><a href="SP-10/workflows.html#FL-01-node-B04" data-pick-node="B04" aria-label="B04 · 樂手 · 調整時段" class="pc-node exception">
+      <title>B04 · 樂手 · 調整時段</title><g transform="translate(269 318)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B04 · 樂手</text><text y="12">調整時段</text></g></a><a href="SP-10/workflows.html#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 排程 · 建立暫留" class="pc-node task">
+      <title>P05 · 排程 · 建立暫留</title><g transform="translate(79 414)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P05 · 排程</text><text y="12">建立暫留</text></g></a><a href="SP-10/workflows.html#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 預約簿 · 仍在時限內？" class="pc-node fork">
+      <title>P06 · 預約簿 · 仍在時限內？</title><g transform="translate(79 510)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P06 · 預約簿</text><text y="12">仍在時限內？</text></g></a><a href="SP-10/workflows.html#FL-01-node-B06" data-pick-node="B06" aria-label="B06 · 樂手 · 查看新空檔" class="pc-node exception">
+      <title>B06 · 樂手 · 查看新空檔</title><g transform="translate(269 510)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B06 · 樂手</text><text y="12">查看新空檔</text></g></a><a href="SP-10/workflows.html#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 樂手 · 取得訂位號" class="pc-node terminus">
+      <title>P07 · 樂手 · 取得訂位號</title><g transform="translate(79 606)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P07 · 樂手</text><text y="12">取得訂位號</text></g></a></svg></figure>
+     <nav aria-label="間奏 · 排練室訂位 章節">
+       <a href="SP-10/requirements.html">需求 <b>8</b></a><a href="SP-10/workflows.html">流程圖 <b>10 節點</b></a>
+       <a href="SP-10/api.html">API <b>3</b></a><a href="SP-10/acceptance.html">驗收 <b>10</b></a>
+     </nav></article>
+<article data-nodes="中斷後恢復與合併 作者 編輯段落 裝置 保存草稿 同步器 帳號一致？ 裝置 隔離佇列 同步器 取回最新版本 作者 基準一致？ 作者 核對差異 版本庫 提交時仍相同？ 同步器 重新讀取 裝置 移除已確認項" data-group="special" data-terms="sp-11 架構決策 比較選項、採用成本與重議條件 底稿 · 離線筆記同步 special 架構決策 決議 架構 取捨 adr madr tradeoff decision record 流程圖 flowchart 以段落版本比對保留並行編輯"><a class="case" href="SP-11/index.html"><figure aria-hidden="true"><div class="preview"><img src="../../docs/planning/spec/previews/SP-11-desktop.webp" data-desktop="../../docs/planning/spec/previews/SP-11-desktop.webp" data-mobile="../../docs/planning/spec/previews/SP-11-mobile.webp" alt=""></div></figure>
+     <div class="content"><div class="label">SP-11　/　架構決策<span>專題版型</span></div><div class="cap"><h2>底稿 · 離線筆記同步</h2><span aria-hidden="true">↗</span></div><p>比較選項、採用成本與重議條件</p></div></a><figure class="flow-sheet"><figcaption><b>中斷後恢復與合併</b>
+        <span>3 個判斷 · 2 條返回</span></figcaption>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 377 636" role="group" class="process-chart pc-small" aria-label="中斷後恢復與合併 作業流程圖">
+    <title>中斷後恢復與合併</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M79 53V77"/><polygon transform="translate(79 82)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M79 130V154"/><polygon transform="translate(79 159)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M79 245V269"/><polygon transform="translate(79 274)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="261">相同</text></g><g class="pc-edge across" data-pair="P03 B03">
+      <path d="M155 203H210"/><polygon transform="translate(215 203)" points="0,0 -8,-5 -8,5"/>
+      <text x="185" y="195">不同</text></g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M79 322V346"/><polygon transform="translate(79 351)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M79 437V461"/><polygon transform="translate(79 466)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="453">一致</text></g><g class="pc-edge across" data-pair="P05 B05">
+      <path d="M155 395H210"/><polygon transform="translate(215 395)" points="0,0 -8,-5 -8,5"/>
+      <text x="185" y="387">不同</text></g><g class="pc-edge loop" data-pair="B05 P02">
+      <path d="M347 395H360V107H151"/><polygon transform="translate(146 107)" points="0,0 8,-5 8,5"/>
+      <text x="282" y="102">返回 P02</text></g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M79 552V576"/><polygon transform="translate(79 581)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="568">相同</text></g><g class="pc-edge across" data-pair="P06 B06">
+      <path d="M155 510H210"/><polygon transform="translate(215 510)" points="0,0 -8,-5 -8,5"/>
+      <text x="185" y="502">又有變動</text></g><g class="pc-edge loop" data-pair="B06 P04">
+      <path d="M347 510H369V299H151"/><polygon transform="translate(146 299)" points="0,0 8,-5 8,5"/>
+      <text x="282" y="294">返回 P04</text></g><a href="SP-11/workflows.html#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 作者 · 編輯段落" class="pc-node terminus">
+      <title>P01 · 作者 · 編輯段落</title><g transform="translate(79 30)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 作者</text><text y="12">編輯段落</text></g></a><a href="SP-11/workflows.html#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 裝置 · 保存草稿" class="pc-node task">
+      <title>P02 · 裝置 · 保存草稿</title><g transform="translate(79 107)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P02 · 裝置</text><text y="12">保存草稿</text></g></a><a href="SP-11/workflows.html#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 同步器 · 帳號一致？" class="pc-node fork">
+      <title>P03 · 同步器 · 帳號一致？</title><g transform="translate(79 203)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P03 · 同步器</text><text y="12">帳號一致？</text></g></a><a href="SP-11/workflows.html#FL-01-node-B03" data-pick-node="B03" aria-label="B03 · 裝置 · 隔離佇列" class="pc-node exception">
+      <title>B03 · 裝置 · 隔離佇列</title><g transform="translate(282 203)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B03 · 裝置</text><text y="12">隔離佇列</text></g></a><a href="SP-11/workflows.html#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 同步器 · 取回最新版本" class="pc-node task">
+      <title>P04 · 同步器 · 取回最新版本</title><g transform="translate(79 299)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P04 · 同步器</text><text y="12">取回最新版本</text></g></a><a href="SP-11/workflows.html#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 作者 · 基準一致？" class="pc-node fork">
+      <title>P05 · 作者 · 基準一致？</title><g transform="translate(79 395)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P05 · 作者</text><text y="12">基準一致？</text></g></a><a href="SP-11/workflows.html#FL-01-node-B05" data-pick-node="B05" aria-label="B05 · 作者 · 核對差異" class="pc-node exception">
+      <title>B05 · 作者 · 核對差異</title><g transform="translate(282 395)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B05 · 作者</text><text y="12">核對差異</text></g></a><a href="SP-11/workflows.html#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 版本庫 · 提交時仍相同？" class="pc-node fork">
+      <title>P06 · 版本庫 · 提交時仍相同？</title><g transform="translate(79 510)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P06 · 版本庫</text><text y="12">提交時仍相同？</text></g></a><a href="SP-11/workflows.html#FL-01-node-B06" data-pick-node="B06" aria-label="B06 · 同步器 · 重新讀取" class="pc-node exception">
+      <title>B06 · 同步器 · 重新讀取</title><g transform="translate(282 510)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B06 · 同步器</text><text y="12">重新讀取</text></g></a><a href="SP-11/workflows.html#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 裝置 · 移除已確認項" class="pc-node terminus">
+      <title>P07 · 裝置 · 移除已確認項</title><g transform="translate(79 606)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P07 · 裝置</text><text y="12">移除已確認項</text></g></a></svg></figure>
+     <nav aria-label="底稿 · 離線筆記同步 章節">
+       <a href="SP-11/requirements.html">需求 <b>8</b></a><a href="SP-11/workflows.html">流程圖 <b>10 節點</b></a>
+       <a href="SP-11/api.html">API <b>3</b></a><a href="SP-11/acceptance.html">驗收 <b>10</b></a>
+     </nav></article>
+<article data-nodes="背景轉碼與取消競爭 剪輯師 排入轉碼 接收器 依工作分流 接收器 是新訊息？ 接收器 確認並略過 接收器 版本連續？ 接收器 重讀快照 工作服務 查核成品 工作服務 已可交付？ 介面 僅更新狀態 剪輯師 查看唯一成品" data-group="special" data-terms="sp-12 事件契約 追蹤訊息格式、亂序與重送 映格 · 轉碼事件接收 special 事件契約 事件 訂閱 訊息 影片 剪輯 asyncapi webhook queue event 流程圖 flowchart 轉碼進度的接收端契約"><a class="case" href="SP-12/index.html"><figure aria-hidden="true"><div class="preview"><img src="../../docs/planning/spec/previews/SP-12-desktop.webp" data-desktop="../../docs/planning/spec/previews/SP-12-desktop.webp" data-mobile="../../docs/planning/spec/previews/SP-12-mobile.webp" alt=""></div></figure>
+     <div class="content"><div class="label">SP-12　/　事件契約<span>專題版型</span></div><div class="cap"><h2>映格 · 轉碼事件接收</h2><span aria-hidden="true">↗</span></div><p>追蹤訊息格式、亂序與重送</p></div></a><figure class="flow-sheet"><figcaption><b>背景轉碼與取消競爭</b>
+        <span>3 個判斷 · 1 條返回</span></figcaption>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 355 636" role="group" class="process-chart pc-small" aria-label="背景轉碼與取消競爭 作業流程圖">
+    <title>背景轉碼與取消競爭</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M79 53V77"/><polygon transform="translate(79 82)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M79 130V154"/><polygon transform="translate(79 159)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M79 245V269"/><polygon transform="translate(79 274)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="261">新訊息</text></g><g class="pc-edge across" data-pair="P03 B03">
+      <path d="M155 203H197"/><polygon transform="translate(202 203)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="195">重複</text></g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M79 360V384"/><polygon transform="translate(79 389)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="376">連續</text></g><g class="pc-edge across" data-pair="P04 B04">
+      <path d="M155 318H197"/><polygon transform="translate(202 318)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="310">跳號</text></g><g class="pc-edge loop" data-pair="B04 P02">
+      <path d="M334 318H347V107H151"/><polygon transform="translate(146 107)" points="0,0 8,-5 8,5"/>
+      <text x="269" y="102">返回 P02</text></g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M79 437V461"/><polygon transform="translate(79 466)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M79 552V576"/><polygon transform="translate(79 581)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="568">就緒</text></g><g class="pc-edge across" data-pair="P06 B06">
+      <path d="M155 510H197"/><polygon transform="translate(202 510)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="502">未就緒</text></g><a href="SP-12/workflows.html#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 剪輯師 · 排入轉碼" class="pc-node terminus">
+      <title>P01 · 剪輯師 · 排入轉碼</title><g transform="translate(79 30)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 剪輯師</text><text y="12">排入轉碼</text></g></a><a href="SP-12/workflows.html#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 接收器 · 依工作分流" class="pc-node task">
+      <title>P02 · 接收器 · 依工作分流</title><g transform="translate(79 107)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P02 · 接收器</text><text y="12">依工作分流</text></g></a><a href="SP-12/workflows.html#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 接收器 · 是新訊息？" class="pc-node fork">
+      <title>P03 · 接收器 · 是新訊息？</title><g transform="translate(79 203)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P03 · 接收器</text><text y="12">是新訊息？</text></g></a><a href="SP-12/workflows.html#FL-01-node-B03" data-pick-node="B03" aria-label="B03 · 接收器 · 確認並略過" class="pc-node exception">
+      <title>B03 · 接收器 · 確認並略過</title><g transform="translate(269 203)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B03 · 接收器</text><text y="12">確認並略過</text></g></a><a href="SP-12/workflows.html#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 接收器 · 版本連續？" class="pc-node fork">
+      <title>P04 · 接收器 · 版本連續？</title><g transform="translate(79 318)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P04 · 接收器</text><text y="12">版本連續？</text></g></a><a href="SP-12/workflows.html#FL-01-node-B04" data-pick-node="B04" aria-label="B04 · 接收器 · 重讀快照" class="pc-node exception">
+      <title>B04 · 接收器 · 重讀快照</title><g transform="translate(269 318)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B04 · 接收器</text><text y="12">重讀快照</text></g></a><a href="SP-12/workflows.html#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 工作服務 · 查核成品" class="pc-node task">
+      <title>P05 · 工作服務 · 查核成品</title><g transform="translate(79 414)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P05 · 工作服務</text><text y="12">查核成品</text></g></a><a href="SP-12/workflows.html#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 工作服務 · 已可交付？" class="pc-node fork">
+      <title>P06 · 工作服務 · 已可交付？</title><g transform="translate(79 510)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P06 · 工作服務</text><text y="12">已可交付？</text></g></a><a href="SP-12/workflows.html#FL-01-node-B06" data-pick-node="B06" aria-label="B06 · 介面 · 僅更新狀態" class="pc-node exception">
+      <title>B06 · 介面 · 僅更新狀態</title><g transform="translate(269 510)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B06 · 介面</text><text y="12">僅更新狀態</text></g></a><a href="SP-12/workflows.html#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 剪輯師 · 查看唯一成品" class="pc-node terminus">
+      <title>P07 · 剪輯師 · 查看唯一成品</title><g transform="translate(79 606)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P07 · 剪輯師</text><text y="12">查看唯一成品</text></g></a></svg></figure>
+     <nav aria-label="映格 · 轉碼事件接收 章節">
+       <a href="SP-12/requirements.html">需求 <b>8</b></a><a href="SP-12/workflows.html">流程圖 <b>10 節點</b></a>
+       <a href="SP-12/api.html">API <b>3</b></a><a href="SP-12/acceptance.html">驗收 <b>10</b></a>
+     </nav></article>
+<article data-nodes="批次預檢、入庫和修正 站務 選擇來源批次 接收閘道 逐列正規化 清洗作業 至少一列有效？ 站務 修正來源 站務 核對待寫報告 接收閘道 批次內容一致？ 站務 另建補件批次 區間儲存 核對區間鍵 站務 核對最終報告" data-group="special" data-terms="sp-13 資料字典 查欄位來源、空值與清洗規則 瓦時計 · 站點讀值匯入 special 資料字典 資料 血緣 映射 型別 合約 data dictionary json schema 流程圖 flowchart 區間讀值的入庫字典"><a class="case" href="SP-13/index.html"><figure aria-hidden="true"><div class="preview"><img src="../../docs/planning/spec/previews/SP-13-desktop.webp" data-desktop="../../docs/planning/spec/previews/SP-13-desktop.webp" data-mobile="../../docs/planning/spec/previews/SP-13-mobile.webp" alt=""></div></figure>
+     <div class="content"><div class="label">SP-13　/　資料字典<span>專題版型</span></div><div class="cap"><h2>瓦時計 · 站點讀值匯入</h2><span aria-hidden="true">↗</span></div><p>查欄位來源、空值與清洗規則</p></div></a><figure class="flow-sheet"><figcaption><b>批次預檢、入庫和修正</b>
+        <span>2 個判斷 · 2 條返回</span></figcaption>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 354 598" role="group" class="process-chart pc-small" aria-label="批次預檢、入庫和修正 作業流程圖">
+    <title>批次預檢、入庫和修正</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M79 53V77"/><polygon transform="translate(79 82)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M79 130V154"/><polygon transform="translate(79 159)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M79 245V269"/><polygon transform="translate(79 274)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="261">有</text></g><g class="pc-edge across" data-pair="P03 B03">
+      <path d="M155 203H187"/><polygon transform="translate(192 203)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="195">全錯</text></g><g class="pc-edge loop" data-pair="B03 P01">
+      <path d="M324 203H337V35.5H151"/><polygon transform="translate(146 35.5)" points="0,0 8,-5 8,5"/>
+      </g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M79 322V346"/><polygon transform="translate(79 351)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M79 437V461"/><polygon transform="translate(79 466)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="453">一致</text></g><g class="pc-edge across" data-pair="P05 B05">
+      <path d="M155 395H187"/><polygon transform="translate(192 395)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="387">不同</text></g><g class="pc-edge loop" data-pair="B05 P01">
+      <path d="M324 395H346V24.5H151"/><polygon transform="translate(146 24.5)" points="0,0 8,-5 8,5"/>
+      <text x="259" y="19.5">返回 P01</text></g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M79 514V538"/><polygon transform="translate(79 543)" points="0,0 -5,-8 5,-8"/>
+      </g><a href="SP-13/workflows.html#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 站務 · 選擇來源批次" class="pc-node terminus">
+      <title>P01 · 站務 · 選擇來源批次</title><g transform="translate(79 30)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 站務</text><text y="12">選擇來源批次</text></g></a><a href="SP-13/workflows.html#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 接收閘道 · 逐列正規化" class="pc-node task">
+      <title>P02 · 接收閘道 · 逐列正規化</title><g transform="translate(79 107)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P02 · 接收閘道</text><text y="12">逐列正規化</text></g></a><a href="SP-13/workflows.html#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 清洗作業 · 至少一列有效？" class="pc-node fork">
+      <title>P03 · 清洗作業 · 至少一列有效？</title><g transform="translate(79 203)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P03 · 清洗作業</text><text y="12">至少一列有效？</text></g></a><a href="SP-13/workflows.html#FL-01-node-B03" data-pick-node="B03" aria-label="B03 · 站務 · 修正來源" class="pc-node exception">
+      <title>B03 · 站務 · 修正來源</title><g transform="translate(259 203)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B03 · 站務</text><text y="12">修正來源</text></g></a><a href="SP-13/workflows.html#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 站務 · 核對待寫報告" class="pc-node task">
+      <title>P04 · 站務 · 核對待寫報告</title><g transform="translate(79 299)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P04 · 站務</text><text y="12">核對待寫報告</text></g></a><a href="SP-13/workflows.html#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 接收閘道 · 批次內容一致？" class="pc-node fork">
+      <title>P05 · 接收閘道 · 批次內容一致？</title><g transform="translate(79 395)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P05 · 接收閘道</text><text y="12">批次內容一致？</text></g></a><a href="SP-13/workflows.html#FL-01-node-B05" data-pick-node="B05" aria-label="B05 · 站務 · 另建補件批次" class="pc-node exception">
+      <title>B05 · 站務 · 另建補件批次</title><g transform="translate(259 395)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B05 · 站務</text><text y="12">另建補件批次</text></g></a><a href="SP-13/workflows.html#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 區間儲存 · 核對區間鍵" class="pc-node task">
+      <title>P06 · 區間儲存 · 核對區間鍵</title><g transform="translate(79 491)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P06 · 區間儲存</text><text y="12">核對區間鍵</text></g></a><a href="SP-13/workflows.html#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 站務 · 核對最終報告" class="pc-node terminus">
+      <title>P07 · 站務 · 核對最終報告</title><g transform="translate(79 568)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P07 · 站務</text><text y="12">核對最終報告</text></g></a></svg></figure>
+     <nav aria-label="瓦時計 · 站點讀值匯入 章節">
+       <a href="SP-13/requirements.html">需求 <b>8</b></a><a href="SP-13/workflows.html">流程圖 <b>9 節點</b></a>
+       <a href="SP-13/api.html">API <b>3</b></a><a href="SP-13/acceptance.html">驗收 <b>10</b></a>
+     </nav></article>
+<article data-nodes="辨識積壓與單筆復原 值班員 選擇區域 觀測彙總 樣本有效？ 值班員 查觀測中斷 值班員 圈定影響 值班員 單區可處理？ 主管 接收交接 協調器 可以重排？ 值班員 停止重送 值班員 查回處置 值班員 連續穩定？ 值班員 繼續取樣 主管 核對後結案" data-group="special" data-terms="sp-14 維運手冊 循線排查故障，計算剩餘錯誤預算 夜航 · 報表佇列值班 special 維運手冊 維運 事件處理 故障 值班 runbook slo sre playbook 流程圖 flowchart 報表超過五分鐘未就緒"><a class="case" href="SP-14/index.html"><figure aria-hidden="true"><div class="preview"><img src="../../docs/planning/spec/previews/SP-14-desktop.webp" data-desktop="../../docs/planning/spec/previews/SP-14-desktop.webp" data-mobile="../../docs/planning/spec/previews/SP-14-mobile.webp" alt=""></div></figure>
+     <div class="content"><div class="label">SP-14　/　維運手冊<span>專題版型</span></div><div class="cap"><h2>夜航 · 報表佇列值班</h2><span aria-hidden="true">↗</span></div><p>循線排查故障，計算剩餘錯誤預算</p></div></a><figure class="flow-sheet"><figcaption><b>辨識積壓與單筆復原</b>
+        <span>4 個判斷 · 2 條返回</span></figcaption>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 354 751" role="group" class="process-chart pc-small" aria-label="辨識積壓與單筆復原 作業流程圖">
+    <title>辨識積壓與單筆復原</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M79 53V77"/><polygon transform="translate(79 82)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M79 168V192"/><polygon transform="translate(79 197)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="184">有效</text></g><g class="pc-edge across" data-pair="P02 B02">
+      <path d="M155 126H187"/><polygon transform="translate(192 126)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="118">過期</text></g><g class="pc-edge loop" data-pair="B02 P01">
+      <path d="M324 126H337V30H151"/><polygon transform="translate(146 30)" points="0,0 8,-5 8,5"/>
+      <text x="259" y="25">返回 P01</text></g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M79 245V269"/><polygon transform="translate(79 274)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M79 360V384"/><polygon transform="translate(79 389)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="376">單區</text></g><g class="pc-edge across" data-pair="P04 B04">
+      <path d="M155 318H187"/><polygon transform="translate(192 318)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="310">跨區</text></g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M79 475V499"/><polygon transform="translate(79 504)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="491">可重排</text></g><g class="pc-edge across" data-pair="P05 B05">
+      <path d="M155 433H187"/><polygon transform="translate(192 433)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="425">禁止</text></g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M79 552V576"/><polygon transform="translate(79 581)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P07 P08">
+      <path d="M79 667V691"/><polygon transform="translate(79 696)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="683">穩定</text></g><g class="pc-edge across" data-pair="P07 B07">
+      <path d="M155 625H187"/><polygon transform="translate(192 625)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="617">未達</text></g><g class="pc-edge loop" data-pair="B07 P03">
+      <path d="M324 625H346V222H151"/><polygon transform="translate(146 222)" points="0,0 8,-5 8,5"/>
+      <text x="259" y="217">返回 P03</text></g><a href="SP-14/workflows.html#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 值班員 · 選擇區域" class="pc-node terminus">
+      <title>P01 · 值班員 · 選擇區域</title><g transform="translate(79 30)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 值班員</text><text y="12">選擇區域</text></g></a><a href="SP-14/workflows.html#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 觀測彙總 · 樣本有效？" class="pc-node fork">
+      <title>P02 · 觀測彙總 · 樣本有效？</title><g transform="translate(79 126)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P02 · 觀測彙總</text><text y="12">樣本有效？</text></g></a><a href="SP-14/workflows.html#FL-01-node-B02" data-pick-node="B02" aria-label="B02 · 值班員 · 查觀測中斷" class="pc-node exception">
+      <title>B02 · 值班員 · 查觀測中斷</title><g transform="translate(259 126)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B02 · 值班員</text><text y="12">查觀測中斷</text></g></a><a href="SP-14/workflows.html#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 值班員 · 圈定影響" class="pc-node task">
+      <title>P03 · 值班員 · 圈定影響</title><g transform="translate(79 222)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P03 · 值班員</text><text y="12">圈定影響</text></g></a><a href="SP-14/workflows.html#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 值班員 · 單區可處理？" class="pc-node fork">
+      <title>P04 · 值班員 · 單區可處理？</title><g transform="translate(79 318)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P04 · 值班員</text><text y="12">單區可處理？</text></g></a><a href="SP-14/workflows.html#FL-01-node-B04" data-pick-node="B04" aria-label="B04 · 主管 · 接收交接" class="pc-node exception">
+      <title>B04 · 主管 · 接收交接</title><g transform="translate(259 318)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B04 · 主管</text><text y="12">接收交接</text></g></a><a href="SP-14/workflows.html#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 協調器 · 可以重排？" class="pc-node fork">
+      <title>P05 · 協調器 · 可以重排？</title><g transform="translate(79 433)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P05 · 協調器</text><text y="12">可以重排？</text></g></a><a href="SP-14/workflows.html#FL-01-node-B05" data-pick-node="B05" aria-label="B05 · 值班員 · 停止重送" class="pc-node exception">
+      <title>B05 · 值班員 · 停止重送</title><g transform="translate(259 433)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B05 · 值班員</text><text y="12">停止重送</text></g></a><a href="SP-14/workflows.html#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 值班員 · 查回處置" class="pc-node task">
+      <title>P06 · 值班員 · 查回處置</title><g transform="translate(79 529)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P06 · 值班員</text><text y="12">查回處置</text></g></a><a href="SP-14/workflows.html#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 值班員 · 連續穩定？" class="pc-node fork">
+      <title>P07 · 值班員 · 連續穩定？</title><g transform="translate(79 625)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P07 · 值班員</text><text y="12">連續穩定？</text></g></a><a href="SP-14/workflows.html#FL-01-node-B07" data-pick-node="B07" aria-label="B07 · 值班員 · 繼續取樣" class="pc-node exception">
+      <title>B07 · 值班員 · 繼續取樣</title><g transform="translate(259 625)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B07 · 值班員</text><text y="12">繼續取樣</text></g></a><a href="SP-14/workflows.html#FL-01-node-P08" data-pick-node="P08" aria-label="P08 · 主管 · 核對後結案" class="pc-node terminus">
+      <title>P08 · 主管 · 核對後結案</title><g transform="translate(79 721)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P08 · 主管</text><text y="12">核對後結案</text></g></a></svg></figure>
+     <nav aria-label="夜航 · 報表佇列值班 章節">
+       <a href="SP-14/requirements.html">需求 <b>8</b></a><a href="SP-14/workflows.html">流程圖 <b>12 節點</b></a>
+       <a href="SP-14/api.html">API <b>3</b></a><a href="SP-14/acceptance.html">驗收 <b>10</b></a>
+     </nav></article>
+<article data-nodes="從旁路驗證到全量或回退 工程師 比對舊設定 值班員 收集觀察窗 策略服務 門檻通過？ 主管 凍結並復查 發布主管 選下一級 策略服務 版次相同？ 主管 重讀策略 值班員 比較真實投遞 值班員 已全量穩定？ 工程師 評估下一批 主管 保留相容讀取" data-group="special" data-terms="sp-15 上線計畫 分批切換、停損與復原路徑 轉轍 · 公告訂閱遷移 special 上線計畫 上線 遷移 灰度 回退 回滾 rollout release migration rollback 流程圖 flowchart 工作區分批啟用與回退界線"><a class="case" href="SP-15/index.html"><figure aria-hidden="true"><div class="preview"><img src="../../docs/planning/spec/previews/SP-15-desktop.webp" data-desktop="../../docs/planning/spec/previews/SP-15-desktop.webp" data-mobile="../../docs/planning/spec/previews/SP-15-mobile.webp" alt=""></div></figure>
+     <div class="content"><div class="label">SP-15　/　上線計畫<span>專題版型</span></div><div class="cap"><h2>轉轍 · 公告訂閱遷移</h2><span aria-hidden="true">↗</span></div><p>分批切換、停損與復原路徑</p></div></a><figure class="flow-sheet"><figcaption><b>從旁路驗證到全量或回退</b>
+        <span>3 個判斷 · 3 條返回</span></figcaption>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 373 713" role="group" class="process-chart pc-small" aria-label="從旁路驗證到全量或回退 作業流程圖">
+    <title>從旁路驗證到全量或回退</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M79 53V77"/><polygon transform="translate(79 82)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M79 130V154"/><polygon transform="translate(79 159)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M79 245V269"/><polygon transform="translate(79 274)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="261">通過</text></g><g class="pc-edge across" data-pair="P03 B03">
+      <path d="M155 203H197"/><polygon transform="translate(202 203)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="195">差異</text></g><g class="pc-edge loop" data-pair="B03 P02">
+      <path d="M334 203H347V112.5H151"/><polygon transform="translate(146 112.5)" points="0,0 8,-5 8,5"/>
+      </g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M79 322V346"/><polygon transform="translate(79 351)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M79 437V461"/><polygon transform="translate(79 466)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="453">相同</text></g><g class="pc-edge across" data-pair="P05 B05">
+      <path d="M155 395H197"/><polygon transform="translate(202 395)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="387">不同</text></g><g class="pc-edge loop" data-pair="B05 P04">
+      <path d="M334 395H356V299H151"/><polygon transform="translate(146 299)" points="0,0 8,-5 8,5"/>
+      <text x="269" y="294">返回 P04</text></g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M79 514V538"/><polygon transform="translate(79 543)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P07 P08">
+      <path d="M79 629V653"/><polygon transform="translate(79 658)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="645">已穩定</text></g><g class="pc-edge across" data-pair="P07 B07">
+      <path d="M155 587H197"/><polygon transform="translate(202 587)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="579">未完成</text></g><g class="pc-edge loop" data-pair="B07 P02">
+      <path d="M334 587H365V101.5H151"/><polygon transform="translate(146 101.5)" points="0,0 8,-5 8,5"/>
+      <text x="269" y="96.5">返回 P02</text></g><a href="SP-15/workflows.html#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 工程師 · 比對舊設定" class="pc-node terminus">
+      <title>P01 · 工程師 · 比對舊設定</title><g transform="translate(79 30)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 工程師</text><text y="12">比對舊設定</text></g></a><a href="SP-15/workflows.html#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 值班員 · 收集觀察窗" class="pc-node task">
+      <title>P02 · 值班員 · 收集觀察窗</title><g transform="translate(79 107)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P02 · 值班員</text><text y="12">收集觀察窗</text></g></a><a href="SP-15/workflows.html#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 策略服務 · 門檻通過？" class="pc-node fork">
+      <title>P03 · 策略服務 · 門檻通過？</title><g transform="translate(79 203)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P03 · 策略服務</text><text y="12">門檻通過？</text></g></a><a href="SP-15/workflows.html#FL-01-node-B03" data-pick-node="B03" aria-label="B03 · 主管 · 凍結並復查" class="pc-node exception">
+      <title>B03 · 主管 · 凍結並復查</title><g transform="translate(269 203)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B03 · 主管</text><text y="12">凍結並復查</text></g></a><a href="SP-15/workflows.html#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 發布主管 · 選下一級" class="pc-node task">
+      <title>P04 · 發布主管 · 選下一級</title><g transform="translate(79 299)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P04 · 發布主管</text><text y="12">選下一級</text></g></a><a href="SP-15/workflows.html#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 策略服務 · 版次相同？" class="pc-node fork">
+      <title>P05 · 策略服務 · 版次相同？</title><g transform="translate(79 395)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P05 · 策略服務</text><text y="12">版次相同？</text></g></a><a href="SP-15/workflows.html#FL-01-node-B05" data-pick-node="B05" aria-label="B05 · 主管 · 重讀策略" class="pc-node exception">
+      <title>B05 · 主管 · 重讀策略</title><g transform="translate(269 395)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B05 · 主管</text><text y="12">重讀策略</text></g></a><a href="SP-15/workflows.html#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 值班員 · 比較真實投遞" class="pc-node task">
+      <title>P06 · 值班員 · 比較真實投遞</title><g transform="translate(79 491)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P06 · 值班員</text><text y="12">比較真實投遞</text></g></a><a href="SP-15/workflows.html#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 值班員 · 已全量穩定？" class="pc-node fork">
+      <title>P07 · 值班員 · 已全量穩定？</title><g transform="translate(79 587)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P07 · 值班員</text><text y="12">已全量穩定？</text></g></a><a href="SP-15/workflows.html#FL-01-node-B07" data-pick-node="B07" aria-label="B07 · 工程師 · 評估下一批" class="pc-node exception">
+      <title>B07 · 工程師 · 評估下一批</title><g transform="translate(269 587)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B07 · 工程師</text><text y="12">評估下一批</text></g></a><a href="SP-15/workflows.html#FL-01-node-P08" data-pick-node="P08" aria-label="P08 · 主管 · 保留相容讀取" class="pc-node terminus">
+      <title>P08 · 主管 · 保留相容讀取</title><g transform="translate(79 683)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P08 · 主管</text><text y="12">保留相容讀取</text></g></a></svg></figure>
+     <nav aria-label="轉轍 · 公告訂閱遷移 章節">
+       <a href="SP-15/requirements.html">需求 <b>8</b></a><a href="SP-15/workflows.html">流程圖 <b>11 節點</b></a>
+       <a href="SP-15/api.html">API <b>3</b></a><a href="SP-15/acceptance.html">驗收 <b>10</b></a>
+     </nav></article>
+<article data-nodes="顯示入口到有效播放 學員 進入課程頁 介面 可提供續看？ 播放器 提供從頭播放 學員 選擇續看 播放器 定位正確？ 學員 再次定位 播放器 計算前景時間 介面 累積十秒？ 播放器 等待有效播放 介面 分析仍獲同意？ 介面 清空待送事件 分析服務 核對順序及去重" data-group="special" data-terms="sp-16 衡量計畫 檢查事件、分母、流失與排除條件 分鏡課 · 跨裝置續看 special 衡量計畫 分析 追蹤 產品 漏斗 指標 funnel kpi analytics measurement 流程圖 flowchart 有多少人真的接續播放？"><a class="case" href="SP-16/index.html"><figure aria-hidden="true"><div class="preview"><img src="../../docs/planning/spec/previews/SP-16-desktop.webp" data-desktop="../../docs/planning/spec/previews/SP-16-desktop.webp" data-mobile="../../docs/planning/spec/previews/SP-16-mobile.webp" alt=""></div></figure>
+     <div class="content"><div class="label">SP-16　/　衡量計畫<span>專題版型</span></div><div class="cap"><h2>分鏡課 · 跨裝置續看</h2><span aria-hidden="true">↗</span></div><p>檢查事件、分母、流失與排除條件</p></div></a><figure class="flow-sheet"><figcaption><b>顯示入口到有效播放</b>
+        <span>4 個判斷 · 2 條返回</span></figcaption>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 354 751" role="group" class="process-chart pc-small" aria-label="顯示入口到有效播放 作業流程圖">
+    <title>顯示入口到有效播放</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M79 53V77"/><polygon transform="translate(79 82)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M79 168V192"/><polygon transform="translate(79 197)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="184">符合</text></g><g class="pc-edge across" data-pair="P02 B02">
+      <path d="M155 126H187"/><polygon transform="translate(192 126)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="118">不符</text></g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M79 245V269"/><polygon transform="translate(79 274)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M79 360V384"/><polygon transform="translate(79 389)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="376">正確</text></g><g class="pc-edge across" data-pair="P04 B04">
+      <path d="M155 318H187"/><polygon transform="translate(192 318)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="310">偏移</text></g><g class="pc-edge loop" data-pair="B04 P03">
+      <path d="M324 318H337V222H151"/><polygon transform="translate(146 222)" points="0,0 8,-5 8,5"/>
+      <text x="259" y="217">返回 P03</text></g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M79 437V461"/><polygon transform="translate(79 466)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M79 552V576"/><polygon transform="translate(79 581)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="568">達標</text></g><g class="pc-edge across" data-pair="P06 B06">
+      <path d="M155 510H187"/><polygon transform="translate(192 510)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="502">不足</text></g><g class="pc-edge loop" data-pair="B06 P05">
+      <path d="M324 510H346V414H151"/><polygon transform="translate(146 414)" points="0,0 8,-5 8,5"/>
+      <text x="259" y="409">返回 P05</text></g><g class="pc-edge" data-pair="P07 P08">
+      <path d="M79 667V691"/><polygon transform="translate(79 696)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="683">同意</text></g><g class="pc-edge across" data-pair="P07 B07">
+      <path d="M155 625H187"/><polygon transform="translate(192 625)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="617">撤回</text></g><a href="SP-16/workflows.html#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 學員 · 進入課程頁" class="pc-node terminus">
+      <title>P01 · 學員 · 進入課程頁</title><g transform="translate(79 30)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 學員</text><text y="12">進入課程頁</text></g></a><a href="SP-16/workflows.html#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 介面 · 可提供續看？" class="pc-node fork">
+      <title>P02 · 介面 · 可提供續看？</title><g transform="translate(79 126)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P02 · 介面</text><text y="12">可提供續看？</text></g></a><a href="SP-16/workflows.html#FL-01-node-B02" data-pick-node="B02" aria-label="B02 · 播放器 · 提供從頭播放" class="pc-node exception">
+      <title>B02 · 播放器 · 提供從頭播放</title><g transform="translate(259 126)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B02 · 播放器</text><text y="12">提供從頭播放</text></g></a><a href="SP-16/workflows.html#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 學員 · 選擇續看" class="pc-node task">
+      <title>P03 · 學員 · 選擇續看</title><g transform="translate(79 222)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P03 · 學員</text><text y="12">選擇續看</text></g></a><a href="SP-16/workflows.html#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 播放器 · 定位正確？" class="pc-node fork">
+      <title>P04 · 播放器 · 定位正確？</title><g transform="translate(79 318)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P04 · 播放器</text><text y="12">定位正確？</text></g></a><a href="SP-16/workflows.html#FL-01-node-B04" data-pick-node="B04" aria-label="B04 · 學員 · 再次定位" class="pc-node exception">
+      <title>B04 · 學員 · 再次定位</title><g transform="translate(259 318)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B04 · 學員</text><text y="12">再次定位</text></g></a><a href="SP-16/workflows.html#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 播放器 · 計算前景時間" class="pc-node task">
+      <title>P05 · 播放器 · 計算前景時間</title><g transform="translate(79 414)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P05 · 播放器</text><text y="12">計算前景時間</text></g></a><a href="SP-16/workflows.html#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 介面 · 累積十秒？" class="pc-node fork">
+      <title>P06 · 介面 · 累積十秒？</title><g transform="translate(79 510)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P06 · 介面</text><text y="12">累積十秒？</text></g></a><a href="SP-16/workflows.html#FL-01-node-B06" data-pick-node="B06" aria-label="B06 · 播放器 · 等待有效播放" class="pc-node exception">
+      <title>B06 · 播放器 · 等待有效播放</title><g transform="translate(259 510)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B06 · 播放器</text><text y="12">等待有效播放</text></g></a><a href="SP-16/workflows.html#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 介面 · 分析仍獲同意？" class="pc-node fork">
+      <title>P07 · 介面 · 分析仍獲同意？</title><g transform="translate(79 625)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P07 · 介面</text><text y="12">分析仍獲同意？</text></g></a><a href="SP-16/workflows.html#FL-01-node-B07" data-pick-node="B07" aria-label="B07 · 介面 · 清空待送事件" class="pc-node exception">
+      <title>B07 · 介面 · 清空待送事件</title><g transform="translate(259 625)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B07 · 介面</text><text y="12">清空待送事件</text></g></a><a href="SP-16/workflows.html#FL-01-node-P08" data-pick-node="P08" aria-label="P08 · 分析服務 · 核對順序及去重" class="pc-node terminus">
+      <title>P08 · 分析服務 · 核對順序及去重</title><g transform="translate(79 721)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P08 · 分析服務</text><text y="12">核對順序及去重</text></g></a></svg></figure>
+     <nav aria-label="分鏡課 · 跨裝置續看 章節">
+       <a href="SP-16/requirements.html">需求 <b>8</b></a><a href="SP-16/workflows.html">流程圖 <b>12 節點</b></a>
+       <a href="SP-16/api.html">API <b>3</b></a><a href="SP-16/acceptance.html">驗收 <b>10</b></a>
+     </nav></article>
+<article data-nodes="登記退件與倉庫回報 客服 選擇訂單 客服 調整明細 工作台 欄位有效？ 客服 修正輸入 客服 確認整筆送出 退件服務 明細仍有效？ 客服 重讀衝突行 退件服務 建立退件單 倉庫 依行點收" data-group="classic" data-terms="sp-01 原型標註 把操作區域與規則並列 拾件 · 退貨工作台 classic 決策表 畫面 後台 原型 標記 wireframe annotation 流程圖 flowchart 哪些退件可以送出？"><a class="case" href="SP-01/index.html"><figure aria-hidden="true"><div class="preview"><img src="../../docs/planning/spec/previews/SP-01-desktop.webp" data-desktop="../../docs/planning/spec/previews/SP-01-desktop.webp" data-mobile="../../docs/planning/spec/previews/SP-01-mobile.webp" alt=""></div></figure>
+     <div class="content"><div class="label">SP-01　/　原型標註<span>附 決策表</span></div><div class="cap"><h2>拾件 · 退貨工作台</h2><span aria-hidden="true">↗</span></div><p>把操作區域與規則並列</p></div></a><figure class="flow-sheet"><figcaption><b>登記退件與倉庫回報</b>
+        <span>2 個判斷 · 2 條返回</span></figcaption>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 354 598" role="group" class="process-chart pc-small" aria-label="登記退件與倉庫回報 作業流程圖">
+    <title>登記退件與倉庫回報</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M79 53V77"/><polygon transform="translate(79 82)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M79 130V154"/><polygon transform="translate(79 159)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M79 245V269"/><polygon transform="translate(79 274)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="261">通過</text></g><g class="pc-edge across" data-pair="P03 B03">
+      <path d="M155 203H187"/><polygon transform="translate(192 203)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="195">有誤</text></g><g class="pc-edge loop" data-pair="B03 P02">
+      <path d="M324 203H337V112.5H151"/><polygon transform="translate(146 112.5)" points="0,0 8,-5 8,5"/>
+      </g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M79 322V346"/><polygon transform="translate(79 351)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M79 437V461"/><polygon transform="translate(79 466)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="453">有效</text></g><g class="pc-edge across" data-pair="P05 B05">
+      <path d="M155 395H187"/><polygon transform="translate(192 395)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="387">衝突</text></g><g class="pc-edge loop" data-pair="B05 P02">
+      <path d="M324 395H346V101.5H151"/><polygon transform="translate(146 101.5)" points="0,0 8,-5 8,5"/>
+      <text x="259" y="96.5">返回 P02</text></g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M79 514V538"/><polygon transform="translate(79 543)" points="0,0 -5,-8 5,-8"/>
+      </g><a href="SP-01/workflows.html#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 客服 · 選擇訂單" class="pc-node terminus">
+      <title>P01 · 客服 · 選擇訂單</title><g transform="translate(79 30)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 客服</text><text y="12">選擇訂單</text></g></a><a href="SP-01/workflows.html#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 客服 · 調整明細" class="pc-node task">
+      <title>P02 · 客服 · 調整明細</title><g transform="translate(79 107)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P02 · 客服</text><text y="12">調整明細</text></g></a><a href="SP-01/workflows.html#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 工作台 · 欄位有效？" class="pc-node fork">
+      <title>P03 · 工作台 · 欄位有效？</title><g transform="translate(79 203)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P03 · 工作台</text><text y="12">欄位有效？</text></g></a><a href="SP-01/workflows.html#FL-01-node-B03" data-pick-node="B03" aria-label="B03 · 客服 · 修正輸入" class="pc-node exception">
+      <title>B03 · 客服 · 修正輸入</title><g transform="translate(259 203)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B03 · 客服</text><text y="12">修正輸入</text></g></a><a href="SP-01/workflows.html#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 客服 · 確認整筆送出" class="pc-node task">
+      <title>P04 · 客服 · 確認整筆送出</title><g transform="translate(79 299)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P04 · 客服</text><text y="12">確認整筆送出</text></g></a><a href="SP-01/workflows.html#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 退件服務 · 明細仍有效？" class="pc-node fork">
+      <title>P05 · 退件服務 · 明細仍有效？</title><g transform="translate(79 395)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P05 · 退件服務</text><text y="12">明細仍有效？</text></g></a><a href="SP-01/workflows.html#FL-01-node-B05" data-pick-node="B05" aria-label="B05 · 客服 · 重讀衝突行" class="pc-node exception">
+      <title>B05 · 客服 · 重讀衝突行</title><g transform="translate(259 395)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B05 · 客服</text><text y="12">重讀衝突行</text></g></a><a href="SP-01/workflows.html#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 退件服務 · 建立退件單" class="pc-node task">
+      <title>P06 · 退件服務 · 建立退件單</title><g transform="translate(79 491)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P06 · 退件服務</text><text y="12">建立退件單</text></g></a><a href="SP-01/workflows.html#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 倉庫 · 依行點收" class="pc-node terminus">
+      <title>P07 · 倉庫 · 依行點收</title><g transform="translate(79 568)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P07 · 倉庫</text><text y="12">依行點收</text></g></a></svg></figure>
+     <nav aria-label="拾件 · 退貨工作台 章節">
+       <a href="SP-01/requirements.html">需求 <b>8</b></a><a href="SP-01/workflows.html">流程圖 <b>9 節點</b></a>
+       <a href="SP-01/api.html">API <b>3</b></a><a href="SP-01/acceptance.html">驗收 <b>10</b></a>
+     </nav></article>
+<article data-nodes="候補順位與四小時保留 學員 開啟場次 場次服務 取回候補序號 學員 留在隊列？ 場次服務 釋放順位 場次服務 保留並通知 學員 核對邀請 場次服務 是本人嗎？ 學員 切回本人帳號 場次服務 尚未到期？ 場次服務 遞補下一位 學員 領取報名憑證" data-group="classic" data-terms="sp-02 分欄編寫 修改條文並即時對照預覽 苔光 · 工作坊候補 classic 情境大綱 編輯 草稿 表單 editor preview 流程圖 flowchart 四小時保留期的邊界"><a class="case" href="SP-02/index.html"><figure aria-hidden="true"><div class="preview"><img src="../../docs/planning/spec/previews/SP-02-desktop.webp" data-desktop="../../docs/planning/spec/previews/SP-02-desktop.webp" data-mobile="../../docs/planning/spec/previews/SP-02-mobile.webp" alt=""></div></figure>
+     <div class="content"><div class="label">SP-02　/　分欄編寫<span>附 情境大綱</span></div><div class="cap"><h2>苔光 · 工作坊候補</h2><span aria-hidden="true">↗</span></div><p>修改條文並即時對照預覽</p></div></a><figure class="flow-sheet"><figcaption><b>候補順位與四小時保留</b>
+        <span>3 個判斷 · 1 條返回</span></figcaption>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 345 713" role="group" class="process-chart pc-small" aria-label="候補順位與四小時保留 作業流程圖">
+    <title>候補順位與四小時保留</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M79 53V77"/><polygon transform="translate(79 82)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M79 130V154"/><polygon transform="translate(79 159)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M79 245V269"/><polygon transform="translate(79 274)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="261">等待</text></g><g class="pc-edge across" data-pair="P03 B03">
+      <path d="M155 203H187"/><polygon transform="translate(192 203)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="195">離隊</text></g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M79 322V346"/><polygon transform="translate(79 351)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M79 399V423"/><polygon transform="translate(79 428)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M79 514V538"/><polygon transform="translate(79 543)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="530">本人</text></g><g class="pc-edge across" data-pair="P06 B06">
+      <path d="M155 472H187"/><polygon transform="translate(192 472)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="464">不符</text></g><g class="pc-edge loop" data-pair="B06 P05">
+      <path d="M324 472H337V376H151"/><polygon transform="translate(146 376)" points="0,0 8,-5 8,5"/>
+      <text x="259" y="371">返回 P05</text></g><g class="pc-edge" data-pair="P07 P08">
+      <path d="M79 629V653"/><polygon transform="translate(79 658)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="645">有效</text></g><g class="pc-edge across" data-pair="P07 B07">
+      <path d="M155 587H187"/><polygon transform="translate(192 587)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="579">到期</text></g><a href="SP-02/workflows.html#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 學員 · 開啟場次" class="pc-node terminus">
+      <title>P01 · 學員 · 開啟場次</title><g transform="translate(79 30)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 學員</text><text y="12">開啟場次</text></g></a><a href="SP-02/workflows.html#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 場次服務 · 取回候補序號" class="pc-node task">
+      <title>P02 · 場次服務 · 取回候補序號</title><g transform="translate(79 107)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P02 · 場次服務</text><text y="12">取回候補序號</text></g></a><a href="SP-02/workflows.html#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 學員 · 留在隊列？" class="pc-node fork">
+      <title>P03 · 學員 · 留在隊列？</title><g transform="translate(79 203)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P03 · 學員</text><text y="12">留在隊列？</text></g></a><a href="SP-02/workflows.html#FL-01-node-B03" data-pick-node="B03" aria-label="B03 · 場次服務 · 釋放順位" class="pc-node exception">
+      <title>B03 · 場次服務 · 釋放順位</title><g transform="translate(259 203)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B03 · 場次服務</text><text y="12">釋放順位</text></g></a><a href="SP-02/workflows.html#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 場次服務 · 保留並通知" class="pc-node task">
+      <title>P04 · 場次服務 · 保留並通知</title><g transform="translate(79 299)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P04 · 場次服務</text><text y="12">保留並通知</text></g></a><a href="SP-02/workflows.html#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 學員 · 核對邀請" class="pc-node task">
+      <title>P05 · 學員 · 核對邀請</title><g transform="translate(79 376)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P05 · 學員</text><text y="12">核對邀請</text></g></a><a href="SP-02/workflows.html#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 場次服務 · 是本人嗎？" class="pc-node fork">
+      <title>P06 · 場次服務 · 是本人嗎？</title><g transform="translate(79 472)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P06 · 場次服務</text><text y="12">是本人嗎？</text></g></a><a href="SP-02/workflows.html#FL-01-node-B06" data-pick-node="B06" aria-label="B06 · 學員 · 切回本人帳號" class="pc-node exception">
+      <title>B06 · 學員 · 切回本人帳號</title><g transform="translate(259 472)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B06 · 學員</text><text y="12">切回本人帳號</text></g></a><a href="SP-02/workflows.html#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 場次服務 · 尚未到期？" class="pc-node fork">
+      <title>P07 · 場次服務 · 尚未到期？</title><g transform="translate(79 587)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P07 · 場次服務</text><text y="12">尚未到期？</text></g></a><a href="SP-02/workflows.html#FL-01-node-B07" data-pick-node="B07" aria-label="B07 · 場次服務 · 遞補下一位" class="pc-node exception">
+      <title>B07 · 場次服務 · 遞補下一位</title><g transform="translate(259 587)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B07 · 場次服務</text><text y="12">遞補下一位</text></g></a><a href="SP-02/workflows.html#FL-01-node-P08" data-pick-node="P08" aria-label="P08 · 學員 · 領取報名憑證" class="pc-node terminus">
+      <title>P08 · 學員 · 領取報名憑證</title><g transform="translate(79 683)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P08 · 學員</text><text y="12">領取報名憑證</text></g></a></svg></figure>
+     <nav aria-label="苔光 · 工作坊候補 章節">
+       <a href="SP-02/requirements.html">需求 <b>8</b></a><a href="SP-02/workflows.html">流程圖 <b>11 節點</b></a>
+       <a href="SP-02/api.html">API <b>4</b></a><a href="SP-02/acceptance.html">驗收 <b>10</b></a>
+     </nav></article>
+<article data-nodes="預訂、重選及門市交付 顧客 查看菜單 顧客 輸入份數 顧客 核對領餐時段 訂單服務 時段有空位？ 顧客 改選時間 訂單服務 餐量足夠？ 顧客 調整餐點 訂單服務 發出取餐碼 店員 核對到店 店員 店別日期相符？ 店員 拒絕交付 店員 交付並結案" data-group="classic" data-terms="sp-03 產品提案 釐清問題、範圍與衡量方式 午日 · 午餐預訂 classic 架構決策 產品 需求 提案 prd proposal product 流程圖 flowchart 餐點與時段應該一起保留嗎？"><a class="case" href="SP-03/index.html"><figure aria-hidden="true"><div class="preview"><img src="../../docs/planning/spec/previews/SP-03-desktop.webp" data-desktop="../../docs/planning/spec/previews/SP-03-desktop.webp" data-mobile="../../docs/planning/spec/previews/SP-03-mobile.webp" alt=""></div></figure>
+     <div class="content"><div class="label">SP-03　/　產品提案<span>附 架構決策</span></div><div class="cap"><h2>午日 · 午餐預訂</h2><span aria-hidden="true">↗</span></div><p>釐清問題、範圍與衡量方式</p></div></a><figure class="flow-sheet"><figcaption><b>預訂、重選及門市交付</b>
+        <span>3 個判斷 · 2 條返回</span></figcaption>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 354 790" role="group" class="process-chart pc-small" aria-label="預訂、重選及門市交付 作業流程圖">
+    <title>預訂、重選及門市交付</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M79 53V77"/><polygon transform="translate(79 82)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M79 130V154"/><polygon transform="translate(79 159)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M79 207V231"/><polygon transform="translate(79 236)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M79 322V346"/><polygon transform="translate(79 351)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="338">有</text></g><g class="pc-edge across" data-pair="P04 B04">
+      <path d="M155 280H187"/><polygon transform="translate(192 280)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="272">滿額</text></g><g class="pc-edge loop" data-pair="B04 P03">
+      <path d="M324 280H337V184H151"/><polygon transform="translate(146 184)" points="0,0 8,-5 8,5"/>
+      <text x="259" y="179">返回 P03</text></g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M79 437V461"/><polygon transform="translate(79 466)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="453">足夠</text></g><g class="pc-edge across" data-pair="P05 B05">
+      <path d="M155 395H187"/><polygon transform="translate(192 395)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="387">不足</text></g><g class="pc-edge loop" data-pair="B05 P02">
+      <path d="M324 395H346V107H151"/><polygon transform="translate(146 107)" points="0,0 8,-5 8,5"/>
+      <text x="259" y="102">返回 P02</text></g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M79 514V538"/><polygon transform="translate(79 543)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P07 P08">
+      <path d="M79 591V615"/><polygon transform="translate(79 620)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P08 P09">
+      <path d="M79 706V730"/><polygon transform="translate(79 735)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="722">相符</text></g><g class="pc-edge across" data-pair="P08 B08">
+      <path d="M155 664H187"/><polygon transform="translate(192 664)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="656">不符</text></g><a href="SP-03/workflows.html#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 顧客 · 查看菜單" class="pc-node terminus">
+      <title>P01 · 顧客 · 查看菜單</title><g transform="translate(79 30)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 顧客</text><text y="12">查看菜單</text></g></a><a href="SP-03/workflows.html#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 顧客 · 輸入份數" class="pc-node task">
+      <title>P02 · 顧客 · 輸入份數</title><g transform="translate(79 107)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P02 · 顧客</text><text y="12">輸入份數</text></g></a><a href="SP-03/workflows.html#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 顧客 · 核對領餐時段" class="pc-node task">
+      <title>P03 · 顧客 · 核對領餐時段</title><g transform="translate(79 184)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P03 · 顧客</text><text y="12">核對領餐時段</text></g></a><a href="SP-03/workflows.html#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 訂單服務 · 時段有空位？" class="pc-node fork">
+      <title>P04 · 訂單服務 · 時段有空位？</title><g transform="translate(79 280)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P04 · 訂單服務</text><text y="12">時段有空位？</text></g></a><a href="SP-03/workflows.html#FL-01-node-B04" data-pick-node="B04" aria-label="B04 · 顧客 · 改選時間" class="pc-node exception">
+      <title>B04 · 顧客 · 改選時間</title><g transform="translate(259 280)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B04 · 顧客</text><text y="12">改選時間</text></g></a><a href="SP-03/workflows.html#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 訂單服務 · 餐量足夠？" class="pc-node fork">
+      <title>P05 · 訂單服務 · 餐量足夠？</title><g transform="translate(79 395)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P05 · 訂單服務</text><text y="12">餐量足夠？</text></g></a><a href="SP-03/workflows.html#FL-01-node-B05" data-pick-node="B05" aria-label="B05 · 顧客 · 調整餐點" class="pc-node exception">
+      <title>B05 · 顧客 · 調整餐點</title><g transform="translate(259 395)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B05 · 顧客</text><text y="12">調整餐點</text></g></a><a href="SP-03/workflows.html#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 訂單服務 · 發出取餐碼" class="pc-node task">
+      <title>P06 · 訂單服務 · 發出取餐碼</title><g transform="translate(79 491)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P06 · 訂單服務</text><text y="12">發出取餐碼</text></g></a><a href="SP-03/workflows.html#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 店員 · 核對到店" class="pc-node task">
+      <title>P07 · 店員 · 核對到店</title><g transform="translate(79 568)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P07 · 店員</text><text y="12">核對到店</text></g></a><a href="SP-03/workflows.html#FL-01-node-P08" data-pick-node="P08" aria-label="P08 · 店員 · 店別日期相符？" class="pc-node fork">
+      <title>P08 · 店員 · 店別日期相符？</title><g transform="translate(79 664)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P08 · 店員</text><text y="12">店別日期相符？</text></g></a><a href="SP-03/workflows.html#FL-01-node-B08" data-pick-node="B08" aria-label="B08 · 店員 · 拒絕交付" class="pc-node exception">
+      <title>B08 · 店員 · 拒絕交付</title><g transform="translate(259 664)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B08 · 店員</text><text y="12">拒絕交付</text></g></a><a href="SP-03/workflows.html#FL-01-node-P09" data-pick-node="P09" aria-label="P09 · 店員 · 交付並結案" class="pc-node terminus">
+      <title>P09 · 店員 · 交付並結案</title><g transform="translate(79 760)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P09 · 店員</text><text y="12">交付並結案</text></g></a></svg></figure>
+     <nav aria-label="午日 · 午餐預訂 章節">
+       <a href="SP-03/requirements.html">需求 <b>8</b></a><a href="SP-03/workflows.html">流程圖 <b>12 節點</b></a>
+       <a href="SP-03/api.html">API <b>4</b></a><a href="SP-03/acceptance.html">驗收 <b>10</b></a>
+     </nav></article>
+<article data-nodes="票種選取與異動後的確認 使用者 進入票種群組 票務服務 有票可選？ 介面 保留清單 使用者 移動並選票 介面 仍可購買？ 介面 清空並移焦 試算服務 試算當前版本 介面 價格相同？ 使用者 比較兩個價格 介面 呈現唯一小計" data-group="classic" data-terms="sp-04 元件規格 對照元件的狀態與操作行為 北岸 · 票種選擇器 classic 衡量計畫 元件 規範 互動 component design system 流程圖 flowchart 可購票種的試算完成率"><a class="case" href="SP-04/index.html"><figure aria-hidden="true"><div class="preview"><img src="../../docs/planning/spec/previews/SP-04-desktop.webp" data-desktop="../../docs/planning/spec/previews/SP-04-desktop.webp" data-mobile="../../docs/planning/spec/previews/SP-04-mobile.webp" alt=""></div></figure>
+     <div class="content"><div class="label">SP-04　/　元件規格<span>附 衡量計畫</span></div><div class="cap"><h2>北岸 · 票種選擇器</h2><span aria-hidden="true">↗</span></div><p>對照元件的狀態與操作行為</p></div></a><figure class="flow-sheet"><figcaption><b>票種選取與異動後的確認</b>
+        <span>3 個判斷 · 2 條返回</span></figcaption>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 636" role="group" class="process-chart pc-small" aria-label="票種選取與異動後的確認 作業流程圖">
+    <title>票種選取與異動後的確認</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M79 53V77"/><polygon transform="translate(79 82)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M79 168V192"/><polygon transform="translate(79 197)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="184">有票</text></g><g class="pc-edge across" data-pair="P02 B02">
+      <path d="M155 126H197"/><polygon transform="translate(202 126)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="118">全售罄</text></g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M79 245V269"/><polygon transform="translate(79 274)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M79 360V384"/><polygon transform="translate(79 389)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="376">可買</text></g><g class="pc-edge across" data-pair="P04 B04">
+      <path d="M155 318H197"/><polygon transform="translate(202 318)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="310">售罄</text></g><g class="pc-edge loop" data-pair="B04 P03">
+      <path d="M334 318H347V222H151"/><polygon transform="translate(146 222)" points="0,0 8,-5 8,5"/>
+      <text x="269" y="217">返回 P03</text></g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M79 437V461"/><polygon transform="translate(79 466)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M79 552V576"/><polygon transform="translate(79 581)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="568">相同</text></g><g class="pc-edge across" data-pair="P06 B06">
+      <path d="M155 510H197"/><polygon transform="translate(202 510)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="502">改價</text></g><g class="pc-edge loop" data-pair="B06 P05">
+      <path d="M334 510H356V414H151"/><polygon transform="translate(146 414)" points="0,0 8,-5 8,5"/>
+      <text x="269" y="409">返回 P05</text></g><a href="SP-04/workflows.html#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 使用者 · 進入票種群組" class="pc-node terminus">
+      <title>P01 · 使用者 · 進入票種群組</title><g transform="translate(79 30)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 使用者</text><text y="12">進入票種群組</text></g></a><a href="SP-04/workflows.html#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 票務服務 · 有票可選？" class="pc-node fork">
+      <title>P02 · 票務服務 · 有票可選？</title><g transform="translate(79 126)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P02 · 票務服務</text><text y="12">有票可選？</text></g></a><a href="SP-04/workflows.html#FL-01-node-B02" data-pick-node="B02" aria-label="B02 · 介面 · 保留清單" class="pc-node exception">
+      <title>B02 · 介面 · 保留清單</title><g transform="translate(269 126)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B02 · 介面</text><text y="12">保留清單</text></g></a><a href="SP-04/workflows.html#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 使用者 · 移動並選票" class="pc-node task">
+      <title>P03 · 使用者 · 移動並選票</title><g transform="translate(79 222)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P03 · 使用者</text><text y="12">移動並選票</text></g></a><a href="SP-04/workflows.html#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 介面 · 仍可購買？" class="pc-node fork">
+      <title>P04 · 介面 · 仍可購買？</title><g transform="translate(79 318)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P04 · 介面</text><text y="12">仍可購買？</text></g></a><a href="SP-04/workflows.html#FL-01-node-B04" data-pick-node="B04" aria-label="B04 · 介面 · 清空並移焦" class="pc-node exception">
+      <title>B04 · 介面 · 清空並移焦</title><g transform="translate(269 318)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B04 · 介面</text><text y="12">清空並移焦</text></g></a><a href="SP-04/workflows.html#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 試算服務 · 試算當前版本" class="pc-node task">
+      <title>P05 · 試算服務 · 試算當前版本</title><g transform="translate(79 414)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P05 · 試算服務</text><text y="12">試算當前版本</text></g></a><a href="SP-04/workflows.html#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 介面 · 價格相同？" class="pc-node fork">
+      <title>P06 · 介面 · 價格相同？</title><g transform="translate(79 510)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P06 · 介面</text><text y="12">價格相同？</text></g></a><a href="SP-04/workflows.html#FL-01-node-B06" data-pick-node="B06" aria-label="B06 · 使用者 · 比較兩個價格" class="pc-node exception">
+      <title>B06 · 使用者 · 比較兩個價格</title><g transform="translate(269 510)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B06 · 使用者</text><text y="12">比較兩個價格</text></g></a><a href="SP-04/workflows.html#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 介面 · 呈現唯一小計" class="pc-node terminus">
+      <title>P07 · 介面 · 呈現唯一小計</title><g transform="translate(79 606)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P07 · 介面</text><text y="12">呈現唯一小計</text></g></a></svg></figure>
+     <nav aria-label="北岸 · 票種選擇器 章節">
+       <a href="SP-04/requirements.html">需求 <b>8</b></a><a href="SP-04/workflows.html">流程圖 <b>10 節點</b></a>
+       <a href="SP-04/api.html">API <b>3</b></a><a href="SP-04/acceptance.html">驗收 <b>10</b></a>
+     </nav></article>
+<article data-nodes="送審、補件與終態競爭 員工 建立請假單 員工 送審並鎖定版本 主管 資料齊全？ 員工 附證明補件 主管 決定核准？ 主管 填寫退回理由 審核服務 版本仍有效？ 主管 顯示撤回紀錄 額度服務 餘額足夠？ 主管 保留待審 審核服務 原子提交決定 員工 查看結果" data-group="classic" data-terms="sp-05 狀態流程 追蹤事件、分支與結果 行旅 · 請假簽核 classic 上線計畫 流程 狀態 分支 workflow flow transition 流程圖 flowchart 將核准與扣假改為同一筆交易"><a class="case" href="SP-05/index.html"><figure aria-hidden="true"><div class="preview"><img src="../../docs/planning/spec/previews/SP-05-desktop.webp" data-desktop="../../docs/planning/spec/previews/SP-05-desktop.webp" data-mobile="../../docs/planning/spec/previews/SP-05-mobile.webp" alt=""></div></figure>
+     <div class="content"><div class="label">SP-05　/　狀態流程<span>附 上線計畫</span></div><div class="cap"><h2>行旅 · 請假簽核</h2><span aria-hidden="true">↗</span></div><p>追蹤事件、分支與結果</p></div></a><figure class="flow-sheet"><figcaption><b>送審、補件與終態競爭</b>
+        <span>4 個判斷 · 1 條返回</span></figcaption>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 355 751" role="group" class="process-chart pc-small" aria-label="送審、補件與終態競爭 作業流程圖">
+    <title>送審、補件與終態競爭</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M79 53V77"/><polygon transform="translate(79 82)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M79 130V154"/><polygon transform="translate(79 159)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M79 245V269"/><polygon transform="translate(79 274)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="261">完整</text></g><g class="pc-edge across" data-pair="P03 B03">
+      <path d="M155 203H197"/><polygon transform="translate(202 203)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="195">缺件</text></g><g class="pc-edge loop" data-pair="B03 P02">
+      <path d="M334 203H347V107H151"/><polygon transform="translate(146 107)" points="0,0 8,-5 8,5"/>
+      <text x="269" y="102">返回 P02</text></g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M79 360V384"/><polygon transform="translate(79 389)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="376">核准</text></g><g class="pc-edge across" data-pair="P04 B04">
+      <path d="M155 318H197"/><polygon transform="translate(202 318)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="310">退回</text></g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M79 475V499"/><polygon transform="translate(79 504)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="491">有效</text></g><g class="pc-edge across" data-pair="P05 B05">
+      <path d="M155 433H197"/><polygon transform="translate(202 433)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="425">已撤回</text></g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M79 590V614"/><polygon transform="translate(79 619)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="606">足夠</text></g><g class="pc-edge across" data-pair="P06 B06">
+      <path d="M155 548H197"/><polygon transform="translate(202 548)" points="0,0 -8,-5 -8,5"/>
+      <text x="178.5" y="540">不足</text></g><g class="pc-edge" data-pair="P07 P08">
+      <path d="M79 667V691"/><polygon transform="translate(79 696)" points="0,0 -5,-8 5,-8"/>
+      </g><a href="SP-05/workflows.html#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 員工 · 建立請假單" class="pc-node terminus">
+      <title>P01 · 員工 · 建立請假單</title><g transform="translate(79 30)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 員工</text><text y="12">建立請假單</text></g></a><a href="SP-05/workflows.html#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 員工 · 送審並鎖定版本" class="pc-node task">
+      <title>P02 · 員工 · 送審並鎖定版本</title><g transform="translate(79 107)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P02 · 員工</text><text y="12">送審並鎖定版本</text></g></a><a href="SP-05/workflows.html#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 主管 · 資料齊全？" class="pc-node fork">
+      <title>P03 · 主管 · 資料齊全？</title><g transform="translate(79 203)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P03 · 主管</text><text y="12">資料齊全？</text></g></a><a href="SP-05/workflows.html#FL-01-node-B03" data-pick-node="B03" aria-label="B03 · 員工 · 附證明補件" class="pc-node exception">
+      <title>B03 · 員工 · 附證明補件</title><g transform="translate(269 203)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B03 · 員工</text><text y="12">附證明補件</text></g></a><a href="SP-05/workflows.html#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 主管 · 決定核准？" class="pc-node fork">
+      <title>P04 · 主管 · 決定核准？</title><g transform="translate(79 318)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P04 · 主管</text><text y="12">決定核准？</text></g></a><a href="SP-05/workflows.html#FL-01-node-B04" data-pick-node="B04" aria-label="B04 · 主管 · 填寫退回理由" class="pc-node exception">
+      <title>B04 · 主管 · 填寫退回理由</title><g transform="translate(269 318)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B04 · 主管</text><text y="12">填寫退回理由</text></g></a><a href="SP-05/workflows.html#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 審核服務 · 版本仍有效？" class="pc-node fork">
+      <title>P05 · 審核服務 · 版本仍有效？</title><g transform="translate(79 433)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P05 · 審核服務</text><text y="12">版本仍有效？</text></g></a><a href="SP-05/workflows.html#FL-01-node-B05" data-pick-node="B05" aria-label="B05 · 主管 · 顯示撤回紀錄" class="pc-node exception">
+      <title>B05 · 主管 · 顯示撤回紀錄</title><g transform="translate(269 433)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B05 · 主管</text><text y="12">顯示撤回紀錄</text></g></a><a href="SP-05/workflows.html#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 額度服務 · 餘額足夠？" class="pc-node fork">
+      <title>P06 · 額度服務 · 餘額足夠？</title><g transform="translate(79 548)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P06 · 額度服務</text><text y="12">餘額足夠？</text></g></a><a href="SP-05/workflows.html#FL-01-node-B06" data-pick-node="B06" aria-label="B06 · 主管 · 保留待審" class="pc-node exception">
+      <title>B06 · 主管 · 保留待審</title><g transform="translate(269 548)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B06 · 主管</text><text y="12">保留待審</text></g></a><a href="SP-05/workflows.html#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 審核服務 · 原子提交決定" class="pc-node task">
+      <title>P07 · 審核服務 · 原子提交決定</title><g transform="translate(79 644)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P07 · 審核服務</text><text y="12">原子提交決定</text></g></a><a href="SP-05/workflows.html#FL-01-node-P08" data-pick-node="P08" aria-label="P08 · 員工 · 查看結果" class="pc-node terminus">
+      <title>P08 · 員工 · 查看結果</title><g transform="translate(79 721)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P08 · 員工</text><text y="12">查看結果</text></g></a></svg></figure>
+     <nav aria-label="行旅 · 請假簽核 章節">
+       <a href="SP-05/requirements.html">需求 <b>8</b></a><a href="SP-05/workflows.html">流程圖 <b>12 節點</b></a>
+       <a href="SP-05/api.html">API <b>4</b></a><a href="SP-05/acceptance.html">驗收 <b>13</b></a>
+     </nav></article>
+<article data-nodes="搜尋、續頁與加入集合 剪輯師 輸入搜尋條件 搜尋服務 取得素材頁 介面 游標有效？ 剪輯師 重查第一頁 介面 配額足夠？ 介面 等待重試 剪輯師 挑選素材 授權服務 允許預覽？ 介面 移除預覽 集合服務 仍能加入？ 介面 拒絕新增 剪輯師 查看集合項目" data-group="classic" data-terms="sp-06 api 對照 讀取請求、回應與例外 墨層 · 素材搜尋 api classic 事件契約 api 介面 資料 endpoint request response 流程圖 flowchart 素材授權異動的接收契約"><a class="case" href="SP-06/index.html"><figure aria-hidden="true"><div class="preview"><img src="../../docs/planning/spec/previews/SP-06-desktop.webp" data-desktop="../../docs/planning/spec/previews/SP-06-desktop.webp" data-mobile="../../docs/planning/spec/previews/SP-06-mobile.webp" alt=""></div></figure>
+     <div class="content"><div class="label">SP-06　/　API 對照<span>附 事件契約</span></div><div class="cap"><h2>墨層 · 素材搜尋 API</h2><span aria-hidden="true">↗</span></div><p>讀取請求、回應與例外</p></div></a><figure class="flow-sheet"><figcaption><b>搜尋、續頁與加入集合</b>
+        <span>4 個判斷 · 3 條返回</span></figcaption>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 363 751" role="group" class="process-chart pc-small" aria-label="搜尋、續頁與加入集合 作業流程圖">
+    <title>搜尋、續頁與加入集合</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M79 53V77"/><polygon transform="translate(79 82)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M79 130V154"/><polygon transform="translate(79 159)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M79 245V269"/><polygon transform="translate(79 274)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="261">有效</text></g><g class="pc-edge across" data-pair="P03 B03">
+      <path d="M155 203H187"/><polygon transform="translate(192 203)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="195">過期</text></g><g class="pc-edge loop" data-pair="B03 P02">
+      <path d="M324 203H337V112.5H151"/><polygon transform="translate(146 112.5)" points="0,0 8,-5 8,5"/>
+      </g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M79 360V384"/><polygon transform="translate(79 389)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="376">足夠</text></g><g class="pc-edge across" data-pair="P04 B04">
+      <path d="M155 318H187"/><polygon transform="translate(192 318)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="310">限流</text></g><g class="pc-edge loop" data-pair="B04 P02">
+      <path d="M324 318H346V101.5H151"/><polygon transform="translate(146 101.5)" points="0,0 8,-5 8,5"/>
+      <text x="259" y="96.5">返回 P02</text></g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M79 437V461"/><polygon transform="translate(79 466)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M79 552V576"/><polygon transform="translate(79 581)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="568">允許</text></g><g class="pc-edge across" data-pair="P06 B06">
+      <path d="M155 510H187"/><polygon transform="translate(192 510)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="502">下架</text></g><g class="pc-edge loop" data-pair="B06 P05">
+      <path d="M324 510H355V414H151"/><polygon transform="translate(146 414)" points="0,0 8,-5 8,5"/>
+      <text x="259" y="409">返回 P05</text></g><g class="pc-edge" data-pair="P07 P08">
+      <path d="M79 667V691"/><polygon transform="translate(79 696)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="683">可用</text></g><g class="pc-edge across" data-pair="P07 B07">
+      <path d="M155 625H187"/><polygon transform="translate(192 625)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="617">撤銷</text></g><a href="SP-06/workflows.html#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 剪輯師 · 輸入搜尋條件" class="pc-node terminus">
+      <title>P01 · 剪輯師 · 輸入搜尋條件</title><g transform="translate(79 30)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 剪輯師</text><text y="12">輸入搜尋條件</text></g></a><a href="SP-06/workflows.html#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 搜尋服務 · 取得素材頁" class="pc-node task">
+      <title>P02 · 搜尋服務 · 取得素材頁</title><g transform="translate(79 107)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P02 · 搜尋服務</text><text y="12">取得素材頁</text></g></a><a href="SP-06/workflows.html#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 介面 · 游標有效？" class="pc-node fork">
+      <title>P03 · 介面 · 游標有效？</title><g transform="translate(79 203)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P03 · 介面</text><text y="12">游標有效？</text></g></a><a href="SP-06/workflows.html#FL-01-node-B03" data-pick-node="B03" aria-label="B03 · 剪輯師 · 重查第一頁" class="pc-node exception">
+      <title>B03 · 剪輯師 · 重查第一頁</title><g transform="translate(259 203)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B03 · 剪輯師</text><text y="12">重查第一頁</text></g></a><a href="SP-06/workflows.html#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 介面 · 配額足夠？" class="pc-node fork">
+      <title>P04 · 介面 · 配額足夠？</title><g transform="translate(79 318)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P04 · 介面</text><text y="12">配額足夠？</text></g></a><a href="SP-06/workflows.html#FL-01-node-B04" data-pick-node="B04" aria-label="B04 · 介面 · 等待重試" class="pc-node exception">
+      <title>B04 · 介面 · 等待重試</title><g transform="translate(259 318)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B04 · 介面</text><text y="12">等待重試</text></g></a><a href="SP-06/workflows.html#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 剪輯師 · 挑選素材" class="pc-node task">
+      <title>P05 · 剪輯師 · 挑選素材</title><g transform="translate(79 414)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P05 · 剪輯師</text><text y="12">挑選素材</text></g></a><a href="SP-06/workflows.html#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 授權服務 · 允許預覽？" class="pc-node fork">
+      <title>P06 · 授權服務 · 允許預覽？</title><g transform="translate(79 510)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P06 · 授權服務</text><text y="12">允許預覽？</text></g></a><a href="SP-06/workflows.html#FL-01-node-B06" data-pick-node="B06" aria-label="B06 · 介面 · 移除預覽" class="pc-node exception">
+      <title>B06 · 介面 · 移除預覽</title><g transform="translate(259 510)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B06 · 介面</text><text y="12">移除預覽</text></g></a><a href="SP-06/workflows.html#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 集合服務 · 仍能加入？" class="pc-node fork">
+      <title>P07 · 集合服務 · 仍能加入？</title><g transform="translate(79 625)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P07 · 集合服務</text><text y="12">仍能加入？</text></g></a><a href="SP-06/workflows.html#FL-01-node-B07" data-pick-node="B07" aria-label="B07 · 介面 · 拒絕新增" class="pc-node exception">
+      <title>B07 · 介面 · 拒絕新增</title><g transform="translate(259 625)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B07 · 介面</text><text y="12">拒絕新增</text></g></a><a href="SP-06/workflows.html#FL-01-node-P08" data-pick-node="P08" aria-label="P08 · 剪輯師 · 查看集合項目" class="pc-node terminus">
+      <title>P08 · 剪輯師 · 查看集合項目</title><g transform="translate(79 721)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P08 · 剪輯師</text><text y="12">查看集合項目</text></g></a></svg></figure>
+     <nav aria-label="墨層 · 素材搜尋 API 章節">
+       <a href="SP-06/requirements.html">需求 <b>8</b></a><a href="SP-06/workflows.html">流程圖 <b>12 節點</b></a>
+       <a href="SP-06/api.html">API <b>3</b></a><a href="SP-06/acceptance.html">驗收 <b>10</b></a>
+     </nav></article>
+<article data-nodes="欄位修正、版本衝突與保存 填表人 開啟收件資料 填表人 編輯地址 表單 格式正確？ 填表人 依序修正 表單 提交當前版本 地址服務 版本相同？ 填表人 比較兩版地址 表單 有成功回覆？ 填表人 保留草稿重讀 表單 宣告一次成功" data-group="classic" data-terms="sp-08 編號條文 依照固定編號查閱與引用 晴空 · 表單文字規範 classic 資料字典 條款 條文 標準 standard reference rfc 流程圖 flowchart 表單輸入與地址寫入契約"><a class="case" href="SP-08/index.html"><figure aria-hidden="true"><div class="preview"><img src="../../docs/planning/spec/previews/SP-08-desktop.webp" data-desktop="../../docs/planning/spec/previews/SP-08-desktop.webp" data-mobile="../../docs/planning/spec/previews/SP-08-mobile.webp" alt=""></div></figure>
+     <div class="content"><div class="label">SP-08　/　編號條文<span>附 資料字典</span></div><div class="cap"><h2>晴空 · 表單文字規範</h2><span aria-hidden="true">↗</span></div><p>依照固定編號查閱與引用</p></div></a><figure class="flow-sheet"><figcaption><b>欄位修正、版本衝突與保存</b>
+        <span>3 個判斷 · 2 條返回</span></figcaption>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 354 636" role="group" class="process-chart pc-small" aria-label="欄位修正、版本衝突與保存 作業流程圖">
+    <title>欄位修正、版本衝突與保存</title><desc>由上往下讀。菱形表示條件，右邊是另一個處置，虛線返回前一步。逐步說明提供完整文字。</desc>
+    <g class="pc-edge" data-pair="P01 P02">
+      <path d="M79 53V77"/><polygon transform="translate(79 82)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P02 P03">
+      <path d="M79 130V154"/><polygon transform="translate(79 159)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P03 P04">
+      <path d="M79 245V269"/><polygon transform="translate(79 274)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="261">正確</text></g><g class="pc-edge across" data-pair="P03 B03">
+      <path d="M155 203H187"/><polygon transform="translate(192 203)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="195">有誤</text></g><g class="pc-edge loop" data-pair="B03 P02">
+      <path d="M324 203H337V112.5H151"/><polygon transform="translate(146 112.5)" points="0,0 8,-5 8,5"/>
+      </g><g class="pc-edge" data-pair="P04 P05">
+      <path d="M79 322V346"/><polygon transform="translate(79 351)" points="0,0 -5,-8 5,-8"/>
+      </g><g class="pc-edge" data-pair="P05 P06">
+      <path d="M79 437V461"/><polygon transform="translate(79 466)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="453">相同</text></g><g class="pc-edge across" data-pair="P05 B05">
+      <path d="M155 395H187"/><polygon transform="translate(192 395)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="387">衝突</text></g><g class="pc-edge loop" data-pair="B05 P02">
+      <path d="M324 395H346V101.5H151"/><polygon transform="translate(146 101.5)" points="0,0 8,-5 8,5"/>
+      <text x="259" y="96.5">返回 P02</text></g><g class="pc-edge" data-pair="P06 P07">
+      <path d="M79 552V576"/><polygon transform="translate(79 581)" points="0,0 -5,-8 5,-8"/>
+      <text x="88" y="568">成功</text></g><g class="pc-edge across" data-pair="P06 B06">
+      <path d="M155 510H187"/><polygon transform="translate(192 510)" points="0,0 -8,-5 -8,5"/>
+      <text x="173.5" y="502">不明</text></g><a href="SP-08/workflows.html#FL-01-node-P01" data-pick-node="P01" aria-label="P01 · 填表人 · 開啟收件資料" class="pc-node terminus">
+      <title>P01 · 填表人 · 開啟收件資料</title><g transform="translate(79 30)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P01 · 填表人</text><text y="12">開啟收件資料</text></g></a><a href="SP-08/workflows.html#FL-01-node-P02" data-pick-node="P02" aria-label="P02 · 填表人 · 編輯地址" class="pc-node task">
+      <title>P02 · 填表人 · 編輯地址</title><g transform="translate(79 107)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P02 · 填表人</text><text y="12">編輯地址</text></g></a><a href="SP-08/workflows.html#FL-01-node-P03" data-pick-node="P03" aria-label="P03 · 表單 · 格式正確？" class="pc-node fork">
+      <title>P03 · 表單 · 格式正確？</title><g transform="translate(79 203)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P03 · 表單</text><text y="12">格式正確？</text></g></a><a href="SP-08/workflows.html#FL-01-node-B03" data-pick-node="B03" aria-label="B03 · 填表人 · 依序修正" class="pc-node exception">
+      <title>B03 · 填表人 · 依序修正</title><g transform="translate(259 203)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B03 · 填表人</text><text y="12">依序修正</text></g></a><a href="SP-08/workflows.html#FL-01-node-P04" data-pick-node="P04" aria-label="P04 · 表單 · 提交當前版本" class="pc-node task">
+      <title>P04 · 表單 · 提交當前版本</title><g transform="translate(79 299)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">P04 · 表單</text><text y="12">提交當前版本</text></g></a><a href="SP-08/workflows.html#FL-01-node-P05" data-pick-node="P05" aria-label="P05 · 地址服務 · 版本相同？" class="pc-node fork">
+      <title>P05 · 地址服務 · 版本相同？</title><g transform="translate(79 395)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P05 · 地址服務</text><text y="12">版本相同？</text></g></a><a href="SP-08/workflows.html#FL-01-node-B05" data-pick-node="B05" aria-label="B05 · 填表人 · 比較兩版地址" class="pc-node exception">
+      <title>B05 · 填表人 · 比較兩版地址</title><g transform="translate(259 395)"><rect x="-65" y="-23" width="130" height="46" rx="6"/>
+      <text y="-6" class="pc-meta">B05 · 填表人</text><text y="12">比較兩版地址</text></g></a><a href="SP-08/workflows.html#FL-01-node-P06" data-pick-node="P06" aria-label="P06 · 表單 · 有成功回覆？" class="pc-node fork">
+      <title>P06 · 表單 · 有成功回覆？</title><g transform="translate(79 510)"><path d="M0 -42 L76 0 0 42 -76 0Z"/>
+      <text y="-6" class="pc-meta">P06 · 表單</text><text y="12">有成功回覆？</text></g></a><a href="SP-08/workflows.html#FL-01-node-B06" data-pick-node="B06" aria-label="B06 · 填表人 · 保留草稿重讀" class="pc-node exception">
+      <title>B06 · 填表人 · 保留草稿重讀</title><g transform="translate(259 510)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">B06 · 填表人</text><text y="12">保留草稿重讀</text></g></a><a href="SP-08/workflows.html#FL-01-node-P07" data-pick-node="P07" aria-label="P07 · 表單 · 宣告一次成功" class="pc-node terminus">
+      <title>P07 · 表單 · 宣告一次成功</title><g transform="translate(79 606)"><rect x="-65" y="-23" width="130" height="46" rx="23"/>
+      <text y="-6" class="pc-meta">P07 · 表單</text><text y="12">宣告一次成功</text></g></a></svg></figure>
+     <nav aria-label="晴空 · 表單文字規範 章節">
+       <a href="SP-08/requirements.html">需求 <b>8</b></a><a href="SP-08/workflows.html">流程圖 <b>10 節點</b></a>
+       <a href="SP-08/api.html">API <b>3</b></a><a href="SP-08/acceptance.html">驗收 <b>10</b></a>
+     </nav></article></div></main></body></html>

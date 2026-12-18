@@ -1,0 +1,1006 @@
+{
+  "schemaVersion": 1,
+  "id": "parcel",
+  "version": "0.4.0",
+  "layout": "SP-01",
+  "title": "拾件 · 退貨工作台",
+  "summary": "客服人員查核訂單、退貨品項及理由，在同一頁建立退件。庫存和退款必須等倉庫驗收。",
+  "phase": "review",
+  "theme": "light",
+  "example": true,
+  "audience": [
+    "門市客服人員"
+  ],
+  "goals": [
+    "同筆訂單合併送出退件。",
+    "每次退件保存所選數量。"
+  ],
+  "exclusions": [
+    "退款入帳與物流收費"
+  ],
+  "questions": [
+    "部分退件的運費由誰負擔？"
+  ],
+  "architecture": [
+    {
+      "title": "交易查詢",
+      "detail": "以門市和訂單號定位訂單，僅傳可讀訂單的簽收日、品項與已占用數量。換單時清除舊選取與退貨原因。"
+    },
+    {
+      "title": "退件登記",
+      "detail": "以訂單明細行為鎖定單位。可退量取簽收量減去已驗收件與在途保留件。核對明細版本、建立退件及保留件數一次提交。"
+    },
+    {
+      "title": "倉庫回報",
+      "detail": "等倉庫核對實物。驗收通過的件數從在途轉已退，拒收的件數釋回。退款與入庫交由下游處理，本畫面只讀狀態。"
+    },
+    {
+      "title": "客服追查",
+      "detail": "以退件號查回原品項與理由。清單依建立時間倒序。逾時重送需取得既有退件號，不另占用數量。"
+    }
+  ],
+  "entities": [
+    {
+      "title": "OrderLine",
+      "detail": "以 orderId 和 lineId 唯一識別。即使同一商品分兩個價格，仍是兩筆明細。revision 在保留量異動時增加。"
+    },
+    {
+      "title": "Return",
+      "detail": "returnId 例如 RT-330。保存門市、原單、理由、建立人及建立時間。待驗收時沒有退款結論。"
+    },
+    {
+      "title": "ReturnItem",
+      "detail": "鍵為退件號及明細行。quantity 必須大於 0。accepted 加 rejected 不得大於申請量，未點收部分持續保留。"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M0",
+      "title": "確認可退清單",
+      "status": "done"
+    },
+    {
+      "id": "M1",
+      "title": "登記退件",
+      "status": "active"
+    },
+    {
+      "id": "M2",
+      "title": "處理數量衝突",
+      "status": "planned"
+    }
+  ],
+  "screens": [
+    {
+      "id": "UI-01",
+      "title": "退件登記",
+      "detail": "先核對單號及簽收狀態，再逐行選擇。同品號的不同價格列各自計算。",
+      "regions": [
+        "訂單 TW-1048 · 已簽收",
+        "陶製濾杯 × 2 · 可退 1 件",
+        "原因 · 外觀破損",
+        "建立退件"
+      ]
+    },
+    {
+      "id": "UI-02",
+      "title": "退件追查",
+      "detail": "保留原單與退件號。窄螢幕把申請量和剩餘量排在同一品項下。",
+      "regions": [
+        "數量已更新",
+        "結果待確認",
+        "倉庫點收",
+        "門市權限"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "FL-01",
+      "title": "登記退件與倉庫回報",
+      "diagram": [
+        [
+          "待查詢",
+          "已載入",
+          "待提交",
+          "等待驗收"
+        ],
+        [
+          null,
+          "重新核對",
+          "結果不明",
+          "已點收"
+        ]
+      ],
+      "steps": [
+        {
+          "from": "待查詢",
+          "event": "查核原單",
+          "to": "已載入",
+          "actor": "客服",
+          "guard": "已簽收且可讀",
+          "effect": "顯示各行可退數。",
+          "requirements": [
+            "FR-01",
+            "FR-08"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "已載入",
+          "event": "選品項",
+          "to": "待提交",
+          "actor": "客服",
+          "guard": "數量和原因齊全",
+          "effect": "顯示合併後的明細。",
+          "requirements": [
+            "FR-02",
+            "FR-03"
+          ]
+        },
+        {
+          "from": "待提交",
+          "event": "可退量異動",
+          "to": "重新核對",
+          "actor": "退件服務",
+          "guard": "明細版本已變",
+          "effect": "回滾全部占用，標出衝突行。",
+          "requirements": [
+            "FR-05"
+          ],
+          "api": "API-01",
+          "error": "LINE_CHANGED"
+        },
+        {
+          "from": "重新核對",
+          "event": "讀回上限",
+          "to": "已載入",
+          "actor": "客服",
+          "guard": "同一筆訂單",
+          "effect": "更新額度，保留理由。",
+          "requirements": [
+            "FR-03",
+            "FR-05"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "待提交",
+          "event": "提交成功",
+          "to": "等待驗收",
+          "actor": "退件服務",
+          "guard": "整單原子寫入成功",
+          "effect": "顯示退件號，不退款。",
+          "requirements": [
+            "FR-04"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "待提交",
+          "event": "連線逾時",
+          "to": "結果不明",
+          "actor": "客服端",
+          "guard": "無法確認結果",
+          "effect": "凍結原鍵與內容。",
+          "requirements": [
+            "FR-06"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "結果不明",
+          "event": "查回退件",
+          "to": "等待驗收",
+          "actor": "客服",
+          "guard": "同鍵重送",
+          "effect": "回填同一張退件。",
+          "requirements": [
+            "FR-06"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "等待驗收",
+          "event": "點收完成",
+          "to": "已點收",
+          "actor": "倉庫",
+          "guard": "沒有未處理件數",
+          "effect": "讀回已收與拒收量。",
+          "requirements": [
+            "FR-07"
+          ],
+          "api": "API-03"
+        }
+      ],
+      "sequence": {
+        "title": "兩位客服同時申請最後一件",
+        "actors": [
+          "客服",
+          "登記頁",
+          "退件服務",
+          "訂單明細"
+        ],
+        "messages": [
+          {
+            "from": "客服",
+            "to": "登記頁",
+            "label": "查 TW-1048",
+            "kind": "call"
+          },
+          {
+            "from": "登記頁",
+            "to": "退件服務",
+            "label": "要求可退量",
+            "kind": "call",
+            "api": "API-02"
+          },
+          {
+            "from": "退件服務",
+            "to": "登記頁",
+            "label": "L1 可退 1 件，第 6 版",
+            "kind": "reply"
+          },
+          {
+            "from": "客服",
+            "to": "登記頁",
+            "label": "確認退 1 件",
+            "kind": "call"
+          },
+          {
+            "from": "登記頁",
+            "to": "退件服務",
+            "label": "帶入第 6 版",
+            "kind": "call",
+            "api": "API-01"
+          },
+          {
+            "from": "退件服務",
+            "to": "訂單明細",
+            "label": "鎖定行並讀回保留量",
+            "kind": "call"
+          },
+          {
+            "from": "訂單明細",
+            "to": "退件服務",
+            "label": "另一人已保留，現在是第 7 版",
+            "kind": "exception"
+          },
+          {
+            "from": "退件服務",
+            "to": "登記頁",
+            "label": "409，整筆不建立",
+            "kind": "exception",
+            "api": "API-01",
+            "error": "LINE_CHANGED"
+          },
+          {
+            "from": "登記頁",
+            "to": "客服",
+            "label": "保留理由，請重新核對",
+            "kind": "reply"
+          }
+        ]
+      },
+      "process": [
+        {
+          "id": "P01",
+          "actor": "客服",
+          "title": "選擇訂單",
+          "detail": "核對門市與訂單號，切換時清空上一筆選取。",
+          "refs": [
+            "AC-01",
+            "AC-08"
+          ]
+        },
+        {
+          "id": "P02",
+          "actor": "客服",
+          "title": "調整明細",
+          "detail": "依已簽收、在途和點收紀錄調整每一行，填寫共同退貨原因。",
+          "refs": [
+            "AC-02",
+            "AC-03"
+          ]
+        },
+        {
+          "id": "P03",
+          "actor": "工作台",
+          "title": "欄位有效？",
+          "detail": "逐行核對整數件數與可退量，原因去掉頭尾空白後須有 1 到 200 字。",
+          "refs": [
+            "AC-02",
+            "AC-09",
+            "AC-10"
+          ],
+          "branch": {
+            "id": "B03",
+            "actor": "客服",
+            "title": "修正輸入",
+            "detail": "聚焦第一個錯誤，其他品項保留，不發出建立請求。",
+            "pass": "通過",
+            "fail": "有誤",
+            "refs": [
+              "AC-09",
+              "AC-10"
+            ],
+            "returnTo": "P02"
+          }
+        },
+        {
+          "id": "P04",
+          "actor": "客服",
+          "title": "確認整筆送出",
+          "detail": "封存當次內容和請求鍵。結果不明只允許同一人以原鍵讀回。",
+          "refs": [
+            "AC-04",
+            "AC-06"
+          ]
+        },
+        {
+          "id": "P05",
+          "actor": "退件服務",
+          "title": "明細仍有效？",
+          "detail": "在同一筆交易中核對各行最新額度和版次。",
+          "refs": [
+            "AC-04",
+            "AC-05"
+          ],
+          "branch": {
+            "id": "B05",
+            "actor": "客服",
+            "title": "重讀衝突行",
+            "detail": "整筆拒絕，標出新上限，保留原因。更動後以新鍵再送出。",
+            "pass": "有效",
+            "fail": "衝突",
+            "refs": [
+              "AC-03",
+              "AC-05"
+            ],
+            "returnTo": "P02"
+          }
+        },
+        {
+          "id": "P06",
+          "actor": "退件服務",
+          "title": "建立退件單",
+          "detail": "呈現單號和待驗收。完成前，庫存和退款都不變。",
+          "refs": [
+            "AC-04",
+            "AC-06"
+          ]
+        },
+        {
+          "id": "P07",
+          "actor": "倉庫",
+          "title": "依行點收",
+          "detail": "列出接受、拒收和未點收數。只把拒收數釋回可退額度。",
+          "refs": [
+            "AC-07"
+          ]
+        }
+      ]
+    }
+  ],
+  "api": [
+    {
+      "id": "API-01",
+      "method": "POST",
+      "path": "/returns",
+      "title": "建立同一訂單的退件",
+      "contract": {
+        "auth": "bearer",
+        "access": "可受理該門市訂單的客服",
+        "retry": "同鍵重送可查回原單號。內容變動需重新核對並換鍵。",
+        "status": 201,
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "required": true,
+            "type": "string",
+            "rule": "本次操作唯一。原路徑、同一帳號和相同內容可在 24 小時內重送，沿用第一次成功結果。",
+            "example": "TW1048-06-R1",
+            "in": "header"
+          },
+          {
+            "name": "orderId",
+            "required": true,
+            "type": "string",
+            "rule": "已簽收的原訂單。",
+            "example": "TW-1048",
+            "in": "body"
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "type": "string",
+            "rule": "去除前後空白後 1–200 字。",
+            "example": "外觀破損",
+            "in": "body"
+          },
+          {
+            "name": "lines",
+            "type": "array",
+            "required": true,
+            "rule": "1–20 行，同一 lineId 不可重複。",
+            "fields": [
+              {
+                "name": "lineId",
+                "required": true,
+                "type": "string",
+                "rule": "該單的明細行。",
+                "example": "L1"
+              },
+              {
+                "name": "quantity",
+                "required": true,
+                "type": "integer",
+                "rule": "不得超出即時可退數。",
+                "example": 1,
+                "min": 1
+              },
+              {
+                "name": "revision",
+                "required": true,
+                "type": "integer",
+                "rule": "前次核對的行版本。",
+                "example": 6,
+                "min": 1
+              }
+            ],
+            "in": "body"
+          }
+        ],
+        "returns": [
+          {
+            "name": "returnId",
+            "required": true,
+            "type": "string",
+            "rule": "唯一退件號。",
+            "example": "RT-330"
+          },
+          {
+            "name": "state",
+            "required": true,
+            "type": "string",
+            "rule": "等候倉庫點收。",
+            "example": "awaiting"
+          },
+          {
+            "name": "reserved",
+            "required": true,
+            "type": "integer",
+            "rule": "本次合計占用件數。",
+            "example": 1
+          }
+        ],
+        "failures": [
+          {
+            "status": 409,
+            "code": "LINE_CHANGED",
+            "when": "部分行版本改變",
+            "recover": "重讀全單可退量後由客服確認。"
+          },
+          {
+            "status": 422,
+            "code": "INVALID_RETURN",
+            "when": "原因空白或行數、數量不符",
+            "recover": "逐行標示，移到第一個錯誤。"
+          },
+          {
+            "status": 409,
+            "code": "KEY_REUSED",
+            "when": "使用同一鍵送出不同內容",
+            "recover": "先查原結果。若確實要新增一筆操作，重新確認並換鍵。"
+          },
+          {
+            "status": 403,
+            "code": "STORE_DENIED",
+            "when": "無此門市受理權限",
+            "recover": "清除客戶及退件資料，回到可用門市。"
+          },
+          {
+            "status": 401,
+            "code": "SIGN_IN_REQUIRED",
+            "when": "缺少有效登入憑證",
+            "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+          }
+        ],
+        "requirements": [
+          "FR-02",
+          "FR-03",
+          "FR-04",
+          "FR-05",
+          "FR-06"
+        ]
+      }
+    },
+    {
+      "id": "API-02",
+      "method": "GET",
+      "path": "/orders/{orderId}/returnable",
+      "title": "可退件數與明細版本",
+      "contract": {
+        "auth": "bearer",
+        "access": "所屬門市客服",
+        "retry": "可重讀最新狀態，只接受目前訂單的回覆。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "orderId",
+            "required": true,
+            "type": "string",
+            "rule": "完整訂單代碼。",
+            "example": "TW-1048",
+            "in": "path"
+          }
+        ],
+        "returns": [
+          {
+            "name": "signed",
+            "required": true,
+            "type": "boolean",
+            "rule": "簽收前不得建立退件。",
+            "example": true
+          },
+          {
+            "name": "lines",
+            "type": "array",
+            "required": true,
+            "rule": "同品項不同交易行分列。",
+            "fields": [
+              {
+                "name": "lineId",
+                "required": true,
+                "type": "string",
+                "rule": "穩定行鍵。",
+                "example": "L1"
+              },
+              {
+                "name": "received",
+                "required": true,
+                "type": "integer",
+                "rule": "簽收量。",
+                "example": 2
+              },
+              {
+                "name": "reserved",
+                "required": true,
+                "type": "integer",
+                "rule": "已受理未點收。",
+                "example": 1
+              },
+              {
+                "name": "accepted",
+                "required": true,
+                "type": "integer",
+                "rule": "已驗收退件。",
+                "example": 0
+              },
+              {
+                "name": "available",
+                "required": true,
+                "type": "integer",
+                "rule": "尚可申請件數。",
+                "example": 1,
+                "min": 0
+              },
+              {
+                "name": "revision",
+                "required": true,
+                "type": "integer",
+                "rule": "保留量異動即更新。",
+                "example": 6
+              }
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "status": 403,
+            "code": "STORE_DENIED",
+            "when": "不屬於可讀門市",
+            "recover": "清空舊單。"
+          },
+          {
+            "status": 404,
+            "code": "UNKNOWN_ORDER",
+            "when": "查無原單",
+            "recover": "保留查詢文字供修正。"
+          },
+          {
+            "status": 401,
+            "code": "SIGN_IN_REQUIRED",
+            "when": "缺少有效登入憑證",
+            "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+          }
+        ],
+        "requirements": [
+          "FR-01",
+          "FR-02",
+          "FR-05",
+          "FR-08"
+        ]
+      }
+    },
+    {
+      "id": "API-03",
+      "method": "GET",
+      "path": "/returns/{id}",
+      "title": "讀取倉庫點收結果",
+      "contract": {
+        "auth": "bearer",
+        "access": "原門市客服或指定倉庫",
+        "retry": "重新查詢不會觸發點收或退款。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "rule": "退件號。",
+            "example": "RT-330",
+            "in": "path"
+          }
+        ],
+        "returns": [
+          {
+            "name": "state",
+            "required": true,
+            "type": "string",
+            "rule": "直至所有行點收完成。",
+            "example": "awaiting",
+            "options": [
+              "awaiting",
+              "partial",
+              "inspected"
+            ]
+          },
+          {
+            "name": "lines",
+            "type": "array",
+            "required": true,
+            "rule": "逐行對照申請量。",
+            "fields": [
+              {
+                "name": "lineId",
+                "required": true,
+                "type": "string",
+                "rule": "原交易行。",
+                "example": "L1"
+              },
+              {
+                "name": "requested",
+                "required": true,
+                "type": "integer",
+                "rule": "申請總件數。",
+                "example": 1
+              },
+              {
+                "name": "accepted",
+                "required": true,
+                "type": "integer",
+                "rule": "已收。",
+                "example": 0
+              },
+              {
+                "name": "rejected",
+                "required": true,
+                "type": "integer",
+                "rule": "拒收。",
+                "example": 0
+              },
+              {
+                "name": "remaining",
+                "required": true,
+                "type": "integer",
+                "rule": "未點收。",
+                "example": 1
+              }
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "status": 404,
+            "code": "UNKNOWN_RETURN",
+            "when": "查無退件或不屬於可見門市",
+            "recover": "回到原單重新核對。"
+          },
+          {
+            "status": 503,
+            "code": "WAREHOUSE_OFFLINE",
+            "when": "無法讀取點收狀態",
+            "recover": "保留單號，顯示上次同步時間。"
+          },
+          {
+            "status": 401,
+            "code": "SIGN_IN_REQUIRED",
+            "when": "缺少有效登入憑證",
+            "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+          }
+        ],
+        "requirements": [
+          "FR-04",
+          "FR-07",
+          "FR-08"
+        ]
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FR-01",
+      "title": "只顯示本筆交易",
+      "priority": "P0",
+      "rule": "顯示門市、訂單號與簽收狀態。換單時先清除前筆明細，舊請求晚到不得恢復已選項目。",
+      "basis": "兩筆訂單可能包含同一商品。",
+      "screen": "UI-01",
+      "region": 1,
+      "milestone": "M0"
+    },
+    {
+      "id": "FR-02",
+      "title": "限制可退數量",
+      "priority": "P0",
+      "rule": "可退量等於已簽收減在途及已驗收件數。數量須為整數且介於 1 與可退量之間。為零時停用。",
+      "basis": "避免已申請的件數重複占用。",
+      "screen": "UI-01",
+      "region": 2,
+      "milestone": "M1"
+    },
+    {
+      "id": "FR-03",
+      "title": "保留理由",
+      "priority": "P1",
+      "rule": "去除前後空白，原因必填 1 到 200 字。同一單重新核對上限時保留原因，換單時清除。",
+      "basis": "客服可能已記錄外觀瑕疵。",
+      "screen": "UI-01",
+      "region": 3,
+      "milestone": "M1"
+    },
+    {
+      "id": "FR-04",
+      "title": "等待倉庫驗收",
+      "priority": "P0",
+      "rule": "全部明細合法才可送出。成功顯示退件號與待驗收，不增加可售庫存，不宣告已退款。",
+      "basis": "建立退件與收到實品分屬兩個階段。",
+      "screen": "UI-01",
+      "region": 4,
+      "milestone": "M1"
+    },
+    {
+      "id": "FR-05",
+      "title": "同步退件衝突",
+      "priority": "P0",
+      "rule": "若一行版本或數量已變，整筆拒絕。標示衝突行及新上限，保留其他行與理由，重新確認後換鍵送出。",
+      "basis": "多位客服可同時處理同筆訂單。",
+      "screen": "UI-02",
+      "region": 1,
+      "milestone": "M2"
+    },
+    {
+      "id": "FR-06",
+      "title": "結果不明",
+      "priority": "P0",
+      "rule": "回應逾時先鎖住原內容。只讓同一人以同一鍵查回結果，成功後回填原退件號。",
+      "basis": "無法從網路錯誤推論交易失敗。",
+      "screen": "UI-02",
+      "region": 2,
+      "milestone": "M2"
+    },
+    {
+      "id": "FR-07",
+      "title": "部分點收",
+      "priority": "P1",
+      "rule": "逐行顯示已收、拒收與未點收。全部點收完成前維持進行中，拒收量才能釋回可退額度。",
+      "basis": "不能以其中一件的結果結束整張退件。",
+      "screen": "UI-02",
+      "region": 3,
+      "milestone": "M2"
+    },
+    {
+      "id": "FR-08",
+      "title": "門市隔離",
+      "priority": "P0",
+      "rule": "無權門市不顯示品項、收件資訊或理由。切出門市即清除先前交易明細。",
+      "basis": "門市客服只需讀取自己可處理的訂單。",
+      "screen": "UI-02",
+      "region": 4,
+      "milestone": "M2"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC-01",
+      "requirements": [
+        "FR-01"
+      ],
+      "given": "TW-1048 的回應先延遲。",
+      "when": "改查 TW-1051，讓舊單最後回來。",
+      "then": "只列 TW-1051，原單未選取，無舊原因。",
+      "api": "API-02"
+    },
+    {
+      "id": "AC-02",
+      "requirements": [
+        "FR-02"
+      ],
+      "given": "濾杯簽收 2 件，在途 1 件。",
+      "when": "輸入 2 後修正為 1。",
+      "then": "先標出上限 1 並禁止提交，改正後可以核對。",
+      "api": "API-02"
+    },
+    {
+      "id": "AC-03",
+      "requirements": [
+        "FR-03"
+      ],
+      "given": "原因為「外觀破損」，同單數量已更新。",
+      "when": "刷新可退量。",
+      "then": "保留理由文字，焦點回到需要調整的行。",
+      "api": "API-02"
+    },
+    {
+      "id": "AC-04",
+      "requirements": [
+        "FR-04"
+      ],
+      "given": "L1 數量 1 且原因完整。",
+      "when": "確認送出。",
+      "then": "取得 RT-330，顯示待驗收，可售庫存和退款金額不變。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-05",
+      "requirements": [
+        "FR-05"
+      ],
+      "given": "同單 L1、L2 已選，另一位客服先保留了 L2。",
+      "when": "送出兩行。",
+      "then": "整筆 409，L1 不產生退件，L2 顯示新額度。",
+      "api": "API-01",
+      "error": "LINE_CHANGED",
+      "quality": {
+        "metric": "同行競爭",
+        "procedure": "以可退 1 件的 L2 建立兩筆獨立申請，讓兩位客服同時送出。失敗方還有未衝突的 L1。重設後做 20 輪。",
+        "target": "每輪僅一筆成功。另一筆為 409，敗方 L1 保留量為 0，不出現負庫存。"
+      }
+    },
+    {
+      "id": "AC-06",
+      "requirements": [
+        "FR-06"
+      ],
+      "given": "第一次已建立 RT-330 但瀏覽器未收到結果。",
+      "when": "同鍵按重試兩次。",
+      "then": "僅看見 RT-330，明細只保留 1 件。",
+      "api": "API-01",
+      "quality": {
+        "metric": "重送一致性",
+        "procedure": "固定帳號、訂單、內容與操作鍵，丟棄第一次成功回應。在 24 小時內重送 10 次，比對每張回單和在途件數。",
+        "target": "11 次送達共用一個退件號，只有 1 件在途。"
+      }
+    },
+    {
+      "id": "AC-07",
+      "requirements": [
+        "FR-07"
+      ],
+      "given": "另一筆退件共 3 件。",
+      "when": "倉庫先收 1 件、拒 1 件。",
+      "then": "顯示未點收 1，僅釋回 1，退件仍在進行中。",
+      "api": "API-03"
+    },
+    {
+      "id": "AC-08",
+      "requirements": [
+        "FR-08"
+      ],
+      "given": "客服只屬於台北店。",
+      "when": "改查其他門市的退件號。",
+      "then": "回覆不可讀，列表與詳情均無原購買人資料。",
+      "api": "API-03",
+      "error": "UNKNOWN_RETURN"
+    },
+    {
+      "id": "AC-09",
+      "requirements": [
+        "FR-02",
+        "FR-04"
+      ],
+      "given": "品項只可退 1 件。",
+      "when": "分別試 0、0.5、1 與空白。",
+      "then": "僅整數 1 可送出。非法值不呼叫建立端點。"
+    },
+    {
+      "id": "AC-10",
+      "requirements": [
+        "FR-03"
+      ],
+      "given": "原因輸入兩個空白。",
+      "when": "按建立退件。",
+      "then": "不建立退件，游標移到原因欄，可讀到輸入長度說明。"
+    }
+  ],
+  "changes": [
+    {
+      "version": "0.4.0",
+      "note": "補上分支流程與「哪些退件可以送出？」，串聯控制點、例外及對應驗收。"
+    },
+    {
+      "version": "0.3.0",
+      "note": "補上多行原子提交、同鍵重送和部分點收。分離在途保留與退款。"
+    },
+    {
+      "version": "0.2.0",
+      "note": "補上部分退件與已退數量的限制。"
+    },
+    {
+      "version": "0.1.0",
+      "note": "整理「退件登記」的使用情境與範圍。"
+    }
+  ],
+  "owner": "售後服務組 · 客服與倉儲",
+  "writing": [
+    {
+      "id": "DT-01",
+      "type": "rules",
+      "title": "哪些退件可以送出？",
+      "intent": "先在工作台判斷輸入，再以服務的最新快照決定整筆是否成立。星號表示該欄不影響結果。",
+      "refs": [
+        "AC-02",
+        "AC-04",
+        "AC-05",
+        "AC-09",
+        "AC-10"
+      ],
+      "columns": [
+        "數量合法",
+        "原因完整",
+        "版本相同"
+      ],
+      "rules": [
+        {
+          "id": "R01",
+          "pattern": "0**",
+          "outcome": "修正數量",
+          "explanation": "不是整數、低於 1 或超出可退量，都要擋在送出之前。同時顯示其他無效欄位。",
+          "refs": [
+            "AC-02",
+            "AC-09"
+          ]
+        },
+        {
+          "id": "R02",
+          "pattern": "10*",
+          "outcome": "補填原因",
+          "explanation": "定位原因欄，保留勾選與件數，不向服務建立退件。",
+          "refs": [
+            "AC-10"
+          ]
+        },
+        {
+          "id": "R03",
+          "pattern": "110",
+          "outcome": "重讀額度",
+          "explanation": "即使只一行改變也不得局部成功。保留草稿，待客服核對。",
+          "refs": [
+            "AC-03",
+            "AC-05"
+          ]
+        },
+        {
+          "id": "R04",
+          "pattern": "111",
+          "outcome": "建立單號",
+          "explanation": "服務回傳同一筆退件，明細進入待驗收。新單不代表已退款。",
+          "refs": [
+            "AC-04",
+            "AC-06"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light" data-layout="SP-03">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>午日 · 午餐預訂 · 系統架構</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>午日 · 午餐預訂</strong><small>v0.4.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="4" aria-current="page"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1"><span class="num">05</span>操作流程</a><a href="api.html" data-size="4"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="10"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="4"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-03">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-03</span><span class="crumb">午日 · 午餐預訂</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:ADR-01" title="餐點與時段應該一起保留嗎？">架構決策</a><a class="fast-link" href="workflows.html#FL-01-process">流程圖 ↗</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>系統架構</h1><p class="lead">模組分工、呼叫順序與資料約束。里程碑列出各階段交付範圍。</p></header>
+<section class="panel"><h2>模組與責任</h2><dl class="responsibilities"><div>
+  <dt><span class="num">01</span>菜單與時段</dt><dd>依門市營業日查詢。每十分鐘一個領餐區段。餐點以份數扣抵，時段容量按訂單數計算。台北時間 10:30 開放當日預訂。</dd></div><div>
+  <dt><span class="num">02</span>預訂交易</dt><dd>檢查餐點與時段版本後一次保留。餐點不足或時段額滿均整筆回滾。成功建立訂單和當店當日唯一取餐碼。</dd></div><div>
+  <dt><span class="num">03</span>門市交付</dt><dd>核對門市、日期與取餐碼，顯示餐點及份數後再確認。記錄交付時間，同一筆只可結案一次。</dd></div><div>
+  <dt><span class="num">04</span>試辦量測</dt><dd>試辦四週。準時率分母為已交付單，分子為時段內交付的單數。等候時間取交付與到店登記時間差的中位數，漏登記另計，不能填 0。</dd></div></dl></section><section class="panel"><div class="row"><h2>服務時序</h2>
+    <a class="id" href="workflows.html#FL-01">FL-01　預訂、重選及門市交付 ↗</a></div><figure class="timeline"><figcaption>確認前原時段額滿</figcaption>
+    <div class="actors" aria-hidden="true"><b>訊息 / 端點</b><div><strong>顧客</strong><strong>預訂頁</strong><strong>訂單服務</strong><strong>門市容量</strong></div><span>類型</span></div>
+    <ol><li class="msg call"><div class="msg-caption"><span class="num">01</span>
+      <span><span class="from-to">顧客 → 預訂頁 · </span>選 2 份、12:10</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M50 18H150"/><circle cx="50" cy="18" r="3.5"/>
+        <polygon points="150,18 141,12.5 141,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">02</span>
+      <span><span class="from-to">預訂頁 → 訂單服務 · </span>送出時段版本 7</span>
+      <a class="id" href="api.html#API-02">API-02</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H250"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="250,18 241,12.5 241,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">03</span>
+      <span><span class="from-to">訂單服務 → 門市容量 · </span>檢查餐量和時段</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H350"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="350,18 341,12.5 341,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg exception"><div class="msg-caption"><span class="num">04</span>
+      <span><span class="from-to">門市容量 → 訂單服務 · </span>時段額滿，未扣餐量</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M350 18H250"/><circle cx="350" cy="18" r="3.5"/>
+        <polygon points="250,18 259,12.5 259,23.5"/></svg>
+      <span class="message-type">例外</span></li><li class="msg exception"><div class="msg-caption"><span class="num">05</span>
+      <span><span class="from-to">訂單服務 → 預訂頁 · </span>409，保留餐品</span>
+      <a class="id problem-link" href="api.html#API-02-SLOT_FULL">API-02 · SLOT_FULL</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H150"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="150,18 159,12.5 159,23.5"/></svg>
+      <span class="message-type">例外</span></li><li class="msg call"><div class="msg-caption"><span class="num">06</span>
+      <span><span class="from-to">預訂頁 → 訂單服務 · </span>查可替代的時段</span>
+      <a class="id" href="api.html#API-01">API-01</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H250"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="250,18 241,12.5 241,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg reply"><div class="msg-caption"><span class="num">07</span>
+      <span><span class="from-to">預訂頁 → 顧客 · </span>請改選 12:20</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H50"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="50,18 59,12.5 59,23.5"/></svg>
+      <span class="message-type">回應</span></li><li class="msg call"><div class="msg-caption"><span class="num">08</span>
+      <span><span class="from-to">顧客 → 預訂頁 · </span>確認替代時段</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M50 18H150"/><circle cx="50" cy="18" r="3.5"/>
+        <polygon points="150,18 141,12.5 141,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">09</span>
+      <span><span class="from-to">預訂頁 → 訂單服務 · </span>新鍵送出</span>
+      <a class="id" href="api.html#API-02">API-02</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H250"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="250,18 241,12.5 241,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">10</span>
+      <span><span class="from-to">訂單服務 → 門市容量 · </span>保留 2 份和 1 單</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H350"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="350,18 341,12.5 341,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg reply"><div class="msg-caption"><span class="num">11</span>
+      <span><span class="from-to">訂單服務 → 預訂頁 · </span>201，顯示新時段與短碼</span>
+      <a class="id" href="api.html#API-02">API-02</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H150"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="150,18 159,12.5 159,23.5"/></svg>
+      <span class="message-type">回應</span></li></ol></figure></section><section class="panel"><h2>資料欄位</h2><dl class="responsibilities"><div>
+  <dt><span class="num">01</span>MealStock</dt><dd>鍵為門市、營業日、餐點。remaining 等於可售份數減成功預訂份數，下限為 0。</dd></div><div>
+  <dt><span class="num">02</span>Slot</dt><dd>由 storeId、day、slotId 識別。開始含當刻，結束不含當刻。剩餘可接單數與餐點庫存分開。</dd></div><div>
+  <dt><span class="num">03</span>Pickup</dt><dd>pickupId 是跨日唯一主鍵。短碼只用於當店當日核對。包含 count、slotId、arrivedAt 及 deliveredAt。</dd></div></dl></section><section class="panel"><h2>存取範圍</h2><div class="policies"><div>
+    <a class="id" href="api.html#API-01">API-01</a><strong>讀取可售量與領餐時段</strong><span>試辦門市的顧客</span></div><div>
+    <a class="id" href="api.html#API-02">API-02</a><strong>一次保留餐點與時段</strong><span>顧客本人</span></div><div>
+    <a class="id" href="api.html#API-03">API-03</a><strong>登記到店或完成交付</strong><span>該門市當日排班人員</span></div><div>
+    <a class="id" href="api.html#API-04">API-04</a><strong>重開取餐憑證</strong><span>訂單本人或當班店員</span></div></div></section><section class="panel"><h2>品質門檻</h2><p class="muted">以下是驗收目標。執行狀態與證據請查閱各項驗收條件。</p>
+    <div class="quality"><div>
+      <strong><a class="id" href="acceptance.html#AC-09">AC-09</a>　時段內交付率</strong><p>彙整試辦四週已交付的獨立單號。門市當地時間以開始秒為含、結束秒為不含。分子為區間內交付單，分母為全部已交付單。</p>
+      <p><b>門檻</b>　達 90% 即通過。分母為 0 時列為未計算，不能判定通過。</p></div><div>
+      <strong><a class="id" href="acceptance.html#AC-10">AC-10</a>　尖峰等候中位數</strong><p>四週內以每筆首次到店至交付的秒數排序。偶數筆取中間兩筆平均，再換算為分鐘。缺少時間戳的單獨列示。</p>
+      <p><b>門檻</b>　中位數須小於 5 分鐘。剛好 300 秒未達標，無有效樣本時列為未計算。</p></div></div></section><section class="panel"><h2>里程碑</h2><ol class="stages"><li id="M0"><span class="id">M0</span><strong>門市試吃</strong><span class="pill">已完成</span></li><li id="M1"><span class="id">M1</span><strong>預訂到店取餐</strong><span class="pill">進行中</span></li><li id="M2"><span class="id">M2</span><strong>檢查交付時間</strong><span class="pill">待開始</span></li></ol></section>
+<footer class="tail row"><span class="meta">午日試辦小組 · 門市營運　·　午日 · 午餐預訂　v0.4.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

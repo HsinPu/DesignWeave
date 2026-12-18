@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light" data-layout="SP-04">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>北岸 · 票種選擇器 · 元件規格</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>北岸 · 票種選擇器</strong><small>v0.4.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html" aria-current="page"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="4"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1"><span class="num">05</span>操作流程</a><a href="api.html" data-size="3"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="10"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="4"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-04">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-04</span><span class="crumb">元件規格</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:MET-01" title="可購票種的試算完成率">衡量計畫</a><a class="fast-link" href="workflows.html#FL-01-process">流程圖 ↗</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>北岸 · 票種選擇器</h1><p class="lead">展覽報名頁要讓鍵盤、觸控和讀屏使用者分辨可選、已選與售罄三種票券狀態。</p></header>
+<article class="panel layout" data-prototype id="UI-01">
+      <div class="row"><div class="inline"><span class="id">UI-01</span><h2>票種選擇</h2></div>
+      <button class="no-print" type="button" data-all>全部規則</button></div>
+      <p>單選群組以「入場票種」為名稱。游標與觸控皆可使用整列標籤切換。</p>
+      <div class="pair"><div class="mockup"><div class="window"><i></i><i></i><i></i><span>元件狀態 · 01</span></div>
+      <div class="targets"><button type="button" data-pick="UI-01-1" aria-pressed="false"><span class="spot">01</span><span class="part">一般票 · NT$ 320<small>可選</small></span></button><button type="button" data-pick="UI-01-2" aria-pressed="false"><span class="spot">02</span><span class="part">學生票 · NT$ 180<small>已選</small></span></button><button type="button" data-pick="UI-01-3" aria-pressed="false"><span class="spot">03</span><span class="part">雙人套票 · 已售罄<small>售罄</small></span></button><button type="button" data-pick="UI-01-4" aria-pressed="false"><span class="spot">04</span><span class="part">調整票價<small>票價變動</small></span></button></div>
+      <output class="component-output">選擇上方狀態以查閱行為。</output></div>
+      <div class="notes" aria-live="polite"><div class="callout" data-for="UI-01-1"><span class="zone">01</span><a class="id" href="requirements.html#FR-01">FR-01</a><h3>可選</h3><p>票名和價格構成可讀標籤，附購買資格文字。按 Tab 進入群組後，方向鍵在可用票種間移動。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-01">AC-01</a><a class="id" href="acceptance.html#AC-09">AC-09</a></div>
+      <div class="inspection"><p class="basis">單一群組只占一個 Tab 停靠位置。</p>
+      <div><a class="id" href="acceptance.html#AC-01">AC-01</a><strong>正向 Tab 進入，再按向右鍵。</strong>
+        <p>一般票和學生票可用，套票售罄。</p><p>先聚焦第一個可選項，再切到學生票。讀出名稱及 180 元。</p></div><div><a class="id" href="acceptance.html#AC-09">AC-09</a><strong>按右鍵，再以 Tab 離開。</strong>
+        <p>焦點在學生票，下一項售罄。</p><p>跳過套票，循環到一般票，再移到群組外下一個控制項。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M0">M0</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:MET-01">衡量計畫</a><a class="id" href="api.html#API-01">API-01</a>
+    <a class="id" href="acceptance.html#AC-01">AC-01</a><a class="id" href="acceptance.html#AC-09">AC-09</a></div></div></div><div class="callout" data-for="UI-01-2"><span class="zone">02</span><a class="id" href="requirements.html#FR-02">FR-02</a><h3>已選</h3><p>按空白鍵或點整列標籤只選一張票。外框、勾選與文字同步，小計以最後選取的票種為準。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-02">AC-02</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div>
+      <div class="inspection"><p class="basis">選取需能在單色畫面辨識。</p>
+      <div><a class="id" href="acceptance.html#AC-02">AC-02</a><strong>點學生票整列標籤。</strong>
+        <p>一般票已選。</p><p>僅學生票為已選，小計 180 元，一般票取消勾選。</p></div><div><a class="id" href="acceptance.html#AC-10">AC-10</a><strong>點選學生票並重試。</strong>
+        <p>390 像素寬，網路暫停。</p><p>選取狀態可見，失敗期間小計不顯示舊價。恢復後只更新現有票種。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M1">M1</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:MET-01">衡量計畫</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-02">AC-02</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div></div></div><div class="callout" data-for="UI-01-3"><span class="zone">03</span><a class="id" href="requirements.html#FR-03">FR-03</a><h3>售罄</h3><p>顯示「已售罄」及不可選原因，停用輸入，不參與計價，方向鍵略過。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-03">AC-03</a><a class="id" href="acceptance.html#AC-09">AC-09</a></div>
+      <div class="inspection"><p class="basis">停用文字仍需讓人閱讀。</p>
+      <div><a class="id" href="acceptance.html#AC-03">AC-03</a><strong>點擊其價格及文字。</strong>
+        <p>雙人套票售罄。</p><p>無法選取，保留「已售罄」，不發試算。</p></div><div><a class="id" href="acceptance.html#AC-09">AC-09</a><strong>按右鍵，再以 Tab 離開。</strong>
+        <p>焦點在學生票，下一項售罄。</p><p>跳過套票，循環到一般票，再移到群組外下一個控制項。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M1">M1</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-03">AC-03</a><a class="id" href="acceptance.html#AC-09">AC-09</a></div></div></div><div class="callout" data-for="UI-01-4"><span class="zone">04</span><a class="id" href="requirements.html#FR-04">FR-04</a><h3>票價變動</h3><p>試算若收到舊版錯誤，保留票名、清除舊小計，標示新舊票價。再次確認前不可繼續。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-05">AC-05</a></div>
+      <div class="inspection"><p class="basis">避免把過期票價當成有效結果。</p>
+      <div><a class="id" href="acceptance.html#AC-05">AC-05</a><strong>送出試算。</strong>
+        <p>學生票試算使用第 7 版，已漲到 200 元。</p><p>顯示 180 與 200 的差異，舊小計無效，需重新確認。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M1">M1</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:MET-01">衡量計畫</a><a class="id" href="api.html#API-02">API-02</a><a class="id" href="api.html#API-03">API-03</a>
+    <a class="id" href="acceptance.html#AC-05">AC-05</a></div></div></div><p data-none class="muted" hidden>尚無對應規則。</p></div></div></article><article class="panel layout" data-prototype id="UI-02">
+      <div class="row"><div class="inline"><span class="id">UI-02</span><h2>表單摘要</h2></div>
+      <button class="no-print" type="button" data-all>全部規則</button></div>
+      <p>未選、更新中、已選及全部售罄需有可辨識的文字。手機保持單欄並保留票名。</p>
+      <div class="pair"><div class="mockup"><div class="window"><i></i><i></i><i></i><span>元件狀態 · 02</span></div>
+      <div class="targets"><button type="button" data-pick="UI-02-1" aria-pressed="false"><span class="spot">01</span><span class="part">焦點移動<small>焦點復原</small></span></button><button type="button" data-pick="UI-02-2" aria-pressed="false"><span class="spot">02</span><span class="part">即時售罄<small>動態取消選取</small></span></button><button type="button" data-pick="UI-02-3" aria-pressed="false"><span class="spot">03</span><span class="part">無可選票<small>全數售罄</small></span></button><button type="button" data-pick="UI-02-4" aria-pressed="false"><span class="spot">04</span><span class="part">計價狀態<small>試算順序</small></span></button></div>
+      <output class="component-output">選擇上方狀態以查閱行為。</output></div>
+      <div class="notes" aria-live="polite"><div class="callout" data-for="UI-02-1"><span class="zone">01</span><a class="id" href="requirements.html#FR-05">FR-05</a><h3>焦點復原</h3><p>原焦點選項售罄後，將焦點移至下一個可用票種，沒有則回到群組說明。不得自動計價或改變其他欄位。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-04">AC-04</a></div>
+      <div class="inspection"><p class="basis">重新聚焦不代表使用者同意替代品。</p>
+      <div><a class="id" href="acceptance.html#AC-04">AC-04</a><strong>更新學生票為售罄。</strong>
+        <p>學生票已選且有焦點，一般票仍有效。</p><p>焦點落到可選的一般票，群組值仍空白，無替代計價。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-03">API-03</a>
+    <a class="id" href="acceptance.html#AC-04">AC-04</a></div></div></div><div class="callout" data-for="UI-02-2"><span class="zone">02</span><a class="id" href="requirements.html#FR-06">FR-06</a><h3>動態取消選取</h3><p>已選票種轉售罄時將值改為空、清除小計並播報一次。連續相同推送不得重複播報。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-06">AC-06</a></div>
+      <div class="inspection"><p class="basis">選中後仍可能售罄。</p>
+      <div><a class="id" href="acceptance.html#AC-04">AC-04</a><strong>更新學生票為售罄。</strong>
+        <p>學生票已選且有焦點，一般票仍有效。</p><p>焦點落到可選的一般票，群組值仍空白，無替代計價。</p></div><div><a class="id" href="acceptance.html#AC-06">AC-06</a><strong>連續收到兩次相同更新。</strong>
+        <p>學生票由可售轉為售罄。</p><p>只宣告一次變更，外層只收到一次清空事件。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-03">API-03</a>
+    <a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-06">AC-06</a></div></div></div><div class="callout" data-for="UI-02-3"><span class="zone">03</span><a class="id" href="requirements.html#FR-07">FR-07</a><h3>全數售罄</h3><p>沒有可售票時保留所有名稱與狀態，顯示更新時間和重新查詢，移除前進操作。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-07">AC-07</a></div>
+      <div class="inspection"><p class="basis">使用者仍需瞭解無法購買的原因。</p>
+      <div><a class="id" href="acceptance.html#AC-07">AC-07</a><strong>重新整理。</strong>
+        <p>最後一張一般票已售罄。</p><p>保留票種與狀態，顯示重新查詢，不可送出。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:MET-01">衡量計畫</a><a class="id" href="api.html#API-01">API-01</a>
+    <a class="id" href="acceptance.html#AC-07">AC-07</a></div></div></div><div class="callout" data-for="UI-02-4"><span class="zone">04</span><a class="id" href="requirements.html#FR-08">FR-08</a><h3>試算順序</h3><p>切換後取消舊請求。以選擇序號和 typeId 檢查回應，忽略晚到結果。失敗只清除小計。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-08">AC-08</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div>
+      <div class="inspection"><p class="basis">網路先後不等於選取順序。</p>
+      <div><a class="id" href="acceptance.html#AC-08">AC-08</a><strong>讓一般票的 320 元最後才回來。</strong>
+        <p>先選一般票，再迅速選學生票。</p><p>小計仍是學生票 180 元，不發生金額回跳。</p></div><div><a class="id" href="acceptance.html#AC-10">AC-10</a><strong>點選學生票並重試。</strong>
+        <p>390 像素寬，網路暫停。</p><p>選取狀態可見，失敗期間小計不顯示舊價。恢復後只更新現有票種。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:MET-01">衡量計畫</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-08">AC-08</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div></div></div><p data-none class="muted" hidden>尚無對應規則。</p></div></div></article><section id="doc:MET-01" class="panel written wr-funnel" data-writing="funnel">
+      <div class="row"><div class="inline"><span class="num">MET-01　/　衡量計畫</span><h2>可購票種的試算完成率</h2></div></div>
+      <p>回答已經看到可售票種的人，有多少在同一次選票過程中看見有效小計。下列人次為假想樣本。</p><div class="wr-scope"><section><h3>示範樣本　/　依序完成</h3>
+     <div class="wr-track-head"><b>事件</b><span></span><span>筆數</span><span>占起點</span><span>占前步</span></div>
+     <ol class="wr-bars"><li><b>offer_seen</b><div class="wr-track"><svg aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none"><rect width="100" height="10"/></svg></div>
+      <span>240</span><b>100.00%</b><span>起點</span></li><li><b>ticket_chosen</b><div class="wr-track"><svg aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none"><rect width="82.5" height="10"/></svg></div>
+      <span>198</span><b>82.50%</b><span>82.50%</span></li><li><b>quote_ready</b><div class="wr-track"><svg aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none"><rect width="71.25" height="10"/></svg></div>
+      <span>171</span><b>71.25%</b><span>86.36%</span></li></ol></section>
+     <div class="wr-box"><dl class="facts"><dt>計算單位</dt><dd>一次表單工作階段，第一次出現可售票時進入</dd><dt>觀察窗</dt><dd>起算後 10 分鐘，依序發生才計入下一步</dd><dt>排除</dt><dd>第一屏即全數售罄、預覽及測試工作階段不進分母。</dd></dl></div></div>
+    <table class="wr-table wr-events"><caption>事件採集規格　/　不會傳送分析資料</caption>
+  <thead><tr><th scope="col">事件名</th><th scope="col">觸發條件</th><th scope="col">允許欄位</th><th scope="col">去重方式</th><th scope="col">驗收</th></tr></thead>
+  <tbody><tr data-index="0"><th scope="row" data-key="事件名"><code>offer_seen</code></th><td data-key="觸發條件">選擇器第一次呈現可售票種</td><td data-key="允許欄位"><code>session, show</code></td><td data-key="去重方式">同一場次只取首次出現</td><td data-key="驗收"><span class="wr-refs"><a class="id" href="acceptance.html#AC-01">AC-01</a> <a class="id" href="acceptance.html#AC-07">AC-07</a></span></td></tr><tr data-index="1"><th scope="row" data-key="事件名"><code>ticket_chosen</code></th><td data-key="觸發條件">可用票種被使用者選定</td><td data-key="允許欄位"><code>session, show, typeId</code></td><td data-key="去重方式">切換選項不增加人次</td><td data-key="驗收"><span class="wr-refs"><a class="id" href="acceptance.html#AC-02">AC-02</a> <a class="id" href="acceptance.html#AC-04">AC-04</a></span></td></tr><tr data-index="2"><th scope="row" data-key="事件名"><code>quote_ready</code></th><td data-key="觸發條件">目前選擇已有可用小計</td><td data-key="允許欄位"><code>session, show, choiceSeq</code></td><td data-key="去重方式">忽略晚回覆與舊價格，重試成功只算一次</td><td data-key="驗收"><span class="wr-refs"><a class="id" href="acceptance.html#AC-05">AC-05</a> <a class="id" href="acceptance.html#AC-08">AC-08</a> <a class="id" href="acceptance.html#AC-10">AC-10</a></span></td></tr></tbody></table>
+    <div class="wr-pair"><section class="wr-box"><h3>資料最小化</h3><p>只傳短效工作階段代號、場次代碼與事件種類，不收姓名、輸入值及完整網址。</p></section><section class="wr-box"><h3>同步核對</h3><p>同步檢查已售罄項目觸發試算的次數，目標為 0。不得以預選票種提高完成率。</p></section></div>
+      <div class="wr-end"><b>對應驗收</b><span class="wr-refs"><a class="id" href="acceptance.html#AC-01">AC-01</a> <a class="id" href="acceptance.html#AC-02">AC-02</a> <a class="id" href="acceptance.html#AC-05">AC-05</a> <a class="id" href="acceptance.html#AC-07">AC-07</a> <a class="id" href="acceptance.html#AC-08">AC-08</a> <a class="id" href="acceptance.html#AC-10">AC-10</a></span><a href="requirements.html">需求總表 ↗</a></div>
+    </section><section class="grid"><section class="panel"><h2>使用對象</h2><ul><li>展覽訪客與介面開發者</li></ul></section><section class="panel"><h2>成功條件</h2><ul><li>單次只選一種票。</li><li>額滿原因可透過文字辨識。</li></ul></section>
+  <section class="panel"><h2>排除範圍</h2><ul><li>結帳及座位保留</li></ul></section><section class="panel"><h2>待確認事項</h2><ul><li>售罄後是否開放候補？</li></ul></section></section>
+<footer class="tail row"><span class="meta">北岸展務 · 設計系統　·　北岸 · 票種選擇器　v0.4.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

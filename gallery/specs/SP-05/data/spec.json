@@ -1,0 +1,1211 @@
+{
+  "schemaVersion": 1,
+  "id": "trail",
+  "version": "0.4.0",
+  "layout": "SP-05",
+  "title": "行旅 · 請假簽核",
+  "summary": "員工提交休假申請，主管可核准、要求補件或退回。補件後沿用原單號，方便追查前一次決定。",
+  "phase": "review",
+  "theme": "light",
+  "example": true,
+  "audience": [
+    "員工與部門主管"
+  ],
+  "goals": [
+    "每次狀態變更保留決定與原因。",
+    "避免同一張申請扣假兩次。"
+  ],
+  "exclusions": [
+    "薪資及跨年度結算"
+  ],
+  "questions": [
+    "主管請假時改派給哪位代理人？"
+  ],
+  "architecture": [
+    {
+      "title": "員工表單",
+      "detail": "所有時數以半小時整數單位保存。切換日期後重新試算工作時段，禁止跨日自動相加。補件取同一張 L4 及目前版次。"
+    },
+    {
+      "title": "審核工作列",
+      "detail": "由組織名冊判定簽核人。開啟時只查可見欄位，附件與決定分開授權。申請人不得核准自己的單據。"
+    },
+    {
+      "title": "簽核交易",
+      "detail": "核對當前狀態、主管及可用餘額。更新申請、寫入一筆決定與異動額度必須共同提交，任何一步失敗均回復。"
+    },
+    {
+      "title": "紀錄與通知",
+      "detail": "依單號及 revision 讀取歷次處置。通知僅在提交後排程，通知投遞失敗不得重複扣假或改變審核狀態。"
+    }
+  ],
+  "entities": [
+    {
+      "title": "LeaveRequest",
+      "detail": "id 主鍵，employeeId 固定。2026-12-22 以工作地日曆判定。units 為 1–16 個半小時，16 代表 8 小時。每次送出與決定遞增 revision。"
+    },
+    {
+      "title": "Decision",
+      "detail": "以 requestId 與 revision 唯一識別。保存班別、審核者、動作及時間。revise 與 reject 必填原因，補件沿用原單，退回終止該單。"
+    },
+    {
+      "title": "BalanceEntry",
+      "detail": "只允許同一單號有一筆核准扣抵。額度以整數單位記帳。負數代表扣用，讀取餘額時換算成小時。"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M0",
+      "title": "核對假別",
+      "status": "done"
+    },
+    {
+      "id": "M1",
+      "title": "送審與補件",
+      "status": "active"
+    },
+    {
+      "id": "M2",
+      "title": "結案核對",
+      "status": "planned"
+    }
+  ],
+  "screens": [
+    {
+      "id": "UI-01",
+      "title": "申請歷程",
+      "detail": "員工可修改草稿和待補件資料。送出前核對假別、工作日、起訖及可用額度。",
+      "regions": [
+        "草稿 · 8 小時",
+        "待補件 · 主管意見",
+        "已核准 · 額度異動",
+        "申請人撤回"
+      ]
+    },
+    {
+      "id": "UI-02",
+      "title": "主管待審",
+      "detail": "左側列出申請，右側核對附件、版次與前次意見。手機先讀內容再選動作。",
+      "regions": [
+        "退回並填寫理由",
+        "狀態衝突",
+        "核對餘額",
+        "權限限制"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "FL-01",
+      "title": "送審、補件與終態競爭",
+      "diagram": [
+        [
+          null,
+          "待補件",
+          "已退回"
+        ],
+        [
+          "草稿",
+          "待審",
+          "已核准"
+        ],
+        [
+          null,
+          "已撤回",
+          "餘額不足"
+        ]
+      ],
+      "steps": [
+        {
+          "from": "草稿",
+          "event": "提交申請",
+          "to": "待審",
+          "actor": "員工",
+          "guard": "日期、假別、時數合法",
+          "effect": "固定當前版次，等待主管審核。",
+          "requirements": [
+            "FR-01"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "待審",
+          "event": "缺少證明",
+          "to": "待補件",
+          "actor": "主管",
+          "guard": "有具體補件要求",
+          "effect": "記錄意見，不扣抵。",
+          "requirements": [
+            "FR-02"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "待補件",
+          "event": "補齊資料",
+          "to": "待審",
+          "actor": "員工",
+          "guard": "附上有效證明",
+          "effect": "原單升版，保留歷程。",
+          "requirements": [
+            "FR-02"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "待審",
+          "event": "核准",
+          "to": "已核准",
+          "actor": "主管",
+          "guard": "版本相符且餘額足夠",
+          "effect": "扣假一次，結束申請。",
+          "requirements": [
+            "FR-03",
+            "FR-08"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "待審",
+          "event": "填寫退回理由",
+          "to": "已退回",
+          "actor": "主管",
+          "guard": "理由非空白",
+          "effect": "記錄終態，不再接受補件。",
+          "requirements": [
+            "FR-05"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "待審",
+          "event": "員工撤回",
+          "to": "已撤回",
+          "actor": "申請人",
+          "guard": "核准尚未提交",
+          "effect": "移出主管工作列。",
+          "requirements": [
+            "FR-04",
+            "FR-06"
+          ],
+          "api": "API-03"
+        },
+        {
+          "from": "待審",
+          "event": "額度不足",
+          "to": "餘額不足",
+          "actor": "假勤服務",
+          "guard": "核准時餘額小於實扣",
+          "effect": "只顯示警示，原單仍待審。",
+          "requirements": [
+            "FR-07"
+          ],
+          "api": "API-02",
+          "error": "INSUFFICIENT_UNITS"
+        },
+        {
+          "from": "餘額不足",
+          "event": "刷新額度",
+          "to": "待審",
+          "actor": "主管",
+          "guard": "重讀申請及額度",
+          "effect": "回到核對畫面，不自動核准。",
+          "requirements": [
+            "FR-06",
+            "FR-07"
+          ],
+          "api": "API-04"
+        }
+      ],
+      "sequence": {
+        "title": "核准交易與回應遺失後的重送",
+        "actors": [
+          "主管",
+          "審核頁",
+          "假勤服務",
+          "額度帳本"
+        ],
+        "messages": [
+          {
+            "from": "主管",
+            "to": "審核頁",
+            "label": "核准 L4 · 8 小時",
+            "kind": "call"
+          },
+          {
+            "from": "審核頁",
+            "to": "假勤服務",
+            "label": "帶入版次 3 與決定鍵",
+            "kind": "call",
+            "api": "API-02"
+          },
+          {
+            "from": "假勤服務",
+            "to": "額度帳本",
+            "label": "檢查尚有 24 個單位",
+            "kind": "call"
+          },
+          {
+            "from": "額度帳本",
+            "to": "假勤服務",
+            "label": "足額，扣抵 16 單位",
+            "kind": "reply"
+          },
+          {
+            "from": "假勤服務",
+            "to": "審核頁",
+            "label": "提交成功但回應中斷",
+            "kind": "exception",
+            "api": "API-02"
+          },
+          {
+            "from": "審核頁",
+            "to": "假勤服務",
+            "label": "沿用相同決定鍵",
+            "kind": "call",
+            "api": "API-02"
+          },
+          {
+            "from": "假勤服務",
+            "to": "審核頁",
+            "label": "回放第 4 版，無第二次扣抵",
+            "kind": "reply",
+            "api": "API-02"
+          },
+          {
+            "from": "審核頁",
+            "to": "主管",
+            "label": "顯示已核准與剩餘 4 小時",
+            "kind": "reply"
+          }
+        ]
+      },
+      "process": [
+        {
+          "id": "P01",
+          "actor": "員工",
+          "title": "建立請假單",
+          "detail": "選擇日期、假別及時數。半小時為一個單位。",
+          "refs": [
+            "AC-01",
+            "AC-08"
+          ]
+        },
+        {
+          "id": "P02",
+          "actor": "員工",
+          "title": "送審並鎖定版本",
+          "detail": "只提交合法時數與附件。若已退回，舊分頁不得重新開單。",
+          "refs": [
+            "AC-01",
+            "AC-08",
+            "AC-10"
+          ]
+        },
+        {
+          "id": "P03",
+          "actor": "主管",
+          "title": "資料齊全？",
+          "detail": "對照假別需要的證明。補件後沿用原單號和歷次紀錄。",
+          "refs": [
+            "AC-02"
+          ],
+          "branch": {
+            "id": "B03",
+            "actor": "員工",
+            "title": "附證明補件",
+            "detail": "依照主管說明補齊資料，再次送審會產生新版本。",
+            "pass": "完整",
+            "fail": "缺件",
+            "refs": [
+              "AC-02"
+            ],
+            "returnTo": "P02"
+          }
+        },
+        {
+          "id": "P04",
+          "actor": "主管",
+          "title": "決定核准？",
+          "detail": "只有指定且非申請人本人的審核者可決定。",
+          "refs": [
+            "AC-05",
+            "AC-07"
+          ],
+          "branch": {
+            "id": "B04",
+            "actor": "主管",
+            "title": "填寫退回理由",
+            "detail": "空白時保留待審，填入明確理由後退回並關閉補件入口。",
+            "pass": "核准",
+            "fail": "退回",
+            "refs": [
+              "AC-05",
+              "AC-10"
+            ]
+          }
+        },
+        {
+          "id": "P05",
+          "actor": "審核服務",
+          "title": "版本仍有效？",
+          "detail": "在交易中重讀單號、版次與目前狀態。員工也可以在核准前撤回，先成功的一方決定終態。",
+          "refs": [
+            "AC-04",
+            "AC-11",
+            "AC-12"
+          ],
+          "branch": {
+            "id": "B05",
+            "actor": "主管",
+            "title": "顯示撤回紀錄",
+            "detail": "載入最新版本，停用之前的核准動作，不扣假。",
+            "pass": "有效",
+            "fail": "已撤回",
+            "refs": [
+              "AC-04",
+              "AC-11"
+            ]
+          }
+        },
+        {
+          "id": "P06",
+          "actor": "額度服務",
+          "title": "餘額足夠？",
+          "detail": "用相同單位比對目前可用額度和申請量。",
+          "refs": [
+            "AC-06"
+          ],
+          "branch": {
+            "id": "B06",
+            "actor": "主管",
+            "title": "保留待審",
+            "detail": "列出還缺的時數，不寫負值。待額度處理妥當後重新審核。",
+            "pass": "足夠",
+            "fail": "不足",
+            "refs": [
+              "AC-06"
+            ]
+          }
+        },
+        {
+          "id": "P07",
+          "actor": "審核服務",
+          "title": "原子提交決定",
+          "detail": "決定與扣抵任一失敗則全部回復。結果不明時先查紀錄。",
+          "refs": [
+            "AC-03",
+            "AC-09"
+          ]
+        },
+        {
+          "id": "P08",
+          "actor": "員工",
+          "title": "查看結果",
+          "detail": "重讀版次、審核者、時間及餘額。若撤回晚於核准，依實際決定更新，不能回補時數。",
+          "refs": [
+            "AC-03",
+            "AC-12",
+            "AC-13"
+          ]
+        }
+      ]
+    }
+  ],
+  "api": [
+    {
+      "id": "API-01",
+      "method": "POST",
+      "path": "/leave/{id}/submit",
+      "title": "送出草稿或補件",
+      "contract": {
+        "auth": "bearer",
+        "access": "單據本人",
+        "retry": "成功後以同一鍵查回。補件必須換鍵並帶最新修訂版。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "rule": "原草稿或待補件單號。",
+            "example": "L4",
+            "in": "path"
+          },
+          {
+            "name": "Idempotency-Key",
+            "required": true,
+            "type": "string",
+            "rule": "本次操作唯一。原路徑、同一帳號和相同內容可在 24 小時內重送，沿用第一次成功結果。",
+            "example": "sub-L4-2",
+            "in": "header"
+          },
+          {
+            "name": "revision",
+            "required": true,
+            "type": "integer",
+            "rule": "頁面讀取的版次。",
+            "example": 2,
+            "in": "body",
+            "min": 0
+          },
+          {
+            "name": "date",
+            "required": true,
+            "type": "string",
+            "rule": "工作地日曆的單一日期。",
+            "example": "2026-12-22",
+            "in": "body"
+          },
+          {
+            "name": "category",
+            "required": true,
+            "type": "string",
+            "rule": "假別。",
+            "example": "annual",
+            "in": "body",
+            "options": [
+              "annual",
+              "personal"
+            ]
+          },
+          {
+            "name": "units",
+            "required": true,
+            "type": "integer",
+            "rule": "半小時為一單位。",
+            "example": 16,
+            "in": "body",
+            "min": 1,
+            "max": 16
+          },
+          {
+            "name": "documentId",
+            "required": false,
+            "type": "string",
+            "rule": "補件時必填，僅傳附件代碼。",
+            "example": "DOC-18",
+            "in": "body"
+          }
+        ],
+        "returns": [
+          {
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "rule": "原申請單號。",
+            "example": "L4"
+          },
+          {
+            "name": "state",
+            "required": true,
+            "type": "string",
+            "rule": "等待審核。",
+            "example": "pending"
+          },
+          {
+            "name": "revision",
+            "required": true,
+            "type": "integer",
+            "rule": "送出後版次。",
+            "example": 3
+          }
+        ],
+        "failures": [
+          {
+            "status": 422,
+            "code": "INVALID_UNITS",
+            "when": "時數不是合法單位",
+            "recover": "保留日期與其他輸入，聚焦時數。"
+          },
+          {
+            "status": 409,
+            "code": "CLOSED",
+            "when": "已退回或已撤回",
+            "recover": "關閉補件，提供新建入口。"
+          },
+          {
+            "status": 409,
+            "code": "KEY_REUSED",
+            "when": "使用同一鍵送出不同內容",
+            "recover": "先查原結果。若確實要新增一筆操作，重新確認並換鍵。"
+          },
+          {
+            "status": 403,
+            "code": "NOT_OWNER",
+            "when": "非申請人本人",
+            "recover": "不顯示他人申請，回到本人的申請清單。"
+          },
+          {
+            "status": 401,
+            "code": "SIGN_IN_REQUIRED",
+            "when": "缺少有效登入憑證",
+            "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+          }
+        ],
+        "requirements": [
+          "FR-01",
+          "FR-02",
+          "FR-05"
+        ]
+      }
+    },
+    {
+      "id": "API-02",
+      "method": "POST",
+      "path": "/leave/{id}/decision",
+      "title": "提交審核決定",
+      "contract": {
+        "auth": "bearer",
+        "access": "指定簽核主管，且不得為申請人",
+        "retry": "先檢查既有決定鍵，若為新操作再核對版次和可用餘額。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "rule": "必須為待審單據。",
+            "example": "L4",
+            "in": "path"
+          },
+          {
+            "name": "Idempotency-Key",
+            "required": true,
+            "type": "string",
+            "rule": "本次操作唯一。原路徑、同一帳號和相同內容可在 24 小時內重送，沿用第一次成功結果。",
+            "example": "approve-L4-3",
+            "in": "header"
+          },
+          {
+            "name": "revision",
+            "required": true,
+            "type": "integer",
+            "rule": "主管開啟時的版次。",
+            "example": 3,
+            "in": "body"
+          },
+          {
+            "name": "decision",
+            "required": true,
+            "type": "string",
+            "rule": "決定種類。",
+            "example": "approve",
+            "in": "body",
+            "options": [
+              "approve",
+              "revise",
+              "reject"
+            ]
+          },
+          {
+            "name": "reason",
+            "required": false,
+            "type": "string",
+            "rule": "補件、退回必填，最多 200 字。",
+            "example": "時數已核實",
+            "in": "body"
+          }
+        ],
+        "returns": [
+          {
+            "name": "state",
+            "required": true,
+            "type": "string",
+            "rule": "提交後狀態。",
+            "example": "approved",
+            "options": [
+              "approved",
+              "revision",
+              "rejected"
+            ]
+          },
+          {
+            "name": "balanceUnits",
+            "required": true,
+            "type": "integer",
+            "rule": "尚可使用的半小時數。",
+            "example": 8,
+            "min": 0
+          },
+          {
+            "name": "revision",
+            "required": true,
+            "type": "integer",
+            "rule": "新的單據版次。",
+            "example": 4
+          }
+        ],
+        "failures": [
+          {
+            "status": 403,
+            "code": "NOT_REVIEWER",
+            "when": "非指定主管或自我審核",
+            "recover": "關閉操作，切回可見清單。"
+          },
+          {
+            "status": 409,
+            "code": "STALE_DECISION",
+            "when": "目前狀態或版次已變",
+            "recover": "重讀單據，不自動覆蓋。"
+          },
+          {
+            "status": 422,
+            "code": "INSUFFICIENT_UNITS",
+            "when": "核准時額度不足",
+            "recover": "顯示差額，保留待審。"
+          },
+          {
+            "status": 422,
+            "code": "REASON_REQUIRED",
+            "when": "退回或補件缺原因",
+            "recover": "聚焦主管意見欄。"
+          },
+          {
+            "status": 409,
+            "code": "KEY_REUSED",
+            "when": "使用同一鍵送出不同內容",
+            "recover": "先查原結果。若確實要新增一筆操作，重新確認並換鍵。"
+          },
+          {
+            "status": 503,
+            "code": "DECISION_ABORTED",
+            "when": "決定或扣假未能提交",
+            "recover": "讀回申請及餘額，確認未扣假後可沿用原鍵重試。"
+          },
+          {
+            "status": 401,
+            "code": "SIGN_IN_REQUIRED",
+            "when": "缺少有效登入憑證",
+            "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+          }
+        ],
+        "requirements": [
+          "FR-02",
+          "FR-03",
+          "FR-05",
+          "FR-06",
+          "FR-07",
+          "FR-08"
+        ]
+      }
+    },
+    {
+      "id": "API-03",
+      "method": "POST",
+      "path": "/leave/{id}/withdraw",
+      "title": "員工主動撤回",
+      "contract": {
+        "auth": "bearer",
+        "access": "申請人本人",
+        "retry": "同鍵重送沿用原撤回結果。若版本已變，先刷新。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "rule": "待審單號。",
+            "example": "L4",
+            "in": "path"
+          },
+          {
+            "name": "Idempotency-Key",
+            "required": true,
+            "type": "string",
+            "rule": "本次操作唯一。原路徑、同一帳號和相同內容可在 24 小時內重送，沿用第一次成功結果。",
+            "example": "withdraw-L4-3",
+            "in": "header"
+          },
+          {
+            "name": "revision",
+            "required": true,
+            "type": "integer",
+            "rule": "送審時版次。",
+            "example": 3,
+            "in": "body"
+          }
+        ],
+        "returns": [
+          {
+            "name": "state",
+            "required": true,
+            "type": "string",
+            "rule": "終止待審。",
+            "example": "withdrawn"
+          },
+          {
+            "name": "revision",
+            "required": true,
+            "type": "integer",
+            "rule": "新修訂版。",
+            "example": 4
+          }
+        ],
+        "failures": [
+          {
+            "status": 403,
+            "code": "NOT_OWNER",
+            "when": "不是申請人",
+            "recover": "退出操作。"
+          },
+          {
+            "status": 409,
+            "code": "DECIDED",
+            "when": "簽核已先完成",
+            "recover": "顯示實際審核結果。"
+          },
+          {
+            "status": 409,
+            "code": "KEY_REUSED",
+            "when": "使用同一鍵送出不同內容",
+            "recover": "先查原結果。若確實要新增一筆操作，重新確認並換鍵。"
+          },
+          {
+            "status": 401,
+            "code": "SIGN_IN_REQUIRED",
+            "when": "缺少有效登入憑證",
+            "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+          }
+        ],
+        "requirements": [
+          "FR-04",
+          "FR-06"
+        ]
+      }
+    },
+    {
+      "id": "API-04",
+      "method": "GET",
+      "path": "/leave/{id}",
+      "title": "查核目前版次及餘額",
+      "contract": {
+        "auth": "bearer",
+        "access": "申請人或指定主管",
+        "retry": "重讀只刷新狀態，保留本機未送出的說明。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "rule": "申請單號。",
+            "example": "L4",
+            "in": "path"
+          }
+        ],
+        "returns": [
+          {
+            "name": "revision",
+            "required": true,
+            "type": "integer",
+            "rule": "目前版本。",
+            "example": 3
+          },
+          {
+            "name": "state",
+            "required": true,
+            "type": "string",
+            "rule": "生命週期狀態。",
+            "example": "pending"
+          },
+          {
+            "name": "balanceUnits",
+            "required": true,
+            "type": "integer",
+            "rule": "剩餘半小時數。",
+            "example": 24
+          },
+          {
+            "name": "history",
+            "type": "array",
+            "required": true,
+            "rule": "按版次由舊到新。",
+            "fields": [
+              {
+                "name": "revision",
+                "required": true,
+                "type": "integer",
+                "rule": "決定版次。",
+                "example": 2
+              },
+              {
+                "name": "actor",
+                "required": true,
+                "type": "string",
+                "rule": "審核者顯示名。",
+                "example": "主管甲"
+              },
+              {
+                "name": "at",
+                "required": true,
+                "type": "string",
+                "rule": "UTC 時間。",
+                "example": "2026-12-16T01:20:00Z"
+              },
+              {
+                "name": "note",
+                "required": true,
+                "type": "string",
+                "rule": "審核說明。",
+                "example": "缺少證明"
+              }
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "status": 403,
+            "code": "PRIVATE_REQUEST",
+            "when": "不在可見範圍",
+            "recover": "不顯示個人資料。"
+          },
+          {
+            "status": 404,
+            "code": "MISSING_LEAVE",
+            "when": "查無單據",
+            "recover": "返回申請列表。"
+          },
+          {
+            "status": 401,
+            "code": "SIGN_IN_REQUIRED",
+            "when": "缺少有效登入憑證",
+            "recover": "暫停操作，重新登入後由同一帳號核對原資料。"
+          }
+        ],
+        "requirements": [
+          "FR-02",
+          "FR-06",
+          "FR-07",
+          "FR-08"
+        ]
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FR-01",
+      "title": "送審",
+      "priority": "P0",
+      "rule": "送審要求日期、假別和 0.5 到 8 小時，限半小時倍數。只送出一次，第一個錯誤欄取得焦點。",
+      "basis": "半小時是最小記帳單位。",
+      "screen": "UI-01",
+      "region": 1,
+      "milestone": "M0"
+    },
+    {
+      "id": "FR-02",
+      "title": "補件",
+      "priority": "P0",
+      "rule": "主管填寫缺漏後轉待補件。員工重新送出時保留單號與前次意見，新附件另存識別碼。",
+      "basis": "退回和補件有不同終止條件。",
+      "screen": "UI-01",
+      "region": 2,
+      "milestone": "M1"
+    },
+    {
+      "id": "FR-03",
+      "title": "核准",
+      "priority": "P0",
+      "rule": "核准需核對最新餘額，扣抵與決定在同筆交易。回應遺失時原鍵重試不得重扣。",
+      "basis": "一張 L4 只能有一筆額度異動。",
+      "screen": "UI-01",
+      "region": 3,
+      "milestone": "M1"
+    },
+    {
+      "id": "FR-04",
+      "title": "撤回",
+      "priority": "P1",
+      "rule": "只允許本人撤回仍在待審的申請。已核准或退回時移除撤回入口。",
+      "basis": "避免主管與員工各自看到不同的終態。",
+      "screen": "UI-01",
+      "region": 4,
+      "milestone": "M1"
+    },
+    {
+      "id": "FR-05",
+      "title": "退回",
+      "priority": "P1",
+      "rule": "原因去除首尾空白後需有 1–200 字。正式退回後不能補件或再次核准。",
+      "basis": "員工需另建新申請。",
+      "screen": "UI-02",
+      "region": 1,
+      "milestone": "M2"
+    },
+    {
+      "id": "FR-06",
+      "title": "並行處理",
+      "priority": "P0",
+      "rule": "提交審核時必須帶入開啟當下的版次。版本不同則顯示最新審核者、時間與結果，要求重新載入。",
+      "basis": "不接受用較晚的點擊覆蓋已提交的決定。",
+      "screen": "UI-02",
+      "region": 2,
+      "milestone": "M2"
+    },
+    {
+      "id": "FR-07",
+      "title": "餘額不足",
+      "priority": "P0",
+      "rule": "核准當下不足時，維持待審，列出缺少的時數。不得留下已核准紀錄，提供補件方向。",
+      "basis": "送審時間和簽核時間可能跨越另一次核准。",
+      "screen": "UI-02",
+      "region": 3,
+      "milestone": "M2"
+    },
+    {
+      "id": "FR-08",
+      "title": "身分範圍",
+      "priority": "P0",
+      "rule": "申請人無審核權，主管只可處理自己名下的待審單。無權人員不取得附件名稱與內容。",
+      "basis": "列表隱藏之外還要檢查服務回應。",
+      "screen": "UI-02",
+      "region": 4,
+      "milestone": "M2"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC-01",
+      "requirements": [
+        "FR-01"
+      ],
+      "given": "員工選定 12 月 22 日，時數為空。",
+      "when": "按送審。",
+      "then": "保留日期，焦點回時數欄，沒有新待審單。"
+    },
+    {
+      "id": "AC-02",
+      "requirements": [
+        "FR-02"
+      ],
+      "given": "L4 因證明過期轉待補件。",
+      "when": "附上 DOC-18 後重新送審。",
+      "then": "仍為 L4，狀態待審，歷程列出兩次送審和一次補件要求。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-03",
+      "requirements": [
+        "FR-03"
+      ],
+      "given": "L4 申請 8 小時，可用 12 小時。",
+      "when": "同鍵連續送達兩次核准。",
+      "then": "餘額為 4 小時，額度表與決定各新增一筆。",
+      "api": "API-02",
+      "quality": {
+        "metric": "額度扣抵次數",
+        "procedure": "固定 L4、同一版次與相同決定鍵，在第一次核准後重送 10 次。對照餘額、決定歷程及額度帳本。",
+        "target": "每處只有一次扣假效果。24 單位扣 16 後剩 8，歷程僅有 1 筆核准。"
+      }
+    },
+    {
+      "id": "AC-04",
+      "requirements": [
+        "FR-04",
+        "FR-06"
+      ],
+      "given": "主管打開第 3 版，員工先撤回。",
+      "when": "主管以第 3 版核准。",
+      "then": "回傳 409。重讀後顯示已撤回，不可再核准也沒有扣抵。",
+      "api": "API-02",
+      "error": "STALE_DECISION"
+    },
+    {
+      "id": "AC-05",
+      "requirements": [
+        "FR-05"
+      ],
+      "given": "主管選退回，理由只有空格。",
+      "when": "先送出，再輸入「重複日期」送出。",
+      "then": "第一次仍待審。第二次轉已退回，理由可讀，補件入口消失。",
+      "api": "API-02"
+    },
+    {
+      "id": "AC-06",
+      "requirements": [
+        "FR-07"
+      ],
+      "given": "原申請 8 小時，餘額已降到 6 小時。",
+      "when": "主管核准。",
+      "then": "停在待審，標出不足 2 小時，不寫入負額度或核准歷程。",
+      "api": "API-02",
+      "error": "INSUFFICIENT_UNITS"
+    },
+    {
+      "id": "AC-07",
+      "requirements": [
+        "FR-08"
+      ],
+      "given": "申請人同時具有主管角色。",
+      "when": "用本人帳號審核自己的 L4。",
+      "then": "回傳 403，原單與餘額均未變。",
+      "api": "API-02",
+      "error": "NOT_REVIEWER"
+    },
+    {
+      "id": "AC-08",
+      "requirements": [
+        "FR-01"
+      ],
+      "given": "當班日可申請 8 小時。",
+      "when": "依序試 0.25、0.5、8、8.5 小時。",
+      "then": "只接受中間兩值，分別傳送 1 和 16 個單位。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-09",
+      "requirements": [
+        "FR-03",
+        "FR-07"
+      ],
+      "given": "決定已驗證，寫入額度時服務中斷。",
+      "when": "讀回 L4 和餘額。",
+      "then": "兩者都回到提交前，沒有可見的半筆核准。",
+      "api": "API-02",
+      "error": "DECISION_ABORTED",
+      "quality": {
+        "metric": "交易復原",
+        "procedure": "分別在更新假單後及寫入額度後中止尚未提交的交易。由另一個連線重讀假單、額度與通知佇列。",
+        "target": "兩個中止點都不新增決定、額度異動或通知。申請仍待審，版次不變。"
+      }
+    },
+    {
+      "id": "AC-10",
+      "requirements": [
+        "FR-02",
+        "FR-05"
+      ],
+      "given": "L4 已正式退回。",
+      "when": "使用舊分頁提交補件。",
+      "then": "服務拒絕重開，提供建立新申請的方向。",
+      "api": "API-01",
+      "error": "CLOSED"
+    },
+    {
+      "id": "AC-11",
+      "requirements": [
+        "FR-04",
+        "FR-06"
+      ],
+      "given": "L4 待審第 3 版。員工有 24 個半小時單位，主管尚未提交決定。",
+      "when": "本人用 withdraw-L4-3 撤回，回應逾時後以同鍵重送。",
+      "then": "同鍵重送回傳已撤回第 4 版，歷程只記一次，餘額仍為 24 單位。",
+      "api": "API-03"
+    },
+    {
+      "id": "AC-12",
+      "requirements": [
+        "FR-04",
+        "FR-06"
+      ],
+      "given": "同一筆 L4 已核准為第 4 版，8 小時剛剛扣抵。員工仍看見第 3 版。",
+      "when": "員工從舊分頁送出撤回。",
+      "then": "顯示 409 DECIDED，移除撤回入口，刷新核准結果。不得回補已扣的 16 單位。",
+      "api": "API-03",
+      "error": "DECIDED"
+    },
+    {
+      "id": "AC-13",
+      "requirements": [
+        "FR-03",
+        "FR-06"
+      ],
+      "given": "L4 由待審第 3 版核准為第 4 版。原本有 24 單位，本次申請 16 單位。",
+      "when": "主管重新載入 L4，核對目前版次、歷程和額度。",
+      "then": "讀到第 4 版已核准，餘額 8 單位，主管與核准時間在最後一筆。再次查詢不增加歷程。",
+      "api": "API-04"
+    }
+  ],
+  "changes": [
+    {
+      "version": "0.4.0",
+      "note": "加入分批上線與流程圖，對照撤回先到、核准先到、同鍵重送與最終餘額的讀回。"
+    },
+    {
+      "version": "0.3.0",
+      "note": "拆開補件、退回和撤回。新增決定鍵、餘額原子扣抵及雙方同時操作的驗收。"
+    },
+    {
+      "version": "0.2.0",
+      "note": "將補件與退回拆成不同結果。"
+    },
+    {
+      "version": "0.1.0",
+      "note": "整理「申請歷程」的使用情境與範圍。"
+    }
+  ],
+  "owner": "人事系統 · 假勤管理",
+  "writing": [
+    {
+      "id": "REL-01",
+      "type": "release",
+      "title": "將核准與扣假改為同一筆交易",
+      "intent": "把已在途的申請與新版核准請求分開核對。所有比例和觀察窗都是提案，尚未切換實際流量。",
+      "refs": [
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-06",
+        "AC-09"
+      ],
+      "unit": "依部門固定分組，同一申請沿用同一路徑",
+      "invariant": "同一筆決定至多扣抵一次。已撤回或未核准時不得扣抵。",
+      "rollbackLimit": "有新決定寫入後只切回相容的讀取路徑。先停止新核准，再依單號對帳，不得把已扣抵單重送到舊服務。",
+      "stages": [
+        {
+          "name": "旁路核對",
+          "share": 0,
+          "owner": "人資系統維護者",
+          "change": "以最近一日匿名決定重算，不寫額度。",
+          "gate": "核對 200 筆，單位和結論均相符。",
+          "stop": "半小時與小時的換算不符。",
+          "rollback": "停用比對器，保留差異清單。",
+          "refs": [
+            "AC-08"
+          ]
+        },
+        {
+          "name": "單一部門",
+          "share": 5,
+          "owner": "人資值班",
+          "change": "固定一組小部門，單號仍由原入口建立。",
+          "gate": "至少 50 件，連續兩班沒有半筆核准。",
+          "stop": "任何一筆扣抵與審核紀錄不成對。",
+          "rollback": "暫停該組核准，核對額度表及決定表。",
+          "refs": [
+            "AC-02",
+            "AC-09"
+          ]
+        },
+        {
+          "name": "擴大部門",
+          "share": 50,
+          "owner": "應用維運",
+          "change": "一半部門使用新核准路徑，保留原查詢。",
+          "gate": "一個完整工作日內所有重送只扣一次。",
+          "stop": "舊版撤回被覆寫或同鍵產生兩筆。",
+          "rollback": "停止擴大，依申請單號隔離寫入並重讀。",
+          "refs": [
+            "AC-03",
+            "AC-04"
+          ]
+        },
+        {
+          "name": "全體部門",
+          "share": 100,
+          "owner": "人資主管",
+          "change": "全部申請使用新版，舊入口只讀。",
+          "gate": "跨月結算一致，人資和維運共同確認。",
+          "stop": "發現負餘額或孤立扣抵紀錄。",
+          "rollback": "凍結受影響申請，按決定代碼人工對帳。",
+          "refs": [
+            "AC-03",
+            "AC-06",
+            "AC-09"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1007 @@
+{
+  "schemaVersion": 1,
+  "id": "reelrelay",
+  "version": "0.1.0",
+  "layout": "SP-12",
+  "title": "映格 · 轉碼事件接收",
+  "summary": "剪輯師排入一支影片，背景轉碼完成或失敗時要留在原時間軸。即使通知重複、跳號或比取消回覆晚到，也不能出現兩支成品。",
+  "phase": "review",
+  "theme": "dark",
+  "example": true,
+  "owner": "媒體平台組",
+  "audience": [
+    "同時編輯多支影片的剪輯師",
+    "維護轉碼佇列與通知消費者的人員"
+  ],
+  "goals": [
+    "以工作識別碼追蹤單一來源，收斂到服務端快照。",
+    "事件異常不觸發重複轉碼，只有已完成工作可以取得成品。"
+  ],
+  "exclusions": [
+    "影片編碼器效能、媒體串流、原檔儲存與計費"
+  ],
+  "questions": [
+    "不同方案的最大並行工作數仍待確認。"
+  ],
+  "architecture": [
+    {
+      "title": "剪輯工作區",
+      "detail": "送出專案、來源與預設，維持時間軸播放位置，只更新選中工作的狀態列。"
+    },
+    {
+      "title": "工作服務",
+      "detail": "每次狀態改變遞增 revision 並保存事件。讀取快照是缺漏時的復原方式。"
+    },
+    {
+      "title": "事件接收器",
+      "detail": "依 jobId 分流，先去重再比較版次。確認接收前先保存檢查點，例外送至待核對清單。"
+    }
+  ],
+  "entities": [
+    {
+      "title": "jobId",
+      "detail": "工作與專案一對一綁定，同來源可有其他轉碼設定。"
+    },
+    {
+      "title": "eventId / revision",
+      "detail": "前者辨識同一投遞的重試，後者是同工作內狀態演進的順序。"
+    },
+    {
+      "title": "outputId",
+      "detail": "只在完成快照有值。通知中不包含實體網址、憑證或原始檔名。"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M-01",
+      "title": "定義工作身分",
+      "status": "active"
+    },
+    {
+      "id": "M-02",
+      "title": "處理訊息順序",
+      "status": "planned"
+    },
+    {
+      "id": "M-03",
+      "title": "驗證取消競爭",
+      "status": "planned"
+    }
+  ],
+  "screens": [
+    {
+      "id": "UI-01",
+      "title": "轉碼佇列",
+      "detail": "同一支素材可能同時轉成預覽與交付版。",
+      "regions": [
+        "加入工作",
+        "進度列",
+        "版本標記",
+        "補讀提示"
+      ]
+    },
+    {
+      "id": "UI-02",
+      "title": "單筆工作",
+      "detail": "檢視所選工作的輸出與接收歷史。",
+      "regions": [
+        "成品",
+        "取消",
+        "異常復原",
+        "事件時間軸"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "FL-01",
+      "title": "背景轉碼與取消競爭",
+      "diagram": [
+        [
+          "待送出",
+          "排隊",
+          "已取消"
+        ],
+        [
+          null,
+          "執行中",
+          "失敗"
+        ],
+        [
+          null,
+          "核對中",
+          "已完成"
+        ]
+      ],
+      "steps": [
+        {
+          "from": "待送出",
+          "event": "送出",
+          "to": "排隊",
+          "actor": "剪輯師",
+          "guard": "設定已選",
+          "effect": "取得識別碼。",
+          "requirements": [
+            "FR-01"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "排隊",
+          "event": "接手",
+          "to": "執行中",
+          "actor": "轉碼器",
+          "guard": "資源可用",
+          "effect": "開始處理。",
+          "requirements": [
+            "FR-02"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "執行中",
+          "event": "跳號",
+          "to": "核對中",
+          "actor": "接收器",
+          "guard": "缺少中間版次",
+          "effect": "停止套用進度，查快照。",
+          "requirements": [
+            "FR-03",
+            "FR-04"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "核對中",
+          "event": "仍在執行",
+          "to": "執行中",
+          "actor": "接收器",
+          "guard": "取得完整快照",
+          "effect": "以最新確認版次更新。",
+          "requirements": [
+            "FR-04",
+            "FR-07"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "核對中",
+          "event": "成品可用",
+          "to": "已完成",
+          "actor": "接收器",
+          "guard": "快照完整",
+          "effect": "開啟成品入口。",
+          "requirements": [
+            "FR-05"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "執行中",
+          "event": "直接完成",
+          "to": "已完成",
+          "actor": "轉碼器",
+          "guard": "成品已登記",
+          "effect": "保留唯一輸出。",
+          "requirements": [
+            "FR-05",
+            "FR-08"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "執行中",
+          "event": "取消成功",
+          "to": "已取消",
+          "actor": "剪輯師",
+          "guard": "版次仍相同",
+          "effect": "保留取消紀錄。",
+          "requirements": [
+            "FR-06",
+            "FR-08"
+          ],
+          "api": "API-03"
+        },
+        {
+          "from": "排隊",
+          "event": "取消成功",
+          "to": "已取消",
+          "actor": "剪輯師",
+          "guard": "尚未執行",
+          "effect": "釋出隊列。",
+          "requirements": [
+            "FR-06"
+          ],
+          "api": "API-03"
+        },
+        {
+          "from": "執行中",
+          "event": "封裝錯誤",
+          "to": "失敗",
+          "actor": "轉碼器",
+          "guard": "無法產生輸出",
+          "effect": "保存錯誤類別。",
+          "requirements": [
+            "FR-08"
+          ],
+          "api": "API-02"
+        }
+      ],
+      "sequence": {
+        "title": "缺口、成品與取消交錯",
+        "actors": [
+          "剪輯介面",
+          "工作服務",
+          "接收器",
+          "轉碼器"
+        ],
+        "messages": [
+          {
+            "from": "剪輯介面",
+            "to": "工作服務",
+            "label": "排入素材 M17",
+            "kind": "call",
+            "api": "API-01"
+          },
+          {
+            "from": "工作服務",
+            "to": "剪輯介面",
+            "label": "回覆 J81",
+            "kind": "reply",
+            "api": "API-01"
+          },
+          {
+            "from": "轉碼器",
+            "to": "工作服務",
+            "label": "寫入第 7 版，進度 63%",
+            "kind": "call"
+          },
+          {
+            "from": "工作服務",
+            "to": "接收器",
+            "label": "通知 E7",
+            "kind": "call"
+          },
+          {
+            "from": "接收器",
+            "to": "剪輯介面",
+            "label": "只更新 J81",
+            "kind": "reply"
+          },
+          {
+            "from": "工作服務",
+            "to": "接收器",
+            "label": "第 9 版 E9 先到",
+            "kind": "call"
+          },
+          {
+            "from": "接收器",
+            "to": "工作服務",
+            "label": "缺少 8，查快照",
+            "kind": "call",
+            "api": "API-02"
+          },
+          {
+            "from": "工作服務",
+            "to": "接收器",
+            "label": "第 9 版 ready，成品 O81",
+            "kind": "reply",
+            "api": "API-02"
+          },
+          {
+            "from": "剪輯介面",
+            "to": "工作服務",
+            "label": "使用舊版 7 取消",
+            "kind": "call",
+            "api": "API-03"
+          },
+          {
+            "from": "工作服務",
+            "to": "剪輯介面",
+            "label": "已完成，改讀成品",
+            "kind": "exception",
+            "api": "API-03",
+            "error": "ALREADY_FINISHED"
+          },
+          {
+            "from": "接收器",
+            "to": "剪輯介面",
+            "label": "合併成同一份 O81",
+            "kind": "reply"
+          }
+        ]
+      },
+      "process": [
+        {
+          "id": "P01",
+          "actor": "剪輯師",
+          "title": "排入轉碼",
+          "detail": "選取來源及輸出設定並固定本次請求鍵。",
+          "refs": [
+            "AC-01"
+          ]
+        },
+        {
+          "id": "P02",
+          "actor": "接收器",
+          "title": "依工作分流",
+          "detail": "用 jobId 對應佇列，保留時間軸游標。",
+          "refs": [
+            "AC-02"
+          ]
+        },
+        {
+          "id": "P03",
+          "actor": "接收器",
+          "title": "是新訊息？",
+          "detail": "先比事件代號，再檢查版次與目前終態。",
+          "refs": [
+            "AC-03",
+            "AC-04",
+            "AC-08"
+          ],
+          "branch": {
+            "id": "B03",
+            "actor": "接收器",
+            "title": "確認並略過",
+            "detail": "記錄晚到或重送，不再變更畫面。",
+            "pass": "新訊息",
+            "fail": "重複",
+            "refs": [
+              "AC-03",
+              "AC-04"
+            ]
+          }
+        },
+        {
+          "id": "P04",
+          "actor": "接收器",
+          "title": "版本連續？",
+          "detail": "只有當前版本加一可接續，不連續必須先取快照。",
+          "refs": [
+            "AC-05"
+          ],
+          "branch": {
+            "id": "B04",
+            "actor": "接收器",
+            "title": "重讀快照",
+            "detail": "暫停開放成品。補讀成功回到工作分流，失敗超過上限則等待人工操作。",
+            "pass": "連續",
+            "fail": "跳號",
+            "refs": [
+              "AC-05",
+              "AC-09"
+            ],
+            "returnTo": "P02"
+          }
+        },
+        {
+          "id": "P05",
+          "actor": "工作服務",
+          "title": "查核成品",
+          "detail": "確認進度、終態和輸出編號。取消競爭時以最新快照為準。",
+          "refs": [
+            "AC-06",
+            "AC-07"
+          ]
+        },
+        {
+          "id": "P06",
+          "actor": "工作服務",
+          "title": "已可交付？",
+          "detail": "狀態為 ready 且成品號存在。",
+          "refs": [
+            "AC-06",
+            "AC-08"
+          ],
+          "branch": {
+            "id": "B06",
+            "actor": "介面",
+            "title": "僅更新狀態",
+            "detail": "顯示進度、失敗或取消，不重開終態，等下一件通知。",
+            "pass": "就緒",
+            "fail": "未就緒",
+            "refs": [
+              "AC-02",
+              "AC-08"
+            ]
+          }
+        },
+        {
+          "id": "P07",
+          "actor": "剪輯師",
+          "title": "查看唯一成品",
+          "detail": "按成品代號合併，維持原工作區位置。",
+          "refs": [
+            "AC-10"
+          ]
+        }
+      ]
+    }
+  ],
+  "api": [
+    {
+      "id": "API-01",
+      "title": "排入轉碼",
+      "method": "POST",
+      "path": "/projects/{project}/jobs",
+      "contract": {
+        "auth": "bearer",
+        "access": "專案剪輯者。",
+        "retry": "同鍵回傳既有工作，調整預設後必須更換鍵。",
+        "status": 202,
+        "parameters": [
+          {
+            "name": "project",
+            "type": "string",
+            "required": true,
+            "rule": "專案。",
+            "in": "path",
+            "example": "P9"
+          },
+          {
+            "name": "Idempotency-Key",
+            "type": "string",
+            "required": true,
+            "rule": "同一個操作與相同內容沿用原鍵，更動資料後換新鍵。",
+            "in": "header",
+            "example": "encode-M17-review"
+          },
+          {
+            "name": "sourceId",
+            "type": "string",
+            "required": true,
+            "rule": "來源識別碼。",
+            "in": "body",
+            "example": "M17"
+          },
+          {
+            "name": "preset",
+            "type": "string",
+            "required": true,
+            "rule": "交付設定。",
+            "in": "body",
+            "example": "review",
+            "options": [
+              "review",
+              "master"
+            ]
+          }
+        ],
+        "returns": [
+          {
+            "name": "jobId",
+            "type": "string",
+            "required": true,
+            "rule": "入列的工作。",
+            "example": "J81"
+          },
+          {
+            "name": "revision",
+            "type": "integer",
+            "required": true,
+            "rule": "工作起始版本。",
+            "example": 1,
+            "min": 1
+          }
+        ],
+        "failures": [
+          {
+            "status": 409,
+            "code": "PRESET_CHANGED",
+            "when": "同鍵設定不同",
+            "recover": "提示使用新的工作鍵。"
+          },
+          {
+            "status": 422,
+            "code": "SOURCE_MISSING",
+            "when": "目前無法讀取來源",
+            "recover": "回到素材清單。"
+          }
+        ],
+        "requirements": [
+          "FR-01",
+          "FR-02"
+        ]
+      }
+    },
+    {
+      "id": "API-02",
+      "title": "查詢權威快照",
+      "method": "GET",
+      "path": "/jobs/{jobId}",
+      "contract": {
+        "auth": "bearer",
+        "access": "專案內可讀該素材的成員。",
+        "retry": "補讀最多三次，手動重試不建立新工作。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "jobId",
+            "type": "string",
+            "required": true,
+            "rule": "工作。",
+            "in": "path",
+            "example": "J81"
+          }
+        ],
+        "returns": [
+          {
+            "name": "revision",
+            "type": "integer",
+            "required": true,
+            "rule": "以此更新接收檢查點。",
+            "example": 9,
+            "min": 1
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "required": true,
+            "rule": "工作生命週期。",
+            "example": "ready",
+            "options": [
+              "queued",
+              "running",
+              "ready",
+              "failed",
+              "cancelled"
+            ]
+          },
+          {
+            "name": "percent",
+            "type": "integer",
+            "required": true,
+            "rule": "包含封裝階段。",
+            "example": 100,
+            "min": 0,
+            "max": 100
+          },
+          {
+            "name": "outputId",
+            "type": "string",
+            "required": true,
+            "rule": "尚未完成則為 null。",
+            "example": "O81",
+            "nullable": true
+          }
+        ],
+        "failures": [
+          {
+            "status": 503,
+            "code": "SNAPSHOT_BUSY",
+            "when": "暫時查不到狀態",
+            "recover": "依補讀退避規則處理。"
+          },
+          {
+            "status": 404,
+            "code": "JOB_UNKNOWN",
+            "when": "工作不存在或不可讀",
+            "recover": "清除輸出入口和選取。"
+          }
+        ],
+        "requirements": [
+          "FR-02",
+          "FR-03",
+          "FR-04",
+          "FR-05",
+          "FR-07",
+          "FR-08"
+        ]
+      }
+    },
+    {
+      "id": "API-03",
+      "title": "取消指定工作",
+      "method": "POST",
+      "path": "/jobs/{jobId}/cancel",
+      "contract": {
+        "auth": "bearer",
+        "access": "工作建立者或專案主管。",
+        "retry": "同鍵只回放原取消，不重建任務。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "jobId",
+            "type": "string",
+            "required": true,
+            "rule": "工作。",
+            "in": "path",
+            "example": "J81"
+          },
+          {
+            "name": "Idempotency-Key",
+            "type": "string",
+            "required": true,
+            "rule": "同一個操作與相同內容沿用原鍵，更動資料後換新鍵。",
+            "in": "header",
+            "example": "stop-J81"
+          },
+          {
+            "name": "expectedRevision",
+            "type": "integer",
+            "required": true,
+            "rule": "使用者最後看到的版本。",
+            "in": "body",
+            "example": 7,
+            "min": 1
+          }
+        ],
+        "returns": [
+          {
+            "name": "state",
+            "type": "string",
+            "required": true,
+            "rule": "成功取消後的狀態。",
+            "example": "cancelled"
+          },
+          {
+            "name": "revision",
+            "type": "integer",
+            "required": true,
+            "rule": "取消後確認的版號。",
+            "example": 8,
+            "min": 0
+          }
+        ],
+        "failures": [
+          {
+            "status": 409,
+            "code": "ALREADY_FINISHED",
+            "when": "已完成或失敗",
+            "recover": "回查最終結果。"
+          },
+          {
+            "status": 409,
+            "code": "NEW_PROGRESS",
+            "when": "非終態但版本不同",
+            "recover": "重讀再確認取消。"
+          },
+          {
+            "status": 403,
+            "code": "CANCEL_DENIED",
+            "when": "使用者僅可檢視",
+            "recover": "保留原工作，不提供再試。"
+          }
+        ],
+        "requirements": [
+          "FR-06",
+          "FR-08"
+        ]
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FR-01",
+      "title": "建立身分",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 1,
+      "milestone": "M-01",
+      "rule": "相同內容和請求鍵重送只回傳原工作。改變來源或預設需另建鍵。",
+      "basis": "重試不能多占運算資源。"
+    },
+    {
+      "id": "FR-02",
+      "title": "分流更新",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 2,
+      "milestone": "M-01",
+      "rule": "只更新對應 jobId 的工作，狀態與百分比不控制播放游標。",
+      "basis": "背景工作不能搶走剪輯焦點。"
+    },
+    {
+      "id": "FR-03",
+      "title": "去重與順序",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 3,
+      "milestone": "M-02",
+      "rule": "相同 eventId 只處理一次，低於等於已知版次的其他事件記為晚到。",
+      "basis": "事件可能重送或順序顛倒。"
+    },
+    {
+      "id": "FR-04",
+      "title": "補讀缺口",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 4,
+      "milestone": "M-02",
+      "rule": "跳過至少一版時標記核對中並讀回服務快照，在確認前不得開放成品。",
+      "basis": "收到完成通知不保證中間流程完整。"
+    },
+    {
+      "id": "FR-05",
+      "title": "完成條件",
+      "priority": "P0",
+      "screen": "UI-02",
+      "region": 1,
+      "milestone": "M-02",
+      "rule": "只有 ready 且 outputId 有值的快照可開啟成品。重複通知不新增素材列。",
+      "basis": "進度 100% 可能仍在封裝。"
+    },
+    {
+      "id": "FR-06",
+      "title": "取消競爭",
+      "priority": "P0",
+      "screen": "UI-02",
+      "region": 2,
+      "milestone": "M-03",
+      "rule": "取消只接受目前版次的非終態工作。已完成時回覆衝突，刷新後保留成品。",
+      "basis": "成功結果不能被遲到取消覆蓋。"
+    },
+    {
+      "id": "FR-07",
+      "title": "復原上限",
+      "priority": "P1",
+      "screen": "UI-02",
+      "region": 3,
+      "milestone": "M-03",
+      "rule": "補讀失敗後在 1、5、30 秒各重試一次，仍失敗就停止自動補讀，保留手動入口。",
+      "basis": "中斷時不能以重建工作取代查詢。"
+    },
+    {
+      "id": "FR-08",
+      "title": "終態不可逆",
+      "priority": "P1",
+      "screen": "UI-02",
+      "region": 4,
+      "milestone": "M-03",
+      "rule": "已完成、已取消或失敗後的其他進度更新不得重開工作。記錄事件代碼、版次與處置。",
+      "basis": "客服能區別晚到和真正的新工作。"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC-01",
+      "requirements": [
+        "FR-01"
+      ],
+      "given": "已受理 J81，但畫面尚未收到結果。",
+      "when": "原鍵原內容再送。",
+      "then": "仍為 J81，工作清單只有一項。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-02",
+      "requirements": [
+        "FR-02"
+      ],
+      "given": "J81 和 J82 同時執行，播放游標在 84 秒。",
+      "when": "收到 J81 的 63% 更新。",
+      "then": "J82 不變，游標仍在 84 秒。",
+      "api": "API-02"
+    },
+    {
+      "id": "AC-03",
+      "requirements": [
+        "FR-03"
+      ],
+      "given": "第 7 版 E7 已保存。",
+      "when": "重放 E7 100 次。",
+      "then": "只保留一次狀態轉移，重複訊息可確認。",
+      "api": "API-02",
+      "quality": {
+        "metric": "重放去重",
+        "procedure": "從第 6 版開始投遞 E7 一次，之後以相同事件重送 100 次。",
+        "target": "應用狀態轉移恰 1 次。"
+      }
+    },
+    {
+      "id": "AC-04",
+      "requirements": [
+        "FR-03",
+        "FR-08"
+      ],
+      "given": "目前是第 7 版。",
+      "when": "收到第 6 版 E6。",
+      "then": "進度不倒退，記錄晚到。",
+      "api": "API-02"
+    },
+    {
+      "id": "AC-05",
+      "requirements": [
+        "FR-04"
+      ],
+      "given": "已確認第 7 版，第 8 版未送達。",
+      "when": "先收到第 9 版完成事件。",
+      "then": "顯示核對中並取回快照，不先加入成品。",
+      "api": "API-02"
+    },
+    {
+      "id": "AC-06",
+      "requirements": [
+        "FR-05"
+      ],
+      "given": "進度為 100%，狀態仍為 running。",
+      "when": "嘗試開啟輸出。",
+      "then": "成品入口停用，直到快照為 ready 且含 O81。",
+      "api": "API-02"
+    },
+    {
+      "id": "AC-07",
+      "requirements": [
+        "FR-05",
+        "FR-06"
+      ],
+      "given": "使用者看到第 7 版，服務已完成至 9。",
+      "when": "以舊版本取消。",
+      "then": "顯示衝突後重讀，保留成品 O81。",
+      "api": "API-03",
+      "error": "ALREADY_FINISHED"
+    },
+    {
+      "id": "AC-08",
+      "requirements": [
+        "FR-06",
+        "FR-08"
+      ],
+      "given": "已完成取消且版次為 8。",
+      "when": "晚到的第 7 版再宣告工作中。",
+      "then": "仍為已取消，沒有輸出入口。",
+      "api": "API-03"
+    },
+    {
+      "id": "AC-09",
+      "requirements": [
+        "FR-04",
+        "FR-07"
+      ],
+      "given": "快照服務連續回覆 503。",
+      "when": "從首次失敗開始推進假時鐘。",
+      "then": "累計 1、6、36 秒各重試一次，之後只提供手動重讀。",
+      "api": "API-02",
+      "error": "SNAPSHOT_BUSY",
+      "quality": {
+        "metric": "自動重讀上限",
+        "procedure": "固定失敗回應，觀察 60 秒內快照請求次數。",
+        "target": "共 4 次含首次，不產生新工作。"
+      }
+    },
+    {
+      "id": "AC-10",
+      "requirements": [
+        "FR-05",
+        "FR-08"
+      ],
+      "given": "快照已確認成品 O81。",
+      "when": "重新整理並收到同一完成通知。",
+      "then": "僅顯示一份 O81 和一條工作歷史。",
+      "api": "API-02"
+    }
+  ],
+  "changes": [
+    {
+      "version": "0.1.0",
+      "note": "首份審閱稿。保留待決議的範圍與量測條件，所有驗收項目待執行。"
+    }
+  ],
+  "writing": [
+    {
+      "id": "EVT-01",
+      "type": "event",
+      "title": "轉碼進度的接收端契約",
+      "intent": "消費端為剪輯工作區。先按工作關聯，再決定要更新、略過還是重讀快照。所有投遞均為離線例子。",
+      "refs": [
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-08",
+        "AC-09",
+        "AC-10"
+      ],
+      "channel": "studio.jobs.progress.v1",
+      "name": "JobProgress",
+      "action": "receive",
+      "correlation": "jobId",
+      "fields": [
+        {
+          "name": "eventId",
+          "type": "string",
+          "required": true,
+          "rule": "同一投遞的重試代碼固定。",
+          "example": "E7"
+        },
+        {
+          "name": "jobId",
+          "type": "string",
+          "required": true,
+          "rule": "對應工作列的關聯鍵。",
+          "example": "J81"
+        },
+        {
+          "name": "revision",
+          "type": "integer",
+          "required": true,
+          "rule": "同一工作內嚴格遞增。",
+          "example": 7,
+          "min": 1
+        },
+        {
+          "name": "state",
+          "type": "string",
+          "required": true,
+          "rule": "通知觀察到的狀態。",
+          "example": "running",
+          "options": [
+            "queued",
+            "running",
+            "ready",
+            "failed",
+            "cancelled"
+          ]
+        },
+        {
+          "name": "percent",
+          "type": "integer",
+          "required": true,
+          "rule": "非完成判定依據。",
+          "example": 63,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "outputId",
+          "type": "string",
+          "required": true,
+          "rule": "只有完成時提供成品編號。",
+          "example": null,
+          "nullable": true
+        }
+      ],
+      "retry": "消費者先持久化處置再確認收到。快照讀取失敗於 1、5、30 秒後重試，超過上限移交人工，保留最後可信版本。",
+      "deliveries": [
+        {
+          "eventId": "E7",
+          "revision": 7,
+          "result": "套用",
+          "reason": "前一版為 6，將 J81 更新為 63%。",
+          "refs": [
+            "AC-02"
+          ]
+        },
+        {
+          "eventId": "E7",
+          "revision": 7,
+          "result": "重複",
+          "reason": "已記錄 E7，再次確認接收，不改進度。",
+          "refs": [
+            "AC-03"
+          ]
+        },
+        {
+          "eventId": "E6",
+          "revision": 6,
+          "result": "過時",
+          "reason": "舊快照不得使目前狀態退回。",
+          "refs": [
+            "AC-04"
+          ]
+        },
+        {
+          "eventId": "E9",
+          "revision": 9,
+          "result": "補讀",
+          "reason": "遺漏第 8 版，先查快照，再開放成品。",
+          "refs": [
+            "AC-05",
+            "AC-06"
+          ]
+        },
+        {
+          "eventId": "E8",
+          "revision": 8,
+          "result": "忽略",
+          "reason": "快照已確認第 9 版，封裝通知不能重開工作。",
+          "refs": [
+            "AC-08",
+            "AC-10"
+          ]
+        }
+      ]
+    }
+  ]
+}

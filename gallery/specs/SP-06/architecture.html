@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="dark" data-layout="SP-06">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>墨層 · 素材搜尋 API · 系統架構</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>墨層 · 素材搜尋 API</strong><small>v0.4.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="4" aria-current="page"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1"><span class="num">05</span>操作流程</a><a href="api.html" data-size="3"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="10"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="4"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-06">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-06</span><span class="crumb">墨層 · 素材搜尋 API</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:EVT-01" title="素材授權異動的接收契約">事件契約</a><a class="fast-link" href="workflows.html#FL-01-process">流程圖 ↗</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>系統架構</h1><p class="lead">模組分工、呼叫順序與資料約束。里程碑列出各階段交付範圍。</p></header>
+<section class="panel"><h2>模組與責任</h2><dl class="responsibilities"><div>
+  <dt><span class="num">01</span>搜尋控制器</dt><dd>輸入停止 300 毫秒後查詢。請求攜帶遞增序號，只有最新序號可更新畫面。條件變更會清空舊游標和已選素材。</dd></div><div>
+  <dt><span class="num">02</span>授權索引</dt><dd>以工作區會員身分限制結果，再依最近更新時間遞減及代碼遞增排序。續頁沿用快照。搜尋結果不是加入集合的授權憑證。</dd></div><div>
+  <dt><span class="num">03</span>集合服務</dt><dd>在寫入前再檢查授權與集合編輯權。以集合和素材組合鍵排除重複，在回應中區分新加入和原已存在。</dd></div><div>
+  <dt><span class="num">04</span>預覽快取</dt><dd>依工作區及資產版本快取縮圖。登出、撤權或 410 立即清空該素材快取，仍保留原列表捲動位置。</dd></div></dl></section><section class="panel"><div class="row"><h2>服務時序</h2>
+    <a class="id" href="workflows.html#FL-01">FL-01　搜尋、續頁與加入集合 ↗</a></div><figure class="timeline"><figcaption>清單可見，匯入前素材被撤回</figcaption>
+    <div class="actors" aria-hidden="true"><b>訊息 / 端點</b><div><strong>剪輯師</strong><strong>搜尋介面</strong><strong>素材服務</strong><strong>集合服務</strong></div><span>類型</span></div>
+    <ol><li class="msg call"><div class="msg-caption"><span class="num">01</span>
+      <span><span class="from-to">剪輯師 → 搜尋介面 · </span>查詢海面影片</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M50 18H150"/><circle cx="50" cy="18" r="3.5"/>
+        <polygon points="150,18 141,12.5 141,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">02</span>
+      <span><span class="from-to">搜尋介面 → 素材服務 · </span>文字、類型與頁長</span>
+      <a class="id" href="api.html#API-01">API-01</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H250"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="250,18 241,12.5 241,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg reply"><div class="msg-caption"><span class="num">03</span>
+      <span><span class="from-to">素材服務 → 搜尋介面 · </span>回傳 A17 和游標 P2</span>
+      <a class="id" href="api.html#API-01">API-01</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H150"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="150,18 159,12.5 159,23.5"/></svg>
+      <span class="message-type">回應</span></li><li class="msg call"><div class="msg-caption"><span class="num">04</span>
+      <span><span class="from-to">搜尋介面 → 素材服務 · </span>讀取 A17 授權</span>
+      <a class="id" href="api.html#API-02">API-02</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H250"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="250,18 241,12.5 241,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg reply"><div class="msg-caption"><span class="num">05</span>
+      <span><span class="from-to">素材服務 → 搜尋介面 · </span>可預覽，版次 12</span>
+      <a class="id" href="api.html#API-02">API-02</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H150"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="150,18 159,12.5 159,23.5"/></svg>
+      <span class="message-type">回應</span></li><li class="msg call"><div class="msg-caption"><span class="num">06</span>
+      <span><span class="from-to">剪輯師 → 搜尋介面 · </span>加入 C9</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M50 18H150"/><circle cx="50" cy="18" r="3.5"/>
+        <polygon points="150,18 141,12.5 141,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">07</span>
+      <span><span class="from-to">搜尋介面 → 集合服務 · </span>要求新增 A17</span>
+      <a class="id" href="api.html#API-03">API-03</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H350"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="350,18 341,12.5 341,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg call"><div class="msg-caption"><span class="num">08</span>
+      <span><span class="from-to">集合服務 → 素材服務 · </span>重讀最新授權</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M350 18H250"/><circle cx="350" cy="18" r="3.5"/>
+        <polygon points="250,18 259,12.5 259,23.5"/></svg>
+      <span class="message-type">呼叫</span></li><li class="msg exception"><div class="msg-caption"><span class="num">09</span>
+      <span><span class="from-to">素材服務 → 集合服務 · </span>素材已下架</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M250 18H350"/><circle cx="250" cy="18" r="3.5"/>
+        <polygon points="350,18 341,12.5 341,23.5"/></svg>
+      <span class="message-type">例外</span></li><li class="msg exception"><div class="msg-caption"><span class="num">10</span>
+      <span><span class="from-to">集合服務 → 搜尋介面 · </span>410，取消新增</span>
+      <a class="id problem-link" href="api.html#API-03-ASSET_WITHDRAWN">API-03 · ASSET_WITHDRAWN</a></div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M350 18H150"/><circle cx="350" cy="18" r="3.5"/>
+        <polygon points="150,18 159,12.5 159,23.5"/></svg>
+      <span class="message-type">例外</span></li><li class="msg reply"><div class="msg-caption"><span class="num">11</span>
+      <span><span class="from-to">搜尋介面 → 剪輯師 · </span>保留列表，停用該項</span>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 36" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="36"/><line x1="150" y1="0" x2="150" y2="36"/><line x1="250" y1="0" x2="250" y2="36"/><line x1="350" y1="0" x2="350" y2="36"/>
+        <path d="M150 18H50"/><circle cx="150" cy="18" r="3.5"/>
+        <polygon points="50,18 59,12.5 59,23.5"/></svg>
+      <span class="message-type">回應</span></li></ol></figure></section><section class="panel"><h2>資料欄位</h2><dl class="responsibilities"><div>
+  <dt><span class="num">01</span>Asset</dt><dd>以 workspaceId 加 assetId 識別。durationMs 為整數毫秒，靜態圖片為 null。已下架項目不再提供預覽位置。</dd></div><div>
+  <dt><span class="num">02</span>SearchCursor</dt><dd>伺服器產生的不透明字串，綁定查詢、排序、工作區、操作者及快照。首筆查詢後 10 分鐘失效。終頁為 null。</dd></div><div>
+  <dt><span class="num">03</span>CollectionItem</dt><dd>(collectionId, assetId) 唯一。保存加入者和授權版次，素材原內容不複製到集合。</dd></div></dl></section><section class="panel"><h2>存取範圍</h2><div class="policies"><div>
+    <a class="id" href="api.html#API-01">API-01</a><strong>按條件搜尋素材</strong><span>工作區會員，具備素材檢視權</span></div><div>
+    <a class="id" href="api.html#API-02">API-02</a><strong>查核最新授權與預覽</strong><span>當前工作區可讀該素材的成員</span></div><div>
+    <a class="id" href="api.html#API-03">API-03</a><strong>將素材加入集合</strong><span>集合編輯者，同時具備素材使用權</span></div></div></section><section class="panel"><h2>品質門檻</h2><p class="muted">以下是驗收目標。執行狀態與證據請查閱各項驗收條件。</p>
+    <div class="quality"><div>
+      <strong><a class="id" href="acceptance.html#AC-06">AC-06</a>　結果與查詢相符</strong><p>連續輸入兩組關鍵字，固定第二筆先成功。讓第一筆晚到 1 秒，分別回傳成功、空集合與故障。</p>
+      <p><b>門檻</b>　三輪皆只顯示第二組結果，舊回應造成的閃回、載入狀態切換或錯誤訊息均為 0 次。</p></div><div>
+      <strong><a class="id" href="acceptance.html#AC-08">AC-08</a>　限流恢復</strong><p>以 Retry-After 為 15 秒的 429 回應啟動計時，於第 14 秒與第 15 秒各點一次。檢查實際請求時間和游標。</p>
+      <p><b>門檻</b>　到期前送出 0 次。到期後僅允許當次點擊送出 1 次，仍查 P2。</p></div></div></section><section class="panel"><h2>里程碑</h2><ol class="stages"><li id="M0"><span class="id">M0</span><strong>資料欄位</strong><span class="pill">已完成</span></li><li id="M1"><span class="id">M1</span><strong>搜尋與續查</strong><span class="pill">進行中</span></li><li id="M2"><span class="id">M2</span><strong>例外與重試</strong><span class="pill">待開始</span></li></ol></section>
+<footer class="tail row"><span class="meta">剪輯平台 · 素材服務　·　墨層 · 素材搜尋 API　v0.4.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

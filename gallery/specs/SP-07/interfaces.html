@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light" data-layout="SP-07">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>港灣機房 · 告警值班台 · 畫面規格</title>
+<link rel="stylesheet" href="../spec-41990c5a90601c8e.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>港灣機房 · 告警值班台</strong><small>v0.4.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="10"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="4"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="3" aria-current="page"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1"><span class="num">05</span>操作流程</a><a href="api.html" data-size="4"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="12"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="4"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-07">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-07</span><span class="crumb">港灣機房 · 告警值班台</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:SLO-01" title="通知已讀，主機仍在警告">維運手冊</a><a class="fast-link" href="workflows.html#FL-01-process">流程圖 ↗</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>畫面規格</h1><p class="lead">點選畫面區域查看規則與驗收條件，選「全部規則」可還原清單。</p></header>
+<article class="panel layout" data-prototype id="UI-01">
+      <div class="row"><div class="inline"><span class="id">UI-01</span><h2>機群總覽</h2></div>
+      <button class="no-print" type="button" data-all>全部規則</button></div>
+      <p>三個機房共 9 台。桌機同列對照名稱、狀態及時間。窄版先列名稱，再排讀值與取樣時間。</p>
+      <div class="pair"><div class="mockup"><div class="window"><i></i><i></i><i></i><span>區域示意 · 01</span></div>
+      <div class="targets"><button type="button" data-pick="UI-01-1" aria-pressed="false"><span class="spot">01</span><span class="part">機房篩選 · 9 台</span></button><button type="button" data-pick="UI-01-2" aria-pressed="false"><span class="spot">02</span><span class="part">db-tpe-01 · 警告 91%<small>已讀保留警告</small></span></button><button type="button" data-pick="UI-01-3" aria-pressed="false"><span class="spot">03</span><span class="part">nas-khh-01 · 離線 —<small>離線時保留缺值</small></span></button><button type="button" data-pick="UI-01-4" aria-pressed="false"><span class="spot">04</span><span class="part">更新中 · 上次成功時間<small>機房切換與斷線</small></span></button></div>
+      </div>
+      <div class="notes" aria-live="polite"><div class="callout" data-for="UI-01-2"><span class="zone">02</span><a class="id" href="requirements.html#FR-02">FR-02</a><h3>已讀保留警告</h3><p>I-204 的已讀標記、91% 記憶體和警告各自呈現。下次成功取樣前，點選已讀不得把黃色警告改成健康。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-01">AC-01</a></div>
+      <div class="inspection"><p class="basis">已讀代表人員看過，健康度取決於監控值。</p>
+      <div><a class="id" href="acceptance.html#AC-01">AC-01</a><strong>確認 db-tpe-01。</strong>
+        <p>三筆待確認。I-204 屬於 db-tpe-01，記憶體 91%。</p><p>該列已讀且仍為警告，記憶體維持 91%，待確認剩兩筆。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M1">M1</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:SLO-01">維運手冊</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-01">AC-01</a></div></div></div><div class="callout" data-for="UI-01-3"><span class="zone">03</span><a class="id" href="requirements.html#FR-03">FR-03</a><h3>離線時保留缺值</h3><p>超過兩輪未收到讀值，當下指標顯示破折號。平均只計算本輪有樣本的主機。全數缺樣時平均也顯示破折號。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-03">AC-03</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div>
+      <div class="inspection"><p class="basis">歷史值不能補進本輪平均。</p>
+      <div><a class="id" href="acceptance.html#AC-03">AC-03</a><strong>在 17:15 檢視當輪三台主機。</strong>
+        <p>nas-khh-01 上次成功是 17:13，其餘兩台本輪為 40% 和 60%。</p><p>離線列顯示 — 與 17:13，平均為 50%，分母為 2。</p></div><div><a class="id" href="acceptance.html#AC-10">AC-10</a><strong>重新取樣，其中一台成功回報 0%。</strong>
+        <p>同機房兩台讀值都是 null。</p><p>先顯示 —，恢復後平均為 0%，有效台數為 1。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M0">M0</a>
+    <a class="id" href="index.html#doc:SLO-01">維運手冊</a><a class="id" href="api.html#API-01">API-01</a>
+    <a class="id" href="acceptance.html#AC-03">AC-03</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div></div></div><div class="callout" data-for="UI-01-4"><span class="zone">04</span><a class="id" href="requirements.html#FR-07">FR-07</a><h3>機房切換與斷線</h3><p>切換機房即遞增查詢序號。晚回應不可覆蓋當前清單或篩選。暫停更新時標出最後成功時間並提供重試。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-07">AC-07</a><a class="id" href="acceptance.html#AC-11">AC-11</a></div>
+      <div class="inspection"><p class="basis">清單與趨勢圖共用同一個取樣時點。</p>
+      <div><a class="id" href="acceptance.html#AC-07">AC-07</a><strong>等待兩個請求結束。</strong>
+        <p>先選台北再選高雄，台北查詢最後才到。</p><p>清單、標題與計數都留在高雄，主機不混入台北結果。</p></div><div><a class="id" href="acceptance.html#AC-11">AC-11</a><strong>恢復連線並送出舊取樣。</strong>
+        <p>離線時 I-204 已由更新的事件取代。</p><p>收到 409。不減少待確認數，重新讀取清單後再由值班員確認。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M0">M0</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:SLO-01">維運手冊</a><a class="id" href="api.html#API-01">API-01</a>
+    <a class="id" href="acceptance.html#AC-07">AC-07</a><a class="id" href="acceptance.html#AC-11">AC-11</a></div></div></div><p data-none class="muted" hidden>尚無對應規則。</p></div></div></article><article class="panel layout" data-prototype id="UI-02">
+      <div class="row"><div class="inline"><span class="id">UI-02</span><h2>異常事件</h2></div>
+      <button class="no-print" type="button" data-all>全部規則</button></div>
+      <p>事件欄展示主機、取樣和處理人。切換列表時以事件編號維持所選項，避免用列位置比對。</p>
+      <div class="pair"><div class="mockup"><div class="window"><i></i><i></i><i></i><span>區域示意 · 02</span></div>
+      <div class="targets"><button type="button" data-pick="UI-02-1" aria-pressed="false"><span class="spot">01</span><span class="part">I-204 · 確認已讀<small>只確認指定主機 · 重複通知</small></span></button><button type="button" data-pick="UI-02-2" aria-pressed="false"><span class="spot">02</span><span class="part">I-205 · 另一台主機<small>保留焦點與其他事件</small></span></button><button type="button" data-pick="UI-02-3" aria-pressed="false"><span class="spot">03</span><span class="part">負責人 · 選擇下一班<small>交班不誤派</small></span></button><button type="button" data-pick="UI-02-4" aria-pressed="false"><span class="spot">04</span><span class="part">衝突 · 重讀最新版本<small>交班版本衝突</small></span></button></div>
+      </div>
+      <div class="notes" aria-live="polite"><div class="callout" data-for="UI-02-1"><span class="zone">01</span><a class="id" href="requirements.html#FR-01">FR-01</a><h3>只確認指定主機</h3><p>先比對事件編號與主機。只鎖定送出中的該列。收到成功回應才減少待確認數，同頁其他通知仍可操作。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-01">AC-01</a><a class="id" href="acceptance.html#AC-02">AC-02</a><a class="id" href="acceptance.html#AC-11">AC-11</a></div>
+      <div class="inspection"><p class="basis">列表排序會隨取樣變動，列號無法識別事件。</p>
+      <div><a class="id" href="acceptance.html#AC-01">AC-01</a><strong>確認 db-tpe-01。</strong>
+        <p>三筆待確認。I-204 屬於 db-tpe-01，記憶體 91%。</p><p>該列已讀且仍為警告，記憶體維持 91%，待確認剩兩筆。</p></div><div><a class="id" href="acceptance.html#AC-02">AC-02</a><strong>只以鍵盤確認 jobs-khh-02，再改變排序。</strong>
+        <p>db-tpe-01 與 jobs-khh-02 均待確認。</p><p>僅 I-205 已讀，焦點跟隨 I-205。I-204 仍可操作。</p></div><div><a class="id" href="acceptance.html#AC-11">AC-11</a><strong>恢復連線並送出舊取樣。</strong>
+        <p>離線時 I-204 已由更新的事件取代。</p><p>收到 409。不減少待確認數，重新讀取清單後再由值班員確認。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M1">M1</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:SLO-01">維運手冊</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-01">AC-01</a><a class="id" href="acceptance.html#AC-02">AC-02</a><a class="id" href="acceptance.html#AC-11">AC-11</a></div></div></div><div class="callout" data-for="UI-02-3"><span class="zone">03</span><a class="id" href="requirements.html#FR-04">FR-04</a><h3>交班不誤派</h3><p>選擇接班人只改預覽。確認時顯示主機與前後負責人，送出後依回傳版次更新。取消保留原指派。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-12">AC-12</a></div>
+      <div class="inspection"><p class="basis">避免選單切換即觸發改派。</p>
+      <div><a class="id" href="acceptance.html#AC-04">AC-04</a><strong>選乙，取消。再選乙並確認交班。</strong>
+        <p>甲已認領事件，乙在下一班。</p><p>取消後仍是甲。確認成功後改為乙，只新增一張交班單。</p></div><div><a class="id" href="acceptance.html#AC-12">AC-12</a><strong>提交後重新讀取事件。</strong>
+        <p>交班寫入時歷程儲存失敗。</p><p>負責人、版次與交班單數量全部保持原值。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M1">M1</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:SLO-01">維運手冊</a><a class="id" href="api.html#API-03">API-03</a>
+    <a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-12">AC-12</a></div></div></div><div class="callout" data-for="UI-02-1"><span class="zone">01</span><a class="id" href="requirements.html#FR-05">FR-05</a><h3>重複通知</h3><p>處理中的事件禁止重按。結果不明時用同一鍵重送，回放成功結果不得再減少數量或增加已讀紀錄。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-05">AC-05</a></div>
+      <div class="inspection"><p class="basis">弱網路下第一次成功回應可能遺失。</p>
+      <div><a class="id" href="acceptance.html#AC-05">AC-05</a><strong>用鍵 read-204-7 和原內容重試。</strong>
+        <p>I-204 已讀但回應在傳輸時遺失。</p><p>讀取時間不變，待確認數只減一，重新整理後確認鍵仍停用。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-05">AC-05</a></div></div></div><div class="callout" data-for="UI-02-4"><span class="zone">04</span><a class="id" href="requirements.html#FR-06">FR-06</a><h3>交班版本衝突</h3><p>若送出版本落後，顯示最新負責人與舊草稿並停用送出。重新載入後要再次核對接班人，不自動蓋過別班的變更。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-06">AC-06</a></div>
+      <div class="inspection"><p class="basis">以事件 revision 判定先後。</p>
+      <div><a class="id" href="acceptance.html#AC-06">AC-06</a><strong>提交舊版交班。</strong>
+        <p>草稿使用第 8 版，另一位主管已改成第 9 版。</p><p>顯示 409 及新負責人，草稿可查看。未再次確認前不會覆寫第 9 版。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:SLO-01">維運手冊</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-03">API-03</a>
+    <a class="id" href="acceptance.html#AC-06">AC-06</a></div></div></div><div class="callout" data-for="UI-02-2"><span class="zone">02</span><a class="id" href="requirements.html#FR-10">FR-10</a><h3>保留焦點與其他事件</h3><p>鍵盤確認後焦點移到該列的狀態文字並播報一次。重排時以事件 ID 找回焦點和選中狀態。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-02">AC-02</a></div>
+      <div class="inspection"><p class="basis">避免使用者接著誤按下一列。</p>
+      <div><a class="id" href="acceptance.html#AC-02">AC-02</a><strong>只以鍵盤確認 jobs-khh-02，再改變排序。</strong>
+        <p>db-tpe-01 與 jobs-khh-02 均待確認。</p><p>僅 I-205 已讀，焦點跟隨 I-205。I-204 仍可操作。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-02">AC-02</a></div></div></div><p data-none class="muted" hidden>尚無對應規則。</p></div></div></article><article class="panel layout" data-prototype id="UI-03">
+      <div class="row"><div class="inline"><span class="id">UI-03</span><h2>交班紀錄</h2></div>
+      <button class="no-print" type="button" data-all>全部規則</button></div>
+      <p>依修訂版次倒序展示。手機收起原因，仍保留時間、機房與交接雙方。</p>
+      <div class="pair"><div class="mockup"><div class="window"><i></i><i></i><i></i><span>區域示意 · 03</span></div>
+      <div class="targets"><button type="button" data-pick="UI-03-1" aria-pressed="false"><span class="spot">01</span><span class="part">H-041 · 值班甲 → 值班乙<small>交接稽核</small></span></button><button type="button" data-pick="UI-03-2" aria-pressed="false"><span class="spot">02</span><span class="part">本班可用操作<small>值班權限</small></span></button></div>
+      </div>
+      <div class="notes" aria-live="polite"><div class="callout" data-for="UI-03-1"><span class="zone">01</span><a class="id" href="requirements.html#FR-08">FR-08</a><h3>交接稽核</h3><p>成功後依交班單號查回兩人、主機、原因與原取樣時間。新取樣與後續改派不能改寫舊單。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-08">AC-08</a><a class="id" href="acceptance.html#AC-12">AC-12</a></div>
+      <div class="inspection"><p class="basis">交班摘要用於事後釐清責任範圍。</p>
+      <div><a class="id" href="acceptance.html#AC-08">AC-08</a><strong>開啟 H-041。</strong>
+        <p>H-041 完成後主機取樣由 91% 降到 42%。</p><p>顯示 db-tpe-01、值班甲、值班乙及交班當時的 17:15，非最新取樣時間。</p></div><div><a class="id" href="acceptance.html#AC-12">AC-12</a><strong>提交後重新讀取事件。</strong>
+        <p>交班寫入時歷程儲存失敗。</p><p>負責人、版次與交班單數量全部保持原值。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-03">UI-03</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:SLO-01">維運手冊</a><a class="id" href="api.html#API-03">API-03</a><a class="id" href="api.html#API-04">API-04</a>
+    <a class="id" href="acceptance.html#AC-08">AC-08</a><a class="id" href="acceptance.html#AC-12">AC-12</a></div></div></div><div class="callout" data-for="UI-03-2"><span class="zone">02</span><a class="id" href="requirements.html#FR-09">FR-09</a><h3>值班權限</h3><p>觀察者僅可讀取。接班人必須在下一班名單，當班負責人與值班主管才可送出。拒絕後保留原清單和通知。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-09">AC-09</a></div>
+      <div class="inspection"><p class="basis">前端停用和伺服器檢查需分開驗證。</p>
+      <div><a class="id" href="acceptance.html#AC-09">AC-09</a><strong>檢查交班控制並直接以觀察者身分提出改派。</strong>
+        <p>只讀觀察者查看 I-204。</p><p>頁面無可送出的改派操作，服務拒絕請求，負責人與歷史均不變。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-03">UI-03</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-03">API-03</a><a class="id" href="api.html#API-04">API-04</a>
+    <a class="id" href="acceptance.html#AC-09">AC-09</a></div></div></div><p data-none class="muted" hidden>尚無對應規則。</p></div></div></article><section class="panel"><h2>案例參考</h2><p>以下僅供設計參考。驗收結果另見驗收追蹤。</p><article class="record"><h3>Beacon・多機監控牆</h3><dl class="facts"><dt>案例與版本</dt><dd>beacon · 1.0.0</dd><dt>狀態</dt><dd>host-ack</dd><dt>操作順序</dt><dd>host-ack</dd><dt>參考理由</dt><dd>比對單台主機確認前後的通知與健康狀態。交班流程另行設計。</dd><dt>不適用情境</dt><dd>需要連接真實主機、取得即時讀值或送出通知。</dd></dl></article></section><section class="panel"><h2>文件配色</h2><div class="theme-note light"><p>深海薄荷 · deep-tide · 1.0.0 · 淺色</p>
+      <div class="chips"><span class="swatch bg">頁面 <code>#EAF2F6</code></span>　<span class="swatch paper">區塊 <code>#FFFFFF</code></span>　<span class="swatch ink">內文 <code>#132B3D</code></span>　<span class="swatch fill">主要操作 <code>#006B59</code></span>　<span class="swatch ring">焦點 <code>#524FB8</code></span></div></div><div class="theme-note dark"><p>深海薄荷 · deep-tide · 1.0.0 · 深色</p>
+      <div class="chips"><span class="swatch bg">頁面 <code>#0D1D2B</code></span>　<span class="swatch paper">區塊 <code>#152B3F</code></span>　<span class="swatch ink">內文 <code>#EFF8FF</code></span>　<span class="swatch fill">主要操作 <code>#69E3C2</code></span>　<span class="swatch ring">焦點 <code>#B8BEFF</code></span></div></div><p>色票只套用在這份規格書。實作畫面仍需另行查驗。</p></section>
+<footer class="tail row"><span class="meta">平台維運組 · 輪值主管　·　港灣機房 · 告警值班台　v0.4.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

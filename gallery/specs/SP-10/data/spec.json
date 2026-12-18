@@ -1,0 +1,1002 @@
+{
+  "schemaVersion": 1,
+  "id": "chime",
+  "version": "0.1.0",
+  "layout": "SP-10",
+  "title": "間奏 · 排練室訂位",
+  "summary": "兩組樂手可在同一分鐘交接排練室。用時間區間的實例說清楚哪些訂位相鄰、哪些重疊，以及暫留到期時的結果。",
+  "phase": "review",
+  "theme": "light",
+  "example": true,
+  "owner": "空間營運組",
+  "audience": [
+    "使用觸控站的樂手",
+    "櫃檯和自動化測試人員"
+  ],
+  "goals": [
+    "允許前一筆結束時立即開始下一筆。",
+    "暫留、確認與逾期都可用同一組伺服器時間重現。"
+  ],
+  "exclusions": [
+    "隔夜租借、器材租賃與租金結算"
+  ],
+  "questions": [
+    "節假日是否縮短營業時間？",
+    "演出團體是否另保留固定場次？"
+  ],
+  "architecture": [
+    {
+      "title": "空檔檢索",
+      "detail": "回覆指定空間與本地日期的有效占用，顯示時間統一為台北時間。"
+    },
+    {
+      "title": "排程服務",
+      "detail": "在同一間排練室內檢查衝突並建立 90 秒的暫留，過期紀錄不再阻擋。"
+    },
+    {
+      "title": "預約簿",
+      "detail": "以暫留號建立唯一訂位，持久保存開始、結束與確認時間。"
+    }
+  ],
+  "entities": [
+    {
+      "title": "[start, end)",
+      "detail": "含開始、不含結束。若 a.start 小於 b.end 且 b.start 小於 a.end 才算重疊。"
+    },
+    {
+      "title": "holdId",
+      "detail": "只對建立者可見。到期時刻由服務端回傳，重讀不延長。"
+    },
+    {
+      "title": "roomId + day",
+      "detail": "衝突的比較範圍。同時刻在另一間排練室不算衝突。"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M-01",
+      "title": "訂出時間規則",
+      "status": "active"
+    },
+    {
+      "id": "M-02",
+      "title": "實作暫留與確認",
+      "status": "planned"
+    },
+    {
+      "id": "M-03",
+      "title": "雙人競爭測試",
+      "status": "planned"
+    }
+  ],
+  "screens": [
+    {
+      "id": "UI-01",
+      "title": "當日時間軸",
+      "detail": "R2 已有 10:00 至 11:00 的訂位。輸入或以鍵盤平移 15 分鐘。",
+      "regions": [
+        "起訖欄",
+        "已占用帶",
+        "空間選擇",
+        "暫留結果"
+      ]
+    },
+    {
+      "id": "UI-02",
+      "title": "暫留確認",
+      "detail": "顯示固定空間、時間、完整期限和服務端結果。",
+      "regions": [
+        "倒數與時間",
+        "確認動作",
+        "憑證",
+        "逾期選擇"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "FL-01",
+      "title": "選擇時間到取得憑證",
+      "diagram": [
+        [
+          "挑選",
+          "可暫留",
+          "衝突"
+        ],
+        [
+          null,
+          "失效",
+          "核對中"
+        ],
+        [
+          null,
+          "倒數中",
+          "已訂位"
+        ]
+      ],
+      "steps": [
+        {
+          "from": "挑選",
+          "event": "查詢空檔",
+          "to": "可暫留",
+          "actor": "樂手",
+          "guard": "起訖合法",
+          "effect": "顯示當日占用。",
+          "requirements": [
+            "FR-01",
+            "FR-02"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "可暫留",
+          "event": "更換空間",
+          "to": "挑選",
+          "actor": "樂手",
+          "guard": "空間改變",
+          "effect": "清除引用。",
+          "requirements": [
+            "FR-03"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "可暫留",
+          "event": "提交",
+          "to": "核對中",
+          "actor": "樂手",
+          "guard": "選擇完整",
+          "effect": "等待服務鎖定。",
+          "requirements": [
+            "FR-04"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "核對中",
+          "event": "他人先得",
+          "to": "衝突",
+          "actor": "排程",
+          "guard": "已有占用",
+          "effect": "不建立暫留。",
+          "requirements": [
+            "FR-04"
+          ],
+          "api": "API-02",
+          "error": "TIME_TAKEN"
+        },
+        {
+          "from": "衝突",
+          "event": "重查",
+          "to": "可暫留",
+          "actor": "樂手",
+          "guard": "已調整",
+          "effect": "顯示可選時段。",
+          "requirements": [
+            "FR-02",
+            "FR-04"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "核對中",
+          "event": "暫留成功",
+          "to": "倒數中",
+          "actor": "排程",
+          "guard": "沒有衝突",
+          "effect": "開始 90 秒倒數。",
+          "requirements": [
+            "FR-05"
+          ],
+          "api": "API-02"
+        },
+        {
+          "from": "倒數中",
+          "event": "到期",
+          "to": "失效",
+          "actor": "排程",
+          "guard": "到達期限",
+          "effect": "移除確認鍵。",
+          "requirements": [
+            "FR-05",
+            "FR-08"
+          ],
+          "api": "API-03",
+          "error": "HOLD_EXPIRED"
+        },
+        {
+          "from": "失效",
+          "event": "再次選擇",
+          "to": "可暫留",
+          "actor": "樂手",
+          "guard": "已同步",
+          "effect": "重新比對。",
+          "requirements": [
+            "FR-08"
+          ],
+          "api": "API-01"
+        },
+        {
+          "from": "倒數中",
+          "event": "確認",
+          "to": "已訂位",
+          "actor": "樂手",
+          "guard": "本人且有效",
+          "effect": "讀取唯一憑證。",
+          "requirements": [
+            "FR-06",
+            "FR-07"
+          ],
+          "api": "API-03"
+        }
+      ],
+      "sequence": {
+        "title": "兩人競爭同一段時間",
+        "actors": [
+          "樂手甲",
+          "排程服務",
+          "預約簿",
+          "樂手乙"
+        ],
+        "messages": [
+          {
+            "from": "樂手甲",
+            "to": "排程服務",
+            "label": "查 R2 的空檔",
+            "kind": "call",
+            "api": "API-01"
+          },
+          {
+            "from": "排程服務",
+            "to": "樂手甲",
+            "label": "11:00 起可用",
+            "kind": "reply",
+            "api": "API-01"
+          },
+          {
+            "from": "樂手甲",
+            "to": "排程服務",
+            "label": "提出暫留",
+            "kind": "call",
+            "api": "API-02"
+          },
+          {
+            "from": "排程服務",
+            "to": "預約簿",
+            "label": "鎖定 R2，查重疊紀錄並寫 H7",
+            "kind": "call"
+          },
+          {
+            "from": "預約簿",
+            "to": "排程服務",
+            "label": "保留至 09:01:30",
+            "kind": "reply"
+          },
+          {
+            "from": "排程服務",
+            "to": "樂手甲",
+            "label": "顯示剩餘時間",
+            "kind": "reply",
+            "api": "API-02"
+          },
+          {
+            "from": "樂手乙",
+            "to": "排程服務",
+            "label": "也選 R2 11:00",
+            "kind": "call",
+            "api": "API-02"
+          },
+          {
+            "from": "排程服務",
+            "to": "樂手乙",
+            "label": "同室時段已被暫留",
+            "kind": "exception",
+            "api": "API-02",
+            "error": "TIME_TAKEN"
+          },
+          {
+            "from": "樂手甲",
+            "to": "排程服務",
+            "label": "到期前確認",
+            "kind": "call",
+            "api": "API-03"
+          },
+          {
+            "from": "排程服務",
+            "to": "預約簿",
+            "label": "以 H7 轉成正式訂位",
+            "kind": "call"
+          },
+          {
+            "from": "排程服務",
+            "to": "樂手甲",
+            "label": "回傳 B52",
+            "kind": "reply",
+            "api": "API-03"
+          }
+        ]
+      },
+      "process": [
+        {
+          "id": "P01",
+          "actor": "樂手",
+          "title": "選擇排練室",
+          "detail": "確認當日與台北時間，載入所選場地。",
+          "refs": [
+            "AC-05"
+          ]
+        },
+        {
+          "id": "P02",
+          "actor": "樂手",
+          "title": "輸入起訖",
+          "detail": "在 09:00 至 22:00 內挑選 30 到 120 分鐘的區間。",
+          "refs": [
+            "AC-01"
+          ]
+        },
+        {
+          "id": "P03",
+          "actor": "排程",
+          "title": "時段合法？",
+          "detail": "檢查 15 分鐘刻度、同日與長度。",
+          "refs": [
+            "AC-01"
+          ],
+          "branch": {
+            "id": "B03",
+            "actor": "樂手",
+            "title": "修正起訖",
+            "detail": "提示可用範圍，不建立暫留。",
+            "pass": "合法",
+            "fail": "不合法",
+            "refs": [
+              "AC-01"
+            ],
+            "returnTo": "P02"
+          }
+        },
+        {
+          "id": "P04",
+          "actor": "排程",
+          "title": "仍為空檔？",
+          "detail": "相鄰可用，既有區間與暫留都不能重疊。",
+          "refs": [
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-06",
+            "AC-10"
+          ],
+          "branch": {
+            "id": "B04",
+            "actor": "樂手",
+            "title": "調整時段",
+            "detail": "重讀時間軸，保留希望使用的日期。",
+            "pass": "可用",
+            "fail": "被占用",
+            "refs": [
+              "AC-04",
+              "AC-06"
+            ],
+            "returnTo": "P02"
+          }
+        },
+        {
+          "id": "P05",
+          "actor": "排程",
+          "title": "建立暫留",
+          "detail": "伺服器擷取現在時間，開始 90 秒倒數。",
+          "refs": [
+            "AC-07",
+            "AC-08"
+          ]
+        },
+        {
+          "id": "P06",
+          "actor": "預約簿",
+          "title": "仍在時限內？",
+          "detail": "確認到達時間須嚴格小於截止時刻。",
+          "refs": [
+            "AC-07",
+            "AC-08"
+          ],
+          "branch": {
+            "id": "B06",
+            "actor": "樂手",
+            "title": "查看新空檔",
+            "detail": "解除過期鎖定，保留時段且不自動重訂。",
+            "pass": "有效",
+            "fail": "逾期",
+            "refs": [
+              "AC-08"
+            ],
+            "returnTo": "P02"
+          }
+        },
+        {
+          "id": "P07",
+          "actor": "樂手",
+          "title": "取得訂位號",
+          "detail": "檢查開始與結束時間。重試沿用同一鍵。",
+          "refs": [
+            "AC-09"
+          ]
+        }
+      ]
+    }
+  ],
+  "api": [
+    {
+      "id": "API-01",
+      "title": "查看空間占用",
+      "method": "GET",
+      "path": "/rooms/{roomId}/calendar",
+      "contract": {
+        "auth": "bearer",
+        "access": "登入的場地會員。",
+        "retry": "切換空間只接收最新結果。",
+        "status": 200,
+        "parameters": [
+          {
+            "name": "roomId",
+            "type": "string",
+            "required": true,
+            "rule": "房間代號。",
+            "in": "path",
+            "example": "R2"
+          },
+          {
+            "name": "day",
+            "type": "string",
+            "required": true,
+            "rule": "台北本地日期。",
+            "in": "query",
+            "example": "2026-06-18"
+          }
+        ],
+        "returns": [
+          {
+            "name": "busy",
+            "type": "array",
+            "required": true,
+            "rule": "自當日零時算起的占用區間。",
+            "fields": [
+              {
+                "name": "start",
+                "type": "integer",
+                "required": true,
+                "rule": "開始分鐘。",
+                "example": 600,
+                "min": 0
+              },
+              {
+                "name": "end",
+                "type": "integer",
+                "required": true,
+                "rule": "結束分鐘。",
+                "example": 660,
+                "min": 0
+              }
+            ]
+          },
+          {
+            "name": "now",
+            "type": "string",
+            "required": true,
+            "rule": "服務時間。",
+            "example": "2026-06-18T01:00:00Z"
+          }
+        ],
+        "failures": [
+          {
+            "status": 404,
+            "code": "ROOM_UNKNOWN",
+            "when": "場地已停用",
+            "recover": "清除舊日曆，回到空間清單。"
+          },
+          {
+            "status": 422,
+            "code": "DAY_INVALID",
+            "when": "非有效本地日期",
+            "recover": "將焦點移回日期。"
+          }
+        ],
+        "requirements": [
+          "FR-01",
+          "FR-02",
+          "FR-03",
+          "FR-08"
+        ]
+      }
+    },
+    {
+      "id": "API-02",
+      "title": "暫留空檔",
+      "method": "POST",
+      "path": "/rooms/{roomId}/holds",
+      "contract": {
+        "auth": "bearer",
+        "access": "可預約的會員。",
+        "retry": "內容不變沿用原鍵，不延長期限。更換時段後換鍵。",
+        "status": 201,
+        "parameters": [
+          {
+            "name": "roomId",
+            "type": "string",
+            "required": true,
+            "rule": "同一房間才互相排斥。",
+            "in": "path",
+            "example": "R2"
+          },
+          {
+            "name": "Idempotency-Key",
+            "type": "string",
+            "required": true,
+            "rule": "同一個操作與相同內容沿用原鍵，更動資料後換新鍵。",
+            "in": "header",
+            "example": "r2-june18-1100"
+          },
+          {
+            "name": "day",
+            "type": "string",
+            "required": true,
+            "rule": "場地本地日。",
+            "in": "body",
+            "example": "2026-06-18"
+          },
+          {
+            "name": "start",
+            "type": "integer",
+            "required": true,
+            "rule": "15 的倍數，分鐘。",
+            "in": "body",
+            "example": 660,
+            "min": 540,
+            "max": 1290
+          },
+          {
+            "name": "end",
+            "type": "integer",
+            "required": true,
+            "rule": "結束不包含在占用內。",
+            "in": "body",
+            "example": 690,
+            "min": 570,
+            "max": 1320
+          }
+        ],
+        "returns": [
+          {
+            "name": "holdId",
+            "type": "string",
+            "required": true,
+            "rule": "由建立者使用。",
+            "example": "H7"
+          },
+          {
+            "name": "until",
+            "type": "string",
+            "required": true,
+            "rule": "到點失效。",
+            "example": "2026-06-18T01:01:30Z"
+          }
+        ],
+        "failures": [
+          {
+            "status": 422,
+            "code": "TIME_INVALID",
+            "when": "時長或起訖越界",
+            "recover": "提示可訂時間範圍。"
+          },
+          {
+            "status": 409,
+            "code": "TIME_TAKEN",
+            "when": "已有占用或有效暫留",
+            "recover": "保留選擇並刷新。"
+          },
+          {
+            "status": 409,
+            "code": "KEY_CHANGED",
+            "when": "同鍵換時段",
+            "recover": "先核對原暫留再用新鍵。"
+          }
+        ],
+        "requirements": [
+          "FR-01",
+          "FR-02",
+          "FR-04",
+          "FR-05"
+        ]
+      }
+    },
+    {
+      "id": "API-03",
+      "title": "確認本人暫留",
+      "method": "POST",
+      "path": "/holds/{holdId}/booking",
+      "contract": {
+        "auth": "bearer",
+        "access": "暫留持有人。",
+        "retry": "原鍵先查已成立的訂位，再判斷到期。",
+        "status": 201,
+        "parameters": [
+          {
+            "name": "holdId",
+            "type": "string",
+            "required": true,
+            "rule": "本人暫留號。",
+            "in": "path",
+            "example": "H7"
+          },
+          {
+            "name": "Idempotency-Key",
+            "type": "string",
+            "required": true,
+            "rule": "同一個操作與相同內容沿用原鍵，更動資料後換新鍵。",
+            "in": "header",
+            "example": "book-H7"
+          }
+        ],
+        "returns": [
+          {
+            "name": "bookingId",
+            "type": "string",
+            "required": true,
+            "rule": "固定憑證。",
+            "example": "B52"
+          },
+          {
+            "name": "roomId",
+            "type": "string",
+            "required": true,
+            "rule": "核准的空間。",
+            "example": "R2"
+          },
+          {
+            "name": "day",
+            "type": "string",
+            "required": true,
+            "rule": "當地使用日。",
+            "example": "2026-06-18"
+          },
+          {
+            "name": "start",
+            "type": "integer",
+            "required": true,
+            "rule": "起始分鐘。",
+            "example": 660,
+            "min": 0
+          },
+          {
+            "name": "end",
+            "type": "integer",
+            "required": true,
+            "rule": "結束分鐘。",
+            "example": 690,
+            "min": 0
+          }
+        ],
+        "failures": [
+          {
+            "status": 410,
+            "code": "HOLD_EXPIRED",
+            "when": "達到截止點",
+            "recover": "返回時間軸，保留選擇。"
+          },
+          {
+            "status": 403,
+            "code": "NOT_HOLDER",
+            "when": "非建立者",
+            "recover": "停止確認，切回正確帳號。"
+          },
+          {
+            "status": 503,
+            "code": "BOOK_BUSY",
+            "when": "暫時無法確認結果",
+            "recover": "保留原鍵查回，不顯示成功。"
+          }
+        ],
+        "requirements": [
+          "FR-05",
+          "FR-06",
+          "FR-07",
+          "FR-08"
+        ]
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FR-01",
+      "title": "時段粒度",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 1,
+      "milestone": "M-01",
+      "rule": "同日 09:00 到 22:00，以 15 分鐘為單位，至少 30 分鐘，至多 120 分鐘。",
+      "basis": "相同起訖或跨營業時間不能建立暫留。"
+    },
+    {
+      "id": "FR-02",
+      "title": "相鄰可用",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 2,
+      "milestone": "M-01",
+      "rule": "前一筆結束等於下一筆開始可預約。部分重疊、完全包含與相同區間都須拒絕。",
+      "basis": "排練室不設定額外緩衝時間。"
+    },
+    {
+      "id": "FR-03",
+      "title": "空間隔離",
+      "priority": "P1",
+      "screen": "UI-01",
+      "region": 3,
+      "milestone": "M-01",
+      "rule": "切換空間時保留合法時段，清除原暫留引用，只顯示新空間的結果。",
+      "basis": "不同排練室可以同時使用。"
+    },
+    {
+      "id": "FR-04",
+      "title": "暫留互斥",
+      "priority": "P0",
+      "screen": "UI-01",
+      "region": 4,
+      "milestone": "M-02",
+      "rule": "建立時再看一次已確認和未到期暫留。競爭者收到衝突後，保留原輸入並重新載入時間軸。",
+      "basis": "讀到空檔不代表已經保留。"
+    },
+    {
+      "id": "FR-05",
+      "title": "期限判斷",
+      "priority": "P0",
+      "screen": "UI-02",
+      "region": 1,
+      "milestone": "M-02",
+      "rule": "服務收到請求時必須早於建立後第 90 秒。重開分頁先同步時間，不能延長。",
+      "basis": "以同一時鐘裁定最後一秒。"
+    },
+    {
+      "id": "FR-06",
+      "title": "只確認本人暫留",
+      "priority": "P0",
+      "screen": "UI-02",
+      "region": 2,
+      "milestone": "M-02",
+      "rule": "核對建立者與暫留狀態。有效暫留轉成一筆訂位，同鍵查回原結果。",
+      "basis": "重試不能額外占用一次。"
+    },
+    {
+      "id": "FR-07",
+      "title": "憑證內容",
+      "priority": "P1",
+      "screen": "UI-02",
+      "region": 3,
+      "milestone": "M-03",
+      "rule": "列出空間、本地日期、開始、結束與訂位號。只在取得訂位號後顯示完成。",
+      "basis": "場地人員需依實際核准區間核對。"
+    },
+    {
+      "id": "FR-08",
+      "title": "逾時復原",
+      "priority": "P1",
+      "screen": "UI-02",
+      "region": 4,
+      "milestone": "M-03",
+      "rule": "到期後移除確認操作並重新查詢，不丟失原本想訂的時間，不自動占用新空檔。",
+      "basis": "空間可能已經由其他人取得。"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC-01",
+      "requirements": [
+        "FR-01"
+      ],
+      "given": "日期為 6 月 18 日且 R2 空閒。",
+      "when": "依序填 08:45–09:15、09:00–09:15、21:30–22:00。",
+      "then": "僅最後一組有效，前兩組不得進入確認頁。",
+      "api": "API-02",
+      "error": "TIME_INVALID"
+    },
+    {
+      "id": "AC-02",
+      "requirements": [
+        "FR-02"
+      ],
+      "given": "R2 已訂 10:00–11:00。",
+      "when": "暫留 09:30–10:00。",
+      "then": "通過，原訂位不變。",
+      "api": "API-02"
+    },
+    {
+      "id": "AC-03",
+      "requirements": [
+        "FR-02"
+      ],
+      "given": "R2 已訂 10:00–11:00。",
+      "when": "暫留 11:00–11:30。",
+      "then": "通過，兩場可以交接。",
+      "api": "API-02"
+    },
+    {
+      "id": "AC-04",
+      "requirements": [
+        "FR-02",
+        "FR-04"
+      ],
+      "given": "R2 已訂 10:00–11:00。",
+      "when": "分別試 09:45–10:15、10:00–11:00、09:30–11:30。",
+      "then": "三次都收到衝突，時間軸重讀，保留輸入。",
+      "api": "API-02",
+      "error": "TIME_TAKEN"
+    },
+    {
+      "id": "AC-05",
+      "requirements": [
+        "FR-03"
+      ],
+      "given": "R1 已有 10:00–11:00，R2 同時段空閒。",
+      "when": "從 R1 切到 R2。",
+      "then": "R2 未顯示 R1 的占用，原時段仍可選。",
+      "api": "API-01"
+    },
+    {
+      "id": "AC-06",
+      "requirements": [
+        "FR-04"
+      ],
+      "given": "兩名使用者同時看到 11:00–11:30 可選。",
+      "when": "並行送出 50 次成對暫留，每輪用全新空間。",
+      "then": "每輪只有一筆成功，另一筆沒有暫留號。",
+      "api": "API-02",
+      "error": "TIME_TAKEN",
+      "quality": {
+        "metric": "並行占用",
+        "procedure": "每輪以兩個帳號同時提交相同區間，檢查預約簿。",
+        "target": "50 輪中雙重成功為 0。"
+      }
+    },
+    {
+      "id": "AC-07",
+      "requirements": [
+        "FR-05",
+        "FR-06"
+      ],
+      "given": "在 09:00:00 取得有效暫留。",
+      "when": "09:01:29 確認。",
+      "then": "建立一筆訂位，釋放原暫留狀態。",
+      "api": "API-03"
+    },
+    {
+      "id": "AC-08",
+      "requirements": [
+        "FR-05",
+        "FR-08"
+      ],
+      "given": "暫留於 09:01:30 到期。",
+      "when": "09:01:30 確認。",
+      "then": "收到 410，返回時間軸後保留 11:00 的選擇。",
+      "api": "API-03",
+      "error": "HOLD_EXPIRED"
+    },
+    {
+      "id": "AC-09",
+      "requirements": [
+        "FR-06",
+        "FR-07"
+      ],
+      "given": "B52 已成立，但回應中斷。",
+      "when": "用相同鍵再次確認。",
+      "then": "仍顯示 B52、R2、6 月 18 日及 11:00–11:30，不再占用。",
+      "api": "API-03"
+    },
+    {
+      "id": "AC-10",
+      "requirements": [
+        "FR-01",
+        "FR-02"
+      ],
+      "given": "固定既有 10:00–11:00 的占用。",
+      "when": "逐列代入情境大綱的六組相鄰、重疊與包含案例。",
+      "then": "兩組可訂，四組衝突，邊界差異全部可重現。",
+      "api": "API-02",
+      "quality": {
+        "metric": "區間正確性",
+        "procedure": "固定時鐘與同一空間，逐列隔離資料。",
+        "target": "6 組預期皆相符。"
+      }
+    }
+  ],
+  "changes": [
+    {
+      "version": "0.1.0",
+      "note": "首份審閱稿。保留待決議的範圍與量測條件，所有驗收項目待執行。"
+    }
+  ],
+  "writing": [
+    {
+      "id": "BDD-01",
+      "type": "examples",
+      "title": "六組時間邊界",
+      "intent": "同一間 R2 只存在一筆 10:00 至 11:00 的占用。每列都從這個前提重新開始，不沿用上一列的暫留。",
+      "refs": [
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-10"
+      ],
+      "given": "R2 在 10:00 至 11:00 已被預約",
+      "when": "嘗試暫留 <start> 至 <end>",
+      "then": "服務應回覆 <outcome>，原預約保持不變",
+      "columns": [
+        "start",
+        "end",
+        "outcome"
+      ],
+      "examples": [
+        {
+          "refs": [
+            "AC-02"
+          ],
+          "values": [
+            "09:30",
+            "10:00",
+            "201"
+          ]
+        },
+        {
+          "refs": [
+            "AC-03"
+          ],
+          "values": [
+            "11:00",
+            "11:30",
+            "201"
+          ]
+        },
+        {
+          "refs": [
+            "AC-04"
+          ],
+          "values": [
+            "09:45",
+            "10:15",
+            "409 TIME_TAKEN"
+          ]
+        },
+        {
+          "refs": [
+            "AC-04"
+          ],
+          "values": [
+            "10:00",
+            "11:00",
+            "409 TIME_TAKEN"
+          ]
+        },
+        {
+          "refs": [
+            "AC-04"
+          ],
+          "values": [
+            "09:30",
+            "11:30",
+            "409 TIME_TAKEN"
+          ]
+        },
+        {
+          "refs": [
+            "AC-10"
+          ],
+          "values": [
+            "10:15",
+            "10:45",
+            "409 TIME_TAKEN"
+          ]
+        }
+      ]
+    }
+  ]
+}

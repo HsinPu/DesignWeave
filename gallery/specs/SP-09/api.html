@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light" data-layout="SP-09">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>杉市 · 折扣併用判定 · API 對照</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>杉市 · 折扣併用判定</strong><small>v0.1.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="3"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1"><span class="num">05</span>操作流程</a><a href="api.html" data-size="3" aria-current="page"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="10"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="1"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-09">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-09</span><span class="crumb">杉市 · 折扣併用判定</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:DT-01" title="折扣資格與比價規則">決策表</a><a class="fast-link" href="workflows.html#FL-01-process">流程圖 ↗</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>API 對照</h1><p class="lead">請求與回應皆為文件範例。本頁離線運作，所有操作均不連線至服務。</p></header>
+<section data-operations id="_operations">
+    <div class="op-top"><h2>端點索引 <span class="mono">3</span></h2><button type="button" data-oas="cedar">匯出 OpenAPI 3.1 ↓</button>
+    <script type="application/json" data-openapi>{"openapi":"3.1.1","info":{"title":"杉市 · 折扣併用判定","version":"0.1.0","description":"顧客有會員價與折價券。試算要說明為何採用某個價格，結帳前若資格改變，保留購物車並重新取得同意。"},"paths":{"/carts/{cartId}/quotes":{"post":{"operationId":"API-01","summary":"試算唯一折扣","description":"本人購物車，讀取有效優惠。\n\n重算產生新報價，不占用券。棄置晚到的舊版結果。","parameters":[{"name":"cartId","in":"path","required":true,"description":"當前購物車。","schema":{"type":"string","description":"當前購物車。"},"example":"C5"}],"security":[{"bearerAuth":[]}],"responses":{"201":{"description":"試算唯一折扣","content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["quoteId","rule","discountTwd","dueTwd","expiresAt"],"properties":{"quoteId":{"type":"string","description":"本次報價。"},"rule":{"type":"string","description":"命中的條件列。"},"discountTwd":{"type":"integer","description":"唯一折抵整元。","minimum":0},"dueTwd":{"type":"integer","description":"包含運費。","minimum":0},"expiresAt":{"type":"string","description":"回到頁面必須核對期限。"}}},"example":{"quoteId":"Q40","rule":"R05","discountTwd":120,"dueTwd":940,"expiresAt":"2026-06-18T04:02:00Z"}}}},"404":{"description":"CART_UNKNOWN · 購物車不屬於目前使用者","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":404},"code":{"type":"string","enum":["CART_UNKNOWN"]},"detail":{"type":"string"}}},"examples":{"CART_UNKNOWN":{"summary":"購物車不屬於目前使用者","description":"清除舊金額並回到本人清單。","value":{"type":"urn:designweave:problem:cart-unknown","title":"購物車不屬於目前使用者","status":404,"code":"CART_UNKNOWN","detail":"清除舊金額並回到本人清單。"}}}}}},"409":{"description":"CART_MOVED · 報價時商品版次已變","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":409},"code":{"type":"string","enum":["CART_MOVED"]},"detail":{"type":"string"}}},"examples":{"CART_MOVED":{"summary":"報價時商品版次已變","description":"重新載入購物車再詢價。","value":{"type":"urn:designweave:problem:cart-moved","title":"報價時商品版次已變","status":409,"code":"CART_MOVED","detail":"重新載入購物車再詢價。"}}}}}},"422":{"description":"EMPTY_CART · 未包含任何商品","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":422},"code":{"type":"string","enum":["EMPTY_CART"]},"detail":{"type":"string"}}},"examples":{"EMPTY_CART":{"summary":"未包含任何商品","description":"顯示選購入口，不產生報價。","value":{"type":"urn:designweave:problem:empty-cart","title":"未包含任何商品","status":422,"code":"EMPTY_CART","detail":"顯示選購入口，不產生報價。"}}}}}}},"x-requirements":["FR-01","FR-02","FR-03","FR-04","FR-05","FR-06"],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["cartVersion"],"properties":{"cartVersion":{"type":"integer","description":"畫面快照版次。","minimum":1},"voucherRef":{"type":"string","description":"本人券夾內的引用。"}}},"example":{"cartVersion":4,"voucherRef":"V7"}}}}}},"/quotes/{quoteId}/redemptions":{"post":{"operationId":"API-02","summary":"確認並兌換","description":"原報價擁有者。\n\n先查同鍵結果，再檢查期限。使用新報價必須換鍵。","parameters":[{"name":"quoteId","in":"path","required":true,"description":"顧客最後確認的報價。","schema":{"type":"string","description":"顧客最後確認的報價。"},"example":"Q40"},{"name":"Idempotency-Key","in":"header","required":true,"description":"同一個操作與相同內容沿用原鍵，更動資料後換新鍵。","schema":{"type":"string","description":"同一個操作與相同內容沿用原鍵，更動資料後換新鍵。"},"example":"redeem-q40"}],"security":[{"bearerAuth":[]}],"responses":{"201":{"description":"確認並兌換","content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["receiptId","dueTwd"],"properties":{"receiptId":{"type":"string","description":"兌換收據號。"},"dueTwd":{"type":"integer","description":"確認時的應付金額。","minimum":0}}},"example":{"receiptId":"R81","dueTwd":940}}}},"409":{"description":"CART_MOVED · 核對前商品已改變\nVOUCHER_USED · 另一筆已使用這張券\nKEY_REUSED · 同鍵攜帶不同內容","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":409},"code":{"type":"string","enum":["CART_MOVED","VOUCHER_USED","KEY_REUSED"]},"detail":{"type":"string"}}},"examples":{"CART_MOVED":{"summary":"核對前商品已改變","description":"提示差額，回到核對。","value":{"type":"urn:designweave:problem:cart-moved","title":"核對前商品已改變","status":409,"code":"CART_MOVED","detail":"提示差額，回到核對。"}},"VOUCHER_USED":{"summary":"另一筆已使用這張券","description":"取消選券並重新試算。","value":{"type":"urn:designweave:problem:voucher-used","title":"另一筆已使用這張券","status":409,"code":"VOUCHER_USED","detail":"取消選券並重新試算。"}},"KEY_REUSED":{"summary":"同鍵攜帶不同內容","description":"查回原收據後再決定是否另建。","value":{"type":"urn:designweave:problem:key-reused","title":"同鍵攜帶不同內容","status":409,"code":"KEY_REUSED","detail":"查回原收據後再決定是否另建。"}}}}}},"410":{"description":"QUOTE_EXPIRED · 已達報價截止","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":410},"code":{"type":"string","enum":["QUOTE_EXPIRED"]},"detail":{"type":"string"}}},"examples":{"QUOTE_EXPIRED":{"summary":"已達報價截止","description":"重新試算，不能自動確認。","value":{"type":"urn:designweave:problem:quote-expired","title":"已達報價截止","status":410,"code":"QUOTE_EXPIRED","detail":"重新試算，不能自動確認。"}}}}}}},"x-requirements":["FR-05","FR-06","FR-07"],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["cartVersion"],"properties":{"cartVersion":{"type":"integer","description":"同意的快照。","minimum":1}}},"example":{"cartVersion":4}}}}}},"/redemptions/{receiptId}":{"get":{"operationId":"API-03","summary":"讀取原收據","description":"本人或有權查單的客服。\n\n讀取同一號碼不重新計價。","parameters":[{"name":"receiptId","in":"path","required":true,"description":"帳本內的唯一代號。","schema":{"type":"string","description":"帳本內的唯一代號。"},"example":"R81"}],"security":[{"bearerAuth":[]}],"responses":{"200":{"description":"讀取原收據","content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["quoteId","rule","policyVersion","discountTwd","dueTwd"],"properties":{"quoteId":{"type":"string","description":"原報價。"},"rule":{"type":"string","description":"當時規則列。"},"policyVersion":{"type":"integer","description":"規則版次。","minimum":1},"discountTwd":{"type":"integer","description":"已折金額。","minimum":0},"dueTwd":{"type":"integer","description":"當時的應付金額。","minimum":0}}},"example":{"quoteId":"Q40","rule":"R05","policyVersion":3,"discountTwd":120,"dueTwd":940}}}},"404":{"description":"RECEIPT_UNKNOWN · 號碼不存在或不可讀","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":404},"code":{"type":"string","enum":["RECEIPT_UNKNOWN"]},"detail":{"type":"string"}}},"examples":{"RECEIPT_UNKNOWN":{"summary":"號碼不存在或不可讀","description":"不保留上一次的收據資料。","value":{"type":"urn:designweave:problem:receipt-unknown","title":"號碼不存在或不可讀","status":404,"code":"RECEIPT_UNKNOWN","detail":"不保留上一次的收據資料。"}}}}}},"503":{"description":"LEDGER_BUSY · 帳本暫時無回應","content":{"application/problem+json":{"schema":{"type":"object","required":["type","title","status","code","detail"],"properties":{"type":{"type":"string","format":"uri"},"title":{"type":"string"},"status":{"type":"integer","const":503},"code":{"type":"string","enum":["LEDGER_BUSY"]},"detail":{"type":"string"}}},"examples":{"LEDGER_BUSY":{"summary":"帳本暫時無回應","description":"保留收據號，提供重讀。","value":{"type":"urn:designweave:problem:ledger-busy","title":"帳本暫時無回應","status":503,"code":"LEDGER_BUSY","detail":"保留收據號，提供重讀。"}}}}}}},"x-requirements":["FR-07","FR-08"]}}},"components":{"securitySchemes":{"bearerAuth":{"type":"http","scheme":"bearer"}}}}</script></div>
+    <nav aria-label="API 端點"><a href="#API-01"><span class="tag POST">POST</span><code>/carts/{cartId}/quotes</code><span>試算唯一折扣</span></a><a href="#API-02"><span class="tag POST">POST</span><code>/quotes/{quoteId}/redemptions</code><span>確認並兌換</span></a><a href="#API-03"><span class="tag GET">GET</span><code>/redemptions/{receiptId}</code><span>讀取原收據</span></a></nav><details class="op-notes"><summary>共用格式與例外欄位</summary>
+    <dl class="facts">
+      <dt>編碼</dt><dd>範例使用相對路徑。查詢值以 UTF-8 編碼，JSON 鍵名區分大小寫。選填欄位可省略，只有標示可為 null 的欄位能傳入 null。</dd>
+      <dt>成功</dt><dd>以 HTTP 狀態與 application/json 本文為準。物件陣列只示範其中一筆，實際筆數依該欄規則。</dd>
+      <dt>失敗</dt><dd>application/problem+json 的 type 是問題類型 URI，title 摘要原因，status 對應 HTTP 狀態，detail 提供本次處置指引。程式以 code 判斷分支，不解析提示文字。</dd>
+      <dt>傳輸中斷</dt><dd>未收到回應時，寫入結果仍待確認。依該端點的重送規則處理，不把斷線解讀為交易失敗。</dd>
+    </dl></details></section>
+    <article class="panel api" id="API-01">
+      <div class="endpoint"><span class="id">API-01</span><h2>試算唯一折扣</h2><span class="tag POST">POST</span><code>/carts/{cartId}/quotes</code></div>
+      <div class="op-policy"><strong>Bearer</strong><span>本人購物車，讀取有效優惠。</span><strong>重送</strong><span>重算產生新報價，不占用券。棄置晚到的舊版結果。</span></div>
+    <div class="op-split"><div class="op-tables"><table class="fields"><caption>請求參數</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>cartId</code><small>path</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>當前購物車。</td></tr><tr class="api-field"><th scope="row"><code>cartVersion</code><small>body</small></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>畫面快照版次。<code class="constraints">≥ 1</code></td></tr><tr class="api-field"><th scope="row"><code>voucherRef</code><small>body</small></th>
+      <td><code>string</code><small>選填</small></td>
+      <td>本人券夾內的引用。</td></tr></tbody></table>
+    <table class="fields"><caption>成功回應　201 · application/json</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>quoteId</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>本次報價。</td></tr><tr class="api-field"><th scope="row"><code>rule</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>命中的條件列。</td></tr><tr class="api-field"><th scope="row"><code>discountTwd</code></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>唯一折抵整元。<code class="constraints">≥ 0</code></td></tr><tr class="api-field"><th scope="row"><code>dueTwd</code></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>包含運費。<code class="constraints">≥ 0</code></td></tr><tr class="api-field"><th scope="row"><code>expiresAt</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>回到頁面必須核對期限。</td></tr></tbody></table></div><div class="samples">
+    <div class="sample"><div class="sample-top"><b>請求範例</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">POST</span> /carts/C5/quotes
+<span class="code-key">Accept:</span> application/json, application/problem+json
+<span class="code-key">Authorization:</span> Bearer &lt;token&gt;
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;cartVersion&quot;</span>: <span class="code-number">4</span>,
+  <span class="code-key">&quot;voucherRef&quot;</span>: &quot;V7&quot;
+}</code></pre></div>
+    <label class="response-picker">回應範例<select data-response><option>201 · 成功</option><option>404 · CART_UNKNOWN</option><option>409 · CART_MOVED</option><option>422 · EMPTY_CART</option></select></label>
+    <div data-variant="0"><div class="sample"><div class="sample-top"><b>201 · 成功</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">201</span>
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;quoteId&quot;</span>: &quot;Q40&quot;,
+  <span class="code-key">&quot;rule&quot;</span>: &quot;R05&quot;,
+  <span class="code-key">&quot;discountTwd&quot;</span>: <span class="code-number">120</span>,
+  <span class="code-key">&quot;dueTwd&quot;</span>: <span class="code-number">940</span>,
+  <span class="code-key">&quot;expiresAt&quot;</span>: &quot;2026-06-18T04:02:00Z&quot;
+}</code></pre></div>
+      </div><div data-variant="1" id="API-01-CART_UNKNOWN" hidden><div class="sample"><div class="sample-top"><b>404 · CART_UNKNOWN</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">404</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:cart-unknown&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;購物車不屬於目前使用者&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">404</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;CART_UNKNOWN&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;清除舊金額並回到本人清單。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>購物車不屬於目前使用者</b>　清除舊金額並回到本人清單。</p></div><div data-variant="2" id="API-01-CART_MOVED" hidden><div class="sample"><div class="sample-top"><b>409 · CART_MOVED</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">409</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:cart-moved&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;報價時商品版次已變&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">409</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;CART_MOVED&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;重新載入購物車再詢價。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>報價時商品版次已變</b>　重新載入購物車再詢價。</p></div><div data-variant="3" id="API-01-EMPTY_CART" hidden><div class="sample"><div class="sample-top"><b>422 · EMPTY_CART</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">422</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:empty-cart&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;未包含任何商品&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">422</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;EMPTY_CART&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;顯示選購入口，不產生報價。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>未包含任何商品</b>　顯示選購入口，不產生報價。</p></div>
+    <span class="meta" role="status" data-copy-status></span>
+  </div></div>
+    <table class="failures"><caption>例外處理　·　application/problem+json</caption>
+    <thead><tr><th scope="col">狀態與代碼</th><th scope="col">觸發條件</th><th scope="col">介面處置與恢復</th></tr></thead>
+    <tbody><tr><th scope="row"><button type="button" data-error="1" aria-label="查看 404 CART_UNKNOWN 回應">404</button>
+    <code>CART_UNKNOWN</code></th><td>購物車不屬於目前使用者</td><td>清除舊金額並回到本人清單。
+      </td></tr><tr><th scope="row"><button type="button" data-error="2" aria-label="查看 409 CART_MOVED 回應">409</button>
+    <code>CART_MOVED</code></th><td>報價時商品版次已變</td><td>重新載入購物車再詢價。
+      </td></tr><tr><th scope="row"><button type="button" data-error="3" aria-label="查看 422 EMPTY_CART 回應">422</button>
+    <code>EMPTY_CART</code></th><td>未包含任何商品</td><td>顯示選購入口，不產生報價。
+      </td></tr></tbody></table>
+    <div class="chips op-links"><b>對應需求</b><a class="id" href="requirements.html#FR-01">FR-01</a> <a class="id" href="requirements.html#FR-02">FR-02</a> <a class="id" href="requirements.html#FR-03">FR-03</a> <a class="id" href="requirements.html#FR-04">FR-04</a> <a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="requirements.html#FR-06">FR-06</a>
+      <b>驗收</b><a class="id" href="acceptance.html#AC-01">AC-01</a><a class="id" href="acceptance.html#AC-02">AC-02</a><a class="id" href="acceptance.html#AC-03">AC-03</a><a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-05">AC-05</a><a class="id" href="acceptance.html#AC-10">AC-10</a><a href="#_operations">回端點索引 ↑</a></div><div class="process-links"><strong>流程圖</strong><a href="workflows.html#FL-01-node-P01">P01 核對購物車</a><a href="workflows.html#FL-01-node-P02">P02 決定唯一折扣</a><a href="workflows.html#FL-01-node-P03">P03 同意金額？</a></div></article><article class="panel api" id="API-02">
+      <div class="endpoint"><span class="id">API-02</span><h2>確認並兌換</h2><span class="tag POST">POST</span><code>/quotes/{quoteId}/redemptions</code></div>
+      <div class="op-policy"><strong>Bearer</strong><span>原報價擁有者。</span><strong>重送</strong><span>先查同鍵結果，再檢查期限。使用新報價必須換鍵。</span></div>
+    <div class="op-split"><div class="op-tables"><table class="fields"><caption>請求參數</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>quoteId</code><small>path</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>顧客最後確認的報價。</td></tr><tr class="api-field"><th scope="row"><code>Idempotency-Key</code><small>header</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>同一個操作與相同內容沿用原鍵，更動資料後換新鍵。</td></tr><tr class="api-field"><th scope="row"><code>cartVersion</code><small>body</small></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>同意的快照。<code class="constraints">≥ 1</code></td></tr></tbody></table>
+    <table class="fields"><caption>成功回應　201 · application/json</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>receiptId</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>兌換收據號。</td></tr><tr class="api-field"><th scope="row"><code>dueTwd</code></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>確認時的應付金額。<code class="constraints">≥ 0</code></td></tr></tbody></table></div><div class="samples">
+    <div class="sample"><div class="sample-top"><b>請求範例</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">POST</span> /quotes/Q40/redemptions
+<span class="code-key">Accept:</span> application/json, application/problem+json
+<span class="code-key">Authorization:</span> Bearer &lt;token&gt;
+<span class="code-key">Idempotency-Key:</span> redeem-q40
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;cartVersion&quot;</span>: <span class="code-number">4</span>
+}</code></pre></div>
+    <label class="response-picker">回應範例<select data-response><option>201 · 成功</option><option>410 · QUOTE_EXPIRED</option><option>409 · CART_MOVED</option><option>409 · VOUCHER_USED</option><option>409 · KEY_REUSED</option></select></label>
+    <div data-variant="0"><div class="sample"><div class="sample-top"><b>201 · 成功</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">201</span>
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;receiptId&quot;</span>: &quot;R81&quot;,
+  <span class="code-key">&quot;dueTwd&quot;</span>: <span class="code-number">940</span>
+}</code></pre></div>
+      </div><div data-variant="1" id="API-02-QUOTE_EXPIRED" hidden><div class="sample"><div class="sample-top"><b>410 · QUOTE_EXPIRED</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">410</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:quote-expired&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;已達報價截止&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">410</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;QUOTE_EXPIRED&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;重新試算，不能自動確認。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>已達報價截止</b>　重新試算，不能自動確認。</p></div><div data-variant="2" id="API-02-CART_MOVED" hidden><div class="sample"><div class="sample-top"><b>409 · CART_MOVED</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">409</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:cart-moved&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;核對前商品已改變&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">409</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;CART_MOVED&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;提示差額，回到核對。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>核對前商品已改變</b>　提示差額，回到核對。</p></div><div data-variant="3" id="API-02-VOUCHER_USED" hidden><div class="sample"><div class="sample-top"><b>409 · VOUCHER_USED</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">409</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:voucher-used&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;另一筆已使用這張券&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">409</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;VOUCHER_USED&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;取消選券並重新試算。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>另一筆已使用這張券</b>　取消選券並重新試算。</p></div><div data-variant="4" id="API-02-KEY_REUSED" hidden><div class="sample"><div class="sample-top"><b>409 · KEY_REUSED</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">409</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:key-reused&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;同鍵攜帶不同內容&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">409</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;KEY_REUSED&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;查回原收據後再決定是否另建。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>同鍵攜帶不同內容</b>　查回原收據後再決定是否另建。</p></div>
+    <span class="meta" role="status" data-copy-status></span>
+  </div></div>
+    <table class="failures"><caption>例外處理　·　application/problem+json</caption>
+    <thead><tr><th scope="col">狀態與代碼</th><th scope="col">觸發條件</th><th scope="col">介面處置與恢復</th></tr></thead>
+    <tbody><tr><th scope="row"><button type="button" data-error="1" aria-label="查看 410 QUOTE_EXPIRED 回應">410</button>
+    <code>QUOTE_EXPIRED</code></th><td>已達報價截止</td><td>重新試算，不能自動確認。
+      <a class="id" href="acceptance.html#AC-06">AC-06</a></td></tr><tr><th scope="row"><button type="button" data-error="2" aria-label="查看 409 CART_MOVED 回應">409</button>
+    <code>CART_MOVED</code></th><td>核對前商品已改變</td><td>提示差額，回到核對。
+      <a class="id" href="acceptance.html#AC-07">AC-07</a></td></tr><tr><th scope="row"><button type="button" data-error="3" aria-label="查看 409 VOUCHER_USED 回應">409</button>
+    <code>VOUCHER_USED</code></th><td>另一筆已使用這張券</td><td>取消選券並重新試算。
+      <a class="id" href="acceptance.html#AC-08">AC-08</a></td></tr><tr><th scope="row"><button type="button" data-error="4" aria-label="查看 409 KEY_REUSED 回應">409</button>
+    <code>KEY_REUSED</code></th><td>同鍵攜帶不同內容</td><td>查回原收據後再決定是否另建。
+      </td></tr></tbody></table>
+    <div class="chips op-links"><b>對應需求</b><a class="id" href="requirements.html#FR-05">FR-05</a> <a class="id" href="requirements.html#FR-06">FR-06</a> <a class="id" href="requirements.html#FR-07">FR-07</a>
+      <b>驗收</b><a class="id" href="acceptance.html#AC-06">AC-06</a><a class="id" href="acceptance.html#AC-07">AC-07</a><a class="id" href="acceptance.html#AC-08">AC-08</a><a href="#_operations">回端點索引 ↑</a></div><div class="process-links"><strong>流程圖</strong><a href="workflows.html#FL-01-node-P03">P03 同意金額？</a><a href="workflows.html#FL-01-node-B03">B03 調整品項</a><a href="workflows.html#FL-01-node-P04">P04 報價有效？</a><a href="workflows.html#FL-01-node-B04">B04 重新比價</a><a href="workflows.html#FL-01-node-P05">P05 券可兌換？</a><a href="workflows.html#FL-01-node-B05">B05 取消舊券</a><a href="workflows.html#FL-01-node-P06">P06 寫入兌換</a></div></article><article class="panel api" id="API-03">
+      <div class="endpoint"><span class="id">API-03</span><h2>讀取原收據</h2><span class="tag GET">GET</span><code>/redemptions/{receiptId}</code></div>
+      <div class="op-policy"><strong>Bearer</strong><span>本人或有權查單的客服。</span><strong>重送</strong><span>讀取同一號碼不重新計價。</span></div>
+    <div class="op-split"><div class="op-tables"><table class="fields"><caption>請求參數</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>receiptId</code><small>path</small></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>帳本內的唯一代號。</td></tr></tbody></table>
+    <table class="fields"><caption>成功回應　200 · application/json</caption><thead><tr>
+    <th scope="col">欄位</th><th scope="col">型別</th><th scope="col">規則與限制</th>
+    </tr></thead><tbody><tr class="api-field"><th scope="row"><code>quoteId</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>原報價。</td></tr><tr class="api-field"><th scope="row"><code>rule</code></th>
+      <td><code>string</code><small>必要</small></td>
+      <td>當時規則列。</td></tr><tr class="api-field"><th scope="row"><code>policyVersion</code></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>規則版次。<code class="constraints">≥ 1</code></td></tr><tr class="api-field"><th scope="row"><code>discountTwd</code></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>已折金額。<code class="constraints">≥ 0</code></td></tr><tr class="api-field"><th scope="row"><code>dueTwd</code></th>
+      <td><code>integer</code><small>必要</small></td>
+      <td>當時的應付金額。<code class="constraints">≥ 0</code></td></tr></tbody></table></div><div class="samples">
+    <div class="sample"><div class="sample-top"><b>請求範例</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">GET</span> /redemptions/R81
+<span class="code-key">Accept:</span> application/json, application/problem+json
+<span class="code-key">Authorization:</span> Bearer &lt;token&gt;</code></pre></div>
+    <label class="response-picker">回應範例<select data-response><option>200 · 成功</option><option>404 · RECEIPT_UNKNOWN</option><option>503 · LEDGER_BUSY</option></select></label>
+    <div data-variant="0"><div class="sample"><div class="sample-top"><b>200 · 成功</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">200</span>
+<span class="code-key">Content-Type:</span> application/json
+
+{
+  <span class="code-key">&quot;quoteId&quot;</span>: &quot;Q40&quot;,
+  <span class="code-key">&quot;rule&quot;</span>: &quot;R05&quot;,
+  <span class="code-key">&quot;policyVersion&quot;</span>: <span class="code-number">3</span>,
+  <span class="code-key">&quot;discountTwd&quot;</span>: <span class="code-number">120</span>,
+  <span class="code-key">&quot;dueTwd&quot;</span>: <span class="code-number">940</span>
+}</code></pre></div>
+      </div><div data-variant="1" id="API-03-RECEIPT_UNKNOWN" hidden><div class="sample"><div class="sample-top"><b>404 · RECEIPT_UNKNOWN</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">404</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:receipt-unknown&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;號碼不存在或不可讀&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">404</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;RECEIPT_UNKNOWN&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;不保留上一次的收據資料。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>號碼不存在或不可讀</b>　不保留上一次的收據資料。</p></div><div data-variant="2" id="API-03-LEDGER_BUSY" hidden><div class="sample"><div class="sample-top"><b>503 · LEDGER_BUSY</b><button type="button" data-copy>複製</button></div><pre><code><span class="code-key">503</span>
+<span class="code-key">Content-Type:</span> application/problem+json
+
+{
+  <span class="code-key">&quot;type&quot;</span>: &quot;urn:designweave:problem:ledger-busy&quot;,
+  <span class="code-key">&quot;title&quot;</span>: &quot;帳本暫時無回應&quot;,
+  <span class="code-key">&quot;status&quot;</span>: <span class="code-number">503</span>,
+  <span class="code-key">&quot;code&quot;</span>: &quot;LEDGER_BUSY&quot;,
+  <span class="code-key">&quot;detail&quot;</span>: &quot;保留收據號，提供重讀。&quot;
+}</code></pre></div>
+      <p class="example-note"><b>帳本暫時無回應</b>　保留收據號，提供重讀。</p></div>
+    <span class="meta" role="status" data-copy-status></span>
+  </div></div>
+    <table class="failures"><caption>例外處理　·　application/problem+json</caption>
+    <thead><tr><th scope="col">狀態與代碼</th><th scope="col">觸發條件</th><th scope="col">介面處置與恢復</th></tr></thead>
+    <tbody><tr><th scope="row"><button type="button" data-error="1" aria-label="查看 404 RECEIPT_UNKNOWN 回應">404</button>
+    <code>RECEIPT_UNKNOWN</code></th><td>號碼不存在或不可讀</td><td>不保留上一次的收據資料。
+      </td></tr><tr><th scope="row"><button type="button" data-error="2" aria-label="查看 503 LEDGER_BUSY 回應">503</button>
+    <code>LEDGER_BUSY</code></th><td>帳本暫時無回應</td><td>保留收據號，提供重讀。
+      </td></tr></tbody></table>
+    <div class="chips op-links"><b>對應需求</b><a class="id" href="requirements.html#FR-07">FR-07</a> <a class="id" href="requirements.html#FR-08">FR-08</a>
+      <b>驗收</b><a class="id" href="acceptance.html#AC-09">AC-09</a><a href="#_operations">回端點索引 ↑</a></div><div class="process-links"><strong>流程圖</strong><a href="workflows.html#FL-01-node-P04">P04 報價有效？</a><a href="workflows.html#FL-01-node-P06">P06 寫入兌換</a><a href="workflows.html#FL-01-node-P07">P07 查看收據</a></div></article>
+<footer class="tail row"><span class="meta">購物車產品組　·　杉市 · 折扣併用判定　v0.1.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

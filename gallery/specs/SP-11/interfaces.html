@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light" data-layout="SP-11">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>底稿 · 離線筆記同步 · 畫面規格</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>底稿 · 離線筆記同步</strong><small>v0.1.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="3"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2" aria-current="page"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1"><span class="num">05</span>操作流程</a><a href="api.html" data-size="3"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="10"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="1"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-11">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-11</span><span class="crumb">底稿 · 離線筆記同步</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:ADR-01" title="以段落版本比對保留並行編輯">架構決策</a><a class="fast-link" href="workflows.html#FL-01-process">流程圖 ↗</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>畫面規格</h1><p class="lead">點選畫面區域查看規則與驗收條件，選「全部規則」可還原清單。</p></header>
+<article class="panel layout" data-prototype id="UI-01">
+      <div class="row"><div class="inline"><span class="id">UI-01</span><h2>段落編輯器</h2></div>
+      <button class="no-print" type="button" data-all>全部規則</button></div>
+      <p>D7 文件第 3 段，區分儲存在裝置及寫入共享文件。</p>
+      <div class="pair"><div class="mockup"><div class="window"><i></i><i></i><i></i><span>區域示意 · 01</span></div>
+      <div class="targets"><button type="button" data-pick="UI-01-1" aria-pressed="false"><span class="spot">01</span><span class="part">草稿標籤<small>保存後才提示</small></span></button><button type="button" data-pick="UI-01-2" aria-pressed="false"><span class="spot">02</span><span class="part">同步佇列<small>佇列次序</small></span></button><button type="button" data-pick="UI-01-3" aria-pressed="false"><span class="spot">03</span><span class="part">服務版本<small>重連核對</small></span></button><button type="button" data-pick="UI-01-4" aria-pressed="false"><span class="spot">04</span><span class="part">帳號切換<small>隔離帳號</small></span></button></div>
+      </div>
+      <div class="notes" aria-live="polite"><div class="callout" data-for="UI-01-1"><span class="zone">01</span><a class="id" href="requirements.html#FR-01">FR-01</a><h3>保存後才提示</h3><p>本機內容和待送操作都寫入後才顯示「已存於這部裝置」。空間不足時保留畫面內容並警告。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-01">AC-01</a><a class="id" href="acceptance.html#AC-02">AC-02</a></div>
+      <div class="inspection"><p class="basis">關閉頁面可能遺失尚未持久化的變更。</p>
+      <div><a class="id" href="acceptance.html#AC-01">AC-01</a><strong>編輯後關閉再開啟 D7。</strong>
+        <p>斷線時本機仍有可用空間。</p><p>原字串仍在，僅標示已存於裝置。同步佇列有一筆。</p></div><div><a class="id" href="acceptance.html#AC-02">AC-02</a><strong>輸入「碼頭」後儲存。</strong>
+        <p>故意令本機寫入失敗。</p><p>文字仍在編輯器，可另行複製，沒有持久化成功提示。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M-01">M-01</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:ADR-01">架構決策</a>
+    <a class="id" href="acceptance.html#AC-01">AC-01</a><a class="id" href="acceptance.html#AC-02">AC-02</a></div></div></div><div class="callout" data-for="UI-01-2"><span class="zone">02</span><a class="id" href="requirements.html#FR-02">FR-02</a><h3>佇列次序</h3><p>同一段已送出的內容保持不變，新編輯另存一筆。其他段可以單獨完成。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-03">AC-03</a></div>
+      <div class="inspection"><p class="basis">舊回應不應清除尚未送出的新字。</p>
+      <div><a class="id" href="acceptance.html#AC-03">AC-03</a><strong>K1 成功回覆。</strong>
+        <p>先送 K1，等待時再輸入五個字形成 K2。</p><p>保留 K2 和新增文字，畫面仍顯示一筆待同步。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M-01">M-01</a>
+    <a class="id" href="index.html#doc:ADR-01">架構決策</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-03">AC-03</a></div></div></div><div class="callout" data-for="UI-01-3"><span class="zone">03</span><a class="id" href="requirements.html#FR-03">FR-03</a><h3>重連核對</h3><p>連線恢復先取段落版次。相同才提交原草稿，不同則打開差異。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div>
+      <div class="inspection"><p class="basis">裝置時間不代表伺服器更新順序。</p>
+      <div><a class="id" href="acceptance.html#AC-04">AC-04</a><strong>恢復連線。</strong>
+        <p>草稿基準是 12，服務端現為 13。</p><p>顯示雙欄差異，寫入請求為零。</p></div><div><a class="id" href="acceptance.html#AC-10">AC-10</a><strong>在 100 組不同延遲下交錯提交。</strong>
+        <p>兩位作者以相同基準修改同段。</p><p>每組只有一筆直接提交，另一筆保留草稿且可開啟差異。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M-02">M-02</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:ADR-01">架構決策</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div></div></div><div class="callout" data-for="UI-01-4"><span class="zone">04</span><a class="id" href="requirements.html#FR-04">FR-04</a><h3>隔離帳號</h3><p>離開帳號立即隱藏草稿和待送數，下一個帳號不能讀取或送出原佇列。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-05">AC-05</a></div>
+      <div class="inspection"><p class="basis">共用裝置必須隔開兩位作者。</p>
+      <div><a class="id" href="acceptance.html#AC-05">AC-05</a><strong>切換至同機乙帳號。</strong>
+        <p>甲有一筆尚未送出的草稿。</p><p>乙看不到原文與計數，甲的操作不會以乙名義送出。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M-01">M-01</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-01">API-01</a>
+    <a class="id" href="acceptance.html#AC-05">AC-05</a></div></div></div><p data-none class="muted" hidden>尚無對應規則。</p></div></div></article><article class="panel layout" data-prototype id="UI-02">
+      <div class="row"><div class="inline"><span class="id">UI-02</span><h2>差異檢視</h2></div>
+      <button class="no-print" type="button" data-all>全部規則</button></div>
+      <p>並列本機和已發布版本，提供獨立的送出預覽。</p>
+      <div class="pair"><div class="mockup"><div class="window"><i></i><i></i><i></i><span>區域示意 · 02</span></div>
+      <div class="targets"><button type="button" data-pick="UI-02-1" aria-pressed="false"><span class="spot">01</span><span class="part">雙欄差異<small>禁止隱性覆寫</small></span></button><button type="button" data-pick="UI-02-2" aria-pressed="false"><span class="spot">02</span><span class="part">採用方式<small>作者明示採用</small></span></button><button type="button" data-pick="UI-02-3" aria-pressed="false"><span class="spot">03</span><span class="part">提交結果<small>確認版本才清除</small></span></button><button type="button" data-pick="UI-02-4" aria-pressed="false"><span class="spot">04</span><span class="part">歷次內容<small>依版次重讀</small></span></button></div>
+      </div>
+      <div class="notes" aria-live="polite"><div class="callout" data-for="UI-02-1"><span class="zone">01</span><a class="id" href="requirements.html#FR-05">FR-05</a><h3>禁止隱性覆寫</h3><p>版本衝突時並列本機文字與遠端文字，不自動挑選。保留基準版號。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-06">AC-06</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div>
+      <div class="inspection"><p class="basis">兩份都有使用價值，最後送達不等於正確。</p>
+      <div><a class="id" href="acceptance.html#AC-04">AC-04</a><strong>恢復連線。</strong>
+        <p>草稿基準是 12，服務端現為 13。</p><p>顯示雙欄差異，寫入請求為零。</p></div><div><a class="id" href="acceptance.html#AC-06">AC-06</a><strong>按發布。</strong>
+        <p>已讀第 13 版並撰好合併稿，送出前另一人更新至 14。</p><p>收到 409 並保留合併稿，差異右欄改為 14。</p></div><div><a class="id" href="acceptance.html#AC-10">AC-10</a><strong>在 100 組不同延遲下交錯提交。</strong>
+        <p>兩位作者以相同基準修改同段。</p><p>每組只有一筆直接提交，另一筆保留草稿且可開啟差異。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M-02">M-02</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:ADR-01">架構決策</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-02">API-02</a><a class="id" href="api.html#API-03">API-03</a>
+    <a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-06">AC-06</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div></div></div><div class="callout" data-for="UI-02-2"><span class="zone">02</span><a class="id" href="requirements.html#FR-06">FR-06</a><h3>作者明示採用</h3><p>選本機、採遠端或編輯合併稿。採遠端先確認捨棄，合併以最新基準及新鍵送出。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-06">AC-06</a><a class="id" href="acceptance.html#AC-07">AC-07</a></div>
+      <div class="inspection"><p class="basis">當事人應能預覽即將共享的內容。</p>
+      <div><a class="id" href="acceptance.html#AC-06">AC-06</a><strong>按發布。</strong>
+        <p>已讀第 13 版並撰好合併稿，送出前另一人更新至 14。</p><p>收到 409 並保留合併稿，差異右欄改為 14。</p></div><div><a class="id" href="acceptance.html#AC-07">AC-07</a><strong>以基準 13 和新鍵 K3 發布。</strong>
+        <p>右欄仍為 13，作者已確認合併結果。</p><p>回覆 14，只清除 K3。共享段落是預覽所列的合併文字。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M-02">M-02</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:ADR-01">架構決策</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-06">AC-06</a><a class="id" href="acceptance.html#AC-07">AC-07</a></div></div></div><div class="callout" data-for="UI-02-3"><span class="zone">03</span><a class="id" href="requirements.html#FR-07">FR-07</a><h3>確認版本才清除</h3><p>同鍵重放讀回原提交。只移除與回應鍵一致的待送項目。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-03">AC-03</a><a class="id" href="acceptance.html#AC-07">AC-07</a><a class="id" href="acceptance.html#AC-08">AC-08</a></div>
+      <div class="inspection"><p class="basis">逾時時服務可能已經提交。</p>
+      <div><a class="id" href="acceptance.html#AC-03">AC-03</a><strong>K1 成功回覆。</strong>
+        <p>先送 K1，等待時再輸入五個字形成 K2。</p><p>保留 K2 和新增文字，畫面仍顯示一筆待同步。</p></div><div><a class="id" href="acceptance.html#AC-07">AC-07</a><strong>以基準 13 和新鍵 K3 發布。</strong>
+        <p>右欄仍為 13，作者已確認合併結果。</p><p>回覆 14，只清除 K3。共享段落是預覽所列的合併文字。</p></div><div><a class="id" href="acceptance.html#AC-08">AC-08</a><strong>相同鍵重送五次。</strong>
+        <p>服務已寫入 K3，回覆尚未到達。</p><p>五次均讀到第 14 版，版本庫只有一次新增。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M-03">M-03</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:ADR-01">架構決策</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-03">AC-03</a><a class="id" href="acceptance.html#AC-07">AC-07</a><a class="id" href="acceptance.html#AC-08">AC-08</a></div></div></div><div class="callout" data-for="UI-02-4"><span class="zone">04</span><a class="id" href="requirements.html#FR-08">FR-08</a><h3>依版次重讀</h3><p>選舊版只開唯讀內容。無權或已撤銷時不顯示快取文字。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-09">AC-09</a></div>
+      <div class="inspection"><p class="basis">對照不應觸發還原或寫入。</p>
+      <div><a class="id" href="acceptance.html#AC-09">AC-09</a><strong>查詢第 12 版。</strong>
+        <p>曾是成員，現已撤權。</p><p>回到無法讀取狀態，不再顯示該版內容。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M-03">M-03</a>
+    <a class="id" href="api.html#API-03">API-03</a>
+    <a class="id" href="acceptance.html#AC-09">AC-09</a></div></div></div><p data-none class="muted" hidden>尚無對應規則。</p></div></div></article>
+<footer class="tail row"><span class="meta">編輯器平台小組　·　底稿 · 離線筆記同步　v0.1.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

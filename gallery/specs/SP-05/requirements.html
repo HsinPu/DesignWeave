@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light" data-layout="SP-05">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>行旅 · 請假簽核 · 功能需求</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>行旅 · 請假簽核</strong><small>v0.4.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8" aria-current="page"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="4"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1"><span class="num">05</span>操作流程</a><a href="api.html" data-size="4"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="13"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="4"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-05">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-05</span><span class="crumb">行旅 · 請假簽核</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:REL-01" title="將核准與扣假改為同一筆交易">上線計畫</a><a class="fast-link" href="workflows.html#FL-01-process">流程圖 ↗</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>功能需求</h1><p class="lead">按需求編號對照畫面、流程、端點與驗收。每條規則都可個別引用。</p></header>
+<section class="rule-book">
+    <div class="toolbar"><input type="search" aria-label="搜尋需求" placeholder="搜尋需求、理由、API 或驗收編號">
+    <select aria-label="優先順序"><option value="">所有優先順序</option><option>P0</option><option>P1</option><option>P2</option></select>
+    <span role="status" class="meta" data-total></span></div>
+    <div class="rule-head" aria-hidden="true"><span>編號 / 需求</span><span>行為、限制與決策依據</span><span>對應章節</span></div>
+    <article class="spec-rule" id="FR-01" data-priority="P0">
+    <div><a class="id" href="#FR-01">FR-01</a><span class="pill">P0</span><h2>送審</h2></div>
+    <div><p class="copy">送審要求日期、假別和 0.5 到 8 小時，限半小時倍數。只送出一次，第一個錯誤欄取得焦點。</p><p class="basis">依據　半小時是最小記帳單位。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M0">M0</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-01">API-01</a>
+    <a class="id" href="acceptance.html#AC-01">AC-01</a><a class="id" href="acceptance.html#AC-08">AC-08</a></div></article><article class="spec-rule" id="FR-02" data-priority="P0">
+    <div><a class="id" href="#FR-02">FR-02</a><span class="pill">P0</span><h2>補件</h2></div>
+    <div><p class="copy">主管填寫缺漏後轉待補件。員工重新送出時保留單號與前次意見，新附件另存識別碼。</p><p class="basis">依據　退回和補件有不同終止條件。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M1">M1</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:REL-01">上線計畫</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-02">API-02</a><a class="id" href="api.html#API-04">API-04</a>
+    <a class="id" href="acceptance.html#AC-02">AC-02</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div></article><article class="spec-rule" id="FR-03" data-priority="P0">
+    <div><a class="id" href="#FR-03">FR-03</a><span class="pill">P0</span><h2>核准</h2></div>
+    <div><p class="copy">核准需核對最新餘額，扣抵與決定在同筆交易。回應遺失時原鍵重試不得重扣。</p><p class="basis">依據　一張 L4 只能有一筆額度異動。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M1">M1</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:REL-01">上線計畫</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-03">AC-03</a><a class="id" href="acceptance.html#AC-09">AC-09</a><a class="id" href="acceptance.html#AC-13">AC-13</a></div></article><article class="spec-rule" id="FR-04" data-priority="P1">
+    <div><a class="id" href="#FR-04">FR-04</a><span class="pill">P1</span><h2>撤回</h2></div>
+    <div><p class="copy">只允許本人撤回仍在待審的申請。已核准或退回時移除撤回入口。</p><p class="basis">依據　避免主管與員工各自看到不同的終態。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M1">M1</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:REL-01">上線計畫</a><a class="id" href="api.html#API-03">API-03</a>
+    <a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-11">AC-11</a><a class="id" href="acceptance.html#AC-12">AC-12</a></div></article><article class="spec-rule" id="FR-05" data-priority="P1">
+    <div><a class="id" href="#FR-05">FR-05</a><span class="pill">P1</span><h2>退回</h2></div>
+    <div><p class="copy">原因去除首尾空白後需有 1–200 字。正式退回後不能補件或再次核准。</p><p class="basis">依據　員工需另建新申請。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-05">AC-05</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div></article><article class="spec-rule" id="FR-06" data-priority="P0">
+    <div><a class="id" href="#FR-06">FR-06</a><span class="pill">P0</span><h2>並行處理</h2></div>
+    <div><p class="copy">提交審核時必須帶入開啟當下的版次。版本不同則顯示最新審核者、時間與結果，要求重新載入。</p><p class="basis">依據　不接受用較晚的點擊覆蓋已提交的決定。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:REL-01">上線計畫</a><a class="id" href="api.html#API-02">API-02</a><a class="id" href="api.html#API-03">API-03</a><a class="id" href="api.html#API-04">API-04</a>
+    <a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-11">AC-11</a><a class="id" href="acceptance.html#AC-12">AC-12</a><a class="id" href="acceptance.html#AC-13">AC-13</a></div></article><article class="spec-rule" id="FR-07" data-priority="P0">
+    <div><a class="id" href="#FR-07">FR-07</a><span class="pill">P0</span><h2>餘額不足</h2></div>
+    <div><p class="copy">核准當下不足時，維持待審，列出缺少的時數。不得留下已核准紀錄，提供補件方向。</p><p class="basis">依據　送審時間和簽核時間可能跨越另一次核准。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:REL-01">上線計畫</a><a class="id" href="api.html#API-02">API-02</a><a class="id" href="api.html#API-04">API-04</a>
+    <a class="id" href="acceptance.html#AC-06">AC-06</a><a class="id" href="acceptance.html#AC-09">AC-09</a></div></article><article class="spec-rule" id="FR-08" data-priority="P0">
+    <div><a class="id" href="#FR-08">FR-08</a><span class="pill">P0</span><h2>身分範圍</h2></div>
+    <div><p class="copy">申請人無審核權，主管只可處理自己名下的待審單。無權人員不取得附件名稱與內容。</p><p class="basis">依據　列表隱藏之外還要檢查服務回應。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M2">M2</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-02">API-02</a><a class="id" href="api.html#API-04">API-04</a>
+    <a class="id" href="acceptance.html#AC-07">AC-07</a></div></article><p class="empty" hidden>沒有符合的需求。<button type="button" data-reset-filter>清除篩選</button></p>
+  </section>
+<footer class="tail row"><span class="meta">人事系統 · 假勤管理　·　行旅 · 請假簽核　v0.4.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>

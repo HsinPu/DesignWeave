@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light" data-layout="SP-09">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>杉市 · 折扣併用判定 · 畫面規格</title>
+<link rel="stylesheet" href="../spec-47de70cb2829a8df.css">
+<script defer src="../spec-0e0c1d9a625f1b58.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail"><a class="brand" href="index.html"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h5c8 0 9 19 17 19h6M4 15h4c6 0 8 17 16 17M4 27h4c7 0 10-20 18-20h6M3 33h6m12-20h10"/></svg>DesignWeave</a>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="sections">目錄　＋</button>
+<div class="project"><strong>杉市 · 折扣併用判定</strong><small>v0.1.0　/　審閱中</small></div>
+<nav id="sections" aria-label="規格章節"><a href="index.html"><span class="num">01</span>總覽</a><a href="requirements.html" data-size="8"><span class="num">02</span>功能需求</a><a href="architecture.html" data-size="3"><span class="num">03</span>系統架構</a><a href="interfaces.html" data-size="2" aria-current="page"><span class="num">04</span>畫面規格</a><a href="workflows.html" data-size="1"><span class="num">05</span>操作流程</a><a href="api.html" data-size="3"><span class="num">06</span>API 對照</a><a href="acceptance.html" data-size="10"><span class="num">07</span>驗收追蹤</a><a href="changelog.html" data-size="1"><span class="num">08</span>變更紀錄</a></nav>
+<footer><a href="../../../index.html?view=spec#SP-09">← 案例總覽</a><a href="../index.html">← 版型圖鑑</a><a href="data/spec.json">規格來源 JSON ↗</a></footer></aside>
+<main id="main"><div class="top"><span class="inline"><span class="pill demo">示例資料</span><span class="mono">SP-09</span><span class="crumb">杉市 · 折扣併用判定</span></span>
+<div class="actions"><a class="fast-link" href="index.html#doc:DT-01" title="折扣資格與比價規則">決策表</a><a class="fast-link" href="workflows.html#FL-01-process">流程圖 ↗</a><button data-theme-switch type="button">切換明暗</button><button data-print type="button">列印</button></div></div>
+<header class="hero"><h1>畫面規格</h1><p class="lead">點選畫面區域查看規則與驗收條件，選「全部規則」可還原清單。</p></header>
+<article class="panel layout" data-prototype id="UI-01">
+      <div class="row"><div class="inline"><span class="id">UI-01</span><h2>折扣試算</h2></div>
+      <button class="no-print" type="button" data-all>全部規則</button></div>
+      <p>以 1,000 元合格商品及 60 元運費示意。</p>
+      <div class="pair"><div class="mockup"><div class="window"><i></i><i></i><i></i><span>區域示意 · 01</span></div>
+      <div class="targets"><button type="button" data-pick="UI-01-1" aria-pressed="false"><span class="spot">01</span><span class="part">合格小計<small>門檻基數</small></span></button><button type="button" data-pick="UI-01-2" aria-pressed="false"><span class="spot">02</span><span class="part">會員與券碼<small>有效資格</small></span></button><button type="button" data-pick="UI-01-3" aria-pressed="false"><span class="spot">03</span><span class="part">折抵解釋<small>唯一命中</small></span></button><button type="button" data-pick="UI-01-4" aria-pressed="false"><span class="spot">04</span><span class="part">應付總額<small>金額守恆</small></span></button></div>
+      </div>
+      <div class="notes" aria-live="polite"><div class="callout" data-for="UI-01-1"><span class="zone">01</span><a class="id" href="requirements.html#FR-01">FR-01</a><h3>門檻基數</h3><p>只把合格商品原價加總。門檻含 800，折扣和運費不參與判斷。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-01">AC-01</a><a class="id" href="acceptance.html#AC-02">AC-02</a></div>
+      <div class="inspection"><p class="basis">運費及贈品不能讓差一元的券變成可用。</p>
+      <div><a class="id" href="acceptance.html#AC-01">AC-01</a><strong>查詢試算。</strong>
+        <p>合格商品 799 元，運費 60 元，非會員有有效券。</p><p>未達門檻，折抵 0 元，應付 859 元。失效券或空券同樣按原價計。</p></div><div><a class="id" href="acceptance.html#AC-02">AC-02</a><strong>重新試算。</strong>
+        <p>合格商品 800 元，非會員有有效券且免運。</p><p>使用券折 120 元，應付 680 元。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M-01">M-01</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:DT-01">決策表</a><a class="id" href="api.html#API-01">API-01</a>
+    <a class="id" href="acceptance.html#AC-01">AC-01</a><a class="id" href="acceptance.html#AC-02">AC-02</a></div></div></div><div class="callout" data-for="UI-01-2"><span class="zone">02</span><a class="id" href="requirements.html#FR-02">FR-02</a><h3>有效資格</h3><p>有效券須在效期、屬於本人且尚未用過。會員價只限有效會員，空券視同無券。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-02">AC-02</a><a class="id" href="acceptance.html#AC-03">AC-03</a></div>
+      <div class="inspection"><p class="basis">輸入券碼不能自行開啟會員資格。</p>
+      <div><a class="id" href="acceptance.html#AC-02">AC-02</a><strong>重新試算。</strong>
+        <p>合格商品 800 元，非會員有有效券且免運。</p><p>使用券折 120 元，應付 680 元。</p></div><div><a class="id" href="acceptance.html#AC-03">AC-03</a><strong>移除不可用券後核對金額，再換成未滿額的合格購物車。</strong>
+        <p>合格商品 999 元，會員的券已過期。</p><p>會員價折 99 元，應付 900 元，不耗券。若改為 799 元且持有效券，則僅折會員價 79 元。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M-01">M-01</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:DT-01">決策表</a><a class="id" href="api.html#API-01">API-01</a>
+    <a class="id" href="acceptance.html#AC-02">AC-02</a><a class="id" href="acceptance.html#AC-03">AC-03</a></div></div></div><div class="callout" data-for="UI-01-3"><span class="zone">03</span><a class="id" href="requirements.html#FR-03">FR-03</a><h3>唯一命中</h3><p>會員折抵為合格小計的 10% 無條件捨去，符合門檻的券固定抵 120 元。兩者均可時取較大值，同額優先保留券並使用會員價。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-03">AC-03</a><a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-05">AC-05</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div>
+      <div class="inspection"><p class="basis">一筆訂單至多有一種折扣，較優惠的會員價不應耗券。</p>
+      <div><a class="id" href="acceptance.html#AC-03">AC-03</a><strong>移除不可用券後核對金額，再換成未滿額的合格購物車。</strong>
+        <p>合格商品 999 元，會員的券已過期。</p><p>會員價折 99 元，應付 900 元，不耗券。若改為 799 元且持有效券，則僅折會員價 79 元。</p></div><div><a class="id" href="acceptance.html#AC-04">AC-04</a><strong>檢視折扣說明。</strong>
+        <p>合格小計 1,000 元，運費 60 元，兩種資格有效。</p><p>會員可折 100，券可折 120。只取後者，應付 940。</p></div><div><a class="id" href="acceptance.html#AC-05">AC-05</a><strong>比較同額折扣。</strong>
+        <p>會員已有有效券，合格小計 1,200 元。</p><p>採用會員價，顯示「已為您保留折價券」。</p></div><div><a class="id" href="acceptance.html#AC-10">AC-10</a><strong>逐組核對決策表。</strong>
+        <p>準備涵蓋四個布林條件的 16 組輸入，含理論上不需比較的組合。</p><p>每組各命中一列，沒有未決及重疊項。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M-01">M-01</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:DT-01">決策表</a><a class="id" href="api.html#API-01">API-01</a>
+    <a class="id" href="acceptance.html#AC-03">AC-03</a><a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-05">AC-05</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div></div></div><div class="callout" data-for="UI-01-4"><span class="zone">04</span><a class="id" href="requirements.html#FR-04">FR-04</a><h3>金額守恆</h3><p>應付為商品總額加運費減折扣，逐項顯示算式。每次只套用最後一個購物車版次。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div>
+      <div class="inspection"><p class="basis">顧客需要依明細自行復算。</p>
+      <div><a class="id" href="acceptance.html#AC-04">AC-04</a><strong>檢視折扣說明。</strong>
+        <p>合格小計 1,000 元，運費 60 元，兩種資格有效。</p><p>會員可折 100，券可折 120。只取後者，應付 940。</p></div><div><a class="id" href="acceptance.html#AC-10">AC-10</a><strong>逐組核對決策表。</strong>
+        <p>準備涵蓋四個布林條件的 16 組輸入，含理論上不需比較的組合。</p><p>每組各命中一列，沒有未決及重疊項。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-01">UI-01</a><a class="id" href="architecture.html#M-01">M-01</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="index.html#doc:DT-01">決策表</a><a class="id" href="api.html#API-01">API-01</a>
+    <a class="id" href="acceptance.html#AC-04">AC-04</a><a class="id" href="acceptance.html#AC-10">AC-10</a></div></div></div><p data-none class="muted" hidden>尚無對應規則。</p></div></div></article><article class="panel layout" data-prototype id="UI-02">
+      <div class="row"><div class="inline"><span class="id">UI-02</span><h2>確認兌換</h2></div>
+      <button class="no-print" type="button" data-all>全部規則</button></div>
+      <p>確認前後金額與選擇依據要能一起核對。</p>
+      <div class="pair"><div class="mockup"><div class="window"><i></i><i></i><i></i><span>區域示意 · 02</span></div>
+      <div class="targets"><button type="button" data-pick="UI-02-1" aria-pressed="false"><span class="spot">01</span><span class="part">有效期限<small>報價有效窗</small></span></button><button type="button" data-pick="UI-02-2" aria-pressed="false"><span class="spot">02</span><span class="part">失效與重算<small>重新同意</small></span></button><button type="button" data-pick="UI-02-3" aria-pressed="false"><span class="spot">03</span><span class="part">兌換結果<small>單次兌換</small></span></button><button type="button" data-pick="UI-02-4" aria-pressed="false"><span class="spot">04</span><span class="part">收據明細<small>收據可追溯</small></span></button></div>
+      </div>
+      <div class="notes" aria-live="polite"><div class="callout" data-for="UI-02-1"><span class="zone">01</span><a class="id" href="requirements.html#FR-05">FR-05</a><h3>報價有效窗</h3><p>報價最長保留 120 秒，或至券先行到期。服務時間等於截止點即失效。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-06">AC-06</a></div>
+      <div class="inspection"><p class="basis">客戶端倒數只用於提示。</p>
+      <div><a class="id" href="acceptance.html#AC-06">AC-06</a><strong>於 12:02:00 確認。</strong>
+        <p>報價 12:00:00 建立，券還有一小時有效。</p><p>拒絕兌換，保留購物車和券，等待使用者重新核對。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M-02">M-02</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-06">AC-06</a></div></div></div><div class="callout" data-for="UI-02-2"><span class="zone">02</span><a class="id" href="requirements.html#FR-06">FR-06</a><h3>重新同意</h3><p>報價失效或購物車改變時清除確認狀態，保留輸入，列出新舊金額後重新確認。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-06">AC-06</a><a class="id" href="acceptance.html#AC-07">AC-07</a></div>
+      <div class="inspection"><p class="basis">舊確認不能套用到較高金額。</p>
+      <div><a class="id" href="acceptance.html#AC-06">AC-06</a><strong>於 12:02:00 確認。</strong>
+        <p>報價 12:00:00 建立，券還有一小時有效。</p><p>拒絕兌換，保留購物車和券，等待使用者重新核對。</p></div><div><a class="id" href="acceptance.html#AC-07">AC-07</a><strong>按舊畫面的兌換鍵。</strong>
+        <p>第 4 版報價尚未過期，另一頁已增加一件。</p><p>拒絕第 4 版，呈現差額，確認鍵回到未同意。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M-02">M-02</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-01">API-01</a><a class="id" href="api.html#API-02">API-02</a>
+    <a class="id" href="acceptance.html#AC-06">AC-06</a><a class="id" href="acceptance.html#AC-07">AC-07</a></div></div></div><div class="callout" data-for="UI-02-3"><span class="zone">03</span><a class="id" href="requirements.html#FR-07">FR-07</a><h3>單次兌換</h3><p>同一報價與請求鍵只保留一次兌換。並發耗用同一張券時只允許一筆成功。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-08">AC-08</a><a class="id" href="acceptance.html#AC-09">AC-09</a></div>
+      <div class="inspection"><p class="basis">回應逾時不代表帳本沒有寫入。</p>
+      <div><a class="id" href="acceptance.html#AC-08">AC-08</a><strong>兩個工作階段確認。</strong>
+        <p>兩份有效報價同時選到同一張券。</p><p>只有一張收據，另一頁收到用券衝突並可重算。</p></div><div><a class="id" href="acceptance.html#AC-09">AC-09</a><strong>原鍵重送 20 次再讀收據。</strong>
+        <p>帳本寫入 R81 後回應逾時。</p><p>同一收據 R81，券使用一次，明細不含完整券碼。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M-02">M-02</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-02">API-02</a><a class="id" href="api.html#API-03">API-03</a>
+    <a class="id" href="acceptance.html#AC-08">AC-08</a><a class="id" href="acceptance.html#AC-09">AC-09</a></div></div></div><div class="callout" data-for="UI-02-4"><span class="zone">04</span><a class="id" href="requirements.html#FR-08">FR-08</a><h3>收據可追溯</h3><p>收據保留命中列與規則版本，不回傳完整券碼。沒有權限時不顯示金額。</p><div class="chips trace"><a class="id" href="acceptance.html#AC-09">AC-09</a></div>
+      <div class="inspection"><p class="basis">客服能解釋當時選擇，不受當前活動影響。</p>
+      <div><a class="id" href="acceptance.html#AC-09">AC-09</a><strong>原鍵重送 20 次再讀收據。</strong>
+        <p>帳本寫入 R81 後回應逾時。</p><p>同一收據 R81，券使用一次，明細不含完整券碼。</p></div><div class="chips trace">
+    <a class="id" href="interfaces.html#UI-02">UI-02</a><a class="id" href="architecture.html#M-03">M-03</a>
+    <a class="id" href="workflows.html#FL-01">FL-01</a><a class="id" href="api.html#API-03">API-03</a>
+    <a class="id" href="acceptance.html#AC-09">AC-09</a></div></div></div><p data-none class="muted" hidden>尚無對應規則。</p></div></div></article>
+<footer class="tail row"><span class="meta">購物車產品組　·　杉市 · 折扣併用判定　v0.1.0</span><a href="#top">回頁首 ↑</a></footer>
+</main></body></html>
