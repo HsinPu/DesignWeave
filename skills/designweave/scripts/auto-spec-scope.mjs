@@ -1,0 +1,197 @@
+// Inspect local text. Never import project modules or follow links, even for README files.
+import {readdir,lstat,realpath} from 'node:fs/promises'
+import {join,resolve,relative,isAbsolute,dirname,basename,extname,parse as parts} from 'node:path'
+import {ensure,sha,digest,parse,text,fields,isId} from './spec-model.mjs'
+import {directory,readBytes} from './spec-io.mjs'
+import {intent} from './auto-spec-intent.mjs'
+
+export const policy='auto-spec/1'
+const ignored=/^(?:node_modules|vendor|dist|coverage|build|out|target|__pycache__|venv|bower_components|generated|__snapshots__|cache|logs?|tmp|backups?|uploads?|snapshots?|artifacts?|fixtures?|dumps?|archives?|third_party|private|secrets?|credentials?)$/i
+const privateName=/(?:^|[._-])(?:id_rsa|id_ed25519|env|secrets?|passwords?|passwd|credentials?|tokens?|cookies?|customers?|personal|pii|users?[-_.]data|production|private|keys?|accounts?|payments?|auth[-_.]data)(?:[._-]|$)/i
+const source=/\.(?:[cm]?[jt]sx?|html?|css|vue|svelte|graphql|gql|sql|prisma|md|mdx|feature|txt)$/i
+const structured=/^(?:package|.*(?:openapi|asyncapi|swagger|schema|contract|routes|spec|api|manifest|config|model).*)\.(?:json|ya?ml)$/i
+const backend=/(^|\/)(?:api|server|backend|services?|functions?|routes?|controllers?|handlers?)(\/|[.])/i
+const test=/(^|\/|\.)(?:__tests__|tests?|specs?|e2e|integration|cypress|playwright)(\.|\/)/i
+const primary=/(?:^|\/)(?:(?:index|main|app|page|entry|client|root)\.[cm]?[jt]sx?|index\.html?)$/i
+const secret=/(?:-----BEGIN [A-Z ]*PRIVATE KEY-----|\b(?:sk-[\w-]{10,}|gh[pousr]_[\w]{12,}|AKIA[A-Z0-9]{16}|eyJ[\w-]{8,}\.[\w-]+\.[\w-]+)\b|\b(?:bearer|basic)\s+[a-z0-9._~+/=-]{10,}|(?:password|passwd|api[_-]?key|private[_-]?key|client[_-]?secret|access[_-]?token|refresh[_-]?token|secret|token)["']?\s*[:=]\s*["']?[a-z0-9+/._-]{5,}|[a-z]+:\/\/[^\s/]+:[^\s/]+@|[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:\+886[- ]?|0)9\d{2}[- ]?\d{3}[- ]?\d{3}\b)/i
+const unsafe=/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069<>:"|?*\\]|[. ]$|^(?:con|prn|aux|nul|com\d|lpt\d)(?:\.|$)/i
+export const sensitive=value=>secret.test(value)||/^(?:[a-z]:[\\/]|\/(?:home|Users|etc|tmp|var|root)\/)|(?:^|\s)(?:file|javascript|data):|\/\/[^\s/]+\.[a-z]{2,}\b/i.test(value)
+export function publicData(obj){
+  if(typeof obj==='string')ensure(!sensitive(obj),'Remove private data, local paths or external addresses before continuing')
+  if(obj&&typeof obj==='object')for(const [k,v] of Object.entries(obj)){
+    ensure(!['__proto__','constructor','prototype'].includes(k)&&!sensitive(k),'Unsafe data field')
+    publicData(v)
+  }
+}
+export function local(input){
+  ensure(typeof input==='string'&&input.trim()&&!/^[/\\]{2}|^[a-z]+:\/\//i.test(input)&&
+    !input.replace(/^[a-z]:[/\\]/i,'').includes(':')&&!/(?:^|[\\/])\.\.(?:[\\/]|$)/.test(input.replace(/^(\.\.[\\/])+/,' ')),
+    'Choose a local, unambiguous path')
+  const path=resolve(input)
+  ensure(path!==parts(path).root&&path.slice(parts(path).root.length).split(/[\\/]/).every(n=>!unsafe.test(n)),'Unsafe local path')
+  return path
+}
+export function within(root,path){
+  const rel=relative(root,path)
+  return !isAbsolute(rel)&&rel!=='..'&&!/^\.\.[/\\]/.test(rel)
+}
+export async function projectPath(path){
+  const root=await realpath(await directory(local(path)))
+  ensure(root!==parts(root).root,'Choose the project directory')
+  return root
+}
+function kind(path){
+  if(test.test(path))return 'test'
+  if(backend.test(path))return 'service'
+  if(/\.(?:mdx?|txt)$/i.test(path))return 'guide'
+  if(/\.(?:json|ya?ml|sql|prisma|graphql|gql)$/i.test(path))return 'contract'
+  return 'client'
+}
+function hints(source,name){
+  const items=[]
+  const lines=source.split(/\r\n?|\n/)
+  for(let i=0;i<lines.length&&items.length<=120;i++){
+    const v=lines[i]
+    if(v.length>9000){items.push({kind:'long-line',line:i+1});continue}
+    const add=(kind,detail={})=>items.push({kind,line:i+1,...detail})
+    if(/\b(?:fetch|axios|router|app|request|http)\s*[.(]|\b(?:GET|POST|DELETE|PATCH|PUT)\s+\//.test(v)){
+      const match=v.match(/(?:\b(?:router|app|http|axios|request)\s*\.\s*(get|post|put|patch|delete|options|head)\s*\(\s*["']|\b(GET|POST|DELETE|PATCH|PUT|OPTIONS|HEAD)\s+)(\/[\w/{}:.-]*)(?=['"\s,?]|$)/i)
+      const call=v.match(/\bfetch\s*\(\s*["'](\/[\w/{}:.-]*)(?=['"?])/)
+      if(match)add('http',{method:(match[1]||match[2]).toUpperCase(),path:match[3]})
+      else if(call)add('caller',{path:call[1]})
+      else if(/\b(?:fetch|axios)\s*[.(]/.test(v))add('unresolved-request')
+    }
+    if(/(?:<button|<form|<input|onclick\b|onchange\b|onkeydown\b|addEventListener\(|onSubmit\b)/i.test(v))add('interaction')
+    if(/\b(?:throw|reject|catch|failed|error|timeout|retry|cancel|disabled)\b|拒絕|逾時|過期|重試|失敗|取消/i.test(v))add('exception')
+    if(/\b(?:subscribe|publish|emit|consume|redeliver|channel|webhook)\b|重送|訂閱/i.test(v))add('message')
+    if(/\b(?:assert|expect|it|test)\s*[.(]/.test(v))add('expectation')
+    if(/\b(?:createTable|CREATE TABLE|interface|schema|model)\b/i.test(v))add('model')
+    if(/\b(?:useState|setState|transition|disabled|status|state)\b/.test(v))add('state')
+    if(/\b(?:import|require)\s*\(\s*[^'"\s]|(?:path|route)\s*[:=]\s*`[^`]*\$\{/.test(v))add('dynamic')
+  }
+  if(/\[[^/]+\]/.test(name))items.push({kind:'dynamic-route',line:1})
+  return {lines:lines.length,hints:items.slice(0,120),truncated:items.length>120}
+}
+function choose(files,entry){
+  const relevant=files.filter(f=>f.kind==='client'&&!/\.css$/i.test(f.source))
+  const pages=relevant.filter(f=>/\.html?$/i.test(f.source))
+  const roots=new Map()
+  for(const {source} of relevant.filter(f=>primary.test(f.source))){
+    const key=dirname(source).replace(/\\/g,'/').replace(/(?:^|\/)(?:public|src|app|pages)(?:\/.*)?$/,'')||'.'
+    if(!roots.has(key))roots.set(key,source)
+  }
+  for(const {source} of pages)if(!primary.test(source)&&!pages.some(f=>primary.test(f.source)))roots.set(source,source)
+  const entries=[...new Set(roots.values())].sort()
+  const fallback=files.find(f=>!['test','guide'].includes(f.kind)&&f.source!=='package.json')||
+    files.find(f=>/^(?:README|requirements|spec|brief|runbook|product|guide)\b/i.test(basename(f.source)))
+  if(!entries.length&&fallback)entries.push(fallback.source)
+  let selected=entry||((entries.length===1&&entries[0])||undefined)
+  if(selected){
+    const [file,suffix='']=selected.split(/(?=[?#])/)
+    ensure(selected===file+suffix&&files.some(f=>f.source===file)&&
+      /^(?:#[\w/-]{1,80}|\?(?:case|view|route|state|page)=[\w/-]{1,80})?$/.test(suffix),'Select a verified relative entry and a public case, view, route or state identifier')
+  }
+  return {entries,entry:selected}
+}
+
+export async function inventory(project,request,entry){
+  const action=intent(request)
+  if(!action.activate)return {status:'inactive',mode:action.mode,reason:action.reason}
+  publicData([request,entry])
+  const root=await projectPath(project),files=[],skipped={},issues=[]
+  let count=0,bytes=0
+  const note=(reason,blocking=false)=>{
+    skipped[reason]=(skipped[reason]||0)+1
+    if(blocking&&!issues.includes(reason))issues.push(reason)
+  }
+  async function walk(dir){
+    let names
+    try{names=(await readdir(join(root,dir))).sort()}catch{return note('unreadable',true)}
+    for(const name of names){
+      if(++count>12000)return note('entry-limit',true)
+      const file=dir?dir+'/'+name:name
+      if(name.startsWith('.')||ignored.test(name)||/^docs\/spec$/i.test(file)||/^(?:package-lock|yarn\.lock|pnpm-lock|bun\.lock|npm-shrinkwrap)\b/.test(name)||/\.min\.[cm]?[jt]s$/i.test(name)){
+        note('excluded');continue
+      }
+      if(unsafe.test(name)||privateName.test(name)||sensitive(name)){note('protected');continue}
+      try{
+        const path=join(root,file),st=await lstat(path)
+        if(st.isSymbolicLink()){note('linked',true);continue}
+        if(st.isDirectory()){
+          if(dir.split('/').length>=18){note('depth-limit',true);continue}
+          await directory(path)
+          await walk(file)
+          continue
+        }
+        if(!st.isFile()||st.nlink!==1){note('linked',true);continue}
+        if(!source.test(name)&&!structured.test(name)){
+          const unknown=/\.(?:py|rb|cs|php|rs|go|java|kt|swift|dart|ex|graphqls)$/i.test(extname(name))
+          note(unknown?'other-language':'unsupported',unknown)
+          continue
+        }
+        if(files.length>=1500||st.size>512*1024||bytes+st.size>8*1024*1024){note('size-limit',true);continue}
+        const raw=await readBytes(path,512*1024)
+        bytes+=raw.length
+        const content=new TextDecoder('utf-8',{fatal:true}).decode(raw)
+        if(!content.trim()){note('empty');continue}
+        if(content.includes('\0')||secret.test(content)){note('sensitive-or-binary',true);continue}
+        if(/\.json$/i.test(file))try{parse(raw)}catch{note('invalid-json',true);continue}
+        const signal=hints(content,file)
+        if(signal.truncated)note('hint-limit',true)
+        files.push({source:file,kind:kind(file),hash:sha(raw),size:raw.length,...signal})
+      }catch{note('unreadable',true)}
+    }
+  }
+  await walk('')
+  const target=choose(files,entry)
+  const status=target.entry?'ready':target.entries.length?'choose-entry':'need-requirements'
+  const projectId=sha(process.platform==='win32'?root.toLowerCase():root)
+  const hash=digest({projectId,files,skipped,issues,target})
+  const input=digest({policy,hash,request})
+  return {policy,status,projectId,hash,input,action,...target,files,issues,skipped}
+}
+
+export function bindFacts(scope,facts){
+  ensure(Array.isArray(facts)&&facts.length>0&&facts.length<=1000,'Supply the independent fact inventory')
+  publicData(facts)
+  const ids=new Set(),groups=new Map(),questions=[],conflicts=[]
+  const bound=facts.map(f=>{
+    fields(f,'id source line end symbol claim type attributes counterexample independent subject value when action effect retain question','fact')
+    ensure(isId(f.id)&&!ids.has(f.id),'Duplicate or invalid fact identifier')
+    ids.add(f.id)
+    text(f.claim,f.id,1600)
+    const type=f.type||'current'
+    ensure(['current','request','proposal','unknown'].includes(type),'Unknown assertion type')
+    const requested=f.source==='@request'
+    const record=scope.files.find(row=>row.source===f.source)
+    if(requested){
+      ensure(type!=='current'&&scope.action.limits.some(s=>s.includes(f.claim)),'A requested fact needs an explicit requirement')
+    }else{
+      ensure(record&&Number.isInteger(f.line)&&f.line>=1&&f.line<=record.lines,'Unverified location for '+f.id)
+      if(f.end!==undefined)ensure(Number.isInteger(f.end)&&f.end>=f.line&&f.end<=record.lines,'Invalid source span')
+      if(type==='request')ensure(record.kind==='guide','Use the user request or an explicit requirements document')
+    }
+    for(const k of ['symbol','independent','subject','value','when','action','effect','retain','question'])if(f[k]!==undefined)text(f[k],f.id+'.'+k,600)
+    if(type==='unknown')text(f.question,f.id+'.question')
+    if(f.question)questions.push({id:f.id,question:f.question})
+    if(f.counterexample){
+      fields(f.counterexample,'input when then','counterexample')
+      for(const k of ['input','when','then'])text(f.counterexample[k],f.id+' counterexample')
+    }
+    if(f.attributes!==undefined){
+      ensure(f.attributes&&typeof f.attributes==='object'&&!Array.isArray(f.attributes),'Attributes must be a record')
+      for(const [k,v] of Object.entries(f.attributes))text(v,f.id+'.'+k,1800)
+    }
+    if(f.subject!==undefined||f.value!==undefined){
+      text(f.subject,'subject');text(f.value,'value')
+      if(type==='current'){
+        const key=digest([f.subject,f.when||''])
+        if(!groups.has(key))groups.set(key,[])
+        groups.get(key).push({id:f.id,value:f.value})
+      }
+    }
+    return {...f,type,kind:record?.kind||'user',hash:record?.hash||sha(scope.action.request),line:requested?1:f.line}
+  })
+  for(const group of groups.values())if(new Set(group.map(x=>x.value)).size>1)conflicts.push(group.map(x=>x.id))
+  return {facts:bound,questions,conflicts}
+}
