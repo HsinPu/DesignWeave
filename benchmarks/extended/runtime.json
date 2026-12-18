@@ -1,11 +1,16 @@
 {
   "schemaVersion": 1,
-  "version": "1.80.0",
+  "version": "1.81.0",
   "previous": "b7291da1973947406a2707d3c3db9223dc52307403483cbda474670daf47223f",
   "archives": {
-    "DesignWeave-1.80.0-skill.zip": "6aa2a3f3986c5d442a9b5f53d8187979e16f8d1ce9751168fbfd68fb2334ca47",
-    "DesignWeave-1.80.0-sites.zip": "da607f1a5db5500a77ac485f466073defa5587d7dd4aa47c150559c0877a602d",
-    "DesignWeave-1.80.0-flagships.zip": "4f357fbb185ff6f078a48a709e53d8d61aeea25ccc8e2e6ec6c64c6f12505c72"
+    "DesignWeave-1.81.0-skill.zip": "ef0c27cd6df25e35e0a4a8eebc0e4ab7b9b9f7f5c572a405ccc763f9f796ac58",
+    "DesignWeave-1.81.0-sites.zip": "da607f1a5db5500a77ac485f466073defa5587d7dd4aa47c150559c0877a602d",
+    "DesignWeave-1.81.0-flagships.zip": "4f357fbb185ff6f078a48a709e53d8d61aeea25ccc8e2e6ec6c64c6f12505c72"
   },
-  "runtime": {}
+  "runtime": {
+    "assets/extended-cases.json": "4651b0119dcc430e6afe2cdca42de72175b6f9e5d729abf6734ea7c3e0d9dcce",
+    "references/cases.md": "fb03a7f91ba78d90ed3669871ed7007e75f4744df323727c69b992f64bb7e155",
+    "scripts/extended-cases.mjs": "3a53ad6c137d52ae8bf48d299311aec8f82adde28c7e2eb0fec329cd52284d97",
+    "SKILL.md": "770834c5534d599c4e69c886edabf50b265a18bb4b6f44f3f962370109daa301"
+  }
 }

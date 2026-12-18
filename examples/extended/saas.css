@@ -75,7 +75,7 @@
 :root[data-site=sunday][data-mode=light]{--bg:#f8fbfe;--soft:#ecf6ff;--ink:#0c2758;--muted:#4b6181;--accent:#163e80;--tint:#cfeafd;--line:#ccdfec;--chart:#ffdb61;--radius:20px}
 .inbox-grid{grid-template-columns:1fr 1.75fr 1.1fr}
 [data-site=sunday] .titleblock h1{font-family:var(--serif);font-size:clamp(2rem,3.7vw,3.6rem)}
-.avatar{width:36px;height:36px;flex-shrink:0;font-size:1.1rem;margin:0}
+.avatar{color:var(--ink);background:color-mix(in srgb,var(--chart) 22%,var(--panel));width:36px;height:36px;flex-shrink:0;font-size:1.1rem;margin:0}
 .thread small{display:block;margin-top:5px}
 .mail-list{gap:12px}
 .mail-list img{border-radius:var(--radius);height:auto;aspect-ratio:1.5;margin-top:12px}

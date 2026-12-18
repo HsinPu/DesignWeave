@@ -62,7 +62,9 @@
         `<option value="${esc(key)}">${esc(v.title)}</option>`).join('')}</select></label>
       <div class="row">${action('mode',icon('moon')+' 切換明暗')}${action('original','還原品牌原色')}</div>
       <h3>原站頁面</h3><div class="links">${originalLinks()}</div>
-      <h3>本機示範</h3><p>${esc(site.pattern)} 本頁不連接外部服務。重新整理會還原範例與清除本次紀錄。</p>
+      <h3>試做情境 · ${esc(site.result)}</h3><p>${esc(site.accept)}</p>
+      <details><summary>設計與錯誤處理</summary><p>${esc(site.pattern)}</p><p>${esc(site.recover)}。</p></details>
+      <p>本頁不連接外部服務。重新整理會還原範例與清除本次紀錄。</p>
       <div class="row">${action('print','列印目前檢視')}${action('reset',icon('reset')+' 重設示範')}</div>
     </dialog>
     <dialog id="reset" aria-labelledby="reset-title"><h2 id="reset-title">重設這次示範？</h2>
@@ -104,14 +106,16 @@
       box.focus({preventScroll:true})
       box.scrollIntoView({block:'nearest',behavior:'instant'})
     }
-    function problem(){
+    function fieldError(){
       for(const field of main.querySelectorAll('[data-field]')){
         if(!field.validity.valid){
           const label=field.closest('label')?.querySelector('span')?.textContent || '欄位'
           return [label+'　'+field.validationMessage,'返回修改',null,field.dataset.field]
         }
       }
-      return stage===0 ? p.issue(s) : p.reviewIssue?.(s)
+    }
+    function problem(){
+      return fieldError() || (stage===0 ? p.issue(s) : p.reviewIssue?.(s))
     }
     function review(){
       if(stage===1) return
@@ -119,7 +123,6 @@
       const error=problem()
       if(error) return alertBox(error)
       if(access)s.validated=true
-      p.prepare?.(s)
       go(1)
     }
     function go(n){
@@ -129,12 +132,20 @@
     function fromHash(initial=false){
       const index=pages.indexOf(location.hash.slice(1))
       let n=index<0?0:index
+      if(n===1 && stage===0 && !initial){
+        const error=fieldError()
+        if(error){
+          history.replaceState(null,'','#edit')
+          return alertBox(error)
+        }
+      }
       // Entering a URL never approves a change or bypasses the access exercise.
       if(n===1 && (p.issue(s) || (access && !s.validated))) n=0
       if(index!==n && location.hash)history.replaceState(null,'','#'+pages[n])
       show(n,initial)
     }
     function show(n,initial=false){
+      if(n===1)p.prepare?.(s)
       stage=n
       document.title=labels[n]+' · '+site.task+' · '+brand
       root.dataset.step=pages[n]
@@ -229,6 +240,12 @@
       announce('已清除本次操作並還原範例。')
     }
     function pick(key,value,el){
+      const error=fieldError()
+      if(error){
+        if(el.matches('select'))el.value=JSON.stringify(s[key])
+        if(el.matches('input[type=checkbox]'))el.checked=s[key]
+        return alertBox(error)
+      }
       const previous=s[key]
       s[key]=value
       if(access && stage===0)s.validated=false
@@ -266,6 +283,7 @@
           if(error)return alertBox(error)
           const record=structuredClone(s)
           p.save?.(record,s)
+          if(access)record.validated=s.validated=false
           records.push(record)
           current=records.length-1
           announce('已確認'+site.result)
@@ -289,6 +307,8 @@
         }
         default: {
           if(!p.click)return
+          const error=fieldError()
+          if(error && cmd!=='silence')return alertBox(error)
           const message=p.click(s,cmd,args,{announce,paint,el,stage})
           if(message===false)return
           paint(el)

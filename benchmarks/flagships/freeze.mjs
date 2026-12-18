@@ -12,7 +12,7 @@ export const revision=JSON.parse(await readFile(new URL('./revision.json',import
 export const releaseFingerprint=digest(JSON.stringify([pinned,seal,revision]))
 // New releases do not change the historical candidates or inherit a trial result.
 export const successor=JSON.parse(await readFile(new URL('../extended/runtime.json',import.meta.url)))
-const additions=[]
+const additions=['SKILL.md','assets/extended-cases.json','references/cases.md','scripts/extended-cases.mjs']
 const delta=['assets/flagship-cut.json','assets/flagship-index.json','assets/flagship-lock.json',
   'assets/flagship-pack.json','references/flagships.md','scripts/flagship-data.mjs',
   'scripts/flagship-root.mjs','scripts/flagships.mjs']

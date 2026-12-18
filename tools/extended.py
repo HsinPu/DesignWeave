@@ -25,7 +25,7 @@ def catalog(root=ROOT):
         raise ValueError("Missing, duplicate or unknown site")
     for row in rows:
         key = row["id"]
-        if set(row) != {"id", "task", "action", "recover", "result", "pattern", "terms"} or not all(
+        if set(row) != {"id", "task", "action", "recover", "result", "pattern", "terms", "accept"} or not all(
                 isinstance(value, str) and value.strip() for value in row.values()):
             raise ValueError("Check brief " + key)
         group, style, swatches = LOOKS[key]
@@ -42,6 +42,24 @@ def script(records):
             "window.WeaveExtension = [\n" +
             ",\n".join("  " + json.dumps(entry, ensure_ascii=False) for entry in records) + "\n]\n").encode()
 
+SKILL_INDEX = "skills/designweave/assets/extended-cases.json"
+CASES = "skills/designweave/assets/cases.json"
+CLIENT = "skills/designweave/scripts/extended-cases.mjs"
+
+
+def skill_index(rows, original):
+    catalog = json.loads(original)
+    entries = {item["id"]: item for item in catalog["entries"]}
+    if len(rows) != len(entries) or any(row["id"] not in entries or row["id"] in catalog["revoked"]
+                                       for row in rows):
+        raise ValueError("Workflow catalog does not cover active sites")
+    fields = ("id", "family", "group", "style", "task", "action", "recover", "result", "pattern", "terms", "accept")
+    data = dict(schemaVersion=1, catalogVersion=catalog["catalogVersion"],
+                entries=[{key: row[key] for key in fields} for row in rows])
+    result = (json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
+    if len(result) > 64 * 1024:
+        raise ValueError("Workflow summaries exceed the Skill budget")
+    return result
 
 
 PREFIX = "examples/extended/"
@@ -79,7 +97,13 @@ def approval(rows, files):
 
 
 def verify(root, files):
-    if approval(catalog(root), files) != files[LOCK]:
+    rows = catalog(root)
+    if skill_index(rows, files[CASES]) != files[SKILL_INDEX]:
+        raise ValueError("Stale Skill workflow index")
+    anchor = "const sha256='" + sha(files[SKILL_INDEX]) + "'"
+    if anchor not in files[CLIENT].decode().splitlines():
+        raise ValueError("Review the workflow digest before publishing")
+    if approval(rows, files) != files[LOCK]:
         raise ValueError("Unreviewed workflow source or preview")
 
 
@@ -129,25 +153,32 @@ def review(root, rows, candidate, approve):
             lock.write_bytes(raw)
         else:
             return
-    verify(root, {**local_files(root, rows), LOCK: lock.read_bytes()})
+    files = local_files(root, rows)
+    for key in [LOCK, CASES, SKILL_INDEX, CLIENT]:
+        files[key] = (root / key).read_bytes().replace(b"\r\n", b"\n")
+    verify(root, files)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--catalog", action="store_true", help="regenerate the browser index")
+    parser.add_argument("--catalog", action="store_true", help="regenerate the browser and Skill indexes")
     parser.add_argument("--review", type=Path, help="preview changes from a separate capture directory")
     parser.add_argument("--approve", help="explicit SHA256 after visual review")
     args = parser.parse_args()
     if (args.approve and not args.review) or (args.catalog and args.review):
         parser.error("Review a specific candidate after rebuilding the index")
     records = catalog()
-    output = ROOT / "examples/extended/catalog.js"
-    data = script(records)
-    if args.catalog:
-        output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_bytes(data)
-    if output.read_bytes() != data:
-        raise ValueError("Stale browser index")
+    indexes = {PREFIX + "catalog.js": script(records),
+               SKILL_INDEX: skill_index(records, (ROOT / CASES).read_bytes())}
+    for key, data in indexes.items():
+        output = ROOT / key
+        if output.resolve() != output or output.exists() and output.stat().st_nlink != 1:
+            raise ValueError("Unsafe index path")
+        if args.catalog:
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_bytes(data)
+        if output.read_bytes().replace(b"\r\n", b"\n") != data:
+            raise ValueError("Stale index " + key)
     if not args.catalog:
         candidate = args.review.resolve(strict=True) if args.review else None
         if candidate and not candidate.is_dir():

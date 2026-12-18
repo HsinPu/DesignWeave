@@ -98,7 +98,7 @@
 .locator{width:7px;height:8px;background:var(--warn);transform:translateX(-50%);clip-path:polygon(0 0,100% 0,50% 100%)}
 :root[data-site=takebook]{--radius:2px}
 :root[data-site=takebook][data-mode=light]{--bg:#f5f1e7;--accent:#244bc6;--ink:#272d39;--tint:#e4ebff;--line:#cec8bd;--panel:#fffdf6}
-[data-site=takebook] body{background-image:radial-gradient(var(--line) .75px,transparent .75px);background-size:14px 14px}
+[data-site=takebook] body{background-image:radial-gradient(color-mix(in srgb,var(--line) 42%,transparent) .75px,transparent .75px);background-size:14px 14px}
 .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .story{border:1px solid var(--line);border-top:3px solid var(--ink);padding:15px;background:var(--panel);box-shadow:3px 3px 0 var(--line)}
 .story b{font:700 .9rem var(--mono);color:var(--accent)}

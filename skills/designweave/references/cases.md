@@ -29,6 +29,22 @@ node SKILL/scripts/cases.mjs "手機版工作坊報名，選場、額滿、保�
 - `no-match`、`skipped`、`project-rule` 是正常空清單。檢查 `uncovered` 與 `truncated`，說明缺口。`invalid-query`、`index-unavailable` 以退出碼 2 表示無法查詢，沿用目標專案證據。
 - `summary-only` 僅代表讀到摘要。不要宣稱已看過圖片或操作過原作。紀錄採用與捨棄、目標元件和驗證方法。沿用專案現有設計，不整頁移植程式、品牌或文案。
 
+## 進階操作與驗收
+
+獲准參考且需要跨步驟互動、例外或驗收依據時，優先沿用已入選的原站 ID。若任務是探索相關流程，可用空格分隔的中英文關鍵詞。這個查詢獨立於原站排名。五個旗艦工作區另見[旗艦案例](flagships.md)。
+
+```sh
+node SKILL/scripts/extended-cases.mjs --case beacon
+node SKILL/scripts/extended-cases.mjs "video timeline"
+```
+
+沿用略過、模式、裝置、排除動作及閱讀總量限制。`--json` 接受 `schemaVersion`、`mode`、`compare`、`skip`、`projectRule`、`primaryDevice`、`requiredDevices`、`excludeActions`、`limit` 和 `caseId` 或 `text`，後兩項互斥。帶有限制時須原樣傳入。否定句先拆成正向關鍵詞與排除欄位。只傳已去識別的關鍵詞，所有詞都要命中，預設最多三案，最多五案。
+
+1. 先對照 `avoidWhen`、`action` 及 `result`。原站版本見 `version`。進階流程跟隨當前 Skill 版本，不改變原站狀態或評分。
+2. 將 `pattern` 對到目標元件，將 `recover` 轉成例外步驟，依 `accept` 寫出可觀察的檢查。從目標專案取得真實的限制與測試資料。沒有對應操作就略過。
+3. 例如主機補取樣時，先記下選中主機，故意讓它缺一筆資料。重試後比對清單、趨勢和交接頁的主機與時刻，再切換主機驗證舊紀錄。若產品沒有交接頁，只測實際存在的清單和圖表。
+4. `example` 相對於另行解壓的進階網站集或完整原始碼。技能只讀摘要，沒有安裝或開啟網站集。只有已獲准並實際操作時才描述看過的狀態。分開記錄參考案例和目標專案的驗收結果。
+
 ## 已安裝的案例包
 
 只有使用者允許讀取這個專案的案例包時，才加 `--project 專案根目錄`。安裝由使用者選擇，查詢不會安裝、連線或執行範例。

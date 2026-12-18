@@ -4,13 +4,39 @@
 
 DesignWeave 是給程式助手使用的前端設計 Skill。它能重構既有網站、撰寫離線 HTML 規格書、依現有設計規範建立或修改介面，協助重現操作問題、檢查其他頁面有沒有受到影響，也能只審查、列出證據，或整理專案的 `DESIGN.md`。
 
-**1.80.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html) · [配色系統規劃](docs/planning/colors/index.html) · [整站換色規劃](docs/planning/site-colors/index.html) · [逐案結果](docs/planning/site-colors/coverage.html) · [網頁規格書規劃](docs/planning/spec/index.html) · [既有網站重構](docs/planning/redesign/index.html) · [設計品質檢查](docs/planning/qa/index.html) · [全自動重構](docs/planning/auto-redesign/index.html) · [旗艦案例指南](docs/planning/flagships/index.html)
+**1.81.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html) · [配色系統規劃](docs/planning/colors/index.html) · [整站換色規劃](docs/planning/site-colors/index.html) · [逐案結果](docs/planning/site-colors/coverage.html) · [網頁規格書規劃](docs/planning/spec/index.html) · [既有網站重構](docs/planning/redesign/index.html) · [設計品質檢查](docs/planning/qa/index.html) · [全自動重構](docs/planning/auto-redesign/index.html) · [旗艦案例指南](docs/planning/flagships/index.html)
 
 [安裝 Skill](#快速開始) · [重構網站](#既有網站重構) · [網頁規格書](#網頁規格書) · [瀏覽網站](#先看風格) · [離線查案例](#離線找設計案例) · [開發與驗證](#開發與驗證)
 
 從[進階案例圖鑑](examples/extended/index.html)體驗 **81 個進階流程**和 162 張桌機與手機預覽。可修改條件、處理例外、確認後查回結果。示範資料均為虛構，重新整理會清除操作紀錄。
 
 [開啟五個旗艦工作區](library/flagships/index.html)，可試用 50 個檢視、25 條流程、20 張實拍與 120 組選用配色。[Skill](skills/designweave/references/flagships.md) 內建文字做法與規格引用，無須安裝作品包。[交付驗收](docs/planning/flagships/roadmap.html#delivery)涵蓋原作流程與代表配色。1.73.0 的[六次先導試用](benchmarks/flagships/README.md#g8-獨立試用)尚無法證明旗艦改善成效，有一條複合全自動指令未啟動。
+
+## 體驗 81 個進階案例
+
+在本機開啟[進階圖鑑](examples/extended/index.html)，選擇系列或搜尋 `server 交班`。按「對照截圖」可切換桌機與手機，左右鍵可依篩選結果翻頁。兩側首屏會對齊，點圖可看原始截圖。展開卡片的「試做情境」，再按「開始操作」。以 Beacon 為例，選擇缺少讀值的主機，重新取樣後核對交班單的主機及時間。右上角設定可切換配色、查看驗收提示或開啟原站內頁。
+
+<details>
+<summary>對照十個系列的桌機與手機截圖</summary>
+
+| 系列 | 操作案例 | 畫面預覽 |
+| --- | --- | --- |
+| 伺服器監控 | Beacon · 事件值班室 | [桌機](examples/extended/previews/beacon-desktop.webp) · [手機](examples/extended/previews/beacon-mobile.webp) |
+| 登入頁面 | Keyring · 備援復原 | [桌機](examples/extended/previews/keyring-desktop.webp) · [手機](examples/extended/previews/keyring-mobile.webp) |
+| 影音製作 | Cutline · 精剪輸出區間 | [桌機](examples/extended/previews/cutline-desktop.webp) · [手機](examples/extended/previews/cutline-mobile.webp) |
+| 後台管理 | Stockroom · 跨倉調撥 | [桌機](examples/extended/previews/stockroom-desktop.webp) · [手機](examples/extended/previews/stockroom-mobile.webp) |
+| 企業官網 | ARC / SPAN · 橋跨配置研究 | [桌機](examples/extended/previews/arcspan-desktop.webp) · [手機](examples/extended/previews/arcspan-mobile.webp) |
+| SaaS | Slotty · 共同空檔 | [桌機](examples/extended/previews/slotty-desktop.webp) · [手機](examples/extended/previews/slotty-mobile.webp) |
+| 生活風格 | Sonata · 連席選位 | [桌機](examples/extended/previews/sonata-desktop.webp) · [手機](examples/extended/previews/sonata-mobile.webp) |
+| 影像主視覺 | Nightwave · 深夜歌單 | [桌機](examples/extended/previews/night-wave-desktop.webp) · [手機](examples/extended/previews/night-wave-mobile.webp) |
+| 插畫與海報 | 風來啦 · 風箏工坊 | [桌機](examples/extended/previews/kite-desktop.webp) · [手機](examples/extended/previews/kite-mobile.webp) |
+| 工作介面 | 潮汐商行 · 分批履約 | [桌機](examples/extended/previews/filters-desktop.webp) · [手機](examples/extended/previews/filters-mobile.webp) |
+
+</details>
+
+> 使用 DesignWeave，參考 Beacon 重構我們的主機清單。缺少取樣時保留已選主機，提供重試，並驗證其他主機的讀值不受影響。
+
+[安裝後的 Skill](skills/designweave/references/cases.md) 可離線查詢操作、錯誤復原、設計取捨與驗收要點。在原始碼根目錄執行 `node skills/designweave/scripts/extended-cases.mjs --case beacon` 即可查看文字摘要。瀏覽原作與驗收目標專案需另行實測。[逐案目標](docs/planning/cases/roadmap.html#extended)列出完整 81 案。各站皆以繁體中文和模擬資料示範。
 
 ## 試用旗艦工作區
 
@@ -133,7 +159,7 @@ node skills/designweave/scripts/spec.mjs check beacon-spec --plan examples/beaco
 
 配色和網站可以分開挑選。**12 個配色系列各 10 套**，每套都有淺色、深色兩版。圖鑑可切換監控台、登入頁和剪輯台縮圖。**81 個網站**支援整站預覽，涵蓋導覽、內文與操作元件。照片、影片畫面和使用者選定的作品色保留原貌。列印沿用原作樣式。
 
-1. 解開 `DesignWeave-1.80.0-colors.zip`，保留同層檔案與 `sites/`，用瀏覽器開啟 `index.html`。不用安裝 Skill 或啟動伺服器。若使用原始碼，請參考[重建配色圖鑑](#重建配色圖鑑)。
+1. 解開 `DesignWeave-1.81.0-colors.zip`，保留同層檔案與 `sites/`，用瀏覽器開啟 `index.html`。不用安裝 Skill 或啟動伺服器。若使用原始碼，請參考[重建配色圖鑑](#重建配色圖鑑)。
 2. 輸入「海松綠」或 `#1C5144`。精確找不到時可自行選「近似」。選好網站後點卡片，可在原色、淺色和深色間切換。桌面可並排查看原色快照，右側畫面可以操作。
 3. 開啟「色票與匯出」查看各角色、複製 HEX、產生品牌草稿或下載 CSS、JSON、DTCG 顏色檔。若雙鎖無解，畫面會保留前一次有效配色並停用下載。
 4. 也可以從預覽包的「網站風格」進入，點網站下方的「選配色」。原作獨立保留。全部使用虛構示範資料，不要輸入真實密碼或客戶資料。
@@ -144,7 +170,7 @@ node skills/designweave/scripts/spec.mjs check beacon-spec --plan examples/beaco
 
 [開啟風格圖鑑](examples/index.html) · [比較操作狀態](#瀏覽和安裝完整案例包) · [開發與驗證](#開發與驗證)
 
-收錄 **10 個系列、81 個網站與工作區、382 個頁面視圖**。1.10.0 為原本八個系列各加五個案例，另增「伺服器監控」和「登入頁面」各五個。本機開啟 `examples/index.html`，或將 `DesignWeave-1.80.0-sites.zip` 完整解壓後，開啟最外層的 `index.html`。不用啟動伺服器或安裝 Skill。GitHub 檔案頁可直接看下方截圖。
+收錄 **10 個系列、81 個網站與工作區、382 個頁面視圖**。1.10.0 為原本八個系列各加五個案例，另增「伺服器監控」和「登入頁面」各五個。本機開啟 `examples/index.html`，或將 `DesignWeave-1.81.0-sites.zip` 完整解壓後，開啟最外層的 `index.html`。不用啟動伺服器或安裝 Skill。GitHub 檔案頁可直接看下方截圖。
 
 | [伺服器監控 · Beacon](examples/beacon/index.html) | [登入頁面 · Cove](examples/cove/index.html) |
 | --- | --- |
@@ -325,7 +351,7 @@ Cuecast 用四張定格圖排練導播，按 `1` 到 `4` 預選，再點「CUT�
 
 ## 快速開始
 
-只想使用 Skill 時，解壓縮 `DesignWeave-1.80.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
+只想使用 Skill 時，解壓縮 `DesignWeave-1.81.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
 
 重新載入宿主或開新對話後，選用下方範例。專案有多個網站時，可在全自動重構原句最後加空格和相對子目錄，例如 `./frontend`。文字指令不需要 npm，實際操作能力依宿主工具和權限而定。
 
@@ -343,7 +369,7 @@ Cuecast 用四張定格圖排練導播，按 `1` 到 `4` 預選，再點「CUT�
 
 ## 用原始碼包管理安裝
 
-若需要升級和回退，選用 `DesignWeave-1.80.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
+若需要升級和回退，選用 `DesignWeave-1.81.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
 
 ```sh
 node tools/install.mjs install "../my-project"
@@ -546,6 +572,19 @@ python tools/release.py --verify
 
 `dist/` 會產生 Skill、輕量網站集、原始碼三個 ZIP 及 `SHA256SUMS.txt`。用同一份來源重建後可直接比較兩份校驗檔。Windows 亦可用 `Get-FileHash -Algorithm SHA256 -Path .\dist\*.zip` 檢查。
 
+選用的 `dist/DesignWeave-1.81.0-extended.zip` 同時包含 81 個原站、進階流程和兩套圖鑑。向可信來源核對旁邊的 `.zip.sha256`，完整解壓縮後開啟 `index.html`。只有此包會在原站加入返回進階流程的連結。建置需要 Python 3.10 以上，瀏覽器測試需先完成前述 Playwright 設定。
+
+```sh
+npm run check:extended
+npm run build:extended
+npm run check:extended-pack
+npm run test:extended-pack
+npm run test:extended-offline
+npm run audit:extended -- --all-colors
+```
+
+離線測試會從兩種尺寸往返原站與進階頁面，再逐案操作。畫面檢查涵蓋六種寬度、部分鍵盤操作及列印版面。配色檢查另以兩種寬度、明暗兩種模式核對色彩角色、頁面寬度與草稿保留。原站配色報告另行計算。
+
 標準建置完成後可另建旗艦作品包並驗證。
 
 ```sh
@@ -555,11 +594,11 @@ npm run check:flagship-delivery
 npm run test:flagship-rebuild
 ```
 
-將 `dist/DesignWeave-1.80.0-flagships.zip` 解壓到新目錄，向可信來源查對 `.zip.sha256`。從原始碼根目錄執行 `node skills/designweave/scripts/flagships.mjs --verify-gallery "../flagships"`，把最後一項換成實際解出的目錄，通過後開啟 `flagships/index.html`。搬移時保留整個資料夾。即使退版也不要再用已撤回的包。若要重跑窄版、桌機和焦點遮擋檢查，執行 `npm run test:flagship-focus -- "../flagships"`。[交付檢查](benchmarks/flagships/README.md)核對既有證據，若在該指令後加 `-- --require-publication`，便要求對本版以新封存的試題完成獨立驗收，目前會以狀態碼 2 擋下。
+將 `dist/DesignWeave-1.81.0-flagships.zip` 解壓到新目錄，向可信來源查對 `.zip.sha256`。從原始碼根目錄執行 `node skills/designweave/scripts/flagships.mjs --verify-gallery "../flagships"`，把最後一項換成實際解出的目錄，通過後開啟 `flagships/index.html`。搬移時保留整個資料夾。即使退版也不要再用已撤回的包。若要重跑窄版、桌機和焦點遮擋檢查，執行 `npm run test:flagship-focus -- "../flagships"`。[交付檢查](benchmarks/flagships/README.md)核對既有證據，若在該指令後加 `-- --require-publication`，便要求對本版以新封存的試題完成獨立驗收，目前會以狀態碼 2 擋下。
 
-另可用 `npm run build:specs` 和 `npm run check:specs` 產生並核對 `dist/DesignWeave-1.80.0-specs.zip` 與獨立的 `.zip.sha256`。打包使用 Node.js、Python 與已檢查的 16 張預覽。完整解壓後，直接開啟 `index.html` 即可閱讀，不需伺服器、瀏覽器驅動程式或安裝 Skill。
+另可用 `npm run build:specs` 和 `npm run check:specs` 產生並核對 `dist/DesignWeave-1.81.0-specs.zip` 與獨立的 `.zip.sha256`。打包使用 Node.js、Python 與已檢查的 16 張預覽。完整解壓後，直接開啟 `index.html` 即可閱讀，不需伺服器、瀏覽器驅動程式或安裝 Skill。
 
-另選配色圖鑑時，先準備[配色相依套件](#重建配色圖鑑)和前述三個 ZIP，再執行以下命令。配色 ZIP 使用獨立的 `DesignWeave-1.80.0-colors.sha256`，內含的 `verification.json` 列出已驗證的操作範圍與原生模式限制。
+另選配色圖鑑時，先準備[配色相依套件](#重建配色圖鑑)和前述三個 ZIP，再執行以下命令。配色 ZIP 使用獨立的 `DesignWeave-1.81.0-colors.sha256`，內含的 `verification.json` 列出已驗證的操作範圍與原生模式限制。
 
 ```sh
 npm run build:color-preview

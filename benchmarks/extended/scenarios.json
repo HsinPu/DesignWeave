@@ -1,5 +1,5 @@
 {
-  "beacon": {"try":["node=2"],"error":"缺少最後","check":["nas-khh-01","38% / 58%","31 ms"],"adjust":["@team=2","#note=檢查儲存 <b>02</b>"],"final":"檢查儲存 <b>02</b>"},
+  "beacon": {"try":["node=2"],"error":"缺少最後","check":["nas-khh-01","17:15","38% / 58%","31 ms"],"adjust":["@team=2","#note=檢查儲存 <b>02</b>"],"final":"檢查儲存 <b>02</b>"},
   "hostline": {"try":["to=1","#amount=30"],"error":"超過 85%","check":["db-01 → app-02","26 GB","83.6%"],"adjust":["@at=1"],"final":"04:00"},
   "rackbay": {"try":["start=6"],"error":"重疊","check":["A03 · 3–4U","1299 W"],"adjust":["@tech=1"],"final":"協力機房組"},
   "meshview": {"try":["route=0"],"error":"中斷","check":["經香港","82 ms","660 Mbps"],"adjust":["minutes=2"],"final":"30 分鐘"},

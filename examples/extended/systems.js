@@ -20,6 +20,8 @@
     ['cache-tpe-03','台北','快取',[32,26,25,19,17,32,39,20,23,28,33,26],72,18],
     ['api-tyo-02','東京','API',[18,29,31,37,29,35,23,36,32,28,39,40],42,47]
   ]
+  // The eleven preceding samples stay fixed when the missing reading arrives.
+  const storageHistory=[59,56,55,59,55,59,61,59,60,55,56]
   function sample(s,i=s.node){
     const [host,region,role,series,ram,latency]=nodes[i]
     const recovered=ram===null && s.fresh
@@ -27,7 +29,8 @@
     if(recovered)cpu[11]=38
     const mem=recovered?58:ram,ms=recovered?31:latency
     const status=ms===null?2:Math.max(mem,cpu.at(-1))>=85?1:0
-    const memory=cpu.map((v,k)=>v===null?null:clamp(mem+[1,-2,-3,1,-3,1,3,1,2,-3,-2,0][k],0,100))
+    const memory=ram===null?[...storageHistory,mem]:
+      [1,-2,-3,1,-3,1,3,1,2,-3,-2,0].map(delta=>clamp(mem+delta,0,100))
     return {host,region,role,cpu,mem,ms,memory,status,label:['正常','警告','缺少讀值'][status],tone:['ok','warn','bad'][status]}
   }
   function chart(s){
@@ -82,7 +85,7 @@
     issue:s=>sample(s).ms===null?['儲存主機缺少最後一筆讀值，不能以 0% 交班。','重新取樣',{fresh:true,filter:0},'node']:null,
     summary(s){
       const h=sample(s)
-      return [['主機',h.host],['機房',h.region],['觀測狀態',h.label],['CPU / 記憶體',h.cpu.at(-1)+'% / '+h.mem+'%'],
+      return [['主機',h.host],['機房',h.region],['觀測時間','17:15'],['觀測狀態',h.label],['CPU / 記憶體',h.cpu.at(-1)+'% / '+h.mem+'%'],
         ['往返延遲',h.ms+' ms'],['交給',responders[s.team]],['交班說明',s.note]]
     },
     proof:chart,checkTitle:'接手班組',

@@ -16,7 +16,7 @@
 .welcome{display:grid;grid-template-columns:1fr 1fr;isolation:isolate;border-radius:24px;overflow:hidden;box-shadow:0 28px 70px #102f2610}
 .coast{position:relative;display:grid;align-items:end;background:#264c46;min-height:480px}
 .coast img,.coast:after{position:absolute;inset:0;width:100%;height:100%}
-.coast:after{content:"";background:linear-gradient(transparent 35%,#071c18e8)}
+.coast:after{content:"";background:linear-gradient(transparent 19%,#071c18a8 57%,#071c18ed)}
 .coast figcaption{position:relative;z-index:1;padding:10%;display:grid;gap:8px;color:white}
 .coast small{color:white;font-size:.71rem;letter-spacing:.18em}
 .coast strong{font:500 clamp(2.2rem,3.6vw,3.5rem) var(--serif);letter-spacing:.06em;margin-block:12px}
@@ -61,6 +61,7 @@
 @media(max-width:880px){
   .welcome,.mailbox,.orgwall{grid-template-columns:100%;gap:0;margin:0 auto;max-width:560px;padding:0}
   .coast{min-height:190px}
+  .coast:after{background:linear-gradient(115deg,#061f1bd9,#071c18af 66%,#071c184d)}
   .coast figcaption{padding:24px 28px;gap:5px}
   .coast strong{font-size:1.7rem;margin-block:8px}
   .mailbox figure svg{width:135px}

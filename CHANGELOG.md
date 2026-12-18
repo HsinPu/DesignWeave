@@ -2,6 +2,11 @@
 
 版本依 SemVer 管理。以下日期使用臺北時間，僅記錄本機版本，未上傳套件服務。
 
+## 1.81.0 · 2026-12-18
+
+- E5 makes all 81 workflow briefs, recovery steps and acceptance checks available to the installed Skill. A comparison viewer aligns the first screens and links to the full captures. The optional extended ZIP connects each original site and its interactive workflow. The original sites and flagship ZIPs retain their reviewed contents.
+- Adds six-width, keyboard, print, palette and text-contrast checks. Improves text over photos, draft validation and keyboard navigation. Refreshing a missing host sample preserves earlier readings. Each sign-in consumes its confirmation once.
+
 ## 1.80.0 · 2026-12-18
 
 - E4b completes the 81 workflows and 162 desktop and mobile previews. The final 18 cases include three standalone SVG designs, an editable manuscript with text export, street detours and per-order inventory exceptions.
