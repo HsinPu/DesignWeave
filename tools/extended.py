@@ -21,7 +21,7 @@ FAMILIES = dict(zip(("伺服器監控", "登入頁面", "影音製作", "後台�
 def catalog(root=ROOT):
     rows = json.loads((root / "library/extended/workflows.json").read_bytes())
     records = []
-    if [r["id"] for r in rows] != list(LOOKS)[:len(rows)]:
+    if [r["id"] for r in rows] != list(LOOKS):
         raise ValueError("Missing, duplicate or unknown site")
     for row in rows:
         key = row["id"]

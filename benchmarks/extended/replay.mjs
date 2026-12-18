@@ -51,6 +51,17 @@ async function checkDownload(page,item,c){
       nodes.map(el=>[el.querySelector('dt').textContent,el.querySelector('dd').textContent])))
   }
   for(const part of c.file||[])assert.ok(bytes.includes(Buffer.from(part)),file+' lacks '+part)
+  if(c.ext==='svg'){
+    const decoded=await page.evaluate(async svg=>{
+      const doc=new DOMParser().parseFromString(svg,'image/svg+xml')
+      if(doc.documentElement.localName!=='svg'||doc.querySelector('script,foreignObject,parsererror,image,use'))return false
+      const img=new Image()
+      img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
+      await img.decode()
+      return img.naturalWidth>0&&img.naturalHeight>0
+    },bytes.toString('utf8'))
+    assert.ok(decoded,file+' is not a standalone SVG')
+  }
   if(c.ext==='wav'){
     assert.equal(bytes.toString('ascii',0,4),'RIFF')
     assert.equal(bytes.toString('ascii',8,12),'WAVE')

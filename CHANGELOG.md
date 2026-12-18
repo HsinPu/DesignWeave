@@ -2,6 +2,10 @@
 
 版本依 SemVer 管理。以下日期使用臺北時間，僅記錄本機版本，未上傳套件服務。
 
+## 1.80.0 · 2026-12-18
+
+- E4b completes the 81 workflows and 162 desktop and mobile previews. The final 18 cases include three standalone SVG designs, an editable manuscript with text export, street detours and per-order inventory exceptions.
+
 ## 1.79.0 · 2026-12-18
 
 - E4a adds 17 lifestyle and photography workflows with 34 browser previews. Plan an adjacent seat pair, choose a continuous stay, calculate a timed exposure series and listen to synthesized equalizer and crossfade samples.
