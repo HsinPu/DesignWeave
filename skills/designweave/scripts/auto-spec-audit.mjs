@@ -110,6 +110,12 @@ export function audit(job,doc){
   }
   for(const screen of expected.screens)check('screens',find(doc.screens,screen.id)?.regions?.length&&
     doc.requirements.some(r=>r.screen===screen.id&&r.region),'unlinked-screen',screen.id,'region → requirement → check',null)
+  for(const row of trace.styles||[]){
+    const detail=find(doc.screens,row.screen)?.detail
+    check('styles',row.covered&&detail===find(expected.screens,row.screen)?.detail,
+      'style-review',row.screen,'Trace literal styles and record unsupported declarations as a current visual fact',
+      {source:row.source,lines:row.lines},row.facts)
+  }
   for(const api of expected.api){
     const actual=find(doc.api,api.id)
     check('operations',actual?.contract&&actual.path===api.path&&actual.method===api.method&&

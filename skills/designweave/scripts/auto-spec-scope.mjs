@@ -3,6 +3,7 @@ import {readdir,lstat,realpath} from 'node:fs/promises'
 import {join,resolve,relative,isAbsolute,dirname,basename,extname,parse as parts} from 'node:path'
 import {ensure,sha,digest,parse,text,fields,isId} from './spec-model.mjs'
 import {directory,readBytes} from './spec-io.mjs'
+import {styleEvidence} from './auto-spec-styles.mjs'
 import {intent} from './auto-spec-intent.mjs'
 
 export const policy='auto-spec/1'
@@ -77,6 +78,17 @@ function hints(source,name){
   const python=/\.py$/i.test(name)
   const items=[]
   const lines=source.split(/\r\n?|\n/)
+  const guide=/\.(?:mdx?|txt)$/i.test(name)
+  const bases=[]
+  if(guide)for(const [i,line] of lines.entries()){
+    if(line.length>9000)continue
+    const m=line.match(/^\s*(?:[-*#]+\s*)?(?:api\s+)?(?:base\s*(?:path|prefix)|base|路徑前綴|基底路徑|基礎路徑)\s*(?:(?:is|為)\s+|[:：=]\s*|\s+)["'\x60]?(\/[A-Za-z0-9._~/-]+)(?=["'\x60\s,;，。]|$)/i)
+    if(m){
+      const base=m[1].replace(/[/.]+$/,'')
+      if(base&&base.length<180&&!base.split('/').slice(1).some(p=>!p||p==='.'||p==='..'))bases.push({base,line:i+1})
+    }
+  }
+  const base=new Set(bases.map(r=>r.base)).size===1?bases[0]:undefined
   for(let i=0;i<lines.length&&items.length<=120;i++){
     const v=lines[i]
     if(v.length>9000){items.push({kind:'long-line',line:i+1});continue}
@@ -85,7 +97,13 @@ function hints(source,name){
         items.push({kind,line:i+1,...detail})
     }
     if(python)pythonLine(v,add)
-    if(kind(name)==='guide'&&/\benter\b|回車鍵|輸入鍵/i.test(v)&&/\bspace(?:\s*bar)?\b|空白鍵/i.test(v)&&
+    if(/^README\.md$/i.test(name)&&!/(?:\bnot\s+(?:independent|unrelated)|(?:並非|不是)(?:獨立|不同))/i.test(v)&&/\b(?:no default (?:site|product|application)|neither (?:one )?is (?:the |a )?default|(?:independent|unrelated) (?:products|applications|sites|websites))\b|(?:獨立|不同)(?:的)?(?:產品|網站)|沒有預設(?:網站|產品)/i.test(v))
+      add('separate-products')
+    // An explicit handoff is evidence of communication even in a paper process.
+    if(guide&&/\b(?:notify|notifies|notified|notifying|escalate[sd]?\s+to|hand(?:s)?\s+(?:off|over)\s+to|countersign(?:s|ed)?|both signatures|signed off by|contact\s+(?:the|on-call))\b|通知[^。，\s]{1,20}|通報|雙簽|會簽|交接給|交由.{1,16}(?:覆核|確認|簽)/i.test(v)&&
+      !/\b(?:do not|never|must not|does not)\s+(?:notify|escalate|contact)|(?:不得|無須|不需|不用)(?:再)?(?:通知|通報|會簽)/i.test(v))
+      add('handoff')
+    if(guide&&/\benter\b|回車鍵|輸入鍵/i.test(v)&&/\bspace(?:\s*bar)?\b|空白鍵/i.test(v)&&
       /\btoggl(?:e[sd]?|ing)\b|切換|展開.{0,8}收合/i.test(v))add('key-toggle')
     if((!python||!/^\s*@/.test(v))&&/\b(?:fetch|axios|router|app|request|http)\s*[.(]|\b(?:GET|POST|DELETE|PATCH|PUT|OPTIONS|HEAD)\s+\//.test(v)){
       const match=v.match(/(?:\b(?:router|app|http|axios|request)\s*\.\s*(get|post|put|patch|delete|options|head)\s*\(\s*["']|\b(GET|POST|DELETE|PATCH|PUT|OPTIONS|HEAD)\s+)(\/[\w/{}:.-]*)(?=['"`\s,?，：。]|$)/i)
@@ -94,9 +112,11 @@ function hints(source,name){
         // Punctuation in a prose heading is not part of a URL. Do not touch
         // router literals, inline-code paths or :parameters and :actions.
         const tail=v.slice(match.index+match[0].length)
-        const prose=match[2]&&kind(name)==='guide'&&(!tail||/^\s/.test(tail))
+        const prose=match[2]&&guide&&(!tail||/^\s/.test(tail))
         const path=prose?match[3].replace(/[.:]$/,''):match[3]
-        add('http',{method:(match[1]||match[2]).toUpperCase(),path})
+        const relative=match[2]&&base&&path!==base.base&&!path.startsWith(base.base+'/')
+        const route=relative?{path:base.base+path,baseLine:base.line,relative:path}:{path}
+        add('http',{method:(match[1]||match[2]).toUpperCase(),...route})
       }
       else if(call)add('caller',{path:call[1]})
       else if(/\b(?:fetch|axios)\s*[.(]/.test(v))add('unresolved-request')
@@ -123,6 +143,10 @@ function choose(files,entry,restricted=[]){
     if(!roots.has(key))roots.set(key,source)
   }
   for(const {source} of pages)if(!primary.test(source)&&!pages.some(f=>primary.test(f.source)))roots.set(source,source)
+  if(!roots.size&&files.some(f=>f.hints.some(h=>h.kind==='separate-products'))){
+    const folders=files.filter(f=>/^[^/]+\/README\.md$/i.test(f.source))
+    if(folders.length>1)for(const f of folders)roots.set(dirname(f.source),f.source)
+  }
   const entries=[...new Set(roots.values())].sort()
   const fallback=files.find(f=>!['test','guide','maintenance'].includes(f.kind)&&f.source!=='package.json')||
     files.find(f=>/^(?:README|requirements|spec|brief|runbook|product|guide)\b/i.test(basename(f.source)))
@@ -189,7 +213,8 @@ export async function inventory(project,request,entry){
         const service=signal.hints.some(h=>h.kind==='http')&&(
           category==='client'&&/\b(?:app|router)\.(?:get|post|put|delete|patch|head|options)\s*\(/i.test(content)||
           category==='source'&&/^\s*@[\w.]+\.(?:route|get|post|put|delete|patch|head|options)\s*\(/im.test(content))
-        files.push({source:file,kind:service?'service':category,hash:sha(raw),size:raw.length,...signal})
+        const visual=category==='client'&&!service?styleEvidence(content,file,sensitive):{}
+        files.push({source:file,kind:service?'service':category,hash:sha(raw),size:raw.length,...signal,...visual})
       }catch{note('unreadable',true)}
     }
   }
@@ -220,11 +245,15 @@ export function bindFacts(scope,facts){
   publicData(facts)
   const ids=new Set(),groups=new Map(),questions=[],conflicts=[]
   const bound=facts.map(f=>{
-    fields(f,'id source line end symbol claim type attributes counterexample independent subject value when action effect retain question','fact')
+    fields(f,'id source line end symbol claim type visual attributes counterexample independent subject value when action effect retain question','fact')
     ensure(isId(f.id)&&!ids.has(f.id),'Duplicate or invalid fact identifier')
     ids.add(f.id)
     text(f.claim,f.id,1600)
     const type=f.type||'current'
+    if(f.visual!==undefined){
+      ensure(type==='current','Visual annotations must describe current declarations')
+      text(f.visual,f.id+'.visual',1400)
+    }
     ensure(['current','request','proposal','unknown'].includes(type),'Unknown assertion type')
     const requested=f.source==='@request'
     const record=scope.files.find(row=>row.source===f.source)

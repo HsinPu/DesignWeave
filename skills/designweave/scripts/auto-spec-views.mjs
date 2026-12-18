@@ -88,10 +88,11 @@ function contract(op,acceptance,facts){
   ensure(linked.some(a=>!a.error),op.id+' needs a success criterion')
   ensure(Array.isArray(op.failures)&&op.failures.length,op.id+' missing failures. Use a text contract if unsupported.')
   const failures=op.failures.map(f=>{
-    fields(f,'check status','failure')
+    fields(f,'check status type instance','failure')
     const a=linked.find(a=>a.id===f.check)
     ensure(a?.error,op.id+' needs a matching acceptance error for '+f.check)
-    return {status:f.status,code:a.error,when:a.given+' · '+a.when,recover:a.then}
+    const {check,...response}=f
+    return {...response,code:a.error,when:a.given+' · '+a.when,recover:a.then}
   })
   const {id,title,auth,access,retry,status,parameters,returns}=op
   return {id,title,method,path,contract:{auth,access,retry,status,parameters,returns,failures,requirements}}

@@ -20,7 +20,7 @@ const additions=[
   'scripts/auto-spec-chrome.mjs','scripts/auto-spec-crosscheck.mjs',
   'scripts/auto-spec-deliver.mjs','scripts/auto-spec-intent.mjs','scripts/auto-spec-repair.mjs',
   'scripts/auto-spec-rounds.mjs','scripts/auto-spec-scope.mjs','scripts/auto-spec-screen.mjs',
-  'scripts/auto-spec-select.mjs','scripts/auto-spec-target.mjs',
+  'scripts/auto-spec-select.mjs','scripts/auto-spec-styles.mjs','scripts/auto-spec-target.mjs',
   'scripts/auto-spec-transaction.mjs','scripts/auto-spec-verify.mjs',
   'scripts/auto-spec-views.mjs','scripts/auto-spec-work.mjs','scripts/auto-spec.mjs',
   'scripts/extended-cases.mjs','scripts/spec-context.mjs','scripts/spec-contract.mjs',

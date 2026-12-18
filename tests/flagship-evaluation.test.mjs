@@ -33,11 +33,12 @@ test('Frozen candidate | preserve prior keywords and rule bodies under the new p
   'scripts/auto-spec-crosscheck.mjs','scripts/auto-spec-deliver.mjs',
   'scripts/auto-spec-intent.mjs','scripts/auto-spec-repair.mjs','scripts/auto-spec-rounds.mjs',
   'scripts/auto-spec-scope.mjs','scripts/auto-spec-screen.mjs','scripts/auto-spec-select.mjs',
-  'scripts/auto-spec-target.mjs','scripts/auto-spec-transaction.mjs',
-  'scripts/auto-spec-verify.mjs','scripts/auto-spec-views.mjs','scripts/auto-spec-work.mjs',
-  'scripts/auto-spec.mjs','scripts/extended-cases.mjs','scripts/spec-contract.mjs',
-  'scripts/spec-detail.mjs','scripts/spec-diagrams.mjs','scripts/spec-process-style.mjs',
-  'scripts/spec-process.mjs','scripts/spec-reference-style.mjs','scripts/spec-writing-model.mjs',
+  'scripts/auto-spec-styles.mjs','scripts/auto-spec-target.mjs',
+  'scripts/auto-spec-transaction.mjs','scripts/auto-spec-verify.mjs',
+  'scripts/auto-spec-views.mjs','scripts/auto-spec-work.mjs','scripts/auto-spec.mjs',
+  'scripts/extended-cases.mjs','scripts/spec-contract.mjs','scripts/spec-detail.mjs',
+  'scripts/spec-diagrams.mjs','scripts/spec-process-style.mjs','scripts/spec-process.mjs',
+  'scripts/spec-reference-style.mjs','scripts/spec-writing-model.mjs',
   'scripts/spec-writing-style.mjs','scripts/spec-writing.mjs'])
   assert.equal(r.files,pinned.files+newFiles.length)
   assert.equal(r.candidate,'1.73.0')

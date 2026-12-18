@@ -31,9 +31,13 @@ function problemResponse(failures,example){
     type:{type:'string',format:'uri'},title:{type:'string'},status:{type:'integer',const:status},
     code:{type:'string',enum:codes},detail:{type:'string'}
   }}
+  if(failures.some(f=>f.instance)){
+    schema.properties.instance={type:'string',format:'uri-reference'}
+    if(failures.every(f=>f.instance))schema.required.push('instance')
+  }
   const examples=Object.fromEntries(failures.map(f=>[f.code,{summary:f.when,description:f.recover,value:{
-    type:'urn:designweave:problem:'+f.code.toLowerCase().replaceAll('_','-'),
-    title:f.when,status,code:f.code,detail:f.recover
+    type:f.type||'urn:designweave:problem:'+f.code.toLowerCase().replaceAll('_','-'),
+    title:f.when,status,code:f.code,detail:f.recover,...(f.instance?{instance:f.instance}:{})
   }}]))
   const response={description:failures.map(f=>f.code+' · '+f.when).join('\n'),content:{[problem]:{schema,examples}}}
   if(example&&status===401)response.headers={'WWW-Authenticate':{description:'登入驗證方式',schema:{type:'string'},example:'Bearer'}}

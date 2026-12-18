@@ -43,6 +43,7 @@ export function checkExports(doc,pages){
       for(const f of op.contract.failures){
         const value=api?.responses?.[f.status]?.content?.['application/problem+json']?.examples?.[f.code]?.value
         check(op.id+'/'+f.code,[f.status,f.code,f.recover],[value?.status,value?.code,value?.detail])
+        for(const key of ['type','instance'])if(f[key])check(op.id+'/'+f.code+'/'+key,f[key],value?.[key])
       }
     }
   }

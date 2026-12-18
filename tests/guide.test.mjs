@@ -230,7 +230,7 @@ async function checkRedesignPreview(page){
 
 async function checkSpecPlan(page,name){
   assert.equal(await page.locator('script').count(),0)
-  assert.equal(await page.locator('.status b').innerText(),'AS0–AS9 · 1.93.1')
+  assert.equal(await page.locator('.status b').innerText(),'AS0–AS9 · 1.93.2')
   assert.equal(await page.locator('aside nav [aria-current=page]').getAttribute('href'),name.split('/')[1]+'.html')
   if(name==='auto-spec/roadmap'){
     assert.deepEqual(await page.locator('[data-phase]').evaluateAll(rows=>rows.map(r=>r.dataset.phase)),

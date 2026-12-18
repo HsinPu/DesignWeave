@@ -83,9 +83,13 @@ function operation(a,requirements){
   for(const p of array(c.returns,72,at+'.returns'))checkField(p,at+'.returns',false,false,3)
   unique(c.returns.map(p=>p.name),at+'.returns')
   for(const f of array(c.failures,32,at+'.failures')){
-    fields(f,'status code when recover',at+'.failure')
+    fields(f,'status code when recover type instance',at+'.failure')
     ensure(Number.isInteger(f.status)&&f.status>=400&&f.status<=599,at+' invalid error status')
-    ensure(typeof f.code==='string'&&/^[A-Z][A-Z0-9_]{0,62}$/.test(f.code),at+' invalid error code')
+    ensure(typeof f.code==='string'&&/^[A-Za-z][A-Za-z0-9_-]{0,62}$/.test(f.code)&&
+      !['constructor','prototype','__proto__'].includes(f.code),at+' invalid error code')
+    if(f.type!==undefined)ensure(typeof f.type==='string'&&/^urn:[a-zA-Z0-9-]{1,32}:[a-zA-Z0-9:._~-]{1,180}$/.test(f.type),at+' invalid problem type')
+    if(f.instance!==undefined)ensure(typeof f.instance==='string'&&f.instance.length<=200&&
+      /^\/[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*$/.test(f.instance),at+' invalid problem instance')
     text(f.when,at+'.when',500)
     text(f.recover,at+'.recover',500)
   }

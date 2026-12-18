@@ -23,7 +23,7 @@ node .agents/skills/designweave/scripts/auto-spec.mjs intent '使用 DesignWeave
 1. 用 `intent` 和 `scan` 確認權限與專案，先讀可定位的原始資料。現況、操作條件、角色、狀態、訊息、契約、例外和驗收都要盤點。多個無法區分的獨立站點才請使用者指定。
 2. 有可寫的任務才執行 `doctor .` 試啟動隔離瀏覽器。若啟動失敗（退出碼 2），先區分缺少瀏覽器或啟動受限。受限時透過宿主正常核准流程（例如 Codex 的 `require_escalated`），說明要以隔離設定檔在本機驗證離線文件，用同一個 `doctor .` 重試。核准後，`finish` 如需啟動瀏覽器也要按相同流程取得權限。不要關閉安全保護或登入網站。仍不可用就產生私人草稿，明列未驗項。
 3. 讀[撰寫資料](auto-spec-brief.md)和[選案表](auto-spec-signals.md)。自行建立全新的私人目錄，與專案並列。在裡面寫 `brief.json`。只把會影響本次行為和契約的未決問題放入 `questions`。不要因未跑產品實測、缺少部署資訊或未指定未來需求而新增問題。先按事實寫好對應的 `writing`（適用時），再用 `select` 選案，讀取入選的 pattern。不要把既有網站內容硬塞進不合適的案例。
-4. 先用 `preflight` 做唯讀檢查。逐條比對 `transitions` 的 guard、effect、訊息方向、前後順序和 `probes` 中的正反路徑。若圖的資訊和來源不合，例如把例外畫成主線、少一種輸入或沿用錯誤的前提，在撰寫階段修正 brief 再預檢。用來源確認每條規則與所有意外情境。保留缺乏來源的問題和衝突，不得為了消除警告而刪減範圍。這一步不做驗收。固定資料後執行 `draft`。打開候選的 `data/spec.json` 和 `trace.json`，逐項回查來源，寫 `WORK/readback.json`，包含全部 checks 和 draft 列出的 probes。再執行 `finish`，它會做全份檢查、最多三輪修正及交付。`review` 和 `repair` 是分步診斷選項，通常不需另跑。
+4. 先用 `preflight` 做唯讀檢查。先核對畫面來源和 `styles`，再逐條比對 `transitions` 的 guard、effect、訊息方向、前後順序和 `probes` 中的正反路徑。若圖的資訊和來源不合，例如把例外畫成主線、少一種輸入或沿用錯誤的前提，在撰寫階段修正 brief 再預檢。用來源確認每條規則與所有意外情境。保留缺乏來源的問題和衝突，不得為了消除警告而刪減範圍。這一步不做驗收。固定資料後執行 `draft`。打開候選的 `data/spec.json` 和 `trace.json`，逐項回查來源，寫 `WORK/readback.json`，包含全部 checks 和 draft 列出的 probes。再執行 `finish`，它會做全份檢查、最多三輪修正及交付。`review` 和 `repair` 是分步診斷選項，通常不需另跑。
 5. 讀 `delivery.json` 與 `final-review.json`。報告實際狀態和可閱讀路徑，不把暫存候選誤報為正式文件。工具遇到錯誤必須先查明原因，不能跳過檢查後自行複製。
 
 以下命令以專案根目錄為工作位置。換成這次的全新私人路徑和完整原句。Windows PowerShell 可用單引號保留 `$designweave`。工作資料只保留必要的去識別內容。
@@ -44,7 +44,7 @@ node .agents/skills/designweave/scripts/auto-spec.mjs finish . '使用 DesignWea
 
 執行 `node .agents/skills/designweave/scripts/auto-spec.mjs scan . '使用 DesignWeave 寫 spec'`。只有確有指定或目前上下文足以區分時才附上相對入口，例如 `app/index.html#trip`。查詢只接受公開的 case、view、route、state 或 page 代號。
 
-- `choose-entry` 才問要記錄哪一個獨立專案。明說全部時逐個縮到對應子專案，共用修正額度。`need-requirements` 且沒有產品需求時先問產品或入口。不要建立空白文件。
+- `choose-entry` 或來源明確說多個產品並列而沒有預設時，問一次要記錄哪個。不要僅因掃描回傳 `ready` 就越過範圍限制。明說全部時逐個縮到對應子專案，共用修正額度。`need-requirements` 且沒有產品需求時先問產品或入口。不要建立空白文件。
 - 沿入口讀畫面、操作、狀態、服務、模型和測試，將目前行為、使用者要求、提案和待確認分開。只讀列出的必要來源，提示行號是線索。動態呼叫要追查，發送端不能證明服務保證。測試程式只證明有這項預期。
 - 每項事實記錄識別碼、相對來源、行號、陳述、條件與效果。同一條件下互相矛盾的現況記相同 subject 和不同 value。不要默默替作者選答案。驗收範圍外的延伸建議放 exclusions 或最後說明，避免把無關事項當成規格缺口。
 - 工具對 Python 只作 UTF-8 原始碼盤點，不會匯入或執行。確認裝飾器、路由前綴、服務角色、呼叫端、樣本和錯誤實作。`source` 只證明查到該檔案，服務方法與路徑須另有可核實的定義。動態位置應追查原始碼並標記實際符號，無法靜態確認就保留問題。`cases.json` 和 `scenarios.json` 視為預期。
@@ -70,6 +70,8 @@ node .agents/skills/designweave/scripts/auto-spec.mjs finish . '使用 DesignWea
 
 送出複讀結果前，再從原始需求反向檢查，避免只驗證候選已寫的部分。
 
+- 逐一對照原始 CSS 和畫面規格，含狀態色、字型、字級、尺寸、邊界、鍵盤焦點、宣告條件與窄版差異。閱讀器本身的樣式不能當產品證據。
+- 紙本簽核、口頭通報、跨班別交接也需要時序圖。分別畫正常與例外路徑，列出誰先做、通知誰、何時停止及由誰授權恢復。不能將多方交接全部歸給同一人。
 - 拆開每個條件和結果，逐一找適用的驗收編號。比較首次操作、重複操作、已有選取後的切換、空值，以及輸入改變時每個條件是否仍成立。不能把必然發生的動作縮限成某一個分支。
 - 把流程與時序圖每一步的發送方、接收方、發生先後、重送及終止條件，逐一對照來源。抽查一組正常資料、一組例外，從原始值一路追到畫面、狀態、欄位與下載內容。
 - 同一個事件與衍生事件的識別、關聯、因果欄位必須按契約核對。逐一比對欄位、範例值與投遞紀錄，確認方向、先後、重試所有者及確認時機。
@@ -79,13 +81,13 @@ node .agents/skills/designweave/scripts/auto-spec.mjs finish . '使用 DesignWea
 {"input":"盤點識別","source":"初稿識別","checks":[{"id":"AC-01","verdict":"match","note":"E1 的原生啟用條件和詳情可見狀態相符。"}]}
 ```
 
-若 `draft` 列出非空 `probes`，在 readback 加入同名陣列。每題都要回看原始證據與圖，從該題的 `paths` 選出真正支持該結論的 `path` 與 `check`。下面只示範一列。每組兩條路徑必須不同且各自說明依據，不能直接套用示例。沒有可證明的路徑，省略該列的 path 和 check，填 `unknown` 或 `conflict` 並註明缺口。缺漏或未確認將保留草稿。沒有 probes 時仍可沿用上述格式。
+若 `draft` 列出非空 `probes`，在 readback 加入同名陣列。每題都要回看原始證據與圖，從該題的 `paths` 選出真正支持該結論的 `path` 與 `check`。若該題有 `requireFact: true`，另在回覆列填 `fact`，從所選路徑的 `facts` 挑一個能證實這條訊息的原始事實編號。逐條寫出原始角色和次序，不能用同一筆成功紀錄回答失敗分支。下例只示範一列。沒有可證明的路徑，省略該列的 path 和 check，填 `unknown` 或 `conflict` 並註明缺口。缺漏或未確認將保留草稿。沒有 probes 時仍可沿用上述格式。
 
 ```json
-{"probes":[{"id":"event-success","path":"FL-01#2","check":"AC-03","verdict":"match","note":"E4 和 E6 指出先確認寫入，再發送結果，最後確認收件。圖中第 2 步有三則同順序的訊息。"}]}
+{"probes":[{"id":"event-success","path":"FL-01#2","check":"AC-03","fact":"E4","verdict":"match","note":"E4 和 E6 指出先確認寫入，再發送結果，最後確認收件。圖中第 2 步有三則同順序的訊息。"}]}
 ```
 
-複讀後直接執行 `finish`，搭配與 draft 相同的專案、原句、資料檔與既有工作目錄。工具會檢查、修正、複驗並判斷交付。若只獲准製作私人候選，才以 `repair` 停在修正。每次嘗試先保留舊檔，只有具唯一依據的欄位可回復，之後重建、局部和全份複驗。沒有進展、新增問題、重複或到三輪就停止。讀 `repairs.json` 和 `review*.json`，報告未確認項。分冊的第二冊起在 draft 或 review 最後加 `--share 第一冊工作目錄`，使用同一份三輪預算。不要重起工作來規避上限。
+核對 readback.json 已經存入這次的工作目錄，所有 probe 皆已逐條回答，才執行一次 `finish`，搭配與 draft 相同的專案、原句、資料檔與既有工作目錄。工具會檢查、修正、複驗並判斷交付。若只獲准製作私人候選，才以 `repair` 停在修正。每次嘗試先保留舊檔，只有具唯一依據的欄位可回復，之後重建、局部和全份複驗。沒有進展、新增問題、重複或到三輪就停止。讀 `repairs.json` 和 `review*.json`，報告未確認項。分冊的第二冊起在 draft 或 review 最後加 `--share 第一冊工作目錄`，使用同一份三輪預算。不要重起工作來規避上限。
 
 ## 交付
 

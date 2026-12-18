@@ -13,6 +13,7 @@ const coversBoth=s=>/(?:按.{1,36}再按|兩次|兩個方向|來回|兩種狀態
 // Do not infer an action from a component name or a standalone key binding.
 export function structuralChecks(job,doc,check){
   const {trace}=job
+  communication(job,doc,check)
   for(const hint of trace.findings.filter(h=>!h.outside&&h.kind==='key-toggle')){
     const linked=new Set(trace.links.filter(l=>l.facts.some(id=>hint.facts.includes(id))).map(l=>l.check))
     const local=doc.acceptance.filter(a=>linked.has(a.id))
@@ -35,6 +36,49 @@ export function structuralChecks(job,doc,check){
   }
 }
 
+
+function handoffs(trace){
+  const rows=[]
+  const seen=new Set()
+  for(const h of trace.findings.filter(f=>f.kind==='handoff'&&!f.outside)){
+    const refs=trace.links.filter(l=>l.facts.some(a=>h.facts.includes(a))).map(l=>l.check)
+    const signature=JSON.stringify([h.source,refs])
+    if(seen.has(signature))continue
+    seen.add(signature)
+    rows.push({target:h.source+'#L'+h.line,refs,facts:h.facts})
+  }
+  return rows
+}
+
+function communication(job,doc,check){
+  for(const {target,refs} of handoffs(job.trace)){
+    const links=job.trace.views.filter(l=>refs.includes(l.check)&&l.messages.length)
+    check('handoffs',links.length>0,'missing-handoff',target,
+      'Trace the sender, recipient and ordered notification or sign-off in a sequence',links.map(ref),refs)
+  }
+  for(const flow of doc.flows){
+    const ended=new Set()
+    for(const [i,m] of (flow.sequence?.messages||[]).entries()){
+      const key=(a,b)=>JSON.stringify([a,b])
+      if(m.kind==='call'){
+        ended.delete(key(m.to,m.from))
+        continue
+      }
+      if(!m.api)continue
+      const pair=key(m.from,m.to)
+      const target=flow.id+'/sequence/'+(i+1)
+      check('exchanges',!ended.has(pair),'response-after-end',target,
+        'Start a new request or split incompatible outcomes into distinct sequences',m.label,[m.api])
+      ended.add(pair)
+      if(m.kind==='reply'){
+        const local=/(?:停止輪詢|停止查詢|顯示人工|保留.{0,24}(?:游標|查詢條件)|\b(?:stop polling|show (?:the )?(?:screen|dialog|manual review)|navigate to)\b)/i
+        check('exchanges',!local.test(m.label),'client-effect-reply',target,
+          'Use service response data here. Put client stop conditions and UI effects in the transition',m.label,[m.api])
+      }
+    }
+  }
+}
+
 // Give the writer a preview of the actual compiled guards and messages before
 // a candidate is frozen. Keep all paths stable when the layout is split.
 export function outline(job){
@@ -54,15 +98,26 @@ export function probes(job){
   const plan=[]
   const topics=job.doc.writing||[]
   const events=topics.filter(t=>t.type==='event')
-  function add(id,prompt,refs,message){
+  const sources=new Set(job.bound.facts.filter(f=>f.type==='current').map(f=>f.id))
+  function add(id,prompt,refs,message,requireFact=false,scope){
     const allowed=new Set(refs)
     const links=job.trace.views.filter(l=>allowed.has(l.check)&&(!message||l.messages.length))
-    plan.push({id,prompt,paths:links.map(l=>({path:ref(l),check:l.check}))})
+    const paths=links.map(l=>{
+      const path={path:ref(l),check:l.check}
+      if(requireFact)path.facts=job.trace.links.find(x=>x.check===l.check).facts.filter(x=>sources.has(x)&&(!scope||scope.includes(x)))
+      return path
+    })
+    plan.push({id,prompt,paths,...(requireFact?{requireFact:true}:{})})
   }
-  if(events.some(t=>t.action==='send')&&events.some(t=>t.action==='receive')){
+  if(events.length){
     const refs=events.flatMap(t=>t.refs)
-    add('event-success','依來源追正常傳遞。指出處理者、結果、確認次序和每個識別碼的來源。',refs,true)
-    add('event-recovery','另查結果方向及適用的失敗分支與恢復。確認去重、重試責任、終止條件。範例前後不得矛盾。',refs,true)
+    const cited=job.trace.findings.some(h=>!h.outside&&h.kind==='message')
+    add('event-success','依來源查明發送方、收件方、訊息識別碼與確認時機。發布不代表有人訂閱。不得把實體交付對象當成訂閱者。',refs,true,cited)
+    if(new Set(events.map(t=>t.action)).size>1||job.trace.views.filter(l=>refs.includes(l.check)&&l.messages.length).length>1)
+      add('event-recovery','另查失敗或復原的訊息。核對去重、重試責任、終止條件與範例。沒有回覆契約時不能套用請求端規則。',refs,true,cited)
+  }
+  for(const [i,h] of handoffs(job.trace).entries()){
+    add('handoff-'+(i+1),'對照 '+h.target+'。逐項核對交接、通知、簽核及其權限。檢查時序是否涵蓋這段的全部角色和先後。',h.refs,true,true,h.facts)
   }
   for(const t of topics.filter(t=>t.type==='playbook')){
     add(t.id+'/release','檢查門檻兩側和恰好等於門檻，指出每輪達標的去向和放行權限。',t.refs,false)
@@ -77,7 +132,7 @@ export function checkProbes(job,answers,check){
     ensure(Array.isArray(answers)&&answers.length<=plan.length,'One response per planned probe')
     publicData(answers)
     for(const row of answers){
-      fields(row,'id path check verdict note','probe')
+      fields(row,'id path check verdict note fact','probe')
       ensure(plan.some(p=>p.id===row.id)&&!byId.has(row.id),'Unknown or duplicate probe')
       ensure(['match','unknown','conflict'].includes(row.verdict),'Invalid probe verdict')
       text(row.note,'Probe observation',900)
@@ -89,7 +144,8 @@ export function checkProbes(job,answers,check){
     const a=byId.get(p.id)
     const group=p.id.startsWith('event-')&&!p.id.includes('/')?'events':p.id.split('/')[0]+'/'
     const prior=used.get(group)
-    const located=a&&p.paths.some(l=>l.path===a.path&&l.check===a.check)
+    const located=a&&p.paths.some(l=>l.path===a.path&&l.check===a.check&&
+      (!p.requireFact||l.facts.includes(a.fact)))
     const independent=!prior||(prior.path!==a?.path&&prior.note.trim()!==a?.note.trim())
     check(p,!!located&&independent&&a.verdict==='match',a)
     if(a)used.set(group,a)

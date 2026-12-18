@@ -110,3 +110,47 @@ test('AS9 | preserve both installed evaluations and reject substituted cohorts o
   }
   for(const value of [newer.endSeal,newer.skill])assert.ok(notes.includes(value))
 })
+
+test('AS9 | the third trial uses new inputs and reports all observed evidence groups',async()=>{
+  const loadJSON=async name=>JSON.parse(await readFile(new URL('../benchmarks/auto-spec/'+name+'.json',import.meta.url)))
+  const data=await loadJSON('qualification')
+  const {stats}=await report('1.93.2')
+  for(const old of [await read(),await loadJSON('recheck')]){
+    assert.equal(data.selectionSeal,old.selectionSeal)
+    for(const name of ['skill','endSeal','answerSeal','negativeSeal']){
+      assert.notEqual(old[name],data[name])
+      assert.throws(()=>summarize({...data,[name]:old[name]}))
+    }
+    const prior=new Set(old.rows.filter(row=>row.arm!=='negative').map(row=>row.inputSHA256))
+    for(const row of data.rows)if(row.arm!=='negative')assert.ok(!prior.has(row.inputSHA256))
+  }
+  const supplemental=structuredClone(data)
+  const actual=supplemental.rows.find(row=>row.checked)
+  assert.ok(actual.renderedReview.captures>0&&actual.renderedReview.arrows>0)
+  actual.renderedReview.verdicts=['pass','pass']
+  assert.deepEqual(summarize(supplemental).stats,stats)
+  actual.renderedReview.reviewers[0]=actual.reviewers[0]
+  assert.throws(()=>summarize(supplemental))
+  const empty=structuredClone(data)
+  delete empty.rows.find(row=>row.checked).renderedReview
+  assert.throws(()=>summarize(empty))
+  for(const metric of ['styles','exchanges','handoffs']){
+    const bad=structuredClone(data)
+    const row=bad.rows.find(row=>row.receipts)
+    row[metric].covered=row[metric].applicable+1
+    assert.throws(()=>summarize(bad))
+  }
+  const notes=await readFile(new URL('../docs/research/22-auto-spec-qualification.md',import.meta.url),'utf8')
+  const html=await readFile(new URL('../docs/planning/auto-spec/roadmap.html',import.meta.url),'utf8')
+  for(const key of ['skill','endSeal'])assert.ok(notes.includes(data[key]))
+  for(const [arm,{passed,total,observed}] of Object.entries(stats)){
+    assert.equal(total,observed)
+    assert.ok(html.includes('data-qualification="'+arm+'">'+passed+'/'+total+'</strong>'))
+  }
+  for(const file of ['README.md','README.zh-TW.md']){
+    const text=await readFile(new URL('../'+file,import.meta.url),'utf8')
+    const line=text.split('\n').find(l=>l.includes('docs/research/22-auto-spec-qualification.md'))
+    assert.ok(line)
+    for(const {passed,total} of Object.values(stats))assert.ok(line.includes(passed+'/'+total))
+  }
+})

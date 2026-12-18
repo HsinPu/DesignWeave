@@ -39,7 +39,7 @@ export async function preflight(project,request,file,entry){
   if(!job.doc)return job
   const {issues,counts,notApplicable}=audit(job,job.doc)
   return {status:'preflight',layout:job.doc.layout,counts,notApplicable,issues,
-    probes:probes(job),transitions:outline(job),checked:false,applied:false}
+    styles:job.trace.styles,probes:probes(job),transitions:outline(job),checked:false,applied:false}
 }
 export async function prepare(project,request,file,out,entry,share){
   const result=await collect(project,request,file,entry)

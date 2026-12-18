@@ -1,6 +1,7 @@
 // Compile a small, source-grounded brief into the existing v1 authoring model.
 // Never use the generated page, or a catalogue example, as evidence of behavior.
 import {ensure,emptySpec,text,fields,validateSpec,digest,isId} from './spec-model.mjs'
+import {attachStyles} from './auto-spec-styles.mjs'
 import {compileViews} from './auto-spec-views.mjs'
 import {bindFacts,publicData} from './auto-spec-scope.mjs'
 import {rank,supportedTopics} from './auto-spec-select.mjs'
@@ -65,7 +66,7 @@ function observations(scope,facts,ignored=[]){
     ensure(scope.files.find(f=>f.source===omit.source)?.hints.some(h=>h.line===omit.line&&h.kind===omit.kind),'Unknown scope exclusion')
   }
   for(const {source,hints} of scope.files)for(const h of hints){
-    if(!['http','caller','interaction','key-toggle','exception','message','dynamic','dynamic-route','unresolved-request','long-line'].includes(h.kind))continue
+    if(!['http','caller','interaction','key-toggle','handoff','exception','message','dynamic','dynamic-route','unresolved-request','long-line'].includes(h.kind))continue
     const ids=facts.filter(f=>f.source===source&&h.line>=f.line&&h.line<=(f.end??f.line)).map(f=>f.id)
     const out=ignored.find(o=>o.source===source&&o.line===h.line&&o.kind===h.kind)
     ensure(!out||!ids.length,'A covered source cannot also be outside scope')
@@ -119,6 +120,9 @@ export function compose(scope,brief,previous){
   s.version=brief.version||previous?.version||s.version
   s.summary=brief.summary
   for(const k of ['goals','audience','architecture','screens','entities','milestones'])s[k]=brief[k]||[]
+  s.screens=structuredClone(s.screens)
+  const styles=attachStyles(scope,facts,{screens:s.screens,rules:brief.rules})
+  publicData(s.screens)
   s.api=views.api
   s.flows=views.flows
   if(brief.writing?.length)s.writing=brief.writing
@@ -146,7 +150,7 @@ export function compose(scope,brief,previous){
     const operations=acceptance.filter(a=>checks.includes(a.id)&&a.api).map(a=>({id:a.api,error:a.error||null}))
     return {id:f.id,rules,checks,screens,operations}
   })
-  const trace={items,views:views.links,findings,links,limits,omitted,source:digest(s),textOnly:views.textOnly,
+  const trace={items,styles,views:views.links,findings,links,limits,omitted,source:digest(s),textOnly:views.textOnly,
     topics:(s.writing||[]).map(w=>({id:w.id,layout:formats[w.type][0],checks:w.refs}))}
   return {doc:s,bound,selection,trace}
 }

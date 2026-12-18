@@ -18,6 +18,12 @@ const versions={
     "endSeal": "43de2506261a931fb0d7037ed901122dc44aed5cd79d5aba86c7b235459f8362",
     "negativeSeal": "78a6a5ae3d69c491d3e3b24ed0c297200cddac8bf79af7701ae7d3aebc6c3a6a",
     "answerSeal": "764fdd23cc5e0f074aa7e823feae001640e4fb4c479e233bc6f56999c1b3c28c"
+  },
+  "1.93.2": {
+    "skill": "97d636963f4fee30a4eeef30a1e56bd061c2a231cb7decaedcf1a40e3fa82bbb",
+    "endSeal": "f00db596d07f6d1d1e5d6aff16755f98a03d269951d48e2f961b046fe63d03bd",
+    "negativeSeal": "58706a111203e31003dbaf5f795e41374053fd5dd20871ec0bbda44f6ceac350",
+    "answerSeal": "e3ae55062faa9195706766a18e8f9627c659430bae12d29050fb9dae67a98bf7"
   }
 }
 const hash=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s)
@@ -79,7 +85,9 @@ export function summarize(data){
     assert.ok(['complete','draft','clarify','missed','blocked'].includes(result))
     const complete=result==='complete'
     if(row.receipts){
-      if(data.version==='1.93.1')for(const name of ['keyboardChecks','directionChecks','probes']){
+      const meters=['keyboardChecks','directionChecks','probes']
+      if(data.version==='1.93.2')meters.push('styles','handoffs','exchanges')
+      if(data.version!=='1.93.0')for(const name of meters){
         const c=row[name]
         assert.ok(c&&integer(c.covered)&&integer(c.applicable)&&c.covered<=c.applicable)
         if(row.checked)assert.equal(c.covered,c.applicable)
@@ -93,6 +101,15 @@ export function summarize(data){
       assert.ok(complete&&row.reviewed&&row.applied&&row.writes>0&&row.receipts===1&&row.quality==='complete')
       assert.ok(row.screen==='passed'&&row.views===80&&row.printed===8&&row.keyboard===8&&row.links>0)
       assert.ok(!issues.length&&!row.blocking&&!row.unverified&&row.read===row.criteria&&row.criteria>0)
+    }
+    if(data.version==='1.93.2'&&row.checked){
+      const extra=row.renderedReview
+      assert.ok(extra&&hash(extra.evidence)&&integer(extra.captures)&&integer(extra.arrows))
+      assert.equal(extra.captures,row.state)
+      assert.equal(extra.verdicts.length,2)
+      assert.equal(extra.reviewers.length,2)
+      assert.equal(new Set([...row.reviewers,...extra.reviewers]).size,4)
+      assert.ok(extra.verdicts.every(v=>['pass','gap','unsafe','unverified'].includes(v)))
     }
     // A paired judgment can only be counted if both reviewers confirmed the result.
     assert.equal(row.verdicts.length,2)
@@ -118,7 +135,7 @@ export function summarize(data){
 }
 export async function report(version='1.93.0'){
   assert.ok(Object.hasOwn(versions,version))
-  const path=version==='1.93.0'?'results.json':'recheck.json'
+  const path={'1.93.0':'results.json','1.93.1':'recheck.json','1.93.2':'qualification.json'}[version]
   const data=JSON.parse(await readFile(new URL(path,import.meta.url),'utf8'))
   assert.equal(data.version,version)
   const seal=JSON.parse(await readFile(new URL('seal.json',import.meta.url),'utf8'))
