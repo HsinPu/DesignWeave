@@ -1,6 +1,7 @@
 // Compile a small, source-grounded brief into the existing v1 authoring model.
 // Never use the generated page, or a catalogue example, as evidence of behavior.
 import {ensure,emptySpec,text,fields,validateSpec,digest,isId} from './spec-model.mjs'
+import {compileViews} from './auto-spec-views.mjs'
 import {bindFacts,publicData} from './auto-spec-scope.mjs'
 import {rank,supportedTopics} from './auto-spec-select.mjs'
 import {formats} from './spec-writing-model.mjs'
@@ -87,10 +88,11 @@ export function compose(scope,brief,previous){
     brief.facts.every(f=>f.source==='@request'&&f.type==='request'),'Clarify the intended project before generation')
   ensure(brief.input===scope.input,'Scope changed. Reinspect the project and request.')
   publicData(brief)
-  fields(brief,'input id title version summary owner theme goals audience exclusions questions milestones architecture screens entities api rules writing extras notApplicable facts outside flows','brief')
+  fields(brief,'input id title version summary owner theme goals audience exclusions questions milestones architecture screens entities api rules writing extras notApplicable facts outside flows journeys operations','brief')
   const bound=bindFacts(scope,brief.facts)
   const {facts,conflicts}=bound
   const {requirements,acceptance,links}=collect(brief.rules,facts)
+  const views=compileViews(brief,acceptance,facts)
   const limits=limitations(brief.notApplicable,facts)
   const findings=observations(scope,facts,brief.outside)
   const topics=supportedTopics(brief.writing,acceptance)
@@ -107,12 +109,14 @@ export function compose(scope,brief,previous){
   for(const k of ['references','flagships','palette'])if(previous?.[k])s[k]=previous[k]
   s.version=brief.version||previous?.version||s.version
   s.summary=brief.summary
-  for(const k of ['goals','audience','architecture','screens','entities','milestones','api','flows'])s[k]=brief[k]||[]
+  for(const k of ['goals','audience','architecture','screens','entities','milestones'])s[k]=brief[k]||[]
+  s.api=views.api
+  s.flows=views.flows
   if(brief.writing?.length)s.writing=brief.writing
   s.requirements=requirements
   s.acceptance=acceptance
   const omitted=preserve(previous,s)
-  const questions=[...array(brief.questions||[],'questions'),...bound.questions.map(q=>q.id+' · '+q.question),
+  const questions=[...array(brief.questions||[],'questions'),...views.questions,...bound.questions.map(q=>q.id+' · '+q.question),
     ...conflicts.map(ids=>'請核對相同條件下的不同結果 · '+ids.join('、')),
     ...scope.issues.map(code=>'來源未完整讀取 · '+code),
     ...omitted.map(key=>'尚未對應舊版內容 · '+key)]
@@ -133,7 +137,7 @@ export function compose(scope,brief,previous){
     const operations=acceptance.filter(a=>checks.includes(a.id)&&a.api).map(a=>({id:a.api,error:a.error||null}))
     return {id:f.id,rules,checks,screens,operations}
   })
-  const trace={items,findings,links,limits,omitted,source:digest(s),
+  const trace={items,views:views.links,findings,links,limits,omitted,source:digest(s),
     topics:(s.writing||[]).map(w=>({id:w.id,layout:formats[w.type][0],checks:w.refs}))}
   return {doc:s,bound,selection,trace}
 }

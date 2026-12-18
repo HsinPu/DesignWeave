@@ -19,7 +19,7 @@ export function record(fields){
     properties:Object.fromEntries(fields.map(f=>[f.name,fieldSchema(f)]))}
 }
 const payload=items=>({[media]:{schema:record(items),example:exampleOf(items)}})
-function problemResponse(failures){
+function problemResponse(failures,example){
   const {status}=failures[0]
   const codes=failures.map(f=>f.code)
   const schema={type:'object',required:['type','title','status','code','detail'],properties:{
@@ -31,18 +31,18 @@ function problemResponse(failures){
     title:f.when,status,code:f.code,detail:f.recover
   }}]))
   const response={description:failures.map(f=>f.code+' · '+f.when).join('\n'),content:{[problem]:{schema,examples}}}
-  if(status===401)response.headers={'WWW-Authenticate':{description:'登入驗證方式',schema:{type:'string'},example:'Bearer'}}
-  if(status===429)response.headers={'Retry-After':{description:'最短等待秒數',schema:{type:'integer',minimum:0},example:30}}
+  if(example&&status===401)response.headers={'WWW-Authenticate':{description:'登入驗證方式',schema:{type:'string'},example:'Bearer'}}
+  if(example&&status===429)response.headers={'Retry-After':{description:'最短等待秒數',schema:{type:'integer',minimum:0},example:30}}
   return response
 }
-function operation(a){
+function operation(a,example){
   const c=a.contract
   const parameters=c.parameters.filter(f=>f.in!=='body').map(f=>({
     name:f.name,in:f.in,required:f.required,description:f.rule,schema:fieldSchema(f),example:f.example
   }))
   const answers={[c.status]:{description:a.title,content:payload(c.returns)}}
   for(const status of new Set(c.failures.map(f=>f.status))){
-    answers[status]=problemResponse(c.failures.filter(f=>f.status===status))
+    answers[status]=problemResponse(c.failures.filter(f=>f.status===status),example)
   }
   const out={operationId:a.id,summary:a.title,description:c.access+'\n\n'+c.retry,parameters,
     security:c.auth==='bearer'?[{bearerAuth:[]}]:[],responses:answers,'x-requirements':c.requirements}
@@ -57,7 +57,7 @@ export function openAPI(s){
   for(const a of s.api)if(a.contract){
     if(a.contract.auth==='bearer')spec.components={securitySchemes:{bearerAuth:{type:'http',scheme:'bearer'}}}
     const route=paths[a.path]??={}
-    route[a.method.toLowerCase()]=operation(a)
+    route[a.method.toLowerCase()]=operation(a,s.example)
   }
   return spec
 }

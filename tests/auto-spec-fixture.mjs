@@ -33,7 +33,52 @@ export async function localCase(t,request=prompt){
       rule:'每次啟用切換可見性，aria-expanded 和 hidden 必須相反。',
       checks:[{id:'AC-01',given:'詳情收合且焦點在按鈕',when:'按 Enter 一次',then:'顯示詳情，aria-expanded 為 true。'},
         {id:'AC-02',given:'詳情已展開',when:'按空白鍵一次',then:'說明隱藏，aria-expanded 為 false。'}]}],
+    journeys:[{id:'FL-01',title:'操作詳情按鈕',moves:[
+      {from:'收合',to:'展開',actor:'購票者',check:'AC-01'},
+      {from:'展開',to:'收合',actor:'購票者',check:'AC-02'}]}],
     notApplicable:{api:{facts:['E1'],reason:'操作只更新本機 DOM，沒有傳輸。'},sequence:{facts:['E1'],reason:'沒有跨角色服務訊息。'}}}
   await context.save(brief)
   return {...context,brief}
+}
+
+export async function httpCase(t,request=prompt){
+  const c=await fixture(t,{'index.html':'<button>下一頁</button>\n<script>fetch("/items?cursor=P2")</script>',
+    'server/index.js':'router.get("/items", list)\n// GET /items accepts optional cursor. No auth. 200 title and next (nullable).\n// 410 CURSOR_EXPIRED retain query, confirm restart then omit cursor. 410 SNAPSHOT_GONE stop paging.'},request)
+  const brief={input:c.scope.input,id:'items',title:'素材續頁',summary:'打開下一頁時保留可讀結果，快照過期須經確認才重查。',
+    audience:['剪輯人員'],goals:['失效游標不得自動重送。','收到新的結果後才取代舊清單。'],
+    architecture:[{title:'結果面板',detail:'服務提供下一頁。面板保管目前的條件與選取。'}],
+    entities:[{title:'分頁游標',detail:'只供下一次查詢，最後一頁為 null。'}],
+    screens:[{id:'UI-01',title:'素材面板',detail:'搜尋列下方是結果清單。',regions:['結果清單','續頁與重查']}],
+    facts:[{id:'E1',source:'server/index.js',line:1,end:3,claim:'讀取素材，末頁仍回傳 next。',
+      attributes:{method:'GET',path:'/items',parameters:'cursor',success:'200',failure:'410'},
+      counterexample:{input:'P2',when:'快照已失效',then:'請求確認後才重查'}},
+      {id:'E2',source:'index.html',line:1,end:2,claim:'按下一頁送出 P2。'},
+      {id:'E3',source:'server/index.js',line:3,claim:'410 游標已過期。',retain:'搜尋條件與清單',
+        effect:'保留搜尋條件與清單，確認後省略 cursor 重查第一頁。'},
+      {id:'E4',source:'server/index.js',line:3,claim:'410 快照已移除，停止續查。'}],
+    rules:[{id:'FR-01',title:'讀取結果',facts:['E1','E2'],screen:'UI-01',region:1,rule:'按下一頁時保留舊結果，成功後替換清單。',checks:[
+      {id:'AC-01',given:'清單顯示下一頁',when:'按下一頁',then:'送出 P2，等待服務回應。',api:'API-01'},
+      {id:'AC-02',given:'等待回應',when:'收到 200',then:'用新結果替換舊清單。',api:'API-01'}]},
+    {id:'FR-07',title:'重查',facts:['E3'],screen:'UI-01',region:2,rule:'游標失效後保留搜尋條件與清單，等待確認。',checks:[
+      {id:'AC-07',given:'游標過期',when:'收到 410 CURSOR_EXPIRED',then:'保留搜尋條件與清單，確認後省略 cursor 重查第一頁。',api:'API-01',error:'CURSOR_EXPIRED'}]},
+    {id:'FR-08',title:'快照移除',facts:['E4'],screen:'UI-01',region:2,checks:[
+      {id:'AC-08',given:'快照永久移除',when:'收到 410 SNAPSHOT_GONE',then:'停止續查並顯示原因。',api:'API-01',error:'SNAPSHOT_GONE'}]}],
+    operations:[{id:'API-01',title:'讀取素材',facts:['E1'],auth:'none',access:'允許公開讀取。',retry:'失效後不可直接重送。',status:200,
+      parameters:[{in:'query',name:'cursor',type:'string',required:false,rule:'第一頁省略。',example:'P2'}],
+      returns:[{name:'title',type:'string',required:true,rule:'素材名稱',example:'晚霞'},
+        {name:'next',type:'string',required:true,nullable:true,rule:'末頁為 null。',example:null}],
+      failures:[{check:'AC-07',status:410},{check:'AC-08',status:410}]}],
+    journeys:[{id:'FL-01',title:'取得素材頁',moves:[
+      {from:'清單',to:'等待',actor:'面板',label:'取得素材頁',check:'AC-01',messages:[
+        {from:'讀者',to:'面板',label:'按下一頁',wire:false},{from:'面板',to:'服務',label:'續查 P2'}]},
+      {from:'等待',to:'確認重查',actor:'面板',label:'等待確認',check:'AC-07',branch:{question:'游標有效？',pass:'有效',fail:'過期',returnTo:'P02'},
+        messages:[{from:'服務',to:'面板',label:'410 CURSOR_EXPIRED'},{from:'讀者',to:'面板',label:'確認重查',wire:false},
+          {from:'面板',to:'服務',label:'查第一頁，省略 cursor',wire:false}]},
+      {from:'等待',to:'停止',actor:'面板',label:'停止續查',check:'AC-08',branch:{question:'快照可用？',pass:'可用',fail:'移除'},
+        messages:[{from:'服務',to:'面板',label:'410 SNAPSHOT_GONE'}]},
+      {from:'確認重查',to:'等待',actor:'讀者',event:'確認重查',recoveryOf:'B03',effect:'省略 cursor，保留舊清單。',check:'AC-07',label:'重查第一頁'},
+      {from:'等待',to:'清單',actor:'面板',label:'顯示結果',check:'AC-02',messages:[{from:'服務',to:'面板',kind:'reply',label:'200 新清單'}]}
+    ]}]}
+  await c.save(brief)
+  return {...c,brief}
 }
