@@ -1,19 +1,22 @@
 {
   "schemaVersion": 1,
-  "version": "1.84.0",
+  "version": "1.85.0",
   "previous": "b7291da1973947406a2707d3c3db9223dc52307403483cbda474670daf47223f",
   "archives": {
-    "DesignWeave-1.84.0-skill.zip": "b482cfac450bc993103ee3ec0124e6891e40d0674ec3a4ed09edafec65ed04cc",
-    "DesignWeave-1.84.0-sites.zip": "da607f1a5db5500a77ac485f466073defa5587d7dd4aa47c150559c0877a602d",
-    "DesignWeave-1.84.0-flagships.zip": "4f357fbb185ff6f078a48a709e53d8d61aeea25ccc8e2e6ec6c64c6f12505c72"
+    "DesignWeave-1.85.0-skill.zip": "7d5d0c44fdb309e682b091e59c4b311a7c44b28f678a81b24c4149ca151367e7",
+    "DesignWeave-1.85.0-sites.zip": "da607f1a5db5500a77ac485f466073defa5587d7dd4aa47c150559c0877a602d",
+    "DesignWeave-1.85.0-flagships.zip": "4f357fbb185ff6f078a48a709e53d8d61aeea25ccc8e2e6ec6c64c6f12505c72"
   },
   "runtime": {
-    "SKILL.md": "7cc2e7e02304768c688dee1c5a900aa2cf9961466bc1124aaa7ab8b1978a967d",
+    "SKILL.md": "636f9474c1d165d878afaa337a93628f93bfe1e169e749563012746b338d5e09",
     "assets/extended-cases.json": "4651b0119dcc430e6afe2cdca42de72175b6f9e5d729abf6734ea7c3e0d9dcce",
     "assets/spec-examples.json": "e2d4a9eccb3f1e58f45ef8e609319fdb0ad1d7a529694eeb75c5376ec454bb6c",
+    "references/auto-spec.md": "966dbcc4ba9cf2199ab72eb16f56ee239d45b0e91b3dbdb84af909e9117c2895",
     "references/cases.md": "fb03a7f91ba78d90ed3669871ed7007e75f4744df323727c69b992f64bb7e155",
     "references/spec-writing.md": "83afe21b2d35b2db2c9237cc6832e0460ad3056bcf01be08a226a704ef85506c",
     "references/spec.md": "0e36e526ec1ea288076b0d2d6a7b2a97477e4897545c9c67871228a029488925",
+    "scripts/auto-spec-intent.mjs": "56497010915b1c9ecce1db5b66998617350602fba8830ff8c60e14f6168adcd1",
+    "scripts/auto-spec.mjs": "8ffba1ef89d217eb753f89a2741d45039b11e45bd8498229d78af8c83cf5621b",
     "scripts/extended-cases.mjs": "3a53ad6c137d52ae8bf48d299311aec8f82adde28c7e2eb0fec329cd52284d97",
     "scripts/spec-context.mjs": "85518b2aa66dd227e7e04d93f15074125e6015d355f039507487fbc3067823b9",
     "scripts/spec-contract.mjs": "bafc5baf7bf8a17ccfcad2fbae1deaecaaaeb5c5aedde914008e0c844ac1cf95",
