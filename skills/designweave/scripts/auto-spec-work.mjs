@@ -7,6 +7,7 @@ import {createProject,checkProject,compare} from './spec-project.mjs'
 import {inventory,projectPath,local,within,policy} from './auto-spec-scope.mjs'
 import {prior} from './auto-spec-target.mjs'
 import {compose} from './auto-spec-author.mjs'
+import {outline,probes} from './auto-spec-crosscheck.mjs'
 import {audit} from './auto-spec-audit.mjs'
 
 const installed=fileURLToPath(new URL('../',import.meta.url))
@@ -37,7 +38,8 @@ export async function preflight(project,request,file,entry){
   const job=await collect(project,request,file,entry)
   if(!job.doc)return job
   const {issues,counts,notApplicable}=audit(job,job.doc)
-  return {status:'preflight',layout:job.doc.layout,counts,notApplicable,issues,checked:false,applied:false}
+  return {status:'preflight',layout:job.doc.layout,counts,notApplicable,issues,
+    probes:probes(job),transitions:outline(job),checked:false,applied:false}
 }
 export async function prepare(project,request,file,out,entry,share){
   const result=await collect(project,request,file,entry)
@@ -64,7 +66,7 @@ export function draftSummary(job){
   const {candidate,doc,selection,before,work}=job
   return {status:'candidate',index:join(candidate,'index.html'),work,prior:before.status,layout:doc.layout,
     source:job.trace.source,input:job.scope.input,selection:selection.mode,secondary:selection.secondary,requirements:doc.requirements.length,
-    checks:doc.acceptance.length,questions:doc.questions,product:'not-run',applied:false}
+    checks:doc.acceptance.length,probes:probes(job),questions:doc.questions,product:'not-run',applied:false}
 }
 
 export async function reopen(project,request,file,dir,entry){

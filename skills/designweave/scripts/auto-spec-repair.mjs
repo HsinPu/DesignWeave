@@ -71,7 +71,8 @@ export async function repair(job){
   const start={folder:initial,doc:source,report:await verify(truth,initial,steps(job))}
   if(!await stat(join(job.work,'review.json')))await writeNew(job.work,{'review.json':json(start.report)})
   const result=await rounds(start,ledger,async current=>{
-    if(truth.bound.conflicts.length||job.review?.checks.some(c=>c.verdict!=='match'))return
+    if(truth.bound.conflicts.length||job.review?.checks.some(c=>c.verdict!=='match')||
+      current.report.issues.some(v=>v.code==='path-review'))return
     const changes=differences(truth.doc,current.doc).filter(allowed)
     if(!changes.length)return
     return {signature:digest(changes),targets:changes.map(c=>c.target),changes}

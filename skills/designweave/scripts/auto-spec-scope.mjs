@@ -85,10 +85,19 @@ function hints(source,name){
         items.push({kind,line:i+1,...detail})
     }
     if(python)pythonLine(v,add)
-    if((!python||!/^\s*@/.test(v))&&/\b(?:fetch|axios|router|app|request|http)\s*[.(]|\b(?:GET|POST|DELETE|PATCH|PUT)\s+\//.test(v)){
-      const match=v.match(/(?:\b(?:router|app|http|axios|request)\s*\.\s*(get|post|put|patch|delete|options|head)\s*\(\s*["']|\b(GET|POST|DELETE|PATCH|PUT|OPTIONS|HEAD)\s+)(\/[\w/{}:.-]*)(?=['"\s,?]|$)/i)
+    if(kind(name)==='guide'&&/\benter\b|回車鍵|輸入鍵/i.test(v)&&/\bspace(?:\s*bar)?\b|空白鍵/i.test(v)&&
+      /\btoggl(?:e[sd]?|ing)\b|切換|展開.{0,8}收合/i.test(v))add('key-toggle')
+    if((!python||!/^\s*@/.test(v))&&/\b(?:fetch|axios|router|app|request|http)\s*[.(]|\b(?:GET|POST|DELETE|PATCH|PUT|OPTIONS|HEAD)\s+\//.test(v)){
+      const match=v.match(/(?:\b(?:router|app|http|axios|request)\s*\.\s*(get|post|put|patch|delete|options|head)\s*\(\s*["']|\b(GET|POST|DELETE|PATCH|PUT|OPTIONS|HEAD)\s+)(\/[\w/{}:.-]*)(?=['"`\s,?，：。]|$)/i)
       const call=v.match(/\bfetch\s*\(\s*["'](\/[\w/{}:.-]*)(?=['"?])/)
-      if(match)add('http',{method:(match[1]||match[2]).toUpperCase(),path:match[3]})
+      if(match){
+        // Punctuation in a prose heading is not part of a URL. Do not touch
+        // router literals, inline-code paths or :parameters and :actions.
+        const tail=v.slice(match.index+match[0].length)
+        const prose=match[2]&&kind(name)==='guide'&&(!tail||/^\s/.test(tail))
+        const path=prose?match[3].replace(/[.:]$/,''):match[3]
+        add('http',{method:(match[1]||match[2]).toUpperCase(),path})
+      }
       else if(call)add('caller',{path:call[1]})
       else if(/\b(?:fetch|axios)\s*[.(]/.test(v))add('unresolved-request')
     }

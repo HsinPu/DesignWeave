@@ -6,6 +6,7 @@ import {openAPI} from './spec-contract.mjs'
 import {decision,feature,messageSpec,recordSchema} from './spec-writing.mjs'
 import {combinations} from './spec-writing-model.mjs'
 import {inspectBrowser} from './auto-spec-browser.mjs'
+import {checkProbes} from './auto-spec-crosscheck.mjs'
 import {audit,problem} from './auto-spec-audit.mjs'
 import {envelope,prepare,draftSummary} from './auto-spec-work.mjs'
 import {inventory,publicData} from './auto-spec-scope.mjs'
@@ -66,7 +67,7 @@ function readback(job,review,issues){
     issues.push(problem('readback','source-review','assistant comparison to original evidence','not performed',[],'unverified'))
     return 0
   }
-  fields(review,'input source checks','readback')
+  fields(review,'input source checks probes','readback')
   ensure(review.input===job.scope.input&&review.source===(job.reviewSource||job.trace.source),'Readback belongs to a different source')
   publicData(review.checks)
   ensure(Array.isArray(review.checks)&&new Set(review.checks.map(r=>r.id)).size===review.checks.length,'One review per acceptance')
@@ -94,6 +95,13 @@ export async function verify(job,folder=job.candidate,{browser=true,review}={}){
   if(digest(requirements)!==digest(data.requirements)||digest(records.map(({status,result,...row})=>row))!==digest(data.acceptance))
     issues.push(problem('export','data','consistent source','mismatch'))
   const checked=readback(job,review,issues)
+  checkProbes(job,review?.probes,(probe,pass,answer)=>{
+    const meters=result.counts.probes??={covered:0,applicable:0}
+    meters.applicable++
+    if(pass)meters.covered++
+    else issues.push(problem('path-review',probe.id,probe.prompt,answer?.note||'not reviewed',
+      answer?.check?[answer.check]:[],answer?'blocking':'unverified'))
+  })
   const screen=browser?await inspectBrowser(job.root,folder,data):
     {status:'unverified',issues:['browser-skipped'],views:0,printed:0,keyboard:0,links:0}
   for(const issue of screen.issues)issues.push(problem('browser',issue,'readable and operable',screen.status,[],

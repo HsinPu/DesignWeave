@@ -65,7 +65,7 @@ function observations(scope,facts,ignored=[]){
     ensure(scope.files.find(f=>f.source===omit.source)?.hints.some(h=>h.line===omit.line&&h.kind===omit.kind),'Unknown scope exclusion')
   }
   for(const {source,hints} of scope.files)for(const h of hints){
-    if(!['http','caller','interaction','exception','message','dynamic','dynamic-route','unresolved-request','long-line'].includes(h.kind))continue
+    if(!['http','caller','interaction','key-toggle','exception','message','dynamic','dynamic-route','unresolved-request','long-line'].includes(h.kind))continue
     const ids=facts.filter(f=>f.source===source&&h.line>=f.line&&h.line<=(f.end??f.line)).map(f=>f.id)
     const out=ignored.find(o=>o.source===source&&o.line===h.line&&o.kind===h.kind)
     ensure(!out||!ids.length,'A covered source cannot also be outside scope')

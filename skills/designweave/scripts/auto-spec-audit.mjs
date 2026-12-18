@@ -1,4 +1,5 @@
 import {ensure,digest,validateSpec} from './spec-model.mjs'
+import {structuralChecks} from './auto-spec-crosscheck.mjs'
 import {publicData} from './auto-spec-scope.mjs'
 
 const same=(a,b)=>a===b||(a!==undefined&&b!==undefined&&digest(a)===digest(b))
@@ -150,6 +151,7 @@ export function audit(job,doc){
     check('transitions',a&&actual?.refs.includes(a.id)&&transition?.api===a.api&&transition?.error===a.error&&
       transition?.requirements?.some(r=>a.requirements.includes(r)),'cross-view',link.flow+'/'+(link.branch||link.node),link.check,actual?.refs,[link.check])
   }
+  structuralChecks(job,doc,check)
   for(const t of trace.topics)check('topics',same(find(doc.writing,t.id),find(expected.writing,t.id)),'topic',t.id,t.layout,null,t.checks)
   return {issues,counts,notApplicable:trace.limits.map(({label,...limit})=>limit)}
 }

@@ -23,7 +23,7 @@ node .agents/skills/designweave/scripts/auto-spec.mjs intent '使用 DesignWeave
 1. 用 `intent` 和 `scan` 確認權限與專案，先讀可定位的原始資料。現況、操作條件、角色、狀態、訊息、契約、例外和驗收都要盤點。多個無法區分的獨立站點才請使用者指定。
 2. 有可寫的任務才執行 `doctor .` 試啟動隔離瀏覽器。若啟動失敗（退出碼 2），先區分缺少瀏覽器或啟動受限。受限時透過宿主正常核准流程（例如 Codex 的 `require_escalated`），說明要以隔離設定檔在本機驗證離線文件，用同一個 `doctor .` 重試。核准後，`finish` 如需啟動瀏覽器也要按相同流程取得權限。不要關閉安全保護或登入網站。仍不可用就產生私人草稿，明列未驗項。
 3. 讀[撰寫資料](auto-spec-brief.md)和[選案表](auto-spec-signals.md)。自行建立全新的私人目錄，與專案並列。在裡面寫 `brief.json`。只把會影響本次行為和契約的未決問題放入 `questions`。不要因未跑產品實測、缺少部署資訊或未指定未來需求而新增問題。先按事實寫好對應的 `writing`（適用時），再用 `select` 選案，讀取入選的 pattern。不要把既有網站內容硬塞進不合適的案例。
-4. 用 `preflight` 做一次唯讀的撰寫檢查，對照原始資料補齊有依據的漏項，例如未對應的按鈕、缺少的 region 或例外。保留缺乏來源的問題和衝突，不得為了消除警告而刪減範圍。這一步不做驗收。固定資料後執行 `draft`。打開候選的 `data/spec.json` 和 `trace.json`，逐項回查來源，寫 `WORK/readback.json`。再執行 `finish`，它會做全份檢查、最多三輪修正及交付。`review` 和 `repair` 是分步診斷選項，通常不需另跑。
+4. 先用 `preflight` 做唯讀檢查。逐條比對 `transitions` 的 guard、effect、訊息方向、前後順序和 `probes` 中的正反路徑。若圖的資訊和來源不合，例如把例外畫成主線、少一種輸入或沿用錯誤的前提，在撰寫階段修正 brief 再預檢。用來源確認每條規則與所有意外情境。保留缺乏來源的問題和衝突，不得為了消除警告而刪減範圍。這一步不做驗收。固定資料後執行 `draft`。打開候選的 `data/spec.json` 和 `trace.json`，逐項回查來源，寫 `WORK/readback.json`，包含全部 checks 和 draft 列出的 probes。再執行 `finish`，它會做全份檢查、最多三輪修正及交付。`review` 和 `repair` 是分步診斷選項，通常不需另跑。
 5. 讀 `delivery.json` 與 `final-review.json`。報告實際狀態和可閱讀路徑，不把暫存候選誤報為正式文件。工具遇到錯誤必須先查明原因，不能跳過檢查後自行複製。
 
 以下命令以專案根目錄為工作位置。換成這次的全新私人路徑和完整原句。Windows PowerShell 可用單引號保留 `$designweave`。工作資料只保留必要的去識別內容。
@@ -77,6 +77,12 @@ node .agents/skills/designweave/scripts/auto-spec.mjs finish . '使用 DesignWea
 
 ```json
 {"input":"盤點識別","source":"初稿識別","checks":[{"id":"AC-01","verdict":"match","note":"E1 的原生啟用條件和詳情可見狀態相符。"}]}
+```
+
+若 `draft` 列出非空 `probes`，在 readback 加入同名陣列。每題都要回看原始證據與圖，從該題的 `paths` 選出真正支持該結論的 `path` 與 `check`。下面只示範一列。每組兩條路徑必須不同且各自說明依據，不能直接套用示例。沒有可證明的路徑，省略該列的 path 和 check，填 `unknown` 或 `conflict` 並註明缺口。缺漏或未確認將保留草稿。沒有 probes 時仍可沿用上述格式。
+
+```json
+{"probes":[{"id":"event-success","path":"FL-01#2","check":"AC-03","verdict":"match","note":"E4 和 E6 指出先確認寫入，再發送結果，最後確認收件。圖中第 2 步有三則同順序的訊息。"}]}
 ```
 
 複讀後直接執行 `finish`，搭配與 draft 相同的專案、原句、資料檔與既有工作目錄。工具會檢查、修正、複驗並判斷交付。若只獲准製作私人候選，才以 `repair` 停在修正。每次嘗試先保留舊檔，只有具唯一依據的欄位可回復，之後重建、局部和全份複驗。沒有進展、新增問題、重複或到三輪就停止。讀 `repairs.json` 和 `review*.json`，報告未確認項。分冊的第二冊起在 draft 或 review 最後加 `--share 第一冊工作目錄`，使用同一份三輪預算。不要重起工作來規避上限。

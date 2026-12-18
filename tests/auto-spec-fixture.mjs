@@ -44,14 +44,14 @@ export async function localCase(t,request=prompt){
 export async function httpCase(t,request=prompt){
   const c=await fixture(t,{'index.html':'<button>下一頁</button>\n<script>fetch("/items?cursor=P2")</script>',
     'server/index.js':'router.get("/items", list)\n// GET /items accepts optional cursor. No auth. 200 title and next (nullable).\n// 410 CURSOR_EXPIRED retain query, confirm restart then omit cursor. 410 SNAPSHOT_GONE stop paging.'},request)
-  const brief={input:c.scope.input,id:'items',title:'素材續頁',summary:'打開下一頁時保留可讀結果，快照過期須經確認才重查。',
+  const brief={input:c.scope.input,id:'items',title:'素材續頁',summary:'打開下一頁時保留可讀結果，游標過期須經確認才重查。快照移除時停止續查。',
     audience:['剪輯人員'],goals:['失效游標不得自動重送。','收到新的結果後才取代舊清單。'],
     architecture:[{title:'結果面板',detail:'服務提供下一頁。面板保管目前的條件與選取。'}],
     entities:[{title:'分頁游標',detail:'只供下一次查詢，最後一頁為 null。'}],
     screens:[{id:'UI-01',title:'素材面板',detail:'搜尋列下方是結果清單。',regions:['結果清單','續頁與重查']}],
     facts:[{id:'E1',source:'server/index.js',line:1,end:3,claim:'讀取素材，末頁仍回傳 next。',
       attributes:{method:'GET',path:'/items',parameters:'cursor',success:'200',failure:'410'},
-      counterexample:{input:'P2',when:'快照已失效',then:'請求確認後才重查'}},
+      counterexample:{input:'P2',when:'游標已過期',then:'請求確認後才重查'}},
       {id:'E2',source:'index.html',line:1,end:2,claim:'按下一頁送出 P2。'},
       {id:'E3',source:'server/index.js',line:3,claim:'410 游標已過期。',retain:'搜尋條件與清單',
         effect:'保留搜尋條件與清單，確認後省略 cursor 重查第一頁。'},
@@ -68,17 +68,23 @@ export async function httpCase(t,request=prompt){
       returns:[{name:'title',type:'string',required:true,rule:'素材名稱',example:'晚霞'},
         {name:'next',type:'string',required:true,nullable:true,rule:'末頁為 null。',example:null}],
       failures:[{check:'AC-07',status:410},{check:'AC-08',status:410}]}],
-    journeys:[{id:'FL-01',title:'取得素材頁',moves:[
+    journeys:[{id:'FL-01',title:'取得素材頁與游標過期復原',moves:[
       {from:'清單',to:'等待',actor:'面板',label:'取得素材頁',check:'AC-01',messages:[
         {from:'讀者',to:'面板',label:'按下一頁',wire:false},{from:'面板',to:'服務',label:'續查 P2'}]},
       {from:'等待',to:'確認重查',actor:'面板',label:'等待確認',check:'AC-07',branch:{question:'游標有效？',pass:'有效',fail:'過期',returnTo:'P02'},
-        messages:[{from:'服務',to:'面板',label:'410 CURSOR_EXPIRED'},{from:'讀者',to:'面板',label:'確認重查',wire:false},
+        messages:[{from:'服務',to:'面板',label:'410 CURSOR_EXPIRED'}]},
+      {from:'確認重查',to:'等待',actor:'讀者',event:'確認重查',recoveryOf:'B03',effect:'省略 cursor，保留舊清單。',check:'AC-07',label:'重查第一頁',
+        messages:[{from:'讀者',to:'面板',label:'確認重查',wire:false},
           {from:'面板',to:'服務',label:'查第一頁，省略 cursor',wire:false}]},
-      {from:'等待',to:'停止',actor:'面板',label:'停止續查',check:'AC-08',branch:{question:'快照可用？',pass:'可用',fail:'移除'},
-        messages:[{from:'服務',to:'面板',label:'410 SNAPSHOT_GONE'}]},
-      {from:'確認重查',to:'等待',actor:'讀者',event:'確認重查',recoveryOf:'B03',effect:'省略 cursor，保留舊清單。',check:'AC-07',label:'重查第一頁'},
       {from:'等待',to:'清單',actor:'面板',label:'顯示結果',check:'AC-02',messages:[{from:'服務',to:'面板',kind:'reply',label:'200 新清單'}]}
     ]}]}
+  // Snapshot removal terminates this request. It cannot precede a successful
+  // response in the cursor-recovery exchange.
+  brief.journeys.push({id:'FL-08',title:'快照移除後停止續查',moves:[
+    structuredClone(brief.journeys[0].moves[0]),
+    {from:'等待',to:'停止',actor:'面板',label:'停止續查',check:'AC-08',
+      messages:[{from:'服務',to:'面板',label:'410 SNAPSHOT_GONE'}]}
+  ]})
   await c.save(brief)
   return {...c,brief}
 }

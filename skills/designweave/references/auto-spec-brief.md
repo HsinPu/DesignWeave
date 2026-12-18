@@ -57,6 +57,14 @@
 - 每個 operation 需要 `id title facts auth access retry status parameters returns failures`。`failures` 為 `[{"status":410,"check":"AC-07"}]`。`auth` 僅支援 `none` 或 `bearer`，`status` 為 200、201、202 的 JSON。每欄 `{name,type,required,rule,example}`，參數另加 `in`（path、query、header、body）。`type` 可為 string、integer、number、boolean，HTTP 本文的巢狀物件用 `object`，物件陣列用 `array`。兩者改用 `fields` 描述子欄位，可組合至三層。預設用子欄位產生示例。只有 nullable 的容器可另明示 `example: null`。獨立處理 `required` 和 `nullable`。範例須去識別。
 - 先核對實際錯誤格式與可匯出範圍。結構化錯誤匯出使用 problem+json 示意。無法表達的串流、錯誤格式、204 或不同認證，改用 `api: [{id,title,method,path,request,response,errors}]` 保留文字與未驗範圍。同一端點只能寫一次。其他有完整結構的端點仍可用 operations。文字端點若已有錯誤代碼，保留在對應的 check.error，工具會把代碼列入可讀內容和待核對清單。沒有來源的代碼不要新增。匯出只含已建模的端點，整份保留為草稿。只有發送端時列待確認，尚未核實路徑不得建立端點。
 
+## 容易漏掉的路徑
+
+- 逐項對照每個輸入方式和所有起始狀態。例如點擊、Enter、空白都能切換的控制項，收合和展開兩條驗收的 `when` 可各列三種輸入，另列焦點與無障礙屬性。不能只驗其中一個鍵展開、另一個鍵收合。每條規則都要引用描述這組行為的來源。
+- 同一驗收用在不同 move 時，工具會沿用 `given/when/then`。若事實不同，分拆成新的驗收與轉移，或在 move 明寫真正的 `guard/event/effect`。從預檢的 `transitions` 回讀最終內容，不能只看 brief。
+- 事件收件與發件分開記錄負責方、`retry` 和 `deliveries`。不要把整組例子或政策從一個方向複製到另一個方向。確認每個訊息的發送者與接收者，將成功中的寫入、發送、確認依契約分別畫在 `messages`。另畫失敗後的回復，包含直接成功和再次失敗。相同識別碼代表同一事件。獨立情境請用不同識別碼。用實際引用涵蓋專題 `refs` 的正常和例外驗收。
+- 維運要對照樣本與整段門檻。檢查臨界值兩側及相等時的處置。每輪都需畫出達標和未達標後的去向，明確記載停止與誰能復原。不要只用單一示例代表一整段條件。正常、停止或復原應各有引用，並在 playbook 的 `refs` 連回驗收。
+- API 從伺服器事實核對方法、完整路徑、認證、本文型別、驗證和所有命名錯誤。服務保證有證據時使用 `operations`，不要為了方便一律改純文字。失敗訊息由回應方指向發送方。重新操作需有獨立的觸發和回復結果。
+
 ## 建置前的核對
 
 - 用 `scan` 的 `input` 和目前檔名。AGENTS.md 和 MEMORY.md 保留用於偵測變動，不能引為產品事實。每行 http、caller、interaction、exception、message 等提示，需落在某個 `facts[]` 的 line 至 end 內，或逐項記於有理由的 outside。事實都要有需求及驗收。單筆事實只有一條驗收時，若填 effect，必須逐字等於 then。action 和 retain 使用能在該例 given、when、then 找到的短語。測試檔只作預期依據。

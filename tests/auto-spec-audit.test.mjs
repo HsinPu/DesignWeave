@@ -32,7 +32,7 @@ test('AS6 | trace the first divergence across behavior, graph, sequence and erro
     .issues.some(r=>r.code==='message-order'))
   assert.ok(change(s=>{s.api[0].contract.returns[1].required=false}).issues.some(r=>r.target.endsWith('next/required')))
   assert.ok(change(s=>{s.acceptance[2].then='直接重查'}).issues.some(r=>r.code==='fact-effect'))
-  assert.ok(change((s,f)=>{delete f.diagram}).counts.diagrams.covered<3)
+  assert.equal(change((s,f)=>{delete f.diagram}).counts.diagrams.covered,ok.counts.diagrams.applicable-1)
   change((s,f)=>{f.steps.splice(2,1)})
   change(s=>{s.requirements=[];s.acceptance=[];s.flows=[];s.api=[]})
   assert.deepEqual(audit(job,job.doc).issues,[])

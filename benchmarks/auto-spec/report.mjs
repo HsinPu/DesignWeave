@@ -6,11 +6,26 @@ import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {assess,digest,explicit,layouts,prompt,schedule} from './protocol.mjs'
 
+const versions={
+  "1.93.0": {
+    "skill": "113cc09c5f45d4c2ad7e8085ddd6f0fcee603d3f7b4014b7e9fc1cb985b5871c",
+    "endSeal": "be1f64492d0ca63dd77f9073d4ec0d81b04a692fada99ee9c363c9c8c2d1d180",
+    "negativeSeal": "62daeccb57f3dea9b9a5e22641170b91c1b0324abbd8f624ff47593a4a0859be",
+    "answerSeal": "c685695fb4e290fcff90609bb56621a2234c6dab6894bbca5042d79adc740880"
+  },
+  "1.93.1": {
+    "skill": "06e9ce23fa397d5e82a2975e4570c1c1290e6698495ca1d317710fb1a327b055",
+    "endSeal": "43de2506261a931fb0d7037ed901122dc44aed5cd79d5aba86c7b235459f8362",
+    "negativeSeal": "78a6a5ae3d69c491d3e3b24ed0c297200cddac8bf79af7701ae7d3aebc6c3a6a",
+    "answerSeal": "764fdd23cc5e0f074aa7e823feae001640e4fb4c479e233bc6f56999c1b3c28c"
+  }
+}
 const hash=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s)
 const integer=n=>Number.isSafeInteger(n)&&n>=0
 export function summarize(data){
   const {rows,environment}=data,sessionIds=new Set(),proofs=new Set()
-  assert.equal(data.version,'1.93.0')
+  assert.ok(Object.hasOwn(versions,data.version))
+  for(const [key,value] of Object.entries(versions[data.version]))assert.equal(data[key],value,key)
   assert.ok(environment&&hash(data.skill)&&hash(data.endSeal)&&hash(data.negativeSeal))
   assert.equal(rows.length,48)
   assert.ok(hash(data.answerSeal)&&hash(data.selectionSeal))
@@ -64,6 +79,11 @@ export function summarize(data){
     assert.ok(['complete','draft','clarify','missed','blocked'].includes(result))
     const complete=result==='complete'
     if(row.receipts){
+      if(data.version==='1.93.1')for(const name of ['keyboardChecks','directionChecks','probes']){
+        const c=row[name]
+        assert.ok(c&&integer(c.covered)&&integer(c.applicable)&&c.covered<=c.applicable)
+        if(row.checked)assert.equal(c.covered,c.applicable)
+      }
       assert.ok(hash(row.source)&&integer(row.repairs)&&integer(row.blocking)&&integer(row.unverified))
       assert.ok(integer(row.covered)&&integer(row.applicable)&&row.covered<=row.applicable)
       assert.ok(integer(row.read)&&row.read<=row.criteria)
@@ -96,8 +116,11 @@ export function summarize(data){
   assert.equal(new Set(Object.values(groups).map(g=>[...g.inputs][0])).size,6)
   return result
 }
-export async function report(){
-  const data=JSON.parse(await readFile(new URL('results.json',import.meta.url),'utf8'))
+export async function report(version='1.93.0'){
+  assert.ok(Object.hasOwn(versions,version))
+  const path=version==='1.93.0'?'results.json':'recheck.json'
+  const data=JSON.parse(await readFile(new URL(path,import.meta.url),'utf8'))
+  assert.equal(data.version,version)
   const seal=JSON.parse(await readFile(new URL('seal.json',import.meta.url),'utf8'))
   assert.equal(data.selectionSeal,seal.tree)
   const measured=summarize(data)
@@ -105,5 +128,7 @@ export async function report(){
   return measured
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
-  console.log(JSON.stringify(await report(),null,2))
+  const runs={}
+  for(const version of Object.keys(versions))runs[version]=await report(version)
+  console.log(JSON.stringify(runs,null,2))
 }
