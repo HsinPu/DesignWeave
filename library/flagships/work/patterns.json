@@ -3,7 +3,7 @@
   "id": "work",
   "name": "Orbitlane",
   "title": "SaaS 專案管理",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "primary": "work-02",
   "terms": [
     "軟體",
@@ -34,7 +34,7 @@
   "patterns": [
     {
       "id": "work.create-issue",
-      "revision": "1.0.0",
+      "revision": "1.1.0",
       "flow": "work-01",
       "view": "list",
       "state": "draft",
@@ -93,13 +93,13 @@
           "issue-form"
         ],
         "dependencies": [],
-        "revisionNote": "首版，以獨立操作與故障重播核對新增工作與返回",
+        "revisionNote": "1.1 · 前置依賴、多人改派及容量檢查，舊證據保留於原版。",
         "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
       }
     },
     {
       "id": "work.board-position",
-      "revision": "1.0.0",
+      "revision": "1.1.0",
       "flow": "work-02",
       "view": "board",
       "state": "moved",
@@ -161,13 +161,13 @@
           "board-order"
         ],
         "dependencies": [],
-        "revisionNote": "首版，以獨立操作與故障重播核對看板移動與撤銷",
+        "revisionNote": "1.1 · 前置依賴、多人改派及容量檢查，舊證據保留於原版。",
         "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
       }
     },
     {
       "id": "work.lane-capacity",
-      "revision": "1.0.0",
+      "revision": "1.1.0",
       "flow": "work-03",
       "view": "board",
       "state": "full",
@@ -226,13 +226,13 @@
           "board-limit"
         ],
         "dependencies": [],
-        "revisionNote": "首版，以獨立操作與故障重播核對處理欄位容量已滿",
+        "revisionNote": "1.1 · 前置依賴、多人改派及容量檢查，舊證據保留於原版。",
         "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
       }
     },
     {
       "id": "work.sync-conflict",
-      "revision": "1.0.0",
+      "revision": "1.1.0",
       "flow": "work-04",
       "view": "issue",
       "state": "conflict",
@@ -290,13 +290,13 @@
           "issue-form"
         ],
         "dependencies": [],
-        "revisionNote": "首版，以獨立操作與故障重播核對同步衝突與本機草稿",
+        "revisionNote": "1.1 · 前置依賴、多人改派及容量檢查，舊證據保留於原版。",
         "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
       }
     },
     {
       "id": "work.private-filter",
-      "revision": "1.0.0",
+      "revision": "1.1.0",
       "flow": "work-05",
       "view": "saved",
       "state": "restored",
@@ -357,7 +357,7 @@
           "view-filter"
         ],
         "dependencies": [],
-        "revisionNote": "首版，以獨立操作與故障重播核對私人檢視與跨週期排程",
+        "revisionNote": "1.1 · 前置依賴、多人改派及容量檢查，舊證據保留於原版。",
         "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
       }
     }

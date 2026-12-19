@@ -17,16 +17,16 @@
         },
         "id": "aerfield",
         "images": {
-          "plan/1440x900.png": "abc38e104875b02b1324942914e71a4f181d28546eccf89753bcd66d89293974",
-          "plan/390x844.png": "17b4c861e1bade1f44733f091fcaec450fe757f32f5978cc4cdcf4bfeb3fbe3a",
-          "profile/1440x900.png": "dc0f37cc7d71920da0bedadd67c9c56eb052dd299f2bee46ecd3468ffd360ace",
-          "profile/390x844.png": "d14c898b88f42ad596ec051e1140ea8fd7a7ce5cc59d305f99e388067846b2f1",
-          "sites/1440x900.png": "affbcc9b3a8c95cbc75ab1de8967b4c7929a080722145f8556cfcf96baa339f9",
-          "sites/390x844.png": "aa8da17e29d349f6dda4367b08bbf67aa20a445d14f1ef8972d80044661d3177",
-          "start/1440x900.png": "8529df3a3e76566bace961b677472d78c920ba79c0ff07106c932bcd7914f8d9",
-          "start/390x844.png": "69d402ad46059d6e4f7d6ca607fee3f6a27ebe265fbb62a38308f5800195c48f",
-          "target/1440x900.png": "8a07b66ff574870a9e36991c5f2fb17fc1a654679900430c7b3c159ef7e91556",
-          "target/390x844.png": "fbeab0a57491e4ad497e382db119fa213f0fbab25cd0ba476383d368c42a3ef5"
+          "plan/1440x900.png": "32da464249084611c3e41dfba73f7501a8b42f6889e49d3067be671bcc1d5db1",
+          "plan/390x844.png": "50ae49d6848bf35d3ad0bd396d0dcc466bcc4291b76fa77f823e567957138d65",
+          "profile/1440x900.png": "aa14dcb80239e56bcca0f1ec4d39daa173cfe610940e582a0ffd31cfb318de4b",
+          "profile/390x844.png": "ebe68624f7c11719f1bb1e7e74a4a36c8818f94cd881bb671d7b9ad02392c51c",
+          "sites/1440x900.png": "b4707a61b54d89961b121a90dae9703d8d655c51f92675753f86536d840e886e",
+          "sites/390x844.png": "0d238ac99454c9df5d12f589dc2c9c4e02466576655bc6532c24eb6d947efc4f",
+          "start/1440x900.png": "8bc00db3250612e87d6c080ddf316a97d7a672ba817c7fb5b8e134c01438fcd3",
+          "start/390x844.png": "85244ed06286e2c6b3060fcdefdd3232881cca1d563c075ba85c0167cc13d73a",
+          "target/1440x900.png": "081277f60ba3391ed43b6696b4877d6baac1257369a1a43125115debd3d09d2c",
+          "target/390x844.png": "5622652e7dc73d15454705294a647411c86217df49d12b6dc964336e51e525b7"
         },
         "sizes": [
           [
@@ -46,10 +46,10 @@
             1024
           ]
         ],
-        "source": "78ff3959def8c0d0b7d20902249a83f6fb1ad3936542e39f7678b1fee7959758",
-        "version": "1.1.1"
+        "source": "c31d0bad98678c94af23f1ad4576bab74b4b6499513f56bb720badb3194206bf",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "aircut": {
       "date": "2026-12-19",
@@ -68,12 +68,12 @@
         },
         "id": "aircut",
         "images": {
-          "reorder-talk/1440x900.png": "a57d1eddbd10bca7214bfc07d39619bf7e74d718ac68b131ff6d760a2e0c1e63",
-          "reorder-talk/390x844.png": "e6b6b063625ad6f6d14eb37394ad55db86a318e3caf3c903cfba1fb5e55bdae0",
+          "reorder-talk/1440x900.png": "6555701c13d8e3e3fb11c86f641e2cb637265d6718651185e04fd756ddf4eda0",
+          "reorder-talk/390x844.png": "e733b4b6835ee61b4e9b6d1de975a3af430ed5dda21a79930460ceef37983da7",
           "start/1440x900.png": "043f8c634f797e41901f5d2079f5bd5733142f6823db785cdb02e9d5c178847b",
           "start/390x844.png": "979c384925d48fbb131e5f07434633b3f2d3686fa085e72acad45e9eb28aef32",
-          "talk-notes/1440x900.png": "64e230b5c9327ea81400ac72baab87238c7bb0719b83feffb93cd26de644434c",
-          "talk-notes/390x844.png": "ef942e1f65e62374c389d45bb328cb45b9ebc0ebccf9a8e1aa05c9dc25692196",
+          "talk-notes/1440x900.png": "43e58142760ec7ae243f8749c143cb70cc4457429c7b98c61463ec6bc5c4922f",
+          "talk-notes/390x844.png": "2a69c0772188e79e4c9cb580706a176747df678fb1645f5e315c90c8f92e0d36",
           "trim-talk/1440x900.png": "deb80a23da8b27960d730ed97752ca3d40f945881064f0e7b8f40292c113f01e",
           "trim-talk/390x844.png": "c5f5ec0f933b405c13946cd858e631f648c11ebd4bbb48aa0dbf992406ecb2c9"
         },
@@ -95,10 +95,10 @@
             1024
           ]
         ],
-        "source": "723158fa3dfe772cf7124c6e61f7146ffece25210245624f53df76b97fc2a947",
-        "version": "1.1.1"
+        "source": "4a56dc4e6f0ca633cafa68f8cb0c03cdc9c0a4e908ad390d040365c12b3b9ed3",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "arcspan": {
       "date": "2026-12-19",
@@ -117,13 +117,13 @@
         },
         "id": "arcspan",
         "images": {
-          "bridge-detail/1440x900.png": "250915ae22c9daf742e32b6e8db4706d783ee0b9fc291b479bf78f924e6cce92",
-          "bridge-detail/390x844.png": "9a60d4e1ebccdf6255437752f0108a1ebaa65789d6c7ff354df3dc4121332a77",
-          "drawing-layer/1440x900.png": "4354ab774e0489df336dafe1fd21e86b2eede569f7ad9e65bf36587284742125",
+          "bridge-detail/1440x900.png": "9df3f5a84cfd1583f15e789f8892adeb9748b27b5ec92b970fe583354484cf30",
+          "bridge-detail/390x844.png": "4195ddb7891ecc1b37a5a5852d9d4c03aefed8d5124575adb55a708fe83f8445",
+          "drawing-layer/1440x900.png": "5a55e8256c1e0ed4975bc4d3085c4906dda9f39dbeec7b295935b8230c5221a2",
           "drawing-layer/390x844.png": "c5891f8bdf71fae6fc9c3d069647633f48207319fa2e1b8195723d6d3c600d34",
-          "office-walk/1440x900.png": "3cb275d1ba7ced9e9dbda01a2293a123d05952d372df74e1e73db5dbaffd2aff",
-          "office-walk/390x844.png": "6a95aca7da282d2319fba81a2a9aaffbd0b9b68262aa721bde85abef6291b97b",
-          "start/1440x900.png": "a2065061a3d43e446dacf5fd893061f32053853be0342614d5e67174f2ac7021",
+          "office-walk/1440x900.png": "d352f1ace5a01ddc15321ddced013d0df04ba3585ac6e1be55873366da95a481",
+          "office-walk/390x844.png": "63f7dedbc2c228a01621800c2692257690d71a475ff38b3ef0c074428106b80f",
+          "start/1440x900.png": "6da5606eb87248e15351932bcdcaaa667261a97c6616edb30f4b7d2920ceece4",
           "start/390x844.png": "bba42cd127f683712044d2c8f93339b16c964f7eaedca4066613df909adfbe11"
         },
         "sizes": [
@@ -144,10 +144,10 @@
             1024
           ]
         ],
-        "source": "6514fbfe4a27ddc89cf2badac48ffa35144c67094224ebd1beec5a659e5f133c",
-        "version": "1.1.1"
+        "source": "933e25765ab0a75e02c43c88354666d0024d3dd5839d097c3504df8f983add6e",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "assistant": {
       "date": "2026-12-19",
@@ -176,20 +176,20 @@
         "images": {
           "done/1440x900.png": "8ac4c33ab274193fb85c6fe5a038c9402d085731f0cdbad867e301f3ad4f2b1f",
           "done/390x844.png": "32b403069a68f206840ad3090c493d1df05ad226845062c58c3d27f16cc119d7",
-          "notebook/1440x900.png": "592257fffd2e80e62307a247b9ac306ea0c72b1f9581c269de8ebae07989e2be",
-          "notebook/390x844.png": "0642d5308acf6481d8ef18d79d0c6df8927fdc6c861315791e46b3781ea7e9c2",
+          "notebook/1440x900.png": "69e8d55b197cd4da2040d800421fbb49d5d52f229e449a5763cf7d2adfac15e2",
+          "notebook/390x844.png": "4f1323d9e05785fc457a464952e678dc909fc5a0f9bf658f430856653dac92c7",
           "reference/1440x900.png": "a1a05f6db9d0e340f4c8211e704ce33c46881a7ed32aefaa148ea08d62cae74f",
           "reference/390x844.png": "74da04a319b42281401131c44137f3b1c4cd415dfd91152e25ef57f57d979119",
           "retrying/1440x900.png": "b7d07a93a6c232595586fabf0d663478f8620ae5b10a1ad500a83dc6979f6b50",
           "retrying/390x844.png": "e332b1b83e9894f254fdaa809063ec3bfd7a99e22a76a1fe6df24731c0c02b04",
-          "saved/1440x900.png": "3a7b01407f481b9788ffc9538c2ed75d119fc4b0ce0592e08120203cd6d649a6",
-          "saved/390x844.png": "61a7a800f2d498308d8b8975e559494f5f3ddb4272940a050850f32f4d29f464",
+          "saved/1440x900.png": "ef330656b7884f2149c39c44392f50da4fe91a85427b2a6e2e73f040c64ef8bb",
+          "saved/390x844.png": "c00b58b65da92ac3eb69eb232bb68ba5e1cd34e694ecdc656e8647b025da5eae",
           "start/1440x900.png": "9e10b33cd6722fd9678f87a49fa0585f31fd8adae4e0bb2c6df7607890eed1b0",
           "start/390x844.png": "93a305ebd0fe98ac3439d4eb0e393b9b5e9c85b94ade0943efa418ced0396347",
           "stopped/1440x900.png": "c62276c430a5f590bf42a653c47bab62f7fcf5a258a8d3f346aedde4f7bcc64a",
           "stopped/390x844.png": "01bbfc20e5b5fa75e83d1586eeee6eca0677604b722de249cb4e4171cfe1f478",
-          "todo/1440x900.png": "c8f0847795dc67d10b4daf67fe4877e131d89d4ffc0e1fb38e843a3ea616d1ca",
-          "todo/390x844.png": "634ccceda6388fd68108cad480e8cbd805ac074816d4ebe1edb0920e935d8083"
+          "todo/1440x900.png": "95486f50f0a50af9ae1a81efc52babebc9073b0341e6f3f091a84c6b39fccdb6",
+          "todo/390x844.png": "2322574a43bd98a6cc03c01b01249023b3add21e5f49dcc457230f930c83a5b0"
         },
         "sizes": [
           [
@@ -209,10 +209,10 @@
             1024
           ]
         ],
-        "source": "a5061fef00587dd895e3ceed12c3d8f111cca13ac815d1c006d0632fc2773294",
-        "version": "1.2.1"
+        "source": "13f77c5b4bc8cc408f1a5d9467093f3ddcac02f4d99f534d2c6f33287730ef75",
+        "version": "1.3.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "aurora": {
       "date": "2026-12-19",
@@ -231,14 +231,14 @@
         },
         "id": "aurora",
         "images": {
-          "polar-exposure/1440x900.png": "de2c3ef26f0a8f4b1eb3b8156f01040d93730eddf05270ccffab6564ecab1a0b",
-          "polar-exposure/390x844.png": "6a96c75ff1fefbadce6b01af2b46f7d7a6682229fb8910950f462043f6662cc8",
-          "polar-frames/1440x900.png": "b187a9a337dc8d29f32d3f2feb4789105a3ee6f8a517a780678a432be2042860",
-          "polar-frames/390x844.png": "7e47c3fd2a3811b52d501042a97bab1470423bfcd1545896eeecc0813e483067",
-          "polar-night/1440x900.png": "f03a239883e44b351c6cce62e58c6342759164fc078539809792248a216a3040",
-          "polar-night/390x844.png": "0f9634977afd712d0c450a2aa7003f35b378afd68d359055b528be275b3eb363",
-          "start/1440x900.png": "5ff431a48435746d02e5d717799f492aa778792dae9e2cae0314d263ed590fca",
-          "start/390x844.png": "ea2149974f66ee22c41605c69924ea34723d77036197109f67b71997d9bb9ba5"
+          "polar-exposure/1440x900.png": "e43e242a00588cf61d25bd87c097a2e79f6be3c20208fd1a1ab8959d3065f138",
+          "polar-exposure/390x844.png": "1bcce039a0848dc02d21933c097c1f3269ad3a5dfb126ed8d8b6f7677997a62a",
+          "polar-frames/1440x900.png": "1b3bd07458975fb1ad56c0704346c6ac1e6c22e29aa152f6342aba24f26fa764",
+          "polar-frames/390x844.png": "aa4ef83011d625c6c7e278f92d99b47bfd88b7b6e6a9f120fe9c6384874775f3",
+          "polar-night/1440x900.png": "a5785aaeff084ea564760583734c586af30c8b0e51d79174608fcce98acb7fb3",
+          "polar-night/390x844.png": "9c1dd062912e20679ce2cc18623ec548edc157fc26691a4c8373fe39a03f7139",
+          "start/1440x900.png": "02b8e71e305af0910983f111525c9ac778759622ba7c99b4d3100a64b40a4135",
+          "start/390x844.png": "204b1a85fe75af3b4cb15a1ff45372b3f9c23625823c04c4056795fb9a6fae87"
         },
         "sizes": [
           [
@@ -258,10 +258,10 @@
             1024
           ]
         ],
-        "source": "bb3cbad0f2c13efdff4b0d19fd7c53b11580fc8859fadb3bbfa4a0198c4e8c0e",
-        "version": "1.1.1"
+        "source": "134e66b32cf95a171fc2284e6107e3e3fb7197febd39d3a70f41dead2f67a04e",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "beacon": {
       "date": "2026-12-19",
@@ -280,15 +280,15 @@
         },
         "id": "beacon",
         "images": {
-          "fleet-health/1440x900.png": "60fc62fe9ba6983379ab808a791dbd9dd2774d70c7e2485a9d93b30ce5cc7940",
-          "fleet-health/390x844.png": "386e73c6d4fab8d52cdacc7cb715f6c34ed750fbf92e6c31701bad40a886eb97",
-          "host-ack/1440x900.png": "68e94aeac3bcb108182ab9ad02c01f63e425171ead86187067fe4081ea8f3d86",
-          "host-ack/390x844.png": "678b29331b17886b682d3b69eaa3e1f3c2037d02cfd0667acad52f31a1b9fccc",
-          "host-trends/1440x900.png": "33c90eec8db24fa144f5127d31245b2903d8faf48af4bd1c164ffa0262717673",
-          "host-trends/390x844.png": "510f174252d5bc357ad33552358b85c570bc7b044c8f94404a68f9a7218f7c95",
-          "next-sample/1440x900.png": "a5ead588ddeeb2e9ed130ee02ccf8ad366c6b33c6f131b51c014df9a7d292eea",
-          "next-sample/390x844.png": "cdf6baef73f0e568ed9860be7abced1fab9e3e3b17f6586d188078093abb398c",
-          "start/1440x900.png": "9d8316caa47cb58262b514c6df5cc1039c1edc045f801f98a2be332312982f5e",
+          "fleet-health/1440x900.png": "00cf37a5059d4b3397de5d65e6992061998400fa1e65f090a9977635085ad05f",
+          "fleet-health/390x844.png": "99cb479b4975a34bb9f5e95fa94a8f83ec589373b47771e47ef01160d2699ba4",
+          "host-ack/1440x900.png": "cb10c6523e7be684742e41a021ab157bfb10a16c71fbf0820622c247033b3a22",
+          "host-ack/390x844.png": "cfb0ec5635ec36cfd8fb8178fec6cfb25dd239d1426c4df2be802162ee90177f",
+          "host-trends/1440x900.png": "73261e7723064279fe6eb3ca5a3a9ff7739cf4efeb4e720ce210c74871d45c37",
+          "host-trends/390x844.png": "a8e107d65c435933ce5ce0cc9ce9709b2bb659b466a6c44e69f8c9429daa30a7",
+          "next-sample/1440x900.png": "652b3b3e4f2e931a757a156ac180656bf89f6a5da9efcb8fc2e355dea9e54777",
+          "next-sample/390x844.png": "2be9e4b3136ea23a85dee6a666c6a0c25991450b4f86492c458898e7f6903385",
+          "start/1440x900.png": "9b1cef928b0c7ee155d6eb5ca32759670ac3bbcead2e07839405125fe118d826",
           "start/390x844.png": "6636239f20e9cd783316226c35f2f7db51e3c1d299e6cefdce03eee506c985a6"
         },
         "sizes": [
@@ -309,10 +309,10 @@
             1024
           ]
         ],
-        "source": "a0180da42112308572d0dd94ee3b9acd0fa4cc98e68525cec909e97381b5cacd",
-        "version": "1.1.1"
+        "source": "bf79b21cf6e23e3876e168e22c8ca12cad425e2dcb0cac8e6008298e9f85d658",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "brine": {
       "date": "2026-12-19",
@@ -331,12 +331,12 @@
         },
         "id": "brine",
         "images": {
-          "start/1440x900.png": "0f9906d268080536eef56ae5638fbf0e0eb0c0abde35e802fb760c0a14951b00",
-          "start/390x844.png": "91d3aeb07734a84c75d6131a4088ee0505f96866c00342ba6d95f17666d5a292",
-          "surf-day/1440x900.png": "8c68a464bc58de6e20304228b378258379cc491d28eb998a88a56e1bc09e5600",
-          "surf-day/390x844.png": "7d07397f318067c41e40fbe35772ba36eb3ed14650402221b75ae8bc3d2c5d66",
-          "surf-lesson/1440x900.png": "9001b036994b28e5a017921dbdd07f74ae168d4a728cf4cdda49f91793bca9db",
-          "surf-lesson/390x844.png": "065006b8693fec77a9c3af0824da6a37e87b9ea5bef6de1fccd595652bd09852",
+          "start/1440x900.png": "555168b7232016149fa03c2340cb7810cac7946a444e93defc2f4691cd3394f1",
+          "start/390x844.png": "e106dceca558de2f238750f2b00cf9a0d5705f7ecb2b69341aeea6e485158086",
+          "surf-day/1440x900.png": "139c9d2ae28a6731045fbaad01ce802abac9e6a43cb7e7e1b604638f1be23f23",
+          "surf-day/390x844.png": "de4d6c12a419b9b5ec563cfd6f08184f48479ba5e2bed1782e3963dd11af4f79",
+          "surf-lesson/1440x900.png": "130a1227e1d8520188a51c238253605c2f597eae6801a8012bc7299c8be07ab4",
+          "surf-lesson/390x844.png": "77993717bbb7b0e5879989d7e9b07271dd06cab87d671ec5ee6256bf19454c0e",
           "surf-tide/1440x900.png": "cbeb6007e5ea915d2e1a9f0c8938937983712c0c405c30ce1d8319fac2182423",
           "surf-tide/390x844.png": "6903b64d79065dec3f06c309564b5be379875169913ac8a26e56042d4ac1f272"
         },
@@ -358,10 +358,10 @@
             1024
           ]
         ],
-        "source": "c44f49bcddac8eee74298ceba85f6e933fac91b2203b6877af0ff876db563450",
-        "version": "1.1.1"
+        "source": "a4b5c13ccc92619ef78ffdf8097b5c6063fdbcb84770f92f1b9a99a3189acce3",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "cartograph": {
       "date": "2026-12-19",
@@ -380,14 +380,14 @@
         },
         "id": "cartograph",
         "images": {
-          "city-card/1440x900.png": "bb395af00684b647db2f3ad38fc538e0d29538eaa205d10e5060030e4c3422fe",
-          "city-card/390x844.png": "00fc8ec1828b98b599a1e9cc6a29bf7a85806bc0e297239346f3b641ae1e5721",
-          "city-marker/1440x900.png": "2a39c532d7dabfb889746b9ab15c7cee752b40c0bbef34bcb0fb03afbdfb8185",
-          "city-marker/390x844.png": "db7cd71ad397eb8dc771e20f18130659f46202537241696ca5bb678afe3f6490",
-          "city-route/1440x900.png": "548c0017cff8fdb1188951bca4a2adfe35c958daf94ab613ed010b7aa64e1781",
-          "city-route/390x844.png": "22d8566e8b7bd5d6231284ddc0d89444fc3ffa96d85b74fc4329dc2414c0870d",
-          "start/1440x900.png": "bd8595f2fcb11fdf85a20d94d95cc738600a775a22e49af4bde2be12c6a83c45",
-          "start/390x844.png": "6e6399d978bb3c90f8b8be82d3a6d2381ef949528907942c079b1e18da741a20"
+          "city-card/1440x900.png": "faf23f25d7a82faac2107703c36095c336809603a7081550fffd2f81ec7044b7",
+          "city-card/390x844.png": "47b1718d17031772d5cd2f6600ed74c805e5bc9471e3467283e68c447d4585fd",
+          "city-marker/1440x900.png": "9f2557ec818616a7c2e4b74868aa1aedaca283268745e27ec3d47bbb8b3229b2",
+          "city-marker/390x844.png": "9990c5a4436210df525f5b939cc66299790d3bbd20c15620e2eed7a55f2173a8",
+          "city-route/1440x900.png": "4023d86c5bcdc3ff1ea8a3e06950516dcfe5ed7471405fc8790ce372ff08b408",
+          "city-route/390x844.png": "36ef2827df745fd0f98c3a6b4ef20536b15614e3ae9087575d348960e9f84bec",
+          "start/1440x900.png": "7dedda9e7493892d0896ea5b836acac01a9271b7e0d4eace953ab8f9492ae9e2",
+          "start/390x844.png": "121bda4fc8ea505d0b7f235598e68892de458d6352f841b1f3d6715c776952d1"
         },
         "sizes": [
           [
@@ -407,10 +407,10 @@
             1024
           ]
         ],
-        "source": "559618be199d7d9e90e0f516f70cf4402253c2813598c4c7c6e4702bd6949ce7",
-        "version": "1.1.1"
+        "source": "810db8cd6f3acaf7209ed3911c50fee2eb8786afdb9701cbae42845a560e7f7f",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "chroma": {
       "date": "2026-12-19",
@@ -429,16 +429,16 @@
         },
         "id": "chroma",
         "images": {
-          "color-preset/1440x900.png": "50b6da2eb588de624c7fe60e891e75f738bf77ff68c9b5b0b1e4da2970c932df",
-          "color-preset/390x844.png": "ff3cf36df92169cc3093d3c922e10aeec513e37b35d1a29980807c12c925559a",
-          "grade-all/1440x900.png": "8b702cdef77c499671cc98c2aeda8d51162b4ecb7237d36191d43c7c841d942b",
-          "grade-all/390x844.png": "45835d964e93aaa65e1bc0326facce63985f1cc7fd27022a3d5acafbd08d98dc",
-          "grade-wipe/1440x900.png": "62004c271d7c68469f46556c1fb17eaa22ef31c039edf2db81da48726ff56791",
-          "grade-wipe/390x844.png": "781ddcdd6d74f1c8a5500d13ea7bdb476fc4c5bf4f03f80a38cf8e0f3c78aa6a",
-          "save-grade/1440x900.png": "20d874fb27279921068d75f04d220c5900b3c72cbc8bdb788f1e4de73b6b5fa6",
-          "save-grade/390x844.png": "66882bc8fbd212787281cb86a01f4078dc7aa7fd2e3d795d6de2142822813ab5",
-          "start/1440x900.png": "63b4ebf04901ff297b7ab21c0bb547fcaa6c2bd628ae144d9d7d1e924cd881f5",
-          "start/390x844.png": "7e12cd96780d63790c27b4b8b1e3e49a7d1a830f084f587b117e707573ca02ac"
+          "color-preset/1440x900.png": "9d60ad05133baefd7d5e33863f7a22290bcb9dce50dbe58798d2d792dd9ce075",
+          "color-preset/390x844.png": "c4d0a972ac587b620f8d7aaafb08929a6a361a5e7c0b88da62331f4efce3e921",
+          "grade-all/1440x900.png": "e9836f973776cb913b1af321d8ecee0d3538c3f9debb92b091ccf455a19c027c",
+          "grade-all/390x844.png": "836824e7726e41dbdeaed3b3c125739a7e968ff9a96791ee05b40f61548fdfda",
+          "grade-wipe/1440x900.png": "f4032577dded89a41b57102fd53e4118b26e3f0dc7c4c13ba81a9895ef2a1cb9",
+          "grade-wipe/390x844.png": "a41c2437c7cf59b49eb88ea8b3c1fc33f771a51f382be276b1882b32dca8a0fc",
+          "save-grade/1440x900.png": "94d3a52a2d1ffac5983d1630a8f49aefbe15b1d90fd5f34992e23733843f7fdd",
+          "save-grade/390x844.png": "81a4193a4f37e28f2f3bb317ee5843fd5492596dabf7fe7460d7427d2bcccf05",
+          "start/1440x900.png": "8b3e67a529449ce4589f42ec0c88a9a4564928279b16b548256e29bfbc2ae795",
+          "start/390x844.png": "d3999a9d19cf42d84653eaffbddf8ccfd2706b4c6314e7e53a816863160136c5"
         },
         "sizes": [
           [
@@ -458,10 +458,10 @@
             1024
           ]
         ],
-        "source": "e7aa6e4816e7cdf836080a283491a10f6bbf5ba8815cde109937e89fd8c79b78",
-        "version": "1.1.1"
+        "source": "584b4556a8754b10ae7ffdce93234d85b55a12858703ebf8b1658913d46373db",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "claims": {
       "date": "2026-12-19",
@@ -480,16 +480,16 @@
         },
         "id": "claims",
         "images": {
-          "approve-expense/1440x900.png": "44c2ee22e50c2af04769da06d0fe93e53d05edb6881cf7eb2d93efc90f0bce51",
-          "approve-expense/390x844.png": "96e029714f23f19159a51a2e8953028e6a3469cd00a102df45bbf23b27cfbaf0",
-          "check-funds/1440x900.png": "0ab0a0d7d2661184add3eb0b7c2c15baa98181ebd6a48d5681eb21d943b17995",
-          "check-funds/390x844.png": "78577b291b187549fcf44a6bd56d4143be61a7ff5498b56e0375bb194a9de549",
-          "expense-return/1440x900.png": "e2e469880017947368f01df5915a61ce9daa92a90d1f305f8dbeab1f6fa41ca7",
-          "expense-return/390x844.png": "f1de77db012cf39edd5570c137c4896549521d81f839012bda7c024f5689f3a1",
-          "start/1440x900.png": "d6c1283aca0a511f309f36a85553cdeb4ccc47cbb5ed7163a3747eb293f216c7",
-          "start/390x844.png": "daebfa6f9f1b91a42927238b48d0fb3bb1ffb216c23654e6f3b5a3685a51544a",
-          "undo-expense/1440x900.png": "56b7d0df2307ea393b99cc1966977484c3fdf6fcf3adf7f77d8acb74c0a7c03a",
-          "undo-expense/390x844.png": "16bb81867e80fa403615543d11fb0fe754213fa84117890967ae67e781d9b458"
+          "approve-expense/1440x900.png": "57f44c639e74c97876af5547905601e568cb2380b058fc0380b98961e00976ec",
+          "approve-expense/390x844.png": "81ebbf2830156565a76c1ac1817fe1c7b2a4a6b8761e5d7c92e2334350fd715c",
+          "check-funds/1440x900.png": "3b6978a0a86ab707fde37c989351e7567ebc12039d5f2f0455149b7e71ff9e9c",
+          "check-funds/390x844.png": "4c41ded9614276acbf3d3805112a295f7ac49e53ffbc2075bf0dbce3d265a501",
+          "expense-return/1440x900.png": "3138759700b2b7717a791cd674f9633de2fe017a78fd6ef9324b78821299695b",
+          "expense-return/390x844.png": "5f8a8cecc58eb8084a89e4e22e6db39156a868563fa1b3ca83dafd622af66ba2",
+          "start/1440x900.png": "3512d60725d91e6676267c1cc3a29dd32b5fc16e329d4bb08f7f9d6daefa867a",
+          "start/390x844.png": "a56a05f9ae1d50633d4425e2b20a436045444c9e949925e37735984f9eb83b9a",
+          "undo-expense/1440x900.png": "d5709cc8d6e63e4c42fc8d4725b4fb5079b9ad8bc42c24b5179055208142d3c0",
+          "undo-expense/390x844.png": "709f269269e69161d14ee53508f49bb48cac177d442ab6e5f6e7ecdf1d07e289"
         },
         "sizes": [
           [
@@ -509,10 +509,10 @@
             1024
           ]
         ],
-        "source": "3593305cceabf01a77b82108a9ccaaa9be4f3235f916423e02a477e9f5161449",
-        "version": "1.1.1"
+        "source": "105e080856f8a2d334bd51eea1cd1159957ba0f5b287a697a0479e53bfd95281",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "clayroom": {
       "date": "2026-12-19",
@@ -531,14 +531,14 @@
         },
         "id": "clayroom",
         "images": {
-          "kiln-pick/1440x900.png": "b217154306c3ec332507cf0ca968535e48132c32b2d13d023698bc5ba526ae33",
-          "kiln-pick/390x844.png": "5162b45226dbca8f8c9dc00322c3de47194ead6ce3a32908bb5d72cc3e807cd1",
-          "kiln-ticket/1440x900.png": "971a062f2c1ffee27a23a027b81e08a6fd53908940b323583ea0d83a59f46be9",
-          "kiln-ticket/390x844.png": "78fa1970ac8b300e4fd89f5d0d84becce3069c97d73c89280b31d1770ef72952",
+          "kiln-pick/1440x900.png": "17414e806e267d5d82ed7c3c2fad8327b48bd9ea3c30967a02e672ebc5c55853",
+          "kiln-pick/390x844.png": "ab9c294aed462d35bf60a31b7e050bf8a7970aad5ae6777abe1404be9dd04a40",
+          "kiln-ticket/1440x900.png": "a8eb3b3f7ca38c414c68a30bb796360cd36722d9afb76e27e6491786408d5334",
+          "kiln-ticket/390x844.png": "47e05ffefbbce3de8282edad607ee32df9b234607c77c0486cb21b2e7a111eca",
           "kiln-time/1440x900.png": "04c23ce51108daf3f452ce07aa799bb5188b2baaf3d94553663b5134450f7e6a",
           "kiln-time/390x844.png": "d98c75603e8c28c4c4b4ad72d8975ea0d9b71fc205908060134a35ebe8552352",
-          "start/1440x900.png": "fc1efb054f55498e672eb9db92c1fc6b08caa0352a664cad2cd8be2e3e5c2080",
-          "start/390x844.png": "50d68a8a69da98574e81512cd78a41263d0eb170fb4187412be42770f77d5964"
+          "start/1440x900.png": "f89c6119cb41d2408278209f4764bc061c9715d722f0ae001124825ab5eb02a9",
+          "start/390x844.png": "d88b6e720b4357ffeeef99145d33a728ea3e1e9e9243199156187800313bfa9f"
         },
         "sizes": [
           [
@@ -558,10 +558,10 @@
             1024
           ]
         ],
-        "source": "a4102fb337070987744e9078c154f608f88a6b1629d403c9b93c103a97f70905",
-        "version": "1.1.1"
+        "source": "53655ad0a7ec872c328beba10ccd59d841987d2783c5359efaec104765a84a36",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "counter": {
       "date": "2026-12-19",
@@ -582,12 +582,12 @@
         "images": {
           "cash-short/1440x900.png": "1976750020dbae3536e46f0d3f6260e8d8ab73706f30eee139d7fe6e69acad87",
           "cash-short/390x844.png": "7635d84eb1953711793371885955926e0d2131e75cb1d7dc8eadbb20910c02e6",
-          "pos-add/1440x900.png": "d0bf3808fb15134d7be7b89cb8c06eba645577f32350bac9668be858aa5655b5",
-          "pos-add/390x844.png": "b36a907c4f893ba39dd95aca5c63f64b3e7be482eebde576f42ad0c3739d5713",
-          "pos-receipt/1440x900.png": "00092815d2cc0b8b2234920d5cba912f7c633b5efc49f4d8a1f18f080a540c5d",
-          "pos-receipt/390x844.png": "d369df7ec839784b2629f8c3dade61e88135c55234306a762852842affca4de3",
-          "start/1440x900.png": "7d8d45bc74a4f3545ebda9d38ae321426fc4c9bd81804239881517897de7ceeb",
-          "start/390x844.png": "eac345ecd21e5d534a7203f6fb184bab53b85c71dba0cd7f4b7a39940c19025e"
+          "pos-add/1440x900.png": "8988def104ec67052fda5d67cbf06a6daab3a44f2acf32948b749afd6d6c7c66",
+          "pos-add/390x844.png": "4fb5e85013b243410bbb4962d601f8794636a3ba9dc75e29b8cf3e1a5f0f467d",
+          "pos-receipt/1440x900.png": "767d812223283f394f0885685386666ffd066758d3071ae249ddaa46d7cbac03",
+          "pos-receipt/390x844.png": "8cdb325691a5eb1b0f76818d86d2a36b6cc5f74ddafee09b6dde51e80b58d3f2",
+          "start/1440x900.png": "cb2ca1caf8570ee9f0663bd16e069e33c72d5d223e90c8c07899f084a024ff4b",
+          "start/390x844.png": "3e07f5692eb9446dfe2bec4f3d4cfba92a5dafc7941541efe0675c56936cf6bf"
         },
         "sizes": [
           [
@@ -607,10 +607,10 @@
             1024
           ]
         ],
-        "source": "75984676812a47015e9dda7d7f08b6d5949a541334244ce91a94e9c700761c1e",
-        "version": "1.1.1"
+        "source": "5aee1f83f73990fda569275d6f05b279c1664c755a3c74847f4fb17f84370eaa",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "cove": {
       "date": "2026-12-19",
@@ -629,16 +629,16 @@
         },
         "id": "cove",
         "images": {
-          "login-error/1440x900.png": "e239309d87101c72e9c540859b61b931a4066ac8dda61d3fdd7fb2c0fe4a8f9b",
-          "login-error/390x844.png": "ac6c2ba466676d8ecfd3480850257df4dd2fd08fa25b75f4393be698c99c9879",
-          "member-home/1440x900.png": "f3187d3253eff670e5edb449f7a11a82c30944e6df4989adf7d55b92de8d273e",
-          "member-home/390x844.png": "e79dc8995e6c6dccf5796977a6ac0f2267da39c1b5bb58dddaea73c2275c5de5",
+          "login-error/1440x900.png": "7ba9b46f12521decc95e864a2b4f6a5adc89a11d0fc679f893933ad2fc649956",
+          "login-error/390x844.png": "042352a5a10d3a1327429858303955ae36e442f96bf92b55b483665fc414c59c",
+          "member-home/1440x900.png": "4275db49a843abf58d19cfce28233ac6453df31730fc9f74002a5f1573261e5c",
+          "member-home/390x844.png": "4e0062e525350ba002e260cb93d38f457af93e3aef5894243ff6e484557128e6",
           "reset-password/1440x900.png": "b7b767b03cc34af674f31dace341bf6735d8e0d897abc1964666e06917ae872e",
           "reset-password/390x844.png": "1b53ad4332fc97d2312cdbe8528cc3563f6390b585a6679f51e6e401d06629cf",
-          "show-password/1440x900.png": "b2f604592ef834bebceacd02ec52f43cb6a55867102e9a2ae1e1ec9f5862733a",
-          "show-password/390x844.png": "97bf0339899c09d5569a49acad185efc13fdffc7ffc0ce85b627910997f63d5c",
-          "start/1440x900.png": "c621e0b8df384ae814e8eb1516478faf7d0cc99bb521a0dab9e621e253df89dc",
-          "start/390x844.png": "d0dda189af0db85d30d4470dc3cb17804b7e5ea9721dc4966410b99aaadcc799"
+          "show-password/1440x900.png": "d9a0dde78789e3096776fca81defd17e577ae63929af9824295c9b8a72434b30",
+          "show-password/390x844.png": "20c5fdd992670571ea004fe38a6aea112e9fd5afd7da67cdef8a5dd70c08831e",
+          "start/1440x900.png": "18b8a2383b2aa8c24c0d20acc0905c18135c84c6c76eb401b411dd74e1f07e7d",
+          "start/390x844.png": "3cb597c38b5b990b64b115f3415d614b14c37d713f2ad1a9a3ea66c41c444c0b"
         },
         "sizes": [
           [
@@ -658,10 +658,10 @@
             1024
           ]
         ],
-        "source": "a235e52ca6f23a823f2c9da97df35120625742b98406d42a6f516035eade9f45",
-        "version": "1.1.1"
+        "source": "d92c6cdbb8e0f99d704ad5362a7cc2f57d911b77c8e5ff7f346e3f750db30fe9",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "cuecast": {
       "date": "2026-12-19",
@@ -680,16 +680,16 @@
         },
         "id": "cuecast",
         "images": {
-          "camera-live/1440x900.png": "dfcd8023538cee698bd5809e9d680bbefdfbb55c5db98979ea54fd12a662b913",
-          "camera-live/390x844.png": "07f1f764e92b5c7d56d79abed83d84588fe4ab76136deb403e1dd1fa5a2c9134",
-          "camera-ready/1440x900.png": "2aa7501eee08c5c1c13d91cd9898b45bb778bda5d48261cf4b6abfb7755835cd",
-          "camera-ready/390x844.png": "0705f3064e907d1f04d6a878d11621bc58df9047f9a13bfa69350b9304ac44c0",
-          "lower-title/1440x900.png": "e8ebd8c76bfe5fa2afbdab74289f385c5ac6f1528d12cc3c04578f43101124e7",
-          "lower-title/390x844.png": "435b03a56684d3caddb17309502542e7b7f9f24380de189bb69304555d62167c",
-          "program-feed/1440x900.png": "91141a95b1abcca1d72735dcc6a88b3ab6bebfd2d802a74c59bd197a4b1b81eb",
-          "program-feed/390x844.png": "0b403f15569da9b1b6ab6607b50514f88ad916d6980c3484680ded4e4d718bec",
-          "start/1440x900.png": "fd2044c2656e38ac2b6d7f6af25b8df146da2e634c81a8f78e0ef700a3ab7b0f",
-          "start/390x844.png": "bf2867c8fd2bb6fbf990ffd9caa55fb4c6bc9192307c26012268c2c90d8dcb1b"
+          "camera-live/1440x900.png": "6c62226dcbd9cfcf1ca7f41b557edf479f6d29d457060f993a27ee7e6a484e5f",
+          "camera-live/390x844.png": "1557879cd7d6fc464b5f13060cb4624bed7e2d301c68e96a6956789b5f1ee995",
+          "camera-ready/1440x900.png": "977a9b2f9ecac10887cbfb1cd87fac14fffc5e1034009e0906155c10e57df9d4",
+          "camera-ready/390x844.png": "b5073c115d622ba632e44008948cc5a1e4a97540997a4b89051677aa2c9d3e31",
+          "lower-title/1440x900.png": "23aaf47ffa1061dc61a2d4e7b161c1856c1b00d69376decc153c0b997e5c867c",
+          "lower-title/390x844.png": "86a9297a1607dc794512b4b70d30adfe1f58fdb7008626320578818ad565b9fd",
+          "program-feed/1440x900.png": "d66d2a18f964279c75d756f131e0cb573fe5d59839823ac72e0e31d0d73e94f5",
+          "program-feed/390x844.png": "2dfbb54c2b70d91e8b45160293cbabaa1c8bf9fd529c8b9d69a4d2e1815e8375",
+          "start/1440x900.png": "2f5650d495e4be3c95186376b2854c262b96773fa4528e26906bb7633da07871",
+          "start/390x844.png": "efb73611aaa2551ab9e97c3095cacb94b86779fec6128c4f84a25570563200b9"
         },
         "sizes": [
           [
@@ -709,10 +709,10 @@
             1024
           ]
         ],
-        "source": "c6fd6860c1910bde1fb490ca6378f3c1e519d34ad0f3f4edbd711c8f44d5de30",
-        "version": "1.1.1"
+        "source": "c15713d3c3804b73c5b306b4dd03a16c85db14f9a49a7319cb09f3cc280be2da",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "cutline": {
       "date": "2026-12-19",
@@ -731,16 +731,16 @@
         },
         "id": "cutline",
         "images": {
-          "blade/1440x900.png": "ba0e213cde06030f6038d2240b6812b16e0e8a6619e396017c1c1e1e3ff9e365",
-          "blade/390x844.png": "9ea1a2b5056060b989a8a874478cfaa9a844d613493af12f2beda61ea639ce6e",
-          "clip-order/1440x900.png": "1fc282f157495c3080a2e68d9b56bb39e1258f3341969bd9865ec93f38364668",
-          "clip-order/390x844.png": "e8f5c5eb77fdbea7c67fdab67a9d800de69aaea7ecba428696de365655c09528",
-          "clip-title/1440x900.png": "badc9385ea5f78193052fabad496ad93c0e52f613fe77abc453118cc12e67bac",
-          "clip-title/390x844.png": "9d7db8812df467c23da79d1d7b11acda4315d2180c4f3b3e921eda88052ae235",
-          "edit-list/1440x900.png": "6d5cdfd47818b78ddf22c514616e91d6a63be511215fb7a5146f5d8ee7dc13ef",
-          "edit-list/390x844.png": "6e33c7943c359549877396752163d5ebfa72607d9bdfae52ead92884b6aa9514",
-          "start/1440x900.png": "7ea094753a3bb1fad237d1aff231dc2da2a4766aeb42981947632aded3b7d0e5",
-          "start/390x844.png": "fd81749f9431772cb023904e1b88800b60d88bafd5ed590d0acd88010387d0f2"
+          "blade/1440x900.png": "6830932ca799c823077fe16b166da533a614f742d17cdfa598f877fe61887665",
+          "blade/390x844.png": "f6e7a4e660e9332dc882d5eb728dcee3ec53c6b526022316ca80fb23866ca3d7",
+          "clip-order/1440x900.png": "acb8fe6030c7da0b730033498532b3069d44fcf2945214a4fa8ca41f2c4fdc35",
+          "clip-order/390x844.png": "8f3b02a1019032f25907749588988170ba13b6cebac871b9a50abb7b8585124e",
+          "clip-title/1440x900.png": "df3a17cc41bbb88cd44e6153e6ee2d9e6fca4308b197bb929ac068cc5d05e0e8",
+          "clip-title/390x844.png": "6810c2f51e90037790211aaea508fad7e2c1d5ceebb4a7dee59eb3aa670a6c43",
+          "edit-list/1440x900.png": "c616d3375d819534b3f878b90c049fea7fdd24509a77fccc4d0b0d3004eaf54f",
+          "edit-list/390x844.png": "bb06b7c5a8f590b4ec8524ca447c67dbedb4adf0651ebe9be0b0a9583e7fb7bb",
+          "start/1440x900.png": "1b70d021e974cb4a339a34d479cf07f362dc195006ab9276fafbd02281b0c499",
+          "start/390x844.png": "45e39f8cc8a3b1a961ec4b0a1157d4e7094c64484edddcb2b813788b13b684be"
         },
         "sizes": [
           [
@@ -760,10 +760,10 @@
             1024
           ]
         ],
-        "source": "8bae171cafd8e816e398f1609bcee1f9a54511413203271b2a4b5b78614b3118",
-        "version": "1.1.1"
+        "source": "d9edd45fde73d2d92e26df44ae807eb386335f82007ceab371e09ef05e5eba66",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "daymark": {
       "date": "2026-12-19",
@@ -784,14 +784,14 @@
         "images": {
           "schedule-draft/1440x900.png": "cda63f245c10348ab0b43f669ea4ef682d32770262a1f502ebec4e93710343ec",
           "schedule-draft/390x844.png": "236fd9fc9d39805b68e65ce87ca2b94280aefd9c67ca112b4415a14d0ca9ce4a",
-          "schedule-live/1440x900.png": "d244a3dc78c12961401cdb7aa4ac86a6c3cced2cf8573357c89eadd651494946",
-          "schedule-live/390x844.png": "4292a6ebe2d6fa81755843026843948f24d39e0c01dfd1bcb40fa554e2ee2664",
-          "schedule-review/1440x900.png": "d9c81e88f9785d2e3136b49f229206d4b6b8ab4f47e2be1e9afd2a42d6345652",
-          "schedule-review/390x844.png": "4047a8493fd5e3c5af8e6ff55dbd4a6b42abd566c1d6303a65b170b7f59e3b94",
+          "schedule-live/1440x900.png": "c7f3eed9ed6894d02e649a1dc954f26f1fcece5768c660d28e880ef0cda8f396",
+          "schedule-live/390x844.png": "24e3d161487ba3eb283077b88144e9e28961d2ff978e2768eb7326170dfa2348",
+          "schedule-review/1440x900.png": "4151294556797638fb10b5c3714ffec681d3e046853953687353ba5274318030",
+          "schedule-review/390x844.png": "6aa00fb38ee66a4f7b0db1c22917cacb175c649bc0d1091ecad06e8c16372f09",
           "start/1440x900.png": "cb5df7ae886e0594eeafc7b0ace89160258901633aa3f3f40acea2590fd227d1",
           "start/390x844.png": "ae049f8bdf4fafbfd9edc6ac27b06ee44a4686b855019606c50ffe4edf6bc137",
           "time-clash/1440x900.png": "2a399e71744c4cd228b96c95c8affa720b9ea6b0321e1ef63f858ce20ea41884",
-          "time-clash/390x844.png": "a840403ad1da06c699b46b2aac1feb120c2d05117c732bee523fc4368f77b102"
+          "time-clash/390x844.png": "da7df998af3adb74c43e72f06e50fa44f8faa700ac7dab2dd974ad471a151b73"
         },
         "sizes": [
           [
@@ -811,10 +811,10 @@
             1024
           ]
         ],
-        "source": "ecf0b4ed5091e6eca1294928a72f9218f3d31baa31e8fceb295a83b71996393f",
-        "version": "1.1.1"
+        "source": "ccecbd27e996d598fe5b23456ccafa9f60b03f3da4314832b2af2618095b7742",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "daypost": {
       "date": "2026-12-19",
@@ -833,14 +833,14 @@
         },
         "id": "daypost",
         "images": {
-          "mail-otp/1440x900.png": "20ec830f27b4d3755aa101f43f9ca86cfb4379b087a36fdc066b8ace6936d76d",
-          "mail-otp/390x844.png": "a18188f555c38e5be986de28f99cedb9a264744050cb5bd5db815a7e7d2c9867",
-          "resend-otp/1440x900.png": "f7d7ef6d580dc0f71bde6cb34f8a013d7d7e5457191aaba1a6564dce4b73c419",
-          "resend-otp/390x844.png": "ffae0097d5527f78b525b1d308aefdd17b5d0a856f71628b059413b6ce86fbf6",
-          "start/1440x900.png": "84b6811a56b740659cf51a6f193d8e33a065590414ff6b17d83ad715c8dbcb06",
-          "start/390x844.png": "3b8582289fe19fe85ee667f093b84e7c0dca8dec7b94e996d5d06810c53b41af",
-          "verify-otp/1440x900.png": "7f1944369fe45804e7ff23a569a96d53403dcca409f46265df45966d041d4e42",
-          "verify-otp/390x844.png": "1a5fc052372b99544a902ac19460d7685a6d5237c21a2a079acc0e33a53a3409"
+          "mail-otp/1440x900.png": "602df1cf7d28ef3c70718147b9fc89391f13af69bdb9c2191ba4233f53eb7a21",
+          "mail-otp/390x844.png": "5a53f675e14f4ed924d64efc64ed673312e0a2b12086fe628d263135e11673c2",
+          "resend-otp/1440x900.png": "c8706c823cc7a60005955b558687d4e01525bb8cb54c1b883d96d800fde31f43",
+          "resend-otp/390x844.png": "341fa53661083217e543f02680d31d252664a0e3f6fc24fb78a44696c4d08c8c",
+          "start/1440x900.png": "968ad98f7874502e3a2f479b8131ad69aa670cf45aeb491ac7ea2447e1ee35c3",
+          "start/390x844.png": "a17f9716f063d49d4d7c2f07b476b71b5a21c5039f3a2da71ae4e09b4bd8c508",
+          "verify-otp/1440x900.png": "43dbc943718b0ec9d3b9fc4a846d8f628a7445e84b382cff6b647b5e1ae97257",
+          "verify-otp/390x844.png": "2c74fd01cdfcee09915658d567c048850e6b95cd7e92337a1b42d5f029086714"
         },
         "sizes": [
           [
@@ -860,10 +860,10 @@
             1024
           ]
         ],
-        "source": "81c4a5c971a9b25b05c0eb51416aeced0b6efc19c5ca0c1d15f5e6f44d6bc7b0",
-        "version": "1.1.1"
+        "source": "b801f71f6665db5c73ef5822a2a239c2e8f8901fe177ee46caf9138e335634bf",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "dealroom": {
       "date": "2026-12-19",
@@ -882,14 +882,14 @@
         },
         "id": "dealroom",
         "images": {
-          "deal-forecast/1440x900.png": "4bd5c74c00d92ad2582cbe074c30c0de1c7c9e97e65bb6ba0f1ffa265573c161",
-          "deal-forecast/390x844.png": "cf7fdff7b2ce1c5dafa9f84c9ec05ae16ef3468a6f36e2ef63dc886a7b76634f",
-          "deal-note/1440x900.png": "71e51766c9a21cb16c5273e6fbf38f009e14a6fa99ab01d9e96ce1992896357e",
-          "deal-note/390x844.png": "03f70b9068d8fe674d607308d4358ce636b2f5e399aaab39b5692f45b0489ce0",
+          "deal-forecast/1440x900.png": "ca83e1ab92ebb47f3a17d14f2f98550c0336454ae50461d299f8d9404223aa3d",
+          "deal-forecast/390x844.png": "fa8b990531fc3aaedfc04db971a200fe84b3e8d3092ceb7c642030eb057db616",
+          "deal-note/1440x900.png": "8efe870f7be56653aab77649d633ba10eb7ffd8d393341c213d578b986d227c5",
+          "deal-note/390x844.png": "f6788d1f19e5640f06b034f025c81a48e7c072d68a8dd35141fef42e339d46d0",
           "deal-phase/1440x900.png": "113a68f51f2d64e3e01f531aa51521c17d123b5b431ef683be4ede4a4183b2c6",
           "deal-phase/390x844.png": "b9b676b78addcf57982a1783b25ed0c438e59ab843237065bd5ff15fee31157b",
-          "start/1440x900.png": "fd72bd42b254ae2976f81732f69e83d48305c7a1ebf1eb1c1b9bbd0187508946",
-          "start/390x844.png": "d5d83ed433488a871c05be91a2147928144531b078b29f009d95abfaf9cc2e6a"
+          "start/1440x900.png": "e03b9c9a858dc2ffd495da84b3887017523a4dbeedb2515dd3f29aeed9d9279c",
+          "start/390x844.png": "1f86740610aff78772e275db77037f19ea1465e894782ae577c7f90ce758b93f"
         },
         "sizes": [
           [
@@ -909,10 +909,10 @@
             1024
           ]
         ],
-        "source": "a770609ff77e6f10716c27a0d10d12b53aec9bf95fdfdadc3870c3043c9da3b3",
-        "version": "1.1.1"
+        "source": "20abf603272751723fea4e0c3996d894fb254aa01d861092456c3f4a8c0b95c5",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "diffdesk": {
       "date": "2026-12-19",
@@ -931,14 +931,14 @@
         },
         "id": "diffdesk",
         "images": {
-          "copy-comment/1440x900.png": "3e80afcb73b0a6d9337c8245a07206a6b500db64d6182db16da89b35c350895c",
-          "copy-comment/390x844.png": "31087882fdccb72e932c56796a3b339334610819e79789c4143621c69fc63c68",
+          "copy-comment/1440x900.png": "48a4f33e6455ade6ca4042df92269508ff22b56c56b89ef3d9a142df2e5908ff",
+          "copy-comment/390x844.png": "4de7ba4dffa1c553559a41e96cacb95702bc02c13f8e47d3ed0c9a12dfd7818a",
           "copy-decide/1440x900.png": "a515dc022376ba106fcea22af7a1a7ee8b0a5441087c398523c978ec927889f5",
           "copy-decide/390x844.png": "0617d4a6ca9b36fce10fb3b6a8cc65dfb568d83359f9cc2a94404e1434c54915",
-          "copy-merge/1440x900.png": "bb666b10550dfd0f672af7d5ff698d326d12e0bde9e231255b76109fcc1d1e64",
-          "copy-merge/390x844.png": "534c1b4660f38a583d55e8aa76e529af485554cf0a2767c9c15bb3c6edf544a3",
+          "copy-merge/1440x900.png": "3f53b93f3df2090ad11a1abb543bad985d6f64bd7e9a154057a5cb293441229d",
+          "copy-merge/390x844.png": "906b8a85418b145b8f0c9abaca0ce35c910d399e651e74560e76084e7e0b1433",
           "copy-undo/1440x900.png": "83c648c0e044afd82c94eacd6ef81d9b73481d89a777e37e013aa942989dfd7c",
-          "copy-undo/390x844.png": "20e80e1e21504ec975e56f0e8d4dd43473c3188d498b9d7960bb826e8dcd99d2",
+          "copy-undo/390x844.png": "0ae810bd6c633369476edb4fa6534065299d660648ec035953c959928a3e7941",
           "start/1440x900.png": "2024c099fa2ee1466b799dde7427cf9ae88cf64867b881f34b9d68a4537344aa",
           "start/390x844.png": "128d19419df5b26855b18a1cbbf40c3b51bb7a67ca8283bc37d082272389fdae"
         },
@@ -960,10 +960,10 @@
             1024
           ]
         ],
-        "source": "84c18d99220866877708cac37adb394c2957522c37a8c248c7f7f10400e30819",
-        "version": "1.1.1"
+        "source": "0f253dbb884c15faabcfeed596476ce48dbab9bd9755d22052f7d66bfba265bd",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "dispatch": {
       "date": "2026-12-19",
@@ -982,14 +982,14 @@
         },
         "id": "dispatch",
         "images": {
-          "delivery-assign/1440x900.png": "53116f3860db62de9db5560dd0424cd5947be0f221e4a7573b0169f8766411c1",
-          "delivery-assign/390x844.png": "1498fbc386eedaa925d5325a57ab2a67a9e4977f68ff85abc9ae7441b5125962",
-          "delivery-limit/1440x900.png": "6cc4ff9a48ff9ccf61e73d890825d39b8ff14fc0948b37234ec8ba52c665784b",
-          "delivery-limit/390x844.png": "1118b6b80ac3eba3ac445a414a6a8107eb87515c9258f2a083c44a9d1a5390ac",
-          "delivery-run/1440x900.png": "6938970bb87114163b3dbbd2ed1f7971ebce2d50a85e33b188c0517785ebfdbf",
-          "delivery-run/390x844.png": "1877551abaedc8d25258b4ff5a492316a1a37489df45adfe6310053a6743432b",
-          "start/1440x900.png": "5866619b9f0fed49ba049fff66d7d1f545ad936efe56724a89f51f569c1bef10",
-          "start/390x844.png": "c17e17e459053683d55bb9a2f99dc574629068820c09fda72ceb56d97511dbd2"
+          "delivery-assign/1440x900.png": "fcb6d01af4cd9b6469cad70e75e50a5e5e71329291919acbba63a3c0ed796070",
+          "delivery-assign/390x844.png": "cbdd040cdc62fadb314935c89f6b8662435038594b74ac4e35873b5296b86bbd",
+          "delivery-limit/1440x900.png": "2f60bdd84f57607113b6dfd99936ec4999f6d7af7423b50f6d57d8cbebfb5b9d",
+          "delivery-limit/390x844.png": "7f3a51535bc01b160f6534f9b689c8b13e9152cc37a6a1bd144351c439a2b6f2",
+          "delivery-run/1440x900.png": "1a0777cd8347ea173e753f39ae4ffca9158df695ebdacebb91c6a94b92953bfb",
+          "delivery-run/390x844.png": "2d13dad4b15367205d1009df469dcf1bd19866132973b26bbb06931ab88dcc44",
+          "start/1440x900.png": "22709dd3ce1f4de480f1663609ed4325d8d587d2356c479c2d211c299624f712",
+          "start/390x844.png": "8afb646774318a51748b4fb85ab6e17c77d71cacfc8df879c027abf3a895693a"
         },
         "sizes": [
           [
@@ -1009,10 +1009,10 @@
             1024
           ]
         ],
-        "source": "dcaa65017f4e533c3889966d762539f719e60e8e9353a34eafc7b6a4007a5b1f",
-        "version": "1.1.1"
+        "source": "b328fcfb8dd48d471212daff8a31d11ff876f189adf54ee036c20e0bf2a93c49",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "drift": {
       "date": "2026-12-19",
@@ -1031,14 +1031,14 @@
         },
         "id": "drift",
         "images": {
-          "sole-fit/1440x900.png": "b158821a59081a20588168dc65899028dda2bed92416ae56c014d0f6c196a442",
-          "sole-fit/390x844.png": "7b9f5e74e6f6fd51dc0edd43b101fc2fea28d04170c88f7392d9b904caf0138f",
-          "sole-layer/1440x900.png": "320c6036c4af915d319fe4e69f7689999abb70c82657b836a53a8e1395e123fc",
-          "sole-layer/390x844.png": "1a867d5f71e9a0decf0a59abe9e2cb2067d1236250e5f2d809765547fff52250",
-          "sole-list/1440x900.png": "6fbf8317cbc7b479b77217d75f348313d68af2a5a59ca21db505db580e90aa5b",
-          "sole-list/390x844.png": "2d5b6767ff6d639e3015c6bff349857cf80aee6ca92ae857b51bae6b78f2ffcb",
-          "start/1440x900.png": "562870be2d47fc088545af3e74a20b4edc984c1c26bb84fb8b26d56e6865be17",
-          "start/390x844.png": "1f3223ce961ea2d87107d4fd8214d3a58e09b5121692fee71b433c47a455672c"
+          "sole-fit/1440x900.png": "f59a436b4ae2649acac501ca1d19dae45d13ed715b275d6dab151b5fc094fdf3",
+          "sole-fit/390x844.png": "5b6d1caf29fbf5500357308d862d8702e346ce9ac197607c8137d4f31b8a19c3",
+          "sole-layer/1440x900.png": "3d1ac8a393fc2f5224c82b6d47f2c0f46879dbf567626ba2a5e6eceeacb25e31",
+          "sole-layer/390x844.png": "213aff7062f16047c6cb43fbb9a3139fd9d604b17b12578e823770c71e77fb0b",
+          "sole-list/1440x900.png": "7e79fa3efe99cdacfc814747cd0ab4d3cf4317ff4741be693d64c9f54b6557c2",
+          "sole-list/390x844.png": "d1fa2b8222ac0460bcedf2ef80b5312380b50021b17c2568dab1e5cd5382f64f",
+          "start/1440x900.png": "b498b6619cadf932918a1c2736b9405d91bcfff667d6014a40d7cfb5e4bf0dea",
+          "start/390x844.png": "f6193b293bec7dc685bf68fd848a89b5fa6413ab9dd9f8e2440a6981921fd741"
         },
         "sizes": [
           [
@@ -1058,10 +1058,10 @@
             1024
           ]
         ],
-        "source": "7ab27b490bd8dc5d758d2a9c583be89a4ddc51ba8a9abbf0abca5a8ab559b03a",
-        "version": "1.1.1"
+        "source": "a40703e0effd5c321f33606cc4c57c7d58bef2ee63e8087e06187e0a4cd72f02",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "exhibition": {
       "date": "2026-12-19",
@@ -1090,12 +1090,12 @@
           "chosen/390x844.png": "e0dedb2ddb7b80167e6212961033875dfe04bd9cef19c92aad9833680f4a1294",
           "done/1440x900.png": "5f0fb9d9a4ffe6125c19a900c8aa2ae6ff12f8e8f4438735b6ac74ec2a2a2147",
           "done/390x844.png": "6f854f1c7135120a8f4823ee1213000edc5af3b728cf9fef152532f1363bded1",
-          "exhibits/1440x900.png": "d4406336ce0bd08a286b5c4eb3e9481a2e4393491aafa7acb1fc5c770e8e6b4e",
+          "exhibits/1440x900.png": "aa6522356ca44db7745c22216e7fb59d8b83f47ad4a9c6b56ed8824031c127a2",
           "exhibits/390x844.png": "c84eb2c461c715b08c314743c621e99856e4e0e48c9664fa604af4c74836ad8c",
           "full/1440x900.png": "9b0e81af5351c0d2b92e35cf0adb6b5cc177080e7b4d30f79e4156a34d71ca4a",
           "full/390x844.png": "f2bfcd7aae5530fc82c5f13e3fe6a19e0a3c25161e962365d3f4fa98d02c3af9",
-          "pass/1440x900.png": "e71f340e37eb7f659260fe3834cd31eaf9e58d1d9208e2145fae0adf97baa924",
-          "pass/390x844.png": "9d56abe6a4942d05cc4ee6f1a3cb7fba95bc14461e5f7b4e5899fced468271da",
+          "pass/1440x900.png": "e45bf8bc4c597aacf8341c8078123159abaf43bfebf73ac040d048104813f84d",
+          "pass/390x844.png": "b3ea66672ff08efa67d75093d41b414937342f36d5f3737702d3169710adae5b",
           "start/1440x900.png": "9b0e81af5351c0d2b92e35cf0adb6b5cc177080e7b4d30f79e4156a34d71ca4a",
           "start/390x844.png": "f2bfcd7aae5530fc82c5f13e3fe6a19e0a3c25161e962365d3f4fa98d02c3af9"
         },
@@ -1117,10 +1117,10 @@
             1024
           ]
         ],
-        "source": "cd391eaf4c9bc1f2ae8ee39a263a9a17b52c6eacb1a10334cd49d79ca0baca20",
-        "version": "1.2.1"
+        "source": "db98310aebc9194c50e2bbc85022f71b3df752a11ab97316c933d05b9b66f6f1",
+        "version": "1.3.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "file-desk": {
       "date": "2026-12-19",
@@ -1155,8 +1155,8 @@
           "bin/390x844.png": "7599a818d679b4f29d59681ab257b73ca4871a17e5db60e79313ad9d10655efd",
           "empty/1440x900.png": "0e675ae943e45766bb02a6b05f65da62e4534f3b94d8d0226c2313064980f32d",
           "empty/390x844.png": "e69a36826c5d556557784de5fa2bf9c9d22c8775f4c36ea84c000207f7f2bb96",
-          "file/1440x900.png": "93dd3264fab021f6a8d261a388da2c6cc1c68b470247d61e56dc9d3dac3f71af",
-          "file/390x844.png": "5fc19b441a2b80195257a4368415426c0b125184e9dff1fdeed9ed08668e8f55",
+          "file/1440x900.png": "dbe6839e6121fda3b2d0d989bada55c18b610da050030dfaeb5d54c65cba3045",
+          "file/390x844.png": "d4e78dd19113e7913d8489b5c87331f91a53cfdc7b1d7b94cb00145b7a803cf8",
           "selected/1440x900.png": "c4e4151ee88c488cf0d24532a53ba7ecb776a0685d7cedbadb0af64b62c31601",
           "selected/390x844.png": "81322b07dbd162bcc89cfa18f20e7b92f1a642dab0210c2fb9e821db82fd3ba4",
           "start/1440x900.png": "b272dc6f637a28798a6f040d7e7d24e9516b6992b8d65a4e9c27c1b1e005cec2",
@@ -1184,10 +1184,10 @@
             1024
           ]
         ],
-        "source": "2632b5d01771b2560f4f5a91c75fcc4a58b38c82c2b6993551324a66cc3c5bb5",
-        "version": "1.2.1"
+        "source": "00b7c24192b814e096d1636d7f868494bf225bd87019bf87dc7ff4fe386e377f",
+        "version": "1.3.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "filters": {
       "date": "2026-12-19",
@@ -1226,8 +1226,8 @@
         },
         "id": "filters",
         "images": {
-          "branches/1440x900.png": "c5540a15c704933bbcf1761331507fca3f73186dffcf74331e059ff4ffc75d62",
-          "branches/390x844.png": "d00989bfe7c8efa6fe2587177c63a3b01b1eefed577483a5aa2304cd3e38d103",
+          "branches/1440x900.png": "49a0002f66e40b1a92d46d052391275dd26865e6f03bd6836e5251f07da772b4",
+          "branches/390x844.png": "ef69dbf6fe045178c7ab4b4216ef534fb762ce082cc47825f382686c090876cd",
           "cancel/1440x900.png": "85e8bd9b89f6ede877fd7e2fe6205763c1856c6537117ae8154ce4b04c4a8e67",
           "cancel/390x844.png": "f4b2d66a09cda23c1745f9b042ae66b5a872625b37dcfa21984a17b3deb18c4c",
           "dark/1440x900.png": "5b3fb573661e31e919ddb70e2113e0beb21dfc1c4fd0dd06dd07f0f11aca6aba",
@@ -1236,12 +1236,12 @@
           "empty/390x844.png": "1cd41f9a948e52af49101c6423e543b68842cfc1d69d68c9d0bca95b0fafaaed",
           "error/1440x900.png": "ffacd1102ff4d229c179dfc55e9e78782ab4d40cb6ccd1aad11818c256370ab9",
           "error/390x844.png": "fd874f633523f1fffd54e94554f0a831804b516590291ee9a113743fe3814c06",
-          "fulfill/1440x900.png": "3fdce52bf4bb19fcc62f917f417e76ff122356648df5ca82af5ed5123c24d161",
-          "fulfill/390x844.png": "fb6410b3318b9f7759b9d9b4af64cf9f5c8c86b0cf84932205ace2bb713ea71a",
-          "results/1440x900.png": "124d7cb786a0874101b82cb0d791f4d952c3080308a7c2583efe4fa7ed618cf3",
+          "fulfill/1440x900.png": "0158ec7c21aa696f6ee20ed95a1cf5266f5760e3929fe65b75396fd1599be242",
+          "fulfill/390x844.png": "85621f478b8590a0763f4d3bf5613d1bef14ac22e3c2d46c7aaa9e497f53fe49",
+          "results/1440x900.png": "dea8392378f0890bfb53bbdef9269f5162552d9001b3ced663d312952c5e46d9",
           "results/390x844.png": "510c192bfce82675ab724a4c930cf02d27ea7f8e9a579ef120863e963639a396",
-          "retry/1440x900.png": "67eaff3516952a0fd59cc21bb0714d9e80222d9f96f5db5772fa515e51a7a6a5",
-          "retry/390x844.png": "c0e84c0b07b47f29fdd9743a0b6ab6e9977ad63d0bf0484ca15adf30bb11e67b",
+          "retry/1440x900.png": "2110de2aee377a20c947134d6818840b9a1c3f6104b7ec2c16708aaecea29865",
+          "retry/390x844.png": "c5515ba096d8d90433dde95f11eccda74d38009ce7360202dfdb23ca2330c1b1",
           "start/1440x900.png": "85e8bd9b89f6ede877fd7e2fe6205763c1856c6537117ae8154ce4b04c4a8e67",
           "start/390x844.png": "f4b2d66a09cda23c1745f9b042ae66b5a872625b37dcfa21984a17b3deb18c4c"
         },
@@ -1263,10 +1263,10 @@
             1024
           ]
         ],
-        "source": "8cab3c1155d1200ffa549fd28704fb25a4a7828f1e214a5b76603bfd1d0cf7b0",
-        "version": "1.2.1"
+        "source": "06b3031a61fb8ec37d43ef9e479fa79c2148f47a9ff65f8b52c8e663f2e319c7",
+        "version": "1.3.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "flowkit": {
       "date": "2026-12-19",
@@ -1285,13 +1285,13 @@
         },
         "id": "flowkit",
         "images": {
-          "flow-gate/1440x900.png": "41c48ed49eb1ea6db279b8d0d0ddd9b89395867f6c96539e6b6745adb54ee041",
-          "flow-gate/390x844.png": "d00e4627b1791c61fcadb74cb8e8151b2edb040b4eef2ac1ea37971ad4eed20d",
-          "flow-history/1440x900.png": "cc6cd99a7fad92c88a467241fda988185691520733f587335ffcc1b8e5e3bd8b",
-          "flow-history/390x844.png": "5828ce6e56751176152a72571bc4e33b6b7206037e21006cfa691d081a82315f",
-          "flow-run/1440x900.png": "1f7ac3e652c38fd14b4dc8f14e37e5d708f37ecdeb8b982169d231bb586579ea",
-          "flow-run/390x844.png": "2d3db129e6726a7ec7b802141a000623d4cd257cab38c4d5b1657a89ce613e4c",
-          "start/1440x900.png": "222567577bd81bfb4fc02990cc3bf2c7e0ccd4b8b79d5cbb1747ec1a72869f55",
+          "flow-gate/1440x900.png": "feaa18b78f517de299949fda6e68ef23f9f86e53fc98a909eb3e35d19b6ba745",
+          "flow-gate/390x844.png": "7327097e25c6f76d33d0943b6d4189d4386022544bf10dd52915a040bacb4715",
+          "flow-history/1440x900.png": "3dda2b6e00466509e8c0bb8a495fc2cf290db4d28c0f31d0182ceef5f0a50ca6",
+          "flow-history/390x844.png": "287d64d9d7c60f42744f9e7c51dc1ff135fa06b807089fb3df9286dd14a44834",
+          "flow-run/1440x900.png": "f05f50cb4c13e772e6fad81c3bf024b16c245cec46d65d384ac1ffcb0d27c6c9",
+          "flow-run/390x844.png": "9ac3ec6113cc94dcd9c87a368fd09fdf1e46efff6fa66c511dcbb8fde59cdff4",
+          "start/1440x900.png": "631905417d61814c39770bdd0212ff8d5c736056f85d128db7d9534e8cee5427",
           "start/390x844.png": "b4ac3e77a56f94ecdedc7e534282f94b8aef3ee66f327fe33119b14032bc9c77"
         },
         "sizes": [
@@ -1312,10 +1312,10 @@
             1024
           ]
         ],
-        "source": "2d2a0b98037f07bfae4920872cc6a7c2eaaa645e93a04b7a9121fe2da208187e",
-        "version": "1.1.1"
+        "source": "2458350b86c714b1090c7ca612b61fe0fd534db8a0475856a5587f12f4ceb8c5",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "foldform": {
       "date": "2026-12-19",
@@ -1334,14 +1334,14 @@
         },
         "id": "foldform",
         "images": {
-          "answers/1440x900.png": "53a057c7ef4b267d85d925f6e5d0cc6435bf2bf81463c41a5ac1dd33b0b8f99d",
-          "answers/390x844.png": "f1e4f50a02b81fbe63c5760e351311443185d470092d83c5b59d25d1068ec435",
-          "branch/1440x900.png": "82bdb639ecb25ac67759760790c9080c5c30d62c35385e5c655f45ab7afb534e",
-          "branch/390x844.png": "83aee84883f8c210c76b2dfb7bd002b750b0280a0f87afc915de14382ddf06ec",
-          "build/1440x900.png": "9e62982498aff2cd1007e7be2fd0d366fd62f5b7b1f6ca03423dd5571bbf331d",
-          "build/390x844.png": "70d7d10ebf59956241db6748aec3d6e25ceb3a80a3f8fbeb43c4ecfc82556d62",
-          "start/1440x900.png": "d3ed714277dba6898be2ae52b752ba941f54634ceb43413a54fa9b1cfb9f127b",
-          "start/390x844.png": "a88ac6b112d97940ba4d3794a3b4c09dcb9daf2a9e2a00b75596a7bb780677c6",
+          "answers/1440x900.png": "dc6c1b73f3fa2f0e3178aa20fc3df513e6a5e70e66cc184ac2507e95d1fedde3",
+          "answers/390x844.png": "7a5a7cba565661f990e4e173df4d42e4768559e2337ddbab1afdcd72df4ec374",
+          "branch/1440x900.png": "e83c5e36db2b04fb45d45893595b613ce73225f1fa031a9848df505d953889ea",
+          "branch/390x844.png": "12ab02c9646a5cd05e9bbe42996070bfb1fe9549be9cadf948b76bd1a78d7abf",
+          "build/1440x900.png": "aec358079d2bef3dfaef6eba1878fcba740bb0a118c7942492707b2f33789cd9",
+          "build/390x844.png": "6c67b3fafae567708128989a0a683758b9c8c86122cfebfe987f9ad3543a72fd",
+          "start/1440x900.png": "dc533cacd5e44b8e0cf7a6f62e9d5bbfcf6b72dd5b5ee8b24a055a219e9025f2",
+          "start/390x844.png": "53d878f053bbda4ffd1e6c547aae5144520877ea4ceac02c6b18a1b96045a2d0",
           "templates/1440x900.png": "96a3b779b02d0a6d53d1c9ebae0df937a45d835d5b878cac1a29beee8d020a59",
           "templates/390x844.png": "23a6bca68a52ed79dccc5bcd59e7dd1ac022ecf78f0c7dd1f01f2ede339ba721"
         },
@@ -1363,10 +1363,10 @@
             1024
           ]
         ],
-        "source": "bb1c8d7ec5b93217c4f7be5a798eacf41f1b151ed20510d17c3e18cdb7756842",
-        "version": "1.1.1"
+        "source": "d1a48726634b9cc1c6d5724f487a8eb5f68f639a8d501990eb234b09125a00e3",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "folio": {
       "date": "2026-12-19",
@@ -1393,21 +1393,21 @@
         },
         "id": "folio",
         "images": {
-          "commission/1440x900.png": "5a93797a0240430f743085027bb1fbff4f9dd43cce34b6d5f1e2ea1787887dfd",
-          "commission/390x844.png": "7794dd663de70d657e8e4c3c5fd0b50fade06f3013d1457c53144340ff76443a",
+          "commission/1440x900.png": "bbff3695662e97c1ea96f14346cd2b96e6e227dd84eccf6f209f7442823730eb",
+          "commission/390x844.png": "41f6be568bf830173eaf561a9d0f31aa22ed999e9a42338107e7f90c144e3138",
           "contact/1440x900.png": "86dbfb0e124ba37e63e7becd4d66658e505966433b46a8418652154f02663f62",
-          "contact/390x844.png": "da611e80120bc016792b52a5c942b04266415e2df19b62686c74d7753604f712",
+          "contact/390x844.png": "0408fe541d914e9f00ce7e5e1ea74e3d2bc9d43f37d4d8a0b0c366480fdd4f63",
           "detail/1440x900.png": "ad2d58d3fefbb93fafc4946a870b5e80030e54c796e004f46e4af9d4da8786cb",
-          "detail/390x844.png": "a590d65bc9c7aed391f7d970d855e8cd5107bccd1c8a4526d27c1e06fd675ec5",
-          "edition/1440x900.png": "11adbb1d3f7db95a12fafb4ba296b8fbaf1b2658b293cfc8dd35eca49a4f9d7c",
-          "edition/390x844.png": "a3e86da7fc3d0ef21180879e0ad1ffba7e9b0e09597afed274c6b9217f4ed95c",
+          "detail/390x844.png": "70cda4cda450464bc3adc1280205fe58ca07ebeafd42ed3fc64a968367bf6c64",
+          "edition/1440x900.png": "f4073bc6e7f3141bad98cbd3067df10bb6c8a24dae502fb8bff4f8844dff4e2a",
+          "edition/390x844.png": "3c14b269410f9844dbf9faea889ad4ca7dd073650e8e1c12cdc8620c1603368e",
           "fallback/1440x900.png": "20b67f6bb3c04257ba7ad28d578b4928eb96328bb0ad3078d4afe23fa74e4c15",
           "fallback/390x844.png": "a4845364470d2f974605a3b44f5a8d71b1e1dc795ac18c762272a6db12cfd176",
           "return/1440x900.png": "86dbfb0e124ba37e63e7becd4d66658e505966433b46a8418652154f02663f62",
-          "return/390x844.png": "da611e80120bc016792b52a5c942b04266415e2df19b62686c74d7753604f712",
+          "return/390x844.png": "0408fe541d914e9f00ce7e5e1ea74e3d2bc9d43f37d4d8a0b0c366480fdd4f63",
           "start/1440x900.png": "86dbfb0e124ba37e63e7becd4d66658e505966433b46a8418652154f02663f62",
-          "start/390x844.png": "da611e80120bc016792b52a5c942b04266415e2df19b62686c74d7753604f712",
-          "story/1440x900.png": "436d70d37e15796d5c5338507629e82f2feb9fcba7a3164bd13b460e808b7963",
+          "start/390x844.png": "0408fe541d914e9f00ce7e5e1ea74e3d2bc9d43f37d4d8a0b0c366480fdd4f63",
+          "story/1440x900.png": "9909fddb9c3f9954f2c2f16f6d07ebdca488998312ac681a0b9cbe61488c6309",
           "story/390x844.png": "0a8cbde8a18417164c73f74795c5be09747606f509506892300d2360ba458e2b"
         },
         "sizes": [
@@ -1428,10 +1428,10 @@
             1024
           ]
         ],
-        "source": "425f38b3e45de0699c69e5f6c01a8f85d3951fdd3dbc5d5d185facb2932cd3c8",
-        "version": "1.2.1"
+        "source": "a59ba911e9d9d1465c88591ecde73ec236f9b8b15126f26aed9f1b279c28c040",
+        "version": "1.3.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "forma": {
       "date": "2026-12-19",
@@ -1450,16 +1450,16 @@
         },
         "id": "forma",
         "images": {
-          "detail/1440x900.png": "4bbb3663b783a0472da8f0d5411d95c279ddebf2d4e56f7b1a1292f34df16ed0",
-          "detail/390x844.png": "75375b8ef6a5d3d28c52b8a11ce437194228375b58896f1fbac70685b90c3f8e",
-          "invalid/1440x900.png": "01dd87014d5a8a302338cc1b6b3c10d64a0c54f7cfb2bd4a720284091652385a",
-          "invalid/390x844.png": "f6fe44079bdcb804bd7f9e1377a5649b90cf5d8884b13d296e2dba4d0230eb9f",
-          "results/1440x900.png": "4c869817600634fa53e18f4ba08b03cc6b16466bd9320af3d3e8ceebc44c29e3",
-          "results/390x844.png": "122c9afc059d920dcce9428aeddab4f1a1f0dc55eea56e7fb5cd97d50113639a",
-          "review/1440x900.png": "340c6d77ca692d703f3998de36ac388ab968c1e653d9ea1010a6b46f9afeeeba",
-          "review/390x844.png": "52a6b52acf832cf83e50164b87144c3ad0d5c2c4bafc414d2aa6daf37c1202b9",
-          "start/1440x900.png": "8218820b1bccf209e15032ef7437142d05227751013d1d97c3f6bac49ba6bb85",
-          "start/390x844.png": "d4daa988128f46ce579742771528f737582e4ae0c06b48a3e7343cc84d23c020"
+          "detail/1440x900.png": "7d2e4471c382eaec7f07aaa735ac75cfcc5299f5780b1b751538a12dc89c007a",
+          "detail/390x844.png": "5cdc533a8745bd08863d17adbed41735ad0741daa5446f2f8a53d2c2bcfae4a7",
+          "invalid/1440x900.png": "fef64fa9925418663e2962135019053f9161cdd8b03de295745f0fa3e05cbbec",
+          "invalid/390x844.png": "86ea341d5c98cd4557428981c18fa5ea7025fe9e5a37482c29b96e41b6624293",
+          "results/1440x900.png": "07cae9896aa68b12184064ac82f43f09f1febdfec1409f8521e748d58a39a2ce",
+          "results/390x844.png": "6b254b9c4bc8810e5b48291316e93148f2880934034b9a17992af3ea29b5443c",
+          "review/1440x900.png": "d066f90f48d0ee8514eac8c482c23fe0e22f9b2a4607228be2c91ed8d5404a83",
+          "review/390x844.png": "84cf07a70ea3657f723c027738640067fde007d273c8a37e682f537c8694c441",
+          "start/1440x900.png": "106f71d7106709cda06a26a6b6f0200179ee6c187b863579da9a8362b0c897f3",
+          "start/390x844.png": "b29d233a951c51ad2f54b1ba2652ce92df9b0ba60e30811e5d985fc0948d00ed"
         },
         "sizes": [
           [
@@ -1479,10 +1479,10 @@
             1024
           ]
         ],
-        "source": "0cb1c59a41d06e92f8b307677b4e756189b6dd8ea6cba1f0652b7e484c25ff9e",
-        "version": "1.1.1"
+        "source": "582bf62de973b1f80425fefa054442bb3362c6196bf6e8cab361970fd9fe6b5b",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "gatehouse": {
       "date": "2026-12-19",
@@ -1501,10 +1501,10 @@
         },
         "id": "gatehouse",
         "images": {
-          "member-policy/1440x900.png": "af8d86fbd5b26d7af47f1aedf3c053176f7911c9e787952006661ecff86b22a1",
-          "member-policy/390x844.png": "b6274908047c52f9abfc45d5616cb03f81c5e2d1ac59122b30de72c04a0a8996",
-          "policy-log/1440x900.png": "5027fd650bd652a4b25b92cd0e6d225cf03c8773fe8b2b98e5623c8818c86c30",
-          "policy-log/390x844.png": "e2630a04f35619f62b43b87eae0e4eedd2cbf81365e4f8f352dc41369f231b66",
+          "member-policy/1440x900.png": "fb89fcbe343a090a9511020d86c688262e8cfecf1ec014632ccd8d178ea2bd99",
+          "member-policy/390x844.png": "e267e0d7966b0f1352da0753618726f85e4cb103d7bf97348fc829244ee92815",
+          "policy-log/1440x900.png": "4b52a0031021e0c115a8b0b9eb4f02f5fdac67adf762f041cb8818e656a10224",
+          "policy-log/390x844.png": "3df47ac09655809680b20ed175ad1b673b066b0618686e2164f3b96502572745",
           "role-applied/1440x900.png": "1d5794d89f524816cab0cb401a66b5814bb20cf2efbb304b303657be20e37d8b",
           "role-applied/390x844.png": "52f38d87e7f03ce2d2b8dcd6e5e0ab99cb1c26562708ab45f43831f77df73976",
           "role-draft/1440x900.png": "8d7cf36ca8d29765744346d3fb9ddb4f5de86c35c2cb9e5e5ee120409736867c",
@@ -1530,10 +1530,10 @@
             1024
           ]
         ],
-        "source": "b1154b1131c1561e9d062e785c5a7b4df2b5db7fbe591ed9d13680a7f7769e94",
-        "version": "1.1.1"
+        "source": "749a59ca828008bca69a8f8a91b0f820d17d248e8db1a8a75e451b1323c81087",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "greenbar": {
       "date": "2026-12-19",
@@ -1552,12 +1552,12 @@
         },
         "id": "greenbar",
         "images": {
-          "gpu-drain/1440x900.png": "ef8d0bb1d940910df0332ef19d65a429ef470b1a968a596d7b6655ee201a239d",
-          "gpu-drain/390x844.png": "cf43b80612b0035a9ce77615edf19de9c58ff940e7af90ca3e4a9bb9974e4eb4",
+          "gpu-drain/1440x900.png": "403bc459a44a20acc75214481555dfda1b696febbf1735dcd7058c0582f6763f",
+          "gpu-drain/390x844.png": "ddb8136e8001d754618951c73dbcfecb3e0e02863798e7657b009c7b19e75b8f",
           "gpu-load/1440x900.png": "cc1bf6f2833e8ed95dfb90a61aaf934f12491301483e614ed50537e7cee14326",
           "gpu-load/390x844.png": "e8874c2b3ad4f23539c3d59ef30822b8388b86c963c82843d59f4b0aef8d2152",
-          "gpu-pull/1440x900.png": "1a2eb39670b51e3caa3fa1e74f5c0b9b0b27ad0bb3bebcf21e9ee7dbf76ce0a0",
-          "gpu-pull/390x844.png": "2dfcc186e568b7b5bd152a636d97e930d083235eec05217925b6b967b934a6ba",
+          "gpu-pull/1440x900.png": "b3afe4437f6a7d185c57dd37c1bc437f26decde49404552ff93af9449ba81bc4",
+          "gpu-pull/390x844.png": "b7c43bc8c2955b7b3ff586748b41da4d4d0929aab90536f0eb49552c9d09e01e",
           "start/1440x900.png": "6d6c8db171452c1e0dba29cc801e68a3e09066794d18b9d306478bfa71e1b053",
           "start/390x844.png": "7f660cb3143f95c466685cf6d7a362489e585dade3ab60b8509191c883b16b74"
         },
@@ -1579,10 +1579,10 @@
             1024
           ]
         ],
-        "source": "ba1df279a945382adf83c15985923693285ba62996d694587c18d49c32b03e14",
-        "version": "1.1.1"
+        "source": "8492b79db2ae6e5740ae4e1302c8765046b05ffe912933855333bab9a2ac6229",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "habitbox": {
       "date": "2026-12-19",
@@ -1605,8 +1605,8 @@
           "habit-day/390x844.png": "1316291dfbd96a5393477b243f623a109f4f47ba2485eeb0cc02a28f11ba540b",
           "habit-goal/1440x900.png": "cf4236eda2d46e1e0a4f964f4a1727d9f56afe99c2361bd2c31521e85eca99d4",
           "habit-goal/390x844.png": "fdc3f045b3972618273948ec35b19de81188373420ae88d3c1b530402750521a",
-          "habit-review/1440x900.png": "7a24d49d666013bfbcb14243868143b4e60e97671bafb546c50f3474b1f0dddc",
-          "habit-review/390x844.png": "115707ff543b19a94d142fb624e35a6c60563a18db7a3a9f2ff2a7d0c563d584",
+          "habit-review/1440x900.png": "90d51e758fe62d42cf348707b42f890bbe26625f762e377e72d387e6d3fdfccf",
+          "habit-review/390x844.png": "df2c1a4648207a965d3367ab5f212e6de43b0411e36c37211317c0b05812756e",
           "habit-week/1440x900.png": "614991e136c633ae796df8baca2577f9e6f5fa656f70c343e08efa597950f337",
           "habit-week/390x844.png": "820c50a1461e4cade5489a2c84a0ebe1ad5f573c592a7b9e7fc2ac0b615746b2",
           "start/1440x900.png": "b01fe9605c8dfc8ccadeb8de105fc5bc3459e9232d1984562fc0e60cd8382765",
@@ -1630,10 +1630,10 @@
             1024
           ]
         ],
-        "source": "4b7dad61e9c2446b55b60774fbb753768575ddff11fe94280668aa4a92b9d807",
-        "version": "1.1.1"
+        "source": "5f3d06d9991d52e58aad46d2cdb5bdc722cbb7215b517f4f974ba9d1a2a10f18",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "hearth": {
       "date": "2026-12-19",
@@ -1652,14 +1652,14 @@
         },
         "id": "hearth",
         "images": {
-          "lock-reader/1440x900.png": "5f97d8fb6087a261a120bda4eae21ad47ffc2860b90cdaab61977f84beee0181",
-          "lock-reader/390x844.png": "f09f90c195646a37ff0d27b9a2d64c08ef81171b9cc590b2646c4a26cf6fd801",
-          "reader-pin/1440x900.png": "073f5c8d970b48d50aaa8349ae57afb2958a4344ff1790ab6782d978f288bb10",
-          "reader-pin/390x844.png": "5e1402022a00afab7fa4d9375e14ca6a84a019c9e8eeb0707dee0fa8ff26227e",
-          "select-reader/1440x900.png": "5f97d8fb6087a261a120bda4eae21ad47ffc2860b90cdaab61977f84beee0181",
-          "select-reader/390x844.png": "c492e5f441f38d301d43e7c633c41661fa805154b1c00bb01f01cb2d3ec32700",
-          "start/1440x900.png": "2a5c348d29e548c80ea7278334640740e02194e46c67b89b6bc7d1fd711684e5",
-          "start/390x844.png": "dbca66fcaa449cc9039e1addb62adb859df134229545f635ee38393d72ea7701"
+          "lock-reader/1440x900.png": "54ee83f3d6bded43652d90e3be90c5bc1d8350eb4fd38191f557784d9ddb8b67",
+          "lock-reader/390x844.png": "a102411fc503ad5986725b5060c089dffe4b3d1b49c0f88858a8862eac045c3d",
+          "reader-pin/1440x900.png": "7ee9da930a80d380c036d983d33c51985c6e5d5e375248d3323eb5066df6fee8",
+          "reader-pin/390x844.png": "73e144a2757a5165f6fe71c2644741211abce4abcb08a380634f11cc13403f21",
+          "select-reader/1440x900.png": "54ee83f3d6bded43652d90e3be90c5bc1d8350eb4fd38191f557784d9ddb8b67",
+          "select-reader/390x844.png": "a102411fc503ad5986725b5060c089dffe4b3d1b49c0f88858a8862eac045c3d",
+          "start/1440x900.png": "45aaed82a886bdfea632ab4835b97ac073bf177ae0ba3f2de95cfb288c06abd2",
+          "start/390x844.png": "eeecd91a65ff2d6859b354b1c65f2a86df213edfea49e69155a5bf1733f53b7d"
         },
         "sizes": [
           [
@@ -1679,10 +1679,10 @@
             1024
           ]
         ],
-        "source": "cc374897b69d28061bf54f4a8ba665925369c2fbe544ba0639e3d049bb7c0d0f",
-        "version": "1.1.1"
+        "source": "7c447c3ef707dbf280aa7502c44a90f7e39eba1920971e5dcbc2825c9d3d306c",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "hostline": {
       "date": "2026-12-19",
@@ -1701,8 +1701,8 @@
         },
         "id": "hostline",
         "images": {
-          "compare-hosts/1440x900.png": "32a630bf3f2bf96d6f68452369f12e023372a4dfe89bcce62524181c655afeec",
-          "compare-hosts/390x844.png": "f001e8362fd56e1347ccd21ae7f89767bde54acd071302cc04a31a7231ee47c4",
+          "compare-hosts/1440x900.png": "2f66835e649632ee1e7326fc571f9d42bbb53f0772c4330cb8a12c9f1655d65a",
+          "compare-hosts/390x844.png": "6e299ae44ab2ed2e064bf80c4344a31ca962616ba18a3c4adc2746ad439e1040",
           "pin-hosts/1440x900.png": "d56fb4e5635efc2dccfcf1606506ef13c9b78494912ad5e118330b81670a312b",
           "pin-hosts/390x844.png": "6e1b3e03adc8be9ad85dcfb9ff2cba8114eedf848b3757837dd11d9ef7506f33",
           "report-host/1440x900.png": "2a6a4f33307b6aceb33454037fea7f61ccfcb5b68af5b474b16c3947a547c49f",
@@ -1730,10 +1730,10 @@
             1024
           ]
         ],
-        "source": "73926a469c062aa439927e121a8b5cfe7f9e9d9e6c2d2d1b4af601bb94106fe7",
-        "version": "1.1.1"
+        "source": "c6d5a451b71bae4547b61475a28f4b23795030e33bf8ab3e4e7e8b72b21253ca",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "hushform": {
       "date": "2026-12-19",
@@ -1752,16 +1752,16 @@
         },
         "id": "hushform",
         "images": {
-          "compare/1440x900.png": "b531ef56ea6eeb26348415afa9e11a10979d00ab774f9bb797726f19d8050c06",
-          "compare/390x844.png": "8beecff7e22c6a706b0898cdc7d7c1abff53ff129803ebdb6610fdf5c085d612",
-          "model/1440x900.png": "b846c33140f52b86326af26d70757d69261f2b532e57fe24cf1e2cfc2e9fd347",
-          "model/390x844.png": "28165a8726942306daa1c88a1da7226c951e278be9ab08b04a13e511888a9ac4",
-          "quote/1440x900.png": "8d7f967acfd4ae4f10dbb36fe997cccfb7b9f7c07d5e40fd349183846b2015b3",
-          "quote/390x844.png": "ebefe22b1c8faf2db2daba8b293a17f3e0db85f17f9fbceb00c765785dff5df9",
-          "range/1440x900.png": "189505c6919abba36adf0d8f5f4c3640dd0b63525b7a70a0c099403ebcd7f4bf",
-          "range/390x844.png": "16fb18f864b39c38294123b067acd0af31aba357fba8aa49625450779178ae0e",
-          "start/1440x900.png": "51066da6779c1bbf85cc4798021fa43a1acfa24c4087d8ca9744db370f82f632",
-          "start/390x844.png": "5e91db540b362e3dc53324aeede950097f46564e7e4668a8df1c548074ba6498"
+          "compare/1440x900.png": "242a4a287f54e0c30e3f5ffdde601a6bc0f16c488311e7e89d1abebe362f344f",
+          "compare/390x844.png": "ff89bf8bd28fb77e23f5bd7f18a74ae671db0f7bf563000860eb0a6950164ba7",
+          "model/1440x900.png": "2ca4a935992f2ef38a0b6197926e3dfe78c7e3a4d9229f854cd3033c9cc64716",
+          "model/390x844.png": "74a9a2b8c77a449859ab6268a9ab86c801ad08909447676d354c262e6c50f9e9",
+          "quote/1440x900.png": "9fcfea46210e86d1a780b021dec7f1af106d924fdb4dc6e7db9c0c2096a8f23b",
+          "quote/390x844.png": "e84475da29ab21b3f6a0317bc8deb9524f4ab07c3f0a8e9f1f20caa1d2cdd68a",
+          "range/1440x900.png": "658a5dbaddbbc3c724525326718b7d9e8bd1383767f108f7f772a1e5fa11fb8d",
+          "range/390x844.png": "e62de88d2e89c0af4f0fe09e7ba8f8530da2c87f9fd65bf9b750667bd0cf8782",
+          "start/1440x900.png": "90658a1afc2a00d1ca0d7ef4199f008527735fd2438a6987f357d6798ca5d067",
+          "start/390x844.png": "c8d12a6a4b5e6a800d74835cbb2a381190f96b28a9e29752c2700e11f1ec8274"
         },
         "sizes": [
           [
@@ -1781,10 +1781,10 @@
             1024
           ]
         ],
-        "source": "a924bf8e232f635707f1a352418e6af589cf8a341c372fabc2b8df18baa3b2e4",
-        "version": "1.1.1"
+        "source": "7a560a6762ff6d6815c80fbf0870f18f1eb9417d325b9321ffa8087545d7a8bc",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "inbox": {
       "date": "2026-12-19",
@@ -1803,16 +1803,16 @@
         },
         "id": "inbox",
         "images": {
-          "letter-filter/1440x900.png": "dddad9689b68148988afd920875bd1429b4a36873ea655c347771d0f08713b4a",
-          "letter-filter/390x844.png": "e3dca582b9d385f93983ed3b530c6ae645030a08998e7fdd518a645b8601d2bd",
-          "letter-label/1440x900.png": "d56334fe4456d1484bd31613d21bc8f9b27afa5ebe0b38c44bcf1c50a282efbc",
-          "letter-label/390x844.png": "7e9e0d9f6bde05e9e1badd05b767255b79fc98287a7332fb0cc30910c26c74d8",
+          "letter-filter/1440x900.png": "db5dd8138735a53c2bb670eb4cf0d0a403dc36a0be12d1faaa9105952b099eed",
+          "letter-filter/390x844.png": "bcfe02550a8600d932a7e0e12473b699f732ef31cffb032285bf3b8e90c3e2e8",
+          "letter-label/1440x900.png": "b661039b5144e028fb06a0aef5077c2367275946fdea26051667111432b3a1cf",
+          "letter-label/390x844.png": "305f979b4052ec273266af760312f7b9fec6eec1b6e4919c802a8f9d132cb260",
           "letter-reply/1440x900.png": "bcc535153844bb6fd25633bc8b6a0046b4aa89a0f196fa0f2a1f386a0887091a",
           "letter-reply/390x844.png": "105aabde1050abab30a1bd57b7ca5e2f90f3bb67456d1d0bb375e8a2ecd796b6",
           "letter-saved/1440x900.png": "0d9da0f24c26793e531962a2b1eba1b048399d6179a0accd51540a6be8eea852",
           "letter-saved/390x844.png": "dac6fc1dd0207b6843cc8bc90f614ed905563e502de4bd4735a6b0c04a6e452c",
-          "start/1440x900.png": "60d771aee8ddf0150acba8902dd9cda20267a8e7e4ebf51b2f51bac2945c594d",
-          "start/390x844.png": "cfafa5a18f1dbaa42ab30840bc53321640b2b48665d0b644ec1ed67402c9d70c"
+          "start/1440x900.png": "42c99b31d76b1771b9c5a4853f77ccd43f5b552695789d9cc940d406f927c66d",
+          "start/390x844.png": "36ca514fa1864e4c1518b89422712b6f37f726871d313a6c810442c9330f1997"
         },
         "sizes": [
           [
@@ -1832,10 +1832,10 @@
             1024
           ]
         ],
-        "source": "19f2cbc745a5ee09196d838746c67d40a06731979b53b40cd3f26eeb9caff214",
-        "version": "1.1.1"
+        "source": "40c17e757cbb7f5479699da37712edc0d9af2076a0b5ffd358ba8d7ad17cd511",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "keyring": {
       "date": "2026-12-19",
@@ -1854,16 +1854,16 @@
         },
         "id": "keyring",
         "images": {
-          "backup-login/1440x900.png": "a42b575c75c85e17f3697d372ae6c5f4fbbaaf470db5958a548eae4892b9f891",
-          "backup-login/390x844.png": "c5263e203cfb67ae77fd26a567d88d6738c1b030833fdc2ff0664e9cae7ba162",
-          "choose-passkey/1440x900.png": "d1feba183b3adc9e7cfc4801c69b1ce2e04e03bd1dbbb7fc8824fee7b9a0a94c",
-          "choose-passkey/390x844.png": "f0d674d5c026a59080c23a5e5bbf4338464bb498344c30cec33f32a24cb26e3a",
-          "passkey-cancel/1440x900.png": "eaa21870b938904ce15758c9ac23d084b4fdaf2807ef3469e3cceee946929ef0",
-          "passkey-cancel/390x844.png": "eaa5a39e4d37459b04c133d347df877ba5a3a856e8678d8f073e4285d5a2611c",
-          "start/1440x900.png": "d23a30e5887fc08950fb3979f5c4ca6729b07f77502fb1c2b042ce556a6f42da",
-          "start/390x844.png": "dc2cd2209a53da3331ea1f4de1ac127d50ff7f44a149b07f191f3c8d14403947",
-          "used-code/1440x900.png": "a41df58c37a718373a5fef265220c2ea048de5b77e8a2f89402902d32137cae4",
-          "used-code/390x844.png": "f7edc13de443675929ae683a8b35fa61380c1b0647069ed2d957f65894cee9ba"
+          "backup-login/1440x900.png": "bc71c5abdc7c428bdd8fa488534c17ce397083c7a6fecf6e8196257b2cedcf95",
+          "backup-login/390x844.png": "8880e955432363b6d56fdc44fbe34cb48b61264f4f0677b4dab86f63eb72afe0",
+          "choose-passkey/1440x900.png": "d338af0d298f693942e70fd39412e4a7f35b1ab9a1942f7edc48160cc4810a18",
+          "choose-passkey/390x844.png": "4f6c730665283a007f473064a94979985bbdad8262564ecfabff876f4b16a7e3",
+          "passkey-cancel/1440x900.png": "22077705dd6b24a87cc28391354062e001b951b6a7627a16c854af9ae07db69e",
+          "passkey-cancel/390x844.png": "6e4f45faeeed973fc645d39fafb6eede4484e59406c2241721759be48fd236f1",
+          "start/1440x900.png": "8268eb7a0bf4de78204cedd00dea27e2b01a5cd174990cae6b326bc54fcc7611",
+          "start/390x844.png": "48fdb56a98a14fc9da86c7b1926264af5b5a854104fe56735c7ae703e8994585",
+          "used-code/1440x900.png": "b7fec4160256881a79161d92e916320d9463b7990dac04fccaa52f1369cdc134",
+          "used-code/390x844.png": "d3e1cd842c4841e4d9546aedf1dc4be83781b4128771f5b9eff6b421e4e86c27"
         },
         "sizes": [
           [
@@ -1883,10 +1883,10 @@
             1024
           ]
         ],
-        "source": "9c454d4fc2b96620fb3aa8df7a087cb1a110dc174be4051ae232392c4eea17f3",
-        "version": "1.1.1"
+        "source": "30258aa781d5003c8002d49191470d2f51399cd9fb69be0d3ebe5b78e1b06e4f",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "kite": {
       "date": "2026-12-19",
@@ -1905,12 +1905,12 @@
         },
         "id": "kite",
         "images": {
-          "kite-agenda/1440x900.png": "431fec40adbd90edddfa2370650a9a850121c4fd448b8410e0f35b67e5bf357b",
-          "kite-agenda/390x844.png": "6ce5ea5d19946f667c0961089be6c76cf22fe755dd3dd119ad116b310835d413",
-          "kite-map/1440x900.png": "8a038e27309d483b73747b61562d27b5f311ea143e86b6de64eb486e5d50ec95",
-          "kite-map/390x844.png": "7c4c95b58515c30e2f067d63fa8e1aefb5c1e3ae2fc491015015bbbfecc7d350",
-          "kite-overlap/1440x900.png": "a9441dec8f1e30a704d9299581a7ce4b6e3817d8414808cb7a2cf55d1efe84e7",
-          "kite-overlap/390x844.png": "8ab35041f0a3593197299f7da2d0976bbd109412069b5ae71416c6dfad9e732e",
+          "kite-agenda/1440x900.png": "ba882309051aba6e285891328e948573b7ae956666b66155e5ebb52b58811010",
+          "kite-agenda/390x844.png": "f82e279fc9cda4a8f2a505590078788e86e026a2bb0242de4ae1dc4e37e08815",
+          "kite-map/1440x900.png": "038537962d1f730eba22176fc0e149b4db451df036f640878a3db8a149d0ea8d",
+          "kite-map/390x844.png": "2d0c7071a3f390f584ef2af477429304feacf6f83fe15b2468f6e427608f3d48",
+          "kite-overlap/1440x900.png": "af703d6f20971dac86a04e0b2d29b2609e715fcc964d968f5a51043f02fc71ad",
+          "kite-overlap/390x844.png": "b2539047d015a07f2573c37b2e07128ecc0d748a34ad338b6faf24686d58c5e3",
           "start/1440x900.png": "f2d00333479bd6fad7d035780648accfc16707ee8fbd8cc7cc78afa990b33dc5",
           "start/390x844.png": "63b90c0b3ed85435b90f24598defc63916c543cc862f8c471581a6ece2612bc6"
         },
@@ -1932,10 +1932,10 @@
             1024
           ]
         ],
-        "source": "8fd0920203a9b88553af1440de9f40e52f25f67a2baaa2ca029a4843410724f3",
-        "version": "1.1.1"
+        "source": "ec6015f94551b19d4182fab11f7cb585e3a39d1ce8881ff394be2bd8c79afd0e",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "ledgerly": {
       "date": "2026-12-19",
@@ -1954,14 +1954,14 @@
         },
         "id": "ledgerly",
         "images": {
-          "mrr-bridge/1440x900.png": "a2b43e9b46e22caedfcd7158dc28ad975a1f9d5d28caf7ed6e21edff0dc8bc9e",
-          "mrr-bridge/390x844.png": "a4e1d11d8d35d5251902540c994276043e5a28c1adba64d63c8f8fa0cafffc26",
+          "mrr-bridge/1440x900.png": "38903cb6ee9b52904faeed91ec9cc818b38e9fc948843f865f136c52e300299a",
+          "mrr-bridge/390x844.png": "fc08420c917095a9f2cb4cb5e00cfce4c1bcd68ce9cb8b6e819a61f7ab557092",
           "mrr-window/1440x900.png": "4207b3d0446fd06b1169921a3a0a0f44dbcc8098779e050b7d2f638e58c5e8f0",
           "mrr-window/390x844.png": "e40c5173e0e77f19e3ab4f59afbabf710859b34785a3a9d5e9091e0f381fc988",
           "start/1440x900.png": "433626621c02562456b81b48543a3f9f7cf203da1dfe30f2aa1ae754a865a10a",
           "start/390x844.png": "90cfc59fa1ed4844abac2f357270570847d86b2f1514e7ca3ac0a7aab01ca206",
-          "tier-split/1440x900.png": "c3143f8e4f5853597e9398a1ae0c395fedec181bf0d4adfe58f3cb36c954616c",
-          "tier-split/390x844.png": "7330a8678b1cf903e99df240cd64b21c9a08ce4b1cc6e2f60447866dc5db686c"
+          "tier-split/1440x900.png": "3497b050096f6bca19e9232ddaf0412b812546f494c4fb67a07ae6971f399ea0",
+          "tier-split/390x844.png": "7c088b060e4548f5c1f401d7bf331c1047b01b0c2a0b110f41161b0d29e24b75"
         },
         "sizes": [
           [
@@ -1981,10 +1981,10 @@
             1024
           ]
         ],
-        "source": "c59f689db7c25f0c6ece0830929645613181d7b4d5cf211e5dbbc12f83f67c32",
-        "version": "1.1.1"
+        "source": "70d55d23812bf0bb52f66f4c602cf9f22f00b1a6e3a5bc8245f4ae5c5709ff5a",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "lenslab": {
       "date": "2026-12-19",
@@ -2003,14 +2003,14 @@
         },
         "id": "lenslab",
         "images": {
-          "lens-layers/1440x900.png": "86d08c384bb1154acadf3ce083115e1d1a7b1a55b152cedc64f2d78674dfb1ad",
-          "lens-layers/390x844.png": "462258ddf37aadb416f58383ab0358ed4bbe92fa1a1bc358d90aff11192c461a",
-          "lens-sample/1440x900.png": "a79711b5d934cf0aad8a59a251aa0481ef2afe16b0f2fcf38e5cb15ab299b1e2",
-          "lens-sample/390x844.png": "277f759d2d64b0205461cde87d60110df3a9511fb8ef0a4e03a24b11f7d1b3e6",
-          "select-optics/1440x900.png": "b2b8c8b0010d30395163de726356f8e9a03fe86bc46fac7b689cacfc7c54d28a",
-          "select-optics/390x844.png": "9ad673d136a7a37e51b3a4896c16803c657fed2354137ac5a0b3198b951f1426",
-          "start/1440x900.png": "7e71af82c0baf26a49c22923509b90f361ac5237eb20a0187a0e49d1e4f16f70",
-          "start/390x844.png": "05f596ddc7f08ad403135a563cb9a69da347d65f6c05d565c61e9ec3f17b5153"
+          "lens-layers/1440x900.png": "4f6c5cc6f06ee9055cb8c39fadb29008cfc3ec0af7b355c8bacfca4f01de3fa1",
+          "lens-layers/390x844.png": "6af9655b8cc2ad66daffd8c7d4c91d7fb3957a6aa05aefdc6d9cadf0431f11ae",
+          "lens-sample/1440x900.png": "12e515a811adeef295e74ef3400800d5c13c3d57a4ed9e2c83dbea552c9870b5",
+          "lens-sample/390x844.png": "91403ec443ded302897e68e01290533dc5e90823f666e5e6463f8700d7c71e7d",
+          "select-optics/1440x900.png": "b9960b35a1ac26101cb2cea90e13f6bc24fee301103362aca8dfe4eb494bc5b5",
+          "select-optics/390x844.png": "309744da0b2889445f1f0623ecdd71f813706a4c13860e367bf1edd78ccbd68d",
+          "start/1440x900.png": "e2f9fa380a5b1e2fbf0e0c18de7ce5fc711463e9f1624ca3158ea4587a881bed",
+          "start/390x844.png": "10b936112a08c78e92bda64acd34b1a48b199b67976d27f7d0cba0c365b51840"
         },
         "sizes": [
           [
@@ -2030,10 +2030,10 @@
             1024
           ]
         ],
-        "source": "eab4acb1310e00fe9283fe5328623fc8021d75af0706f27956358ae9d0d43127",
-        "version": "1.1.1"
+        "source": "808aa08a44fe8838ed2bb806881e6d9f5d636891a99cc53aea2d2224f32681f7",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "loopmill": {
       "date": "2026-12-19",
@@ -2052,14 +2052,14 @@
         },
         "id": "loopmill",
         "images": {
-          "material-kit/1440x900.png": "fe4ea1ab76250fbf239b6658731e2ee20006bb9f90b0a7e149656466f8298e72",
-          "material-kit/390x844.png": "2084763ed7d3da397422ba31ffb19b96b51e9ddbaa6211a1af643a3cae557f23",
-          "material-remove/1440x900.png": "f2fb30e8ad889fdb518c43398c4aa14004aceb3e6bff4b0a2952bd40a34a6a4b",
-          "material-remove/390x844.png": "d666e6364d2418805f3b8aa486df151e46ae20724ed8289fa2eef4c6db140d92",
-          "material-view/1440x900.png": "634dd0b312ac0847c63b4e9b68478992cc75116ff3a4002c51a60d72dd92e1f1",
-          "material-view/390x844.png": "9a983f859c4619f4ac7168ea2df85f62d73a130932b5becefb5b44e5ad2ca6f8",
-          "start/1440x900.png": "042df4554c0007d4c3677dc64c21d4e367f3d11427632f2ca917326dbac54fc0",
-          "start/390x844.png": "8f81253882376e9d1814d7f5ea04c11780f530d81956e6001def877aa86af7e6"
+          "material-kit/1440x900.png": "2ec9b11d70c315f6587a6dc93ae59924ee19f1e5c3657fb9db61508872128ef5",
+          "material-kit/390x844.png": "f2a040f2db4dbabbcb9fd41fa14aae45e304b0f270fa440de6043ca2617d3fa0",
+          "material-remove/1440x900.png": "ccfbbdffb149cdc82d4b00b2c3145b338929ff2f34e435f308b8de2ad42926f5",
+          "material-remove/390x844.png": "fbe50cb514a267e877ac8da1f500ad9580b1edc3a82673cc24ef10a2e3861b6a",
+          "material-view/1440x900.png": "02bd0dd32f9ba658684ddd8fae643b7838029aea58b9a0d205e2b6124637c1c5",
+          "material-view/390x844.png": "cdd0cc20b319deda782923f0e04da9151cf6e231150446352be4c8b9636ef4ca",
+          "start/1440x900.png": "9f5a3be7b06bb5d8471f13680e173b1bc60f860b9593342349792beb3a5497fb",
+          "start/390x844.png": "acc6a3f010fd02e58172c9807538d690b29b95a5b3a8f06fe824d54a25d9d295"
         },
         "sizes": [
           [
@@ -2079,10 +2079,10 @@
             1024
           ]
         ],
-        "source": "208d2c254aeb6bbbac2a0374101ec542313e1196eb76a1c5a817634acdfe915f",
-        "version": "1.1.1"
+        "source": "9ef60c4dc07d091b9566936e047d6bc8eff6663626eda697aeac73f7aa187512",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "lumos": {
       "date": "2026-12-19",
@@ -2103,12 +2103,12 @@
         "images": {
           "blackout/1440x900.png": "3dbd5509cfae221ab941451db48b6a784b3192f511bdc1f472a9b5ba2976702d",
           "blackout/390x844.png": "e126274ec3f870d2db4b3ea9c6a25dd6a31029e796f36ce2642a5672c289b0c6",
-          "light-cue/1440x900.png": "4e977db1d9960a4b7302282b128e4fda9b56950c4b1117f7c0922f261edcdbbc",
-          "light-cue/390x844.png": "02e26dc3b98abc4d40cdb1a2decc6d94faea39ab2709c612e3164c22cada5c52",
-          "light-scene/1440x900.png": "bb2d1b1e641d715bfc68e7b8a38bdc96c9f2894fac1bff1ae8507af8038b5d6f",
-          "light-scene/390x844.png": "aa0f389b88492fc58e022e5f0579f5f7aa3198d0d9ffe20521a4dffe50e03f56",
-          "start/1440x900.png": "594b35e26a8e8141ecaa9836b35d184923cc093261e8e4d25b4fbfbc04cc7c2f",
-          "start/390x844.png": "48e9d27e5cd7563ce9f649c8b23210e2e094627d8fe302ab0172d94b9e3a2292"
+          "light-cue/1440x900.png": "a74bd96b48e20139c94b7b501a5fc8408e73b150fe105fbb9186902e04c1c618",
+          "light-cue/390x844.png": "e55e61a5ded175095684657748b5355784f20b4c3e1956c304a0b0872a17e69f",
+          "light-scene/1440x900.png": "bde473e9dfc1ba8cf038896d7c5eacf650a7d1ffd372411d8bad3c69b7248c36",
+          "light-scene/390x844.png": "7336dc83f9a1c718ecb4f576a6ee39beba78afc4aa4df54780e8d0d7867a09d6",
+          "start/1440x900.png": "2939c6b81bd56145d57be38868b862d5df1215699af8e6ab0ef4d7f5a4c86e00",
+          "start/390x844.png": "485da27f4c45195a847eca161a247ee5a252be6684a2cf34a3c0f794962eba2e"
         },
         "sizes": [
           [
@@ -2128,10 +2128,10 @@
             1024
           ]
         ],
-        "source": "f1e35bea0262563cf375ab232683bd618f90a2793368abe9e502e8f5c607a45e",
-        "version": "1.1.1"
+        "source": "46be9b0b64a47bbf25aa723df1cf1e7306fc516ae0943b138dcd1deb05fe9303",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "margin": {
       "date": "2026-12-19",
@@ -2150,16 +2150,16 @@
         },
         "id": "margin",
         "images": {
-          "agenda/1440x900.png": "499148a79030b9b2a72f77793dec522eeb7bd57c7c76af955db235047d24979a",
-          "agenda/390x844.png": "12d9beedbfbc59b0ba83f868fd34680e45e18bd4b246d95802b1212dd43b3c7a",
-          "brief/1440x900.png": "0db3a863aba27b5e544fe988d6d28e42160ea0d51205b68c6fb8f5377b504e57",
-          "brief/390x844.png": "72745b30ecb7742049ab38490611691fca0de996bc6da4526343402a53ac5b0e",
-          "case-study/1440x900.png": "d1275f18623632d11550213d1dd5743f5461d227e4b4f89ef77a3fd26d8468dd",
-          "case-study/390x844.png": "ca0c01988f316539b452a0452f49ad96ae7c405f0a23d928b20a8ba2b904f468",
-          "start/1440x900.png": "b705f8ac4478660446cf8934c11c8832513a342dc79f8277e11439fdb7006567",
-          "start/390x844.png": "1c15a4ad29e2d0b74bf2a5499e938f5b84c22e36ed5a4f0e874994eef9a36b60",
-          "stories/1440x900.png": "8b5047a517a9ad978bab3c714ee79adf178152959e9877d026ee7e1a8fc32f65",
-          "stories/390x844.png": "d627fcedcf89d36a137402e189335fabbba7e1156773231c642d35621651792b"
+          "agenda/1440x900.png": "0cbf258c842ec2d8022c33350cb856d0c7b33aed46cc219c6d73cb2cb98802bd",
+          "agenda/390x844.png": "2150399ee14c0b42316cae1bd9778a1527df58f9f45ca040fd54b1c7d06e83e9",
+          "brief/1440x900.png": "22130beadde036cf7b9467e649a0180d0378a9c27ec610c91a1decc437441f64",
+          "brief/390x844.png": "90ad3600149a718d84eac577156a121f3fa457aa5dc545bc1f57ae5acd610255",
+          "case-study/1440x900.png": "5a5cd1528527c9fd9efb15d83cb27ecab6de19d52059b023d7e3daae3e1b8ffe",
+          "case-study/390x844.png": "512e6cf1d7e9491df5df051b06f4b7f7c3399a4f4afde5037d5af37e58bc8850",
+          "start/1440x900.png": "d1b619e459c6c254d010cefaa148efa3c2f8de14fd2b15816c34dfb9384fd6f9",
+          "start/390x844.png": "75ded834f8c760812c320f831fa30714e1aef0e6e1b17ab5831f85cf523fcb95",
+          "stories/1440x900.png": "bfffc9d67ec56c88e382256dc1349da5163a14f4cd2b90bf2d12ed788930225b",
+          "stories/390x844.png": "7260c28bb89d3349978cc813bdf9fe23176e828df8cdcbe0b51b1376a263dd2e"
         },
         "sizes": [
           [
@@ -2179,10 +2179,10 @@
             1024
           ]
         ],
-        "source": "29188d2a0309c0d0ade92108ee82ba61e592aedb34c9b8728c991b176bd0a9d5",
-        "version": "1.1.1"
+        "source": "547731dd3ec2bb26b352544010ce9fc1bad0a33d1741504c0edc6d6fd49140f5",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "market-cart": {
       "date": "2026-12-19",
@@ -2213,22 +2213,22 @@
         },
         "id": "market-cart",
         "images": {
-          "back/1440x900.png": "f8b534337c378d5fa08ee362401ece25dc6fd0a3038d62e3af2e607abdf5f73f",
-          "back/390x844.png": "d5adfc278a120838beb138320d6c7726a9d24ebbf312d97a8a19910c8f0565d6",
-          "bill/1440x900.png": "46d4a67e9b53d68d8ec54ccb13d423e5b417bcf0e2e0b14826d2bfff2ce4c3a9",
-          "bill/390x844.png": "b8c07d6c54567cd26c4806e0652e3ffda4a1920d16f643738bf655895f19cb74",
-          "ceramics/1440x900.png": "57e99859edc40de3c49a2b06a0ee2a96c5115b87306721bb2a89280af381744e",
-          "ceramics/390x844.png": "4b5374a7d0ca98a3abe8f131476b45383538a23ffdba34cd70170109fe44a8ed",
-          "done/1440x900.png": "40c89cb853781cbd0ac556cacbcaa4dca62cf54f29f31ff18a3b3c876c02e796",
-          "done/390x844.png": "4ea01088e309635816e1d2eae3f04f72458ff766d1a11e178875cc3c582e57bb",
-          "empty/1440x900.png": "bf5e6266416cb8b86adf85e9a1985a3a200eb85fe439ecbb1296d2fc45a74502",
-          "empty/390x844.png": "3c792d25451061be42d5f1558ee82671c0652a963e7fafaded722e02a6fd2358",
-          "limit/1440x900.png": "5c09250f45cc68a2b7b839c627d5326db284bbe374bb055deef29c8b0a8b7c0c",
-          "limit/390x844.png": "9a018ca60f59c4d472f1849c48f0b9861a13a160c6630601f9c6b31d9dacea49",
-          "quantity/1440x900.png": "553b1b15da073d6b2df3ce0fa21fc3c7deffdfdf309b24707d54184495f7893f",
-          "quantity/390x844.png": "edd25ea410475778a002e31927bd98e50f54df9ebbf0d5453331e69358fb61d6",
-          "start/1440x900.png": "b6f27ad17916530d293cef8fe0ec01d8d94277aa5d6a104905c93fd4bc0b3dd6",
-          "start/390x844.png": "15d58bd186d759369d8aec1fa2c09d14122657aa05f8f4e832142c0dc6356f65"
+          "back/1440x900.png": "1f560e6f2a7e9da04682a8ec3028a1e20ca774a21b2be725722c50fc25cae296",
+          "back/390x844.png": "3b1d0cbbd9f80653aaf566270c9236c37e55bec79355f823302148f1b34e1781",
+          "bill/1440x900.png": "dc9cec019395f45245d178024d920c0308d97220d9dcb31ab7a2b35d8412c48d",
+          "bill/390x844.png": "c1df5fa1f84cef3feb51ac4029def28fe4df40249ed98e5838e25df25a485422",
+          "ceramics/1440x900.png": "dca91bc18b454875fe676b311a330f9532a998ac219e16611d7345443b162184",
+          "ceramics/390x844.png": "003553863a08ab2dee942006a1938c552a9726e80f990f872af731cc21a93896",
+          "done/1440x900.png": "d6af77db7e22d6bc32a585c01700e01efb7f58c66a9bc5ba00ba62ab18e0125d",
+          "done/390x844.png": "ab792e7ad9aaa95c776b6f2dc01e70377f9fd524b01277fe655194b3dae48e1b",
+          "empty/1440x900.png": "37b9961c4ccc379c467a43c93df6359d50a483f0a7760fdc9d7d3af6b468ef79",
+          "empty/390x844.png": "0b5fda388d6d8f51e05a200c20ef615794ab03dc6d039e9d793573086eef6195",
+          "limit/1440x900.png": "3384dfaa7ed26b8aeb6b7eff8e4b099b683cfdb292b3ab73f8e4273738f9a3e7",
+          "limit/390x844.png": "a8f65eba390afdecae2cc93cd6aba843223834a3edc4facd78d80632d54f1cd3",
+          "quantity/1440x900.png": "6488fbe82eb4c0a088d2450bd62f3549bec84e3461cd02f749e2014f4c484b38",
+          "quantity/390x844.png": "3f436234a5e8f012c3709b5d6e71a5eb665fa87830f129b6e1cf623dd02d29a6",
+          "start/1440x900.png": "41a4039b6288e7eae0413e539e6dcba9eb403518dbdeb9be460a0d7dbff047fa",
+          "start/390x844.png": "c0cef44c9c84724b14f817154ee2746dc33284c5b3b2fcdf9344c4982fb0f74d"
         },
         "sizes": [
           [
@@ -2248,10 +2248,10 @@
             1024
           ]
         ],
-        "source": "2cf8039e4b7a482e4a798213ae66dfc88e8a4439c68ce2a87c56467afcca6e44",
-        "version": "1.2.1"
+        "source": "9cff0235ddd9043d1be9308173c166bf2ba83422f331987133f5e981280cfcf0",
+        "version": "1.3.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "meshview": {
       "date": "2026-12-19",
@@ -2270,8 +2270,8 @@
         },
         "id": "meshview",
         "images": {
-          "path-latency/1440x900.png": "5fb62d7b194f65ab729ebdc555a1fdac0611e64a571548c6a035d0a94acb2593",
-          "path-latency/390x844.png": "f7f2d7b82bbe37160e215ae5d176ae07ada24899e7c02cd921f2500688e3c794",
+          "path-latency/1440x900.png": "afb32bf7923cd5d5d82f2290ff133b30b8a7a7484dc25ce50aa1999bf74f117c",
+          "path-latency/390x844.png": "2749a3a0150a653ddc3afa82921864dce80b935a83f3c3e9575080171c135749",
           "route-loss/1440x900.png": "0c6a883016ed9c121a7d4e0c70ebed1e9b01c9f1316c5b71898b9a96025a87a2",
           "route-loss/390x844.png": "bdbcad64cd4d148422fea3ff59b93d17aedcd70ce9f66e70a2f171686bd63e71",
           "start/1440x900.png": "487f60a9269dd852b5d95c648a9f07c7d4cf0a19f584f51c368d7199fd3380b1",
@@ -2297,10 +2297,10 @@
             1024
           ]
         ],
-        "source": "5c0b7635f3c0e82eb659ef94bd8223cecba4b0a68673379559131943e17abe56",
-        "version": "1.1.1"
+        "source": "87b4685c9176a1ffea0cb238881bb3ed1ee1b1055419aedfe5a71809c040e4cf",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "mist-lodge": {
       "date": "2026-12-19",
@@ -2323,18 +2323,18 @@
         },
         "id": "mist-lodge",
         "images": {
-          "available/1440x900.png": "fd5432818d5e9cc58e31e5a17daa002a43c07803ec267a9456f8006db190d89a",
-          "available/390x844.png": "61cad49ca48e8d1f3330e165e1a1bd848fb9b5bc04929955a8e7abef383e98b5",
-          "done/1440x900.png": "7a79e9650824e7260cb095237681548f23fadd1aa14144631cd61d8fc30bd2ff",
-          "done/390x844.png": "873b6acb93342af5eaa816e9ac1e61d27876958f5be90cf45a008ee5e394cdff",
-          "itinerary/1440x900.png": "30bb92a6f3a7a4ae3697eada4fbf5303b7d3b99f78b25438965dd107b66c9931",
-          "itinerary/390x844.png": "a77a522db771848530b188da31b9b9dff2e00732a1f238b6c39272e03d9c1ef5",
-          "rooms/1440x900.png": "4c0ddbe54eda50c6dc253ecfb5783d305255724b7a9a30a84fb1eb1c886425aa",
-          "rooms/390x844.png": "1278d2cb832a40059a3270a5e53ba096c6129bfe86aebbc00b515c9b056edb67",
-          "start/1440x900.png": "5d3acabf5c2bbc708736121bae62942421a67b4d160e36459655dbc5cf806dd2",
-          "start/390x844.png": "19262c39cfd39f7f0d3d8f135bcc2b3ce97e57da75bb5418db35e7eedf870439",
-          "unavailable/1440x900.png": "1fff47fb14667eee34b1711cffb2d8d61cfc8a50bca899fd74804dcda978c547",
-          "unavailable/390x844.png": "8abaffd508b1f8af9ec4f2cb06417a93ac6a20104596492fc7fd8150cee2f0b7"
+          "available/1440x900.png": "40c726969d3d99c00f03ab7087a48e9cb8764eddabc23985d4acd461e60582d8",
+          "available/390x844.png": "ade7417c7288f7bb8634078392f10d1f631b4acaf73eba481105bb2e533d868b",
+          "done/1440x900.png": "080094bd8a7fb3f29b6d52549da1eb9fef7444addd7f1883f1e2896912b985a7",
+          "done/390x844.png": "47cacbbae17c25956118fafc26125de220af633fe41aee104ed59d736d73c48a",
+          "itinerary/1440x900.png": "dff2191a1c6ed1e3b2abc47f1273b4c1f120a44746db9764cf2d1913b8073d36",
+          "itinerary/390x844.png": "a5e76760986b149e500e48856b53fbc2f7d2a0bedd3a14692ff5c4e4276c12b1",
+          "rooms/1440x900.png": "2e2fae8d1bc983ed681c36731bcfd416f57cce97ada800e797b1ab63460bee94",
+          "rooms/390x844.png": "f89052885ed41907d64c48d0b7ee1d46ebcdadfbc1ac4ca5eade6d1f3852cdf7",
+          "start/1440x900.png": "09fad3c579b2f1ed4ff0ecc52bac38303ecd4645cb22f032f5550d365dcb5f12",
+          "start/390x844.png": "5cd45943b8057c8f75fa92180cd99c2bd7b8626aeb8c5d64474d9e98263ee414",
+          "unavailable/1440x900.png": "cdd3325bbbdaf063e958956dbb34620e76dce99a00cfbf3f26e7d18dabb99a35",
+          "unavailable/390x844.png": "e72f6a02030b2bd28b17d8da9e3ff1acb236b89d699a992b92fbd871dfa57efb"
         },
         "sizes": [
           [
@@ -2354,10 +2354,10 @@
             1024
           ]
         ],
-        "source": "6d44485edefa4c1d803a15b4e481cf50585cbf47279de7a265c18e144e78ca87",
-        "version": "1.2.1"
+        "source": "9cdd12076adba5db892c4e8901d033ebcd61795bb1aaf0ab5deaf4cdacb274fc",
+        "version": "1.3.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "mixroom": {
       "date": "2026-12-19",
@@ -2376,16 +2376,16 @@
         },
         "id": "mixroom",
         "images": {
-          "beat-grid/1440x900.png": "c62ab676364a06afdac8538216dad516bb8950f744c757963cdb4254963d5fca",
-          "beat-grid/390x844.png": "47ab0cf4dd162a2251daa58bfd520cccab582c4ce953bcfd7813e5d46d6201fe",
-          "mix-scene/1440x900.png": "330fe592b4abb8d49f8bfedc34228d66bc94b2292a44758a2479472b99cec9f3",
-          "mix-scene/390x844.png": "378f928381eb91f84cdebfc6aba754ea832ccbbfe00f910f57a93a66f38e267b",
-          "mix-wav/1440x900.png": "ca2f15909374d677a0d49d6bc5c1cc829307d7f446c873c0055369f81d906b4b",
-          "mix-wav/390x844.png": "ef6215e44f0a8f558ed192f2aaae8b0bce0fdcf23377e576cfc229391af63eef",
-          "solo-track/1440x900.png": "d6a74a6716c302dd4befe24c67cc5571878a60cf21b68bfa055497bb779b04cc",
-          "solo-track/390x844.png": "4f61665c511a1bd21be82de5a3268adea94a531072192c48ae1815751ce82eb0",
-          "start/1440x900.png": "1dc55368a10dfba00d87191c6f559a2a45b4a0a73f05431efae30d31e717b9ed",
-          "start/390x844.png": "89d9ed0457db4fc22f33a2bbf21a1df61bcc9871f24b962ceab90be26acbf524"
+          "beat-grid/1440x900.png": "7fbb517632b7f18e672442804aa94cad805758f850cdba3b846db4c619766018",
+          "beat-grid/390x844.png": "cadbdee30a0bc3629f517a1e7879c8fde85adcd7a5a72fd4136e2e3e93945ae2",
+          "mix-scene/1440x900.png": "8372a71f167d457f38be6f91642cd641bd682a36f403c26c1af11e4356f7bf91",
+          "mix-scene/390x844.png": "e2ed72ef6f5a8ddbc5a534d473fde82984353ef519561013d946aedb1749fc51",
+          "mix-wav/1440x900.png": "1372f47696276520994314e95638aefc6b49e3519790636377d088c4cc091aee",
+          "mix-wav/390x844.png": "f43af31bbe6c3cfd722e481e7cd9e05c982c45669bce1cf1f4865d9319b0e8d1",
+          "solo-track/1440x900.png": "34b76e25e9eb15de978eee6096156e0d83d7d505b882e6102f70f59c49a620db",
+          "solo-track/390x844.png": "a476141d704674146df0d4539a6021f8c3c914b8ebd1f1dbe848d290e2f853db",
+          "start/1440x900.png": "5df240ffeb1cc4d8229c519c561bf6d0c1ae442d108f51aee4b59c1fb117386d",
+          "start/390x844.png": "03ceb7c3e45ed649cdc7d86217286c65b76e4bd2849be4a17ddf7917cbcd2167"
         },
         "sizes": [
           [
@@ -2405,10 +2405,10 @@
             1024
           ]
         ],
-        "source": "5db20395f307d782cf9ca4d58cac592a9c61543a1b27478ec366935ab09eaaf1",
-        "version": "1.1.1"
+        "source": "32d5c57d1585e5caa4a607b802353980ee04fa1a74146a00a7ba47b541c441fd",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "moonmail": {
       "date": "2026-12-19",
@@ -2427,14 +2427,14 @@
         },
         "id": "moonmail",
         "images": {
-          "stamp-album/1440x900.png": "c2dc5c71ba445910042a49f045ac21dc978066bd0828f6079a02b9ea58668c36",
-          "stamp-album/390x844.png": "228ee5d8b557ccc508ac25ede140633c06356323d6d0acdae09bea1e50889030",
+          "stamp-album/1440x900.png": "bd4cf58ae7301fcc37f0406333a1dc615d7b937b8465786269d90ae3aa401238",
+          "stamp-album/390x844.png": "50936a1f64574c526e4fd12bc8a03817864458c6ce3526d4d9c5212849f878cf",
           "stamp-design/1440x900.png": "5123a2f584713902ffd07272de9f78c6fc2b22707f3908c5833a7f2207e9a627",
           "stamp-design/390x844.png": "e81440f128f27b40cb75ca71360c42b5db2081bc4d69ab09b0477a90937accbb",
-          "stamp-proof/1440x900.png": "2cdd617a1799bda804def7cfb7a43b9c561fc33418fec6c65aef06c3b551de93",
-          "stamp-proof/390x844.png": "6fb64e65aab5828fb4d9d0485dd536e248789e233dea93981ac45469065e6643",
-          "start/1440x900.png": "714842f6d3f6306e5c4eb367adf5f1cb195a0e9b55b2b4e1237437e45475aa02",
-          "start/390x844.png": "2debe8a28760b6f4f919624e4f8ba826edaa69d0e9a6af892de8e72fc74e49fe"
+          "stamp-proof/1440x900.png": "44d8c993568136d599c9f0ff7fd2b1e0538135b6e0e2404c9fc7d8b9c7fefbe8",
+          "stamp-proof/390x844.png": "99bb9cb026126a684e66f90a54b2831a778faf3c02092af74f89593bdce85d5f",
+          "start/1440x900.png": "7a7660cb7fcf20b5b41ace7b0da966c89c86a9f189e7b014a1070f5e19492af7",
+          "start/390x844.png": "3c24d3cdfb61d6dcd83896bb9249481c8c7b655ffb41e1c67abeb2ccaa3ff51a"
         },
         "sizes": [
           [
@@ -2454,10 +2454,10 @@
             1024
           ]
         ],
-        "source": "2d356b2a5050c9f4648bc8b1a7b5ee889252a67b59da67852d1fdd72589d64cb",
-        "version": "1.1.1"
+        "source": "bb9f5d8d254685d4005ca8f7097f1a0f19448fe41bd6f7bd5574cb4dfaba4810",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "night-wave": {
       "date": "2026-12-19",
@@ -2485,17 +2485,17 @@
         "id": "night-wave",
         "images": {
           "liked/1440x900.png": "fa35fadb8933af48bacbc23d59dfd32d89807a1cff3b227f94b19863852cdfe4",
-          "liked/390x844.png": "51b511292894514e23aadfa02d653f63983da1f97bb4db40ce3c6978402d277d",
-          "mute/1440x900.png": "c085d2e398575bcea71b28f3cb948f9cd2136deba3a15a15b54efd39566adcf1",
-          "mute/390x844.png": "d085f67939c79b6c7ee0262df3fbcc9f1c2f44da1394a5245b65977dd76c1817",
-          "queue/1440x900.png": "e78f590001631af13c11a04b14305825b3c7de875d9609de0f17a3af5f285ebc",
-          "queue/390x844.png": "1b5e8a6694fbde807ab6ed29ea7038cdbdf70ba51568883ea6ce8d12bb9e62ae",
-          "seek/1440x900.png": "003d446c8c8ed42341d6b41700eb517559f679d59603dd9ab64d7e3eaafe5e1e",
-          "seek/390x844.png": "42206e3548e63c32386583ba1211f0a3ebce4464ce88215ca587cd2b2ad4f2d4",
-          "start/1440x900.png": "58e064dda84e2caf6955f1942af239beac73bde8def30adcb6c6e862ea260aa0",
-          "start/390x844.png": "78bb9c3efb66e3ac27c25ab10454bb1dde40c966beb186308ab90e1a51717360",
-          "track/1440x900.png": "86eca42b8186dd94eec41ebffd37fc433f82a0ed6088b3c7cbf9b59fbc5f1010",
-          "track/390x844.png": "e43aaede50e9d8e661184cb44ff5dac3747b1e100915a19f6d19074dd92fce07"
+          "liked/390x844.png": "4871b7b68c3a2c18ce1f746eb6b3c9e60d728b73df521bcb1d79936f14ca1d90",
+          "mute/1440x900.png": "4191d4c160b8e753e4f30eea243c43e8daea52ff2521560451106e301cf7f9d4",
+          "mute/390x844.png": "bfd57ef9e7d2da1414cc369002e91e1b6649fc9c07b3b3c7b3b4996545051090",
+          "queue/1440x900.png": "73886577959b919ff90d9a577f8294ad83afd571f3b02a2860f6225f1472a3a3",
+          "queue/390x844.png": "3d00935f0b35fba73f9a55222512e3bbe785fd878b29a6f4cb9a7a03534d591a",
+          "seek/1440x900.png": "c56e9ca20f7c7b02c6f92b88b8a4a9c7e1285324b441ee69b99c9090eca5757d",
+          "seek/390x844.png": "91de5603806da3690f84fcbf9465450180c8932ce63bcc06c75bfbd3b29344e3",
+          "start/1440x900.png": "a7857483e9564a0660f945efcaf422991162bde4f6b0d3ddfb4abedf5ed7a367",
+          "start/390x844.png": "6a98e68d8a7c000d0a6f35e4dace7c24ea9e7f4787afa1136de11b827a152608",
+          "track/1440x900.png": "8d1c6184a392f461936fc3840fed9cb705557a71e89f17429d609663e7f77fd3",
+          "track/390x844.png": "5f54c163738adcc1d9f7a215c784650c8bd296b55f95946bb9290118bbb1b47a"
         },
         "sizes": [
           [
@@ -2515,10 +2515,10 @@
             1024
           ]
         ],
-        "source": "28388a75ad29052f1a4525cfef8417d2d281972459470c0c38b408a0f2e9662a",
-        "version": "1.2.1"
+        "source": "7195d29bd6f37f04f12d831f39f2b21de58223a5b971fb181de90385453488d4",
+        "version": "1.3.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "noteboard": {
       "date": "2026-12-19",
@@ -2543,8 +2543,8 @@
           "sticky-draft/390x844.png": "9b7e67b969e2302d767a8d26c925e99b75a9ea875747324dec09b0073e5c3d4c",
           "sticky-poll/1440x900.png": "96e512296d959cef40a7095df57b606460cf10d49e44b02ef9752349d37ada88",
           "sticky-poll/390x844.png": "5660b029f23b89351933caf138879b05121829fff7414de2bc350a8be2bcae40",
-          "sticky-rank/1440x900.png": "de6a325bd16a4da616ac86718c4d151a8f4ec7716cdac495161fd47ab949700f",
-          "sticky-rank/390x844.png": "b20e9423b953d6684a178195f2e779bdb6166fe3156d55cf8009785ce7f75c77",
+          "sticky-rank/1440x900.png": "1d7eb0e5f4849de82f85fdb928e527635b351020990f72c8a05c6883d5393eda",
+          "sticky-rank/390x844.png": "6096b5fe433aaf870bfefb0240fc1ba8d7bf6139a118f6dcad235c17871cc9b1",
           "sticky-wall/1440x900.png": "eb22c2b744c36277f303f40a11952514960c40ef4a53ecd39f684924ccc09edb",
           "sticky-wall/390x844.png": "0ea9834ad656f02cd2a9a58dfd276f77dc3aac35a487253ce6c055760d493f55"
         },
@@ -2566,10 +2566,10 @@
             1024
           ]
         ],
-        "source": "dd22819606ad13eced26dd8bb2148ec5c49259b0f0a01e786bdd6e3ecd2cb0de",
-        "version": "1.1.1"
+        "source": "66726bac18ffa6032be0f4b610be6648c33cb94330aba74c54f7a7af391dc289",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "orbital": {
       "date": "2026-12-19",
@@ -2588,14 +2588,14 @@
         },
         "id": "orbital",
         "images": {
-          "acoustic-demo/1440x900.png": "febbd5ccc720ae69b6c296291019516768be0c7072f65d5486f4b2606edf5b90",
-          "acoustic-demo/390x844.png": "efa1e9292636ba0833e6d929e7d38d6c2a458ae18b1f5aad50561b2b5614c276",
-          "acoustic-profiles/1440x900.png": "a17c70a2963c6fb02410e6da9470d1b5221dc146d561f904cfdd321a014566b9",
-          "acoustic-profiles/390x844.png": "7c82f8ffc0f0b89b7e0142ee108fa2b371c3c548b81b66165c84e6f779f7ddc4",
-          "acoustic-tune/1440x900.png": "1af7d165aa9ac365a952699eedf2341182f6d28ade45bc33424a10f5c49fb017",
-          "acoustic-tune/390x844.png": "44b59822c44d0222fd3cd1991f73e2fd7ae11bc669dd48ecee314b638cc709b9",
-          "start/1440x900.png": "3bd998b278dec52990a3a3b4263dbc311a61e6ef99f119faad3310731fa1677d",
-          "start/390x844.png": "aebaf2ee70d6ad515b848ba527f006d23780a64ce6e6d6b233922e2f98dc1984"
+          "acoustic-demo/1440x900.png": "9e514c9f321e353e3068802b1fa959210c0550a11c5e5b5e64bbc0408e649e42",
+          "acoustic-demo/390x844.png": "fdaa8228b8afd5b5bbd309e55337745db53da188c2b896a7ba04e17bc54ac756",
+          "acoustic-profiles/1440x900.png": "bcf51e62682d77ef3940d215f13e170a3aa6ce0c5f58fab84a5780616efe049d",
+          "acoustic-profiles/390x844.png": "e610c3d2598beaabc65d3016b0c94ca380afdc840d11bf668d7a4cef6b8ea719",
+          "acoustic-tune/1440x900.png": "e504c1c6188bef8ad3cc3acb8c26ccb41530baca7d9d718d290b4eba3b3d3e87",
+          "acoustic-tune/390x844.png": "05058893d11444c0e30ef139174f3e5449bde405d424f7d3e68d88108e591029",
+          "start/1440x900.png": "56831662ac240d84e87a1bc511c5f7e90d5c06460697ed1710367339251410aa",
+          "start/390x844.png": "70f4b81d176d9a26cf587ed238bd21051eba40c7fc3264bf66f195d8047ae327"
         },
         "sizes": [
           [
@@ -2615,10 +2615,10 @@
             1024
           ]
         ],
-        "source": "67d4656580a93d953737dfcdbe5e5d2a203be5b60dbc36c29aa561e6bc57ba14",
-        "version": "1.1.1"
+        "source": "7a746af106243298e089d61764c32c7d7ef15b84d5b27d98888a3ddeb18366bc",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "paper-isle": {
       "date": "2026-12-19",
@@ -2637,16 +2637,16 @@
         },
         "id": "paper-isle",
         "images": {
-          "event/1440x900.png": "73a6c636482b9549380e8280b3ee90d6491f13fc47769f326cb2a43dffd11d3a",
-          "event/390x844.png": "c64de9b920c323df6c1241a23424d80aab48235ef1b90c008b600f513835b577",
-          "reading/1440x900.png": "4ef7efe311fea830e4292d5bbd1aeb8d9fcad897969b34c0f33d24d09f904368",
-          "reading/390x844.png": "bdde54c537c8d7c9ecb7d0860519e55637bc30c237a5772173f7364f73b3ce6b",
-          "results/1440x900.png": "b445dfd1fa867998a1ec2ebb3a9f7125dcd517c660bc4872567bd488a7698c32",
-          "results/390x844.png": "6a9904b0d5afcb785bb28a2689bcc93d94692f40109c995155bb319adfa72e03",
-          "shelf/1440x900.png": "ce03df0aa72bb98f519134f739cde3d9119d3747c9e7e9ae1cc39b89796c153d",
-          "shelf/390x844.png": "31e355119154d80ea02f5797133d42bc60a04f1eecc25c63a4c72c39477a8b8f",
-          "start/1440x900.png": "3c056910b287ffa458ac10439014961f2f18dab2288eca798ff887d19dae14e5",
-          "start/390x844.png": "8149a0d727be41f7fc72019be0ae2c3842ea20a2aaf19ed048521217d93dff60"
+          "event/1440x900.png": "5b630ac3658163e73806d3ad1f63538f9b87021d20d78ff60802b25185ad5e90",
+          "event/390x844.png": "53a88defe7a8e58eb2a01f364353daf22d59dc4d60a8208150da4501e6f6afc1",
+          "reading/1440x900.png": "7a7ba5585f843ccada9751db1ee48e2035b60c0df77132801942f60468d2f830",
+          "reading/390x844.png": "ebabfe6b93af3eb377bd7cab120d98af247ca1e43bd4010cc7146ba24581ca30",
+          "results/1440x900.png": "d2a50305a5d66e483eef03f8e95a9456263f87651df283607b3ddf670d17cfa6",
+          "results/390x844.png": "6bae83b452d6862ca3d299de7d2841d465ff9941df02eef6b82caee341591b05",
+          "shelf/1440x900.png": "665236fb6ccf9d9b5641e5193976f83d25d4abbee3128348183bc094810a6937",
+          "shelf/390x844.png": "a02a7a9d883c6c462db5eccb9b4997764b9fc5f984bdc9f1ed89d292c7736985",
+          "start/1440x900.png": "e60566537bd9a0ca8b719878c7414e9f762faeb1bc90b90ae48a48cb56993acb",
+          "start/390x844.png": "eb434e06548a00ca85a99660d44d97fb61b33e5b702647ac5505d5436fe13b9c"
         },
         "sizes": [
           [
@@ -2666,10 +2666,10 @@
             1024
           ]
         ],
-        "source": "8f24d2d476ab5067e7a4d355c54e3dbe5aadbf38821cb676bfbb77b7823a1ba2",
-        "version": "1.1.1"
+        "source": "7ded7497446e4909a732b3eea8fed9bafdfbedff3f3c850ad7dc7dce6324497b",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "parade": {
       "date": "2026-12-19",
@@ -2688,14 +2688,14 @@
         },
         "id": "parade",
         "images": {
-          "port-letter/1440x900.png": "1a035e537ac0f81bbd68d3fe0c3f6fac1b0250394a7fc73ea9a0882426673347",
-          "port-letter/390x844.png": "cd4ab440031097ebf1d3ec85753b91f7edea8f78202bc47dbac1e3b30ffba15e",
-          "port-stamp/1440x900.png": "efacd1f93a7669742d750ad1d1ad99b264592ce68eea75cc0b0697193aae5bf3",
-          "port-stamp/390x844.png": "1538f122a66b80e1c1d147686d3558c7b0086c388297df8b5962d29cc1f23a7c",
-          "port-walk/1440x900.png": "1dece89720d178f0d7fa95741cc1b18fe4964784670b020b95cbe0b7eb35af76",
-          "port-walk/390x844.png": "59384a471064a9cf2ff1892ccdc2bb2d3b364c85773154fc199b92aaa1395dc5",
-          "start/1440x900.png": "afc96eeefaf957fcbe2f00bea5fde7b6e20447d02eda2e92977b699d5b3be297",
-          "start/390x844.png": "331da0f02005dd63e3d11c0bc169b478f2d0f05de20df873cb943bd3eae59160"
+          "port-letter/1440x900.png": "fda69f7f3f9e9ac9af8417cddee0989f40129ca98178bb231a822b3026e30b21",
+          "port-letter/390x844.png": "fd288a99564e5187d1d25d870b9cd23d785a9d8f2f3f23d61b37e0857ed8367a",
+          "port-stamp/1440x900.png": "af83e3914860b50276db081e858d1d1326c39741dd51c0ca03b86830a2dfcc37",
+          "port-stamp/390x844.png": "6e270ec19ffbd4a44b53931eda4b618d1b4a2e335e80acb3c7c7a69d25b6fb4f",
+          "port-walk/1440x900.png": "6e66b47098e33f6d9cb6df8761ed0c1c2155cd00a50f818e5fcd267d15d9dd7d",
+          "port-walk/390x844.png": "be848f92de2a1b84d6848684b82f90425062a03e5384b0e29c3aed203ac1c721",
+          "start/1440x900.png": "805cfae93e434bfbccbf8c78a9f468dbf4e966dfb65a8b95995a6e6649736349",
+          "start/390x844.png": "52482e676ff5c318a5e61e86bb25d2924f31bb3fa2bee6143145f3f05a1b7482"
         },
         "sizes": [
           [
@@ -2715,10 +2715,10 @@
             1024
           ]
         ],
-        "source": "58d3b0537902beccf05841118359155fee3eaf3ba02c18a438fd1c853229f236",
-        "version": "1.1.1"
+        "source": "c7a2db5843b514f9a72eea57ddd0b0564c1280cf9f9b9d880e4e6c02368d51e4",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "parfum": {
       "date": "2026-12-19",
@@ -2737,14 +2737,14 @@
         },
         "id": "parfum",
         "images": {
-          "perfume-letter/1440x900.png": "f29f517693e521081ac8650331fdb1133e46adda7a7d00d9161691c8d4fe66ac",
-          "perfume-letter/390x844.png": "19150f58cf670a93c244f1ac898023473ec2436a430ed71c71b93d01ac1c142d",
-          "perfume-notes/1440x900.png": "ff92cdd5f83d60e63dcb7faa8f05028e14590276bd039fc7bd2cc791e1e26153",
-          "perfume-notes/390x844.png": "faef809377efa56fc558c705724910902524211b48b545f3a17ff6d784362409",
-          "perfume-wrap/1440x900.png": "6230a1dbbf1915f126d0aa28bc16933a76305604a5e52fb8f79cd6f742b84d03",
-          "perfume-wrap/390x844.png": "e586908dbb0087dfcf9fd84d8ed92da77ef563cf623d31ec999d4738e0690552",
-          "start/1440x900.png": "5b492f2300931d484d04b86d0429839a9de1aa98c222ee5500ce0b857e8e9071",
-          "start/390x844.png": "0b5b010aa3b206f4a4f6b474191e9387e10cbb8787432233ca92e3350574f43e"
+          "perfume-letter/1440x900.png": "90733346210c709e0f4fc8084b08ab76d2b95e65b35dab5257fad7af814aa584",
+          "perfume-letter/390x844.png": "7b766653bc4c0a82ac7ab4a4533147ab456c70d5eef64460b005c0702af21109",
+          "perfume-notes/1440x900.png": "3a0959bf54a9de492e7e0731f5cfe242552c56596fcd1bd0cc1e288c46a3ae60",
+          "perfume-notes/390x844.png": "23e58a8011c45ddf0dd4497d4640d8bb052ad2586806c582d7314f1be04080fc",
+          "perfume-wrap/1440x900.png": "a251d373a3c0911850ecc1c89683fd876cd74b4cb8e97a012aeb0f406edd9c0e",
+          "perfume-wrap/390x844.png": "a7536f6147f10202f5ea92d85bdba80c5a87bd4c08d7ca71d30a42de998997fd",
+          "start/1440x900.png": "f3ad027a8f833d37f7bc94dc32259bf2dbbe8e589755a6daeeaa623e562f93f6",
+          "start/390x844.png": "99f1ab5ebe79ce9ad46f066a12e40d8dcedaf827add39d36a8dd572b8cbb0de3"
         },
         "sizes": [
           [
@@ -2764,10 +2764,10 @@
             1024
           ]
         ],
-        "source": "1c28ef3f3ca4502e9e0d74387e8ce07eadb5040b3adfab34cf3e5197f6c5bf95",
-        "version": "1.1.1"
+        "source": "d930e7f72d2b72b75b2ba6b66235632c6747fd0d254448fcb4cdf5a631544894",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "pedal": {
       "date": "2026-12-19",
@@ -2786,14 +2786,14 @@
         },
         "id": "pedal",
         "images": {
-          "cycle-checklist/1440x900.png": "5f2c948f840135b3cce2501e5461e0935a50f758797253bd225330550b65ff7a",
-          "cycle-checklist/390x844.png": "7ba95beca05e14ab6bf6b490beb5d05072cc721a64d8fd7508247b5805707a7f",
-          "cycle-pace/1440x900.png": "6e825a5d588634d8bbbd73bc751c950b4f705f468899377e468fbeb5a89f166d",
-          "cycle-pace/390x844.png": "26576cb122e43b0cdc6faf37c4ed150f5f04fd532f0b9eeeb9b928a42d00464c",
+          "cycle-checklist/1440x900.png": "8e85337f824c4ab4ea646ba2633cbc72aa0032799b1e544e5781cb757e2bff9f",
+          "cycle-checklist/390x844.png": "0629de6b956483d27b06903a45b6cee0bace5f559bcfed85837effa9e6bd34cc",
+          "cycle-pace/1440x900.png": "754e05e14d267b1bf6ed5388dd3e38758d508726ab4dcc9bc7d1072a0b45c665",
+          "cycle-pace/390x844.png": "fac480a7c54a85dbcf4f96ae1f07f61fba1c8eb8216b53392e27e4163489e922",
           "cycle-profile/1440x900.png": "ebd6e3ae58d408297cd2187bca88ae5d84bbdfa39db653456a07397fd7808e72",
           "cycle-profile/390x844.png": "7f96c446f85e54bcc42080953f163762aa45344bbbc3b30faa7e1713d341b5d8",
-          "start/1440x900.png": "2377c2abf2b02e8690ca940d25bb7d6c71a02a86b56086c859dcb45b59a5c29f",
-          "start/390x844.png": "99fb84933e01834e918414ecb2206f80695e53b5263295e8e74192db8b3a606d"
+          "start/1440x900.png": "3ec87490260164d2262f2c09c1965775214089da1eff4eb65c3ded9fbd2ca92e",
+          "start/390x844.png": "e340c22b4d89b3d95a1aff58b285400b4cae7dcf44e432bc38217b225e660dbc"
         },
         "sizes": [
           [
@@ -2813,10 +2813,10 @@
             1024
           ]
         ],
-        "source": "60fab3a9a3bb8f9e389ed0fb4c4d7359096701fcbe1129cc88e639a9d0e9ddc6",
-        "version": "1.1.1"
+        "source": "cb63c48d62036aa3e5ebd1e9a16e895ceaf22b282f79ed234216f010e966a5e7",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "polyglot": {
       "date": "2026-12-19",
@@ -2835,14 +2835,14 @@
         },
         "id": "polyglot",
         "images": {
-          "locale-check/1440x900.png": "f32f9ef35bc391f869a953728c9ea9a90e218cd72206a78324c41080518fbe46",
-          "locale-check/390x844.png": "ad8e0195035cc0e379d868620e980d73148994e4d26929016d27906b1a6e1715",
-          "locale-switch/1440x900.png": "20f13b8d725c84b32a7d1c5f3db68cccb16b9cc34dcadd0686030ac28b1ba25d",
-          "locale-switch/390x844.png": "6243f0ad26a0950e970ed2b0fcc8e4c77cc6c5682b2533da473b43c882495e12",
-          "locale-token/1440x900.png": "3e95079e3e7227d818d9703ba97b4d39a52c92b016f1dfbf1136dcff245e504f",
-          "locale-token/390x844.png": "ed735efc3cd91f1d1a80fc8a041e8d52ebb1e95f237f7ef9c4324303666849bb",
-          "start/1440x900.png": "3f3a0f809967dca40937b22c386c671155ff128b3cb265e6f4658bafba9198dd",
-          "start/390x844.png": "e59e7e91285692cc26a19e5b4871b0d199a97f75162da8b531ab9bdbaec54a59"
+          "locale-check/1440x900.png": "874fb4895e59d5dc525c5ebc6e9eba9dd0ecf43ba50637b67c14cc4ce7095748",
+          "locale-check/390x844.png": "c472db4d7da73cd788422fccc0fc07912138a0e9a406bb1898c81404574dce13",
+          "locale-switch/1440x900.png": "238973303630de3c1ff2daa564b86bb241914df48407f12ca24b1c1f30b2a4e2",
+          "locale-switch/390x844.png": "f0da124dda305d358686ec3f616c42ab5d3918c4ab2804566bee657288490885",
+          "locale-token/1440x900.png": "7fe061d4ccc760ed1c7c4cf341b2acd74a88a7be0cf4015105829696efd561c5",
+          "locale-token/390x844.png": "3d2e14a17e69c711bcdcaa2033a791cc3d2c25a866b4f54d5e284ba5872be322",
+          "start/1440x900.png": "da63d73fd8c35ef858f384c410768eceef7c249d24730bf012df66a0fc2bf61f",
+          "start/390x844.png": "52596dea244465d595893b89cc2b4c98f6ac45f465bdd9f7bda733130a57f640"
         },
         "sizes": [
           [
@@ -2862,10 +2862,10 @@
             1024
           ]
         ],
-        "source": "4a2af5154531766e9e1d6fad82a12fbc510ff3cded99cb34e34afb291dccf62d",
-        "version": "1.1.1"
+        "source": "54827c50356700b260b0cfbc03f367c0ad48eeec0c93a73ff4e3fbd5e235f78f",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "portal": {
       "date": "2026-12-19",
@@ -2884,14 +2884,14 @@
         },
         "id": "portal",
         "images": {
-          "find-tenant/1440x900.png": "ea5176cfe208f8e28d0e4797a26c23b3c8b4455efb4de17e09f6147a5f5ad469",
-          "find-tenant/390x844.png": "76032f049ebdd1464ad625b1d4347c703317fb0748dd21c87405c6bfa37a34e8",
-          "sso-account/1440x900.png": "8edf1e3749d21e2b5223db691b062aef2a70e31c4c522db9196e5ee29fe5bae6",
-          "sso-account/390x844.png": "fcbffed9d2a0e47ac048c5359d070074c4d02e2d1f15ec56b5c84428bbbb2e15",
-          "sso-apps/1440x900.png": "f85bb65c162bf7e5008457cd04b97e7c43c96561eeb84f52fd36424fcad05b87",
-          "sso-apps/390x844.png": "8f53b8f66a24c77931d791c60964e88d7cd3bee5ba35705ef837f4f06e12a407",
-          "start/1440x900.png": "cd5518374052654178ef3320edf9c149557d7562e5d3a06e92addd0b206a5401",
-          "start/390x844.png": "a551322a1b2b304ca92f6f16f5f430c18022bbf91eaeea87dc5e011c55655eae"
+          "find-tenant/1440x900.png": "d31c63314ce5f29a7ade9d5266974b7e9db9b8f275037b9d4fbb69cc0652ca8a",
+          "find-tenant/390x844.png": "369bcc5047fe69cd5fc68396fd2f5beef676bc229e39642452f306dbec8d8143",
+          "sso-account/1440x900.png": "577e21d37e39c4ef6d585c585d1f4c3acdab2d0e7ae8a6b3b60e21e3b08c3c04",
+          "sso-account/390x844.png": "d5ea622ca3ddfa280469d89345cdae5971e18d6238c1a3b28ef202bdfdea2fbc",
+          "sso-apps/1440x900.png": "498491eb489edf5b42ad25aaacef2fcfbad696dccace1b67a766fa06476886d9",
+          "sso-apps/390x844.png": "7094359c4467276bb5a056fe9b11814b83f1f4703001243fa91f98d24deefe7b",
+          "start/1440x900.png": "46436a6822efd7dffa37f1a51b40a68c89c3da8fccc84bdb1a8f085a9015db7f",
+          "start/390x844.png": "1bd710486920f5ac123500aed666576591f64266841469ce8abd44030fee262f"
         },
         "sizes": [
           [
@@ -2911,10 +2911,10 @@
             1024
           ]
         ],
-        "source": "89e9a1cc1f4174d2cf6b54d90f3b89740471e5c98f232603a92a139de918f2f2",
-        "version": "1.1.1"
+        "source": "cd3d4a45876fce501285e165550f6d74836064a83005e1441f20aa2acb54baeb",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "portlane": {
       "date": "2026-12-19",
@@ -2935,14 +2935,14 @@
         "images": {
           "late/1440x900.png": "77daf2ab3318a24d96e11ab7cf1d524c85ccfc24fbb978a126a865a18d97674c",
           "late/390x844.png": "e8545346ae1d75816238f038823897a81fb202ac40db77aa9d2e93ddbd421504",
-          "parcel/1440x900.png": "40ded84615d6b6cae35649df5baa2921c8f4a0d307033607aa85d4d7995ef9d0",
-          "parcel/390x844.png": "a1765d43e352d71a3fefc7c8ead0ce42bdb356da4c68f6d28072850d8e1136a2",
+          "parcel/1440x900.png": "bc907dae94fda1b9b8e080294978026fbe9a553bcef9c34e03da646faf53982a",
+          "parcel/390x844.png": "335952a5801979757e6ad6f7ad4abdbc4d095cd258f28faa316844af4a83eee6",
           "sailing-list/1440x900.png": "48e26596292f6da7f094b1f0131a900ff42f22040480db069d57206869d26399",
           "sailing-list/390x844.png": "339128dae9ec2d8eb14be4e1312dfb7e2b30639e95304ee04482afb0cbf43ab0",
           "schedule/1440x900.png": "cdaa751205a6ea5571502cb2aa74a823a092a483fd018208d75db7ae0f43e388",
           "schedule/390x844.png": "4dcff2e4e63108c88f15f8c1d25a0bae4b42107e4a2ca0de84fb772a2ed769e3",
-          "start/1440x900.png": "6a18cf59ffe22eb1529952d0c6146fb97c42d8143ad2d1074645fd511112e6e6",
-          "start/390x844.png": "515bf2f90a98f0958b8a9e0fe27049021d2edace5889dc59d2c7c7f84a09171f"
+          "start/1440x900.png": "64a881a5cd477e0513c084625dd16b1b12969976122a27d15d3e284af9e21c6e",
+          "start/390x844.png": "7ad854f77ddf69d09c3a54990e64aa4387acc98b2fdf08e09ae62ddeb1ab2ce3"
         },
         "sizes": [
           [
@@ -2962,10 +2962,10 @@
             1024
           ]
         ],
-        "source": "ba49ef51b359a687cb6b688f80712cb8e4901db25d788dd07f98643f6177a5c7",
-        "version": "1.1.1"
+        "source": "189ffbafde148b5839716937573f01d7bacb6a2553677384e898dbc17fa80fd8",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "pulsegrid": {
       "date": "2026-12-19",
@@ -2984,12 +2984,12 @@
         },
         "id": "pulsegrid",
         "images": {
-          "alert-ack/1440x900.png": "dbf6aae2843017a4475ca4747c61f36b04cf50a4fbef99021d5ca76bea789b1e",
-          "alert-ack/390x844.png": "071f9979a0eab2a3bfdae8bae0dde09afaf55904321f536a00d58e21ababbfb8",
-          "alert-closed/1440x900.png": "12a073833020be811a2a7d4b18ada94337807d9553b6c75b05d082d26341bc4a",
-          "alert-closed/390x844.png": "d05e4a34d8843f825f74a92d6cf2a3e63ed3a4e47442947755a459f1a05d6cb7",
-          "alert-detail/1440x900.png": "843d2d22e63f9f8a6de2734e9c71bb9c24c5a3de1b028d40f108e227bbbf6026",
-          "alert-detail/390x844.png": "4f29328d006bfbc75dcaa8e3ac35f38bb65d554ee0331167a4f9694922bdc2df",
+          "alert-ack/1440x900.png": "3fab48a2771f8809f9074c5073d013ceb138758b08183eec340f72630819e1ba",
+          "alert-ack/390x844.png": "67b7ed269ba47ed5de91d88258a70a5d598d8b59902980c645d76bf13aeba09b",
+          "alert-closed/1440x900.png": "1d8999f6337991e25036c72d1c5a05df35c7ac4dcc39fa1bce2388a29d7fcc74",
+          "alert-closed/390x844.png": "284ecc5788e8ba6ebe0c1b2d8476fa9f84b7fc65d571819b4185eb6bec2bbe63",
+          "alert-detail/1440x900.png": "84ca5386eefaa823c2dd1f496e01e3136273e597fff67eae63d195646d881dc9",
+          "alert-detail/390x844.png": "d7aaed48b7810e372282bbaa842d208e069cc1494e4e6eb02030acce9f6a99cb",
           "service-window/1440x900.png": "44b2a06f22885fd0bdc433318834a5493bde7575cadd0fb235cfc978b864ea8c",
           "service-window/390x844.png": "5e7459e288647bff41f416c11540313b049af3b2b7e9b5d630526ab7761528c4",
           "start/1440x900.png": "0571c1fcecb55e5bed094e2342893d39831d63e46108af243fe043e33fc8d319",
@@ -3013,10 +3013,10 @@
             1024
           ]
         ],
-        "source": "ef1672a9777ede44cd47ab22886d4be4da2e3f85cf2f3e33f6059d547c3e912b",
-        "version": "1.1.1"
+        "source": "6065c43685d12b468f26f3aa4f9c950741d76278a305a6723cb010394a005f55",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "rackbay": {
       "date": "2026-12-19",
@@ -3035,10 +3035,10 @@
         },
         "id": "rackbay",
         "images": {
-          "rack-check/1440x900.png": "a79ff54252bf7c20dbc9ace530f2319cde0ae30ee97e6f0da3d12a59f66eb3ad",
-          "rack-check/390x844.png": "54778edb4df82e4465b2759f616cdf4364be4acf4ab48e4ec2c6a2ef27f4f9cb",
-          "rack-heat/1440x900.png": "f90ea6397a8eabfc1b08ff9767baf5e212ebe69d169c8bd9dd2a032ff674026c",
-          "rack-heat/390x844.png": "21146eec4fb79523b2896c1d130b0c53a0f5941facac6d80fbb06d67f685a4ee",
+          "rack-check/1440x900.png": "8c0d684645a1b273db14819fd2a128b7a9ffd4eb7543925223d409c6a0aae4f3",
+          "rack-check/390x844.png": "00a0024f50d3a80e26fd3d963457394918c987201a36db10c89a2ee787e87bb1",
+          "rack-heat/1440x900.png": "e844f1f5e0794ec6e6d5a8d847efb5414973d71b768336fd18fc8f237a3b4520",
+          "rack-heat/390x844.png": "3a526a7b2ccdff18b23803de9a1e89f3487d383f2980714f26ad5e99b28362d9",
           "rack-unit/1440x900.png": "7b88116571fd9a879f6b04b4216404540212d6bcbcae1c4a6734fbff48ea2974",
           "rack-unit/390x844.png": "7e88cb2fa1bb9254ed64be34df7dfa42a5a09593bca81ec3a24b967d90ed0dd0",
           "start/1440x900.png": "aa24eaf770af819f14170a54ac3c0e3e7ebb59a4b24bd6b7397adcb2fdd78bde",
@@ -3062,10 +3062,10 @@
             1024
           ]
         ],
-        "source": "1384457e11c3cf01161f4635b187a55907263229815839a4616de797e93e5ec0",
-        "version": "1.1.1"
+        "source": "72ea9681b6a95f2509cd08b70f992b773edc7ba4ad88294c83d7ea09aa62555d",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "relay": {
       "date": "2026-12-19",
@@ -3086,14 +3086,14 @@
         "images": {
           "activity/1440x900.png": "473bd6b3c754958b708116f8783667f703bcaf65152aa4dcd2176e9948263c03",
           "activity/390x844.png": "1b7d8e973ce3b026756156c6150c061675b94faeb515a07d95bb7276f959d748",
-          "board/1440x900.png": "da5770d103592a761b0c2bc69a92a7c87eeaf711c0dacc8aefcc5574cf051a5c",
-          "board/390x844.png": "1cbf17c57b39dac741bcb75d7e3f9c2bdd0a97b398fb575d2bb65b6a10b2155a",
-          "list/1440x900.png": "606ced18bd330d18991493c0fa9f56be2acbcbe036d340bf237b2d3a5c7221c1",
-          "list/390x844.png": "0381f4d12845d2511ec55c638fe9597fbf43f07869825592a16cc2cd3244861d",
-          "new/1440x900.png": "80531d467309549b2bfcf364aa7c9c606eb432512520407493c6fff8b14d25d5",
-          "new/390x844.png": "85eb934e8c1ed7d90e3f320f817e3e5f15fa1b29eecd8b9d925ac0a768eaad39",
-          "start/1440x900.png": "8035bfa014abe6db10917ff0821af10f01315cd30860d4b3161f771548b5aa3c",
-          "start/390x844.png": "b60ba053b5535d0f4858d51c9c1bcb19be2b88065e8607dc9620cadda57f5924"
+          "board/1440x900.png": "b7cb4ce2695082b470bf70caa12933e715949d7fc6f4b51bbcfc321bcd21eca3",
+          "board/390x844.png": "37a7e1acd7b318741b4cf57a9535994715897402fe367e8fcae31ea55c87dd82",
+          "list/1440x900.png": "a9b3031bfbcbed8d5d2a3d392cde1f20771f5513a888fc8404ce30afc372c5cc",
+          "list/390x844.png": "c1b8728046de8465602606c25ab8f0deaef2e91a5ed70b380b320401b9d2e5bd",
+          "new/1440x900.png": "91f5e5a196995eb3f8da78d2569c773e83abe1892967a19440b9e192603ac74f",
+          "new/390x844.png": "e01d97a041322ec56731d0bd4c71ff1d9a9ae921168b73354c06277a16ba59a8",
+          "start/1440x900.png": "ed2cce709d59eaa7a14b576470e59904c2096f9f663d6b3cef7a7f545f5fcbae",
+          "start/390x844.png": "5c667215e7f3bd68bd4052e4d6d01e4c6718944aae2128d05309ee8daca64a76"
         },
         "sizes": [
           [
@@ -3113,10 +3113,10 @@
             1024
           ]
         ],
-        "source": "9cabde72cff781f65c25b66c7fa81a895c27ba514269a65735573a0a36f92506",
-        "version": "1.1.1"
+        "source": "b5b3e18994bc31a0907a5968665485a68a673bef51ed5e2ba7c26072d11d9faa",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "remit": {
       "date": "2026-12-19",
@@ -3135,14 +3135,14 @@
         },
         "id": "remit",
         "images": {
-          "match-party/1440x900.png": "34fcf74cb409b8bd64b1aca11a29f5776ab6e74f3b58d9bee2c28bd87d27d628",
-          "match-party/390x844.png": "deb090108646719d7204ff3f33ccb6374991bf1e39e177a3e425ca1e838c756c",
-          "pair-many/1440x900.png": "f1feedc234b410046b294611989903deaeb89632f2d2e34b14c0dc5917174e75",
-          "pair-many/390x844.png": "e842f30163018d11daa3e72d6fec77feb029861682ba867205b6a4d69b65ce2f",
-          "paired-pay/1440x900.png": "93fffa71aea382d126ad302dea1509b627923578043e6bdd8bcadda8471cc1d7",
-          "paired-pay/390x844.png": "d5c35a6cfc37a04c099e4c85b7577334e931bebc72f412bb8efd91e2ab4671e4",
-          "start/1440x900.png": "46215234977531f22a40766664ff6b8156619004a9cb984be98eee0daf34488a",
-          "start/390x844.png": "ca4583ec5cbc2b083b0dc562c8dbd9b7ed8770465ce01aa46e8c99fc7b701d7c"
+          "match-party/1440x900.png": "82c82d6a3b5c08e5fd8c1f951375b7e4f65b6c7918d34a515e6a782de7199ce8",
+          "match-party/390x844.png": "7026558bec6f45cce8854ddfd60a6dd943feafad84c48df133cf700055b30eb2",
+          "pair-many/1440x900.png": "1ce1eed6beff78b9087cd2d7674c27f6ccef32a08d7f2c4627480a19b338d101",
+          "pair-many/390x844.png": "57142f7f72af9b03df6ed70be7884c10b0e1ee624890ceca235ba6789ea18d8d",
+          "paired-pay/1440x900.png": "55144bc8ca297616dbed29b45ab193d4313504bcba087da8d1fb9c960ba45a19",
+          "paired-pay/390x844.png": "d81bbf187e57ba3ea8339a38eff8e2dcb18ca99f98d7dbfed7f562cd854e6d52",
+          "start/1440x900.png": "936bd9deba3445e963a1dda7b64cde733bc8e0e799c03fca38ca41ebf73e3b80",
+          "start/390x844.png": "a709ed8be8f84bdb26ae42c799658a750f6f487bca4fefbf2b058eef77c1fa0f"
         },
         "sizes": [
           [
@@ -3162,10 +3162,10 @@
             1024
           ]
         ],
-        "source": "bf4dbed4dbf9258d3c3a29fd7f21a1df7bd904fac5eb12bbeb94c1f60595f685",
-        "version": "1.1.1"
+        "source": "d0acb9fbca971e0f3d03a1f5055d4058c61a34f389e5a954bdfd984ef7d07b1f",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "renderbay": {
       "date": "2026-12-19",
@@ -3184,14 +3184,14 @@
         },
         "id": "renderbay",
         "images": {
-          "render-frames/1440x900.png": "9361cd69a3eb33806b0d8d3ae869b1c69c75d54336f12d3477f600f2684a5278",
-          "render-frames/390x844.png": "f40823eaf0ffe606193da2d6e8bf9fe7560de74ffb1e489be43e4793c1288d7d",
-          "render-progress/1440x900.png": "5f7e3088fbb564c2dc3cfdf0b155651196e408516c9bd91244947fd1545903ca",
-          "render-progress/390x844.png": "da03a135c4e50c9f317a1a85ca6dbe15f0625e7efc1346f15735133a09d2185a",
-          "render-resume/1440x900.png": "f87a192b505dc6ed755c0b611745ad765c8392ac5efcb7387a739ec86051ce08",
-          "render-resume/390x844.png": "27b7ff6f8ac64716c4d393147e246ce894f33fc0a04354be013610e621bea09f",
-          "start/1440x900.png": "a86468c5bf7577639de385c810eda4fd539cd3c25395769acbfde0a95425de7b",
-          "start/390x844.png": "784b410ea358c3a45f2906f039502968b1689e1fc680999759390f01e2eeaf2c"
+          "render-frames/1440x900.png": "35569ca61996208634cbc93fea50d67a5d3b8ff41fb69dac409b752827f33eb2",
+          "render-frames/390x844.png": "f292b4cc2161eba4b7dfe84bc12a0f7b532f4ccdfd4622180bd2ae3c63385363",
+          "render-progress/1440x900.png": "89fc54fbaebe6a01dc0e18d0f97d7f2ea1cb89d1e020cb403d2d78ce4a82b11b",
+          "render-progress/390x844.png": "112bede317efe3607b2f99677021a487d095b09d3f9fcf6db77489b1edf3a6b4",
+          "render-resume/1440x900.png": "165035ae25fdfbe5d02a82e596fd2e2941ce4c19e4d0c3f4d58e50fa7000512d",
+          "render-resume/390x844.png": "b3899b7733b1320219606946749865141160e3153369f62233963dcfce45befe",
+          "start/1440x900.png": "2785cfd4951c5c5ac75ced21fbd3a99a3ae6ca07d33a5331e4e214d85ee3ca1f",
+          "start/390x844.png": "e8f92976ef9bf6a39e1d7bb373a547d8b6a01252b866de6bb1ca4efaf96f9fb6"
         },
         "sizes": [
           [
@@ -3211,10 +3211,10 @@
             1024
           ]
         ],
-        "source": "40143643905304aca0a444ebdabf9a43ba3d1b9fd7331fec2a86a5b20521b3e1",
-        "version": "1.1.1"
+        "source": "718a2b3d417d5ea2f6bd54851e702a00b493c8e6a2a8e7e465b2d84ee61f4448",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "roastery": {
       "date": "2026-12-19",
@@ -3233,14 +3233,14 @@
         },
         "id": "roastery",
         "images": {
-          "coffee-blend/1440x900.png": "158a69806fb11447d01db2ac95559f066917a4e8c1deb658e1cfc64a7cc2b40d",
-          "coffee-blend/390x844.png": "2b8ab1d1854872e1e4e34e05bbccd9f5763912069238b0bc08af3af9a9d027ee",
-          "coffee-stock/1440x900.png": "b4b9650362852a9cd8e718c10e09da9ea50bdb1a7ade2077258de78a7a6899be",
-          "coffee-stock/390x844.png": "b72531c35aa38e6728f8979aeb276a2afed0b81abe37fe3d2f8a6ea72e346247",
-          "coffee-volume/1440x900.png": "8c7f951b2f75647c661271786a6623a627cdcd9c9d98637265c78899894d3fde",
-          "coffee-volume/390x844.png": "f02b011f6a6345a5c1d6e0d9c98f8f2c453a9964285ef7100af55ae5f08a7eba",
-          "start/1440x900.png": "e3577f59c0c1b156f6c27d18eced544e5e68eb510913a2fc29f6edb9d1ca5b2b",
-          "start/390x844.png": "5d12c26c74bcb9bbfb4f606edd2c1e30badd0418607fb3bc790f9ad62f69d5cd"
+          "coffee-blend/1440x900.png": "1b33cb38166afc1e7ddbd68a3832daeb0dfbfc856c161e2d90159f128029caf5",
+          "coffee-blend/390x844.png": "4b77fa0d76d22260fe6898eafb244b7ecebc3ca8d905f6b7322fbda5c6f07a23",
+          "coffee-stock/1440x900.png": "9e82d0016b129b39a33a0c72c9f44c0504444fc20d87c4352bd6c5aa7b239225",
+          "coffee-stock/390x844.png": "4df4eb81256ae73b0cba1fe02536cc084bdb9de770f1a3c35eb5c0d7cf40bd83",
+          "coffee-volume/1440x900.png": "9554475cc46ab562497f0d13a6a76c504f6cc63ea72475a5c14926ed5c7a0d3d",
+          "coffee-volume/390x844.png": "a496068197ee66d1e7872f675cd2e214786622733d5f253d5d5fd79cb579360e",
+          "start/1440x900.png": "f175636a6307b9c1f2d813ab5756cb68267e19326a530bb0f992e9047dfecf1f",
+          "start/390x844.png": "ce46437939daa1cd18e1d76a2d568bb9648698e9f816e6b7ae6e16a6d650a32d"
         },
         "sizes": [
           [
@@ -3260,10 +3260,10 @@
             1024
           ]
         ],
-        "source": "478979eaf68e37a674c6c0ce5f29d187018e7384464133c05f365191f9d0ecb3",
-        "version": "1.1.1"
+        "source": "d9dffb13f9ba4644a7620a8761982eb5e38558c8532facb887d7333c2027d16e",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "shiftbook": {
       "date": "2026-12-19",
@@ -3282,14 +3282,14 @@
         },
         "id": "shiftbook",
         "images": {
-          "draft-shift/1440x900.png": "4ae1eab8ae4e4da8db43c03dd11dec047ea9b5d4522a22601e57ea8c55b7126c",
-          "draft-shift/390x844.png": "b754b5588ab7c9e6649d8cbc8611c80f45772e06d9e1f7b2f0d726396e650573",
+          "draft-shift/1440x900.png": "5799fa85465ce73e58cf94f36a99b182ba6ad91f0760f0e3a3710b75ab3cce6c",
+          "draft-shift/390x844.png": "3ab5b6b8745214e655e439f85a0dd442d1f7aa359aec448c21222506ce3be824",
           "staff-shift/1440x900.png": "d8b3d244223eceeca9b5338262fab83834f4626703e727cdf8b190f3c14eee18",
           "staff-shift/390x844.png": "2646e485fe31364ac0c19bce6b9061a6010a86997ff146e8c4289200fec63998",
           "start/1440x900.png": "824fb29376150e24c29c5925fe146ab5b98bf219dfc95dfedf36b5f5b5b96063",
           "start/390x844.png": "a1b7dfcc9099bc6d3221dc8cb4e44d4366413741a1894971e1852a9fd0a786a2",
-          "weekly-hours/1440x900.png": "be17842b9db33cf11bcea2801b31d851b0563203b08df4b0385e6cba2fe6343d",
-          "weekly-hours/390x844.png": "1d012956dc89aa32ac76832f182daf5aaa281a76ac395fb9875a0b0c615f612d"
+          "weekly-hours/1440x900.png": "5041946ee208e6f5c50bb7b9d58454c98b0d4c726006bb8cdb1e6f1c806245b4",
+          "weekly-hours/390x844.png": "e290753af860ebfc44046a43ee2a6a34400e9fa6fe0fc1cd74daed6b691fd3b5"
         },
         "sizes": [
           [
@@ -3309,10 +3309,10 @@
             1024
           ]
         ],
-        "source": "e1f592b2c7c2c5edb633e1c3a844c93c8039fb1fca78fdf95a9344a9fbde8c4a",
-        "version": "1.1.1"
+        "source": "aa35769801eb6b680f33d868d687515e1f91380aa3a74ad979cc51995256a670",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "signal": {
       "date": "2026-12-19",
@@ -3331,14 +3331,14 @@
         },
         "id": "signal",
         "images": {
-          "previous/1440x900.png": "3d30c6719167decce81a324a4d462febc23a90c8977965ca1df1f7a5cb64b7fd",
-          "previous/390x844.png": "e7f0aa2f30e8da0b30389526226c88564116d042f6225fc9e9345220a18dafe2",
-          "rate/1440x900.png": "08e727210f6f5e2993ab6f823be75bcf8941c3047e65d7c8cae95121d3cef748",
-          "rate/390x844.png": "1623b80d5b07669e533ec54ff33e1af7c47ad327bc2a2e9fb269063a7fc54860",
-          "report/1440x900.png": "36d2d3614a814a138870e2b66c5a0a0e843ce11135cda5333afe8f67b052f688",
-          "report/390x844.png": "2158d5ef92b22cb7388cf6e354462d0504d85c5b08ae607df1d652a16287fbec",
-          "start/1440x900.png": "36e796764462b1b1944d9aec5ab3931994fba31d3272cec0ab0383e2d70ca707",
-          "start/390x844.png": "45f1a51619a667f6a1485f362d02942537d89428877a6f28383085e637f30bdc",
+          "previous/1440x900.png": "df7e657983e7ba930634e0227c6ec53ea9944175d9ef18d641c8193459d6e4b8",
+          "previous/390x844.png": "3750dcdc9384a5424b17ad7b5d2a6c2c52f389dcb5bba714b63ea8de9f11ca7c",
+          "rate/1440x900.png": "c916bd25772b5f35552def555ab7ab6cc07309989782806eb913ade1ce219aae",
+          "rate/390x844.png": "99ff3ff48f61a0b0c0cd00d36e1555de2489d479ab9c352db022342af1c100f4",
+          "report/1440x900.png": "4958c63130eb46b068f20d027312a2efdc92e17d0339ea7535e32036bb1ae219",
+          "report/390x844.png": "320f919040b980ff9a4bbc9a197b1c4ee6ceed8e1b811631d180db1e6b6d311c",
+          "start/1440x900.png": "d45430fb55162e920cb8338ca2ed582d88300c3c44af1165bca74a0763e1144d",
+          "start/390x844.png": "cddda2d4c68d3845072c83e94c990ac9f72e08b4303bbbd0acf9708a1b13e8b8",
           "traffic/1440x900.png": "066ab93b22937578c5af85fbb4ad8e5308bdf66947e23d8530c7f4eb37b5c5a5",
           "traffic/390x844.png": "6da0f527504aa5e0beb4f184f040923c0a888b5c1c4e42ce2a5274390db3930e"
         },
@@ -3360,10 +3360,10 @@
             1024
           ]
         ],
-        "source": "8414c9ff3df77093a60c79ddbf165d9be91fc819c85b02cb1b031b5e54c6f74c",
-        "version": "1.1.1"
+        "source": "bccc5e9a85cc1b1897c86d37b8204bf66d27d13e8c56991c07cd067ad5f4513b",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "slotty": {
       "date": "2026-12-19",
@@ -3382,14 +3382,14 @@
         },
         "id": "slotty",
         "images": {
-          "add-meeting/1440x900.png": "dfc4fe00fdaa4b9712393c66b274e129465a452a0241fbae99549c4d1132a201",
-          "add-meeting/390x844.png": "7eb0ff869cc9ef185a7971c5f6f211cca9352f75b79526d5204fb621880004e8",
-          "start/1440x900.png": "6898bbddae314e2e0afd55dbe714e81cfc08e075527276cea3df5e6c158242d4",
-          "start/390x844.png": "5003787dda7cda1a2258cdef2ccdfec4bf43555e67bcbfac605f61c479f67728",
-          "zone-clock/1440x900.png": "4097f858dc8bcecf6aab021dc999b7f031226f601af70cc10cab64ae4b2bad09",
-          "zone-clock/390x844.png": "76d2077daed14f9417911f4e81aa848d8e4313c2676fe985fb195195ce3ea139",
-          "zone-invite/1440x900.png": "7411534e1806a81f0dd267e51045b0f4fb324fea0566896967ea97d51c9493c8",
-          "zone-invite/390x844.png": "167ca7eef38b659ab1b11deb1f4312cb270266bc6b054f27efe3771654e5ab31"
+          "add-meeting/1440x900.png": "f86fef710c917f9f9096aa9b1ba37305f8530ffde61a95603e0d548241fa07c8",
+          "add-meeting/390x844.png": "05115e4a5200680a9cf3c231974f1e7dab4acdbd98705c996721fb294df56cee",
+          "start/1440x900.png": "f257850025ae38ed1a7c2eb520400a34bef2bea59a62e864cbcaece7de7d1fd0",
+          "start/390x844.png": "2cf7949dd97e106ca3b95c6f00f7adbc654c58d4c264dc9a6fb0eddadecb6a03",
+          "zone-clock/1440x900.png": "391854533aa06b2649d4f359a55c536fd09d299452606f6d56889da2b0f026e7",
+          "zone-clock/390x844.png": "f33d24ccc88871d614c62705009f6bace13ed7c1015abbd4180f175800f07e97",
+          "zone-invite/1440x900.png": "3f6a2b7f424cc35babed31a1eac01a6d41053c5b874f345bb66a4c3c4f508ad2",
+          "zone-invite/390x844.png": "37c479ab109cf06163ece0753af28f64a74e1efddcc096d226d24b3ffc99cf8a"
         },
         "sizes": [
           [
@@ -3409,10 +3409,10 @@
             1024
           ]
         ],
-        "source": "fb52d6f54a722ca1039641bd7e459e2772af751afec91ec57214ec88a640f50c",
-        "version": "1.1.1"
+        "source": "350c6dded45c32e4f99ad3bbaa06e1e94b50fc652e0002a321e559eb8e9923a3",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "sonata": {
       "date": "2026-12-19",
@@ -3431,14 +3431,14 @@
         },
         "id": "sonata",
         "images": {
-          "chamber-pass/1440x900.png": "eb654ee347b1f5fac36676eee944fd46cf72ec984db7907a463cec8336286a1d",
-          "chamber-pass/390x844.png": "fff7f1bc8aa8afd2ca6ee67581a0100d71abf5c8d421701ad0a597d7cbe851fd",
+          "chamber-pass/1440x900.png": "8297b409846b172ffa78e0be8ba38a79644f68a5b33b1b9b7d02423281fc3505",
+          "chamber-pass/390x844.png": "2e0b4f121e691f529bb80bd3939a1e13abcc6d03219410d2a31feb2d2c359126",
           "chamber-program/1440x900.png": "86c01cf6fde16be9b262e9fa43a843584f66c73f232300bd940871a177eaa8e2",
           "chamber-program/390x844.png": "4b5abee1f096d810d304c88fc1dbaeb970f44dfc9692ff2d5e99b76fac78345d",
-          "chamber-seats/1440x900.png": "9ddde377a4c9085c228cd9d6f98b1412bf726b72d3b35380afe96dc2d093d93b",
-          "chamber-seats/390x844.png": "9c386505c90cd0bd75ec1964e0f874c4ba3e8edc2c047b49949227c4dd956d67",
-          "start/1440x900.png": "89b32f98037710ceb9b9ee31727f355d713a50b73b27b4e474af5719ae8214ab",
-          "start/390x844.png": "e04f65a71eeaa508970df1de94e7ef1755d43bcdef6a166c0810e18b4f847ccb"
+          "chamber-seats/1440x900.png": "dc745bc7e6fa16280da2d67e7f84ec7df4a996cffa174c43d6f9884991f3557d",
+          "chamber-seats/390x844.png": "fd14db8575a9caddd57470035380080fee10c395e5a85a6ef43164a96cdade4b",
+          "start/1440x900.png": "376a0b840e64217632b328a6f8d42a7be7e7f3841ef369c0662f91e3f8983d87",
+          "start/390x844.png": "a2e2ce358c748ff7a8264f783a699c8959fff866c6b9748149373f5400bf2f8c"
         },
         "sizes": [
           [
@@ -3458,10 +3458,10 @@
             1024
           ]
         ],
-        "source": "768138d3f9f93e272b53819b897489a86afcce6d9422eb5a34a14b54ba0a083d",
-        "version": "1.1.1"
+        "source": "60356f04eea8116bc2159bc9b7416249404e3c0c5855449e085be25a6890e27d",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "soundcheck": {
       "date": "2026-12-19",
@@ -3484,8 +3484,8 @@
           "gig-clock/390x844.png": "b8c507d20f738f71a35dd0266927cb7ce9cb67ec99b1d81cb5992c87d2ebd4aa",
           "gig-filter/1440x900.png": "4d66274e604310b996be47c3b759d1c83c93197328cb9bbc95dd2af515701520",
           "gig-filter/390x844.png": "f6bdf4636e506692797c7d9afa0e484387e44bd30614ed0ab258973b446cb8bc",
-          "gig-follow/1440x900.png": "1b0de3e7238a411b4f554132d66130fc0d47d16b186531035aea57c7640fa1b1",
-          "gig-follow/390x844.png": "bc7c86c81d6e9fa291aa68ba3201b3b837a78a6f34ace32ed49c164b6463fea4",
+          "gig-follow/1440x900.png": "13f4e5a8eee65a973c839fd4b5e2efa1ff7c3256a256ccffc0575c4216657a27",
+          "gig-follow/390x844.png": "b560be386cc2688d165ea49aa83c3e0a9cc619caf9483e38ac9ea331caca5741",
           "start/1440x900.png": "a75d75f976af5c90800ba4a02b393a50572e14916a7cda5cff8230fa919801a5",
           "start/390x844.png": "07184b11a1b6a15f50215c8d172cd54284673bcb6332fd707e8e3b1e1735ab27"
         },
@@ -3507,10 +3507,10 @@
             1024
           ]
         ],
-        "source": "9af9f22fbd1bd95e57f8c18fbedc4d9dd458c799bec0d1d13c127f7eed4695ae",
-        "version": "1.1.1"
+        "source": "b4961826224043f7d37e31497c8d4772ecb28f8f2205ebb50f3ef7cc2f01db20",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "sprout": {
       "date": "2026-12-19",
@@ -3529,14 +3529,14 @@
         },
         "id": "sprout",
         "images": {
-          "seed-pouch/1440x900.png": "865f3ad0b62f844f84693690a5552aa0d84d6b63f5e3b6acf5c3041161853b25",
-          "seed-pouch/390x844.png": "575bf927ec72e5750c6c9317f50f3447ff72797ce010afc9277c8ddbedc10eb6",
-          "seed-slip/1440x900.png": "b333373db718fb8745b259f77afd3ba9cf24ca0a2d056637ff2692013fc49f7d",
-          "seed-slip/390x844.png": "53635eca9d69229eac0b6f3941e0eb759946bbc5c54b09c2706aa4aa1eee62cc",
-          "seed-types/1440x900.png": "45459fed0e80dfeca131fea114cd3b25cc32233ae955a2974aca75adf09e3751",
-          "seed-types/390x844.png": "a460c7990a361fed386404e856929295a7bc59215ebf821652f6b3af62190f14",
-          "start/1440x900.png": "e2bb809185924b6aa333c3b7fe0599800398f81f255877c2ea0d0957f84d8b5d",
-          "start/390x844.png": "89bd20c13eab3292b090e92f5ac0207b964e3f35864164fec7780b24e82bf567"
+          "seed-pouch/1440x900.png": "5a85158656b1d75656db87f0e319ca56066003be6a71c4b347261091d669ea41",
+          "seed-pouch/390x844.png": "70f1b4753141aaab2c566db71bf5ca569b739337d67d611d4bbf31d3f716b6da",
+          "seed-slip/1440x900.png": "e56811e0cee5dad316c44ad3ec2b8d8063de3d2da82e0857cfddd1bf0af0e7b5",
+          "seed-slip/390x844.png": "a3f4e15a5d0bc47b7d60bfd8872a185f3d11742904f5c38e4c9d54ebfe74f5a7",
+          "seed-types/1440x900.png": "dbcf3e3e415519c50587cca43d168666918cf1b10e646cd03ad1ad37446ea42e",
+          "seed-types/390x844.png": "acce20d6c687193af1306319a5e737e202cb90a23f7f74ab507bc1cc532b6763",
+          "start/1440x900.png": "c7c8c1bcf6dc6f3703af2cfaffc31858644d30dd4b56c29491d8ca6a4e907eb7",
+          "start/390x844.png": "cd768cfc911c9542ec5fe4871f85e7515f3c10c9381d60f66c8636bff6b63210"
         },
         "sizes": [
           [
@@ -3556,10 +3556,10 @@
             1024
           ]
         ],
-        "source": "4c9abd787ad3630a04d31dcf4ef9068752876a4fe9a5cc06586401b9a91adbf8",
-        "version": "1.1.1"
+        "source": "4045a2302d6b470c75f41fc33afec2b6b64d6ef35d0d11e1f69a889df2629575",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "stillwood": {
       "date": "2026-12-19",
@@ -3578,14 +3578,14 @@
         },
         "id": "stillwood",
         "images": {
-          "chair-list/1440x900.png": "6a61b48be003e84fb008dc75f9566d0f69857bfe8999a9bcf2e392b1c068ac0b",
-          "chair-list/390x844.png": "81f3f7bf1899ecf8fe8021007a69d62c70a13b1c30196b18b96890357d3d2bcf",
-          "chair-width/1440x900.png": "cae9f7554e43cf2249738f628d17a320ee610c1a03c0e2f5f9aebda0c3ece78b",
-          "chair-width/390x844.png": "96bd0cc139c1839eec6d71afa04b211a16bc89f0c33e5dc471bcf96c409a07db",
-          "start/1440x900.png": "17b098c94cd08ede751066168ce0756297b53c9f0cfe7267267f89f8b5b2681a",
-          "start/390x844.png": "e5550919ccb1f3cf93674591890b0b09cca662c6830358a8575d4c59a2713f88",
-          "wood-tone/1440x900.png": "23c95d00d95df761dd7634a45b08fdf233bedcd4d35c9aa738c783b8365f31f7",
-          "wood-tone/390x844.png": "793af8efd259954802848f3d03980d25d0b8aac660e14ef6b58dceca050e7e2d"
+          "chair-list/1440x900.png": "8f62f6c1841a0f3eb6ddd579f48536b3fc6ba068eabce27561f54f980f5ebc4e",
+          "chair-list/390x844.png": "92630a5ae00bd61ae4e444ba755ba1017e5464fbac472d7f66fec8d787f70ce5",
+          "chair-width/1440x900.png": "748cc10f62bed17f0abd502a7f0907d632e34f284957862c7e6f8f54e1eeb385",
+          "chair-width/390x844.png": "c1b80d028f7530b1eb7e186e076aaf98e1a25b4916dca06ede2e0a89ab348832",
+          "start/1440x900.png": "eec3cd87ee829ad61817c3a746a7177a7e8c677d6516cb41ab020c86c8aa749c",
+          "start/390x844.png": "bce8cd3aad7f5c935d7c5907886ae2214ddd2539a5edc3a1c259a41cd583061a",
+          "wood-tone/1440x900.png": "09132a4b11f625a13c5b796587d7bae43ba2d870378086cefc29dd58f321d94c",
+          "wood-tone/390x844.png": "82420666b480d8572ecbb4b87b9aee2dc1c8d9b4a4bea235ed5fb401178f0700"
         },
         "sizes": [
           [
@@ -3605,10 +3605,10 @@
             1024
           ]
         ],
-        "source": "70e309fa56cbafc6806c4c737c0a68c1fe9f5e3a9646f91113602d023d35f637",
-        "version": "1.1.1"
+        "source": "0526755e8149e25470829ceeb9beb597d11ddfffeedb44af0d4f4530ba94cdbe",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "stockroom": {
       "date": "2026-12-19",
@@ -3631,12 +3631,12 @@
           "after-stock/390x844.png": "4f96f86de0e7b6692faae1128a088bf80a59c73266379c719f41f3ac89ea8876",
           "below-stock/1440x900.png": "c7e1b4d840a845c487772de0913195812c4b5e3dc2bfb18becd6fee76344e0da",
           "below-stock/390x844.png": "84274e4989bf4d6261320cfc3a3f5ec12c8db6cf2eb7fc167b1bfd6f64c4df24",
-          "partial-stock/1440x900.png": "f15ae8d75fedd9136c8240a5a635a1ca6214a48271b51511dd3a88df023ada3e",
-          "partial-stock/390x844.png": "9b051201e45bf12999485e59c326b46f7bba34ce7d54230b1e09aa3efb3de63d",
+          "partial-stock/1440x900.png": "69a54a89ebcc9fc3df4d251da551cc589b7413613db04bb04ef2af4b08a3dab3",
+          "partial-stock/390x844.png": "410aa6e650f07bd5d1dc9f4744ca71a706055d96ec5638149861add6583f1cf8",
           "start/1440x900.png": "9166d9de4f5fbe852a750f63c639ec5d0ffe4df52101c87d9483626d261a3c06",
           "start/390x844.png": "48d6e4535c4cec8af8593c34ca26a8018e530e88b19d6ff888d938f8628ebf92",
-          "stock-audit/1440x900.png": "6b28eaa76005a30ec02267135fc1cba6777224502408eda2afb6a4889ac9e552",
-          "stock-audit/390x844.png": "9cf118c9f50f27eb716b010c20554b237b788c04e7446ccd7dc42fc61e5a32c3"
+          "stock-audit/1440x900.png": "35b2689ce4930472f6b8f3db1c5e31534069d146dce206b6a26b715bcf66bb8d",
+          "stock-audit/390x844.png": "4b88953b1ccecde3e7f45e53a0ae58543d1392965dd8c6eda3b84593f461d506"
         },
         "sizes": [
           [
@@ -3656,10 +3656,10 @@
             1024
           ]
         ],
-        "source": "995147d7587e53f7d3b6e5a32cd112f6c7229ad415679791ce5eeda76e99c944",
-        "version": "1.1.1"
+        "source": "efa32d7fa95d93bd218fda8abd38eca8e5425e7085f03253bed7d7c55334f974",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "strataworks": {
       "date": "2026-12-19",
@@ -3678,14 +3678,14 @@
         },
         "id": "strataworks",
         "images": {
-          "civic-brief/1440x900.png": "65eef20135030f69090b8a5b841c51e60e8a83c2e0c6a9f602cffc22a847f894",
-          "civic-brief/390x844.png": "9f02c88bfdc6014463ad58a7918710620e2325dc025b91a4ccc3d55f60522abf",
-          "civic-work/1440x900.png": "1bdd0af48a38171b8c476e06002c7f57fbc0987bd82a1ef776c188a0201498d5",
-          "civic-work/390x844.png": "24150f41566da7714f7d66c267942a5463230340e3eb3764161b96a8e1ecfa26",
-          "construction-tour/1440x900.png": "d86ae655a6e75acea999fa95a29831adc932a67e2b852de135beda97353c7204",
+          "civic-brief/1440x900.png": "4793d2d7bb725790021311079b4e2283aa8d0884215b9cc32062b2c8845001cb",
+          "civic-brief/390x844.png": "db2c3996ced1207ea359b2eec700600d4e22a765b74b84b0e48b1366bd8fa492",
+          "civic-work/1440x900.png": "4c664fcf9a8b11a9e1128f96be1d15a947617e53e3f37d5d8265c614dd9f6caf",
+          "civic-work/390x844.png": "f0dc727a3b56b1b32632edfb3ccbf42bdc3b396c67870a9c689b4be48bf93e16",
+          "construction-tour/1440x900.png": "8aafba7a45b00e3417cb66d1d35d6ef86f12c04d4765cd2aef2244479850fe91",
           "construction-tour/390x844.png": "f9dc8e335480c32b7c3381959ad0b118b6ea8bd6ce34d51183334787dd8b2e80",
-          "start/1440x900.png": "8cbc8838d9b542b729ec022334448cbf126ef544d03428a508623e0325308243",
-          "start/390x844.png": "67a279844686e2dca8095b404d61917a4c49e4f6263c8a24d0c95cec1e881faf"
+          "start/1440x900.png": "7c6bb541809baf893382e004bfc3a48d6250b40b71968b4e318a5576d8ec852e",
+          "start/390x844.png": "3ffe0e448ee06c53225e48eba4b25daef2cdd2a356ac76be68a40307a24a70af"
         },
         "sizes": [
           [
@@ -3705,10 +3705,10 @@
             1024
           ]
         ],
-        "source": "2388eab82de73f5351353992a94ababe3ad62fa898e1b3d2cfce9df73bde2c34",
-        "version": "1.1.1"
+        "source": "ef8445a1553f6228d2a2897ed7d77fd5c9198a125fdc6e7e28c54e108d490780",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "studio": {
       "date": "2026-12-19",
@@ -3731,20 +3731,20 @@
         },
         "id": "studio",
         "images": {
-          "contact/1440x900.png": "736446e3808bf51b454271da01a05e4b81c7fef3df67e984789d3e0e5243689c",
-          "contact/390x844.png": "af96d790cf68335bdd123feee830407bdfe534b6cf773fe484575094e7d712d3",
-          "done/1440x900.png": "a1f00131433b943cae8c093b9e3f2e5f05111def8134b964a80cb0a85f45acd7",
-          "done/390x844.png": "bdbce0e70b9183fd3b1781e940e11e4c9a6c272ebddb9cb00bcdf2a970186e75",
-          "estimate/1440x900.png": "9e3bf5c7c6fe8ebcc412b52b376b76f5e23c71fd64a6e1f654cdc3e3461ac6e3",
-          "estimate/390x844.png": "dd5db155de8fe9730e5bd7614490fa05d683ab9dae7fc0512036d5c5cd64690b",
-          "flowers/1440x900.png": "a8f97d21c6a8e9fa6e0013a273652b58fec93db2d17db222ae5b526d3a61c586",
-          "flowers/390x844.png": "9bdbf8f0582d827e78aa91b951cbfed6b009f43f34f584e0894bde84f22553a6",
-          "invalid/1440x900.png": "8ef0c3a6f3cf0d1ebe0d75794b9f2c879f1bf83bb617390fac8081a8a0a73c4f",
-          "invalid/390x844.png": "00834de85be18157cfb58c1d7730d1070f7328ce37b0b93e923d94a7702fdf23",
-          "service/1440x900.png": "8f583833fcf1553f60fde257bf46291216d8a55fbd11fb56dbab6ff75badaa05",
-          "service/390x844.png": "14a142287ba99268bec0cf57d207321dcf4bc799ff426289ca3fbab69a6a8880",
-          "start/1440x900.png": "e28053117b628803967aca0ddc7b6d436c825abb5c0ba038d6bee6ab222b5cfa",
-          "start/390x844.png": "03829b03b08604ea5dbfdf575b55b8d9ecf0f3871544c674ee3392755fff9092"
+          "contact/1440x900.png": "50470c27b99676e609b04fb5b51952fe10eac781dde728fe37279c966965d53e",
+          "contact/390x844.png": "921fd4950742fc0054fcce5ba6f60b03d99b7d234fb29ee92ad09021e2694aca",
+          "done/1440x900.png": "3a2b362471ddd2e16f7b7c3c70a970243c7cef29ecd4c14fa48a72276f673ecb",
+          "done/390x844.png": "2fd471d16e15c1a4d5841fa6caa2bbf55e5d1b3b3ca25581ad404fdc8f7c5673",
+          "estimate/1440x900.png": "04a6b27727e026cb70f453140eb7695ec9b8089cc19d5da6d80192168d0e5259",
+          "estimate/390x844.png": "40dd78c39264c73b6497856386d70b0e2172dcbe02e377f4c73419cf7afee501",
+          "flowers/1440x900.png": "0446580999978a0eb4b6a42aff0147d2d74eee70113951b6991e81c5c70a69df",
+          "flowers/390x844.png": "e70072ab77753440f592f6ce9d38d57d60d4c603f680b2f2788069a6bdc01ce6",
+          "invalid/1440x900.png": "bab3807e631c07f6159ed5d13021e36a49af6bb03e0b2464d72fceaf9cd4672d",
+          "invalid/390x844.png": "dd11fcde2e801a1734add21e35087c7311b115e57e6bc484a22bf76e8444de24",
+          "service/1440x900.png": "306799ed4ff72cc8672fae571edecd1bfc9f7bfcc157dadf84508efe319a8a03",
+          "service/390x844.png": "44a06d348575a550d16cdea9478e0749203061eb1af8ed9adcbe217cbe69b1a2",
+          "start/1440x900.png": "0725c846d6421e7f774757f142ee972572daf61ba096e2148e42e59742b2ef9d",
+          "start/390x844.png": "1a64748ee8d675369acf4b9ad7f6fb74d708d09590a158d45cd2bb7f811f4215"
         },
         "sizes": [
           [
@@ -3764,10 +3764,10 @@
             1024
           ]
         ],
-        "source": "8239c03398860ab484e10046586ac19e53a671b81a85013c8b431ac25413fc29",
-        "version": "1.2.1"
+        "source": "0f53e5db3fd8f07aa6d9524656822a562e04d68da648b2159068dbf461c10aca",
+        "version": "1.3.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "subtext": {
       "date": "2026-12-19",
@@ -3786,16 +3786,16 @@
         },
         "id": "subtext",
         "images": {
-          "caption-overlap/1440x900.png": "416b0912d37c28ca6951fccfe89b84d1ec8f6f548d25ba1bf57e9ea8237c2655",
+          "caption-overlap/1440x900.png": "7a6e0040ffff76cf942d0d5e50bde284ddaa602e7cde9b35a3f24315182e74a4",
           "caption-overlap/390x844.png": "ea900601a8f0220369e3a73b77054e239f131b1a1fbe374ee1b7f93f41e468bc",
-          "clip-language/1440x900.png": "7f93d2a7bb0638c8df7c54e2f83d0e27ef4db9ed8eb5d3431c5b9e823bdb1f7d",
-          "clip-language/390x844.png": "6ca5c73759d663b36347083a9c2a1aa41ad350ae2d262d724043b221f3e90eff",
-          "dual-caption/1440x900.png": "a0cc868572ba23a40ec98ea16dc88ceedd90b6b99a6b74d34ac8d8701164310c",
+          "clip-language/1440x900.png": "087972b93c3580cb3fa407cbefa541a4c1e7dc8f9b9a8f88c9f76376398ccd23",
+          "clip-language/390x844.png": "d3b4dddfdef53679408d1574885dfafb9c31e5457cc2e593af25a304e6230db1",
+          "dual-caption/1440x900.png": "72ef540c35abaab35f359f233eb9e318ddfc17757f135df2e12f946828f83a60",
           "dual-caption/390x844.png": "07014a81654c1c36664c4cbaaf9dd9feda090fecc35f42a4195ba909b188c125",
-          "start/1440x900.png": "9b1b94d3a9792f26a564d091cfaaa36479889ad039b4e840bafde11c55ecf24b",
-          "start/390x844.png": "c7899293c13fdc083e402cbe03da6f8215e476afbd76658fce6e069c468efae8",
-          "webvtt-file/1440x900.png": "5a2ace3ea8977ff17a032a4923cad57759666b26e3c4f798fa39c80c87eefef0",
-          "webvtt-file/390x844.png": "1b7b336bdcd111e67ec2bd7c4b184113b95f3a6666bcb8a078f75dcb181d0291"
+          "start/1440x900.png": "25b863dae0739f1abc4939f45db6c245618f5edb786248b831ae60ffa9742568",
+          "start/390x844.png": "45499893645533d4e6a53c5b644cc757cbeb3c3bd7edba9fe8a1233c55d86420",
+          "webvtt-file/1440x900.png": "9553233d2ba5fe3e0119a8190ed654b3bf0abf811f6fd6c2601737ecdcd25969",
+          "webvtt-file/390x844.png": "cd8ebf1f2dadd0cf25cc62ab9c91edd311a83236c4d99bca61fd814f1eb6418a"
         },
         "sizes": [
           [
@@ -3815,10 +3815,10 @@
             1024
           ]
         ],
-        "source": "7d761e4a58eb00f174e976144bf5a72cc5157a33ba70634273c753616fe74832",
-        "version": "1.1.1"
+        "source": "9db562aa09a743d8fc08419ffbdcd18bdef5511e39fca278987c5a3c4f6def74",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "sunday": {
       "date": "2026-12-19",
@@ -3837,16 +3837,16 @@
         },
         "id": "sunday",
         "images": {
-          "assign/1440x900.png": "385f9277a488b42e47ab58fd49831de637560658f34f998531580906246c3729",
-          "assign/390x844.png": "0765ddcbeba1f7bd52b58fb7b4f305ff80016367fda0fe9d134ff1b456f4b586",
-          "closed/1440x900.png": "01a6e29a3fa50022eb6ca111a2d1c94c7064856e7d2c460555e7c9b7e550913e",
-          "closed/390x844.png": "107c5dc55c90a2e49d545665b9b4473c534deddca2a755ec2bb4dc567de64814",
-          "note/1440x900.png": "3135f82105873cf6baf84ffcd43e459bce474127d8fd96ace0723a09bd84cf22",
-          "note/390x844.png": "9d50ebae605d3c0a8c4a92167b37b9bd88c7eeabee612d3053472fae0aff8028",
-          "reply/1440x900.png": "6306c3a0ceb4a4cfd5600dcabf27baa873905fe85d7ac5b960b9eedc1e8a1741",
-          "reply/390x844.png": "d75cf45098bcf9ee7ac8c3f25fb6a72155feb3e14381e6165ae800c1108ebe5c",
-          "start/1440x900.png": "a1c72c7a6bcc9720e47488978d69623f6f7a5394a2e24c84c38dceeb7cf73b09",
-          "start/390x844.png": "d3f414edbc9772bcaf3f2a3fe46da62148fb5db065283194be755b2b180dfe37"
+          "assign/1440x900.png": "a053e96803aeec40ac5615e65bdbc512ca5bce6f5c5eb0ead9565659bf520ee6",
+          "assign/390x844.png": "d834a190e25982fa0983b05ba592df14e843942a5539722ea52e8b3f201b146a",
+          "closed/1440x900.png": "5bc858576e023b64509bdb83498d6549360ffde69b95fa76f5d976e17e343f23",
+          "closed/390x844.png": "82931efffc7d8a0fe86d688c6c0eea80997e914321edb1929ec5f972bc78327f",
+          "note/1440x900.png": "fa857152706c9f4ceb41f22483b8a53639c341a4df12ab29c15d63bbbd0683a9",
+          "note/390x844.png": "352f5dc0c902ee4a635f515b9aa35b555a494e45af2618879520f9264a223c9d",
+          "reply/1440x900.png": "f021f5048953882255aff57abaa21445f02f4aa73a785467f0f0a1e54d5450db",
+          "reply/390x844.png": "dc505a50d226df94709b79512781ec07a9f7976b2ca359152e2e8bdb96e8bd01",
+          "start/1440x900.png": "bb8d72d1cc18ae80e819bc1fceb25787ba9f80cf2c3c974c0db56c1b30614402",
+          "start/390x844.png": "05609c7f879ddb9ad7485e1f88e54f44da299270b5bf0e960ac03f4dd447264f"
         },
         "sizes": [
           [
@@ -3866,10 +3866,10 @@
             1024
           ]
         ],
-        "source": "71d7032f0d0a690f11333dabbd025d20c019609b512500dc0511b683368657e9",
-        "version": "1.1.1"
+        "source": "0b60218c149d3045e9c1095ad49555e6c1fd922dcbb61a5b9eb770da7e7df7c1",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "sunzip": {
       "date": "2026-12-19",
@@ -3896,20 +3896,20 @@
         },
         "id": "sunzip",
         "images": {
-          "bag/1440x900.png": "ae0010a7f0c2cd86f03da5254e9a67efeccf141c6f64461bb7318ccb859f5986",
-          "bag/390x844.png": "6022f98b92b7d85ae8e3dc73319bf2d71174237d7a6d4789a3e3a1bdf2605db7",
-          "checkout/1440x900.png": "da0bd4d18e177d5cfb5f6afdbbeec5c19d52bae83db3d80b5826d743cd19ba05",
-          "checkout/390x844.png": "55b234eaded20f6861a19aacb63842b8245bc1b5889f4f08216259523aa79969",
-          "done/1440x900.png": "26956c78149f2ed5db4d6f9e8bc40a9d7d80166606346f92b7127d789c89fceb",
-          "done/390x844.png": "10da629eed6ef291a22d31285c20f1f36c8b46c0a0fd7e56bff7eac8f1a2de0c",
-          "empty/1440x900.png": "fded458255b09566997865141e1f2e3cced4d0c642468d1769520cdb97888d61",
-          "empty/390x844.png": "e91d18a688469753576edbcfcbb5ec264bf1919dc656fa16acd60f38fb30af10",
-          "pack/1440x900.png": "c8a7a84f2b1ea076cd5afb4de5116a3fe9c19800ce44fd8e1e89f3b5e7f658ee",
-          "pack/390x844.png": "b9c86e511e0711792ea9d064ef5f90ce0ec2d8e54eaee3bc9ba3d84296fecb50",
-          "recipe/1440x900.png": "68df1fd59a9b8f9e9c042a06f3e03a44220adf1a297e15c638223bc27003bc4b",
-          "recipe/390x844.png": "363f92d83b1782f4922af9b6c86784f8270d928afbe07c33e4ed04334600bfc8",
-          "start/1440x900.png": "9d162abbfafb372e6745bc09b170d8a3fd7a94e04b06944613256aa0926cf116",
-          "start/390x844.png": "1c92b80e200f58e03c262419eda09d22f015661a2e10b4770190e639b05332ab"
+          "bag/1440x900.png": "a3227a334d0807248cb2c01f0dd4c236a53d3ea75834444b8116a7d59a55c8f1",
+          "bag/390x844.png": "da01ce7c8081de08d8d0280a1ceeaca5f330e68fef3631da43157233eac33f51",
+          "checkout/1440x900.png": "ca1f103c1dac983ad08def995fb74f4d885e8b287b68a7dda7024c423b9ef653",
+          "checkout/390x844.png": "22324b98853e50173d09d695d58939a88183d8eab1d1444258e19060a722abbe",
+          "done/1440x900.png": "6ff620fbd34c31d9173ca504fe00d62836c0949111c12e98e426938a49c2e29d",
+          "done/390x844.png": "eae82823ddf583f2aa268777279afe883297f19d6d62d80d56eaf8a97425a0da",
+          "empty/1440x900.png": "ca4ef704ff074ae67b20c4d15ee4a858929b790aa29b30ee24e2ef0194344393",
+          "empty/390x844.png": "8334ea165ff6d5f38cd48f5c531a5a03f945b6d56aea34b7be94e429c6caca6b",
+          "pack/1440x900.png": "b8e3706e58689b9f0023514e975a67e49a729c812bbf33122701720e70fe969d",
+          "pack/390x844.png": "152dafffe3c93cce7348f4329bbab102e8feb894b8d929e33ee9b673ebd0a143",
+          "recipe/1440x900.png": "66d90547ca27f054b61ab1fd33e4236b61b7650b1cbb9964332ab9cfd3d3d59c",
+          "recipe/390x844.png": "1d2408c4be9ca42339bd021e99b22fd972b06f7b6ce6ee6c0d7a467a96d3fb23",
+          "start/1440x900.png": "7672b1db77c7b37c4ee151d98ca279bb053c752a2cb47f1501833d41ffe40faa",
+          "start/390x844.png": "6a12ed552bf68a2161bb1dd1049f62a96ecd0c6044676c80c6b1848fbb91d65f"
         },
         "sizes": [
           [
@@ -3929,10 +3929,10 @@
             1024
           ]
         ],
-        "source": "ca867e069961c824ee30a015f762c2bba53b799b5b72765dff3c50e5fc63f6d7",
-        "version": "1.2.1"
+        "source": "5f4ccf5cfc45ece8cd86305090df6d6a295724eceead183da8f807c87c55bce4",
+        "version": "1.3.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "takebook": {
       "date": "2026-12-19",
@@ -3951,14 +3951,14 @@
         },
         "id": "takebook",
         "images": {
-          "call-sheet/1440x900.png": "fc5b564792ec99f07b0329afa2ec46ed1604e2d54c891a40f50f37343aa8162f",
-          "call-sheet/390x844.png": "25a859059dd638e576a5f3ff7f9165db51eb2057ece0a2874726593915f726cf",
-          "shot-done/1440x900.png": "54e3391dce9221b896f7be4b49e8bf2a39f3aa4d317f3cca6588690f0b1ea158",
-          "shot-done/390x844.png": "5dda1e4c3f034b236c05d9a3d44e862076284f4118ffbc5409dc2b11fd55d7b7",
+          "call-sheet/1440x900.png": "0962339f89efb2018246010dbb445628d9607c4759ee960a46684a97955c6f04",
+          "call-sheet/390x844.png": "e608bbc0a79f9b1e1115426b597b658925d68b7c762ac2b662c412ef4e47d572",
+          "shot-done/1440x900.png": "bab241de005c2c1ed325713414ff63411a8610741995d9b6800f005122a0dc9e",
+          "shot-done/390x844.png": "d272e847e03db5f2374ee141122ef2f240253a76401a965664ae1b16c4027080",
           "shot-length/1440x900.png": "df22a9a70eb13da24bd7082b43e0a310dabcb28ddf2933534e57f778400053af",
           "shot-length/390x844.png": "f9b08b522534585a04cdc88335175f4f6652d1b70528bc630d174eda0d278ad7",
-          "shot-open/1440x900.png": "ecbb4d0a81efc02755dc23e941cfa18849495e4f4240213ecd96e1a3cb9775dd",
-          "shot-open/390x844.png": "90d8e94920b454c3c5c6e33c45304cd75ed7073941a0f795ca1ec57bcb354775",
+          "shot-open/1440x900.png": "39ebb12f6281f8322b685e0cbbb43f15c1e1705d6c9ff28b21588a881ff1e65c",
+          "shot-open/390x844.png": "485a23eaeeb6dda2fcc2a0a132a9c12bd623769ae4f52535da4972ad48a8317a",
           "start/1440x900.png": "e8440cdb5601347a1819ed1ecc8313e4ab59ae296b730352329211d6de8d7a08",
           "start/390x844.png": "29be4d5e686a3b96f3a5b747034bb03a5c229c7c2d2892e3ac2b9ca835f76c79"
         },
@@ -3980,10 +3980,10 @@
             1024
           ]
         ],
-        "source": "1bb1f9417e493b0a61b11c1688b4f7b30521694c652423ed84c2e40c955e268a",
-        "version": "1.1.1"
+        "source": "298c0aa298fb52e7493b43da550b06ff0aaf5c02128c0c4310e850144ea3c3f4",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "tavola": {
       "date": "2026-12-19",
@@ -4002,16 +4002,16 @@
         },
         "id": "tavola",
         "images": {
-          "done/1440x900.png": "189e016644922deb0b086070ee066bda03ff6313eafa3c07f9071a0056ee4e90",
-          "done/390x844.png": "22f22f4e3667f46a95d8f8e57dcf884c9fdf2b561ab0a61f2f1957390333a93c",
-          "menu/1440x900.png": "e21e45680fb5d2c8804d401369a40889ad6dff942780e762c9851ceade5fc74f",
-          "menu/390x844.png": "dc042173485393267741bed5c870e79b208aa4e19558409d91a8e5482c255366",
-          "review/1440x900.png": "b96522aa1bfbc9cd6ac8d34af530bd3c66b414a0719ba127264501f5d4389eed",
-          "review/390x844.png": "a980e5562bc4485c486dfbe642dd2de054219e61e9e0205fcc71eb65dd401179",
-          "seats/1440x900.png": "efa9e63ab3966d45ed08a31524330461cec91d7d29394389ae42b8f5be8f2121",
-          "seats/390x844.png": "a70b406ca82200ad48a29279565d8028ad44e3d1c825c26d5aa22355b4608393",
-          "start/1440x900.png": "6aae4dd190a88a5d3b2729db8ba399424cbe780e9712afac12659bd7d851a33b",
-          "start/390x844.png": "5bf76b177e90db2278505e86dd20a1d013d906b997b44b62ab65a04ec635790b"
+          "done/1440x900.png": "13290b7d1cfc16ef88dcf0465fec20bc61a258767b4322d85c430e9a8e438606",
+          "done/390x844.png": "6132eeeaa2f7761ae2cf8fa178b89540f85937bd6c9089d1944e75f9a9a941aa",
+          "menu/1440x900.png": "1cba75c7907be1208385b074785b1ae602d425b8c78ffcd70a7ca600ecbb40f2",
+          "menu/390x844.png": "334ca0acdc80e03271937e47ebabba13c2dbcba9c0b6d9b855b4d92348bac680",
+          "review/1440x900.png": "245f8b45c56757740d7b4d765cf895115196fb3f5624b4fa7222d4c15a02c067",
+          "review/390x844.png": "a9dd5111903e618e6c68747f9a810eae7e14a7b9454205c926769ee67c8a886b",
+          "seats/1440x900.png": "ff558f507ab7be056878bc2ff2e6bbb9fd12463eacf399e9118fa1f6c8534a30",
+          "seats/390x844.png": "34db3499bd548fac0a579458dae8b958e078676f741a5394de16f1d642659094",
+          "start/1440x900.png": "37762602981a78e184ec476073248f8152d00d51281bbbb4b2fc49a665f8bfe0",
+          "start/390x844.png": "8e21b0d0f76e91d83c318f50cf33da03c1f9f03a1dd49e021c3e10b938feaeca"
         },
         "sizes": [
           [
@@ -4031,10 +4031,10 @@
             1024
           ]
         ],
-        "source": "c24205cd67b66dfd7639de028724096cc84f16145ce4314e1134afa253e6a2b8",
-        "version": "1.1.1"
+        "source": "3784e9973b2cda3c29da846b0d39af8b12709397bf4381afffa4cc675f19feaa",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "tea-day": {
       "date": "2026-12-19",
@@ -4053,14 +4053,14 @@
         },
         "id": "tea-day",
         "images": {
-          "start/1440x900.png": "8ab133e227f34fe5d740cc6e88a9b46d0ec9cef0d3c2a19ee63f77e458848d3d",
-          "start/390x844.png": "bc1ab2c07d14f97b93be609441fab1a560544d6281479a59fa0f6e26a103d537",
-          "tea-brew/1440x900.png": "81ddf843fa721d5864a0238dc08a73f768ed31c17fa90752c7bec3a6a4cc20b6",
-          "tea-brew/390x844.png": "7a3e8c2bf527027e3d73506a7a58a678fdedd3420f63559118115fc381bec223",
-          "tea-menu/1440x900.png": "319e8c1d164765a96f5ea3a6846ed36fa6ca3194898bfd5bb4bae084f85b4404",
-          "tea-menu/390x844.png": "81ce8588456099689980477d9451ad8d56fa997fa42ece3337ba315325af01dc",
-          "tea-notes/1440x900.png": "36bd19a4d451692756978d849270c82486f9342faf1f2b943a8006921485f7d8",
-          "tea-notes/390x844.png": "255cb2ecf0f1cd413b26a6a719e13c91335d262608d3c86602573ec77796a575"
+          "start/1440x900.png": "d767cd6bc479f167998364a711c4a234d4b8ae6e857a1654d843b65de9d06b2b",
+          "start/390x844.png": "3ec7d8b00a417300494f34382134e155ba9369c13ebfb6bac153eda67daba586",
+          "tea-brew/1440x900.png": "9b7112ceb63c985b3a695adc82fff9b0fbcb6064120e4e9523ba2cddcee54bd4",
+          "tea-brew/390x844.png": "ebdfcf3d6edc0ecca53725cdb4d2ff544e80bdc58a664050d245e476acfba7d2",
+          "tea-menu/1440x900.png": "ac227341d7fe28568f4ae7d56c95a1b449b5aa4d9cc93309f6fa9cab57527ab5",
+          "tea-menu/390x844.png": "6d4bc7c6e15e4c32d957955f37bd900ba3c4623850f214c68c6e09a168ca5660",
+          "tea-notes/1440x900.png": "4dccad4e21c4a3843673fbb62ff94461dd843fac3f7cb4ebdee168568d9be936",
+          "tea-notes/390x844.png": "9060422ede0ba600612dd0e8f3acc614150d47874a6b7667c9107c6f515808b4"
         },
         "sizes": [
           [
@@ -4080,10 +4080,10 @@
             1024
           ]
         ],
-        "source": "848878164dee6479e6123d2e4141c973430025e0a79e91103d657010f76ebc08",
-        "version": "1.1.1"
+        "source": "2cf1a482bca5f7b7229c1bdaf8d4cadaa8dc2f92d769cd0cfdcdc397aa33b446",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "team-setup": {
       "date": "2026-12-19",
@@ -4106,14 +4106,14 @@
         },
         "id": "team-setup",
         "images": {
-          "audit/1440x900.png": "cbdf7ebd7c751c9377a34ea169daf56f2c9e5446b9d3cd94973cf7521d40a039",
-          "audit/390x844.png": "716146c2b13e7577d0eb0b75481286d2beedba2f9331c07abdab9f066d5dbf9f",
+          "audit/1440x900.png": "6d1f23cb0234a374c618dd36598baf790158fd048d22db05585f1f5db674053f",
+          "audit/390x844.png": "d2539cc41537ff2893f77a7c0b9799c946e7ca7cc9adbe08f98b3e7cf28e827d",
           "back/1440x900.png": "fdb859630d220ae74ba800dbd502c8dcf9d265031e37b5496f99315e32589b38",
           "back/390x844.png": "aec7d619a7c7fc848193102bae12e74c3c489bc99ab7b9d6b565fb79d62017ae",
           "invite/1440x900.png": "44b0bc06a9c174c19a96218203504307b0635c8e0f73eb12073314762748f845",
           "invite/390x844.png": "e9fd9ec44d36a1f328dbfaeb72520b46a0b5ed0dc06228aab556ea33f992c1b9",
-          "member/1440x900.png": "12d9b50bd4425f3351cde67331adc6df3edd8280ddac37900404c5f55bab5000",
-          "member/390x844.png": "1b19de3c7a918cf0cc8c27d070baff47d55bab44cbad26181aad7e59a0594923",
+          "member/1440x900.png": "19fe7fbec4ab5a702fe0b338bd96aaf7cb0d8bd723c5b0bed0f696228001751b",
+          "member/390x844.png": "ee23f0a2d1691316bf5c955e91b18027ae4fc409d582094e5e8a5cc05b8c9cbd",
           "review/1440x900.png": "e527bedbc155f6e0f33de8d5bb50a18a3fa5c0ce404fefc185c8ed6da5538526",
           "review/390x844.png": "000c574ca0329a2ff403b617abffce3cba5a0323af0fd03bf1c890c35a90718c",
           "role/1440x900.png": "c8898a3f8e4df191c50c8289663304315a40ed0699ed07957157cdd75815062f",
@@ -4139,10 +4139,10 @@
             1024
           ]
         ],
-        "source": "60e455b06a3dcd94e3c3afb9582037cdd56b4907cb8536329d6a83afb936e7c8",
-        "version": "1.2.1"
+        "source": "dd24a2dd567e3bdb29241b5c920e1163967f38665de850b30d6944d916d2535a",
+        "version": "1.3.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     },
     "wild-coast": {
       "date": "2026-12-19",
@@ -4161,16 +4161,16 @@
         },
         "id": "wild-coast",
         "images": {
-          "elevation/1440x900.png": "351f26c5b789f4b176677deac3289b2418c17393991e568604e1daf0fdb3d00d",
-          "elevation/390x844.png": "17f18b41b1a50669edfa424bf372cd257418e6068878bd5479f9cf4a5626d4b8",
+          "elevation/1440x900.png": "7de7f6a1fe6434c110a2808f1cf458834891e8691a1a206bd419f6870c93e9f6",
+          "elevation/390x844.png": "59d33d8cb6e359734ae4d3033fdd43b8ebfb9d10d37b8a14525533f91eb02b14",
           "empty/1440x900.png": "000915a3db1826939275474791b7470be76168dc70bcd4242a891935964e269e",
           "empty/390x844.png": "090ebcc6601ffe455e1398a13cb89a9facb6662a1b3834b51bffec0807ebde5a",
-          "itinerary/1440x900.png": "70b7779c6a1b4267d93a0d278db5ea4b441e339ad5821174a3f52ade536a7d16",
-          "itinerary/390x844.png": "ca3934d9cb3cb9dee453f9c946f99b4dad91800cb169732113988e86f0930043",
-          "kit/1440x900.png": "1d51096bea3a0cbed0d72b344361012c1ba954f2c6a7106072284a09a6bf77e9",
-          "kit/390x844.png": "f1c9d91bd3b32424bf693946d2fee78d2bdb79e11a7b430e2bfa794b76305947",
-          "start/1440x900.png": "a20863109baea1eaff784330c4c468ef8297d4d0217035c52886d832f87e2f11",
-          "start/390x844.png": "d200107487bfe62425b4ac7536c3171c22445cdefc978c59bdfb5a4c57c3d588"
+          "itinerary/1440x900.png": "1a8bbbbf8ad9fc6a42f43cf077ff83fac0b26aeffc3fabed513598a311539262",
+          "itinerary/390x844.png": "788d86ed6a35f20ad0323048e4b71dc29fdb5091c51f08fc92d72389940d80b3",
+          "kit/1440x900.png": "dc588b4f1a7fcf4a282c6fea5a8deb4de0edee35800d247ae9cca12f7cd1de8b",
+          "kit/390x844.png": "e40ef9eb19dcff3816878c074fadc17fcba95028546d93ab1247ca43c8e8c82f",
+          "start/1440x900.png": "40ec4bdb40aaecd43a726b94295d4dd0351fc84b817419ae87356797be9b6c4f",
+          "start/390x844.png": "7d3a48870a0fa4fbfaa9f0056d6a3aaadeb4ea6b66b5237cc2e0f30e6a2a7616"
         },
         "sizes": [
           [
@@ -4190,95 +4190,95 @@
             1024
           ]
         ],
-        "source": "1b0b9b353d9f834fc49830a6bb68fa7689ca1da9693f280150c5999e7c4ced97",
-        "version": "1.1.1"
+        "source": "c77c8d82567106a161db55865a99c74db32566fdd090c5246d098f349e1b6289",
+        "version": "1.2.1"
       },
-      "reviewer": "Codex (website integration review)"
+      "reviewer": "Codex"
     }
   },
-  "runtime": "83e08d8f67a3e43fd11744d82feb90c3dce7066e629d4dd10e892fe0c4536221",
+  "runtime": "07f7aa3e2a94e43a3e18a08580af8e8d2b321a5375a8c722723712c6378357d0",
   "schemaVersion": 1,
   "versions": {
-    "aerfield": "1.1.1",
-    "aircut": "1.1.1",
-    "arcspan": "1.1.1",
-    "assistant": "1.2.1",
-    "aurora": "1.1.1",
-    "beacon": "1.1.1",
-    "brine": "1.1.1",
-    "cartograph": "1.1.1",
-    "chroma": "1.1.1",
-    "claims": "1.1.1",
-    "clayroom": "1.1.1",
-    "counter": "1.1.1",
-    "cove": "1.1.1",
-    "cuecast": "1.1.1",
-    "cutline": "1.1.1",
-    "daymark": "1.1.1",
-    "daypost": "1.1.1",
-    "dealroom": "1.1.1",
-    "diffdesk": "1.1.1",
-    "dispatch": "1.1.1",
-    "drift": "1.1.1",
-    "exhibition": "1.2.1",
-    "file-desk": "1.2.1",
-    "filters": "1.2.1",
-    "flowkit": "1.1.1",
-    "foldform": "1.1.1",
-    "folio": "1.2.1",
-    "forma": "1.1.1",
-    "gatehouse": "1.1.1",
-    "greenbar": "1.1.1",
-    "habitbox": "1.1.1",
-    "hearth": "1.1.1",
-    "hostline": "1.1.1",
-    "hushform": "1.1.1",
-    "inbox": "1.1.1",
-    "keyring": "1.1.1",
-    "kite": "1.1.1",
-    "ledgerly": "1.1.1",
-    "lenslab": "1.1.1",
-    "loopmill": "1.1.1",
-    "lumos": "1.1.1",
-    "margin": "1.1.1",
-    "market-cart": "1.2.1",
-    "meshview": "1.1.1",
-    "mist-lodge": "1.2.1",
-    "mixroom": "1.1.1",
-    "moonmail": "1.1.1",
-    "night-wave": "1.2.1",
-    "noteboard": "1.1.1",
-    "orbital": "1.1.1",
-    "paper-isle": "1.1.1",
-    "parade": "1.1.1",
-    "parfum": "1.1.1",
-    "pedal": "1.1.1",
-    "polyglot": "1.1.1",
-    "portal": "1.1.1",
-    "portlane": "1.1.1",
-    "pulsegrid": "1.1.1",
-    "rackbay": "1.1.1",
-    "relay": "1.1.1",
-    "remit": "1.1.1",
-    "renderbay": "1.1.1",
-    "roastery": "1.1.1",
-    "shiftbook": "1.1.1",
-    "signal": "1.1.1",
-    "slotty": "1.1.1",
-    "sonata": "1.1.1",
-    "soundcheck": "1.1.1",
-    "sprout": "1.1.1",
-    "stillwood": "1.1.1",
-    "stockroom": "1.1.1",
-    "strataworks": "1.1.1",
-    "studio": "1.2.1",
-    "subtext": "1.1.1",
-    "sunday": "1.1.1",
-    "sunzip": "1.2.1",
-    "takebook": "1.1.1",
-    "tavola": "1.1.1",
-    "tea-day": "1.1.1",
-    "team-setup": "1.2.1",
-    "wild-coast": "1.1.1"
+    "aerfield": "1.2.1",
+    "aircut": "1.2.1",
+    "arcspan": "1.2.1",
+    "assistant": "1.3.1",
+    "aurora": "1.2.1",
+    "beacon": "1.2.1",
+    "brine": "1.2.1",
+    "cartograph": "1.2.1",
+    "chroma": "1.2.1",
+    "claims": "1.2.1",
+    "clayroom": "1.2.1",
+    "counter": "1.2.1",
+    "cove": "1.2.1",
+    "cuecast": "1.2.1",
+    "cutline": "1.2.1",
+    "daymark": "1.2.1",
+    "daypost": "1.2.1",
+    "dealroom": "1.2.1",
+    "diffdesk": "1.2.1",
+    "dispatch": "1.2.1",
+    "drift": "1.2.1",
+    "exhibition": "1.3.1",
+    "file-desk": "1.3.1",
+    "filters": "1.3.1",
+    "flowkit": "1.2.1",
+    "foldform": "1.2.1",
+    "folio": "1.3.1",
+    "forma": "1.2.1",
+    "gatehouse": "1.2.1",
+    "greenbar": "1.2.1",
+    "habitbox": "1.2.1",
+    "hearth": "1.2.1",
+    "hostline": "1.2.1",
+    "hushform": "1.2.1",
+    "inbox": "1.2.1",
+    "keyring": "1.2.1",
+    "kite": "1.2.1",
+    "ledgerly": "1.2.1",
+    "lenslab": "1.2.1",
+    "loopmill": "1.2.1",
+    "lumos": "1.2.1",
+    "margin": "1.2.1",
+    "market-cart": "1.3.1",
+    "meshview": "1.2.1",
+    "mist-lodge": "1.3.1",
+    "mixroom": "1.2.1",
+    "moonmail": "1.2.1",
+    "night-wave": "1.3.1",
+    "noteboard": "1.2.1",
+    "orbital": "1.2.1",
+    "paper-isle": "1.2.1",
+    "parade": "1.2.1",
+    "parfum": "1.2.1",
+    "pedal": "1.2.1",
+    "polyglot": "1.2.1",
+    "portal": "1.2.1",
+    "portlane": "1.2.1",
+    "pulsegrid": "1.2.1",
+    "rackbay": "1.2.1",
+    "relay": "1.2.1",
+    "remit": "1.2.1",
+    "renderbay": "1.2.1",
+    "roastery": "1.2.1",
+    "shiftbook": "1.2.1",
+    "signal": "1.2.1",
+    "slotty": "1.2.1",
+    "sonata": "1.2.1",
+    "soundcheck": "1.2.1",
+    "sprout": "1.2.1",
+    "stillwood": "1.2.1",
+    "stockroom": "1.2.1",
+    "strataworks": "1.2.1",
+    "studio": "1.3.1",
+    "subtext": "1.2.1",
+    "sunday": "1.2.1",
+    "sunzip": "1.3.1",
+    "takebook": "1.2.1",
+    "tavola": "1.2.1",
+    "tea-day": "1.2.1",
+    "team-setup": "1.3.1",
+    "wild-coast": "1.2.1"
   }
 }

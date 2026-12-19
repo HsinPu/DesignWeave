@@ -3,7 +3,7 @@
   "id": "admin",
   "name": "Ledgerly",
   "title": "企業費用審核",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "primary": "admin-02",
   "terms": [
     "企業",
@@ -34,7 +34,7 @@
   "patterns": [
     {
       "id": "admin.page-selection",
-      "revision": "1.0.0",
+      "revision": "1.1.0",
       "flow": "admin-01",
       "view": "expenses",
       "state": "selected",
@@ -96,13 +96,13 @@
           "expense-selection"
         ],
         "dependencies": [],
-        "revisionNote": "首版，以獨立操作與故障重播核對跨頁取件與合計",
+        "revisionNote": "1.1 · 跨月批次逐單結算與憑證權限，舊證據保留於原版。",
         "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
       }
     },
     {
       "id": "admin.batch-return",
-      "revision": "1.0.0",
+      "revision": "1.1.0",
       "flow": "admin-02",
       "view": "bulk",
       "state": "partial",
@@ -164,13 +164,13 @@
           "expense-selection"
         ],
         "dependencies": [],
-        "revisionNote": "首版，以獨立操作與故障重播核對部分成功後只重試失敗單",
+        "revisionNote": "1.1 · 跨月批次逐單結算與憑證權限，舊證據保留於原版。",
         "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
       }
     },
     {
       "id": "admin.record-version",
-      "revision": "1.0.0",
+      "revision": "1.1.0",
       "flow": "admin-03",
       "view": "compare",
       "state": "stale",
@@ -231,13 +231,13 @@
           "expense-approval"
         ],
         "dependencies": [],
-        "revisionNote": "首版，以獨立操作與故障重播核對並排檢查過期單據",
+        "revisionNote": "1.1 · 跨月批次逐單結算與憑證權限，舊證據保留於原版。",
         "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
       }
     },
     {
       "id": "admin.record-scope",
-      "revision": "1.0.0",
+      "revision": "1.1.0",
       "flow": "admin-04",
       "view": "roles",
       "state": "denied",
@@ -298,13 +298,13 @@
           "receipt-access"
         ],
         "dependencies": [],
-        "revisionNote": "首版，以獨立操作與故障重播核對切換角色與存取範圍",
+        "revisionNote": "1.1 · 跨月批次逐單結算與憑證權限，舊證據保留於原版。",
         "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
       }
     },
     {
       "id": "admin.audit-export",
-      "revision": "1.0.0",
+      "revision": "1.1.0",
       "flow": "admin-05",
       "view": "audit",
       "state": "cancelled",
@@ -362,7 +362,7 @@
           "export-snapshot"
         ],
         "dependencies": [],
-        "revisionNote": "首版，以獨立操作與故障重播核對稽核篩選與匯出",
+        "revisionNote": "1.1 · 跨月批次逐單結算與憑證權限，舊證據保留於原版。",
         "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
       }
     }

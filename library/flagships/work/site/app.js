@@ -38,13 +38,13 @@
       const title=(special?specific[i]:titles[(i-1)%10]+' · '+Math.ceil(i/10))
       docs[id]={id,p,c,l,title,owner:[12,22,31].includes(i)?mine:p*4+(i+1)%4,type:i%4,v:1,
         desc:special?'依照 12 月品牌檢視的意見，更新「'+title+'」並完成跨裝置驗收。':'在本週期核對範圍、實作及驗收條件。',
-        points:1+[1,2,4][i%3],parent:i===12?'W-09':null,depends:i===31?'W-22':null,day:1+(i*3)%10}
+        points:1+[1,2,4][i%3],parent:i===12?'W-09':null,day:1+(i*3)%10}
       order[key(p,c,l)].push(id)
     }
     for(let l=0;l<5;l++)order[key(1,4,l)]=initial.map(code).filter(k=>docs[k].l===l)
     if(scene==='work-03'){docs['W-12'].l=1;order['1-4-0'].shift();order['1-4-1'].push('W-12')}
     return {docs,order,limits:{},p:1,c:4,focus:scene==='work-04'?'W-31':scene==='work-03'?'W-09':'W-12',lane:0,
-      serial:480,log:[],saved:[],move:null,pending:null,undo:null,opener:null,conflict:null,last:'',failed:null,
+      links:{'W-31':['W-22']},plan:null,planNotice:null,serial:480,log:[],saved:[],move:null,pending:null,undo:null,opener:null,conflict:null,last:'',failed:null,
       owner:scene==='work-01'?String(mine):'all',state:'all',sort:'position',keyword:'',draft:null,notes:{},from:'board',peek:false}
   }
   const sprint=s=>'P-'+(s.p+1)+' · 第 '+s.c+' 週期'
@@ -89,7 +89,7 @@
       <div class="row spread">${chips(d)}<span class="serial">${id}</span></div>
       ${id==='W-05'?'<div class="composition" aria-hidden="true"><i></i><i></i><b>Aa</b></div>':''}
       ${cardBtn(d.id,d.title)}
-      ${d.depends?`<small>${icon('branch',13)} 相依 ${d.depends}</small>`:d.parent?`<small>${icon('layers',13)} 子工作 · ${d.parent}</small>`:''}
+      ${parents(s,id).length?`<small>${icon('branch',13)} 相依 ${parents(s,id).join('、')}</small>`:d.parent?`<small>${icon('layers',13)} 子工作 · ${d.parent}</small>`:''}
       <div class="row spread"><span class="row">${person(d.owner)}<small>${icon('calendar',13)} 12/${10+d.day}</small></span>${moveBtn(d,ctx)}</div></article>`
   }
   function limits({s,role}){
@@ -160,7 +160,7 @@
     return `<div class="row spread">${chips(d)}<span class="serial">v${d.v}</span></div>
       <h2>${E(d.title)}</h2><div class="row">${person(d.owner)} ${names[d.owner]} · 第 ${d.c} 週期 · ${d.points} 點</div>
       <div class="row spread"><b class="state st${d.l}">${lanes[d.l]}</b>${moveBtn(d,ctx)}</div>
-      ${d.parent?`<p>父工作　${summary(s,d.parent)}</p>`:''}${d.depends?`<p>相依　${summary(s,d.depends)}</p>`:''}
+      ${d.parent?`<p>父工作　${summary(s,d.parent)}</p>`:''}${parents(s,d.id).map(k=>`<p>相依　${summary(s,k)}</p>`).join('')}
       ${diff?`<div class="strip-note warn" role="alert">版本衝突，已撤回本機暫排。<br>本機　${lanes[diff.l]} · v${diff.v}<br>遠端　${lanes[d.l]} · v${d.v}</div>`:''}
       ${temporary?`<div class="strip-note">暫排至${lanes[temporary.l]} · 等待同步</div>`:''}
       ${can?`<label class="field">工作說明<textarea id="note" rows="4" maxlength="750">${E(note)}</textarea></label>
@@ -183,7 +183,7 @@
     const {s}=ctx
     return head('專案時程',sprint(s)+' · 12 月',projectTools(ctx))+
       `<section class="pane table-wrap"><div class="schedule"><div class="axis"><b>工作</b>${Array.from({length:12},(_,i)=>`<span>${i+11}</span>`).join('')}</div>
-      ${viewRows(s).map(d=>`<div class="time-row" data-record="${d.id}" data-status="${d.l}">${cardBtn(d.id,d.id+' · '+d.title)}
+      ${viewRows(s).map(d=>`<div class="time-row" data-record="${d.id}" data-status="${d.l}">${cardBtn(d.id,d.id+' · '+d.title+' / '+names[d.owner]+' v'+d.v)}
         <span class="slot st${d.l}" style="grid-column:${d.day+1}/span 3">${lanes[d.l]}</span></div>`).join('')}</div></section>`
   }
   function people(ctx){
@@ -202,7 +202,8 @@
   const initialFilter=()=>({owner:'all',state:'all',sort:'position',keyword:''})
   function setPage(s,p,c){
     if(s.p!==p)Object.assign(s,initialFilter())
-    s.p=p;s.c=c;s.lane=0;s.peek=false;s.failed=null;s.move=null
+    if(s.p!==p)s.plan=null
+    s.planNotice=null;s.p=p;s.c=c;s.lane=0;s.peek=false;s.failed=null;s.move=null
     const first=viewRows(s)[0]
     s.focus=first?.id
     s.undo=null;s.conflict=null;s.pending=null
@@ -221,6 +222,7 @@
     const next=bucket(s,l,c)
     next.splice(after==='first'?0:next.indexOf(after)+1,0,d.id)
     d.l=l;d.c=c;d.v++
+    if(l>=3&&s.plan?.id===d.id)s.plan=null
     return old
   }
   function move(ctx,item,{undo=false}={}){
@@ -238,6 +240,7 @@
       s.failed={...item,why:'開發中容量已滿 '+target.length+'/'+cap(s,c)+'。請負責人調整上限。'}
       draw('#open-'+id);return announce(s.failed.why,'bad')
     }
+    if(l===3&&blockers(s,id).length){s.planNotice={id,text:'前置未完成'};draw();return announce('前置未完成','bad')}
     const old=relocate(s,d,l,c,after)
     s.focus=id;s.lane=l;s.undo=undo?null:old;s.conflict=null
     const line=id+' '+(undo?'撤銷，回到':'移至')+'第 '+c+' 週期 · '+lanes[l]+' 第 '+(pos(s,d)+1)+' 項'
@@ -261,7 +264,100 @@
     s.log.unshift('建立 '+id+' · '+sprint(s))
     go('issue');announce('已建立 '+id)
   }
+  // A project-scoped dependency graph. Dates, headcount and capacity share the board's records.
+  const parents=(s,id)=>s.links[id]||[]
+  const blockers=(s,id)=>parents(s,id).filter(k=>s.docs[k].l!==3)
+  function reaches(s,from,to,seen=new Set()){
+    if(from===to)return true
+    if(seen.has(from))return false
+    seen.add(from)
+    return parents(s,from).some(k=>reaches(s,k,to,seen))
+  }
+  function productPane({s,route,role}){
+    const d=active(s),can=role==='lead'
+    if(!d||!['issue','cycle','schedule','people','list','board'].includes(route))return ''
+    const q=s.plan?.id===d.id?s.plan:null
+    const linked=parents(s,d.id),waiting=blockers(s,d.id)
+    const children=Object.values(s.docs).filter(v=>v.p===s.p&&parents(s,v.id).includes(d.id))
+    const targets=viewRows(s).filter(v=>v.id!==d.id&&v.l!==4&&!linked.includes(v.id))
+    const item=k=>btn('product-open',k+' · '+lanes[s.docs[k].l],k,'mini')
+    const summary=d.id+' · v'+d.v+' / '+names[d.owner]+' · M-'+(d.owner+1)+' / 12 月 '+(10+d.day)+' 日'
+    if(route==='board'&&!linked.length&&!children.length&&!s.plan)return ''
+    return `<section id="product" class="pane stack"><div class="pane-title"><h2>排程關聯 · ${d.id}</h2>
+      ${badge(waiting.length?'等待 '+waiting.length+' 項前置':'無阻擋',waiting.length?'warn':'ok')}</div>
+      <div><b data-plan="${d.id}">${summary}</b><p>${E(d.title)} · ${lanes[d.l]} · 第 ${d.c} 週期</p></div>
+      ${linked.length?`<div class="actions">前置 ${linked.map(k=>item(k)+(can&&d.l<3?btn('product-drop','移除 '+k,k,'quiet mini'):'')).join('')}</div>`:''}
+      ${s.plan&&!q?`<div class="actions">未套用的排程草稿　${item(s.plan.id)}</div>`:''}
+      ${children.length?`<div class="actions">後續 ${children.map(v=>item(v.id)).join('')}</div>`:''}
+      ${!can?'<p>由負責人調整前置、起始日和分工。</p>':d.l<3?`
+        ${targets.length?`<div class="actions">${menu('prerequisite',targets.map(v=>[v.id,v.id+' '+v.title.slice(0,16)]),targets[0].id,'前置工作')}${btn('product-add','新增前置',d.id)}</div>`:''}
+        ${q?`<div class="stack"><div class="actions">
+          <label>負責人 ${menu('plan-owner',members(s.p).map(i=>[i,names[i]+' · M-'+(i+1)]),q.owner,'調整負責人')}</label>
+          <label>起始日 ${menu('plan-day',Array.from({length:10},(_,i)=>[i+1,'12 月 '+(i+11)+' 日']),q.day,'調整日期')}</label>
+          ${menu('plan-lane',lanes.slice(0,3).map((v,i)=>[i,v]),q.l,'安排進度')}</div>
+          <small>以 v${q.v} 為準 · 開發中 ${bucket(s,1,d.c).length} / ${cap(s,d.c)} · 每人 18 點</small>
+          <div class="actions">${q.v===d.v?btn('product-apply','套用排程',d.id,'primary'):btn('product-compare','以目前版本重新核對草稿',d.id,'primary')}
+          ${btn('product-other','模擬成員變更日期',d.id)}${btn('product-cancel','取消並回到原卡',d.id)}</div></div>`:
+          `<div class="actions">${btn('product-plan','安排日期與分工',d.id,'primary')}${btn('product-done','完成這項工作',d.id)}</div>`}
+      `:''}
+      ${s.planNotice?.id===d.id?`<div class="strip-note warn" role="status">${E(s.planNotice.text)}</div>`:''}</section>`
+  }
+  function productAction(ctx,op,id){
+    const {s,draw,go}=ctx,d=active(s)
+    if(!d)return
+    if(op==='open'&&active(s,id)){
+      s.focus=id;s.c=s.docs[id].c;s.lane=s.docs[id].l;s.peek=false
+      if(ctx.route!=='issue')s.from=ctx.route
+      return ctx.route==='issue'?draw():go('issue')
+    }
+    if(!ctx.allow('lead')||d.l>=3)return
+    function issue(text){s.planNotice={id:d.id,text};draw()}
+    if(s.pending)return issue('請先完成暫排同步')
+    s.planNotice=null
+    if(op==='drop'&&parents(s,d.id).includes(id)){
+      s.links[d.id]=parents(s,d.id).filter(k=>k!==id)
+      s.log.unshift(d.id+' 移除前置 '+id);d.v++;s.undo=null;return draw()
+    }
+    if(d.id!==id)return
+    if(op==='add'){
+      const before=active(s,$('#prerequisite')?.value)
+      if(!before||before.c!==d.c||before.l===4||parents(s,id).includes(before.id))return
+      if(reaches(s,before.id,id))return issue('形成循環，未新增前置')
+      ;(s.links[id]??=[]).push(before.id)
+      s.log.unshift(id+' 新增前置 '+before.id);d.v++;s.undo=null
+    }
+    if(op==='done'){
+      const pending=blockers(s,id)
+      if(pending.length)return issue('仍需完成 '+pending.join('、'))
+      return move(ctx,choice(s,id,3))
+    }
+    if(op==='plan'){
+      if(s.plan&&s.plan.id!==id)return issue('請先處理 '+s.plan.id+' 的排程草稿')
+      s.plan={id,v:d.v,owner:d.owner,day:d.day,l:d.l}
+    }
+    const q=s.plan
+    if(q?.id!==id)return draw()
+    if(op==='cancel'){s.plan=null;s.c=d.c;return ctx.route==='issue'?draw():go('issue')}
+    if(op==='other'){
+      d.day=d.day%10+1;d.v++;s.undo=null;s.log.unshift(id+' 成員修改日期 v'+d.v)
+      return issue('遠端已改至 12 月 '+(10+d.day)+' 日 · v'+d.v+'，已保留草稿')
+    }
+    if(op==='compare')q.v=d.v
+    if(op==='apply'){
+      if(q.v!==d.v)return issue('工作版本變動，請先比對')
+      if(!members(s.p).includes(q.owner)||![0,1,2].includes(q.l)||!(q.day>=1&&q.day<=10))return
+      if(q.l===1&&d.l!==1&&bucket(s,1,d.c).length>=cap(s,d.c))return issue('開發中已滿，可暫排待處理或調整上限')
+      const effort=viewRows({...s,c:d.c}).filter(v=>v.l<3&&v.id!==id&&v.owner===q.owner).reduce((a,v)=>a+v.points,d.points)
+      if(effort>18)return issue('預計 '+effort+' / 18 點，請改派')
+      if(d.l!==q.l)relocate(s,d,q.l,d.c,choice(s,id,q.l).after)
+      else d.v++
+      d.owner=q.owner;d.day=q.day;s.plan=null;s.lane=d.l;s.undo=null
+      s.log.unshift(id+' v'+d.v+' · 改派 M-'+(d.owner+1)+' · 12 月 '+(10+d.day)+' 日 · '+lanes[d.l])
+    }
+    draw()
+  }
   function action(ctx,op,id){
+    if(op.startsWith('product-'))return productAction(ctx,op.slice(8),id)
     const {s,role,go,draw,allow,announce}=ctx
     const d=active(s,id)
     if(['board','schedule','list'].includes(op))return go(op)
@@ -323,6 +419,7 @@
   }
   function change({s,draw},el){
     const {value,id}=el
+    if(['plan-owner','plan-day','plan-lane'].includes(id)&&s.plan?.id===s.focus){s.plan[{'plan-owner':'owner','plan-day':'day','plan-lane':'l'}[id]]=+value;return}
     if(id==='project')setPage(s,+value,s.c)
     else if(id==='cycle')setPage(s,s.p,+value)
     else if(id==='lane'){s.lane=+value;s.peek=false}
@@ -370,10 +467,10 @@
       }
     }
   }
-  Weave.start({id:'work',name:'Orbitlane',version:'1.0.0',avatar:'孟',person:'產品組',section:'專案空間',
+  Weave.start({id:'work',name:'Orbitlane',version:'1.1.0',avatar:'孟',person:'產品組',section:'專案空間',
     logo:'<span class="orbit" aria-hidden="true"></span>',workspace:'<div class="studio">North Studio <small>團隊工作區</small></div>',
     roles:{member:'成員',lead:'負責人',guest:'訪客'},pages,scenarios,seed,action,submit,change,mount,
-    render:ctx=>views[ctx.route](ctx)+changeForm(ctx)+movement(ctx),
+    render:ctx=>views[ctx.route](ctx)+productPane(ctx)+changeForm(ctx)+movement(ctx),
     key(ctx,e){
       if($('#create')||$('#move'))return
       const id=e.target.closest('[data-card]')?.dataset.card
@@ -400,7 +497,7 @@
       if(prev&&prev!==route){s.move=null;s.draft=null;s.peek=false}
     },
     switchRole({s,role}){
-      s.draft=null;s.move=null;s.pending=null;s.peek=false;s.notes={};s.undo=null;s.conflict=null
+      s.plan=null;s.planNotice=null;s.draft=null;s.move=null;s.pending=null;s.peek=false;s.notes={};s.undo=null;s.conflict=null
       if(role==='guest')Object.assign(s,initialFilter())
     }
   })

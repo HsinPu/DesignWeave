@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "caseId": "daymark",
-  "caseVersion": "1.0.0",
-  "source": "331250f89d1ec71cadb476e7f5f4701feae6586367103bfb406de6bcb56b9959",
-  "bindingVersion": "1.1.0",
+  "caseVersion": "1.1.0",
+  "source": "db6af031188b6b3052aebd0870dce692e2f0691c99ef8026377ac2e008308658",
+  "bindingVersion": "1.2.0",
   "states": [
     "start",
     "time-clash",

@@ -3,7 +3,7 @@
   "id": "ai",
   "name": "Modelbay",
   "title": "AI 模型管理與對話",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "primary": "ai-02",
   "terms": [
     "AI",
@@ -36,7 +36,7 @@
   "patterns": [
     {
       "id": "ai.download-epoch",
-      "revision": "1.0.0",
+      "revision": "1.1.0",
       "flow": "ai-01",
       "view": "downloads",
       "state": "cancelled",
@@ -96,13 +96,13 @@
           "model-jobs"
         ],
         "dependencies": [],
-        "revisionNote": "首版，以獨立操作與故障重播核對中斷下載與世代核對",
+        "revisionNote": "1.1 · 載入失敗、分支與延遲片段歸屬，舊證據保留於原版。",
         "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
       }
     },
     {
       "id": "ai.load-fallback",
-      "revision": "1.0.0",
+      "revision": "1.1.0",
       "flow": "ai-02",
       "view": "chat",
       "state": "load-failed",
@@ -173,13 +173,13 @@
           "send-target"
         ],
         "dependencies": [],
-        "revisionNote": "首版，以獨立操作與故障重播核對切換模型失敗時保留目的地",
+        "revisionNote": "1.1 · 載入失敗、分支與延遲片段歸屬，舊證據保留於原版。",
         "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
       }
     },
     {
       "id": "ai.stream-context",
-      "revision": "1.0.0",
+      "revision": "1.1.0",
       "flow": "ai-03",
       "view": "chat",
       "state": "stopped",
@@ -240,13 +240,13 @@
           "generation"
         ],
         "dependencies": [],
-        "revisionNote": "首版，以獨立操作與故障重播核對停止串流與切換對話",
+        "revisionNote": "1.1 · 載入失敗、分支與延遲片段歸屬，舊證據保留於原版。",
         "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
       }
     },
     {
       "id": "ai.answer-branch",
-      "revision": "1.0.0",
+      "revision": "1.1.0",
       "flow": "ai-04",
       "view": "branches",
       "state": "regenerated",
@@ -306,13 +306,13 @@
           "generation"
         ],
         "dependencies": [],
-        "revisionNote": "首版，以獨立操作與故障重播核對重新生成與回答分支",
+        "revisionNote": "1.1 · 載入失敗、分支與延遲片段歸屬，舊證據保留於原版。",
         "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
       }
     },
     {
       "id": "ai.release-guard",
-      "revision": "1.0.0",
+      "revision": "1.1.0",
       "flow": "ai-05",
       "view": "running",
       "state": "busy",
@@ -373,7 +373,7 @@
           "model-jobs"
         ],
         "dependencies": [],
-        "revisionNote": "首版，以獨立操作與故障重播核對卸載前核對占用與請求",
+        "revisionNote": "1.1 · 載入失敗、分支與延遲片段歸屬，舊證據保留於原版。",
         "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
       }
     }

@@ -3,7 +3,7 @@
   "id": "cut",
   "name": "Takeframe",
   "title": "專業影片剪輯",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "primary": "cut-02",
   "terms": [
     "專業剪輯",
@@ -34,7 +34,7 @@
   "patterns": [
     {
       "id": "cut.source-map",
-      "revision": "1.0.1",
+      "revision": "1.1.0",
       "flow": "cut-01",
       "view": "source",
       "state": "placed",
@@ -97,13 +97,13 @@
           "playhead"
         ],
         "dependencies": [],
-        "revisionNote": "首版，以獨立操作與故障重播核對素材與成片定位",
+        "revisionNote": "1.1 · 素材重連、字幕邊界與版本回讀，舊證據保留於原版。",
         "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
       }
     },
     {
       "id": "cut.blade-history",
-      "revision": "1.0.1",
+      "revision": "1.1.0",
       "flow": "cut-02",
       "view": "timeline",
       "state": "split",
@@ -165,13 +165,13 @@
           "playhead"
         ],
         "dependencies": [],
-        "revisionNote": "首版，以獨立操作與故障重播核對逐幀分割與復原",
+        "revisionNote": "1.1 · 素材重連、字幕邊界與版本回讀，舊證據保留於原版。",
         "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
       }
     },
     {
       "id": "cut.trim-edge",
-      "revision": "1.0.1",
+      "revision": "1.1.0",
       "flow": "cut-03",
       "view": "inspector",
       "state": "overlap",
@@ -229,13 +229,13 @@
           "track-edge"
         ],
         "dependencies": [],
-        "revisionNote": "首版，以獨立操作與故障重播核對修剪和邊界吸附",
+        "revisionNote": "1.1 · 素材重連、字幕邊界與版本回讀，舊證據保留於原版。",
         "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
       }
     },
     {
       "id": "cut.caption-range",
-      "revision": "1.0.1",
+      "revision": "1.1.0",
       "flow": "cut-04",
       "view": "captions",
       "state": "invalid",
@@ -292,13 +292,13 @@
           "caption-edit"
         ],
         "dependencies": [],
-        "revisionNote": "首版，以獨立操作與故障重播核對雙行字幕與 SRT",
+        "revisionNote": "1.1 · 素材重連、字幕邊界與版本回讀，舊證據保留於原版。",
         "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
       }
     },
     {
       "id": "cut.queue-snapshot",
-      "revision": "1.0.1",
+      "revision": "1.1.0",
       "flow": "cut-05",
       "view": "output",
       "state": "retried",
@@ -358,7 +358,7 @@
           "output-queue"
         ],
         "dependencies": [],
-        "revisionNote": "首版，以獨立操作與故障重播核對混音與輸出快照",
+        "revisionNote": "1.1 · 素材重連、字幕邊界與版本回讀，舊證據保留於原版。",
         "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
       }
     }

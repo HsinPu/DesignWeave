@@ -7,7 +7,7 @@ import re
 from zipfile import ZipFile
 
 import library
-from site_colors import BASE, COVER, checked_scope, compile_profile
+from site_colors import BASE, COVER, checked_scope, compile_profile, current_inventory
 from palettes import ROOT, ASSETS, compile_index, publish
 from release import archive, check, sha, sites_archive
 
@@ -132,7 +132,7 @@ def preview(candidate=None):
     palette = json.loads(data)
     ids = {e["id"] for e in palette["entries"]}
     active, output = checked_files()
-    inventory = {item['id']: item for item in library.load(BASE)['inventory']}
+    inventory = {item['id']: item for item in current_inventory()}
     check(set(inventory) == set(active), 'Inventory mismatch')
     selected = {key for key, item in inventory.items() if candidate and item['phase'] == candidate}
     if candidate:
@@ -173,9 +173,13 @@ def preview(candidate=None):
         # this frame only, even where file:// documents happen to share storage.
         if key == "paper-isle":
             reader = output[path + "app.js"]
-            check(reader.count(b"localStorage.") == 2, "Review reader storage")
-            output[path + "reader.js"] = (b"((localStorage)=>{\n" + reader +
-                                          b"\n})({v:null,getItem(){return this.v},setItem(k,v){this.v=v}})\n")
+            # Isolate persistence only. The reader and calendar share the classic script's
+            # lexical bindings for the book collection, current page and in-frame shelf.
+            check(reader.count(b"localStorage") == 2 and reader.count(b"localStorage.getItem(") == 1
+                  and reader.count(b"localStorage.setItem(") == 1 and b"dwShelfPreview" not in reader,
+                  "Review reader storage")
+            local = b"const dwShelfPreview={v:null,getItem(){return this.v},setItem(k,v){this.v=v}}\n"
+            output[path + "reader.js"] = local + reader.replace(b"localStorage.", b"dwShelfPreview.")
             check(original.count('src="app.js"') == 1, "Reader entry")
             original = original.replace('src="app.js"', 'src="reader.js"')
         check(original.count("</head>") == 1, f"Head marker {key}")

@@ -3,7 +3,7 @@
   "id": "ops",
   "name": "Northgrid",
   "title": "多機與 GPU 監控",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "primary": "ops-03",
   "terms": [
     "監控",
@@ -32,7 +32,7 @@
   "patterns": [
     {
       "id": "ops.fleet-location",
-      "revision": "1.0.0",
+      "revision": "1.1.0",
       "flow": "ops-01",
       "view": "fleet",
       "state": "filtered",
@@ -92,13 +92,13 @@
           "fleet-selection"
         ],
         "dependencies": [],
-        "revisionNote": "首版，以獨立操作與故障重播核對機群篩選與定位",
+        "revisionNote": "1.1 · 同窗 GPU 缺樣、服務影響與維護交班，舊證據保留於原版。",
         "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
       }
     },
     {
       "id": "ops.device-sample",
-      "revision": "1.0.0",
+      "revision": "1.1.0",
       "flow": "ops-02",
       "view": "compare",
       "state": "missing",
@@ -164,13 +164,13 @@
           "sample-axis"
         ],
         "dependencies": [],
-        "revisionNote": "首版，以獨立操作與故障重播核對同時間窗的裝置讀值",
+        "revisionNote": "1.1 · 同窗 GPU 缺樣、服務影響與維護交班，舊證據保留於原版。",
         "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
       }
     },
     {
       "id": "ops.event-owner",
-      "revision": "1.0.0",
+      "revision": "1.1.0",
       "flow": "ops-03",
       "view": "events",
       "state": "acknowledged",
@@ -235,13 +235,13 @@
           "event-actions"
         ],
         "dependencies": [],
-        "revisionNote": "首版，以獨立操作與故障重播核對確認告警與保留健康狀態",
+        "revisionNote": "1.1 · 同窗 GPU 缺樣、服務影響與維護交班，舊證據保留於原版。",
         "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
       }
     },
     {
       "id": "ops.sample-order",
-      "revision": "1.0.0",
+      "revision": "1.1.0",
       "flow": "ops-04",
       "view": "history",
       "state": "late",
@@ -299,13 +299,13 @@
           "sample-axis"
         ],
         "dependencies": [],
-        "revisionNote": "首版，以獨立操作與故障重播核對延遲取樣與恢復",
+        "revisionNote": "1.1 · 同窗 GPU 缺樣、服務影響與維護交班，舊證據保留於原版。",
         "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
       }
     },
     {
       "id": "ops.maintenance-window",
-      "revision": "1.0.0",
+      "revision": "1.1.0",
       "flow": "ops-05",
       "view": "maintenance",
       "state": "scheduled",
@@ -363,7 +363,7 @@
           "maintenance-scope"
         ],
         "dependencies": [],
-        "revisionNote": "首版，以獨立操作與故障重播核對單機維護與交班",
+        "revisionNote": "1.1 · 同窗 GPU 缺樣、服務影響與維護交班，舊證據保留於原版。",
         "invalidWhen": "來源、角色、狀態、必要欄位或操作證據變更時須重驗"
       }
     }

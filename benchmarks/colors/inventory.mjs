@@ -8,7 +8,8 @@ const file='benchmarks/fixtures/site-colors.json'
 const index=await json('skills/designweave/assets/cases.json')
 const paletteHash=sha(await readFile('skills/designweave/assets/palettes.json'))
 const legacy=await json('benchmarks/results/colors-c6.json')
-const sourceHash=sha((await layouts()).historical)
+const released=await layouts()
+const sourceHash=sha(released.historical)
 assert.equal(legacy.siteHash,sourceHash)
 assert.equal(legacy.paletteHash,paletteHash)
 const schedule=await json('benchmarks/colors/schedule.json')
@@ -18,7 +19,8 @@ const review=process.argv.includes('--initial')
 try{
   const inventory=await pool(index.entries,3,async ({id,version,source})=>{
     const record=reviewed.get(id)
-    assert.ok(record&&record.version===version&&record.source===source&&!index.revoked.includes(id))
+    const original=released.before.entries.find(e=>e.id===id)
+    assert.ok(record&&record.version===original.version&&record.source===original.source&&!index.revoked.includes(id))
     const approval=await readFile('library/cases/'+id+'/approval.json')
     const {evidence}=JSON.parse(approval)
     assert.equal(evidence.source,source)
@@ -67,6 +69,7 @@ try{
   if(review)await writeFile(file,JSON.stringify(baseline,null,2)+'\n',{flag:'wx'})
   else {
     const expected=await json(file)
+    expected.inventory=released.inventory(expected.inventory)
     if(JSON.stringify(expected.environment)!==JSON.stringify(baseline.environment))console.warn('Different browser environment',baseline.environment)
     assert.deepEqual({...baseline,environment:expected.environment},expected)
   }

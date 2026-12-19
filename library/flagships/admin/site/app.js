@@ -30,7 +30,8 @@
     const focus=scene==='admin-03'?'F-072':scene==='admin-04'?'F-201':'F-018'
     return {docs,history,focus,selected,dept:scene==='admin-01'?'all':'0',status:scene==='admin-01'?'all':'待審',
       term:'',page:1,back:'expenses',fail:{},finished:[],reason:'',note:'',warn:'',snapshot:{...docs[focus]},
-      changeTo:null,filter:{dept:'all',date:'',type:'全部'},pending:null,simulate:scene==='admin-02'}
+      postings:[],months:Object.fromEntries(Object.values(docs).map(d=>[d.id,periods[Number(+d.at.slice(-2)>13)]])),
+      origin:Object.fromEntries(Object.keys(selected).map(id=>[id,{...docs[id]}])),memos:{},changeTo:null,filter:{dept:'all',date:'',type:'全部'},pending:null,simulate:scene==='admin-02'}
   }
   const list=s=>Object.values(s.docs)
   const picked=s=>Object.keys(s.selected)
@@ -140,13 +141,13 @@
   }
   function bulk(ctx){
     const {s,role}=ctx,rows=picked(s).map(id=>s.docs[id])
-    const top=head('批次複核','只會處理下列待審項目。',btn('expenses','回到費用列表','','','back'))
-    if(role!=='reviewer')return top+denied('僅審核員可批次退回。')
+    const top=head('批次複核','可填寫共同原因退回，或往下逐張核對後跨月入帳。',btn('expenses','回到費用列表','','','back'))
+    if(role!=='reviewer')return top+denied('僅審核員可批次複核。')
     const done=s.finished.length?`<div class="strip-note ok" id="done">已退回 ${s.finished.length} 張　${s.finished.join('、')}</div>`:''
     if(!rows.length)return top+done+empty(done?'此批已處理完畢':'還沒有選取項目','由費用列表勾選同部門的待審單據。',btn('expenses','開啟列表','','primary'))
     const fails=Object.keys(s.fail).length
     return top+`<div class="stack">${done}<section class="pane">
-      <div class="pane-title"><h2>${fails?'待重試':'待退回'} ${rows.length} 張</h2><strong>${price(total(rows))}</strong></div>
+      <div class="pane-title"><h2>${fails?'待重試':'待處理'} ${rows.length} 張</h2><strong>${price(total(rows))}</strong></div>
       ${rows.map(d=>`<div class="batch-line" data-doc="${d.id}"><div>${titleLink(d)}</div><b>${names[d.owner]}</b><strong>${price(d.amount)}</strong>
         <div>${state(d)} ${btn('remove','移除',d.id,'quiet mini')}</div>
         ${s.fail[d.id]?`<div role="alert" class="strip-note bad">${E(s.fail[d.id])} ${d.locked?btn('unlock','模擬解除鎖定',d.id,'mini','lock'):''}</div>`:''}
@@ -196,10 +197,11 @@
       at:day(17+Math.floor(step/840))+' '+String(9+Math.floor((step%840)/60)).padStart(2,'0')+':'+String(step%60).padStart(2,'0')})
   }
   function clear(s){
-    s.selected={};s.finished=[];s.fail={};s.reason='';s.changeTo=null
+    s.selected={};s.origin={};s.finished=[];s.fail={};s.reason='';s.changeTo=null
   }
   function choose(s,d,value){
     if(!picked(s).length&&value)s.finished=[]
+    if(value&&!s.selected[d.id])s.origin[d.id]={...d}
     if(value)s.selected[d.id]??=d.v
     else{delete s.selected[d.id];delete s.fail[d.id]}
   }
@@ -229,7 +231,91 @@
     announce(picked(s).length?'部分項目未完成':'退回成功',picked(s).length?'bad':'')
   }
   const readOnly=['history','receipt','detail','expenses','compare','bulk']
+  // Only a reviewed revision can create a posting. Notes and receipt references stay private.
+  const periods=['2026-12','2027-01']
+  function budget(rows){
+    return periods.map(month=>{
+      const used=total(rows.filter(r=>r.month===month))
+      return {month,used,remaining:50000-used}
+    })
+  }
+  function productPane({s,route,role}){
+    if(!['reviewer','auditor'].includes(role))return ''
+    const audit=role==='auditor'
+    const rows=s.postings.filter(r=>!audit||r.sent)
+    if(!audit&&['detail','compare'].includes(route)&&s.selected[s.focus]&&access(role,s.docs[s.focus])){
+      const d=s.docs[s.focus]
+      return `<section id="product" class="pane stack"><h2>批次核對 · ${d.id}</h2>
+        <p>選取 v${s.selected[d.id]}　／　目前 v${d.v}　${E(s.memos[d.id]||'')}</p>
+        <div class="actions">${route==='compare'&&d.v!==s.selected[d.id]&&review(role,d)&&!d.locked?btn('product-accept','確認差異，更新這張複核單',d.id,'primary'):''}
+        <a href="#bulk">返回跨月批次</a></div></section>`
+    }
+    if(audit?route!=='audit':!['bulk','history'].includes(route))return ''
+    const ids=picked(s).filter(id=>review(role,s.docs[id]))
+    const panel=budget(rows).map(b=>`<div class="pane"><b>${b.month}　${price(b.used)}</b><p>剩餘 ${price(b.remaining)}${b.remaining<0?' · 超支':''}</p></div>`).join('')
+    return `<section id="product" class="pane stack"><h2>${audit?'會計核對 · 已交接帳目':'跨月核准 · 批次分錄'}</h2>
+      <p>本次演練每月預算 NT$ 50,000。只計入跨月批次核准的單據，13 日後預設次月，送出前可調整。</p>
+      <div class="pair">${panel}</div>
+      ${!audit&&route==='bulk'&&ids.length?`<div class="stack">${ids.map(id=>{
+        const d=s.docs[id],original=s.origin[id]||d
+        return `<div data-review="${id}" class="pane stack"><div class="row spread"><b>${id} · v${s.selected[id]} · ${price(original.amount)}</b>
+          ${badge(d.locked?'已鎖定':d.v!==s.selected[id]?'版本變動':'可入帳',d.locked||d.v!==s.selected[id]?'bad':'ok')}</div>
+          <label class="field">${id} 核對理由 <input id="memo-${id}" data-memo="${id}" maxlength="120" value="${E(s.memos[id]||'')}" placeholder="記錄補件依據"></label>
+          <div class="actions">${btn('product-month','入帳 '+s.months[id]+' · 切換月份',id)}
+            ${btn('product-lock',d.locked?'模擬解除鎖定':'模擬他人鎖定',id)}${btn('product-diff','核對原始與最新憑證',id)}</div>
+          ${s.fail[id]?`<p role="alert">${E(s.fail[id])}</p>`:''}</div>`
+      }).join('')}<div class="actions">${btn('product-post','核准仍符合條件的單據','','primary','check')}</div></div>`:''}
+      ${rows.length?`<div class="stack">${rows.map(r=>`<div class="row spread" data-post="${r.id}">
+        <b>${r.id} · v${r.source} → v${r.v}</b> ${r.month} / ${price(r.amount)} / ${r.sent?'已交接':'待交接'}
+        ${audit?'':`<span>${E(s.memos[r.id]||'')}</span>`}</div>`).join('')}</div>
+        <div class="actions">${audit?btn('product-export','匯出月結對帳檔','','primary','downfile'):
+          rows.some(r=>!r.sent)?btn('product-send','交給會計核對','','primary'):badge('請切換稽核員，到稽核匯出核對','ok')}</div>`:
+        '<p>尚無分錄。核准後交接的資料會列在稽核匯出。</p>'}</section>`
+  }
+  function productAction(ctx,op,id){
+    const {s,role,draw,go}=ctx
+    if(op==='export'&&role==='auditor'&&ctx.route==='audit'){
+      const rows=s.postings.filter(r=>r.sent).map(({id,month,source,v,amount})=>({id,month,source,v,amount}))
+      if(rows.length)download('ledgerly-close.json',JSON.stringify({currency:'TWD',budget:budget(rows),rows}),'application/json')
+      return
+    }
+    if(!ctx.allow('reviewer'))return
+    const d=s.docs[id]
+    if(op==='send'&&['bulk','history'].includes(ctx.route)){
+      for(const r of s.postings)if(!r.sent&&access(role,s.docs[r.id]))r.sent=true
+    }
+    if(op==='post'&&ctx.route==='bulk'){
+      if(s.simulate&&s.selected['F-061'])s.docs['F-061'].locked=true
+      s.simulate=false
+      for(const key of picked(s)){
+        const q=s.docs[key],source=s.selected[key]
+        if(!review(role,q)||s.postings.some(r=>r.id===key)){s.fail[key]='已處理或權限變動';continue}
+        if(q.locked){s.fail[key]='其他人正在處理，解除後可重試';continue}
+        if(q.v!==source){s.fail[key]='需先核對新版憑證';continue}
+        const month=s.months[key]
+        if(!periods.includes(month)){s.fail[key]='請先選擇有效月份';continue}
+        q.v++;q.status='已核准';q.note=s.memos[key]||''
+        s.postings.push({id:key,v:q.v,source,month,amount:q.amount,sent:false})
+        log(s,q,'核准');choose(s,q,false)
+        if(key===s.focus)s.snapshot={...q}
+      }
+    }
+    if(s.selected[id]&&review(role,d)){
+      if(op==='lock'){d.locked=!d.locked;delete s.fail[id]}
+      if(op==='month')s.months[id]=periods[Number(s.months[id]===periods[0])]
+      if(op==='diff'){
+        s.focus=id;s.snapshot={...(s.origin[id]||d)};s.back='bulk';s.note='';s.warn=''
+        return go('compare')
+      }
+      if(op==='accept'&&ctx.route==='compare'&&s.focus===id&&!d.locked){
+        s.snapshot={...d};s.origin[id]={...d};s.selected[id]=d.v;delete s.fail[id]
+        return go('bulk')
+      }
+    }
+    draw()
+  }
   function action(ctx,op,id){
+    if(op.startsWith('product-'))return productAction(ctx,op.slice(8),id)
     const {s,allow,role,go,draw,announce}=ctx
     const d=s.docs[s.focus]
     if(readOnly.includes(op))return go(op)
@@ -309,15 +395,16 @@
     draw()
   }
   const views={inbox,expenses,detail,receipt:receiptView,bulk,compare,exceptions,history,roles,audit}
-  Weave.start({id:'admin',version:'1.0.0',name:'Ledgerly',avatar:'財',person:'財務中心',section:'費用管理',
+  Weave.start({id:'admin',version:'1.1.0',name:'Ledgerly',avatar:'財',person:'財務中心',section:'費用管理',
     logo:`<span class="ledger">${icon('layers',23)}</span>`,workspace:'<div class="company">青岑製造 <small>TW · 2026 / 12</small></div>',
     roles:{reviewer:'審核員',applicant:'申請人',auditor:'稽核員'},pages,scenarios,seed,action,submit,change,
     role:({'admin-04':'applicant','admin-05':'auditor'})[new URLSearchParams(location.search).get('task')]||'reviewer',
-    render:ctx=>views[ctx.route](ctx),
+    render:ctx=>views[ctx.route](ctx)+productPane(ctx),
     input({s,draw},el){
       if(el.id==='find'){s.term=el.value;s.page=1;draw()}
       if(el.id==='reason')s.reason=el.value
       if(el.id==='note')s.note=el.value
+      if(el.dataset.memo&&s.selected[el.dataset.memo])s.memos[el.dataset.memo]=el.value
     },
     switchRole({s,role}){
       clear(s);s.note='';s.warn='';s.pending=null;s.restore=null;s.term='';s.page=1;s.simulate=false

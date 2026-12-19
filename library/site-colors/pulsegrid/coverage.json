@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "caseId": "pulsegrid",
-  "caseVersion": "1.0.0",
-  "source": "5b7bd0a53608d4497fc0982111fc8cff05e844554ddf039dd260c7b99d96691c",
-  "bindingHash": "fc20fb54fee98fcb210d2014bd11e7d18f7afd585351032a763924351e2412b1",
+  "caseVersion": "1.1.0",
+  "source": "ef016f1058abb3ade5239ff329b10afb510479dd6b69a003d22bc654e19e5c13",
+  "bindingHash": "8c679528812a5c8716ebc31cc47cfd4ebb7cbc0e122fb59c9c245d88ecb8e79d",
   "phase": "regression",
   "priority": "start",
   "routes": [

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "caseId": "pulsegrid",
-  "caseVersion": "1.0.0",
-  "source": "5b7bd0a53608d4497fc0982111fc8cff05e844554ddf039dd260c7b99d96691c",
-  "bindingVersion": "1.0.0",
+  "caseVersion": "1.1.0",
+  "source": "ef016f1058abb3ade5239ff329b10afb510479dd6b69a003d22bc654e19e5c13",
+  "bindingVersion": "1.1.0",
   "states": [
     "start",
     "service-window",

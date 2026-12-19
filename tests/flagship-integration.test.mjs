@@ -35,9 +35,9 @@ test('Flagship references | SP-07 validates both catalogs and keeps untested ref
   assert.equal(source.flagships.items.length,2)
   assert.deepEqual(source.acceptance,[])
   const html=await readFile(join(dir,'index.html'),'utf8')
-  for(const s of ['ops.device-sample@1.0.0','ai-02 · load-failed','引用時為未測','beacon','deep-tide'])assert.ok(html.includes(s),s)
+  for(const s of ['ops.device-sample@1.1.0','ai-02 · load-failed','引用時為未測','beacon','deep-tide'])assert.ok(html.includes(s),s)
   await main(['check',dir])
-  for(const q of [{flow:'ops-03'},{state:'wrong'},{version:'1.3.0'},{pattern:'ops.forged@1.0.0'},{passed:true}]){
+  for(const q of [{flow:'ops-03'},{state:'wrong'},{version:'1.3.0'},{version:'1.0.0',pattern:'ops.device-sample@1.0.0'},{pattern:'ops.forged@1.0.0'},{passed:true}]){
     const bad=structuredClone(source)
     Object.assign(bad.flagships.items[0],q)
     await assert.rejects(resolveContext(bad))

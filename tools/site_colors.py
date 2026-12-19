@@ -10,6 +10,22 @@ BASE = ROOT / 'benchmarks/fixtures/site-colors.json'
 SELECTOR = re.compile(r"""[a-zA-Z0-9\.#_\-: ,\[\]\(\)="'~\*\+\^$>]+""")
 
 
+def current_inventory():
+    """Keep the F0 routes immutable and check the three replacement receipts before use."""
+    items = json.loads(BASE.read_bytes())['inventory']
+    revisions = json.loads((ROOT / 'benchmarks/colors/layout-revisions.json').read_bytes())
+    check(set(revisions) == {'daymark', 'gatehouse', 'pulsegrid'}, 'Unknown layout revisions')
+    for item in items:
+        key = item['id']
+        if key in revisions:
+            raw = (ROOT / 'library/cases' / key / 'approval.json').read_bytes()
+            proof = json.loads(raw)['evidence']
+            version = dict(source=proof['source'], version=proof['version'], approval=sha(raw))
+            check(proof['id'] == key and version == revisions[key], f'Stale layout revision {key}')
+            item.update(version)
+    return items
+
+
 def checked_scope(binding, profile, inventory, roles):
     key = binding['caseId']
     fields = {'schemaVersion', 'caseId', 'caseVersion', 'source', 'phase', 'priority', 'routes', 'states',

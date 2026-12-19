@@ -1,0 +1,17 @@
+{
+  "daymark": {
+    "version": "1.1.0",
+    "source": "db6af031188b6b3052aebd0870dce692e2f0691c99ef8026377ac2e008308658",
+    "approval": "d9885231fd01ae1a382d0ac54c956943d85968c392bafc41782cc0197e77c2b3"
+  },
+  "gatehouse": {
+    "version": "1.1.0",
+    "source": "ffda364d5d49d3a286a2e89c9a927ec624bfad0870f01b08fc1876ff1a0cf157",
+    "approval": "74da962871028763fcb867eda4e81f8d64985cec53a3a2ce1eb566b631741f41"
+  },
+  "pulsegrid": {
+    "version": "1.1.0",
+    "source": "ef016f1058abb3ade5239ff329b10afb510479dd6b69a003d22bc654e19e5c13",
+    "approval": "c05e967cf308e444a2fc951171ab4db83b0832e741905761087c1d8f0acd3c83"
+  }
+}

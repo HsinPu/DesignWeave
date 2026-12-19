@@ -1,4 +1,5 @@
 // Developer-only renderer. The caller supplies validated, trusted original examples.
+import { compactCapture } from './capture-png.mjs'
 import { chromium } from 'playwright'
 import { createHash } from 'node:crypto'
 import { readFile, mkdir, writeFile } from 'node:fs/promises'
@@ -81,7 +82,8 @@ async function exercise(example, test, assets, shots, [width,height], capture) {
       })
       // Modal evidence shows the real viewport. The rest of the site belongs in the full start shot.
       const fullPage=!(await page.locator('dialog[open]').count())
-      const data=await page.screenshot({animations:'disabled',caret:'hide',fullPage,timeout:12000})
+      const raw=await page.screenshot({animations:'disabled',caret:'hide',fullPage,timeout:12000})
+      const data=input.sites?compactCapture(raw):raw
       const dir=join(input.folder,'previews',example.id)
       await mkdir(join(dir,state.id),{recursive:true})
       await writeFile(join(dir,name),data,{flag:'wx'})

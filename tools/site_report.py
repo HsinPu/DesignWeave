@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 from release import check, sha
+from site_colors import current_inventory
 
 ROOT = Path(__file__).resolve().parents[1]
 GUIDE = ROOT / "docs/planning/site-colors/coverage.html"
@@ -17,7 +18,7 @@ def load(name):
 
 def render():
     report = load("benchmarks/results/site-colors.json")
-    inventory = load("benchmarks/fixtures/site-colors.json")["inventory"]
+    inventory = current_inventory()
     proof = load("skills/designweave/assets/color-evidence.json")
     details = {row["id"]: row for row in report["detail"]}
     check(report["digest"] == proof["digest"] and

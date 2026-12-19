@@ -9,10 +9,10 @@
   const wrap=(html,label='')=>`<div class="stack tight">${label?`<small>${label}</small>`:''}${html}</div>`
   const clip=['雨夜公車','街口','一封信','回到海邊']
   const levels=[66,76,80,92]
-  const grade=(s,i)=>`--grade:brightness(${s['ex'+i]}%) saturate(${s['sat'+i]}%)`
+  const grade=(s,i)=>`--grade:brightness(${s['ex'+i]}%) contrast(${s['contrast'+i]}%) saturate(${s['sat'+i]}%) hue-rotate(${s['hue'+i]}deg)`
   const peak=(s,i)=>round(levels[i]*s['ex'+i]/100)
   const match=s=>`<div class="two keep match">
-    ${wrap(plate(s.ref),'參考原片 · '+clip[s.ref])}
+    ${wrap(plate(s.ref,'',grade(s,s.ref)),'參考鏡 · '+clip[s.ref])}
     ${wrap(plate(s.shot,'',grade(s,s.shot)),'目標 · '+clip[s.shot])}</div>`
   const curve=s=>{
     const wave=[18,29,36,31,38,48,44,35,49,54,63,60,54,48,67,70,82,85,74,64,63,74,83,86,75,70,66,70,85,91,100,96,76,68,60,41,39,40,26,24]
@@ -22,6 +22,7 @@
   }
   const gradeRows=s=>clip.map((name,i)=>[name,s['ex'+i]+'% / '+s['sat'+i]+'%'])
   registry.chroma={
+    clip,grade,plate,
     dark:true,icon:'eye',kicker:'CHROMA　 /　 SHORT FILM 07',steps:['雙鏡比對','檢查全片','調色紀錄'],
     initial:{shot:1,ref:0,ex0:100,ex1:110,ex2:100,ex3:100,sat0:100,sat1:85,sat2:100,sat3:100,space:0},
     cta:'檢查全片',commit:'保存調色表',
@@ -30,9 +31,9 @@
       return split(panel('監看窗',live(match(s))+
         `<div class="filmstrip">${clip.map((name,j)=>choice('shot',j,i,
           plate(j,'',grade(s,j))+`<span>${pad(j+1)}　${name}</span>`,'shot')).join('')}</div>`,
-        pill('參考原片 / 調整後'))+
+        pill('參考鏡 / 調整後'))+
         panel('亮度監看',live(curve(s)),'<small>模擬亮度 · 上限 100%</small>'),
-        panel(clip[i],select(s,'ref','參考鏡頭',clip)+range(s,'ex'+i,'亮度',60,155,'%')+
+        panel(clip[i],select(s,'ref','參考鏡頭',clip)+range(s,'ex'+i,'亮度',50,180,'%')+
           range(s,'sat'+i,'飽和度',0,180,'%')+live(facts(['原片峰值',levels[i]+'%'],['調整後峰值',peak(s,i)+'%','',peak(s,i)>100?'bad':'ok']))+
           `<div class="wheels">${['陰影','中間調','高光'].map((k,n)=>action('preset:'+n,`<i></i>${k}`)).join('')}</div>
           <small>選擇亮度預設後，仍可逐鏡微調。</small>`+action('neutral',icon('reset')+' 還原此鏡')))
@@ -57,15 +58,16 @@
   const count=txt=>[...txt.replace(/\s/g,'')].length
   const subs=s=>chinese.map((_,i)=>{
     const zh=s['zh'+i].trim(),en=s['en'+i].trim(),duration=s['duration'+i]
-    return {zh,en,duration,start:i*4,end:i*4+duration,zc:round(count(zh)/duration),ec:round(count(en)/duration)}
+    return {zh,en,duration,start:s['start'+i],end:s['start'+i]+duration,zc:round(count(zh)/duration),ec:round(count(en)/duration)}
   })
   const subFrame=s=>{
     const {zh,en}=subs(s)[s.cue]
-    return plate(s.cue,`<span class="subtitles"><b>${esc(zh)}</b>${s.lang?'':`<span>${esc(en)}</span>`}</span>`)
+    return plate(s.cue,`<span class="subtitles">${s.lang===2?'':`<b>${esc(zh)}</b>`}${s.lang===1?'':`<span>${esc(en)}</span>`}</span>`)
   }
   const vttTime=sec=>'00:'+stamp(sec)+'.'+String(Math.round((sec%1)*1000)).padStart(3,'0')
   const cueText=v=>v.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
   registry.subtext={
+    vttTime,cueText,count,subs,plate,
     icon:'file',kicker:'SUBTEXT　/　GLASSWORKS · 00:16',steps:['逐句校訂','匯出設定','校訂紀錄'],cta:'檢查字幕',commit:'產生字幕',format:'WebVTT',
     initial:{cue:0,lang:0,...Object.fromEntries(chinese.flatMap((v,i)=>[['zh'+i,v],['en'+i,english[i]],['duration'+i,4]]))},
     draw(s){
@@ -73,7 +75,7 @@
       return split(panel('工房的午後',live(subFrame(s))+
         `<div class="stack tight">${subs(s).map(({start,zh},j)=>choice('cue',j,i,
           `<span class="mono">${stamp(start)}</span><b data-live>${esc(zh)}</b>${icon('next',15)}`,'cue-line')).join('')}</div>`,
-        seg(s,'lang',['中英','中文'],'字幕顯示')),
+        seg(s,'lang',['中英','中文','EN'],'字幕顯示')),
         panel('第 '+(i+1)+' 句',input(s,'zh'+i,'繁體中文',45)+input(s,'en'+i,'英文',100)+
           range(s,'duration'+i,'顯示秒數',1,4,' 秒',.5)+
           live(facts(['中文字 / 秒',c.zc,'上限 6',c.zc>6?'bad':'ok'],['英文字 / 秒',c.ec,'上限 16',c.ec>16?'bad':'ok'])+
@@ -112,12 +114,13 @@
     return s.order.filter(i=>s.keep.includes(i)).map(i=>{
       const [who,length,text,name]=speech[i]
       start+=length
-      return {source:i+1,who,name,text,start:start-length,end:start,length}
+      return {source:i+1,who,name:s.titles[i]||name,text,start:start-length,end:start,length}
     })
   }
   const showLength=s=>sum(cuts(s).map(c=>c.length))
   const tape=s=>`<div class="tape">${cuts(s).map(v=>`<span style="flex:${v.length}">${pad(v.source)}</span>`).join('')}</div>`
   registry.aircut={
+    cuts,stamp,
     icon:'pulse',kicker:'MARKET RADIO   /   EPISODE 12',steps:['聲音剪輯','節目順序','剪輯紀錄'],cta:'核對播出長度',commit:'保存剪輯表',
     initial:{order:[0,1,2,3,4,5],keep:[0,2,3,5],budget:110,notes:true},
     draw(s){
@@ -128,7 +131,7 @@
       }).join(''),'<small>逐字稿 · 原始順序</small>'),
       panel('節目串接',tape(s)+facts(['已選',stamp(showLength(s))],['可用',stamp(s.budget),'',showLength(s)>s.budget?'bad':'ok'])+
         seg(s,'budget',[[95,'1:35'],[110,'1:50'],[130,'2:10']],'節目長度')+
-        cuts(s).map((v,j)=>`<div class="row"><b>${stamp(v.start)}　${v.name}</b>${arrow('reorder',j,s.keep.length)}</div>`).join('')))
+        cuts(s).map((v,j)=>`<div class="row"><b>${stamp(v.start)}　${esc(v.name)}</b>${arrow('reorder',j,s.keep.length)}</div>`).join('')))
     },
     click(s,cmd,[a,d]){
       if(cmd==='keep')s.keep=toggle(s.keep,+a)
@@ -204,21 +207,23 @@
 
   const jobs=[['Knot / 結',[[5,7],[18,21],[45,50]]],['Plush / 絨',[[14,22],[35,42]]],['Mint / 晶',[[32,48]]],['Fold / 摺',[[1,4],[17,20],[58,60]]]]
   const machines=[['Studio 02',7],['Lab 08',0],['North 12',4]]
-  const gaps=s=>jobs[s.job][1].filter((_,i)=>s.chunks.includes(i))
+  const batchRanges=s=>s.ranges||jobs[s.job][1]
+  const gaps=s=>batchRanges(s).filter((_,i)=>s.chunks.includes(i))
   const frames=s=>sum(gaps(s).map(([lo,hi])=>hi-lo+1))
-  const missing=s=>jobs[s.job][1].flatMap(([lo,hi])=>Array.from({length:hi-lo+1},(_,i)=>lo+i))
-  const tiles=s=>`<div class="tiles">${Array.from({length:60},(_,i)=>{
+  const missing=s=>batchRanges(s).flatMap(([lo,hi])=>Array.from({length:hi-lo+1},(_,i)=>lo+i))
+  const tiles=s=>`<div class="tiles">${Array.from({length:s.total},(_,i)=>{
     const v=i+1,pending=missing(s).includes(v),picked=gaps(s).some(([lo,hi])=>lo<=v&&hi>=v)
     return `<span class="${picked?'selected':pending?'pending':''}">${pad(v)}</span>`
   }).join('')}</div>`
   registry.renderbay={
+    jobs,machines,dispatch,missing,stamp,
     icon:'layers',kicker:'RENDERBAY　/　BATCH 08',steps:['檢查缺格','派送摘要','補算紀錄'],cta:'整理補算工作',commit:'加入補算佇列',
     initial:{job:0,chunks:[0,1,2],worker:0,order:0},
     draw(s){
       return split(panel('作品 · '+jobs[s.job][0],
         `<div class="filmstrip">${jobs.map(([name],i)=>choice('job',i,s.job,plate(i)+name,'shot')).join('')}</div>`+
-        tiles(s)+'<small>灰底為已完成，外框標記缺格，實心為本次要補算的影格。</small>',pill((60-missing(s).length)+' / 60 已完成')),
-      panel('缺格範圍',jobs[s.job][1].map(([lo,hi],i)=>action('chunk:'+i,
+        tiles(s)+'<small>灰底為已完成，外框標記缺格，實心為本次要補算的影格。</small>',pill((s.total-missing(s).length)+' / '+s.total+' 已完成')),
+      panel('缺格範圍',batchRanges(s).map(([lo,hi],i)=>action('chunk:'+i,
         `<b>F${pad(lo)} — F${pad(hi)}</b><span>${hi-lo+1} 格</span>`,'light-scene',`aria-pressed="${s.chunks.includes(i)}"`)).join('')+
         select(s,'worker','渲染節點',machines.map(([name,sec])=>name+' · '+(sec?sec+' 秒 / 格':'離線')))+
         facts(['已選',frames(s)+' 格'],['預估時間',machines[s.worker][1]?stamp(frames(s)*machines[s.worker][1]):'—'])))
@@ -288,14 +293,15 @@
   }
   const scheduleProof=s=>line(schedule(s).map(v=>[v.title,clock(v.start)+' – '+clock(v.end)+' · '+v.location]))
   registry.takebook={
-    icon:'file',kicker:'SHOT BOOK　/　雨天月台　SC. 04',steps:['今日鏡序','通告預覽','拍攝紀錄'],
+    schedule,
+    icon:'file',kicker:'SHOT BOOK　/　雨天月台　SC. 01',steps:['今日鏡序','通告預覽','拍攝紀錄'],
     cta:'檢查日照',initial:{order:[0,1,2,3],hour:15,minute:30,meet:0},commit:'建立通告',
     draw(s){
       const slots=schedule(s),end=slots.at(-1).end
       return split(`<div class="story-grid">${s.order.map((idx,i)=>{
         const shot=slots[i]
-        return `<section class="story stack tight"><div class="row"><b>SHOT　${pad(idx+1)}</b>${arrow('swap-shot',i,4)}</div>
-          ${plate(idx)}<div class="row"><h2>${shot.title}</h2><small>${shot.size} · ${shot.location}</small></div>
+        return `<section class="story stack tight"><div class="row"><b>SHOT　${esc(s.story[idx]?'01'+'ABCD'[idx]:pad(idx+1))}</b>${arrow('swap-shot',i,4)}</div>
+          ${plate(idx)}<div class="row"><h2>${shot.title}</h2><small>${esc(s.story[idx].scale)} · ${shot.location}</small></div>
           <p>${clock(shot.start)} – ${clock(shot.end)}　${shot.change?'含轉場前置 10 分鐘':'原地開拍'}</p></section>`
       }).join('')}</div>`,
       panel('拍攝時程',`<div class="two keep">${select(s,'hour','開拍時間',[[14,'14 時'],[15,'15 時'],[16,'16 時'],[17,'17 時']])+
@@ -327,10 +333,11 @@
   function mix(s){
     const key=JSON.stringify(s)
     if(cached?.key===key)return cached
+    const buffers=registry.mixroom.channels(s),length=buffers[0].length
     const channels=[new Float32Array(length),new Float32Array(length)]
     const peaks=[0,0]
     for(const ch of [0,1]){
-      for(const [i,seed] of seeds.entries()){
+      for(const [i,seed] of buffers.entries()){
         if(s['mute'+i])continue
         const level=s['gain'+i]/100 * (1+(ch?1:-1)*s['pan'+i]/100)/2 * s.master/100
         for(let f=0;f<length;f++)channels[ch][f]+=seed[f]*level
@@ -355,7 +362,7 @@
   }
   const peakDb=peak=>peak?round(20*Math.log10(peak))+' dBFS':'靜音'
   function wav(s){
-    const {channels}=mix(s)
+    const {channels}=mix(s),length=channels[0].length,rate=registry.mixroom.sampleRate(s)
     const bytes=new ArrayBuffer(44+length*4),out=new DataView(bytes)
     const tag=(i,text)=>[...text].forEach((c,j)=>out.setUint8(i+j,c.charCodeAt(0)))
     tag(0,'RIFF');out.setUint32(4,bytes.byteLength-8,true);tag(8,'WAVEfmt ')
@@ -377,7 +384,8 @@
   window.addEventListener('hashchange',stop)
   const meterPair=s=>facts(...mix(s).peaks.map((v,i)=>[i?'右峰值':'左峰值',peakDb(v),'',v>=1?'bad':'ok']))
   registry.mixroom={
-    dark:true,icon:'pulse',kicker:'MIXROOM　/　STEREO 　96 BPM',steps:['混音台','輸出檢查','音檔紀錄'],
+    produce:mix,seeds,stopPreview:stop,
+    dark:true,icon:'pulse',kicker:'MIXROOM　/　STEREO 　4 BEATS',steps:['混音台','輸出檢查','音檔紀錄'],
     initial:{gain0:53,gain1:42,gain2:34,gain3:48,pan0:0,pan1:-15,pan2:-42,pan3:52,
       mute0:false,mute1:false,mute2:false,mute3:false,master:85},
     cta:'檢查峰值',commit:'產生立體聲',format:'WAV',
@@ -388,7 +396,7 @@
         ${range(s,'gain'+i,'音軌增益',0,150,'%')}
         ${tick(s,'mute'+i,'靜音')}</section>`).join('')}</div>`+
         panel('混音訊號',live(wave(s)),'<small>實際取樣 · 4 拍</small>'),
-        panel('主輸出',live(meterPair(s))+range(s,'master','總增益',10,180,'%')+
+        panel('主輸出',live(meterPair(s))+range(s,'master','總增益',s.take?0:10,180,'%')+
           action('listen',icon('play')+' 試聽 4 拍')+action('silence','停止試聽')+
           '<p class="hint">向左為負，向右為正。峰值須低於 0 dBFS。試聽音量為輸出的 20%。</p>',pill('L / R')))
     },

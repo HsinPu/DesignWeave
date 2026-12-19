@@ -22,6 +22,12 @@ assert.ok(sites.length&&only.every(s=>sites.some(row=>[row.stage,row.id].include
 assert.deepEqual(sites.filter(row=>!tests[row.id]).map(row=>row.id),[],'missing journeys')
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex')
 const metadata={format:1,started:new Date().toISOString(),version,source:hash(await readFile(join(root,'examples/site.js'))),runs:[]}
+// The five workspaces have their own runtime and retain per-scene state.
+const workspaceFiles=[...sites.filter(s=>s.entry.startsWith('library/flagships/')).flatMap(({id})=>
+  ['index.html','site.css','app.js'].map(f=>'library/flagships/'+id+'/site/'+f))]
+if(workspaceFiles.length)workspaceFiles.push(...['workspace.js','workspace.css','icons.js','palettes.js'].map(f=>'library/flagships/shared/'+f))
+metadata.workspaces={}
+for(const f of workspaceFiles)metadata.workspaces[f]=hash(await readFile(join(root,f)))
 await mkdir(out)
 const browser=await chromium.launch({args:['--mute-audio']})
 const clean=s=>String(s).trim().replace(/\s+/g,' ')
@@ -40,7 +46,8 @@ async function replay(row,width,mode){
   const visit=async key=>{
     record('visit',key)
     await p.evaluate(key=>{location.hash=key},key)
-    if(key.startsWith('workbench'))await loc('main').waitFor()
+    if(row.entry.startsWith('library/flagships/'))await loc('body[data-view="'+key+'"]').waitFor()
+    else if(key.startsWith('workbench'))await loc('main').waitFor()
     else await loc('[data-page="'+key+'"]').waitFor()
   }
   const wait=async target=>loc(target).waitFor()
@@ -107,11 +114,12 @@ async function replay(row,width,mode){
     const bytes=await p.screenshot({path:join(out,file),animations:'disabled'})
     run.images.push({file,hash:hash(bytes)})
   }
-  async function download(target){
+  async function download(target,binary=false){
     const [file]=await Promise.all([p.waitForEvent('download'),click(target)])
     const bytes=await readFile(await file.path())
     assert.ok(bytes.length)
     run.files.push({name:file.suggestedFilename(),hash:hash(bytes),bytes:bytes.length})
+    if(binary)return bytes
     return bytes.toString('utf8').replace(/^\ufeff/,'')
   }
   const native=async()=>{
@@ -146,4 +154,5 @@ try{
   }
 }finally{await browser.close()}
 console.log({sites:sites.length,journeys:metadata.runs.length,controls:metadata.runs.filter(r=>r.control).length,failures:errors.length})
+for(const [f,sha] of Object.entries(metadata.workspaces))assert.equal(hash(await readFile(join(root,f))),sha,f)
 if(errors.length)process.exitCode=1

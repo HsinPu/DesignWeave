@@ -251,7 +251,115 @@
     s.now+=n
     s.point=s.now
   }
+  // Pin the sampled window and card, then carry the same evidence into maintenance.
+  function incidentRow(s,e,at){
+    const service=room(e.host)==='R2'?'南港轉碼池':'影像索引'
+    return {event:e.id,host:e.host,card:e.card,at,service,
+      points:[at-10,at-5,at].map(m=>({at:m,v:sample(s,e.host,e.card,m)})),
+      ticket:null,conflict:'',attempts:[],result:null}
+  }
+  function maintenanceState(s,r){
+    if(r.result)return '服務已恢復 · '+r.result.success+'/20'
+    if(r.ticket){
+      const active=s.maintenance.find(m=>m.id===r.ticket)
+      if(!active)return '排程已取消'
+      if(r.attempts.some(v=>v.ticket===r.ticket))return '探測 0/20 · 回報中斷，恢復回報後重試'
+      return r.ticket+' · '+time(active.start)+'–'+time(active.end)+' · 待複查'
+    }
+    return r.conflict?'與 '+r.conflict+' 衝突，未套用':'服務降載'
+  }
+  function productPane({s,route,role}){
+    const incident=s.incident
+    if(route==='timeline'){
+      const e=s.events.find(q=>q.id===s.event)
+      return `<article id="product" class="pane stack"><h2>同窗調查　／　${e.host} · G${e.card}</h2>
+        <p>連結另一台異常主機，固定同一組三個取樣點。確認告警只代表已讀。</p>
+        <div class="actions">${btn('product-inspect','在 GPU 比較定位這張卡',e.id,'primary')}</div></article>`
+    }
+    if(route==='compare'){
+      const hostId=cards(s.host)?s.host:'H-07'
+      return `<section class="pane stack" id="product"><h2>鎖定故障窗 · ${time(s.point-10)}–${time(s.point)}</h2>
+        <div class="actions">${s.events.filter(e=>e.host===hostId).map(e=>btn('product-pin','追蹤 '+e.id+' · G'+e.card,e.id)).join('')||'此主機沒有待查事件'}</div>
+        ${incident?'<a href="#maintenance">回到已固定的兩台主機</a>':''}</section>`
+    }
+    if(!incident||!['maintenance','log','host','history','events'].includes(route))return ''
+    const done=incident.rows.every(v=>v.result)
+    return `<section id="product" class="pane stack">
+      <div class="pane-title"><h2>${incident.id}　／　${time(incident.at-10)}–${time(incident.at)} · 服務影響</h2>
+        ${badge(done?'服務複查完成':'逐機處理',done?'ok':'warn')}</div>
+      <div class="grid">${incident.rows.map(r=>{
+        const ack=s.events.find(e=>e.id===r.event).ack
+        const last=r.points.at(-1)
+        const late=last.v==null?incident.late[r.event]:null
+        return `<article class="pane stack" data-trace="${r.event}"><div><b>${r.host} / G${r.card} · ${r.event}</b>
+        <p>${r.service} · ${ack?'已確認':'未確認'}　／　${temp(s,r.host,r.card)} °C</p></div>
+        <div>${r.points.map(v=>`<div class="row spread"><span>${time(v.at)}</span><strong>${mem(v.v)}</strong></div>`).join('')}</div>
+        ${last.v==null?`<p>原取樣未知，未當作 0。${late?'另收到延遲回報 · '+mem(late.value)+'，未改寫原樣本。':''}</p>`:''}
+        <strong>${maintenanceState(s,r)}</strong>
+        <div class="actions">${btn('product-card','查原取樣',r.event)}
+          ${last.v==null&&!late&&role!=='viewer'?btn('product-late','模擬補送',r.event):''}
+          ${!r.result&&r.ticket&&incident.handoff&&role!=='viewer'?btn('product-probe','排程結束後模擬複查',r.event):''}</div>
+        </article>`
+      }).join('')}</div>
+      <p>複查會推進模擬時間並執行 20 次服務探測，回報中斷時請先到指標歷史恢復回報。服務恢復和硬體溫度分開判讀。</p>
+      <div class="actions">${route==='maintenance'&&role==='admin'&&!done?btn('product-schedule','依上方時段安排未完成主機','','primary'):''}
+        ${role!=='viewer'&&!incident.handoff?btn('product-handoff','轉入交班'):''}
+        ${route!=='maintenance'?'<a class="btn" href="#maintenance">維護排程</a>':''}
+        <a class="btn" href="#log">交班紀錄</a>${btn('product-export','匯出追蹤紀錄')}</div></section>`
+  }
+  function productAction(ctx,op,id){
+    const {s,go,role,draw,announce}=ctx
+    const e=s.events.find(q=>q.id===id),c=s.incident
+    if(op==='inspect'&&e){s.host=e.host;s.point=Math.floor(e.min/5)*5;s.event=id;return go('compare')}
+    if(op==='pin'&&e){
+      if(c&&!c.rows.every(v=>v.result))return go('maintenance')
+      const other=s.events.find(q=>q.host!==e.host)
+      s.host=e.host;s.event=e.id
+      s.incident={id:'NG-'+e.id+'-'+s.point,at:s.point,handoff:false,late:{},rows:[e,other].map(v=>incidentRow(s,v,s.point))}
+      return go('maintenance')
+    }
+    if(!c)return
+    const r=c.rows.find(v=>v.event===id)
+    if(op==='card'&&r){s.host=r.host;s.point=c.at;s.event=r.event;s.window=s.now-c.at>60?1440:60;return go('compare')}
+    if(op==='export')return Weave.download(c.id+'.json',JSON.stringify({...c,demo:true,asOf:s.now}), 'application/json')
+    if(role==='viewer')return announce('觀察員僅供檢視','bad')
+    if(op==='schedule'&&ctx.allow('admin')){
+      const a=minutes(s.start),b=minutes(s.end)
+      if(!(a>=s.now&&a<b&&b<1440))return announce('請選當天有效的未來時段','bad')
+      for(const row of c.rows){
+        if(row.result||s.maintenance.some(m=>m.id===row.ticket))continue
+        const conflict=s.maintenance.find(m=>m.host===row.host&&m.start<b&&a<m.end)
+        row.conflict=conflict?.id||''
+        row.ticket=null
+        if(conflict)continue
+        row.ticket='M-'+s.next++
+        s.maintenance.push({id:row.ticket,host:row.host,start:a,end:b})
+        addLog(ctx,c.id+' · '+row.ticket+' · '+row.host+' / G'+row.card+' · '+time(a)+'–'+time(b))
+      }
+    }
+    if(op==='handoff'&&!c.handoff){
+      c.handoff=true
+      addLog(ctx,c.id+' · '+c.rows.map(row=>row.host+' / G'+row.card+' · '+maintenanceState(s,row)).join('，'))
+      return go('log')
+    }
+    if(op==='late'&&r&&!c.late[id]&&r.points.at(-1).v==null){
+      c.late[id]={received:s.now,source:c.at,value:8.4}
+      addLog(ctx,c.id+' · 補送 '+id+' · '+time(c.at)+'，保留原取樣')
+    }
+    if(op==='probe'&&r&&c.handoff&&!r.result){
+      const item=s.maintenance.find(m=>m.id===r.ticket&&m.host===r.host)
+      if(!item)return announce('原排程已取消，請重新安排。','bad')
+      tick(s,Math.max(0,item.end-s.now))
+      const success=s.paused[r.host]==null?20:0
+      const attempt={ticket:r.ticket,at:s.now,success}
+      r.attempts.push(attempt)
+      if(success)r.result=attempt
+      addLog(ctx,c.id+' · '+r.service+' · '+r.host+' / G'+r.card+' · '+success+'/20，溫度未解除')
+    }
+    draw()
+  }
   function action(ctx,op,id){
+    if(op.startsWith('product-'))return productAction(ctx,op.slice(8),id)
     const {s,go,draw,announce}=ctx
     if(op==='host'&&ids.includes(id)){
       s.host=id
@@ -332,11 +440,11 @@
     }
   }
   Weave.start({
-    id:'ops',name:'Northgrid',person:'林筱安',avatar:'林',section:'基礎設施',version:'1.0.0',logo,
+    id:'ops',name:'Northgrid',person:'林筱安',avatar:'林',section:'基礎設施',version:'1.1.0',logo,
     workspace:`<a class="tenant" href="#zones"><span>TW</span>台灣製作中心${icon('down',14)}</a>`,
     role:new URLSearchParams(location.search).get('task')==='ops-05'?'admin':'duty',
     roles:{duty:'值班員',viewer:'觀察員',admin:'管理員'},theme:'dark',pages:views,scenarios,seed,action,submit,
-    render:ctx=>pageFns[ctx.route](ctx),
+    render:ctx=>pageFns[ctx.route](ctx)+productPane(ctx),
     input({s,draw},el){
       if(el.id==='search'){s.term=el.value;s.page=0;draw()}
       if(el.id==='begin')s.start=el.value

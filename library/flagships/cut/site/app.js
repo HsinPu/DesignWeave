@@ -46,7 +46,7 @@
     return {model,project:0,archive:{},focus:start?'V1-01':'V1-02',track:'V1',playhead:start?110:scene==='cut-04'?150:125,
       media:scene?'M-08':'M-03',sourceFrame:scene?300:84,inside:300,outside:400,place:100,placement:'V1',
       snap:true,trim:200,zoom:1.5,ratio:50,mode:'program',past:[],future:[],serial:160,subtitle:{...model.captions[11]},
-      notice:'',notes:[],batch:[],nextJob:1,term:'',fail:true}
+      linkError:'',take:'M-24',against:'',notice:'',notes:[],batch:[],nextJob:1,term:'',fail:true}
   }
   const editor=role=>role==='editor'
   const canCaption=role=>role==='captioner'||editor(role)
@@ -432,7 +432,84 @@
     if(!asset(id))return
     s.media=id;s.sourceFrame=s.inside=0;s.outside=100;s.notice=''
   }
+  // The recovery bin contains four synthetic takes with identical display names.
+  // A matching reel, rate and frame count are required before replacing proxy references.
+  const reels=[
+    {id:'M-24',slate:'B07',rate:30},{id:'M-09',slate:'B07',rate:25},
+    {id:'M-32',slate:'A10',rate:25},{id:'M-16',slate:'B07',rate:25}
+  ]
+  const refs=s=>s.model.clips.filter(c=>c.m==='M-08'||c.proxy==='M-08')
+  const baseline=s=>s.batch.find(j=>j.id===s.against)?.data||s.batch[0]?.data||s.past[0]?.model||s.model
+  const selectedFrame=m=>f=>m.clips.find(c=>c.track==='V1'&&contains(c,f))
+  const frameLabel=(m,f)=>{
+    const c=selectedFrame(m)(f),caption=m.captions.find(v=>contains(v,f))
+    return (c?c.id+' · '+c.m+' 第 '+from(c,f)+' 幀':'空段')+' / '+(caption?.id||'無字幕')
+  }
+  function productPane({s,role,route}){
+    const targets=refs(s)
+    const count=targets.filter(c=>c.proxy).length
+    const locked=targets.filter(c=>s.model.locked.includes(c.track))
+    const editableCount=targets.length-count-locked.length
+    if(route==='source'&&s.media==='M-08'||route==='media'){
+      return `<section class="pane stack" id="product"><h2>代理重連　／　M-08 · 夏日潮聲</h2>
+        <p>場記 B07 · 25 fps · 900 幀。重連只替換可編輯軌的來源，剪接點和來源偏移不變。</p>
+        <div class="row">${badge('已重連 '+count,'ok')}${badge('待重連 '+editableCount)}
+        ${badge('鎖軌保留 '+locked.length,'warn')}</div>
+        ${locked.length?`<small>保留代理　${locked.map(c=>c.id).join('、')}</small>`:''}
+        ${editor(role)&&editableCount?`<div class="actions">${select('match-media',reels.map(r=>[r.id,asset(r.id).name+' '+r.slate+' / '+r.rate+' fps / '+asset(r.id).duration+' 幀']),s.take||'M-24','替換素材')}
+          ${btn('product-link','檢查來源並重連','','primary')}</div>`:''}
+        ${s.linkError?`<p class="strip-note warn" role="alert">${E(s.linkError)}</p>`:''}
+        <div class="actions">${targets.map(c=>btn('product-locate',c.id+' · '+c.m,c.id,'mini')).join('')}</div>
+        <a href="#versions">逐幀比對版本</a></section>`
+    }
+    if(route==='captions'){
+      const d=s.model.captions.find(c=>c.id===s.subtitle.id)
+      return `<section class="pane stack" id="product"><h2>邊界檢查　／　${d.id}</h2>
+        <p>已儲存 ${span(d)}。最後一幀 ${tc(d.end-1)}，下一幀 ${tc(d.end)}。</p>
+        <div class="actions">${btn('product-at','最後一幀',d.end-1)}${btn('product-at','下一幀',d.end)}
+        <a href="#mixer">到混音台試聽</a></div></section>`
+    }
+    if(!['versions','output'].includes(route))return ''
+    const old=baseline(s),now=s.model,f=s.playhead
+    const changes=now.clips.filter(c=>old.clips.find(v=>v.id===c.id)?.m!==c.m)
+    const subs=now.captions.filter(c=>JSON.stringify(old.captions.find(v=>v.id===c.id))!==JSON.stringify(c))
+    const view=(m,n)=>`<div class="stack"><b>${n} · v${m.revision} · A2 ${m.mix.A2.mute?'靜音':m.mix.A2.db+' dB'}</b>
+      <canvas id="check-${n}" width="480" height="270" style="width:100%;max-width:100%" aria-label="${n} 第 ${f} 幀"></canvas>
+      <small data-reference="${n}">${frameLabel(m,f)}</small></div>`
+    return `<section class="pane stack" id="product"><div class="row spread"><h2>版本比對 · ${tc(f)}</h2>
+      ${s.batch.length?select('compare-job',s.batch.map(j=>[j.id,j.id+' · v'+j.data.revision]),s.against||s.batch[0].id,'基準快照'):badge('最早可回讀版本')}</div>
+      <div class="pair">${view(old,'基準')}${view(now,'目前')}</div>
+      <div class="actions">${btn('product-at','上一幀',clamp(f-1,0,duration-1))}${btn('product-at','下一幀',clamp(f+1,0,duration-1))}
+        ${btn('product-source','開啟 M-08 素材重連')}<a href="#captions">字幕編輯</a></div>
+      <div class="actions">來源變更或新增 ${changes.length} 段　${changes.map(c=>btn('product-at',c.id,c.start,'mini')).join('')}</div>
+      <div class="actions">字幕變更 ${subs.length} 段　${subs.map(d=>btn('product-at',d.id+' '+span(d),d.end,'mini')).join('')}</div>
+      <p>已重連 ${count} 段 · 鎖軌保留 ${locked.length} 段。比較最近選取的快照與工作中版本。</p></section>`
+  }
+  function productAction(ctx,op,id){
+    const {s,role,go,draw}=ctx
+    if(op==='source'){chooseMedium(s,'M-08');return go('source')}
+    if(op==='locate'){
+      const c=refs(s).find(v=>v.id===id)
+      if(!c)return
+      focus(s,c);s.playhead=c.start;return go('inspector')
+    }
+    if(op==='at'&&integer(+id)&&+id<duration)s.playhead=+id
+    if(op==='link'&&editor(role)&&$('#match-media')){
+      const r=reels.find(v=>v.id===$('#match-media').value)
+      if(!r)return
+      s.take=r.id
+      const m=asset(r.id),original=asset('M-08')
+      s.linkError=r.rate!==fps?'幀率不同，請選 25 fps':m.duration!==original.duration?'總幀數不同，請選 900 幀':
+        r.slate!=='B07'||m.name!==original.name?'場記不符，需使用 B07':''
+      const changes=refs(s).filter(c=>c.m===original.id&&editable(ctx,c.track)).map(c=>c.id)
+      if(!s.linkError&&changes.length)edit(ctx,'重連 M-08 → '+r.id+' · '+changes.length+' 段',model=>{
+        for(const c of model.clips)if(changes.includes(c.id)){c.proxy=c.m;c.m=r.id}
+      })
+    }
+    draw()
+  }
   function action(ctx,op,id){
+    if(op.startsWith('product-'))return productAction(ctx,op.slice(8),id)
     const {s,role,go,draw,announce}=ctx
     if(['timeline','media','source','program','inspector','mixer','output','versions'].includes(op))return go(op)
     if(op==='medium'){chooseMedium(s,id);return go('source')}
@@ -536,12 +613,14 @@
   }
   const views={timeline,projects,media:library,source,program,inspector,mixer,captions,versions,output}
   let previous
-  Weave.start({id:'cut',name:'Takeframe',avatar:'影',person:'剪輯工作室',section:'青嶼影像',theme:'dark',version:'1.0.1',
+  Weave.start({id:'cut',name:'Takeframe',avatar:'影',person:'剪輯工作室',section:'青嶼影像',theme:'dark',version:'1.1.0',
     logo:'<span class="blade"></span>',workspace:'<div class="format">25 FPS　/　16:9</div>',
     roles:{editor:'剪輯師',captioner:'字幕員',reviewer:'審片者'},role:new URLSearchParams(location.search).get('task')==='cut-04'?'captioner':'editor',
-    scenarios,pages,seed,action,input,render:ctx=>views[ctx.route](ctx),
+    scenarios,pages,seed,action,input,render:ctx=>views[ctx.route](ctx)+productPane(ctx),
     change({s,draw},el){
-      if(el.id==='snap')s.snap=el.checked
+      if(el.id==='match-media')s.take=el.value
+      else if(el.id==='compare-job'){s.against=el.value;draw()}
+      else if(el.id==='snap')s.snap=el.checked
       else if(el.id==='simulate')s.fail=el.checked
       else if(el.id==='track'){
         s.track=el.value
@@ -562,6 +641,13 @@
     mount(ctx){
       const {s}=ctx
       paintNow(s)
+      for(const [label,model] of [['基準',baseline(s)],['目前',s.model]]){
+        const frame=$('#check-'+label)
+        if(!frame)continue
+        const c=selectedFrame(model)(s.playhead)
+        const sub=model.captions.find(v=>contains(v,s.playhead))
+        paint(frame,c?.m,c?from(c,s.playhead):0,sub?.text||'')
+      }
       for(const c of document.querySelectorAll('canvas[data-thumb]'))paint(c,c.dataset.thumb,325)
       return pause
     },

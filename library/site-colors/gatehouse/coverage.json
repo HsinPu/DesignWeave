@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "caseId": "gatehouse",
-  "caseVersion": "1.0.0",
-  "source": "0532d6ce04f28f3ec9e73edb2272fc38b94a3b1ef45ae07b1b000763c449197b",
-  "bindingHash": "72c137439a95baa3cf362bddcae4be6855fa3c0fe8a1dfa4de9c99b0e19723ac",
+  "caseVersion": "1.1.0",
+  "source": "ffda364d5d49d3a286a2e89c9a927ec624bfad0870f01b08fc1876ff1a0cf157",
+  "bindingHash": "4e82e7f53ba84c8627cf4ae89faf153944fb911943096130220cd4e157fb7363",
   "phase": "regression",
   "priority": "start",
   "routes": [

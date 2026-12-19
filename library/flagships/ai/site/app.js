@@ -18,7 +18,8 @@
   const cid=i=>'C-'+String(i).padStart(2,'0')
   const title=id=>id==='C-42'?'本機推論資源評估':topic[(+id.slice(2)-1)%8]+' '+id.slice(2)
   const both=(s,id)=>s.running.find(d=>d.id===id)
-  const usage=(s,gpu)=>s.running.filter(d=>d.device===gpu).reduce((n,d)=>n+d.ram,gpu==='G0'?6:3)
+  const reserved=(s,gpu)=>s.requests.filter(r=>r.device===gpu&&r.released==null).length
+  const usage=(s,gpu)=>reserved(s,gpu)+s.running.filter(d=>d.device===gpu).reduce((n,d)=>n+d.ram,gpu==='G0'?6:3)
   const jobs=(s,id)=>s.requests.filter(r=>r.to===id&&r.state==='生成中')
   const active=s=>s.threads[s.current]
   const branch=s=>active(s).answers[active(s).index]
@@ -42,7 +43,7 @@
   function seed(scene){
     const threads=Object.fromEntries(Array.from({length:60},(_,i)=>[cid(i+1),thread(i+1)]))
     const s={threads,current:'C-42',downloaded:['M-A','M-B','M-D','M-E','M-F'],free:84,downloads:[],serial:0,clock:0,
-      active:'M-A',choice:scene==='ai-01'?'M-C':'M-B',device:'G0',loading:null,error:'',confirm:false,version:0,
+      active:'M-A',choice:scene==='ai-01'?'M-C':'M-B',device:'G0',loading:null,manualLoad:false,error:'',confirm:false,version:0,
       running:[{id:'M-A',device:'G0',ram:12},{id:'M-D',device:'G1',ram:7}],events:[],requests:[],next:7,
       drafts:{},scroll:{},pending:null,search:'',kind:'all',auto:!['ai-03','ai-05'].includes(scene),history:[],latest:null}
     if(scene==='ai-05')start(s,'這是一筆尚未結束的請求。')
@@ -54,7 +55,8 @@
   }
   function start(s,text){
     const thread=s.current,to=s.active,id='R-'+s.next++
-    const a=branch(s),r={id,thread,branch:a.id,to,text,state:'生成中',chunks:[],at:tick(s)}
+    const a=branch(s),r={id,thread,branch:a.id,to,text,state:'生成中',chunks:[],at:tick(s),began:s.clock,first:null,
+      device:both(s,to).device,released:null,releases:0,dropped:0}
     a.follow.push({id:id+'-Q',kind:'me',text},{id,kind:'ai',request:id})
     s.requests.unshift(r)
     s.scroll[thread]=1e6
@@ -64,15 +66,16 @@
     const r=s.requests.find(q=>q.id===packet.id)
     if(!r||r.state!=='生成中'||r.to!==packet.to||r.thread!==packet.thread||r.branch!==packet.branch||packet.seq!==r.chunks.length)return false
     r.chunks.push(packet.text)
-    if(r.chunks.length===fragments.length)r.state='已完成'
     tick(s)
+    r.first??=s.clock
+    if(r.chunks.length===fragments.length){r.state='已完成';releaseCache(s,r)}
     return true
   }
   function take(s,r,late=false){
     const i=r.chunks.length
     const packet={id:r.id,thread:r.thread,branch:r.branch,to:r.to,seq:i,text:late?'遲到資料':fragments[i]}
     const ok=append(s,packet)
-    if(!ok)record(s,'忽略 '+r.id+' 的舊片段')
+    if(!ok){r.dropped++;record(s,'忽略 '+r.id+' 的舊片段')}
   }
   function downloadJob(s,id){
     if(!model(id)||s.downloaded.includes(id)||s.downloads.some(q=>q.model===id&&['下載中','已中斷'].includes(q.state)))return
@@ -237,7 +240,7 @@
     after('stream-'+r.id,800,()=>{
       if(r.state!=='生成中')return
       take(s,r)
-      if(['chat','requests','branches'].includes(ctx.route))draw()
+      if(['chat','requests','branches','resources','running','loading'].includes(ctx.route))draw()
       schedule(ctx,r)
     })
   }
@@ -246,11 +249,77 @@
     if(!user(role)||!both(s,s.active)||s.loading||s.confirm||visibleRequest(s)||!text?.trim()){
       announce('請確認目的模型和訊息，並等待目前請求完成。','bad');return
     }
+    if(usage(s,both(s,s.active).device)>=24)return announce('快取不足，請先停止其他請求。','bad')
     const r=start(s,text)
     s.drafts[s.current]=''
     draw('#draft');schedule(ctx,r)
   }
+  // Logical server time advances one second per simulated event. A generation owns one cache slot.
+  function releaseCache(s,r){
+    if(r.released!=null)return
+    r.released=s.clock
+    r.releases++
+  }
+  function productPane({s,route,role}){
+    if(!['loading','resources','requests','running','branches'].includes(route))return ''
+    const target=both(s,s.choice),needed=target?0:model(s.choice).ram
+    const current=both(s,s.active)
+    const board=['G0','G1'].map(id=>{
+      const available=24-usage(s,id),missing=Math.max(0,needed-available)
+      return `<div class="pane"><b>${id} · 可用 ${ram(available)}</b><p>生成快取 ${reserved(s,id)} GiB　／　${target?'沿用 '+target.device+' 實例':missing?'差 '+ram(missing):'可載入，剩 '+ram(available-needed)}</p></div>`
+    }).join('')
+    const own=route==='branches'?s.requests.filter(r=>r.thread===s.current&&r.branch===branch(s).id):s.requests
+    return `<section class="pane stack" id="product"><h2>推論資源與請求追蹤</h2>
+      <p>服務 ${current?current.id+' / '+current.device:'未啟用'}　→　候選 ${s.choice} / ${s.device} · 新增 ${ram(needed)}</p>
+      <div class="grid">${board}</div>
+      <div class="actions">
+        ${admin(role)&&route==='loading'?s.loading&&s.manualLoad?btn('product-resolve','送達 '+s.loading.id+' 的載入結果',s.loading.id,'primary'):
+          btn('product-hold',s.manualLoad?'恢復自動載入':'改為手動回報載入結果','','mini','',s.loading?'disabled':''):''}
+        ${user(role)||admin(role)?btn('product-auto',s.auto?'逐段接收':'自動接收','','mini'):''}
+        ${route!=='requests'?'<a href="#requests">請求紀錄</a>':''}</div>
+      <p>本機演練每次事件推進一秒，首段延遲以模擬時鐘計算。每筆生成佔 1 GiB 快取，停止或完成即歸還。</p>
+      ${own.map(r=>`<article class="pane stack" data-trace="${r.id}">
+        <div class="row spread"><b>${r.id} · ${r.thread} / ${r.branch}</b> ${badge(r.state,r.state==='已停止'?'warn':'ok')}</div>
+        <span>${r.to} / ${r.device} · 首段 ${r.first==null?'尚未收到':r.first-r.began+' 秒'} · 已收 ${r.chunks.length} 段</span>
+        <span>快取 ${r.released==null?'使用中':'已釋放 '+r.releases+' 次'} · 忽略 ${r.dropped} 段</span>
+        <div class="actions">${btn('product-branch','回到來源分支',r.id,'mini')}
+          ${r.state==='已停止'&&(user(role)||admin(role))?btn('product-late','模擬補送遲到片段',r.id,'mini'):''}</div></article>`).join('')}
+      ${own.length&&admin(role)?`<div>${btn('product-export','匯出請求指標','','','downfile')}</div>`:''}</section>`
+  }
+  function productAction(ctx,op,id){
+    const {s,role,go,draw}=ctx
+    const r=s.requests.find(v=>v.id===id)
+    if(op==='branch'&&r){
+      const t=s.threads[r.thread],idx=t.answers.findIndex(v=>v.id===r.branch)
+      if(idx<0)return
+      t.index=idx;s.current=r.thread
+      return ctx.route==='branches'?draw():go('branches')
+    }
+    if(!user(role)&&!admin(role))return
+    if(op==='auto'){
+      s.auto=!s.auto
+      for(const q of s.requests){
+        ctx.cancel('stream-'+q.id)
+        if(s.auto)schedule(ctx,q)
+      }
+    }
+    if(op==='late'&&r?.state==='已停止')take(s,r,true)
+    if(admin(role)){
+      if(op==='hold'&&!s.loading)s.manualLoad=!s.manualLoad
+      if(op==='resolve'&&s.manualLoad&&s.loading?.id===id)complete(s,s.loading)
+      if(op==='export'){
+        const traces=s.requests.filter(q=>ctx.route!=='branches'||q.thread===s.current&&q.branch===branch(s).id)
+        const items=traces.map(({id,thread,branch,to,device,began,first,released,releases,dropped,state,chunks})=>({
+          id,thread,branch,to,device,firstSeconds:first==null?null:first-began,
+          elapsedSeconds:(released??s.clock)-began,releases,dropped,state,count:chunks.length
+        }))
+        return Weave.download('modelbay-latency.json',JSON.stringify({clock:'simulation',items}),'application/json')
+      }
+    }
+    draw()
+  }
   function action(ctx,op,id){
+    if(op.startsWith('product-'))return productAction(ctx,op.slice(8),id)
     const {s,role,allow,go,draw,announce}=ctx
     if(['chat','requests','branches','downloads','library','running','loading','threads','catalog'].includes(op))return go(op)
     if(op==='switch'&&Object.hasOwn(s.threads,id)){s.current=id;return go('chat')}
@@ -284,6 +353,7 @@
       s.choice=id;s.loading=req;s.error=''
       record(s,req.id+' 要求切換至 '+id)
       ctx.panel=false;draw()
+      if(s.manualLoad&&admin(role)&&ctx.route==='loading')return
       ctx.after('load',460,()=>{
         const changed=complete(s,req)
         draw();announce(changed?'目前服務 '+s.active:'切換未完成',changed?'':'bad')
@@ -324,7 +394,7 @@
       if(!r||(!user(role)&&!admin(role)))return
       if(op==='next'&&r.state==='生成中')take(s,r)
       if(op==='stop'&&r.state==='生成中'){
-        ctx.cancel('stream-'+id);r.state='已停止';record(s,id+' 已停止')
+        ctx.cancel('stream-'+id);r.state='已停止';record(s,id+' 已停止');releaseCache(s,r)
       }
       if(op==='late'&&r.state==='已停止')take(s,r,true)
       if(op==='retry'&&r.state==='已停止'&&r.thread===s.current&&r.branch===branch(s).id&&r.to===s.active)
@@ -347,7 +417,12 @@
     if(!panel.open)panel.showModal()
   }
   function resume(ctx){
-    ctx.s.loading=null
+    const s=ctx.s
+    if(s.loading){
+      s.latest=s.loading;s.loading=null;s.confirm=!!s.active
+      s.error='載入中斷，尚未切換。請重新載入或確認原服務。'
+      record(s,s.latest.id+' 中斷，保留 '+(s.active||'無服務'))
+    }
     for(const r of ctx.s.requests)schedule(ctx,r)
   }
   function mount(ctx){
@@ -362,10 +437,10 @@
     return ()=>{el.onscroll=null;window.removeEventListener('resize',onresize)}
   }
   const views={chat,threads,branches,catalog,library:ctx=>catalog(ctx,true),downloads,running,resources,loading,requests}
-  Weave.start({id:'ai',name:'Modelbay',avatar:'M',person:'模型實驗室',section:'本機工作區',version:'1.0.0',
+  Weave.start({id:'ai',name:'Modelbay',avatar:'M',person:'模型實驗室',section:'本機工作區',version:'1.1.0',
     roles:{owner:'管理兼對話',user:'使用者',admin:'管理員',viewer:'檢視者'},
     logo:'<span class="mark">'+icon('box',22)+'</span>',workspace:'<div class="region"><i></i> Local Lab <small>離線示範</small></div>',
-    pages,scenarios,seed,action,mount,resume,render:ctx=>views[ctx.route](ctx),
+    pages,scenarios,seed,action,mount,resume,render:ctx=>views[ctx.route](ctx)+productPane(ctx),
     input({s,draw},el){
       if(el.id==='draft')s.drafts[s.current]=el.value
       if(el.id==='search'){s.search=el.value;draw()}
@@ -382,7 +457,7 @@
     enter(ctx){ctx.panel=false;if(ctx.route!=='running')ctx.s.pending=null},
     switchRole(ctx){
       const {s}=ctx
-      s.drafts={};s.search='';s.pending=null;s.error='';s.latest=null
+      s.drafts={};s.search='';s.manualLoad=false;s.pending=null;s.error='';s.latest=null
       s.confirm=!!s.active&&s.confirm
       resume(ctx)
     }

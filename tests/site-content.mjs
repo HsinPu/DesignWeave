@@ -166,6 +166,7 @@ scenarios['paper-isle']=async(p,pixels)=>{
   assert.match(pageNo,/^2 \//)
   await go(p,'shelf')
   await paint(p,'light')
+  assert.ok(await p.locator('[data-page=shelf] dw-section [data-op=read]').isVisible())
   await p.click('#bookmarks a')
   assert.equal(await p.innerText('[data-page=ferry] .turns b'),pageNo)
   assert.equal(await storage(),original)

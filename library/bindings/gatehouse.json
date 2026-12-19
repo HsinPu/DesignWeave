@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "caseId": "gatehouse",
-  "caseVersion": "1.0.0",
-  "source": "0532d6ce04f28f3ec9e73edb2272fc38b94a3b1ef45ae07b1b000763c449197b",
-  "bindingVersion": "1.0.0",
+  "caseVersion": "1.1.0",
+  "source": "ffda364d5d49d3a286a2e89c9a927ec624bfad0870f01b08fc1876ff1a0cf157",
+  "bindingVersion": "1.1.0",
   "states": [
     "start",
     "role-draft",

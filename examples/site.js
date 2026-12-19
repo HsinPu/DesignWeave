@@ -5536,6 +5536,570 @@ Object.assign(p,{
   reset(){if(!phase){bound=null;completed=null;exchanged.clear();render()}}
 })
     })(); break
+    case "chroma": (() => {
+const {clip,grade,plate}=base
+const row=(s,i)=>[s['ex'+i],s['contrast'+i],s['sat'+i],s['hue'+i]]
+const endpoints=s=>[0,1,2,3].filter(i=>s['sync'+i]&&i!==s.ref)
+const refId=i=>'SC07-'+pad(i+1)+' / 靜幀 001'
+let interval
+function stopReview(){clearInterval(interval);interval=null}
+function loadNative(){
+  const s=draft()
+  values.forEach(([ex,contrast,sat,hue],i)=>{
+    Object.assign(s,{['ex'+i]:ex,['sat'+i]:sat,['contrast'+i]:contrast,['hue'+i]:hue,['sync'+i]:false})
+  })
+  s.ref=index;s.shot=(index+1)%clip.length;s['sync'+s.shot]=true
+  s.original=structuredClone(values)
+  open({})
+}
+function matching(s){
+  const i=s.shot
+  return `<div class="two keep match">${plate(i,'','--grade:'+filter(s.original[i]))}${plate(i,'',grade(s,i))}</div>`+
+    line([['同一靜幀',refId(i)],['原始設定',s.original[i].join(' / ')],['目前設定',row(s,i).join(' / ')]])
+}
+const refreshCompare=place('wipe','sequence',()=>`<div class="stack">
+  ${fields([['比對',refId(index)],['鏡頭',names[index]],['調色後',values[index].join(' / ')]])}
+  <div class="row">${button('step:-1','上一鏡')}${button('play',interval?'暫停':'連播四個鏡頭')}${button('step:1','下一鏡')}</div>
+  ${links(records(),(r,i)=>'調色表 '+(i+1)+' · '+names[r.shot])}</div>`,{
+    step(n){stopReview();pick((index+4+Number(n))%4)},
+    play(){
+      if(interval)return stopReview()
+      let left=4
+      interval=setInterval(()=>{pick((index+1)%4);if(!--left)stopReview();refreshCompare()},1250)
+    }
+  },{where:'[data-page="wipe"] label',after:true,label:'連續比較'})
+place('contact','match',()=>fields(values.map((v,i)=>[names[i],v.join(' / ')]))+button('match','用目前鏡頭當參考，指定套用範圍'),{
+  match:loadNative
+},{where:'#grid',after:true})
+Object.assign(p,{
+  initial:{...base.initial,original:structuredClone(values),...Object.fromEntries(clip.flatMap((_,i)=>[['hue'+i,0],['contrast'+i,100],['sync'+i,i===1]]))},
+  ready(){window.addEventListener('pagehide',stopReview)},
+  enter(){stopReview()},
+  visit(){stopReview()},
+  draw(s){
+    return base.draw(s)+split(panel('逐鏡比對',live(matching(s))+
+      range(s,'contrast'+s.shot,'對比',50,180,'%')+range(s,'hue'+s.shot,'色相',-90,90,'°')),
+      panel('同場套色',clip.map((n,i)=>s.ref===i?pill('參考 · '+n):tick(s,'sync'+i,n)).join('')+
+      action('sync','只同步勾選鏡頭')+action('revert','復原檢視中的一鏡')+'<small>核對後套回鏡頭列表。亮度峰值來自示意取樣。</small>'))
+  },
+  click(s,k,args){
+    if(k==='sync'){
+      for(const i of endpoints(s))for(const f of ['ex','contrast','sat','hue'])s[f+i]=s[f+s.ref]
+      if(endpoints(s).length)s.shot=endpoints(s)[0]
+    }else if(k==='revert'){
+      const i=s.shot
+      ;[s['ex'+i],s['contrast'+i],s['sat'+i],s['hue'+i]]=s.original[i]
+    }else base.click(s,k,args)
+  },
+  summary:s=>[...base.summary(s),['參考',clip[s.ref]],['比對',refId(s.shot)]],
+  review:s=>base.review(s)+line(clip.map((v,i)=>[v,'對比 '+s['contrast'+i]+'% · 色相 '+s['hue'+i]+'°'])),
+  save(r){values.forEach((v,i)=>{values[i]=row(r,i)});pick(r.shot);grid()},
+  export:s=>({shots:base.export(s).shots.map((r,i)=>({...r,frame:refId(i),contrast:s['contrast'+i],hue:s['hue'+i]})),ref:s.ref,space:s.space}),
+  after:()=>jump('wipe','回到分割畫面連播')
+})
+    })(); break
+    case "subtext": (() => {
+const {vttTime,cueText,count,subs,plate}=base
+const speakers=['旁白','工匠','旁白','工匠']
+let published=null
+function slices(s){
+  return subs(s).flatMap((c,i)=>{
+    const mid=s['split'+i]
+    const part=(zh,en,start,end)=>({zh:zh.trim(),en:en.trim(),start,end,i,
+      zc:round(count(zh)/Math.max(.01,end-start)),ec:round(count(en)/Math.max(.01,end-start))})
+    if(!mid)return part(c.zh,c.en,c.start,c.end)
+    const duration=c.duration/2,words=c.en.split(/\s+/)
+    const cut=clamp(s['zhCut'+i],1,[...c.zh].length-1)
+    const pivot=clamp(s['enCut'+i],1,words.length-1)
+    return [part([...c.zh].slice(0,cut).join(''),words.slice(0,pivot).join(' '),c.start,c.start+duration),
+      part([...c.zh].slice(cut).join(''),words.slice(pivot).join(' '),c.start+duration,c.end)]
+  })
+}
+const show=(s,v)=>s.lang===1?v.zh:s.lang===2?v.en:v.zh+'\n'+v.en
+const preview=s=>slices(s).map(v=>`<article><small>${speakers[v.i]}　${vttTime(v.start)} → ${vttTime(v.end)}</small>
+  <p style="white-space:pre-line">${esc(show(s,v))}</p></article>`).join('')
+const file=s=>({ext:'vtt',type:'text/vtt',body:'WEBVTT\n\n'+slices(s).map(v=>vttTime(v.start)+' --> '+vttTime(v.end)+'\n'+cueText(show(s,v))).join('\n\n')+'\n'})
+const group=s=>slices(s).filter(v=>v.i===s.cue)
+const splitView=s=>group(s).map(v=>plate(v.i,'<span class="subtitles"><b>'+esc(show(s,v)).replace('\n','<br>')+'</b></span>')+
+  line([['入點',vttTime(v.start)],['出點',vttTime(v.end)]])).join('')
+const importProject=()=>{
+  const patch={lang:['both','zh','en'].indexOf($('#lang').value),cue:index}
+  cues.forEach(([start,end,zh,en],i)=>Object.assign(patch,{['start'+i]:start,['duration'+i]:end-start,['zh'+i]:zh,['en'+i]:en,['split'+i]:false}))
+  open(patch)
+}
+function version(){
+  const r=published===null?null:records()[published]
+  if(r)$('#vtt').textContent=file(r).body
+  else render()
+  $('#vtt').parentElement.querySelector('p').textContent=r?'校訂版 '+(published+1)+' · '+slices(r).length+' 句 · '+['中英雙語','繁體中文','English'][r.lang]:'原始編輯台已套用的 4 個段落。'
+}
+place('proof','speaker',()=>button('project','載入目前雙語版本，依說話者拆句'),{project:importProject},{where:'#pairs',before:true})
+place('export','deliver',()=>`<div class="stack"><div class="actions">${button('native','原始編輯台')}${records().map((r,i)=>button('load:'+i,'校訂版 '+(i+1))).join('')}</div>
+  ${published!==null&&records()[published]?preview(records()[published]):button('project','帶入時間軸')}</div>`,{
+    project:importProject,native(){published=null;version()},load(i){published=+i;version()}
+  },{where:'#vtt',before:true,label:'版本與逐句讀回'})
+Object.assign(p,{
+  initial:{...base.initial,voice:0,...Object.fromEntries(cues.flatMap(([a,b,zh,en],i)=>[['start'+i,a],['split'+i,false],
+    ['zhCut'+i,Math.ceil(zh.length/2)],['enCut'+i,Math.ceil(en.split(' ').length/2)]]))},
+  visit(s,k){if(k==='#export')version()},
+  ready(){$('#save').addEventListener('click',()=>{if($('#message').textContent.includes('已套用'))published=null})},
+  draw(s){
+    const i=s.cue
+    return base.draw(s)+panel('說話者與同步切分',seg(s,'voice',['全部','旁白','工匠'],'尋找說話者')+
+      '<div class="row">'+speakers.map((name,n)=>s.voice&&s.voice!==(n%2+1)?'':choice('cue',n,s.cue,name+' · '+pad(n+1))).join('')+'</div>'+
+      num(s,'start'+i,'入點',0,15,' 秒',.5)+tick(s,'split'+i,'雙語拆成兩段，時間各半')+
+      (s['split'+i]?num(s,'zhCut'+i,'第一段中文字數',1,44)+num(s,'enCut'+i,'第一段英文詞數',1,99):'')+live(splitView(s)))
+  },
+  issue(s){
+    const rows=subs(s)
+    for(const [i,r] of rows.entries()){
+      const after=i?rows[i-1].end:0
+      if(r.start<after||r.end>16){
+        const limit=rows[i+1]?.start??16
+        if(after>15||limit-after<1)return ['相鄰段落之間不足一秒。','調整前段出點',{cue:Math.max(0,i-1)}]
+        const original=Math.max(after,Math.min(limit-r.duration,r.start))
+        return ['第 '+(i+1)+' 句時間重疊或超出片長。','只校正這一段',{cue:i,['start'+i]:original,['duration'+i]:Math.min(limit-original,r.duration)},'start'+i]
+      }
+      if(!r.zh||!r.en)return ['第 '+(i+1)+' 句仍有空白文字。','回到這句',{cue:i},!r.zh?'zh'+i:'en'+i]
+    }
+    const bad=slices(s).find(v=>!v.zh||!v.en||v.zc>6||v.ec>16)
+    if(!bad)return
+    const i=bad.i,join=s['split'+i],grow=s['duration'+i]<4
+    return ['第 '+(i+1)+' 句閱讀速度超標或拆分後缺字。',join?'保留文字並合併':grow?'延長至 4 秒':'返回精簡字幕',
+      {cue:i,...(join?{['split'+i]:false}:grow?{['duration'+i]:4}:{})},'zh'+i]
+  },
+  click(s){base.click(s);s['split'+s.cue]=false;s['start'+s.cue]=s.cue*4},
+  summary:s=>[['字幕版本',['中英雙語','繁體中文','English'][s.lang]],['共計',slices(s).length+' 句'],['最後出點',vttTime(slices(s).at(-1).end)]],
+  proof:splitView,review:s=>seg(s,'lang',['中英雙語','繁體中文','English'],'輸出語言')+preview(s),
+  file,save(){published=records().length},after:()=>jump('export','逐句回查與下載'),reset(){published=null}
+})
+    })(); break
+    case "aircut": (() => {
+const {cuts,stamp}=base
+const original=parts.map((v,i)=>sum(parts.slice(0,i).map(q=>q[1])))
+const mapping=s=>cuts(s).map(v=>({...v,sourceIn:original[v.source-1],sourceOut:original[v.source-1]+v.length}))
+const ledger=s=>table(['章節','素材','原始區間','成片區間'],mapping(s).map(v=>[esc(v.name),'S'+pad(v.source),stamp(v.sourceIn)+'–'+stamp(v.sourceOut),stamp(v.start)+'–'+stamp(v.end)]),'剪接來源對照')
+let audio,node
+function stopListen(){
+  if(node){node.onended=null;node.stop();node.disconnect();node=null}
+}
+function hear(s,n){
+  const [a,b]=mapping(s).slice(n,n+2)
+  if(!a||!b)return
+  const label=scope.querySelector('[data-junction]')
+  try{
+    audio??=new AudioContext()
+    const hz=24000,buffer=audio.createBuffer(1,hz*2,hz),sample=buffer.getChannelData(0)
+    for(let i=0;i<sample.length;i++){
+      const r=i<hz?a:b,t=i/hz%1,time=t+(r===a?r.sourceOut-1:r.sourceIn)
+      sample[i]=Math.sin(2*Math.PI*time*(r.source*38+140))*.09*Math.sin(Math.PI*t)
+    }
+    const play=audio.createBufferSource()
+    node=play;play.buffer=buffer;play.connect(audio.destination)
+    label.textContent='接點 '+stamp(a.end)+' · S'+pad(a.source)+' → S'+pad(b.source)
+    play.onended=()=>{play.disconnect();if(node===play){node=null;label.textContent+=' · 試聽完成'}}
+    audio.resume().then(()=>{if(node===play)play.start()}).catch(()=>{if(node===play)label.textContent='請確認瀏覽器音訊權限'})
+  }catch{label.textContent='無法播放，仍可核對來源與剪輯表。'}
+  return false
+}
+place('order','chapters',()=>button('edl','帶入目前訪談順序與章名'),{
+  edl(){open({order:[...order,...parts.map((_,i)=>i).filter(i=>!order.includes(i))],keep:[...order],titles:parts.map(r=>r[3])})}
+},{where:'#sequence',after:true})
+place('proof','cut',()=>`<div class="stack">${records().map((r,i)=>`<article>${ledger(r)}${button('record:'+i,'第 '+(i+1)+' 版剪輯表')}</article>`).join('')||jump('order','調整章節')}</div>`,{},{where:'#article',after:true})
+Object.assign(p,{
+  initial:{...base.initial,titles:parts.map(r=>r[3])},
+  ready(){window.addEventListener('pagehide',stopListen);window.addEventListener('hashchange',stopListen)},
+  change:stopListen,
+  draw(s){
+    return base.draw(s)+panel('原始聲帶定位',ledger(s)+'<div class="row">'+mapping(s).slice(1).map((r,i)=>action('junction:'+i,'試聽接點 '+stamp(r.start))).join('')+
+      action('stop-audio','停止')+'</div><p role="status" data-junction>各取接點前後一秒。不同音高標示不同素材，未收錄真人訪談。</p>')
+  },
+  click(s,k,args){
+    stopListen()
+    if(k==='junction')return hear(s,+args[0])
+    if(k!=='stop-audio')base.click(s,k,args)
+  },
+  summary:s=>[...base.summary(s),['來源',mapping(s).map(v=>'S'+pad(v.source)).join(' → ')]],
+  proof:s=>base.proof(s)+ledger(s),
+  save(r){
+    historyStack.push([...order]);order=cuts(r).map(v=>v.source-1)
+    parts.forEach((v,i)=>{v[3]=r.titles[i]});render()
+  },
+  export:s=>({edits:mapping(s).map(({text,...part})=>s.notes?{...part,text}:part)}),
+  after:()=>jump('proof','回查章節與聲帶來源')
+})
+    })(); break
+    case "lumos": (() => {
+const timeline=[]
+let timer=null,current=null,notice='先挑一張已確認的提示。'
+const target=r=>hues.map((_,i)=>r['level'+i])
+const minimum=r=>Math.max(1,Math.ceil(Math.max(...target(r).map((v,i)=>Math.abs(v-levels[i])))/30))
+const power=()=>levels.map(n=>dark?0:Math.round(+$('#master').value*n/100))
+const sceneName=r=>scenes[r.scene][0]
+function halt(message){
+  clearInterval(timer);timer=null
+  if(message)notice=message
+}
+function blackout(){
+  halt('已緊急全暗，請解除後再叫場。')
+  current=null;dark=true;update()
+}
+function arm(i){
+  halt()
+  const r=records()[i]
+  current={i,r,start:[...levels],position:0,duration:r.fade}
+  notice='待命 · '+sceneName(r)
+}
+function advance(){
+  if(!current||dark)return
+  const c=current
+  if(c.position===0&&c.duration<minimum(c.r))return halt('變化太快，至少需要 '+minimum(c.r)+' 秒。')
+  c.position=Math.min(c.duration,c.position+1)
+  levels=target(c.r).map((n,i)=>Math.round(c.start[i]+(n-c.start[i])*c.position/c.duration))
+  selected=-1;notice=sceneName(c.r)+' · '+c.position+' / '+c.duration+' 秒'
+  if(c.position===c.duration){
+    halt();timeline.push({cue:c.i+1,seconds:c.duration,levels:[...levels],output:power()})
+    if(String(levels)===String(scenes[c.r.scene][1]))selected=c.r.scene
+    current=null
+    notice='完成 · '+sceneName(c.r)
+    if(records()[c.i+1]?.trigger){
+      arm(c.i+1)
+      timer=setInterval(()=>{advance();rack()},1000)
+    }
+  }
+  update()
+}
+function interrupt(){
+  halt()
+  if(current){
+    const c=current
+    c.duration=Math.max(c.duration-c.position,1);c.start=[...levels];c.position=0
+    notice='已保留手動燈位，重新確認秒數後可接回。'
+  }
+}
+const rack=place('run','lx',()=>`<div class="stack">
+  ${msg('轉場預備區',notice)}${fields([['當前輸出',power().join(' · ')],['待命',current?sceneName(current.r)+' · '+current.duration+' 秒':'無']])}
+  <div class="actions">${button('dark',dark?'解除全暗':'緊急全暗')}${current&&!dark?
+    button('go',timer?'暫停':'GO · 連續預演')+button('step','走一秒')+button('fix','依目前燈位調整秒數'):''}</div>
+  <label>手動調光 · L01<input type="range" data-key="fader" min="0" max="100" value="${levels[0]}"></label>
+  <div class="actions">${records().map((r,i)=>button('arm:'+i,'預備 '+(i+1)+' · '+sceneName(r))).join('')}${jump('workbench','新增轉場提示')}</div>
+  ${timeline.map(t=>fields([['完成提示',t.cue+' · '+t.seconds+' 秒'],['通道',t.levels.join(' · ')]])).join('')}</div>`,{
+    arm(i){arm(+i)},dark(){if(dark){dark=false;notice='已解除全暗';update()}else blackout()},
+    go(){
+      if(timer)return halt('已暫停')
+      notice='預演中'
+      timer=setInterval(()=>{advance();rack()},1000)
+    },
+    step(){halt();advance()},
+    fix(){if(current){interrupt();current.duration=Math.max(current.duration,minimum(current.r));notice='已調整至 '+current.duration+' 秒'}},
+    input(k,el){if(!dark){levels[0]=+el.value;selected=-1;interrupt();update()}},
+    change(){return true}
+  },{where:'#sequence',after:true,label:'燈光串排'})
+place('patch','log',()=>`<div class="stack">${links(records(),(r,i)=>'提示 '+(i+1)+' · '+sceneName(r))}
+  ${timeline.map(v=>fields([['已演提示',v.cue],['輸出',v.output.join(' · ')],['秒數',v.seconds]])).join('')}</div>`,{},{where:'#fixtures',after:true,label:'提示執行記錄'})
+Object.assign(p,{
+  ready(){
+    window.addEventListener('hashchange',()=>halt());window.addEventListener('pagehide',()=>halt())
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){halt('切換分頁，已暫停');rack()}})
+    for(const id of ['#go','#back','#dark','#sequence','#quick','#presets'])$(id).addEventListener('click',()=>{halt();current=null;queueMicrotask(rack)})
+    $('#faders').addEventListener('input',interrupt)
+  },
+  draw:s=>base.draw(s)+panel('現場輸出不受預演影響',line([['目前燈位',levels.join(' · ')],['實際輸出',power().join(' · ')]])+action('blackout','緊急全暗')),
+  click(s,k,args,x){if(k==='blackout')blackout();else return base.click(s,k,args,x)},
+  export:r=>({scene:sceneName(r),seconds:r.fade,levels:target(r),trigger:r.trigger?'follow':'manual'}),
+  after:()=>jump('run','預備或執行已存提示'),
+  reset(){halt();current=null;timeline.length=0}
+})
+    })(); break
+    case "renderbay": (() => {
+const {jobs,machines,dispatch,missing}=base
+const batches=new Map()
+const expand=([lo,hi])=>Array.from({length:hi-lo+1},(_,i)=>lo+i)
+const sorted=items=>[...items].sort((a,b)=>a-b)
+function group(numbers){
+  const ranges=[]
+  for(const n of sorted(numbers)){
+    if(ranges.at(-1)?.[1]===n-1)ranges.at(-1)[1]=n
+    else ranges.push([n,n])
+  }
+  return ranges
+}
+const list=a=>group(a).map(([x,y])=>'F'+pad(x)+(x===y?'':'–'+pad(y))).join('、')||'無'
+const state=b=>[['完成',b.done.size+' / '+b.total],['未派送',list(b.todo)],['處理中',list(b.active)],
+  ['節點',b.active.length?machines[b.worker][0]:'閒置'],['確認回報',b.reported.length+' 格']]
+function staged(i){
+  const b=batches.get(i)
+  const ranges=b?group(b.todo):jobs[i][1]
+  return {job:i,ranges,chunks:ranges.map((_,j)=>j),total:items[i].total,worker:b?.worker===0?2:0}
+}
+function reconcile(b){
+  const job=items[b.id]
+  job.count=b.done.size;job.state=job.count===job.total?3:2
+  delete job.station
+  render()
+  document.querySelectorAll('[data-job="'+b.id+'"]').forEach(el=>{el.disabled=true;el.textContent='補算中'})
+  pixels()
+}
+function pixels(){
+  const b=batches.get(+$('#project').value)
+  if(b)[...$('#pixels').children].forEach((el,i)=>{el.classList.toggle('ok',b.done.has(i+1));el.title='F'+pad(i+1)+(b.done.has(i+1)?' 完成':b.active.includes(i+1)?' 處理中':' 未派送')})
+}
+const refreshGaps=place('frames','missing',()=>{
+  const i=+$('#project').value,b=batches.get(i)
+  return `<div class="stack">${msg(titles[i]+' · 缺格核對','模擬工作結算後檢查缺口。確認派送後更新本專案，其餘格視為已收齊。')}
+    ${b?fields(state(b)):fields([['發現缺格',list(missing({job:i}))]])}
+    ${!b||b.todo.size?button('audit','挑選缺口'):''} ${jump('nodes','追蹤補算節點')}</div>`
+},{audit(){open(staged(+$('#project').value))}},{where:'#pixels',after:true,label:'影格狀態'})
+place('nodes','workers',()=>`<div class="stack">${[...batches.values()].map(b=>`<article>
+  <h3>${titles[b.id]}</h3>${fields(state(b))}<div class="row">
+  ${b.active.length?button('tick:'+b.id,'回報三格')+button('offline:'+b.id,'模擬節點斷線')+button('finish:'+b.id,'收齊已派送影格'):''}
+  ${b.todo.size&&!b.active.length?button('retry:'+b.id,'只改派未完成格'):''}${button('view:'+b.id,'檢查影格分布')}</div></article>`).join('')||jump('frames','檢查專案')}</div>`,{
+    tick(i){advanceBatch(+i,3)},finish(i){advanceBatch(+i,Infinity)},
+    offline(i){const b=batches.get(+i);for(const n of b.active)b.todo.add(n);b.active=[];reconcile(b)},
+    retry(i){open(staged(+i))},
+    view(i){$('#project').value=i;frames();location.hash='frames'}
+  },{where:'#farm',after:true,label:'補算節點'})
+place('done','results',()=>[...batches.values()].filter(b=>b.done.size===b.total).map(b=>fields([['作品',titles[b.id]],...state(b),['補算範圍',list(b.reported)]])).join('')||jump('nodes','查補算進度'))
+function advanceBatch(id,n){
+  const b=batches.get(id)
+  for(const v of b.active.splice(0,n)){b.done.add(v);b.reported.push(v)}
+  reconcile(b)
+}
+function issue(s){
+  const batch=batches.get(s.job)
+  if(s.replay&&batch)return null
+  if(batch?.active.length)return ['此專案仍有處理中影格。','請到工作站先完成或中斷']
+  const occupied=[...batches.values()].find(v=>v.id!==s.job&&v.worker===s.worker&&v.active.length)
+  if(occupied)return ['該節點正在替另一項工作補算。','改派其他可用節點',{worker:s.worker?0:2}]
+  const fresh=staged(s.job)
+  if(!fresh.ranges.length)return ['所有影格都已完成，請改看其他專案。']
+  if(JSON.stringify(fresh.ranges)!==JSON.stringify(s.ranges))return ['影格清單已更新。','載入目前缺格',fresh]
+  return base.issue(s)
+}
+Object.assign(p,{
+  initial:{...base.initial,...staged(0),replay:false},
+  ready(){
+    $('#project').addEventListener('change',()=>{pixels();refreshGaps()})
+    $('#reset').addEventListener('click',()=>{batches.clear();Object.assign(draft(),staged(0),{replay:false})})
+    document.addEventListener('click',e=>{
+      const b=e.target.closest('[data-job]')
+      if(b&&batches.has(+b.dataset.job))e.stopImmediatePropagation()
+    },true)
+  },
+  visit(s,k){if(k==='#frames')pixels()},
+  enter(s){if(!s.replay&&!s.ranges.length)Object.assign(s,staged(s.job))},
+  change(s,k){if(k==='job')Object.assign(s,staged(s.job),{replay:false})},
+  draw:s=>base.draw(s)+(s.replay?panel('保存紀錄副本','<p>這筆已派送。另存紀錄不會重送影格。</p>'):''),
+  issue,reviewIssue:issue,
+  summary:s=>s.replay?[['作品',jobs[s.job][0]],['紀錄','副本 · 不重送影格'],['新派送','0 格']]:base.summary(s),
+  reopen(s){s.replay=true},
+  save(r,s){
+    const init=missing(r),id=r.job
+    const b=batches.get(id)||{id,total:r.total,done:new Set(expand([1,r.total]).filter(n=>!init.includes(n))),todo:new Set(init),active:[],reported:[]}
+    batches.set(id,b)
+    const send=r.replay?[]:dispatch(r).flatMap(expand).filter(n=>b.todo.has(n))
+    for(const n of send)b.todo.delete(n)
+    if(send.length){b.worker=r.worker;b.active.push(...send)}
+    r.sent=send;r.finished=sorted(b.done);r.remaining=sorted(b.todo);r.processing=sorted(b.active)
+    $('#project').value=id;reconcile(b);Object.assign(s,staged(id),{replay:false})
+  },
+  export:r=>({rangesInclusive:group(r.sent),sent:r.sent,finished:r.finished,remaining:r.remaining,processing:r.processing,total:r.total}),
+  after:()=>jump('nodes','追蹤補算與故障移轉'),
+  reset(){batches.clear();reset()}
+})
+    })(); break
+    case "cuecast": (() => {
+const lengths=[30,55,20,25,15]
+let offset=0,interrupted=null
+const currentLabel=()=>visible?title.filter(Boolean).join(' ／ '):''
+const target=s=>s.caption?s.title:''
+const clockAt=sec=>pad(Math.floor(sec/60))+':'+pad(sec%60)
+const parts=()=>cues.map(([name,cam],i)=>[clockAt(sum(lengths.slice(0,i))+(i>=next?offset:0)),name+' · '+cameras[cam]+' · '+lengths[i]+' 秒'])
+const restore=()=>{
+  const n=interrupted
+  if(!n)return
+  open({cue:n.cam,live:program,currentTitle:currentLabel(),title:n.label,caption:n.visible,target:n.target,mode:2,seconds:0})
+}
+const breakdown=place('rundown','shows',()=>`<div class="stack">${msg('現場試排 · 25 fps','原節目單保留鏡位順序。插播只順延還沒播出的段落，需核對後才切換。')}
+  ${fields(parts())}${fields([['累計延後',offset+' 秒'],['播出中',cameras[program]],['下一段',cues[next][0]]])}
+  <div class="actions">${button('prepare','預監下一段')}${interrupted?button('restore','回到原演出'):button('break','插播與回切')}</div></div>`,{
+    prepare(){open({cue:cues[next][1],live:program,currentTitle:currentLabel(),title:title.filter(Boolean).join(' ／ '),caption:visible,mode:0,target:next,seconds:lengths[next]})},
+    break(){open({cue:program===2?0:2,live:program,currentTitle:currentLabel(),title:'臨時現場 · 舞台轉播',caption:true,mode:1,target:next,seconds:15})},
+    restore
+  },{where:'#cues',after:true,label:'時間與插播'})
+place('output','program',()=>`<div class="stack">${fields([['播出',cameras[program]],['實際字卡',currentLabel()||'關閉'],['順延',offset+' 秒']])}
+  ${interrupted?button('restore','回到原演出'):jump('rundown','下一段')}${links(records(),(r,i)=>'切換 '+(i+1)+' · '+cameras[r.cue])}</div>`,{restore},{where:'#outputLabel',after:true})
+const actionName=s=>s.mode===1?'臨時插播':s.mode===2?'回到原演出':cues[s.target][0]
+const sync=s=>Object.assign(s,{live:program,currentTitle:currentLabel()})
+const issue=s=>busy||s.live!==program?['現場已切換，請重新載入播出鏡位。','核對目前播出',sync]:base.issue(s)
+Object.assign(p,{
+  initial:{...base.initial,target:1,seconds:lengths[1],mode:0},
+  enter(s){
+    sync(s)
+    if(!s.mode&&pending!=null)Object.assign(s,{cue:preview,target:pending,seconds:lengths[pending]})
+  },
+  draw(s){
+    return base.draw(s)+panel(actionName(s),(s.mode===1?num(s,'seconds','插播長度',1,180,' 秒'):'')+
+      live(line([['原播出',currentLabel()||'關閉'],['切換後',target(s)||'字卡關閉'],['確認後順延',(offset+(s.mode===1?s.seconds:0))+' 秒']]))+
+      '<p>訊號中斷時原播出維持。可改選備用全景或其他可用機位。</p>')
+  },
+  issue,reviewIssue:issue,
+  summary:s=>[...base.summary(s),['節目段落',actionName(s)],['長度',s.seconds+' 秒'],['累計順延',(s.shift??(offset+(s.mode===1?s.seconds:0)))+' 秒']],
+  save(r,s){
+    if(r.mode===1){
+      interrupted={cam:program,label:title.filter(Boolean).join(' ／ '),visible,target:next}
+      offset+=r.seconds
+    }else if(r.mode===2){next=r.target;interrupted=null}
+    else next=(r.target+1)%cues.length
+    r.shift=offset
+    preview=program;program=r.cue;pending=null
+    visible=r.caption
+    if(visible){
+      const [name,...rest]=r.title.split(' ／ ')
+      title=[name,rest.join(' ／ ')]
+      resetTitle()
+    }
+    record(actionName(r)+' · '+cam(r.live)+' → '+cam(r.cue)+' · '+(target(r)||'關閉')+' · +'+offset+' s')
+    repaint();breakdown()
+    Object.assign(s,{live:program,currentTitle:target(r),cue:preview,target:next,mode:0,seconds:lengths[next]})
+    delete s.shift
+  },
+  reopen(s){Object.assign(s,{live:program,currentTitle:currentLabel(),cue:preview,mode:0,target:next,seconds:lengths[next]});delete s.shift},
+  export:r=>({program:cameras[r.cue],caption:target(r),shift:r.shift,segment:actionName(r),seconds:r.seconds}),
+  after:()=>jump('output','確認節目輸出'),
+  reset(){offset=0;interrupted=null}
+})
+    })(); break
+    case "takebook": (() => {
+const {schedule}=base
+let edition=0
+const story=()=>shots.map(({id,title,scale,move,seconds,note})=>({id,title,scale,move,seconds,note})).sort((a,b)=>a.id-b.id)
+const details=s=>schedule(s).map((v,i)=>{
+  const shot=s.story[s.order[i]]
+  return {...v,code:code(shot),size:shot.scale,seconds:shot.seconds,note:shot.note,movement:shot.move}
+})
+const tableFor=s=>table(['鏡號','拍攝時段','場地','秒數','景別'],details(s).map(v=>[v.code,clock(v.start)+' – '+clock(v.end),v.location,v.seconds+' s',esc(v.size)]),'通告與原分鏡對照')
+const info=r=>[...base.summary(r),['通告版次','V'+pad(r.edition)],['分鏡總長',sum(r.story.map(v=>v.seconds))+' 秒']]
+const differences=r=>r.story.filter((v,i)=>JSON.stringify(v)!==JSON.stringify(story()[i])).map(code)
+const startPlan=()=>open({order:shots.map(q=>q.id),story:story(),edition:edition+1})
+place('list','team',()=>button('plan','以已存分鏡排通告')+
+  links(records(),r=>'通告 V'+pad(r.edition)+' · '+r.order.map(i=>code(r.story[i])).join(' → ')),{plan:startPlan},{where:'#tasks',before:true})
+place('sheet','call',()=>`<div class="stack">${button('plan','更新分鏡與通告')}
+  ${records().map((r,i)=>`<article>${fields(info(r))}${tableFor(r)}
+    ${differences(r).length?msg('原分鏡已有修改',differences(r).join('、')):''}
+    ${details(r).map(v=>`<p>${esc(v.code+' · '+v.movement+' · '+v.note)}</p>`).join('')}
+    <div class="actions">${button('record:'+i,'重開 V'+pad(r.edition))}
+    ${r.order.map(id=>differences(r).includes(code(r.story[id]))?pill(code(r.story[id])+' · 請更新通告'):button('done:'+i+':'+id,code(r.story[id])+(shots.find(v=>v.id===id).done?' · 已完成':' · 回報拍完'))).join('')}</div>
+    </article>`).join('')||jump('list','由鏡頭清單開始')}</div>`,{
+      plan:startPlan,
+      done(i,k){
+        const q=shots.find(v=>v.id===+k)
+        if(differences(records()[i]).includes(code(q)))return
+        q.done=true;progress();mark()
+      }
+    },{where:'#paper',before:true,label:'通告版本與拍攝回報'})
+Object.assign(p,{
+  initial:{...base.initial,story:story(),edition:1},
+  enter(s){stop();s.edition=edition+1},
+  draw(s){
+    return base.draw(s)+panel('通告 V'+pad(s.edition)+' · 拍攝與成片時長',tableFor(s)+
+      line(details(s).map(v=>[v.code+' · '+v.movement,v.note]))+'<p>道具組早上 08:30 在攝影棚集合，以下另排下午外景。雨傘演員可到場時間 14:30 – 17:20。01B、01C 都需演員到場。</p>')
+  },
+  issue(s){
+    const outside=details(s).find(v=>['01B','01C'].includes(v.code)&&(v.start<870||v.end>1040))
+    if(base.issue(s))return base.issue(s)
+    if(outside)return [outside.code+' 超出演員時段。','改為 15:30 開拍',{hour:15,minute:30}]
+  },
+  summary:info,proof:tableFor,
+  save(r,s){r.edition=++edition;s.edition=edition+1},
+  reopen(s){s.edition=edition+1},
+  export:r=>({shots:details(r),edition:r.edition}),
+  after:()=>jump('sheet','回通告單核對與回報'),
+  reset(){edition=0}
+})
+    })(); break
+    case "mixroom": (() => {
+const {produce,seeds,stopPreview}=base
+const sources=new Map()
+const snapshots=[null,null]
+let serial=0
+function channels(s){
+  if(!s.take)return seeds
+  const src=sources.get(s.take)
+  const length=src.ticks*4,from=s.bar*length
+  return src.stems.map(buffer=>buffer.subarray(from,from+length))
+}
+const sampleRate=s=>s.take?rate:22050
+const sourceName=s=>s.take?'節奏器 '+s.bpm+' BPM · 第 '+(s.bar+1)+' 小節':'示範四拍 · 96 BPM'
+function bring(i){
+  const key=++serial
+  sources.set(key,{stems:signals.slice(),ticks})
+  const patch={take:key,bpm:mix.bpm,bar:i,master:mix.master,snapshot:'即時'}
+  for(const [j,strip] of mix.strips.entries()){
+    patch['mute'+j]=strip.mute||(!strip.solo&&mix.strips.some(v=>v.solo))
+    patch['pan'+j]=strip.pan;patch['gain'+j]=strip.vol
+  }
+  open(patch)
+}
+const levels=s=>produce(s).peaks.map(v=>Math.round(v*32767))
+function detail(s){
+  const {peaks,channels:output}=produce(s),ch=peaks[0]>=peaks[1]?0:1
+  const f=output[ch].findIndex(v=>Math.abs(v)===peaks[ch])
+  const signed=channels(s).map((seed,i)=>s['mute'+i]?0:
+    seed[f]*s['gain'+i]/100*(1+(ch?1:-1)*s['pan'+i]/100)/2*s.master/100)
+  const main=signed.map(v=>Math.abs(v)).indexOf(Math.max(...signed.map(v=>Math.abs(v))))
+  return {main,f,value:signed[main],peak:peaks[ch],ch}
+}
+const summary=s=>[['檔案格式','PCM 16 bit · '+sampleRate(s).toLocaleString('en-US')+' Hz'],['片段',sourceName(s)],
+  ['總增益',s.master+'%'],['取樣格',produce(s).channels[0].length],['峰值 PCM · L / R',levels(s).join(' / ')],['快照',s.snapshot]]
+function inspect(s){
+  const {main,f,peak,ch}=detail(s)
+  return line([...summary(s),['最高樣點',peak?('LR'[ch]+' · '+f+' · '+tracks[main]):'靜音']])
+}
+const choices=()=>[0,1,2,3].map(i=>button('phrase:'+i,'第 '+(i+1)+' 小節')).join('')
+place('pattern','sections',()=>msg('選四拍進入立體聲混音','保留目前節奏器音符及獨聽狀態。每小節獨立調整和匯出。')+
+  '<div class="actions">'+choices()+'</div>',{phrase(i){bring(+i)}},{where:'#steps',after:true})
+place('bounce','masters',()=>`<div class="stack">${msg('分段母帶','上方是原曲輸出。每個小節輸出採同一組試聽取樣。')}
+  <div class="actions">${choices()}</div>
+  ${records().map((r,i)=>`<article>${fields(summary(r))}${button('record:'+i,'重開小節 '+(i+1))}</article>`).join('')}</div>`,{
+    phrase(i){bring(+i)}
+  },{where:$('#save').parentElement,after:true,label:'小節母帶'})
+Object.assign(p,{
+  initial:{...base.initial,take:0,bar:0,bpm:96,snapshot:'即時'},
+  channels,sampleRate,summary,
+  draw(s){
+    return base.draw(s)+panel('峰值定位與 A / B 試聽',live(inspect(s))+
+      (s.take?seg(s,'bar',['01','02','03','04'],'小節'):'')+
+      '<div class="row">'+['A','B'].map((key,i)=>action('hold:'+i,'保存 '+key)+(snapshots[i]?action('recall:'+i,'載入 '+key):'')).join('')+'</div>'+
+      '<p>採線性左右分配，與原曲控制台的等功率聲像分開。保存、切換或改動參數皆會停止試聽。</p>')
+  },
+  click(s,k,args,api){
+    stopPreview()
+    if(k==='hold'){s.snapshot='AB'[+args[0]];snapshots[+args[0]]=structuredClone(s)}
+    else if(k==='recall')Object.assign(s,snapshots[+args[0]])
+    else return base.click.call(p,s,k,args,api)
+  },
+  change(s){stopPreview();s.snapshot='即時'},
+  issue(s){
+    const error=base.issue(s)
+    if(!error)return
+    const {main,peak,ch,f}=detail(s)
+    if(peak>=1&&s.take){
+      const max=s['gain'+main]
+      for(let n=max-1;n>=0;n--){
+        const patch={['gain'+main]:n,snapshot:'即時'}
+        if(Math.max(...produce({...s,...patch}).peaks)<1)return ['削波 · '+'LR'[ch]+' '+f+' · '+tracks[main],'只降低'+tracks[main],patch,'gain'+main]
+      }
+    }
+    if(!peak&&s.take&&s.master===0)return ['總音量為零。',"恢復總音量",{master:75},'master']
+    if(!peak&&s.take)return ['此小節沒有可聽訊號。','改試其他小節',{bar:(s.bar+1)%4}]
+    return error
+  },
+  review:s=>line(tracks.map((v,i)=>[v,s['mute'+i]?'靜音':s['gain'+i]+'% · 聲像 '+s['pan'+i]]))+inspect(s),
+  after:()=>jump('bounce','核對輸出取樣和快照'),
+  reset(){stopPreview();sources.clear();snapshots.fill(null);serial=0}
+})
+    })(); break
   }
   if(views.length){
     const {ready,visit}=p
@@ -6986,10 +7550,10 @@ Object.assign(p,{
   const wrap=(html,label='')=>`<div class="stack tight">${label?`<small>${label}</small>`:''}${html}</div>`
   const clip=['雨夜公車','街口','一封信','回到海邊']
   const levels=[66,76,80,92]
-  const grade=(s,i)=>`--grade:brightness(${s['ex'+i]}%) saturate(${s['sat'+i]}%)`
+  const grade=(s,i)=>`--grade:brightness(${s['ex'+i]}%) contrast(${s['contrast'+i]}%) saturate(${s['sat'+i]}%) hue-rotate(${s['hue'+i]}deg)`
   const peak=(s,i)=>round(levels[i]*s['ex'+i]/100)
   const match=s=>`<div class="two keep match">
-    ${wrap(plate(s.ref),'參考原片 · '+clip[s.ref])}
+    ${wrap(plate(s.ref,'',grade(s,s.ref)),'參考鏡 · '+clip[s.ref])}
     ${wrap(plate(s.shot,'',grade(s,s.shot)),'目標 · '+clip[s.shot])}</div>`
   const curve=s=>{
     const wave=[18,29,36,31,38,48,44,35,49,54,63,60,54,48,67,70,82,85,74,64,63,74,83,86,75,70,66,70,85,91,100,96,76,68,60,41,39,40,26,24]
@@ -6999,6 +7563,7 @@ Object.assign(p,{
   }
   const gradeRows=s=>clip.map((name,i)=>[name,s['ex'+i]+'% / '+s['sat'+i]+'%'])
   registry.chroma={
+    clip,grade,plate,
     dark:true,icon:'eye',kicker:'CHROMA　 /　 SHORT FILM 07',steps:['雙鏡比對','檢查全片','調色紀錄'],
     initial:{shot:1,ref:0,ex0:100,ex1:110,ex2:100,ex3:100,sat0:100,sat1:85,sat2:100,sat3:100,space:0},
     cta:'檢查全片',commit:'保存調色表',
@@ -7007,9 +7572,9 @@ Object.assign(p,{
       return split(panel('監看窗',live(match(s))+
         `<div class="filmstrip">${clip.map((name,j)=>choice('shot',j,i,
           plate(j,'',grade(s,j))+`<span>${pad(j+1)}　${name}</span>`,'shot')).join('')}</div>`,
-        pill('參考原片 / 調整後'))+
+        pill('參考鏡 / 調整後'))+
         panel('亮度監看',live(curve(s)),'<small>模擬亮度 · 上限 100%</small>'),
-        panel(clip[i],select(s,'ref','參考鏡頭',clip)+range(s,'ex'+i,'亮度',60,155,'%')+
+        panel(clip[i],select(s,'ref','參考鏡頭',clip)+range(s,'ex'+i,'亮度',50,180,'%')+
           range(s,'sat'+i,'飽和度',0,180,'%')+live(facts(['原片峰值',levels[i]+'%'],['調整後峰值',peak(s,i)+'%','',peak(s,i)>100?'bad':'ok']))+
           `<div class="wheels">${['陰影','中間調','高光'].map((k,n)=>action('preset:'+n,`<i></i>${k}`)).join('')}</div>
           <small>選擇亮度預設後，仍可逐鏡微調。</small>`+action('neutral',icon('reset')+' 還原此鏡')))
@@ -7034,15 +7599,16 @@ Object.assign(p,{
   const count=txt=>[...txt.replace(/\s/g,'')].length
   const subs=s=>chinese.map((_,i)=>{
     const zh=s['zh'+i].trim(),en=s['en'+i].trim(),duration=s['duration'+i]
-    return {zh,en,duration,start:i*4,end:i*4+duration,zc:round(count(zh)/duration),ec:round(count(en)/duration)}
+    return {zh,en,duration,start:s['start'+i],end:s['start'+i]+duration,zc:round(count(zh)/duration),ec:round(count(en)/duration)}
   })
   const subFrame=s=>{
     const {zh,en}=subs(s)[s.cue]
-    return plate(s.cue,`<span class="subtitles"><b>${esc(zh)}</b>${s.lang?'':`<span>${esc(en)}</span>`}</span>`)
+    return plate(s.cue,`<span class="subtitles">${s.lang===2?'':`<b>${esc(zh)}</b>`}${s.lang===1?'':`<span>${esc(en)}</span>`}</span>`)
   }
   const vttTime=sec=>'00:'+stamp(sec)+'.'+String(Math.round((sec%1)*1000)).padStart(3,'0')
   const cueText=v=>v.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
   registry.subtext={
+    vttTime,cueText,count,subs,plate,
     icon:'file',kicker:'SUBTEXT　/　GLASSWORKS · 00:16',steps:['逐句校訂','匯出設定','校訂紀錄'],cta:'檢查字幕',commit:'產生字幕',format:'WebVTT',
     initial:{cue:0,lang:0,...Object.fromEntries(chinese.flatMap((v,i)=>[['zh'+i,v],['en'+i,english[i]],['duration'+i,4]]))},
     draw(s){
@@ -7050,7 +7616,7 @@ Object.assign(p,{
       return split(panel('工房的午後',live(subFrame(s))+
         `<div class="stack tight">${subs(s).map(({start,zh},j)=>choice('cue',j,i,
           `<span class="mono">${stamp(start)}</span><b data-live>${esc(zh)}</b>${icon('next',15)}`,'cue-line')).join('')}</div>`,
-        seg(s,'lang',['中英','中文'],'字幕顯示')),
+        seg(s,'lang',['中英','中文','EN'],'字幕顯示')),
         panel('第 '+(i+1)+' 句',input(s,'zh'+i,'繁體中文',45)+input(s,'en'+i,'英文',100)+
           range(s,'duration'+i,'顯示秒數',1,4,' 秒',.5)+
           live(facts(['中文字 / 秒',c.zc,'上限 6',c.zc>6?'bad':'ok'],['英文字 / 秒',c.ec,'上限 16',c.ec>16?'bad':'ok'])+
@@ -7089,12 +7655,13 @@ Object.assign(p,{
     return s.order.filter(i=>s.keep.includes(i)).map(i=>{
       const [who,length,text,name]=speech[i]
       start+=length
-      return {source:i+1,who,name,text,start:start-length,end:start,length}
+      return {source:i+1,who,name:s.titles[i]||name,text,start:start-length,end:start,length}
     })
   }
   const showLength=s=>sum(cuts(s).map(c=>c.length))
   const tape=s=>`<div class="tape">${cuts(s).map(v=>`<span style="flex:${v.length}">${pad(v.source)}</span>`).join('')}</div>`
   registry.aircut={
+    cuts,stamp,
     icon:'pulse',kicker:'MARKET RADIO   /   EPISODE 12',steps:['聲音剪輯','節目順序','剪輯紀錄'],cta:'核對播出長度',commit:'保存剪輯表',
     initial:{order:[0,1,2,3,4,5],keep:[0,2,3,5],budget:110,notes:true},
     draw(s){
@@ -7105,7 +7672,7 @@ Object.assign(p,{
       }).join(''),'<small>逐字稿 · 原始順序</small>'),
       panel('節目串接',tape(s)+facts(['已選',stamp(showLength(s))],['可用',stamp(s.budget),'',showLength(s)>s.budget?'bad':'ok'])+
         seg(s,'budget',[[95,'1:35'],[110,'1:50'],[130,'2:10']],'節目長度')+
-        cuts(s).map((v,j)=>`<div class="row"><b>${stamp(v.start)}　${v.name}</b>${arrow('reorder',j,s.keep.length)}</div>`).join('')))
+        cuts(s).map((v,j)=>`<div class="row"><b>${stamp(v.start)}　${esc(v.name)}</b>${arrow('reorder',j,s.keep.length)}</div>`).join('')))
     },
     click(s,cmd,[a,d]){
       if(cmd==='keep')s.keep=toggle(s.keep,+a)
@@ -7181,21 +7748,23 @@ Object.assign(p,{
 
   const jobs=[['Knot / 結',[[5,7],[18,21],[45,50]]],['Plush / 絨',[[14,22],[35,42]]],['Mint / 晶',[[32,48]]],['Fold / 摺',[[1,4],[17,20],[58,60]]]]
   const machines=[['Studio 02',7],['Lab 08',0],['North 12',4]]
-  const gaps=s=>jobs[s.job][1].filter((_,i)=>s.chunks.includes(i))
+  const batchRanges=s=>s.ranges||jobs[s.job][1]
+  const gaps=s=>batchRanges(s).filter((_,i)=>s.chunks.includes(i))
   const frames=s=>sum(gaps(s).map(([lo,hi])=>hi-lo+1))
-  const missing=s=>jobs[s.job][1].flatMap(([lo,hi])=>Array.from({length:hi-lo+1},(_,i)=>lo+i))
-  const tiles=s=>`<div class="tiles">${Array.from({length:60},(_,i)=>{
+  const missing=s=>batchRanges(s).flatMap(([lo,hi])=>Array.from({length:hi-lo+1},(_,i)=>lo+i))
+  const tiles=s=>`<div class="tiles">${Array.from({length:s.total},(_,i)=>{
     const v=i+1,pending=missing(s).includes(v),picked=gaps(s).some(([lo,hi])=>lo<=v&&hi>=v)
     return `<span class="${picked?'selected':pending?'pending':''}">${pad(v)}</span>`
   }).join('')}</div>`
   registry.renderbay={
+    jobs,machines,dispatch,missing,stamp,
     icon:'layers',kicker:'RENDERBAY　/　BATCH 08',steps:['檢查缺格','派送摘要','補算紀錄'],cta:'整理補算工作',commit:'加入補算佇列',
     initial:{job:0,chunks:[0,1,2],worker:0,order:0},
     draw(s){
       return split(panel('作品 · '+jobs[s.job][0],
         `<div class="filmstrip">${jobs.map(([name],i)=>choice('job',i,s.job,plate(i)+name,'shot')).join('')}</div>`+
-        tiles(s)+'<small>灰底為已完成，外框標記缺格，實心為本次要補算的影格。</small>',pill((60-missing(s).length)+' / 60 已完成')),
-      panel('缺格範圍',jobs[s.job][1].map(([lo,hi],i)=>action('chunk:'+i,
+        tiles(s)+'<small>灰底為已完成，外框標記缺格，實心為本次要補算的影格。</small>',pill((s.total-missing(s).length)+' / '+s.total+' 已完成')),
+      panel('缺格範圍',batchRanges(s).map(([lo,hi],i)=>action('chunk:'+i,
         `<b>F${pad(lo)} — F${pad(hi)}</b><span>${hi-lo+1} 格</span>`,'light-scene',`aria-pressed="${s.chunks.includes(i)}"`)).join('')+
         select(s,'worker','渲染節點',machines.map(([name,sec])=>name+' · '+(sec?sec+' 秒 / 格':'離線')))+
         facts(['已選',frames(s)+' 格'],['預估時間',machines[s.worker][1]?stamp(frames(s)*machines[s.worker][1]):'—'])))
@@ -7265,14 +7834,15 @@ Object.assign(p,{
   }
   const scheduleProof=s=>line(schedule(s).map(v=>[v.title,clock(v.start)+' – '+clock(v.end)+' · '+v.location]))
   registry.takebook={
-    icon:'file',kicker:'SHOT BOOK　/　雨天月台　SC. 04',steps:['今日鏡序','通告預覽','拍攝紀錄'],
+    schedule,
+    icon:'file',kicker:'SHOT BOOK　/　雨天月台　SC. 01',steps:['今日鏡序','通告預覽','拍攝紀錄'],
     cta:'檢查日照',initial:{order:[0,1,2,3],hour:15,minute:30,meet:0},commit:'建立通告',
     draw(s){
       const slots=schedule(s),end=slots.at(-1).end
       return split(`<div class="story-grid">${s.order.map((idx,i)=>{
         const shot=slots[i]
-        return `<section class="story stack tight"><div class="row"><b>SHOT　${pad(idx+1)}</b>${arrow('swap-shot',i,4)}</div>
-          ${plate(idx)}<div class="row"><h2>${shot.title}</h2><small>${shot.size} · ${shot.location}</small></div>
+        return `<section class="story stack tight"><div class="row"><b>SHOT　${esc(s.story[idx]?'01'+'ABCD'[idx]:pad(idx+1))}</b>${arrow('swap-shot',i,4)}</div>
+          ${plate(idx)}<div class="row"><h2>${shot.title}</h2><small>${esc(s.story[idx].scale)} · ${shot.location}</small></div>
           <p>${clock(shot.start)} – ${clock(shot.end)}　${shot.change?'含轉場前置 10 分鐘':'原地開拍'}</p></section>`
       }).join('')}</div>`,
       panel('拍攝時程',`<div class="two keep">${select(s,'hour','開拍時間',[[14,'14 時'],[15,'15 時'],[16,'16 時'],[17,'17 時']])+
@@ -7304,10 +7874,11 @@ Object.assign(p,{
   function mix(s){
     const key=JSON.stringify(s)
     if(cached?.key===key)return cached
+    const buffers=registry.mixroom.channels(s),length=buffers[0].length
     const channels=[new Float32Array(length),new Float32Array(length)]
     const peaks=[0,0]
     for(const ch of [0,1]){
-      for(const [i,seed] of seeds.entries()){
+      for(const [i,seed] of buffers.entries()){
         if(s['mute'+i])continue
         const level=s['gain'+i]/100 * (1+(ch?1:-1)*s['pan'+i]/100)/2 * s.master/100
         for(let f=0;f<length;f++)channels[ch][f]+=seed[f]*level
@@ -7332,7 +7903,7 @@ Object.assign(p,{
   }
   const peakDb=peak=>peak?round(20*Math.log10(peak))+' dBFS':'靜音'
   function wav(s){
-    const {channels}=mix(s)
+    const {channels}=mix(s),length=channels[0].length,rate=registry.mixroom.sampleRate(s)
     const bytes=new ArrayBuffer(44+length*4),out=new DataView(bytes)
     const tag=(i,text)=>[...text].forEach((c,j)=>out.setUint8(i+j,c.charCodeAt(0)))
     tag(0,'RIFF');out.setUint32(4,bytes.byteLength-8,true);tag(8,'WAVEfmt ')
@@ -7354,7 +7925,8 @@ Object.assign(p,{
   window.addEventListener('hashchange',stop)
   const meterPair=s=>facts(...mix(s).peaks.map((v,i)=>[i?'右峰值':'左峰值',peakDb(v),'',v>=1?'bad':'ok']))
   registry.mixroom={
-    dark:true,icon:'pulse',kicker:'MIXROOM　/　STEREO 　96 BPM',steps:['混音台','輸出檢查','音檔紀錄'],
+    produce:mix,seeds,stopPreview:stop,
+    dark:true,icon:'pulse',kicker:'MIXROOM　/　STEREO 　4 BEATS',steps:['混音台','輸出檢查','音檔紀錄'],
     initial:{gain0:53,gain1:42,gain2:34,gain3:48,pan0:0,pan1:-15,pan2:-42,pan3:52,
       mute0:false,mute1:false,mute2:false,mute3:false,master:85},
     cta:'檢查峰值',commit:'產生立體聲',format:'WAV',
@@ -7365,7 +7937,7 @@ Object.assign(p,{
         ${range(s,'gain'+i,'音軌增益',0,150,'%')}
         ${tick(s,'mute'+i,'靜音')}</section>`).join('')}</div>`+
         panel('混音訊號',live(wave(s)),'<small>實際取樣 · 4 拍</small>'),
-        panel('主輸出',live(meterPair(s))+range(s,'master','總增益',10,180,'%')+
+        panel('主輸出',live(meterPair(s))+range(s,'master','總增益',s.take?0:10,180,'%')+
           action('listen',icon('play')+' 試聽 4 拍')+action('silence','停止試聽')+
           '<p class="hint">向左為負，向右為正。峰值須低於 0 dBFS。試聽音量為輸出的 20%。</p>',pill('L / R')))
     },

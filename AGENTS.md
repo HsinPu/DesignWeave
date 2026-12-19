@@ -2,6 +2,8 @@
 
 ## 案例總覽
 
+- 更新網站預覽時保留 192 MiB 案例包上限。`tools/capture-png.mjs` 僅重新壓縮 PNG 資料，逐張核對解壓內容和其他區塊。即使畫質不變也要重新審閱、核准、封包及驗證。`benchmarks/colors/layout-revisions.json` 逐筆保留原快照與經核准的版面更新。
+
 - 根目錄 `index.html` 與 `gallery/` 提供唯一的完整案例總覽。81 個網站及五個多任務產品同屬「網站」，每站一張卡。Spec 和配色另列。可直接離線開啟，不把畫面裝進 Skill。站內任務沿用各站網址與 ID。規劃頁的動態連結須用瀏覽器開啟目標確認，不能只搜尋靜態 HTML 的 `id`。
 - 專案升版、原始目錄或規格更新後跑 `npm run gallery:refresh`，檢查 `gallery/data.js` 與 `gallery/specs/` 的生成差異，移除經確認不再引用的舊資產。更新發布清單後跑 `npm run build:gallery`、`npm run check:gallery`。驗證時不可自動重建已追蹤檔。用 `DESIGNWEAVE_COLLECTION` 指定乾淨解壓的根目錄，`DESIGNWEAVE_GALLERY_ALL=1` 執行 `npm run test:collection` 逐頁確認入口。
 

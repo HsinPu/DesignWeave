@@ -73,7 +73,7 @@ export async function exercise(installed=true){
   assert.equal(run.status,'applied',run.reason+' '+work)
   assert.equal(run.reportError,undefined)
   assert.deepEqual(run.files,['host.css'])
-  assert.deepEqual(run.patterns,['ops.device-sample@1.0.0'])
+  assert.deepEqual(run.patterns,['ops.device-sample@1.1.0'])
   const read=async f=>JSON.parse(await readFile(join(work,f)))
   const scope=await read('scope.json')
   assert.ok(scope.goals.length===4&&scope.goals.every(x=>x.domain===run.patterns[0]))

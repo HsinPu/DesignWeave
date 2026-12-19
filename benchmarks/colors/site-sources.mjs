@@ -18,7 +18,9 @@ export async function sources(dir){
   }
   const paletteHash=await digestFile(assets+'palettes.json')
   const siteHash=await digestFile(assets+'cases.json')
-  assert.equal(baseline.sourceHash,sha((await layouts()).historical))
+  const released=await layouts()
+  assert.equal(baseline.sourceHash,sha(released.historical))
+  baseline.inventory=released.inventory(baseline.inventory)
   assert.equal(baseline.paletteHash,paletteHash)
   assert.equal(catalog.lock.sha256,paletteHash)
   assert.equal(sha(catalog.raw),paletteHash)
@@ -27,7 +29,7 @@ export async function sources(dir){
   assert.equal(ids.length,120)
   assert.equal(new Set(ids).size,ids.length)
   assert.deepEqual(Object.keys(catalog.cases).sort(),baseline.inventory.map(c=>c.id).sort())
-  const tests=['benchmarks/fixtures/site-colors.json','benchmarks/colors/replay.mjs','benchmarks/colors/site-cells.mjs',
+  const tests=['benchmarks/fixtures/site-colors.json','benchmarks/colors/layout-revisions.json','benchmarks/flagships/layouts.mjs','benchmarks/colors/replay.mjs','benchmarks/colors/site-cells.mjs',
     'benchmarks/colors/site-matrix.mjs','benchmarks/colors/audit.mjs','benchmarks/colors/site-sources.mjs',
     'skills/designweave/scripts/check.mjs']
   const runner=sha(JSON.stringify(await Promise.all(tests.map(digestFile))))
