@@ -148,27 +148,7 @@
   }
   const noPier=s=>s.position>=49&&s.position<=71
 
-  const blends=['晨霧','街燈','黑夜']
-  const bags=s=>Math.ceil(s.cups*7*s.grams/500)
-  const loads=s=>Array.from({length:s.days},(_,i)=>Math.floor(bags(s)/s.days)+(i<bags(s)%s.days?1:0))
-  const batch=s=>line(loads(s).map((n,i)=>['週'+['一','三','五'][i],n+' 包 · '+n/2+' kg']))
-  registry.roastery={
-    custom:true,dark:true,icon:'clock',kicker:'EMBER & CO.　/　WHOLESALE',steps:['每週用量','分批明細','供豆紀錄'],
-    initial:{blend:1,cups:62,grams:18,days:2,roast:0},cta:'核對供豆',commit:'保存供豆計畫',
-    draw(s){
-      return `<div class="roast"><div class="stack">
-        ${feature('EMBER & CO.　 •　 ROASTED WEEKLY','下一週，烘多少？','每一包 500 克。從店裡的一杯開始，估算七天的咖啡用量。')}
-        ${seg(s,'blend',blends,'配方')}
-        <div class="two">${num(s,'cups','每日杯數',10,120,'杯')}${num(s,'grams','每杯用豆',12,22,'克')}</div>
-        ${seg(s,'days',[[1,'每週一批'],[2,'每週兩批'],[3,'每週三批']],'配送頻率')}</div>
-        <figure>${photo('roastery',s.blend,blends[s.blend])}<figcaption>0${s.blend+1}　·　${blends[s.blend]}　/　${['杏桃與蜂蜜','榛果與牛奶巧克力','黑糖與烤堅果'][s.blend]}</figcaption></figure>
-        <aside class="stack"><small>WEEKLY ORDER　/　7 DAYS</small>${live(facts(['需求量',round(s.cups*7*s.grams/1000,2)+' kg'],['整包訂購',bags(s)+' 包'])+
-          batch(s)+'<small>每批最多 14 包 · 全週剩餘 '+(bags(s)*500-s.cups*7*s.grams)+' 克</small>','stack')}${next('核對供豆')}</aside></div>`
-    },
-    issue:s=>Math.max(...loads(s))>14?['單批配送超過 14 包的容量。','增加配送頻率',{days:Math.ceil(bags(s)/14)},'days']:null,
-    summary:s=>[['配方',blends[s.blend]],['每週用量',s.cups*7*s.grams+' g'],['訂購',bags(s)+' 包'],['分批',loads(s).join(' + ')+' 包'],['包裝',s.roast?'研磨':'整豆']],
-    proof:batch,review:s=>seg(s,'roast',['整豆','研磨'],'包裝方式')+'<p>以完整包數出貨，各批至多差一包。這是估算，沒有向供應商送出訂單。</p>'
-  }
+  registry.roastery={}
 
   const farms=[['澄海離岸風場',8,96,42],['青丘陸域風場',4,48,31]]
   const mw=s=>farms[s.site][1]*s.units

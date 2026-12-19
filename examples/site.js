@@ -427,6 +427,860 @@ function homeEditor(site, container, edit){
   if (!mounted) return
   const {site, scope} = mounted
   const palettes = {"basalt-sheet":{"title":"極簡中性 · 玄武名冊","series":"neutral","light":{"bg":"#F6F1F9","panel":"#F9F7FB","soft":"#FAF7FC","tint":"#E8E6EA","ink":"#241E28","muted":"#5A545F","line":"#C7C2CA","control":"#77717C","accent":"#434146","on":"#FFFFFF","ok":"#295E38","bad":"#793D3A","warn":"#72451B","focus":"#336C67","chart":"#426F50","chart2":"#484D7C","cursor":"#92561D"},"dark":{"bg":"#100D12","panel":"#1C181F","soft":"#19161B","tint":"#2E2C30","ink":"#ECE4F1","muted":"#BDB6C2","line":"#4F4B52","control":"#99929E","accent":"#D3CDDC","on":"#060407","ok":"#9ED6AA","bad":"#F8B1AB","warn":"#EFB98E","focus":"#97D1CB","chart":"#A0D5AE","chart2":"#9CA3D8","cursor":"#DB9A64"}},"blank-studio":{"title":"極簡中性 · 雪線設計室","series":"neutral","light":{"bg":"#E8F1FB","panel":"#F2F6FA","soft":"#F2F7FD","tint":"#E3E7EA","ink":"#1D2834","muted":"#4C5865","line":"#BDC5CE","control":"#697582","accent":"#343A3E","on":"#FFFFFF","ok":"#235F3C","bad":"#793D36","warn":"#714617","focus":"#775A3A","chart":"#8B564B","chart2":"#275F42","cursor":"#8F5718"},"dark":{"bg":"#0B1118","panel":"#161D25","soft":"#141A22","tint":"#2A2E33","ink":"#D4E3F3","muted":"#ADBBC9","line":"#474E56","control":"#8A97A5","accent":"#CFE0EC","on":"#02050A","ok":"#9AD6AE","bad":"#F8B1A7","warn":"#EDBB8C","focus":"#DFBE9B","chart":"#F3B4A6","chart2":"#7EB795","cursor":"#D99C61"}},"chalk-room":{"title":"極簡中性 · 粉筆教室","series":"neutral","light":{"bg":"#F7F2EA","panel":"#FAF8F5","soft":"#FBF8F3","tint":"#E9E7E5","ink":"#262016","muted":"#5C564B","line":"#C8C3BC","control":"#797367","accent":"#363431","on":"#FFFFFF","ok":"#295E38","bad":"#793D3A","warn":"#72451B","focus":"#336B67","chart":"#416F51","chart2":"#494D7C","cursor":"#92561D"},"dark":{"bg":"#110E08","panel":"#1D1912","soft":"#1A1711","tint":"#2F2C29","ink":"#EEE6D8","muted":"#BFB8AC","line":"#504C46","control":"#9B9488","accent":"#D7CFC3","on":"#060402","ok":"#9ED6AA","bad":"#F8B1AB","warn":"#EFB98E","focus":"#97D1CC","chart":"#9FD5AF","chart2":"#9CA3D8","cursor":"#DB9A64"}},"graphite-code":{"title":"極簡中性 · 炭筆程式","series":"neutral","light":{"bg":"#F9F9FC","panel":"#FEFDFF","soft":"#FCFCFD","tint":"#E9EAEC","ink":"#151418","muted":"#57565A","line":"#C4C3C6","control":"#747377","accent":"#25272B","on":"#FFFFFF","ok":"#1D5F40","bad":"#793E33","warn":"#6F4714","focus":"#366879","chart":"#29736D","chart2":"#604571","cursor":"#8E5912"},"dark":{"bg":"#161517","panel":"#222124","soft":"#1F1E21","tint":"#303033","ink":"#F4F3F8","muted":"#B9B8BD","line":"#4D4D4F","control":"#959499","accent":"#AFB6C4","on":"#050406","ok":"#96D7B2","bad":"#F7B2A4","warn":"#EABC8A","focus":"#99CEE0","chart":"#8AD6CE","chart2":"#B89ACB","cursor":"#D69D5E"}},"ink-folio":{"title":"極簡中性 · 墨頁白箋","series":"neutral","light":{"bg":"#F7F9FC","panel":"#FDFEFF","soft":"#FBFCFD","tint":"#E7EBED","ink":"#121518","muted":"#54575A","line":"#C2C4C6","control":"#707477","accent":"#222B30","on":"#FFFFFF","ok":"#335D31","bad":"#783C41","warn":"#754221","focus":"#705576","chart":"#656493","chart2":"#744529","cursor":"#955327"},"dark":{"bg":"#08090B","panel":"#121516","soft":"#111214","tint":"#282B2D","ink":"#F0F4F8","muted":"#B5B9BD","line":"#4B4D4F","control":"#929699","accent":"#A2BAC7","on":"#040506","ok":"#A6D4A3","bad":"#F7B0B3","warn":"#F2B793","focus":"#D6B8DD","chart":"#C0BFF6","chart2":"#D09A7C","cursor":"#DF976B"}},"newsprint":{"title":"極簡中性 · 新聞鉛灰","series":"neutral","light":{"bg":"#F5EFE4","panel":"#F8F5F1","soft":"#FAF6F0","tint":"#E7E6E3","ink":"#2D2618","muted":"#5D5647","line":"#C9C3B9","control":"#7B7363","accent":"#232321","on":"#FFFFFF","ok":"#235F3C","bad":"#793D36","warn":"#714617","focus":"#7A583D","chart":"#8B5550","chart2":"#305E3B","cursor":"#8D5618"},"dark":{"bg":"#141009","panel":"#211C12","soft":"#1E1911","tint":"#302E29","ink":"#EAE0CD","muted":"#C1B8A7","line":"#514C43","control":"#9D9484","accent":"#DEDED3","on":"#070401","ok":"#9AD6AE","bad":"#F8B1A7","warn":"#EDBB8C","focus":"#E2BC9E","chart":"#F4B3AD","chart2":"#85B58E","cursor":"#D99C61"}},"polar-proof":{"title":"極簡中性 · 霜白校樣","series":"neutral","light":{"bg":"#F6FAFA","panel":"#FCFEFE","soft":"#FAFCFC","tint":"#E6EBEC","ink":"#111616","muted":"#535858","line":"#C1C5C5","control":"#6F7575","accent":"#424E54","on":"#FFFFFF","ok":"#1D5F40","bad":"#793E33","warn":"#6F4714","focus":"#635A7F","chart":"#506A94","chart2":"#77403C","cursor":"#8E5912"},"dark":{"bg":"#070A0A","panel":"#121515","soft":"#101313","tint":"#272B2D","ink":"#EFF5F6","muted":"#B4BABB","line":"#4B4E4E","control":"#919697","accent":"#9FBBC8","on":"#040505","ok":"#96D7B2","bad":"#F7B2A4","warn":"#EABC8A","focus":"#C6BDE8","chart":"#A9C7F8","chart2":"#D4958F","cursor":"#D69D5E"}},"salt-copy":{"title":"極簡中性 · 鹽白字樣","series":"neutral","light":{"bg":"#F8F6F0","panel":"#FCFBF9","soft":"#FBFAF7","tint":"#EAE9E6","ink":"#1D1B14","muted":"#59564F","line":"#C6C4BE","control":"#76736B","accent":"#484641","on":"#FFFFFF","ok":"#335D31","bad":"#783C41","warn":"#754221","focus":"#7E525A","chart":"#84597D","chart2":"#5E5219","cursor":"#955327"},"dark":{"bg":"#0D0B08","panel":"#191712","soft":"#161410","tint":"#2D2C28","ink":"#F1EDE3","muted":"#BCB9B0","line":"#4F4D48","control":"#98958D","accent":"#C9C2B3","on":"#050503","ok":"#A6D4A3","bad":"#F7B0B3","warn":"#F2B793","focus":"#E7B5BD","chart":"#E4B4DC","chart2":"#B5A86F","cursor":"#DF976B"}},"slate-press":{"title":"極簡中性 · 石墨鉛印","series":"neutral","light":{"bg":"#F3F7FA","panel":"#FBFDFE","soft":"#F8FBFC","tint":"#E6EAED","ink":"#14191C","muted":"#52585B","line":"#C1C5C7","control":"#6F7479","accent":"#39434B","on":"#FFFFFF","ok":"#335D31","bad":"#783C41","warn":"#754221","focus":"#4C6183","chart":"#307085","chart2":"#714059","cursor":"#955327"},"dark":{"bg":"#0B0E10","panel":"#16191B","soft":"#141719","tint":"#292D30","ink":"#EAF1F6","muted":"#B4BABE","line":"#4A4E50","control":"#90969A","accent":"#A7BED1","on":"#030506","ok":"#A6D4A3","bad":"#F7B0B3","warn":"#F2B793","focus":"#ADC6EC","chart":"#8ED1EB","chart2":"#CD94AF","cursor":"#DF976B"}},"zinc-grid":{"title":"極簡中性 · 鋅灰方格","series":"neutral","light":{"bg":"#F1F7FA","panel":"#F9FCFD","soft":"#F7FBFC","tint":"#E6EAEC","ink":"#141C20","muted":"#4F585C","line":"#BFC5C8","control":"#6C7579","accent":"#535B62","on":"#FFFFFF","ok":"#2E5D35","bad":"#793D3E","warn":"#74441E","focus":"#686138","chart":"#866039","chart2":"#005F5B","cursor":"#935522"},"dark":{"bg":"#080C0E","panel":"#12181A","soft":"#111517","tint":"#282D2F","ink":"#E4F0F4","muted":"#B1BBBF","line":"#494E50","control":"#8D979B","accent":"#B3C6D6","on":"#030506","ok":"#A2D5A6","bad":"#F8B0AF","warn":"#F1B891","focus":"#CDC699","chart":"#E9BC91","chart2":"#6AB7B2","cursor":"#DD9867"}},"atlas-blue":{"title":"企業商務 · 遠洋藍圖","series":"business","light":{"bg":"#E1F2FF","panel":"#EFF7FD","soft":"#EFF8FF","tint":"#D8E8F9","ink":"#173448","muted":"#3F5A6E","line":"#B4C7D5","control":"#5B788C","accent":"#144878","on":"#FFFFFF","ok":"#006236","bad":"#941D19","warn":"#764300","focus":"#0065A3","chart":"#006D7D","chart2":"#822671","cursor":"#925500"},"dark":{"bg":"#0C1B26","panel":"#152835","soft":"#142531","tint":"#213446","ink":"#C4E6FF","muted":"#9FBED4","line":"#3F4F5C","control":"#7C9AAF","accent":"#C5E1FF","on":"#00050C","ok":"#65E399","bad":"#FFAEA2","warn":"#FFB369","focus":"#90CBFF","chart":"#00DEFA","chart2":"#E27FCC","cursor":"#F18F00"}},"blue-bond":{"title":"企業商務 · 藍籌債券","series":"business","light":{"bg":"#F1F5FF","panel":"#F9FBFF","soft":"#F7FAFF","tint":"#DDE9FF","ink":"#1D2436","muted":"#4E566A","line":"#BEC4D2","control":"#6B7388","accent":"#163981","on":"#FFFFFF","ok":"#006406","bad":"#931A33","warn":"#7F3B00","focus":"#006F6A","chart":"#007640","chart2":"#4442A3","cursor":"#9F4C00"},"dark":{"bg":"#10141E","panel":"#1B202C","soft":"#191D29","tint":"#243046","ink":"#E6EDFF","muted":"#B0B9CF","line":"#484D59","control":"#8C95AB","accent":"#A3C3FF","on":"#03040C","ok":"#85DF81","bad":"#FFACB0","warn":"#FFB182","focus":"#00E1D7","chart":"#69E297","chart2":"#959CFF","cursor":"#FF8322"}},"carbon-freight":{"title":"企業商務 · 碳鋼貨運","series":"business","light":{"bg":"#EDFBFF","panel":"#FCFEFF","soft":"#F5FDFF","tint":"#E3EBF3","ink":"#0C2227","muted":"#465B60","line":"#B8C7CB","control":"#62787E","accent":"#263F59","on":"#FFFFFF","ok":"#006236","bad":"#941D19","warn":"#764300","focus":"#924B00","chart":"#B53F45","chart2":"#00641C","cursor":"#935600"},"dark":{"bg":"#091416","panel":"#122024","soft":"#111D20","tint":"#243039","ink":"#E1F9FF","muted":"#A6BEC4","line":"#435053","control":"#839AA0","accent":"#8CBAEC","on":"#010608","ok":"#65E399","bad":"#FFAEA2","warn":"#FFB369","focus":"#FFAF76","chart":"#FFACAA","chart2":"#5FC06A","cursor":"#F18F00"}},"city-steel":{"title":"企業商務 · 都會鋼構","series":"business","light":{"bg":"#DFF2FF","panel":"#EEF7FD","soft":"#EDF8FF","tint":"#DBE8F4","ink":"#153547","muted":"#3D5B6D","line":"#B3C8D5","control":"#59788B","accent":"#335574","on":"#FFFFFF","ok":"#00622D","bad":"#941C23","warn":"#794100","focus":"#A52B52","chart":"#97438F","chart2":"#615100","cursor":"#975300"},"dark":{"bg":"#0B1C25","panel":"#142935","soft":"#132630","tint":"#243541","ink":"#C3E7FE","muted":"#9DBED3","line":"#3E505B","control":"#7A9AAE","accent":"#C3E1FF","on":"#00050C","ok":"#70E291","bad":"#FFADA7","warn":"#FFB372","focus":"#FFA7BA","chart":"#FE9FF3","chart2":"#C4A600","cursor":"#F78B00"}},"harbor-trust":{"title":"企業商務 · 港灣信託","series":"business","light":{"bg":"#ECF8FE","panel":"#F7FCFE","soft":"#F5FBFE","tint":"#DAEBFB","ink":"#102027","muted":"#495A61","line":"#BBC6CC","control":"#65777F","accent":"#145489","on":"#FFFFFF","ok":"#006320","bad":"#941A2B","warn":"#7C3E00","focus":"#006B86","chart":"#00736C","chart2":"#6F308D","cursor":"#9B5000"},"dark":{"bg":"#081014","panel":"#111C21","soft":"#10191E","tint":"#1D2F3D","ink":"#DBF0FA","muted":"#AABCC5","line":"#454F54","control":"#8799A1","accent":"#92C9FF","on":"#010508","ok":"#7BE189","bad":"#FFACAB","warn":"#FFB27B","focus":"#55D6FF","chart":"#00E3D7","chart2":"#C988EB","cursor":"#FD8600"}},"jade-transfer":{"title":"企業商務 · 玉石轉帳","series":"business","light":{"bg":"#EBF6E6","panel":"#F5FAF3","soft":"#F4FAF1","tint":"#D9EDE2","ink":"#212F19","muted":"#4D5C45","line":"#BDC8B8","control":"#6A7962","accent":"#005A43","on":"#FFFFFF","ok":"#006320","bad":"#941A2B","warn":"#7C3E00","focus":"#923486","chart":"#7552B3","chart2":"#784400","cursor":"#9B5000"},"dark":{"bg":"#121A0E","panel":"#1D2618","soft":"#1B2416","tint":"#23362A","ink":"#DBEED2","muted":"#AEBFA6","line":"#475043","control":"#8B9B83","accent":"#6FEBC0","on":"#020601","ok":"#7BE189","bad":"#FFACAB","warn":"#FFB27B","focus":"#FF9CEF","chart":"#CDB8FF","chart2":"#E98F29","cursor":"#FD8600"}},"pine-insure":{"title":"企業商務 · 松石保險","series":"business","light":{"bg":"#E6F7EA","panel":"#F4FBF5","soft":"#F1FBF3","tint":"#DAECE7","ink":"#193120","muted":"#465D4C","line":"#B9C9BC","control":"#637B68","accent":"#125950","on":"#FFFFFF","ok":"#006320","bad":"#941A2B","warn":"#7C3E00","focus":"#805700","chart":"#AC4310","chart2":"#006248","cursor":"#9B5000"},"dark":{"bg":"#0E1A11","panel":"#18271C","soft":"#17241A","tint":"#22362E","ink":"#D3F0DA","muted":"#A7C1AD","line":"#435146","control":"#849D89","accent":"#78E7D6","on":"#010702","ok":"#7BE189","bad":"#FFACAB","warn":"#FFB27B","focus":"#FDB42D","chart":"#FFB091","chart2":"#00C493","cursor":"#FD8600"}},"royal-ledger":{"title":"企業商務 · 皇家帳冊","series":"business","light":{"bg":"#E6F0FF","panel":"#F1F6FE","soft":"#F1F7FF","tint":"#D9E7FF","ink":"#20324A","muted":"#465871","line":"#B8C5D7","control":"#62758F","accent":"#174692","on":"#FFFFFF","ok":"#00622D","bad":"#941C23","warn":"#794100","focus":"#666500","chart":"#8A5A00","chart2":"#005E62","cursor":"#955200"},"dark":{"bg":"#111A27","panel":"#1B2737","soft":"#1A2433","tint":"#23334C","ink":"#CFE3FF","muted":"#A6BBD7","line":"#434E5D","control":"#8397B2","accent":"#CBDFFF","on":"#01050F","ok":"#70E291","bad":"#FFADA7","warn":"#FFB372","focus":"#CDCC39","chart":"#FFB544","chart2":"#00BEC5","cursor":"#F78B00"}},"spruce-law":{"title":"企業商務 · 雲杉法務","series":"business","light":{"bg":"#F3F7E8","panel":"#FAFCF5","soft":"#F8FBF2","tint":"#DFECE7","ink":"#232712","muted":"#555944","line":"#C3C6B7","control":"#717760","accent":"#1F514B","on":"#FFFFFF","ok":"#006406","bad":"#931A33","warn":"#7F3B00","focus":"#7443A9","chart":"#4461BD","chart2":"#94220A","cursor":"#9F4C00"},"dark":{"bg":"#13160B","panel":"#1F2214","soft":"#1C1F13","tint":"#28332B","ink":"#EBF1D7","muted":"#B7BCA4","line":"#4C4F42","control":"#939881","accent":"#7ED5CA","on":"#040501","ok":"#85DF81","bad":"#FFACB0","warn":"#FFB182","focus":"#D2B3FF","chart":"#ADC4FF","chart2":"#F87F66","cursor":"#FF8322"}},"steel-bank":{"title":"企業商務 · 鋼藍金庫","series":"business","light":{"bg":"#ECFCFE","panel":"#FBFFFF","soft":"#F5FDFE","tint":"#DDEDF3","ink":"#0B2225","muted":"#455B5E","line":"#B8C7C9","control":"#62787B","accent":"#175567","on":"#FFFFFF","ok":"#00613C","bad":"#931F0B","warn":"#734500","focus":"#885300","chart":"#B5422C","chart2":"#00633C","cursor":"#905800"},"dark":{"bg":"#081415","panel":"#122022","soft":"#101D1F","tint":"#203237","ink":"#DEFAFD","muted":"#A6BEC1","line":"#435052","control":"#839A9D","accent":"#60C5E5","on":"#000607","ok":"#58E4A1","bad":"#FFAE9E","warn":"#FFB45D","focus":"#FFB257","chart":"#FFAE9C","chart2":"#37C482","cursor":"#EC9300"}},"amethyst-host":{"title":"科技藍紫 · 紫晶主機","series":"tech","light":{"bg":"#FFEDFC","panel":"#FFF9FE","soft":"#FFF5FD","tint":"#EFE2FF","ink":"#281126","muted":"#674D63","line":"#D0BDCD","control":"#856A81","accent":"#692DA8","on":"#FFFFFF","ok":"#006320","bad":"#941A2B","warn":"#7C3E00","focus":"#7E5900","chart":"#AD4600","chart2":"#00614B","cursor":"#9B5000"},"dark":{"bg":"#130711","panel":"#20111E","soft":"#1D0F1B","tint":"#33243F","ink":"#FFE4FB","muted":"#CCAEC7","line":"#574755","control":"#A78BA3","accent":"#CFB2FF","on":"#0A0209","ok":"#7BE189","bad":"#FFACAB","warn":"#FFB27B","focus":"#FAB72A","chart":"#FFB08D","chart2":"#00C499","cursor":"#FD8600"}},"blue-vector":{"title":"科技藍紫 · 向量藍圖","series":"tech","light":{"bg":"#EEF7FF","panel":"#FDFEFF","soft":"#F6FBFF","tint":"#DEEBFF","ink":"#011727","muted":"#425A6C","line":"#B6C7D4","control":"#5F778A","accent":"#0053C7","on":"#FFFFFF","ok":"#006406","bad":"#931A33","warn":"#7F3B00","focus":"#006D7D","chart":"#007665","chart2":"#643596","cursor":"#9F4C00"},"dark":{"bg":"#000307","panel":"#010B15","soft":"#020A11","tint":"#16263E","ink":"#EAF6FF","muted":"#A3BDD2","line":"#414F5A","control":"#8099AD","accent":"#8AB7FF","on":"#00050D","ok":"#85DF81","bad":"#FFACB0","warn":"#FFB182","focus":"#00DBFB","chart":"#00E5C6","chart2":"#BB8DF6","cursor":"#FF8322"}},"dusk-iris":{"title":"科技藍紫 · 暮光紫晶","series":"tech","light":{"bg":"#F1F0FB","panel":"#FFFFFF","soft":"#F7F7FD","tint":"#E8E8FF","ink":"#222040","muted":"#5A5975","line":"#C3C2CF","control":"#7B7898","accent":"#5941BC","on":"#FFFFFF","ok":"#00622D","bad":"#941C23","warn":"#9A4307","focus":"#624AB3","chart":"#2359AF","chart2":"#941E2D","cursor":"#975300"},"dark":{"bg":"#171726","panel":"#252541","soft":"#1D1D32","tint":"#302F51","ink":"#F8F7FF","muted":"#C6C4DF","line":"#4D4C56","control":"#8F8DB4","accent":"#C4B7FF","on":"#27194C","ok":"#70E291","bad":"#FFADA7","warn":"#FFBE8F","focus":"#C3BAFF","chart":"#80CBFB","chart2":"#F87C7F","cursor":"#F78B00"}},"indigo-port":{"title":"科技藍紫 · 靛青傳輸","series":"tech","light":{"bg":"#F7F0FF","panel":"#FCFAFF","soft":"#FBF7FF","tint":"#EAE4FF","ink":"#21142D","muted":"#5E506C","line":"#C9BFD4","control":"#7B6C8A","accent":"#512599","on":"#FFFFFF","ok":"#00613C","bad":"#931F0B","warn":"#734500","focus":"#006E76","chart":"#007559","chart2":"#5A3A9C","cursor":"#905800"},"dark":{"bg":"#0F0815","panel":"#1B1224","soft":"#181120","tint":"#2E2543","ink":"#F3E8FF","muted":"#C1B1D2","line":"#51495A","control":"#9D8EAD","accent":"#C6B6FF","on":"#07030C","ok":"#58E4A1","bad":"#FFAE9E","warn":"#FFB45D","focus":"#00DEED","chart":"#38E5B5","chart2":"#AE92FD","cursor":"#EC9300"}},"laser-orbit":{"title":"科技藍紫 · 流光軌道","series":"tech","light":{"bg":"#F2F1FF","panel":"#FBFAFF","soft":"#F8F7FF","tint":"#E8E5FF","ink":"#1A1631","muted":"#555270","line":"#C3C1D7","control":"#726F8F","accent":"#5734B2","on":"#FFFFFF","ok":"#00613C","bad":"#931F0B","warn":"#734500","focus":"#A32B5B","chart":"#97479A","chart2":"#655000","cursor":"#905800"},"dark":{"bg":"#0B0917","panel":"#161426","soft":"#141222","tint":"#2B2744","ink":"#ECEBFF","muted":"#B7B5D7","line":"#4C4B5D","control":"#9491B2","accent":"#C1B9FF","on":"#05030E","ok":"#58E4A1","bad":"#FFAE9E","warn":"#FFB45D","focus":"#FFA6C0","chart":"#F8A1FB","chart2":"#CAA200","cursor":"#EC9300"}},"lunar-cache":{"title":"科技藍紫 · 月影快取","series":"tech","light":{"bg":"#EBEBFF","panel":"#F5F5FF","soft":"#F4F4FF","tint":"#E8E2FF","ink":"#252145","muted":"#545277","line":"#C1C1DC","control":"#706F96","accent":"#6637AE","on":"#FFFFFF","ok":"#00622D","bad":"#941C23","warn":"#794100","focus":"#006B88","chart":"#00706C","chart2":"#712F8B","cursor":"#975300"},"dark":{"bg":"#0F0E20","panel":"#1B1931","soft":"#18172C","tint":"#302848","ink":"#DEDDFF","muted":"#B5B4DF","line":"#4B4A61","control":"#9190BA","accent":"#E1D6FF","on":"#040311","ok":"#70E291","bad":"#FFADA7","warn":"#FFB372","focus":"#5ED4FF","chart":"#00E3DA","chart2":"#CB87E9","cursor":"#F78B00"}},"nova-code":{"title":"科技藍紫 · 新星代碼","series":"tech","light":{"bg":"#F1F7FF","panel":"#FDFEFF","soft":"#F7FBFF","tint":"#E1E9FF","ink":"#081528","muted":"#48586E","line":"#BAC5D5","control":"#65758C","accent":"#293DA0","on":"#FFFFFF","ok":"#006236","bad":"#941D19","warn":"#764300","focus":"#904C00","chart":"#B53F41","chart2":"#006424","cursor":"#935600"},"dark":{"bg":"#040914","panel":"#0B1422","soft":"#0B121E","tint":"#1E2943","ink":"#EDF4FF","muted":"#A9BAD4","line":"#444E5C","control":"#8696AF","accent":"#98B2FF","on":"#01050D","ok":"#65E399","bad":"#FFAEA2","warn":"#FFB369","focus":"#FFB072","chart":"#FFADA8","chart2":"#5AC16E","cursor":"#F18F00"}},"orbit-api":{"title":"科技藍紫 · 星軌介面","series":"tech","light":{"bg":"#E9F9FF","panel":"#FCFEFF","soft":"#F3FCFF","tint":"#DDEBFF","ink":"#001820","muted":"#3C5C67","line":"#B3C8D0","control":"#587A85","accent":"#0059B8","on":"#FFFFFF","ok":"#006236","bad":"#941D19","warn":"#764300","focus":"#765D00","chart":"#A35200","chart2":"#006054","cursor":"#935600"},"dark":{"bg":"#000B10","panel":"#02171E","soft":"#04141A","tint":"#152C42","ink":"#E3F8FF","muted":"#9CC0CC","line":"#3D5157","control":"#799CA7","accent":"#85B8FF","on":"#000609","ok":"#65E399","bad":"#FFAEA2","warn":"#FFB369","focus":"#ECBE24","chart":"#FFB27D","chart2":"#00C2AA","cursor":"#F18F00"}},"prism-cloud":{"title":"科技藍紫 · 稜鏡雲端","series":"tech","light":{"bg":"#E4F2FF","panel":"#F3F9FF","soft":"#F0F8FF","tint":"#DDE7FF","ink":"#04233B","muted":"#3D5A73","line":"#B3C7D9","control":"#597792","accent":"#344DC7","on":"#FFFFFF","ok":"#006320","bad":"#941A2B","warn":"#7C3E00","focus":"#9D2E6F","chart":"#894BA5","chart2":"#6D4B00","cursor":"#9B5000"},"dark":{"bg":"#020F1C","panel":"#081B2B","soft":"#081827","tint":"#1D2C48","ink":"#D4EAFF","muted":"#9DBDDA","line":"#3E4F5F","control":"#7A99B5","accent":"#BDCFFF","on":"#00050E","ok":"#7BE189","bad":"#FFACAB","warn":"#FFB27B","focus":"#FFA3D1","chart":"#E3ADFF","chart2":"#DA9A00","cursor":"#FD8600"}},"quartz-lab":{"title":"科技藍紫 · 石英實驗室","series":"tech","light":{"bg":"#E6FAFF","panel":"#FBFEFF","soft":"#F1FCFF","tint":"#E2E9FF","ink":"#00191E","muted":"#3B5D65","line":"#B2C9CE","control":"#577A82","accent":"#3F46B7","on":"#FFFFFF","ok":"#006406","bad":"#931A33","warn":"#7F3B00","focus":"#496E00","chart":"#7B6600","chart2":"#005C70","cursor":"#9F4C00"},"dark":{"bg":"#000C0F","panel":"#02181D","soft":"#041519","tint":"#1C2A41","ink":"#E0F9FF","muted":"#9BC1C9","line":"#3D5156","control":"#789CA5","accent":"#A0B0FF","on":"#000608","ok":"#85DF81","bad":"#FFACB0","warn":"#FFB182","focus":"#A4D860","chart":"#E6C338","chart2":"#00BADF","cursor":"#FF8322"}},"amber-desk":{"title":"深色專業 · 琥珀機台","series":"studio","light":{"bg":"#FFF0EA","panel":"#FFFDFD","soft":"#FFF7F3","tint":"#F7E6DB","ink":"#180702","muted":"#675147","line":"#D0C0B9","control":"#856E63","accent":"#824819","on":"#FFFFFF","ok":"#006406","bad":"#931A33","warn":"#7F3B00","focus":"#006D7A","chart":"#007661","chart2":"#603799","cursor":"#9F4C00"},"dark":{"bg":"#080201","panel":"#140804","soft":"#110805","tint":"#342116","ink":"#FFF0EA","muted":"#CCB3A7","line":"#574A44","control":"#A88F84","accent":"#FD9A4F","on":"#0A0301","ok":"#85DF81","bad":"#FFACB0","warn":"#FFB182","focus":"#00DCF5","chart":"#1FE5BE","chart2":"#B58FF9","cursor":"#FF8322"}},"arctic-wave":{"title":"深色專業 · 北極聲波","series":"studio","light":{"bg":"#D4F0FC","panel":"#ECF8FD","soft":"#E7F7FD","tint":"#D4EBF2","ink":"#00222D","muted":"#345D6D","line":"#AEC9D4","control":"#517A8B","accent":"#066878","on":"#FFFFFF","ok":"#006236","bad":"#941D19","warn":"#764300","focus":"#6449B2","chart":"#2364B5","chart2":"#941E2B","cursor":"#925500"},"dark":{"bg":"#000A10","panel":"#00161F","soft":"#01131C","tint":"#142E36","ink":"#BAEAFD","muted":"#95C1D3","line":"#39515B","control":"#729DAE","accent":"#9AEDFF","on":"#00060A","ok":"#65E399","bad":"#FFAEA2","warn":"#FFB369","focus":"#C4B9FF","chart":"#A0C9FF","chart2":"#F97C7D","cursor":"#F18F00"}},"black-scope":{"title":"深色專業 · 黑鏡探針","series":"studio","light":{"bg":"#E4F3FF","panel":"#F7FCFF","soft":"#F0F8FF","tint":"#DCEBF9","ink":"#001422","muted":"#425A6B","line":"#B6C7D3","control":"#5F7789","accent":"#235581","on":"#FFFFFF","ok":"#006320","bad":"#941A2B","warn":"#7C3E00","focus":"#007257","chart":"#3F7401","chart2":"#114DA4","cursor":"#9B5000"},"dark":{"bg":"#00050C","panel":"#03101A","soft":"#040E16","tint":"#192938","ink":"#DDF1FF","muted":"#A3BDD0","line":"#414F5A","control":"#8099AC","accent":"#90C9FF","on":"#00050C","ok":"#7BE189","bad":"#FFACAB","warn":"#FFB27B","focus":"#1EE4B2","chart":"#9CDB70","chart2":"#70A8FF","cursor":"#FD8600"}},"deep-tide":{"title":"深色專業 · 深海薄荷","series":"studio","light":{"bg":"#EAF2F6","panel":"#FFFFFF","soft":"#F3F8FA","tint":"#DCEFEA","ink":"#132B3D","muted":"#465D70","line":"#BDC6CB","control":"#708399","accent":"#006B59","on":"#FFFFFF","ok":"#006406","bad":"#931A33","warn":"#8A4709","focus":"#524FB8","chart":"#235FAB","chart2":"#931D3F","cursor":"#9F4C00"},"dark":{"bg":"#0D1D2B","panel":"#152B3F","soft":"#112334","tint":"#1E393D","ink":"#EFF8FF","muted":"#AEC6D5","line":"#474E53","control":"#6788A2","accent":"#69E3C2","on":"#0A312D","ok":"#85DF81","bad":"#FFACB0","warn":"#FFD28A","focus":"#B8BEFF","chart":"#89C6FF","chart2":"#F77A91","cursor":"#FF8322"}},"midnight-cut":{"title":"深色專業 · 午夜分鏡","series":"studio","light":{"bg":"#ECF0FF","panel":"#FAFBFF","soft":"#F5F7FF","tint":"#E3E8FD","ink":"#0B1024","muted":"#4F566D","line":"#BEC4D5","control":"#6B738C","accent":"#3F488D","on":"#FFFFFF","ok":"#006320","bad":"#941A2B","warn":"#7C3E00","focus":"#A62B4D","chart":"#9E4490","chart2":"#5F5200","cursor":"#9B5000"},"dark":{"bg":"#03040D","panel":"#0A0D1B","soft":"#090C17","tint":"#21263C","ink":"#E7EDFF","muted":"#B0B8D3","line":"#484D5B","control":"#8C94AF","accent":"#B1BFFF","on":"#03040D","ok":"#7BE189","bad":"#FFACAB","warn":"#FFB27B","focus":"#FFA8B6","chart":"#FFA0ED","chart2":"#BFA800","cursor":"#FD8600"}},"oxide-terminal":{"title":"深色專業 · 氧化銅終端","series":"studio","light":{"bg":"#DAF2E2","panel":"#EFF9F2","soft":"#EBF8EF","tint":"#D5EDE6","ink":"#002512","muted":"#3E604A","line":"#B4CBBB","control":"#5A7D67","accent":"#007065","on":"#FFFFFF","ok":"#006236","bad":"#941D19","warn":"#764300","focus":"#A82C32","chart":"#A43E79","chart2":"#535700","cursor":"#935600"},"dark":{"bg":"#000C04","panel":"#03180C","soft":"#04150B","tint":"#153028","ink":"#C4EDD2","muted":"#9EC4AB","line":"#3F5346","control":"#7B9F88","accent":"#61FAE6","on":"#000702","ok":"#65E399","bad":"#FFAEA2","warn":"#FFB369","focus":"#FFAAA5","chart":"#FFA6D3","chart2":"#A9B123","cursor":"#F18F00"}},"polar-node":{"title":"深色專業 · 極地節點","series":"studio","light":{"bg":"#DEF6F8","panel":"#F3FDFE","soft":"#EDFAFB","tint":"#D6EDF3","ink":"#001618","muted":"#3B5E60","line":"#B2C9CB","control":"#587B7E","accent":"#04667B","on":"#FFFFFF","ok":"#00613C","bad":"#931F0B","warn":"#734500","focus":"#833B9B","chart":"#605BBE","chart2":"#863700","cursor":"#905800"},"dark":{"bg":"#000607","panel":"#001213","soft":"#010F10","tint":"#142C31","ink":"#CDF7FA","muted":"#9CC1C4","line":"#3D5153","control":"#799DA0","accent":"#49D6FA","on":"#000607","ok":"#58E4A1","bad":"#FFAE9E","warn":"#FFB45D","focus":"#E8A7FF","chart":"#BCBFFF","chart2":"#F3854B","cursor":"#EC9300"}},"radium-lab":{"title":"深色專業 · 綠磷實驗室","series":"studio","light":{"bg":"#EAF8ED","panel":"#FBFFFC","soft":"#F3FBF5","tint":"#E0EFDE","ink":"#021005","muted":"#495C4D","line":"#BBC8BD","control":"#667A6A","accent":"#31632B","on":"#FFFFFF","ok":"#00613C","bad":"#931F0B","warn":"#734500","focus":"#556A00","chart":"#836400","chart2":"#005D6B","cursor":"#905800"},"dark":{"bg":"#010501","panel":"#040F06","soft":"#060D07","tint":"#1B2B1B","ink":"#E3FBE8","muted":"#AABFAE","line":"#455147","control":"#879B8B","accent":"#7ACE70","on":"#010602","ok":"#58E4A1","bad":"#FFAE9E","warn":"#FFB45D","focus":"#B3D452","chart":"#F0BE37","chart2":"#00BCD6","cursor":"#EC9300"}},"steel-preview":{"title":"深色專業 · 鋼灰預覽","series":"studio","light":{"bg":"#D8F4F7","panel":"#F0FBFC","soft":"#EAF9FB","tint":"#DFE9F3","ink":"#001C1F","muted":"#355E63","line":"#AFCACD","control":"#527C80","accent":"#485A7B","on":"#FFFFFF","ok":"#00622D","bad":"#941C23","warn":"#794100","focus":"#974600","chart":"#AF3C4C","chart2":"#136400","cursor":"#975300"},"dark":{"bg":"#00080A","panel":"#001417","soft":"#001214","tint":"#1D2A33","ink":"#C2F2F6","muted":"#97C2C7","line":"#3A5254","control":"#749EA2","accent":"#B7D1FF","on":"#000607","ok":"#70E291","bad":"#FFADA7","warn":"#FFB372","focus":"#FFAF7F","chart":"#FFACB0","chart2":"#6DBF60","cursor":"#F78B00"}},"violet-mixer":{"title":"深色專業 · 紫幕混音","series":"studio","light":{"bg":"#F5E8FC","panel":"#FCF6FE","soft":"#FAF2FD","tint":"#EEE2F9","ink":"#201027","muted":"#614F69","line":"#CBBFD1","control":"#7E6C87","accent":"#643F85","on":"#FFFFFF","ok":"#00622D","bad":"#941C23","warn":"#794100","focus":"#775D00","chart":"#9F4F00","chart2":"#006053","cursor":"#975300"},"dark":{"bg":"#0A040E","panel":"#160C1B","soft":"#130B18","tint":"#2F2339","ink":"#F4DEFE","muted":"#C4B1CE","line":"#534858","control":"#A08DA9","accent":"#DFC1FF","on":"#08020B","ok":"#70E291","bad":"#FFADA7","warn":"#FFB372","focus":"#EEBD24","chart":"#FFB27E","chart2":"#00C2A9","cursor":"#F78B00"}},"cyan-circuit":{"title":"霓虹電競 · 青光迴路","series":"neon","light":{"bg":"#D2F1FF","panel":"#F0FAFF","soft":"#E6F7FF","tint":"#D6ECF3","ink":"#002A39","muted":"#1F5F76","line":"#A6CBDC","control":"#407C95","accent":"#006575","on":"#FFFFFF","ok":"#006320","bad":"#941A2B","warn":"#7C3E00","focus":"#9B4200","chart":"#C40049","chart2":"#296200","cursor":"#9B5000"},"dark":{"bg":"#00151F","panel":"#00222F","soft":"#001F2C","tint":"#14333D","ink":"#C9EEFF","muted":"#85C3DE","line":"#315261","control":"#629FB9","accent":"#61E4FF","on":"#00060A","ok":"#7BE189","bad":"#FFACAB","warn":"#FFB27B","focus":"#FFAE86","chart":"#FFABB5","chart2":"#5AC404","cursor":"#FD8600"}},"glacial-game":{"title":"霓虹電競 · 極凍遊戲","series":"neon","light":{"bg":"#C2F2F9","panel":"#E6FAFD","soft":"#DDF8FC","tint":"#D5E9FE","ink":"#003338","muted":"#00636C","line":"#9FCED4","control":"#2D818B","accent":"#1645C4","on":"#FFFFFF","ok":"#00622D","bad":"#941C23","warn":"#794100","focus":"#A22C5E","chart":"#A328AF","chart2":"#664F00","cursor":"#975300"},"dark":{"bg":"#00191D","panel":"#00272B","soft":"#002428","tint":"#173248","ink":"#9BF2FD","muted":"#78C8D2","line":"#28555A","control":"#53A3AD","accent":"#CDDEFF","on":"#000607","ok":"#70E291","bad":"#FFADA7","warn":"#FFB372","focus":"#FFA6C2","chart":"#F7A1FF","chart2":"#CDA100","cursor":"#F78B00"}},"ion-rush":{"title":"霓虹電競 · 離子衝刺","series":"neon","light":{"bg":"#E6F3FF","panel":"#FDFEFF","soft":"#F1F8FF","tint":"#DFEBFF","ink":"#001B32","muted":"#3A5A77","line":"#B1C7DC","control":"#567796","accent":"#144BD9","on":"#FFFFFF","ok":"#00613C","bad":"#931F0B","warn":"#734500","focus":"#4D6D00","chart":"#7F6600","chart2":"#005C6E","cursor":"#905800"},"dark":{"bg":"#010E1C","panel":"#051A2C","soft":"#061728","tint":"#1A2C48","ink":"#EBF5FF","muted":"#9ABDDE","line":"#3C4F61","control":"#7799B9","accent":"#90B5FF","on":"#00050E","ok":"#58E4A1","bad":"#FFAE9E","warn":"#FFB45D","focus":"#A8D75C","chart":"#EDC100","chart2":"#00BBDC","cursor":"#EC9300"}},"laser-mint":{"title":"霓虹電競 · 雷射薄荷","series":"neon","light":{"bg":"#E9E9FF","panel":"#F8F8FF","soft":"#F3F3FF","tint":"#D9ECE9","ink":"#241E49","muted":"#53507E","line":"#C1C0E1","control":"#706D9D","accent":"#006C58","on":"#FFFFFF","ok":"#00622D","bad":"#941C23","warn":"#794100","focus":"#A42B56","chart":"#AA24A8","chart2":"#635100","cursor":"#975300"},"dark":{"bg":"#110F26","panel":"#1C1A37","soft":"#1A1832","tint":"#213139","ink":"#E4E4FF","muted":"#B4B3E7","line":"#4B4A65","control":"#918FC1","accent":"#58EDC9","on":"#040214","ok":"#70E291","bad":"#FFADA7","warn":"#FFB372","focus":"#FFA7BC","chart":"#FF9DF9","chart2":"#C6A400","cursor":"#F78B00"}},"night-run":{"title":"霓虹電競 · 夜跑紫電","series":"neon","light":{"bg":"#EDE7FF","panel":"#F9F7FF","soft":"#F5F2FF","tint":"#F0E0FC","ink":"#2A1B46","muted":"#5B4E7B","line":"#C7BEDF","control":"#786A9A","accent":"#8D00BD","on":"#FFFFFF","ok":"#006320","bad":"#941A2B","warn":"#7C3E00","focus":"#8F4D00","chart":"#C50024","chart2":"#006428","cursor":"#9B5000"},"dark":{"bg":"#150D24","panel":"#211835","soft":"#1E1630","tint":"#372647","ink":"#E9E2FF","muted":"#BDB0E3","line":"#4F4863","control":"#9A8CBD","accent":"#E7BDFF","on":"#060213","ok":"#7BE189","bad":"#FFACAB","warn":"#FFB27B","focus":"#FFB070","chart":"#FFADA7","chart2":"#00C957","cursor":"#FD8600"}},"pixel-flare":{"title":"霓虹電競 · 像素焰光","series":"neon","light":{"bg":"#FADEFC","panel":"#FDF1FE","soft":"#FCEDFD","tint":"#FEDBE5","ink":"#401A44","muted":"#6D4770","line":"#D5BAD7","control":"#8B638E","accent":"#BC174F","on":"#FFFFFF","ok":"#006236","bad":"#941D19","warn":"#764300","focus":"#006C80","chart":"#006E61","chart2":"#710BAE","cursor":"#925500"},"dark":{"bg":"#200C22","panel":"#2F1631","soft":"#2B152D","tint":"#472233","ink":"#FCD0FF","muted":"#D3A8D6","line":"#5B445D","control":"#AE85B1","accent":"#FFCFD5","on":"#0C000E","ok":"#65E399","bad":"#FFAEA2","warn":"#FFB369","focus":"#15DAFF","chart":"#00E4CB","chart2":"#C385FF","cursor":"#F18F00"}},"plasma-pink":{"title":"霓虹電競 · 電漿桃紅","series":"neon","light":{"bg":"#FFE7EF","panel":"#FFF9FB","soft":"#FFF2F6","tint":"#FFDFE8","ink":"#380D22","muted":"#744759","line":"#DBB9C6","control":"#936376","accent":"#AE005E","on":"#FFFFFF","ok":"#006406","bad":"#931A33","warn":"#7F3B00","focus":"#6B46AF","chart":"#0D5CE0","chart2":"#9D0012","cursor":"#9F4C00"},"dark":{"bg":"#1D0711","panel":"#2D101D","soft":"#290F1A","tint":"#45202E","ink":"#FFE6EF","muted":"#DDA8BC","line":"#60444F","control":"#B78498","accent":"#FFA3C2","on":"#0F0005","ok":"#85DF81","bad":"#FFACB0","warn":"#FFB182","focus":"#CAB7FF","chart":"#A6C7FF","chart2":"#FF786E","cursor":"#FF8322"}},"pulse-gold":{"title":"霓虹電競 · 脈衝黃金","series":"neon","light":{"bg":"#EAEDFF","panel":"#FAFBFF","soft":"#F3F5FF","tint":"#F3E6D9","ink":"#191A40","muted":"#4E537C","line":"#BDC2E0","control":"#6A709B","accent":"#835300","on":"#FFFFFF","ok":"#006406","bad":"#931A33","warn":"#7F3B00","focus":"#006F6E","chart":"#00764B","chart2":"#4E28C3","cursor":"#9F4C00"},"dark":{"bg":"#0C0D22","panel":"#161833","soft":"#15162E","tint":"#342A29","ink":"#E9ECFF","muted":"#AEB5E4","line":"#474B64","control":"#8B92BF","accent":"#FFB043","on":"#030313","ok":"#85DF81","bad":"#FFACB0","warn":"#FFB182","focus":"#00E0DE","chart":"#00EA97","chart2":"#9D99FF","cursor":"#FF8322"}},"ultraviolet":{"title":"霓虹電競 · 紫外光場","series":"neon","light":{"bg":"#EFF0FF","panel":"#FDFEFF","soft":"#F6F7FF","tint":"#E8E7FF","ink":"#171336","muted":"#525278","line":"#C0C1DD","control":"#6F6F96","accent":"#5900CC","on":"#FFFFFF","ok":"#00613C","bad":"#931F0B","warn":"#734500","focus":"#007345","chart":"#5A7000","chart2":"#00558E","cursor":"#905800"},"dark":{"bg":"#0C0A1D","panel":"#16152D","soft":"#151328","tint":"#2B2747","ink":"#F2F3FF","muted":"#B4B4DF","line":"#4A4B61","control":"#9091BA","accent":"#B3A8FF","on":"#040311","ok":"#58E4A1","bad":"#FFAE9E","warn":"#FFB45D","focus":"#57E39A","chart":"#B1D800","chart2":"#4DAEFF","cursor":"#EC9300"}},"volt-arena":{"title":"霓虹電競 · 電光競場","series":"neon","light":{"bg":"#F8F1FF","panel":"#FBF7FE","soft":"#FBF7FF","tint":"#EDE1FF","ink":"#2A1E32","muted":"#5D5167","line":"#C9C0D0","control":"#7B6E85","accent":"#7A2AC6","on":"#FFFFFF","ok":"#00622D","bad":"#941C23","warn":"#794100","focus":"#006F71","chart":"#00744E","chart2":"#5424C1","cursor":"#975300"},"dark":{"bg":"#140E19","panel":"#201826","soft":"#1E1723","tint":"#332742","ink":"#F1E2FE","muted":"#C0B3CC","line":"#514A57","control":"#9C8FA7","accent":"#D6BEFF","on":"#07030A","ok":"#70E291","bad":"#FFADA7","warn":"#FFB372","focus":"#00DFE3","chart":"#00E9A1","chart2":"#A297FF","cursor":"#F78B00"}},"bamboo-trail":{"title":"自然森林 · 竹林小徑","series":"forest","light":{"bg":"#EFF3DF","panel":"#FAFCF4","soft":"#F6F8ED","tint":"#E4ECD8","ink":"#2C3115","muted":"#555A3E","line":"#C2C7B3","control":"#71775A","accent":"#4F6624","on":"#FFFFFF","ok":"#00613C","bad":"#931F0B","warn":"#734500","focus":"#4F50B8","chart":"#006CA6","chart2":"#921D42","cursor":"#905800"},"dark":{"bg":"#1C1F10","panel":"#292C19","soft":"#262918","tint":"#313721","ink":"#EBF2D0","muted":"#B7BD9E","line":"#4C4F3F","control":"#93997B","accent":"#ABD366","on":"#040500","ok":"#58E4A1","bad":"#FFAE9E","warn":"#FFB45D","focus":"#B6BFFF","chart":"#8ECDFF","chart2":"#F67E98","cursor":"#EC9300"}},"cedar-creek":{"title":"自然森林 · 杉木溪谷","series":"forest","light":{"bg":"#E6F6E6","panel":"#F6FDF7","soft":"#F1FAF1","tint":"#DFEDE2","ink":"#1E3420","muted":"#475D48","line":"#BAC9BA","control":"#647B65","accent":"#274D33","on":"#FFFFFF","ok":"#00613C","bad":"#931F0B","warn":"#734500","focus":"#5C4CB5","chart":"#0768B6","chart2":"#941D34","cursor":"#905800"},"dark":{"bg":"#152116","panel":"#1F2E20","soft":"#1E2B1F","tint":"#29392C","ink":"#DBF6DC","muted":"#A8C1A9","line":"#445144","control":"#859D86","accent":"#91D6A5","on":"#010701","ok":"#58E4A1","bad":"#FFAE9E","warn":"#FFB45D","focus":"#BEBCFF","chart":"#9ACAFF","chart2":"#F87B86","cursor":"#EC9300"}},"cedar-sand":{"title":"自然森林 · 杉林暖砂","series":"forest","light":{"bg":"#F5F4E9","panel":"#FFFEF7","soft":"#FAF9EF","tint":"#E1EDE6","ink":"#1C392F","muted":"#526357","line":"#C6C4BA","control":"#708271","accent":"#1C5144","on":"#FFFFFF","ok":"#006320","bad":"#941A2B","warn":"#9C4806","focus":"#006E73","chart":"#36745C","chart2":"#543C9F","cursor":"#9B5000"},"dark":{"bg":"#13251F","panel":"#1D342D","soft":"#182C25","tint":"#263C35","ink":"#F8F6E9","muted":"#BDD0C1","line":"#4F4D44","control":"#779989","accent":"#C8DE9C","on":"#16311F","ok":"#7BE189","bad":"#FFACAB","warn":"#FFBD81","focus":"#00DFE8","chart":"#8ECAB5","chart2":"#AF9FFF","cursor":"#FD8A08"}},"dark-mangrove":{"title":"自然森林 · 紅樹潮汐","series":"forest","light":{"bg":"#E4F9F5","panel":"#FAFFFE","soft":"#F0FCFA","tint":"#DDEEEC","ink":"#0D2E29","muted":"#3F5E58","line":"#B5C9C5","control":"#5C7B75","accent":"#0D544F","on":"#FFFFFF","ok":"#006406","bad":"#931A33","warn":"#7F3B00","focus":"#954800","chart":"#B53E4A","chart2":"#006506","cursor":"#9F4C00"},"dark":{"bg":"#0E1E1C","panel":"#172B28","soft":"#162825","tint":"#223735","ink":"#D8FDF6","muted":"#A0C1BB","line":"#3F514E","control":"#7D9D97","accent":"#5CCBC1","on":"#000605","ok":"#85DF81","bad":"#FFACB0","warn":"#FFB182","focus":"#FFAF7C","chart":"#FFACAE","chart2":"#68BF64","cursor":"#FF8322"}},"fern-book":{"title":"自然森林 · 蕨類手冊","series":"forest","light":{"bg":"#DEF1DC","panel":"#F0F9F0","soft":"#EDF7EC","tint":"#DAECDD","ink":"#284326","muted":"#445F42","line":"#B7CAB6","control":"#607C5E","accent":"#2C6139","on":"#FFFFFF","ok":"#00622D","bad":"#941C23","warn":"#794100","focus":"#626600","chart":"#875C00","chart2":"#005E64","cursor":"#975300"},"dark":{"bg":"#192718","panel":"#233522","soft":"#223221","tint":"#293D2B","ink":"#CBECC8","muted":"#A5C3A2","line":"#425241","control":"#819F7F","accent":"#9CF6AE","on":"#000700","ok":"#70E291","bad":"#FFADA7","warn":"#FFB372","focus":"#C7CE3E","chart":"#FDB73D","chart2":"#00BEC9","cursor":"#F7920F"}},"fir-rain":{"title":"自然森林 · 冷杉雨","series":"forest","light":{"bg":"#DAF5EB","panel":"#F0FBF7","soft":"#EBFAF4","tint":"#D8EDE6","ink":"#123D31","muted":"#396053","line":"#B1CBC1","control":"#557D70","accent":"#005648","on":"#FFFFFF","ok":"#006320","bad":"#941A2B","warn":"#7C3E00","focus":"#265BB9","chart":"#006E8C","chart2":"#8B205C","cursor":"#9B5000"},"dark":{"bg":"#0F251E","panel":"#18332A","soft":"#172F28","tint":"#213C34","ink":"#C5F3E2","muted":"#9AC4B5","line":"#3C534B","control":"#77A091","accent":"#71E9CE","on":"#000704","ok":"#7BE189","bad":"#FFACAB","warn":"#FFB27B","focus":"#A3C5FF","chart":"#68D5FF","chart2":"#EF83B8","cursor":"#FD8600"}},"garden-herb":{"title":"自然森林 · 薄荷藥圃","series":"forest","light":{"bg":"#E8F8ED","panel":"#FBFFFC","soft":"#F2FBF5","tint":"#DEEFE4","ink":"#172D1F","muted":"#475D4D","line":"#B9C9BD","control":"#637A6A","accent":"#276644","on":"#FFFFFF","ok":"#006236","bad":"#941D19","warn":"#764300","focus":"#9E2E6D","chart":"#8E4CA9","chart2":"#6C4B00","cursor":"#935600"},"dark":{"bg":"#121E16","panel":"#1C2B21","soft":"#1B281F","tint":"#25382C","ink":"#E1FCE8","muted":"#A8C0AE","line":"#445147","control":"#849C8B","accent":"#66CF94","on":"#010602","ok":"#65E399","bad":"#FFAEA2","warn":"#FFB369","focus":"#FFA3CF","chart":"#E5ACFF","chart2":"#D89B00","cursor":"#F18F00"}},"green-tide":{"title":"自然森林 · 綠潮海岸","series":"forest","light":{"bg":"#E3F9F6","panel":"#FAFFFE","soft":"#F0FCFA","tint":"#DAEFEB","ink":"#0C2E2B","muted":"#3F5E5A","line":"#B4C9C6","control":"#5B7B77","accent":"#00695C","on":"#FFFFFF","ok":"#006236","bad":"#941D19","warn":"#764300","focus":"#6B6200","chart":"#945B00","chart2":"#005F5E","cursor":"#935600"},"dark":{"bg":"#0D1E1C","panel":"#162B29","soft":"#152826","tint":"#1E3934","ink":"#D7FDF8","muted":"#9FC1BD","line":"#3F514F","control":"#7C9D99","accent":"#37D0B9","on":"#000606","ok":"#65E399","bad":"#FFAEA2","warn":"#FFB369","focus":"#D8C830","chart":"#FFB45D","chart2":"#00BFBD","cursor":"#F18F00"}},"moss-path":{"title":"自然森林 · 苔徑晨光","series":"forest","light":{"bg":"#E3F6E8","panel":"#F6FEF8","soft":"#F0FAF2","tint":"#E0EEDA","ink":"#1A3523","muted":"#445E4C","line":"#B7CABC","control":"#607B68","accent":"#426623","on":"#FFFFFF","ok":"#006406","bad":"#931A33","warn":"#7F3B00","focus":"#556A00","chart":"#816300","chart2":"#005D6B","cursor":"#9F4C00"},"dark":{"bg":"#132118","panel":"#1D2F22","soft":"#1C2B21","tint":"#293A26","ink":"#D7F7E0","muted":"#A4C2AD","line":"#425246","control":"#819D89","accent":"#9AD86A","on":"#000702","ok":"#85DF81","bad":"#FFACB0","warn":"#FFB182","focus":"#B3D452","chart":"#F0BE37","chart2":"#00BCD6","cursor":"#FF8322"}},"olive-grove":{"title":"自然森林 · 橄欖山丘","series":"forest","light":{"bg":"#EEECD2","panel":"#F7F6EB","soft":"#F6F5E6","tint":"#E5E9D2","ink":"#403D14","muted":"#5C5832","line":"#C7C6AC","control":"#79764F","accent":"#566313","on":"#FFFFFF","ok":"#00622D","bad":"#941C23","warn":"#794100","focus":"#A62B4F","chart":"#99428D","chart2":"#605200","cursor":"#975300"},"dark":{"bg":"#26240F","panel":"#333117","soft":"#302E17","tint":"#373A1E","ink":"#E7E4B6","muted":"#BEBB92","line":"#504E38","control":"#9B976F","accent":"#D3EB6F","on":"#060500","ok":"#70E291","bad":"#FFADA7","warn":"#FFB372","focus":"#FFA8B7","chart":"#FF9FEF","chart2":"#C5AC0F","cursor":"#F89414"}},"adobe-courtyard":{"title":"溫暖大地 · 赤土庭院","series":"earth","light":{"bg":"#FFEEE6","panel":"#FFFDFD","soft":"#FFF6F1","tint":"#FEE3DD","ink":"#321203","muted":"#704D3D","line":"#D8BEB2","control":"#8F6A59","accent":"#A1412F","on":"#FFFFFF","ok":"#006236","bad":"#941D19","warn":"#764300","focus":"#006C82","chart":"#00756A","chart2":"#6B3291","cursor":"#935600"},"dark":{"bg":"#1C0B04","panel":"#2C160B","soft":"#27140B","tint":"#44251B","ink":"#FFF0EA","muted":"#D8AF9C","line":"#5D483E","control":"#B28B79","accent":"#FF947E","on":"#0D0200","ok":"#65E399","bad":"#FFAEA2","warn":"#FFB369","focus":"#3DD8FF","chart":"#00E4D0","chart2":"#C38AF0","cursor":"#F18F00"}},"amber-field":{"title":"溫暖大地 · 蜜蠟麥田","series":"earth","light":{"bg":"#FDF0D9","panel":"#FFFEFB","soft":"#FEF7EA","tint":"#F6E7D7","ink":"#281A00","muted":"#655432","line":"#CFC3AC","control":"#83714F","accent":"#875610","on":"#FFFFFF","ok":"#006406","bad":"#931A33","warn":"#7F3B00","focus":"#007062","chart":"#1B7728","chart2":"#3347A5","cursor":"#9F4C00"},"dark":{"bg":"#180F01","panel":"#251A04","soft":"#221806","tint":"#3B2B14","ink":"#FFF2DB","muted":"#CAB692","line":"#564C38","control":"#A6936F","accent":"#F4A233","on":"#080400","ok":"#85DF81","bad":"#FFACB0","warn":"#FFB182","focus":"#00E3C8","chart":"#81E086","chart2":"#85A2FF","cursor":"#FF8322"}},"chestnut-wood":{"title":"溫暖大地 · 栗木年輪","series":"earth","light":{"bg":"#FFE3CE","panel":"#FFF3EB","soft":"#FFF0E4","tint":"#F5E2D8","ink":"#4A2400","muted":"#754C2B","line":"#DCBDA7","control":"#946947","accent":"#643822","on":"#FFFFFF","ok":"#006236","bad":"#941D19","warn":"#764300","focus":"#00715F","chart":"#277220","chart2":"#2C49A5","cursor":"#925500"},"dark":{"bg":"#281202","panel":"#381D05","soft":"#341B08","tint":"#432C1C","ink":"#FFD8BC","muted":"#DDAE8A","line":"#604734","control":"#B88A68","accent":"#FFD2BE","on":"#0B0300","ok":"#65E399","bad":"#FFAEA2","warn":"#FFB369","focus":"#00E3C2","chart":"#89DE80","chart2":"#80A3FF","cursor":"#F18F00"}},"clay-oven":{"title":"溫暖大地 · 陶土炊煙","series":"earth","light":{"bg":"#FCF1D9","panel":"#FFFEFA","soft":"#FDF7EA","tint":"#FAE5DD","ink":"#261B00","muted":"#645532","line":"#CEC3AC","control":"#81724E","accent":"#6D2717","on":"#FFFFFF","ok":"#006406","bad":"#931A33","warn":"#7F3B00","focus":"#007436","chart":"#646E00","chart2":"#005885","cursor":"#9F4C00"},"dark":{"bg":"#170F01","panel":"#241B03","soft":"#211806","tint":"#3D291A","ink":"#FFF3D7","muted":"#C8B792","line":"#554C38","control":"#A4946F","accent":"#FF957B","on":"#070400","ok":"#85DF81","bad":"#FFACB0","warn":"#FFB182","focus":"#6AE18D","chart":"#C1D151","chart2":"#33B1FE","cursor":"#FF8322"}},"desert-loom":{"title":"溫暖大地 · 沙丘織機","series":"earth","light":{"bg":"#F6EBCD","panel":"#FDF8EB","soft":"#FAF4E3","tint":"#F2E6D2","ink":"#342800","muted":"#655527","line":"#CEC4A6","control":"#827244","accent":"#7D571E","on":"#FFFFFF","ok":"#00622D","bad":"#941C23","warn":"#794100","focus":"#A82C38","chart":"#A33F7D","chart2":"#565600","cursor":"#975300"},"dark":{"bg":"#1D1500","panel":"#2B2101","soft":"#271E04","tint":"#3C2F14","ink":"#F9E6B1","muted":"#C9B888","line":"#564C32","control":"#A59465","accent":"#FFC473","on":"#070400","ok":"#70E291","bad":"#FFADA7","warn":"#FFB372","focus":"#FFAAA9","chart":"#FFA5D8","chart2":"#AEAF1B","cursor":"#F78B00"}},"kiln-linen":{"title":"溫暖大地 · 陶窯亞麻","series":"earth","light":{"bg":"#FCF1E4","panel":"#FAF6F0","soft":"#FDF7F0","tint":"#FBE0D5","ink":"#342715","muted":"#625442","line":"#CDC2B6","control":"#80715E","accent":"#963F21","on":"#FFFFFF","ok":"#006236","bad":"#941D19","warn":"#764300","focus":"#845500","chart":"#AB411D","chart2":"#006243","cursor":"#935600"},"dark":{"bg":"#181108","panel":"#251C10","soft":"#221A10","tint":"#3F281C","ink":"#F4E2CB","muted":"#C6B6A2","line":"#544C41","control":"#A2937F","accent":"#FFC5B2","on":"#080400","ok":"#65E399","bad":"#FFAEA2","warn":"#FFB369","focus":"#FFB341","chart":"#FFAF96","chart2":"#1AC48B","cursor":"#F18F00"}},"maple-roast":{"title":"溫暖大地 · 楓糖焙香","series":"earth","light":{"bg":"#FFEBDB","panel":"#FFFAF6","soft":"#FFF4EB","tint":"#FBE2DB","ink":"#371B00","muted":"#704E33","line":"#D7BFAC","control":"#8E6B4F","accent":"#803524","on":"#FFFFFF","ok":"#006320","bad":"#941A2B","warn":"#7C3E00","focus":"#5150B8","chart":"#006BA6","chart2":"#921D40","cursor":"#9B5000"},"dark":{"bg":"#1F0E02","panel":"#2F1906","soft":"#2A1708","tint":"#43281B","ink":"#FFE9D8","muted":"#D7B092","line":"#5D4838","control":"#B28D70","accent":"#FFAA95","on":"#0B0300","ok":"#7BE189","bad":"#FFACAB","warn":"#FFB27B","focus":"#B7BEFF","chart":"#90CDFF","chart2":"#F67A93","cursor":"#FD8600"}},"oat-honey":{"title":"溫暖大地 · 燕麥蜂蜜","series":"earth","light":{"bg":"#F4ECCD","panel":"#FCF9EB","soft":"#F9F5E3","tint":"#F3E6D3","ink":"#322900","muted":"#625627","line":"#CCC4A6","control":"#807344","accent":"#795019","on":"#FFFFFF","ok":"#00622D","bad":"#941C23","warn":"#794100","focus":"#9A3076","chart":"#844DAB","chart2":"#704900","cursor":"#975300"},"dark":{"bg":"#2C250B","panel":"#3A3211","soft":"#372F12","tint":"#43361C","ink":"#F6E8B1","muted":"#C6B988","line":"#544D32","control":"#A29565","accent":"#FFC37D","on":"#070400","ok":"#70E291","bad":"#FFADA7","warn":"#FFB372","focus":"#FFA1D9","chart":"#DCB1FF","chart2":"#E3A429","cursor":"#F8981C"}},"red-canyon":{"title":"溫暖大地 · 紅岩峽谷","series":"earth","light":{"bg":"#FFE9E6","panel":"#FFFAF9","soft":"#FFF3F1","tint":"#FFE1DA","ink":"#3D1411","muted":"#754944","line":"#DCBBB7","control":"#946660","accent":"#9E3726","on":"#FFFFFF","ok":"#006320","bad":"#941A2B","warn":"#7C3E00","focus":"#006C83","chart":"#00746A","chart2":"#6C3290","cursor":"#9B5000"},"dark":{"bg":"#120201","panel":"#210706","soft":"#1D0806","tint":"#401D18","ink":"#FFE7E4","muted":"#DDABA4","line":"#604542","control":"#B88781","accent":"#FFAA99","on":"#0F0101","ok":"#7BE189","bad":"#FFACAB","warn":"#FFB27B","focus":"#44D7FF","chart":"#00E4D2","chart2":"#C58AEF","cursor":"#FD8600"}},"walnut-loaf":{"title":"溫暖大地 · 胡桃麵包","series":"earth","light":{"bg":"#FDECD3","panel":"#FFFAF3","soft":"#FEF5E7","tint":"#F5E5DA","ink":"#311F00","muted":"#69532E","line":"#D2C2A9","control":"#87704A","accent":"#754528","on":"#FFFFFF","ok":"#00613C","bad":"#931F0B","warn":"#734500","focus":"#A12D65","chart":"#9249A1","chart2":"#694D00","cursor":"#905800"},"dark":{"bg":"#1C1100","panel":"#2A1C03","soft":"#271A05","tint":"#3D2B19","ink":"#FFEBCB","muted":"#CEB58D","line":"#584B35","control":"#AA916B","accent":"#FFAD7D","on":"#080400","ok":"#58E4A1","bad":"#FFAE9E","warn":"#FFB45D","focus":"#FFA5C8","chart":"#EFA6FF","chart2":"#D29E00","cursor":"#EC9300"}},"black-pearl":{"title":"奢華精品 · 黑珍珠灣","series":"luxury","light":{"bg":"#DFF5FB","panel":"#F1FAFD","soft":"#EDFAFD","tint":"#DEEAEE","ink":"#001D23","muted":"#3C5D64","line":"#B3C9CE","control":"#587A82","accent":"#233F48","on":"#FFFFFF","ok":"#006320","bad":"#941A2B","warn":"#7C3E00","focus":"#A42B58","chart":"#974696","chart2":"#635000","cursor":"#9B5000"},"dark":{"bg":"#00090C","panel":"#01151A","soft":"#031216","tint":"#1D2C30","ink":"#C8EFF9","muted":"#9DC0C9","line":"#3E5155","control":"#7A9CA4","accent":"#A3DAED","on":"#000608","ok":"#7BE189","bad":"#FFACAB","warn":"#FFB27B","focus":"#FFA7BD","chart":"#FBA0F8","chart2":"#C8A400","cursor":"#FD8600"}},"brass-key":{"title":"奢華精品 · 黃銅房卡","series":"luxury","light":{"bg":"#F9F3E4","panel":"#FDFBF5","soft":"#FCF8F0","tint":"#F1E8D8","ink":"#191201","muted":"#5E5641","line":"#C9C4B5","control":"#7B735D","accent":"#735421","on":"#FFFFFF","ok":"#006406","bad":"#931A33","warn":"#7F3B00","focus":"#4F50B8","chart":"#006BA5","chart2":"#921D42","cursor":"#9F4C00"},"dark":{"bg":"#080500","panel":"#130F03","soft":"#110D04","tint":"#302717","ink":"#F6EDD3","muted":"#C1B9A1","line":"#514D40","control":"#9D957E","accent":"#EEB863","on":"#070400","ok":"#85DF81","bad":"#FFACB0","warn":"#FFB182","focus":"#B6BFFF","chart":"#8ECDFF","chart2":"#F67A95","cursor":"#FF8322"}},"garnet-atelier":{"title":"奢華精品 · 石榴工坊","series":"luxury","light":{"bg":"#FFEBE9","panel":"#FFF6F5","soft":"#FFF4F3","tint":"#FCDFE2","ink":"#29100F","muted":"#6B4E4C","line":"#D4BEBC","control":"#8A6B68","accent":"#782337","on":"#FFFFFF","ok":"#00622D","bad":"#941C23","warn":"#794100","focus":"#006799","chart":"#007079","chart2":"#7E2979","cursor":"#975300"},"dark":{"bg":"#100404","panel":"#1D0C0B","soft":"#1A0B0B","tint":"#3B2022","ink":"#FFDEDB","muted":"#D2B0AD","line":"#5A4846","control":"#AD8C89","accent":"#FFBBC4","on":"#0C0202","ok":"#70E291","bad":"#FFADA7","warn":"#FFB372","focus":"#85CDFF","chart":"#00DFF1","chart2":"#DC81D5","cursor":"#F78B00"}},"gilt-velvet":{"title":"奢華精品 · 金箔絲絨","series":"luxury","light":{"bg":"#F8F0E9","panel":"#FFFCFA","soft":"#FBF7F3","tint":"#F3E7DA","ink":"#1F160E","muted":"#5F554C","line":"#CAC3BC","control":"#7C7168","accent":"#725018","on":"#FFFFFF","ok":"#00613C","bad":"#931F0B","warn":"#734500","focus":"#A72B44","chart":"#A3438A","chart2":"#5B5400","cursor":"#905800"},"dark":{"bg":"#18130F","panel":"#251F19","soft":"#221C18","tint":"#382E20","ink":"#FAEDE2","muted":"#C2B7AD","line":"#524C46","control":"#9E9389","accent":"#E9AE54","on":"#070402","ok":"#58E4A1","bad":"#FFAE9E","warn":"#FFB45D","focus":"#FFA9B0","chart":"#FFA2E3","chart2":"#B8AB06","cursor":"#EC9300"}},"malachite-suite":{"title":"奢華精品 · 孔雀石套房","series":"luxury","light":{"bg":"#ECF0DB","panel":"#F5F7EE","soft":"#F5F7EB","tint":"#DBEBE3","ink":"#1D2203","muted":"#555A3C","line":"#C2C7B2","control":"#717758","accent":"#0C5448","on":"#FFFFFF","ok":"#006236","bad":"#941D19","warn":"#764300","focus":"#7F5800","chart":"#A94306","chart2":"#00614A","cursor":"#925500"},"dark":{"bg":"#090B01","panel":"#131604","soft":"#121406","tint":"#202E23","ink":"#DEE6C1","muted":"#B6BD9C","line":"#4C4F3D","control":"#939979","accent":"#88F5DD","on":"#040500","ok":"#65E399","bad":"#FFAEA2","warn":"#FFB369","focus":"#FBB62B","chart":"#FFB08E","chart2":"#00C497","cursor":"#F18F00"}},"obsidian-gala":{"title":"奢華精品 · 黑曜晚宴","series":"luxury","light":{"bg":"#F9F0FD","panel":"#FDFAFF","soft":"#FCF7FE","tint":"#EDE7EE","ink":"#190E1E","muted":"#5E5164","line":"#C9C0CE","control":"#7B6E81","accent":"#362738","on":"#FFFFFF","ok":"#006320","bad":"#941A2B","warn":"#7C3E00","focus":"#656500","chart":"#8D5E00","chart2":"#005E62","cursor":"#9B5000"},"dark":{"bg":"#08040A","panel":"#130C17","soft":"#110B13","tint":"#2C252E","ink":"#F7E7FE","muted":"#C1B3C8","line":"#514A55","control":"#9D8FA4","accent":"#D6B6DB","on":"#070309","ok":"#7BE189","bad":"#FFACAB","warn":"#FFB27B","focus":"#CBCC3B","chart":"#FFB63F","chart2":"#00BEC6","cursor":"#FD8600"}},"orchid-silk":{"title":"奢華精品 · 蘭紫絲綢","series":"luxury","light":{"bg":"#FBF3FF","panel":"#FEFDFF","soft":"#FDF8FF","tint":"#F2E4F6","ink":"#120916","muted":"#5C5261","line":"#C8C1CC","control":"#7A6F7F","accent":"#542661","on":"#FFFFFF","ok":"#00613C","bad":"#931F0B","warn":"#734500","focus":"#006E73","chart":"#007756","chart2":"#543C9F","cursor":"#905800"},"dark":{"bg":"#050307","panel":"#100A13","soft":"#0E0A10","tint":"#2E2133","ink":"#FAEFFF","muted":"#C0B4C5","line":"#514A54","control":"#9C90A1","accent":"#E192F8","on":"#060308","ok":"#58E4A1","bad":"#FFAE9E","warn":"#FFB45D","focus":"#00DFE8","chart":"#47E4AD","chart2":"#A795FF","cursor":"#EC9300"}},"platinum-rose":{"title":"奢華精品 · 鉑金玫瑰","series":"luxury","light":{"bg":"#FEE6EF","panel":"#FDF3F7","soft":"#FEF1F6","tint":"#F8DEE6","ink":"#301421","muted":"#6B4C59","line":"#D4BDC6","control":"#8A6976","accent":"#803950","on":"#FFFFFF","ok":"#006236","bad":"#941D19","warn":"#764300","focus":"#656500","chart":"#875A00","chart2":"#005E62","cursor":"#925500"},"dark":{"bg":"#12050B","panel":"#200D16","soft":"#1C0D14","tint":"#3A222A","ink":"#FCD4E4","muted":"#D2ADBC","line":"#5A474F","control":"#AD8A98","accent":"#FFCEDB","on":"#0C0205","ok":"#65E399","bad":"#FFAEA2","warn":"#FFB369","focus":"#CBCC3B","chart":"#FFB63F","chart2":"#00BEC6","cursor":"#F18F00"}},"sapphire-watch":{"title":"奢華精品 · 藍寶時刻","series":"luxury","light":{"bg":"#F0F8FF","panel":"#FDFEFF","soft":"#F7FBFF","tint":"#E0EBFB","ink":"#040E19","muted":"#4B5865","line":"#BCC5CF","control":"#677683","accent":"#18396E","on":"#FFFFFF","ok":"#00613C","bad":"#931F0B","warn":"#734500","focus":"#855400","chart":"#B44425","chart2":"#006240","cursor":"#905800"},"dark":{"bg":"#010408","panel":"#060D15","soft":"#060C11","tint":"#1C2738","ink":"#EBF5FF","muted":"#ABBBCA","line":"#464E56","control":"#8897A5","accent":"#8AB7FF","on":"#02050A","ok":"#58E4A1","bad":"#FFAE9E","warn":"#FFB45D","focus":"#FFB24B","chart":"#FFAF99","chart2":"#28C487","cursor":"#EC9300"}},"truffle-club":{"title":"奢華精品 · 松露會所","series":"luxury","light":{"bg":"#FFF0E6","panel":"#FFFAF7","soft":"#FFF7F1","tint":"#F0E7E0","ink":"#1F0E03","muted":"#665245","line":"#CFC1B7","control":"#836F61","accent":"#513828","on":"#FFFFFF","ok":"#006406","bad":"#931A33","warn":"#7F3B00","focus":"#007160","chart":"#247623","chart2":"#2F48A5","cursor":"#9F4C00"},"dark":{"bg":"#0B0401","panel":"#170C05","soft":"#140B06","tint":"#30251E","ink":"#FFE9D9","muted":"#CAB4A5","line":"#564A42","control":"#A69082","accent":"#E9B798","on":"#0A0301","ok":"#85DF81","bad":"#FFACB0","warn":"#FFB182","focus":"#00E3C4","chart":"#86DF82","chart2":"#82A3FF","cursor":"#FF8322"}},"bloom-milk":{"title":"柔和粉彩 · 櫻花牛乳","series":"pastel","light":{"bg":"#FFE9F0","panel":"#FFF9FB","soft":"#FFF3F7","tint":"#FEDFE5","ink":"#521930","muted":"#7B4256","line":"#E1B7C4","control":"#9B5E73","accent":"#A03D58","on":"#FFFFFF","ok":"#006406","bad":"#931A33","warn":"#7F3B00","focus":"#6E6100","chart":"#965800","chart2":"#005F5B","cursor":"#9F4C00"},"dark":{"bg":"#331420","panel":"#441E2C","soft":"#401D29","tint":"#4F2732","ink":"#FFE6ED","muted":"#E6A3B9","line":"#65414D","control":"#BF8095","accent":"#FFA5B8","on":"#100005","ok":"#85DF81","bad":"#FFACB0","warn":"#FFB182","focus":"#DDC52B","chart":"#FFB466","chart2":"#00C0B9","cursor":"#FF8322"}},"cloud-mint":{"title":"柔和粉彩 · 雲朵薄荷","series":"pastel","light":{"bg":"#CCF6D7","panel":"#EAFBEE","soft":"#E3FAE9","tint":"#D5EDE3","ink":"#004B25","muted":"#22663C","line":"#A7D0B2","control":"#428458","accent":"#176357","on":"#FFFFFF","ok":"#00622D","bad":"#941C23","warn":"#794100","focus":"#984500","chart":"#AD3C4D","chart2":"#1A6300","cursor":"#975300"},"dark":{"bg":"#072E17","panel":"#0C3D20","soft":"#0F391F","tint":"#1C4030","ink":"#ACF5C1","muted":"#88CB9C","line":"#32573D","control":"#65A779","accent":"#7FF6E0","on":"#000702","ok":"#70E291","bad":"#FFADA7","warn":"#FFB372","focus":"#FFAE81","chart":"#FFABB1","chart2":"#7BC36B","cursor":"#F8981C"}},"lilac-garden":{"title":"柔和粉彩 · 丁香花園","series":"pastel","light":{"bg":"#F8EAFF","panel":"#FDFAFF","soft":"#FBF3FF","tint":"#F4E1F9","ink":"#41204F","muted":"#684876","line":"#D1BBDC","control":"#866495","accent":"#844494","on":"#FFFFFF","ok":"#00613C","bad":"#931F0B","warn":"#734500","focus":"#007160","chart":"#247623","chart2":"#2F48A5","cursor":"#905800"},"dark":{"bg":"#291731","panel":"#382242","soft":"#34203D","tint":"#422B4B","ink":"#F7E7FF","muted":"#CDA9DE","line":"#584461","control":"#A986B9","accent":"#ECA2FF","on":"#0B0011","ok":"#58E4A1","bad":"#FFAE9E","warn":"#FFB45D","focus":"#00E3C4","chart":"#86DF82","chart2":"#82A3FF","cursor":"#EC9300"}},"milk-lilac":{"title":"柔和粉彩 · 牛奶丁香","series":"pastel","light":{"bg":"#F6EFFF","panel":"#FEFDFF","soft":"#FAF6FF","tint":"#EEE5FB","ink":"#341D49","muted":"#614B79","line":"#CCBDDD","control":"#7F6898","accent":"#74509D","on":"#FFFFFF","ok":"#00613C","bad":"#931F0B","warn":"#734500","focus":"#006C82","chart":"#00756A","chart2":"#6B3291","cursor":"#905800"},"dark":{"bg":"#22162F","panel":"#302140","soft":"#2D1F3B","tint":"#3A2C4B","ink":"#F7F1FF","muted":"#C5ADE1","line":"#534662","control":"#A189BB","accent":"#C99EFF","on":"#080112","ok":"#58E4A1","bad":"#FFAE9E","warn":"#FFB45D","focus":"#3DD8FF","chart":"#00E4D0","chart2":"#C38AF0","cursor":"#EC9300"}},"mint-cotton":{"title":"柔和粉彩 · 薄荷棉糖","series":"pastel","light":{"bg":"#C8FAE8","panel":"#EAFEF6","soft":"#E1FCF2","tint":"#D4EEE7","ink":"#004233","muted":"#006650","line":"#A0D0BF","control":"#30846C","accent":"#14675C","on":"#FFFFFF","ok":"#006320","bad":"#941A2B","warn":"#7C3E00","focus":"#9B2F73","chart":"#864CAA","chart2":"#6F4A00","cursor":"#9B5000"},"dark":{"bg":"#002A1F","panel":"#00392B","soft":"#003628","tint":"#163E35","ink":"#A4FCDF","muted":"#7ACCB1","line":"#2A5749","control":"#55A78E","accent":"#69E9D5","on":"#000704","ok":"#7BE189","bad":"#FFACAB","warn":"#FFB27B","focus":"#FFA2D5","chart":"#DFAFFF","chart2":"#DF9D0E","cursor":"#FD8703"}},"peach-cloud":{"title":"柔和粉彩 · 蜜桃雲朵","series":"pastel","light":{"bg":"#FAECED","panel":"#FFF9F9","soft":"#FCF5F5","tint":"#FEDEE9","ink":"#29191A","muted":"#635152","line":"#CEC0C1","control":"#816E6F","accent":"#A33268","on":"#FFFFFF","ok":"#006406","bad":"#931A33","warn":"#7F3B00","focus":"#90358A","chart":"#7354B7","chart2":"#7A4200","cursor":"#9F4C00"},"dark":{"bg":"#1C1314","panel":"#2A1E1F","soft":"#271C1D","tint":"#432630","ink":"#FDE6E7","muted":"#C8B3B4","line":"#554A4A","control":"#A49090","accent":"#FFA3C7","on":"#090304","ok":"#85DF81","bad":"#FFACB0","warn":"#FFB182","focus":"#FD9CF5","chart":"#CAB9FF","chart2":"#EC8D30","cursor":"#FF8322"}},"peach-sorbet":{"title":"柔和粉彩 · 杏桃雪酪","series":"pastel","light":{"bg":"#FFE3D8","panel":"#FFF3EE","soft":"#FFF0EA","tint":"#FDDED4","ink":"#682708","muted":"#824228","line":"#E7B8A6","control":"#A35F45","accent":"#A0472A","on":"#FFFFFF","ok":"#00622D","bad":"#941C23","warn":"#794100","focus":"#4354B9","chart":"#006A97","chart2":"#901D4C","cursor":"#955200"},"dark":{"bg":"#3D1A0C","panel":"#502412","soft":"#4B2313","tint":"#542C1D","ink":"#FFD7C8","muted":"#EEA588","line":"#694233","control":"#C78166","accent":"#FFD2C3","on":"#0E0200","ok":"#70E291","bad":"#FFADA7","warn":"#FFB372","focus":"#AFC1FF","chart":"#84D0FF","chart2":"#F68DAD","cursor":"#F8971A"}},"periwinkle":{"title":"柔和粉彩 · 糖霜長春花","series":"pastel","light":{"bg":"#EFF2FF","panel":"#FDFEFF","soft":"#F6F8FF","tint":"#E8E8FC","ink":"#202452","muted":"#4B5281","line":"#BBC2E4","control":"#6770A1","accent":"#635CA4","on":"#FFFFFF","ok":"#006236","bad":"#941D19","warn":"#764300","focus":"#2C7300","chart":"#746900","chart2":"#005B77","cursor":"#935600"},"dark":{"bg":"#171A33","panel":"#222645","soft":"#202440","tint":"#30304E","ink":"#F0F3FF","muted":"#ABB5EB","line":"#464B67","control":"#8892C5","accent":"#B0AAFF","on":"#030216","ok":"#65E399","bad":"#FFAEA2","warn":"#FFB369","focus":"#8EDC72","chart":"#D8C93F","chart2":"#00B7ED","cursor":"#F18F00"}},"powder-blue":{"title":"柔和粉彩 · 粉藍雨傘","series":"pastel","light":{"bg":"#E7F5FF","panel":"#FCFEFF","soft":"#F2FAFF","tint":"#E0EAFD","ink":"#002E46","muted":"#285C7D","line":"#A8C9E0","control":"#467A9C","accent":"#3B589B","on":"#FFFFFF","ok":"#006236","bad":"#941D19","warn":"#764300","focus":"#944900","chart":"#B53E49","chart2":"#006510","cursor":"#935600"},"dark":{"bg":"#032031","panel":"#062D42","soft":"#092A3E","tint":"#1D364E","ink":"#E9F6FF","muted":"#8BC0E5","line":"#345165","control":"#689CC0","accent":"#92B4FF","on":"#00050C","ok":"#65E399","bad":"#FFAEA2","warn":"#FFB369","focus":"#FFAF7A","chart":"#FFACAD","chart2":"#65C066","cursor":"#F18F00"}},"rosewater":{"title":"柔和粉彩 · 玫瑰清露","series":"pastel","light":{"bg":"#FFE5EC","panel":"#FFF6F8","soft":"#FFF1F5","tint":"#FEDEE5","ink":"#5C1D35","muted":"#7E4055","line":"#E4B6C2","control":"#9E5C71","accent":"#9C3657","on":"#FFFFFF","ok":"#006320","bad":"#941A2B","warn":"#7C3E00","focus":"#564EB7","chart":"#0068AA","chart2":"#931D3B","cursor":"#9B5000"},"dark":{"bg":"#381621","panel":"#4A1F2E","soft":"#451F2B","tint":"#522734","ink":"#FFDDE6","muted":"#E9A1B6","line":"#66404C","control":"#C37E93","accent":"#FFBACA","on":"#100004","ok":"#7BE189","bad":"#FFACAB","warn":"#FFB27B","focus":"#BABDFF","chart":"#94CCFF","chart2":"#F88698","cursor":"#FD8A08"}},"bubble-gum":{"title":"高彩度撞色 · 泡泡糖舞台","series":"pop","light":{"bg":"#FFEDF8","panel":"#FFF9FD","soft":"#FFF5FB","tint":"#FCDFF1","ink":"#39152E","muted":"#6F4961","line":"#D7BBCC","control":"#8D657F","accent":"#A81684","on":"#FFFFFF","ok":"#006320","bad":"#941A2B","warn":"#7C3E00","focus":"#007161","chart":"#007616","chart2":"#2837C8","cursor":"#9B5000"},"dark":{"bg":"#200D19","panel":"#2F1727","soft":"#2B1623","tint":"#442338","ink":"#FFE5F5","muted":"#D6AAC5","line":"#5C4553","control":"#B086A1","accent":"#FF9EDD","on":"#0D0108","ok":"#7BE189","bad":"#FFACAB","warn":"#FFB27B","focus":"#00E3C6","chart":"#56E85D","chart2":"#84A2FF","cursor":"#FD8600"}},"chili-ice":{"title":"高彩度撞色 · 辣椒冰沙","series":"pop","light":{"bg":"#F3F6FF","panel":"#FDFEFF","soft":"#F8FAFF","tint":"#FEE2E1","ink":"#151B3A","muted":"#4C5576","line":"#BCC3DC","control":"#687295","accent":"#C41B36","on":"#FFFFFF","ok":"#006406","bad":"#931A33","warn":"#7F3B00","focus":"#6947B0","chart":"#005FE3","chart2":"#9D0016","cursor":"#9F4C00"},"dark":{"bg":"#0D1021","panel":"#171C31","soft":"#15192D","tint":"#3C262F","ink":"#F0F3FF","muted":"#ADB7DE","line":"#474C61","control":"#8993B8","accent":"#FF9292","on":"#020411","ok":"#85DF81","bad":"#FFACB0","warn":"#FFB182","focus":"#C8B7FF","chart":"#A5C7FF","chart2":"#FF7770","cursor":"#FF8322"}},"citrus-bike":{"title":"高彩度撞色 · 柑橘單車","series":"pop","light":{"bg":"#FFF4EB","panel":"#FFFDFC","soft":"#FFF9F4","tint":"#FFE2DB","ink":"#2F1700","muted":"#6D5035","line":"#D5C0AD","control":"#8B6D51","accent":"#C22F00","on":"#FFFFFF","ok":"#006406","bad":"#931A33","warn":"#7F3B00","focus":"#5E4BB5","chart":"#0069BC","chart2":"#9C002D","cursor":"#9F4C00"},"dark":{"bg":"#1C0E02","panel":"#2B1906","soft":"#271708","tint":"#452516","ink":"#FFF1E5","muted":"#D3B294","line":"#5B4939","control":"#AE8E72","accent":"#FF957B","on":"#0A0300","ok":"#85DF81","bad":"#FFACB0","warn":"#FFB182","focus":"#BFBBFF","chart":"#9BCAFF","chart2":"#FF7581","cursor":"#FF8322"}},"cobalt-melon":{"title":"高彩度撞色 · 鈷藍甜瓜","series":"pop","light":{"bg":"#FFF3EE","panel":"#FFFDFC","soft":"#FFF8F6","tint":"#E1EAFE","ink":"#341302","muted":"#714D3B","line":"#D8BEB1","control":"#8F6A57","accent":"#123FD9","on":"#FFFFFF","ok":"#006236","bad":"#941D19","warn":"#764300","focus":"#924B00","chart":"#CA0031","chart2":"#00641C","cursor":"#935600"},"dark":{"bg":"#1E0C04","panel":"#2D170B","soft":"#29150B","tint":"#2C2B39","ink":"#FFF0E9","muted":"#D8AF9A","line":"#5D483D","control":"#B38B78","accent":"#92B5FF","on":"#0D0200","ok":"#65E399","bad":"#FFAEA2","warn":"#FFB369","focus":"#FFAF76","chart":"#FFACAA","chart2":"#0EC944","cursor":"#F18F00"}},"ink-lemon":{"title":"高彩度撞色 · 黑墨檸檬","series":"pop","light":{"bg":"#F7F5D7","panel":"#FCFCF0","soft":"#FBFAE9","tint":"#E2E9F8","ink":"#282500","muted":"#5C592E","line":"#C7C6A9","control":"#79764A","accent":"#283686","on":"#FFFFFF","ok":"#00613C","bad":"#931F0B","warn":"#734500","focus":"#765D00","chart":"#A05200","chart2":"#006055","cursor":"#905800"},"dark":{"bg":"#171501","panel":"#242103","soft":"#211E06","tint":"#2B2F34","ink":"#F4F1BD","muted":"#BEBC8D","line":"#504E35","control":"#9B986B","accent":"#ADC0FF","on":"#060500","ok":"#58E4A1","bad":"#FFAE9E","warn":"#FFB45D","focus":"#EBBF24","chart":"#FFB27B","chart2":"#00C2AC","cursor":"#EC9300"}},"lime-punch":{"title":"高彩度撞色 · 萊姆拳擊","series":"pop","light":{"bg":"#EEF1CD","panel":"#F6F7E8","soft":"#F6F7E3","tint":"#E1EBCF","ink":"#333400","muted":"#595A24","line":"#C5C7A5","control":"#767842","accent":"#4D6B00","on":"#FFFFFF","ok":"#00622D","bad":"#941C23","warn":"#794100","focus":"#9F2D6A","chart":"#9A2EBB","chart2":"#6B4C00","cursor":"#975300"},"dark":{"bg":"#1B1B00","panel":"#282802","soft":"#252505","tint":"#2F3613","ink":"#E4E6A9","muted":"#BBBE85","line":"#4E4F31","control":"#989A63","accent":"#BEF35E","on":"#050500","ok":"#70E291","bad":"#FFADA7","warn":"#FFB372","focus":"#FFA4CC","chart":"#E9AAFF","chart2":"#D69C00","cursor":"#F78B00"}},"pop-mint":{"title":"高彩度撞色 · 蘇打爆米花","series":"pop","light":{"bg":"#D9FCF3","panel":"#F0FFFB","soft":"#EAFDF8","tint":"#D4F0E6","ink":"#002C24","muted":"#2A6256","line":"#AACDC3","control":"#498073","accent":"#007559","on":"#FFFFFF","ok":"#006320","bad":"#941A2B","warn":"#7C3E00","focus":"#A82C32","chart":"#BD0C82","chart2":"#535700","cursor":"#9B5000"},"dark":{"bg":"#001914","panel":"#002720","soft":"#03241D","tint":"#13372E","ink":"#BEFDED","muted":"#8EC7B8","line":"#35544D","control":"#6AA294","accent":"#38E2B2","on":"#000605","ok":"#7BE189","bad":"#FFACAB","warn":"#FFB27B","focus":"#FFAAA5","chart":"#FFA6D3","chart2":"#A9B100","cursor":"#FD8600"}},"punch-bowl":{"title":"高彩度撞色 · 莓果派對","series":"pop","light":{"bg":"#FFEDFC","panel":"#FFF9FE","soft":"#FFF5FD","tint":"#FFDFE8","ink":"#361733","muted":"#6B4A67","line":"#D4BBD0","control":"#896685","accent":"#BE005D","on":"#FFFFFF","ok":"#00613C","bad":"#931F0B","warn":"#734500","focus":"#006992","chart":"#007276","chart2":"#85008E","cursor":"#905800"},"dark":{"bg":"#1E0D1C","panel":"#2D172A","soft":"#291627","tint":"#452333","ink":"#FFE4FB","muted":"#D1ABCC","line":"#5A4557","control":"#AC88A7","accent":"#FFA4BC","on":"#0B010A","ok":"#58E4A1","bad":"#FFAE9E","warn":"#FFB45D","focus":"#7BCFFF","chart":"#00E0E9","chart2":"#E96CF2","cursor":"#EC9300"}},"tomato-surf":{"title":"高彩度撞色 · 番茄浪花","series":"pop","light":{"bg":"#DDF4F6","panel":"#F1FBFC","soft":"#ECF9FA","tint":"#F9E1DD","ink":"#04292D","muted":"#3C5D61","line":"#B3C9CB","control":"#597A7E","accent":"#C02320","on":"#FFFFFF","ok":"#006320","bad":"#941A2B","warn":"#7C3E00","focus":"#00669E","chart":"#00707B","chart2":"#8B007F","cursor":"#9B5000"},"dark":{"bg":"#091B1D","panel":"#11282A","soft":"#112527","tint":"#392B29","ink":"#CAF1F6","muted":"#9DC1C5","line":"#3E5153","control":"#7A9CA0","accent":"#FFB7AD","on":"#000607","ok":"#7BE189","bad":"#FFACAB","warn":"#FFB27B","focus":"#8BCCFF","chart":"#00DEF5","chart2":"#F467E1","cursor":"#FD8600"}},"violet-gym":{"title":"高彩度撞色 · 葡萄健身","series":"pop","light":{"bg":"#F0EEFF","panel":"#F8F7FF","soft":"#F7F6FF","tint":"#EBE2FF","ink":"#2B234C","muted":"#57507A","line":"#C4C0DF","control":"#736D99","accent":"#6A22B4","on":"#FFFFFF","ok":"#00622D","bad":"#941C23","warn":"#794100","focus":"#446F00","chart":"#776400","chart2":"#005C71","cursor":"#975300"},"dark":{"bg":"#171329","panel":"#231E3A","soft":"#201C35","tint":"#342A4C","ink":"#E7E3FF","muted":"#B8B2E2","line":"#4D4963","control":"#958EBD","accent":"#D8C4FF","on":"#050213","ok":"#70E291","bad":"#FFADA7","warn":"#FFB372","focus":"#9FD964","chart":"#E7C400","chart2":"#00B9E2","cursor":"#F78B00"}},"avocado-tv":{"title":"復古懷舊 · 酪梨電視","series":"retro","light":{"bg":"#F2F1CD","panel":"#FFFFF2","soft":"#F8F7E3","tint":"#E7EDD8","ink":"#262400","muted":"#5C5922","line":"#C8C7A4","control":"#797640","accent":"#4F6223","on":"#FFFFFF","ok":"#00613C","bad":"#931F0B","warn":"#734500","focus":"#895100","chart":"#B34131","chart2":"#006338","cursor":"#905800"},"dark":{"bg":"#191700","panel":"#262300","soft":"#232102","tint":"#303316","ink":"#FAF8B9","muted":"#BFBC84","line":"#504F30","control":"#9B9861","accent":"#A3C45C","on":"#060500","ok":"#58E4A1","bad":"#FFAE9E","warn":"#FFB45D","focus":"#FFB15D","chart":"#FFAE9F","chart2":"#3FC37E","cursor":"#EC9300"}},"brown-poster":{"title":"復古懷舊 · 牛皮海報","series":"retro","light":{"bg":"#FFE4C1","panel":"#FFF7ED","soft":"#FFF0DD","tint":"#F9E2D7","ink":"#422A00","muted":"#734F11","line":"#DAC09D","control":"#926C33","accent":"#783622","on":"#FFFFFF","ok":"#00622D","bad":"#941C23","warn":"#794100","focus":"#3C56BA","chart":"#006C95","chart2":"#8F1E50","cursor":"#975300"},"dark":{"bg":"#281800","panel":"#382300","soft":"#352100","tint":"#462D18","ink":"#FFE2BC","muted":"#DAB178","line":"#5F4929","control":"#B58D55","accent":"#FFBEAB","on":"#090400","ok":"#70E291","bad":"#FFADA7","warn":"#FFB372","focus":"#ACC2FF","chart":"#7ED1FF","chart2":"#F27AA5","cursor":"#F78B00"}},"cassette-green":{"title":"復古懷舊 · 卡帶綠調","series":"retro","light":{"bg":"#DEF1CA","panel":"#F4FCEB","soft":"#EDF7E2","tint":"#DBEDE1","ink":"#243700","muted":"#486026","line":"#BACBA6","control":"#657D43","accent":"#1D5C50","on":"#FFFFFF","ok":"#00622D","bad":"#941C23","warn":"#794100","focus":"#795C00","chart":"#A24E00","chart2":"#006151","cursor":"#975300"},"dark":{"bg":"#142002","panel":"#1E2E04","soft":"#1D2A08","tint":"#263923","ink":"#D5F4B1","muted":"#A9C487","line":"#445332","control":"#85A064","accent":"#7EE6D0","on":"#030600","ok":"#70E291","bad":"#FFADA7","warn":"#FFB372","focus":"#F1BC25","chart":"#FFB182","chart2":"#00C2A6","cursor":"#F78B00"}},"denim-stamp":{"title":"復古懷舊 · 丹寧郵戳","series":"retro","light":{"bg":"#FFE7D1","panel":"#FFFAF6","soft":"#FFF2E6","tint":"#E3E9F2","ink":"#3E2100","muted":"#764C20","line":"#DCBEA2","control":"#95693E","accent":"#2D4C72","on":"#FFFFFF","ok":"#006406","bad":"#931A33","warn":"#7F3B00","focus":"#006D79","chart":"#00745E","chart2":"#5E389A","cursor":"#9F4C00"},"dark":{"bg":"#130700","panel":"#231000","soft":"#1F0F00","tint":"#2B292B","ink":"#FFE9D5","muted":"#DEAF81","line":"#61472F","control":"#B88B5F","accent":"#99C6FF","on":"#0A0300","ok":"#85DF81","bad":"#FFACB0","warn":"#FFB182","focus":"#00DDF3","chart":"#25E5BC","chart2":"#B490FA","cursor":"#FF8322"}},"diner-cherry":{"title":"復古懷舊 · 櫻桃餐車","series":"retro","light":{"bg":"#FDEAC6","panel":"#FFFBF2","soft":"#FEF3E0","tint":"#FFE1DB","ink":"#372600","muted":"#6D5218","line":"#D4C29F","control":"#8B6F37","accent":"#A21F30","on":"#FFFFFF","ok":"#006320","bad":"#941A2B","warn":"#7C3E00","focus":"#006C7F","chart":"#007465","chart2":"#663494","cursor":"#9B5000"},"dark":{"bg":"#221600","panel":"#322200","soft":"#2E1F00","tint":"#482819","ink":"#FFEBC6","muted":"#D3B57C","line":"#5B4B2C","control":"#AE9159","accent":"#FFA8A7","on":"#080400","ok":"#7BE189","bad":"#FFACAB","warn":"#FFB27B","focus":"#00DBFE","chart":"#00E5C9","chart2":"#BE8CF4","cursor":"#FD8600"}},"motel-sign":{"title":"復古懷舊 · 旅館燈箱","series":"retro","light":{"bg":"#D5F0C9","panel":"#EFFAEA","soft":"#E8F7E1","tint":"#D6EDE5","ink":"#1B4100","muted":"#3D622A","line":"#B3CDA8","control":"#5A8047","accent":"#006061","on":"#FFFFFF","ok":"#006236","bad":"#941D19","warn":"#764300","focus":"#A82F22","chart":"#A63C6D","chart2":"#4B5A00","cursor":"#935600"},"dark":{"bg":"#102405","panel":"#19320B","soft":"#182F0C","tint":"#213B29","ink":"#C3F1AE","muted":"#9EC78A","line":"#3E5534","control":"#7BA368","accent":"#72F5F6","on":"#010700","ok":"#65E399","bad":"#FFAEA2","warn":"#FFB369","focus":"#FFAB9D","chart":"#FFA7C9","chart2":"#9CB534","cursor":"#F18F00"}},"print-radio":{"title":"復古懷舊 · 印刷電台","series":"retro","light":{"bg":"#FFEAE3","panel":"#FFFDFD","soft":"#FFF3F0","tint":"#FDE4DA","ink":"#411001","muted":"#7A4736","line":"#E0BAAE","control":"#9A6452","accent":"#933D18","on":"#FFFFFF","ok":"#00613C","bad":"#931F0B","warn":"#734500","focus":"#4B6D00","chart":"#7C6600","chart2":"#005C6F","cursor":"#905800"},"dark":{"bg":"#270D05","panel":"#38170C","soft":"#33160C","tint":"#48261A","ink":"#FFF0EB","muted":"#E4A996","line":"#64443A","control":"#BE8673","accent":"#FF966E","on":"#0E0100","ok":"#58E4A1","bad":"#FFAE9E","warn":"#FFB45D","focus":"#A6D75E","chart":"#E8C237","chart2":"#00BADE","cursor":"#EC9300"}},"record-store":{"title":"復古懷舊 · 老唱片行","series":"retro","light":{"bg":"#FFDDD7","panel":"#FFF3F0","soft":"#FFECE9","tint":"#FFDDD6","ink":"#601B15","muted":"#834037","line":"#E8B6AE","control":"#A45D53","accent":"#943222","on":"#FFFFFF","ok":"#006236","bad":"#941D19","warn":"#764300","focus":"#813C9D","chart":"#5959B9","chart2":"#883500","cursor":"#925500"},"dark":{"bg":"#35110D","panel":"#481B15","soft":"#431A15","tint":"#512620","ink":"#FFD6CF","muted":"#EFA296","line":"#6A403A","control":"#C97F74","accent":"#FFD1C8","on":"#110000","ok":"#65E399","bad":"#FFAEA2","warn":"#FFB369","focus":"#E4A9FF","chart":"#BAC0FF","chart2":"#F4844F","cursor":"#F18F00"}},"sepia-film":{"title":"復古懷舊 · 褐色底片","series":"retro","light":{"bg":"#FFEBDA","panel":"#FFFDFC","soft":"#FFF4EB","tint":"#F6E6DE","ink":"#361B00","muted":"#744C27","line":"#DBBEA6","control":"#936944","accent":"#754128","on":"#FFFFFF","ok":"#006406","bad":"#931A33","warn":"#7F3B00","focus":"#006895","chart":"#00737B","chart2":"#7B2A7D","cursor":"#9F4C00"},"dark":{"bg":"#241000","panel":"#351B01","soft":"#301904","tint":"#432A19","ink":"#FFF1E5","muted":"#DDAF87","line":"#604732","control":"#B78B65","accent":"#F79B70","on":"#0A0300","ok":"#85DF81","bad":"#FFACB0","warn":"#FFB182","focus":"#80CEFF","chart":"#00E0EC","chart2":"#D982D9","cursor":"#FF8322"}},"vinyl-soda":{"title":"復古懷舊 · 黑膠汽水","series":"retro","light":{"bg":"#F4EDDE","panel":"#F9F6F0","soft":"#F9F5ED","tint":"#DBEAEA","ink":"#312814","muted":"#5F5641","line":"#CAC4B5","control":"#7C735D","accent":"#115F69","on":"#FFFFFF","ok":"#00622D","bad":"#941C23","warn":"#794100","focus":"#8D4E00","chart":"#AE3D39","chart2":"#00642D","cursor":"#975300"},"dark":{"bg":"#1E190E","panel":"#2B2517","soft":"#282216","tint":"#293530","ink":"#EFE4CB","muted":"#C2B8A1","line":"#524D40","control":"#9E947E","accent":"#71E9FB","on":"#070400","ok":"#70E291","bad":"#FFADA7","warn":"#FFB372","focus":"#FFB06B","chart":"#FFADA5","chart2":"#50C274","cursor":"#F78B00"}},"clay-moon":{"title":"日系低飽和 · 灰陶月色","series":"quiet","light":{"bg":"#FAF3EB","panel":"#FFFDFC","soft":"#FCF8F4","tint":"#EEE8E5","ink":"#362C22","muted":"#5F554A","line":"#CAC3BB","control":"#7C7267","accent":"#67594E","on":"#FFFFFF","ok":"#1D5F40","bad":"#793E33","warn":"#6F4714","focus":"#4E6083","chart":"#336F87","chart2":"#733F56","cursor":"#8E5912"},"dark":{"bg":"#25201A","panel":"#332C25","soft":"#2F2A23","tint":"#3B352F","ink":"#FEF1E4","muted":"#C2B7AB","line":"#524C46","control":"#9E9388","accent":"#CCB099","on":"#070402","ok":"#96D7B2","bad":"#F7B2A4","warn":"#EABC8A","focus":"#B0C5EC","chart":"#90D0ED","chart2":"#D098AF","cursor":"#D69D5E"}},"fog-hill":{"title":"日系低飽和 · 霧嶺石階","series":"quiet","light":{"bg":"#DFF3F1","panel":"#F2FAFA","soft":"#EDF8F7","tint":"#E0EAEA","ink":"#24423F","muted":"#415D5A","line":"#B6C9C7","control":"#5D7A77","accent":"#415858","on":"#FFFFFF","ok":"#2E5D35","bad":"#793D3E","warn":"#74441E","focus":"#7C5263","chart":"#7B5A83","chart2":"#664E18","cursor":"#935522"},"dark":{"bg":"#1B2A29","panel":"#243836","soft":"#243533","tint":"#2E3C3B","ink":"#CDEFEC","muted":"#A1C0BD","line":"#40514F","control":"#7E9C99","accent":"#ABDBDB","on":"#000606","ok":"#A2D5A6","bad":"#F8B0AF","warn":"#F1B891","focus":"#E5B5C7","chart":"#DCB6E6","chart2":"#C6AF80","cursor":"#E1A479"}},"indigo-paper":{"title":"日系低飽和 · 藍染宣紙","series":"quiet","light":{"bg":"#DEEEFB","panel":"#F0F7FC","soft":"#EDF6FD","tint":"#DFE7F2","ink":"#2E4557","muted":"#435A6B","line":"#B7C6D3","control":"#60778A","accent":"#40516D","on":"#FFFFFF","ok":"#295E38","bad":"#793D3A","warn":"#72451B","focus":"#5D653D","chart":"#796131","chart2":"#005D68","cursor":"#91551D"},"dark":{"bg":"#0F1A24","panel":"#182733","soft":"#17242F","tint":"#28333F","ink":"#CAE5FC","muted":"#A4BDD1","line":"#424F5A","control":"#8199AC","accent":"#CBDFFF","on":"#00050C","ok":"#9ED6AA","bad":"#F8B1AB","warn":"#EFB98E","focus":"#C0CA9E","chart":"#DEC28C","chart2":"#69B5C1","cursor":"#DB9A64"}},"linen-snow":{"title":"日系低飽和 · 雪白麻布","series":"quiet","light":{"bg":"#F3EFFB","panel":"#FCFAFF","soft":"#F8F6FD","tint":"#EBE7EE","ink":"#373141","muted":"#595364","line":"#C6C2CE","control":"#767081","accent":"#514859","on":"#FFFFFF","ok":"#335D31","bad":"#783C41","warn":"#754221","focus":"#336B67","chart":"#427153","chart2":"#494D7C","cursor":"#955327"},"dark":{"bg":"#25222B","panel":"#322E39","soft":"#2F2C36","tint":"#39353E","ink":"#F1E9FE","muted":"#BCB5C8","line":"#4F4B55","control":"#9892A4","accent":"#CDBADD","on":"#050409","ok":"#A6D4A3","bad":"#F7B0B3","warn":"#F2B793","focus":"#97D1CC","chart":"#9FD5AF","chart2":"#A2A9DA","cursor":"#E19C72"}},"pale-willow":{"title":"日系低飽和 · 柳灰細雨","series":"quiet","light":{"bg":"#EEF7F0","panel":"#FBFFFC","soft":"#F6FBF7","tint":"#E5ECE7","ink":"#263229","muted":"#4E5A51","line":"#BEC7C0","control":"#6B776E","accent":"#4B5B51","on":"#FFFFFF","ok":"#235F3C","bad":"#793D36","warn":"#714617","focus":"#7B583F","chart":"#925958","chart2":"#345E38","cursor":"#905818"},"dark":{"bg":"#1C231E","panel":"#28302A","soft":"#252D27","tint":"#313833","ink":"#E9F8ED","muted":"#AFBDB3","line":"#484F4A","control":"#8C998F","accent":"#9EBFAB","on":"#020603","ok":"#9AD6AE","bad":"#F8B1A7","warn":"#EDBB8C","focus":"#E3BB9F","chart":"#F4B2B0","chart2":"#88B58B","cursor":"#D99C61"}},"plum-pot":{"title":"日系低飽和 · 梅枝素器","series":"quiet","light":{"bg":"#FCE5E4","panel":"#FDF3F3","soft":"#FDF1F0","tint":"#F1E2E4","ink":"#573939","muted":"#6B4E4E","line":"#D4BEBE","control":"#8A6B6A","accent":"#725059","on":"#FFFFFF","ok":"#295E38","bad":"#793D3A","warn":"#72451B","focus":"#4B6183","chart":"#2D6B80","chart2":"#71405A","cursor":"#91551D"},"dark":{"bg":"#352525","panel":"#453130","soft":"#412E2E","tint":"#463536","ink":"#FCD6D6","muted":"#D2AFAF","line":"#5A4848","control":"#AD8C8B","accent":"#FFCEDA","on":"#0C0202","ok":"#9ED6AA","bad":"#F8B1AB","warn":"#EFB98E","focus":"#ACC6EC","chart":"#8DD1EA","chart2":"#D6A8BF","cursor":"#E1AA7D"}},"rain-paper":{"title":"日系低飽和 · 雨灰和紙","series":"quiet","light":{"bg":"#DEEEFB","panel":"#F0F7FD","soft":"#EDF6FD","tint":"#E0E7EE","ink":"#2E4558","muted":"#44596C","line":"#B7C6D4","control":"#60778A","accent":"#495665","on":"#FFFFFF","ok":"#235F3C","bad":"#793D36","warn":"#714617","focus":"#755B39","chart":"#8B5747","chart2":"#215F46","cursor":"#8F5718"},"dark":{"bg":"#1F2B35","panel":"#293945","soft":"#283541","tint":"#313C44","ink":"#CAE5FC","muted":"#A4BCD1","line":"#424F5A","control":"#8199AD","accent":"#C6E0FF","on":"#00050C","ok":"#9AD6AE","bad":"#F8B1A7","warn":"#EDBB8C","focus":"#DCBF9A","chart":"#F3B5A2","chart2":"#8DC2A9","cursor":"#DFAC7A"}},"reed-shadow":{"title":"日系低飽和 · 葦影淡墨","series":"quiet","light":{"bg":"#F0F3E6","panel":"#FBFCF6","soft":"#F7F8F1","tint":"#E6EBE0","ink":"#343726","muted":"#565947","line":"#C3C6B9","control":"#737664","accent":"#515F42","on":"#FFFFFF","ok":"#335D31","bad":"#783C41","warn":"#754221","focus":"#78536B","chart":"#745E8D","chart2":"#6D4A1C","cursor":"#955327"},"dark":{"bg":"#23251B","panel":"#303226","soft":"#2D2F24","tint":"#35392D","ink":"#ECF0DB","muted":"#B8BBA8","line":"#4D4E44","control":"#949785","accent":"#B3CD98","on":"#050501","ok":"#A6D4A3","bad":"#F7B0B3","warn":"#F2B793","focus":"#E0B5D0","chart":"#D2B9EE","chart2":"#CAA77B","cursor":"#E19E75"}},"rice-ceramic":{"title":"日系低飽和 · 米白青瓷","series":"quiet","light":{"bg":"#EBEDE8","panel":"#FCFDFB","soft":"#F4F5F2","tint":"#E4ECE8","ink":"#171914","muted":"#565852","line":"#C3C5C0","control":"#72756E","accent":"#466259","on":"#FFFFFF","ok":"#235F3C","bad":"#793D36","warn":"#714617","focus":"#546844","chart":"#746833","chart2":"#0D5B71","cursor":"#905818"},"dark":{"bg":"#1B1C19","panel":"#272824","soft":"#242622","tint":"#2F3531","ink":"#EEF1EA","muted":"#B8BAB3","line":"#4C4E4A","control":"#949690","accent":"#92C8B7","on":"#040503","ok":"#9AD6AE","bad":"#F8B1A7","warn":"#EDBB8C","focus":"#B6CDA5","chart":"#D3C68D","chart2":"#6EB3CA","cursor":"#D99C61"}},"stone-garden":{"title":"日系低飽和 · 枯山水庭","series":"quiet","light":{"bg":"#F3EEDF","panel":"#FAF8F2","soft":"#F8F6ED","tint":"#E8E7E2","ink":"#423B26","muted":"#5D5641","line":"#C9C4B5","control":"#7B735D","accent":"#505047","on":"#FFFFFF","ok":"#2E5D35","bad":"#793D3E","warn":"#74441E","focus":"#5D5C81","chart":"#45688D","chart2":"#773F44","cursor":"#935522"},"dark":{"bg":"#2A261B","panel":"#383325","soft":"#353024","tint":"#3B3830","ink":"#F0E7CD","muted":"#C0B9A1","line":"#514D40","control":"#9C957E","accent":"#D2D2BB","on":"#070400","ok":"#A2D5A6","bad":"#F8B0AF","warn":"#F1B891","focus":"#BFBFEA","chart":"#A0CAF6","chart2":"#DAA4A7","cursor":"#E1A479"}}}
+  const productStyle = ":host{display:block;grid-column:1/-1;min-width:0;max-width:100%;margin-block:24px;font:400 1rem/1.55 \"Segoe UI\",\"Microsoft JhengHei\",system-ui,sans-serif;letter-spacing:normal;overflow-wrap:anywhere;text-align:start;color:inherit;container-type:inline-size}\n:host([hidden]),[hidden]{display:none!important}\n*{box-sizing:border-box;min-width:0}\nsection{font-variant-numeric:tabular-nums;--fine:color-mix(in srgb,currentColor 24%,transparent);--wash:color-mix(in srgb,currentColor 6%,transparent);color:inherit}\nh2,h3,p,figure,dl,dd,ol,ul{margin:0}\nh2{line-height:1.25;font-size:clamp(1.21rem,4cqw,1.7rem);margin-bottom:10px}\nh3{font-size:1rem;line-height:1.45}\np{max-width:72ch}\nsmall,.meta{font-size:.85rem}\nb,strong,h2,h3{font-weight:650}\na,button,select,input,textarea{font:inherit;color:inherit;touch-action:manipulation}\na,button,select{cursor:pointer}\na{display:inline-flex;align-items:center;min-height:44px;line-height:1.45;text-underline-offset:.22em}\ninput,button,select,textarea{min-height:44px;padding:8px 12px;border:1px solid color-mix(in srgb,currentColor 55%,transparent);border-radius:5px;background:transparent;max-width:100%}\ninput[type=checkbox]{width:22px}\nbutton{font-weight:600;line-height:1.35}\nbutton:hover,a:hover,[aria-pressed=true]{background:var(--wash)}\n[aria-pressed=true]{outline:1px solid;outline-offset:-2px}\nbutton:disabled{cursor:default;opacity:.65}\nselect option{background:Canvas;color:CanvasText}\n:focus-visible{outline:3px solid currentColor;outline-offset:3px}\n.head,.row,.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}\n.head{justify-content:space-between}\n.head h2{margin-bottom:0}\n.stack{display:grid;gap:14px}\n.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}\n.spec>div,.lines>div{display:flex;gap:12px;align-items:baseline;justify-content:space-between;padding-block:7px;border-bottom:1px solid var(--fine)}\ndd{text-align:end;font-weight:600}\n.scroll{overflow:auto;overscroll-behavior-x:contain}\ntable{border-spacing:0;border-collapse:collapse;min-width:100%;text-align:start;white-space:nowrap}\nth,td{padding:10px;text-align:start;border-block-end:1px solid var(--fine)}\n.sr{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}\nsvg,img{display:block;max-width:100%;height:auto}\narticle{border-top:1px solid var(--fine);padding-top:16px}\narticle p{margin-top:.42em}\nlabel{display:grid;gap:6px}\noutput,.note{display:block;padding:12px 16px;background:var(--wash);border-inline-start:3px solid}\n@container(max-width:470px){.grid{grid-template-columns:minmax(0,1fr)}.head{align-items:flex-start}h2{font-size:1.24rem}.row{gap:6px 10px}}\n@media print{button,.actions{display:none}.scroll{overflow:visible}article,.note{break-inside:avoid}table{white-space:normal;font-size:9pt}}"
+// A product owns its data and policy. Drafts only refer to the version they read.
+// Plain structured data, no DOM, network, persistent storage or credentials.
+function createJournal({site,scenario,initial,allow,reduce}) {
+  if(!site||!scenario||typeof allow!=='function'||typeof reduce!=='function')throw Error('Incomplete journal')
+  const copy=structuredClone
+  const seed=copy(initial)
+  let data=copy(seed),revision=0,serial=0,epoch=0
+  const receipts=new Map(),drafts=new Map(),history=[]
+  function snapshot(){return {site,scenario,revision,data:copy(data)}}
+  function begin(role,action,target,payload){
+    if(![role,action,target].every(x=>typeof x==='string'&&x.trim()))throw Error('Missing identity')
+    const draft={site,scenario,epoch,operation:++serial,revision,role,action,target,payload:copy(payload)}
+    drafts.set(serial,JSON.stringify(draft))
+    return draft
+  }
+  function commit(request,actor){
+    const r=copy(request)
+    const fail=error=>({ok:false,error,revision})
+    if(!r||r.site!==site||r.scenario!==scenario||r.epoch!==epoch||
+      !Number.isSafeInteger(r.operation)||r.operation<1||r.operation>serial)return fail('scope')
+    if(!actor||actor!==r.role||!allow(copy(data),copy(r)))return fail('role')
+    const saved=receipts.get(r.operation)
+    if(saved){
+      if(saved.identity!==JSON.stringify(r))return fail('conflict')
+      return {ok:true,repeated:true,receipt:copy(saved.receipt)}
+    }
+    if(!drafts.has(r.operation))return fail('cancelled')
+    if(drafts.get(r.operation)!==JSON.stringify(r))return fail('changed')
+    if(r.revision!==revision)return fail('stale')
+    const next=copy(data)
+    const change=reduce(next,copy(r))
+    if(!change||change.error)return fail(change?.error||'rejected')
+    const receipt=copy({site,scenario,operation:r.operation,role:r.role,action:r.action,
+      target:r.target,revision:revision+1,result:change.result})
+    const identity=JSON.stringify(r)
+    data=copy(next)
+    revision++
+    drafts.delete(r.operation)
+    receipts.set(r.operation,{identity,receipt})
+    history.push(receipt)
+    return {ok:true,repeated:false,receipt:copy(receipt)}
+  }
+  function reset(){epoch++;data=copy(seed);revision=serial=0;receipts.clear();drafts.clear();history.length=0}
+  const cancel=r=>r?.epoch===epoch&&drafts.get(r.operation)===JSON.stringify(r)&&drafts.delete(r.operation)
+  return {begin,commit,cancel,snapshot,history:()=>copy(history),reset}
+}
+
+// Keys are compared as a set. A repeated line or an identical total never covers a missing item.
+function matchLines(expected,actual,keys,fields){
+  const key=row=>JSON.stringify(keys.map(k=>row[k]))
+  const valid=row=>[...keys,...fields].every(k=>Object.hasOwn(row,k)&&row[k]!=null)
+  if(!keys.length||!fields.length||expected.length!==actual.length||![...expected,...actual].every(valid))return false
+  const index=new Map(actual.map(row=>[key(row),row]))
+  return expected.every(row=>{
+    const value=index.get(key(row))
+    return index.delete(key(row))&&fields.every(k=>Object.is(value[k],row[k]))
+  })
+}
+function clipWindow(clips,from,toExclusive){
+  if(!Array.isArray(clips)||!clips.length||!Number.isSafeInteger(from)||!Number.isSafeInteger(toExclusive)||
+     from<0||from>=toExclusive)throw RangeError('Invalid output interval')
+  let cursor=0
+  const rows=[]
+  for(const c of clips){
+    if(!c.id||!Number.isSafeInteger(c.frames)||c.frames<=0||!Number.isSafeInteger(c.start)||c.start<0)
+      throw RangeError('Invalid source clip')
+    const lo=Math.max(cursor,from),hi=Math.min(toExclusive,cursor+c.frames)
+    if(hi>lo)rows.push({id:c.id,start:c.start+lo-cursor,offset:lo-from,frames:hi-lo})
+    cursor+=c.frames
+  }
+  if(toExclusive>cursor)throw RangeError('Output exceeds timeline')
+  return rows
+}
+// Render inside an existing page. Keep the host's type, paper, theme, URL and back stack.
+// Shadow roots isolate the host site's forms and its editor shortcuts.
+function productSection(parent,key,render,events={},options={}){
+  const target=typeof parent==='string'?document.querySelector(parent):parent
+  if(!target)throw Error('Missing product location '+key)
+  const port=document.createElement('dw-section')
+  port.dataset.section=key
+  const shadow=port.attachShadow({mode:'open'})
+  const style=document.createElement('style')
+  style.textContent=productStyle+(options.css||'')
+  const section=document.createElement('section')
+  section.setAttribute('aria-label',options.label||key)
+  shadow.append(style,section)
+  if(options.before)target.before(port)
+  else if(options.after)target.after(port)
+  else if(options.first)target.prepend(port)
+  else target.append(port)
+  const refresh=()=>{
+    const source=shadow.activeElement
+    const k=source?.dataset.op||source?.dataset.key
+    const caret=source?.selectionStart==null?null:[source.selectionStart,source.selectionEnd]
+    section.innerHTML=render()
+    if(k){
+      const same=[...section.querySelectorAll('[data-op],[data-key]')].find(n=>(n.dataset.op||n.dataset.key)===k)
+      if(same&&!same.disabled){
+        same.focus({preventScroll:true})
+        if(caret&&same.setSelectionRange)same.setSelectionRange(...caret)
+      }
+    }
+  }
+  for(const type of ['click','keydown','keyup','keypress','input','change','submit']){
+    shadow.addEventListener(type,e=>{
+      e.stopPropagation()
+      if(type==='submit')e.preventDefault()
+      if(type==='click'){
+        const control=e.target.closest('[data-op]')
+        if(!control||control.disabled)return
+        const [name,...args]=control.dataset.op.split(':')
+        if(Object.hasOwn(events,name)&&events[name](...args)!==false)refresh()
+      }else if(type==='change'||type==='input'){
+        const key=e.target.dataset.key
+        if(key&&events[type]?.(key,e.target)===true)refresh()
+      }
+    })
+  }
+  refresh()
+  return {port,shadow,refresh}
+}
+function configureProduct(p,ctx){
+  const {esc,action,choice,seg,select,num,range,input,area,tick,pill,fact,facts,meter,line,
+    live,feature,photo,cover,money,pad,clock,table,svg,panel,split,sum,round,toggle,move,clamp}=studio
+  const button=(op,title,style='')=>`<button type="button" class="${style}" data-op="${esc(op)}">${esc(title)}</button>`
+  const jump=(where,title)=>`<a href="#${esc(where)}">${esc(title)} →</a>`
+  const page=name=>document.querySelector('[data-page="'+name+'"]')
+  const port=(where,key,draw,events,options)=>productSection(where,key,draw,events,options)
+  const fields=items=>line(items,'spec')
+  const options=(labels,key)=>labels.map((name,i)=>`<option value="${i}"${key===i?' selected':''}>${esc(name)}</option>`).join('')
+  const msg=(title,desc)=>`<h3>${esc(title)}</h3><p>${esc(desc)}</p>`
+  const base={...p}
+  const {draft,records,open,readRecord}=ctx
+  switch(site.id){
+    case "filters": return (() => {
+// Order, store, amount and status are the same rows used by the search form.
+const shops=['南港','板橋','桃園']
+const catalog=[
+  ['A6','潮汐手記 · A6 方格本',120,'本',8],
+  ['TR','旅行筆組',360,'組',24],
+  ['FL','半透明資料夾',120,'個',30],
+  ['PO','海港明信片',60,'張',50]
+]
+const initialStock=catalog.map(x=>x[4])
+const makeLine=(id,index,kind,qty)=>{
+  const [sku,name,unitPrice,unit]=catalog[kind]
+  return {id,line:id+'-'+index,sku,kind,name,qty,unitPrice,unit}
+}
+const list=orders.map(([id,shop,total,status],i)=>{
+  const n=i+1
+  const kind=[0,1,2,3,0,2][Math.floor(i/2)%6]
+  const k=n*120%catalog[kind][2]===0?kind:0
+  const parts=n%5===0&&n>=25?[makeLine(id,1,2,1),makeLine(id,2,0,n-1)]:
+    [makeLine(id,1,k,total/catalog[k][2])]
+  return {id,shop,total,status,parts}
+})
+const queue=list.filter(x=>x.status==='待出貨').concat(list.filter(x=>x.status!=='待出貨'))
+const lookup=new Map(list.flatMap(o=>o.parts.map(l=>[l.line,l])))
+const allRows=list.flatMap(o=>o.parts)
+const summaryOf=(o,lines=o.parts)=>({
+  item:lines.map(l=>l.name).join('、'),qty:lines.map(l=>l.qty+' '+l.unit).join(' + '),
+  total:money(sum(lines.map(l=>l.qty*l.unitPrice)))
+})
+const stock=createJournal({
+  site:'filters',scenario:'batch-07',
+  initial:{left:initialStock,sent:list.filter(o=>o.status==='已完成').flatMap(o=>o.parts.map(l=>l.line)),moves:[]},
+  allow:(_,r)=>r.role==='operator'&&['ship','undo','receive'].includes(r.action),
+  reduce(d,r){
+    const lines=r.payload
+    if(!lines.length||new Set(lines.map(l=>l.line)).size!==lines.length)return {error:'empty'}
+    for(const l of lines){
+      const source=lookup.get(l.line)
+      if(!source||!matchLines([source],[l],['id','line'],['kind','sku','qty','unit','unitPrice']))return {error:'mismatch'}
+      const used=d.sent.includes(l.line)
+      if(r.action==='receive'){
+        if(used||l.qty<=d.left[l.kind])return {error:'stale'}
+      }else if(used!==(r.action==='undo'))return {error:'stale'}
+      const delta=r.action==='receive'?l.qty-d.left[l.kind]:r.action==='undo'?l.qty:-l.qty
+      if(d.left[l.kind]+delta<0)return {error:'short'}
+      d.left[l.kind]+=delta
+      if(r.action==='undo')d.sent.splice(d.sent.indexOf(l.line),1)
+      if(r.action==='ship')d.sent.push(l.line)
+      d.moves.unshift({...l,delta,balance:d.left[l.kind],action:r.action,batch:r.operation})
+    }
+    return {result:{lines,left:d.left}}
+  }
+})
+const snapshot=()=>stock.snapshot().data
+const available=(d,o)=>o.parts.filter(l=>!d.sent.includes(l.line))
+function sync(change){
+  for(const [i,row] of orders.entries()){
+    const left=available(change,list[i])
+    const status=left.length?'待出貨':'已完成'
+    if(row[3]!==status){row[3]=status;updates.unshift([row,status])}
+  }
+  render()
+  if(!page('stores').hidden)report()
+}
+function transact(op,lines,expect){
+  if(expect!=null&&expect!==stock.snapshot().revision)return false
+  const result=stock.commit(stock.begin('operator',op,lines.map(l=>l.line).join(','),lines),'operator')
+  if(result.ok)sync(snapshot())
+  return result.ok
+}
+const indices=queue.map((_,i)=>i)
+function allocate(s){
+  const d=snapshot(),left=d.left.slice(),pass=[],failed=[],seen=new Set()
+  for(const i of indices){
+    if(!s['pick'+i])continue
+    for(const l of available(d,queue[i])){
+      seen.add(l.id)
+      if(l.qty>left[l.kind])failed.push(l)
+      else{pass.push(l);left[l.kind]-=l.qty}
+    }
+  }
+  return {left,pass,failed,count:seen.size,d}
+}
+const deferred=s=>s.defer.map(key=>lookup.get(key)).filter(Boolean)
+const names=items=>[...new Set(items.map(l=>l.id))].join('、')||'無'
+function clear(s){for(const i of indices)s['pick'+i]=false}
+function view(s){
+  const a=allocate(s)
+  const shown=indices.filter(i=>available(a.d,queue[i]).length&&(s.shop===3||queue[i].shop===shops[s.shop]))
+  const rows=shown.map(i=>{
+    const o=queue[i],lines=available(a.d,o),v=summaryOf(o,lines)
+    const problem=a.failed.some(l=>l.id===o.id)
+    const label=problem?(a.pass.some(l=>l.id===o.id)?'部分可配':'存量不足'):'可出貨'
+    return [tick(s,'pick'+i,o.id),o.shop,v.item,v.qty,v.total,!s['pick'+i]?'未分配':pill(label,problem?'bad':'ok')]
+  })
+  const missing=deferred(s).filter(l=>!a.d.sent.includes(l.line))
+  return `<div class="row stock-filter">${seg(s,'shop',[[3,'所有門市'],...shops.map((v,i)=>[i,v])],'門市')}
+    <div class="row">${action('all-shown','選取本店')+action('none','清除本店')+action('empty','清空選取')}</div></div>`+
+    split(`<div class="stock-list">${rows.length?table(['選取訂單','門市','品項','數量','金額','配貨結果'],rows,'各門市待出貨訂單'):'這間門市沒有待出貨訂單'}</div>`,
+    panel('庫存與品項',catalog.map(([sku,name,,unit],i)=>`<div class="stack tight"><div class="row"><b>${name}</b><span>${a.left[i]} / ${a.d.left[i]} ${unit}</span></div>${meter(a.left[i]/Math.max(1,a.d.left[i])*100)}</div>`).join('')+
+      line([['跨店已選',a.count+' 筆'],['可出貨',a.pass.length+' 行'],['缺貨',a.failed.length+' 行'],['已拆出',names(missing)]])+
+      (missing.length?action('restore-held','只選未出貨的例外行')+missing.filter(l=>l.qty>a.d.left[l.kind]).map(l=>action('receive:'+l.line,'模擬補貨 '+l.id+' · '+l.sku)).join(''):'')+
+      '<p>先按單號分配。核對不扣庫存，拆單後已出貨行不會再扣。模擬補貨立即記入台帳。</p>'))
+}
+const detailOf=a=>line(a.pass.map(l=>[l.line+' · '+list.find(o=>o.id===l.id).shop,l.name+' × '+l.qty+' '+l.unit+' · '+money(l.unitPrice*l.qty)]))
+const reportBlock=()=>{const d=snapshot()
+  return `<div class="stack"><h2>庫存台帳</h2>${fields(catalog.map(([sku,name,,unit],i)=>[sku+' · '+name,d.left[i]+' '+unit]))}${d.moves.length?
+    table(['原單','品項','動作','增減','結存'],d.moves.map(m=>[button('order:'+m.id,m.id),m.sku,{ship:'出貨',receive:'收貨',undo:'撤銷'}[m.action],m.delta,m.balance]),'異動明細'):'<p>目前沒有異動。完成配貨後會在此列出每筆扣庫。</p>'}</div>`}
+let card,ledger
+function showOrder(){
+  const o=list[orders.indexOf(selected)],v=summaryOf(o)
+  const info=page('detail').querySelectorAll('dd')
+  info[0].textContent=v.item
+  info[1].textContent=o.parts.map(l=>money(l.unitPrice)).join(' / ')
+  info[2].textContent=v.qty
+  const left=available(snapshot(),o)
+  if(left.length&&left.length<o.parts.length)document.querySelector('#state').textContent='部分履約 · 待出貨 '+left.length+' 行'
+  card.refresh()
+}
+Object.assign(p,{
+  icon:'layers',kicker:'潮汐商行　/　營運中心　·　庫存台帳',steps:['配貨','出貨批次','履約紀錄'],
+  resetNote:'包括原站的模擬出貨、補貨和庫存異動。',
+  cta:'核對庫存',commit:'確認出貨',initial:{shop:3,defer:[],ship:0,...Object.fromEntries(indices.map(i=>['pick'+i,i<4]))},
+  ready(){
+    card=port(page('detail').querySelector('.sheet'),'lines',()=>{
+      const o=list[orders.indexOf(selected)],left=available(snapshot(),o)
+      return `<div class="stack"><h3>原單品項 · ${o.id}</h3>${fields(o.parts.map(l=>[l.line+'　'+l.name,l.qty+' '+l.unit+' × '+money(l.unitPrice)+'　'+(left.includes(l)?'待出貨':'已完成')]))}
+        <div class="row">${left.length?button('add','加入分批履約'):''}${jump('stores','核對台帳')}</div></div>`
+    },{add(){const s=draft();if(!s.manual)clear(s);s.manual=true;s.shop=3;s['pick'+queue.findIndex(o=>o.id===selected[0])]=true;open({})}})
+    ledger=port(page('stores'),'ledger',reportBlock,{order(id){selected=orders.find(o=>o[0]===id);location.hash='detail'}})
+    document.querySelector('#ship').onclick=()=>{
+      const o=list[orders.indexOf(selected)],left=available(snapshot(),o)
+      const ok=transact(left.length?'ship':'undo',left.length?left:o.parts)
+      detail();showOrder()
+      document.querySelector('#notice').textContent=ok?o.id+' 已更新為「'+selected[3]+'」。':'目前存量不足。可加入分批履約，將可出貨行和缺貨行分開。'
+    }
+  },
+  visit(s,key){if(key==='#detail')showOrder();if(key==='#stores')ledger.refresh()},
+  enter(s){
+    const query=committed.state&&shops.includes(committed.query)?shops.indexOf(committed.query):3
+    if(s.fromShop!==query){s.shop=query;s.fromShop=query}
+  },
+  draw:view,
+  change(s,key){if(key.startsWith('pick'))s.defer=s.defer.filter(k=>lookup.get(k).id!==queue[Number(key.slice(4))].id)},
+  click(s,cmd,args){
+    if(cmd==='empty'){clear(s);s.defer=[];return}
+    if(cmd==='receive'){
+      const l=lookup.get(args[0])
+      if(!l||!s.defer.includes(l.line))return '此行已處理。'
+      return transact('receive',[l])?'補貨完成，已寫入台帳。':'此行無需補貨。'
+    }
+    if(cmd==='restore-held'){
+      clear(s);s.shop=3
+      for(const l of deferred(s))if(!snapshot().sent.includes(l.line))s['pick'+queue.findIndex(o=>o.id===l.id)]=true
+      s.defer=[];return
+    }
+    for(const i of indices)if(s.shop===3||queue[i].shop===shops[s.shop])s['pick'+i]=cmd==='all-shown'
+  },
+  issue(s){
+    const a=allocate(s)
+    if(!a.count)return ['沒有待處理訂單。','返回選單']
+    const lacking=a.failed.filter(l=>!s.defer.includes(l.line))
+    if(lacking.length)return [names(lacking)+' 的存量不足。','拆出例外，保留可出貨行',v=>{
+      for(const item of lacking){
+        v.defer.push(item.line)
+        if(!a.pass.some(l=>l.id===item.id))v['pick'+queue.findIndex(o=>o.id===item.id)]=false
+      }
+    }]
+    if(!a.pass.length)return ['尚無可出貨行。請先補貨。','返回修改']
+  },
+  prepare(s){s.rev=stock.snapshot().revision},
+  proof:s=>detailOf(s.batch||allocate(s)),
+  summary(s){
+    const v=s.batch||allocate(s)
+    return [['本批出貨',new Set(v.pass.map(l=>l.id)).size+' 筆'],['合計',money(sum(v.pass.map(l=>l.qty*l.unitPrice)))],['另行處理',names(deferred(s))],['出貨時段',s.ship?'下午':'上午']]
+  },
+  review:s=>seg(s,'ship',['上午','下午'],'出貨時段')+line(catalog.map(([,name],i)=>[name+' 剩餘',allocate(s).left[i]+' 件'])),
+  apply(r,s){
+    const {left,pass}=allocate(s)
+    if(!transact('ship',pass,s.rev))return ['單據或庫存已變動，請返回核對。','返回配貨',()=>ctx.open({})]
+    r.batch={left,pass}
+    r.defer=s.defer=s.defer.filter(k=>!snapshot().sent.includes(k))
+    clear(s);s.manual=true
+  },
+  reopen(s){clear(s);s.shop=3;s.manual=true;delete s.batch},
+  reset(){stock.reset();updates.length=0;orders.forEach((o,i)=>o[3]=list[i].status);render()},
+  after:s=>jump('stores','由門市報表查回原單'),
+  export:s=>({orders:s.batch.pass,exceptions:deferred(s),remaining:s.batch.left})
+})
+    })()
+    case "counter": return (() => {
+// Bind each return to the actual cash sale, including its original prices and bag fee.
+const historySale={id:'0837',shop:'小南門店',total:605,items:[3,2,1,1],prices:[70,85,130,95],
+  paid:1000,prior:[1,0,0,1],fee:0}
+const reasons=['品項誤選','重複結帳','包裝破損']
+const book=()=>[historySale,...sales]
+let returns=[],active=0,search='',lastSale=0
+const entry=s=>s.original||book()[s.source]
+const names=products.map(([name])=>name)
+const prior=(o,i)=>(o.prior?.[i]||0)+sum(returns.filter(r=>r.id===o.id).map(r=>r.qty[i]))
+const paidBack=o=>sum(o.prices.map((v,i)=>v*prior(o,i)))
+const balanceOf=o=>o.total-paidBack(o)
+const rows=s=>names.map((name,i)=>[name,s['q'+i],entry(s).prices[i]*s['q'+i]]).filter(([,n])=>n>0)
+const amount=s=>sum(rows(s).map(r=>r[2]))
+const invoice=o=>o.shop+' #'+o.id
+function choose(s,index,first=true){
+  s.source=active=index
+  const bill=book()[index]
+  delete s.original
+  for(const i of names.keys())s['q'+i]=0
+  const start=bill.items.findIndex((q,i)=>q>prior(bill,i))
+  if(first&&start>=0)s['q'+start]=1
+  p.kicker='麥角烘焙　/　'+invoice(bill)+'　·　'+(index?'當班':'歷史練習單')
+}
+const refundLine=s=>line(rows(s).map(([k,n,v])=>[k+' × '+n,money(v)]))
+const ticket=o=>`<div class="stack"><h3>${invoice(o)}　·　現金</h3>
+  ${fields(o.items.flatMap((n,i)=>n?[[names[i]+' × '+n+' · 已退 '+prior(o,i),money(n*o.prices[i])]]:[]))}
+  ${fields([['紙袋（不退）',money(o.fee)],['實收 / 找零',money(o.paid)+' / '+money(o.paid-o.total)],['成交 / 已退',money(o.total)+' / '+money(paidBack(o))],['本單淨額',money(balanceOf(o))]])}
+  ${returns.filter(r=>r.id===o.id).map(r=>`<p>R-${r.number}　${reasons[r.reason]}　−${money(r.refund)}</p>`).join('')}
+  ${button('refund:'+o.id,'辦理這筆退貨')}</div>`
+let current,reportPanel
+const viewBook=()=>{
+  const gross=sum(sales.map(o=>o.total)),refund=sum(sales.map(paidBack))
+  const filtered=book().filter(o=>invoice(o).includes(search)||o.items.some((n,i)=>n&&names[i].includes(search)))
+  return `<div class="stack"><h2>南門店 · 交班對帳</h2>
+    ${fields([['銷售總額',money(gross)],['當班退貨','−'+money(refund)],['應交現金',money(gross-refund)]])}
+    <label>收據號碼、分店或品項<input type="search" data-key="query" value="${esc(search)}" placeholder="例如 101"></label>
+    <div class="row">${filtered.map(o=>button('find:'+o.id,'#'+o.id+(o===historySale?' 歷史':''))).join('')||'找不到收據'}</div>
+    ${filtered.includes(book()[active])?ticket(book()[active]):''}
+    <small>小南門店 #0837 是獨立的歷史練習單，不計入當班。</small></div>`
+}
+const actions={
+  find(id){active=book().findIndex(o=>o.id===id)},
+  refund(id){choose(draft(),book().findIndex(o=>o.id===id));open({})},
+  input(key,field){
+    search=field.value.trim()
+    active=book().findIndex(o=>invoice(o).includes(search)||o.items.some((n,i)=>n&&names[i].includes(search)))
+    if(active<0)active=0
+    return true
+  }
+}
+Object.assign(p,{
+  icon:'file',kicker:'麥角烘焙　/　小南門店　·　歷史練習單',steps:['退貨選品','退款核對','退款憑單'],cta:'核對退款',commit:'登記退款',
+  initial:{source:0,q0:1,q1:0,q2:0,q3:0,reason:0},
+  ready(){
+    const confirm=document.querySelector('#confirm')
+    let cash
+    confirm.addEventListener('click',()=>{cash=document.querySelector('#paid').valueAsNumber},true)
+    confirm.addEventListener('click',()=>{
+      const sale=sales.at(-1)
+      if(!sale||sale.id)return
+      const prices=products.map(([,price])=>price)
+      Object.assign(sale,{id:String(100+sales.length),shop:'南門店',prices,paid:cash,
+        fee:sale.total-sum(sale.items.map((n,i)=>n*prices[i]))})
+      search='';lastSale=sales.length;choose(draft(),lastSale)
+    })
+    current=port('#printout','receipt',()=>sales.length?`<div class="stack"><p>本單淨額　${money(balanceOf(sales.at(-1)))}</p>${button('refund:'+sales.at(-1).id,'從 #'+sales.at(-1).id+' 辦理退貨')}</div>`:'',actions,{after:true})
+    reportPanel=port('#report','shift',viewBook,actions,{after:true})
+  },
+  visit(s,key){if(key==='#receipt')current.refresh();if(key==='#sales')reportPanel.refresh()},
+  enter(s){if(sales.length!==lastSale||s.source==null){choose(s,sales.length);lastSale=sales.length}},
+  draw(s){
+    const o=entry(s)
+    return split(panel('原收據　#'+o.id,select(s,'source','選擇原交易',book().map(b=>invoice(b)+(b===historySale?' · 歷史練習':' · 當班')))+
+      `<div class="bakery">${names.map((name,i)=>{
+        const sold=o.items[i],done=prior(o,i)
+        return `<div class="pastry stack tight">${base.art(i,name)}
+        <div class="row"><h3>${name}</h3><b>${money(o.prices[i])}</b></div>
+        <small>購買 ${sold}　·　已退 ${done}　·　可退 ${sold-done}</small>
+        <div class="counter">${action('qty:'+i+':-1','−','',`aria-label="減少${name}" ${!s['q'+i]?'disabled':''}`)}
+        <strong>${s['q'+i]}</strong>${action('qty:'+i+':1','＋','',`aria-label="增加${name}" ${!sold||s['q'+i]>=sold+1?'disabled':''}`)}</div></div>`
+      }).join('')}</div>`,pill(o.shop+' · 現金')),
+      panel('退貨明細',refundLine(s)+facts(['本次退款',money(amount(s))],['退後淨額',money(balanceOf(o)-amount(s))])+
+        line([['原單含袋費',money(o.total)],['已退款',money(paidBack(o))],['找零',money(o.paid-o.total)]])+
+        select(s,'reason','退貨原因',reasons)+action('clear-qty','清空退貨品項')+
+        '<p>按原收據成交價計算。只更新本機交班報表，不執行金流。</p>'))
+  },
+  change(s,key){if(key==='source')choose(s,s.source)},
+  click(s,cmd,[i,d]){
+    if(cmd==='qty')s['q'+i]=clamp(s['q'+i]+Number(d),0,entry(s).items[i]+1)
+    if(cmd==='clear-qty')choose(s,s.source,false)
+  },
+  issue(s){
+    const o=entry(s)
+    const i=names.findIndex((_,i)=>s['q'+i]>o.items[i]-prior(o,i))
+    if(i>=0)return [names[i]+'超過可退數量。','調整至原單上限',{['q'+i]:o.items[i]-prior(o,i)}]
+    if(!amount(s))return ['未指定可退商品。','返回選品']
+  },
+  reviewIssue(s){return p.issue(s)},
+  summary:s=>[['原收據',invoice(entry(s))],['原因',reasons[s.reason]],['付款方式','現金'],['本次退款',money(amount(s))],['退後淨額',money(s.net??balanceOf(entry(s))-amount(s))]],
+  proof:refundLine,
+  review:s=>select(s,'reason','核對退貨原因',reasons)+line([['成交額',money(entry(s).total)],['此前已退',money(paidBack(entry(s)))]]),
+  apply(r,s){
+    const o=entry(s)
+    r.original=structuredClone(o)
+    r.net=balanceOf(o)-amount(s)
+    returns.push({number:returns.length+1,id:o.id,qty:names.map((_,i)=>s['q'+i]),refund:amount(s),reason:s.reason})
+    active=s.source;search='';choose(s,s.source,false)
+  },
+  reopen(s){delete s.net;choose(s,s.source,false)},
+  reset(){returns=[];search='';lastSale=-1},
+  after:()=>jump('sales','交班對帳'),
+  export:s=>({shop:entry(s).shop,invoice:entry(s).id,gross:entry(s).total,refunds:rows(s),net:s.net})
+})
+    })()
+    case "cutline": return (() => {
+// Use the actual project clips. The optional 48 second reel is explicitly labelled source footage.
+const tc=f=>time(f)
+const scan=()=>clips.map((c,i)=>({id:'C'+(i+1),asset:c.id,name:assets[c.id].name,start:c.start,frames:c.end-c.start,caption:c.caption}))
+const rushes=()=>assets.slice(0,4).map((a,i)=>({id:'R'+(i+1),asset:i,name:a.name,start:0,frames:a.duration,caption:labels[i]}))
+const timeline=s=>s.reel?rushes():s.sequence
+const length=s=>sum(timeline(s).map(c=>c.frames))
+const start=(s,i)=>sum(timeline(s).slice(0,i).map(c=>c.frames))
+const clipAt=s=>timeline(s).find((c,i)=>start(s,i+1)>s.at)||timeline(s).at(-1)
+const ranges=s=>clipWindow(timeline(s),s.in,s.out).map(v=>{
+  const c=timeline(s).find(c=>c.id===v.id)
+  return {id:c.id,name:c.name,from:v.start,toExclusive:v.start+v.frames,outputFrom:v.offset,length:v.frames,caption:c.caption}
+})
+const encode=s=>({fps,project:s.reel?'原始素材':'海岸線',revision:s.revision,start:s.in,endExclusive:s.out,
+  frames:s.out-s.in,clips:ranges(s),markers:s.marks.filter(f=>f>=s.in&&f<s.out).map(f=>f-s.in),sound:s.sound})
+const thumb=c=>c.asset<4?base.plate(c.asset):'<span class="plate">本機影片</span>'
+const sequenceView=s=>{
+  const n=length(s),pct=x=>clamp(x/n*100,0,100)
+  return `<div class="ruler"><div class="times">${[0,.25,.5,.75,1].map(k=>'<span>'+tc(Math.floor(n*k)).slice(3)+'</span>').join('')}</div>
+    <div class="lane video">${timeline(s).map((c,i)=>action('seek:'+i,thumb(c)+'<span>'+esc(c.name)+'</span>','clip',`style="flex:${c.frames}" aria-label="移至 ${esc(c.name)} ${tc(start(s,i))}"`)).join('')}</div>
+    <div class="lane captions">${timeline(s).map(c=>`<span style="flex:${c.frames}">${esc(c.caption||'—')}</span>`).join('')}</div>
+    <div class="lane audio-bars" aria-label="示意底音">${Array.from({length:100},(_,i)=>`<i style="height:${s.sound?15+Math.round(Math.abs(Math.sin(i*2.1)*Math.cos(i*.24))*85):0}%"></i>`).join('')}</div>
+    <div class="edit-range" style="left:${pct(s.in)}%;width:${Math.max(0,pct(s.out)-pct(s.in))}%"></div>
+    ${s.marks.filter(f=>f<n).map(f=>`<i class="locator" style="left:${pct(f)}%"></i>`).join('')}
+    <i class="playhead" style="left:${pct(s.at)}%"></i></div>`
+}
+const compare=(s,older)=>{
+  if(!older)return '<p>確認輸出後，可以在此對照前一版剪接。</p>'
+  const a=older.sequence,b=s.sequence
+  return table(['片段','上一版','目前專案','字幕改動'],Array.from({length:Math.max(a.length,b.length)},(_,i)=>{
+    const desc=c=>c?esc(c.name)+'　'+c.start+'–'+(c.start+c.frames):'—'
+    return ['C'+(i+1),desc(a[i]),desc(b[i]),a[i]?.caption===b[i]?.caption?'相同':esc(b[i]?.caption||'已移除')]
+  }),'同位置的剪接比較')
+}
+let version=1,last=scan(),delivery
+const sync=s=>{
+  const next=scan()
+  if(JSON.stringify(next)!==JSON.stringify(last)){last=next;version++}
+  if(s.revision!==version){s.sequence=next;s.revision=version;s.at=clamp(s.at,0,length(s)-1)}
+}
+const source=s=>s.reel?'原始素材 · 48 秒':'海岸線 · v'+s.revision
+const links=()=>records().filter(s=>!s.reel)
+const latest=()=>links().at(-1)
+const renderDelivery=()=>{
+  const r=latest()
+  if(!r)return `<div class="row">${jump('workbench','選擇輸出區間')}<span>整片下載使用目前的完整時間軸。</span></div>`
+  return `<div class="stack"><h2>精剪輸出 · v${r.revision}</h2>
+    <p>${tc(r.in)} → ${tc(r.out)}　/　${r.out-r.in} 格　/　${ranges(r).length} 段　/　25 fps</p>
+    ${version!==r.revision?'<p class="note">目前剪輯已更動。以下下載保留先前確認的版本，更新前請重新核對範圍。</p>':''}
+    <div class="row">${button('srt','下載區間字幕')+button('json','下載區間剪輯單')+jump('workbench','重新核對')}</div>
+    ${fields(ranges(r).map(c=>[c.name+' · '+c.length+' 格',c.caption||'無字幕']))}</div>`
+}
+Object.assign(p,{
+  dark:true,icon:'layers',kicker:'CUTLINE   /   COAST　25 FPS',steps:['時間軸','輸出預覽','剪輯紀錄'],cta:'核對輸出',commit:'建立剪輯表',
+  keys:{i:'set:in',o:'set:out',m:'mark',arrowleft:'jog:-1',arrowright:'jog:1'},
+  initial:{at:frame,in:0,out:total(),marks:[],sound:true,reel:0,sequence:scan(),revision:1},format:'剪輯表',
+  ready(){
+    delivery=port('#summary','range',renderDelivery,{
+      json(){download('range.json',JSON.stringify(encode(latest()),null,2))},
+      srt(){let n=0;download('range.srt',ranges(latest()).flatMap(c=>c.caption?
+        [String(++n),time(c.outputFrom,true)+' --> '+time(c.outputFrom+c.length,true),c.caption,'']:[]).join('\r\n'))}
+    },{after:true})
+  },
+  visit(s,key){sync(s);if(key==='#export')delivery.refresh()},
+  enter:sync,reopen:sync,
+  draw(s){
+    const n=length(s),c=clipAt(s)
+    const prior=links().at(-1)
+    return `<div class="row">${seg(s,'reel',['目前剪輯','四段原始素材'],'時間軸來源')}<strong>${source(s)}　·　${timeline(s).length} 段　·　${n} 格</strong></div>`+
+      split(panel('節目監看',live(thumb(c)+`<div class="row"><b>${tc(s.at)}</b><span>${esc(c.name)}　/　${esc(c.caption||'無字幕')}</span></div>`)+
+        range(s,'at','播放頭',0,Math.max(0,n-1),' 格')+
+        '<div class="transport">'+action('jog:-1','−1 格')+action('set:in','I　設入點')+action('mark','M　標記')+action('set:out','O　設出點')+action('jog:1','+1 格')+'</div>',pill('25 fps')),
+        panel('輸出區間','<div class="two keep">'+num(s,'in','入點',0,Math.max(s.in,n-1),'格')+num(s,'out','出點',1,Math.max(s.out,n),'格')+'</div>'+
+          live(facts(['有效格數',Math.max(0,Math.min(n,s.out)-s.in)],['長度',round(Math.max(0,Math.min(n,s.out)-s.in)/fps,2)+' 秒'])+
+          line([['開始',tc(s.in)],['結束（不含）',tc(s.out)],['成片結尾',tc(n)]])+(s.out>n?'<p class="bad">原出點已超過成片 '+(s.out-n)+' 格，請重設範圍。</p>':''),'stack')+
+          '<h3>剪輯標記</h3><div class="row">'+(s.marks.map(f=>action('locate:'+f,tc(f)+(f>=n?' 已超出':''),'mono')).join('')||'<small>按 M 加入標記</small>')+'</div>'+tick(s,'sound','包含現場聲')))+
+      live(sequenceView(s),'timeline-box')+panel('版本對照',compare(s,prior),jump('home','回到剪輯'))
+  },
+  change(s,key,was){
+    if(key==='reel'){
+      s.windows??={}
+      s.windows[was]={at:s.at,in:s.in,out:s.out,marks:s.marks.slice()}
+      Object.assign(s,s.windows[s.reel]||{at:0,in:0,out:length(s),marks:[]})
+      s.at=clamp(s.at,0,length(s)-1)
+    }
+  },
+  click(s,cmd,[v]){
+    if(cmd==='seek')s.at=start(s,+v)
+    if(cmd==='locate')s.at=clamp(+v,0,length(s)-1)
+    if(cmd==='set')s[v]=Math.max(s.at,v==='out'?1:0)
+    if(cmd==='mark')s.marks=toggle(s.marks,s.at).sort((a,b)=>a-b)
+    if(cmd==='jog')s.at=clamp(s.at+(+v),0,length(s)-1)
+  },
+  issue(s){
+    if(s.out>length(s)||s.in>=length(s))return ['原出點已超過成片，請確認目前版本。','收至成片結尾',{out:length(s),in:Math.min(s.in,length(s)-1)},'out']
+    if(s.in>=s.out)return ['出點必須在入點之後。','向後取最多 5 秒',{out:Math.min(length(s),s.in+125)},'out']
+  },
+  proof:s=>table(['素材','入點','出點（不含）','長度','字幕'],ranges(s).map(v=>[esc(v.name),tc(v.from),tc(v.toExclusive),v.length+' 格',esc(v.caption)]),'來源素材時間碼'),
+  summary:s=>[['區間',tc(s.in)+' → '+tc(s.out)],['輸出',(s.out-s.in)+' 格'],['專案',source(s)],['整格幀率','25 fps'],['區間標記',s.marks.filter(f=>f>=s.in&&f<s.out).length],['現場聲',s.sound?'保留':'略過']],
+  review:s=>tick(s,'sound','保留現場聲')+'<p>輸出包含入點幀，不含出點幀。字幕按裁切結果重新計時。</p>',
+  after:s=>s.reel?'原始素材剪輯表與目前專案分開。':jump('export','匯出已確認的區間'),
+  export:encode
+})
+    })()
+    case "daypost": return (() => {
+// Demonstration clock. Delivery order can differ from issuance order.
+const letters=[
+  ['週三攝影散步','社區編輯室','請在週二前確認集合點。帶一部相機，09:30 在橋下碰面，雨天改到二樓展廳。'],
+  ['校對第 18 期封面','排版小組','扉頁已經換成新版書名。請檢查封面日期及背面的取件時間，下午一起送印。'],
+  ['取回借出的畫冊','資料室','借閱的兩本攝影集已放到入口寄物櫃。週五閉館前可帶走，也可以回信續借。']
+]
+let now=0,serial=0,inbox=[],note='',blocks=[],target=0,done=[],delayed=false
+const time=n=>clock(540+n)
+const newest=()=>inbox.at(-1)
+const expired=()=>!!newest()&&newest().end<=now
+const limited=()=>inbox.filter(m=>m.at>now-5).length>=3
+const waiting=()=>newest()?.arrival>now
+const codeOf=m=>String(413861+m.n)
+function update(){
+  const m=newest()
+  $('#sent').textContent=!m?'先領取一封示範信。':expired()?'信件已到期，請重新寄送。':waiting()?'郵件傳送中。':recipient+'　示範驗證碼 '+codeOf(m)
+  $('#verify').hidden=!m
+  $('#again').disabled=limited()
+  $('#mailbox').hidden=!active
+  $('#account').textContent=active||'請先登入示範信箱。'
+  for(const view of blocks)view.refresh()
+}
+function revoke(s){
+  s.typed='';s.validated=false;s.old='';inbox=[]
+  code='';recipient='';$('#otp').value='';$('#error').textContent=''
+}
+function leave(s){
+  revoke(s);active='';done=[];note='';target=0
+  $('#mailbox details').open=false
+  update()
+}
+function request(s,late=false){
+  if(limited()){note='五分鐘內最多三封。請先推進時間。';update();return}
+  const item={at:now,end:now+5,arrival:now+(late?2:0),n:++serial}
+  recipient=$('#recipient').value;code=''
+  inbox.push(item)
+  s.typed='';s.validated=false;s.seq=item.n-1
+  $('#otp').value='';$('#error').textContent=''
+  note=late?'模擬郵路延遲兩分鐘。':'已簽發第 '+serial+' 封。'
+  update()
+}
+function check(s,value){
+  if(!newest()||newest().n!==s.seq+1||recipient!==$('#recipient').value)return '請重新領取信件。'
+  if(expired())return '驗證碼已到期。'
+  if(waiting())return '信件傳送中。'
+  if(value!==codeOf(newest()))return inbox.some(m=>codeOf(m)===value)?'這是重發之前的舊碼。':'請使用最新的一組。'
+}
+function finish(s){
+  active=s.use?'':recipient
+  revoke(s);update()
+  $('#sent').textContent='驗證碼已使用，請重新領取。'
+}
+function timeline(task=false){
+  const click=task?action:button
+  return `<div class="stack"><div class="head"><h3>投遞紀錄　${time(now)}</h3>${click('tick','推進 1 分鐘')}${click('expire','推進 5 分鐘')}</div>
+    <small>以下使用模擬時鐘。有效期限為簽發後 5 分鐘，到期當下失效。5 分鐘內最多發送 3 封，重發後僅最新一封有效。</small>
+    <div role="status">${esc(note)}</div>${line(inbox.slice().sort((a,b)=>b.arrival-a.arrival||b.n-a.n).slice(0,5).map(m=>[
+      '第 '+m.n+' 封 · '+time(m.at)+' 發出',
+      time(m.arrival)+(m.arrival>now?' 預計抵達':' 收到 · '+codeOf(m))+' ／ '+(now>=m.end?'已到期':m!==newest()?'已撤銷':time(m.end)+' 到期')
+    ]))}</div>`
+}
+const advance=n=>{now+=n;note=limited()?'目前達到重發上限。':'已推進至 '+time(now);update()}
+const actions={tick(){advance(1)},expire(){advance(5)}}
+function switchTo(s,index){
+  leave(s);ctx.clearAccess()
+  s.address=index;s.use=0
+  $('#recipient').selectedIndex=index
+}
+Object.assign(p,{
+  ready(){
+    blocks.push(port('#send','invite',()=>`<div class="stack"><label>登入後處理<select data-key="letter">${options(letters.map(l=>l[0]),target)}</select></label>
+      <label class="row"><input data-key="delay" type="checkbox" ${delayed?'checked':''}>模擬第一封延遲 2 分鐘</label></div>`,{
+      change(k,el){if(k==='letter')target=+el.value;else delayed=el.checked}
+    },{before:true,label:'待辦信件'}))
+    blocks.push(port('#verify','timeline',()=>inbox.length?timeline():'',actions,{after:true,label:'收件狀態'}))
+    blocks.push(port('#mailbox details','letter',()=>{
+      if(!active)return ''
+      const [title,from,body]=letters[target]
+      return `<div class="stack"><div class="row">${letters.map(([l],i)=>button('read:'+i,(done.includes(i)?'✓ ':'')+l)).join('')}</div>
+      <article><small>${from}　/　待辦 ${target+1}</small><h2>${title}</h2><p>${body}</p></article>
+      ${button('done',done.includes(target)?'標記為待辦':'標記已完成')}</div>`
+    },{read(i){target=+i},done(){done=toggle(done,target)}},{before:true,label:'我的待辦'}))
+    $('#send').onclick=()=>{request(draft(),delayed&&!inbox.length);location.hash='code'}
+    $('#again').onclick=()=>{request(draft());$('#otp').focus()}
+    $('#verify').onsubmit=e=>{
+      e.preventDefault()
+      const s=draft(),failure=check(s,$('#otp').value)
+      $('#otp').value=''
+      if(failure){
+        $('#error').textContent=expired()||waiting()?failure:'驗證碼不符，請使用最新的一組。'
+        $('#otp').focus()
+        return
+      }
+      s.use=0;finish(s);location.hash='letters'
+    }
+  },
+  enter(s){
+    const index=$('#recipient').selectedIndex
+    if(s.address!==index)switchTo(s,index)
+    if(location.hash.startsWith('#workbench')&&!newest())request(s,delayed)
+  },
+  visit(s){s.typed='';update()},
+  change(s,key){
+    if(key==='address'){switchTo(s,s.address);request(s)}
+  },
+  draw(s){
+    const view=base.draw(s)
+    const body=waiting()||expired()||!newest()?view.replace(/<strong class="mono">.*?<\/strong>/,'<strong class="mono">尚無有效碼</strong>'):view
+    return body+panel('最近的郵件',timeline(true))
+  },
+  click(s,cmd){
+    if(Object.hasOwn(actions,cmd)){actions[cmd]();s.validated=false;return}
+    if(cmd==='resend'){request(s);return note}
+    if(cmd==='copy-mail'&&newest()&&!expired()&&!waiting())s.typed=codeOf(newest())
+  },
+  issue(s){
+    const error=check(s,s.typed)
+    if(!error)return
+    if(!newest()||expired())return [error,'重新簽發',v=>request(v),'typed']
+    if(waiting())return [error,'等到信件送達',()=>advance(newest().arrival-now),'typed']
+    return [error,'填入最新碼',{typed:codeOf(newest())},'typed']
+  },
+  reviewIssue(s){return this.issue(s)},
+  summary:s=>[...base.summary(s),['目標',s.use?'訂閱收件確認':letters[s.letter??target][0]]],
+  save(r,s){r.typed='';r.old='';r.letter=target;finish(s)},
+  after:r=>r.use?'訂閱信箱已確認。':jump('letters','回到待辦信件'),
+  reset(){leave(draft());delayed=false;$('#recipient').selectedIndex=0;update()}
+})
+    })()
+    case "roastery": return (() => {
+const batches=[
+  ['EM-421','週一 07:20','1,680 m','水洗','淺焙','手沖 1:15','杏桃、蜂蜜，尾韻帶白花。降溫後酸質更明顯。'],
+  ['EM-422','週二 10:40','1,430 m','蜜處理','中焙','雙份義式 1:2','榛果與可可。加奶後甜感清楚，適合午間外帶。'],
+  ['EM-423','週四 09:10','1,250 m','日曬','深焙','冰拿鐵 1:2.5','烤堅果與黑糖。濃縮稍放涼，再加冰塊可保留醇厚度。']
+]
+const blends=coffee.map(v=>v[0])
+const byId=id=>document.getElementById(id)
+const plan=s=>{
+  const brew=s.cups*s.business*s.grams,loss=Math.ceil(brew*s.loss/100),mass=brew+loss
+  const count=Math.ceil(mass/s.pack)
+  const n=Math.min(count,s.days)
+  const shipments=Array.from({length:n},(_,i)=>({
+    day:'週'+[...'一二三四五六日'][Math.floor(i*7/n)],bags:Math.floor(count/n)+(i<count%n?1:0)
+  }))
+  return {brew,loss,mass,count,remain:count*s.pack-mass,shipments}
+}
+const schedule=s=>line(plan(s).shipments.map(({day,bags})=>[day,bags+' 包 · '+bags*s.pack/1000+' kg']))
+const label=s=>s.pack===1000?'1 kg':'500 g'
+const notes=s=>{const b=batches[s.blend]
+  return `<div class="stack"><div class="head"><h2>${blends[s.blend]}　/　${b[0]}</h2><small>示範烘焙批次</small></div>${fields([['出爐',b[1]],['產區高度 / 處理',b[2]+' / '+b[3]],['焙度',b[4]],['建議萃取',b[5]]])}<p>${b[6]}</p></div>`}
+let sheet=null,beans,packaging
+function showSheet(s,approved){
+  sheet=structuredClone(s)
+  const r=plan(s)
+  byId('order').innerHTML=`<h2>${blends[s.blend]}配方 · ${r.count} 包</h2><p>每日 ${s.cups} 杯 × ${s.business} 天 × 每杯 ${s.grams} g ＝ ${r.brew/1000} kg</p>
+    <p>${batches[s.blend][0]}　·　${label(s)} 裝　·　${s.roast?'研磨':'整豆'}　·　試機預留 ${r.loss} g　·　餘 ${r.remain} g</p>
+    <p>${r.shipments.map(x=>x.day+' '+x.bags+' 包').join('　/　')}</p>
+    <p>${approved?'已核對供豆計畫':'備貨草稿，送出前請核對各批容量'}</p><a href="#workbench">核對配送與包裝 →</a>`
+  document.querySelector('[data-print]').hidden=false
+}
+function sync(s){
+  choose(s.blend)
+  byId('cups').value=s.cups;byId('grams').value=s.grams;byId('days').value=s.business
+  const r=plan(s)
+  byId('need').textContent='每週 '+r.mass/1000+' kg　／　整包 '+r.count+' 包'
+  byId('make').disabled=false
+  packaging?.refresh()
+  beans?.refresh()
+}
+const readForm=()=>{
+  const s=draft()
+  if(!byId('cups').checkValidity()||!byId('cups').value)return
+  Object.assign(s,{cups:+byId('cups').value,grams:+byId('grams').value,business:+byId('days').value})
+  sync(s)
+}
+Object.assign(p,{
+  custom:true,dark:true,icon:'clock',kicker:'EMBER & CO.　/　WHOLESALE',steps:['每週用量','分批明細','供豆紀錄'],
+  initial:{blend:0,cups:50,grams:18,business:6,pack:1000,loss:0,days:2,roast:0},cta:'核對供豆',commit:'保存供豆計畫',
+  ready(s){
+    beans=port(page('beans'),'batch',()=>notes(s===draft()?s:draft())+`<div class="grid">${batches.map((b,i)=>`<article>${msg(blends[i]+' · '+b[4],b[6])}${button('select:'+i,'選用 '+b[0])}</article>`).join('')}</div>`,
+      {select(i){draft().blend=+i;sync(draft())}},{css:':host{margin:32px auto;width:min(92%,1100px)}.grid{margin-top:22px}'})
+    packaging=port('#need','pack',()=>{
+      const v=draft()
+      return `<div class="stack"><label>每包重量<select data-key="pack">${options(['500 g','1 kg'],v.pack===1000?1:0)}</select></label>
+        <label>試機預留<select data-key="loss">${options(['不計損耗','另備 3%','另備 5%'],[0,3,5].indexOf(v.loss))}</select></label>
+        <small>每週備貨 ${plan(v).mass.toLocaleString('en-US')} g · 整包餘 ${plan(v).remain} g</small></div>`
+    },{change(key,el){draft()[key]=(key==='pack'?[500,1000]:[0,3,5])[+el.value];readForm();return true}},{after:true})
+    page('sheet').querySelector('.inset > p:last-child').textContent='此頁僅供內部規劃。確認後按所選重量及試機量出單，不會寄出。'
+    byId('blends').addEventListener('click',e=>{if(e.target.dataset.blend!=null){draft().blend=selected;beans.refresh()}})
+    byId('cups').addEventListener('input',readForm)
+    for(const id of ['grams','days'])byId(id).addEventListener('change',readForm)
+    byId('make').onclick=()=>{readForm();if(!byId('make').disabled){showSheet(draft(),false);location.hash='sheet'}}
+    sync(s)
+  },
+  visit(s,key){if(key==='#supply'||key==='#beans')sync(s)},
+  change(s,key,old){
+    if(key==='pack')s.notice='已由 '+old+' g 改為 '+s.pack+' g，請核對整包數量。'
+    sync(s)
+  },
+  draw(s){
+    const r=plan(s),b=batches[s.blend]
+    return `<div class="roast"><div class="stack">
+      ${feature('EMBER & CO.　 •　 ROASTED WEEKLY','下一週，烘多少？','使用實際營業日與每杯克數，將試機預留量向上取整，再按包裝訂購。')}
+      ${seg(s,'blend',blends,'配方')}
+      <div class="two">${num(s,'cups','每日杯數',1,1000,'杯')}${select(s,'business','營業天數',[4,5,6,7].map(n=>[n,n+' 天']))}
+      ${select(s,'grams','每杯用豆',[16,18,20].map(n=>[n,n+' g']))}${select(s,'loss','試機預留',[[0,'0%'],[3,'3%'],[5,'5%']])}</div>
+      ${seg(s,'pack',[[500,'500 g'],[1000,'1 kg']],'每包重量')}
+      ${s.notice?'<small>'+esc(s.notice)+'</small>':''}
+      ${seg(s,'days',[[1,'一批'],[2,'兩批'],[3,'三批'],[5,'五批'],[7,'每日']],'配送頻率')}</div>
+      <figure>${photo('roastery',s.blend,blends[s.blend])}<figcaption>${b[0]}　·　${b[4]}　/　${b[5]}<br>${b[6]}</figcaption></figure>
+      <aside class="stack"><small>WEEKLY ORDER　/　${s.business} DAYS</small>${live(facts(['需求量',r.mass/1000+' kg'],['整包訂購',r.count+' 包'])+
+        schedule(s)+line([['試機預留',r.loss+' g'],['整包餘量',r.remain+' g']])+'<small>每批最多 14 包，最多每天一批。</small>','stack')}${action('review','核對供豆 →','primary')}</aside></div>`
+  },
+  issue(s){
+    const n=plan(s).count
+    if(n>98)return ['超出每週 98 包的容量。請調整杯量或改用大包裝。','返回修改',null,'cups']
+    if(n>s.days*14)return ['單批配送超過 14 包的容量。','增加配送頻率',{days:[2,3,5,7].find(v=>n<=v*14)}]
+  },
+  summary:s=>[['配方',blends[s.blend]+' · '+batches[s.blend][0]],['每週用量',plan(s).mass+' g'],['訂購',plan(s).count+' 包'],['分批',plan(s).shipments.map(x=>x.bags).join(' + ')+' 包'],['包裝',label(s)+' · '+(s.roast?'研磨':'整豆')],['整包餘量',plan(s).remain+' g']],
+  proof:schedule,review:s=>seg(s,'roast',['整豆','研磨'],'包裝方式')+'<p>此計畫會同步到備貨單，可直接列印。</p>',
+  saved:r=>showSheet(r,true),after:()=>action('show-sheet','檢視此筆備貨單'),
+  click(s,cmd){if(cmd==='show-sheet'){showSheet(records()[ctx.current()],true);location.hash='sheet';return false}},export:s=>({blend:blends[s.blend],packageGrams:s.pack,businessDays:s.business,...plan(s)}),
+  reset(){sheet=null;byId('order').textContent='先從供應試算建立一份示範備貨單。';document.querySelector('[data-print]').hidden=true},
+  enter:s=>{if(!sheet)sync(s)}
+})
+    })()
+    case "lenslab": return (() => {
+// L series. One optical specification drives comparison, mounting and the sample request.
+const mount=[[22,26,16,'M20'],[32,34,12.8,'M25'],[46,40,16,'M30']]
+const span=(s,i=s.lens)=>round(s.dist*s.sensor/data[i][2])
+const reason=(s,i=s.lens)=>s.sensor>mount[i][2]?'感測器超出像圈':s.depth<mount[i][0]?'機構空間不足':span(s,i)<s.target?'視野不足':'符合條件'
+const spec=s=>[['安裝深度上限',s.depth+' mm'],['目標寬度',s.target+' mm'],['試算結果',reason(s)]]
+const model=s=>data[s.lens][0]
+function sample(s,i){
+  const width=span(s,i), scale=240/Math.max(1,width)
+  return svg(240,140,`${data[i][0]} 桌面取像範圍 ${width} mm`,
+    `<rect width="240" height="140" fill="#0e2540"/><g transform="translate(120,70) scale(${scale})">
+      <rect x="-640" y="-350" width="1280" height="700" fill="#44687c"/>
+      <path fill="#638c91" d="M-640 0H640M-640 200H640M-640-200H640" stroke="#94bdbb" stroke-width="3"/>
+      <g transform="rotate(-8)"><rect x="-155" y="-105" width="310" height="210" rx="6" fill="#e7e8de"/>
+      <path d="M0 -105V105M-128 -67h100m-100 23h90m-90 23h100m-100 23h87m-87 23h100M25 0h100m-100 23h80" stroke="#566676" stroke-width="6"/></g>
+      <circle cx="213" cy="-68" r="44" fill="#e2be88"/><circle cx="213" cy="-68" r="34" fill="#774a29"/>
+      <rect x="-240" y="-60" rx="5" width="12" height="172" fill="#ff9c36"/>
+      <path d="M-${s.target/2} -600v1200M${s.target/2} -600v1200" stroke="#ffc355" stroke-width="${2/scale}" stroke-dasharray="${5/scale}"/></g>
+      <path d="M110 70h20m-10 -10v20" stroke="#082839" stroke-width="2"/>`)
+}
+function mechanical(s){
+  const [l,d,,thread]=mount[s.lens],w=l*4
+  return svg(420,194,`${model(s)} 鏡身長 ${l}，外徑 ${d} 毫米`,
+    `<g stroke="currentColor" fill="none"><path d="M14 102H406" stroke-dasharray="10 3 2 3" opacity=".5"/>
+    <rect x="68" y="${102-d*1.6}" height="${d*3.2}" width="${w}" rx="4"/>
+    <path d="M${68+w} 72h22v60h-22M68 24v-8m0 4h${w}m0 4v-8M46 ${102-d*1.6}v${d*3.2}"/>
+    ${Array.from({length:8},(_,i)=>`<path d="M${75+i*5} ${102-d*1.6}v${d*3.2}"/>`).join('')}
+    </g><g fill="currentColor" font-size="14"><text x="5" y="91">Ø ${d}</text><text x="${70+w/2}" y="14">${l} mm</text>
+    <text x="295" y="88">${thread} · ${model(s)}</text><text x="295" y="124">${data[s.lens][2]} mm</text></g>`)
+}
+const blocks=[]
+function sync(s){
+  $('#count').value=s.amount
+  choose(s.lens)
+  for(const block of blocks)block.refresh()
+}
+function handoff(){
+  const s=draft()
+  s.amount=+$('#count').value
+  s.lens=+$('#sku').value
+  sync(s);ctx.refresh()
+}
+const compare=s=>`<div class="stack"><h2>同景取像　/　${s.dist} mm</h2>
+  <p>固定工作距離與 ${s.sensor} mm 感測器。橙線為目標兩側，超出取景框時會被裁去。下圖為幾何模擬。</p>
+  <div class="grid">${data.map(([m],i)=>`<article>${sample(s,i)}<h3>${m}　·　${span(s,i)} mm</h3>
+  <p>${reason(s,i)}</p>${button('take:'+i,i===s.lens?'已選用 '+m:'比較 '+m)}</article>`).join('')}</div>
+  ${jump('workbench','調整目標、感測器和安裝限制')}</div>`
+Object.assign(p,{
+  initial:{...base.initial,depth:55},
+  ready(s){
+    $('#count').innerHTML=Array.from({length:10},(_,i)=>`<option>${i+1}</option>`).join('')
+    for(const id of ['#count','#sku'])$(id).addEventListener('change',handoff)
+    document.addEventListener('click',e=>{if(e.target.closest('[data-id]'))handoff()})
+    blocks.push(port('#spec','framing',()=>compare(draft()),{take(i){draft().lens=+i;sync(draft());ctx.refresh()}},{after:true,label:'比較三款取景範圍'}))
+    blocks.push(port('#table','drawing',()=>{
+      const s=draft()
+      return `<div class="grid"><figure>${mechanical(s)}<figcaption>安裝包絡示意　/　尺寸單位 mm</figcaption></figure>
+        <div>${fields(spec(s))}${jump('workbench','重新試算')}</div></div>
+        <h2>機構及感測器相容表</h2><div class="scroll" tabindex="0"><table><thead><tr><th>型號</th><th>接口</th><th>深度</th><th>外徑</th><th>8.8</th><th>12.8</th><th>16</th><th>視野</th></tr></thead><tbody>
+        ${mount.map(([l,d,limit,thread],i)=>`<tr><th>${data[i][0]}</th><td>${thread}</td><td>${l}</td><td>${d}</td>${[8.8,12.8,16].map(w=>`<td>${w<=limit?'可':'超出'}</td>`).join('')}<td>${span(s,i)} mm</td></tr>`).join('')}</tbody></table></div>
+        <small>感測器相容性按寬度估算。所有規格供示範使用。</small>`
+    },{},{after:true,label:'安裝與相容性'}))
+    blocks.push(port('#note','sample',()=>{
+      const s=draft()
+      return `<div class="grid">${sample(s,s.lens)}${fields([...base.summary(s),...spec(s)])}</div>${jump('workbench','回到選型條件')}`
+    },{},{after:true,label:'索樣前核對'}))
+    sync(s)
+  },
+  draw:s=>base.draw(s)+panel('可用鏡身空間',num(s,'depth','安裝深度上限',22,90,'mm')+live(mechanical(s)+fields(spec(s)),'mount')),
+  issue(s){
+    if(s.sensor>mount[s.lens][2]||s.depth<mount[s.lens][0])
+      return [model(s)+' '+reason(s)+'。維持物距和目標，改用短鏡身。','換用 L-08',{lens:0},'lens']
+    return base.issue(s)
+  },
+  summary:s=>[...base.summary(s),...spec(s)],
+  visit:sync,change(s,k){if(k==='lens')sync(s)},saved:sync,reopen:sync,
+  export:s=>({model:model(s),sensorMm:s.sensor,depthMm:s.depth,targetMm:s.target,spanMm:span(s),amount:s.amount}),
+  after:()=>action('request','帶入索樣表'),
+  click(s,cmd){if(cmd==='request'){Object.assign(s,records()[ctx.current()]);sync(s);location.hash='sample';return false}}
+})
+    })()
+  }
+}
   let studio
 ;// Small, local primitives. Individual products own their data, layout and decisions.
 (() => {
@@ -835,40 +1689,7 @@ function homeEditor(site, container, edit){
     while(boxes(s)>vans[s.truck][1])s.left.unshift(s.list.pop())
   }
 
-  const bakery=[['原味可頌',70,3,1],['黑糖肉桂捲',85,2,0],['鄉村酸種',130,1,0],['巧克力酥',95,1,1]]
-  const refunds=s=>bakery.map(([name,price],i)=>[name,s['q'+i],price*s['q'+i]]).filter(row=>row[1]>0)
-  const totalRefund=s=>sum(refunds(s).map(v=>v[2]))
-  const reasons=['品項誤選','重複結帳','包裝破損']
-  const refundLine=s=>line(refunds(s).map(([k,n,v])=>[k+' × '+n,money(v)]))
-  registry.counter={
-    icon:'file',kicker:'麥角烘焙　/　小南門店　POS 02',steps:['退貨選品','退款核對','退款憑單'],cta:'核對退款',commit:'產生退款憑單',
-    initial:{q0:1,q1:0,q2:0,q3:0,reason:0},
-    draw(s){
-      return split(panel('原收據　#0837',`<div class="bakery">${bakery.map(([name,price,sold,prior],i)=>
-        `<div class="pastry stack tight">${ink(i,name)}
-        <div class="row"><h3>${name}</h3><b>${money(price)}</b></div>
-        <small>購買 ${sold}　·　已退 ${prior}　·　可退 ${sold-prior}</small>
-        <div class="counter">${action('qty:'+i+':-1','−','',`aria-label="減少${name}" ${!s['q'+i]?'disabled':''}`)}
-        <strong>${s['q'+i]}</strong>${action('qty:'+i+':1','＋','',`aria-label="增加${name}" ${s['q'+i]>=sold||sold===prior?'disabled':''}`)}</div></div>`).join('')}</div>`,
-        pill('原單 · 現金')),
-        panel('退貨明細',refundLine(s)+facts(['本次退款',money(totalRefund(s))],['退貨件數',sum(refunds(s).map(v=>v[1]))])+
-          select(s,'reason','退貨原因',reasons)+action('clear-qty','清空退貨品項')+
-          '<small>以原收據單價計算。示範不會退款或變更收銀機餘額。</small>','<span class="mono">R-0837</span>'))
-    },
-    click(s,cmd,[i,d]){
-      if(cmd==='qty')s['q'+i]=clamp(s['q'+i]+Number(d),0,bakery[i][2])
-      if(cmd==='clear-qty')bakery.forEach((_,i)=>{s['q'+i]=0})
-    },
-    issue(s){
-      if(!totalRefund(s))return ['未指定退貨商品。','加入一份可頌',{q0:1}]
-      const i=bakery.findIndex(([,,sold,p],i)=>s['q'+i]>sold-p)
-      if(i>=0)return [bakery[i][0]+'超過可退數量。','調整至原單上限',{['q'+i]:bakery[i][2]-bakery[i][3]}]
-    },
-    summary:s=>[['原收據','小南門 #0837'],['原因',reasons[s.reason]],['付款方式','現金'],['本次退款',money(totalRefund(s))]],
-    proof:refundLine,
-    review:s=>select(s,'reason','核對退貨原因',reasons)+'<p>退貨品項及數量只記錄在這張練習憑單。</p>',
-    export:s=>({refunds:refunds(s)})
-  }
+  registry.counter={art:ink}
 
   const staff=['蘇青','何原','顧安','石山','柳夏','楊禾']
   const rota=['1120011','1201120','2012201','0121022','2012102','0200211']
@@ -1277,27 +2098,7 @@ function homeEditor(site, container, edit){
   }
   const noPier=s=>s.position>=49&&s.position<=71
 
-  const blends=['晨霧','街燈','黑夜']
-  const bags=s=>Math.ceil(s.cups*7*s.grams/500)
-  const loads=s=>Array.from({length:s.days},(_,i)=>Math.floor(bags(s)/s.days)+(i<bags(s)%s.days?1:0))
-  const batch=s=>line(loads(s).map((n,i)=>['週'+['一','三','五'][i],n+' 包 · '+n/2+' kg']))
-  registry.roastery={
-    custom:true,dark:true,icon:'clock',kicker:'EMBER & CO.　/　WHOLESALE',steps:['每週用量','分批明細','供豆紀錄'],
-    initial:{blend:1,cups:62,grams:18,days:2,roast:0},cta:'核對供豆',commit:'保存供豆計畫',
-    draw(s){
-      return `<div class="roast"><div class="stack">
-        ${feature('EMBER & CO.　 •　 ROASTED WEEKLY','下一週，烘多少？','每一包 500 克。從店裡的一杯開始，估算七天的咖啡用量。')}
-        ${seg(s,'blend',blends,'配方')}
-        <div class="two">${num(s,'cups','每日杯數',10,120,'杯')}${num(s,'grams','每杯用豆',12,22,'克')}</div>
-        ${seg(s,'days',[[1,'每週一批'],[2,'每週兩批'],[3,'每週三批']],'配送頻率')}</div>
-        <figure>${photo('roastery',s.blend,blends[s.blend])}<figcaption>0${s.blend+1}　·　${blends[s.blend]}　/　${['杏桃與蜂蜜','榛果與牛奶巧克力','黑糖與烤堅果'][s.blend]}</figcaption></figure>
-        <aside class="stack"><small>WEEKLY ORDER　/　7 DAYS</small>${live(facts(['需求量',round(s.cups*7*s.grams/1000,2)+' kg'],['整包訂購',bags(s)+' 包'])+
-          batch(s)+'<small>每批最多 14 包 · 全週剩餘 '+(bags(s)*500-s.cups*7*s.grams)+' 克</small>','stack')}${next('核對供豆')}</aside></div>`
-    },
-    issue:s=>Math.max(...loads(s))>14?['單批配送超過 14 包的容量。','增加配送頻率',{days:Math.ceil(bags(s)/14)},'days']:null,
-    summary:s=>[['配方',blends[s.blend]],['每週用量',s.cups*7*s.grams+' g'],['訂購',bags(s)+' 包'],['分批',loads(s).join(' + ')+' 包'],['包裝',s.roast?'研磨':'整豆']],
-    proof:batch,review:s=>seg(s,'roast',['整豆','研磨'],'包裝方式')+'<p>以完整包數出貨，各批至多差一包。這是估算，沒有向供應商送出訂單。</p>'
-  }
+  registry.roastery={}
 
   const farms=[['澄海離岸風場',8,96,42],['青丘陸域風場',4,48,31]]
   const mw=s=>farms[s.site][1]*s.units
@@ -2161,51 +2962,7 @@ function homeEditor(site, container, edit){
     receipt:s=>screen(s.cue,'PROGRAM','program',s.caption?s.title:'')
   }
 
-  const assets=['稜線上的旅人','碎浪','海角燈塔','向前的腳步']
-  const tc=frame=>'00:'+stamp(frame/25)+':'+pad(frame%25)
-  function intersections(s){
-    return assets.flatMap((name,i)=>{
-      const start=Math.max(i*300,s.in),end=Math.min(i*300+300,s.out)
-      return start<end?[{name,from:start-i*300,toExclusive:end-i*300,outputFrom:start-s.in,length:end-start}]:[]
-    })
-  }
-  const ruler=s=>`<div class="ruler">
-      <div class="times">${[0,12,24,36,48].map(sec=>`<span>${stamp(sec)}</span>`).join('')}</div>
-      <div class="lane video">${assets.map((name,i)=>action('seek:'+i,plate(i)+`<span>${name}</span>`,'clip')).join('')}</div>
-      <div class="lane captions">${['沿著海岸，往北。','聽見浪的呼吸','越過最後一座岬角','繼續走吧。'].map(t=>`<span>${t}</span>`).join('')}</div>
-      <div class="lane audio-bars">${Array.from({length:140},(_,i)=>`<i style="height:${15+Math.round(Math.abs(Math.sin(i*2.1)*Math.cos(i*.24))*85)}%"></i>`).join('')}</div>
-      <div class="edit-range" style="left:${s.in/12}%;width:${Math.max(0,(s.out-s.in)/12)}%"></div>
-      ${s.marks.map(frame=>`<i class="locator" style="left:${frame/12}%"></i>`).join('')}
-      <i class="playhead" style="left:${s.at/12}%"></i></div>`
-  const segments=s=>table(['素材','入點','出點（不含）','長度'],intersections(s).map(v=>[v.name,tc(v.from),tc(v.toExclusive),v.length+' 格']),'來源素材時間碼')
-  registry.cutline={
-    dark:true,icon:'layers',kicker:'CUTLINE   /   COAST　25 FPS　·　00:48',steps:['時間軸','輸出預覽','剪輯紀錄'],cta:'核對輸出',commit:'建立剪輯表',
-    keys:{i:'set:in',o:'set:out',m:'mark',arrowleft:'jog:-1',arrowright:'jog:1'},
-    initial:{at:425,in:125,out:1030,marks:[314,822],sound:true},format:'剪輯表',
-    draw(s){
-      return split(panel('節目監看',live(plate(Math.floor(s.at/300),`<span class="tc">${tc(s.at)}</span>`))+
-        range(s,'at','播放頭',0,1199,' 格')+
-        `<div class="transport">${action('jog:-1','−1 格')+action('set:in','I　設入點')+action('mark','M　標記')+action('set:out','O　設出點')+action('jog:1','+1 格')}</div>`,
-        pill('1920 × 1080')),
-        panel('輸出區間',`<div class="two keep">${num(s,'in','入點',0,1199,'格')+num(s,'out','出點',1,1200,'格')}</div>`+
-          live(facts(['有效格數',Math.max(0,s.out-s.in)],['長度',round(Math.max(0,s.out-s.in)/25,2)+' 秒'])+
-            line([['開始',tc(s.in)],['結束（不含）',tc(s.out)],['參與片段',intersections(s).length+' 段']]),'stack')+
-            '<h3>剪輯標記</h3><div class="row">'+(s.marks.map(f=>action('locate:'+f,tc(f),'mono')).join('')||'<small>按 M 加入標記</small>')+'</div>'+tick(s,'sound','包含現場聲')))+
-        live(ruler(s),'timeline-box')
-    },
-    click(s,cmd,[v]){
-      if(cmd==='seek')s.at=+v*300
-      if(cmd==='locate')s.at=+v
-      if(cmd==='set')s[v]=Math.max(s.at,v==='out'?1:0)
-      if(cmd==='mark')s.marks=toggle(s.marks,s.at).sort((a,b)=>a-b)
-      if(cmd==='jog')s.at=clamp(s.at+(+v),0,1199)
-    },
-    issue:s=>s.in>=s.out?['出點必須在入點之後。','向後取最多 5 秒',{out:Math.min(1200,s.in+125)},'out']:null,
-    proof:segments,
-    summary:s=>[['區間',tc(s.in)+' → '+tc(s.out)],['輸出',(s.out-s.in)+' 格'],['整格幀率','25 fps'],['區間標記',s.marks.filter(f=>f>=s.in&&f<s.out).length],['現場聲',s.sound?'保留':'略過']],
-    review:s=>tick(s,'sound','保留現場聲')+'<p>輸出逐格剪輯決定表。區間包含入點幀，不含出點幀。超出區間的標記不匯出。</p>',
-    export:s=>({fps:25,start:s.in,endExclusive:s.out,clips:intersections(s),markers:s.marks.filter(f=>f>=s.in&&f<s.out).map(f=>f-s.in),sound:s.sound})
-  }
+  registry.cutline={plate}
 
   const shooting=[
     ['月台等候','遠景','月台',25],['傘下回望','近景','站外',18],
@@ -4153,70 +4910,8 @@ function homeEditor(site, container, edit){
     export:s=>({paragraphs:citations(s).map(i=>({summary:excerpt(s,i),source:sources[i][0],quote:sources[i][1]}))})
   }
 
-  const shops=['南港','板橋','桃園']
-  const goods=['海鹽','茶包','餅乾']
-  const stock=[5,6,4]
-  const orders=Array.from({length:12},(_,i)=>{
-    const index=i*2+1
-    return {id:'T-'+String(index).padStart(3,'0'),shop:shops[(index-1)%3],total:index*120,kind:[0,1,2,1,0,2][i%6],qty:[2,3,2,2,4,2,1,2,3,1,2,1][i]}
-  })
-  const selected=s=>orders.filter((o,i)=>s['pick'+i])
-  const shown=s=>orders.flatMap((o,i)=>s.shop===3||o.shop===shops[s.shop]?[i]:[])
-  const allocate=s=>{
-    const left=stock.slice(),failed=[],pass=[]
-    for(const order of selected(s)){
-      const {kind,qty}=order
-      if(qty>left[kind])failed.push(order)
-      else{pass.push(order);left[kind]-=qty}
-    }
-    return {left,failed,pass}
-  }
-  const stockTable=s=>{
-    const {failed}=allocate(s)
-    return table(['選取訂單','門市','品項','數量','金額','配貨結果'],shown(s).map(i=>{
-      const o=orders[i]
-      return [tick(s,'pick'+i,o.id),o.shop,goods[o.kind],o.qty,money(o.total),!s['pick'+i]?'未分配':failed.includes(o)?pill('存量不足','bad'):pill('可出貨','ok')]
-    }),'各門市待出貨訂單')
-  }
-  const excluded=s=>s.defer.map(i=>orders[i].id).join('、')||'無'
-  const batchDetails=s=>line(selected(s).map(v=>[v.id,v.shop+' · '+goods[v.kind]+' × '+v.qty]))
-  registry.filters={
-    icon:'layers',kicker:'潮汐商行　/　待出貨　·　批次 07',steps:['配貨','出貨批次','履約紀錄'],cta:'核對庫存',commit:'保存批次',
-    enter(s){
-      const rows=[...document.querySelectorAll('tbody tr')].map(row=>Array.from(row.cells,c=>c.textContent.trim()))
-      const active=shops.indexOf(rows[0]?.[1])
-      const query=active>=0 && rows.every(row=>row[1]===shops[active])?active:3
-      if(s.fromShop!==query){s.shop=query;s.fromShop=query}
-    },
-    initial:{shop:3,defer:[],ship:0,...Object.fromEntries(orders.map((_,i)=>['pick'+i,i<4]))},
-    draw(s){
-      const {left,failed,pass}=allocate(s)
-      return `<div class="row stock-filter">${seg(s,'shop',[[3,'所有門市'],...shops.map((v,i)=>[i,v])],'門市')}
-        <div class="row">${action('all-shown','選取本頁')}${action('clear-shown','清除本頁')}</div></div>`+
-        split(`<div class="stock-list">${stockTable(s)}</div>`,panel('配貨後可用量',goods.map((g,i)=>`<div class="stack tight"><div class="row">
-          <b>${g}</b><span>${left[i]} / ${stock[i]}</span></div>${meter(left[i]/stock[i]*100,'chart')}</div>`).join('')+
-          line([['全批已選',selected(s).length+' 筆'],['可出貨',pass.length+' 筆'],['存量不足',failed.length+' 筆'],['已拆出',excluded(s)]])+
-          (s.defer.length?action('restore-held','重新放回例外單'):'')+
-          '<p>依訂單編號逐筆分配。更換門市保留其他門市選取。僅為試算，不會扣庫存。</p>'))
-    },
-    change(s,key){if(key.startsWith('pick'))s.defer=s.defer.filter(i=>'pick'+i!==key)},
-    click(s,cmd){
-      if(cmd==='restore-held'){for(const i of s.defer)s['pick'+i]=true;s.defer=[];return}
-      for(const i of shown(s))s['pick'+i]=cmd==='all-shown'
-      if(cmd==='all-shown')s.defer=s.defer.filter(i=>!shown(s).includes(i))
-    },
-    issue(s){
-      if(!selected(s).length)return ['沒有待處理訂單。','選取第一筆',{pick0:true,shop:3,defer:s.defer.filter(i=>i!==0)}]
-      const {failed}=allocate(s)
-      if(failed.length)return [failed.map(v=>v.id).join('、')+' 的存量不足。','拆出例外，保留可出貨單',v=>{
-        for(const item of failed){const i=orders.indexOf(item);v['pick'+i]=false;v.defer.push(i)}
-      }]
-    },
-    proof:batchDetails,
-    summary:s=>[['本批出貨',selected(s).length+' 筆'],['合計',money(sum(selected(s).map(v=>v.total)))],['另行處理',excluded(s)],['出貨時段',s.ship?'下午':'上午']],
-    review:s=>seg(s,'ship',['上午','下午'],'出貨時段')+line(goods.map((name,i)=>[name+' 剩餘',allocate(s).left[i]+' 件'])),
-    export:s=>({orders:selected(s),exceptions:s.defer.map(i=>orders[i]),remaining:allocate(s).left})
-  }
+  // The order page and the batch workbench share the site's product journal.
+  registry.filters={}
 
   const recruits=[['江岑','產品設計','元件庫','製作第一張設計稿'],['周盈','前端開發','開發環境','建立第一個頁面']]
   const onboarding=s=>['開通帳號','導覽團隊空間','設定'+recruits[s.person][2],recruits[s.person][3],'同儕回顧']
@@ -4285,6 +4980,14 @@ function homeEditor(site, container, edit){
   function boot(p){
     const brand = site.title.split('・')[0]
     const pages = ['edit','review','records']
+    configureProduct(p,{
+      draft:()=>s, records:()=>records.map(v=>structuredClone(v)),
+      refresh:()=>{if(!host.hidden)paint();else refresh(p,s)},
+      open:patch=>{Object.assign(s,patch);go(0)},
+      readRecord:i=>{if(records[i]){current=i;go(2)}},
+      clearAccess:()=>{if(access){records=[];current=0;pending=null;actionStatus(0);s.validated=false;button.setAttribute('aria-label',site.task)}},
+      current:()=>current, stage:()=>stage, route:()=>returnTo, announce
+    })
     const labels = p.steps
     const access = site.family==='access'
     const defaults = () => structuredClone(p.initial)
@@ -4340,7 +5043,7 @@ function homeEditor(site, container, edit){
       <div class="row">${action('print','列印目前檢視')}${action('reset',icon('reset')+' 重設示範')}</div>
     </dialog>
     <dialog id="work-reset" aria-labelledby="reset-title"><h2 id="reset-title">重設這次示範？</h2>
-    <p>目前草稿與本次紀錄會一起清除。下載的檔案不受影響。</p>
+    <p>目前草稿與本次紀錄會一起清除。${esc(p.resetNote||'')}下載的檔案不受影響。</p>
     <div class="row">${action('cancel-reset','保留內容')}${action('confirm-reset','確定重設','primary')}</div></dialog>`
     $('#foot').innerHTML=`<footer class="wrap bottom"><div class="row">
       <a class="return" href="#home">${icon('back',16)} 回到首頁</a>
@@ -4532,6 +5235,7 @@ function homeEditor(site, container, edit){
       announce('已準備 '+link.download)
     }
     function reset(){
+      p.reset?.()
       s=defaults()
       p.enter?.(s,returnTo)
       current=0
@@ -4576,7 +5280,7 @@ function homeEditor(site, container, edit){
         case 'history': current=+args[0];paint(el);announce('檢視第 '+(current+1)+' 筆');return
         case 'download': return download()
         case 'again':
-          if(!access)s=structuredClone(records[current])
+          if(!access){s=structuredClone(records[current]);p.reopen?.(s)}
           else s.validated=false
           return go(0)
         case 'commit': {
@@ -4584,9 +5288,12 @@ function homeEditor(site, container, edit){
           const error=problem()
           if(error)return alertBox(error)
           const record=structuredClone(s)
+          const rejection=p.apply?.(record,s)
+          if(rejection)return alertBox(rejection)
           p.save?.(record,s)
           if(access)record.validated=s.validated=false
           records.push(record)
+          p.saved?.(record,s)
           current=records.length-1
           announce('已確認'+site.result)
           return go(2)
@@ -4679,6 +5386,7 @@ function homeEditor(site, container, edit){
         $('#foot .return').lastChild.textContent=' 回到'+label
         // Keep the same component and draft, while removing inactive form controls from the site.
         root.remove()
+        p.visit?.(s,returnTo)
         if(access)s.validated=false
         if(returnTo==='#home'||initial){
           if(id!=='beacon'||!s.fleet)p.enter?.(s,'#home')
@@ -4694,12 +5402,13 @@ function homeEditor(site, container, edit){
     if(access){
       const logout=document.querySelector('#out, #lock, #exit, #leave')
       logout?.addEventListener('click',()=>{
-        s=defaults();records=[];current=0;pending=null
+        p.reset?.();s=defaults();records=[];current=0;pending=null
         actionStatus(0)
         if(!html.hasAttribute("data-work-open"))refresh(p,s)
         button.setAttribute('aria-label',site.task)
       })
     }
+    p.ready?.(s)
     theme()
     syncPage(true)
   }

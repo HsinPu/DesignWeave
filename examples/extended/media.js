@@ -271,51 +271,7 @@
     receipt:s=>screen(s.cue,'PROGRAM','program',s.caption?s.title:'')
   }
 
-  const assets=['稜線上的旅人','碎浪','海角燈塔','向前的腳步']
-  const tc=frame=>'00:'+stamp(frame/25)+':'+pad(frame%25)
-  function intersections(s){
-    return assets.flatMap((name,i)=>{
-      const start=Math.max(i*300,s.in),end=Math.min(i*300+300,s.out)
-      return start<end?[{name,from:start-i*300,toExclusive:end-i*300,outputFrom:start-s.in,length:end-start}]:[]
-    })
-  }
-  const ruler=s=>`<div class="ruler">
-      <div class="times">${[0,12,24,36,48].map(sec=>`<span>${stamp(sec)}</span>`).join('')}</div>
-      <div class="lane video">${assets.map((name,i)=>action('seek:'+i,plate(i)+`<span>${name}</span>`,'clip')).join('')}</div>
-      <div class="lane captions">${['沿著海岸，往北。','聽見浪的呼吸','越過最後一座岬角','繼續走吧。'].map(t=>`<span>${t}</span>`).join('')}</div>
-      <div class="lane audio-bars">${Array.from({length:140},(_,i)=>`<i style="height:${15+Math.round(Math.abs(Math.sin(i*2.1)*Math.cos(i*.24))*85)}%"></i>`).join('')}</div>
-      <div class="edit-range" style="left:${s.in/12}%;width:${Math.max(0,(s.out-s.in)/12)}%"></div>
-      ${s.marks.map(frame=>`<i class="locator" style="left:${frame/12}%"></i>`).join('')}
-      <i class="playhead" style="left:${s.at/12}%"></i></div>`
-  const segments=s=>table(['素材','入點','出點（不含）','長度'],intersections(s).map(v=>[v.name,tc(v.from),tc(v.toExclusive),v.length+' 格']),'來源素材時間碼')
-  registry.cutline={
-    dark:true,icon:'layers',kicker:'CUTLINE   /   COAST　25 FPS　·　00:48',steps:['時間軸','輸出預覽','剪輯紀錄'],cta:'核對輸出',commit:'建立剪輯表',
-    keys:{i:'set:in',o:'set:out',m:'mark',arrowleft:'jog:-1',arrowright:'jog:1'},
-    initial:{at:425,in:125,out:1030,marks:[314,822],sound:true},format:'剪輯表',
-    draw(s){
-      return split(panel('節目監看',live(plate(Math.floor(s.at/300),`<span class="tc">${tc(s.at)}</span>`))+
-        range(s,'at','播放頭',0,1199,' 格')+
-        `<div class="transport">${action('jog:-1','−1 格')+action('set:in','I　設入點')+action('mark','M　標記')+action('set:out','O　設出點')+action('jog:1','+1 格')}</div>`,
-        pill('1920 × 1080')),
-        panel('輸出區間',`<div class="two keep">${num(s,'in','入點',0,1199,'格')+num(s,'out','出點',1,1200,'格')}</div>`+
-          live(facts(['有效格數',Math.max(0,s.out-s.in)],['長度',round(Math.max(0,s.out-s.in)/25,2)+' 秒'])+
-            line([['開始',tc(s.in)],['結束（不含）',tc(s.out)],['參與片段',intersections(s).length+' 段']]),'stack')+
-            '<h3>剪輯標記</h3><div class="row">'+(s.marks.map(f=>action('locate:'+f,tc(f),'mono')).join('')||'<small>按 M 加入標記</small>')+'</div>'+tick(s,'sound','包含現場聲')))+
-        live(ruler(s),'timeline-box')
-    },
-    click(s,cmd,[v]){
-      if(cmd==='seek')s.at=+v*300
-      if(cmd==='locate')s.at=+v
-      if(cmd==='set')s[v]=Math.max(s.at,v==='out'?1:0)
-      if(cmd==='mark')s.marks=toggle(s.marks,s.at).sort((a,b)=>a-b)
-      if(cmd==='jog')s.at=clamp(s.at+(+v),0,1199)
-    },
-    issue:s=>s.in>=s.out?['出點必須在入點之後。','向後取最多 5 秒',{out:Math.min(1200,s.in+125)},'out']:null,
-    proof:segments,
-    summary:s=>[['區間',tc(s.in)+' → '+tc(s.out)],['輸出',(s.out-s.in)+' 格'],['整格幀率','25 fps'],['區間標記',s.marks.filter(f=>f>=s.in&&f<s.out).length],['現場聲',s.sound?'保留':'略過']],
-    review:s=>tick(s,'sound','保留現場聲')+'<p>輸出逐格剪輯決定表。區間包含入點幀，不含出點幀。超出區間的標記不匯出。</p>',
-    export:s=>({fps:25,start:s.in,endExclusive:s.out,clips:intersections(s),markers:s.marks.filter(f=>f>=s.in&&f<s.out).map(f=>f-s.in),sound:s.sound})
-  }
+  registry.cutline={plate}
 
   const shooting=[
     ['月台等候','遠景','月台',25],['傘下回望','近景','站外',18],

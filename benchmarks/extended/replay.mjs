@@ -151,6 +151,7 @@ async function run(page,id,width){
     await checkDownload(page,item,c)
     await key(page,'again').click()
     await step('edit')
+    await actions(page,c.repeat)
     await primary().click()
     await step('review')
     await key(page,'commit').click()

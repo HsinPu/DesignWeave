@@ -13,6 +13,14 @@
   function boot(p){
     const brand = site.title.split('・')[0]
     const pages = ['edit','review','records']
+    configureProduct(p,{
+      draft:()=>s, records:()=>records.map(v=>structuredClone(v)),
+      refresh:()=>{if(!host.hidden)paint();else refresh(p,s)},
+      open:patch=>{Object.assign(s,patch);go(0)},
+      readRecord:i=>{if(records[i]){current=i;go(2)}},
+      clearAccess:()=>{if(access){records=[];current=0;pending=null;actionStatus(0);s.validated=false;button.setAttribute('aria-label',site.task)}},
+      current:()=>current, stage:()=>stage, route:()=>returnTo, announce
+    })
     const labels = p.steps
     const access = site.family==='access'
     const defaults = () => structuredClone(p.initial)
@@ -68,7 +76,7 @@
       <div class="row">${action('print','列印目前檢視')}${action('reset',icon('reset')+' 重設示範')}</div>
     </dialog>
     <dialog id="work-reset" aria-labelledby="reset-title"><h2 id="reset-title">重設這次示範？</h2>
-    <p>目前草稿與本次紀錄會一起清除。下載的檔案不受影響。</p>
+    <p>目前草稿與本次紀錄會一起清除。${esc(p.resetNote||'')}下載的檔案不受影響。</p>
     <div class="row">${action('cancel-reset','保留內容')}${action('confirm-reset','確定重設','primary')}</div></dialog>`
     $('#foot').innerHTML=`<footer class="wrap bottom"><div class="row">
       <a class="return" href="#home">${icon('back',16)} 回到首頁</a>
@@ -260,6 +268,7 @@
       announce('已準備 '+link.download)
     }
     function reset(){
+      p.reset?.()
       s=defaults()
       p.enter?.(s,returnTo)
       current=0
@@ -304,7 +313,7 @@
         case 'history': current=+args[0];paint(el);announce('檢視第 '+(current+1)+' 筆');return
         case 'download': return download()
         case 'again':
-          if(!access)s=structuredClone(records[current])
+          if(!access){s=structuredClone(records[current]);p.reopen?.(s)}
           else s.validated=false
           return go(0)
         case 'commit': {
@@ -312,9 +321,12 @@
           const error=problem()
           if(error)return alertBox(error)
           const record=structuredClone(s)
+          const rejection=p.apply?.(record,s)
+          if(rejection)return alertBox(rejection)
           p.save?.(record,s)
           if(access)record.validated=s.validated=false
           records.push(record)
+          p.saved?.(record,s)
           current=records.length-1
           announce('已確認'+site.result)
           return go(2)
@@ -407,6 +419,7 @@
         $('#foot .return').lastChild.textContent=' 回到'+label
         // Keep the same component and draft, while removing inactive form controls from the site.
         root.remove()
+        p.visit?.(s,returnTo)
         if(access)s.validated=false
         if(returnTo==='#home'||initial){
           if(id!=='beacon'||!s.fleet)p.enter?.(s,'#home')
@@ -422,12 +435,13 @@
     if(access){
       const logout=document.querySelector('#out, #lock, #exit, #leave')
       logout?.addEventListener('click',()=>{
-        s=defaults();records=[];current=0;pending=null
+        p.reset?.();s=defaults();records=[];current=0;pending=null
         actionStatus(0)
         if(!html.hasAttribute("data-work-open"))refresh(p,s)
         button.setAttribute('aria-label',site.task)
       })
     }
+    p.ready?.(s)
     theme()
     syncPage(true)
   }

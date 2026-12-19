@@ -106,40 +106,7 @@
     while(boxes(s)>vans[s.truck][1])s.left.unshift(s.list.pop())
   }
 
-  const bakery=[['原味可頌',70,3,1],['黑糖肉桂捲',85,2,0],['鄉村酸種',130,1,0],['巧克力酥',95,1,1]]
-  const refunds=s=>bakery.map(([name,price],i)=>[name,s['q'+i],price*s['q'+i]]).filter(row=>row[1]>0)
-  const totalRefund=s=>sum(refunds(s).map(v=>v[2]))
-  const reasons=['品項誤選','重複結帳','包裝破損']
-  const refundLine=s=>line(refunds(s).map(([k,n,v])=>[k+' × '+n,money(v)]))
-  registry.counter={
-    icon:'file',kicker:'麥角烘焙　/　小南門店　POS 02',steps:['退貨選品','退款核對','退款憑單'],cta:'核對退款',commit:'產生退款憑單',
-    initial:{q0:1,q1:0,q2:0,q3:0,reason:0},
-    draw(s){
-      return split(panel('原收據　#0837',`<div class="bakery">${bakery.map(([name,price,sold,prior],i)=>
-        `<div class="pastry stack tight">${ink(i,name)}
-        <div class="row"><h3>${name}</h3><b>${money(price)}</b></div>
-        <small>購買 ${sold}　·　已退 ${prior}　·　可退 ${sold-prior}</small>
-        <div class="counter">${action('qty:'+i+':-1','−','',`aria-label="減少${name}" ${!s['q'+i]?'disabled':''}`)}
-        <strong>${s['q'+i]}</strong>${action('qty:'+i+':1','＋','',`aria-label="增加${name}" ${s['q'+i]>=sold||sold===prior?'disabled':''}`)}</div></div>`).join('')}</div>`,
-        pill('原單 · 現金')),
-        panel('退貨明細',refundLine(s)+facts(['本次退款',money(totalRefund(s))],['退貨件數',sum(refunds(s).map(v=>v[1]))])+
-          select(s,'reason','退貨原因',reasons)+action('clear-qty','清空退貨品項')+
-          '<small>以原收據單價計算。示範不會退款或變更收銀機餘額。</small>','<span class="mono">R-0837</span>'))
-    },
-    click(s,cmd,[i,d]){
-      if(cmd==='qty')s['q'+i]=clamp(s['q'+i]+Number(d),0,bakery[i][2])
-      if(cmd==='clear-qty')bakery.forEach((_,i)=>{s['q'+i]=0})
-    },
-    issue(s){
-      if(!totalRefund(s))return ['未指定退貨商品。','加入一份可頌',{q0:1}]
-      const i=bakery.findIndex(([,,sold,p],i)=>s['q'+i]>sold-p)
-      if(i>=0)return [bakery[i][0]+'超過可退數量。','調整至原單上限',{['q'+i]:bakery[i][2]-bakery[i][3]}]
-    },
-    summary:s=>[['原收據','小南門 #0837'],['原因',reasons[s.reason]],['付款方式','現金'],['本次退款',money(totalRefund(s))]],
-    proof:refundLine,
-    review:s=>select(s,'reason','核對退貨原因',reasons)+'<p>退貨品項及數量只記錄在這張練習憑單。</p>',
-    export:s=>({refunds:refunds(s)})
-  }
+  registry.counter={art:ink}
 
   const staff=['蘇青','何原','顧安','石山','柳夏','楊禾']
   const rota=['1120011','1201120','2012201','0121022','2012102','0200211']

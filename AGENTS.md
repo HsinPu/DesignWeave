@@ -72,6 +72,8 @@
 
 ## 整合網站
 
+- 在 `library/products/sites/<id>.js` 延伸對應的案例，列入 `tools/site_runtime.py`。用 `python -B -X utf8 tools/extended.py --catalog` 重新編譯，勿手改 `examples/site.js`。共用依賴變更影響 81 站，批次測試通過不代表舊的截圖或封裝核准仍有效。
+
 - 產品案例沿用網站 ID。保留 `benchmarks/products/baseline.json` 的 1.95.0 實測與逐站目標，以 `node --test tests/products-baseline.test.mjs` 核對。後續截圖、計時與旅程測試分開產生，不得覆寫先前證據。
 
 - `docs/planning/product-cases/` 按站 ID 將逐站要求對應到 P2–P7 各一個批次。修改清單後跑 `node --test tests/guide.test.mjs`，核對現行網站、站內任務、具名流程與雙向連結。規劃測試不計為網站通過。現況依據單獨維護在 `docs/research/24-product-case-audit.md`。

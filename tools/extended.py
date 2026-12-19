@@ -5,11 +5,11 @@ import json
 from pathlib import Path
 
 if __package__:
-    from .site_runtime import NAV, RUNTIME, PALETTES, bundle, compile_at
+    from .site_runtime import NAV, RUNTIME, PALETTES, SUPPORT, bundle, compile_at
     from .web_image import inspect_webp
     from .looks import LOOKS, VISITS
 else:
-    from site_runtime import NAV, RUNTIME, PALETTES, bundle, compile_at
+    from site_runtime import NAV, RUNTIME, PALETTES, SUPPORT, bundle, compile_at
     from web_image import inspect_webp
     from looks import LOOKS, VISITS
 
@@ -90,7 +90,7 @@ def approval(rows, files):
     if files[RUNTIME] != bundle(rows, files):
         raise ValueError("Unreviewed website runtime. Rebuild with --catalog and review the result")
     hashes = {}
-    for path in sorted(expected | {NAV, RUNTIME, PALETTES, "library/extended/workflows.json"}):
+    for path in sorted(expected | SUPPORT | {NAV, RUNTIME, PALETTES, "library/extended/workflows.json"}):
         raw = files[path]
         if path.startswith(SCREEN):
             device = path.rsplit("-", 1)[1].split(".")[0]
@@ -112,7 +112,7 @@ def verify(root, files):
 
 
 def local_files(root, rows, candidate=None):
-    names = required(rows) | {NAV, RUNTIME, PALETTES, "library/extended/workflows.json"}
+    names = required(rows) | SUPPORT | {NAV, RUNTIME, PALETTES, "library/extended/workflows.json"}
     for file in (root / PREFIX).rglob("*"):
         if file.is_symlink() or file.is_file() and file.relative_to(root).as_posix() not in names:
             raise ValueError("Unexpected workflow file " + str(file))

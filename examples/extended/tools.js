@@ -321,70 +321,8 @@
     export:s=>({paragraphs:citations(s).map(i=>({summary:excerpt(s,i),source:sources[i][0],quote:sources[i][1]}))})
   }
 
-  const shops=['南港','板橋','桃園']
-  const goods=['海鹽','茶包','餅乾']
-  const stock=[5,6,4]
-  const orders=Array.from({length:12},(_,i)=>{
-    const index=i*2+1
-    return {id:'T-'+String(index).padStart(3,'0'),shop:shops[(index-1)%3],total:index*120,kind:[0,1,2,1,0,2][i%6],qty:[2,3,2,2,4,2,1,2,3,1,2,1][i]}
-  })
-  const selected=s=>orders.filter((o,i)=>s['pick'+i])
-  const shown=s=>orders.flatMap((o,i)=>s.shop===3||o.shop===shops[s.shop]?[i]:[])
-  const allocate=s=>{
-    const left=stock.slice(),failed=[],pass=[]
-    for(const order of selected(s)){
-      const {kind,qty}=order
-      if(qty>left[kind])failed.push(order)
-      else{pass.push(order);left[kind]-=qty}
-    }
-    return {left,failed,pass}
-  }
-  const stockTable=s=>{
-    const {failed}=allocate(s)
-    return table(['選取訂單','門市','品項','數量','金額','配貨結果'],shown(s).map(i=>{
-      const o=orders[i]
-      return [tick(s,'pick'+i,o.id),o.shop,goods[o.kind],o.qty,money(o.total),!s['pick'+i]?'未分配':failed.includes(o)?pill('存量不足','bad'):pill('可出貨','ok')]
-    }),'各門市待出貨訂單')
-  }
-  const excluded=s=>s.defer.map(i=>orders[i].id).join('、')||'無'
-  const batchDetails=s=>line(selected(s).map(v=>[v.id,v.shop+' · '+goods[v.kind]+' × '+v.qty]))
-  registry.filters={
-    icon:'layers',kicker:'潮汐商行　/　待出貨　·　批次 07',steps:['配貨','出貨批次','履約紀錄'],cta:'核對庫存',commit:'保存批次',
-    enter(s){
-      const rows=[...document.querySelectorAll('tbody tr')].map(row=>Array.from(row.cells,c=>c.textContent.trim()))
-      const active=shops.indexOf(rows[0]?.[1])
-      const query=active>=0 && rows.every(row=>row[1]===shops[active])?active:3
-      if(s.fromShop!==query){s.shop=query;s.fromShop=query}
-    },
-    initial:{shop:3,defer:[],ship:0,...Object.fromEntries(orders.map((_,i)=>['pick'+i,i<4]))},
-    draw(s){
-      const {left,failed,pass}=allocate(s)
-      return `<div class="row stock-filter">${seg(s,'shop',[[3,'所有門市'],...shops.map((v,i)=>[i,v])],'門市')}
-        <div class="row">${action('all-shown','選取本頁')}${action('clear-shown','清除本頁')}</div></div>`+
-        split(`<div class="stock-list">${stockTable(s)}</div>`,panel('配貨後可用量',goods.map((g,i)=>`<div class="stack tight"><div class="row">
-          <b>${g}</b><span>${left[i]} / ${stock[i]}</span></div>${meter(left[i]/stock[i]*100,'chart')}</div>`).join('')+
-          line([['全批已選',selected(s).length+' 筆'],['可出貨',pass.length+' 筆'],['存量不足',failed.length+' 筆'],['已拆出',excluded(s)]])+
-          (s.defer.length?action('restore-held','重新放回例外單'):'')+
-          '<p>依訂單編號逐筆分配。更換門市保留其他門市選取。僅為試算，不會扣庫存。</p>'))
-    },
-    change(s,key){if(key.startsWith('pick'))s.defer=s.defer.filter(i=>'pick'+i!==key)},
-    click(s,cmd){
-      if(cmd==='restore-held'){for(const i of s.defer)s['pick'+i]=true;s.defer=[];return}
-      for(const i of shown(s))s['pick'+i]=cmd==='all-shown'
-      if(cmd==='all-shown')s.defer=s.defer.filter(i=>!shown(s).includes(i))
-    },
-    issue(s){
-      if(!selected(s).length)return ['沒有待處理訂單。','選取第一筆',{pick0:true,shop:3,defer:s.defer.filter(i=>i!==0)}]
-      const {failed}=allocate(s)
-      if(failed.length)return [failed.map(v=>v.id).join('、')+' 的存量不足。','拆出例外，保留可出貨單',v=>{
-        for(const item of failed){const i=orders.indexOf(item);v['pick'+i]=false;v.defer.push(i)}
-      }]
-    },
-    proof:batchDetails,
-    summary:s=>[['本批出貨',selected(s).length+' 筆'],['合計',money(sum(selected(s).map(v=>v.total)))],['另行處理',excluded(s)],['出貨時段',s.ship?'下午':'上午']],
-    review:s=>seg(s,'ship',['上午','下午'],'出貨時段')+line(goods.map((name,i)=>[name+' 剩餘',allocate(s).left[i]+' 件'])),
-    export:s=>({orders:selected(s),exceptions:s.defer.map(i=>orders[i]),remaining:allocate(s).left})
-  }
+  // The order page and the batch workbench share the site's product journal.
+  registry.filters={}
 
   const recruits=[['江岑','產品設計','元件庫','製作第一張設計稿'],['周盈','前端開發','開發環境','建立第一個頁面']]
   const onboarding=s=>['開通帳號','導覽團隊空間','設定'+recruits[s.person][2],recruits[s.person][3],'同儕回顧']
