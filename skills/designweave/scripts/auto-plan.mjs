@@ -170,6 +170,14 @@ export async function prepare(options={}){
     ctx.guidance=settings(options,plan.routes)
     ctx.observed=await observe(ctx,ctx.original,undefined,true)
     ctx.flagship=await adoption(ctx,options,()=>observe(ctx,ctx.original,undefined,true))
+    if(!ctx.flagship&&!ctx.guidance.skipLegacy){
+      const {siteReference}=await import('./product-cases.mjs')
+      const eligible=ctx.observed.filter(row=>{
+        const c=plan.check.cases.find(v=>v.id===row.case)
+        return !c.protect&&!c.protectWidths?.includes(row.size[0])
+      })
+      ctx.product=await siteReference(eligible.map(o=>o.heading[1]),{request:options.request,source:options.source??'user'})
+    }
     ctx.interactions=interactionSummary(ctx.observed)
     const flows=journeys(ctx,ctx.observed)
     Object.assign(plan,{mode:'implement',writable:ctx.tree.editable,data:'synthetic',design:{gap:8},

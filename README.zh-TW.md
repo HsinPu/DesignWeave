@@ -4,11 +4,11 @@
 
 DesignWeave 是給程式助手使用的前端設計 Skill。它能重構既有網站、撰寫離線 HTML 規格書、依現有設計規範建立或修改介面，協助重現操作問題、檢查其他頁面有沒有受到影響，也能只審查、列出證據，或整理專案的 `DESIGN.md`。
 
-**1.102.1** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html) · [配色系統規劃](docs/planning/colors/index.html) · [整站換色規劃](docs/planning/site-colors/index.html) · [逐案結果](docs/planning/site-colors/coverage.html) · [網頁規格書規劃](docs/planning/spec/index.html) · [全自動 Spec 架構](docs/planning/auto-spec/index.html) · [既有網站重構](docs/planning/redesign/index.html) · [設計品質檢查](docs/planning/qa/index.html) · [全自動重構](docs/planning/auto-redesign/index.html) · [旗艦案例指南](docs/planning/flagships/index.html) · [86 站升級規劃](docs/planning/product-cases/index.html)
+**1.103.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html) · [配色系統規劃](docs/planning/colors/index.html) · [整站換色規劃](docs/planning/site-colors/index.html) · [逐案結果](docs/planning/site-colors/coverage.html) · [網頁規格書規劃](docs/planning/spec/index.html) · [全自動 Spec 架構](docs/planning/auto-spec/index.html) · [既有網站重構](docs/planning/redesign/index.html) · [設計品質檢查](docs/planning/qa/index.html) · [全自動重構](docs/planning/auto-redesign/index.html) · [旗艦案例指南](docs/planning/flagships/index.html) · [86 站升級規劃](docs/planning/product-cases/index.html)
 
 **[開啟案例總覽](index.html)** · [直接看 16 份 Spec](gallery/specs/index.html)
 
-下載原始碼或完整解壓 `DesignWeave-1.102.1-gallery.zip`，用瀏覽器開啟最外層的 `index.html`。可離線使用，無需安裝 Skill、執行建置或啟動伺服器。GitHub 檔案頁只顯示原始碼。
+下載原始碼或完整解壓 `DesignWeave-1.103.0-gallery.zip`，用瀏覽器開啟最外層的 `index.html`。可離線使用，無需安裝 Skill、執行建置或啟動伺服器。GitHub 檔案頁只顯示原始碼。
 
 - [跨頁操作驗收](benchmarks/products/README.md)目前涵蓋 86 / 86 站。可從[分批履約](examples/filters/index.html)或[區間剪輯](examples/cutline/index.html)開始。開發期間共用截圖與套件待全站複驗。
 - 搜尋 **86 個網站**、16 份八章規格書及 120 套配色，共 102 個案例。每站只列一次，81 站的操作已併入網站，另五個多任務產品依用途放在同一分類。
@@ -46,6 +46,8 @@ DesignWeave 是給程式助手使用的前端設計 Skill。它能重構既有�
 </details>
 
 > 使用 DesignWeave，參考 Beacon 重構我們的主機清單。缺少取樣時保留已選主機，提供重試，並驗證其他主機的讀值不受影響。
+
+跨頁調整可以說「使用 DesignWeave 比較訂單配貨案例，保留原站唯讀權限，核對兩筆同名明細」。[產品案例查詢](skills/designweave/references/cases.md)涵蓋 86 站。選案後使用目標的資料主鍵，記錄要保留的行為。允許比較不會授權寫入。
 
 [安裝後的 Skill](skills/designweave/references/cases.md) 可離線查詢操作、錯誤復原、設計取捨與驗收要點。在原始碼根目錄執行 `node skills/designweave/scripts/extended-cases.mjs --case beacon` 即可查看文字摘要。瀏覽原作與驗收目標專案需另行實測。[逐案目標](docs/planning/cases/roadmap.html#extended)列出完整 81 案。各站皆以繁體中文和模擬資料示範。
 
@@ -202,7 +204,7 @@ node skills/designweave/scripts/spec.mjs check beacon-spec --plan examples/beaco
 
 配色和網站可以分開挑選。**12 個配色系列各 10 套**，每套都有淺色、深色兩版。圖鑑可切換監控台、登入頁和剪輯台縮圖。**81 個網站**支援整站預覽，涵蓋導覽、內文與操作元件。照片、影片畫面和使用者選定的作品色保留原貌。列印沿用原作樣式。
 
-1. 解開 `DesignWeave-1.102.1-colors.zip`，保留同層檔案與 `sites/`，用瀏覽器開啟 `index.html`。不用安裝 Skill 或啟動伺服器。若使用原始碼，請參考[重建配色圖鑑](#重建配色圖鑑)。
+1. 解開 `DesignWeave-1.103.0-colors.zip`，保留同層檔案與 `sites/`，用瀏覽器開啟 `index.html`。不用安裝 Skill 或啟動伺服器。若使用原始碼，請參考[重建配色圖鑑](#重建配色圖鑑)。
 2. 輸入「海松綠」或 `#1C5144`。精確找不到時可自行選「近似」。選好網站後點卡片，可在原色、淺色和深色間切換。桌面可並排查看原色快照，右側畫面可以操作。
 3. 開啟「色票與匯出」查看各角色、複製 HEX、產生品牌草稿或下載 CSS、JSON、DTCG 顏色檔。若雙鎖無解，畫面會保留前一次有效配色並停用下載。
 4. 也可以從預覽包的「網站風格」進入，點網站下方的「選配色」。原作獨立保留。全部使用虛構示範資料，不要輸入真實密碼或客戶資料。
@@ -213,7 +215,7 @@ node skills/designweave/scripts/spec.mjs check beacon-spec --plan examples/beaco
 
 [開啟風格圖鑑](examples/index.html) · [比較操作狀態](#瀏覽和安裝完整案例包) · [開發與驗證](#開發與驗證)
 
-[案例總覽](index.html?view=site)收錄 86 站。下表列出其中 10 個系列的 81 站，共有 382 個既有檢視與 81 條站內操作。只需這批網站時，可將 `DesignWeave-1.102.1-sites.zip` 完整解壓後開啟 `index.html`，功能相同。GitHub 檔案頁可直接看下方截圖。
+[案例總覽](index.html?view=site)收錄 86 站。下表列出其中 10 個系列的 81 站，共有 382 個既有檢視與 81 條站內操作。只需這批網站時，可將 `DesignWeave-1.103.0-sites.zip` 完整解壓後開啟 `index.html`，功能相同。GitHub 檔案頁可直接看下方截圖。
 
 | [伺服器監控 · Beacon](examples/beacon/index.html) | [登入頁面 · Cove](examples/cove/index.html) |
 | --- | --- |
@@ -394,7 +396,7 @@ Cuecast 用四張定格圖排練導播，按 `1` 到 `4` 預選，再點「CUT�
 
 ## 快速開始
 
-只想使用 Skill 時，解壓縮 `DesignWeave-1.102.1-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
+只想使用 Skill 時，解壓縮 `DesignWeave-1.103.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
 
 重新載入宿主或開新對話後，選用下方範例。專案有多個網站時，可在全自動重構原句最後加空格和相對子目錄，例如 `./frontend`。文字指令不需要 npm，實際操作能力依宿主工具和權限而定。
 
@@ -412,7 +414,7 @@ Cuecast 用四張定格圖排練導播，按 `1` 到 `4` 預選，再點「CUT�
 
 ## 用原始碼包管理安裝
 
-若需要升級和回退，選用 `DesignWeave-1.102.1-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
+若需要升級和回退，選用 `DesignWeave-1.103.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
 
 ```sh
 node tools/install.mjs install "../my-project"
@@ -464,19 +466,19 @@ node skills/designweave/scripts/cases.mjs "手機版陶藝工作坊報名，按�
 
 **圖片案例的查詢範例**　可試 `node skills/designweave/scripts/cases.mjs "手機旅宿查詢空房，客滿改查日期"`、`"氣泡飲商品頁切換規格，加入購物袋"` 或 `"音樂播放器切換曲目，調整播放進度"`。也能查「餐廳訂位剩餘座位」、「步道篩選與裝備清單」、「建築作品集篩選作品、洽談專案」或「書店搜尋書名與收藏頁碼」。純看風格時，直接開[圖鑑](examples/index.html)。
 
-**本版檢索**　用案例庫 1.7.1 重跑[固定題組](benchmarks/README.md)，第一名命中 23/24，前三名命中 24/24，正確略過 12/12。混合語言的陶藝課題目會先找到新加入的土曜日，原標註中的展覽和購物車排在後面。
+**本版檢索**　用案例庫 1.8.2 重跑[固定題組](benchmarks/README.md)，第一名命中 23/24，前三名命中 24/24，正確略過 12/12。混合語言的陶藝課題目會先找到新加入的土曜日，原標註中的展覽和購物車排在後面。
 
 **採用範圍**　目錄 1.1.0 的[本機比較](docs/planning/cases/roadmap.html#results)中，原流程、只讀摘要、完整案例分別通過 20、21、20 次，各組 24 次。未達預設啟用門檻。這是固定元件與單一模型的結果。使用者可按需啟用案例，原有設計、建議、修復和審查流程不依賴圖庫。
 
 ### 瀏覽和安裝完整案例包
 
-完整解壓 `DesignWeave-cases-1.7.1.zip` 後開啟 `index.html`。包含相同的 81 站、391 個狀態說明與 782 張核准截圖。可以篩選、比較兩到三個網站、檢視雙尺寸狀態和程式片段，再依「重現方式」操作。停用 JavaScript 仍可閱讀詳頁和圖片。
+完整解壓 `DesignWeave-cases-1.8.2.zip` 後開啟 `index.html`。包含相同的 81 站、391 個狀態說明與 782 張核准截圖。可以篩選、比較兩到三個網站、檢視雙尺寸狀態和程式片段，再依「重現方式」操作。停用 JavaScript 仍可閱讀詳頁和圖片。
 
 要讓助手讀取完整案例，從**可信任且配對的原始碼包**執行下列命令。案例包工具使用 Python 3.10 以上標準函式庫。將範例路徑換成現有專案及 ZIP 位置。
 
 ```sh
-python tools/cases.py preview "../my-project" "dist/DesignWeave-cases-1.7.1.zip"
-python tools/cases.py install "../my-project" "dist/DesignWeave-cases-1.7.1.zip"
+python tools/cases.py preview "../my-project" "dist/DesignWeave-cases-1.8.2.zip"
+python tools/cases.py install "../my-project" "dist/DesignWeave-cases-1.8.2.zip"
 python tools/cases.py status "../my-project"
 node skills/designweave/scripts/cases.mjs --project "../my-project" --state filters/retry "手機訂單篩選與重試"
 ```
@@ -621,7 +623,7 @@ python tools/release.py --verify
 
 `dist/` 會產生 Skill、輕量網站集、原始碼三個 ZIP 及 `SHA256SUMS.txt`。用同一份來源重建後可直接比較兩份校驗檔。Windows 亦可用 `Get-FileHash -Algorithm SHA256 -Path .\dist\*.zip` 檢查。
 
-`build:extended` 是相容指令，產生同一份 `DesignWeave-1.102.1-gallery.zip`。舊的任務網址會導向對應網站的站內操作。
+`build:extended` 是相容指令，產生同一份 `DesignWeave-1.103.0-gallery.zip`。舊的任務網址會導向對應網站的站內操作。
 
 ```sh
 npm run check:extended
@@ -643,11 +645,11 @@ npm run check:flagship-delivery
 npm run test:flagship-rebuild
 ```
 
-將 `dist/DesignWeave-1.102.1-flagships.zip` 解壓到新目錄，例如 `demo/`。`library/flagships/` 是完整圖鑑保留的路徑。向可信來源查對 `.zip.sha256`。從原始碼根目錄執行 `node skills/designweave/scripts/flagships.mjs --verify-gallery "../flagships"`，把最後一項換成實際解出的目錄，通過後開啟 `flagships/index.html`。搬移時保留整個資料夾。即使退版也不要再用已撤回的包。若要重跑窄版、桌機和焦點遮擋檢查，執行 `npm run test:flagship-focus -- "../flagships"`。[交付檢查](benchmarks/flagships/README.md)核對既有證據，若在該指令後加 `-- --require-publication`，便要求對本版以新封存的試題完成獨立驗收，目前會以狀態碼 2 擋下。
+將 `dist/DesignWeave-1.103.0-flagships.zip` 解壓到新目錄，例如 `demo/`。`library/flagships/` 是完整圖鑑保留的路徑。向可信來源查對 `.zip.sha256`。從原始碼根目錄執行 `node skills/designweave/scripts/flagships.mjs --verify-gallery "../flagships"`，把最後一項換成實際解出的目錄，通過後開啟 `flagships/index.html`。搬移時保留整個資料夾。即使退版也不要再用已撤回的包。若要重跑窄版、桌機和焦點遮擋檢查，執行 `npm run test:flagship-focus -- "../flagships"`。[交付檢查](benchmarks/flagships/README.md)核對既有證據，若在該指令後加 `-- --require-publication`，便要求對本版以新封存的試題完成獨立驗收，目前會以狀態碼 2 擋下。
 
-另可用 `npm run build:specs` 和 `npm run check:specs` 產生並核對 `dist/DesignWeave-1.102.1-specs.zip` 與獨立的 `.zip.sha256`。打包使用 Node.js、Python 與已檢查的 32 張預覽。完整解壓後，直接開啟 `index.html` 即可閱讀，不需伺服器、瀏覽器驅動程式或安裝 Skill。
+另可用 `npm run build:specs` 和 `npm run check:specs` 產生並核對 `dist/DesignWeave-1.103.0-specs.zip` 與獨立的 `.zip.sha256`。打包使用 Node.js、Python 與已檢查的 32 張預覽。完整解壓後，直接開啟 `index.html` 即可閱讀，不需伺服器、瀏覽器驅動程式或安裝 Skill。
 
-另選配色圖鑑時，先準備[配色相依套件](#重建配色圖鑑)和前述三個 ZIP，再執行以下命令。配色 ZIP 使用獨立的 `DesignWeave-1.102.1-colors.sha256`，內含的 `verification.json` 列出已驗證的操作範圍與原生模式限制。
+另選配色圖鑑時，先準備[配色相依套件](#重建配色圖鑑)和前述三個 ZIP，再執行以下命令。配色 ZIP 使用獨立的 `DesignWeave-1.103.0-colors.sha256`，內含的 `verification.json` 列出已驗證的操作範圍與原生模式限制。
 
 ```sh
 npm run build:color-preview
@@ -657,14 +659,14 @@ npm run test:color-package
 
 用已核對校驗檔並解壓的原始碼測試升級。執行 `npm run test:color-upgrade -- "../DesignWeave-1.18.0"` 檢查第一版證據的升級，另以 `npm run test:color-upgrade -- "../DesignWeave-1.10.0"` 從未加入配色的版本開始。兩條路徑都在隔離專案中檢查資源缺漏、損毀、回復與移除。
 
-完整案例包另外建置，校驗檔為 `DesignWeave-cases-1.7.1.sha256`。從已有的核准截圖目錄重建，或用可信案例包解開後含 `previews/` 的目錄代替 `.artifacts/review-01`。不同環境重新截圖可能無法符合既有核准值。
+完整案例包另外建置，校驗檔為 `DesignWeave-cases-1.8.2.sha256`。從已有的核准截圖目錄重建，或用可信案例包解開後含 `previews/` 的目錄代替 `.artifacts/review-01`。不同環境重新截圖可能無法符合既有核准值。
 
 ```sh
 python tools/build_cases.py build .artifacts/review-01
 python tools/build_cases.py verify .artifacts/review-01
 npm run test:packs
-npm run test:gallery -- dist/DesignWeave-cases-1.7.1
-npm run test:bundle -- dist/DesignWeave-cases-1.7.1.zip
+npm run test:gallery -- dist/DesignWeave-cases-1.8.2
+npm run test:bundle -- dist/DesignWeave-cases-1.8.2.zip
 ```
 
 ## 閱讀文件

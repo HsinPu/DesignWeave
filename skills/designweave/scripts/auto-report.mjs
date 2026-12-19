@@ -132,7 +132,7 @@ ${compare?'<section><h2>同一頁面，改版前後</h2>'+compare+'</section>':'
 <section><h2>驗收範圍</h2><div class="detail">
 <p>頁面　${list(ctx.plan.routes)}</p><p>視窗　${list(ctx.plan.check.sizes.map(a=>a.join(' × ')))}</p>
 <p>操作　${list(ctx.contract.flows.map(f=>f.when))}</p>
-<p>參考案例　${list(ctx.style?.references.map(a=>a.caseId+' / '+a.state)||[])}　　配色　${esc(ctx.style?.palette?.id||'依原站規範')}</p>
+<p>參考案例　${list(ctx.style?.references.map(a=>a.caseId+' / '+a.state+' · '+a.reason)||[])}　　配色　${esc(ctx.style?.palette?.id||'依原站規範')}</p>
 <p>補充操作　${outcome.verified?.interactions?outcome.verified.interactions.actions+' 次按鈕操作、'+outcome.verified.interactions.links+' 次站內導覽。各尺寸獨立重開頁面並核對結果。':'尚未複驗'}</p>
 <p>保護範圍　${list(ctx.plan.check.cases.filter(c=>c.protect||c.protectWidths).map(c=>c.path+(c.protectWidths?' · '+c.protectWidths.join(' / ')+' px':'')))}</p>
 <p>預留畫面　${cost.screens} / ${state.limits.screens}，包含還原額度。</p>

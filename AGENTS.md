@@ -75,6 +75,8 @@
 
 ## 整合網站
 
+- 86 站的方法維護在 `library/products/relationships.json`。先用 `python tools/product_index.py --write` 產生供審查的文字索引，核對來源、版號與欄位後才更新 `scripts/product-cases.mjs` 的簽章。日常只執行 `npm run check:products`。查詢輸入、對照答案與獨立試用材料不可置入 Skill。
+
 - 在 `library/products/sites/<id>.js` 延伸對應的案例，列入 `tools/site_runtime.py`。用 `python -B -X utf8 tools/extended.py --catalog` 重新編譯，勿手改 `examples/site.js`。共用依賴變更影響 81 站，批次測試通過不代表舊的截圖或封裝核准仍有效。
 
 - 產品案例沿用網站 ID。保留 `benchmarks/products/baseline.json` 的 1.95.0 實測與逐站目標，以 `node --test tests/products-baseline.test.mjs` 核對。後續截圖、計時與旅程測試分開產生，不得覆寫先前證據。

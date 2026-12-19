@@ -1,6 +1,6 @@
 {
   "name": "designweave",
-  "version": "1.102.1",
+  "version": "1.103.0",
   "private": true,
   "type": "module",
   "description": "Frontend design skill and reproducible browser checks",
@@ -9,6 +9,10 @@
   },
   "scripts": {
     "test": "node --test --test-concurrency=6 tests/*.test.mjs",
+    "check:products": "python -B -X utf8 tools/product_index.py",
+    "test:product-selection": "node --test tests/products-skill.test.mjs",
+    "bench:product-selection": "node benchmarks/products/selection.mjs",
+    "bench:product-transfer": "node benchmarks/products/transfer.mjs",
     "gallery:refresh": "python -B -X utf8 tools/collection.py --refresh",
     "build:gallery": "python -B -X utf8 tools/collection.py",
     "check:gallery": "python -B -X utf8 tools/collection.py --verify",
