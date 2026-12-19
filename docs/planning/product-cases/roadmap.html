@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P0 至 P9 開發與驗收 · DesignWeave 真實產品案例規劃</title>
+<meta name="description" content="從可重現的缺口開始，先讓六站走完整個流程，再分批覆蓋另外 80 站。最後驗證 Skill 是否能用對做法，以及各個離線包能否重建。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="products.css">
+</head>
+<body class="products product-roadmap" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="真實產品案例規劃"><a href="index.html"><span>01</span>升級目標</a>
+<a href="architecture.html"><span>02</span>資料與選案</a>
+<a href="sites.html"><span>03</span>逐站清單</a>
+<a href="roadmap.html" aria-current="page"><span>04</span>開發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#batches">六批網站怎麼分</a>
+<a href="#stages">各階段交付與停止條件</a>
+<a href="#accept">每站都要通過的檢查</a>
+<a href="#skill">如何驗證 Skill 真正用到</a>
+<a href="#release">發布與復原</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header>
+<div class="meta"><span>04 / 04　PRODUCT CASES</span><time datetime="2026-12-19">2026.12.19</time></div>
+<h1>P0 至 P9 開發與驗收</h1>
+<p class="intro">從可重現的缺口開始，先讓六站走完整個流程，再分批覆蓋另外 80 站。最後驗證 Skill 是否能用對做法，以及各個離線包能否重建。</p>
+<div class="status"><b>P0–P9 · 規劃中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a><a href="../auto-spec/index.html">全自動 Spec 規劃</a></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#batches">六批網站怎麼分</a>
+<a href="#stages">各階段交付與停止條件</a>
+<a href="#accept">每站都要通過的檢查</a>
+<a href="#skill">如何驗證 Skill 真正用到</a>
+<a href="#release">發布與復原</a></nav></details>
+
+<section id="batches">
+<h2><span>04.1</span>六批網站怎麼分</h2>
+<div class="batch-grid"><a href="#p2"><span>P2　六站先導</span><strong>6 站</strong><small>目標累計 6 / 86</small></a>
+<a href="#p3"><span>P3　監控與作業</span><strong>21 站</strong><small>目標累計 27 / 86</small></a>
+<a href="#p4"><span>P4　登入與 SaaS</span><strong>13 站</strong><small>目標累計 40 / 86</small></a>
+<a href="#p5"><span>P5　企業與生活</span><strong>16 站</strong><small>目標累計 56 / 86</small></a>
+<a href="#p6"><span>P6　影像與插畫</span><strong>17 站</strong><small>目標累計 73 / 86</small></a>
+<a href="#p7"><span>P7　影音與多任務</span><strong>13 站</strong><small>目標累計 86 / 86</small></a></div>
+<p>以上數量是分派目標。P0 和 P1 做基線與共用準備，P2–P7 逐站交付，P8 和 P9 負責整體驗證。沒有重複的站，也不建立第二個網站版本。可從<a href="sites.html">11 個系列</a>反查各站。</p>
+<div class="note"><b>目前只完成規劃，尚未啟動 P0</b><p>每一階段至少一次英文 Git 提交，批次可按系列拆成可驗收的小批。完成後附本版來源、操作結果、未驗項目與下一階段依賴。只做本機提交，推送需另有指示。</p></div>
+</section>
+<section id="stages">
+<h2><span>04.2</span>各階段交付與停止條件</h2>
+<div class="stage-jumps"><a href="#p0">P0</a><a href="#p1">P1</a><a href="#p2">P2</a><a href="#p3">P3</a><a href="#p4">P4</a><a href="#p5">P5</a><a href="#p6">P6</a><a href="#p7">P7</a><a href="#p8">P8</a><a href="#p9">P9</a></div>
+<div class="milestones"><article class="milestone" id="p0" data-phase="P0" data-count="0">
+<div class="stage-title"><h3><a href="#p0">P0</a>　凍結現況</h3><span>全站準備 · 不計完成數</span></div>
+<p>確認案例來源、版本、舊入口、允許的資料保存方式和操作基準。先重現已發現的資料落差。</p>
+<dl><dt>交付</dt><dd>86 個 ID、11 個系列、81 項站內任務、五站 25 條流程都有來源與起點。每站附一條主要旅程、失敗情境和受保護行為。</dd><dt>放行條件</dt><dd>保存兩尺寸操作前後的畫面與資料。若分母或現象已變，說明差異後重新取樣，舊盤點保留。</dd></dl>
+
+</article>
+<article class="milestone" id="p1" data-phase="P1" data-count="0">
+<div class="stage-title"><h3><a href="#p1">P1</a>　定義共用資料規則</h3><span>全站準備 · 不計完成數</span></div>
+<p>以訂單行和剪輯幀試做資料接點。列出選取、草稿、確認、復原、重開與輸出的擁有者。</p>
+<dl><dt>交付</dt><dd>交付資料形狀、資料產生方式、狀態轉移表、例外及回查清單。加入可讓舊版失敗的跨頁檢查，先跑對照再接入。</dd><dt>放行條件</dt><dd>同 ID 不同品項、相同檔名不同內容、重複確認和錯角色都被抓出。共用檔變動須先列出受影響範圍。</dd></dl>
+
+</article>
+<article class="milestone" id="p2" data-phase="P2" data-count="6">
+<div class="stage-title"><h3><a href="#p2">P2</a>　六站先導</h3><span>本批 6 站 · 累計目標 6 站</span></div>
+<p>處理訂單、剪輯、退貨、供豆、選型和信箱復原。原本的正常與錯誤流程一起保留。</p>
+<dl><dt>交付</dt><dd>逐項核對首頁到操作再回到結果的資料，提交桌機與手機前後證據。先驗證 P1 能同時容納內容站與工具站。</dd><dt>放行條件</dt><dd>六項先導情境均通過，對應的錯誤版本均會失敗。共用資料用法或準確性未釐清時，先修先導再擴大。</dd></dl>
+<div class="case-links"><a href="sites.html#case-filters">潮汐商行</a><a href="sites.html#case-cutline">Cutline</a><a href="sites.html#case-counter">麥角</a><a href="sites.html#case-roastery">Ember &amp; Co.</a><a href="sites.html#case-lenslab">Lenslab</a><a href="sites.html#case-daypost">Daypost</a></div>
+</article>
+<article class="milestone" id="p3" data-phase="P3" data-count="21">
+<div class="stage-title"><h3><a href="#p3">P3</a>　監控、後台與工作介面</h3><span>本批 21 站 · 累計目標 27 站</span></div>
+<p>先 5 站監控，再 8 站後台和 8 站工作介面。追到指定物件，避免誤改同名項目或篩選外的資料。</p>
+<dl><dt>交付</dt><dd>補有層次的清單與明細、歷史、部分失敗、授權及可撤回的操作。介面同時支援密集桌面與小螢幕定位。</dd><dt>放行條件</dt><dd>同額異物、缺樣、跨頁選取、被鎖定的工作與批次重試都有對照。舊報表與未選項保持可追查。</dd></dl>
+<div class="case-links"><a href="sites.html#case-beacon">Beacon</a><a href="sites.html#case-hostline">Hostline</a><a href="sites.html#case-rackbay">RACKBAY</a><a href="sites.html#case-meshview">Meshview</a><a href="sites.html#case-greenbar">greenbar</a><a href="sites.html#case-claims">簽閱</a><a href="sites.html#case-dispatch">街配</a><a href="sites.html#case-shiftbook">Shiftbook</a><a href="sites.html#case-remit">Remit</a><a href="sites.html#case-stockroom">Stockroom</a><a href="sites.html#case-daymark">Daymark</a><a href="sites.html#case-gatehouse">Gatehouse</a><a href="sites.html#case-pulsegrid">Pulsegrid</a><a href="sites.html#case-noteboard">Sticky</a><a href="sites.html#case-diffdesk">Diffdesk</a><a href="sites.html#case-habitbox">Mellow</a><a href="sites.html#case-cartograph">Pathways</a><a href="sites.html#case-inbox">Letterly</a><a href="sites.html#case-file-desk">分格</a><a href="sites.html#case-assistant">流光筆記</a><a href="sites.html#case-team-setup">輕舟</a></div>
+</article>
+<article class="milestone" id="p4" data-phase="P4" data-count="13">
+<div class="stage-title"><h3><a href="#p4">P4</a>　登入與 SaaS</h3><span>本批 13 站 · 累計目標 40 站</span></div>
+<p>4 站登入保留精簡表單，9 站 SaaS 從產品導覽連到真實可操作的工作區與結果。</p>
+<dl><dt>交付</dt><dd>補裝置及身分切換、有效期、使用限制、跨期資料、版本和協作歷程。</dd><dt>放行條件</dt><dd>錯身分無法看到資料，舊碼或舊連結不能沿用。重開歷史版本不借用新資料解釋舊結果。</dd></dl>
+<div class="case-links"><a href="sites.html#case-cove">Cove</a><a href="sites.html#case-keyring">Keyring</a><a href="sites.html#case-portal">Portico</a><a href="sites.html#case-hearth">Hearth</a><a href="sites.html#case-dealroom">Dealroom</a><a href="sites.html#case-slotty">Slotty</a><a href="sites.html#case-ledgerly">Ledgerly 訂閱營收</a><a href="sites.html#case-polyglot">Babelly</a><a href="sites.html#case-flowkit">Flowkit</a><a href="sites.html#case-relay">Relay</a><a href="sites.html#case-signal">Signal</a><a href="sites.html#case-sunday">Sunday</a><a href="sites.html#case-foldform">Foldform</a></div>
+</article>
+<article class="milestone" id="p5" data-phase="P5" data-count="16">
+<div class="stage-title"><h3><a href="#p5">P5</a>　企業與生活風格</h3><span>本批 16 站 · 累計目標 56 站</span></div>
+<p>7 站企業、9 站生活風格。先做選擇依據與內容素材，再串行程、索樣、詢價或預約。</p>
+<dl><dt>交付</dt><dd>交付可比較的選項、圖說或案例、限制條件、聯絡或確認摘要與變更方法。</dd><dt>放行條件</dt><dd>讀者可指出選擇理由和不合適的替代方案。回查時單位、型號、費用及時間不能改成預設值。</dd></dl>
+<div class="case-links"><a href="sites.html#case-strataworks">STRATA</a><a href="sites.html#case-loopmill">loopmill</a><a href="sites.html#case-arcspan">ARC / SPAN</a><a href="sites.html#case-aerfield">Aerfield</a><a href="sites.html#case-hushform">Hushform</a><a href="sites.html#case-portlane">Portlane</a><a href="sites.html#case-margin">Margin</a><a href="sites.html#case-tea-day">日茶所</a><a href="sites.html#case-stillwood">stillwood</a><a href="sites.html#case-clayroom">土曜日</a><a href="sites.html#case-pedal">PEDAL</a><a href="sites.html#case-sonata">Sonata</a><a href="sites.html#case-tavola">Tavola</a><a href="sites.html#case-wild-coast">野岸</a><a href="sites.html#case-forma">FORMA</a><a href="sites.html#case-paper-isle">紙上島</a></div>
+</article>
+<article class="milestone" id="p6" data-phase="P6" data-count="17">
+<div class="stage-title"><h3><a href="#p6">P6</a>　影像、插畫與海報</h3><span>本批 17 站 · 累計目標 73 站</span></div>
+<p>8 站影像及 9 站插畫。把主視覺接到可完成的體驗，每站保留自己的構圖和操作節奏。</p>
+<dl><dt>交付</dt><dd>交付不同情境的視覺素材、可用時段或商品狀態、有效成果及更改方式。</dd><dt>放行條件</dt><dd>不能只靠圖片說明關鍵條件。退換、額滿、缺件或改期後，票券、作品或明細必須同步。</dd></dl>
+<div class="case-links"><a href="sites.html#case-brine">brine</a><a href="sites.html#case-aurora">Nótt</a><a href="sites.html#case-parfum">Miette</a><a href="sites.html#case-drift">DRIFT</a><a href="sites.html#case-orbital">Orbital</a><a href="sites.html#case-mist-lodge">霧棲山居</a><a href="sites.html#case-sunzip">SUNZIP</a><a href="sites.html#case-night-wave">Nightwave</a><a href="sites.html#case-kite">風來啦</a><a href="sites.html#case-parade">小港漫遊</a><a href="sites.html#case-soundcheck">音檢中</a><a href="sites.html#case-sprout">種子會</a><a href="sites.html#case-moonmail">Moonmail</a><a href="sites.html#case-exhibition">海岸美術館</a><a href="sites.html#case-folio">島的側影</a><a href="sites.html#case-studio">小暑花房</a><a href="sites.html#case-market-cart">日常土器</a></div>
+</article>
+<article class="milestone" id="p7" data-phase="P7" data-count="13">
+<div class="stage-title"><h3><a href="#p7">P7</a>　影音與多任務產品</h3><span>本批 13 站 · 累計目標 86 站</span></div>
+<p>8 站影音再加 5 個多任務產品。後者各自串起至少兩條原流程，所有舊入口都保留。</p>
+<dl><dt>交付</dt><dd>新增版本間比較、中斷後續作與成品回讀，跨任務檢查角色、素材、樣本與請求歸屬。</dd><dt>放行條件</dt><dd>既有 25 條流程逐一回歸。五站各跑一條跨流程接續，錯版或遲到事件不能改寫當前成果。</dd></dl>
+<div class="case-links"><a href="sites.html#case-chroma">Chroma</a><a href="sites.html#case-subtext">Subtext</a><a href="sites.html#case-aircut">Aircut</a><a href="sites.html#case-lumos">LUMOS</a><a href="sites.html#case-renderbay">Renderbay</a><a href="sites.html#case-cuecast">Cuecast</a><a href="sites.html#case-takebook">Takebook</a><a href="sites.html#case-mixroom">Mixroom</a><a href="sites.html#case-ops">Northgrid</a><a href="sites.html#case-admin">Ledgerly 費用審核</a><a href="sites.html#case-work">Orbitlane</a><a href="sites.html#case-cut">Takeframe</a><a href="sites.html#case-ai">Modelbay</a></div>
+</article>
+<article class="milestone" id="p8" data-phase="P8" data-count="0">
+<div class="stage-title"><h3><a href="#p8">P8</a>　驗證 Skill 的選案與採用</h3><span>全站驗證 · 不重複計數</span></div>
+<p>把通過的做法接回現有索引，核對單站與複合任務，讓新建、重構、審查和規格書延續原本的權限。</p>
+<dl><dt>交付</dt><dd>在隔離安裝中跑 86 組可採與 86 組應排除的情境、25 條具名流程和獨立試用。逐項對照目標站修改與驗收。</dd><dt>放行條件</dt><dd>查不到、資料損壞、無權限和限制衝突時能停止或安全退回。工具重播與助手實作分報，缺少獨立證據不宣稱成效。</dd></dl>
+
+</article>
+<article class="milestone" id="p9" data-phase="P9" data-count="0">
+<div class="stage-title"><h3><a href="#p9">P9</a>　完整回歸與交付</h3><span>全站驗證 · 不重複計數</span></div>
+<p>重新編目、審圖片和證據，兩版 README 同步，核對圖庫、Skill、網站集與完整案例包。</p>
+<dl><dt>交付</dt><dd>交付 86 個 ID 的驗收表、版本清單、可重建包、已知限制及回復演練。保留 16 份 Spec、120 套配色和既有入口。</dd><dt>放行條件</dt><dd>當版必要驗收無缺測、未解錯誤或資料外洩。由乾淨副本核對各包來源、離線操作與舊入口，復原後再查。</dd></dl>
+
+</article></div>
+</section>
+<section id="accept">
+<h2><span>04.3</span>每站都要通過的檢查</h2>
+<table><caption>每站驗收都保留可重現的輸入、正常結果、反例與實際讀回值。</caption>
+<thead><tr><th scope="col">檢查項目</th><th scope="col">通過條件</th><th scope="col">怎麼防止誤判</th></tr></thead>
+<tbody>
+<tr><th scope="row">內容與品牌</th><td data-label="通過條件">找到具體使用者、任務、能用的決策依據、限制和下一步。保留原品牌、不同版型、正確單位和有來源的素材。</td><td data-label="怎麼防止誤判">請另一位讀者從網站指出「為何選它、何時不能用、結果在哪裡」。頁數、字數與佔滿畫面都不能單獨過關。</td></tr>
+<tr><th scope="row">完整旅程</th><td data-label="通過條件">每站走主流程、例外後恢復、取消或返回三種路徑，最少各跑桌機 1440 × 900、手機 390 × 844。</td><td data-label="怎麼防止誤判">另選非預設第二筆。回到明細、歷史、票券或檔案比對。試算不動正式資料，確認不重複，未選對象保持原值。</td></tr>
+<tr><th scope="row">跨頁與逆向驗證</th><td data-label="通過條件">以站 ID、情境、實體 ID、版本對同一筆。按領域增加來源、品項、單位、角色或時間窗的核對。</td><td data-label="怎麼防止誤判">每站至少一個會錯的對照，放在臨時副本。正例必須成功，反例必須在指定檢查失敗，不能因找不到按鈕就算抓錯。</td></tr>
+<tr><th scope="row">介面與可及性</th><td data-label="通過條件">覆核 320、390、768、1024、1440 px 的排版、文字可讀性、按鈕距離、遮擋和焦點。動作可用鍵盤，表單有名稱、錯誤與修正方向。</td><td data-label="怎麼防止誤判">抽出最長名稱、空清單與錯誤狀態。用真實點擊與鍵盤試回程，拖拉有按鍵替代。橫向表格和時間軸須在區內操作，不撐開整頁。</td></tr>
+<tr><th scope="row">配色與裝置</th><td data-label="通過條件">保留原色和所有已支援的配色、模式、還原與列印。換色前先填值或選取對象，檢查過程和結果。</td><td data-label="怎麼防止誤判">81 站與五個產品分開記錄實際支援範圍，保留既有原生限制。矩陣依新增畫面重算，不沿用舊分母或把代表色推論為全量。</td></tr>
+<tr><th scope="row">生命週期與離線</th><td data-label="通過條件">直接開網址、返回、重新整理、停用儲存、無網路及重複提交都按各站已註明的規則處理。</td><td data-label="怎麼防止誤判">練習憑據不能寫進網址、紀錄或輸出。沒有外部請求，禁止接真金流或操作正式設備。匯出需解析內容、種類與實際長度。</td></tr>
+<tr><th scope="row">容量與速度</th><td data-label="通過條件">P0 固定環境記錄首次可操作時間、長清單切換和包大小，在 P1 訂出上限並保留理由。相同裝置和資料各測五次，記中位數與最大值。</td><td data-label="怎麼防止誤判">保留原有大小上限。超限先查素材、重複資料或渲染成本，無法說明的退化停止交付。量測不可混用另一部機器的數字。</td></tr>
+</tbody></table>
+<p><b>規劃下限為 516 次新旅程檢查</b>，即 86 站 × 3 條路徑 × 2 個尺寸。另有每站至少一個刻意錯誤的對照。既有 420 次重播是 1.95.0 的歷史觀察，兩者有重疊，不能直接相加或當作本版已通過。</p>
+<div class="note"><b>逐站驗收表的最低欄位</b><p>網站和版本、情境、角色、裝置、路由、起始資料、每步選擇、預期和實際、反例失敗點、受保護項目、截圖或輸出、審閱者及日期。必要項缺測不得放行，不適用須附理由。</p></div>
+</section>
+<section id="skill">
+<h2><span>04.4</span>如何驗證 Skill 真正用到</h2>
+<table><caption>以下是新驗收設計，未執行。測試輸入、評分答案和來源分開管理。</caption>
+<thead><tr><th scope="col">層次</th><th scope="col">樣本與通過方式</th><th scope="col">要留下的證據</th></tr></thead>
+<tbody>
+<tr><th scope="row">查詢工具</th><td data-label="樣本與通過方式">每站一個自然語言正例和一個只改必要條件的排除例。正例要找得到可用關係，反例不可推薦被禁止的行為。另逐條核對 25 個任務代號。</td><td data-label="要留下的證據">可接受站或做法的集合先定義。分別報告命中、漏選、誤選、未涵蓋與查詢大小。兩個 Ledgerly 用任務與 ID 區分。</td></tr>
+<tr><th scope="row">套用證據</th><td data-label="樣本與通過方式">每站能從一條做法查到目標角色、元件或內容欄位、原站限制和測試。另查同站出現兩次、版本失效和禁用項衝突。</td><td data-label="要留下的證據">在隔離專案執行原版、候選、反例。未採用時保留原因。不允許把示例資料、既有答案或測試輸入寫進目標站。</td></tr>
+<tr><th scope="row">獨立使用</th><td data-label="樣本與通過方式">11 個系列各準備一個未見任務與一個應保留原設計的情境，至少 22 題。凍結後以相同環境比較原版和升級版，每次使用全新工作區。</td><td data-label="要留下的證據">分開記首次選案、實作、任務完成、誤改和人工閱讀結果。必要任務失敗回到對應批次。沒有實際助手或樣本不足時列未驗，不宣稱提升。</td></tr>
+</tbody></table>
+<p>首選依據與回退流程見<a href="architecture.html#selection">採用方式</a>。若同時改選案規則和案例內容，增加只換其中一項的對照。已用來修正的題目轉為回歸題，再用新的未見情境驗證。</p>
+</section>
+<section id="release">
+<h2><span>04.5</span>發布與復原</h2>
+<ol class="steps"><li><h3>先核對變更範圍</h3><p>純規劃不升版。實作階段按實際相容性更新 SemVer、受影響站及案例版本。先審變更，再重新編目、核准截圖和鎖定摘要。若共用腳本改變，重驗全部依賴者，不以批次號縮小影響範圍。</p></li>
+<li><h3>重建與回歸分開</h3><p>在新目錄先產候選，核對來源與截圖後才更新核准資料。驗證命令只讀既有證據。更動共用檔須重跑原作、站內任務、配色及圖鑑相容性。舊版成績、故障樣本與未命中紀錄另存。</p></li>
+<li><h3>由乾淨副本驗收</h3><p>同步中英文 README、版本與變更紀錄，查授權和相對連結，再按已審核的 Git 清單重建來源包。實際安裝精簡 Skill，解壓網站集與總覽，從首頁、深層連結及舊網址都要能回到同一站。</p></li>
+<li><h3>出錯時退回整批相依版本</h3><p>凍結失敗候選和錯誤紀錄。從上一個通過的版本另建副本，成套還原來源、資料形狀、縮圖、索引和核准清單。驗證舊版可用且無資料遺失後再替換有問題的本機包。若無法回讀資料就保留原件並停止。</p></li></ol>
+<table><caption>可沿用的現行檢查入口。新增的語意對照和獨立試用仍需另外實作。</caption>
+<thead><tr><th scope="col">範圍</th><th scope="col">現有命令或文件</th><th scope="col">完成時另查</th></tr></thead>
+<tbody>
+<tr><th scope="row">本機文件</th><td data-label="現有命令或文件"><code>node --test tests/guide.test.mjs</code></td><td data-label="完成時另查">確認 86 站清單、批次、連結和示意。僅證明規劃可讀。</td></tr>
+<tr><th scope="row">原作與任務</th><td data-label="現有命令或文件"><code>npm run test:extended</code>、<code>node --test tests/flagship-*.test.mjs</code></td><td data-label="完成時另查">保留原有測點，另按實際清單從網站帶值進入任務，檢查跨頁、重試與匯出。</td></tr>
+<tr><th scope="row">圖庫與配色</th><td data-label="現有命令或文件"><code>npm run check:catalog</code>、<code>npm run check:gallery</code>、<code>npm run check:site-release</code></td><td data-label="完成時另查">先依<a href="../../../README.zh-TW.md">維護說明</a>產生該版證據，再用完整解壓包驗證。</td></tr>
+<tr><th scope="row">安裝與分發</th><td data-label="現有命令或文件"><code>npm test</code>、<code>npm run check:host</code>、<code>npm run test:release</code>、<code>npm run build</code>、<code>python tools/release.py --verify</code></td><td data-label="完成時另查">三個標準包與選用包分開核對。核對完成不代表已對外發布。</td></tr>
+</tbody></table>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="index.html">升級目標 →</a></footer>
+</main>
+</body>
+</html>

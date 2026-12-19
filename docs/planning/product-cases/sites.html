@@ -1,0 +1,1769 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>86 站逐站升級清單 · DesignWeave 真實產品案例規劃</title>
+<meta name="description" content="依用途找網站，逐站核對要補的內容、能完成的操作、遇到問題的復原方式，以及最後該查的資料。每站只分派一次。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="products.css">
+</head>
+<body class="products product-sites" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="真實產品案例規劃"><a href="index.html"><span>01</span>升級目標</a>
+<a href="architecture.html"><span>02</span>資料與選案</a>
+<a href="sites.html" aria-current="page"><span>03</span>逐站清單</a>
+<a href="roadmap.html"><span>04</span>開發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#infra">伺服器監控 · 6 站</a>
+<a href="#login">登入頁面 · 5 站</a>
+<a href="#media">影音製作 · 10 站</a>
+<a href="#admin">後台管理 · 10 站</a>
+<a href="#company">企業官網 · 9 站</a>
+<a href="#saas">SaaS · 10 站</a>
+<a href="#life">生活風格 · 9 站</a>
+<a href="#photo">影像主視覺 · 8 站</a>
+<a href="#poster">插畫與海報 · 9 站</a>
+<a href="#tools">工作介面 · 9 站</a>
+<a href="#ai">AI 工具 · 1 站</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main">
+<header>
+<div class="meta"><span>03 / 04　PRODUCT CASES</span><time datetime="2026-12-19">2026.12.19</time></div>
+<h1>86 站逐站升級清單</h1>
+<p class="intro">依用途找網站，逐站核對要補的內容、能完成的操作、遇到問題的復原方式，以及最後該查的資料。每站只分派一次。</p>
+<div class="status"><b>P0–P9 · 規劃中</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a><a href="../auto-spec/index.html">全自動 Spec 規劃</a></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#infra">伺服器監控 · 6 站</a>
+<a href="#login">登入頁面 · 5 站</a>
+<a href="#media">影音製作 · 10 站</a>
+<a href="#admin">後台管理 · 10 站</a>
+<a href="#company">企業官網 · 9 站</a>
+<a href="#saas">SaaS · 10 站</a>
+<a href="#life">生活風格 · 9 站</a>
+<a href="#photo">影像主視覺 · 8 站</a>
+<a href="#poster">插畫與海報 · 9 站</a>
+<a href="#tools">工作介面 · 9 站</a>
+<a href="#ai">AI 工具 · 1 站</a></nav></details>
+<div class="overview-tools">
+<div class="jump" aria-label="按系列跳轉"><a href="#infra">伺服器監控 <span>6</span></a><a href="#login">登入頁面 <span>5</span></a><a href="#media">影音製作 <span>10</span></a><a href="#admin">後台管理 <span>10</span></a><a href="#company">企業官網 <span>9</span></a><a href="#saas">SaaS <span>10</span></a><a href="#life">生活風格 <span>9</span></a><a href="#photo">影像主視覺 <span>8</span></a><a href="#poster">插畫與海報 <span>9</span></a><a href="#tools">工作介面 <span>9</span></a><a href="#ai">AI 工具 <span>1</span></a></div>
+<div class="minor"><b>從六站先導開始</b><a href="sites.html#case-filters">潮汐商行</a><a href="sites.html#case-cutline">Cutline</a><a href="sites.html#case-counter">麥角</a><a href="sites.html#case-roastery">Ember &amp; Co.</a><a href="sites.html#case-lenslab">Lenslab</a><a href="sites.html#case-daypost">Daypost</a><a href="roadmap.html#batches">依開發批次找站 →</a></div>
+<p>縮圖與連結開啟現行網站。主要畫面數取自<a href="../../research/24-product-case-audit.md">1.95.0 盤點</a>，不含站內任務步驟。以下「目標」均待開發，新增故事、人物、圖說和數據一律使用具來源記錄的合成內容。</p>
+</div>
+<section id="infra">
+<h2><span>03.1</span>伺服器監控 · 6 站</h2>
+<p class="family-info">接班後能定位到同一台設備、同一個時間窗。缺少讀值要保留未知，告警確認和故障恢復分開。</p>
+<div class="sites-for-group" data-family="伺服器監控">
+<article class="site-plan" id="case-beacon" data-site="beacon" data-stage="P3" aria-labelledby="title-beacon">
+<div class="site-visual">
+<div class="ref"><span>01 / 86</span><a href="roadmap.html#p3">P3 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/beacon/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/beacon-desktop.webp" alt="Beacon・多機監控牆，開啟現行網站"></a>
+<div class="ref"><code>beacon</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-beacon"><a href="#case-beacon">Beacon・多機監控牆</a></h3>
+<p class="current"><b>現況</b>　9 台主機有資源趨勢，選取的主機能帶到交班頁。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">為 9 台主機補上每次警告的原因、處置人、過去同類事件和交班紀錄。</dd>
+<dt>完整操作</dt><dd data-part="journey">接班人從告警進主機，對照上次原因，附上讀值交班，再從事件找回交班單。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">挑缺樣主機，先交接未知狀態，再補取最新樣本。</dd>
+<dt>核對結果</dt><dd data-part="verify">舊交班單保留當時的空值。新讀值只補該主機該時刻，確認告警不改健康狀態。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　事件與取樣時間</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/beacon/index.html">網站</a><a href="../../../examples/beacon/index.html#workbench" data-task>事件值班室</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-hostline" data-site="hostline" data-stage="P3" aria-labelledby="title-hostline">
+<div class="site-visual">
+<div class="ref"><span>02 / 86</span><a href="roadmap.html#p3">P3 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/hostline/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/hostline-desktop.webp" alt="Hostline・主機對照表，開啟現行網站"></a>
+<div class="ref"><code>hostline</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-hostline"><a href="#case-hostline">Hostline・主機對照表</a></h3>
+<p class="current"><b>現況</b>　能並排看 8 台主機的讀值，試算空間與移轉負載。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">為原有 8 台主機提供 30 天容量曲線、每日增量、保留空間及兩組移轉方案。</dd>
+<dt>完整操作</dt><dd data-part="journey">維運人員從預估滿載日找來源主機，選目的地試算，把前後用量帶入變動表。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">先讓目的地超出保留門檻，再換主機或減量，取消試算可回原清冊。</dd>
+<dt>核對結果</dt><dd data-part="verify">來源減量等於目的地增量。離線日留空，沒有成長時不顯示虛構滿載日。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　主機與容量快照</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/hostline/index.html">網站</a><a href="../../../examples/hostline/index.html#workbench" data-task>容量試算</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-rackbay" data-site="rackbay" data-stage="P3" aria-labelledby="title-rackbay">
+<div class="site-visual">
+<div class="ref"><span>03 / 86</span><a href="roadmap.html#p3">P3 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/rackbay/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/rackbay-desktop.webp" alt="RACKBAY・機櫃巡檢，開啟現行網站"></a>
+<div class="ref"><code>rackbay</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-rackbay"><a href="#case-rackbay">RACKBAY・機櫃巡檢</a></h3>
+<p class="current"><b>現況</b>　A01、A02 可查溫度和用電，A03 能試排機位。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">把 A01、A02 的巡檢與 A03 的上架工單接起來，加設備清冊、保留機位和供電餘量。</dd>
+<dt>完整操作</dt><dd data-part="journey">從需求單選設備高度，排入機櫃，確認工單，再於巡檢圖找到該設備。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">讓第二格遇到占用，換到連續空位後仍須通過總功率檢查。</dd>
+<dt>核對結果</dt><dd data-part="verify">草稿不占用正式機位。確認後機位數和瓦數只增加一次，撤回恢復原值。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　機櫃、機位與設備</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/rackbay/index.html">網站</a><a href="../../../examples/rackbay/index.html#workbench" data-task>機架配位</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-meshview" data-site="meshview" data-stage="P3" aria-labelledby="title-meshview">
+<div class="site-visual">
+<div class="ref"><span>04 / 86</span><a href="roadmap.html#p3">P3 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/meshview/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/meshview-desktop.webp" alt="Meshview・區域連線地圖，開啟現行網站"></a>
+<div class="ref"><code>meshview</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-meshview"><a href="#case-meshview">Meshview・區域連線地圖</a></h3>
+<p class="current"><b>現況</b>　能找出跨區延遲、斷線路段和備援路徑。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">替 5 個區域補平日、尖峰與故障期的延遲、丟包、頻寬和路徑歷史。</dd>
+<dt>完整操作</dt><dd data-part="journey">網管從延遲尖峰找到出問題的線路，試走備援，保存比較並回看恢復時點。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">中途斷線先停止沿用舊估值，切換替代路徑。兩路皆斷時保留最後可用時間。</dd>
+<dt>核對結果</dt><dd data-part="verify">同時段的各段延遲相加等於總值，瓶頸頻寬取最小值，舊路徑紀錄可重查。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　區域、線路與事件</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/meshview/index.html">網站</a><a href="../../../examples/meshview/index.html#workbench" data-task>繞路演練</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-greenbar" data-site="greenbar" data-stage="P3" aria-labelledby="title-greenbar">
+<div class="site-visual">
+<div class="ref"><span>05 / 86</span><a href="roadmap.html#p3">P3 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/greenbar/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/greenbar-desktop.webp" alt="greenbar・GPU 叢集終端，開啟現行網站"></a>
+<div class="ref"><code>greenbar</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-greenbar"><a href="#case-greenbar">greenbar・GPU 叢集終端</a></h3>
+<p class="current"><b>現況</b>　8 張 GPU 有使用量和排隊狀態，可按顯存派工。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">補齊佇列、執行、搶占、失敗、重試紀錄及每個模型的顯存估算。</dd>
+<dt>完整操作</dt><dd data-part="journey">從排隊工作找可用 GPU，調整批次，模擬派工，回到卡片查看執行時間和結果。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">確認前讓節點離線，保留參數，改派可用卡並重試。</dd>
+<dt>核對結果</dt><dd data-part="verify">失敗卡不殘留占用。同一工作只跑一次，完成後釋放量等於原先保留量。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　工作、節點與顯示卡</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/greenbar/index.html">網站</a><a href="../../../examples/greenbar/index.html#workbench" data-task>批次派工</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-ops" data-site="ops" data-stage="P7" aria-labelledby="title-ops">
+<div class="site-visual">
+<div class="ref"><span>06 / 86</span><a href="roadmap.html#p7">P7 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../library/flagships/ops/site/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../library/flagships/ops/previews/desktop.webp" alt="Northgrid・多機與 GPU 監控，開啟現行網站"></a>
+<div class="ref"><code>ops</code><span>10 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-ops"><a href="#case-ops">Northgrid・多機與 GPU 監控</a></h3>
+<p class="current"><b>現況</b>　4 個機房、120 台主機可追到單卡，含缺樣與維護交班。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">沿用 120 台主機和 4 機房，加服務拓撲、同源告警群、跨班歷史與維護前後對照。</dd>
+<dt>完整操作</dt><dd data-part="journey">值班員由多機異常查同一取樣窗，定位單卡，模擬維護，交班後追蹤服務恢復。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">單卡延遲回報且一台維護衝突，先處理可用主機，讓缺樣保留為未知。</dd>
+<dt>核對結果</dt><dd data-part="verify">主機與卡號、時間範圍和服務影響可逆查。確認一條告警不會把整群標成健康。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　機房、主機、GPU 與共同事件</div>
+<div class="live-links"><b>現有入口</b><a href="../../../library/flagships/ops/site/index.html">網站</a><a href="../../../library/flagships/ops/site/index.html?task=ops-01" data-flow="ops-01">機群篩選與定位</a><a href="../../../library/flagships/ops/site/index.html?task=ops-02" data-flow="ops-02">同時間窗的裝置讀值</a><a href="../../../library/flagships/ops/site/index.html?task=ops-03" data-flow="ops-03">確認告警與保留健康狀態</a><a href="../../../library/flagships/ops/site/index.html?task=ops-04" data-flow="ops-04">延遲取樣與恢復</a><a href="../../../library/flagships/ops/site/index.html?task=ops-05" data-flow="ops-05">單機維護與交班</a></div>
+</div>
+</article>
+</div>
+<div class="return-links"><a href="#main">↑ 系列索引</a><a href="roadmap.html#accept">共通驗收條件 →</a></div>
+</section>
+<section id="login">
+<h2><span>03.2</span>登入頁面 · 5 站</h2>
+<p class="family-info">入口維持簡潔。深度放在裝置、角色、邀請過期、重試和返回目的地，避免用更多表單製造負擔。</p>
+<div class="sites-for-group" data-family="登入頁面">
+<article class="site-plan" id="case-cove" data-site="cove" data-stage="P4" aria-labelledby="title-cove">
+<div class="site-visual">
+<div class="ref"><span>07 / 86</span><a href="roadmap.html#p4">P4 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/cove/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/cove-desktop.webp" alt="Cove・旅人會員登入，開啟現行網站"></a>
+<div class="ref"><code>cove</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-cove"><a href="#case-cove">Cove・旅人會員登入</a></h3>
+<p class="current"><b>現況</b>　有密碼重設、旅程入口與陌生裝置確認。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">增加個人裝置、旅店共用機及陌生登入的活動明細，補信任到期與撤回入口。</dd>
+<dt>完整操作</dt><dd data-part="journey">旅客從訂房行程進入驗證，辨識裝置、登入後回到原行程，再撤銷舊機信任。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">拒絕陌生要求後改用共用機，離開再返回仍需重新驗證。</dd>
+<dt>核對結果</dt><dd data-part="verify">共用機不可長期信任。撤銷只影響選定裝置，登出後返回不露出行程。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　旅程與受信裝置</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/cove/index.html">網站</a><a href="../../../examples/cove/index.html#workbench" data-task>新裝置登入</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-keyring" data-site="keyring" data-stage="P4" aria-labelledby="title-keyring">
+<div class="site-visual">
+<div class="ref"><span>08 / 86</span><a href="roadmap.html#p4">P4 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/keyring/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/keyring-desktop.webp" alt="Keyring・通行密鑰登入，開啟現行網站"></a>
+<div class="ref"><code>keyring</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-keyring"><a href="#case-keyring">Keyring・通行密鑰登入</a></h3>
+<p class="current"><b>現況</b>　取消通行密鑰驗證後能改用一次性備援碼。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">列出裝置狀態、備援碼剩餘數、復原紀錄及全部用盡時的求助手續。</dd>
+<dt>完整操作</dt><dd data-part="journey">使用者取消裝置驗證，改用可用備援碼進保管庫，再查看已消耗的名額。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">重用舊碼時拒絕，全部用盡時改走模擬身分復原，不自動解鎖。</dd>
+<dt>核對結果</dt><dd data-part="verify">同碼只能通過一次。清單、活動紀錄和錯誤文案都不回顯原碼。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　裝置、驗證請求與備援碼</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/keyring/index.html">網站</a><a href="../../../examples/keyring/index.html#workbench" data-task>備援復原</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-daypost" data-site="daypost" data-stage="P2" aria-labelledby="title-daypost">
+<div class="site-visual">
+<div class="ref"><span>09 / 86</span><a href="roadmap.html#p2">P2 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/daypost/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/daypost-desktop.webp" alt="Daypost・郵件驗證碼，開啟現行網站"></a>
+<div class="ref"><code>daypost</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-daypost"><a href="#case-daypost">Daypost・郵件驗證碼</a></h3>
+<p class="current"><b>現況</b>　會辨識最新驗證信，重寄後舊碼失效。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">加延遲送達、到期、換信箱三種郵件情境，讓發送時間、有效期與重寄限制可見。</dd>
+<dt>完整操作</dt><dd data-part="journey">收件者從待辦信件登入，重寄後比對兩封信，驗證成功回到指定信件。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">讓第一封較晚抵達。舊碼失敗仍能用最新碼，換地址則清掉上一個地址的請求。</dd>
+<dt>核對結果</dt><dd data-part="verify">以簽發批次判斷有效性。有效期邊界、重複提交、登出返回均不能重新開信。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　信箱與驗證請求批次</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/daypost/index.html">網站</a><a href="../../../examples/daypost/index.html#workbench" data-task>新信箱驗證</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-portal" data-site="portal" data-stage="P4" aria-labelledby="title-portal">
+<div class="site-visual">
+<div class="ref"><span>10 / 86</span><a href="roadmap.html#p4">P4 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/portal/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/portal-desktop.webp" alt="Portico・企業單一登入，開啟現行網站"></a>
+<div class="ref"><code>portal</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-portal"><a href="#case-portal">Portico・企業單一登入</a></h3>
+<p class="current"><b>現況</b>　可切換組織與身分，選錯帳號仍保留目的地。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">補正式成員、訪客、邀請到期和權限未核准狀態，列出各應用的存取理由。</dd>
+<dt>完整操作</dt><dd data-part="journey">使用者從應用邀請進入正確組織，選身分，認證後直達受邀項目並可切換組織。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">先選錯租戶，再走邀請重發。權限不足時保留申請去向。</dd>
+<dt>核對結果</dt><dd data-part="verify">原應用可找回，錯誤組織看不到其內容。切換後舊角色的捷徑即失效。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　組織、邀請與應用</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/portal/index.html">網站</a><a href="../../../examples/portal/index.html#workbench" data-task>跨組織登入</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-hearth" data-site="hearth" data-stage="P4" aria-labelledby="title-hearth">
+<div class="site-visual">
+<div class="ref"><span>11 / 86</span><a href="roadmap.html#p4">P4 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/hearth/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/hearth-desktop.webp" alt="Hearth・家庭共讀登入，開啟現行網站"></a>
+<div class="ref"><code>hearth</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-hearth"><a href="#case-hearth">Hearth・家庭共讀登入</a></h3>
+<p class="current"><b>現況</b>　3 位讀者各有 PIN，解鎖前能核對閱讀時間。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">為 3 位讀者補不同書架、上次停讀位置、每日時間和家長延長紀錄。</dd>
+<dt>完整操作</dt><dd data-part="journey">選讀者解鎖，從上次頁碼續讀，暫停後切到另一位，再回來查看剩餘時間。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">超過時限先停讀，改短時段或由示範家長批准一次延時。</dd>
+<dt>核對結果</dt><dd data-part="verify">只改該讀者的時間和書籤。換人清空 PIN，重按批准不重複加時。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　讀者、書籤與閱讀時數</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/hearth/index.html">網站</a><a href="../../../examples/hearth/index.html#workbench" data-task>家庭閱讀交接</a></div>
+</div>
+</article>
+</div>
+<div class="return-links"><a href="#main">↑ 系列索引</a><a href="roadmap.html#accept">共通驗收條件 →</a></div>
+</section>
+<section id="media">
+<h2><span>03.3</span>影音製作 · 10 站</h2>
+<p class="family-info">預覽、編輯、版本與輸出共用一條時間基準。逐次驗證影格、字幕、燈位或聲道，保留可復原動作。</p>
+<div class="sites-for-group" data-family="影音製作">
+<article class="site-plan" id="case-chroma" data-site="chroma" data-stage="P7" aria-labelledby="title-chroma">
+<div class="site-visual">
+<div class="ref"><span>12 / 86</span><a href="roadmap.html#p7">P7 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/chroma/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/chroma-desktop.webp" alt="Chroma・逐鏡調色台，開啟現行網站"></a>
+<div class="ref"><code>chroma</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-chroma"><a href="#case-chroma">Chroma・逐鏡調色台</a></h3>
+<p class="current"><b>現況</b>　4 個鏡頭可調色、前後比對並查看高光。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">補白天、夜景與不同光源的連續鏡頭、參考靜幀、波形讀值和兩版調色紀錄。</dd>
+<dt>完整操作</dt><dd data-part="journey">調色師把參考鏡套到同場戲，逐鏡微調後在連播中比較，輸出調色表。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">高光超限時只復原出問題的鏡頭，再用相同畫面重測。</dd>
+<dt>核對結果</dt><dd data-part="verify">前後比較使用同一幀。輸出讀值與目前版本相符，參考鏡和未選鏡不變。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　鏡號與調色版本</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/chroma/index.html">網站</a><a href="../../../examples/chroma/index.html#workbench" data-task>分鏡配色比對</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-subtext" data-site="subtext" data-stage="P7" aria-labelledby="title-subtext">
+<div class="site-visual">
+<div class="ref"><span>13 / 86</span><a href="roadmap.html#p7">P7 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/subtext/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/subtext-desktop.webp" alt="Subtext・雙語字幕室，開啟現行網站"></a>
+<div class="ref"><code>subtext</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-subtext"><a href="#case-subtext">Subtext・雙語字幕室</a></h3>
+<p class="current"><b>現況</b>　4 段雙語字幕可校時、檢查閱讀速度及匯出。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">從 4 段短例擴成含雙人對話、長句、空拍停頓及中英換行的完整短片。</dd>
+<dt>完整操作</dt><dd data-part="journey">字幕員按說話者找段落，拆分長句，調出點，在影片預覽並匯出雙語字幕。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">刻意讓兩段重疊，再修正一段，保留另一語言已完成的校訂。</dd>
+<dt>核對結果</dt><dd data-part="verify">重新讀取 WebVTT，起訖、語言、行序、文字和預覽相同，無負時長或遺失句子。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　字幕段、說話者與時間碼</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/subtext/index.html">網站</a><a href="../../../examples/subtext/index.html#workbench" data-task>字幕閱讀速度</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-aircut" data-site="aircut" data-stage="P7" aria-labelledby="title-aircut">
+<div class="site-visual">
+<div class="ref"><span>14 / 86</span><a href="roadmap.html#p7">P7 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/aircut/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/aircut-desktop.webp" alt="Aircut・播客文字剪輯，開啟現行網站"></a>
+<div class="ref"><code>aircut</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-aircut"><a href="#case-aircut">Aircut・播客文字剪輯</a></h3>
+<p class="current"><b>現況</b>　可依逐字稿重排訪談，核對剪後長度。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">加入主持人、來賓交談與插話，標示停頓、段落、章節、播出長度和剪接理由。</dd>
+<dt>完整操作</dt><dd data-part="journey">剪輯者從訪談文字定位聲音，重排章節，刪除贅句，試聽接點後輸出剪輯表。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">刪到必要開場或超過目標長度時，允許復原指定片段再調整。</dd>
+<dt>核對結果</dt><dd data-part="verify">每段能回查原始時間。成片長度等於保留片段總長，章節起點隨順序重算。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　逐字稿片段與章節</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/aircut/index.html">網站</a><a href="../../../examples/aircut/index.html#workbench" data-task>訪談精剪</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-lumos" data-site="lumos" data-stage="P7" aria-labelledby="title-lumos">
+<div class="site-visual">
+<div class="ref"><span>15 / 86</span><a href="roadmap.html#p7">P7 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/lumos/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/lumos-desktop.webp" alt="LUMOS・舞台燈控台，開啟現行網站"></a>
+<div class="ref"><code>lumos</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-lumos"><a href="#case-lumos">LUMOS・舞台燈控台</a></h3>
+<p class="current"><b>現況</b>　3 個燈光場景可調亮度、淡入與演出順序。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">擴充燈光表，加入場景預備、跳場、演出暫停、手動接管及操作時間記錄。</dd>
+<dt>完整操作</dt><dd data-part="journey">燈控人員預演一段連續轉場，暫停後手動調光，再接回指定場景並輸出提示表。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">淡入過快時先保留目前燈位，修正時間再試，緊急全暗可隨時中止。</dd>
+<dt>核對結果</dt><dd data-part="verify">預備場景不改當前輸出。恢復後只執行下一道指令，匯出亮度和秒數可回查。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　場景、燈區與演出指令</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/lumos/index.html">網站</a><a href="../../../examples/lumos/index.html#workbench" data-task>場景轉場排演</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-renderbay" data-site="renderbay" data-stage="P7" aria-labelledby="title-renderbay">
+<div class="site-visual">
+<div class="ref"><span>16 / 86</span><a href="roadmap.html#p7">P7 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/renderbay/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/renderbay-desktop.webp" alt="Renderbay・算圖佇列，開啟現行網站"></a>
+<div class="ref"><code>renderbay</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-renderbay"><a href="#case-renderbay">Renderbay・算圖佇列</a></h3>
+<p class="current"><b>現況</b>　算圖佇列能定位缺格，節點離線時可改派。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">為每個算圖專案加分段排程、節點耗時、缺格原因和補算驗收清單。</dd>
+<dt>完整操作</dt><dd data-part="journey">值班員從失敗工作進缺格圖，僅派送缺口，模擬處理完成後核對整段成果。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">在補算途中斷開節點，改派剩餘範圍，保留已回報的部分。</dd>
+<dt>核對結果</dt><dd data-part="verify">全部影格等於完成、未完成、處理中三組的聯集且互不重疊。已完成格不重送。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　工作、影格區間與重試</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/renderbay/index.html">網站</a><a href="../../../examples/renderbay/index.html#workbench" data-task>分段補算</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-cuecast" data-site="cuecast" data-stage="P7" aria-labelledby="title-cuecast">
+<div class="site-visual">
+<div class="ref"><span>17 / 86</span><a href="roadmap.html#p7">P7 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/cuecast/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/cuecast-desktop.webp" alt="Cuecast・現場導播台，開啟現行網站"></a>
+<div class="ref"><code>cuecast</code><span>5 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-cuecast"><a href="#case-cuecast">Cuecast・現場導播台</a></h3>
+<p class="current"><b>現況</b>　有預監、播出、字卡、節目表和斷訊切換。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">補完整開場、訪談、插播和收尾的節目單，各段保留預定時間、實際秒數與字卡。</dd>
+<dt>完整操作</dt><dd data-part="journey">導播跟節目單預監下一鏡，臨時插播，調整後續時間，再回到正確來賓與字卡。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">預監斷訊時保持現有播出，改用備援訊號再切換。</dd>
+<dt>核對結果</dt><dd data-part="verify">逐段對照切換紀錄。每次切換只生效一次，未播出的預監與字卡不進成片紀錄。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　節目段、預監與播出源</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/cuecast/index.html">網站</a><a href="../../../examples/cuecast/index.html#workbench" data-task>導播排練</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-cutline" data-site="cutline" data-stage="P2" aria-labelledby="title-cutline">
+<div class="site-visual">
+<div class="ref"><span>18 / 86</span><a href="roadmap.html#p2">P2 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/cutline/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/cutline-desktop.webp" alt="Cutline・影片剪輯台，開啟現行網站"></a>
+<div class="ref"><code>cutline</code><span>5 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-cutline"><a href="#case-cutline">Cutline・影片剪輯台</a></h3>
+<p class="current"><b>現況</b>　能切片、改字幕和匯出，16 秒成片進精剪卻顯示 48 秒。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">統一剪輯、字幕、精剪區間和匯出讀取的專案。加兩版剪接差異、標記與來源入出點。</dd>
+<dt>完整操作</dt><dd data-part="journey">在海岸線分割一段、改字幕，進精剪設區間，返回再匯出 SRT 與剪輯清單。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">改短成片讓舊出點失效，標出受影響範圍，調回有效幀後才准輸出。</dd>
+<dt>核對結果</dt><dd data-part="verify">16 秒、25 fps 對應 400 幀。由 4 段分割為 5 段後總長不變，區間 [125,375) 為 250 幀，匯出保留修改。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　專案版本、素材與幀</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/cutline/index.html">網站</a><a href="../../../examples/cutline/index.html#workbench" data-task>精剪輸出區間</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-takebook" data-site="takebook" data-stage="P7" aria-labelledby="title-takebook">
+<div class="site-visual">
+<div class="ref"><span>19 / 86</span><a href="roadmap.html#p7">P7 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/takebook/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/takebook-desktop.webp" alt="Takebook・導演分鏡本，開啟現行網站"></a>
+<div class="ref"><code>takebook</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-takebook"><a href="#case-takebook">Takebook・導演分鏡本</a></h3>
+<p class="current"><b>現況</b>　分鏡有鏡位及通告，排程可核對日落時間。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">補場勘資料、演員可用時段、器材轉場、日照及每個鏡號的拍攝進度。</dd>
+<dt>完整操作</dt><dd data-part="journey">導演修改分鏡，按地點排拍攝順序，生成通告，回報完成後返回鏡頭清單。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">讓戶外鏡頭晚於日落，改序後重新核對轉場和演員時段。</dd>
+<dt>核對結果</dt><dd data-part="verify">同一鏡號跨頁維持場次、時長與註記。新通告可追到改動，舊版不被覆寫。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　場次、鏡號與通告版本</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/takebook/index.html">網站</a><a href="../../../examples/takebook/index.html#workbench" data-task>拍攝排程</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-mixroom" data-site="mixroom" data-stage="P7" aria-labelledby="title-mixroom">
+<div class="site-visual">
+<div class="ref"><span>20 / 86</span><a href="roadmap.html#p7">P7 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/mixroom/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/mixroom-desktop.webp" alt="Mixroom・四軌混音台，開啟現行網站"></a>
+<div class="ref"><code>mixroom</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-mixroom"><a href="#case-mixroom">Mixroom・四軌混音台</a></h3>
+<p class="current"><b>現況</b>　4 軌、16 步編曲，有混音快照與峰值檢查。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">加入主歌、副歌、過門三段的自動音量曲線、效果旁路及雙版本比較。</dd>
+<dt>完整操作</dt><dd data-part="journey">混音師依段落調整聲像、靜音與推桿，切換兩版試聽後輸出立體聲檔。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">峰值溢出先定位曲段和來源軌，調低該軌或恢復快照後重播。</dd>
+<dt>核對結果</dt><dd data-part="verify">用同一段取樣比較預覽與 WAV 的時長、左右聲道及峰值。靜音只消除指定軌。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　曲段、軌道與混音快照</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/mixroom/index.html">網站</a><a href="../../../examples/mixroom/index.html#workbench" data-task>節目混音檢查</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-cut" data-site="cut" data-stage="P7" aria-labelledby="title-cut">
+<div class="site-visual">
+<div class="ref"><span>21 / 86</span><a href="roadmap.html#p7">P7 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../library/flagships/cut/site/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../library/flagships/cut/previews/desktop.webp" alt="Takeframe・專業影片剪輯，開啟現行網站"></a>
+<div class="ref"><code>cut</code><span>10 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-cut"><a href="#case-cut">Takeframe・專業影片剪輯</a></h3>
+<p class="current"><b>現況</b>　12 軌、160 段，可逐幀剪接、調音、對字幕及查輸出版本。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">沿用 12 軌 160 段，補遺失素材的重連、混音快照、兩版成片逐段差異及交付清單。</dd>
+<dt>完整操作</dt><dd data-part="journey">剪輯師從版本比較定位改動，重連一份素材，修剪字幕邊界，試聽後交付新版。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">同名但幀率或時長不同的來源先拒絕，重選相容版本並保留鎖軌。</dd>
+<dt>核對結果</dt><dd data-part="verify">逐幀核對新舊版本、字幕時碼與混音設定。重連只影響引用該素材的片段，舊輸出不變。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　素材來源、剪輯決定與輸出版本</div>
+<div class="live-links"><b>現有入口</b><a href="../../../library/flagships/cut/site/index.html">網站</a><a href="../../../library/flagships/cut/site/index.html?task=cut-01" data-flow="cut-01">素材與成片定位</a><a href="../../../library/flagships/cut/site/index.html?task=cut-02" data-flow="cut-02">逐幀分割與復原</a><a href="../../../library/flagships/cut/site/index.html?task=cut-03" data-flow="cut-03">修剪和邊界吸附</a><a href="../../../library/flagships/cut/site/index.html?task=cut-04" data-flow="cut-04">雙行字幕與 SRT</a><a href="../../../library/flagships/cut/site/index.html?task=cut-05" data-flow="cut-05">混音與輸出快照</a></div>
+</div>
+</article>
+</div>
+<div class="return-links"><a href="#main">↑ 系列索引</a><a href="roadmap.html#accept">共通驗收條件 →</a></div>
+</section>
+<section id="admin">
+<h2><span>03.4</span>後台管理 · 10 站</h2>
+<p class="family-info">從清單找回一筆業務，明細、批次、報表和稽核保有一致的金額與權限，重試只處理未完成部分。</p>
+<div class="sites-for-group" data-family="後台管理">
+<article class="site-plan" id="case-claims" data-site="claims" data-stage="P3" aria-labelledby="title-claims">
+<div class="site-visual">
+<div class="ref"><span>22 / 86</span><a href="roadmap.html#p3">P3 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/claims/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/claims-desktop.webp" alt="簽閱・費用審核台，開啟現行網站"></a>
+<div class="ref"><code>claims</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-claims"><a href="#case-claims">簽閱・費用審核台</a></h3>
+<p class="current"><b>現況</b>　可審閱 4 筆費用及核對分攤預算。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">為既有申請補原始憑證、部門預算、退回意見及各輪修訂，統一審核和分攤單號。</dd>
+<dt>完整操作</dt><dd data-part="journey">會計從一張費用單查看憑證，拆給兩個計畫，退回補件，再以同一單號複核。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">讓一個計畫超支，只調整該筆和差額，取消操作時還原上次已核准的分配。</dd>
+<dt>核對結果</dt><dd data-part="verify">分攤加總等於申請額。退回不占正式預算，重送不增加第二張申請。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　申請單、預算與分攤明細</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/claims/index.html">網站</a><a href="../../../examples/claims/index.html#workbench" data-task>費用分攤</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-dispatch" data-site="dispatch" data-stage="P3" aria-labelledby="title-dispatch">
+<div class="site-visual">
+<div class="ref"><span>23 / 86</span><a href="roadmap.html#p3">P3 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/dispatch/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/dispatch-desktop.webp" alt="街配・同城調度台，開啟現行網站"></a>
+<div class="ref"><code>dispatch</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-dispatch"><a href="#case-dispatch">街配・同城調度台</a></h3>
+<p class="current"><b>現況</b>　2 輛車、6 個停靠點可調度，超載能拆單。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">加入同站多單、不同送達時窗、封路、簽收和未遇客戶的再配送清單。</dd>
+<dt>完整操作</dt><dd data-part="journey">調度員分配車輛，按承載量合併停靠點，模擬簽收後安排未送達的下一班。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">第一班遇封路或超重時拆單改車，保留已簽收的停靠點。</dd>
+<dt>核對結果</dt><dd data-part="verify">貨物只屬於一個有效班次。已送與待送加總守恆，路線、路單及箱數相符。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　出車班次、訂單與停靠點</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/dispatch/index.html">網站</a><a href="../../../examples/dispatch/index.html#workbench" data-task>配送併單</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-counter" data-site="counter" data-stage="P2" aria-labelledby="title-counter">
+<div class="site-visual">
+<div class="ref"><span>24 / 86</span><a href="roadmap.html#p2">P2 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/counter/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/counter-desktop.webp" alt="麥角・烘焙門市收銀，開啟現行網站"></a>
+<div class="ref"><code>counter</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-counter"><a href="#case-counter">麥角・烘焙門市收銀</a></h3>
+<p class="current"><b>現況</b>　能結帳找零，收據 #101 完成後退貨頁預設 #0837。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">建立可搜尋的當班收據簿，列出成交價、付款、找零、歷次退貨及交班淨額。</dd>
+<dt>完整操作</dt><dd data-part="journey">店員完成 #101，直接用該收據辦一項部分退貨，再從報表回查原單。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">對已退品項超量退款時拒絕，調回可退量後再提交。保留 #0837 作另一筆舊單。</dd>
+<dt>核對結果</dt><dd data-part="verify">門市與原成交價不變。255 元退一件 70 元後，該筆淨額為 185 元，不誤動其他收據。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　門市、原收據與退貨行</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/counter/index.html">網站</a><a href="../../../examples/counter/index.html#workbench" data-task>門市退貨</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-shiftbook" data-site="shiftbook" data-stage="P3" aria-labelledby="title-shiftbook">
+<div class="site-visual">
+<div class="ref"><span>25 / 86</span><a href="roadmap.html#p3">P3 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/shiftbook/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/shiftbook-desktop.webp" alt="Shiftbook・員工班表，開啟現行網站"></a>
+<div class="ref"><code>shiftbook</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-shiftbook"><a href="#case-shiftbook">Shiftbook・員工班表</a></h3>
+<p class="current"><b>現況</b>　週班表可對照工時、缺班與代班衝突。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">擴成跨月的 4 週班表，增加職能需求、請假、代班順序與核准歷程。</dd>
+<dt>完整操作</dt><dd data-part="journey">店長從缺班日找具備職能的人，核對兩邊總工時，批准代班後更新個人班表。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">候選人已有同時段班次時保留原申請，換人後再次檢查週上限。</dd>
+<dt>核對結果</dt><dd data-part="verify">雙方工時增減相抵，跨週分開計。拒絕換班不影響先前發布的班次。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　員工、班別與請假單</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/shiftbook/index.html">網站</a><a href="../../../examples/shiftbook/index.html#workbench" data-task>換班協調</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-remit" data-site="remit" data-stage="P3" aria-labelledby="title-remit">
+<div class="site-visual">
+<div class="ref"><span>26 / 86</span><a href="roadmap.html#p3">P3 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/remit/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/remit-desktop.webp" alt="Remit・收款對帳，開啟現行網站"></a>
+<div class="ref"><code>remit</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-remit"><a href="#case-remit">Remit・收款對帳</a></h3>
+<p class="current"><b>現況</b>　可勾稽入帳、應收單和手續費，找出差額。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">補分期收款、跨單合併、匯費、反向沖銷與未結餘額，帳戶和幣別清楚分列。</dd>
+<dt>完整操作</dt><dd data-part="journey">會計從銀行流水勾選應收項，預覽分錄，核銷後由發票追溯每次收款。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">故意多分配或漏勾一張單，阻擋結案，修正分配後可撤銷該次核銷。</dd>
+<dt>核對結果</dt><dd data-part="verify">沖銷額扣除列明的匯費等於入帳淨額。各張未結額可重算，撤銷後回到原餘額。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　銀行入帳與沖銷分錄</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/remit/index.html">網站</a><a href="../../../examples/remit/index.html#workbench" data-task>差額沖銷</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-stockroom" data-site="stockroom" data-stage="P3" aria-labelledby="title-stockroom">
+<div class="site-visual">
+<div class="ref"><span>27 / 86</span><a href="roadmap.html#p3">P3 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/stockroom/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/stockroom-desktop.webp" alt="Stockroom・山集庫存管理，開啟現行網站"></a>
+<div class="ref"><code>stockroom</code><span>5 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-stockroom"><a href="#case-stockroom">Stockroom・山集庫存管理</a></h3>
+<p class="current"><b>現況</b>　有到貨驗收、安全庫存和跨倉調撥。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">加入批次、可用量、預留、在途與待驗收庫存，串起收貨、跨倉、短收和補貨。</dd>
+<dt>完整操作</dt><dd data-part="journey">倉管從缺貨品項發出調撥，目的倉部分簽收，追查短收並完成補件。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">數量低於來源安全量時先縮單，簽收少一件時建立待查紀錄。</dd>
+<dt>核對結果</dt><dd data-part="verify">兩倉實存加在途與待查數合計不變。重複簽收不重複入庫。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　倉點、批號與調撥單</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/stockroom/index.html">網站</a><a href="../../../examples/stockroom/index.html#workbench" data-task>跨倉調撥</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-daymark" data-site="daymark" data-stage="P3" aria-labelledby="title-daymark">
+<div class="site-visual">
+<div class="ref"><span>28 / 86</span><a href="roadmap.html#p3">P3 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/daymark/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/daymark-desktop.webp" alt="Daymark・場地排程，開啟現行網站"></a>
+<div class="ref"><code>daymark</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-daymark"><a href="#case-daymark">Daymark・場地排程</a></h3>
+<p class="current"><b>現況</b>　可改週曆、核對草稿、發布及排除單次撞期。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">連結週曆、連續四週預約、草稿、已發布狀態和改期通知，保留上版快照。</dd>
+<dt>完整操作</dt><dd data-part="journey">場地人員建立週期預約，調整其中一場，核對受影響名單後發布並查看差異。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">確認前另一筆預約占用同一場地，只改衝突的那天，或捨棄草稿。</dd>
+<dt>核對結果</dt><dd data-part="verify">四次預約各有穩定編號，只有改期場次更新。草稿不出現在公開班表。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　預約系列、單次例外與版本</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/daymark/index.html">網站</a><a href="../../../examples/daymark/index.html#workbench" data-task>週期訂場</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-gatehouse" data-site="gatehouse" data-stage="P3" aria-labelledby="title-gatehouse">
+<div class="site-visual">
+<div class="ref"><span>29 / 86</span><a href="roadmap.html#p3">P3 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/gatehouse/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/gatehouse-desktop.webp" alt="Gatehouse・角色權限管理，開啟現行網站"></a>
+<div class="ref"><code>gatehouse</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-gatehouse"><a href="#case-gatehouse">Gatehouse・角色權限管理</a></h3>
+<p class="current"><b>現況</b>　有角色矩陣、管理員限制及臨時授權。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">補角色繼承、個別例外、臨時申請的核准人、撤銷和到期紀錄。</dd>
+<dt>完整操作</dt><dd data-part="journey">管理員從有效權限查來源，限時開放一份文件，切到成員預覽，再收回權限。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">阻擋移除最後一位管理員。授權提前撤銷再走到到期時刻不重複處理。</dd>
+<dt>核對結果</dt><dd data-part="verify">到期前後比對角色矩陣和實際能用的動作，原有權限不被一起刪除。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　成員、權限來源與到期時間</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/gatehouse/index.html">網站</a><a href="../../../examples/gatehouse/index.html#workbench" data-task>臨時授權</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-pulsegrid" data-site="pulsegrid" data-stage="P3" aria-labelledby="title-pulsegrid">
+<div class="site-visual">
+<div class="ref"><span>30 / 86</span><a href="roadmap.html#p3">P3 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/pulsegrid/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/pulsegrid-desktop.webp" alt="Pulsegrid・服務監控，開啟現行網站"></a>
+<div class="ref"><code>pulsegrid</code><span>5 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-pulsegrid"><a href="#case-pulsegrid">Pulsegrid・服務監控</a></h3>
+<p class="current"><b>現況</b>　有服務延遲、警報及維護時段影響分析。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">將 P95、錯誤率、部署紀錄和相依服務放到同一時間線，補復盤與後續負責人。</dd>
+<dt>完整操作</dt><dd data-part="journey">值班員由延遲尖峰查受影響服務，排定維護，觀察恢復曲線，再附上復盤。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">原時段碰上尖峰時改期，窗口結束後檢查仍在持續的異常。</dd>
+<dt>核對結果</dt><dd data-part="verify">暫停通知只影響指定服務及時段。警報歷史和原讀值仍存在，恢復有取樣依據。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　服務依賴、異常與維護窗口</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/pulsegrid/index.html">網站</a><a href="../../../examples/pulsegrid/index.html#workbench" data-task>維護窗口</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-admin" data-site="admin" data-stage="P7" aria-labelledby="title-admin">
+<div class="site-visual">
+<div class="ref"><span>31 / 86</span><a href="roadmap.html#p7">P7 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../library/flagships/admin/site/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../library/flagships/admin/previews/desktop.webp" alt="Ledgerly・企業費用審核，開啟現行網站"></a>
+<div class="ref"><code>admin</code><span>10 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-admin"><a href="#case-admin">Ledgerly・企業費用審核</a></h3>
+<p class="current"><b>現況</b>　240 張費用單支援批次審核、部分失敗重試與稽核。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">沿用 240 張單，加入跨月預算、重複憑證、多輪補件與依職責遮蔽的稽核明細。</dd>
+<dt>完整操作</dt><dd data-part="journey">審核人跨頁挑單、比較原始憑證與修訂，分批處理，轉交會計核對月結和稽核檔。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">同批混入鎖單、舊版及權限變動。僅重送合法失敗項，保留各張補件理由。</dd>
+<dt>核對結果</dt><dd data-part="verify">按單號與版本回算兩月預算。已成功項只入帳一次，匯出不含角色不可見的憑證。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　費用單版本、預算期與稽核事件</div>
+<div class="live-links"><b>現有入口</b><a href="../../../library/flagships/admin/site/index.html">網站</a><a href="../../../library/flagships/admin/site/index.html?task=admin-01" data-flow="admin-01">跨頁取件與合計</a><a href="../../../library/flagships/admin/site/index.html?task=admin-02" data-flow="admin-02">部分成功後只重試失敗單</a><a href="../../../library/flagships/admin/site/index.html?task=admin-03" data-flow="admin-03">並排檢查過期單據</a><a href="../../../library/flagships/admin/site/index.html?task=admin-04" data-flow="admin-04">切換角色與存取範圍</a><a href="../../../library/flagships/admin/site/index.html?task=admin-05" data-flow="admin-05">稽核篩選與匯出</a></div>
+</div>
+</article>
+</div>
+<div class="return-links"><a href="#main">↑ 系列索引</a><a href="roadmap.html#accept">共通驗收條件 →</a></div>
+</section>
+<section id="company">
+<h2><span>03.5</span>企業官網 · 9 站</h2>
+<p class="family-info">提供足以做選型與洽詢決定的資料。比較規格時可回查條件，洽詢時能沿用剛才的選擇。</p>
+<div class="sites-for-group" data-family="企業官網">
+<article class="site-plan" id="case-strataworks" data-site="strataworks" data-stage="P5" aria-labelledby="title-strataworks">
+<div class="site-visual">
+<div class="ref"><span>32 / 86</span><a href="roadmap.html#p5">P5 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/strataworks/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/strataworks-desktop.webp" alt="STRATA・層野營造，開啟現行網站"></a>
+<div class="ref"><code>strataworks</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-strataworks"><a href="#case-strataworks">STRATA・層野營造</a></h3>
+<p class="current"><b>現況</b>　3 類工程有短篇實績、現場筆記和參訪規劃。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">三類工程各補業主需求、基地限制、施工圖說、里程碑、完成指標及現場筆記。</dd>
+<dt>完整操作</dt><dd data-part="journey">業主依工程類型看實績，從某階段安排參訪，再將專案和問題帶入合作需求。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">施工區臨時封閉時顯示替代動線，改梯次後保留團體人數。</dd>
+<dt>核對結果</dt><dd data-part="verify">訪客單與洽詢摘要引用同一工程和有效階段。封閉區不得出現在行程。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　工程、施工階段與參訪梯次</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/strataworks/index.html">網站</a><a href="../../../examples/strataworks/index.html#workbench" data-task>工地參訪規劃</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-lenslab" data-site="lenslab" data-stage="P2" aria-labelledby="title-lenslab">
+<div class="site-visual">
+<div class="ref"><span>33 / 86</span><a href="roadmap.html#p2">P2 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/lenslab/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/lenslab-desktop.webp" alt="Lenslab・光學模組選型，開啟現行網站"></a>
+<div class="ref"><code>lenslab</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-lenslab"><a href="#case-lenslab">Lenslab・光學模組選型</a></h3>
+<p class="current"><b>現況</b>　3 款鏡頭可試算視野，技術頁只有 4 欄。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">補齊 3 款的安裝尺寸圖、感測器相容表、同景取像示例及可比較的規格表。</dd>
+<dt>完整操作</dt><dd data-part="journey">工程師按目標寬度選型，固定物距比較視野，挑相容模組，將參數帶到索樣和列印。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">讓機構空間或視野不符，指出衝突欄位，換型號後保留其餘參數。</dd>
+<dt>核對結果</dt><dd data-part="verify">L-16 在 600 mm 物距、12.8 mm 感測器寬的簡化模型下覆蓋 480 mm。索樣表同型號同單位。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　型號、感測器與試樣單</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/lenslab/index.html">網站</a><a href="../../../examples/lenslab/index.html#workbench" data-task>視野計算台</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-loopmill" data-site="loopmill" data-stage="P5" aria-labelledby="title-loopmill">
+<div class="site-visual">
+<div class="ref"><span>34 / 86</span><a href="roadmap.html#p5">P5 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/loopmill/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/loopmill-desktop.webp" alt="loopmill・再生材料樣板室，開啟現行網站"></a>
+<div class="ref"><code>loopmill</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-loopmill"><a href="#case-loopmill">loopmill・再生材料樣板室</a></h3>
+<p class="current"><b>現況</b>　可挑色、組樣板包，依再生比例試算用料。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">建立不同再生比例的色樣、批次色差、耐磨示例、適用場域及材料實例。</dd>
+<dt>完整操作</dt><dd data-part="journey">設計師從完工案例選樣，設定板材面積及配比，核對用料後整理寄樣需求。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">指定批次不夠時減量或選替代批次，先看色差再確認。</dd>
+<dt>核對結果</dt><dd data-part="verify">樣板、試算、需求表的批號和比例一致，原料加總及剩餘量可由面積重算。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　色樣、配方批號與樣板包</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/loopmill/index.html">網站</a><a href="../../../examples/loopmill/index.html#workbench" data-task>材料配方室</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-arcspan" data-site="arcspan" data-stage="P5" aria-labelledby="title-arcspan">
+<div class="site-visual">
+<div class="ref"><span>35 / 86</span><a href="roadmap.html#p5">P5 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/arcspan/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/arcspan-desktop.webp" alt="ARC / SPAN・橋梁設計研究所，開啟現行網站"></a>
+<div class="ref"><code>arcspan</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-arcspan"><a href="#case-arcspan">ARC / SPAN・橋梁設計研究所</a></h3>
+<p class="current"><b>現況</b>　一座橋有剖面、墩位試排和導覽預約。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">用同一河段展示兩套橋型的剖面、通航限制、橋面使用和設計取捨。</dd>
+<dt>完整操作</dt><dd data-part="journey">參觀者對照兩案，調整墩位，保存有註解的研究圖，再選對應導覽。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">把墩位移進通航帶，鍵盤移回合法邊界後可重新比較。</dd>
+<dt>核對結果</dt><dd data-part="verify">各跨加總等於全長，圖面、數值和導覽方案一致。切換方案不污染另一案。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　橋型、墩位與研究方案</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/arcspan/index.html">網站</a><a href="../../../examples/arcspan/index.html#workbench" data-task>橋跨配置研究</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-roastery" data-site="roastery" data-stage="P2" aria-labelledby="title-roastery">
+<div class="site-visual">
+<div class="ref"><span>36 / 86</span><a href="roadmap.html#p2">P2 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/roastery/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/roastery-desktop.webp" alt="Ember &amp; Co.・餘燼咖啡供應，開啟現行網站"></a>
+<div class="ref"><code>roastery</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-roastery"><a href="#case-roastery">Ember &amp; Co.・餘燼咖啡供應</a></h3>
+<p class="current"><b>現況</b>　同樣 6.3 kg，備貨按 1 kg 算 7 包，供豆按 500 g 算 13 包。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">三款配方補烘焙批次、杯測、用途、500 g 與 1 kg 包裝、損耗選項和每週送貨日。</dd>
+<dt>完整操作</dt><dd data-part="journey">店主從配方輸入杯量、營業日和每杯克數，選包裝，排配送，列印同一張備貨單。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">單批超量時拆批，換包裝後重新核對包數，沿用杯量和營業日。</dd>
+<dt>核對結果</dt><dd data-part="verify">不計損耗時 50 × 7 × 18 g 為 6,300 g。選 500 g 是 13 包餘 200 g，選 1 kg 是 7 包餘 700 g。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　配方、包裝克數與配送批次</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/roastery/index.html">網站</a><a href="../../../examples/roastery/index.html#workbench" data-task>每週供豆</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-aerfield" data-site="aerfield" data-stage="P5" aria-labelledby="title-aerfield">
+<div class="site-visual">
+<div class="ref"><span>37 / 86</span><a href="roadmap.html#p5">P5 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/aerfield/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/aerfield-desktop.webp" alt="Aerfield・沿風能源，開啟現行網站"></a>
+<div class="ref"><code>aerfield</code><span>9 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-aerfield"><a href="#case-aerfield">Aerfield・沿風能源</a></h3>
+<p class="current"><b>現況</b>　3 個能源專案連到在地影響和年度發電試算。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">三個場址補每月發電、可併網容量、企業用電、社區影響及估算假設。</dd>
+<dt>完整操作</dt><dd data-part="journey">採購依場址比較季節缺口，調整機組數，將供需差異帶入全年提案。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">併網容量超限時降低機組數，回到年度表查看缺口變動。</dd>
+<dt>核對結果</dt><dd data-part="verify">月量加總等於年量，容量和電量的單位分列，未滿足需求單獨可查。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　場址、機組與供電方案</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/aerfield/index.html">網站</a><a href="../../../examples/aerfield/index.html#workbench" data-task>風場情境比較</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-hushform" data-site="hushform" data-stage="P5" aria-labelledby="title-hushform">
+<div class="site-visual">
+<div class="ref"><span>38 / 86</span><a href="roadmap.html#p5">P5 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/hushform/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/hushform-desktop.webp" alt="Hushform・序作辦公艙，開啟現行網站"></a>
+<div class="ref"><code>hushform</code><span>9 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-hushform"><a href="#case-hushform">Hushform・序作辦公艙</a></h3>
+<p class="current"><b>現況</b>　3 款艙型可比尺寸、價格，還有配置、安裝與詢價。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">增加辦公室平面、電梯限制、走道、材質效果、拆裝和售後費用的組合案例。</dd>
+<dt>完整操作</dt><dd data-part="journey">採購從三款規格挑艙型，依現場配置旋轉排放，選組裝服務並回到詢價單。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">入口被擋或搬運尺寸過大時指定問題艙位，改朝向或換型號。</dd>
+<dt>核對結果</dt><dd data-part="verify">平面圖可放數等於詢價數，單價按型號回填，一次性服務費只計一次。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　艙型、空間配置與報價行</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/hushform/index.html">網站</a><a href="../../../examples/hushform/index.html#workbench" data-task>辦公艙配置</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-portlane" data-site="portlane" data-stage="P5" aria-labelledby="title-portlane">
+<div class="site-visual">
+<div class="ref"><span>39 / 86</span><a href="roadmap.html#p5">P5 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/portlane/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/portlane-desktop.webp" alt="Portlane・泊程物流，開啟現行網站"></a>
+<div class="ref"><code>portlane</code><span>7 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-portlane"><a href="#case-portlane">Portlane・泊程物流</a></h3>
+<p class="current"><b>現況</b>　可查船期、追貨、估箱量並核對截關日。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">把兩筆示範追蹤擴成直航、轉船、延誤與拆櫃紀錄，增加沿途港口和截關時間線。</dd>
+<dt>完整操作</dt><dd data-part="journey">貨主查船期，按箱量試裝，選班次後追蹤在途貨，到港後比對原預計日期。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">錯過截關時轉下一班，重新估算抵港日，保留已完成的裝櫃資料。</dd>
+<dt>核對結果</dt><dd data-part="verify">各櫃件數、重量、體積與明細相符。改期後只有受影響貨件的預計日期更新。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　船班、貨櫃與追蹤事件</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/portlane/index.html">網站</a><a href="../../../examples/portlane/index.html#workbench" data-task>貨櫃併載</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-margin" data-site="margin" data-stage="P5" aria-labelledby="title-margin">
+<div class="site-visual">
+<div class="ref"><span>40 / 86</span><a href="roadmap.html#p5">P5 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/margin/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/margin-desktop.webp" alt="Margin・餘白策略，開啟現行網站"></a>
+<div class="ref"><code>margin</code><span>10 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-margin"><a href="#case-margin">Margin・餘白策略</a></h3>
+<p class="current"><b>現況</b>　零售、製造、旅宿各有案例，另有研究筆記和工作坊。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">每個產業案例補訪談節錄、原始指標、採取的變更與同口徑前後比較，標明合成數據。</dd>
+<dt>完整操作</dt><dd data-part="journey">潛在客戶從相近業務問題找到案例，選研究方法，編排工作坊和洽談提綱。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">議程超過可用時間時保留必要議題，縮短其他輪次或調整時段。</dd>
+<dt>核對結果</dt><dd data-part="verify">每個議題能回查案例證據。休息和討論時間都算入總長，最終提綱無漏項。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　客戶專案、研究依據與工作坊</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/margin/index.html">網站</a><a href="../../../examples/margin/index.html#workbench" data-task>提案工作坊</a></div>
+</div>
+</article>
+</div>
+<div class="return-links"><a href="#main">↑ 系列索引</a><a href="roadmap.html#accept">共通驗收條件 →</a></div>
+</section>
+<section id="saas">
+<h2><span>03.6</span>SaaS · 10 站</h2>
+<p class="family-info">讓使用者從產品承諾進到有資料的工作區，再從異動追到實際結果。讓版本、協作和錯誤影響後續操作。</p>
+<div class="sites-for-group" data-family="SaaS">
+<article class="site-plan" id="case-dealroom" data-site="dealroom" data-stage="P4" aria-labelledby="title-dealroom">
+<div class="site-visual">
+<div class="ref"><span>41 / 86</span><a href="roadmap.html#p4">P4 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/dealroom/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/dealroom-desktop.webp" alt="Dealroom・銷售漏斗，開啟現行網站"></a>
+<div class="ref"><code>dealroom</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-dealroom"><a href="#case-dealroom">Dealroom・銷售漏斗</a></h3>
+<p class="current"><b>現況</b>　調整商機階段、信心和簽約日能重算預測。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">補多位業務、跨季接洽紀錄、贏單與失單原因、跟進任務和預測修訂歷史。</dd>
+<dt>完整操作</dt><dd data-part="journey">主管從季度預測回查一筆商機，修改信心與簽約日，安排跟進後核對新季度。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">將同一商機跨季移動，再標為失單，撤回後恢復原預測。</dd>
+<dt>核對結果</dt><dd data-part="verify">商機只進一季。加權總額等於各有效商機金額乘機率之和，結案理由可追溯。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　商機、階段異動與季度</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/dealroom/index.html">網站</a><a href="../../../examples/dealroom/index.html#workbench" data-task>季度推估</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-slotty" data-site="slotty" data-stage="P4" aria-labelledby="title-slotty">
+<div class="site-visual">
+<div class="ref"><span>42 / 86</span><a href="roadmap.html#p4">P4 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/slotty/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/slotty-desktop.webp" alt="Slotty・跨時區會議，開啟現行網站"></a>
+<div class="ref"><code>slotty</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-slotty"><a href="#case-slotty">Slotty・跨時區會議</a></h3>
+<p class="current"><b>現況</b>　台北、東京、倫敦可對時，避開忙碌時段發邀請。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">三個城市增設跨日、夏令時間切換及週期會議，補出席狀態和單次改期通知。</dd>
+<dt>完整操作</dt><dd data-part="journey">主辦人找到交集，排四週例會，改動其中一次，再由收件方檢視邀請。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">其中一地因夏令時間撞期時重找交集，保留其餘三次及主辦時區。</dd>
+<dt>核對結果</dt><dd data-part="verify">逐次讀回行事曆檔與畫面，三地指向同一時刻。改期有更新序號且無重複事件。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　會議、時區與單次例外</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/slotty/index.html">網站</a><a href="../../../examples/slotty/index.html#workbench" data-task>共同空檔</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-ledgerly" data-site="ledgerly" data-stage="P4" aria-labelledby="title-ledgerly">
+<div class="site-visual">
+<div class="ref"><span>43 / 86</span><a href="roadmap.html#p4">P4 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/ledgerly/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/ledgerly-desktop.webp" alt="Ledgerly・訂閱營收分析，開啟現行網站"></a>
+<div class="ref"><code>ledgerly</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-ledgerly"><a href="#case-ledgerly">Ledgerly・訂閱營收分析</a></h3>
+<p class="current"><b>現況</b>　可逐月拆解新增、升級和取消，試算續訂情境。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">補全年訂戶明細、升降級、取消、再啟用及按首次訂閱月份分群的留存表。</dd>
+<dt>完整操作</dt><dd data-part="journey">分析師從月收減少找出客群，開訂戶歷程，建立續訂假設，再與實際月份對照。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">同一人同月取消又升級時標出矛盾，改正後保留其他分群參數。</dd>
+<dt>核對結果</dt><dd data-part="verify">期初加各類淨異動等於期末，訂戶不重複計入，試算不覆寫已結月份。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　訂戶、方案與月度異動</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/ledgerly/index.html">網站</a><a href="../../../examples/ledgerly/index.html#workbench" data-task>續訂情境</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-polyglot" data-site="polyglot" data-stage="P4" aria-labelledby="title-polyglot">
+<div class="site-visual">
+<div class="ref"><span>44 / 86</span><a href="roadmap.html#p4">P4 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/polyglot/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/polyglot-desktop.webp" alt="Babelly・介面翻譯平台，開啟現行網站"></a>
+<div class="ref"><code>polyglot</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-polyglot"><a href="#case-polyglot">Babelly・介面翻譯平台</a></h3>
+<p class="current"><b>現況</b>　4 條介面字串可翻譯、核對變數與切換預覽寬度。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">從 4 個字串擴到完整註冊流程，涵蓋長短譯文、複數、替代語系與由右至左介面。</dd>
+<dt>完整操作</dt><dd data-part="journey">譯者依畫面找缺字，調整窄版譯文，檢查變數後交付語系包，再由預覽讀回。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">故意漏一個變數或複數分支，定位到該鍵，修正後只重查受影響的語系。</dd>
+<dt>核對結果</dt><dd data-part="verify">匯出鍵值、變數集合與預覽一致。缺譯與使用備援文案分開顯示，不改其他語系。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　字串鍵、語系與交付版本</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/polyglot/index.html">網站</a><a href="../../../examples/polyglot/index.html#workbench" data-task>語系交付</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-flowkit" data-site="flowkit" data-stage="P4" aria-labelledby="title-flowkit">
+<div class="site-visual">
+<div class="ref"><span>45 / 86</span><a href="roadmap.html#p4">P4 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/flowkit/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/flowkit-desktop.webp" alt="Flowkit・節點流程編輯器，開啟現行網站"></a>
+<div class="ref"><code>flowkit</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-flowkit"><a href="#case-flowkit">Flowkit・節點流程編輯器</a></h3>
+<p class="current"><b>現況</b>　可改單一金額門檻、試跑兩條分支及補接終點。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">增加依部門與金額判斷的多層請購、退回、逾時轉派和不同版本的執行軌跡。</dd>
+<dt>完整操作</dt><dd data-part="journey">流程設計者接好條件，跑過門檻上下及等值，發布版本，再開舊紀錄比對路徑。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">孤立節點、缺出口或無終止條件的循環阻擋發布。修正後重跑失敗事件。</dd>
+<dt>核對結果</dt><dd data-part="verify">每案只有一條實際執行路徑和明確終點，舊事件仍依當時版本解釋。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　規則版本、節點與執行事件</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/flowkit/index.html">網站</a><a href="../../../examples/flowkit/index.html#workbench" data-task>分流模擬器</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-relay" data-site="relay" data-stage="P4" aria-labelledby="title-relay">
+<div class="site-visual">
+<div class="ref"><span>46 / 86</span><a href="roadmap.html#p4">P4 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/relay/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/relay-desktop.webp" alt="Relay・專案協作，開啟現行網站"></a>
+<div class="ref"><code>relay</code><span>8 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-relay"><a href="#case-relay">Relay・專案協作</a></h3>
+<p class="current"><b>現況</b>　看板、建卡、指派、活動紀錄及工作量規劃齊全。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">補兩次衝刺、跨人依賴、受阻原因及按角色的可用點數，從導覽連到示範工作區。</dd>
+<dt>完整操作</dt><dd data-part="journey">組長建卡、分派、調整容量，前置項完成後解除阻擋，再從活動列返回原卡。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">成員請假使可用容量不足時，拆出下期工作或改派，保留既有討論。</dd>
+<dt>核對結果</dt><dd data-part="verify">看板與清單引用同一卡。點數只計一次，前置任務未完成時不提前解除阻擋。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　工作卡、前置任務與衝刺</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/relay/index.html">網站</a><a href="../../../examples/relay/index.html#workbench" data-task>衝刺規劃</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-signal" data-site="signal" data-stage="P4" aria-labelledby="title-signal">
+<div class="site-visual">
+<div class="ref"><span>47 / 86</span><a href="roadmap.html#p4">P4 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/signal/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/signal-desktop.webp" alt="Signal・產品分析，開啟現行網站"></a>
+<div class="ref"><code>signal</code><span>6 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-signal"><a href="#case-signal">Signal・產品分析</a></h3>
+<p class="current"><b>現況</b>　能切換裝置、比較兩種漏斗分母及保存分析。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">加入渠道、裝置、首訪及回訪樣本，附每一步的事件定義、分母和對照期間。</dd>
+<dt>完整操作</dt><dd data-part="journey">分析師從整體流失找到特定渠道，對照上期，保存條件後從報表重新開啟。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">樣本太小或某步驟為零時標明無法推算，放寬條件後維持同一漏斗。</dd>
+<dt>核對結果</dt><dd data-part="verify">相鄰層人數差可重算流失，定義和分母隨儲存條件還原，零分母不顯示假百分比。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　事件、分群與漏斗版本</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/signal/index.html">網站</a><a href="../../../examples/signal/index.html#workbench" data-task>漏斗分析</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-sunday" data-site="sunday" data-stage="P4" aria-labelledby="title-sunday">
+<div class="site-visual">
+<div class="ref"><span>48 / 86</span><a href="roadmap.html#p4">P4 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/sunday/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/sunday-desktop.webp" alt="Sunday・共享客服信箱，開啟現行網站"></a>
+<div class="ref"><code>sunday</code><span>7 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-sunday"><a href="#case-sunday">Sunday・共享客服信箱</a></h3>
+<p class="current"><b>現況</b>　從認領到內部備註、結案、重開和週報都有內容。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">加入跨日討論串、轉派、首回時限、暫停等待與過期升級，週報可下查案件。</dd>
+<dt>完整操作</dt><dd data-part="journey">客服讀歷程、留內部便條、轉派並模擬回信，結案後重開，再看週報變化。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">將同事便條誤貼到外寄欄時攔下，移回內部欄並保留客戶回覆。</dd>
+<dt>核對結果</dt><dd data-part="verify">外寄預覽沒有內部文字，週報只計同一張案件一次，等待時段按列明規則扣除。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　客服案件、可見範圍與回覆時限</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/sunday/index.html">網站</a><a href="../../../examples/sunday/index.html#workbench" data-task>客服交接</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-foldform" data-site="foldform" data-stage="P4" aria-labelledby="title-foldform">
+<div class="site-visual">
+<div class="ref"><span>49 / 86</span><a href="roadmap.html#p4">P4 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/foldform/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/foldform-desktop.webp" alt="Foldform・表單工房，開啟現行網站"></a>
+<div class="ref"><code>foldform</code><span>8 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-foldform"><a href="#case-foldform">Foldform・表單工房</a></h3>
+<p class="current"><b>現況</b>　3 份範本可編輯、試填及分版統計，也會找出迴圈。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">補兩版已收件資料、條件追問、必填、跳題及不同版本的統計說明。</dd>
+<dt>完整操作</dt><dd data-part="journey">主辦方改題、測兩條作答路徑，發布新版本後收一筆回覆，再查逐題統計。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">建立分支循環或跳過必要問題，阻擋發布。修正後從上次測試點續填。</dd>
+<dt>核對結果</dt><dd data-part="verify">各版本分母只取實際看過該題的人。未顯示欄位不送出，舊版答案仍按舊題目呈現。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　問卷版本、分支與回答</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/foldform/index.html">網站</a><a href="../../../examples/foldform/index.html#workbench" data-task>條件表單測試</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-work" data-site="work" data-stage="P7" aria-labelledby="title-work">
+<div class="site-visual">
+<div class="ref"><span>50 / 86</span><a href="roadmap.html#p7">P7 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../library/flagships/work/site/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../library/flagships/work/previews/desktop.webp" alt="Orbitlane・SaaS 專案管理，開啟現行網站"></a>
+<div class="ref"><code>work</code><span>10 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-work"><a href="#case-work">Orbitlane・SaaS 專案管理</a></h3>
+<p class="current"><b>現況</b>　看板、清單、週期和時程會同步，也有衝突與復原。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">把既有看板擴到跨專案交付，補前後依賴、人員休假和兩個週期的資源負載。</dd>
+<dt>完整操作</dt><dd data-part="journey">負責人建立依賴，從週期排入時程，調整人力，完成前置卡後回查下游工作。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">多人同時變更或滿欄時保留草稿，選擇改派或重排，取消後回原卡。</dd>
+<dt>核對結果</dt><dd data-part="verify">看板、清單和時程的卡號、版本、負責人一致。解除一項依賴不可解除其餘阻擋。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　專案、相依工作與週期</div>
+<div class="live-links"><b>現有入口</b><a href="../../../library/flagships/work/site/index.html">網站</a><a href="../../../library/flagships/work/site/index.html?task=work-01" data-flow="work-01">新增工作與返回</a><a href="../../../library/flagships/work/site/index.html?task=work-02" data-flow="work-02">看板移動與撤銷</a><a href="../../../library/flagships/work/site/index.html?task=work-03" data-flow="work-03">處理欄位容量已滿</a><a href="../../../library/flagships/work/site/index.html?task=work-04" data-flow="work-04">同步衝突與本機草稿</a><a href="../../../library/flagships/work/site/index.html?task=work-05" data-flow="work-05">私人檢視與跨週期排程</a></div>
+</div>
+</article>
+</div>
+<div class="return-links"><a href="#main">↑ 系列索引</a><a href="roadmap.html#accept">共通驗收條件 →</a></div>
+</section>
+<section id="life">
+<h2><span>03.7</span>生活風格 · 9 站</h2>
+<p class="family-info">把故事、實際限制和行程或選購接在一起。尺寸、時段、偏好改變時，結果與說明一起更新。</p>
+<div class="sites-for-group" data-family="生活風格">
+<article class="site-plan" id="case-tea-day" data-site="tea-day" data-stage="P5" aria-labelledby="title-tea-day">
+<div class="site-visual">
+<div class="ref"><span>51 / 86</span><a href="roadmap.html#p5">P5 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/tea-day/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/tea-day-desktop.webp" alt="日茶所・四時茶帖，開啟現行網站"></a>
+<div class="ref"><code>tea-day</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-tea-day"><a href="#case-tea-day">日茶所・四時茶帖</a></h3>
+<p class="current"><b>現況</b>　3 款茶能比較風味、計算沖泡時間及寫品茶記。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">3 款茶各補兩季茶園筆記、焙度、風味輪廓和葉底對照，標記示範產地資料。</dd>
+<dt>完整操作</dt><dd data-part="journey">讀者挑同一款不同季節，調壺量、溫度與濃度，完成三泡後記下品飲差異。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">設定越出建議溫區時保留茶款和壺量，回調後重新計時。</dd>
+<dt>核對結果</dt><dd data-part="verify">茶譜和日誌逐泡對得上批次、水溫與秒數，改第二次沖泡不覆寫首泡筆記。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　茶款、採收批次與沖泡紀錄</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/tea-day/index.html">網站</a><a href="../../../examples/tea-day/index.html#workbench" data-task>三泡茶譜</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-stillwood" data-site="stillwood" data-stage="P5" aria-labelledby="title-stillwood">
+<div class="site-visual">
+<div class="ref"><span>52 / 86</span><a href="roadmap.html#p5">P5 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/stillwood/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/stillwood-desktop.webp" alt="stillwood・弧木家居，開啟現行網站"></a>
+<div class="ref"><code>stillwood</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-stillwood"><a href="#case-stillwood">stillwood・弧木家居</a></h3>
+<p class="current"><b>現況</b>　主打一張椅子，可選木色、量桌距和排座位。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">補兩種椅型的坐高、桌下淨空、材質近照、保養與配送限制，提供小宅和長桌兩個空間。</dd>
+<dt>完整操作</dt><dd data-part="journey">屋主比較坐感與木色，按房間尺寸排座位，再把可行組合加入選購清單。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">排滿後拉窄走道，標出卡住的座位，縮席或改椅型再試。</dd>
+<dt>核對結果</dt><dd data-part="verify">圖面實際席數、木色與清單逐項相符，已移除座位不計價。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　椅型、木色與房間配置</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/stillwood/index.html">網站</a><a href="../../../examples/stillwood/index.html#workbench" data-task>餐桌搭配</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-clayroom" data-site="clayroom" data-stage="P5" aria-labelledby="title-clayroom">
+<div class="site-visual">
+<div class="ref"><span>53 / 86</span><a href="roadmap.html#p5">P5 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/clayroom/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/clayroom-desktop.webp" alt="土曜日・捏陶俱樂部，開啟現行網站"></a>
+<div class="ref"><code>clayroom</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-clayroom"><a href="#case-clayroom">土曜日・捏陶俱樂部</a></h3>
+<p class="current"><b>現況</b>　可挑器型、釉色、課次，試配泥料和燒成溫區。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">增加不同器型的學員作品、上釉前後色差、開課名額、入窯進度和領件通知。</dd>
+<dt>完整操作</dt><dd data-part="journey">學員挑器型報名，完成配釉並查作品標籤，追蹤窯次到可領件。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">原釉色與泥料不合時保留器型。窯期延後可改領件日。</dd>
+<dt>核對結果</dt><dd data-part="verify">同一件作品的材料、溫區和窯次跨頁相符，改領件日不重複占課程名額。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　課程、作品與窯次</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/clayroom/index.html">網站</a><a href="../../../examples/clayroom/index.html#workbench" data-task>作品入窯</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-pedal" data-site="pedal" data-stage="P5" aria-labelledby="title-pedal">
+<div class="site-visual">
+<div class="ref"><span>54 / 86</span><a href="roadmap.html#p5">P5 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/pedal/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/pedal-desktop.webp" alt="PEDAL・週日自由車隊，開啟現行網站"></a>
+<div class="ref"><code>pedal</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-pedal"><a href="#case-pedal">PEDAL・週日自由車隊</a></h3>
+<p class="current"><b>現況</b>　3 條路線可看爬升，估算分段配速與補給時間。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">三條路線補分段坡度、補給開放時段、集合點、雨天短線及各隊時間表。</dd>
+<dt>完整操作</dt><dd data-part="journey">領騎依隊員配速選線，加入休息，安排折返，把路書分享版與個人行程核對。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">預計錯過補給站或遇封路，改用短線並保留出發時間和分隊。</dd>
+<dt>核對結果</dt><dd data-part="verify">終點時間等於分段騎乘加停留，所有補給點沿路線排列且先後順序與剖面一致。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　路線版本、補給點與分隊</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/pedal/index.html">網站</a><a href="../../../examples/pedal/index.html#workbench" data-task>分段騎乘計畫</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-sonata" data-site="sonata" data-stage="P5" aria-labelledby="title-sonata">
+<div class="site-visual">
+<div class="ref"><span>55 / 86</span><a href="roadmap.html#p5">P5 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/sonata/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/sonata-desktop.webp" alt="Sonata・弦樂之夜，開啟現行網站"></a>
+<div class="ref"><code>sonata</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-sonata"><a href="#case-sonata">Sonata・弦樂之夜</a></h3>
+<p class="current"><b>現況</b>　有 80 分鐘節目單、座位圖、票價和連座選擇。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">補樂手介紹、曲目解說、各區視線、無障礙席位與逐場可售狀態。</dd>
+<dt>完整操作</dt><dd data-part="journey">觀眾依曲目挑場次，看視線後替兩人選連席，確認票價，再回訂票紀錄。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">確認前其中一席被占用時提示同區替代，改選後釋出原暫留席。</dd>
+<dt>核對結果</dt><dd data-part="verify">兩席在同一場同一排且連續。票面與座位圖、票種和合計相符，另一場不受影響。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　演出場次、票區與座位</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/sonata/index.html">網站</a><a href="../../../examples/sonata/index.html#workbench" data-task>連席選位</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-tavola" data-site="tavola" data-stage="P5" aria-labelledby="title-tavola">
+<div class="site-visual">
+<div class="ref"><span>56 / 86</span><a href="roadmap.html#p5">P5 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/tavola/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/tavola-desktop.webp" alt="Tavola・大桌義式小館，開啟現行網站"></a>
+<div class="ref"><code>tavola</code><span>6 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-tavola"><a href="#case-tavola">Tavola・大桌義式小館</a></h3>
+<p class="current"><b>現況</b>　有菜單、廚房故事、飲食偏好配餐和訂位。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">增加春夏兩期菜單、食材產地、每日限量、多人包場及各道菜可替換的版本。</dd>
+<dt>完整操作</dt><dd data-part="journey">訂位者選人數和時段，依同桌偏好選菜，帶著共享菜單回看訂位摘要。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">一項料理售罄或不符偏好時，僅替換該道，桌次與其餘菜色不變。</dd>
+<dt>核對結果</dt><dd data-part="verify">份數、金額和偏好標記與訂位相符，停供菜色不出現在確認單。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　桌次、賓客偏好與菜單</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/tavola/index.html">網站</a><a href="../../../examples/tavola/index.html#workbench" data-task>共享菜單</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-wild-coast" data-site="wild-coast" data-stage="P5" aria-labelledby="title-wild-coast">
+<div class="site-visual">
+<div class="ref"><span>57 / 86</span><a href="roadmap.html#p5">P5 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/wild-coast/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/wild-coast-desktop.webp" alt="野岸・步道計畫，開啟現行網站"></a>
+<div class="ref"><code>wild-coast</code><span>8 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-wild-coast"><a href="#case-wild-coast">野岸・步道計畫</a></h3>
+<p class="current"><b>現況</b>　3 條步道有地形、裝備清單、日照和折返估算。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">每條步道增加路口圖、爬升、休息點、季節限制及替代路段，所有路況清楚標為演練。</dd>
+<dt>完整操作</dt><dd data-part="journey">健行者按日照和體力選路，安排裝備及折返時間，再由路書回查各路段。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">模擬步道封閉或超過日落時限，保留個人配速，改走短程方案。</dd>
+<dt>核對結果</dt><dd data-part="verify">總里程、折返點、休息和預計抵達相符，路書不含已封閉路段。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　步道路段、封閉時段與行程</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/wild-coast/index.html">網站</a><a href="../../../examples/wild-coast/index.html#workbench" data-task>折返時間表</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-forma" data-site="forma" data-stage="P5" aria-labelledby="title-forma">
+<div class="site-visual">
+<div class="ref"><span>58 / 86</span><a href="roadmap.html#p5">P5 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/forma/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/forma-desktop.webp" alt="FORMA・方序建築，開啟現行網站"></a>
+<div class="ref"><code>forma</code><span>9 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-forma"><a href="#case-forma">FORMA・方序建築</a></h3>
+<p class="current"><b>現況</b>　3 個作品交代業主需求和設計取捨，能試分配面積。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">住宅、公共、商業各補原始限制、平面和剖面標註、設計過程及使用前後對照。</dd>
+<dt>完整操作</dt><dd data-part="journey">委託人由相近案例選用途，分配各區面積及走道，再產生有參考圖的需求簡報。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">面積超出上限時顯示缺口，鎖住必要區域後重新分配。</dd>
+<dt>核對結果</dt><dd data-part="verify">各區加上交通空間不超額，簡報保留原單位、案名、已鎖定值與尚未分配面積。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　建築案、空間用途與需求版本</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/forma/index.html">網站</a><a href="../../../examples/forma/index.html#workbench" data-task>空間需求簡報</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-paper-isle" data-site="paper-isle" data-stage="P5" aria-labelledby="title-paper-isle">
+<div class="site-visual">
+<div class="ref"><span>59 / 86</span><a href="roadmap.html#p5">P5 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/paper-isle/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/paper-isle-desktop.webp" alt="紙上島・海邊書店，開啟現行網站"></a>
+<div class="ref"><code>paper-isle</code><span>8 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-paper-isle"><a href="#case-paper-isle">紙上島・海邊書店</a></h3>
+<p class="current"><b>現況</b>　3 本選書可試讀、收藏、排閱讀日程及查共讀活動。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">加當月及往期選書、作者訪談、章節試讀、相近書單和週末共讀場次。</dd>
+<dt>完整操作</dt><dd data-part="journey">讀者從試讀選書進書架，安排每日閱讀頁數，預約能在進度內完成的共讀會。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">活動前讀不完時改選章節或另一梯次，保留已讀進度。</dd>
+<dt>核對結果</dt><dd data-part="verify">書架、月曆與活動使用同一版書。每段頁碼不重複，總數等於所選範圍。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　書目、版本與共讀活動</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/paper-isle/index.html">網站</a><a href="../../../examples/paper-isle/index.html#workbench" data-task>主題書袋</a></div>
+</div>
+</article>
+</div>
+<div class="return-links"><a href="#main">↑ 系列索引</a><a href="roadmap.html#accept">共通驗收條件 →</a></div>
+</section>
+<section id="photo">
+<h2><span>03.8</span>影像主視覺 · 8 站</h2>
+<p class="family-info">保留能辨識品牌的主視覺。從圖片進到價格、相容性、可用性或試用細節，讓選擇有後果。</p>
+<div class="sites-for-group" data-family="影像主視覺">
+<article class="site-plan" id="case-brine" data-site="brine" data-stage="P6" aria-labelledby="title-brine">
+<div class="site-visual">
+<div class="ref"><span>60 / 86</span><a href="roadmap.html#p6">P6 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/brine/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/brine-desktop.webp" alt="brine・潮汐浪校，開啟現行網站"></a>
+<div class="ref"><code>brine</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-brine"><a href="#case-brine">brine・潮汐浪校</a></h3>
+<p class="current"><b>現況</b>　能按潮位和程度選課，不符時可改選時段。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">補教練經歷、分級課綱、器材清單與三天潮位情境，明示為虛構課表。</dd>
+<dt>完整操作</dt><dd data-part="journey">學員依程度和可到場時間比較課程，核對教練與裝備，取得課前通知。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">原場次停課時保留人數和級別，選另一個符合條件的教練與時段。</dd>
+<dt>核對結果</dt><dd data-part="verify">確認與通知的日期、地點、費用和人數一致。取消場次不再占用名額。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　課程級別、教練與時段</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/brine/index.html">網站</a><a href="../../../examples/brine/index.html#workbench" data-task>潮時課表</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-aurora" data-site="aurora" data-stage="P6" aria-labelledby="title-aurora">
+<div class="site-visual">
+<div class="ref"><span>61 / 86</span><a href="roadmap.html#p6">P6 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/aurora/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/aurora-desktop.webp" alt="Nótt・極夜攝影營，開啟現行網站"></a>
+<div class="ref"><code>aurora</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-aurora"><a href="#case-aurora">Nótt・極夜攝影營</a></h3>
+<p class="current"><b>現況</b>　3 夜觀測紀錄可搭配曝光試驗和拍攝序列。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">三個夜晚各補同景曝光示例、器材表、觀測窗口與雲層改變時的室內方案。</dd>
+<dt>完整操作</dt><dd data-part="journey">學員比較取景條件，調曝光、間隔和張數，保存試拍，再排入該夜行程。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">窗口縮短時下修張數，無可用時段改到室內活動，保留原設定。</dd>
+<dt>核對結果</dt><dd data-part="verify">N 張只含 N−1 個間隔。最後一張完成時間不超過窗口，取景簿仍保留先前試拍。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　觀測夜、設定檔與拍攝序列</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/aurora/index.html">網站</a><a href="../../../examples/aurora/index.html#workbench" data-task>星軌計時</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-parfum" data-site="parfum" data-stage="P6" aria-labelledby="title-parfum">
+<div class="site-visual">
+<div class="ref"><span>62 / 86</span><a href="roadmap.html#p6">P6 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/parfum/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/parfum-desktop.webp" alt="Miette・花信香水，開啟現行網站"></a>
+<div class="ref"><code>parfum</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-parfum"><a href="#case-parfum">Miette・花信香水</a></h3>
+<p class="current"><b>現況</b>　單款香水有香調、配方比例和禮盒預覽。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">加入同系列的香調比較、分時試香筆記、容量、定價與小樣組合。</dd>
+<dt>完整操作</dt><dd data-part="journey">顧客按場合比較香型，調配比例，存成試香卡，選容量、緞帶和留言預覽禮盒。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">比例不足時只調整可變香調，容量售罄可改小樣，保留留言。</dd>
+<dt>核對結果</dt><dd data-part="verify">三調合計 100%，配方卡與禮盒引用相同配方版本，價格按新容量重新計算。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　香型、試香配方與禮盒</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/parfum/index.html">網站</a><a href="../../../examples/parfum/index.html#workbench" data-task>香調試配</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-drift" data-site="drift" data-stage="P6" aria-labelledby="title-drift">
+<div class="site-visual">
+<div class="ref"><span>63 / 86</span><a href="roadmap.html#p6">P6 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/drift/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/drift-desktop.webp" alt="DRIFT・城市跑鞋，開啟現行網站"></a>
+<div class="ref"><code>drift</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-drift"><a href="#case-drift">DRIFT・城市跑鞋</a></h3>
+<p class="current"><b>現況</b>　一款跑鞋有結構分解、兩種楦寬和雙腳量測。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">補跑距、場地、楦型、兩款鞋實穿比較和各尺寸庫存，說明換碼條件。</dd>
+<dt>完整操作</dt><dd data-part="journey">跑者輸入雙腳長度，對照鞋內長和楦寬，挑兩雙試穿，記下腳感後換碼。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">建議尺碼缺貨時標出替代楦型或保留候補，不能默默換小一號。</dd>
+<dt>核對結果</dt><dd data-part="verify">以較長腳和保留量核對鞋內長。試穿單逐雙保留款式、尺碼與不可用原因。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　鞋款、左右腳量測與試穿單</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/drift/index.html">網站</a><a href="../../../examples/drift/index.html#workbench" data-task>雙腳尺碼比對</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-orbital" data-site="orbital" data-stage="P6" aria-labelledby="title-orbital">
+<div class="site-visual">
+<div class="ref"><span>64 / 86</span><a href="roadmap.html#p6">P6 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/orbital/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/orbital-desktop.webp" alt="Orbital・環耳聲學，開啟現行網站"></a>
+<div class="ref"><code>orbital</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-orbital"><a href="#case-orbital">Orbital・環耳聲學</a></h3>
+<p class="current"><b>現況</b>　用合成音試聽，能調等化器並保存音色。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">增加連接方式、配戴比較、可重播的多種合成音源、試聽環境和兩組自訂設定。</dd>
+<dt>完整操作</dt><dd data-part="journey">使用者查裝置相容性，固定同一段聲音比較原聲和調整值，保存後重新套用。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">增益過高時暫停試聽，降低總增益再由使用者啟播。</dd>
+<dt>核對結果</dt><dd data-part="verify">讀回頻段與增益要等於保存值。切換設定不自動播放，合成效果不宣稱是真機音質。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　耳機、音源與等化器設定</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/orbital/index.html">網站</a><a href="../../../examples/orbital/index.html#workbench" data-task>聲音曲線</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-mist-lodge" data-site="mist-lodge" data-stage="P6" aria-labelledby="title-mist-lodge">
+<div class="site-visual">
+<div class="ref"><span>65 / 86</span><a href="roadmap.html#p6">P6 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/mist-lodge/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/mist-lodge-desktop.webp" alt="霧棲山居・森林旅宿，開啟現行網站"></a>
+<div class="ref"><code>mist-lodge</code><span>6 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-mist-lodge"><a href="#case-mist-lodge">霧棲山居・森林旅宿</a></h3>
+<p class="current"><b>現況</b>　房型、餐食、步道及接駁齊全，日期和晚數能帶入日曆。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">保留房型餐食與步道內容，加入連住價差、跨月房態、候補名單和接駁餘位。</dd>
+<dt>完整操作</dt><dd data-part="journey">旅客查房、選連住日期、預約早餐和接駁，再從我的行程改期及確認價差。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">第二晚滿房時提供連續空檔。接駁額滿可單獨候補或改自駕。</dd>
+<dt>核對結果</dt><dd data-part="verify">4 月 18 日住兩晚於 20 日退房。房價只計兩晚，改期或取消釋出原房晚及車位。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　訂房、房晚與接駁</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/mist-lodge/index.html">網站</a><a href="../../../examples/mist-lodge/index.html#workbench" data-task>連住選房</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-sunzip" data-site="sunzip" data-stage="P6" aria-labelledby="title-sunzip">
+<div class="site-visual">
+<div class="ref"><span>66 / 86</span><a href="roadmap.html#p6">P6 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/sunzip/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/sunzip-desktop.webp" alt="SUNZIP・甜橙商店，開啟現行網站"></a>
+<div class="ref"><code>sunzip</code><span>5 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-sunzip"><a href="#case-sunzip">SUNZIP・甜橙商店</a></h3>
+<p class="current"><b>現況</b>　可選箱購、查配送、試調飲和組訂閱箱。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">新增口味可售狀態、營養示例、週期價格、下次出貨日、略過與恢復紀錄。</dd>
+<dt>完整操作</dt><dd data-part="journey">從單箱改成訂閱，分配各口味，確認首期後跳過一期，再預覽下次配送。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">某口味停供時僅替換缺少的瓶數，超出截止日的調整留到下一期。</dd>
+<dt>核對結果</dt><dd data-part="verify">單箱數量符合 6 或 12 瓶。略過期不計費，過往出貨明細不被新配方改寫。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　訂閱箱、口味與出貨週期</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/sunzip/index.html">網站</a><a href="../../../examples/sunzip/index.html#workbench" data-task>訂閱果箱</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-night-wave" data-site="night-wave" data-stage="P6" aria-labelledby="title-night-wave">
+<div class="site-visual">
+<div class="ref"><span>67 / 86</span><a href="roadmap.html#p6">P6 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/night-wave/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/night-wave-desktop.webp" alt="Nightwave・深夜試聽室，開啟現行網站"></a>
+<div class="ref"><code>night-wave</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-night-wave"><a href="#case-night-wave">Nightwave・深夜試聽室</a></h3>
+<p class="current"><b>現況</b>　3 首曲目可收藏、排序、試播和調整交疊。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">增加第二張作品、逐曲創作筆記、收藏與跨專輯歌單，提供不同長度的離線試聽片段。</dd>
+<dt>完整操作</dt><dd data-part="journey">聽眾從曲庫收藏、編排、試播相鄰轉場，再存成可還原的曲序表。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">交疊超過短片段時提示可用範圍，改序時保留仍適用的設定。</dd>
+<dt>核對結果</dt><dd data-part="verify">總長等於曲長合計減實際交疊。曲目順序、試聽和輸出相符，末曲不多扣一次。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　曲目、播放佇列與轉場</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/night-wave/index.html">網站</a><a href="../../../examples/night-wave/index.html#workbench" data-task>深夜歌單</a></div>
+</div>
+</article>
+</div>
+<div class="return-links"><a href="#main">↑ 系列索引</a><a href="roadmap.html#accept">共通驗收條件 →</a></div>
+</section>
+<section id="poster">
+<h2><span>03.9</span>插畫與海報 · 9 站</h2>
+<p class="family-info">讓圖像承擔導覽、排程、配對或組合的工作。成果可以重開和核對，關鍵資訊不只藏在插圖裡。</p>
+<div class="sites-for-group" data-family="插畫與海報">
+<article class="site-plan" id="case-kite" data-site="kite" data-stage="P6" aria-labelledby="title-kite">
+<div class="site-visual">
+<div class="ref"><span>68 / 86</span><a href="roadmap.html#p6">P6 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/kite/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/kite-desktop.webp" alt="風來啦・草地風箏節，開啟現行網站"></a>
+<div class="ref"><code>kite</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-kite"><a href="#case-kite">風來啦・草地風箏節</a></h3>
+<p class="current"><b>現況</b>　有單日節目、場地圖、風箏配色和材料包檢查。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">加入親子場、年齡提示、場地路線、雨天替代地點及分時段材料數。</dd>
+<dt>完整操作</dt><dd data-part="journey">家庭挑風箏造型，依材料包選手作場，再把領料地點和放飛活動加入行程。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">材料不足或轉到雨備場時保留圖樣，改人數與場次後更新行程。</dd>
+<dt>核對結果</dt><dd data-part="verify">同一場只扣一次材料，圖樣、預約人數、時段與地圖位置能互查。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　節目場次、材料包與個人行程</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/kite/index.html">網站</a><a href="../../../examples/kite/index.html#workbench" data-task>風箏工坊</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-parade" data-site="parade" data-stage="P6" aria-labelledby="title-parade">
+<div class="site-visual">
+<div class="ref"><span>69 / 86</span><a href="roadmap.html#p6">P6 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/parade/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/parade-desktop.webp" alt="小港漫遊・夏日集章散步，開啟現行網站"></a>
+<div class="ref"><code>parade</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-parade"><a href="#case-parade">小港漫遊・夏日集章散步</a></h3>
+<p class="current"><b>現況</b>　3 處景點可讀故事、集章和編排明信片。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">為港鎮景點補店主故事、開門日、步行時間、無階梯路段與休店替代站。</dd>
+<dt>完整操作</dt><dd data-part="journey">旅客依到港時間排散步，逐站模擬到訪集章，再把選定郵戳放進明信片。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">景點休息時重新排序，只替換未到訪的站，已蓋章的歷程保留。</dd>
+<dt>核對結果</dt><dd data-part="verify">明信片僅可使用已取得郵戳。同一站重訪不重複計數，圖面順序與存檔一致。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　景點、開放時段與郵戳</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/parade/index.html">網站</a><a href="../../../examples/parade/index.html#workbench" data-task>漫遊明信片</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-soundcheck" data-site="soundcheck" data-stage="P6" aria-labelledby="title-soundcheck">
+<div class="site-visual">
+<div class="ref"><span>70 / 86</span><a href="roadmap.html#p6">P6 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/soundcheck/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/soundcheck-desktop.webp" alt="音檢中・地下音樂夜，開啟現行網站"></a>
+<div class="ref"><code>soundcheck</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-soundcheck"><a href="#case-soundcheck">音檢中・地下音樂夜</a></h3>
+<p class="current"><b>現況</b>　本場有 5 組樂團，特別場有雙舞台追場規劃。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">清楚區分單舞台一般場與雙舞台特別場，補樂手簡介、場地動線及臨時改時紀錄。</dd>
+<dt>完整操作</dt><dd data-part="journey">聽眾從追蹤樂團選場次，排雙舞台演出和步行時間，再由行程回查入場資訊。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">演出延後造成撞場時提出同團別場或取消該場，保留其他選擇。</dd>
+<dt>核對結果</dt><dd data-part="verify">收藏可跨場，時刻和票券不可混用。相鄰演出的空檔須涵蓋換場時間。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　演出日期、舞台與樂團</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/soundcheck/index.html">網站</a><a href="../../../examples/soundcheck/index.html#workbench" data-task>雙舞台追場</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-sprout" data-site="sprout" data-stage="P6" aria-labelledby="title-sprout">
+<div class="site-visual">
+<div class="ref"><span>71 / 86</span><a href="roadmap.html#p6">P6 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/sprout/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/sprout-desktop.webp" alt="種子會・交換植物圖譜，開啟現行網站"></a>
+<div class="ref"><code>sprout</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-sprout"><a href="#case-sprout">種子會・交換植物圖譜</a></h3>
+<p class="current"><b>現況</b>　有 4 種植物圖譜，可依採光和盆徑配對。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">從四種植物擴充成兩季圖譜，列出採光、盆徑、種植日曆和交換後的成長紀錄。</dd>
+<dt>完整操作</dt><dd data-part="journey">參加者選家中條件與可交換種苗，配對攤位，領取後記錄發芽日。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">指定品種額滿或採光不符時保留原條件，改選另一個可兌換批次。</dd>
+<dt>核對結果</dt><dd data-part="verify">領取單與可用名額同步，同一品種不重複兌換，照護紀錄指向實際領取批次。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　品種、交換批次與領取紀錄</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/sprout/index.html">網站</a><a href="../../../examples/sprout/index.html#workbench" data-task>植物交換配對</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-moonmail" data-site="moonmail" data-stage="P6" aria-labelledby="title-moonmail">
+<div class="site-visual">
+<div class="ref"><span>72 / 86</span><a href="roadmap.html#p6">P6 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/moonmail/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/moonmail-desktop.webp" alt="Moonmail・月球郵便局，開啟現行網站"></a>
+<div class="ref"><code>moonmail</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-moonmail"><a href="#case-moonmail">Moonmail・月球郵便局</a></h3>
+<p class="current"><b>現況</b>　3 種圖樣可換色、集郵、匯出及試算郵資。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">把自製郵票接到票冊與信封，補不同星區郵資、模擬投遞進度及收件回信。</dd>
+<dt>完整操作</dt><dd data-part="journey">使用者設計郵票，挑收件星區，補足郵資後寄出，從票冊查看已寄信封。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">郵資不足時保留排版，補票後再送。重按投遞不產生第二封。</dd>
+<dt>核對結果</dt><dd data-part="verify">信封只用已選圖樣，票面合計與應付相符。重開 SVG 能辨識圖樣與文字。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　自製票、信封與投遞紀錄</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/moonmail/index.html">網站</a><a href="../../../examples/moonmail/index.html#workbench" data-task>月面寄信</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-exhibition" data-site="exhibition" data-stage="P6" aria-labelledby="title-exhibition">
+<div class="site-visual">
+<div class="ref"><span>73 / 86</span><a href="roadmap.html#p6">P6 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/exhibition/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/exhibition-desktop.webp" alt="海岸美術館・潮間帶，開啟現行網站"></a>
+<div class="ref"><code>exhibition</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-exhibition"><a href="#case-exhibition">海岸美術館・潮間帶</a></h3>
+<p class="current"><b>現況</b>　3 件作品有導覽、預約和閉館前的路線安排。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">三件作品各加細部圖、替代文字、創作過程和藝術家訪談，串連無障礙動線與預約。</dd>
+<dt>完整操作</dt><dd data-part="journey">訪客從作品選展廳，依時段排停留時間，取得票券後重開個人導覽。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">展廳暫閉或閉館前來不及，保留收藏，調整路徑再核對。</dd>
+<dt>核對結果</dt><dd data-part="verify">動線、樓層、總停留與票面入場時段相符。暫閉作品不得出現在可走路線。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　作品、展廳與入場時段</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/exhibition/index.html">網站</a><a href="../../../examples/exhibition/index.html#workbench" data-task>策展散步</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-folio" data-site="folio" data-stage="P6" aria-labelledby="title-folio">
+<div class="site-visual">
+<div class="ref"><span>74 / 86</span><a href="roadmap.html#p6">P6 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/folio/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/folio-desktop.webp" alt="島的側影・作品集，開啟現行網站"></a>
+<div class="ref"><code>folio</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-folio"><a href="#case-folio">島的側影・作品集</a></h3>
+<p class="current"><b>現況</b>　3 幅版畫連到作者、委託說明和裝裱預覽。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">每幅版畫補草圖、試色、紙材細節、尺寸與限量版次，提供從提案到交件的委託案例。</dd>
+<dt>完整操作</dt><dd data-part="journey">讀者由作品挑版次，調畫芯與留白，預覽框色後將配置帶入委託摘要。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">畫框過小時顯示缺少的尺寸，換框後保留紙張和作品。</dd>
+<dt>核對結果</dt><dd data-part="verify">兩側留白計入框內尺寸。預覽、輸出圖和委託摘要的作品、版次與尺寸一致。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　作品、版次與裝裱委託</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/folio/index.html">網站</a><a href="../../../examples/folio/index.html#workbench" data-task>版畫選框</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-studio" data-site="studio" data-stage="P6" aria-labelledby="title-studio">
+<div class="site-visual">
+<div class="ref"><span>75 / 86</span><a href="roadmap.html#p6">P6 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/studio/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/studio-desktop.webp" alt="小暑花房・花藝服務，開啟現行網站"></a>
+<div class="ref"><code>studio</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-studio"><a href="#case-studio">小暑花房・花藝服務</a></h3>
+<p class="current"><b>現況</b>　有週花、餐桌、花束案例與估價，能依庫存換花。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">增加同預算跨季作品、主花與配花替代表、成本拆解、場地照片及配送時段。</dd>
+<dt>完整操作</dt><dd data-part="journey">客戶選空間案例，輸入桌數和預算，配花後將用量帶回估價單。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">主花不足時比較替代效果和價差，保留其他材料，確認後才變更。</dd>
+<dt>核對結果</dt><dd data-part="verify">單桌用量乘桌數等於採買量，成本與服務費可分項追溯，未選替代品不計費。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　花材批次、替代品與報價</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/studio/index.html">網站</a><a href="../../../examples/studio/index.html#workbench" data-task>花束設計</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-market-cart" data-site="market-cart" data-stage="P6" aria-labelledby="title-market-cart">
+<div class="site-visual">
+<div class="ref"><span>76 / 86</span><a href="roadmap.html#p6">P6 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/market-cart/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/market-cart-desktop.webp" alt="日常土器・器物商店，開啟現行網站"></a>
+<div class="ref"><code>market-cart</code><span>7 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-market-cart"><a href="#case-market-cart">日常土器・器物商店</a></h3>
+<p class="current"><b>現況</b>　3 件器物各有商品頁，另有工藝、保養和裝箱試排。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">補同系列尺寸、手作批次差異、禮盒包材費、拆箱注意和破損換貨紀錄。</dd>
+<dt>完整操作</dt><dd data-part="journey">顧客混搭器物進購物袋，直接排入禮盒，改箱型後回看明細，再模擬部分換貨。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">遇重量上限或尺寸不合時將指定品項拆到第二箱，不丟失其餘配置。</dd>
+<dt>核對結果</dt><dd data-part="verify">每件器物恰好入一箱。禮盒件數等於購物袋，運費按有效箱數計且退換不超原量。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　器物、購物袋與箱格</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/market-cart/index.html">網站</a><a href="../../../examples/market-cart/index.html#workbench" data-task>禮盒裝箱</a></div>
+</div>
+</article>
+</div>
+<div class="return-links"><a href="#main">↑ 系列索引</a><a href="roadmap.html#accept">共通驗收條件 →</a></div>
+</section>
+<section id="tools">
+<h2><span>03.10</span>工作介面 · 9 站</h2>
+<p class="family-info">讓工作能從清單到細節再回到原處，支持跨項選擇、衝突處理與復原，成果可回查來源。</p>
+<div class="sites-for-group" data-family="工作介面">
+<article class="site-plan" id="case-noteboard" data-site="noteboard" data-stage="P3" aria-labelledby="title-noteboard">
+<div class="site-visual">
+<div class="ref"><span>77 / 86</span><a href="roadmap.html#p3">P3 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/noteboard/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/noteboard-desktop.webp" alt="Sticky・靈感牆，開啟現行網站"></a>
+<div class="ref"><code>noteboard</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-noteboard"><a href="#case-noteboard">Sticky・靈感牆</a></h3>
+<p class="current"><b>現況</b>　可寫便條、投票、整理主題和查看決議。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">補兩輪工作坊、不同成員觀點、主題合併及後續工作狀態，保留每輪票數快照。</dd>
+<dt>完整操作</dt><dd data-part="journey">主持人收集意見、合併重複提案、投票，再將高票決議指派負責人和完成期限。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">票數超額時撤回指定一票，拆開合併主題時保留原作者和討論。</dd>
+<dt>核對結果</dt><dd data-part="verify">各輪分開計票，決議可回查所有原便條。同一決議重開不產生第二項工作。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　便條、投票輪次與決議</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/noteboard/index.html">網站</a><a href="../../../examples/noteboard/index.html#workbench" data-task>便利貼分群</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-diffdesk" data-site="diffdesk" data-stage="P3" aria-labelledby="title-diffdesk">
+<div class="site-visual">
+<div class="ref"><span>78 / 86</span><a href="roadmap.html#p3">P3 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/diffdesk/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/diffdesk-desktop.webp" alt="Diffdesk・雙欄校稿，開啟現行網站"></a>
+<div class="ref"><code>diffdesk</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-diffdesk"><a href="#case-diffdesk">Diffdesk・雙欄校稿</a></h3>
+<p class="current"><b>現況</b>　能逐段比對、留言、合併衝突和復原修訂。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">加入兩位編輯並行校稿、段落拆併、逐段討論與出版修訂紀錄。</dd>
+<dt>完整操作</dt><dd data-part="journey">編輯從差異跳到討論，接受部分修改，手動合併同段衝突，再將定稿與上一版對照。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">有人在合併前先改稿，僅標示有歧義的段落，保留未衝突的決定。</dd>
+<dt>核對結果</dt><dd data-part="verify">逐段核對定稿順序、作者與來源，復原最後一步不得清除其他段落已接受的內容。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　稿件版本、段落與編輯人</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/diffdesk/index.html">網站</a><a href="../../../examples/diffdesk/index.html#workbench" data-task>雙欄合稿</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-habitbox" data-site="habitbox" data-stage="P3" aria-labelledby="title-habitbox">
+<div class="site-visual">
+<div class="ref"><span>79 / 86</span><a href="roadmap.html#p3">P3 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/habitbox/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/habitbox-desktop.webp" alt="Mellow・一週習慣手帳，開啟現行網站"></a>
+<div class="ref"><code>habitbox</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-habitbox"><a href="#case-habitbox">Mellow・一週習慣手帳</a></h3>
+<p class="current"><b>現況</b>　一週可打卡、補登、回顧和分配每日時間。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">加入跨月日曆、預定休息、暫停期間、歷週趨勢與個別目標修訂。</dd>
+<dt>完整操作</dt><dd data-part="journey">使用者回顧本週達成率，從落後項目調整下週時間，暫停一項再恢復。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">一天超量時搬到另一日。若整週已滿，保留原排程並說明缺少分鐘。</dd>
+<dt>核對結果</dt><dd data-part="verify">純移動不改週總分鐘。暫停日不當作失敗，跨月不重複累計同一天。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　習慣、每日紀錄與目標週</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/habitbox/index.html">網站</a><a href="../../../examples/habitbox/index.html#workbench" data-task>下週習慣表</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-cartograph" data-site="cartograph" data-stage="P3" aria-labelledby="title-cartograph">
+<div class="site-visual">
+<div class="ref"><span>80 / 86</span><a href="roadmap.html#p3">P3 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/cartograph/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/cartograph-desktop.webp" alt="Pathways・城市路線編排，開啟現行網站"></a>
+<div class="ref"><code>cartograph</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-cartograph"><a href="#case-cartograph">Pathways・城市路線編排</a></h3>
+<p class="current"><b>現況</b>　可挑地標、排順序、估算時間和繞過封路。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">增加店家休息時間、實際步行路段、停留分鐘及臨時封路的兩套街區圖。</dd>
+<dt>完整操作</dt><dd data-part="journey">旅人從地點庫選點，排列造訪順序，試算到離時間，再帶著替代路線列印行程。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">封路造成趕不上末站時重排或另選入口，未解決的關門衝突先提示。</dd>
+<dt>核對結果</dt><dd data-part="verify">圖面、行程卡和列印版逐站對得上。時間包含步行、等候與停留，無法通行的路段剔除。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　路段、停靠點與營業時間</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/cartograph/index.html">網站</a><a href="../../../examples/cartograph/index.html#workbench" data-task>多站步行</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-inbox" data-site="inbox" data-stage="P3" aria-labelledby="title-inbox">
+<div class="site-visual">
+<div class="ref"><span>81 / 86</span><a href="roadmap.html#p3">P3 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/inbox/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/inbox-desktop.webp" alt="Letterly・信件分流工作台，開啟現行網站"></a>
+<div class="ref"><code>inbox</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-inbox"><a href="#case-inbox">Letterly・信件分流工作台</a></h3>
+<p class="current"><b>現況</b>　6 封範例信可回覆、存草稿及試跑分類規則。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">從 6 封信擴為跨日討論串、轉寄與附件，加入會同時命中兩條規則的郵件。</dd>
+<dt>完整操作</dt><dd data-part="journey">使用者先試跑規則，比較命中清單，再套用標籤、回到原串並續寫草稿。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">重要信誤中時新增排除條件，套用後可撤銷本輪標籤。</dd>
+<dt>核對結果</dt><dd data-part="verify">一封信符合兩條規則只列一次，撤銷保留原有手動標籤、附件和回覆草稿。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　討論串、信件與規則順序</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/inbox/index.html">網站</a><a href="../../../examples/inbox/index.html#workbench" data-task>信件規則沙盒</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-file-desk" data-site="file-desk" data-stage="P3" aria-labelledby="title-file-desk">
+<div class="site-visual">
+<div class="ref"><span>82 / 86</span><a href="roadmap.html#p3">P3 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/file-desk/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/file-desk-desktop.webp" alt="分格・素材庫，開啟現行網站"></a>
+<div class="ref"><code>file-desk</code><span>5 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-file-desk"><a href="#case-file-desk">分格・素材庫</a></h3>
+<p class="current"><b>現況</b>　6 個檔案可搜尋、預覽、回收與批次改名。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">擴充多層資料夾、同名不同版本、星號、封存和多批檔案操作紀錄。</dd>
+<dt>完整操作</dt><dd data-part="journey">編輯跨資料夾選素材，預覽編號後改名，從星號和搜尋回查，再還原其中一件。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">中間序號碰撞時先不寫入，換起號。還原遇占名時保留雙方。</dd>
+<dt>核對結果</dt><dd data-part="verify">始終依識別碼追蹤，副檔名不變，失敗批次不留半套名稱，未選素材不受影響。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　素材識別碼、版本與路徑</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/file-desk/index.html">網站</a><a href="../../../examples/file-desk/index.html#workbench" data-task>批次重新命名</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-assistant" data-site="assistant" data-stage="P3" aria-labelledby="title-assistant">
+<div class="site-visual">
+<div class="ref"><span>83 / 86</span><a href="roadmap.html#p3">P3 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/assistant/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/assistant-desktop.webp" alt="流光筆記・整理助手，開啟現行網站"></a>
+<div class="ref"><code>assistant</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-assistant"><a href="#case-assistant">流光筆記・整理助手</a></h3>
+<p class="current"><b>現況</b>　能從活動筆記整理待辦，摘要可附原文引句。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">補相互衝突的會議紀錄、日期更新、私人便箋與被撤回的來源，列明離線預設回答。</dd>
+<dt>完整操作</dt><dd data-part="journey">整理人從摘要開原文，核對負責人，選擇採信版本，將已確認項目移入待辦。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">來源被撤回時顯示該段待查，改引可見原文後再保存。</dd>
+<dt>核對結果</dt><dd data-part="verify">每個結論回到正確原句及版本。矛盾未解時不產生確定日期，私人內容不入共用摘要。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　筆記版本、引文與待辦</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/assistant/index.html">網站</a><a href="../../../examples/assistant/index.html#workbench" data-task>引文整理</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-filters" data-site="filters" data-stage="P2" aria-labelledby="title-filters">
+<div class="site-visual">
+<div class="ref"><span>84 / 86</span><a href="roadmap.html#p2">P2 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/filters/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/filters-desktop.webp" alt="潮汐商行・訂單管理，開啟現行網站"></a>
+<div class="ref"><code>filters</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-filters"><a href="#case-filters">潮汐商行・訂單管理</a></h3>
+<p class="current"><b>現況</b>　有 80 筆訂單，履約頁 12 筆的品項全與同號明細不符。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">80 張單據共用商品明細、庫存台帳、門市與出貨紀錄。另設多品項、缺貨和部分履約。</dd>
+<dt>完整操作</dt><dd data-part="journey">店員從訂單明細加入批次，跨店選單，拆出例外，確認出貨後由門市報表回查原單。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">讓其中一單缺貨，保留篩選外選項。只重試欠貨行，重送已成功批次不再扣庫存。</dd>
+<dt>核對結果</dt><dd data-part="verify">逐筆核對原 12 筆，T-001 均為南港、A6 方格本 1 本、120 元。明細與庫存異動可逐行回算。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　訂單、品項行與履約批次</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/filters/index.html">網站</a><a href="../../../examples/filters/index.html#workbench" data-task>分批履約</a></div>
+</div>
+</article>
+<article class="site-plan" id="case-team-setup" data-site="team-setup" data-stage="P3" aria-labelledby="title-team-setup">
+<div class="site-visual">
+<div class="ref"><span>85 / 86</span><a href="roadmap.html#p3">P3 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../examples/team-setup/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/previews/team-setup-desktop.webp" alt="輕舟・團隊管理，開啟現行網站"></a>
+<div class="ref"><code>team-setup</code><span>4 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-team-setup"><a href="#case-team-setup">輕舟・團隊管理</a></h3>
+<p class="current"><b>現況</b>　可邀請成員、預覽角色權限及安排入職順序。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">補邀請期限、部門和職務、工具權限、入職前置步驟與離職工作移交。</dd>
+<dt>完整操作</dt><dd data-part="journey">主管發模擬邀請，安排第一週，切換新人身分驗證可做事項，再試轉調與移交。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">邀請過期先重發，循環依賴先拆開。職務變更需預覽收回的權限。</dd>
+<dt>核對結果</dt><dd data-part="verify">舊邀請失效，成員只建立一次。每個前置工作較早完成，離職後未結任務仍有負責人。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　成員、角色與到職計畫</div>
+<div class="live-links"><b>現有入口</b><a href="../../../examples/team-setup/index.html">網站</a><a href="../../../examples/team-setup/index.html#workbench" data-task>到職範本</a></div>
+</div>
+</article>
+</div>
+<div class="return-links"><a href="#main">↑ 系列索引</a><a href="roadmap.html#accept">共通驗收條件 →</a></div>
+</section>
+<section id="ai">
+<h2><span>03.11</span>AI 工具 · 1 站</h2>
+<p class="family-info">把模型、請求與分支分開顯示，保留失敗時仍可用的對話和資源狀態。全程使用離線模擬。</p>
+<div class="sites-for-group" data-family="AI 工具">
+<article class="site-plan" id="case-ai" data-site="ai" data-stage="P7" aria-labelledby="title-ai">
+<div class="site-visual">
+<div class="ref"><span>86 / 86</span><a href="roadmap.html#p7">P7 批次</a></div>
+<a class="site-thumb" data-site-entry href="../../../library/flagships/ai/site/index.html"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../library/flagships/ai/previews/desktop.webp" alt="Modelbay・AI 模型管理與對話，開啟現行網站"></a>
+<div class="ref"><code>ai</code><span>10 個主要畫面</span></div>
+</div>
+<div class="site-content">
+<h3 id="title-ai"><a href="#case-ai">Modelbay・AI 模型管理與對話</a></h3>
+<p class="current"><b>現況</b>　模擬模型下載、顯存不足、串流停止與回答分支。</p>
+<dl>
+<dt>內容目標</dt><dd data-part="content">新增多輪長對話、上下文用量、排隊與顯存時間線，清楚區分模擬讀值和模型名稱。</dd>
+<dt>完整操作</dt><dd data-part="journey">操作者比較載入成本，選模型對話，停止後重生一個分支，再按請求查看延遲及資源。</dd>
+<dt>例外與復原</dt><dd data-part="recovery">載入失敗時保留仍在服務的模型。切換對話後讓上一輪片段晚到，核對已停止狀態。</dd>
+<dt>核對結果</dt><dd data-part="verify">服務模型與所選目標分列。晚到片段不串到新分支，停止後資源只釋放一次。</dd>
+</dl>
+<div class="relation"><b>跨頁追蹤</b>　模型版本、對話分支與請求</div>
+<div class="live-links"><b>現有入口</b><a href="../../../library/flagships/ai/site/index.html">網站</a><a href="../../../library/flagships/ai/site/index.html?task=ai-01" data-flow="ai-01">中斷下載與世代核對</a><a href="../../../library/flagships/ai/site/index.html?task=ai-02" data-flow="ai-02">切換模型失敗時保留目的地</a><a href="../../../library/flagships/ai/site/index.html?task=ai-03" data-flow="ai-03">停止串流與切換對話</a><a href="../../../library/flagships/ai/site/index.html?task=ai-04" data-flow="ai-04">重新生成與回答分支</a><a href="../../../library/flagships/ai/site/index.html?task=ai-05" data-flow="ai-05">卸載前核對占用與請求</a></div>
+</div>
+</article>
+</div>
+<div class="return-links"><a href="#main">↑ 系列索引</a><a href="roadmap.html#accept">共通驗收條件 →</a></div>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="roadmap.html">開發與驗收 →</a></footer>
+</main>
+</body>
+</html>

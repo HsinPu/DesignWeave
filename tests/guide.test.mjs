@@ -287,11 +287,101 @@ async function checkSpecPlan(page,name){
   await page.emulateMedia({media:'screen'})
 }
 
+const pilots=['filters','cutline','counter','roastery','lenslab','daypost']
+
+async function checkProductPlan(browser,page,name,assignments){
+  assert.equal(await page.locator('script').count(),0)
+  assert.equal(await page.locator('aside nav [aria-current=page]').getAttribute('href'),name.split('/')[1]+'.html')
+  assert.match(await page.locator('.status b').innerText(),/規劃中/)
+  const ids=await page.locator('[id]').evaluateAll(nodes=>nodes.map(n=>n.id))
+  assert.equal(new Set(ids).size,ids.length)
+  if(name==='product-cases/index'){
+    const lab=page.locator('.pilot'),shown=lab.locator('[data-demo]:visible')
+    for(const width of [320,390,721,1001,1440]){
+      await page.setViewportSize({width,height:900})
+      await lab.locator('input').first().check()
+      await lab.locator('input').first().focus()
+      for(const [i,id] of pilots.entries()){
+        if(i)await page.keyboard.press('ArrowRight')
+        assert.equal(await shown.count(),1)
+        assert.equal(await shown.getAttribute('data-demo'),id)
+        assert.equal(await lab.locator('input:checked').getAttribute('aria-controls'),await shown.getAttribute('id'))
+        assert.equal(await shown.locator('.sample-image a').getAttribute('href'),'../../../examples/'+id+'/index.html#workbench')
+        assert.equal(await shown.locator('a[href="sites.html#case-'+id+'"]').count(),1)
+        assert.ok(await lab.evaluate(n=>n.scrollWidth<=n.clientWidth+1))
+      }
+    }
+    await page.emulateMedia({media:'print'})
+    assert.equal(await shown.count(),1)
+    assert.equal(await shown.getAttribute('data-demo'),pilots.at(-1))
+    await page.emulateMedia({media:'screen'})
+  }
+  if(name==='product-cases/architecture'){
+    const {order,draft}=JSON.parse(await page.locator('#record pre').innerText())
+    const [line]=order.lines,[row]=draft.selection
+    assert.deepEqual([row.orderId,row.lineId,row.expectedRevision,row.qty],[order.id,line.lineId,order.revision,line.qty])
+    assert.equal(line.unitPrice*line.qty,120)
+  }
+  if(name==='product-cases/sites'){
+    const tasks=JSON.parse(await readFile('library/extended/workflows.json','utf8'))
+    const briefs=await page.locator('[data-site]').evaluateAll(nodes=>nodes.map(n=>({
+      id:n.dataset.site,anchor:n.id,phase:n.dataset.stage,entry:n.querySelector('[data-site-entry]').getAttribute('href'),
+      phaseLink:n.querySelector('.ref a').getAttribute('href'),
+      links:[...n.querySelectorAll('[data-task],[data-flow]')].map(a=>[a.getAttribute('href'),a.textContent]),
+      parts:[...n.querySelectorAll('dd[data-part]')].filter(dd=>dd.textContent.trim()).map(dd=>dd.dataset.part)
+    })))
+    assert.deepEqual(briefs.map(b=>b.id).sort(),[...tasks.map(t=>t.id),...flagshipSites].sort())
+    assert.equal(await page.locator('[data-family]').count(),11)
+    assert.equal(await page.locator('[data-site] img').count(),86)
+    for(const b of briefs){
+      assert.equal(b.anchor,'case-'+b.id)
+      assert.equal(b.phaseLink,'roadmap.html#'+b.phase.toLowerCase())
+      assert.deepEqual(b.parts,['content','journey','recovery','verify'],b.id)
+      assignments.set(b.id,b.phase)
+    }
+    for(const t of tasks){
+      const b=briefs.find(s=>s.id===t.id)
+      assert.equal(b.entry,'../../../examples/'+t.id+'/index.html')
+      assert.deepEqual(b.links,[[b.entry+'#workbench',t.task]])
+    }
+    const target=await browser.newPage({locale:'zh-TW',offline:true})
+    try{
+      for(const id of flagshipSites){
+        const {patterns}=JSON.parse(await readFile('library/flagships/'+id+'/patterns.json','utf8'))
+        const b=briefs.find(s=>s.id===id)
+        assert.equal(b.entry,'../../../library/flagships/'+id+'/site/index.html')
+        assert.deepEqual(b.links,patterns.map(p=>[b.entry+'?task='+p.flow,p.label]))
+        for(const p of patterns){
+          const href=await page.locator('[data-flow="'+p.flow+'"]').getAttribute('href')
+          await target.goto(new URL(href,page.url()).href)
+          assert.equal(await target.locator('body').getAttribute('data-view'),p.context.start,p.flow)
+          assert.ok(await target.locator('main').isVisible(),p.flow)
+        }
+      }
+    }finally{await target.close()}
+    // Keep large preview files out of print. Every brief must still be readable.
+    await page.emulateMedia({media:'print'})
+    assert.equal(await page.locator('[data-site] [data-part=verify]:visible').count(),86)
+    assert.equal(await page.locator('[data-site] img:visible').count(),0)
+    await page.emulateMedia({media:'screen'})
+  }
+  if(name==='product-cases/roadmap'){
+    const batches=await page.locator('[data-phase]').evaluateAll(nodes=>nodes.map(n=>({
+      phase:n.dataset.phase,ids:[...n.querySelectorAll('.case-links a')].map(a=>a.hash.slice('#case-'.length))
+    })))
+    assert.deepEqual(batches.map(b=>b.phase),Array.from({length:10},(_,i)=>'P'+i))
+    assert.deepEqual(batches.map(b=>b.ids.length),[0,0,6,21,13,16,17,13,0,0])
+    assert.deepEqual(batches[2].ids,pilots)
+    assert.deepEqual(batches.flatMap(b=>b.ids).sort(),[...assignments.keys()].sort())
+    for(const {phase,ids} of batches)for(const id of ids)assert.equal(assignments.get(id),phase,id)
+  }
+}
+
 test('offline planning pages: local links, section navigation and responsive tables',async()=>{
   const browser=await chromium.launch()
   try {
     const page=await browser.newPage({locale:'zh-TW'})
-    const network=[],siteLinks=new Set(),pageLinks=new Set()
+    const network=[],siteLinks=new Set(),pageLinks=new Set(),assignments=new Map()
     await page.route(/^https?:/,route=>{network.push(route.request().url());return route.abort()})
     for(const name of ['index','architecture','roadmap','evaluation',
                        'cases/index','cases/catalog','cases/selection','cases/roadmap',
@@ -302,16 +392,18 @@ test('offline planning pages: local links, section navigation and responsive tab
                        'qa/index','qa/rules','qa/architecture','qa/roadmap',
                        'auto-redesign/index','auto-redesign/architecture','auto-redesign/rules','auto-redesign/roadmap',
                        'auto-spec/index','auto-spec/architecture','auto-spec/rules','auto-spec/roadmap',
-                       'flagships/index','flagships/products','flagships/architecture','flagships/roadmap']){
+                       'flagships/index','flagships/products','flagships/architecture','flagships/roadmap',
+                       'product-cases/index','product-cases/architecture','product-cases/sites','product-cases/roadmap']){
       const url=pathToFileURL(resolve('docs/planning/'+name+'.html'))
       await page.goto(url.href)
       const group=name.slice(0,name.lastIndexOf('/')+1)
-      const destinations=['','cases/','colors/','site-colors/','spec/','redesign/','qa/','auto-redesign/','flagships/','auto-spec/']
+      const destinations=['','cases/','colors/','site-colors/','spec/','redesign/','qa/','auto-redesign/','flagships/','auto-spec/','product-cases/']
         .filter(folder=>folder!==group).map(folder=>(group?'../':'')+folder+'index.html')
       const linksToGuides=await page.locator('.status a[href$="index.html"]').evaluateAll(links=>links.map(a=>a.getAttribute('href')))
       assert.deepEqual(linksToGuides.sort(),destinations.sort(),name)
       if(name.startsWith('auto-spec/'))await checkSpecPlan(page,name)
       if(name.startsWith('flagships/'))await checkFlagshipGuide(page,name)
+      if(name.startsWith('product-cases/'))await checkProductPlan(browser,page,name,assignments)
       if(name.startsWith('auto-redesign/')){
         assert.equal(await page.locator('aside nav [aria-current=page]').getAttribute('href'),name.split('/')[1]+'.html')
         assert.equal(await page.locator('.status b').innerText(),'A0–A9 · 已實作')

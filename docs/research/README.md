@@ -53,6 +53,10 @@
 
 [互動總覽](../planning/flagships/index.html)、[五站工作流程](../planning/flagships/products.html)、[Skill 架構](../planning/flagships/architecture.html)及[分期驗收](../planning/flagships/roadmap.html)另存為規劃文件。
 
+## 網站內容與跨頁資料
+
+[1.95.0 的 86 站盤點](24-product-case-audit.md)整理主要畫面、既有操作重播和另外核對的六站，包含同號訂單的品項差異。[升級目標](../planning/product-cases/index.html)、[資料與選案](../planning/product-cases/architecture.html)、[逐站清單](../planning/product-cases/sites.html)和[分期驗收](../planning/product-cases/roadmap.html)另列為規劃。
+
 ## 規格書的工程細節
 
 [從規格到交付的資訊密度](17-spec-detail.md)記錄 API 欄位、重送、錯誤、狀態圖、時序圖與密度的參考來源，並保留 1.81.0 離線範例的首屏量測方式。

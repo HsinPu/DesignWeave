@@ -9,7 +9,7 @@
 
 - 開始與結束任務時檢查本檔、MEMORY.md、英文 README.md 與繁體中文 README.zh-TW.md。兩版相互連結，同步版本、功能、案例、操作指令與驗收限制。其餘開發文件沿用繁體中文。檔案使用 UTF-8 與相對內部連結。
 - 兩版 README 面向讀者，MEMORY.md 保存經驗與決策依據。docs/research/ 使用 GitHub Flavored Markdown，僅放來源、方法、參考價值與限制，由 README.md 索引。
-- 架構、規劃、優先順序和待執行的評測只在 docs/planning/ 維護為離線 HTML，不另存 Markdown 版。原版、cases/ 案例庫、colors/ 配色、site-colors/ 整站換色、spec/ 網頁規格書、redesign/ 既有網站重構、qa/ 設計品質檢查、auto-redesign/ 全自動重構、flagships/ 旗艦案例與 auto-spec/ 全自動 Spec 各四頁，入口皆為 index.html。調整跨組導覽時同步十組頁首、研究索引與兩版 README，分開標示已交付功能和提案。
+- 架構、規劃、優先順序和待執行的評測只在 docs/planning/ 維護為離線 HTML，不另存 Markdown 版。原版、cases/ 案例庫、colors/ 配色、site-colors/ 整站換色、spec/ 網頁規格書、redesign/ 既有網站重構、qa/ 設計品質檢查、auto-redesign/ 全自動重構、flagships/ 旗艦案例、auto-spec/ 全自動 Spec 與 product-cases/ 真實產品案例各四頁，入口皆為 index.html。調整跨組導覽時同步十一組頁首、研究索引與兩版 README，分開標示已交付功能和提案。
 - 旗艦案例的規劃頁情境與採用資料是文件示意。G0 的原版摘要、測試組別與保留題雜湊在 benchmarks/flagships/，原題與判讀分開保管。禁止用新輸出覆蓋基準、用重播冒充模型試用。更動時用 `node --test tests/guide.test.mjs` 核對五組正反例、流程錨點、舊案例狀態、資料示例和階段。規劃數量不計入已發布圖庫、可用指令或驗收成績。
 - 全自動重構由 `skills/designweave/references/auto-redesign.md` 與 `scripts/auto-redesign.mjs` 進入。保留完整使用者指令，先做意圖判斷，再盤點、比較和選案。沿用 QA 和重構的單一寫入路徑，不得另寫覆蓋原站的捷徑。中止後只准檢查或按授權復原，不能用舊決定繼續寫回。
 - 用 `node --test tests/guide.test.mjs` 檢查文件五種情境。備妥根目錄和 benchmarks/react 的相依後跑 `npm run demo:auto -- all`、`npm run test:auto-faults` 和 `npm run check:host -- --react`。分開記錄首次載入、助手獨立試用及命令重播。只在臨時合成站注入故障，保留凍結來源及失敗紀錄。驗收摘要放 benchmarks/auto/，完整報告、截圖和還原資料留在站外，不收入 Skill。
@@ -30,7 +30,7 @@
 - 分開標示來源陳述、提案與實測。研究記錄查閱日期、原始連結和授權範圍，GitHub 檔案優先固定提交。不得從文件缺漏推論功能不存在。
 - 查閱網頁規格書時，標明連結指向作者截圖、可操作示例、編輯器或原始碼。分開記錄示意條件、測試關聯與實際結果。引用本機測點時附案例、版本、狀態和重現步驟，說明另外做的對照與原有測試的差別。
 - 全自動 Spec 的獨立評分規則與封存摘要在 `benchmarks/auto-spec/`。修改前跑 `node --test tests/auto-spec*.test.mjs`，保留題、答案及可還原個資的實測檔不進 Git 或安裝包。執行 `node benchmarks/auto-spec/report.mjs` 核算既有評閱和分母。四份量測 results.json、recheck.json、qualification.json、safety.json 依序對應 1.93.0 至 1.93.3。調整 HTML 通知、對話框、訊息名稱或欄位範本時，以 DW_SPEC_BROWSER=1 跑 tests/auto-spec-interaction.test.mjs，核對完整及合併分支。核算不會重新啟動助手。維護樣式盤點、明示路徑前綴、錯誤碼與角色交接時，先跑 tests/auto-spec-evidence.test.mjs。改過規則後保留原本結果，新結論需使用另一組獨立試題。
-- 全自動 Spec 從 `skills/designweave/references/auto-spec.md` 和 `scripts/auto-spec.mjs` 進入。專案外建立 brief、readback 與每請求的工作目錄。以 `DW_SPEC_BROWSER=1` 跑 auto-spec 測試涵蓋實際系統瀏覽器和受控交付。四頁架構的情境切換只展示預期結果。維護時以 `node --test tests/guide.test.mjs` 檢查十組導覽、六種情境、三張圖和階段。現行規格工具的實測放在 docs/research/。用 `node benchmarks/auto-spec/demo.mjs` 重現工具修正，用 `node benchmarks/auto-spec/report.mjs` 核算封存樣本。清單查詢、宿主載入、實際生成與產品驗收分開記錄。
+- 全自動 Spec 從 `skills/designweave/references/auto-spec.md` 和 `scripts/auto-spec.mjs` 進入。專案外建立 brief、readback 與每請求的工作目錄。以 `DW_SPEC_BROWSER=1` 跑 auto-spec 測試涵蓋實際系統瀏覽器和受控交付。四頁架構的情境切換只展示預期結果。維護時以 `node --test tests/guide.test.mjs` 檢查十一組導覽、六種情境、三張圖和階段。現行規格工具的實測放在 docs/research/。用 `node benchmarks/auto-spec/demo.mjs` 重現工具修正，用 `node benchmarks/auto-spec/report.mjs` 核算封存樣本。清單查詢、宿主載入、實際生成與產品驗收分開記錄。
 - 規格書從 `skills/designweave/references/spec.md` 與 `scripts/spec.mjs` 進入。來源為 `data/spec.json`，生成物、舊來源及實測紀錄分開管理。更新後跑 `node --test tests/spec*.test.mjs` 和 `npm run check:host`，區分安裝發現、明示載入及實際撰寫試用。實測檔與產品私有資料不得加入 Skill。
 - 規格書的結構化端點、流程圖、狀態圖、時序圖和品質門檻由同份來源產生。`references/spec-writing.md` 與 `spec.mjs pattern SP-xx` 說明專題及分支。新增專題要同步 `spec-writing-model.mjs` 的欄位、選案、呈現、匯出、修訂與 `tests/spec-writing.test.mjs`。檢查手機標籤、鍵盤返回、雙向跳轉、匯出檔與列印內容。維護時用 `tests/spec-detail.test.mjs` 核對圖表編號、錯誤代碼、舊格式、匯出內容、列印還原和離線導覽。調整範例數量時同步兩版 README、版型頁、`tools/check-host.mjs`、打包清單與測試。新增端點時，確認操作流程的節點、驗收與端點連結可雙向查閱。
 - 更動規格書首頁、樣式或互動後，用 `node skills/designweave/scripts/spec.mjs gallery NEW-DIR --screenshots` 在新目錄拍攝十六例。先檢視桌機與手機，再以 `python tools/spec_package.py --review NEW-DIR` 比對 `tools/spec-previews.json`。同步核准的清單和 `docs/planning/spec/previews/`，不自動改寫參考圖。三個標準 ZIP 之外用 `npm run build:specs`、`npm run check:specs` 查驗離線圖鑑。
@@ -72,6 +72,7 @@
 
 ## 整合網站
 
+- `docs/planning/product-cases/` 按站 ID 將逐站要求對應到 P2–P7 各一個批次。修改清單後跑 `node --test tests/guide.test.mjs`，核對現行網站、站內任務、具名流程與雙向連結。規劃測試不計為網站通過。現況依據單獨維護在 `docs/research/24-product-case-audit.md`。
 - 檢查站內任務時，先在網站選取或修改一筆資料，再循導覽進入任務。比對同一筆資料的識別碼、品項、數量、單位與狀態。若場景刻意切換到另一組示範資料，檢查入口是否說明切換。單頁重播和跨頁比對分開記錄。
 - `library/extended/workflows.json` 和 `tools/looks.py` 提供網站資料。共用導覽來源為 `library/extended/navigation.js`。修改 `examples/extended/` 下的站內元件後用 `python -B -X utf8 tools/extended.py --catalog` 重建 `examples/site.js`。舊網址僅轉址，勿增加平行入口或第二份網站。
 - 每個案例的真實按鈕、例外、復原、結果與下載檢查放在 benchmarks/extended/scenarios.json。先跑 `npm run test:extended`，再以 `npm run capture:extended -- NEW-FOLDER [id ...]` 拍攝至新目錄。逐張核對兩種寬度後，執行 `python tools/extended.py --review NEW-FOLDER`，對照變更及摘要，加上 `--approve SHA256` 核准，平時只跑 `npm run check:extended`。
