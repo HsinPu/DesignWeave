@@ -51,6 +51,7 @@
       for(const key of keys)root.style.removeProperty(key)
       if(!root.style.length&&originalStyle===null)root.removeAttribute('style')
       root.removeAttribute('data-dw-theme')
+      document.dispatchEvent(new CustomEvent('dw-site-theme',{detail:null}))
     }
     return {ok:true,mode:'original'}
   }
@@ -73,29 +74,56 @@
     if(habits&&!meterStops(true)){clear();return {ok:false,mode:'original'}}
     root.dataset.dwTheme=msg.mode
     binding.roles.forEach((role,i)=>root.style.setProperty(keys[i],msg.values[role]))
+    const detail={mode:msg.mode,id:msg.id,values:msg.values}
+    document.dispatchEvent(new CustomEvent('dw-site-theme',{detail}))
     return {ok:true,mode:root.dataset.dwTheme}
   }
   // A read-only, script-free copy for comparison. No second submission or event replay.
-  function snapshot(){
-    const body=document.body.cloneNode(true)
+  function sanitize(copy,live,shadow=false){
     const fields='input,textarea,select'
-    const live=document.querySelectorAll(fields)
-    body.querySelectorAll(fields).forEach((node,i)=>{
-      const source=live[i]
+    const original=live.querySelectorAll(fields)
+    copy.querySelectorAll(fields).forEach((node,i)=>{
+      const source=original[i]
       if(node.tagName==='SELECT'){
         for(const opt of node.options)opt.toggleAttribute('selected',source.options[opt.index].selected)
       }else if(node.tagName==='TEXTAREA')node.textContent=source.value
       else{
         node.toggleAttribute('checked',source.checked)
-        node.setAttribute('value',source.type==='password'||node.id==='secret'?'•'.repeat(Math.min(source.value.length,32)):source.value)
+        const secret=source.type==='password'||source.id==='secret'||
+          ['pin','code','typed'].includes(source.dataset.field)
+        node.setAttribute('value',secret?'•'.repeat(Math.min(source.value.length,32)):source.value)
       }
     })
-    body.querySelectorAll('script,iframe,object,embed,base,meta,link,style').forEach(el=>el.remove())
-    body.querySelectorAll('*').forEach(el=>{
+    copy.querySelectorAll('script,iframe,object,embed,base,meta,link,template').forEach(el=>el.remove())
+    if(!shadow)copy.querySelectorAll('style').forEach(el=>el.remove())
+    copy.querySelectorAll('*').forEach(el=>{
       for(const attr of [...el.attributes]){
         if(/^on|^srcdoc$|^action$|^formaction$/i.test(attr.name))el.removeAttribute(attr.name)
       }
     })
+  }
+  function snapshot(){
+    const body=document.body.cloneNode(true)
+    sanitize(body,document.body)
+    // cloneNode omits shadow content. Serialize just the two owned, inert
+    // components so the reference frame also shows the current route and values.
+    for(const tag of ['dw-next','dw-workbench']){
+      const source=document.querySelector(tag)
+      const node=body.querySelector(tag)
+      if(!source?.shadowRoot||!node||source.hidden)continue
+      const tpl=document.createElement('template')
+      tpl.setAttribute('shadowrootmode','open')
+      for(const el of source.shadowRoot.childNodes)tpl.content.append(el.cloneNode(true))
+      sanitize(tpl.content,source.shadowRoot,true)
+      const theme=tpl.content.querySelector('.dw-theme')
+      if(theme){
+        theme.removeAttribute('style')
+        theme.dataset.mode=theme.dataset.brandMode
+        theme.dataset.palette='brand'
+        theme.style.colorScheme=theme.dataset.mode
+      }
+      node.append(tpl)
+    }
     body.setAttribute('inert','')
     const styles=[...document.head.querySelectorAll('link[rel=stylesheet]:not([data-dw]),style')].map(el=>el.outerHTML).join('')
     send({action:'snapshot',body:body.outerHTML,styles,theme:root.getAttribute('data-theme'),view:root.dataset.view,menu:root.classList.contains('menu-open'),scrollY})
@@ -114,6 +142,11 @@
     }
     request()
   }).observe(document.body,{attributes:true,childList:true,characterData:true,subtree:true})
+  const task=document.querySelector('dw-workbench')?.shadowRoot
+  if(task)new MutationObserver(request).observe(task,{attributes:true,childList:true,subtree:true})
+  for(const host of document.querySelectorAll('dw-next,dw-workbench')){
+    for(const ev of ['input','change'])host.shadowRoot?.addEventListener(ev,request,true)
+  }
   for(const ev of ['input','change','scroll','hashchange'])addEventListener(ev,request,true)
   addEventListener('message',e=>{
     if(parent===window||e.source!==parent)return

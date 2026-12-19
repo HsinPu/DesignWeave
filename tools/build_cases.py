@@ -1,4 +1,4 @@
-"""Produce a separate static case pack from the same inputs as the Skill index."""
+"""Package the same websites with the approved state evidence used for detailed lookup."""
 import argparse
 import io
 from pathlib import Path
@@ -38,7 +38,9 @@ def produce(folder, root=ROOT):
     compile_index(root, verify=True)
     assets = root / "skills/designweave/assets"
     catalog = load(assets / "cases.json")
-    items = approved(root, selected=[case["id"] for case in catalog["entries"]])
+    ids = [case["id"] for case in catalog["entries"]]
+    layouts = approved(root, selected=ids)
+    items = approved(root, selected=ids, integrated=True)
     rows = [details(item, root) for item in items]
     files = pages(rows, catalog)
     files["LICENSE"] = read(root / "LICENSE").replace(b"\r\n", b"\n")
@@ -47,11 +49,15 @@ def produce(folder, root=ROOT):
     for name in SHARED:
         files[f"examples/{name}"] = case_bytes(root / "examples" / name)
     metadata = []
-    for row, item in zip(rows, items):
+    for row, item, layout in zip(rows, items, layouts, strict=True):
         key = row["id"]
-        metadata.append({"id": key, "version": row["version"], "source": item["digest"],
+        # The lookup contract identifies the reusable layout. The pack manifest
+        # also binds the whole site's source, version, runtime and actual images.
+        check(layout["example"]["id"] == key, "Mismatched layout reference")
+        metadata.append({"id": key, "version": layout["example"]["version"], "source": layout["digest"],
                          "states": [s["id"] for s in row["states"]]})
-        files[f"details/{key}.json"] = encode(row)
+        files[f"details/{key}.json"] = encode(dict(row, websiteVersion=row["version"], websiteSource=item["digest"],
+                                                   version=layout["example"]["version"]))
         for name in row["files"]:
             path = f"examples/{key}/{name}"
             files[path] = case_bytes(root / path)

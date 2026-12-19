@@ -53,7 +53,7 @@ node skills/designweave/scripts/spec.mjs check probe-cursor
 
 | 入口 | 實際可見內容 | 識別限制 |
 | --- | --- | --- |
-| [霧棲山居原作](../../examples/mist-lodge/index.html) 開啟「我的行程」 | 無預訂提示、安排林間散步、預訂住宿與列印行程 | 網址片段為 `#trip`，行程只保留在本頁。 |
-| [霧棲山居進階版](../../examples/extended/index.html?case=mist-lodge) | 查空房、核對行程、住宿紀錄及連住日曆 | 以 `case=mist-lodge` 指定工作流程。[操作資料](../../library/extended/workflows.json)另列跨滿房日與退房日的檢查。 |
+| [霧棲山居的我的行程](../../examples/mist-lodge/index.html#trip) | 無預訂提示、安排林間散步、預訂住宿與列印行程 | 網址片段為 `#trip`，行程只保留在本頁。 |
+| [霧棲山居的連住選房](../../examples/mist-lodge/index.html#workbench) | 查空房、核對行程、住宿紀錄及連住日曆 | 舊版以 `case=mist-lodge` 指定工作流程，現在使用站內的 `#workbench`。[操作資料](../../library/extended/workflows.json)另列跨滿房日與退房日的檢查。 |
 
-[原作目錄](../../library/catalog.json)的 `catalogVersion` 是 1.6.1。它和專案 1.83.0 使用不同的版本欄位。[原作風格圖鑑](../../examples/index.html)列 81 個網站與工作區，[進階圖鑑](../../examples/extended/index.html)沿用同一批代號。只比對標題或代號，無法分辨這兩個入口的功能。
+在本次基準採用的專案 1.83.0，[案例目錄](../../library/catalog.json)版本為 1.6.1，兩個入口沿用同一批網站代號。自專案 1.95.0 起，目錄 1.7.1 整合為同站的不同頁面。[案例總覽](../../index.html?view=site)每站一張卡。辨識 Spec 的範圍時仍需核對操作步驟與頁面位置。

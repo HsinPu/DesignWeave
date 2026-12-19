@@ -1,7 +1,7 @@
 (() => {
   'use strict'
   const {registry,icon,action,choice,seg,select,num,range,input,tick,pill,facts,meter,line,live,
-    money,pad,clock,svg,panel,split,sum,round,toggle,move,clamp,feature,photo,cover,esc}=window.Studio
+    money,pad,clock,svg,panel,split,sum,round,toggle,move,clamp,feature,photo,cover,esc}=studio
   const next=text=>action('review',text+icon('next'),'primary')
   const project=(k,h,p,illustration,settings,style='')=>`<div class="project ${style}">
     <section>${feature(k,h,p)}${illustration}</section><aside class="stack">${settings}</aside></div>`

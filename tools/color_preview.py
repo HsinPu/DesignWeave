@@ -28,11 +28,12 @@ def checked_files():
     entries = library.load(ASSETS / "cases.json")
     needed = {"LICENSE", "skills/designweave/assets/cases.json", "examples/index.html",
               "examples/site.css", "examples/site.js", "examples/previews/shots.json",
+              "library/extended/sites.json", "library/taxonomy.json", "library/extended/navigation.js",
               "examples/previews/app.js", "examples/previews/style.css"}
     for item in active:
         row = item["example"]
         key = row["id"]
-        needed.update(f"examples/{key}/{path}" for path in row["files"])
+        needed.update(f"examples/{key}/{path}" for path in [*row["files"], "check.json"])
         needed.update(f"library/cases/{key}/{path}.json" for path in ("case", "approval"))
         needed.update(f"examples/previews/{key}-{suffix}.webp" for suffix in ("desktop", "mobile"))
     data = {path: library.read(ROOT / path) for path in needed}
@@ -206,7 +207,7 @@ def preview(candidate=None):
         gallery = gallery[:pos] + f'<a class="open" href="../index.html#site={key}">選配色 ↗</a>' + gallery[pos:]
     output["sites/index.html"] = gallery.encode()
     # Bind evidence to emitted bytes as well as their authoring records.
-    manifest = {k: sha(output[k]) for k in sorted(output) if "/" not in k or k == "sites/index.html" or
+    manifest = {k: sha(output[k]) for k in sorted(output) if "/" not in k or k in {"sites/index.html", "sites/site.js"} or
                 k.endswith(("/preview.html", "/binding.js", "/binding.css", "/reader.js"))}
     runtime = sha(encode(manifest).encode())
     meta = {"lock": lock, "runtime": runtime, "cases": records, "manifest": manifest}

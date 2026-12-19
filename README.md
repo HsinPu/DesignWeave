@@ -4,41 +4,43 @@
 
 DesignWeave is a frontend design skill for coding assistants. Use it to redesign existing sites, write offline HTML specs, build interfaces within your design system, reproduce interaction bugs, check for regressions, review an interface without editing it, and maintain project rules in `DESIGN.md`.
 
-**1.94.0** · [MIT](LICENSE) · [Changelog](CHANGELOG.md) · [Research](docs/research/README.md) · [Architecture](docs/planning/index.html) · [Case library](docs/planning/cases/index.html) · [Color system](docs/planning/colors/index.html) · [Full-site color plan](docs/planning/site-colors/index.html) · [Coverage by site](docs/planning/site-colors/coverage.html) · [Web spec plan](docs/planning/spec/index.html) · [Automatic spec architecture](docs/planning/auto-spec/index.html) · [Existing-site redesign](docs/planning/redesign/index.html) · [Design QA](docs/planning/qa/index.html) · [Automatic redesign](docs/planning/auto-redesign/index.html) · [Flagship guide](docs/planning/flagships/index.html)
+**1.95.0** · [MIT](LICENSE) · [Changelog](CHANGELOG.md) · [Research](docs/research/README.md) · [Architecture](docs/planning/index.html) · [Case library](docs/planning/cases/index.html) · [Color system](docs/planning/colors/index.html) · [Full-site color plan](docs/planning/site-colors/index.html) · [Coverage by site](docs/planning/site-colors/coverage.html) · [Web spec plan](docs/planning/spec/index.html) · [Automatic spec architecture](docs/planning/auto-spec/index.html) · [Existing-site redesign](docs/planning/redesign/index.html) · [Design QA](docs/planning/qa/index.html) · [Automatic redesign](docs/planning/auto-redesign/index.html) · [Flagship guide](docs/planning/flagships/index.html)
 
 **[Open the complete gallery](index.html)** · [Browse all 16 specs](gallery/specs/index.html)
 
-Download the source or extract the entire `DesignWeave-1.94.0-gallery.zip` and open the top-level `index.html` in a browser. It works offline with no build, server or skill installation. GitHub's file viewer displays the HTML source.
+Download the source or extract the entire `DesignWeave-1.95.0-gallery.zip` and open the top-level `index.html` in a browser. It works offline with no build, server or skill installation. GitHub's file viewer displays the HTML source.
 
-- Search 81 sites with paired advanced workflows, 5 flagship workspaces, 16 eight-chapter specs and 120 palettes. Each site counts once, for a total of 102 cases and 120 palettes.
+- Search **86 websites**, 16 eight-chapter specs and 120 palettes. Each website appears once. The 81 existing sites include their workflows, and the five multi-task products appear alongside them by purpose.
 - Try `交班` across categories or select **Spec 規格書** and search for `游標有效`. Select a title to open it, or a screenshot for device previews and direct links to tasks or chapters. Use the arrow keys to browse matches and Esc to return. Bookmarks stay in your browser. If storage is unavailable, they last until you leave the page.
 - Inspect light and dark palettes and copy CSS variables. For live recoloring, use [the full-site color gallery](#build-the-color-gallery). Browsing does not change the skill's selection or write permissions.
 
 [Install the skill](#quick-start) · [Redesign a site](#redesign-an-existing-site) · [Web specs](#web-specs) · [Browse the sites](#browse-the-sites) · [Search offline](#find-design-cases-offline) · [Build and test](#development-and-verification)
 
-Try the [advanced gallery](examples/extended/index.html) for **81 interactive workflows** with 162 desktop and mobile previews. Edit a scenario, resolve a conflict and review the confirmed result. Sessions reset on reload. These local exercises use fictional data.
+Start on [Beacon](examples/beacon/index.html). Pick a host on the dashboard, open **事件值班室**, check the latest sample and save a handoff. Return to the dashboard to reopen the saved record. Reloading clears workflow progress.
 
-[Open the five flagship workspaces](library/flagships/index.html) to try 25 workflows across 50 views with 20 screenshots and 120 optional palettes. The [Skill](skills/designweave/references/flagships.md) includes the patterns and supports pinned spec references without the ZIP. [Delivery checks](docs/planning/flagships/roadmap.html#delivery) cover all default workflows and a color sample. The 1.73.0 [six-run pilot](benchmarks/flagships/README.md#g8-獨立試用) did not establish a benefit. One compound automatic request did not start.
+[Browse websites by purpose](index.html?view=site) or try [Northgrid](library/flagships/ops/site/index.html) for fleet operations. The five multi-task products offer 25 workflows with 50 views, 20 screenshots and 120 optional palettes.
 
-## Explore the 81 advanced cases
+The [Skill](skills/designweave/references/flagships.md) includes workflow patterns and pinned spec references. [Delivery checks](docs/planning/flagships/roadmap.html#delivery) cover default workflows and a color sample. The 1.73.0 [six-run pilot](benchmarks/flagships/README.md#g8-獨立試用) did not establish a benefit. One compound automatic request did not start.
 
-Open [the gallery](examples/extended/index.html) from a local copy. Choose a series or search for `server 交班`. Select **對照截圖** to compare the original and advanced screens, switch devices and browse the filtered cases with the arrow keys. Click an image for the original screenshot. Expand **試做情境** on a card for a challenge. Select **開始操作** to try it. In Beacon, select the host with a missing reading, retry the sample, then check the host and time on the handoff. Use the settings button for the original site, display options and the acceptance check.
+## Try a task on a website
+
+Search for `server 交班` in [the collection](index.html?view=site). Choose the title to open the site or the task name to go straight to that section. In the screenshot viewer, switch between the homepage and the named task, or between desktop and mobile. Both views use the same website.
 
 <details>
 <summary>Compare desktop and mobile screenshots from all ten series</summary>
 
 | Series | Example | Preview |
 | --- | --- | --- |
-| Servers | Beacon · Recover a missing host sample before handoff | [Desktop](examples/extended/previews/beacon-desktop.webp) · [Mobile](examples/extended/previews/beacon-mobile.webp) |
-| Sign-in | Keyring · Recover after cancelling device verification | [Desktop](examples/extended/previews/keyring-desktop.webp) · [Mobile](examples/extended/previews/keyring-mobile.webp) |
-| Media | Cutline · Trim clips on a multi-track timeline | [Desktop](examples/extended/previews/cutline-desktop.webp) · [Mobile](examples/extended/previews/cutline-mobile.webp) |
-| Administration | Stockroom · Transfer stock within warehouse limits | [Desktop](examples/extended/previews/stockroom-desktop.webp) · [Mobile](examples/extended/previews/stockroom-mobile.webp) |
-| Corporate | ARC / SPAN · Place a pier outside the navigation channel | [Desktop](examples/extended/previews/arcspan-desktop.webp) · [Mobile](examples/extended/previews/arcspan-mobile.webp) |
-| SaaS | Slotty · Find a meeting time across three cities | [Desktop](examples/extended/previews/slotty-desktop.webp) · [Mobile](examples/extended/previews/slotty-mobile.webp) |
-| Lifestyle | Sonata · Find adjacent seats in the same row | [Desktop](examples/extended/previews/sonata-desktop.webp) · [Mobile](examples/extended/previews/sonata-mobile.webp) |
-| Photography | Nightwave · Reorder tracks and audition the crossfade | [Desktop](examples/extended/previews/night-wave-desktop.webp) · [Mobile](examples/extended/previews/night-wave-mobile.webp) |
-| Illustration | 風來啦 · Keep a kite design when switching sessions | [Desktop](examples/extended/previews/kite-desktop.webp) · [Mobile](examples/extended/previews/kite-mobile.webp) |
-| Tools | 潮汐商行 · Separate orders that cannot be fulfilled | [Desktop](examples/extended/previews/filters-desktop.webp) · [Mobile](examples/extended/previews/filters-mobile.webp) |
+| Servers | [Beacon · Recover a missing host sample before handoff](examples/beacon/index.html#workbench) | [Desktop](examples/extended/previews/beacon-desktop.webp) · [Mobile](examples/extended/previews/beacon-mobile.webp) |
+| Sign-in | [Keyring · Recover after cancelling device verification](examples/keyring/index.html#workbench) | [Desktop](examples/extended/previews/keyring-desktop.webp) · [Mobile](examples/extended/previews/keyring-mobile.webp) |
+| Media | [Cutline · Trim clips on a multi-track timeline](examples/cutline/index.html#workbench) | [Desktop](examples/extended/previews/cutline-desktop.webp) · [Mobile](examples/extended/previews/cutline-mobile.webp) |
+| Administration | [Stockroom · Transfer stock within warehouse limits](examples/stockroom/index.html#workbench) | [Desktop](examples/extended/previews/stockroom-desktop.webp) · [Mobile](examples/extended/previews/stockroom-mobile.webp) |
+| Corporate | [ARC / SPAN · Place a pier outside the navigation channel](examples/arcspan/index.html#workbench) | [Desktop](examples/extended/previews/arcspan-desktop.webp) · [Mobile](examples/extended/previews/arcspan-mobile.webp) |
+| SaaS | [Slotty · Find a meeting time across three cities](examples/slotty/index.html#workbench) | [Desktop](examples/extended/previews/slotty-desktop.webp) · [Mobile](examples/extended/previews/slotty-mobile.webp) |
+| Lifestyle | [Sonata · Find adjacent seats in the same row](examples/sonata/index.html#workbench) | [Desktop](examples/extended/previews/sonata-desktop.webp) · [Mobile](examples/extended/previews/sonata-mobile.webp) |
+| Photography | [Nightwave · Reorder tracks and audition the crossfade](examples/night-wave/index.html#workbench) | [Desktop](examples/extended/previews/night-wave-desktop.webp) · [Mobile](examples/extended/previews/night-wave-mobile.webp) |
+| Illustration | [風來啦 · Keep a kite design when switching sessions](examples/kite/index.html#workbench) | [Desktop](examples/extended/previews/kite-desktop.webp) · [Mobile](examples/extended/previews/kite-mobile.webp) |
+| Tools | [潮汐商行 · Separate orders that cannot be fulfilled](examples/filters/index.html#workbench) | [Desktop](examples/extended/previews/filters-desktop.webp) · [Mobile](examples/extended/previews/filters-mobile.webp) |
 
 </details>
 
@@ -46,9 +48,9 @@ Open [the gallery](examples/extended/index.html) from a local copy. Choose a ser
 
 The [installed Skill](skills/designweave/references/cases.md) can read each workflow, recovery path, design approach and acceptance check offline. Use `node skills/designweave/scripts/extended-cases.mjs --case beacon` in a source checkout. It returns text. Opening a site and verifying the target project are separate steps. The [plan](docs/planning/cases/roadmap.html#extended) covers all 81 tasks. The sites use Traditional Chinese and simulated services.
 
-## Try a flagship workspace
+## Explore five multi-task products
 
-Use a local copy. In the [gallery](library/flagships/index.html), pick a task, try an error and its recovery, then reset. Each workspace uses synthetic data. No live monitoring, payments, model inference or video encoding is involved.
+In [Websites](index.html?view=site), pick a product, follow a task, recover from an error and reset. These demonstrations use synthetic data. They do not contact live servers, move money, run model inference or encode video.
 
 | Workspace | What to try | Task guide |
 | --- | --- | --- |
@@ -199,7 +201,7 @@ Open `beacon-spec/acceptance.html#AC-01` for before and after images. Match each
 
 Choose a site and a palette independently. There are **12 color families with 10 palettes each**, all in light and dark modes. Compare the same colors on monitoring, login and video editing layouts. Full-site previews cover **81 sites**, including navigation, content and controls. Photos, video frames and user-selected artwork colors keep their original appearance. Print uses the original site styles.
 
-1. Extract `DesignWeave-1.94.0-colors.zip`. Keep the files and the `sites/` directory together and open `index.html` in a browser. You can use it without installing the skill or starting a server. To work from source, [build the color gallery](#build-the-color-gallery).
+1. Extract `DesignWeave-1.95.0-colors.zip`. Keep the files and the `sites/` directory together and open `index.html` in a browser. You can use it without installing the skill or starting a server. To work from source, [build the color gallery](#build-the-color-gallery).
 2. Search for `#1C5144` or 海松綠. Choose 近似 for nearby colors. Pick a site and open a palette card to switch between original, light and dark. On desktop, compare the original snapshot with the interactive preview on the right.
 3. Open 色票與匯出 to inspect the roles, copy hex codes, create a brand-color draft or download CSS, JSON and DTCG color files. Incompatible locks leave the last valid preview in place and disable downloads.
 4. From the site gallery (網站風格), use 選配色 under a site to open its preview. The originals stay separate. Only use fictional data in the demos.
@@ -210,7 +212,7 @@ Try asking `$designweave` to compare dark palettes for a server fleet, keep the 
 
 [Open the gallery](examples/index.html) · [Compare interaction states](#browse-and-install-the-full-case-pack) · [Development and verification](#development-and-verification)
 
-Explore **81 sites and workspaces across 10 collections and 382 page views**. Version 1.10.0 added five examples to each of the eight original collections and introduced five monitoring dashboards and five login pages. Open `examples/index.html` locally or extract `DesignWeave-1.94.0-sites.zip` and open the top-level `index.html`. No server or skill installation is required. The screenshots below also work on GitHub.
+The [collection](index.html?view=site) includes 86 websites. The table below shows 81 sites from 10 series with 382 existing views and 81 built-in tasks. The smaller `DesignWeave-1.95.0-sites.zip` contains this subset with the same functionality. Extract it and open `index.html` offline. The screenshots also work on GitHub.
 
 | [Server monitoring · Beacon](examples/beacon/index.html) | [Login · Cove](examples/cove/index.html) |
 | --- | --- |
@@ -392,7 +394,7 @@ The forest lodge lets you select rooms, check availability and plan breakfast, t
 
 ## Quick start
 
-Extract `DesignWeave-1.94.0-skill.zip` and place the entire `designweave` directory under `.agents/skills/` in the target project. Confirm that `.agents/skills/designweave/SKILL.md` exists. Avoid overwriting a directory with the same name. If you copy the skill by hand, keep your own backup and remove the copy manually.
+Extract `DesignWeave-1.95.0-skill.zip` and place the entire `designweave` directory under `.agents/skills/` in the target project. Confirm that `.agents/skills/designweave/SKILL.md` exists. Avoid overwriting a directory with the same name. If you copy the skill by hand, keep your own backup and remove the copy manually.
 
 Reload your host or start a new conversation. Choose a prompt below. For a project with several sites, the automatic request can end with a relative subdirectory such as `./frontend`. Text instructions work without npm. The actions available depend on your host’s tools and permissions.
 
@@ -410,7 +412,7 @@ With a coding assistant that can write project files, the skill alone is enough 
 
 ## Manage installation from source
 
-For managed upgrades and rollback, use this repository or `DesignWeave-1.94.0-source.zip`. Run these commands from the source root, substituting an existing project directory. The installer requires Node.js 22 or later and no extra packages.
+For managed upgrades and rollback, use this repository or `DesignWeave-1.95.0-source.zip`. Run these commands from the source root, substituting an existing project directory. The installer requires Node.js 22 or later and no extra packages.
 
 ```sh
 node tools/install.mjs install "../my-project"
@@ -461,19 +463,19 @@ The following phrases are ready to paste into the Traditional Chinese search ind
 - **Corporate and SaaS** — Try `辦公艙規格比較與詢價單`, `海運查船期與貨態追蹤`, `SaaS 專案看板與指派任務` or `共享信箱分派信件與內部便條`. The [business site notes](docs/research/05-business-sites.md) cover product comparisons, shipment tracking and collaboration.
 - **Image-led examples** — Run `node skills/designweave/scripts/cases.mjs "手機旅宿查詢空房，客滿改查日期"` for room availability. Other examples include `氣泡飲商品頁切換規格，加入購物袋`, `音樂播放器切換曲目，調整播放進度`, `餐廳訂位剩餘座位`, `步道篩選與裝備清單`, `建築作品集篩選作品、洽談專案` and `書店搜尋書名與收藏頁碼`. To compare styles visually, open the [site gallery](examples/index.html).
 
-**Search results.** With case catalog 1.6.1 the [fixed queries](benchmarks/README.md) produced 23/24 top-one matches, 24/24 top-three matches and 12/12 correct skips. One mixed-language pottery query ranked the newer pottery club above the labeled exhibition and cart.
+**Search results.** With case catalog 1.7.1 the [fixed queries](benchmarks/README.md) produced 23/24 top-one matches, 24/24 top-three matches and 12/12 correct skips. One mixed-language pottery query ranked the newer pottery club above the labeled exhibition and cart.
 
 **When to use the library.** In an [earlier local comparison](docs/planning/cases/roadmap.html#results) using catalog 1.1.0, the original workflow, summaries and full cases passed 20, 21 and 20 of 24 trials respectively. The experiment covered fixed components and one model. It fell short of the threshold for enabling the library by default. You can opt in for specific tasks.
 
 ### Browse and install the full case pack
 
-Extract `DesignWeave-cases-1.6.1.zip` into a separate directory and open `index.html`. It includes 81 cases, 391 states and 782 approved screenshots. The pack is about 184.4 MiB. If you only need the interactive sites, the lightweight site archive is about 33.8 MiB. Filter cases, compare two or three, inspect code and screenshots at two sizes and follow the reproduction steps. Detail pages and screenshots remain readable without JavaScript. No server is required.
+Extract `DesignWeave-cases-1.7.1.zip` and open `index.html`. It includes the same 81 websites, 391 documented states and 782 approved screenshots. Filter and compare two or three sites, inspect source excerpts and both screenshot sizes, and follow the reproduction steps. Detail pages and screenshots remain readable without JavaScript.
 
 To let an assistant read full cases, use the **matching trusted source package** and Python 3.10 or later. The tool only needs the standard library. Substitute the target project and local ZIP paths.
 
 ```sh
-python tools/cases.py preview "../my-project" "dist/DesignWeave-cases-1.6.1.zip"
-python tools/cases.py install "../my-project" "dist/DesignWeave-cases-1.6.1.zip"
+python tools/cases.py preview "../my-project" "dist/DesignWeave-cases-1.7.1.zip"
+python tools/cases.py install "../my-project" "dist/DesignWeave-cases-1.7.1.zip"
 python tools/cases.py status "../my-project"
 node skills/designweave/scripts/cases.mjs --project "../my-project" --state filters/retry "手機訂單篩選與重試"
 ```
@@ -590,15 +592,15 @@ npm run check:catalog
 npm run check:previews
 npm run bench:cases
 npm run bench:design
-python tools/library.py capture .artifacts/review-01
-python tools/library.py verify .artifacts/review-01
+python tools/library.py capture .artifacts/review-01 --sites
+python tools/library.py verify .artifacts/review-01 --sites
 ```
 
 `npm run bench:design` recalculates recorded scores. The [experiment guide](benchmarks/README.md) explains how to run a new sample on a local model and rebuild the comparison page.
 
-Capture into a new directory each time. Review output, screenshots, rights, sources and versions. Browser and font differences can change PNG bytes, so keep mismatched results separately. For new or revised cases, change the status to `review`, update the case version and limit reruns with `--ids`. After review, run `python tools/library.py approve .artifacts/review-01 --ids market-cart --reviewer NAME`. The tool preserves previously approved versions.
+Use a new directory for each capture. Check browser and font differences, rights and source changes before approval. For a layout revision, use the layout review workflow without `--sites` and supply the affected `--ids`. For a website change, increase the affected versions in `library/extended/sites.json`, regenerate `examples/site.js` using `python tools/extended.py --catalog`, then capture all sites. After reviewing the images, run `python tools/library.py approve .artifacts/review-01 --sites --reviewer NAME`, then verify the captures.
 
-**Preview images.** After approval, `python tools/previews.py build .artifacts/review-01` uses FFmpeg with libwebp to encode the initial screenshots. Run `npm run check:previews` to match previews, source files and the gallery. Conflicting images stop the build. Review and back up images before replacement. Browsing and verification do not need FFmpeg.
+**Preview images.** After approval, run `python tools/previews.py build .artifacts/review-01 --replace-reviewed` to refresh the homepage WebPs using FFmpeg with libwebp. Verify them with `npm run check:previews`. Task images use the [workflow review process](AGENTS.md).
 
 ### Rebuild the complete gallery
 
@@ -618,7 +620,7 @@ python tools/release.py --verify
 
 The `dist/` directory receives the skill, sites and source ZIPs with `SHA256SUMS.txt`. Compare checksum files after rebuilding from the same sources. In Windows PowerShell use `Get-FileHash -Algorithm SHA256 -Path .\dist\*.zip`.
 
-The optional `dist/DesignWeave-1.94.0-extended.zip` contains the 81 original sites, advanced workflows and both galleries. Compare the adjacent `.zip.sha256` file with a trusted copy, extract the entire ZIP, then open `index.html`. Only this edition adds links from the original sites back to the advanced workflows. Building uses Python 3.10 or later. Browser checks require the Playwright setup above.
+The compatibility command `build:extended` produces the same `DesignWeave-1.95.0-gallery.zip`. The former task links redirect to the website that owns the workflow.
 
 ```sh
 npm run check:extended
@@ -629,9 +631,9 @@ npm run test:extended-offline
 npm run audit:extended -- --all-colors
 ```
 
-The offline test follows the links in both directions and replays each workflow on mobile and desktop. The audit checks six widths, selected keyboard interactions and print layout. The optional palette pass verifies color roles, page width and draft preservation for both modes at two sizes. These are separate from the original site color report.
+The offline test changes a homepage setting on each site, checks its value in the task and returns to the homepage. It replays the full workflow on desktop and mobile. The audit checks six widths, print, keyboard samples, palette roles and draft preservation. The separate color matrix measures the documented page and state combinations.
 
-To build and verify the separate flagship gallery, run the following after the standard build.
+For installations that need only the five multi-task products, you can build and verify a smaller package after the standard build. These sites also appear in the full gallery. In the full gallery the return link takes you back to the same card. In the smaller package it opens the local list.
 
 ```sh
 npm run build:flagships
@@ -640,11 +642,11 @@ npm run check:flagship-delivery
 npm run test:flagship-rebuild
 ```
 
-Extract `dist/DesignWeave-1.94.0-flagships.zip` into a fresh folder. Check its `.zip.sha256` against a trusted copy. From the source root, run `node skills/designweave/scripts/flagships.mjs --verify-gallery "../flagships"` with the actual extracted folder, then open `flagships/index.html`. Keep the entire folder together. Remove a withdrawn gallery from use even after rollback. To replay the viewport and focus checks, run `npm run test:flagship-focus -- "../flagships"`. The [delivery check](benchmarks/flagships/README.md) inspects stored evidence. Add `-- --require-publication` to require an independent trial on this release with a newly sealed task set. It currently exits with code 2.
+Extract `dist/DesignWeave-1.95.0-flagships.zip` into a fresh folder such as `demo/`. The path `library/flagships/` is reserved for the full gallery. Check its `.zip.sha256` against a trusted copy. From the source root, run `node skills/designweave/scripts/flagships.mjs --verify-gallery "../flagships"` with the actual extracted folder, then open `flagships/index.html`. Keep the entire folder together. Remove a withdrawn gallery from use even after rollback. To replay the viewport and focus checks, run `npm run test:flagship-focus -- "../flagships"`. The [delivery check](benchmarks/flagships/README.md) inspects stored evidence. Add `-- --require-publication` to require an independent trial on this release with a newly sealed task set. It currently exits with code 2.
 
-Use `npm run build:specs` and `npm run check:specs` for the optional `dist/DesignWeave-1.94.0-specs.zip` and its separate `.zip.sha256` file. The packager uses Node.js and Python with the 32 reviewed images in the source tree. Extract the entire archive and open `index.html`. No server, browser driver or installation is needed for reading.
+Use `npm run build:specs` and `npm run check:specs` for the optional `dist/DesignWeave-1.95.0-specs.zip` and its separate `.zip.sha256` file. The packager uses Node.js and Python with the 32 reviewed images in the source tree. Extract the entire archive and open `index.html`. No server, browser driver or installation is needed for reading.
 
-For the optional color gallery, prepare the [color dependencies](#build-the-color-gallery) and the three standard ZIPs first. The color archive has a separate `DesignWeave-1.94.0-colors.sha256`. Its `verification.json` lists the verified state combinations and native mode exclusions.
+For the optional color gallery, prepare the [color dependencies](#build-the-color-gallery) and the three standard ZIPs first. The color archive has a separate `DesignWeave-1.95.0-colors.sha256`. Its `verification.json` lists the verified state combinations and native mode exclusions.
 
 ```sh
 npm run build:color-preview
@@ -654,14 +656,14 @@ npm run test:color-package
 
 Use verified, extracted source archives for upgrade tests. Run `npm run test:color-upgrade -- "../DesignWeave-1.18.0"` to check the transition from version 1 evidence and `npm run test:color-upgrade -- "../DesignWeave-1.10.0"` to start before color support. Both paths exercise missing and damaged resources, rollback and removal in an isolated project.
 
-The full case pack has its own build and `DesignWeave-cases-1.6.1.sha256`. Use the approved screenshot directory, or replace `.artifacts/review-01` with the extracted root of a trusted case pack containing `previews/`. New screenshots on another system may differ from the approved hashes.
+The full case pack has its own build and `DesignWeave-cases-1.7.1.sha256`. Use the approved screenshot directory, or replace `.artifacts/review-01` with the extracted root of a trusted case pack containing `previews/`. New screenshots on another system may differ from the approved hashes.
 
 ```sh
 python tools/build_cases.py build .artifacts/review-01
 python tools/build_cases.py verify .artifacts/review-01
 npm run test:packs
-npm run test:gallery -- dist/DesignWeave-cases-1.6.1
-npm run test:bundle -- dist/DesignWeave-cases-1.6.1.zip
+npm run test:gallery -- dist/DesignWeave-cases-1.7.1
+npm run test:bundle -- dist/DesignWeave-cases-1.7.1.zip
 ```
 
 ## Documentation
@@ -681,7 +683,7 @@ npm run test:bundle -- dist/DesignWeave-cases-1.6.1.zip
 | Five flagship sites | [Interactive overview](docs/planning/flagships/index.html) · [25 workflows](docs/planning/flagships/products.html) · [How the skill uses them](docs/planning/flagships/architecture.html) · [G0–G9 and evaluation](docs/planning/flagships/roadmap.html) |
 | Flagship research | [12 product repositories](docs/research/15-flagship-products.md) · [5 tools, methods and a local baseline](docs/research/16-flagship-skills.md) |
 
-**Read offline.** Keep the full directory structure and open `docs/planning/index.html` locally. Each of the ten guides has four pages and uses local styles. The redesign, Design QA, automatic redesign, flagship and automatic spec guides contain interactive illustrations. The five interactive sites are distributed separately from the original 81-site library. [Run Design QA](#design-qa) to measure a site and review a repair. [Run the demo](#redesign-an-existing-site) to try the actual site copies. Planning and research documents are in Traditional Chinese. No server or dependencies are needed. If GitHub displays HTML source, download the repository and open it locally. Read the Markdown research notes on GitHub or in your editor.
+**Read offline.** Keep the full directory structure and open `docs/planning/index.html` locally. Each of the ten guides has four pages and uses local styles. The redesign, Design QA, automatic redesign, flagship and automatic spec guides contain interactive illustrations. Open [the gallery](index.html?view=site) to browse all 86 websites together. Each website has one entry, with its tasks available on the site. [Run Design QA](#design-qa) to measure a site and review a repair. [Run the demo](#redesign-an-existing-site) to try the actual site copies. Planning and research documents are in Traditional Chinese. No server or dependencies are needed. If GitHub displays HTML source, download the repository and open it locally. Read the Markdown research notes on GitHub or in your editor.
 
 **Current color support.** The [browser report](benchmarks/results/site-colors.json) covers 382 pages and 391 interaction states on 81 sites, with 120 palettes in two modes at two viewport sizes. 370,800 combinations passed. Filters keeps its native dark state when asked to switch to light in 240 combinations. Palette search scored 60/60 on development queries and 59/60 on held-out queries.
 

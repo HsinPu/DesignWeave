@@ -1,7 +1,7 @@
 (() => {
   'use strict'
   const {registry,icon,action,choice,seg,select,num,range,input,area,tick,pill,facts,meter,line,
-    live,feature,cover,money,pad,clock,svg,table,panel,split,sum,round,toggle,move,clamp,esc}=window.Studio
+    live,feature,cover,money,pad,clock,svg,table,panel,split,sum,round,toggle,move,clamp,esc}=studio
   const primary=text=>action('review',text+icon('next'),'primary')
   const forecast=[
     ['暮光家具',60000,0,12],['一月花藝',24000,1,11],['海潮小館',36000,2,12],['日心工房',80000,3,10],
@@ -383,6 +383,10 @@
     summary:s=>[['表單',s.name],['試填題數',pathFor(s).rows.length+' 題'],['順序',pathFor(s).rows.map(r=>'Q'+(r.idx+1)).join(' → ')],['出口','完成']],
     review:s=>input(s,'name','表單名稱',40)+line(pathFor(s).rows.map(r=>[questions[r.idx][0],questions[r.idx][1][r.answer]])),
     reviewIssue:s=>!s.name.trim()?['表單需要名稱。','返回修改',null,'name']:null,
-    export:s=>({path:pathFor(s).rows,branches:questions.map((q,i)=>q[1].map((name,j)=>({name,next:s['path'+i+j]})))})
+    export(s){
+      const {rows:path}=pathFor(s)
+      const branches=questions.map((q,i)=>q[1].map((name,j)=>({name,next:s['path'+i+j]})))
+      return {path,branches}
+    }
   }
 })()

@@ -1,7 +1,7 @@
 (() => {
   'use strict'
   const {registry,icon,action,choice,seg,select,num,range,input,tick,pill,facts,meter,line,
-    live,money,pad,clock,table,svg,panel,split,sum,round,toggle,move,clamp,esc}=window.Studio
+    live,money,pad,clock,table,svg,panel,split,sum,round,toggle,move,clamp,esc}=studio
   const ink=(i,name)=>`<span class="item-image pos-${i}" role="img" aria-label="${name}"></span>`
   const proofs=[
     ['展場輸出','林夏','設計',[['海報印刷',3200],['立牌',1640]]],

@@ -13,48 +13,74 @@ const root=fileURLToPath(new URL('../../',import.meta.url))
 const cases=JSON.parse(await readFile(join(root,'library','extended','workflows.json')))
 const parent=await realpath(tmpdir())
 const dir=await mkdtemp(join(parent,'dw-offline-'))
-const extracted=join(dir,'進階 案例')
+const sourceOnly=process.argv.includes('--source')
+const extracted=sourceOnly?root:join(dir,'整合網站 案例')
 const url=pathToFileURL(join(extracted,'index.html'))
-const gallery=new URL('examples/extended/index.html',url)
-const original=new URL('examples/index.html',url)
+const legacy=new URL('examples/extended/index.html',url)
 const errors=[]
 let visits=0
 
 async function journey(page,row,width){
   const start=new URL('examples/'+row.id+'/index.html',url)
+  const task=start.href+'#workbench'
   await page.goto(start.href)
   await page.waitForSelector('html[data-view=home]')
-  const link=page.locator('#dw-route [data-workflow]')
-  assert.equal(await link.innerText(),row.task+' →',row.id)
-  const workflow=gallery.href+'?case='+row.id
-  assert.equal(await link.evaluate(el=>el.href),workflow)
-  const geometry=await page.evaluate(()=>{
-    const bar=document.querySelector('#dw-route')
-    const covers=[...bar.querySelectorAll('a')].map(el=>{
+  await page.evaluate(()=>{window.sameSiteDocument=true})
+  const entry=page.locator('dw-next .dw-task')
+  const nav=page.locator('[data-work-link]')
+  assert.equal(await entry.locator('strong').innerText(),row.task,row.id)
+  for(const link of [entry,nav])assert.equal(await link.evaluate(el=>el.href),task)
+  const stores=row.id==='filters'
+  const chooser=row.id==='daypost'?page.locator('#recipient'):
+    page.locator('dw-next [data-home-field]'+(stores?'[aria-pressed=true]':''))
+  const read=()=>stores?chooser.getAttribute('value'):chooser.inputValue()
+  const key=row.id==='daypost'?'address':await chooser.getAttribute('data-home-field')
+  for(const link of [entry,chooser]){
+    await link.scrollIntoViewIfNeeded()
+    const reachable=await link.evaluate(el=>{
       const r=el.getBoundingClientRect()
-      return r.width>=24&&r.height>=24&&r.left>=0&&r.right<=innerWidth+1&&
-        el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+      const target=el.getRootNode().elementFromPoint(r.x+r.width/2,r.y+r.height/2)
+      return r.width>=24&&r.height>=24&&r.left>=0&&r.right<=innerWidth+1&&el.contains(target)
     })
-    return {fits:bar.scrollWidth<=bar.clientWidth+1,links:covers}
-  })
-  assert.deepEqual(geometry,{fits:true,links:[true,true]},row.id+' '+width)
-  await link.focus()
+    assert.ok(reachable,row.id+' '+width+' '+key+' reachable')
+  }
+  const before=await read()
+  // Change a real control on the site, then inspect the underlying task draft.
+  if(stores){
+    await page.locator('dw-next [data-home-field][aria-pressed=false]').first().click()
+  }else if(await chooser.evaluate(el=>el.tagName==='SELECT')){
+    const index=await chooser.evaluate(el=>Array.from(el.options).findIndex(v=>!v.disabled&&!v.selected))
+    assert.ok(index>=0,'no second choice for '+key)
+    await chooser.selectOption({index})
+  }else{
+    await chooser.focus()
+    await page.keyboard.press(await chooser.evaluate(el=>el.value===el.max)?'ArrowLeft':'ArrowRight')
+  }
+  const value=await read()
+  assert.notEqual(value,before,key)
+  const expected=row.id==='daypost'?'1':value
+  await entry.focus()
   await page.keyboard.press('Enter')
-  await page.waitForURL(workflow)
-  await page.waitForSelector('html[data-step=edit] main h1')
+  await page.waitForURL(task)
+  await page.waitForSelector('html[data-step=edit] dw-workbench #workspace h1')
   assert.equal(await page.locator('html').getAttribute('data-site'),row.id)
-  const routes=await page.locator('#foot .links a').evaluateAll(links=>links.map(a=>a.href))
-  assert.ok(routes.length>=2&&routes.every(s=>s.startsWith(start.href+'#')))
-  await page.locator('#foot .links a').nth(1).click()
-  await page.waitForURL(routes[1])
-  assert.equal(await page.locator('html').getAttribute('data-view'),new URL(routes[1]).hash.slice(1))
-  assert.equal(await page.locator('#dw-route a').first().evaluate(el=>el.href),gallery.href+'#'+row.id)
+  assert.equal(await page.locator('iframe').count(),0)
+  const result=await page.locator('dw-workbench #workspace').evaluate((root,key)=>{
+    const input=root.querySelector('[data-field="'+key+'"]')
+    return input?.value??root.querySelector('[data-pick="'+key+'"][aria-pressed=true]')?.dataset.value
+  },key)
+  assert.equal(result,expected,row.id+' '+width+' '+key+' handoff')
+  await page.locator('dw-workbench .product.return').click()
+  await page.waitForSelector('html[data-view=home] dw-next .dw-task')
+  assert.equal(await read(),value,'home state '+row.id)
+  assert.equal(await page.evaluate(()=>window.sameSiteDocument),true)
   if(row===cases[0]){
     await page.emulateMedia({media:'print'})
-    assert.equal(await page.locator('#dw-route:visible').count(),0)
+    assert.equal(await page.locator('dw-next:visible').count(),0)
     await page.emulateMedia({media:'screen'})
-    await page.locator('#dw-route a').first().click()
-    await page.waitForSelector('#'+row.id+' .visual:focus')
+    await page.goto(legacy.href+'?case='+row.id)
+    await page.waitForURL(task)
+    await page.waitForSelector('dw-workbench #workspace h1')
   }
   visits++
 }
@@ -64,26 +90,24 @@ async function visit(){
   try{
     const intro=await browser.newPage({offline:true,viewport:{width:390,height:844}})
     intro.setDefaultTimeout(9000)
-    await intro.goto(url.href)
-    await intro.waitForSelector('.case')
-    assert.equal(intro.url(),gallery.href)
-    assert.equal(await intro.locator('.case').count(),cases.length)
-    await intro.locator('#beacon [data-cmd=compare]').click()
-    for(const mode of ['desktop','mobile']){
-      await intro.locator('[data-cmd=compare-'+mode+']').click()
-      const images=await intro.locator('#compare .pair img').evaluateAll(async list=>{
-        await Promise.all(list.map(img=>img.decode()))
-        return list.map(img=>img.naturalWidth)
-      })
-      assert.deepEqual(images,Array(2).fill(mode==='desktop'?1440:390))
+    await intro.goto(url.href+'?view=advanced')
+    await intro.waitForSelector('#site-beacon .cover')
+    assert.equal(intro.url(),url.href+'?view=site')
+    assert.equal(await intro.locator('#grid .cover').count(),cases.length+5)
+    await intro.locator('#site-beacon .cover').click()
+    for(const [i,w] of [[0,1440],[1,390]]){
+      const variants=intro.locator('.preview-controls .variants')
+      await variants.last().locator('button').nth(i).click()
+      for(const j of [0,1]){
+        await variants.first().locator('button').nth(j).click()
+        assert.equal(await intro.locator('#full img').evaluate(async img=>{await img.decode();return img.naturalWidth}),w)
+      }
     }
     await intro.keyboard.press('Escape')
-    await intro.waitForSelector('#beacon [data-cmd=compare]:focus')
-    await intro.locator('.originals').click()
-    await intro.waitForURL(original.href)
-    await intro.locator('#dw-route [data-workflow]').click()
-    await intro.waitForSelector('.case')
-    assert.equal(intro.url(),gallery.href)
+    await intro.waitForSelector('#site-beacon .cover:focus')
+    await intro.goto(legacy.href+'?case=../../private')
+    await intro.waitForSelector('#site-beacon .cover')
+    assert.equal(intro.url(),url.href+'?view=site')
     await intro.close()
     await Promise.all([390,1440].map(async width=>{
       const page=await browser.newPage({viewport:{width,height:width===390?844:900},offline:true})
@@ -101,14 +125,16 @@ async function visit(){
 }
 
 try{
-  await run('python',['-B','-X','utf8','tools/extended_pack.py','--verify','--extract',extracted],{cwd:root})
+  if(!sourceOnly)await run('python',['-B','-X','utf8','tools/extended_pack.py','--verify','--extract',extracted],{cwd:root})
   await visit()
   console.log(JSON.stringify({visits,errors:errors.length,first:errors.slice(0,12)}))
   assert.deepEqual(errors,[])
   assert.equal(visits,cases.length*2)
-  const replay=await run(process.execPath,[join(root,'benchmarks','extended','replay.mjs')],{
-    cwd:dir,env:{...process.env,DESIGNWEAVE_EXTENDED:extracted}})
-  console.log(replay.stdout.trim())
+  if(!sourceOnly){
+    const replay=await run(process.execPath,[join(root,'benchmarks','extended','replay.mjs')],{
+      cwd:dir,env:{...process.env,DESIGNWEAVE_EXTENDED:extracted}})
+    console.log(replay.stdout.trim())
+  }
 }finally{
   const location=await realpath(dir)
   assert.equal(dirname(location),parent)

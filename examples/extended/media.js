@@ -1,7 +1,7 @@
 (() => {
   'use strict'
   const {registry,icon,action,choice,seg,select,num,range,input,area,tick,pill,facts,meter,line,
-    live,pad,table,svg,panel,split,sum,round,toggle,move,clamp,esc,clock}=window.Studio
+    live,pad,table,svg,panel,split,sum,round,toggle,move,clamp,esc,clock}=studio
   const plate=(i,html='',style='')=>`<span class="plate frame-${i}" style="${style}">${html}</span>`
   const stamp=sec=>pad(Math.floor(sec/60))+':'+pad(Math.floor(sec%60))
   const arrow=(key,i,n)=>`<span class="arrows">${[-1,1].map(delta=>action(key+':'+i+':'+delta,delta<0?'↑':'↓','',
@@ -189,7 +189,7 @@
       if(cmd==='play-cue'){
         const duration=Math.max(minFade(s),s.fade)
         if(matchMedia('(prefers-reduced-motion: reduce)').matches){announce('已顯示轉場終點');return false}
-        document.querySelectorAll('[data-beam]').forEach((el,i)=>{
+        scope.querySelectorAll('[data-beam]').forEach((el,i)=>{
           for(const a of el.getAnimations())a.cancel()
           el.animate([{opacity:scenes[0][1][i]/100},{opacity:s['level'+i]/100}],{duration:duration*1000})
         })

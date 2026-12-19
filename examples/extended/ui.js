@@ -79,6 +79,6 @@
     `<span role="img" aria-label="${esc(alt)}" class="crop crop-${index} ${style}" style="--picture:url('../${id}/plates.webp')"></span>`
   const cover = (id,alt) => `<img class="cover" src="../${id}/hero.webp" alt="${esc(alt)}">`
   const registry = Object.create(null)
-  window.Studio = {registry,esc,icon,action,choice,seg,select,num,range,input,area,tick,pill,fact,
+  studio = {registry,esc,icon,action,choice,seg,select,num,range,input,area,tick,pill,fact,
     facts,meter,line,live,feature,photo,cover,money,pad,clock,table,svg,panel,split,sum,round,toggle,move,clamp}
 })()

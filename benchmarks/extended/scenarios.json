@@ -59,7 +59,7 @@
   "parfum": {"try":["#part1=65"],"error":"合計應為","check":["安息香與雪松 10%"],"adjust":["#name=晚風"],"final":"晚風"},
   "drift": {"try":["#right=258"],"error":"預留空間不足","check":["27.0 cm","246 / 258 mm"],"adjust":["width=1"],"final":"寬楦"},
   "orbital": {"try":["#band1=10"],"error":"超過 0 dB","check":["-10 dB","+10 dB"],"adjust":["#name=細節"],"final":"細節","file":["\"trimDb\": -10"]},
-  "mist-lodge": {"try":["day=3"],"error":"滿房","check":["02 / 06","02 / 08","NT$ 13,600"],"adjust":["?ride"],"final":"14:10"},
+  "mist-lodge": {"try":["month=2","stay=2","day=3"],"error":"滿房","check":["02 / 06","02 / 08","NT$ 13,600"],"adjust":["?ride"],"final":"14:10"},
   "sunzip": {"try":["size=12","@favorite=1"],"error":"瓶數未滿","check":["8 瓶","NT$ 690"],"adjust":["period=0"],"final":"01 / 04、01 / 11、01 / 18","file":["\"香草漂浮\": 8"]},
   "night-wave": {"try":["!up:1","#fade=12"],"error":"超出最短片段","check":["10 秒","00:52","Orbit → Afterglow → Vesper"],"adjust":["#name=星海"],"final":"星海","file":["\"tracks\"","\"end\": 52"]},
   "kite": {"try":["#qty=5"],"error":"材料包不足","check":["15:00","彩虹編隊"],"adjust":["handle=1"],"final":"圓輪","ext":"svg","file":["風箏","viewBox=\"0 0 640 478\"","#ffca19"]},

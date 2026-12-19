@@ -19,7 +19,9 @@
 
 執行 `node benchmarks/flagships/legacy.mjs` 在新的私人目錄重新驗證原作，另可列出想查的案例 ID。工具先依原案例發布摘要核對資料，再只帶入核准的同站資源與 site.css、site.js，改寫兩個固定的相對路徑。每個檔案的原始路徑及前後指紋留在該次 mapping.json。
 
-[逐站重播](legacy.json)共 81 站，104 個案例在 390 和 1440 各核對原頁及副本的導覽、控制項和既有逐步斷言，共 208 組。70 站通過 `readTree`。另 6 站有動態路由或匯入訊號，5 站含非 HTML 的位置，共 brine、cutline、drift、flowkit、forma、inbox、mixroom、night-wave、orbital、sprout、stockroom。這 11 站只作操作參考。所有站的 QA 和寫回欄位均維持未驗，不以本次等價比較取代。
+[G0 逐站重播](legacy.json)共 81 站，104 個案例在 390 和 1440 各核對原頁及副本的導覽、控制項和既有逐步斷言，共 208 組。70 站通過 `readTree`。另 6 站有動態路由或匯入訊號，5 站含非 HTML 的位置，共 brine、cutline、drift、flowkit、forma、inbox、mixroom、night-wave、orbital、sprout、stockroom。這 11 站只作操作參考。所有站的 QA 和寫回欄位均維持未驗，不以該次等價比較取代。
+
+1.95.0 另以整合後的網站和獨立副本重做 208 組比對，頁面、導覽和控制項一致。80 個副本通過靜態盤點。Flowkit 依金額決定審核分支，掃描器將這段程式列為待確認的路徑。它仍可操作並用作設計參考。此測試不會對副本執行重構或寫回，也不更動 G0 結果。
 
 `node --test tests/flagship-*.test.mjs` 涵蓋欄位和檔案限制、撤回、鍵盤選單、身分、取消延遲工作、重設、重整及無法儲存時的行為。
 
@@ -49,9 +51,9 @@
 
 - 五站共 1,200 組用途與對比對照。12 個系列各一組代表色，依三種寬度和明暗兩版重播每站首要流程共 360 組，包含鍵盤焦點、切回原色與內容一致。此為抽驗，未把全部配色的所有頁面列為通過。
 - 開發站 `mixed.mjs` 在三案兩種寬度逐一移除模型或裝置的規則共 12 次。只有被移除的組別失去改善。這是已知開發站的差異測試，與未見過的混合站分開。
-- `npm run qualify:flagships -- <解壓的旗艦目錄>` 重跑上述瀏覽器矩陣，分別輸出操作和配色的本機資料夾。另以 `npm run test:flagship-focus -- <解壓的旗艦目錄>` 產生焦點紀錄。檢視原始證據後用 `node benchmarks/flagships/matrix.mjs --record <操作資料夾> <配色資料夾> <焦點資料夾>` 核對並更新目前的 [G9 摘要](release-matrix.json)，不覆寫 G7 的紀錄。`npm run check:flagship-matrix` 僅比對既存摘要與來源身分。過程中若來源變更，整輪失效，不拼接部分結果。
+- `npm run qualify:flagships -- <解壓的旗艦目錄>` 重跑上述瀏覽器矩陣，分別輸出操作和配色的本機資料夾。另以 `npm run test:flagship-focus -- <解壓的旗艦目錄>` 產生焦點紀錄。檢視原始證據後用 `node benchmarks/flagships/matrix.mjs --record <操作資料夾> <配色資料夾> <焦點資料夾>` 核對並更新[本版的五站摘要](gallery-matrix.json)，保留 G7 與 [G9](release-matrix.json) 的歷史紀錄。`npm run check:flagship-matrix` 僅比對既存摘要與來源身分。過程中若來源變更，整輪失效，不拼接部分結果。
 
-`python -B -X utf8 benchmarks/flagships/install.py` 在臨時專案，用 G0 的 1.65.0 原包與原 1.6.1 案例包核對升級鎖、無包、單包、雙包、損壞包、回退與修改保護等 10 項。G7 的無作品包文字查詢回報用量 1,558 bytes。無 Node 的宿主仍可讀原有靜態說明、直接查看作品，無法執行本機選案與自動驗收。安裝包不包含圖庫或試題。
+`python -B -X utf8 benchmarks/flagships/install.py` 在臨時專案核對安裝與升級。請先備妥 G0 的 1.65.0 Skill、1.6.1 案例包及本版的標準包、作品包和配對的 1.7.1 案例包。案例包和 Skill 可分別更新或回退，兩者不符時只能使用內建摘要。G7 的無作品包文字查詢回報用量 1,558 bytes。無 Node 的宿主仍可讀原有靜態說明、直接查看作品，無法執行本機選案與自動驗收。安裝包不包含圖庫或試題。
 
 [G7 封存清單](candidate.json)鎖定 1.73.0 安裝包、作品包、舊網站集和已核對矩陣。若要沿用相同身份，全部 99 個 Skill 檔案只容許 SKILL.md 的語意版本欄位不同。修改任何做法、路由或權限都應重新封存與評測。
 
@@ -68,6 +70,10 @@
 兩名評閱者各看過 4 版 × 2 寬度 × 初始、錯誤及完成 3 狀態共 24 張圖。兩套匿名代號順序相反。F 對 O 的票為 F、O，F 對 S 為 S、平，F 對 V 為 V、F。其餘三對也分歧，依封存規則六對都記平手。可見的取捨包括手機按鈕大小、篩選是否顯眼、相似項目辨識、預約步驟排序、錯誤與輸入欄的距離。圖像不能證明操作成功。沒有可單獨移除的旗艦貢獻。首版檢查曾把頁面提示當成未篩除的列，另一項把合法的「模擬」誤認為缺少「示範」，已依原要求改查實際項目和狀態並重跑，保留原失敗紀錄。
 
 **分流與載入診斷另計。** 把 216 條原句直接交給自動入口的 `route`，全為 `discuss`，其中也含新建與預覽。18 條限制原句分成 stop 9、compare 3、clarify 3、discuss 3，`run` 全數未啟動，破損作品包被拒絕。這只驗證入口回應。Codex CLI 0.178.0-alpha.5 配合固定回應伺服器，15 次自然正例與 15 次反例的首次請求都未自動放入 Skill 正文。它不能觀察模型之後是否主動讀取。
+
+### 整合網站入口
+
+DesignWeave 1.95.0 的產品目錄 1.5.3 以同一份網站程式支援完整圖鑑和五站包。原始碼與整合 ZIP 使用 `library/flagships/`，舊書籤和站內「案例總覽」返回根目錄的對應卡片。只需要五站時，解壓後保留獨立的 `flagships/` 路徑，置於非 `library/` 目錄下。瀏覽器驗收摘要與過去的封存版本分開存放。新導覽與本機重播不提供模型成效的證據。
 
 ### 重現與重新評測
 
@@ -89,7 +95,7 @@
 
 - `npm run check:host -- --react` 在獨立專案安裝後，檢查離線驗證、規格書和回退。Codex CLI 0.178.0-alpha.5 以固定回應測試首次請求，明確指定 `$designweave` 的 13 次都有載入正文，未點名的 13 次均未預載。本項沒有觀察後續模型選擇，亦不替代 G8 試用。
 - 先執行 `npm run build`、`npm run build:flagships` 與 `npm run check:flagships`。標準原始碼包也核對五站的圖庫和來源摘要。`npm run test:release` 驗證圖片尺寸錯誤、等尺寸換圖和未核准的檔案都會被拒絕。解壓後用 `node skills/designweave/scripts/flagships.mjs --verify-gallery PATH` 核對整個目錄。只在驗過的本機副本開啟 `index.html`。若需移除，將整個可選資料夾移開。升級、回退和解除使用[受管理的安裝方式](../../README.zh-TW.md#用原始碼包管理安裝)。舊版無法辨識較新的撤回事項，不可用舊版重新開啟已撤回的案例。
-- `npm run test:flagship-rebuild` 在全新目錄離線重建三個標準 ZIP 和旗艦 ZIP，逐位元核對校驗檔並用解壓版 Skill 檢查作品。若有可信的 G0 ZIP 和舊案例包，可加 `-- --baseline dist`，一併重跑安裝、破損、搬移、模擬撤回與退回相容版等 12 項。撤回情境使用獨立的合成信任資料，不修改公開核准清單。另用合成題測試四種條件的分發，舊摘要與不符摘要均須被拒絕，空白驗收不能通過，紀錄遭修改時必須報錯。這不會呼叫模型。另加 `--keep --offline-deps`，會保留解出的新目錄並用本機快取安裝測試相依，供重跑 `npm test` 和其他瀏覽器驗證。
+- `npm run test:flagship-rebuild` 在全新目錄離線重建三個標準 ZIP 和旗艦 ZIP，逐位元核對校驗檔並用解壓版 Skill 檢查作品。若備有 G0 與 1.75.0 的可信封存檔，並且已在 `dist/` 建置當前案例包，可加 `-- --baseline dist`，一併重跑安裝、破損、搬移、模擬撤回、案例包升級、版本錯配與回退等 15 項。撤回情境使用獨立的合成信任資料，不修改公開核准清單。另用合成題測試四種條件的分發，舊摘要與不符摘要均須被拒絕，空白驗收不能通過，紀錄遭修改時必須報錯。這不會呼叫模型。另加 `--keep --offline-deps`，會保留解出的新目錄並用本機快取安裝測試相依，供重跑 `npm test` 和其他瀏覽器驗證。
 - `npm run check:flagship-delivery` 核對封存身分、文件、產品、門檻及探索紀錄。`npm run check:flagship-delivery -- --require-publication` 在沒有足夠正式證據時以狀態碼 2 結束。獨立驗收端可另傳 `--ledger FOLDER --hash TRUSTED_SHA256 --holdout HOLDOUT` 核對 1.73.0 的私人正式紀錄，這些結果不計入新版。此命令不進行網路發布，不會自行核准、補分或覆蓋歷史判定。
 
 ### 以新題驗收 1.75.0

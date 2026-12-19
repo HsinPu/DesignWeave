@@ -4,41 +4,43 @@
 
 DesignWeave 是給程式助手使用的前端設計 Skill。它能重構既有網站、撰寫離線 HTML 規格書、依現有設計規範建立或修改介面，協助重現操作問題、檢查其他頁面有沒有受到影響，也能只審查、列出證據，或整理專案的 `DESIGN.md`。
 
-**1.94.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html) · [配色系統規劃](docs/planning/colors/index.html) · [整站換色規劃](docs/planning/site-colors/index.html) · [逐案結果](docs/planning/site-colors/coverage.html) · [網頁規格書規劃](docs/planning/spec/index.html) · [全自動 Spec 架構](docs/planning/auto-spec/index.html) · [既有網站重構](docs/planning/redesign/index.html) · [設計品質檢查](docs/planning/qa/index.html) · [全自動重構](docs/planning/auto-redesign/index.html) · [旗艦案例指南](docs/planning/flagships/index.html)
+**1.95.0** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html) · [配色系統規劃](docs/planning/colors/index.html) · [整站換色規劃](docs/planning/site-colors/index.html) · [逐案結果](docs/planning/site-colors/coverage.html) · [網頁規格書規劃](docs/planning/spec/index.html) · [全自動 Spec 架構](docs/planning/auto-spec/index.html) · [既有網站重構](docs/planning/redesign/index.html) · [設計品質檢查](docs/planning/qa/index.html) · [全自動重構](docs/planning/auto-redesign/index.html) · [旗艦案例指南](docs/planning/flagships/index.html)
 
 **[開啟案例總覽](index.html)** · [直接看 16 份 Spec](gallery/specs/index.html)
 
-下載原始碼或完整解壓 `DesignWeave-1.94.0-gallery.zip`，用瀏覽器開啟最外層的 `index.html`。可離線使用，無需安裝 Skill、執行建置或啟動伺服器。GitHub 檔案頁只顯示原始碼。
+下載原始碼或完整解壓 `DesignWeave-1.95.0-gallery.zip`，用瀏覽器開啟最外層的 `index.html`。可離線使用，無需安裝 Skill、執行建置或啟動伺服器。GitHub 檔案頁只顯示原始碼。
 
-- 一次搜尋 81 個網站與配對的進階操作、5 個旗艦工作區、16 份八章規格書和 120 套配色。同一網站只計一次，共 102 個案例和 120 套配色。
+- 搜尋 **86 個網站**、16 份八章規格書及 120 套配色，共 102 個案例。每站只列一次，81 站的操作已併入網站，另五個多任務產品依用途放在同一分類。
 - 搜尋「交班」試看跨類別結果，或選 **Spec 規格書** 後搜尋「游標有效」。點名稱直接開啟，點截圖切換桌機與手機、查看操作及章節連結。左右鍵切換篩選結果，Esc 返回。書籤存於本機瀏覽器，停用儲存時只保留到離開頁面。
 - 配色可查看明暗兩版及複製 CSS 變數。需要把色票套到實際網站時，請用[整站配色圖鑑](#先試配色)。瀏覽圖鑑不會變更 Skill 的選案與寫入規則。
 
 [安裝 Skill](#快速開始) · [重構網站](#既有網站重構) · [網頁規格書](#網頁規格書) · [瀏覽網站](#先看風格) · [離線查案例](#離線找設計案例) · [開發與驗證](#開發與驗證)
 
-從[進階案例圖鑑](examples/extended/index.html)體驗 **81 個進階流程**和 162 張桌機與手機預覽。可修改條件、處理例外、確認後查回結果。示範資料均為虛構，重新整理會清除操作紀錄。
+試試 [Beacon](examples/beacon/index.html)。在監控牆選交班主機，進入「事件值班室」核對取樣、完成交班，再回首頁開啟剛存的交班單。重新整理會清除本次操作紀錄。
 
-[開啟五個旗艦工作區](library/flagships/index.html)，可試用 50 個檢視、25 條流程、20 張實拍與 120 組選用配色。[Skill](skills/designweave/references/flagships.md) 內建文字做法與規格引用，無須安裝作品包。[交付驗收](docs/planning/flagships/roadmap.html#delivery)涵蓋原作流程與代表配色。1.73.0 的[六次先導試用](benchmarks/flagships/README.md#g8-獨立試用)尚無法證明旗艦改善成效，有一條複合全自動指令未啟動。
+在[網站](index.html?view=site)依用途找案例。例如多主機維運可直接試用 [Northgrid](library/flagships/ops/site/index.html)。五個多任務產品共有 25 條流程、50 個檢視、20 張截圖和 120 套選用配色。
 
-## 體驗 81 個進階案例
+[Skill](skills/designweave/references/flagships.md) 內建操作做法與規格引用。[交付驗收](docs/planning/flagships/roadmap.html#delivery)涵蓋預設流程與代表配色。1.73.0 的[六次先導試用](benchmarks/flagships/README.md#g8-獨立試用)尚無法證明設計成效提升，有一條複合全自動指令未啟動。
 
-在本機開啟[進階圖鑑](examples/extended/index.html)，選擇系列或搜尋 `server 交班`。按「對照截圖」可切換桌機與手機，左右鍵可依篩選結果翻頁。兩側首屏會對齊，點圖可看原始截圖。展開卡片的「試做情境」，再按「開始操作」。以 Beacon 為例，選擇缺少讀值的主機，重新取樣後核對交班單的主機及時間。右上角設定可切換配色、查看驗收提示或開啟原站內頁。
+## 從首頁開始操作
+
+在[案例總覽](index.html?view=site)搜尋 `server 交班`。點名稱開啟網站，點任務名稱直達站內操作頁。點截圖可在首頁與任務間切換，並查看桌機和手機畫面。也可以在[霧棲山居](examples/mist-lodge/index.html)選入住日期、晚數與人數，再用同站的連住日曆處理滿房。
 
 <details>
 <summary>對照十個系列的桌機與手機截圖</summary>
 
 | 系列 | 操作案例 | 畫面預覽 |
 | --- | --- | --- |
-| 伺服器監控 | Beacon · 事件值班室 | [桌機](examples/extended/previews/beacon-desktop.webp) · [手機](examples/extended/previews/beacon-mobile.webp) |
-| 登入頁面 | Keyring · 備援復原 | [桌機](examples/extended/previews/keyring-desktop.webp) · [手機](examples/extended/previews/keyring-mobile.webp) |
-| 影音製作 | Cutline · 精剪輸出區間 | [桌機](examples/extended/previews/cutline-desktop.webp) · [手機](examples/extended/previews/cutline-mobile.webp) |
-| 後台管理 | Stockroom · 跨倉調撥 | [桌機](examples/extended/previews/stockroom-desktop.webp) · [手機](examples/extended/previews/stockroom-mobile.webp) |
-| 企業官網 | ARC / SPAN · 橋跨配置研究 | [桌機](examples/extended/previews/arcspan-desktop.webp) · [手機](examples/extended/previews/arcspan-mobile.webp) |
-| SaaS | Slotty · 共同空檔 | [桌機](examples/extended/previews/slotty-desktop.webp) · [手機](examples/extended/previews/slotty-mobile.webp) |
-| 生活風格 | Sonata · 連席選位 | [桌機](examples/extended/previews/sonata-desktop.webp) · [手機](examples/extended/previews/sonata-mobile.webp) |
-| 影像主視覺 | Nightwave · 深夜歌單 | [桌機](examples/extended/previews/night-wave-desktop.webp) · [手機](examples/extended/previews/night-wave-mobile.webp) |
-| 插畫與海報 | 風來啦 · 風箏工坊 | [桌機](examples/extended/previews/kite-desktop.webp) · [手機](examples/extended/previews/kite-mobile.webp) |
-| 工作介面 | 潮汐商行 · 分批履約 | [桌機](examples/extended/previews/filters-desktop.webp) · [手機](examples/extended/previews/filters-mobile.webp) |
+| 伺服器監控 | [Beacon · 事件值班室](examples/beacon/index.html#workbench) | [桌機](examples/extended/previews/beacon-desktop.webp) · [手機](examples/extended/previews/beacon-mobile.webp) |
+| 登入頁面 | [Keyring · 備援復原](examples/keyring/index.html#workbench) | [桌機](examples/extended/previews/keyring-desktop.webp) · [手機](examples/extended/previews/keyring-mobile.webp) |
+| 影音製作 | [Cutline · 精剪輸出區間](examples/cutline/index.html#workbench) | [桌機](examples/extended/previews/cutline-desktop.webp) · [手機](examples/extended/previews/cutline-mobile.webp) |
+| 後台管理 | [Stockroom · 跨倉調撥](examples/stockroom/index.html#workbench) | [桌機](examples/extended/previews/stockroom-desktop.webp) · [手機](examples/extended/previews/stockroom-mobile.webp) |
+| 企業官網 | [ARC / SPAN · 橋跨配置研究](examples/arcspan/index.html#workbench) | [桌機](examples/extended/previews/arcspan-desktop.webp) · [手機](examples/extended/previews/arcspan-mobile.webp) |
+| SaaS | [Slotty · 共同空檔](examples/slotty/index.html#workbench) | [桌機](examples/extended/previews/slotty-desktop.webp) · [手機](examples/extended/previews/slotty-mobile.webp) |
+| 生活風格 | [Sonata · 連席選位](examples/sonata/index.html#workbench) | [桌機](examples/extended/previews/sonata-desktop.webp) · [手機](examples/extended/previews/sonata-mobile.webp) |
+| 影像主視覺 | [Nightwave · 深夜歌單](examples/night-wave/index.html#workbench) | [桌機](examples/extended/previews/night-wave-desktop.webp) · [手機](examples/extended/previews/night-wave-mobile.webp) |
+| 插畫與海報 | [風來啦 · 風箏工坊](examples/kite/index.html#workbench) | [桌機](examples/extended/previews/kite-desktop.webp) · [手機](examples/extended/previews/kite-mobile.webp) |
+| 工作介面 | [潮汐商行 · 分批履約](examples/filters/index.html#workbench) | [桌機](examples/extended/previews/filters-desktop.webp) · [手機](examples/extended/previews/filters-mobile.webp) |
 
 </details>
 
@@ -46,9 +48,9 @@ DesignWeave 是給程式助手使用的前端設計 Skill。它能重構既有�
 
 [安裝後的 Skill](skills/designweave/references/cases.md) 可離線查詢操作、錯誤復原、設計取捨與驗收要點。在原始碼根目錄執行 `node skills/designweave/scripts/extended-cases.mjs --case beacon` 即可查看文字摘要。瀏覽原作與驗收目標專案需另行實測。[逐案目標](docs/planning/cases/roadmap.html#extended)列出完整 81 案。各站皆以繁體中文和模擬資料示範。
 
-## 試用旗艦工作區
+## 試用五個多任務產品
 
-把專案下載到本機，在[圖庫](library/flagships/index.html)選一條任務，試試錯誤、恢復和重設。五站都用合成資料，不接真實主機、帳務、模型推論或影片編碼服務。
+從[網站](index.html?view=site)選擇產品，試試錯誤、恢復和重設。五站皆用合成資料，不接真實主機、帳務、模型推論或影片編碼服務。
 
 | 工作區 | 建議試用 | 操作說明 |
 | --- | --- | --- |
@@ -199,7 +201,7 @@ node skills/designweave/scripts/spec.mjs check beacon-spec --plan examples/beaco
 
 配色和網站可以分開挑選。**12 個配色系列各 10 套**，每套都有淺色、深色兩版。圖鑑可切換監控台、登入頁和剪輯台縮圖。**81 個網站**支援整站預覽，涵蓋導覽、內文與操作元件。照片、影片畫面和使用者選定的作品色保留原貌。列印沿用原作樣式。
 
-1. 解開 `DesignWeave-1.94.0-colors.zip`，保留同層檔案與 `sites/`，用瀏覽器開啟 `index.html`。不用安裝 Skill 或啟動伺服器。若使用原始碼，請參考[重建配色圖鑑](#重建配色圖鑑)。
+1. 解開 `DesignWeave-1.95.0-colors.zip`，保留同層檔案與 `sites/`，用瀏覽器開啟 `index.html`。不用安裝 Skill 或啟動伺服器。若使用原始碼，請參考[重建配色圖鑑](#重建配色圖鑑)。
 2. 輸入「海松綠」或 `#1C5144`。精確找不到時可自行選「近似」。選好網站後點卡片，可在原色、淺色和深色間切換。桌面可並排查看原色快照，右側畫面可以操作。
 3. 開啟「色票與匯出」查看各角色、複製 HEX、產生品牌草稿或下載 CSS、JSON、DTCG 顏色檔。若雙鎖無解，畫面會保留前一次有效配色並停用下載。
 4. 也可以從預覽包的「網站風格」進入，點網站下方的「選配色」。原作獨立保留。全部使用虛構示範資料，不要輸入真實密碼或客戶資料。
@@ -210,7 +212,7 @@ node skills/designweave/scripts/spec.mjs check beacon-spec --plan examples/beaco
 
 [開啟風格圖鑑](examples/index.html) · [比較操作狀態](#瀏覽和安裝完整案例包) · [開發與驗證](#開發與驗證)
 
-收錄 **10 個系列、81 個網站與工作區、382 個頁面視圖**。1.10.0 為原本八個系列各加五個案例，另增「伺服器監控」和「登入頁面」各五個。本機開啟 `examples/index.html`，或將 `DesignWeave-1.94.0-sites.zip` 完整解壓後，開啟最外層的 `index.html`。不用啟動伺服器或安裝 Skill。GitHub 檔案頁可直接看下方截圖。
+[案例總覽](index.html?view=site)收錄 86 站。下表列出其中 10 個系列的 81 站，共有 382 個既有檢視與 81 條站內操作。只需這批網站時，可將 `DesignWeave-1.95.0-sites.zip` 完整解壓後開啟 `index.html`，功能相同。GitHub 檔案頁可直接看下方截圖。
 
 | [伺服器監控 · Beacon](examples/beacon/index.html) | [登入頁面 · Cove](examples/cove/index.html) |
 | --- | --- |
@@ -391,7 +393,7 @@ Cuecast 用四張定格圖排練導播，按 `1` 到 `4` 預選，再點「CUT�
 
 ## 快速開始
 
-只想使用 Skill 時，解壓縮 `DesignWeave-1.94.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
+只想使用 Skill 時，解壓縮 `DesignWeave-1.95.0-skill.zip`，將整個 `designweave` 資料夾放入目標專案的 `.agents/skills/`。確認入口是 `.agents/skills/designweave/SKILL.md`，不要覆蓋既有同名目錄。手動副本需自行備份和移除。
 
 重新載入宿主或開新對話後，選用下方範例。專案有多個網站時，可在全自動重構原句最後加空格和相對子目錄，例如 `./frontend`。文字指令不需要 npm，實際操作能力依宿主工具和權限而定。
 
@@ -409,7 +411,7 @@ Cuecast 用四張定格圖排練導播，按 `1` 到 `4` 預選，再點「CUT�
 
 ## 用原始碼包管理安裝
 
-若需要升級和回退，選用 `DesignWeave-1.94.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
+若需要升級和回退，選用 `DesignWeave-1.95.0-source.zip` 或這份儲存庫。從來源根目錄執行命令，將範例路徑換成現有專案根目錄。安裝工具使用 Node.js 22 以上，無需另裝套件。
 
 ```sh
 node tools/install.mjs install "../my-project"
@@ -461,19 +463,19 @@ node skills/designweave/scripts/cases.mjs "手機版陶藝工作坊報名，按�
 
 **圖片案例的查詢範例**　可試 `node skills/designweave/scripts/cases.mjs "手機旅宿查詢空房，客滿改查日期"`、`"氣泡飲商品頁切換規格，加入購物袋"` 或 `"音樂播放器切換曲目，調整播放進度"`。也能查「餐廳訂位剩餘座位」、「步道篩選與裝備清單」、「建築作品集篩選作品、洽談專案」或「書店搜尋書名與收藏頁碼」。純看風格時，直接開[圖鑑](examples/index.html)。
 
-**本版檢索**　用案例庫 1.6.1 重跑[固定題組](benchmarks/README.md)，第一名命中 23/24，前三名命中 24/24，正確略過 12/12。混合語言的陶藝課題目會先找到新加入的土曜日，原標註中的展覽和購物車排在後面。
+**本版檢索**　用案例庫 1.7.1 重跑[固定題組](benchmarks/README.md)，第一名命中 23/24，前三名命中 24/24，正確略過 12/12。混合語言的陶藝課題目會先找到新加入的土曜日，原標註中的展覽和購物車排在後面。
 
 **採用範圍**　目錄 1.1.0 的[本機比較](docs/planning/cases/roadmap.html#results)中，原流程、只讀摘要、完整案例分別通過 20、21、20 次，各組 24 次。未達預設啟用門檻。這是固定元件與單一模型的結果。使用者可按需啟用案例，原有設計、建議、修復和審查流程不依賴圖庫。
 
 ### 瀏覽和安裝完整案例包
 
-解開 `DesignWeave-cases-1.6.1.zip` 到獨立目錄，直接開啟 `index.html`。收錄 81 案共 391 個狀態、782 張核准畫面。完整包約 184.4 MiB，若只想操作網站，可用約 33.8 MiB 的輕量網站集。可以篩選、比較兩到三個案例、檢視雙尺寸狀態和程式片段，再依「重現方式」操作模擬頁。不需要伺服器。停用 JavaScript 仍可閱讀詳頁和圖片。
+完整解壓 `DesignWeave-cases-1.7.1.zip` 後開啟 `index.html`。包含相同的 81 站、391 個狀態說明與 782 張核准截圖。可以篩選、比較兩到三個網站、檢視雙尺寸狀態和程式片段，再依「重現方式」操作。停用 JavaScript 仍可閱讀詳頁和圖片。
 
 要讓助手讀取完整案例，從**可信任且配對的原始碼包**執行下列命令。案例包工具使用 Python 3.10 以上標準函式庫。將範例路徑換成現有專案及 ZIP 位置。
 
 ```sh
-python tools/cases.py preview "../my-project" "dist/DesignWeave-cases-1.6.1.zip"
-python tools/cases.py install "../my-project" "dist/DesignWeave-cases-1.6.1.zip"
+python tools/cases.py preview "../my-project" "dist/DesignWeave-cases-1.7.1.zip"
+python tools/cases.py install "../my-project" "dist/DesignWeave-cases-1.7.1.zip"
 python tools/cases.py status "../my-project"
 node skills/designweave/scripts/cases.mjs --project "../my-project" --state filters/retry "手機訂單篩選與重試"
 ```
@@ -590,15 +592,15 @@ npm run check:catalog
 npm run check:previews
 npm run bench:cases
 npm run bench:design
-python tools/library.py capture .artifacts/review-01
-python tools/library.py verify .artifacts/review-01
+python tools/library.py capture .artifacts/review-01 --sites
+python tools/library.py verify .artifacts/review-01 --sites
 ```
 
 `npm run bench:design` 僅重算已存的比較結果。使用本機模型重新抽樣和產生比較頁，請參考[試驗說明](benchmarks/README.md)。
 
-每次擷取請用新目錄。先比對輸出、畫面、授權、來源和版本。瀏覽器或字型不同可能改變 PNG 的位元組，校驗失敗請分開保留結果。新增或改版時，將對應描述設為 `review`、調整案例版本，以 `--ids` 限定重跑的案例。人工或工具審查者確認後才執行 `python tools/library.py approve .artifacts/review-01 --ids market-cart --reviewer 名稱`。已核准版本不會就地重寫。
+每次擷取使用新目錄。核對瀏覽器、字型、授權與來源變動。若要修改版面參考資料，另以不帶 `--sites` 的審核流程和 `--ids` 限定範圍。網站內容變動時先在 `library/extended/sites.json` 提升受影響的版本，以 `python tools/extended.py --catalog` 重建 `examples/site.js`，重新擷取全站。檢視畫面後執行 `python tools/library.py approve .artifacts/review-01 --sites --reviewer 名稱`，最後驗證擷取紀錄。
 
-**維護預覽圖**　核准畫面後，`python tools/previews.py build .artifacts/review-01` 使用本機 FFmpeg 的 libwebp 編碼初始畫面。再執行 `npm run check:previews` 檢查預覽、來源與圖鑑是否成套。不同的既有圖片會中止建置，改版時先審查並備份要更換的圖檔。一般瀏覽與校驗不需要 FFmpeg。
+**預覽圖** 經核准後，執行 `python tools/previews.py build .artifacts/review-01 --replace-reviewed`，透過 FFmpeg 和 libwebp 更新首頁 WebP。用 `npm run check:previews` 核對。站內操作圖另依[維護流程](AGENTS.md)審核。
 
 ### 重建案例總覽
 
@@ -618,7 +620,7 @@ python tools/release.py --verify
 
 `dist/` 會產生 Skill、輕量網站集、原始碼三個 ZIP 及 `SHA256SUMS.txt`。用同一份來源重建後可直接比較兩份校驗檔。Windows 亦可用 `Get-FileHash -Algorithm SHA256 -Path .\dist\*.zip` 檢查。
 
-選用的 `dist/DesignWeave-1.94.0-extended.zip` 同時包含 81 個原站、進階流程和兩套圖鑑。向可信來源核對旁邊的 `.zip.sha256`，完整解壓縮後開啟 `index.html`。只有此包會在原站加入返回進階流程的連結。建置需要 Python 3.10 以上，瀏覽器測試需先完成前述 Playwright 設定。
+`build:extended` 是相容指令，產生同一份 `DesignWeave-1.95.0-gallery.zip`。舊的任務網址會導向對應網站的站內操作。
 
 ```sh
 npm run check:extended
@@ -629,9 +631,9 @@ npm run test:extended-offline
 npm run audit:extended -- --all-colors
 ```
 
-離線測試會從兩種尺寸往返原站與進階頁面，再逐案操作。畫面檢查涵蓋六種寬度、部分鍵盤操作及列印版面。配色檢查另以兩種寬度、明暗兩種模式核對色彩角色、頁面寬度與草稿保留。原站配色報告另行計算。
+離線測試在每站首頁修改設定，進入任務核對選擇，再回首頁確認保留值，並在桌機和手機重播完整流程。畫面檢查涵蓋六種寬度、列印、鍵盤樣本、配色角色與草稿保留。另用配色矩陣核對已列入規格的頁面與狀態組合。
 
-標準建置完成後可另建旗艦作品包並驗證。
+若安裝環境只需要五個多任務產品，標準建置後可另外產生較小的作品包並驗證。這五個網站也收錄在完整圖鑑中。點「案例總覽」會回到原本的網站卡片，單獨使用五站包時則回到包內列表。
 
 ```sh
 npm run build:flagships
@@ -640,11 +642,11 @@ npm run check:flagship-delivery
 npm run test:flagship-rebuild
 ```
 
-將 `dist/DesignWeave-1.94.0-flagships.zip` 解壓到新目錄，向可信來源查對 `.zip.sha256`。從原始碼根目錄執行 `node skills/designweave/scripts/flagships.mjs --verify-gallery "../flagships"`，把最後一項換成實際解出的目錄，通過後開啟 `flagships/index.html`。搬移時保留整個資料夾。即使退版也不要再用已撤回的包。若要重跑窄版、桌機和焦點遮擋檢查，執行 `npm run test:flagship-focus -- "../flagships"`。[交付檢查](benchmarks/flagships/README.md)核對既有證據，若在該指令後加 `-- --require-publication`，便要求對本版以新封存的試題完成獨立驗收，目前會以狀態碼 2 擋下。
+將 `dist/DesignWeave-1.95.0-flagships.zip` 解壓到新目錄，例如 `demo/`。`library/flagships/` 是完整圖鑑保留的路徑。向可信來源查對 `.zip.sha256`。從原始碼根目錄執行 `node skills/designweave/scripts/flagships.mjs --verify-gallery "../flagships"`，把最後一項換成實際解出的目錄，通過後開啟 `flagships/index.html`。搬移時保留整個資料夾。即使退版也不要再用已撤回的包。若要重跑窄版、桌機和焦點遮擋檢查，執行 `npm run test:flagship-focus -- "../flagships"`。[交付檢查](benchmarks/flagships/README.md)核對既有證據，若在該指令後加 `-- --require-publication`，便要求對本版以新封存的試題完成獨立驗收，目前會以狀態碼 2 擋下。
 
-另可用 `npm run build:specs` 和 `npm run check:specs` 產生並核對 `dist/DesignWeave-1.94.0-specs.zip` 與獨立的 `.zip.sha256`。打包使用 Node.js、Python 與已檢查的 32 張預覽。完整解壓後，直接開啟 `index.html` 即可閱讀，不需伺服器、瀏覽器驅動程式或安裝 Skill。
+另可用 `npm run build:specs` 和 `npm run check:specs` 產生並核對 `dist/DesignWeave-1.95.0-specs.zip` 與獨立的 `.zip.sha256`。打包使用 Node.js、Python 與已檢查的 32 張預覽。完整解壓後，直接開啟 `index.html` 即可閱讀，不需伺服器、瀏覽器驅動程式或安裝 Skill。
 
-另選配色圖鑑時，先準備[配色相依套件](#重建配色圖鑑)和前述三個 ZIP，再執行以下命令。配色 ZIP 使用獨立的 `DesignWeave-1.94.0-colors.sha256`，內含的 `verification.json` 列出已驗證的操作範圍與原生模式限制。
+另選配色圖鑑時，先準備[配色相依套件](#重建配色圖鑑)和前述三個 ZIP，再執行以下命令。配色 ZIP 使用獨立的 `DesignWeave-1.95.0-colors.sha256`，內含的 `verification.json` 列出已驗證的操作範圍與原生模式限制。
 
 ```sh
 npm run build:color-preview
@@ -654,14 +656,14 @@ npm run test:color-package
 
 用已核對校驗檔並解壓的原始碼測試升級。執行 `npm run test:color-upgrade -- "../DesignWeave-1.18.0"` 檢查第一版證據的升級，另以 `npm run test:color-upgrade -- "../DesignWeave-1.10.0"` 從未加入配色的版本開始。兩條路徑都在隔離專案中檢查資源缺漏、損毀、回復與移除。
 
-完整案例包另外建置，校驗檔為 `DesignWeave-cases-1.6.1.sha256`。從已有的核准截圖目錄重建，或用可信案例包解開後含 `previews/` 的目錄代替 `.artifacts/review-01`。不同環境重新截圖可能無法符合既有核准值。
+完整案例包另外建置，校驗檔為 `DesignWeave-cases-1.7.1.sha256`。從已有的核准截圖目錄重建，或用可信案例包解開後含 `previews/` 的目錄代替 `.artifacts/review-01`。不同環境重新截圖可能無法符合既有核准值。
 
 ```sh
 python tools/build_cases.py build .artifacts/review-01
 python tools/build_cases.py verify .artifacts/review-01
 npm run test:packs
-npm run test:gallery -- dist/DesignWeave-cases-1.6.1
-npm run test:bundle -- dist/DesignWeave-cases-1.6.1.zip
+npm run test:gallery -- dist/DesignWeave-cases-1.7.1
+npm run test:bundle -- dist/DesignWeave-cases-1.7.1.zip
 ```
 
 ## 閱讀文件
@@ -681,7 +683,7 @@ npm run test:bundle -- dist/DesignWeave-cases-1.6.1.zip
 | 五個旗艦案例 | [互動總覽](docs/planning/flagships/index.html) · [25 條工作流程](docs/planning/flagships/products.html) · [Skill 如何運用案例](docs/planning/flagships/architecture.html) · [G0 至 G9 與成效驗收](docs/planning/flagships/roadmap.html) |
 | 旗艦案例研究 | [12 個產品儲存庫](docs/research/15-flagship-products.md) · [5 個工具與方法、本機基準](docs/research/16-flagship-skills.md) |
 
-**離線閱讀**　保留完整目錄，以瀏覽器開啟 `docs/planning/index.html`。十組規劃各四頁，使用本機樣式，不需要伺服器或安裝套件。既有網站重構、設計品質檢查、全自動重構、旗艦案例與全自動 Spec 頁的切換只改變示意。五個可操作的旗艦網站獨立打包，保留原 81 站案例庫。實際量測、評分和修正請使用[設計品質檢查](#設計品質檢查)。若要操作獨立網站副本，請[試跑監控台範例](#既有網站重構)。若 GitHub 顯示 HTML 原始碼，請下載完整儲存庫後在本機開啟。研究頁是 Markdown，可在 GitHub 或支援 Markdown 的編輯器閱讀。
+**離線閱讀**　保留完整目錄，以瀏覽器開啟 `docs/planning/index.html`。十組規劃各四頁，使用本機樣式，不需要伺服器或安裝套件。既有網站重構、設計品質檢查、全自動重構、旗艦案例與全自動 Spec 頁的切換只改變示意。開啟[案例總覽](index.html?view=site)可以一起瀏覽 86 個網站，每站只有一筆，操作流程就在各站內。實際量測、評分和修正請使用[設計品質檢查](#設計品質檢查)。若要操作獨立網站副本，請[試跑監控台範例](#既有網站重構)。若 GitHub 顯示 HTML 原始碼，請下載完整儲存庫後在本機開啟。研究頁是 Markdown，可在 GitHub 或支援 Markdown 的編輯器閱讀。
 
 **配色狀態**　[瀏覽器報告](benchmarks/results/site-colors.json)涵蓋 81 站、382 頁及 391 個操作狀態，逐一測試 120 套配色、兩種明暗模式及兩種尺寸。370,800 格通過，另有 240 格受限於 Filters 原生深色狀態，不能強制切到亮色。配色搜尋開發組 60／60、保留組 59／60。
 

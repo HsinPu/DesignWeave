@@ -11,8 +11,10 @@ import tempfile
 from zipfile import ZipFile, ZipInfo, ZIP_STORED
 
 if __package__:
+    from .site_runtime import NAV, RUNTIME, source_hash
     from .web_image import artwork, preview, inspect_webp
 else:
+    from site_runtime import NAV, RUNTIME, source_hash
     from web_image import artwork, preview, inspect_webp
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -112,6 +114,15 @@ def sites_archive(files):
     """Publish only the approved, active sites, their shared files and gallery previews."""
     index = json.loads(files[SKILL+"assets/cases.json"])
     shots = json.loads(files["examples/previews/shots.json"])
+    sites = json.loads(files["library/extended/sites.json"])
+    taxonomy = json.loads(files["library/taxonomy.json"])["semanticVersion"]
+    check(sites["schemaVersion"] == 1 and sites["runtime"] == sha(files[RUNTIME]),
+          "Unreviewed website runtime")
+    ids = {item["id"] for item in index["entries"]}
+    check(ids == set(sites["versions"]) == set(sites["approvals"]) and len(ids) == len(index["entries"]),
+          "Incomplete site approvals")
+    check(set(shots) == {f"{i}-{d}.webp" for i in ids for d in ("desktop", "mobile")},
+          "Unexpected screenshot inventory")
     names = {"index.html", "previews/app.js", "previews/style.css", "site.css", "site.js"}
     credits = ["DesignWeave　／　風格圖鑑 " + index["catalogVersion"],
                "解壓完整資料夾，再以瀏覽器開啟 index.html。請保留所有相對路徑。",
@@ -130,6 +141,19 @@ def sites_archive(files):
         for name in record["files"]:
             check(re.fullmatch(r"[a-z0-9-]+\.(?:html|css|js|webp)", name), f"Unexpected site asset {name}")
             names.add(f"{key}/{name}")
+        # Verify the signed layout and the complete, currently shipped site independently.
+        digests = {p: sha(files[f"examples/{key}/{p}"]) for p in [*record["files"], "check.json"]}
+        digests.update({"examples/site.css": sha(files["examples/site.css"]), RUNTIME: sha(files[NAV])})
+        check(source_hash(record, taxonomy, digests) == case["source"], f"Changed layout source {key}")
+        receipt = sites["approvals"][key]
+        evidence = receipt["evidence"]
+        version = sites["versions"][key]
+        digests[RUNTIME] = sites["runtime"]
+        check(receipt["reviewer"].strip() and receipt["date"] and evidence["id"] == key and
+              version == evidence["version"] and re.fullmatch(r"\d+\.\d+\.\d+", version) and
+              tuple(map(int, version.split("."))) > tuple(map(int, record["version"].split("."))) and
+              source_hash(dict(record, version=version), taxonomy, digests) == evidence["source"],
+              f"Unapproved site update {key}")
         for device, size in [("desktop", "1440x900"), ("mobile", "390x844")]:
             name = f"{key}-{device}.webp"
             check(shots[name]["approvedPng"] == evidence["images"][f"start/{size}.png"] and

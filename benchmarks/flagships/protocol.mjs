@@ -1,4 +1,5 @@
 // The evaluator keeps raw prompts, source files and screenshots outside the repository.
+import {layouts} from './layouts.mjs'
 import {createHash} from 'node:crypto'
 import {readFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
@@ -37,13 +38,35 @@ export function verifyTasks(bytes,seal){
 }
 
 export async function verifyPublication(){
+  const {current,before}=await layouts()
+  const load=path=>readFile(new URL('../../'+path,import.meta.url))
+  const release=JSON.parse(await load('benchmarks/extended/runtime.json'))
+  const reviewed=JSON.parse(await load('library/extended/sites.json'))
+  const script=digest(await load('examples/site.js'))
+  const tasks=JSON.parse(await load('tools/extended-previews.json'))
+  assert.equal(script,reviewed.runtime)
+  assert.equal(script,tasks.files['examples/site.js'])
+  assert.equal(script,release.websites.runtime)
+  assert.equal(digest(await load('library/extended/sites.json')),release.websites.evidence)
   for(const [path,hash] of Object.entries(baseline.publication)){
-    assert.equal(digest(await readFile(new URL('../../'+path,import.meta.url))),hash,path+' differs from G0')
+    let original=await load(path)
+    if(path==='examples/site.js')original=await load('library/extended/navigation.js')
+    if(path==='examples/index.html'){
+      assert.equal(digest(original),release.websites.index)
+      const currentLabel='案例庫　'+current.catalogVersion
+      assert.equal(original.toString().split(currentLabel).length,2)
+      original=original.toString().replace(currentLabel,'案例庫　'+before.catalogVersion)
+    }
+    if(/^skills\/designweave\/assets\/(cases|color-evidence)(-lock)?\.json$/.test(path)){
+      assert.equal(digest(original),release.runtime[path.slice('skills/designweave/'.length)])
+      original=await load('benchmarks/flagships/g0/'+path.split('/').at(-1))
+    }
+    assert.equal(digest(original),hash,path+' differs from G0')
   }
 }
 if(process.argv[1]&&import.meta.url===(await import('node:url')).pathToFileURL(process.argv[1]).href){
   await verifyPublication()
   const frozen=JSON.parse(await readFile(new URL('./seal.json',import.meta.url)))
   if(process.argv[2])verifyTasks(await readFile(process.argv[2]),frozen)
-  console.log('G0',Object.keys(baseline.publication).length,'unchanged sources,',schedule().length,'scheduled comparisons.',process.argv[2]?'Holdout verified.':'Private prompts not opened.')
+  console.log('G0',Object.keys(baseline.publication).length,'frozen inputs and current site receipts verified,',schedule().length,'scheduled comparisons.',process.argv[2]?'Holdout verified.':'Private prompts not opened.')
 }

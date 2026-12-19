@@ -44,11 +44,13 @@
     const readRoute=()=>location.hash.slice(1).split('/')[0]
     const nav=app.pages.map(([id,name,glyph,group])=>
       (group?`<b class="navlabel">${esc(group)}</b>`:'')+`<a href="#${id}" data-page="${id}">${icon(glyph)}<span>${esc(name)}</span></a>`).join('')
+    const collection=new URL('../../',location.href).pathname.endsWith('/library/flagships/')
+    const back=(collection?'../../../../index.html?view=site#flag-':'../../index.html#')+app.id
     body.dataset.app=app.id
     body.innerHTML=`<a class="skip" href="#content">跳至工作區</a><aside class="rail" id="rail">
       <header><a class="brand" href="#${app.pages[0][0]}">${app.logo}<span>${esc(app.name)}</span></a>${tool('close-nav','關閉導覽','close')}</header>
       <div class="space">${app.workspace||''}</div><nav aria-label="工作區">${nav}</nav>
-      <div class="foot"><a href="../../index.html#${app.id}" class="gallery-link">${icon('back',15)}旗艦圖庫</a>
+      <div class="foot"><a href="${esc(back)}" class="gallery-link">${icon('back',15)}案例總覽</a>
       <button class="identity" data-do="lab"><span class="avatar">${esc(app.avatar)}</span><span>${esc(app.person)}<small id="who"></small></span>${icon('settings',16)}</button></div>
       </aside>
       <button aria-label="關閉選單" tabindex="-1" class="veil" data-do="close-nav"></button>
@@ -64,7 +66,7 @@
       <label>測試身分<select id="role" data-setting="role">${roles.map(k=>opt(k,app.roles[k],cache.role)).join('')}</select></label>
       <label>配色<select id="palette" data-setting="palette"><option value="">原作</option>${Object.entries(palettes).map(([k,p])=>opt(k,p.title,cache.palette)).join('')}</select></label>
       <div id="tasks">${Object.entries(app.scenarios).map(([k,[,name]])=>btn('task',k+'　'+name,k,'quiet','play')).join('')}</div>
-      <p id="memory"></p><div class="actions">${btn('reset','重設本情境','','','refresh')}<a class="btn" href="index.html">原始工作區</a><a href="../../index.html#${app.id}" class="btn">旗艦圖庫</a></div></dialog>`
+      <p id="memory"></p><div class="actions">${btn('reset','重設本情境','','','refresh')}<a class="btn" href="index.html">產品首頁</a><a href="${esc(back)}" class="btn">案例總覽</a></div></dialog>`
     function save(){
       try{sessionStorage.setItem(key,JSON.stringify(cache));memory=true}catch{memory=false}
       $('#memory').textContent=memory?'只在此分頁保存進度。切換身分會清掉未儲存的私人輸入。':'目前無法儲存進度。重整會回到選定的情境。'

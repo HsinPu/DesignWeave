@@ -64,7 +64,7 @@ async function checkFlagshipGuide(page,name){
   assert.equal(new Set(ids).size,ids.length)
   assert.equal(await page.locator('.status a[href$="#delivery"]').count(),1)
   if(name==='flagships/index'){
-    assert.equal(await page.locator('main a[href="../../../library/flagships/index.html"]').count(),1)
+    assert.equal(await page.locator('main a[href="../../../index.html?view=site"]').count(),1)
     await checkFlagshipPreview(page)
   }
   if(name==='flagships/products'){
@@ -513,11 +513,36 @@ test('offline planning pages: local links, section navigation and responsive tab
       await page.keyboard.press('Enter')
       await page.waitForURL(url.href+anchors[0],{timeout:2500})
     }
-    // The catalogue also points to routes created by site scripts after load.
+    // These targets are mounted by the same script that powers the website.
+    // Open every documented route to catch links that only appear to be valid.
+    const tasks=JSON.parse(await readFile('library/extended/workflows.json','utf8'))
+    assert.equal(tasks.length,81)
+    const websiteURLs=new Set()
+    for(const {id,task} of tasks){
+      const home=pathToFileURL(resolve('examples/'+id+'/index.html')).href
+      websiteURLs.add(home)
+      const url=home+'#workbench'
+      assert.ok(pageLinks.has(url),'Missing workflow link for '+id)
+      await page.goto(url)
+      assert.equal(page.url(),url)
+      const target=page.locator('dw-workbench#workbench')
+      assert.equal(await target.getAttribute('aria-label'),task,id)
+      assert.ok(await target.locator('#workspace h1').isVisible(),url)
+      siteLinks.add(url)
+    }
     for(const href of pageLinks){
       if(siteLinks.has(href))continue
       const target=new URL(href)
-      assert.ok((await readFile(fileURLToPath(target),'utf8')).includes('id="'+target.hash.slice(1)+'"'),href)
+      const hash=target.hash.slice(1)
+      target.hash=''
+      if(websiteURLs.has(target.href)){
+        await page.goto(href)
+        await page.waitForFunction(name=>[...document.querySelectorAll('[data-page]')]
+          .some(el=>el.dataset.page===name&&!el.hidden&&el.getClientRects().length),hash,{timeout:4000})
+        assert.equal(page.url(),href)
+      }else{
+        assert.ok((await readFile(fileURLToPath(target),'utf8')).includes('id="'+hash+'"'),href)
+      }
     }
     assert.deepEqual(network,[])
   } finally {await browser.close()}

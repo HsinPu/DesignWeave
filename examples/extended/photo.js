@@ -1,7 +1,7 @@
 (() => {
   'use strict'
   const {registry,icon,action,choice,seg,select,num,range,input,area,tick,pill,facts,meter,line,
-    live,feature,photo,cover,money,pad,clock,svg,table,panel,split,sum,round,toggle,move,clamp,esc}=window.Studio
+    live,feature,photo,cover,money,pad,clock,svg,table,panel,split,sum,round,toggle,move,clamp,esc}=studio
   const primary=text=>action('review',text+icon('next'),'primary')
 
   const tideDays=['06.06','06.07','06.08']
@@ -155,12 +155,12 @@
   let context,source
   function silence(){
     if(source){source.onended=null;try{source.stop()}catch{}source.disconnect();source=undefined}
-    const label=document.querySelector('[data-audio-status]')
+    const label=scope.querySelector('[data-audio-status]')
     if(label)label.textContent='已停止'
   }
   function playSnippet(seconds,signal,label){
     silence()
-    const status=document.querySelector('[data-audio-status]')
+    const status=scope.querySelector('[data-audio-status]')
     try{
       context??=new AudioContext()
       const node=context.createBufferSource()
@@ -184,7 +184,7 @@
   }
   window.addEventListener('pagehide',silence)
   window.addEventListener('hashchange',silence)
-  document.addEventListener('click',event=>{
+  scope.addEventListener('click',event=>{
     if(event.target.closest('[data-cmd="confirm-reset"],[data-cmd="edit"],[data-cmd="review"]'))silence()
   })
   const player=(play,label)=>`<div class="row listen">${action(play,icon('play')+label)}${action('silence','停止')}<small role="status" data-audio-status>尚未播放</small></div>`
@@ -229,7 +229,7 @@
         s.trim=-Math.max(...presets[+v])
       }
       if(cmd==='listen'&&peak(s)>0){
-        document.querySelector('[data-audio-status]').textContent='請先降低總增益'
+        scope.querySelector('[data-audio-status]').textContent='請先降低總增益'
         return false
       }
       if(cmd==='flat'||cmd==='listen')return playSnippet(3,t=>harmonic(s,t,cmd==='flat'),cmd==='flat'?'原聲播放中':'自訂音色播放中')
@@ -244,35 +244,47 @@
 
   const rooms=[['杉景木屋',6800,[4,5,11,19,20,26]],['霧浴套房',8400,[3,9,10,16,21,22,27]]]
   const nights=s=>Array.from({length:s.stay},(_,i)=>s.day+i)
-  const booked=(s,i)=>rooms[s.room][2].includes(i)
-  const canStay=s=>nights(s).every(d=>!booked(s,d)&&d<=28)
-  const nextDate=s=>Array.from({length:28},(_,i)=>(s.day+i)%28+1).find(day=>canStay({...s,day}))
-  const checkout=s=>s.day+s.stay===29?'03 / 01':'02 / '+pad(s.day+s.stay)
+  const days=s=>s.month===4?30:28
+  const booked=(s,i)=>s.month===4?[3,4,7,12,17,23,24,28].includes(i):rooms[s.room][2].includes(i)
+  const canStay=s=>nights(s).every(d=>!booked(s,d)&&d<=days(s))
+  const nextDate=s=>Array.from({length:days(s)},(_,i)=>(s.day+i)%days(s)+1).find(day=>canStay({...s,day}))
+  const checkout=s=>s.day+s.stay===days(s)+1?pad(s.month+1)+' / 01':pad(s.month)+' / '+pad(s.day+s.stay)
   const cost=s=>rooms[s.room][1]*s.stay
-  const booking=s=>line([['房型',rooms[s.room][0]],['入住','02 / '+pad(s.day)+'　15:00'],['退房',canStay(s)?checkout(s)+'　11:00':'請另選日期'],['住宿含早',money(cost(s))]])
+  const booking=s=>line([['房型',rooms[s.room][0]],['入住',pad(s.month)+' / '+pad(s.day)+'　15:00'],['退房',canStay(s)?checkout(s)+'　11:00':'請另選日期'],['住宿含早',money(cost(s))]])
   registry['mist-lodge']={
     custom:true,icon:'calendar',kicker:'霧棲山居　/　早春',steps:['查空房','核對行程','住宿紀錄'],cta:'查看行程',commit:'保存行程',
-    initial:{room:0,day:6,stay:2,breakfast:0,ride:false},
+    initial:{room:0,month:4,day:16,stay:1,people:2,breakfast:0,ride:false},
+    enter(s){
+      const read=id=>document.getElementById(id)
+      const entry={day:+read('date').value,stay:+read('nights').value,people:+read('people').value,
+        room:read('room').selectedIndex,ride:read('ride').checked,breakfast:read('meal').selectedIndex}
+      const signature=JSON.stringify(entry)
+      if(signature!==s.selection)Object.assign(s,entry,{month:4,selection:signature})
+    },
+    change(s,key){
+      if(key==='month')s.day=Math.min(s.day,days(s))
+    },
     draw(s){
       return `<div class="lodge"><figure>${photo('mist-lodge',s.room?3:0,rooms[s.room][0])}
-        <figcaption>${feature('霧棲山居　 ／　 二 月','在霧裡，多留一晚。')}
+        <figcaption>${feature('霧棲山居　 ／　 '+(s.month===4?'四':'二')+' 月','在霧裡，多留一晚。')}
         ${seg(s,'room',rooms.map(r=>r[0]),'房型')}${booking(s)}</figcaption></figure>
-        <section class="stack"><div class="row"><h2>2027 年 2 月</h2>${seg(s,'stay',[1,2,3,4].map(n=>[n,n+' 晚']),'連住晚數')}</div>
+        <section class="stack"><div class="row"><h2>2027 年</h2>${seg(s,'month',[[2,'2 月'],[4,'4 月']],'入住月份')}${seg(s,'stay',[1,2,3,4].map(n=>[n,n+' 晚']),'連住晚數')}</div>
         <div class="vacancies">${[...'一二三四五六日'].map(d=>`<span>${d}</span>`).join('')}
-        ${Array.from({length:28},(_,i)=>{
+        ${s.month===4?'<i></i><i></i><i></i>':''}
+        ${Array.from({length:days(s)},(_,i)=>{
           const d=i+1,occupied=booked(s,d)
           return choice('day',d,s.day,`<b>${pad(d)}</b><small>${occupied?'滿':nights(s).includes(d)?'住':'可訂'}</small>`,
-            (nights(s).includes(d)?'stay ':'')+(occupied?'occupied':''),`aria-label="2 月 ${d} 日 ${occupied?'已滿':'有空房'}"`)
+            (nights(s).includes(d)?'stay ':'')+(occupied?'occupied':''),`aria-label="${s.month} 月 ${d} 日 ${occupied?'已滿':'有空房'}"`)
         }).join('')}</div>
-        <p>點選入住日，整段色塊為連住日期。此處僅提供二月份的示範庫存。</p>
+        <p>點選入住日，整段色塊為連住日期。日曆使用示範房況。</p>
         <div class="row">${action('find-night','下一段連續空房')}${primary('核對行程')}</div></section></div>`
     },
     click(s,cmd){if(cmd==='find-night')s.day=nextDate(s)},
-    issue:s=>!canStay(s)?['連住範圍遇到滿房或超出本月。','改從 2 月 '+nextDate(s)+' 日起',{day:nextDate(s)},'day']:null,
+    issue:s=>!canStay(s)?['連住範圍遇到滿房或超出本月。','改從 '+s.month+' 月 '+nextDate(s)+' 日起',{day:nextDate(s)},'day']:null,
     proof:s=>photo('mist-lodge',s.room?3:0,rooms[s.room][0])+booking(s),
-    summary:s=>[['入住','02 / '+pad(s.day)],['退房',checkout(s)],['房型',rooms[s.room][0]],['晚數',s.stay],['總計',money(cost(s))],
-      ['早餐',s.breakfast?'蔬食':'山野朝食'],['交通',s.ride?'山腳茶站接駁 14:10':'自行抵達']],
-    review:s=>seg(s,'breakfast',['山野朝食','蔬食'],'早餐選擇')+tick(s,'ride','加上免費接駁')+'<small>試排行程，沒有訂房與扣款。</small>'
+    summary:s=>[['入住',pad(s.month)+' / '+pad(s.day)],['退房',checkout(s)],['房型',rooms[s.room][0]],['晚數',s.stay],['入住人數',s.people+' 位大人'],['總計',money(cost(s))],
+      ['早餐',s.breakfast?'純植物餐':'山居朝食'],['交通',s.ride?'山腳茶站接駁 14:10':'自行抵達']],
+    review:s=>seg(s,'people',[[1,'1 位大人'],[2,'2 位大人']],'入住人數')+seg(s,'breakfast',['山居朝食','純植物餐'],'早餐選擇')+tick(s,'ride','加上免費接駁')+'<small>試排行程，沒有訂房與扣款。</small>'
   }
 
   const tastes=['橙光氣泡','香草漂浮','橙香濃縮']
@@ -375,7 +387,7 @@
       silence()
       if(cmd==='up'||cmd==='down')move(s.queue,+v,cmd==='up'?-1:1)
       if(cmd==='listen'&&s.fade<=fadeLimit(s))return snippet(s)
-      if(cmd==='listen'){document.querySelector('[data-audio-status]').textContent='請先縮短交疊';return false}
+      if(cmd==='listen'){scope.querySelector('[data-audio-status]').textContent='請先縮短交疊';return false}
       if(cmd==='silence')return false
     },
     issue:s=>s.fade>fadeLimit(s)?['交疊時間超出最短片段的一半。','縮短至 '+fadeLimit(s)+' 秒',{fade:fadeLimit(s)},'fade']:null,

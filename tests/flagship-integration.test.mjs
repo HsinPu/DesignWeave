@@ -1,16 +1,31 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {readFile,mkdtemp} from 'node:fs/promises'
-import {join} from 'node:path'
+import {readFile,mkdtemp,mkdir,copyFile,rm} from 'node:fs/promises'
+import {join,dirname} from 'node:path'
 import {tmpdir} from 'node:os'
 import {pathToFileURL} from 'node:url'
 import {chromium} from 'playwright'
 import {main} from '../skills/designweave/scripts/spec.mjs'
 import {resolveContext} from '../skills/designweave/scripts/spec-context.mjs'
-import {directory} from '../skills/designweave/scripts/flagships.mjs'
+import {directory,verifyGallery} from '../skills/designweave/scripts/flagships.mjs'
 import {mapping} from '../benchmarks/flagships/palettes.mjs'
 import {original,testPage} from '../benchmarks/flagships/replay.mjs'
 import {measure} from '../benchmarks/flagships/focus.mjs'
+
+// Exercise the separate five-product download in its actual directory layout.
+async function standalone(t){
+  const root=await mkdtemp(join(tmpdir(),'dw-five-'))
+  t.after(()=>rm(root,{recursive:true,force:true,maxRetries:3}))
+  const dir=join(root,'flagships')
+  const pack=await (await directory()).read('flagship-pack.json')
+  for(const name of Object.keys(pack.files)){
+    const out=join(dir,name)
+    await mkdir(dirname(out),{recursive:true})
+    await copyFile(name==='LICENSE'?name:join(original,name),out)
+  }
+  assert.equal((await verifyGallery(dir)).status,'verified-files')
+  return pathToFileURL(join(dir,'index.html')).href
+}
 
 test('Flagship references | SP-07 validates both catalogs and keeps untested references separate',async()=>{
   const dir=join(await mkdtemp(join(tmpdir(),'dw-refs-')),'spec')
@@ -31,7 +46,8 @@ test('Flagship references | SP-07 validates both catalogs and keeps untested ref
   await assert.rejects(main(['init',dir+'-bad','--flagship','ai-01:cancelled','--flagship','ai-01:cancelled']),/duplicate/)
 })
 
-test('Flagship gallery | 20 decoded original states, 25 live deep links, bilingual search and zoom',async()=>{
+test('Flagship gallery | 20 decoded original states, 25 live deep links, bilingual search and zoom',async t=>{
+  const at=await standalone(t)
   const db=await directory()
   const browser=await chromium.launch()
   try{
@@ -41,7 +57,6 @@ test('Flagship gallery | 20 decoded original states, 25 live deep links, bilingu
       const errors=[]
       p.on('pageerror',e=>errors.push(e.message))
       p.on('requestfailed',r=>errors.push(r.url()))
-      const at=pathToFileURL(join(original,'index.html')).href
       await p.goto(at)
       await p.fill('#search','zzzz')
       assert.ok(await p.isVisible('#empty'))
@@ -75,6 +90,7 @@ test('Flagship gallery | 20 decoded original states, 25 live deep links, bilingu
           if(width===390){
             const tab=await browser.newPage({offline:true,viewport:{width,height:844}})
             await tab.goto(path)
+            assert.equal(await tab.locator('.gallery-link').evaluate(a=>a.href),at+'#'+id)
             assert.equal(await tab.locator('body').getAttribute('data-view'),flow.context.start,flow.flow)
             assert.ok(flow.context.roles.includes(await tab.locator('#role').inputValue()),flow.flow)
             await tab.close()
@@ -208,13 +224,14 @@ test('Flagship viewport | catch a transient message masking focus even when it a
   }finally{await browser.close()}
 })
 
-test('Flagship gallery | a pending link keeps the zoom opener and history cannot leave the wrong original open',async()=>{
+test('Flagship gallery | a pending link keeps the zoom opener and history cannot leave the wrong original open',async t=>{
+  const at=await standalone(t)
   const browser=await chromium.launch()
   try{
     for(const width of [320,1440]){
       const p=await browser.newPage({offline:true,viewport:{width,height:844}})
       p.setDefaultTimeout(8000)
-      await p.goto(pathToFileURL(join(original,'index.html')).href)
+      await p.goto(at)
       await p.fill('#search','Ledgerly')
       // The filtered product is already visible. Open the detail before the queued hashchange.
       await p.evaluate(()=>{

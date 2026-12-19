@@ -8,8 +8,8 @@ import {directory} from '../../skills/designweave/scripts/flagships.mjs'
 import {mapping} from './palettes.mjs'
 import {original} from './replay.mjs'
 
-// The original candidate and its matrix remain immutable for historical audits.
-const file=new URL('./release-matrix.json',import.meta.url)
+// Preserve the G7 and G9 matrices. Only the current gallery receives new measurements.
+const file=new URL('./gallery-matrix.json',import.meta.url)
 const read=async path=>JSON.parse(await readFile(path))
 const trust='tools/flagship-trust.json'
 const source=digest(await readFile(trust))

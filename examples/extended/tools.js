@@ -1,7 +1,7 @@
 (() => {
   'use strict'
   const {registry,icon,action,choice,seg,select,num,range,input,area,tick,pill,facts,meter,line,
-    live,feature,photo,cover,money,pad,clock,svg,table,panel,split,sum,round,toggle,move,clamp,esc}=window.Studio
+    live,feature,photo,cover,money,pad,clock,svg,table,panel,split,sum,round,toggle,move,clamp,esc}=studio
   const primary=text=>action('review',text+icon('next'),'primary')
 
   const topics=['想吸引誰','可以做什麼','先試試看']
@@ -350,6 +350,12 @@
   const batchDetails=s=>line(selected(s).map(v=>[v.id,v.shop+' · '+goods[v.kind]+' × '+v.qty]))
   registry.filters={
     icon:'layers',kicker:'潮汐商行　/　待出貨　·　批次 07',steps:['配貨','出貨批次','履約紀錄'],cta:'核對庫存',commit:'保存批次',
+    enter(s){
+      const rows=[...document.querySelectorAll('tbody tr')].map(row=>Array.from(row.cells,c=>c.textContent.trim()))
+      const active=shops.indexOf(rows[0]?.[1])
+      const query=active>=0 && rows.every(row=>row[1]===shops[active])?active:3
+      if(s.fromShop!==query){s.shop=query;s.fromShop=query}
+    },
     initial:{shop:3,defer:[],ship:0,...Object.fromEntries(orders.map((_,i)=>['pick'+i,i<4]))},
     draw(s){
       const {left,failed,pass}=allocate(s)

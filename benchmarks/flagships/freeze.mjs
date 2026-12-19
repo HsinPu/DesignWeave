@@ -13,7 +13,9 @@ export const releaseFingerprint=digest(JSON.stringify([pinned,seal,revision]))
 // New releases do not change the historical candidates or inherit a trial result.
 export const successor=JSON.parse(await readFile(new URL('../extended/runtime.json',import.meta.url)))
 const additions=[
-  'SKILL.md','assets/extended-cases.json','assets/spec-examples.json',
+  'SKILL.md','assets/cases-lock.json','assets/cases.json','assets/color-evidence-lock.json',
+  'assets/color-evidence.json','assets/extended-cases.json','assets/flagship-index.json',
+  'assets/flagship-lock.json','assets/flagship-pack.json','assets/spec-examples.json',
   'references/auto-spec-brief.md','references/auto-spec-signals.md','references/auto-spec.md',
   'references/cases.md','references/spec-writing.md','references/spec.md',
   'scripts/auto-spec-audit.mjs','scripts/auto-spec-author.mjs','scripts/auto-spec-browser.mjs',
@@ -23,7 +25,8 @@ const additions=[
   'scripts/auto-spec-screen.mjs','scripts/auto-spec-select.mjs','scripts/auto-spec-styles.mjs',
   'scripts/auto-spec-target.mjs','scripts/auto-spec-transaction.mjs',
   'scripts/auto-spec-verify.mjs','scripts/auto-spec-views.mjs','scripts/auto-spec-work.mjs',
-  'scripts/auto-spec.mjs','scripts/extended-cases.mjs','scripts/spec-context.mjs',
+  'scripts/auto-spec.mjs','scripts/extended-cases.mjs','scripts/flagship-root.mjs',
+  'scripts/redesign-inventory.mjs','scripts/spec-context.mjs',
   'scripts/spec-contract.mjs','scripts/spec-detail.mjs','scripts/spec-diagrams.mjs',
   'scripts/spec-gallery.mjs','scripts/spec-history.mjs','scripts/spec-layouts.mjs',
   'scripts/spec-model.mjs','scripts/spec-process-style.mjs','scripts/spec-process.mjs',
@@ -65,9 +68,18 @@ export async function verifyRuntime(){
   assert.equal(version,successor.version)
   assert.notEqual(version,revision.version)
   assert.deepEqual(Object.keys(successor.archives).sort(),['flagships','sites','skill'].map(k=>'DesignWeave-'+version+'-'+k+'.zip'))
-  for(const pack of ['flagships','sites']){
-    assert.equal(successor.archives['DesignWeave-'+version+'-'+pack+'.zip'],revision.archives['DesignWeave-'+revision.version+'-'+pack+'.zip'])
-  }
+  const previous=pack=>revision.archives['DesignWeave-'+revision.version+'-'+pack+'.zip']
+  const shipped=pack=>successor.archives['DesignWeave-'+version+'-'+pack+'.zip']
+  assert.equal(successor.products.previousArchive,previous('flagships'))
+  assert.notEqual(shipped('flagships'),previous('flagships'))
+  assert.equal(successor.products.matrix,await hash(new URL('./gallery-matrix.json',import.meta.url)))
+  assert.equal(successor.websites.previousArchive,previous('sites'))
+  assert.notEqual(shipped('sites'),previous('sites'))
+  const {execFileSync}=await import('node:child_process')
+  const script=['import json','from tools.release import build,sha','from tools.flagship_pack import build as products',
+    'print(json.dumps({k:sha(v) for k,v in {**build(),**products()}.items() if k.endswith(("-skill.zip","-sites.zip","-flagships.zip"))}))'].join('\n')
+  const rebuilt=JSON.parse(execFileSync('python',['-B','-X','utf8','-c',script],{cwd:root,encoding:'utf8'}))
+  assert.deepEqual(rebuilt,successor.archives,'Rebuilt packages differ from the reviewed release')
   for(const name of names){
     const path=join(assets,name)
     assert.equal((await lstat(path)).nlink,1)

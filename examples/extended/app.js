@@ -1,91 +1,104 @@
+// The site owns the URL. Only this component handles task controls and draft data.
 (() => {
   'use strict'
-  const {registry,esc,icon,action,pill,line} = window.Studio
-  const $ = selector => document.querySelector(selector)
-  const entries = window.WeaveExtension
-  const params = new URLSearchParams(location.search)
-  const id = params.get('case')
-  const site = entries.find(v=>v.id===id)
-  const home = new URL('index.html',location.href)
-  for(const key of ['group','q','size'])if(params.has(key)) home.searchParams.set(key,params.get(key))
-  const root = document.documentElement
+  const {registry,esc,icon,action,pill,line} = studio
+  const {host,html,button,nav} = mounted
+  const $ = selector => scope.querySelector(selector)
+  const id = site.id
+  const root = $('.dw-theme')
   const main = $('#workspace')
-  const file = site?.family || 'gallery'
-  const css = document.createElement('link')
-  css.rel = 'stylesheet'
-  css.href = file+'.css'
-  document.head.append(css)
-  const script = document.createElement('script')
-  script.src = file+'.js'
-  script.onload = () => {
-    if(!site) return window.Studio.gallery(entries,id)
-    const product = registry[id]
-    if(product) boot(product)
-    else unavailable()
-  }
-  function unavailable(){
-    main.innerHTML = `<h1>無法載入案例</h1><p>請解壓全部檔案後再試一次。</p><a href="index.html">回進階圖鑑</a>`
-  }
-  script.onerror = unavailable
-  document.head.append(script)
+  const anchors = ['#workbench','#workbench-review','#workbench-records']
+  boot(registry[id])
 
   function boot(p){
     const brand = site.title.split('・')[0]
     const pages = ['edit','review','records']
     const labels = p.steps
-    const orig = '../'+site.id+'/index.html'
     const access = site.family==='access'
     const defaults = () => structuredClone(p.initial)
     let s = defaults(), records = [], current = 0, stage = 0
     let pending, palette = '', mode = p.dark?'dark':'light'
-    root.dataset.site = site.id
-    root.dataset.family = file
-    home.hash = site.id
-    const href = esc('index.html'+home.search+home.hash)
-    const mark = p.mark || `<span class="symbol">${icon(p.icon||'layers',22)}</span>`
+    html.dataset.site = root.dataset.site = site.id
+    html.dataset.family = root.dataset.family = site.family
+    let returnTo = '#home'
+    const {status:actionStatus,refresh}=mountAction(site,icon,(key,value)=>{
+      const old=s[key]
+      s[key]=value
+      if(access)s.validated=false
+      if(id==='beacon' && key==='node')s.filter=0
+      if(id==='mist-lodge' && key==='room'){
+        document.getElementById('room').selectedIndex=value
+        p.enter(s,'#home')
+      }
+      p.change?.(s,key,old)
+    })
+    if(id==='filters'){
+      const updateStore=()=>{
+        if(!host.hidden)return
+        p.enter(s,'#home')
+        refresh(p,s)
+      }
+      new MutationObserver(updateStore).observe(document.querySelector('tbody'),{childList:true})
+    }
+    if(id==='daypost')document.getElementById('recipient').addEventListener('change',()=>{
+      p.enter(s,'#home')
+      refresh(p,s)
+    })
     const primary = () => action('review',esc(p.cta || labels[1])+icon('next'),'primary')
     $('#shell').innerHTML = `<header class="frame"><div class="wrap">
-      <a class="product" href="${orig}" title="${esc(brand)} 原站首頁">${mark}${esc(brand)}</a>
+      <a class="product return" href="#home">${icon('back',17)}<span>回到首頁</span></a>
       <nav aria-label="${esc(site.task)}">${pages.map((name,i)=>
         action(name,`<span>0${i+1}</span>${esc(labels[i])}`,'tab')).join('')}</nav>
       <div class="row utilities">
         <span class="local">離線示範</span>
-        <a class="icon" href="${href}" title="進階圖鑑" aria-label="回進階圖鑑">${icon('grid')}</a>
         ${action('mode',icon(mode==='dark'?'sun':'moon'),'icon','aria-label="切換明暗" title="切換明暗"')}
-        ${action('settings',icon('tune'),'icon','aria-label="配色與原站導覽" title="配色與原站導覽"')}
+        ${action('settings',icon('tune'),'icon','aria-label="顯示設定" title="顯示設定"')}
       </div>
     </div></header>
-    <dialog id="settings" aria-labelledby="settings-title">
+    <dialog id="work-settings" aria-labelledby="settings-title">
       <div class="row"><h2 id="settings-title">${esc(brand)} · 顯示設定</h2>
       ${action('close',icon('x'),'icon','aria-label="關閉設定"')}</div>
-      <label class="field"><span>配色方案</span><select id="palette"><option value="">品牌原色</option>${Object.entries(window.WeavePalettes).map(([key,v])=>
+      <p id="work-studio" hidden>目前沿用整站配色。請在外層配色工具調整或還原原色。</p>
+      <label class="field"><span>配色方案</span><select id="palette"><option value="">品牌原色</option>${Object.entries(palettes).map(([key,v])=>
         `<option value="${esc(key)}">${esc(v.title)}</option>`).join('')}</select></label>
       <div class="row">${action('mode',icon('moon')+' 切換明暗')}${action('original','還原品牌原色')}</div>
-      <h3>原站頁面</h3><div class="links">${originalLinks()}</div>
-      <h3>試做情境 · ${esc(site.result)}</h3><p>${esc(site.accept)}</p>
+      <h3>操作提示 · ${esc(site.result)}</h3><p>${esc(site.accept)}</p>
       <details><summary>設計與錯誤處理</summary><p>${esc(site.pattern)}</p><p>${esc(site.recover)}。</p></details>
       <p>本頁不連接外部服務。重新整理會還原範例與清除本次紀錄。</p>
       <div class="row">${action('print','列印目前檢視')}${action('reset',icon('reset')+' 重設示範')}</div>
     </dialog>
-    <dialog id="reset" aria-labelledby="reset-title"><h2 id="reset-title">重設這次示範？</h2>
+    <dialog id="work-reset" aria-labelledby="reset-title"><h2 id="reset-title">重設這次示範？</h2>
     <p>目前草稿與本次紀錄會一起清除。下載的檔案不受影響。</p>
     <div class="row">${action('cancel-reset','保留內容')}${action('confirm-reset','確定重設','primary')}</div></dialog>`
-    $('#foot').innerHTML=`<footer class="wrap bottom"><div class="row"><strong>${esc(brand)}</strong>
-    <div class="links">${originalLinks()}</div><a href="${href}">進階圖鑑 ${icon('out',15)}</a></div>
-    <div class="row"><small>本機示範 · 只用虛構資料，重新整理會清除進度</small>${action('reset',icon('reset',15)+' 重設示範','text-button')}</div></footer>`
-    function originalLinks(){
-      return Object.entries({home:'原站首頁',...site.routes}).map(([hash,label])=>
-        `<a href="${orig}#${hash}">${esc(label)}</a>`).join('')
-    }
+    $('#foot').innerHTML=`<footer class="wrap bottom"><div class="row">
+      <a class="return" href="#home">${icon('back',16)} 回到首頁</a>
+      <small>本機示範 · 資料為虛構，重新整理會清除進度</small>${action('reset',icon('reset',15)+' 重設示範','text-button')}
+    </div></footer>`
+    // A color-studio preview is temporary. Keep its controls separate from the
+    // visitor's local display preference so restoring the brand also restores the draft.
+    let preview=null
+    document.addEventListener('dw-site-theme',event=>{
+      preview=event.detail
+      if(!host.hidden)theme()
+    })
     function theme(){
-      root.dataset.mode=mode
-      root.style.colorScheme=mode
-      const tokens=window.WeavePalettes[palette]?.[mode] || {}
-      for(const name of ['bg','panel','soft','tint','ink','muted','line','control','accent','on','ok','bad','warn','focus','chart','chart2','cursor'])
-        root.style.setProperty('--'+name,tokens[name] || '')
-      root.dataset.palette=palette || 'brand'
-      $('#palette').value=palette
-      $('.utilities [data-cmd="mode"]').innerHTML=icon(mode==='dark'?'sun':'moon')
+      const active=preview?.mode||mode
+      root.dataset.brandMode=p.dark?'dark':'light'
+      root.dataset.mode=active
+      root.style.colorScheme=active
+      const roles={bg:'surface.page',panel:'surface.panel',soft:'surface.raised',tint:'surface.selected',
+        ink:'text.body',muted:'text.muted',line:'border.subtle',control:'border.control',accent:'action.fill',
+        on:'action.on-fill',ok:'status.success.fg',bad:'status.danger.fg',warn:'status.warning.fg',
+        focus:'focus.outer',chart:'chart.cat.1',chart2:'chart.cat.2',cursor:'status.warning.mark'}
+      const tokens=preview?palettes[preview.id]?.[active]:palettes[palette]?.[active]
+      for(const [name,role] of Object.entries(roles))
+        root.style.setProperty('--'+name,tokens?.[name] || preview?.values?.[role] || '')
+      root.dataset.palette=preview?(preview.id||'custom'):(palette||'brand')
+      $('#palette').value=preview?.id||palette
+      for(const button of scope.querySelectorAll('[data-cmd=mode],[data-cmd=original],#palette'))
+        button.disabled=!!preview
+      $('#work-studio').hidden=!preview
+      $('.utilities [data-cmd="mode"]').innerHTML=icon(active==='dark'?'sun':'moon')
     }
     function announce(text){
       const live=$('#speaker')
@@ -93,7 +106,7 @@
       queueMicrotask(()=>{live.textContent=text})
     }
     function alertBox(error){
-      const box=$('#problem')
+      const box=$('#work-problem')
       pending=error
       if(!error){
         box.hidden=true
@@ -126,37 +139,51 @@
       go(1)
     }
     function go(n){
-      if(location.hash==='#'+pages[n]) show(n)
-      else location.hash=pages[n]
+      if(location.hash===anchors[n]) show(n)
+      else location.hash=anchors[n]
     }
     function fromHash(initial=false){
-      const index=pages.indexOf(location.hash.slice(1))
+      const index=anchors.indexOf(location.hash)
       let n=index<0?0:index
       if(n===1 && stage===0 && !initial){
         const error=fieldError()
         if(error){
-          history.replaceState(null,'','#edit')
+          history.replaceState(null,'',anchors[0])
           return alertBox(error)
         }
       }
       // Entering a URL never approves a change or bypasses the access exercise.
       if(n===1 && (p.issue(s) || (access && !s.validated))) n=0
-      if(index!==n && location.hash)history.replaceState(null,'','#'+pages[n])
+      if(index>=0 && index!==n)history.replaceState(null,'',anchors[n])
       show(n,initial)
     }
     function show(n,initial=false){
       if(n===1)p.prepare?.(s)
       stage=n
-      document.title=labels[n]+' · '+site.task+' · '+brand
-      root.dataset.step=pages[n]
-      document.querySelectorAll('.tab').forEach((button,i)=>{
+      const routed=anchors.includes(location.hash)
+      if(routed)document.title=labels[n]+' · '+site.task+' · '+brand
+      html.dataset.step=root.dataset.step=pages[n]
+      const count=records.length
+      const recent=count && !access?p.summary(records.at(-1)):null
+      actionStatus(count,recent && recent.slice(0,2).map(([k,v])=>k+'　'+v).join('　·　'))
+      button.setAttribute('aria-label',site.task+(count?'，'+count+' 筆'+site.result:''))
+      if(routed){
+        for(const a of nav.querySelectorAll('a[aria-current]'))a.removeAttribute('aria-current')
+        button.setAttribute('aria-current','location')
+      }
+      else button.removeAttribute('aria-current')
+      scope.querySelectorAll('.tab').forEach((button,i)=>{
         if(n===i)button.setAttribute('aria-current','step')
         else button.removeAttribute('aria-current')
       })
       paint()
-      if(!initial){
-        main.querySelector('h1').focus({preventScroll:true})
-        window.scrollTo(0,0)
+      if(routed){
+        // Run after the host site's native hash navigation and scroll restoration.
+        requestAnimationFrame(()=>{
+          if(location.hash!==anchors[n])return
+          main.querySelector('h1')?.focus({preventScroll:true})
+          window.scrollTo({top:0,behavior:'instant'})
+        })
       }
     }
     function summary(state){
@@ -167,7 +194,7 @@
       const title=`<div class="titleblock"><div><small>${esc(p.kicker)}</small>
         <h1 tabindex="-1">${esc(label)}</h1>${p.intro&&stage===0?`<p>${esc(p.intro)}</p>`:''}</div>
         ${stage===0&&!access?primary():stage!==0?action('edit',icon('back')+esc(labels[0])):''}</div>`
-      const warning='<div id="problem" hidden tabindex="-1" role="alert"></div>'
+      const warning='<div id="work-problem" hidden tabindex="-1" role="alert"></div>'
       if(stage===0 && (access||p.custom))return warning+p.draw(s)
       if(stage===0)return title+warning+p.draw(s)+`<div class="actions">
         <span>${esc(p.help||site.action)}</span>${primary()}</div>`
@@ -215,7 +242,7 @@
       template.innerHTML=render()
       const parts=template.content.querySelectorAll('[data-live]')
       main.querySelectorAll('[data-live]').forEach((item,i)=>{
-        if(parts[i] && !item.contains(document.activeElement))item.replaceWith(parts[i].cloneNode(true))
+        if(parts[i] && !item.contains(scope.activeElement))item.replaceWith(parts[i].cloneNode(true))
       })
     }
     function download(){
@@ -234,6 +261,7 @@
     }
     function reset(){
       s=defaults()
+      p.enter?.(s,returnTo)
       current=0
       records=[]
       go(0)
@@ -252,22 +280,24 @@
       p.change?.(s,key,previous)
       paint(el)
     }
-    document.addEventListener('click',event=>{
+    scope.addEventListener('click',event=>{
       const el=event.target.closest('button')
       if(!el)return
       if(el.hasAttribute('data-pick'))return pick(el.dataset.pick,JSON.parse(el.dataset.value),el)
       if(!el.dataset.cmd)return
       const [cmd,...args]=el.dataset.cmd.split(':')
       switch(cmd){
-        case 'settings': return $('#settings').showModal()
-        case 'close': return $('#settings').close()
+        case 'settings': return $('#work-settings').showModal()
+        case 'close': return $('#work-settings').close()
         case 'mode': mode=mode==='dark'?'light':'dark';theme();return
         case 'original': palette='';mode=p.dark?'dark':'light';theme();return
-        case 'print': $('#settings').close();window.print();return
-        case 'reset': $('#settings').close();$('#reset').showModal();return
-        case 'cancel-reset': return $('#reset').close()
-        case 'confirm-reset': $('#reset').close();return reset()
-        case 'logout': return reset()
+        case 'print': $('#work-settings').close();html.toggleAttribute('data-work-open',true);window.print();return
+        case 'reset': $('#work-settings').close();$('#work-reset').showModal();return
+        case 'cancel-reset': return $('#work-reset').close()
+        case 'confirm-reset': $('#work-reset').close();return reset()
+        case 'logout':
+          if(access)document.querySelector('#out, #lock, #exit, #leave')?.click()
+          return reset()
         case 'edit': return go(0)
         case 'review': return review()
         case 'records': return go(2)
@@ -278,7 +308,7 @@
           else s.validated=false
           return go(0)
         case 'commit': {
-          if(stage!==1 || location.hash!=='#review')return
+          if(stage!==1 || location.hash!==anchors[1])return
           const error=problem()
           if(error)return alertBox(error)
           const record=structuredClone(s)
@@ -344,8 +374,7 @@
         else main.querySelector('[data-cmd="commit"]')?.focus()
       }
     })
-    $('.skip').addEventListener('click',e=>{e.preventDefault();main.focus()})
-    window.addEventListener('keydown',event=>{
+    scope.addEventListener('keydown',event=>{
       if(stage!==0 || !p.keys || event.ctrlKey || event.metaKey || event.altKey || event.isComposing ||
         event.target.closest('input,textarea,select,dialog,[contenteditable]'))return
       const handler=p.keys[event.key.toLowerCase()]
@@ -353,8 +382,53 @@
       event.preventDefault()
       main.querySelector('[data-cmd="'+handler+'"]')?.click()
     })
-    window.addEventListener('hashchange',()=>fromHash())
+    function syncPage(initial=false){
+      const active=anchors.includes(location.hash)
+      html.toggleAttribute('data-work-open',active)
+      host.hidden=!active
+      for(const dialog of root.querySelectorAll('dialog[open]'))dialog.close()
+      if(active){
+        html.dataset.view='workbench'
+        if(initial || !root.isConnected){
+          p.enter?.(s,returnTo)
+          if(!root.isConnected)scope.append(root)
+          theme()
+        }
+      }else{
+        returnTo=location.hash || '#home'
+        const link=[...nav.querySelectorAll('a')].find(a=>a.hash===returnTo)
+        const page=document.querySelector('[data-page]:not([hidden])')
+        const label=link?.textContent.trim() || page?.dataset.title || '首頁'
+        if(!link)returnTo='#'+(page?.dataset.page||'home')
+        if(!root.isConnected)scope.append(root)
+        const back=$('.product.return')
+        back.href=$('#foot .return').href=returnTo
+        back.querySelector('span').textContent='回到'+label
+        $('#foot .return').lastChild.textContent=' 回到'+label
+        // Keep the same component and draft, while removing inactive form controls from the site.
+        root.remove()
+        if(access)s.validated=false
+        if(returnTo==='#home'||initial){
+          if(id!=='beacon'||!s.fleet)p.enter?.(s,'#home')
+          refresh(p,s)
+        }
+        return
+      }
+      fromHash(initial)
+    }
+    document.addEventListener('siteview',()=>queueMicrotask(()=>syncPage()))
+    window.addEventListener('afterprint',()=>html.toggleAttribute('data-work-open',anchors.includes(location.hash)))
+    // Logout in either part of the same site also discards the local access exercise.
+    if(access){
+      const logout=document.querySelector('#out, #lock, #exit, #leave')
+      logout?.addEventListener('click',()=>{
+        s=defaults();records=[];current=0;pending=null
+        actionStatus(0)
+        if(!html.hasAttribute("data-work-open"))refresh(p,s)
+        button.setAttribute('aria-label',site.task)
+      })
+    }
     theme()
-    fromHash(true)
+    syncPage(true)
   }
 })()

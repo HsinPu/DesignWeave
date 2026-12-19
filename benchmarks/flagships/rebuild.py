@@ -99,10 +99,17 @@ def check(folder, baseline=None, deps=False):
     release = json.loads((clean / "benchmarks/flagships/revision.json").read_bytes())
     successor = json.loads((clean / "benchmarks/extended/runtime.json").read_bytes())
     assert stem == "DesignWeave-" + successor["version"]
-    for suffix in ("sites", "flagships"):
-        assert successor["archives"][stem + "-" + suffix + ".zip"] == release["archives"][
-            "DesignWeave-" + release["version"] + "-" + suffix + ".zip"]
-    assert initial[stem + "-sites.zip"] == pinned["archives"]["DesignWeave-" + pinned["version"] + "-sites.zip"]
+    # The original comparison used the same sites in both historical builds.
+    # Verify that lineage separately from the newly reviewed, integrated sites.
+    previous = release["archives"]["DesignWeave-" + release["version"] + "-sites.zip"]
+    assert previous == pinned["archives"]["DesignWeave-" + pinned["version"] + "-sites.zip"]
+    assert previous == successor["websites"]["previousArchive"] != initial[stem + "-sites.zip"]
+    prior_products = release["archives"]["DesignWeave-" + release["version"] + "-flagships.zip"]
+    assert prior_products == successor["products"]["previousArchive"] != initial[stem + "-flagships.zip"]
+    checked(clean / "benchmarks/flagships/gallery-matrix.json", successor["products"]["matrix"])
+    for key, path in {"runtime": "examples/site.js", "index": "examples/index.html",
+                      "evidence": "library/extended/sites.json"}.items():
+        checked(clean / path, successor["websites"][key])
     for suffix in ("sites", "skill", "flagships"):
         name = stem + "-" + suffix + ".zip"
         assert initial[name] == successor["archives"][name]
@@ -112,7 +119,9 @@ def check(folder, baseline=None, deps=False):
     assert not (skill / "benchmarks").exists()
     outcome = json.loads(run(folder, "node", skill / "scripts/flagships.mjs", "--verify-gallery", packed))
     assert outcome["count"] == 44 and outcome["status"] == "verified-files"
-    assert outcome["version"] == release["catalog"]
+    matrix = json.loads((clean / "benchmarks/flagships/gallery-matrix.json").read_bytes())
+    assert outcome["version"] == successor["products"]["catalog"] == matrix["catalog"]
+    assert outcome["version"] != release["catalog"]
     # Query the visible gallery names through the installed reader, without the source tree.
     content = (packed / "catalog.js").read_text(encoding="utf8")
     assert content.startswith("window.weaveCatalog=")
@@ -143,8 +152,15 @@ def check(folder, baseline=None, deps=False):
     assert json.loads(run(clean, *command, "--require-publication", expect=2)) == decision
     installed = issuance = None
     if baseline:
+        lock = json.loads((clean / "skills/designweave/assets/cases-lock.json").read_bytes())
+        current = f"DesignWeave-cases-{lock['catalogVersion']}.zip"
+        shutil.copyfile(checked(dist / current, lock["archiveSha256"]), clean / "dist" / current)
         installed = json.loads(run(clean, sys.executable, "-B", "benchmarks/flagships/install.py", baseline))
-        assert len(installed["verified"]) == 12
+        assert set(installed["verified"]) == {
+            "upgrade", "lock", "no-bundle", "new-only", "both", "damaged", "old-only",
+            "pack-upgrade", "pack-mismatch", "pack-rollback", "rollback", "uninstall",
+            "edited-file", "withdrawn", "relocated",
+        }
         issuance = practice(clean, folder, baseline, release)
     if deps:
         npm = shutil.which("npm.cmd" if os.name == "nt" else "npm")

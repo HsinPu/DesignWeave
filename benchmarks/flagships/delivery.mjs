@@ -6,7 +6,7 @@ import {pathToFileURL} from 'node:url'
 import {parseArgs} from 'node:util'
 import {directory} from '../../skills/designweave/scripts/flagships.mjs'
 import {domains,json} from '../../skills/designweave/scripts/flagship-data.mjs'
-import {verifyRuntime,fingerprint,pinned,revision,seal} from './freeze.mjs'
+import {verifyRuntime,fingerprint,pinned,revision,seal,successor} from './freeze.mjs'
 import {audit} from './evaluate.mjs'
 import {digest} from './protocol.mjs'
 
@@ -20,7 +20,12 @@ const historical=async(file,sha)=>{
 
 export async function checkDelivery(){
   const runtime=await verifyRuntime()
-  const matrix=await historical('./release-matrix.json',revision.matrix)
+  const prior=await historical('./release-matrix.json',revision.matrix)
+  assert.equal(prior.catalog,revision.catalog)
+  const matrix=await historical('./gallery-matrix.json',successor.products.matrix)
+  assert.notEqual(prior.pack,matrix.pack)
+  assert.notEqual(prior.source,matrix.source)
+  assert.deepEqual(prior.counts,matrix.counts)
   const pilot=await historical('./pilot.json','2b5a45c850f3926a2e64bce7fb6be60a21c80dc8ced2a59cb6c2207043ff9b46')
   const legacy=await historical('./legacy.json','a17eb8fc398a2cb8421c85b56ef7d02ff44b8dab973bc2e252e1d2a931e44c3c')
   assert.equal(pilot.freeze,fingerprint)
@@ -34,7 +39,7 @@ export async function checkDelivery(){
   assert.equal(matrix.source,digest(await read('../../tools/flagship-trust.json')))
   assert.equal(matrix.pack,digest(json(pack.files)))
   assert.equal(matrix.catalog,pack.version)
-  assert.equal(matrix.catalog,revision.catalog)
+  assert.equal(matrix.catalog,successor.products.catalog)
   assert.deepEqual(matrix.counts,{views:300,operations:150,required:25,extra:6,images:330,mappings:1200,samples:360})
   assert.deepEqual(matrix.products.map(p=>p.id),domains)
   assert.equal(matrix.focus.source,digest(await read('./focus.mjs')))
@@ -73,7 +78,7 @@ export async function checkDelivery(){
     const linked=new Set([...doc.matchAll(/\(library\/flagships\/([a-z]+\/previews\/[a-z]+\.webp)\)/g)].map(m=>m[1]))
     assert.deepEqual([...linked].sort(),names.filter(k=>k.endsWith('.webp')).sort())
   }
-  return {version:runtime.version,catalog:matrix.catalog,candidate:runtime.candidate,scope:'stored-evidence-only',
+  return {version:runtime.version,catalog:matrix.catalog,historicalCatalog:prior.catalog,candidate:runtime.candidate,scope:'stored-evidence-only',
     products:domains,counts:matrix.counts,viewport:{runs:matrix.focus.runs,checks:matrix.focus.checks},
     textBytes:sizes,legacy:{sites:81,replays:208,restricted},
     pilotSessions:Object.keys(pilot.pilot.sessions).length,

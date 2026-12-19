@@ -5,7 +5,7 @@ import {pathToFileURL} from 'node:url'
 import {loadIndex,interpret,textBudget} from './cases.mjs'
 
 const resource=new URL('../assets/extended-cases.json',import.meta.url)
-const sha256='4651b0119dcc430e6afe2cdca42de72175b6f9e5d729abf6734ea7c3e0d9dcce'
+const sha256='95dddd9285dd44b7927d5a742ade2bfa14111cce5433dcf5df672b5a1a17f4a7'
 const fields=['schemaVersion','mode','caseId','text','limit','requiredDevices','primaryDevice','excludeActions','compare','skip','projectRule']
 const empty=(status,reason=status)=>({schemaVersion:1,status,reason,access:'none',items:[]})
 const bytes=value=>Buffer.byteLength(JSON.stringify(value)+'\n')
@@ -91,7 +91,7 @@ export async function workflows(input){
       const {id,group,style,task,action,recover,result:output,pattern,accept}=row
       const {title,version,avoidWhen}=original
       const item={id,version,title,group,style,task,action,recover,result:output,pattern,accept,avoidWhen,
-        example:'examples/extended/index.html?case='+id}
+        example:'examples/'+id+'/index.html#workbench'}
       if(bytes({...result,items:[...result.items,item]})>textBudget-64){
         result.truncated=true
         break

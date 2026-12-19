@@ -12,13 +12,16 @@ from jsonschema import Draft202012Validator
 
 if __package__:
     from .case_paths import direct_path
+    from .site_runtime import NAV, RUNTIME, source_hash
     from .web_image import inspect_webp
 else:
     from case_paths import direct_path
+    from site_runtime import NAV, RUNTIME, source_hash
     from web_image import inspect_webp
 
 ROOT = Path(__file__).resolve().parents[1]
 SHARED = ("site.css", "site.js")
+SITES = "library/extended/sites.json"
 SIZES = [[390, 844], [1440, 900], [320, 768], [768, 1024]]
 ID = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
 OUTCOMES = {"text", "value", "visible", "attribute", "checked", "count"}
@@ -62,7 +65,12 @@ def case_bytes(path):
     return data.decode("utf-8").replace("\r\n", "\n").encode()
 
 
-def validate_source(root, record, plan, taxonomy):
+def layout_file(root, rel):
+    # Preserve the original content-addressed layout component and its historical fixtures.
+    return root / (NAV if rel == RUNTIME else rel)
+
+
+def validate_source(root, record, plan, taxonomy, *, integrated=False):
     key = record["id"]
     base = root / "examples" / key
     for field in ("industry", "page", "style", "devices"):
@@ -98,18 +106,20 @@ def validate_source(root, record, plan, taxonomy):
     check("start" in seen and any(s["id"] == "start" and s["step"] == 0 for s in record["states"])
           and actions and actions <= taxonomy["actions"].keys(), f"{key}: missing entry or unknown actions")
     # Normalize only the text tracked in Git. Binary evidence remains byte-exact.
-    identity = {k: v for k, v in record.items() if k != "status"}
     digests = {f: sha(case_bytes(base/f))
                for f in [*record["files"], "check.json"]}
     # Each site depends on the same navigation code and layout primitives.
-    digests.update({f"examples/{f}": sha(case_bytes(root / "examples" / f)) for f in SHARED})
-    return sha(encode([identity, taxonomy["semanticVersion"], digests]))
+    for name in SHARED:
+        rel = "examples/" + name
+        digests[rel] = sha(case_bytes(root / rel if integrated else layout_file(root, rel)))
+    return source_hash(record, taxonomy["semanticVersion"], digests)
 
 
-def sources(root=ROOT, selected=()):
+def sources(root=ROOT, selected=(), *, integrated=False):
     tax = load(root / "library/taxonomy.json")
     validator = checked_schema(root, "case")
     entries = []
+    versions = load(root / SITES)["versions"] if integrated else {}
     for path in sorted((root / "library/cases").iterdir()):
         check(path.is_dir() and path.resolve() == path and ID.fullmatch(path.name), "Invalid case directory")
         if selected and path.name not in selected:
@@ -118,9 +128,17 @@ def sources(root=ROOT, selected=()):
         validator.validate(record)
         check(path.name == record["id"], f"Incorrect case ID {path.name}")
         plan = load(root / "examples" / path.name / "check.json")
-        digest = validate_source(root, record, plan, tax)
+        if integrated:
+            version = versions.get(path.name, "")
+            check(re.fullmatch(r"\d+\.\d+\.\d+", version) and
+                  tuple(map(int, version.split("."))) > tuple(map(int, record["version"].split("."))),
+                  "Invalid integrated version " + path.name)
+            record = dict(record, version=version)
+        digest = validate_source(root, record, plan, tax, integrated=integrated)
         entries.append({"example": record, "plan": plan, "digest": digest})
     check(entries and (not selected or len(entries) == len(selected)), "Empty, unknown or duplicate selection")
+    if integrated and not selected:
+        check(set(versions) == {item["example"]["id"] for item in entries}, "Unexpected site versions")
     return entries
 
 
@@ -146,17 +164,44 @@ def validate_evidence(item, report, folder=None):
                   height <= struct.unpack(">I", data[20:24])[0] <= 8192, f"{key}: changed image {filename}")
 
 
-def approved(root=ROOT, folder=None, selected=()):
-    items = sources(root, selected)
+def approved(root=ROOT, folder=None, selected=(), *, integrated=False):
+    items = sources(root, selected, integrated=integrated)
+    sites = load(root / SITES)
+    check(sha(case_bytes(root / RUNTIME)) == sites["runtime"], "stale evidence for website runtime")
     for item in items:
         record = item["example"]
         key = record["id"]
         check(record["status"] == "published", f"{key}: unpublished")
-        receipt = load(root / "library/cases" / key / "approval.json")
+        receipt = sites["approvals"][key] if integrated else load(root / "library/cases" / key / "approval.json")
         check(receipt["reviewer"].strip() and dt.date.fromisoformat(receipt["date"]), f"{key}: missing review")
         validate_evidence(item, receipt["evidence"], folder)
         item["approval"] = receipt
     return items
+
+
+def approve_sites(folder, reviewer, root=ROOT):
+    """Bind every website to its own version, actual compiled script and browser evidence."""
+    check(reviewer and reviewer.strip(), "Name the reviewer")
+    path = root / SITES
+    data = load(path)
+    today = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).date()
+    approvals = {}
+    for item in sources(root, integrated=True):
+        key = item["example"]["id"]
+        evidence = load(folder / (key + ".json"))
+        validate_evidence(item, evidence, folder)
+        previous = data["approvals"].get(key)
+        if previous and previous["evidence"] == evidence:
+            approvals[key] = previous
+            continue
+        if previous:
+            before = previous["evidence"]["version"]
+            check(tuple(map(int, evidence["version"].split("."))) > tuple(map(int, before.split("."))),
+                  f"{key}: increase site version before approving changed material")
+        approvals[key] = dict(date=today.isoformat(), reviewer=reviewer, evidence=evidence)
+    data.update(runtime=sha(case_bytes(root / RUNTIME)), approvals=approvals)
+    path.write_bytes(encode(data))
+    approved(root, folder, integrated=True)
 
 
 def approve(folder, reviewer, root=ROOT, selected=()):
@@ -187,22 +232,27 @@ def main():
     parser.add_argument("action", choices=["check", "capture", "approve", "verify"])
     parser.add_argument("folder", nargs="?", type=Path)
     parser.add_argument("--reviewer")
+    parser.add_argument("--sites", action="store_true", help="use the complete websites, including their tasks")
     parser.add_argument("--ids", nargs="+", default=[])
     args = parser.parse_args()
     folder = direct_path(args.folder) if args.folder else None
     check((args.action == "check") == (folder is None), "Supply a folder except for check")
     if args.action == "capture":
-        items = sources(selected=args.ids)
+        items = sources(selected=args.ids, integrated=args.sites)
         check(folder.resolve() == folder, "Indirect destination")
         folder.mkdir(parents=True, exist_ok=False)
         subprocess.run(["node", "tools/render-cases.mjs"], cwd=ROOT, check=True,
-                       input=encode({"cases": items, "folder": str(folder)}))
+                       input=encode({"cases": items, "folder": str(folder), "sites": args.sites}))
         for item in items:
             validate_evidence(item, load(folder / (item["example"]["id"] + ".json")), folder)
     elif args.action == "approve":
-        approve(folder, args.reviewer, selected=args.ids)
+        if args.sites:
+            check(not args.ids, "Approve the complete site release")
+            approve_sites(folder, args.reviewer)
+        else:
+            approve(folder, args.reviewer, selected=args.ids)
     else:
-        items = approved(folder=folder, selected=args.ids)
+        items = approved(folder=folder, selected=args.ids, integrated=args.sites)
         print("Verified", len(items), "cases and", sum(len(i["approval"]["evidence"]["images"])
                                                         for i in items), "image references")
 

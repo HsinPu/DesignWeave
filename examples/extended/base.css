@@ -42,7 +42,7 @@ button.text-button{padding:5px 1px;min-height:34px;font-size:.85rem;border:none;
 button.text-button:hover{color:var(--accent);text-decoration:underline}
 a{color:var(--accent);text-underline-offset:4px}
 a:hover{text-decoration-thickness:2px}
-:focus-visible,#problem:focus{outline:3px solid var(--focus);outline-offset:3px}
+:focus-visible,#work-problem:focus{outline:3px solid var(--focus);outline-offset:3px}
 main:focus,h1:focus{outline:none}
 [hidden]{display:none!important}
 h1,h2,h3,h4{line-height:1.32;text-wrap:balance}
@@ -147,9 +147,9 @@ dialog{color:var(--ink);background:var(--panel);width:min(480px,94vw);padding:va
 dialog[open]{display:grid;gap:20px}
 dialog p{color:var(--muted);font-size:.9rem}
 dialog::backdrop{background:#0a122277;backdrop-filter:blur(5px)}
-#problem{display:flex;align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--bad) 6%,var(--panel));color:var(--bad);padding:16px 20px;gap:12px;flex-wrap:wrap;border:1px solid var(--bad);border-radius:var(--radius);margin:0 0 24px;scroll-margin:20px}
-#problem>div{display:flex;align-items:center;gap:12px}
-#problem button{border-color:currentColor;color:var(--bad)}
+#work-problem{display:flex;align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--bad) 6%,var(--panel));color:var(--bad);padding:16px 20px;gap:12px;flex-wrap:wrap;border:1px solid var(--bad);border-radius:var(--radius);margin:0 0 24px;scroll-margin:20px}
+#work-problem>div{display:flex;align-items:center;gap:12px}
+#work-problem button{border-color:currentColor;color:var(--bad)}
 .review,.saved{grid-template-columns:1.4fr minmax(340px,1fr)}
 .empty{text-align:center;justify-items:center;padding-block:80px}
 .record{justify-content:flex-start;gap:14px;min-height:52px;text-align:left}
@@ -221,3 +221,11 @@ dialog::backdrop{background:#0a122277;backdrop-filter:blur(5px)}
   .feature-heading{gap:10px}
   .feature-heading p{font-size:.92rem}
 }
+
+.frame .wrap{min-height:60px}
+.frame .product.return{font:600 .93rem/1.4 var(--sans);letter-spacing:0;min-height:44px;font-weight:600;color:var(--muted);gap:6px}
+.frame .product:hover{color:var(--accent)}
+.frame .utilities .icon{width:44px;min-height:44px}
+.frame .tab{min-height:44px}
+.bottom .return{min-height:44px}
+@media(max-width:850px){.frame .wrap{gap:2px 8px;padding-top:4px}}

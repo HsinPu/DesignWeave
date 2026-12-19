@@ -115,7 +115,7 @@
     setText('caption',(draft?'品牌草稿':row.name)+'　/　'+modeName(preview)+' · 可操作')
     if(!prepared)return
     frame.contentWindow.postMessage({from:'dw-studio',action:'paint',caseId:site.id,hash:site.bindingHash,
-      mode:preview,values:preview==='original'?null:selected()[theme],compare:!$('copy').hidden},'*')
+      mode:preview,id:draft?null:row.id,values:preview==='original'?null:selected()[theme],compare:!$('copy').hidden},'*')
   }
   function changeSite(key){
     site=choose(key)
@@ -149,8 +149,9 @@
       const base=new URL('sites/'+site.id+'/',location.href).href.replaceAll('"','%22')
       const attr=(['light','dark'].includes(msg.theme)?' data-theme="'+msg.theme+'"':'')+
         (/^[a-z0-9-]+$/.test(msg.view||'')?' data-view="'+msg.view+'"':'')+(msg.menu?' class="menu-open"':'')
+      const current=msg.view==='workbench'?' data-work-open data-site="'+site.id+'"':''
       // Only a script-disabled, non-interactive frame receives the snapshot. Never execute its contents.
-      mirror.srcdoc='<!doctype html><html lang="zh-Hant-TW"'+attr+'><head><meta charset="utf-8">'+
+      mirror.srcdoc='<!doctype html><html lang="zh-Hant-TW"'+attr+current+'><head><meta charset="utf-8">'+
         '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src \'self\' file: data:; style-src \'self\' \'unsafe-inline\' file:">'+
         '<base href="'+base+'">'+msg.styles+'<style>html{position:relative;top:-'+Math.max(0,Number(msg.scrollY)||0)+'px;overflow:hidden}</style></head>'+msg.body+'</html>'
     }

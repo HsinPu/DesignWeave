@@ -5,9 +5,11 @@ import json
 from pathlib import Path
 
 if __package__:
+    from .site_runtime import NAV, RUNTIME, PALETTES, bundle, compile_at
     from .web_image import inspect_webp
     from .looks import LOOKS, VISITS
 else:
+    from site_runtime import NAV, RUNTIME, PALETTES, bundle, compile_at
     from web_image import inspect_webp
     from looks import LOOKS, VISITS
 
@@ -74,7 +76,7 @@ def sha(raw):
 
 def required(rows):
     names = {PREFIX + name for name in ("index.html", "ui.js", "app.js", "base.css", "catalog.js",
-                                        "gallery.js", "gallery.css")}
+                                        "gallery.js", "host.js")}
     names.update(PREFIX + row["family"] + ext for row in rows for ext in (".css", ".js"))
     names.update(SCREEN + row["id"] + "-" + size + ".webp" for row in rows for size in SIZES)
     return names
@@ -85,8 +87,10 @@ def approval(rows, files):
     actual = {p for p in files if p.startswith(PREFIX)}
     if actual != expected or files[PREFIX + "catalog.js"] != script(rows):
         raise ValueError("Unexpected workflow inventory or index")
+    if files[RUNTIME] != bundle(rows, files):
+        raise ValueError("Unreviewed website runtime. Rebuild with --catalog and review the result")
     hashes = {}
-    for path in sorted(expected | {"library/flagships/shared/palettes.js", "library/extended/workflows.json"}):
+    for path in sorted(expected | {NAV, RUNTIME, PALETTES, "library/extended/workflows.json"}):
         raw = files[path]
         if path.startswith(SCREEN):
             device = path.rsplit("-", 1)[1].split(".")[0]
@@ -108,7 +112,7 @@ def verify(root, files):
 
 
 def local_files(root, rows, candidate=None):
-    names = required(rows) | {"library/flagships/shared/palettes.js", "library/extended/workflows.json"}
+    names = required(rows) | {NAV, RUNTIME, PALETTES, "library/extended/workflows.json"}
     for file in (root / PREFIX).rglob("*"):
         if file.is_symlink() or file.is_file() and file.relative_to(root).as_posix() not in names:
             raise ValueError("Unexpected workflow file " + str(file))
@@ -161,14 +165,14 @@ def review(root, rows, candidate, approve):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--catalog", action="store_true", help="regenerate the browser and Skill indexes")
+    parser.add_argument("--catalog", action="store_true", help="regenerate the website runtime, browser and Skill indexes")
     parser.add_argument("--review", type=Path, help="preview changes from a separate capture directory")
     parser.add_argument("--approve", help="explicit SHA256 after visual review")
     args = parser.parse_args()
     if (args.approve and not args.review) or (args.catalog and args.review):
         parser.error("Review a specific candidate after rebuilding the index")
     records = catalog()
-    indexes = {PREFIX + "catalog.js": script(records),
+    indexes = {PREFIX + "catalog.js": script(records), RUNTIME: compile_at(records),
                SKILL_INDEX: skill_index(records, (ROOT / CASES).read_bytes())}
     for key, data in indexes.items():
         output = ROOT / key

@@ -13,6 +13,7 @@ const ids=only.length?only:index.map(r=>r.id)
 assert.ok(ids.length===new Set(ids).size&&ids.every(id=>index.some(r=>r.id===id)))
 const base=process.env.DESIGNWEAVE_EXTENDED?
   pathToFileURL(resolve(process.env.DESIGNWEAVE_EXTENDED,'examples/extended/index.html')):new URL('../../examples/extended/index.html',import.meta.url)
+const palettes=JSON.parse((await readFile(new URL('../../library/flagships/shared/palettes.js',import.meta.url),'utf8')).split('window.WeavePalettes=')[1].trim().replace(/;$/,''))
 const widths=[320,390,768,920,1024,1440]
 const browser=await chromium.launch({args:['--mute-audio']})
 const failures=[]
@@ -24,17 +25,18 @@ const totals=Object.fromEntries(Array.from(ids,id=>[id,0]))
 function inspect({contrast,print}){
   const problems=[],backdrops=[]
   const doc=document.documentElement
+  const scope=document.querySelector('dw-workbench').shadowRoot
   const width=doc.clientWidth
   let samples=0,skipped=0
   if(doc.scrollWidth>width+1)problems.push('viewport '+doc.scrollWidth+'/'+width)
   const identify=e=>[e.localName,e.id,e.className,e.dataset.cmd||e.dataset.field||e.dataset.pick].filter(Boolean).join('.')
   const visible=e=>e.getClientRects().length&&!e.closest('[hidden],.sr,dialog:not([open])')
-  for(const el of document.querySelectorAll('header,main,.panel,.sheet,.stack,.titleblock,.split,.seg,.actions,footer,button,a,select')){
+  for(const el of scope.querySelectorAll('header,main,.panel,.sheet,.stack,.titleblock,.split,.seg,.actions,footer,button,a,select')){
     if(!visible(el)||el.matches('.skip')||el.closest('.scroll'))continue
     if(el.scrollWidth>el.clientWidth+2&&el.clientWidth)problems.push(identify(el)+' '+el.scrollWidth+'/'+el.clientWidth)
   }
   if(!print){
-    for(const el of document.querySelectorAll('button:not(:disabled),input:not(:disabled),textarea:not(:disabled),select:not(:disabled),a[href]')){
+    for(const el of scope.querySelectorAll('button:not(:disabled),input:not(:disabled),textarea:not(:disabled),select:not(:disabled),a[href]')){
       if(!visible(el)||el.matches('.skip')||el.closest('.scroll'))continue
       const target=el.matches('input[type=checkbox]')?el.closest('label')||el:el
       const r=target.getBoundingClientRect()
@@ -56,7 +58,7 @@ function inspect({contrast,print}){
     const light=c=>c.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
       .reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0)
     const failures=new Set()
-    for(const el of document.querySelectorAll('header *,main *,footer *')){
+    for(const el of scope.querySelectorAll('header *,main *,footer *')){
       if(!(el instanceof HTMLElement)||!visible(el)||el.closest('svg,option,:disabled,.sr,.scroll [hidden],script,style')||
         ![...el.childNodes].some(n=>n.nodeType===3&&n.data.trim()))continue
       const css=getComputedStyle(el)
@@ -134,12 +136,13 @@ async function checkBackdrops(page,boxes){
   },{b64:picture.toString('base64'),boxes})
 }
 
-function mapColors(){
-  const root=document.documentElement
-  const picker=document.querySelector('#palette'),mode=document.querySelector('.utilities [data-cmd=mode]')
-  const keys=Object.keys(window.WeavePalettes)
+function mapColors(palettes){
+  const scope=document.querySelector('dw-workbench').shadowRoot
+  const root=scope.querySelector('.dw-theme')
+  const picker=scope.querySelector('#palette'),mode=scope.querySelector('.utilities [data-cmd=mode]')
+  const keys=Object.keys(palettes)
   if(keys.length!==120||picker.options.length!==121)throw Error('Palette inventory')
-  const values=()=>JSON.stringify([...document.querySelectorAll('main input,main textarea,main select,main [aria-pressed]')].map(n=>[n.value,n.checked,n.ariaPressed]))
+  const values=()=>JSON.stringify([...scope.querySelectorAll('main input,main textarea,main select,main [aria-pressed]')].map(n=>[n.value,n.checked,n.ariaPressed]))
   const before=values()
   const apply=key=>{picker.value=key;picker.dispatchEvent(new Event('change',{bubbles:true}))}
   const styles=getComputedStyle(root)
@@ -148,7 +151,7 @@ function mapColors(){
     apply(key)
     for(let i=0;i<2;i++){
       const active=root.dataset.mode
-      const tokens=window.WeavePalettes[key][active]
+      const tokens=palettes[key][active]
       for(const role of ['bg','panel','soft','tint','ink','muted','line','control','accent','on','ok','bad','warn','focus','chart','chart2','cursor']){
         if(!tokens[role]||styles.getPropertyValue('--'+role).trim()!==tokens[role])throw Error('Mapping '+[key,active,role].join('/'))
       }
@@ -163,17 +166,18 @@ function mapColors(){
 }
 
 async function check(page,id){
-  await page.goto(base.href+'?case='+id)
-  await page.locator('html[data-step=edit] main h1').waitFor()
+  await page.goto(new URL('../'+id+'/index.html#workbench',base).href)
+  await page.locator('html[data-step=edit] dw-workbench main h1').waitFor()
   await page.evaluate(()=>document.fonts.ready)
+  await page.locator('dw-workbench a.product').focus()
   await page.keyboard.press('Tab')
-  assert.equal(await page.locator('a.skip:focus').count(),1)
+  assert.equal(await page.locator('dw-workbench [data-cmd=edit]:focus').count(),1)
   await page.keyboard.press('Enter')
-  assert.equal(await page.locator('main:focus').count(),1)
+  await page.locator('dw-workbench main h1:focus').waitFor()
   const settings=page.locator('.utilities [data-cmd=settings]')
   await settings.focus()
   await page.keyboard.press('Enter')
-  assert.equal(await page.locator('#settings[open] :focus').count(),1)
+  assert.equal(await page.locator('#work-settings[open] :focus').count(),1)
   await page.keyboard.press('Escape')
   assert.equal(await page.locator('.utilities [data-cmd=settings]:focus').count(),1)
   summary.keyboard++
@@ -193,7 +197,7 @@ async function check(page,id){
       await mode.evaluate(el=>el.click())
     }
     if(all&&(width===390||width===1440)){
-      const views=await page.evaluate(mapColors)
+      const views=await page.evaluate(mapColors,palettes)
       totals[id]+=views
       summary.paletteViews+=views
     }
@@ -202,7 +206,7 @@ async function check(page,id){
   await page.emulateMedia({media:'print'})
   const print=await page.evaluate(inspect,{contrast:false,print:true})
   for(const p of print.problems)failures.push([id,'print',p])
-  assert.equal(await page.locator('main h1:visible').count(),1)
+  assert.equal(await page.locator('dw-workbench main h1:visible').count(),1)
   assert.equal(await page.locator('header nav:visible,#foot:visible,.utilities:visible').count(),0)
   summary.print++
   await page.emulateMedia({media:'screen'})

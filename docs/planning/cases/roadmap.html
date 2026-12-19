@@ -23,14 +23,14 @@
 <a href="#retrieval">選案怎麼評分</a>
 <a href="#experiment">案例有沒有改善新設計</a>
 <a href="#results">實測結果與交付決策</a>
-<a href="#extended">81 案進階流程</a></div>
+<a href="#extended">81 站操作流程</a></div>
 <a class="research" href="../../research/04-case-libraries.md">案例研究 <span>MD ↗</span></a>
 </aside>
 <main id="main">
 <header><div class="meta"><span>04 / 04　DELIVERY</span><time datetime="2026-12-12">2026.12.12</time></div>
 <h1>分發、階段與驗收</h1>
 <p class="intro">讓沒有完整案例包的專案也能工作。每次擴充前先證明原功能沒有退化，再檢查 AI 是否選對案例、做出更好的新介面。</p>
-<div class="status"><b>原作目錄 1.6.1</b><a href="../index.html">回到 1.0.0 規劃</a> <a href="../colors/index.html">配色系統規劃 →</a> <a href="../site-colors/index.html">整站換色 →</a> <a href="../spec/index.html">網頁規格書 →</a> <a href="../redesign/index.html">既有網站重構 →</a> <a href="../qa/index.html">設計品質檢查</a> <a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a><a href="../auto-spec/index.html">全自動 Spec 規劃</a></div></header>
+<div class="status"><b>案例目錄 1.7.1</b><a href="../index.html">回到 1.0.0 規劃</a> <a href="../colors/index.html">配色系統規劃 →</a> <a href="../site-colors/index.html">整站換色 →</a> <a href="../spec/index.html">網頁規格書 →</a> <a href="../redesign/index.html">既有網站重構 →</a> <a href="../qa/index.html">設計品質檢查</a> <a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a><a href="../auto-spec/index.html">全自動 Spec 規劃</a></div></header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#delivery">四種交付物</a>
 <a href="#compatibility">版本配對與回退</a>
 <a href="#stages">M6 到 M10 的交付順序</a>
@@ -38,8 +38,8 @@
 <a href="#retrieval">選案怎麼評分</a>
 <a href="#experiment">案例有沒有改善新設計</a>
 <a href="#results">實測結果與交付決策</a>
-<a href="#extended">81 案進階流程</a></nav></details>
-<div class="jump"><a href="#extended">81 案進階流程 ↓</a><a href="#stages">先看 M6–M10 的交付順序 ↓</a><a href="#results">直接看 72 次實測 ↓</a></div>
+<a href="#extended">81 站操作流程</a></nav></details>
+<div class="jump"><a href="#extended">81 站操作流程 ↓</a><a href="#stages">先看 M6–M10 的交付順序 ↓</a><a href="#results">直接看 72 次實測 ↓</a></div>
 <section id="delivery">
 <h2><span>04.1</span>四種交付物</h2>
 <p>要逛作品可直接解壓網站集。開發、安裝 Skill 或研究各狀態時有各自的 ZIP。最初版本的 <a href="../../../tools/install.mjs">安裝工具</a>只允許指定路徑的文字檔。<a href="../../../tools/release.py">發布工具</a>也會檢查來源目錄、允許的副檔名與 UTF-8。新包需要獨立建置和驗證。</p>
@@ -53,7 +53,7 @@
 <tr><th scope="row">選配案例包</th><td data-label="包含什麼">靜態圖庫、原作所需檔案、核准的狀態圖、設計理由、來源、授權與 pack.json。</td><td data-label="如何保持相容">使用獨立白名單及完整性檢查。沒有評分答案、私人畫面、發行工具、安裝腳本或模型設定。</td></tr>
 </tbody></table>
 <p><strong>容量預算</strong>　小索引起始上限 256 KiB，超出先精簡描述。1.0.0 的單檔限制為小於 2,000,000 位元組。升級時安裝紀錄含上一版文字的 JSON 編碼，須連同整份紀錄測量。首批八案的完整包先以 50 MiB 為目標，超出時分析圖檔與重複素材，不靜默刪除必測狀態。</p>
-<p>本版輕量索引 108,706 位元組，網站集 35,432,539 位元組。完整包的 782 張核准 PNG 共 173,599,519 位元組，48 份 WebP 素材共 16,212,620 位元組，含程式與清單的 ZIP 共 193,360,987 位元組。解壓後的 1,242 份檔案共 193,185,047 位元組。為保留全部狀態圖，完整案例 ZIP 與解壓後的總量各限 192 MiB，最多 4,096 份檔案，單檔仍限 8 MiB。Skill、目錄、原作和格式各自管理版本。格式不相容要提供遷移或保留舊讀取器。</p>
+<p>案例庫 1.7.1 的輕量索引 108,706 位元組，網站集 36,953,713 位元組。完整包的 782 張核准 PNG 共 176,514,944 位元組，48 份 WebP 素材共 16,212,620 位元組，含程式與清單的 ZIP 共 196,844,128 位元組。解壓後的 1,242 份檔案共 196,668,188 位元組。為保留全部狀態圖，完整案例 ZIP 與解壓後的總量各限 192 MiB，最多 4,096 份檔案，單檔仍限 8 MiB。Skill、目錄、原作和格式各自管理版本。格式不相容要提供遷移或保留舊讀取器。</p>
 </section>
 <section id="compatibility">
 <h2><span>04.2</span>版本配對與回退</h2>
@@ -151,8 +151,11 @@
 <section id="results">
 <h2><span>04.7</span>實測結果與交付決策</h2>
 <p class="note"><strong>採明確選用</strong>　保留原工作流程。想找例子時，直接要求 DesignWeave 查本機案例庫。內建摘要能在沒有案例包時運作。需要狀態截圖與程式片段，再另外安裝配對的完整包。</p>
+<h3>1.7.1 在每個網站內完成任務</h3>
+<p>在<a href="../../../index.html?view=site">案例總覽</a>依用途搜尋 86 個網站。81 個既有網站可從首頁選擇對象或條件，接著在同站檢查、修正或完成任務。五個多任務產品也列在所屬系列。點網站名稱開首頁，點任務名稱到對應步驟。</p>
+<p>81 個網站沿用原網址，更新後重跑 104 條流程的四種寬度，並核對 391 個狀態的桌機和手機畫面。版面資料的識別碼保留，整站版本及來源摘要另外記錄。升級 Skill 時請一併升級已安裝的案例包。套件不相符時只讀摘要。</p>
 <h3>1.6.1 的多機監控、登入與八組擴充</h3>
-<p>在既有八個系列各增加五個案例，新增伺服器監控、登入頁面兩個系列各五個。每個新增案例有四個頁面視圖。<a href="catalog.html#all-cases">全部 81 案</a>合計 382 個頁面視圖、239 個內頁捷徑、104 條公開操作流程與 391 個核准狀態。1.6.0 在本機核准後，另有八案整理了 HTML 空白，重新擷取後由 1.6.1 配對本版 Skill。</p>
+<p>在既有八個系列各增加五個案例，新增伺服器監控、登入頁面兩個系列各五個。每個新增案例有四個頁面視圖。<a href="catalog.html#all-cases">全部 81 案</a>合計 382 個頁面視圖、239 個內頁捷徑、104 條公開操作流程與 391 個核准狀態。1.6.0 在本機核准後，另有八案整理了 HTML 空白，重新擷取後封存為 1.6.1。</p>
 <p>新增的 200 個視圖在 320 至 1920 像素間檢查 18 種寬度。擷取時重跑 320、390、768、1440 像素，保留 390 和 1440 像素寬兩種核准圖。完整圖庫另測八種寬度、手機篩選、比較、焦點和無腳本閱讀。監控測試涵蓋離線讀值、告警及工作重派，登入測試涵蓋直接進入內頁和重設。所有服務均為本機模擬。</p>
 <p>依原標註重跑 36 題。正式排序第一名命中 23 / 24，前三名 24 / 24，必要動作平均覆蓋 100%，正確略過 12 / 12。P03 先命中新增的陶藝課，再列出原標註的展覽和購物車，按舊標註計入一筆不相關推薦。五十個新案另有中英文操作查詢測試。這些結果只反映檢索和操作，未用新案例進行模型比較。</p>
 <h3>1.5.0 的影音製作與後台管理</h3>
@@ -191,15 +194,15 @@
 <p>這是單一本機模型、模擬資料和固定元件的試驗。評閱結果無法代表真人偏好，也不涵蓋自由生成網站。耗時含取用參考與模型推論，瀏覽器驗收另計。<a href="../../../benchmarks/design/briefs.json">12 題需求</a> · <a href="../../../benchmarks/results/design-trial.json">逐次紀錄與匿名評分</a> · <a href="../../../benchmarks/README.md">重跑方法與限制</a>。</p>
 </section>
 <section id="extended">
-<h2><span>04.8</span>81 案進階流程</h2>
+<h2><span>04.8</span>81 站操作流程</h2>
 <p>原有 81 站共 382 個檢視，包含執行後動態產生的頁面。把下一個決策接到原有網站上，讓使用者能看懂資料、修改條件、處理例外、核對結果。以下是開發及驗收範圍，獨立於前面的 M10 試驗和五個旗艦案例。</p>
-<div class="jump"><a href="../../../examples/extended/index.html">開啟進階圖鑑</a> <a href="../../../examples/extended/index.html?compare=beacon">比較監控牆與交班頁</a> <a href="../../../examples/extended/index.html?size=mobile&amp;compare=cutline">比較手機剪輯介面</a></div>
+<div class="jump"><a href="../../../index.html?view=site">瀏覽網站</a> <a href="../../../examples/beacon/index.html#workbench">開啟事件值班室</a> <a href="../../../examples/cutline/index.html#workbench">試用剪輯區間</a></div>
 <h3>本機交付範圍</h3>
-<p>每站增加一項有例外處理的操作，提供草稿、核對、已確認紀錄及兩張進階截圖。原版首頁可能超過一個畫面。按「對照截圖」會將兩個首屏按相同寬度對齊，點任一圖可看原尺寸。五個登入練習登出時清除本次紀錄，其餘 76 案可另存結果。</p>
-<p>目前安裝的 Skill 可透過 <code>extended-cases.mjs</code> 依 ID 或關鍵詞讀取<a href="../../../skills/designweave/references/cases.md">進階流程摘要</a>。原選案分數、試驗紀錄與旗艦工作區各自獨立。網站集需另行解壓，Skill 不會自動連線或執行範例。</p>
+<p>每站都能從首頁開始，沿用同一份草稿處理例外、核對和確認。圖鑑的截圖預覽可切換首頁與任務，兩者都有桌機及手機畫面，點圖可看原尺寸。五個登入練習登出時清除本次紀錄，其餘 76 案可另存結果。</p>
+<p>安裝後的 Skill 可用 <code>extended-cases.mjs</code> 依照已選的網站 ID 或關鍵詞取得<a href="../../../skills/designweave/references/cases.md">站內流程摘要</a>及站內連結。選案只計一次。網站可在完整原始碼或解壓後的圖鑑開啟，Skill 不會自動連線或執行範例。</p>
 <h3>如何延伸原站</h3>
 <ul>
-<li>保留原作、原始網址、截圖與配色證據。進階版沿用品牌、插畫與影像。由新圖鑑進入任務或原本的內頁，離線網站集保留雙向導覽。</li>
+<li>沿用網站網址、品牌、插畫與影像。首頁和站內操作共用設定，導覽可以直接返回上一個檢視。以實際整合後的網站重新擷取並核對畫面。</li>
 <li>共同部分處理網址、鍵盤焦點、列印、配色、狀態提示、重設與匯出。每個系列分別處理版面和互動。每案獨立定義資料、主要決策、檢查條件與輸出，不能只換名稱和文案。</li>
 <li>草稿、預覽、已確認結果分開。錯誤保留輸入，提供具體回復動作。再次修改或取消時，使用者能區分先前確認的內容與未送出的變動。重新整理回到範例資料。</li>
 <li>所有業務資料都是虛構的。登入用公開練習值，不蒐集密碼。伺服器、付款、通知與設備控制均為本機模擬。檔案只在使用者明示操作時下載。</li>
@@ -216,208 +219,208 @@
 </ol>
 <h3>操作檢查</h3>
 <p>以 Chromium 離線實跑兩種尺寸共 162 次，包括例外、修正、確認與重設，讀回 152 份下載。逐案測試 320、390、768、920、1024、1440 像素的初始版面及兩種明暗，另檢查跳到內容、設定視窗焦點和列印版面。</p>
-<p>進階頁的 38,880 次換色檢查涵蓋 81 站、兩個寬度、120 組配色和明暗兩種模式。逐次比較 17 個色彩角色、頁面寬度與欄位保留。這些數字不含逐色視覺評分，文字對比只取初始品牌兩種模式的可見文字。沒有連線真實服務或做獨立模型效益試驗。</p>
+<p>站內操作頁的 38,880 次換色檢查涵蓋 81 站、兩個寬度、120 組配色和明暗兩種模式。逐次比較 17 個色彩角色、頁面寬度與欄位保留。這些數字不含逐色視覺評分，文字對比只取初始品牌兩種模式的可見文字。沒有連線真實服務或做獨立模型效益試驗。</p>
 <h3>逐案目標</h3>
 <p>點品牌看原站，點任務名稱實際操作。每案也可直接開啟桌機和手機對照。</p>
 <details class="verification"><summary>伺服器監控 · 5 案</summary>
 <dl>
-<dt><strong><a href="../../../examples/beacon/index.html">Beacon</a>　<a href="../../../examples/extended/index.html?case=beacon">事件值班室</a></strong>　<a href="../../../examples/extended/index.html?compare=beacon">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=beacon">手機</a></dt>
+<dt><strong><a href="../../../examples/beacon/index.html">Beacon</a>　<a href="../../../examples/beacon/index.html#workbench">事件值班室</a></strong>　<a href="../../../examples/extended/previews/beacon-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/beacon-mobile.webp">手機</a></dt>
 <dd>比對異常主機的負載、延遲和最後回報。缺樣時重新取樣，保留已選主機。核對事件交班單。</dd>
-<dt><strong><a href="../../../examples/hostline/index.html">Hostline</a>　<a href="../../../examples/extended/index.html?case=hostline">容量試算</a></strong>　<a href="../../../examples/extended/index.html?compare=hostline">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=hostline">手機</a></dt>
+<dt><strong><a href="../../../examples/hostline/index.html">Hostline</a>　<a href="../../../examples/hostline/index.html#workbench">容量試算</a></strong>　<a href="../../../examples/extended/previews/hostline-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/hostline-mobile.webp">手機</a></dt>
 <dd>對照來源與目的地主機的記憶體及負載。預計用量超標時調小移轉量或換主機。核對容量變動表。</dd>
-<dt><strong><a href="../../../examples/rackbay/index.html">RACKBAY</a>　<a href="../../../examples/extended/index.html?case=rackbay">機架配位</a></strong>　<a href="../../../examples/extended/index.html?compare=rackbay">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=rackbay">手機</a></dt>
+<dt><strong><a href="../../../examples/rackbay/index.html">RACKBAY</a>　<a href="../../../examples/rackbay/index.html#workbench">機架配位</a></strong>　<a href="../../../examples/extended/previews/rackbay-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/rackbay-mobile.webp">手機</a></dt>
 <dd>從立面選擇起始機位及設備高度。遇到占用或超過供電上限時找相鄰可用空間。核對上架工單。</dd>
-<dt><strong><a href="../../../examples/meshview/index.html">Meshview</a>　<a href="../../../examples/extended/index.html?case=meshview">繞路演練</a></strong>　<a href="../../../examples/extended/index.html?compare=meshview">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=meshview">手機</a></dt>
+<dt><strong><a href="../../../examples/meshview/index.html">Meshview</a>　<a href="../../../examples/meshview/index.html#workbench">繞路演練</a></strong>　<a href="../../../examples/extended/previews/meshview-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/meshview-mobile.webp">手機</a></dt>
 <dd>沿拓撲對照各段延遲與可用頻寬。斷線時改選備援路徑並重算延遲。核對路由比較單。</dd>
-<dt><strong><a href="../../../examples/greenbar/index.html">greenbar</a>　<a href="../../../examples/extended/index.html?case=greenbar">批次派工</a></strong>　<a href="../../../examples/extended/index.html?compare=greenbar">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=greenbar">手機</a></dt>
+<dt><strong><a href="../../../examples/greenbar/index.html">greenbar</a>　<a href="../../../examples/greenbar/index.html#workbench">批次派工</a></strong>　<a href="../../../examples/extended/previews/greenbar-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/greenbar-mobile.webp">手機</a></dt>
 <dd>依模型需求與卡片餘量配置工作。顯存不足時調整批次或切換節點。核對派工佇列。</dd>
 </dl>
 </details>
 <details class="verification"><summary>登入頁面 · 5 案</summary>
 <dl>
-<dt><strong><a href="../../../examples/cove/index.html">Cove</a>　<a href="../../../examples/extended/index.html?case=cove">新裝置登入</a></strong>　<a href="../../../examples/extended/index.html?compare=cove">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=cove">手機</a></dt>
+<dt><strong><a href="../../../examples/cove/index.html">Cove</a>　<a href="../../../examples/cove/index.html#workbench">新裝置登入</a></strong>　<a href="../../../examples/extended/previews/cove-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/cove-mobile.webp">手機</a></dt>
 <dd>比對旅行地與裝置並選擇信任期限。遇到陌生裝置先拒絕再用旅店示範機重試。核對最近活動。</dd>
-<dt><strong><a href="../../../examples/keyring/index.html">Keyring</a>　<a href="../../../examples/extended/index.html?case=keyring">備援復原</a></strong>　<a href="../../../examples/extended/index.html?compare=keyring">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=keyring">手機</a></dt>
+<dt><strong><a href="../../../examples/keyring/index.html">Keyring</a>　<a href="../../../examples/keyring/index.html#workbench">備援復原</a></strong>　<a href="../../../examples/extended/previews/keyring-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/keyring-mobile.webp">手機</a></dt>
 <dd>從裝置清單選擇可用的驗證方式。取消裝置驗證後改用未使用的備援碼。核對復原紀錄。</dd>
-<dt><strong><a href="../../../examples/daypost/index.html">Daypost</a>　<a href="../../../examples/extended/index.html?case=daypost">新信箱驗證</a></strong>　<a href="../../../examples/extended/index.html?compare=daypost">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=daypost">手機</a></dt>
+<dt><strong><a href="../../../examples/daypost/index.html">Daypost</a>　<a href="../../../examples/daypost/index.html#workbench">新信箱驗證</a></strong>　<a href="../../../examples/extended/previews/daypost-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/daypost-mobile.webp">手機</a></dt>
 <dd>比對收件別名和信件簽發時間。舊信失效後重新寄送，僅接受最新代碼。核對信箱確認信。</dd>
-<dt><strong><a href="../../../examples/portal/index.html">Portico</a>　<a href="../../../examples/extended/index.html?case=portal">跨組織登入</a></strong>　<a href="../../../examples/extended/index.html?compare=portal">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=portal">手機</a></dt>
+<dt><strong><a href="../../../examples/portal/index.html">Portico</a>　<a href="../../../examples/portal/index.html#workbench">跨組織登入</a></strong>　<a href="../../../examples/extended/previews/portal-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/portal-mobile.webp">手機</a></dt>
 <dd>從受邀身分挑選工作空間與應用。帳號不符時回到租戶選擇並保留目的地。核對應用入口。</dd>
-<dt><strong><a href="../../../examples/hearth/index.html">Hearth</a>　<a href="../../../examples/extended/index.html?case=hearth">家庭閱讀交接</a></strong>　<a href="../../../examples/extended/index.html?compare=hearth">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=hearth">手機</a></dt>
+<dt><strong><a href="../../../examples/hearth/index.html">Hearth</a>　<a href="../../../examples/hearth/index.html#workbench">家庭閱讀交接</a></strong>　<a href="../../../examples/extended/previews/hearth-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/hearth-mobile.webp">手機</a></dt>
 <dd>切換讀者、書名和剩餘閱讀時間。超出時段時縮短時間並重新解鎖。核對共讀書籤。</dd>
 </dl>
 </details>
 <details class="verification"><summary>影音製作 · 9 案</summary>
 <dl>
-<dt><strong><a href="../../../examples/chroma/index.html">Chroma</a>　<a href="../../../examples/extended/index.html?case=chroma">分鏡配色比對</a></strong>　<a href="../../../examples/extended/index.html?compare=chroma">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=chroma">手機</a></dt>
+<dt><strong><a href="../../../examples/chroma/index.html">Chroma</a>　<a href="../../../examples/chroma/index.html#workbench">分鏡配色比對</a></strong>　<a href="../../../examples/extended/previews/chroma-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/chroma-mobile.webp">手機</a></dt>
 <dd>選取參考鏡和目標鏡並調整曝光與飽和。高光溢出時依波形降低曝光。核對分鏡調色表。</dd>
-<dt><strong><a href="../../../examples/subtext/index.html">Subtext</a>　<a href="../../../examples/extended/index.html?case=subtext">字幕閱讀速度</a></strong>　<a href="../../../examples/extended/index.html?compare=subtext">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=subtext">手機</a></dt>
+<dt><strong><a href="../../../examples/subtext/index.html">Subtext</a>　<a href="../../../examples/subtext/index.html#workbench">字幕閱讀速度</a></strong>　<a href="../../../examples/extended/previews/subtext-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/subtext-mobile.webp">手機</a></dt>
 <dd>逐句查看中英文字數、時距與預覽。語速超限時縮短文字或延長出點。核對校訂版 WebVTT。</dd>
-<dt><strong><a href="../../../examples/aircut/index.html">Aircut</a>　<a href="../../../examples/extended/index.html?case=aircut">訪談精剪</a></strong>　<a href="../../../examples/extended/index.html?compare=aircut">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=aircut">手機</a></dt>
+<dt><strong><a href="../../../examples/aircut/index.html">Aircut</a>　<a href="../../../examples/aircut/index.html#workbench">訪談精剪</a></strong>　<a href="../../../examples/extended/previews/aircut-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/aircut-mobile.webp">手機</a></dt>
 <dd>勾選逐字稿片段並重排播出順序。節目超時時刪減冗句但保留開場。核對剪輯決定表。</dd>
-<dt><strong><a href="../../../examples/lumos/index.html">LUMOS</a>　<a href="../../../examples/extended/index.html?case=lumos">場景轉場排演</a></strong>　<a href="../../../examples/extended/index.html?compare=lumos">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=lumos">手機</a></dt>
+<dt><strong><a href="../../../examples/lumos/index.html">LUMOS</a>　<a href="../../../examples/lumos/index.html#workbench">場景轉場排演</a></strong>　<a href="../../../examples/extended/previews/lumos-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/lumos-mobile.webp">手機</a></dt>
 <dd>為舞台燈區調整亮度與淡入秒數。過快的轉場改用安全漸變後重播。核對燈光提示表。</dd>
-<dt><strong><a href="../../../examples/renderbay/index.html">Renderbay</a>　<a href="../../../examples/extended/index.html?case=renderbay">分段補算</a></strong>　<a href="../../../examples/extended/index.html?compare=renderbay">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=renderbay">手機</a></dt>
+<dt><strong><a href="../../../examples/renderbay/index.html">Renderbay</a>　<a href="../../../examples/renderbay/index.html#workbench">分段補算</a></strong>　<a href="../../../examples/extended/previews/renderbay-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/renderbay-mobile.webp">手機</a></dt>
 <dd>查看影格缺口和工作節點可用狀態。節點離線時改派可用節點並檢查補算範圍。核對補算清單。</dd>
-<dt><strong><a href="../../../examples/cuecast/index.html">Cuecast</a>　<a href="../../../examples/extended/index.html?case=cuecast">導播排練</a></strong>　<a href="../../../examples/extended/index.html?compare=cuecast">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=cuecast">手機</a></dt>
+<dt><strong><a href="../../../examples/cuecast/index.html">Cuecast</a>　<a href="../../../examples/cuecast/index.html#workbench">導播排練</a></strong>　<a href="../../../examples/extended/previews/cuecast-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/cuecast-mobile.webp">手機</a></dt>
 <dd>比對預監與播出源，放置字幕與轉場。訊號中斷時先換預備鏡再切出。核對切換紀錄。</dd>
-<dt><strong><a href="../../../examples/cutline/index.html">Cutline</a>　<a href="../../../examples/extended/index.html?case=cutline">精剪輸出區間</a></strong>　<a href="../../../examples/extended/index.html?compare=cutline">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=cutline">手機</a></dt>
+<dt><strong><a href="../../../examples/cutline/index.html">Cutline</a>　<a href="../../../examples/cutline/index.html#workbench">精剪輸出區間</a></strong>　<a href="../../../examples/extended/previews/cutline-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/cutline-mobile.webp">手機</a></dt>
 <dd>用多軌尺規設定入點、出點和剪接標記。出點早於入點時保留入點重設範圍。核對逐格剪輯表。</dd>
-<dt><strong><a href="../../../examples/takebook/index.html">Takebook</a>　<a href="../../../examples/extended/index.html?case=takebook">拍攝排程</a></strong>　<a href="../../../examples/extended/index.html?compare=takebook">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=takebook">手機</a></dt>
+<dt><strong><a href="../../../examples/takebook/index.html">Takebook</a>　<a href="../../../examples/takebook/index.html#workbench">拍攝排程</a></strong>　<a href="../../../examples/extended/previews/takebook-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/takebook-mobile.webp">手機</a></dt>
 <dd>依場次、光線與轉場時間安排鏡序。日落前拍不完時調整開拍時間或次序。核對拍攝通告。</dd>
-<dt><strong><a href="../../../examples/mixroom/index.html">Mixroom</a>　<a href="../../../examples/extended/index.html?case=mixroom">節目混音檢查</a></strong>　<a href="../../../examples/extended/index.html?compare=mixroom">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=mixroom">手機</a></dt>
+<dt><strong><a href="../../../examples/mixroom/index.html">Mixroom</a>　<a href="../../../examples/mixroom/index.html#workbench">節目混音檢查</a></strong>　<a href="../../../examples/extended/previews/mixroom-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/mixroom-mobile.webp">手機</a></dt>
 <dd>以分軌推桿、靜音與聲像控制左右輸出。峰值超限時逐軌降增益並重聽。核對立體聲試聽檔。</dd>
 </dl>
 </details>
 <details class="verification"><summary>後台管理 · 9 案</summary>
 <dl>
-<dt><strong><a href="../../../examples/claims/index.html">簽閱</a>　<a href="../../../examples/extended/index.html?case=claims">費用分攤</a></strong>　<a href="../../../examples/extended/index.html?compare=claims">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=claims">手機</a></dt>
+<dt><strong><a href="../../../examples/claims/index.html">簽閱</a>　<a href="../../../examples/claims/index.html#workbench">費用分攤</a></strong>　<a href="../../../examples/extended/previews/claims-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/claims-mobile.webp">手機</a></dt>
 <dd>把憑單金額分配到計畫預算。分攤不平時保留第一筆並補足差額。核對分攤傳票。</dd>
-<dt><strong><a href="../../../examples/dispatch/index.html">街配</a>　<a href="../../../examples/extended/index.html?case=dispatch">配送併單</a></strong>　<a href="../../../examples/extended/index.html?compare=dispatch">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=dispatch">手機</a></dt>
+<dt><strong><a href="../../../examples/dispatch/index.html">街配</a>　<a href="../../../examples/dispatch/index.html#workbench">配送併單</a></strong>　<a href="../../../examples/extended/previews/dispatch-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/dispatch-mobile.webp">手機</a></dt>
 <dd>在街區圖核對停靠順序與承載量。超載時拆單或改派合適車輛。核對配送路單。</dd>
-<dt><strong><a href="../../../examples/counter/index.html">麥角</a>　<a href="../../../examples/extended/index.html?case=counter">門市退貨</a></strong>　<a href="../../../examples/extended/index.html?compare=counter">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=counter">手機</a></dt>
+<dt><strong><a href="../../../examples/counter/index.html">麥角</a>　<a href="../../../examples/counter/index.html#workbench">門市退貨</a></strong>　<a href="../../../examples/extended/previews/counter-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/counter-mobile.webp">手機</a></dt>
 <dd>從原收據逐項選取退貨品項與數量。超過可退量時依原單修正。核對退款憑單。</dd>
-<dt><strong><a href="../../../examples/shiftbook/index.html">Shiftbook</a>　<a href="../../../examples/extended/index.html?case=shiftbook">換班協調</a></strong>　<a href="../../../examples/extended/index.html?compare=shiftbook">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=shiftbook">手機</a></dt>
+<dt><strong><a href="../../../examples/shiftbook/index.html">Shiftbook</a>　<a href="../../../examples/shiftbook/index.html#workbench">換班協調</a></strong>　<a href="../../../examples/extended/previews/shiftbook-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/shiftbook-mobile.webp">手機</a></dt>
 <dd>從週班表選擇值班人和代班人。重疊值班時換搭檔並對照工時。核對換班異動表。</dd>
-<dt><strong><a href="../../../examples/remit/index.html">Remit</a>　<a href="../../../examples/extended/index.html?case=remit">差額沖銷</a></strong>　<a href="../../../examples/extended/index.html?compare=remit">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=remit">手機</a></dt>
+<dt><strong><a href="../../../examples/remit/index.html">Remit</a>　<a href="../../../examples/remit/index.html#workbench">差額沖銷</a></strong>　<a href="../../../examples/extended/previews/remit-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/remit-mobile.webp">手機</a></dt>
 <dd>勾選應收項和匯費核對入帳淨額。未平衡時比對尾差並補記手續費。核對對帳分錄。</dd>
-<dt><strong><a href="../../../examples/stockroom/index.html">Stockroom</a>　<a href="../../../examples/extended/index.html?case=stockroom">跨倉調撥</a></strong>　<a href="../../../examples/extended/index.html?compare=stockroom">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=stockroom">手機</a></dt>
+<dt><strong><a href="../../../examples/stockroom/index.html">Stockroom</a>　<a href="../../../examples/stockroom/index.html#workbench">跨倉調撥</a></strong>　<a href="../../../examples/extended/previews/stockroom-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/stockroom-mobile.webp">手機</a></dt>
 <dd>核對品項、在庫量與目的倉缺口。跌破安全庫存時改為部分調撥。核對調撥台帳。</dd>
-<dt><strong><a href="../../../examples/daymark/index.html">Daymark</a>　<a href="../../../examples/extended/index.html?case=daymark">週期訂場</a></strong>　<a href="../../../examples/extended/index.html?compare=daymark">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=daymark">手機</a></dt>
+<dt><strong><a href="../../../examples/daymark/index.html">Daymark</a>　<a href="../../../examples/daymark/index.html#workbench">週期訂場</a></strong>　<a href="../../../examples/extended/previews/daymark-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/daymark-mobile.webp">手機</a></dt>
 <dd>檢視多週的場地與重疊時段。只改衝突的那一場，保留其他場次。核對系列行事曆。</dd>
-<dt><strong><a href="../../../examples/gatehouse/index.html">Gatehouse</a>　<a href="../../../examples/extended/index.html?case=gatehouse">臨時授權</a></strong>　<a href="../../../examples/extended/index.html?compare=gatehouse">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=gatehouse">手機</a></dt>
+<dt><strong><a href="../../../examples/gatehouse/index.html">Gatehouse</a>　<a href="../../../examples/gatehouse/index.html#workbench">臨時授權</a></strong>　<a href="../../../examples/extended/previews/gatehouse-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/gatehouse-mobile.webp">手機</a></dt>
 <dd>對照成員原權限與申請範圍。權限過廣時縮小範圍並設定到期時間。核對權限差異紀錄。</dd>
-<dt><strong><a href="../../../examples/pulsegrid/index.html">Pulsegrid</a>　<a href="../../../examples/extended/index.html?case=pulsegrid">維護窗口</a></strong>　<a href="../../../examples/extended/index.html?compare=pulsegrid">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=pulsegrid">手機</a></dt>
+<dt><strong><a href="../../../examples/pulsegrid/index.html">Pulsegrid</a>　<a href="../../../examples/pulsegrid/index.html#workbench">維護窗口</a></strong>　<a href="../../../examples/extended/previews/pulsegrid-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/pulsegrid-mobile.webp">手機</a></dt>
 <dd>對照服務依賴、異常時間和維護窗口。避開尖峰時段並重算暫停通知範圍。核對維護公告。</dd>
 </dl>
 </details>
 <details class="verification"><summary>企業官網 · 9 案</summary>
 <dl>
-<dt><strong><a href="../../../examples/strataworks/index.html">STRATA</a>　<a href="../../../examples/extended/index.html?case=strataworks">工地參訪規劃</a></strong>　<a href="../../../examples/extended/index.html?compare=strataworks">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=strataworks">手機</a></dt>
+<dt><strong><a href="../../../examples/strataworks/index.html">STRATA</a>　<a href="../../../examples/strataworks/index.html#workbench">工地參訪規劃</a></strong>　<a href="../../../examples/extended/previews/strataworks-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/strataworks-mobile.webp">手機</a></dt>
 <dd>依工程階段選擇參觀動線和人數。受限區封閉時改走開放路段。核對參觀動線單。</dd>
-<dt><strong><a href="../../../examples/lenslab/index.html">Lenslab</a>　<a href="../../../examples/extended/index.html?case=lenslab">視野計算台</a></strong>　<a href="../../../examples/extended/index.html?compare=lenslab">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=lenslab">手機</a></dt>
+<dt><strong><a href="../../../examples/lenslab/index.html">Lenslab</a>　<a href="../../../examples/lenslab/index.html#workbench">視野計算台</a></strong>　<a href="../../../examples/extended/previews/lenslab-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/lenslab-mobile.webp">手機</a></dt>
 <dd>用工作距離和焦距比對感測器覆蓋範圍。視野不足時重選鏡頭或加大距離。核對光學選型表。</dd>
-<dt><strong><a href="../../../examples/loopmill/index.html">loopmill</a>　<a href="../../../examples/extended/index.html?case=loopmill">材料配方室</a></strong>　<a href="../../../examples/extended/index.html?compare=loopmill">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=loopmill">手機</a></dt>
+<dt><strong><a href="../../../examples/loopmill/index.html">loopmill</a>　<a href="../../../examples/loopmill/index.html#workbench">材料配方室</a></strong>　<a href="../../../examples/extended/previews/loopmill-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/loopmill-mobile.webp">手機</a></dt>
 <dd>以再生比例與板材面積試算用料。再生料不足時調整批量。核對打樣配方。</dd>
-<dt><strong><a href="../../../examples/arcspan/index.html">ARC / SPAN</a>　<a href="../../../examples/extended/index.html?case=arcspan">橋跨配置研究</a></strong>　<a href="../../../examples/extended/index.html?compare=arcspan">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=arcspan">手機</a></dt>
+<dt><strong><a href="../../../examples/arcspan/index.html">ARC / SPAN</a>　<a href="../../../examples/arcspan/index.html#workbench">橋跨配置研究</a></strong>　<a href="../../../examples/extended/previews/arcspan-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/arcspan-mobile.webp">手機</a></dt>
 <dd>拖動或輸入墩位並查看跨距和河道。墩位落入通航帶時移到邊界以外。核對跨距示意圖。</dd>
-<dt><strong><a href="../../../examples/roastery/index.html">Ember &amp; Co.</a>　<a href="../../../examples/extended/index.html?case=roastery">每週供豆</a></strong>　<a href="../../../examples/extended/index.html?compare=roastery">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=roastery">手機</a></dt>
+<dt><strong><a href="../../../examples/roastery/index.html">Ember &amp; Co.</a>　<a href="../../../examples/roastery/index.html#workbench">每週供豆</a></strong>　<a href="../../../examples/extended/previews/roastery-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/roastery-mobile.webp">手機</a></dt>
 <dd>依每日杯數、克數和配送頻率估算供應。單批超過容量時增加配送次數。核對供豆計畫。</dd>
-<dt><strong><a href="../../../examples/aerfield/index.html">Aerfield</a>　<a href="../../../examples/extended/index.html?case=aerfield">風場情境比較</a></strong>　<a href="../../../examples/extended/index.html?compare=aerfield">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=aerfield">手機</a></dt>
+<dt><strong><a href="../../../examples/aerfield/index.html">Aerfield</a>　<a href="../../../examples/aerfield/index.html#workbench">風場情境比較</a></strong>　<a href="../../../examples/extended/previews/aerfield-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/aerfield-mobile.webp">手機</a></dt>
 <dd>調整機組數和容量因數，查看發電量差異。超過併網容量時減少機組。核對發電情境表。</dd>
-<dt><strong><a href="../../../examples/hushform/index.html">Hushform</a>　<a href="../../../examples/extended/index.html?case=hushform">辦公艙配置</a></strong>　<a href="../../../examples/extended/index.html?compare=hushform">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=hushform">手機</a></dt>
+<dt><strong><a href="../../../examples/hushform/index.html">Hushform</a>　<a href="../../../examples/hushform/index.html#workbench">辦公艙配置</a></strong>　<a href="../../../examples/extended/previews/hushform-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/hushform-mobile.webp">手機</a></dt>
 <dd>以平面圖比對空間、型號和走道留白。入口受阻時改變朝向或減少數量。核對配置清單。</dd>
-<dt><strong><a href="../../../examples/portlane/index.html">Portlane</a>　<a href="../../../examples/extended/index.html?case=portlane">貨櫃併載</a></strong>　<a href="../../../examples/extended/index.html?compare=portlane">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=portlane">手機</a></dt>
+<dt><strong><a href="../../../examples/portlane/index.html">Portlane</a>　<a href="../../../examples/portlane/index.html#workbench">貨櫃併載</a></strong>　<a href="../../../examples/extended/previews/portlane-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/portlane-mobile.webp">手機</a></dt>
 <dd>依箱型核對體積、重量與截關日期。超過單櫃限額時拆櫃重算。核對裝櫃明細。</dd>
-<dt><strong><a href="../../../examples/margin/index.html">Margin</a>　<a href="../../../examples/extended/index.html?case=margin">提案工作坊</a></strong>　<a href="../../../examples/extended/index.html?compare=margin">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=margin">手機</a></dt>
+<dt><strong><a href="../../../examples/margin/index.html">Margin</a>　<a href="../../../examples/margin/index.html#workbench">提案工作坊</a></strong>　<a href="../../../examples/extended/previews/margin-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/margin-mobile.webp">手機</a></dt>
 <dd>從專題挑選議題並安排討論時長。議程超時時縮短輪次或延長場次。核對工作坊議程。</dd>
 </dl>
 </details>
 <details class="verification"><summary>SaaS · 9 案</summary>
 <dl>
-<dt><strong><a href="../../../examples/dealroom/index.html">Dealroom</a>　<a href="../../../examples/extended/index.html?case=dealroom">季度推估</a></strong>　<a href="../../../examples/extended/index.html?compare=dealroom">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=dealroom">手機</a></dt>
+<dt><strong><a href="../../../examples/dealroom/index.html">Dealroom</a>　<a href="../../../examples/dealroom/index.html#workbench">季度推估</a></strong>　<a href="../../../examples/extended/previews/dealroom-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/dealroom-mobile.webp">手機</a></dt>
 <dd>調整商機階段與成交信心，核對加權金額。簽約日跨季時調整預測區間。核對預測快照。</dd>
-<dt><strong><a href="../../../examples/slotty/index.html">Slotty</a>　<a href="../../../examples/extended/index.html?case=slotty">共同空檔</a></strong>　<a href="../../../examples/extended/index.html?compare=slotty">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=slotty">手機</a></dt>
+<dt><strong><a href="../../../examples/slotty/index.html">Slotty</a>　<a href="../../../examples/slotty/index.html#workbench">共同空檔</a></strong>　<a href="../../../examples/extended/previews/slotty-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/slotty-mobile.webp">手機</a></dt>
 <dd>沿三地時間軸挑選時段與會議長度。遇到忙碌區段時搜尋下一段交集。核對會議行事曆。</dd>
-<dt><strong><a href="../../../examples/ledgerly/index.html">Ledgerly</a>　<a href="../../../examples/extended/index.html?case=ledgerly">續訂情境</a></strong>　<a href="../../../examples/extended/index.html?compare=ledgerly">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=ledgerly">手機</a></dt>
+<dt><strong><a href="../../../examples/ledgerly/index.html">Ledgerly</a>　<a href="../../../examples/ledgerly/index.html#workbench">續訂情境</a></strong>　<a href="../../../examples/extended/previews/ledgerly-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/ledgerly-mobile.webp">手機</a></dt>
 <dd>比較方案流失量、升級數與淨月收。升級人數超過可用戶數時修正基數。核對月收變動表。</dd>
-<dt><strong><a href="../../../examples/polyglot/index.html">Babelly</a>　<a href="../../../examples/extended/index.html?case=polyglot">語系交付</a></strong>　<a href="../../../examples/extended/index.html?compare=polyglot">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=polyglot">手機</a></dt>
+<dt><strong><a href="../../../examples/polyglot/index.html">Babelly</a>　<a href="../../../examples/polyglot/index.html#workbench">語系交付</a></strong>　<a href="../../../examples/extended/previews/polyglot-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/polyglot-mobile.webp">手機</a></dt>
 <dd>編輯翻譯、切換預覽寬度及比對變數。變數遺漏時定位並補回原標記。核對語系資源檔。</dd>
-<dt><strong><a href="../../../examples/flowkit/index.html">Flowkit</a>　<a href="../../../examples/extended/index.html?case=flowkit">分流模擬器</a></strong>　<a href="../../../examples/extended/index.html?compare=flowkit">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=flowkit">手機</a></dt>
+<dt><strong><a href="../../../examples/flowkit/index.html">Flowkit</a>　<a href="../../../examples/flowkit/index.html#workbench">分流模擬器</a></strong>　<a href="../../../examples/extended/previews/flowkit-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/flowkit-mobile.webp">手機</a></dt>
 <dd>連接條件分支並送入測試事件。未連接的分支補上終點後重跑。核對節點執行軌跡。</dd>
-<dt><strong><a href="../../../examples/relay/index.html">Relay</a>　<a href="../../../examples/extended/index.html?case=relay">衝刺規劃</a></strong>　<a href="../../../examples/extended/index.html?compare=relay">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=relay">手機</a></dt>
+<dt><strong><a href="../../../examples/relay/index.html">Relay</a>　<a href="../../../examples/relay/index.html#workbench">衝刺規劃</a></strong>　<a href="../../../examples/extended/previews/relay-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/relay-mobile.webp">手機</a></dt>
 <dd>分派待辦點數並檢查成員剩餘容量。超出可用點數時重新分派或移回待辦。核對衝刺範圍。</dd>
-<dt><strong><a href="../../../examples/signal/index.html">Signal</a>　<a href="../../../examples/extended/index.html?case=signal">漏斗分析</a></strong>　<a href="../../../examples/extended/index.html?compare=signal">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=signal">手機</a></dt>
+<dt><strong><a href="../../../examples/signal/index.html">Signal</a>　<a href="../../../examples/signal/index.html#workbench">漏斗分析</a></strong>　<a href="../../../examples/extended/previews/signal-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/signal-mobile.webp">手機</a></dt>
 <dd>選定轉換步驟與使用者群組查看流失。樣本過小時放寬條件並保留漏斗。核對轉換分析表。</dd>
-<dt><strong><a href="../../../examples/sunday/index.html">Sunday</a>　<a href="../../../examples/extended/index.html?case=sunday">客服交接</a></strong>　<a href="../../../examples/extended/index.html?compare=sunday">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=sunday">手機</a></dt>
+<dt><strong><a href="../../../examples/sunday/index.html">Sunday</a>　<a href="../../../examples/sunday/index.html#workbench">客服交接</a></strong>　<a href="../../../examples/extended/previews/sunday-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/sunday-mobile.webp">手機</a></dt>
 <dd>根據對話及內部摘要分派專人。私人備註誤入外寄時移回內部欄位。核對交接摘要。</dd>
-<dt><strong><a href="../../../examples/foldform/index.html">Foldform</a>　<a href="../../../examples/extended/index.html?case=foldform">條件表單測試</a></strong>　<a href="../../../examples/extended/index.html?compare=foldform">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=foldform">手機</a></dt>
+<dt><strong><a href="../../../examples/foldform/index.html">Foldform</a>　<a href="../../../examples/foldform/index.html#workbench">條件表單測試</a></strong>　<a href="../../../examples/extended/previews/foldform-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/foldform-mobile.webp">手機</a></dt>
 <dd>編排問題、設定分支並逐題試填。分支形成迴圈時改接有效結尾。核對表單路徑圖。</dd>
 </dl>
 </details>
 <details class="verification"><summary>生活風格 · 9 案</summary>
 <dl>
-<dt><strong><a href="../../../examples/tea-day/index.html">日茶所</a>　<a href="../../../examples/extended/index.html?case=tea-day">三泡茶譜</a></strong>　<a href="../../../examples/extended/index.html?compare=tea-day">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=tea-day">手機</a></dt>
+<dt><strong><a href="../../../examples/tea-day/index.html">日茶所</a>　<a href="../../../examples/tea-day/index.html#workbench">三泡茶譜</a></strong>　<a href="../../../examples/extended/previews/tea-day-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/tea-day-mobile.webp">手機</a></dt>
 <dd>依茶款、壺量和濃度比較每泡時間。超出建議水溫時調回茶款溫區。核對沖泡卡。</dd>
-<dt><strong><a href="../../../examples/stillwood/index.html">stillwood</a>　<a href="../../../examples/extended/index.html?case=stillwood">餐桌搭配</a></strong>　<a href="../../../examples/extended/index.html?compare=stillwood">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=stillwood">手機</a></dt>
+<dt><strong><a href="../../../examples/stillwood/index.html">stillwood</a>　<a href="../../../examples/stillwood/index.html#workbench">餐桌搭配</a></strong>　<a href="../../../examples/extended/previews/stillwood-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/stillwood-mobile.webp">手機</a></dt>
 <dd>在平面圖排列桌椅並核對邊距。椅距不足時更換寬度或減少席位。核對空間配置圖。</dd>
-<dt><strong><a href="../../../examples/clayroom/index.html">土曜日</a>　<a href="../../../examples/extended/index.html?case=clayroom">作品入窯</a></strong>　<a href="../../../examples/extended/index.html?compare=clayroom">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=clayroom">手機</a></dt>
+<dt><strong><a href="../../../examples/clayroom/index.html">土曜日</a>　<a href="../../../examples/clayroom/index.html#workbench">作品入窯</a></strong>　<a href="../../../examples/extended/previews/clayroom-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/clayroom-mobile.webp">手機</a></dt>
 <dd>挑選泥料、釉色與燒成溫區。泥釉溫區不合時改配相容釉色。核對窯燒標籤。</dd>
-<dt><strong><a href="../../../examples/pedal/index.html">PEDAL</a>　<a href="../../../examples/extended/index.html?case=pedal">分段騎乘計畫</a></strong>　<a href="../../../examples/extended/index.html?compare=pedal">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=pedal">手機</a></dt>
+<dt><strong><a href="../../../examples/pedal/index.html">PEDAL</a>　<a href="../../../examples/pedal/index.html#workbench">分段騎乘計畫</a></strong>　<a href="../../../examples/extended/previews/pedal-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/pedal-mobile.webp">手機</a></dt>
 <dd>比對爬升、分段速度與補給時間。過晚抵達時提前出發或縮短路線。核對車隊路書。</dd>
-<dt><strong><a href="../../../examples/sonata/index.html">Sonata</a>　<a href="../../../examples/extended/index.html?case=sonata">連席選位</a></strong>　<a href="../../../examples/extended/index.html?compare=sonata">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=sonata">手機</a></dt>
+<dt><strong><a href="../../../examples/sonata/index.html">Sonata</a>　<a href="../../../examples/sonata/index.html#workbench">連席選位</a></strong>　<a href="../../../examples/extended/previews/sonata-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/sonata-mobile.webp">手機</a></dt>
 <dd>從座席圖選擇同排座位與票種。無法連坐時尋找同區相鄰席位。核對連席票券。</dd>
-<dt><strong><a href="../../../examples/tavola/index.html">Tavola</a>　<a href="../../../examples/extended/index.html?case=tavola">共享菜單</a></strong>　<a href="../../../examples/extended/index.html?compare=tavola">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=tavola">手機</a></dt>
+<dt><strong><a href="../../../examples/tavola/index.html">Tavola</a>　<a href="../../../examples/tavola/index.html#workbench">共享菜單</a></strong>　<a href="../../../examples/extended/previews/tavola-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/tavola-mobile.webp">手機</a></dt>
 <dd>依賓客飲食偏好與桌次搭配菜色。遇到不合偏好的料理時單獨替換。核對餐桌菜單。</dd>
-<dt><strong><a href="../../../examples/wild-coast/index.html">野岸</a>　<a href="../../../examples/extended/index.html?case=wild-coast">折返時間表</a></strong>　<a href="../../../examples/extended/index.html?compare=wild-coast">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=wild-coast">手機</a></dt>
+<dt><strong><a href="../../../examples/wild-coast/index.html">野岸</a>　<a href="../../../examples/wild-coast/index.html#workbench">折返時間表</a></strong>　<a href="../../../examples/extended/previews/wild-coast-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/wild-coast-mobile.webp">手機</a></dt>
 <dd>依日照和高程估算里程與休息點。預估日落後回程時提前折返。核對步道路書。</dd>
-<dt><strong><a href="../../../examples/forma/index.html">FORMA</a>　<a href="../../../examples/extended/index.html?case=forma">空間需求簡報</a></strong>　<a href="../../../examples/extended/index.html?compare=forma">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=forma">手機</a></dt>
+<dt><strong><a href="../../../examples/forma/index.html">FORMA</a>　<a href="../../../examples/forma/index.html#workbench">空間需求簡報</a></strong>　<a href="../../../examples/extended/previews/forma-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/forma-mobile.webp">手機</a></dt>
 <dd>按用途分配室內面積與動線比例。總面積不足時調整單一區域。核對空間簡報。</dd>
-<dt><strong><a href="../../../examples/paper-isle/index.html">紙上島</a>　<a href="../../../examples/extended/index.html?case=paper-isle">主題書袋</a></strong>　<a href="../../../examples/extended/index.html?compare=paper-isle">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=paper-isle">手機</a></dt>
+<dt><strong><a href="../../../examples/paper-isle/index.html">紙上島</a>　<a href="../../../examples/paper-isle/index.html#workbench">主題書袋</a></strong>　<a href="../../../examples/extended/previews/paper-isle-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/paper-isle-mobile.webp">手機</a></dt>
 <dd>從書架選書並安排閱讀順序。超出閱讀天數時移除或縮短選讀內容。核對閱讀月曆。</dd>
 </dl>
 </details>
 <details class="verification"><summary>影像主視覺 · 8 案</summary>
 <dl>
-<dt><strong><a href="../../../examples/brine/index.html">brine</a>　<a href="../../../examples/extended/index.html?case=brine">潮時課表</a></strong>　<a href="../../../examples/extended/index.html?compare=brine">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=brine">手機</a></dt>
+<dt><strong><a href="../../../examples/brine/index.html">brine</a>　<a href="../../../examples/brine/index.html#workbench">潮時課表</a></strong>　<a href="../../../examples/extended/previews/brine-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/brine-mobile.webp">手機</a></dt>
 <dd>沿潮位曲線選時段及課程級別。時段不符課程條件時移到下一個窗口。核對課前通知。</dd>
-<dt><strong><a href="../../../examples/aurora/index.html">Nótt</a>　<a href="../../../examples/extended/index.html?case=aurora">星軌計時</a></strong>　<a href="../../../examples/extended/index.html?compare=aurora">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=aurora">手機</a></dt>
+<dt><strong><a href="../../../examples/aurora/index.html">Nótt</a>　<a href="../../../examples/aurora/index.html#workbench">星軌計時</a></strong>　<a href="../../../examples/extended/previews/aurora-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/aurora-mobile.webp">手機</a></dt>
 <dd>調整曝光、間隔與張數查看拍攝時間。超出觀測窗口時減少張數。核對拍攝序列。</dd>
-<dt><strong><a href="../../../examples/parfum/index.html">Miette</a>　<a href="../../../examples/extended/index.html?case=parfum">香調試配</a></strong>　<a href="../../../examples/extended/index.html?compare=parfum">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=parfum">手機</a></dt>
+<dt><strong><a href="../../../examples/parfum/index.html">Miette</a>　<a href="../../../examples/parfum/index.html#workbench">香調試配</a></strong>　<a href="../../../examples/extended/previews/parfum-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/parfum-mobile.webp">手機</a></dt>
 <dd>依前中後調配重預覽香氣輪廓。比例未滿或超額時配平尾調。核對試香配方卡。</dd>
-<dt><strong><a href="../../../examples/drift/index.html">DRIFT</a>　<a href="../../../examples/extended/index.html?case=drift">雙腳尺碼比對</a></strong>　<a href="../../../examples/extended/index.html?compare=drift">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=drift">手機</a></dt>
+<dt><strong><a href="../../../examples/drift/index.html">DRIFT</a>　<a href="../../../examples/drift/index.html#workbench">雙腳尺碼比對</a></strong>　<a href="../../../examples/extended/previews/drift-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/drift-mobile.webp">手機</a></dt>
 <dd>比較雙腳長度與鞋楦內長。預留空間不足時改選合適尺碼。核對試穿卡。</dd>
-<dt><strong><a href="../../../examples/orbital/index.html">Orbital</a>　<a href="../../../examples/extended/index.html?case=orbital">聲音曲線</a></strong>　<a href="../../../examples/extended/index.html?compare=orbital">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=orbital">手機</a></dt>
+<dt><strong><a href="../../../examples/orbital/index.html">Orbital</a>　<a href="../../../examples/orbital/index.html#workbench">聲音曲線</a></strong>　<a href="../../../examples/extended/previews/orbital-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/orbital-mobile.webp">手機</a></dt>
 <dd>調整各頻段並比較原聲和試聽設定。增益過高時降低總增益再試聽。核對等化器設定。</dd>
-<dt><strong><a href="../../../examples/mist-lodge/index.html">霧棲山居</a>　<a href="../../../examples/extended/index.html?case=mist-lodge">連住選房</a></strong>　<a href="../../../examples/extended/index.html?compare=mist-lodge">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=mist-lodge">手機</a></dt>
+<dt><strong><a href="../../../examples/mist-lodge/index.html">霧棲山居</a>　<a href="../../../examples/mist-lodge/index.html#workbench">連住選房</a></strong>　<a href="../../../examples/extended/previews/mist-lodge-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/mist-lodge-mobile.webp">手機</a></dt>
 <dd>在空房日曆選擇入住日和住宿晚數。碰到滿房日期時換到連續空檔。核對住宿明細。</dd>
-<dt><strong><a href="../../../examples/sunzip/index.html">SUNZIP</a>　<a href="../../../examples/extended/index.html?case=sunzip">訂閱果箱</a></strong>　<a href="../../../examples/extended/index.html?compare=sunzip">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=sunzip">手機</a></dt>
+<dt><strong><a href="../../../examples/sunzip/index.html">SUNZIP</a>　<a href="../../../examples/sunzip/index.html#workbench">訂閱果箱</a></strong>　<a href="../../../examples/extended/previews/sunzip-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/sunzip-mobile.webp">手機</a></dt>
 <dd>按口味分配果汁瓶數和配送週期。瓶數未滿時以選定口味補齊。核對訂閱配送單。</dd>
-<dt><strong><a href="../../../examples/night-wave/index.html">Nightwave</a>　<a href="../../../examples/extended/index.html?case=night-wave">深夜歌單</a></strong>　<a href="../../../examples/extended/index.html?compare=night-wave">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=night-wave">手機</a></dt>
+<dt><strong><a href="../../../examples/night-wave/index.html">Nightwave</a>　<a href="../../../examples/night-wave/index.html#workbench">深夜歌單</a></strong>　<a href="../../../examples/extended/previews/night-wave-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/night-wave-mobile.webp">手機</a></dt>
 <dd>調整曲序、交疊秒數與試播段落。轉場比片段長時縮短交疊。核對播放順序表。</dd>
 </dl>
 </details>
 <details class="verification"><summary>插畫與海報 · 9 案</summary>
 <dl>
-<dt><strong><a href="../../../examples/kite/index.html">風來啦</a>　<a href="../../../examples/extended/index.html?case=kite">風箏工坊</a></strong>　<a href="../../../examples/extended/index.html?compare=kite">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=kite">手機</a></dt>
+<dt><strong><a href="../../../examples/kite/index.html">風來啦</a>　<a href="../../../examples/kite/index.html#workbench">風箏工坊</a></strong>　<a href="../../../examples/extended/previews/kite-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/kite-mobile.webp">手機</a></dt>
 <dd>挑選風箏配色、尾帶與活動場次。材料包不足時改換場次或人數。核對風箏圖樣。</dd>
-<dt><strong><a href="../../../examples/parade/index.html">小港漫遊</a>　<a href="../../../examples/extended/index.html?case=parade">漫遊明信片</a></strong>　<a href="../../../examples/extended/index.html?compare=parade">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=parade">手機</a></dt>
+<dt><strong><a href="../../../examples/parade/index.html">小港漫遊</a>　<a href="../../../examples/parade/index.html#workbench">漫遊明信片</a></strong>　<a href="../../../examples/extended/previews/parade-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/parade-mobile.webp">手機</a></dt>
 <dd>從港邊景點排定路線並排版郵戳。未到訪的郵戳需先加入行程。核對散步明信片。</dd>
-<dt><strong><a href="../../../examples/soundcheck/index.html">音檢中</a>　<a href="../../../examples/extended/index.html?case=soundcheck">雙舞台追場</a></strong>　<a href="../../../examples/extended/index.html?compare=soundcheck">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=soundcheck">手機</a></dt>
+<dt><strong><a href="../../../examples/soundcheck/index.html">音檢中</a>　<a href="../../../examples/soundcheck/index.html#workbench">雙舞台追場</a></strong>　<a href="../../../examples/extended/previews/soundcheck-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/soundcheck-mobile.webp">手機</a></dt>
 <dd>排入演出並計算舞台移動時間。趕不上開演時更換衝突場次。核對追場時間表。</dd>
-<dt><strong><a href="../../../examples/sprout/index.html">種子會</a>　<a href="../../../examples/extended/index.html?case=sprout">植物交換配對</a></strong>　<a href="../../../examples/extended/index.html?compare=sprout">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=sprout">手機</a></dt>
+<dt><strong><a href="../../../examples/sprout/index.html">種子會</a>　<a href="../../../examples/sprout/index.html#workbench">植物交換配對</a></strong>　<a href="../../../examples/extended/previews/sprout-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/sprout-mobile.webp">手機</a></dt>
 <dd>依光線、空間和可交換種苗尋找對象。環境不符時換成合適品種。核對交換植栽卡。</dd>
-<dt><strong><a href="../../../examples/moonmail/index.html">Moonmail</a>　<a href="../../../examples/extended/index.html?case=moonmail">月面寄信</a></strong>　<a href="../../../examples/extended/index.html?compare=moonmail">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=moonmail">手機</a></dt>
+<dt><strong><a href="../../../examples/moonmail/index.html">Moonmail</a>　<a href="../../../examples/moonmail/index.html#workbench">月面寄信</a></strong>　<a href="../../../examples/extended/previews/moonmail-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/moonmail-mobile.webp">手機</a></dt>
 <dd>組合郵票面額、收件星區和信封圖案。郵資不足時補上差額。核對月面信封。</dd>
-<dt><strong><a href="../../../examples/exhibition/index.html">海岸美術館</a>　<a href="../../../examples/extended/index.html?case=exhibition">策展散步</a></strong>　<a href="../../../examples/extended/index.html?compare=exhibition">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=exhibition">手機</a></dt>
+<dt><strong><a href="../../../examples/exhibition/index.html">海岸美術館</a>　<a href="../../../examples/exhibition/index.html#workbench">策展散步</a></strong>　<a href="../../../examples/extended/previews/exhibition-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/exhibition-mobile.webp">手機</a></dt>
 <dd>依展廳路線安排作品與停留分鐘。閉館前來不及時調整起點或停留長度。核對展間導覽卡。</dd>
-<dt><strong><a href="../../../examples/folio/index.html">島的側影</a>　<a href="../../../examples/extended/index.html?case=folio">版畫選框</a></strong>　<a href="../../../examples/extended/index.html?compare=folio">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=folio">手機</a></dt>
+<dt><strong><a href="../../../examples/folio/index.html">島的側影</a>　<a href="../../../examples/folio/index.html#workbench">版畫選框</a></strong>　<a href="../../../examples/extended/previews/folio-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/folio-mobile.webp">手機</a></dt>
 <dd>調整紙張、留白與框色即時預覽。畫芯大於可用框面時更換畫框。核對裝裱圖。</dd>
-<dt><strong><a href="../../../examples/studio/index.html">小暑花房</a>　<a href="../../../examples/extended/index.html?case=studio">花束設計</a></strong>　<a href="../../../examples/extended/index.html?compare=studio">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=studio">手機</a></dt>
+<dt><strong><a href="../../../examples/studio/index.html">小暑花房</a>　<a href="../../../examples/studio/index.html#workbench">花束設計</a></strong>　<a href="../../../examples/extended/previews/studio-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/studio-mobile.webp">手機</a></dt>
 <dd>用主花、配花與葉材組合花束。主花庫存不足時換季節替代品。核對花材配方。</dd>
-<dt><strong><a href="../../../examples/market-cart/index.html">日常土器</a>　<a href="../../../examples/extended/index.html?case=market-cart">禮盒裝箱</a></strong>　<a href="../../../examples/extended/index.html?compare=market-cart">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=market-cart">手機</a></dt>
+<dt><strong><a href="../../../examples/market-cart/index.html">日常土器</a>　<a href="../../../examples/market-cart/index.html#workbench">禮盒裝箱</a></strong>　<a href="../../../examples/extended/previews/market-cart-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/market-cart-mobile.webp">手機</a></dt>
 <dd>把不同尺寸的器皿放進分格禮盒。格位或重量超限時更換箱型。核對禮盒裝箱圖。</dd>
 </dl>
 </details>
 <details class="verification"><summary>工作介面 · 9 案</summary>
 <dl>
-<dt><strong><a href="../../../examples/noteboard/index.html">Sticky</a>　<a href="../../../examples/extended/index.html?case=noteboard">便利貼分群</a></strong>　<a href="../../../examples/extended/index.html?compare=noteboard">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=noteboard">手機</a></dt>
+<dt><strong><a href="../../../examples/noteboard/index.html">Sticky</a>　<a href="../../../examples/noteboard/index.html#workbench">便利貼分群</a></strong>　<a href="../../../examples/extended/previews/noteboard-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/noteboard-mobile.webp">手機</a></dt>
 <dd>將便條移到主題欄並分配投票點數。投票超額時收回部分票數。核對討論決議。</dd>
-<dt><strong><a href="../../../examples/diffdesk/index.html">Diffdesk</a>　<a href="../../../examples/extended/index.html?case=diffdesk">雙欄合稿</a></strong>　<a href="../../../examples/extended/index.html?compare=diffdesk">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=diffdesk">手機</a></dt>
+<dt><strong><a href="../../../examples/diffdesk/index.html">Diffdesk</a>　<a href="../../../examples/diffdesk/index.html#workbench">雙欄合稿</a></strong>　<a href="../../../examples/extended/previews/diffdesk-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/diffdesk-mobile.webp">手機</a></dt>
 <dd>逐段比較版本並選取保留文字。同段衝突時編輯合併內容再檢視。核對合併稿。</dd>
-<dt><strong><a href="../../../examples/habitbox/index.html">Mellow</a>　<a href="../../../examples/extended/index.html?case=habitbox">下週習慣表</a></strong>　<a href="../../../examples/extended/index.html?compare=habitbox">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=habitbox">手機</a></dt>
+<dt><strong><a href="../../../examples/habitbox/index.html">Mellow</a>　<a href="../../../examples/habitbox/index.html#workbench">下週習慣表</a></strong>　<a href="../../../examples/extended/previews/habitbox-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/habitbox-mobile.webp">手機</a></dt>
 <dd>在週曆安排各習慣所需時間。單日超出預算時移到其他日期。核對每週清單。</dd>
-<dt><strong><a href="../../../examples/cartograph/index.html">Pathways</a>　<a href="../../../examples/extended/index.html?case=cartograph">多站步行</a></strong>　<a href="../../../examples/extended/index.html?compare=cartograph">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=cartograph">手機</a></dt>
+<dt><strong><a href="../../../examples/cartograph/index.html">Pathways</a>　<a href="../../../examples/cartograph/index.html#workbench">多站步行</a></strong>　<a href="../../../examples/extended/previews/cartograph-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/cartograph-mobile.webp">手機</a></dt>
 <dd>從街區圖選取地標並變更停靠順序。遇到封路時改走替代路段。核對步行路線圖。</dd>
-<dt><strong><a href="../../../examples/inbox/index.html">Letterly</a>　<a href="../../../examples/extended/index.html?case=inbox">信件規則沙盒</a></strong>　<a href="../../../examples/extended/index.html?compare=inbox">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=inbox">手機</a></dt>
+<dt><strong><a href="../../../examples/inbox/index.html">Letterly</a>　<a href="../../../examples/inbox/index.html#workbench">信件規則沙盒</a></strong>　<a href="../../../examples/extended/previews/inbox-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/inbox-mobile.webp">手機</a></dt>
 <dd>輸入分類條件並試跑範例信箱。誤選重要郵件時加入排除條件。核對規則命中報表。</dd>
-<dt><strong><a href="../../../examples/file-desk/index.html">分格</a>　<a href="../../../examples/extended/index.html?case=file-desk">批次重新命名</a></strong>　<a href="../../../examples/extended/index.html?compare=file-desk">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=file-desk">手機</a></dt>
+<dt><strong><a href="../../../examples/file-desk/index.html">分格</a>　<a href="../../../examples/file-desk/index.html#workbench">批次重新命名</a></strong>　<a href="../../../examples/extended/previews/file-desk-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/file-desk-mobile.webp">手機</a></dt>
 <dd>勾選素材並預覽檔名格式與流水號。檔名衝突時調整起始編號。核對檔名對照表。</dd>
-<dt><strong><a href="../../../examples/assistant/index.html">流光筆記</a>　<a href="../../../examples/extended/index.html?case=assistant">引文整理</a></strong>　<a href="../../../examples/extended/index.html?compare=assistant">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=assistant">手機</a></dt>
+<dt><strong><a href="../../../examples/assistant/index.html">流光筆記</a>　<a href="../../../examples/assistant/index.html#workbench">引文整理</a></strong>　<a href="../../../examples/extended/previews/assistant-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/assistant-mobile.webp">手機</a></dt>
 <dd>從筆記挑選原文為摘要加上來源標記。缺少引文時返回來源段落補記。核對帶來源的摘要。</dd>
-<dt><strong><a href="../../../examples/filters/index.html">潮汐商行</a>　<a href="../../../examples/extended/index.html?case=filters">分批履約</a></strong>　<a href="../../../examples/extended/index.html?compare=filters">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=filters">手機</a></dt>
+<dt><strong><a href="../../../examples/filters/index.html">潮汐商行</a>　<a href="../../../examples/filters/index.html#workbench">分批履約</a></strong>　<a href="../../../examples/extended/previews/filters-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/filters-mobile.webp">手機</a></dt>
 <dd>從多門市訂單勾選批次並核對可用存量。缺貨時拆出例外訂單再確認。核對履約批次表。</dd>
-<dt><strong><a href="../../../examples/team-setup/index.html">輕舟</a>　<a href="../../../examples/extended/index.html?case=team-setup">到職範本</a></strong>　<a href="../../../examples/extended/index.html?compare=team-setup">桌機</a> · <a href="../../../examples/extended/index.html?size=mobile&amp;compare=team-setup">手機</a></dt>
+<dt><strong><a href="../../../examples/team-setup/index.html">輕舟</a>　<a href="../../../examples/team-setup/index.html#workbench">到職範本</a></strong>　<a href="../../../examples/extended/previews/team-setup-desktop.webp">桌機</a> · <a href="../../../examples/extended/previews/team-setup-mobile.webp">手機</a></dt>
 <dd>按職務安排帳號、工具與新手任務。循環依賴時先調整前置任務。核對入職檢核表。</dd>
 </dl>
 </details>

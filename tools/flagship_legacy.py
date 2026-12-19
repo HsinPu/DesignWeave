@@ -17,7 +17,12 @@ def isolate():
     folder.mkdir(exist_ok=True)
     check(folder.resolve() == folder, 'Expected local artifacts folder')
     root = Path(mkdtemp(prefix='flagships-originals-', dir=folder))
-    catalog = (ROOT / 'skills/designweave/assets/cases.json').read_bytes()
+    catalog = (ROOT / 'benchmarks/flagships/g0/cases.json').read_bytes()
+    index = json.loads((ROOT / 'skills/designweave/assets/cases.json').read_bytes())
+    version = json.loads((ROOT / 'library/catalog.json').read_bytes())['catalogVersion']
+    check(index == dict(json.loads(catalog), catalogVersion=version), 'Unreviewed layout change')
+    check(digest(case_bytes(ROOT / 'examples/site.js')) ==
+          json.loads((ROOT / 'library/extended/sites.json').read_bytes())['runtime'], 'Unreviewed site script')
     pin = json.loads((ROOT / 'benchmarks/flagships/baseline.json').read_bytes())
     check(digest(catalog) == pin['publication']['skills/designweave/assets/cases.json'], 'Unapproved catalog')
     approved = {e['id']: e['source'] for e in json.loads(catalog)['entries']}

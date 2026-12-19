@@ -21,11 +21,14 @@ try{
     page.on('pageerror',e=>errors.push(e.message))
     page.on('requestfailed',r=>errors.push(r.url()))
     for(const id of only.length?only:ids){
-      await page.goto(new URL('examples/extended/index.html?case='+id,root).href)
-      await page.locator('html[data-step=edit] main h1').waitFor({timeout:6000})
+      await page.goto(new URL('examples/'+id+'/index.html#workbench',root).href)
+      await page.locator('html[data-step=edit] dw-workbench main h1').waitFor({timeout:6000})
       await page.evaluate(async()=>{
         await document.fonts.ready
-        await Promise.all([...document.images].map(image=>image.decode()))
+        const block=document.querySelector('dw-workbench')
+        await Promise.all([...document.images,...block.shadowRoot.querySelectorAll('img')].map(image=>image.decode()))
+        window.scrollTo({top:0,behavior:'instant'})
+        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
       })
       assert.equal(await page.locator('html').getAttribute('data-site'),id)
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width,id)

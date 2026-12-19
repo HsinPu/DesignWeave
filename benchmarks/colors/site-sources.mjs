@@ -1,6 +1,7 @@
 import {readFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {json,sha} from './replay.mjs'
+import {layouts} from '../flagships/layouts.mjs'
 import {portableIndex} from '../../skills/designweave/scripts/colors.mjs'
 
 const assets='skills/designweave/assets/'
@@ -12,12 +13,12 @@ export async function sources(dir){
   const palette=await portableIndex()
   assert.equal(catalog.runtime,sha(JSON.stringify(catalog.manifest)))
   for(const [file,digest] of Object.entries(catalog.manifest)){
-    assert.match(file,/^(?:[a-z.-]+|sites\/index\.html|sites\/[a-z0-9-]+\/(?:preview\.html|binding\.css|binding\.js|reader\.js))$/)
+    assert.match(file,/^(?:[a-z.-]+|sites\/(?:index\.html|site\.js)|sites\/[a-z0-9-]+\/(?:preview\.html|binding\.css|binding\.js|reader\.js))$/)
     assert.equal(await digestFile(dir+'/'+file),digest,'Overlay drift '+file)
   }
   const paletteHash=await digestFile(assets+'palettes.json')
   const siteHash=await digestFile(assets+'cases.json')
-  assert.equal(baseline.sourceHash,siteHash)
+  assert.equal(baseline.sourceHash,sha((await layouts()).historical))
   assert.equal(baseline.paletteHash,paletteHash)
   assert.equal(catalog.lock.sha256,paletteHash)
   assert.equal(sha(catalog.raw),paletteHash)

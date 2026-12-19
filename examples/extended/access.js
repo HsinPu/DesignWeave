@@ -1,6 +1,6 @@
 (() => {
   'use strict'
-  const {registry,icon,action,choice,seg,select,input,tick,pill,svg}=window.Studio
+  const {registry,icon,action,choice,seg,select,input,tick,pill,svg}=studio
   const submit=label=>action('review',label+icon('next'),'primary')
   const warning=`<small class="practice">${icon('lock',14)}離線練習，請勿輸入真實帳號或密碼。</small>`
   const lead=(title,sub)=>`<div class="stack tight"><h1 tabindex="-1">${title}</h1><p class="sub">${sub}</p></div>`
@@ -89,7 +89,7 @@
       s.validated=false
     }
   }
-  const addresses=['mo••@example.test','su••@example.test']
+  const addresses=['mo••@example.test','la••@example.test']
   const currentCode=s=>String(413862+(s.seq%500000))
   const envelope=svg(510,414,'一封飛往 Daypost 信箱的信',
     `<g stroke="#183897" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
@@ -104,6 +104,14 @@
   registry.daypost={
     icon:'mail',kicker:'DAYPOST  /  INBOX',steps:['收取郵件','核對信箱','確認信'],commit:'完成驗證',
     initial:{address:0,seq:0,typed:'',old:'',use:0},
+    alias:s=>addresses[s.address],
+    enter(s){
+      const index=document.getElementById('recipient').selectedIndex
+      if(index!==s.fromRecipient){
+        if(index!==s.address){s.address=index;this.change(s,'address')}
+        s.fromRecipient=index
+      }
+    },
     draw(s){
       return `<div class="mailbox"><figure>${envelope}<figcaption>Daypost<span>✳</span></figcaption></figure>
         <section class="login stack">
@@ -136,6 +144,11 @@
   registry.portal={
     icon:'grid',kicker:'PORTICO / FEDERATED ACCESS',steps:['選擇組織','應用核對','應用入口'],commit:'開啟示範入口',
     initial:{org:0,destination:0,role:0,tool:1,remember:false},
+    enter(s){
+      const code=document.getElementById('org').value.trim().toLowerCase()
+      const org=['north','arch'].indexOf(code)
+      if(org>=0 && org!==s.fromOrg){s.org=org;s.fromOrg=org}
+    },
     draw(s){
       return `<div class="orgwall"><aside class="stack">
         <small>INVITATION　/　0214</small><h2>你受邀使用</h2><strong>${landing(s)}</strong>
@@ -165,6 +178,13 @@
   registry.hearth={
     icon:'lock',dark:true,kicker:'HEARTH  /  FAMILY READING',steps:['選擇讀者','解鎖確認','共讀書籤'],commit:'建立本次書籤',
     initial:{reader:0,duration:15,pin:'',page:0},
+    enter(s){
+      const current=Number(document.querySelector('[data-profile][aria-pressed=true]').dataset.profile)
+      if(current!==s.fromReader){
+        if(current!==s.reader){s.reader=current;this.change(s,'reader')}
+        s.fromReader=current
+      }
+    },
     draw(s){
       const who=readers[s.reader]
       return `<div class="hearth"><section class="login stack">${lead('今晚換誰讀？','選擇讀者，設定閱讀時間，再輸入練習 PIN。')}

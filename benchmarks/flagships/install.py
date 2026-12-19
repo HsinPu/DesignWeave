@@ -11,6 +11,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+from tools.cases import manage as manage_cases
 from tools.flagship_pack import build as gallery
 from tools.release import build, metadata
 
@@ -81,6 +82,8 @@ def exercise(dist):
     label = "DesignWeave-" + current
     for key in (old, cases):
         checked(dist / key, frozen[key])
+    approved = json.loads((ROOT / "skills/designweave/assets/cases-lock.json").read_bytes())
+    latest = checked(ROOT / "dist" / f"DesignWeave-cases-{approved['catalogVersion']}.zip", approved["archiveSha256"])
     for name, raw in {**build(), **gallery()}.items():
         checked(ROOT / "dist" / name, sha256(raw).hexdigest())
 
@@ -95,6 +98,7 @@ def exercise(dist):
         files = {p.relative_to(skill).as_posix(): sha256(p.read_bytes()).hexdigest()
                  for p in skill.rglob("*") if p.is_file()}
         (prior / "tools").mkdir()
+        shutil.copyfile(ROOT / "tools/pack-trust.json", prior / "tools/pack-trust.json")
         (prior / "tools/release.json").write_text(json.dumps({"version": "1.65.0", "skill": files}), encoding="utf8")
         (prior / "package.json").write_text('{"version":"1.65.0"}', encoding="utf8")
         target = project / ".agents/skills/designweave"
@@ -131,19 +135,24 @@ def exercise(dist):
         assert manage("status")["version"] == "1.65.0"
         lock.unlink()
         assert manage("upgrade")["rollback"] == "1.65.0"
-        assert old_lookup() == original
+        current_result = dict(original, catalogVersion=approved["catalogVersion"])
+        assert original["catalogVersion"] == "1.6.1" and old_lookup() == current_result
         compact = review(target)
         assert compact["use"][0]["flow"] == "ops-02" and compact == review(plain)
         assert verify()["status"] == "verified-files"
-        assert withdrawal(parent, plain, packed) == original
+        assert withdrawal(parent, plain, packed) == current_result
         moved = parent / "alternate" / "離線作品"
         moved.parent.mkdir()
         assert moved.resolve().is_relative_to(parent) and packed.resolve().is_relative_to(parent)
         packed.rename(moved)
-        assert verify(reject=True) and old_lookup() == original
+        assert verify(reject=True) and old_lookup() == current_result
         packed = moved
         assert verify()["count"] == 44
-        assert pack("install", dist / cases)["status"] == "matched"
+        # Reproduce a project carrying the original pack through a Skill-only upgrade.
+        assert manage_cases("install", project, dist / cases, root=prior)["status"] == "matched"
+        assert pack("status")["status"] == "pack-mismatch"
+        assert old_lookup() == dict(current_result, pack="pack-mismatch")
+        assert pack("upgrade", latest)["status"] == "matched"
         assert review(target) == compact and old_lookup()["access"] == "verified-text"
         assert verify()["status"] == "verified-files"
         (packed / "catalog.js").write_bytes(b"damaged")
@@ -151,8 +160,13 @@ def exercise(dist):
         assert review(target) == compact and old_lookup()["access"] == "verified-text"
         assert manage("rollback")["version"] == "1.65.0"
         assert not (target / "scripts/flagships.mjs").exists()
+        assert old_lookup() == dict(original, pack="pack-mismatch")
+        assert pack("rollback")["catalog"] == original["catalogVersion"]
         assert old_lookup()["access"] == "verified-text"
         assert manage("upgrade")["version"] == current
+        assert old_lookup() == dict(current_result, pack="pack-mismatch")
+        assert pack("upgrade", latest)["status"] == "matched"
+        assert old_lookup()["access"] == "verified-text"
         assert pack("remove")["status"] == "removed"
         assert pack("status")["status"] == "absent"
         assert manage("remove")["status"] == "removed"
@@ -166,6 +180,7 @@ def exercise(dist):
         return {"version": current, "baseline": "1.65.0", "textBytes": compact["spent"],
                 "oldSkillFiles": len(files), "galleryFiles": len(list(p for p in packed.rglob("*") if p.is_file())),
                 "verified": ["upgrade", "lock", "no-bundle", "new-only", "both", "damaged", "old-only",
+                             "pack-upgrade", "pack-mismatch", "pack-rollback",
                              "rollback", "uninstall", "edited-file", "withdrawn", "relocated"]}
 
 

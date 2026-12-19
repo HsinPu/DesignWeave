@@ -7,6 +7,7 @@ import {chromium} from 'playwright'
 
 const dir=process.env.DESIGNWEAVE_EXTENDED
 const base=dir?pathToFileURL(resolve(dir,'examples/extended/index.html')):new URL('../../examples/extended/index.html',import.meta.url)
+const siteUrl=id=>new URL('../'+id+'/index.html#workbench',base).href
 const cases=JSON.parse(await readFile(new URL('./scenarios.json',import.meta.url)))
 const menu=JSON.parse(await readFile(new URL('../../library/extended/workflows.json',import.meta.url)))
 assert.deepEqual(Object.keys(cases),menu.map(item=>item.id))
@@ -30,10 +31,10 @@ async function actions(page,lines=[]){
   }
 }
 async function cleanLayout(page){
-  const overflow=await page.evaluate(()=>[...document.querySelectorAll('html,body,main,.panel,.sheet,header,footer,.split,.stack,.titleblock,.actions,.seg')].filter(el=>
+  const overflow=await page.evaluate(()=>[document.documentElement,document.body,...document.querySelector('dw-workbench').shadowRoot.querySelectorAll('main,.panel,.sheet,header,footer,.split,.stack,.titleblock,.actions,.seg')].filter(el=>
     el.clientWidth>0 && el.scrollWidth>el.clientWidth+2 && !el.closest('.scroll,[hidden]')).map(el=>[el.localName,el.className,el.scrollWidth,el.clientWidth]))
   assert.deepEqual(overflow,[],'Unexpected overflow '+JSON.stringify(overflow))
-  assert.equal(await page.locator('main h1:visible').count(),1)
+  assert.equal(await page.locator('dw-workbench main h1:visible').count(),1)
 }
 async function checkDownload(page,item,c){
   const waiting=page.waitForEvent('download')
@@ -82,40 +83,41 @@ async function checkDownload(page,item,c){
 }
 async function run(page,id,width){
   const item=menu.find(row=>row.id===id),c=cases[id]
-  await page.goto(base.href+'?case='+id)
-  const step=async name=>page.locator('html[data-step="'+name+'"] main h1').waitFor()
+  await page.goto(siteUrl(id))
+  const step=async name=>page.locator('html[data-step="'+name+'"] dw-workbench main h1').waitFor()
   await step('edit')
   await cleanLayout(page)
   assert.equal(await page.locator('html').getAttribute('data-site'),id)
   const login=await page.locator('html').getAttribute('data-family')==='access'
-  const targets=await page.locator('#foot a').evaluateAll(nodes=>nodes.map(a=>a.href))
-  assert.ok(targets.length>2)
+  const targets=await page.locator('dw-workbench .return, [data-work-link]').evaluateAll(nodes=>nodes.map(a=>a.href))
+  assert.ok(targets.length>=3)
+  assert.ok(targets.every(href=>href.split('#')[0]===siteUrl(id).split('#')[0]),id+' left its website')
   for(const url of targets){
     assert.equal(new URL(url).protocol,'file:')
     assert.ok((await stat(fileURLToPath(url))).isFile())
   }
-  const primary=()=>page.locator('main [data-cmd="review"]').first()
+  const primary=()=>page.locator('dw-workbench main [data-cmd="review"]').first()
   await actions(page,c.try)
-  const before=await page.locator('main input, main select, main textarea').evaluateAll(nodes=>nodes.map(n=>[n.value,n.checked]))
+  const before=await page.locator('dw-workbench main input, dw-workbench main select, dw-workbench main textarea').evaluateAll(nodes=>nodes.map(n=>[n.value,n.checked]))
   await key(page,'settings').click()
-  assert.equal(await page.locator('#palette option').count(),121)
-  await page.locator('#palette').selectOption({index:width===390?120:1})
+  assert.equal(await page.locator('dw-workbench #palette option').count(),121)
+  await page.locator('dw-workbench #palette').selectOption({index:width===390?120:1})
   await page.keyboard.press('Escape')
   await key(page,'mode').click()
-  assert.deepEqual(await page.locator('main input, main select, main textarea').evaluateAll(nodes=>nodes.map(n=>[n.value,n.checked])),before)
+  assert.deepEqual(await page.locator('dw-workbench main input, dw-workbench main select, dw-workbench main textarea').evaluateAll(nodes=>nodes.map(n=>[n.value,n.checked])),before)
   await primary().focus()
   await page.keyboard.press('Enter')
-  const alert=page.locator('#problem')
+  const alert=page.locator('dw-workbench #work-problem')
   await alert.waitFor()
   assert.ok((await alert.innerText()).includes(c.error),await alert.innerText())
-  assert.ok(await alert.evaluate(el=>el===document.activeElement))
+  assert.ok(await alert.evaluate(el=>el===el.getRootNode().activeElement))
   await cleanLayout(page)
   await key(page,'fix').click()
   await actions(page,c.repair)
   await primary().click()
   await step('review')
   await cleanLayout(page)
-  const text=()=>page.locator('main').textContent()
+  const text=()=>page.locator('#workspace').textContent()
   for(const part of c.check)assert.ok((await text()).includes(part),part+' missing in '+await text())
   if(width===1440){
     await key(page,'edit').click()
@@ -133,9 +135,9 @@ async function run(page,id,width){
   await key(page,'commit').click()
   await step('records')
   await cleanLayout(page)
-  const ticket=await page.locator('.ticket').textContent()
+  const ticket=await page.locator('dw-workbench .ticket').textContent()
   assert.ok(ticket.includes(item.result)&&ticket.includes(c.final),c.final+' missing in '+ticket)
-  assert.equal(await page.locator('main .record').count(),1)
+  assert.equal(await page.locator('dw-workbench main .record').count(),1)
   if(login){
     for(const secret of ['1357','MINT-83','413863'])assert.ok(!ticket.includes(secret))
     await key(page,'logout').click()
@@ -143,7 +145,7 @@ async function run(page,id,width){
     await key(page,'records').click()
     await step('records')
     assert.ok((await text()).includes('尚無'))
-    await page.goto(base.href+'?case='+id+'#review')
+    await page.goto(siteUrl(id)+'-review')
     await step('edit')
   }else{
     await checkDownload(page,item,c)
@@ -154,15 +156,15 @@ async function run(page,id,width){
     await key(page,'commit').click()
     await step('records')
     await key(page,'history:0').click()
-    assert.equal(await page.locator('.ticket').textContent(),ticket)
+    assert.equal(await page.locator('dw-workbench .ticket').textContent(),ticket)
     await key(page,'reset').click()
     await key(page,'cancel-reset').click()
-    assert.equal(await page.locator('main .record').count(),2)
+    assert.equal(await page.locator('dw-workbench main .record').count(),2)
     await key(page,'reset').click()
     await key(page,'confirm-reset').click()
     await step('edit')
   }
-  await page.goto(base.href+'?case='+id+'#records')
+  await page.goto(siteUrl(id)+'-records')
   await page.reload()
   await step('records')
   assert.ok((await text()).includes('尚無'))

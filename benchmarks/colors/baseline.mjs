@@ -3,13 +3,14 @@ import assert from 'node:assert/strict'
 import {readFile,writeFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 import {pathToFileURL} from 'node:url'
+import {layouts} from '../flagships/layouts.mjs'
 import {chromium} from 'playwright'
 
 const main=process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href
 const text=path=>readFile(path,'utf8')
 const words=s=>[...new Set((s.match(/#[a-f\d]{3,8}\b/gi)||[]).map(c=>c.toLowerCase()))].sort()
 export const census=async page=>{
-  const raw=await text('skills/designweave/assets/cases.json')
+  const raw=(await layouts()).historical.toString('utf8')
   const index=JSON.parse(raw)
   const items=[]
   for(const {id,version,source,states} of index.entries){

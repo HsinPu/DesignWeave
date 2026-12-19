@@ -1,3 +1,4 @@
+import {layouts} from '../flagships/layouts.mjs'
 import {chromium} from 'playwright'
 import {readFile,writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
@@ -7,7 +8,7 @@ const file='benchmarks/fixtures/site-colors.json'
 const index=await json('skills/designweave/assets/cases.json')
 const paletteHash=sha(await readFile('skills/designweave/assets/palettes.json'))
 const legacy=await json('benchmarks/results/colors-c6.json')
-const sourceHash=sha(await readFile('skills/designweave/assets/cases.json'))
+const sourceHash=sha((await layouts()).historical)
 assert.equal(legacy.siteHash,sourceHash)
 assert.equal(legacy.paletteHash,paletteHash)
 const schedule=await json('benchmarks/colors/schedule.json')

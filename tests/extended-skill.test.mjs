@@ -37,7 +37,7 @@ test('Workflow lookup | every installed ID and task maps to its approved source 
     const item=result.items[0]
     for(const field of ['version','avoidWhen','id','title'])assert.equal(item[field],original[field])
     for(const field of ['action','task','accept','recover','result','pattern'])assert.equal(item[field],row[field])
-    assert.equal(item.example,'examples/extended/index.html?case='+row.id)
+    assert.equal(item.example,'examples/'+row.id+'/index.html#workbench')
     assert.equal((await installed.workflows({text:row.task})).items[0]?.id,row.id)
   }
   const cli=(args,input,expected=0)=>{

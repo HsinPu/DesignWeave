@@ -88,14 +88,14 @@ def render(rows, version, taxonomy):
 """.encode()
 
 
-def process(evidence=None, root=ROOT):
+def process(evidence=None, root=ROOT, *, replace_reviewed=False):
     folder = root / "examples/previews"
     page = root / "examples/index.html"
     record = folder / "shots.json"
     catalog = load(root / "library/catalog.json")
     rows = []
     entries = {}
-    for item in approved(root, evidence):
+    for item in approved(root, evidence, integrated=True):
         row = item["example"]
         key = row["id"]
         if key in catalog["revoked"]:
@@ -115,12 +115,15 @@ def process(evidence=None, root=ROOT):
                     "-c:v", "libwebp", "-quality", "92", "-compression_level", "5", "-pix_fmt", "yuv420p",
                     "-f", "webp", "pipe:1"
                 ], input=raw, capture_output=True, check=True).stdout
-                check(path.resolve() == path and (not path.exists() or read(path) == data),
+                check(path.resolve() == path and (not path.exists() or (path.stat().st_nlink == 1 and
+                      (replace_reviewed or read(path) == data))),
                       f"Unexpected preview {name}, review the existing file first")
                 inspect_webp(data)
                 if not path.exists():
                     with path.open("xb") as stream:
                         stream.write(data)
+                elif read(path) != data:
+                    path.write_bytes(data)
             data = read(path)
             w, h = inspect_webp(data)
             check(w == width and h >= height, f"Invalid preview dimensions {name}")
@@ -140,6 +143,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["build", "verify"])
     parser.add_argument("evidence", nargs="?", type=Path)
+    parser.add_argument("--replace-reviewed", action="store_true", help="replace existing WebPs from approved captures")
     args = parser.parse_args()
+    check(not args.replace_reviewed or args.action == "build", "Replacement requires approved captures")
     check((args.action == "build") == bool(args.evidence), "Only build requires a screenshot folder")
-    process(direct_path(args.evidence) if args.evidence else None)
+    process(direct_path(args.evidence) if args.evidence else None, replace_reviewed=args.replace_reviewed)

@@ -1,7 +1,7 @@
 (() => {
   'use strict'
   const {registry,icon,action,choice,seg,select,num,range,input,area,tick,pill,facts,meter,line,
-    live,feature,photo,cover,money,pad,clock,svg,table,panel,split,sum,round,toggle,move,clamp,esc}=window.Studio
+    live,feature,photo,cover,money,pad,clock,svg,table,panel,split,sum,round,toggle,move,clamp,esc}=studio
   const primary=text=>action('review',text+icon('next'),'primary')
 
   const teas=[
@@ -288,9 +288,9 @@
   ]
   function schedule(s){
     const [,km,height,place]=hikes[s.trail]
-    const path=Array.from({length:s.stop+1},(_,i)=>i)
+    const outbound=Array.from({length:s.stop+1},(_,i)=>i)
     let time=s.start
-    const points=[...path,...path.slice(0,-1).reverse()]
+    const points=[...outbound,...outbound.slice(0,-1).reverse()]
     return points.map((j,i)=>{
       if(i){
         const previous=points[i-1]

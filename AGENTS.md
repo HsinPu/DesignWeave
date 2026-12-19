@@ -2,7 +2,7 @@
 
 ## 案例總覽
 
-- 根目錄 `index.html` 和 `gallery/app.js`、`gallery/style.css` 為整合入口。原版與進階以相同 ID 配對，旗艦與 Spec 各有獨立入口。配色另外計數。維持本機檔案可直接開啟，不改寫各獨立圖鑑或在 Skill 內加入畫面。
+- 根目錄 `index.html` 與 `gallery/` 提供唯一的完整案例總覽。81 個網站及五個多任務產品同屬「網站」，每站一張卡。Spec 和配色另列。可直接離線開啟，不把畫面裝進 Skill。站內任務沿用各站網址與 ID。規劃頁的動態連結須用瀏覽器開啟目標確認，不能只搜尋靜態 HTML 的 `id`。
 - 專案升版、原始目錄或規格更新後跑 `npm run gallery:refresh`，檢查 `gallery/data.js` 與 `gallery/specs/` 的生成差異，移除經確認不再引用的舊資產。更新發布清單後跑 `npm run build:gallery`、`npm run check:gallery`。驗證時不可自動重建已追蹤檔。用 `DESIGNWEAVE_COLLECTION` 指定乾淨解壓的根目錄，`DESIGNWEAVE_GALLERY_ALL=1` 執行 `npm run test:collection` 逐頁確認入口。
 
 ## 專案工作流程
@@ -53,14 +53,14 @@
 - 透過 reading.json 指定原始碼片段及重現步驟。案例包先以 tools/build_cases.py preview 產生，通過 tests/gallery.mjs 後再 seal。審查 tools/pack-trust.json 和技能的 cases-lock.json，切勿信任包內自述的來源。build 與 verify 不得改寫信任清單。管理工具測試使用臨時專案。
 - 擷取前先檢查新檔與已追蹤檔的尾端空白。核准後即使只變更一行空白，仍需更新該案版本並重新擷取。
 - 監控和登入原作使用本機示範資料。驗證缺值、事件確認後的原始狀態、登出、直接進入內頁與重新整理，不接觸實際主機、帳號或驗證服務。
-- 新增工作區後測試單獨開啟的內頁、手機操作與回到圖鑑的分類。匯出功能須實際讀回檔案，比對時間、內容或聲道。用合成片段測試本機匯入，避免將私有素材放入發布清單。
+- 新增工作區後測試單獨開啟的內頁、手機操作與回到圖鑑的分類。五站包單獨解壓時要能回到包內列表，完整圖鑑的連結則回到同一網站卡。匯出功能須實際讀回檔案，比對時間、內容或聲道。用合成片段測試本機匯入，避免將私有素材放入發布清單。
 - 圖表與排程使用實際資料層的點、曲線、分欄及比例做回歸檢查。在 `tests/site-content.mjs` 以相同輸入核對換色前後的數字、時間、單位與選取。新增重要圖形時把對應底色和最低對比納入 `benchmarks/colors/audit.mjs`。
 - 圖鑑以 tools/looks.py 的 search_terms 彙整名稱和操作詞，Skill 另依任務排名。同步驗證兩種圖鑑的中英文篩選、舊網址及單筆預覽。
 - 詞表新增鍵值前比對現有別名與分類。既有詞義不變時保留 semanticVersion。案例包容量由 tools/cases.py 統一定義，新增截圖後先量測封裝前後大小，再以建置和安裝測試核對限制。
 - 以 `npm run bench:cases` 重跑凍結查詢。評測檔、標註和基準不得進入技能或案例包。不按測試題反向調詞。圖庫測試靠案例身分定位，避免依賴展出順序。
 - M10 的模型試驗在 benchmarks/design/。提示、評分和匿名評閱分開，固定條件不按結果修改。只在可用的本機服務明確執行生成。日常驗收執行 `npm run bench:design` 重算已存分數，不需要也不會呼叫模型。憑證、原始對話、逐次圖片及原始產物留在 Git 之外。
 
-- 旗艦來源用 library/flagships/，操作重播用 benchmarks/flagships/。發布前執行 `node --test tests/flagship-*.test.mjs`，修改隔離方式時重跑 `node benchmarks/flagships/legacy.mjs`。保留實際命中、失敗與未驗的差異。
+- 旗艦來源用 library/flagships/，操作重播用 benchmarks/flagships/。發布前執行 `node --test tests/flagship-*.test.mjs`，變更網站共用程式、盤點方式或隔離方式後，重跑 `node benchmarks/flagships/legacy.mjs`。歷史實測和本版結果分開記錄。保留實際命中、失敗與未驗的差異。
 
 - 旗艦圖庫以 `node benchmarks/flagships/capture.mjs ops` 等指令從本機工作區拍攝。先檢視實圖與操作，查對 `node tools/flagship-build.mjs --review`，再明示 `--approve SHA256` 核准當次內容。`npm run build:flagships` 與 `npm run check:flagships` 只讀核准資料。新增案例時同步目錄與獨立檔案清單。
 
@@ -70,10 +70,11 @@
 
 - 標準來源包和獨立旗艦包都要比對核准的圖庫檔案與摘要。以 `npm run test:release` 檢查同尺寸換圖、錯置尺寸與未核准檔案。旗艦交付執行 `npm run check:flagship-delivery`、`npm run test:flagship-rebuild`。需要相容性演練時加 `-- --baseline dist`。一般檢查只核對既有證據，`--require-publication` 須有符合原門檻的獨立紀錄。不得因離線建置成功而解除發布限制。
 
-## 進階案例
+## 整合網站
 
-- 由 library/extended/workflows.json、tools/looks.py 與原案例識別碼建立進階目錄。修改後執行 `python -B -X utf8 tools/extended.py --catalog`。原作、旗艦、原圖庫及其核准紀錄分開維護。
+- `library/extended/workflows.json` 和 `tools/looks.py` 提供網站資料。共用導覽來源為 `library/extended/navigation.js`。修改 `examples/extended/` 下的站內元件後用 `python -B -X utf8 tools/extended.py --catalog` 重建 `examples/site.js`。舊網址僅轉址，勿增加平行入口或第二份網站。
 - 每個案例的真實按鈕、例外、復原、結果與下載檢查放在 benchmarks/extended/scenarios.json。先跑 `npm run test:extended`，再以 `npm run capture:extended -- NEW-FOLDER [id ...]` 拍攝至新目錄。逐張核對兩種寬度後，執行 `python tools/extended.py --review NEW-FOLDER`，對照變更及摘要，加上 `--approve SHA256` 核准，平時只跑 `npm run check:extended`。
-- G9 後新的版本、封存來源和安裝包摘要另放 benchmarks/extended/runtime.json。保留 G9 原檔與全部歷史校驗。後續版本不能用先前的獨立試用宣稱效果。
-- 工作流程索引由同一份核准內容產生兩個版本。核對 Skill 摘要與限制後更新 scripts/extended-cases.mjs 的 SHA-256。逐筆測試已安裝的選案識別碼、略過條件與禁用動作。不要把獨立測試資料放入技能。
-- 以 `npm run audit:extended -- --all-colors` 檢查六種寬度、兩種模式、列印、鍵盤樣本與配色對照。`npm run build:extended` 另建可往返原站的網站集，透過 `npm run check:extended-pack`、`npm run test:extended-pack` 及 `npm run test:extended-offline` 從乾淨副本核對。不得改動原站檔案來加入導覽。
+- G9 後新的版本、封存來源和安裝包摘要另放 benchmarks/extended/runtime.json。整合網站入口後的五站重播結果使用 benchmarks/flagships/gallery-matrix.json。保留 G9 原檔與全部歷史校驗。後續版本不能用先前的獨立試用宣稱效果。
+- Skill 依同一 ID 查操作與驗收。核對更新後的摘要與限制，更新 `scripts/extended-cases.mjs` 的 SHA-256。逐筆測試已安裝的選案識別碼、略過條件與禁用動作。不要把獨立測試資料放入技能。
+- `npm run audit:extended -- --all-colors` 檢查六種寬度、兩種模式、列印、鍵盤樣本及配色。以 `npm run build:gallery` 建置，再跑 `npm run check:gallery`、`npm run test:extended-pack` 及 `npm run test:extended-offline`。相容指令 `build:extended` 產生同一檔。
+- 版面與互動的來源摘要分開核對。網站共用程式改變時，提高 `library/extended/sites.json` 中受影響的版本，以 `python tools/library.py capture NEW-FOLDER --sites` 重跑實際網站。檢視截圖後依序執行 `approve NEW-FOLDER --sites --reviewer NAME`、`verify NEW-FOLDER --sites` 及 `python tools/previews.py build NEW-FOLDER --replace-reviewed`。完整案例包與網站 ZIP 必須包含同一份網站程式。

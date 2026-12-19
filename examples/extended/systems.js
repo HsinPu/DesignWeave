@@ -1,7 +1,7 @@
 (() => {
   'use strict'
   const {registry,icon,action,choice,seg,select,range,area,pill,facts,meter,line,live,
-    pad,table,svg,panel,split,sum,round,clamp,esc}=window.Studio
+    pad,table,svg,panel,split,sum,round,clamp,esc}=studio
   const trend=(values,w=160,h=34,limit=100)=>{
     const points=values.map((value,index)=>[round(index*w/(values.length-1)),round(h-value*h/limit)])
     return points.map(pair=>pair.join(',')).join(' ')
@@ -24,11 +24,17 @@
   const storageHistory=[59,56,55,59,55,59,61,59,60,55,56]
   function sample(s,i=s.node){
     const [host,region,role,series,ram,latency]=nodes[i]
+    const current=s.fleet?.readings[host]
+    if(current){
+      const status=current.state===2?1:0
+      return {host,region,role,cpu:current.cpu,mem:current.memory.at(-1),ms:latency,memory:current.memory,
+        status,label:status?'警告':'正常',tone:status?'warn':'ok',reason:current.reason}
+    }
     const recovered=ram===null && s.fresh
     const cpu=[...series]
     if(recovered)cpu[11]=38
     const mem=recovered?58:ram,ms=recovered?31:latency
-    const status=ms===null?2:Math.max(mem,cpu.at(-1))>=85?1:0
+    const status=ms===null?2:mem>=(s.fleet?.limits[1]??85)||cpu.at(-1)>=(s.fleet?.limits[0]??85)?1:0
     const memory=ram===null?[...storageHistory,mem]:
       [1,-2,-3,1,-3,1,3,1,2,-3,-2,0].map(delta=>clamp(mem+delta,0,100))
     return {host,region,role,cpu,mem,ms,memory,status,label:['正常','警告','缺少讀值'][status],tone:['ok','warn','bad'][status]}
@@ -36,6 +42,7 @@
   function chart(s){
     const item=sample(s)
     const series=s.scale?item.memory:item.cpu
+    const limit=s.fleet?.limits[s.scale]??85
     const valid=series.filter(v=>v!==null)
     const x=idx=>round(39+idx*55)
     const y=v=>round(207-v*1.88)
@@ -43,18 +50,28 @@
     return svg(666,239,item.host+' '+(s.scale?'記憶體':'CPU')+' 百分比 '+series.map(v=>v??'缺樣').join('、'),
       `<defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--accent)" stop-opacity=".32"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".02"/></linearGradient></defs>
       ${[0,25,50,75,100].map(v=>`<path d="M39 ${y(v)}H644" stroke="var(--line)"/><text x="30" y="${y(v)+4}" text-anchor="end">${v}</text>`).join('')}
-      <line x1="39" x2="644" y1="${y(85)}" y2="${y(85)}" stroke="var(--warn)" stroke-dasharray="5 6"/>
+      <line x1="39" x2="644" y1="${y(limit)}" y2="${y(limit)}" stroke="var(--warn)" stroke-dasharray="5 6"/>
       <polygon points="39,207 ${points} ${x(valid.length-1)},207" fill="url(#fill)"/>
       <polyline points="${points}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>
       ${series.map((v,i)=>v===null?`<text x="${x(i)}" y="120" text-anchor="middle" style="fill:var(--bad)">—</text>`:
-        `<circle cx="${x(i)}" cy="${y(v)}" r="${i===11?6:3}" fill="${v>=85?'var(--warn)':'var(--accent)'}"/>`).join('')}
-      ${[0,3,6,9,11].map(i=>`<text x="${x(i)}" y="232" text-anchor="middle">${i<8?'16:'+pad(20+i*5):'17:'+pad((i-8)*5)}</text>`).join('')}`,'ops-chart')
+        `<circle cx="${x(i)}" cy="${y(v)}" r="${i===11?6:3}" fill="${v>=limit?'var(--warn)':'var(--accent)'}"/>`).join('')}
+      ${[0,3,6,9,11].map(i=>`<text x="${x(i)}" y="232" text-anchor="middle">${s.fleet.ticks[[0,3,6,9,11].indexOf(i)]}</text>`).join('')}`,'ops-chart')
   }
   const responders=['南區值班組','資料庫小組','基礎設施組']
   registry.beacon={
-    icon:'pulse',dark:true,kicker:'NORTH LAB  /  OPERATIONS   17:15',
+    icon:'pulse',dark:true,kicker:'NORTH LAB  /  OPERATIONS',
     steps:['主機比較','交班內容','交班紀錄'],cta:'整理交班單',commit:'確認交班',
     initial:{node:0,filter:0,scale:0,fresh:false,team:0,note:'請比對下一個觀測時段，確認負載是否回落。'},
+    enter(s,from){
+      const snapshot=beaconSnapshot()
+      if(s.fleet?.time!==snapshot.time)s.fresh=false
+      s.fleet=snapshot
+      if(from==='#node'){
+        const host=document.getElementById('host').selectedOptions[0]?.textContent
+        const i=nodes.findIndex(row=>row[0]===host)
+        if(i>=0){s.node=i;s.filter=0}
+      }
+    },
     draw(s){
       const h=sample(s),all=nodes.map((_,i)=>sample(s,i))
       const hosts=all.map((v,i)=>s.filter && s.filter!==v.status?'':choice('node',i,s.node,
@@ -70,9 +87,9 @@
           ${seg(s,'scale',['CPU','記憶體'],'圖表指標')}</div>
           ${facts(['處理器',h.ms===null?'—':h.cpu.at(-1)+'%','目前負載'],['記憶體',h.ms===null?'—':h.mem+'%','使用率'],['往返延遲',h.ms===null?'—':h.ms+' ms','區域探測'])}
           ${chart(s)}
-          <div class="row"><small>每 5 分鐘取樣 · 警告線 85%</small>${h.ms===null?action('sample','重新取樣'):pill('更新於 17:15')}</div>`,pill(h.label,h.tone),'host-detail')}
+          <div class="row"><small>每 5 分鐘取樣 · 警告線 ${s.fleet.limits[s.scale]}%</small>${h.ms===null?action('sample','重新取樣'):pill((s.fresh&&h.host==='nas-khh-01'?'復測於 ':'更新於 ')+s.fleet.time)}</div>`,pill(h.label,h.tone),'host-detail')}
         ${panel('值班時間軸',`<div class="timeline">
-          ${[s.fresh&&['17:15','nas-khh-01 恢復回報'],['17:10','jobs-khh-02 持續高負載'],['17:05','db-tpe-01 記憶體達 88%'],['17:00','接手晚班 · 3 個機房']].filter(Boolean).map(([at,what])=>`<div><time>${at}</time>${what}</div>`).join('')}</div>`,icon('clock'))}
+          ${[s.fresh&&[s.fleet.time,'nas-khh-01 本次復測取得讀值'],['17:10','jobs-khh-02 持續高負載'],['17:05','db-tpe-01 記憶體達 88%'],['17:00','接手晚班 · 3 個機房']].filter(Boolean).map(([at,what])=>`<div><time>${at}</time>${what}</div>`).join('')}</div>`,icon('clock'))}
       </div>`
     },
     change(s,key){
@@ -85,14 +102,14 @@
     issue:s=>sample(s).ms===null?['儲存主機缺少最後一筆讀值，不能以 0% 交班。','重新取樣',{fresh:true,filter:0},'node']:null,
     summary(s){
       const h=sample(s)
-      return [['主機',h.host],['機房',h.region],['觀測時間','17:15'],['觀測狀態',h.label],['CPU / 記憶體',h.cpu.at(-1)+'% / '+h.mem+'%'],
+      return [['主機',h.host],['機房',h.region],['觀測時間',s.fleet.time],['觀測狀態',h.label],['CPU / 記憶體',h.cpu.at(-1)+'% / '+h.mem+'%'],
         ['往返延遲',h.ms+' ms'],['交給',responders[s.team]],['交班說明',s.note]]
     },
     proof:chart,checkTitle:'接手班組',
     review:s=>select(s,'team','指定班組',responders)+area(s,'note','交班說明')+
       '<p class="hint">交班只記錄接手資訊。資源警告會保留到指標恢復後。</p>',
     reviewIssue:s=>!s.note.trim()?['補上下一班要檢查的指標。','填入交班說明',null,'note']:null,
-    export:s=>({sample:sample(s),observed:'17:15'})
+    export:s=>({sample:sample(s),observed:s.fleet.time})
   }
 
   const pool=[['app-01',52,35],['app-02',43,57],['db-01',76,74],['db-02',58,25],['edge-01',38,22],['lab-03',null,null],['store-01',54,17],['web-02',31,39]]

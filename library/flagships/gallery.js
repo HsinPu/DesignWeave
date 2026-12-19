@@ -2,6 +2,13 @@
   'use strict'
   const $=q=>document.querySelector(q)
   const items=window.weaveCatalog
+  // In the source checkout and full gallery, old bookmarks lead to the same card.
+  // An independently extracted flagships/ package carries its own five-item index.
+  if(new URL('.',location.href).pathname.endsWith('/library/flagships/')){
+    const site=items.find(row=>row.id===location.hash.slice(1))
+    location.replace('../../index.html?view=site'+(site?'#flag-'+site.id:''))
+    return
+  }
   const names={desktop:'桌機',mobile:'手機',active:'操作中',error:'異常狀態'}
   let view='desktop',active
   $('#count').textContent=items.length+(items.length===1?' PRODUCT / ':' PRODUCTS / ')+(items.length*10)+' VIEWS / '+(items.length*5)+' TASKS'

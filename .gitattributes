@@ -2,5 +2,6 @@
 *.png binary
 *.webp binary
 *.zip binary
+examples/site.js linguist-generated=true
 gallery/data.js linguist-generated=true
 gallery/specs/** linguist-generated=true

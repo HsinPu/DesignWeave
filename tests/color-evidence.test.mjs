@@ -85,9 +85,15 @@ test('legacy evidence remains readable and incomplete or damaged evidence is rej
     return async s=>(await verifiedScope(s,base))?.({id:'deep-tide'})??null
   }
   const prior=parse('benchmarks/fixtures/color-evidence-v1.json')
+  // A v1 receipt must fail with the current catalog and work with its original index.
   const read=await use(prior)
+  assert.equal(await read(scope),null)
+  for(const name of ['cases.json','cases-lock.json'])
+    await copyFile('benchmarks/flagships/g0/'+name,new URL(name,base))
   assert.equal((await read(scope)).matrix,prior.digest)
   assert.equal(await read({...scope,caseId:'foldform'}),null)
+  for(const name of ['cases.json','cases-lock.json'])await copyFile(root+name,new URL(name,base))
+  assert.equal((await (await use(proof))(scope)).matrix,proof.digest)
   for(const mutate of [
     p=>p.paletteSet.pop(),p=>p.paletteSet.push(p.paletteSet[0]),
     p=>p.eligible.push(p.eligible[0]),p=>p.eligible.find(e=>e.id==='beacon').states.pop(),

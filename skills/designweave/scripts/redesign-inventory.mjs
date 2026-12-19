@@ -16,7 +16,8 @@ const fmt=v=>v.split(sep).join('/')
 const excluded=(name,prefix)=>prefix&&(name===prefix||name.startsWith(prefix+'/'))
 function facts(file,code,unknown){
   const html=/\.html?$/i.test(file)
-  const sections=match(code,/\bdata-page\s*=\s*["']([\w-]+)["']/g)
+  // A selector inside a script or stylesheet is a reference, never a document URL.
+  const sections=html?match(code,/<[a-z][^<>]*?\sdata-page\s*=\s*["']([\w-]+)["']/gi):[]
   const routes=sections.map(id=>file+'#'+id)
   if(html&&!sections.length)routes.push(file)
   if(!html){
@@ -28,7 +29,9 @@ function facts(file,code,unknown){
   }
   if(/\b(?:beforeEach|requiresAuth|requireAuth|ProtectedRoute|useSession|featureFlag|isAuthenticated)\b/.test(code))
     unknown.push({file,reason:'conditional access or feature switch'})
-  if(/(?:\bpath\s*[:=]\s*(?:\{|`|[A-Za-z])|import\s*\(\s*[^'"\s])/.test(code))
+  // A clip-path declaration (also common in embedded styles) has no routing semantics.
+  const routeCode=code.replace(/\bclip-path\s*:/gi,' ')
+  if(/(?:\bpath\s*[:=]\s*(?:\{|`|[A-Za-z])|import\s*\(\s*[^'"\s])/.test(routeCode))
     unknown.push({file,reason:'runtime route or import'})
   const refs=match(code,/(?:\bfrom\s*|\bimport\s*(?:\(\s*)?|(?:src|href)\s*=\s*|@import\s*)["']([^"'?#\r\n]{1,260})["']/g)
   const components=match(code,/(?:\bfunction\s+|\bclass\s+|\bconst\s+|<)([A-Z][a-zA-Z0-9_]*)\b/g)

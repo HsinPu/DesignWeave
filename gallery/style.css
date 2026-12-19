@@ -90,7 +90,6 @@ h2 { font-size: 1.11rem; line-height: 1.38; letter-spacing: -.012em; overflow-wr
 .mark svg { width: 19px }
 .meta { padding-left: 2px; min-height: 42px; margin-top: -6px; gap: 10px; color: var(--muted); font-size: .9rem; flex-wrap: wrap }
 .tag { background: #e5ece8; color: #344f45; border-radius: 5px; font-size: .81rem; font-weight: 600; padding: 3px 8px }
-.flag .tag { color: #735208; background: #f9edcf }
 .spec .tag { color: #42429a; background: #e9e9fc; font-family: Consolas, monospace }
 .color .tag { color: #904228; background: #fbe8dd }
 .quick, .seed { margin-left: auto; color: var(--green); gap: 6px; min-height: 44px; font-weight: 600 }
@@ -201,7 +200,7 @@ dialog::backdrop { background: #071c20ad }
   h1 { font-size: .94rem; padding-left: 10px }
   .save-filter { font-size: .85rem; gap: 5px; padding-inline: 9px; min-height: 44px }
   .save-filter svg { width: 17px }
-  .tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 3px; width: 100%; flex-basis: 100%; padding-block: 8px }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr 1.6fr 1fr; gap: 3px; width: 100%; flex-basis: 100%; padding-block: 8px }
   .tabs button { height: auto; gap: 4px; font-size: .88rem; border-radius: 8px; white-space: normal; line-height: 1.25 }
   .tabs button[aria-pressed=true] { background: var(--pale); color: #005543 }
   .tabs button[aria-pressed=true]::after { display: none }
@@ -233,7 +232,8 @@ dialog::backdrop { background: #071c20ad }
   :root { --edge: 12px }
   h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
   .head { gap: 8px }
-  .tabs button { font-size: .83rem; gap: 2px }
+  .tabs { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .tabs button { font-size: .86rem; gap: 4px }
   .tabs .num { font-size: .72rem; padding: 1px 3px }
   .tag { padding: 3px 5px }
   .meta { gap: 6px }

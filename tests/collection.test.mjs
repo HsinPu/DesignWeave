@@ -17,7 +17,7 @@ const flags = (await assets('flagship-index')).entries
 const specs = await assets('spec-examples')
 const colors = await assets('palettes')
 const chapters = ['index','requirements','architecture','interfaces','workflows','api','acceptance','changelog']
-const results = ['all','site','advanced','flag','spec','color']
+const results = ['all','site','spec','color']
 
 async function open(t) {
   const browser=await chromium.launch({headless:true})
@@ -47,7 +47,27 @@ const cards = page=>page.locator('article').evaluateAll(items=>items.map(a=>({
 })))
 const select = (page,name)=>page.locator('[data-view="'+name+'"]').click()
 
-test('Collection | all website pairs, flagship flows, reader chapters and palette identities',async t=>{
+test('Collection | both product return links and saved detail bookmarks go to the same site card',async t=>{
+  const page=await open(t)
+  for (const {id} of flags) {
+    const card='#flag-'+id
+    const target=entry+'?view=site'+card
+    await page.goto(new URL('library/flagships/index.html#'+id,entry).href)
+    await page.waitForURL(target)
+    await page.locator(card+' .name').waitFor()
+    assert.equal((await cards(page)).length,86)
+    await page.locator(card+' .name').click()
+    await page.locator('.gallery-link').waitFor()
+    const links=await page.locator('.gallery-link,#lab a[href*="view=site"]').evaluateAll(list=>list.map(a=>a.href))
+    assert.deepEqual(links,[target,target])
+    await page.locator('.gallery-link').click()
+    await page.waitForURL(target)
+    await page.locator(card).waitFor()
+    assert.ok(await page.locator(card).evaluate(a=>a.getBoundingClientRect().top<innerHeight&&a.getBoundingClientRect().bottom>0))
+  }
+})
+
+test('Collection | one website per entry, native flows, reader chapters and palette identities',async t=>{
   const page=await open(t)
   assert.equal(await page.locator('#version').textContent(),'v'+version)
   const total=original.length+flags.length+specs.length+colors.entries.length
@@ -57,18 +77,20 @@ test('Collection | all website pairs, flagship flows, reader chapters and palett
   assert.equal(all.length,total)
   assert.deepEqual(await page.locator('.tabs button').evaluateAll(bs=>bs.map(b=>b.dataset.view)),results)
   const paths=new Set()
-  for (const [name,advanced] of [['site',false],['advanced',true]]) {
-    await select(page,name)
-    const rows=await cards(page)
-    assert.equal(rows.length,81)
-    for (const {id} of original) {
-      const href='examples/'+id+'/index.html', quick='examples/extended/index.html?case='+id
-      const preview='examples/'+(advanced?'extended/':'')+'previews/'+id
-      assert.deepEqual(rows.find(r=>r.id==='site-'+id),{id:'site-'+id,href:advanced?quick:href,quick:advanced?href:quick,shot:preview+'-desktop.webp'})
-      paths.add(href).add(quick).add(preview+'-desktop.webp').add(preview+'-mobile.webp')
-    }
+  await select(page,'site')
+  const rows=await cards(page)
+  assert.equal(rows.length,86)
+  assert.equal(new Set(rows.map(row=>row.href)).size,86)
+  assert.doesNotMatch(await page.locator('body').innerText(),/網站原版|進階操作|旗艦案例/)
+  for (const {id} of original) {
+    const href='examples/'+id+'/index.html', quick=href+'#workbench'
+    const shot='examples/previews/'+id+'-desktop.webp'
+    assert.deepEqual(rows.find(r=>r.id==='site-'+id),{id:'site-'+id,href,quick,shot})
+    assert.equal((await page.locator('#site-'+id+' .quick').textContent()).trim(),extended.find(e=>e.id===id).task)
+    paths.add(href)
+    for (const prefix of ['examples/','examples/extended/']) for (const d of ['desktop','mobile'])
+      paths.add(prefix+'previews/'+id+'-'+d+'.webp')
   }
-  await select(page,'flag')
   for (const f of flags) {
     await page.locator('#flag-'+f.id+' .cover').click()
     const base='library/flagships/'+f.id+'/'
@@ -141,17 +163,25 @@ test('Collection | cross-category discovery, return navigation, saves, keyboard 
   await page.locator('#reset').click()
   await select(page,'site')
   await page.selectOption('#series',{label:'伺服器監控'})
-  assert.equal((await ids()).length,5)
-  await select(page,'advanced')
-  assert.equal((await ids()).length,5)
+  assert.equal((await ids()).length,6)
+  assert.ok((await ids()).includes('flag-ops'))
   await search.fill('server 交班')
-  assert.deepEqual(await ids(),['site-beacon'])
+  assert.deepEqual((await ids()).sort(),['flag-ops','site-beacon'])
   await page.locator('#site-beacon .name').click()
   await page.locator('html[data-site="beacon"]').waitFor()
   await page.goBack()
-  assert.deepEqual(await ids(),['site-beacon'])
+  assert.deepEqual((await ids()).sort(),['flag-ops','site-beacon'])
   await page.locator('#site-beacon .quick').click()
-  assert.ok(page.url().endsWith('/examples/beacon/index.html'))
+  assert.ok(page.url().endsWith('/examples/beacon/index.html#workbench'))
+  await page.locator('dw-workbench .ops-chart').waitFor()
+  for(const old of ['advanced','flag']) {
+    await page.goto(entry+'?view='+old+'&device=mobile&q=server')
+    await page.locator('html.ready').waitFor()
+    assert.equal(new URL(page.url()).searchParams.get('view'),'site')
+    assert.equal(await search.inputValue(),'server')
+    for (const id of ['site-beacon','flag-ops']) assert.ok((await ids()).includes(id))
+    assert.equal(await page.locator('[data-screen=mobile]').getAttribute('aria-pressed'),'true')
+  }
 })
 
 test('Collection | mobile, desktop, print and light/dark palette values',async t=>{
@@ -168,7 +198,7 @@ test('Collection | mobile, desktop, print and light/dark palette values',async t
   await search.fill('brine')
   await page.locator('#site-brine .cover').click()
   assert.equal(await page.locator('#full img').getAttribute('src'),'examples/previews/brine-mobile.webp')
-  await page.getByRole('button',{name:'進階',exact:true}).click()
+  await page.getByRole('button',{name:'潮時課表',exact:true}).click()
   assert.equal(await page.locator('#full img').getAttribute('src'),'examples/extended/previews/brine-mobile.webp')
   await checkWidth(320)
   await page.keyboard.press('Escape')
@@ -198,6 +228,8 @@ test('Collection | open every published entry, flagship scenario and Spec chapte
     }
     for (const {id} of extended) {
       await page.goto(new URL('examples/extended/index.html?case='+id,entry).href)
+      await page.waitForURL(url=>url.pathname.endsWith('/examples/'+id+'/index.html') && url.hash==='#workbench')
+      await page.locator('dw-workbench #workspace h1').waitFor()
       assert.equal(await page.locator('html').getAttribute('data-site'),id)
       assert.ok((await page.locator('#workspace').innerText()).trim().length>0,id)
     }

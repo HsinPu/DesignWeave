@@ -1,4 +1,4 @@
-"""Exercise the optional archive without updating approvals or using Git."""
+"""Exercise the integrated archive without updating approvals or using Git."""
 import io
 import json
 from pathlib import Path
@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from zipfile import ZipFile
 
-from tools import extended_pack
+from tools import collection, extended_pack
 from tools.extended import LOCK, SKILL_INDEX, catalog, skill_index, verify
 from tools.release import ROOT, MANIFEST, build, load, output, sha
 
@@ -16,7 +16,7 @@ class ExtendedTests(unittest.TestCase):
     def setUpClass(cls):
         cls.manifest = json.loads(load(ROOT, MANIFEST))
         cls.label = "DesignWeave-" + cls.manifest["version"]
-        cls.name = cls.label + "-extended.zip"
+        cls.name = cls.label + "-gallery.zip"
         cls.pack = extended_pack.build()
         cls.standard = build()
 
@@ -37,38 +37,33 @@ class ExtendedTests(unittest.TestCase):
                 output(fresh, self.pack, True)
             site = fresh / "examples/beacon/index.html"
             site.write_bytes(site.read_bytes() + b" ")
-            with self.assertRaisesRegex(ValueError, "Original archive changed"):
+            with self.assertRaisesRegex(ValueError, "Changed layout source"):
                 extended_pack.build(fresh)
 
-    def test_every_original_has_a_route_and_no_unrelated_assets(self):
-        self.assertNotIn(self.name, self.standard)
-        with ZipFile(io.BytesIO(self.pack[self.name])) as new, \
-                ZipFile(io.BytesIO(self.standard[self.label + "-sites.zip"])) as old:
-            expected = {"examples/" + n for n in old.namelist()}
-            expected.update(n for n in self.manifest["source"] if n.startswith("examples/extended/"))
-            expected.update({"LICENSE", "index.html", "CREDITS.txt", "examples/extended-links.css",
-                             "library/flagships/shared/palettes.js"})
-            self.assertEqual(sorted(expected), new.namelist())
-            self.assertIn(b"examples/extended/index.html", new.read("index.html"))
-            self.assertIn(b'data-workflow href="extended/index.html"', new.read("examples/index.html"))
-            for original in old.namelist():
-                if original.endswith("index.html"):
-                    continue
-                self.assertEqual(new.read("examples/" + original), old.read(original))
+    def test_every_site_has_one_runtime_and_a_bookmark_redirect(self):
+        self.assertEqual(self.pack, collection.build())
+        self.assertNotIn(self.label + "-extended.zip", {**self.pack, **self.standard})
+        with ZipFile(io.BytesIO(self.pack[self.name])) as gallery, \
+                ZipFile(io.BytesIO(self.standard[self.label + "-sites.zip"])) as sites:
+            paths = set(gallery.namelist())
+            self.assertTrue({"index.html", "examples/extended/index.html",
+                             "examples/extended/gallery.js", "examples/extended/catalog.js"} <= paths)
+            self.assertIn(b"location.replace", gallery.read("examples/extended/gallery.js"))
+            self.assertNotIn("examples/extended/app.js", paths)
+            self.assertNotIn("examples/extended-links.css", paths)
+            self.assertIn(b"dw-workbench", sites.read("site.js"))
+            for key in sites.namelist():
+                self.assertEqual(gallery.read("examples/" + key), sites.read(key))
             for row in catalog():
-                site = row["id"]
-                self.assertEqual(new.read("examples/" + site + "/index.html"),
-                                 extended_pack.link_original(old.read(site + "/index.html"), row))
                 for device in ("desktop", "mobile"):
-                    key = f"examples/extended/previews/{site}-{device}.webp"
-                    self.assertEqual(new.read(key), load(ROOT, key))
-            self.assertNotIn(b"dw-route", old.read("index.html"))
-            self.assertTrue(all("extended/" not in n for n in old.namelist()))
+                    key = f"examples/extended/previews/{row['id']}-{device}.webp"
+                    self.assertEqual(gallery.read(key), load(ROOT, key))
 
     def test_reject_swapped_previews_unapproved_runtime_or_changed_skill(self):
         files = {n: load(ROOT, n) for n in self.manifest["source"]}
         verify(ROOT, files)
-        for path in (LOCK, "examples/extended/ui.js", "library/flagships/shared/palettes.js",
+        for path in (LOCK, "examples/site.js", "library/extended/navigation.js", "examples/extended/host.js",
+                     "examples/extended/ui.js", "library/flagships/shared/palettes.js",
                      "library/extended/workflows.json", SKILL_INDEX):
             changed = {**files, path: files[path] + b" "}
             with self.subTest(path=path), self.assertRaises(ValueError):
@@ -82,8 +77,6 @@ class ExtendedTests(unittest.TestCase):
         original["revoked"].append("beacon")
         with self.assertRaisesRegex(ValueError, "active sites"):
             skill_index(catalog(), json.dumps(original))
-        with self.assertRaisesRegex(ValueError, "Unknown original layout"):
-            extended_pack.link_original(b"<html></html>")
 
 
 if __name__ == "__main__":

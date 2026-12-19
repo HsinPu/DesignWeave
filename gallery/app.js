@@ -48,6 +48,7 @@
   function pressed(b, on) { b.setAttribute('aria-pressed', String(on)) }
   const normalize = text => text.normalize('NFKC').toLowerCase().replaceAll('臺','台')
     .replace(/\bsp[\s-]?(\d\d)\b/g,'sp-$1')
+  const products = {ops:'伺服器監控',admin:'後台管理',work:'SaaS',cut:'影音製作',ai:'AI 工具'}
   const bySite = new Map(sites.map(s => [s.id, s]))
   const families = new Map(series.map(s => [s.id,s]))
   const entries = []
@@ -57,11 +58,11 @@
   }
   for (const s of window.WeaveExtension) {
     const original = bySite.get(s.id)
-    add('site',s,s.title,s.group,['進階操作 advanced 網站設計 風格',original.terms,s.terms,s.style,
+    add('site',s,s.title,s.group,['網站設計 風格',original.terms,s.terms,s.style,
       s.task,s.action,s.recover,s.result,s.pattern,s.swatches.map(c=>'#'+c).join(' ')])
   }
   for (const f of window.weaveCatalog)
-    add('flag',f,f.name+' · '+f.title,f.title,['flagship 工作區',f.search,...f.flows.flat()])
+    add('flag',f,f.name+' · '+f.title,products[f.id],['網站 旗艦 flagship 工作區',f.search,...f.flows.flat()])
   for (const s of specs)
     add('spec',s,s.title,s.group==='classic'?'基礎版型':'專題版型',
       ['規格書 文件 specs 流程圖 狀態圖 時序圖 需求 驗收 api',s.label,s.focus,s.method,s.tags,s.summary,s.terms])
@@ -84,25 +85,27 @@
     if (Array.isArray(ids)) for (const id of ids) if (keys.has(id)) saved.add(id)
   } catch { /* Local storage may be disabled for file URLs. The current page still works. */ }
   const params = new URLSearchParams(location.search)
-  let view = views.has(params.get('view')) ? params.get('view') : 'all'
+  const legacy = ['advanced','flag'].includes(params.get('view'))
+  let view = legacy?'site':views.has(params.get('view'))?params.get('view'):'all'
   let device = params.get('device')==='mobile' ? 'mobile' : 'desktop'
   let savedOnly = params.get('saved')==='1'
   let visible = [], current = 0, preview, variant
   search.value = (params.get('q') || '').slice(0,100)
-  const inView = (e,v) => v==='all' || e.type===(v==='advanced'?'site':v)
+  const kind = e => e.type==='flag'?'site':e.type
+  const inView = (e,v) => v==='all' || kind(e)===v
   function fillGroups(value) {
     group.replaceChildren(new Option('全部系列',''))
-    const types = view==='all' ? ['site','flag','spec','color'] : [view==='advanced'?'site':view]
+    const types = view==='all' ? ['site','spec','color'] : [view]
     for (const type of types) {
       const opt = el('optgroup')
       opt.label = views.get(type)
-      for (const name of new Set(entries.filter(e=>e.type===type).map(e=>e.category)))
+      for (const name of new Set(entries.filter(e=>kind(e)===type).map(e=>e.category)))
         opt.append(new Option(name,type+'-'+name))
       group.append(opt)
     }
     if ([...group.options].some(o=>o.value===value)) group.value=value
   }
-  function updateAddress() {
+  function updateAddress(keepHash=false) {
     const p = new URLSearchParams()
     if (view!=='all') p.set('view',view)
     if (search.value.trim()) p.set('q',search.value.trim())
@@ -111,29 +114,29 @@
     if (device==='mobile') p.set('device',device)
     const url = new URL(location.href)
     url.search = p.toString()
-    url.hash = ''
+    if (!keepHash) url.hash = ''
     try { history.replaceState(null,'',url) } catch { /* Some file viewers restrict history. */ }
   }
 
-  function imagePath(e, mode, advanced) {
+  function imagePath(e, mode, taskView) {
     const id = e.item.id, file = id+'-'+mode+'.webp'
-    if (e.type==='site') return 'examples/'+(advanced?'extended/':'')+'previews/'+file
+    if (e.type==='site') return 'examples/'+(taskView?'extended/':'')+'previews/'+file
     if (e.type==='flag') return 'library/flagships/'+id+'/previews/'+mode+'.webp'
     return 'docs/planning/spec/previews/'+file
   }
-  function destination(e, advanced=false) {
+  function destination(e, taskView=false) {
     const id = e.item.id
-    if (e.type==='site') return advanced ? 'examples/extended/index.html?case='+id : 'examples/'+id+'/index.html'
+    if (e.type==='site') return 'examples/'+id+'/index.html'+(taskView?'#workbench':'')
     if (e.type==='flag') return 'library/flagships/'+id+'/site/index.html'
     return 'gallery/specs/'+id+'/index.html'
   }
-  function picture(e, mode, advanced, large=false) {
+  function picture(e, mode, taskView, large=false) {
     const img = el('img')
     if (!large) img.loading='lazy'
-    img.alt = e.title + (advanced?' 進階版':'') + ' · ' + ({desktop:'桌機',mobile:'手機',active:'操作中',error:'異常狀態'})[mode]
+    img.alt = e.title + (taskView?' · '+e.item.task:'') + ' · ' + ({desktop:'桌機',mobile:'手機',active:'操作中',error:'異常狀態'})[mode]
     img.width = mode==='mobile'?390:1440
     img.height = mode==='mobile'?844:900
-    img.src = imagePath(e,mode,advanced)
+    img.src = imagePath(e,mode,taskView)
     return img
   }
   function swatch(value, cls) {
@@ -170,32 +173,32 @@
   }
   function card(e,i) {
     const {type,item,title} = e
-    const advanced = view==='advanced', isColor = type==='color'
+    const isColor = type==='color'
     const root = el('article',type)
     root.id = type==='spec'?item.id:e.key
     const cover = button('cover','預覽 '+title,()=>open(i))
     cover.setAttribute('aria-label','預覽 '+title)
-    cover.replaceChildren(isColor?paint(item):picture(e,device,advanced))
+    cover.replaceChildren(isColor?paint(item):picture(e,device,false))
     const zoom = el('span','zoom')
     zoom.append(icon('expand'))
     cover.append(zoom)
     const head = el('div','caption')
     const h = el('h2')
-    const name = isColor?button('name',title,()=>open(i)):link(title,destination(e,advanced),'name')
+    const name = isColor?button('name',title,()=>open(i)):link(title,destination(e),'name')
     h.append(name)
     const mark = button('mark','收藏 '+title,()=>toggle(e,mark),'bookmark')
     pressed(mark,saved.has(e.key))
     head.append(h,mark)
     const meta = el('div','meta')
-    const label = ({site:item.group,flag:'旗艦',spec:'Spec',color:'配色'})[type]
+    const label = ({site:item.group,flag:e.category,spec:'Spec',color:'配色'})[type]
     const tag = el('span','tag',label)
     const detail = el('span','sub')
     meta.append(tag,detail)
     if (type==='site') {
-      detail.textContent = advanced ? item.task : item.style
-      const swap = link(advanced?'網站原版':'進階操作',destination(e,!advanced),'quick')
-      swap.append(icon('arrow'))
-      meta.append(swap)
+      detail.textContent = item.style
+      const task = link(item.task,destination(e,true),'quick')
+      task.append(icon('arrow'))
+      meta.append(task)
     } else if (type==='spec') {
       detail.textContent = item.id+' · '+item.label
       const flow = link('流程圖','gallery/specs/'+item.id+'/workflows.html','quick')
@@ -203,7 +206,7 @@
       meta.append(flow)
     } else if (type==='flag') {
       detail.textContent = item.flows.length+' 個操作情境'
-      const enter = link('工作區',destination(e),'quick')
+      const enter = link(item.flows[0][1],destination(e)+'?task='+item.flows[0][0],'quick')
       enter.append(icon('arrow'))
       meta.append(enter)
     } else {
@@ -218,9 +221,9 @@
 
   function render() {
     const terms = normalize(search.value).trim().split(/\s+/).filter(Boolean)
-    const matching = (view==='all'?overview:entries).filter(e => (!savedOnly || saved.has(e.key)) &&
+    const matching = (view==='all'||view==='site'?overview:entries).filter(e => (!savedOnly || saved.has(e.key)) &&
       terms.every(t => /^[a-z0-9]/.test(t) ? e.tokens.some(token => token.startsWith(t)) : e.words.includes(t)))
-    visible = matching.filter(e => inView(e,view) && (!group.value || group.value===e.type+'-'+e.category))
+    visible = matching.filter(e => inView(e,view) && (!group.value || group.value===kind(e)+'-'+e.category))
     for (const b of tabs) {
       const v=b.dataset.view
       pressed(b,v===view)
@@ -236,11 +239,9 @@
     const nColors = visible.filter(e=>e.type==='color').length
     const total = [visible.length>nColors && (visible.length-nColors)+' 個案例',nColors && nColors+' 套配色'].filter(Boolean).join('、')
     const noSaved = savedOnly && !saved.size
-    $('#count').textContent = (savedOnly?'已收藏 · ':'')+(total || '0 筆結果')+
-      (view==='all'&&visible.some(e=>e.type==='site')?'　網站原版與進階操作合併顯示':'')
+    $('#count').textContent = (savedOnly?'已收藏 · ':'')+(total || '0 筆結果')
     const more = $('#more')
-    const galleries = {site:['原版圖鑑','examples/index.html'],advanced:['進階圖鑑','examples/extended/index.html'],
-      flag:['旗艦圖鑑','library/flagships/index.html'],spec:['比較流程圖','gallery/specs/index.html#flowcharts']}
+    const galleries = {spec:['比較流程圖','gallery/specs/index.html#flowcharts']}
     more.hidden = !galleries[view]
     if (!more.hidden) {
       more.textContent = galleries[view][0]+' ↗'
@@ -256,7 +257,7 @@
       savedOnly=false
     }
     if (next!==view || clear) {
-      const keepSeries=!clear && ['site','advanced'].includes(next) && group.value.startsWith('site-')
+      const keepSeries=!clear && next==='site' && group.value.startsWith('site-')
       view=next
       fillGroups(keepSeries?group.value:'')
     }
@@ -301,7 +302,7 @@
   }
   function screenshots(e) {
     const controls = el('div','preview-controls')
-    if (e.type==='site') controls.append(variants([[false,'原版'],[true,'進階']],variant,v=>{
+    if (e.type==='site') controls.append(variants([[false,'首頁'],[true,e.item.task]],variant,v=>{
       variant=v
       showImage(e)
     }))
@@ -317,11 +318,11 @@
     const {type,item}=e
     const href=destination(e)
     if (type==='site') {
-      action('開啟網站原版',href,true)
-      action('進階操作 · '+item.task,destination(e,true),true)
+      action('開啟網站',href,true)
+      action(item.task,destination(e,true))
       for (const [id,title] of Object.entries(item.routes)) action(title,href+'#'+id)
     } else if (type==='flag') {
-      action('開啟工作區',href,true)
+      action('開啟網站',href,true)
       for (const [id,title] of item.flows) action(title,href+'?task='+id)
     } else {
       action('開啟完整 Spec',href,true)
@@ -364,19 +365,19 @@
     $('#actions').append(paint(item),copy)
     choose(0)
   }
-  function present() {
+  function present(taskView=false) {
     const e=visible[current]
     const {type,title,item,category}=e
     $('#position').textContent=(current+1)+' / '+visible.length
     $('#prev').disabled=$('#next').disabled=visible.length===1
     $('#category').textContent= type==='spec'?item.id+' · '+item.label:
-      type==='flag'?'旗艦案例 · '+item.tag:type==='color'?category+' · '+item.seed:category+' · '+item.style
+      type==='flag'?category+' · '+item.tag:type==='color'?category+' · '+item.seed:category+' · '+item.style
     $('#title').textContent=title
     $('#visual').replaceChildren()
     $('#actions').replaceChildren()
     $('#feedback').textContent=''
     dialog.classList.toggle('palette',type==='color')
-    variant=view==='advanced'
+    variant=taskView
     preview=device
     describe(e)
     if (type==='color') palette(item)
@@ -384,9 +385,9 @@
     dialog.scrollTop=0
     $('.info').scrollTop=0
   }
-  function open(index) {
+  function open(index,taskView=false) {
     current=index
-    present()
+    present(taskView)
     dialog.showModal()
     document.documentElement.classList.add('viewing')
   }
@@ -430,9 +431,17 @@
   $('#saved').onclick=()=>{savedOnly=!savedOnly;change(view)}
   $('#reset').onclick=$('#empty button').onclick=reset
   search.oninput=group.onchange=()=>change(view)
-  fillGroups(params.get('group'))
+  const previousGroup = params.get('group')
+  const oldProduct = entries.find(e=>e.type==='flag' && 'flag-'+e.item.title===previousGroup)
+  fillGroups(oldProduct?'site-'+oldProduct.category:previousGroup)
+  if (legacy || oldProduct) updateAddress(true)
   render()
   $('#fallback').hidden=true
   document.documentElement.classList.add('ready')
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'center'})
+  const previousPreview=visible.findIndex(e=>e.type==='site'&&e.item.id===params.get('preview'))
+  if(previousPreview>=0){
+    updateAddress(true)
+    open(previousPreview,true)
+  }
 })()

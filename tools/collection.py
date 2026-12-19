@@ -1,4 +1,4 @@
-"""Publish the single offline entry point. Keep the reviewed stand-alone galleries intact."""
+"""Package one offline collection with one destination per site."""
 import argparse
 from io import BytesIO
 import json
@@ -144,7 +144,11 @@ def build(root=ROOT):
     with ZipFile(BytesIO(sites_archive(files))) as source:
         for path in source.namelist():
             payload["examples/" + path] = source.read(path)
-    payload.update({path: data for path, data in files.items() if path.startswith(extended.PREFIX)})
+    # sites_archive already includes the complete browser runtime. Keep only the
+    # gallery data, preview images and old bookmark redirect beside the websites.
+    compat = {extended.PREFIX + p for p in ("catalog.js", "gallery.js", "index.html")}
+    payload.update({path: data for path, data in files.items()
+                    if path in compat or path.startswith(extended.SCREEN)})
     for path in json.loads(files[SKILL + "assets/flagship-pack.json"])["files"]:
         prefix = "library/flagships/"
         payload[prefix + path] = files["LICENSE" if path == "LICENSE" else prefix + path]

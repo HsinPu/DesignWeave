@@ -37,6 +37,11 @@ async function exercise(example, test, assets, shots, [width,height], capture) {
     const url=new URL(test.path,origin)
     if(test.query)url.search=new URLSearchParams(test.query).toString()
     await page.goto(url.href)
+    if (input.sites) {
+      const native = await page.locator('html').getAttribute('data-site')
+      if (native !== example.id || await page.locator('[data-work-link]').count()!==1 ||
+        await page.locator('dw-next [data-open-work]').count()!==1) throw Error('Missing site task '+example.id)
+    }
     if (example.files.includes('hero.webp')) {
       const hero = page.locator('img[src="hero.webp"]')
       await hero.waitFor({state:'visible'})
@@ -91,7 +96,10 @@ try {
   for(const {example,plan,digest} of input.cases){
     validate(plan)
     const assets=new Map()
-    for(const file of plan.files)assets.set(file,await readFile(file))
+    for(const file of plan.files){
+      const source=!input.sites && file==='examples/site.js'?'library/extended/navigation.js':file
+      assets.set(file,await readFile(source))
+    }
     const images={}
     for(const [index,size] of sizes.entries()){
       for(const test of plan.cases)await exercise(example,test,assets,images,size,index<2)

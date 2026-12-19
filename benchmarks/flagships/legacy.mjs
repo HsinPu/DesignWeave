@@ -27,18 +27,29 @@ async function play(dir,c,width,height){
     const url=pathToFileURL(join(dir,'index.html'))
     url.search=new URLSearchParams(c.query||{}).toString()
     await page.goto(url.href)
-    const shape=()=>page.evaluate(()=>({
-      title:document.title,
-      pages:[...document.querySelectorAll('[data-page]')].map(p=>[p.dataset.page,p.hidden]),
-      nav:[...document.links].map(a=>[a.getAttribute('href'),a.textContent.trim()]),
-      controls:[...document.querySelectorAll('button,input,select,textarea')].map(n=>[n.id,n.type,n.disabled,n.getAttribute('aria-label')])
-    }))
+    // Reading a form field can finish before the hashchange handler switches pages.
+    // Compare settled states, including visible pages and the integration with the site's own nav.
+    async function shape(){
+      await page.waitForFunction(()=>{
+        const pages=[...document.querySelectorAll('[data-page]')]
+        const key=location.hash.slice(1)
+        const current=pages.find(p=>p.dataset.page===key)||document.getElementById(key)?.closest('[data-page]')||
+          pages.find(p=>p.dataset.page==='home')
+        return current&&pages.every(p=>p.hidden===(p!==current))
+      })
+      return page.evaluate(()=>({
+        title:document.title,hash:location.hash,
+        pages:[...document.querySelectorAll('[data-page]')].map(p=>[p.dataset.page,p.hidden]),
+        nav:[...document.links].map(a=>[a.getAttribute('href'),a.textContent.trim()]),
+        controls:[...document.querySelectorAll('button,input,select,textarea')].map(n=>[n.id,n.type,n.disabled,n.getAttribute('aria-label')])
+      }))
+    }
     const before=await shape()
     for(const selector of c.see)await page.locator(selector).first().waitFor({state:'visible'})
     for(const s of c.steps)await step(page,s,3500)
     const after=await shape()
     assert.deepEqual(errors,[])
-    return digest(JSON.stringify({before,after}))
+    return {before,after}
   }finally{await page.close()}
 }
 try{
@@ -58,7 +69,7 @@ try{
     const plan=JSON.parse(await readFile(join(original,'check.json')))
     let replays=0
     for(const [w,h] of plan.sizes)for(const c of plan.cases){
-      assert.equal(await play(original,c,w,h),await play(site,c,w,h),id+' '+c.id+' '+w)
+      assert.deepEqual(await play(original,c,w,h),await play(site,c,w,h),id+' '+c.id+' '+w)
       replays++
     }
     audit.replays+=replays

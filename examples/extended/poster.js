@@ -1,7 +1,7 @@
 (() => {
   'use strict'
   const {registry,icon,action,choice,seg,select,num,range,input,area,tick,pill,facts,meter,line,
-    live,feature,photo,cover,money,pad,clock,svg,table,panel,split,sum,round,toggle,move,clamp,esc}=window.Studio
+    live,feature,photo,cover,money,pad,clock,svg,table,panel,split,sum,round,toggle,move,clamp,esc}=studio
   const primary=text=>action('review',text+icon('next'),'primary')
 
   // The art itself has its own inks. UI palettes do not recolor a finished drawing.
@@ -56,22 +56,22 @@
   const sights=['坡上書房','夏日冰菓室','橘色燈塔']
   const stamp=s=>`<div class="mail-stamp" aria-hidden="true"><span>小 港 漫 遊</span><b>0${s.stamp+1}</b><span>${sights[s.stamp]}</span></div>`
   const card=s=>`<div class="port-card corner-${s.corner}">${photo('parade',s.front+1,sights[s.front])}
-    ${stamp(s)}<div><strong>${esc(s.hello)||'寫給夏天的一張明信片'}</strong><small>${s.path.map(i=>sights[i]).join(' → ')||'請選擇散步地點'}</small></div></div>`
+    ${stamp(s)}<div><strong>${esc(s.hello)||'寫給夏天的一張明信片'}</strong><small>${s.stops.map(i=>sights[i]).join(' → ')||'請選擇散步地點'}</small></div></div>`
   registry.parade={
     custom:true,icon:'pin',kicker:'小港漫遊　/　夏日手帖',steps:['散步路線','明信片','紀念冊'],cta:'排版郵戳',commit:'收藏明信片',
-    initial:{path:[0,2],stamp:2,corner:0,front:0,hello:'寄一點海風給遠方的你。'},
+    initial:{stops:[0,2],stamp:2,corner:0,front:0,hello:'寄一點海風給遠方的你。'},
     draw(s){
       return `<div class="post-town">${feature('小 港 漫 遊　 /　 JUL. 24','走一段，寄一張。')}
         <div class="post-layout"><div class="stack">${card(s)}<small>正面插畫</small>${seg(s,'front',sights,'正面插畫')}</div>
         <div class="post-controls stack"><h2>依拜訪順序選取地點</h2>
-        ${sights.map((v,i)=>choice('visit',i,s.path.includes(i)?i:-1,`<b>${s.path.includes(i)?pad(s.path.indexOf(i)+1):'＋'}</b>${v}${photo('parade',i+1,v)}`,'post-stop')).join('')}
+        ${sights.map((v,i)=>choice('visit',i,s.stops.includes(i)?i:-1,`<b>${s.stops.includes(i)?pad(s.stops.indexOf(i)+1):'＋'}</b>${v}${photo('parade',i+1,v)}`,'post-stop')).join('')}
         ${select(s,'stamp','紀念郵戳',sights)}${seg(s,'corner',['右上','右下','左上'],'落印位置')}
         <p>再按一次可以移除停靠點。郵戳限於走過的站。</p>${primary('寫給遠方')}</div></div></div>`
     },
-    change(s,key){if(key==='visit')s.path=toggle(s.path,s.visit)},
-    issue:s=>!s.path.includes(s.stamp)?['這枚郵戳來自尚未到訪的地點。','將'+sights[s.stamp]+'排在最後',v=>v.path.push(v.stamp),'visit']:null,
+    change(s,key){if(key==='visit')s.stops=toggle(s.stops,s.visit)},
+    issue:s=>!s.stops.includes(s.stamp)?['這枚郵戳來自尚未到訪的地點。','將'+sights[s.stamp]+'排在最後',v=>v.stops.push(v.stamp),'visit']:null,
     proof:s=>live(card(s)),
-    summary:s=>[['插畫',sights[s.front]],['路線',s.path.map(i=>sights[i]).join(' → ')],['郵戳',sights[s.stamp]],['位置',['右上','右下','左上'][s.corner]],['問候',s.hello||'空白']],
+    summary:s=>[['插畫',sights[s.front]],['路線',s.stops.map(i=>sights[i]).join(' → ')],['郵戳',sights[s.stamp]],['位置',['右上','右下','左上'][s.corner]],['問候',s.hello||'空白']],
     review:s=>area(s,'hello','寫一句話',50)+'<small>保留這次的問候與路線，不會寄出信件。</small>'
   }
 
