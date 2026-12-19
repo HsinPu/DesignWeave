@@ -10,12 +10,13 @@
     ['日月潭紅玉',90,[40,35,45],'薄荷與肉桂','一盞琥珀色，帶清涼的尾韻。']
   ]
   const strengths=['清淡','適中','濃郁']
-  const steep=s=>teas[s.tea][2].map(n=>n+(s.strength-1)*10)
+  const steep=s=>teas[s.tea][2].map(n=>n+(s.strength-1)*10+(s.season?5:0))
   const recipe=s=>`<div class="tea-rounds">${steep(s).map((seconds,i)=>`<div>
     <small>第 ${'一二三'[i]} 泡</small><b>${seconds} <i>秒</i></b>${meter(seconds/70*100,'chart')}
     </div>`).join('')}</div>`
   const grams=s=>round(s.ml/20)
   registry['tea-day']={
+    steep,
     custom:true,icon:'sun',kicker:'日茶所　/　四時茶帖',steps:['調茶','核對茶譜','品茶記'],cta:'製作茶譜',commit:'收進品茶記',
     initial:{tea:0,temp:93,strength:1,ml:140,notes:'',cup:0},
     draw(s){
@@ -66,6 +67,7 @@
     return facts(['每席寬度',pitch+' cm','目標 60',pitch<60?'bad':''],['端距',x+' cm','目標 40',x<40?'bad':''],['椅背後方',y+' cm','目標 40',y<40?'bad':''])
   }
   registry.stillwood={
+    dimension,
     custom:true,icon:'grid',kicker:'STILLWOOD　/　LOOP 01',steps:['空間試擺','搭配單','我的空間'],cta:'確認搭配',commit:'保存配置圖',
     initial:{size:1,seats:6,width:360,depth:320,wood:0,mat:false},
     draw(s){
@@ -115,6 +117,7 @@
       ${pill(a>b?'溫區沒有交集':'重疊溫區 '+a+'–'+b+' °C',a<=s.temp&&b>=s.temp?'ok':'bad')}</div>`
   }
   registry.clayroom={
+    glazes,bodies,vessels,
     custom:true,kicker:'土曜日　/　KILN CLUB',icon:'layers',steps:['搭配','檢查溫區','作品籤'],cta:'做標籤',commit:'收進作品簿',
     initial:{body:1,glaze:1,temp:1200,form:0,mark:'圓與波'},
     draw(s){
@@ -168,6 +171,7 @@
   const ridePlan=s=>line(ride(s).map(({stop,rise,km,time},i)=>[km+' km · '+stop+(i===1?' 補給':''),'↑ '+rise+' m　'+clock(time)]))
   const arrival=s=>ride(s).at(-1).time
   registry.pedal={
+    ride,arrival,
     custom:true,icon:'pulse',kicker:'PEDAL　/　SUNDAY CLUB',steps:['路線設定','分段路書','騎乘紀錄'],cta:'整理路書',commit:'保存車隊路書',
     initial:{route:1,depart:420,rest:15,pace0:23,pace1:16,pace2:21,pace3:28,meet:1},
     draw(s){
@@ -199,9 +203,9 @@
   const pair=s=>{
     const candidates=Array.from({length:24},(_,i)=>i)
       .filter(i=>i%6<5 && available(s,i) && available(s,i+1))
-      .sort((a,b)=>Math.abs(a-s.selected[0])-Math.abs(b-s.selected[0]))
+      .sort((a,b)=>Math.abs(a-(s.selected[0]??0))-Math.abs(b-(s.selected[0]??0)))
     const first=candidates[0]
-    return [first,first+1]
+    return first==null?[]:[first,first+1]
   }
   const adjacent=s=>s.selected.length===2&&s.selected[1]===s.selected[0]+1&&s.selected[0]%6<5&&s.selected.every(i=>available(s,i))
   const seatLabels=s=>s.selected.map(seatName).join(' · ')||'尚未選座'
@@ -210,6 +214,7 @@
   const concert=s=>`<div class="concert-ticket"><small>SONATA　｜　弦與夜</small>
     <h2>${seatLabels(s)}</h2><span>序曲小廳　·　${nights[s.night]}</span><small>示範預選票，無入場效力</small></div>`
   registry.sonata={
+    inventory:sold,pair,adjacent,seatLabels,concertCost,
     custom:true,dark:true,icon:'moon',kicker:'SONATA　/　弦與夜',steps:['連席選位','預選票','我的票券'],cta:'檢查座位',commit:'保存預選票',
     initial:{night:0,zone:0,selected:[3,4],ticket:0},
     draw(s){
@@ -251,12 +256,13 @@
   const conflicts=(s,d)=>s.noFish&&d[2].includes('魚')||s.noMilk&&d[2].includes('奶')
   const meal=s=>line(familyDishes(s).map(d=>[d[0]+' × '+repeats(s),money(d[1]*repeats(s))]))
   registry.tavola={
+    menuTotal,
     custom:true,kicker:'TAVOLA　/　PER LA TAVOLA',icon:'grid',steps:['配菜','桌次','餐桌紀錄'],cta:'檢查菜單',commit:'收藏桌菜',
     initial:{guests:4,noMilk:false,noFish:false,dish0:0,dish1:0,dish2:0,dish3:0,table:0},
     draw(s){
       return `<div class="tablecloth">
         <section class="trattoria"><div>${feature('TAVOLA　/　MENU DA CONDIVIDERE','今晚一起吃。','兩人共享一份，依人數備四道菜。')}${photo('tavola',3,'傍晚點燈的小館')}</div>
-        <div class="stack">${seg(s,'guests',[2,3,4,5,6].map(n=>[n,n+' 人']),'用餐人數')}
+        <div class="stack">${seg(s,'guests',[1,2,3,4].map(n=>[n,n+' 人']),'用餐人數')}
         <div class="row">${tick(s,'noMilk','不選奶類')}${tick(s,'noFish','不選魚類')}</div>
         <small>示範菜單只標記兩種偏好，未做過敏原核對。</small></div></section>
         <section class="tavola-menu"><div class="two">${dishes.map((course,i)=>{
@@ -304,6 +310,7 @@
   const hikeTable=s=>line(schedule(s).map(p=>[(p.turn?'折返 · ':'')+p.place,p.height+' m　'+clock(p.time)]))
   const walk=s=>`<div class="trail-stats">${facts(['來回',round(hikes[s.trail][1][s.stop]*2)+' km'],['回到起點',clock(backAt(s)),'',backAt(s)>1035?'bad':''],['日落前餘裕',(1035-backAt(s))+' 分鐘'])}</div>`+hikeTable(s)
   registry['wild-coast']={
+    backAt,schedule,
     custom:true,dark:true,icon:'pin',kicker:'野岸　/　OUT & BACK',steps:['估算時間','行程表','路書夾'],cta:'核對行程',commit:'放進路書夾',
     initial:{trail:0,stop:2,rest:25,start:660,pace:23,kit:0},
     draw(s){
@@ -344,14 +351,15 @@
   }
   const projects=['海光宅','樹下閱覽室','磚弧烘焙所']
   registry.forma={
+    spaces,spaceLeft,passage,
     custom:true,kicker:'FORMA　/　SPACE PROGRAM',icon:'grid',steps:['空間需求','簡報','提案集'],cta:'轉成簡報',commit:'保存空間簡報',
     initial:{total:110,area0:32,area1:26,area2:18,area3:10,circulation:15,priority:0,reference:0,memo:'留一扇看風的窗。'},
     draw(s){
       return `<div class="forma-title">${feature('FORMA　／　PROGRAMME N° 01','空間的分配')}<span>室內需求　·　m²</span></div>
         <div class="forma-program">
         <figure>${photo('forma',s.reference,projects[s.reference])}<figcaption>${select(s,'reference','參考作品',projects)}</figcaption></figure>
-        <section class="stack">${num(s,'total','可用面積',60,300,'m²')}
-        ${spaces.map((name,i)=>range(s,'area'+i,name,5,55,' m²')).join('')}
+        <section class="stack">${num(s,'total','可用面積',3,33055,'m²')}
+        ${spaces.map((name,i)=>range(s,'area'+i,name,0,Math.max(55,s.total,s['area'+i]),' m²')).join('')}
         ${range(s,'circulation','通道佔總面積',10,30,'%',5)}
         ${select(s,'priority','若超出，優先縮小',spaces)}</section>
         <section class="stack"><h2>分區比例</h2>${live(program(s))}
@@ -373,7 +381,7 @@
   }
 
   const stories=[['末班船的郵差','林夏',168],['貓的早餐時間','禾安',112],['巷口以南','江早',216]]
-  const readingDays=(s,i)=>Math.ceil((s['part'+i]?32:stories[i][2])/s.pace)
+  const readingDays=(s,i)=>Math.ceil(((s['part'+i]?32:stories[i][2])-(s.start?.[i]||0))/s.pace)
   const duration=s=>sum(s.bag.map(i=>readingDays(s,i)))
   const readingPlan=s=>{
     let day=1
@@ -391,6 +399,7 @@
     <div class="row">${action('earlier:'+j,'往前一位','','aria-label="將'+stories[i][0]+'往前移" '+(j?'':'disabled'))}
     ${tick(s,'part'+i,'只讀 32 頁')}</div></div>`).join('')
   registry['paper-isle']={
+    stories,duration,
     custom:true,kicker:'紙上島　/　讀書小隊',icon:'file',steps:['挑選書袋','閱讀月曆','我的書袋'],cta:'排月曆',commit:'收下月曆',
     initial:{bag:[0,1],days:14,pace:24,part0:false,part1:false,part2:false,name:'海風與貓'},
     draw(s){

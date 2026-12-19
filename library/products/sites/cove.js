@@ -28,7 +28,7 @@ place('stay','journey',trip,{
   revoke(k){if(known.delete(k))log.push(k+' 已撤銷信任')}
 },{where:'#out',before:true,label:'行程與已信任的裝置'})
 place('stay','unlock',()=>active?'':button('login','重新驗證訂房 '+stays[target][3]),{login:()=>login(target)},{where:'#locked',after:true})
-place('home','destination',()=>`<h3>從訂房通知回來</h3><div class="row">${stays.map((r,i)=>button('login:'+i,'驗證 '+r[3])).join('')}</div>`,{login},{where:'#sign',after:true,label:'驗證裝置並返回行程'})
+place('home','destination',()=>`<h3>從訂房通知回來</h3><div class="row">${stays.map((r,i)=>button('login:'+i,'驗證 '+r[3])).join('')}</div>`,{login},{where:'#sign',after:true,label:'驗證裝置並返回行程',css:':host{width:min(100%,400px)}'})
 Object.assign(p,{
   ready(){
     $('#sign').addEventListener('submit',()=>{if(active)shared=false})

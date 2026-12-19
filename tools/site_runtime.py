@@ -9,7 +9,7 @@ NAV = "library/extended/navigation.js"
 RUNTIME = "examples/site.js"
 PALETTES = "library/flagships/shared/palettes.js"
 BASE = "examples/extended/"
-PRODUCTS = ("filters", "counter", "cutline", "daypost", "roastery", "lenslab", "beacon", "hostline", "meshview", "rackbay", "greenbar", "claims", "dispatch", "shiftbook", "remit", "stockroom", "daymark", "gatehouse", "pulsegrid", "noteboard", "diffdesk", "habitbox", "cartograph", "inbox", "file-desk", "assistant", "team-setup", "cove", "keyring", "portal", "hearth", "dealroom", "slotty", "ledgerly", "polyglot", "flowkit", "relay", "signal", "sunday", "foldform")
+PRODUCTS = ("filters", "counter", "cutline", "daypost", "roastery", "lenslab", "beacon", "hostline", "meshview", "rackbay", "greenbar", "claims", "dispatch", "shiftbook", "remit", "stockroom", "daymark", "gatehouse", "pulsegrid", "noteboard", "diffdesk", "habitbox", "cartograph", "inbox", "file-desk", "assistant", "team-setup", "cove", "keyring", "portal", "hearth", "dealroom", "slotty", "ledgerly", "polyglot", "flowkit", "relay", "signal", "sunday", "foldform", "strataworks", "loopmill", "arcspan", "aerfield", "hushform", "portlane", "margin", "tea-day", "stillwood", "clayroom", "pedal", "sonata", "tavola", "wild-coast", "forma", "paper-isle")
 SUPPORT = {"library/products/" + name for name in ("runtime.js", "journal.js", "native.css")}
 SUPPORT.update("library/products/sites/" + key + ".js" for key in PRODUCTS)
 

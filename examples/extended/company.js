@@ -12,6 +12,7 @@
   ]
   const itinerary=s=>s.stops.map(i=>fieldwork[s.site][5][i])
   registry.strataworks={
+    fieldwork,
     icon:'layers',custom:true,kicker:'STRATA / FIELD VISITS',steps:['參訪路線','行前核對','參訪紀錄'],
     initial:{site:0,stops:[0,2],people:6,slot:0},cta:'核對參訪',commit:'製作路線單',
     draw(s){
@@ -82,13 +83,15 @@
   }
 
   const materials=[['青檸碎石','瓶蓋與輕質包裝',32],['杏桃汽泡','回收餐盤與色片',22],['藍調積木','工廠邊料與籃框',45]]
+  const stock=s=>s.lot?[86,95,118][s.mix]:materials[s.mix][2]
   const kilos=s=>round(s.area*4*s.ratio/100,2)
   const formula=s=>`<div class="stack tight">
-      ${facts(['再生料',kilos(s)+' kg','現有 '+materials[s.mix][2]+' kg',kilos(s)>materials[s.mix][2]?'bad':'ok'],
+      ${facts(['再生料',kilos(s)+' kg','現有 '+stock(s)+' kg',kilos(s)>stock(s)?'bad':'ok'],
       ['基底材料',round(s.area*4-kilos(s),2)+' kg'])}
       <div class="composition"><span style="width:${s.ratio}%"></span></div><small>每平方公尺示範用料為 4 kg</small>
     </div>`
   registry.loopmill={
+    stock,kilos,
     custom:true,icon:'reset',kicker:'MATERIAL LAB',steps:['調配樣板','配方核對','樣板紀錄'],
     initial:{mix:0,area:8,ratio:70,finish:0},cta:'試算用料',commit:'保存配方',
     draw(s){
@@ -102,8 +105,8 @@
           ${live(formula(s))}${next('試算用料')}</aside></div>`
     },
     issue(s){
-      if(kilos(s)>materials[s.mix][2]){
-        const area=Math.floor(materials[s.mix][2]*100/(4*s.ratio))
+      if(kilos(s)>stock(s)){
+        const area=Math.floor(stock(s)*100/(4*s.ratio))
         return ['再生料存量不足，無法製作整批。','縮至 '+area+' m²',{area},'area']
       }
     },
@@ -150,7 +153,7 @@
 
   registry.roastery={}
 
-  const farms=[['澄海離岸風場',8,96,42],['青丘陸域風場',4,48,31]]
+  const farms=[['澄海離岸風場',8,96,42],['青丘陸域風場',4,48,31],['南野光電站',2,24,18]]
   const mw=s=>farms[s.site][1]*s.units
   const year=(size,factor)=>round(size*8760*factor/100000,2)
   const wind=s=>{
@@ -163,18 +166,19 @@
       ${line([['相較基準',round(model-current,2)+' GWh / 年']])}</div>`
   }
   registry.aerfield={
-    custom:true,icon:'pulse',kicker:'AERFIELD　 /　 ENERGY LAB',steps:['風場情境','發電比較','情境紀錄'],initial:{site:0,units:9,factor:38,period:1},
+    farms,mw,year,
+    custom:true,icon:'pulse',kicker:'AERFIELD　 /　 ENERGY LAB',steps:['場址情境','發電比較','情境紀錄'],initial:{site:0,units:9,factor:38,period:1},
     cta:'比對發電量',commit:'保存情境',
     draw(s){
       return `<figure class="wind-field">${cover('aerfield','沿岸風場')}
-          ${feature('AERFIELD   /   ENERGY SCENARIOS','風，換算成一年的電。','用機組數與容量因數，和同一座風場的基準比較。')}</figure>
-        <div class="power-grid"><div class="stack">${seg(s,'site',farms.map(v=>v[0]),'選擇風場')}
-          ${range(s,'units','機組數 · 每台 '+farms[s.site][1]+' MW',2,18,' 台')}${range(s,'factor','容量因數',20,55,'%')}
+          ${feature('AERFIELD   /   ENERGY SCENARIOS','一年能發多少電？','用機組數與容量因數，和同一場址的基準比較。')}</figure>
+        <div class="power-grid"><div class="stack">${seg(s,'site',farms.map(v=>v[0]),'選擇場址')}
+          ${range(s,'units','機組數 · 每台 '+farms[s.site][1]+' MW',2,18,' 台')}${range(s,'factor','容量因數',10,55,'%')}
           <small>以一年 8,760 小時計算。使用模擬資料，未計入電網限制與損失。</small></div>
         <section class="stack">${live(wind(s))}${next('比對發電量')}</section></div>`
     },
     issue:s=>mw(s)>farms[s.site][2]?['裝置容量高於本案併網上限。','改為 12 台',{units:12},'units']:null,
-    proof:wind,summary:s=>[['風場',farms[s.site][0]],['機組',s.units+' 台'],['容量因數',s.factor+'%'],['年發電量',year(mw(s),s.factor)+' GWh'],['比較期間',s.period+' 年'],['期間合計',round(year(mw(s),s.factor)*s.period,2)+' GWh']],
+    proof:wind,summary:s=>[['場址',farms[s.site][0]],['機組',s.units+' 台'],['容量因數',s.factor+'%'],['年發電量',year(mw(s),s.factor)+' GWh'],['比較期間',s.period+' 年'],['期間合計',round(year(mw(s),s.factor)*s.period,2)+' GWh']],
     review:s=>seg(s,'period',[[1,'1 年'],[3,'3 年'],[5,'5 年']],'比較期間')+'<p>期間合計為各年採相同參數的情境推算，未考慮逐年衰減。</p>'
   }
 
@@ -202,6 +206,7 @@
       line([['右側留白',margin+' cm'],['前方走道',aisle+' cm']])
   }
   registry.hushform={
+    plan,
     custom:true,icon:'grid',kicker:'HUSHFORM　/　SPACE',steps:['空間安排','型號核對','配置紀錄'],cta:'核對配置',commit:'保存配置',
     initial:{type:1,n:2,turn:0,width:600,depth:300,finish:0},
     draw(s){
@@ -211,7 +216,7 @@
         ${seg(s,'type',pods.map(v=>v[0]),'選擇型號')}
         <div class="pod-detail">${photo('hushform',s.type,name)}<div><h2>${name}　·　${seats} 人</h2><small>${w} × ${d} cm</small></div></div>
         <div class="two keep">${num(s,'width','空間寬',360,960,'cm')+num(s,'depth','空間深',210,440,'cm')}</div>
-        ${range(s,'n','並排數量',1,4,' 座')+seg(s,'turn',['正向','旋轉 90°'],'朝向')}</section>
+        ${range(s,'n','並排數量',1,9,' 座')+seg(s,'turn',['正向','旋轉 90°'],'朝向')}</section>
         <aside class="stack"><h2>俯視配置</h2>${live(floor(s))}
           <p>示範空間的右側入口與前方走道各留 90 cm。此圖僅供初步比較。</p>${next('核對配置')}</aside></div>`
     },
@@ -270,14 +275,17 @@
   ]
   const agenda=s=>{
     let time=840
-    return subjects[s.subject][3].map((title,i)=>{
-      const from=time
-      time+=s['time'+i]
-      return [clock(from)+' — '+clock(time),title]
+    const rows=[]
+    const add=(title,n)=>{const from=time;time+=n;rows.push([clock(from)+' — '+clock(time),title])}
+    subjects[s.subject][3].forEach((title,i)=>{
+      if(i===2&&s.pause)add('休息',s.pause)
+      add(title,s['time'+i])
     })
+    return rows
   }
-  const meeting=s=>s.time0+s.time1+s.time2
+  const meeting=s=>s.time0+s.time1+s.time2+(s.pause||0)
   registry.margin={
+    subjects,agenda,meeting,
     custom:true,icon:'file',kicker:'MARGIN　/　WORKSHOP',steps:['討論設計','議程核對','工作坊紀錄'],cta:'核對議程',commit:'整理提案',
     initial:{subject:0,time0:15,time1:30,time2:15,budget:60,facilitator:0},
     draw(s){
@@ -301,7 +309,7 @@
         }
       },'time0']
     },
-    summary:s=>[['專題',subjects[s.subject][0]],['討論長度',meeting(s)+' 分鐘'],['預留時間',(s.budget-meeting(s))+' 分鐘'],['帶領者',s.facilitator?'專案團隊':'顧問']],
+    summary:s=>[['專題',subjects[s.subject][0]],['議程長度',meeting(s)+' 分鐘'],['預留時間',(s.budget-meeting(s))+' 分鐘'],['帶領者',s.facilitator?'專案團隊':'顧問']],
     proof:s=>line(agenda(s)),review:s=>seg(s,'facilitator',['顧問','專案團隊'],'帶領者')+'<p>議程時間已扣除尚未安排的空檔。下載包含三輪討論的順序和時段。</p>',
     export:s=>({agenda:agenda(s)})
   }

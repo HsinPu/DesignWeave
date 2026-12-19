@@ -2643,7 +2643,7 @@ place('stay','journey',trip,{
   revoke(k){if(known.delete(k))log.push(k+' 已撤銷信任')}
 },{where:'#out',before:true,label:'行程與已信任的裝置'})
 place('stay','unlock',()=>active?'':button('login','重新驗證訂房 '+stays[target][3]),{login:()=>login(target)},{where:'#locked',after:true})
-place('home','destination',()=>`<h3>從訂房通知回來</h3><div class="row">${stays.map((r,i)=>button('login:'+i,'驗證 '+r[3])).join('')}</div>`,{login},{where:'#sign',after:true,label:'驗證裝置並返回行程'})
+place('home','destination',()=>`<h3>從訂房通知回來</h3><div class="row">${stays.map((r,i)=>button('login:'+i,'驗證 '+r[3])).join('')}</div>`,{login},{where:'#sign',after:true,label:'驗證裝置並返回行程',css:':host{width:min(100%,400px)}'})
 Object.assign(p,{
   ready(){
     $('#sign').addEventListener('submit',()=>{if(active)shared=false})
@@ -3769,6 +3769,943 @@ Object.assign(p,{
   after:()=>jump('fill','填寫已發佈問卷')+jump('answers','查看逐題分母')
 })
     })(); break
+    case "strataworks": (() => {
+const {fieldwork}=base
+const phases=[...$('#phase').options].map(o=>o.textContent)
+const questions=['分區開放如何保持通行？','交接期間要保留哪些設施？','遇到雨天如何改道？']
+const drafts=works.map((_,i)=>({phase:0,ask:questions[i]}))
+let ticket=-1
+function pick(i){
+  const s=draft()
+  if(s.site!==i){s.site=i;base.change(s,'site')}
+  choose(i);$('#project').selectedIndex=i;$('#phase').selectedIndex=drafts[i].phase
+  s.phase=drafts[i].phase;s.ask=drafts[i].ask;summary()
+}
+function start(i){pick(i);open({})}
+const entry=place('projects','field',()=>{
+  const d=drafts[current]
+  return `<div class="stack">${msg(works[current][1],fieldwork[current][4]+' · '+fieldwork[current][5][fieldwork[current][6]]+' 封閉')}
+    <label>合作階段<select data-key="phase">${options(phases,d.phase)}</select></label>
+    <label>現場想問的事<input data-key="ask" maxlength="80" value="${esc(d.ask)}"></label>
+    ${button('visit','以這個工程安排參訪')}</div>`
+},{input(k,el){if(k==='ask')drafts[current].ask=el.value},change(k,el){if(k==='phase')drafts[current].phase=+el.value},visit(){start(current)}},{where:'#description',after:true})
+function outline(r){
+  return fields([['工程',works[r.site][1]],['階段',phases[r.phase]],['動線',r.stops.map(i=>fieldwork[r.site][5][i]).join(' → ')],['參訪',r.people+' 人 · '+(r.slot?'14:00':'09:30')],['提問',r.ask]])
+}
+const report=place('brief','brief',()=>{
+  const i=$('#project').selectedIndex,j=$('#phase').selectedIndex
+  const list=records(),n=list.findLastIndex(r=>r.site===i&&r.phase===j)
+  return `<div class="stack">${n<0?'<p>此工程與階段尚無訪客單。</p>':outline(list[n])+button('record:'+n,'核對訪客單')}
+    ${button('edit','安排這個階段的動線')}</div>`
+},{edit(){const i=$('#project').selectedIndex;drafts[i].phase=$('#phase').selectedIndex;start(i)}},{where:'#summary',after:true})
+place('field','bookings',()=>links(records(),r=>works[r.site][1]+' · '+phases[r.phase]),{},{label:'參訪紀錄'})
+Object.assign(p,{
+  initial:{...base.initial,phase:0,ask:questions[0]},
+  ready(){
+    for(const id of ['#choose','#prev','#next'])$(id).addEventListener('click',()=>{pick(current);entry()})
+    for(const id of ['#project','#phase'])$(id).addEventListener('change',report)
+    $('#compile').addEventListener('click',report)
+  },
+  visit(s,key){
+    if(key==='#brief'&&ticket>=0){
+      const r=records()[ticket]
+      $('#project').selectedIndex=r.site;$('#phase').selectedIndex=r.phase;summary();ticket=-1
+    }
+  },
+  change(s,k){
+    if(k==='site'){base.change(s,k);pick(s.site)}
+    if(k==='phase')drafts[s.site].phase=s.phase
+  },
+  draw(s){return base.draw(s)+panel('合作需求',seg(s,'phase',phases,'進度')+input(s,'ask','提問',80))},
+  issue(s){return base.issue(s)||(!s.ask.trim()?['請留下參訪問題。','帶入本案問題',{ask:questions[s.site]},'ask']:null)},
+  summary:s=>[...base.summary(s),['階段',phases[s.phase]],['提問',s.ask]],
+  review:s=>base.review(s)+tick(s,'blocked','模擬上午臨時暫停開放'),
+  reviewIssue:s=>s.blocked&&!s.slot?['上午臨時封閉。','改至下午，保留人數',{slot:1},'slot']:null,
+  save(r){ticket=records().length;drafts[r.site]={phase:r.phase,ask:r.ask};pick(r.site)},
+  export:r=>({siteName:works[r.site][1],phase:phases[r.phase],route:r.stops.map(i=>fieldwork[r.site][5][i]),people:r.people,question:r.ask}),
+  after:()=>jump('brief','整理合作需求'),
+  reset(){ticket=-1;choose(0)}
+})
+    })(); break
+    case "loopmill": (() => {
+const {kilos,stock}=base
+const installations=['果汁店 · 取餐桌','餐廳 · 入口矮牆','書店 · 結帳檯']
+const alternate=['#90ac65','#e97c43','#153e93']
+const batch=s=>'LM-'+(s.mix+1)+(s.lot?'B':'A')
+const review=s=>[...base.summary(s),['參考',installations[s.mix]],['批號',batch(s)],['基底',round(s.area*4-kilos(s),2)+' kg'],['庫存試算餘量',round(stock(s)-kilos(s),2)+' kg']]
+function start(i){
+  current=+i;render()
+  open({mix:current,lot:0,compared:false})
+}
+place('process','fittings',()=>`<div class="grid">${installations.map((v,i)=>`<article>${photo('loopmill',i,materials[i][0])}${msg(v,materials[i][2])}${button('try:'+i,'從'+materials[i][0]+'試配')}</article>`).join('')}</div>`,{try:start},{label:'完工案例'})
+const kits=place('kit','batches',()=>{
+  const items=[...tray],all=records()
+  return `<div class="stack"><h3>寄樣需求 · 每款一片</h3>${items.map(i=>{
+    const n=all.findLastIndex(r=>r.mix===i)
+    return `<article>${n<0?'<h3>'+materials[i][0]+'</h3>':fields(review(all[n]))+button('record:'+n,'查原配方')}
+      ${button('try:'+i,'調整 '+materials[i][0])}</article>`
+  }).join('')||jump('process','從完工案例挑材料')}<p>庫存為每份需求獨立估算。試算不保留原料。</p></div>`
+},{try:start},{where:'#tray',after:true,label:'批號與用料'})
+Object.assign(p,{
+  initial:{...base.initial,lot:0,compared:false},
+  ready(){
+    $('#dots').addEventListener('click',()=>{Object.assign(draft(),{mix:current,lot:0,compared:false})})
+    document.addEventListener('click',e=>{
+      const b=e.target.closest('[data-add]')
+      if(!b)return
+      const i=+b.dataset.add
+      Object.assign(draft(),{mix:tray.has(i)?i:[...tray].at(-1)??current,lot:0,compared:false});kits()
+    })
+  },
+  change(s,k){if(k==='mix')s.lot=0;if(['mix','lot'].includes(k))s.compared=false},
+  draw(s){
+    return base.draw(s)+panel('批次對色 · '+batch(s),seg(s,'lot',['原批次','替代批次'],'備料')+
+      line([['案例',installations[s.mix]],['原批',materials[s.mix][1]],['替代',alternate[s.mix]]])+
+      `<div class="row">${[materials[s.mix][1],alternate[s.mix]].map((c,i)=>`<span style="border-left:3em solid ${c};padding:.6em">${i?'B · 較深':'A · 原色'}</span>`).join('')}</div>`+
+      (s.lot?tick(s,'compared','已比較色差，同意以替代批次試樣'):''))
+  },
+  issue(s){return base.issue(s)||(s.lot&&!s.compared?['請先確認批次色差。','檢視批次',null,'compared']:null)},
+  summary:review,save(r){current=r.mix;tray.add(current);render()},
+  after:()=>jump('kit','查看寄樣需求'),
+  export:r=>({lot:batch(r),area:r.area,ratio:r.ratio,recycled:kilos(r),base:round(r.area*4-kilos(r),2),remaining:round(stock(r)-kilos(r),2)})
+})
+    })(); break
+    case "arcspan": (() => {
+const scenarios=['A · 上游觀察','B · 近岸觀察']
+const sheets=[{position:42,memo:'從上游記錄主纜輪廓。'},{position:78,memo:'比較右岸橋台與步道落差。'}]
+let variant=0,booking=null
+const label=r=>scenarios[r.variant]+' · '+r.position+' + '+(120-r.position)+' m'
+function remember(s){sheets[s.variant]={position:s.position,memo:s.memo}}
+function start(i){variant=+i;open({...sheets[variant],variant,topic})}
+const plans=place('study','studies',()=>`<div class="stack">${msg('兩案對讀',sections[topic][0]+' · 尺寸為比較用示意值。')}
+  <div class="grid">${sheets.map(({position,memo},i)=>`<article>${msg(label({position,variant:i}),memo)}${button('edit:'+i,'編輯方案 '+(i?'B':'A'))}</article>`).join('')}</div>${links(records(),label)}</div>`,
+  {edit:start},{where:'.zoom',after:true,label:'兩案研究圖'})
+place('walk','drawing',()=>booking?`<article>${msg(label(booking),booking.memo)}${jump('study','對讀兩案')}</article>`:jump('study','帶入研究圖'),
+{},{where:'#status',after:true})
+let pass=null
+place('pass','guide',()=>pass?msg(label(pass),pass.memo):'',{},{where:'#note',after:true,label:'綁定圖說'})
+Object.assign(p,{
+  initial:{...base.initial,variant:0,topic:0,memo:sheets[0].memo},
+  ready(){
+    $('#parts').addEventListener('click',()=>{draft().topic=topic;booking=null;plans()})
+    $('#make').addEventListener('click',()=>{pass=booking&&structuredClone(booking)})
+  },
+  draw(s){
+    return base.draw(s)+panel('對照研究',seg(s,'variant',scenarios,'方案')+input(s,'memo','圖面註記',28)+
+      live(line([['本案',label(s)],['對照案',label({...sheets[1-s.variant],variant:1-s.variant})],['導覽主題',sections[s.topic][0]]])))
+  },
+  change(s,k,old){
+    if(k==='variant'){remember({...s,variant:old});variant=s.variant;Object.assign(s,sheets[variant])}
+    if(k==='position'||k==='memo')remember(s)
+  },
+  issue(s){return base.issue(s)||(!s.memo.trim()?['圖說缺少註記。','加上主題',{memo:sections[s.topic][0]},'memo']:null)},
+  summary:s=>[...base.summary(s),['方案',scenarios[s.variant]],['註記',s.memo],['主題',sections[s.topic][0]]],
+  save(r){remember(r);booking=structuredClone(r);chapter(r.topic)},
+  file(r){
+    const file=base.file(r)
+    file.body=file.body.replace('</svg>',()=>`<text x="352" y="354" font-size="14" text-anchor="middle">${esc(scenarios[r.variant]+' ／ '+r.memo)}</text></svg>`)
+    return file
+  },
+  after:()=>jump('walk','選擇對應導覽'),
+  reset(){booking=pass=null;variant=0;Object.assign(sheets[0],{position:42,memo:'從上游記錄主纜輪廓。'});Object.assign(sheets[1],{position:78,memo:'比較右岸橋台與步道落差。'})}
+})
+    })(); break
+    case "aerfield": (() => {
+const {farms,mw,year}=base
+const sites=['sea','hill','sun']
+const season=[[13,11,10,8,6,4,4,5,7,9,11,12],[11,11,10,9,7,6,5,5,7,9,10,10],[6,6,8,9,11,10,11,10,9,8,6,6]]
+const demand=[7,7,7,8,8,10,11,11,9,8,7,7]
+const numbers=v=>v.toLocaleString('en-US')
+let planId=-1
+function allocate(total,shares){
+  let start=0
+  return shares.map((_,i)=>{
+    const end=Math.round(total*sum(shares.slice(0,i+1))/sum(shares))
+    const delta=end-start;start=end;return delta
+  })
+}
+function totals(s){
+  const capacity=mw(s),generation=Math.round(year(capacity,s.factor)*1e6)
+  const target=Math.round(s.demand*s.share/100)
+  const need=allocate(target,demand),made=allocate(generation,season[s.site])
+  const months=need.map((n,i)=>({month:i+1,demand:n,generation:made[i],missing:Math.max(0,n-made[i])}))
+  return {capacity,generation,target,months,shortfall:sum(months.map(m=>m.missing))}
+}
+function rows(s){
+  const v=totals(s)
+  return fields([['發電',numbers(v.generation)+' kWh'],['目標',numbers(v.target)+' kWh'],['逐月缺口合計',numbers(v.shortfall)+' kWh']])+
+    table(['月份','需求 kWh','發電 kWh','缺口 kWh'],v.months.map(m=>[m.month,...[m.demand,m.generation,m.missing].map(numbers)]))+
+    '<small>示範季節權重，先以年量四捨五入至 0.01 GWh，再依累進權重分配整度。結餘不跨月抵用。</small>'
+}
+function trySite(i){
+  if(!usage.reportValidity())return
+  open({site:+i,demand:+usage.value,share:+target.value,factor:farms[i][3]})
+}
+for(const [i,key] of sites.entries())place(key,'site-'+i,()=>button('model','用'+farms[i][0]+'推算逐月供需'),{model:()=>trySite(i)})
+place('estimate','compare',()=>`<div class="stack"><h3>以目前年度用電與目標，比較單一場址</h3>
+  <div class="row">${farms.map(([name],i)=>button('model:'+i,name)).join('')}</div><small>混合方案可分別選擇風場、光電站進行單站比較。</small></div>`,{model:trySite},{where:'#calc',after:true})
+place('plan','monthly',()=>{
+  const r=records()[planId]
+  return `<div class="stack">${r?'<h3>'+farms[r.site][0]+' · '+mw(r)+' MW</h3>'+rows(r):''}
+    ${links(records(),s=>farms[s.site][0]+' · '+s.units+' 台')}</div>`
+},{},{where:'#brief',after:true,label:'逐月供需'})
+function proposal(s){
+  const v=totals(s)
+  saved=[String(s.demand),String(s.share),sites[s.site]]
+  $('#source').textContent=farms[s.site][0]
+  $('#result').textContent='每年用電 '+numbers(s.demand)+' 度，目標 '+s.share+'%，共 '+numbers(v.target)+' 度。'
+  $('#energy').textContent='可按月供應 '+numbers(v.target-v.shortfall)+' 度'
+  $('#empty').hidden=true;$('#brief').hidden=$('[data-print]').hidden=false
+  $('#edit').textContent='修改這份提案'
+}
+Object.assign(p,{
+  initial:{...base.initial,demand:+usage.value,share:+target.value},
+  ready(){
+    $('#calc').addEventListener('submit',()=>{planId=-1})
+    for(const link of document.querySelectorAll('[data-source]'))link.addEventListener('click',()=>{
+      const i=sites.indexOf(mix.value);if(i>=0)Object.assign(draft(),{site:i,factor:farms[i][3]})
+    })
+  },
+  enter(s,key){
+    if(key==='#estimate'&&usage.validity.valid){s.demand=+usage.value;s.share=+target.value}
+  },
+  change(s,k){if(k==='site')s.factor=farms[s.site][3]},
+  draw(s){
+    return base.draw(s)+panel('全年綠電目標',num(s,'demand','年度用電',1,999999999,'kWh')+range(s,'share','目標比例',5,100,'%',5)+live(rows(s)))
+  },
+  summary:s=>[...base.summary(s),['裝置容量',mw(s)+' MW'],['需求缺口',numbers(totals(s).shortfall)+' kWh']],
+  export:r=>({facility:farms[r.site][0],units:{capacity:'MW',energy:'kWh'},...totals(r)}),
+  save(r){planId=records().length;proposal(r)},
+  after:()=>jump('plan','查看年度提案'),
+  reset(){planId=-1}
+})
+    })(); break
+    case "hushform": (() => {
+const {plan}=base
+const totals=s=>s.counts.reduce((v,n,i)=>v+n*models[i].price,s.service?6000:0)
+const proposal=s=>({...s,counts:counts.map((n,i)=>i===s.type?s.n:n)})
+const freight=s=>plan(s).w<=s.door
+function start(i){
+  i=+i
+  open({type:i,n:counts[i]||1,service:$('#move').checked})
+}
+for(const [i,m] of models.entries())place(m.id,'pod-'+i,()=>button('arrange','安排 '+m.name+' 的位置與搬入方式'),{arrange:()=>start(i)})
+place('compare','floorplans',()=>`<div class="row">${models.map((m,i)=>button('arrange:'+i,m.name+' 平面配置')).join('')}</div>`,{arrange:start},{where:'#specs',after:true})
+const refreshQuote=place('quote','fit',()=>{
+  const list=records()
+  return `<div class="stack"><h3>各空間配置</h3>${models.map((m,i)=>{
+    if(!counts[i])return ''
+    const n=list.findLastIndex(r=>r.type===i),r=list[n]
+    return `<article>${msg(m.name+' · '+counts[i]+' 座',r&&r.n===counts[i]?'配置符合 · '+r.width+' × '+r.depth+' cm · '+(r.turn?'旋轉 90°':'正向'):'數量待核對')}
+      <div class="row">${button('arrange:'+i,'核對 '+m.name)}${n>=0?button('record:'+n,'讀取上次圖面'):''}</div></article>`
+  }).join('')||jump('compare','從規格表選擇辦公艙')}
+    ${fields([['整單移位費',money($('#move').checked?6000:0)],['目前總價',money(totals({counts,service:$('#move').checked}))]])}</div>`
+},{arrange:start},{where:'#lines',after:true,label:'核對配置及報價'})
+Object.assign(p,{
+  initial:{...base.initial,door:245,service:false},
+  ready(){
+    for(const b of document.querySelectorAll('[data-add]'))b.addEventListener('click',()=>{
+      const i=+b.dataset.add;Object.assign(draft(),{type:i,n:counts[i]})
+    })
+    for(const b of document.querySelectorAll('[data-remove],[data-count],#move'))b.addEventListener(b.hasAttribute('data-remove')?'click':'change',refreshQuote)
+  },
+  draw(s){
+    const x=plan(s),fit=x.aisle<90?0:Math.max(0,Math.floor((s.width-90)/x.w))
+    return base.draw(s)+panel('搬入與安裝',range(s,'door','搬運通道淨寬',100,260,' cm')+
+      live(line([['同向搬入',x.w+' cm'],['通道',freight(s)?'足夠':'寬度不足'],['並排',s.n>fit?'第 '+(fit+1)+' 座開始受阻':'可放 '+s.n+' 座']]))+
+      '<small>同一型號各自配置一個空間，存回詢價單時替換該型號數量。示意尺寸未計拆裝。</small>')
+  },
+  issue(s){
+    const e=base.issue(s)
+    if(e)return e
+    if(!freight(s)){
+      const v={...s,turn:1-s.turn}
+      if(freight(v)&&!base.issue(v))return ['搬運通道過窄。','轉向搬入',{turn:v.turn},'turn']
+      if(s.door<108)return ['搬運通道過窄，沒有適用艙型。','改選示範寬通道',{door:245},'door']
+      return ['搬運通道過窄。','改選 Solo',{type:0,n:1,turn:0},'type']
+    }
+  },
+  summary:s=>[...base.summary(s),['整單移位費',money(s.service?6000:0)],['整單總價',money(totals(s.counts?s:proposal(s)))]],
+  review:s=>base.review(s)+tick(s,'service','除基本組裝外加購移位，全單一次 NT$ 6,000'),
+  save(r){r.counts=proposal(r).counts;counts[r.type]=r.n;$('#move').checked=r.service;price()},
+  reopen(s){delete s.counts},
+  export:r=>({lines:r.counts.flatMap((qty,i)=>qty?[{model:models[i].name,qty,price:models[i].price}]:[]),service:r.service?6000:0,total:totals(r),layout:plan(r)}),
+  after:()=>jump('quote','返回詢價單')
+})
+    })(); break
+    case "portlane": (() => {
+const destinations=[...to.options].map(o=>o.text)
+const origins=[...from.options].map(o=>o.text)
+const days=[3,9,14,21]
+const tracking=new Map()
+let lookup=''
+function sailing(s){
+  const day=days[s.trip],length=durations[s.dest]+s.port-(s.trip===3?0:s.trip)
+  return {id:'PL-'+(s.port+1)+(s.dest+1)+'0'+(s.trip+1),day,eta:day+length,from:origins[s.port],to:destinations[s.dest]}
+}
+function loadRoute(s){
+  Object.assign(s,{trip:days.indexOf(selected.day),port:origins.indexOf(selected.from),dest:destinations.indexOf(selected.to),missed:false,prior:null})
+}
+const date=d=>'5 月 '+d+' 日'
+function info(s){
+  const v=sailing(s)
+  return [['班次',v.id],['裝貨港',v.from],['卸貨港',v.to],['截關',date(v.day-1)],['預計抵港',date(v.eta)]]
+}
+function track(id){
+  const leg=tracking.get(id)
+  if(!leg)return
+  lookup=id
+  const {route:v,arrived,prior}=leg
+  codes.set(id,[arrived?'已抵港':'海運途中',v.id+' · '+v.from+' → '+v.to,date(v.day)+' 開航',
+    (prior?'原預計 '+date(prior.eta)+' · ':'')+'預計 '+date(v.eta)+' 抵港',...(arrived?['實際 '+date(v.eta+1)+' 抵港']:[])])
+  $('#code').value=id;$('#trace').requestSubmit()
+}
+place('voyage','booking',()=>button('pack','依 '+selected.id+' 開始試裝'),{pack(){loadRoute(draft());open({})}},{where:'#times',after:true})
+const updates=place('track','shipments',()=>{
+  const leg=tracking.get(lookup)
+  return `<div class="stack"><h3>本次配載的貨件</h3><div class="row">${[...tracking.keys()].map(id=>button('track:'+id,id)).join('')}</div>
+    ${leg?`<article><h3>${lookup} · ${leg.route.id}</h3>${fields(leg.loads.map((v,i)=>['櫃 '+(i+1),v.pieces+' 件 · '+v.m3+' m³ · '+v.kg+' kg']))}
+      <div class="row">${button('record:'+leg.idx,'回查裝櫃單')}${leg.arrived?'延後 1 天抵港':button('arrive','模擬抵港')}</div></article>`:jump('schedule','查詢船期')}</div>`
+},{track,arrive(){tracking.get(lookup).arrived=true;track(lookup)}},{where:'#progress',after:true,label:'配載與到港比對'})
+Object.assign(p,{
+  initial:{...base.initial,trip:0,dest:0,missed:false,prior:null},
+  ready(){
+    $('#trace').addEventListener('submit',()=>{lookup=$('#code').value.trim().toUpperCase();updates()})
+    $('#progress p').textContent='可使用示範編號，或從裝櫃紀錄帶入。'
+  },
+  visit(s,key){
+    if(key==='#voyage')loadRoute(s)
+    if(key==='#track'&&tracking.has(lookup))track(lookup)
+  },
+  draw(s){
+    const v=sailing(s)
+    return base.draw(s).replace('KAOHSIUNG → YOKOHAMA',v.from+' → '+v.to).replace('12/18 · 15:00',date(v.day-1))+
+      panel('班次與配載',select(s,'dest','目的港',destinations)+seg(s,'trip',days.map(date),'出港日期')+
+      line(info(s))+(s.trip<3?tick(s,'missed','模擬錯過本班截關'):'<p>5/21 為示範加班船。</p>'))
+  },
+  change(s,k){if(['dest','trip','port'].includes(k)){s.prior=null;s.missed=false}},
+  issue(s){
+    const fail=base.issue(s)
+    if(fail)return fail
+    if(s.missed)return ['錯過截關，原裝櫃內容仍可使用。','移到下一班',{trip:s.trip+1,prior:sailing(s),missed:false},'trip']
+  },
+  summary:s=>[...base.summary(s).slice(0,4),...info(s),...(s.prior?[['原預計',date(s.prior.eta)]]:[]),...(s.code?[['貨件編號',s.code]]:[])],
+  review:s=>base.review(s)+line(info(s)),
+  save(r){
+    const idx=records().length;r.code='PL'+(2001+idx)
+    tracking.set(r.code,{idx,route:sailing(r),arrived:false,prior:r.prior,loads:base.export(r).loads});track(r.code)
+  },
+  export:r=>({...base.export(r),shipment:r.code,voyage:sailing(r),prior:r.prior}),
+  reopen(s){delete s.code},
+  after:()=>jump('track','追蹤貨件'),
+  reset(){for(const id of tracking.keys())codes.delete(id);lookup='';tracking.clear();$('#progress').hidden=true;$('#code').value=''}
+})
+    })(); break
+    case "margin": (() => {
+const {subjects,agenda,meeting}=base
+const items=r=>agenda(r).map(([clock,task])=>({clock,task,caseId:stories[r.subject].id,evidence:stories[r.subject].find}))
+let chosen=-1
+function source(s){
+  s.subject=topic.selectedIndex;s.group=size.value;s.day=large.checked?15:8
+}
+function arrange(){
+  source(draft());open({})
+}
+place('workshop','timing',()=>button('plan','編排工作坊與休息時間'),{plan:arrange},{where:'#topics',after:true})
+const briefView=place('brief','evidence',()=>{
+  const r=records()[chosen]
+  return `<div class="stack">${!r?'':`<article>${msg(stories[r.subject].name,stories[r.subject].find)}
+    ${fields(items(r).map(x=>[x.clock,x.task]))}${jump(stories[r.subject].id,'原始觀察與試作')}</article>`}
+    ${links(records(),r=>stories[r.subject].name+' · '+meeting(r)+' 分鐘')}</div>`
+},{},{where:'#schedule',after:true,label:'本次議程與現場證據'})
+Object.assign(p,{
+  initial:{...base.initial,pause:0,day:8,group:'6'},
+  ready(){
+    for(const a of document.querySelectorAll('[data-use]'))a.addEventListener('click',()=>source(draft()))
+    for(const b of [topic,size,small,large])b.addEventListener('change',()=>source(draft()))
+    $('#prepare').addEventListener('submit',()=>{chosen=-1})
+    $('#clear').addEventListener('click',()=>{chosen=-1;briefView()})
+  },
+  draw(s){
+    const entry=stories[s.subject]
+    return base.draw(s)+panel('安排與原始資料',seg(s,'pause',[[0,'不休息'],[5,'5 分鐘'],[10,'10 分鐘']],'第二輪後休息')+
+      line([['日期','6 月 '+s.day+' 日'],['人數上限',s.group+' 人'],['方法',entry.type],['觀察',entry.find]])+'<p>每一輪至少保留 10 分鐘。所選場次在下午兩點開始，預約時段到下午五點。</p>')
+  },
+  save(r){
+    topic.selectedIndex=r.subject;size.value=r.group;small.checked=r.day===8;large.checked=!small.checked;plan()
+    booking={name:stories[r.subject].type,topic:topic.value,group:size.value,size:size.selectedOptions[0].text,day:r.day,
+      agenda:agenda(r).map(([time,title])=>'<li>'+esc(time+'　'+title)+'</li>').join('')}
+    chosen=records().length;brief()
+  },
+  summary:s=>[...base.summary(s),['休息',s.pause+' 分鐘'],['場次','6 月 '+s.day+' 日 · '+s.group+' 人以內']],
+  export:r=>({agenda:agenda(r),minutes:meeting(r),evidence:items(r)}),
+  after:()=>jump('brief','查看洽談提綱')
+})
+    })(); break
+    case "tea-day": (() => {
+const {steep}=base
+const seasons=['春摘','冬摘']
+const lot=r=>seasons[r.season]+' · T'+(r.tea+1)+(r.season?'W':'S')
+const pots=[]
+let row=-1
+const activePot=()=>pots[row]
+const infusion=()=>$('#infusion').selectedIndex
+function drawClock(){
+  if(interval)remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000))
+  $('#time').textContent=pad(Math.floor(remaining/60))+':'+pad(remaining%60)
+  if(!remaining)stop()
+  $('#play').textContent=interval?'暫停':remaining?'開始':'再沖'
+  $('#status').textContent=!remaining?'可以出湯了':interval?'浸泡中':'準備就緒'
+}
+function prepare(i=infusion()){
+  stop();$('#infusion').selectedIndex=i;setup()
+  const pot=activePot()
+  $('#name + p').textContent=pot?'壺容量 '+pot.ml+' ml　／　茶葉 '+round(pot.ml/20)+' g':'壺容量 150 ml　／　茶葉 4 g'
+  if(!pot)return
+  remaining=pot.seconds[i]
+  $('#guide').textContent=pot.temp+' °C，浸泡 '+remaining+' 秒'
+  $('#current').textContent+=' · '+lot(pot)+' · '+remaining+' 秒'
+  $('#note').value=pot.notes[i]
+  drawClock()
+}
+place('leaves','harvest',()=>`<div class="grid">${teas.map(([name],i)=>`<article><h3>${name}</h3><p>春摘清雅，冬摘厚實。冬摘各泡多 5 秒。</p><div class="row">
+  ${seasons.map((s,n)=>button('brew:'+i+':'+n,s)).join('')}</div></article>`).join('')}</div>`,{
+  brew(i,n){open({tea:+i,season:+n,temp:teas[i][1],notes:''})}
+},{label:'選擇採摘批次'})
+const timeline=place('steep','pot',()=>{
+  const pot=activePot()
+  return pot?`<div class="stack">${msg(lot(pot),pot.ml+' ml · '+pot.temp+' °C')}
+    <div class="row">${pot.seconds.map((n,i)=>button('round:'+i,(pot.notes[i]?'✓ ':'')+'第 '+(i+1)+' 泡 · '+n+' 秒')).join('')}</div>
+    ${button('finish','模擬計時完成並寫手記')}</div>`:button('recipe','用這款茶調整三泡茶譜')
+},{
+  round(i){prepare(+i)},recipe(){open({tea:chosen,temp:teas[chosen][1]})},
+  finish(){remaining=0;stop();drawClock();location.hash='journal'}
+},{where:'#write',after:true,label:'本壺沖泡紀錄'})
+const diary=place('journal','tastings',()=>`<div class="stack">${pots.map((v,j)=>`<article>
+  <h3>${teas[v.tea][0]} · ${lot(v)}</h3>${fields(v.seconds.map((n,i)=>['第 '+(i+1)+' 泡 · '+v.temp+' °C · '+n+' 秒',v.notes[i]||'尚未記錄']))}
+  <div class="row">${v.notes.map((_,i)=>button('edit:'+j+':'+i,'記第 '+(i+1)+' 泡')).join('')}${button('record:'+j,'茶譜')}</div></article>`).join('')}</div>`,{
+  edit(n,i){row=+n;chosen=activePot().tea;prepare(+i);$('#note').focus()}
+},{where:'#entries',before:true,label:'批次品飲紀錄'})
+Object.assign(p,{
+  initial:{...base.initial,season:0},
+  ready(){
+    for(const b of document.querySelectorAll('[data-tea]'))b.addEventListener('click',()=>{
+      row=-1;prepare(0);Object.assign(draft(),{tea:chosen,temp:teas[chosen][1],season:0})
+    })
+    $('#reset').onclick=$('#infusion').onchange=()=>{prepare();timeline()}
+    $('#play').onclick=()=>{
+      if(interval){stop();drawClock();$('#status').textContent='已暫停';return}
+      if(!remaining)prepare()
+      deadline=Date.now()+remaining*1000;interval=setInterval(drawClock,200);drawClock()
+    }
+    $('form').addEventListener('submit',e=>{
+      if(!activePot())return
+      e.preventDefault();e.stopImmediatePropagation()
+      const text=$('#note').value.trim()
+      if(!text)return $('#note').focus()
+      const i=infusion()
+      activePot().notes[i]=text;$('#empty').hidden=true
+      if(i<2)prepare(i+1)
+      diary();timeline()
+    },true)
+  },
+  draw:s=>base.draw(s)+panel('採摘批次',seg(s,'season',seasons,'季節')+line([['批次',lot(s)],['冬摘','每泡多 5 秒']])),
+  summary:s=>[...base.summary(s),['批次',lot(s)]],
+  save(r){
+    chosen=r.tea
+    row=pots.push({tea:r.tea,ml:r.ml,temp:r.temp,season:r.season,seconds:steep(r),notes:['','','']})-1
+    prepare(0)
+  },
+  after:()=>jump('steep','依茶譜計時')+jump('journal','逐泡記錄'),
+  export:s=>({lot:lot(s),temperature:s.temp,seconds:steep(s),ml:s.ml}),
+  reset(){pots.length=0;row=-1;chosen=0;prepare(0);$('#empty').hidden=!!$('#entries').children.length}
+})
+    })(); break
+    case "stillwood": (() => {
+const {dimension}=base
+const plans=[null,null,null]
+const seats=r=>Array.from({length:r.seats},(_,i)=>(i<r.seats/2?'窗側':'門側')+(i%(r.seats/2)+1))
+function problems(s){
+  const {x,y,pitch}=dimension(s)
+  return seats(s).filter((_,i)=>y<40||pitch<60||x<40&&[0,s.seats/2-1].includes(i%(s.seats/2))||s.measured&&((i%(s.seats/2))+1)*64>s.span)
+}
+function tally(){
+  const n=sum(units),pads=sum(plans.map(v=>v?.mat?v.active.length:0))
+  const total=units.reduce((cost,k,i)=>cost+k*woods[i][1],pads*180)
+  if(n)$('#subtotal').textContent='共 '+n+' 張　'+money(total)
+  return [pads,total]
+}
+function change(i,j){
+  const plan=plans[i]
+  if(!plan||!plan.active.includes(j))return
+  plan.active=plan.active.filter(n=>n!==j);units[i]--;basket();tally()
+}
+const purchases=place('list','selection',()=>{
+  const [pads,total]=tally()
+  return `<div class="stack"><h3>按位置核對</h3>${plans.map((plan,i)=>{
+    if(!plan?.active.length)return ''
+    return `<article>${msg(woods[i][0],plan.active.length+' 張 · '+(plan.mat?'加腳墊':'原椅腳'))}
+      <div class="row">${plan.active.map(n=>button('remove:'+i+':'+n,'移除'+seats(plan)[n])).join('')}${button('record:'+plan.index,'原配置')}</div></article>`
+  }).join('')}${fields([['椅腳墊',pads+' 組 · '+money(pads*180)],['清單總額',money(total)]])}</div>`
+},{remove:(i,j)=>change(+i,+j)},{where:'#subtotal',after:true,label:'清單與座席'})
+const woodRefresh=place('build','feel',()=>`<div class="stack">${msg('比較木色與坐感',woods[tone][0]+' · 弧背支撐，硬質座面。可另選靜音椅腳墊。')}
+  ${button('fit','試擺 '+woods[tone][0])}</div>`,{fit(){open({wood:tone,measured:false})}},{where:'#notice',after:true})
+place('size','inside',()=>button('room','帶入實測內寬與木色'),{room(){
+  const span=+$('#span').value
+  open({wood:tone,measured:true,span,seats:clamp(Math.floor(span/64)*2,4,8)})
+}},{where:'#fit',after:true})
+Object.assign(p,{
+  ready(){
+    tones.forEach(el=>el.addEventListener('click',()=>{draft().wood=tone;woodRefresh()}))
+    $('#basket').addEventListener('click',()=>{
+      for(const [i,v] of units.entries())if(!v)plans[i]=null
+      purchases()
+    })
+  },
+  draw(s){
+    return base.draw(s)+panel('座位與動線',live(line([['坐感',woods[s.wood][0]+' · 54 cm 弧背椅'],
+      ['需調整',problems(s).join('、')||'所有座位都能放入'],['桌腳實測',s.measured?s.span+' cm · 每席預留 64 cm':'桌板試算 · 每席 60 cm']]))+
+      '<p>每種木色保留最近的配置。從型錄另加的椅子分開計算。</p>')
+  },
+  issue(s){
+    const problem=base.issue(s)
+    if(problem)return problem
+    if(s.measured&&s.seats*32>s.span){
+      const n=Math.floor(s.span/64)*2
+      return n<4?['實測內寬不足四席。','另用示範餐桌',{measured:false},'size']:['桌腳內寬不足，請減少座位。','改為 '+n+' 席',{seats:n},'seats']
+    }
+  },
+  save(r){
+    const i=r.wood
+    units[i]+=r.seats-(plans[i]?.active.length||0)
+    plans[i]={...r,index:records().length,active:seats(r).map((_,k)=>k)}
+    tones[i].click();basket();tally()
+  },
+  export:s=>({...base.export(s),chairs:seats(s).map(seat=>({seat,wood:woods[s.wood][0],unit:woods[s.wood][1]+(s.mat?180:0)}))}),
+  after:()=>jump('list','檢查選購清單'),
+  reset(){for(const [i,v] of plans.entries()){units[i]-=v?.active.length||0;plans[i]=null}basket()}
+})
+    })(); break
+    case "clayroom": (() => {
+const {glazes,bodies,vessels}=base
+let enrollment=null,serial=0
+const match=()=>({form:shape,glaze,body:glaze===0?0:1,temp:glaze===0?1040:1200})
+const name=r=>glazes[r.glaze][0]+' · '+vessels[r.form]
+const stages=['排窯中','燒製中','冷卻完成','可領件']
+function dataFor(i){
+  return {key:'K-'+(401+serial),day:slots[i][0],qty,fire:7+7*i,stage:0,pick:0,late:false,tags:[]}
+}
+const date=n=>n>30?'10.'+pad(n-30):'09.'+pad(n)
+function receipt(){
+  const e=enrollment
+  if(!e)return ''
+  const r=records()[e.tags.at(-1)]
+  return `<div class="stack">${msg(e.key+' · '+stages[e.stage],e.day+' · '+e.qty+' 位 · 同一堂課')}
+    ${r?fields([['作品',name(r)],['泥料',bodies[r.body][0]],['溫度標記',r.temp+' °C'],['落款',r.mark],['窯次',date(e.fire)],['領件',date(e.fire+5+e.pick)]]):''}
+    <div class="row">${!e.stage?button('create',r?'調整配釉':'製作本次作品籤'):''}
+    ${r&&e.stage<3?button('next','模擬進入'+stages[e.stage+1]):''}${r&&!e.stage&&!e.late?button('delay','模擬窯期延後七天'):''}</div>
+    ${r?`<label>領件時段<select data-key="pickup">${options([5,6,7].map(k=>date(e.fire+k)+' 下午'),e.pick)}</select></label>
+      <div class="row">${e.tags.map(n=>button('record:'+n,records()[n].mark+' · '+name(records()[n]))).join('')}</div>`:''}</div>`
+}
+const refresh=place('ticket','kiln',receipt,{
+  create(){open({...enrollment.design,booking:enrollment.key})},
+  next(){if(enrollment.stage<3)enrollment.stage++},
+  delay(){if(!enrollment.stage&&!enrollment.late){enrollment.fire+=7;enrollment.late=true;enrollment.pick=0}},
+  change(k,el){enrollment.pick=+el.value;return true}
+},{where:'#drop',after:true,label:'窯次與領件'})
+place('studio','studio-tags',()=>`<div class="stack">${button('label','試配這件作品的釉色')}${links(records(),r=>name(r)+' · '+r.mark)}</div>`,{
+  label(){open({...match(),booking:null})}
+},{where:'#piece',after:true})
+Object.assign(p,{
+  ready(){
+    Object.assign(draft(),match())
+    for(const b of [...forms,...colors])b.addEventListener('click',()=>Object.assign(draft(),match(),{booking:null}))
+    $('#book').addEventListener('click',()=>{
+      if(!enrollment){enrollment=dataFor(selected);serial++}
+      else Object.assign(enrollment,{day:slots[selected][0],qty,fire:7+selected*7+(enrollment.late?7:0)})
+      enrollment.design=match()
+      Object.assign(draft(),enrollment.design,{booking:enrollment.key})
+    })
+    $('#drop').addEventListener('click',()=>{enrollment=null;draft().booking=null;refresh()})
+  },
+  issue(s){
+    if(s.booking&&(!enrollment||s.booking!==enrollment.key||enrollment.stage))return ['課程已變更或作品入窯。','另存試片',{booking:null}]
+    return base.issue(s)
+  },
+  summary:s=>[...base.summary(s),['課程',s.booking||'獨立試片']],
+  save(r){
+    shape=r.form;glaze=r.glaze;draw()
+    if(r.booking&&enrollment){
+      enrollment.design=structuredClone(r);enrollment.tags.push(records().length)
+      $('#receipt').textContent=name(r)+'　／　'+enrollment.day+' · '+enrollment.qty+' 位 · NT$ '+(1200*enrollment.qty).toLocaleString('en-US')
+    }
+  },
+  after:r=>r.booking?jump('ticket','追蹤這一窯'):jump('calendar','選擇時段'),
+  reset(){if(enrollment)enrollment.tags=[]}
+})
+    })(); break
+    case "pedal": (() => {
+const {ride,arrival}=base
+const squads=['巡航組','慢騎組','練坡組']
+let saved=null
+function fromProfile(s){
+  s.route=route;s.depart=420;s.rest=+$('#rest').value
+  for(let i=0;i<4;i++)s['pace'+i]=speed
+}
+function original(){
+  saved=null;fromProfile(draft());$('#course + p').textContent='07:00　海岸車站　／　南口'
+}
+function sync(r){
+  route=r.route;choose()
+  const rows=ride(r),minutes=arrival(r)-r.depart
+  $('#course + p').textContent=clock(r.depart)+'　'+(r.meet?'車站東口':'停車場')+'　／　'+squads[r.team]
+  $('#brief').textContent='預計 '+clock(arrival(r))+' 返抵　／　共 '+minutes+' 分鐘'
+  $('#eta').textContent=clock(arrival(r))
+  $('#duration').textContent='分段路書 · 騎乘 '+(minutes-r.rest)+' 分鐘，含休息共 '+minutes+' 分鐘'
+  for(const b of document.querySelectorAll('[data-speed]'))b.setAttribute('aria-pressed',String(rows.every((_,i)=>r['pace'+i]===+b.dataset.speed)))
+  if(![...$('#rest').options].some(o=>+o.value===r.rest))$('#rest').add(new Option(r.rest+' 分鐘',r.rest))
+  $('#rest').value=r.rest
+}
+place('pace','pacers',()=>button('split','依這個配速調整四段路書'),{split(){fromProfile(draft());open({})}},{where:'#duration',after:true})
+place('ride','stops',()=>`<div class="stack">${saved?fields(ride(saved).map(({stop,time,km,minutes},i)=>[stop+' · '+km+' km',clock(time)+' · 騎乘 '+minutes+' 分鐘'+(i===1?'，停 '+saved.rest+' 分鐘':'')])):''}
+  ${links(records(),r=>tracks[r.route][0]+' · '+squads[r.team],'尚未排定分段配速')}</div>`,{},{where:'#brief',after:true,label:'隊員路書'})
+Object.assign(p,{
+  initial:{...base.initial,team:0,closure:false,close:720},
+  ready(){
+    for(const b of document.querySelectorAll('[data-speed],[data-route]'))b.addEventListener('click',original)
+    $('#rest').addEventListener('change',original)
+  },
+  draw(s){
+    return base.draw(s)+panel('分隊與補給',seg(s,'team',squads,'分隊')+select(s,'close','補給站收攤',[540,600,660,720].map(m=>[m,clock(m)]))+
+      tick(s,'closure','模擬岬角與山線封路')+live(line([['中途抵達',clock(ride(s)[1].time)],['繼續騎乘',clock(ride(s)[1].time+s.rest)]])))
+  },
+  issue(s){
+    if(s.route&&s.closure)return ['路段封閉，改走河岸短線。','保留出發與分隊',{route:0},'route']
+    const stop=ride(s)[1].time
+    if(stop>s.close&&s.close<720)return s.route?['可能錯過補給。','縮短路線',{route:0},'route']:['錯過補給站。','選擇晚班補給站',{close:720},'close']
+    return base.issue(s)
+  },
+  save(r){saved=structuredClone(r);sync(saved)},
+  summary:r=>[...base.summary(r),['分隊',squads[r.team]],['全程',arrival(r)-r.depart+' 分鐘']],
+  export:r=>({...base.export(r),depart:r.depart,rest:r.rest,team:squads[r.team],route:tracks[r.route][0],elevation:tracks[r.route][2]}),
+  after:()=>jump('ride','比對個人與分段路書'),
+  reset(){choose();original()}
+})
+    })(); break
+    case "sonata": (() => {
+const {inventory,pair,adjacent,seatLabels,concertCost}=base
+const tickets=new Map()
+let active=-1
+function native(s){
+  s.night=$('#event').selectedIndex
+  const selected=[...seats].sort((a,b)=>a-b)
+  s.zone=selected.length?Number(selected[0]>=12):0
+  s.selected=selected.length?selected:pair({...s,selected:[s.zone*12]})
+}
+function reserve(s){
+  seats.clear();$('#event').selectedIndex=s.night
+  for(const n of s.selected)if(!sold[s.night].includes(n))seats.add(n)
+  paint()
+}
+function release(i){
+  const ticket=tickets.get(i)
+  if(!ticket)return
+  const list=sold[ticket.night]
+  for(const k of ticket.selected)if(list.includes(k))list.splice(list.indexOf(k),1)
+  tickets.delete(i);paint()
+  if(active===i){active=-1;$('#ticket').textContent='已取消預選。';$('#clear').hidden=true}
+}
+function sight(i){
+  return ['靠近舞台，可觀察弓弦細節','正面平視，便於看合奏','可看全台與燈光','靠近出口，距舞台較遠'][Math.floor(i/6)]
+}
+const refresh=place('seats','angles',()=>{
+  return `<div class="stack">${fields([...seats].map(i=>[name(i),sight(i)]))}
+    ${button('pair','檢查這一場的兩人連席')}${jump('pass','查看已留座位')}</div>`
+},{pair(){native(draft());open({})}},{where:'#selected',after:true,label:'座位視線'})
+const list=place('pass','bookings',()=>`<div class="stack">${[...tickets].map(([i,s])=>`<article>${msg(seatLabels(s),$('#event').options[s.night].text+' ／ '+(s.ticket?'雙人套票':'全票')+' · '+concertCost(s))}
+  <div class="row">${button('record:'+i,'原票面')}${button('release:'+i,'取消這一組')}</div></article>`).join('')||'目前沒有雙人預選。'}</div>`,
+  {release:i=>release(+i)},{where:'#clear',after:true,label:'兩人套票'})
+Object.assign(p,{
+  ready(){
+    sold.forEach((v,i)=>inventory[i]=v)
+    $('#event').addEventListener('change',()=>{native(draft());refresh()})
+    $('#plan').addEventListener('click',()=>{native(draft());refresh()})
+    $('#hold').addEventListener('click',()=>{active=-1})
+    $('#clear').addEventListener('click',()=>{release(active);list()})
+  },
+  visit(s,key){if(key==='#seats')refresh()},
+  draw(s){return base.draw(s)+panel('視線說明',line(s.selected.map(i=>[name(i),sight(i)])))},
+  change(s,key){base.change(s,key);if(key==='night'||key==='zone')reserve(s)},
+  click(s,cmd,args){
+    if(cmd==='taken'){
+      const i=s.selected[0],v=sold[s.night]
+      if(i!=null&&!v.includes(i)){v.push(i);reserve(s)}
+      return '已更新本場座位狀態。'
+    }
+    base.click(s,cmd,args);reserve(s)
+  },
+  issue(s){
+    if(adjacent(s))return
+    const next=pair(s)
+    if(!next.length)return ['此區已無連席。','切到另一票區',v=>{v.zone=1-v.zone;v.selected=pair(v);reserve(v)},'zone']
+    return ['請選兩個同排相鄰的席位。','改用 '+next.map(name).join('、'),v=>{v.selected=next;reserve(v)}]
+  },
+  review:s=>base.review(s)+action('taken','模擬第一席被其他觀眾選走'),
+  reviewIssue(s){
+    if(adjacent(s))return
+    const next=pair(s)
+    if(!next.length)return ['本區連席已用完。','回座位圖重新選區',()=>{location.hash='workbench'},'zone']
+    return ['剛才的座位已被選走。','改用同區 '+next.map(name).join('、'),v=>{v.selected=next;reserve(v)}]
+  },
+  save(r){
+    active=records().length;tickets.set(active,structuredClone(r))
+    $('#event').selectedIndex=r.night;seats.clear();sold[r.night].push(...r.selected);paint()
+    $('#ticket').textContent=$('#event').value+'　'+seatLabels(r)+'　'+concertCost(r)
+    $('#clear').hidden=false
+  },
+  reopen(s){s.selected=pair(s);reserve(s)},
+  export:r=>({night:r.night,seats:r.selected.map(name),amount:r.selected.length*(r.zone?800:1200)*(r.ticket ? .8 : 1)}),
+  after:()=>jump('pass','回到預選紀錄')+jump('seats','查看目前座位圖'),
+  reset(){for(const i of tickets.keys())release(i);seats.clear();paint()}
+})
+    })(); break
+    case "tavola": (() => {
+const {menuTotal}=base
+const dates=[...date.options].map(n=>n.text)
+let counter=0,booking=null,proposed=null
+const details=r=>dates[r.day]+' · '+hours[r.table]+' · '+r.guests+' 位 · '+r.seating
+const current=()=>({day:date.selectedIndex,guests:+guests.value,table:Math.max(0,hours.indexOf(book.elements.hour.value)),seating:seat.value})
+const available=r=>capacities[r.day][r.table]>=r.guests
+const same=(a,b)=>a&&b&&details(a)===details(b)
+function start(r){
+  const patch={...r,reservation:r===booking?r.ref:null}
+  if(r===booking&&r.menu!=null)Object.assign(patch,records()[r.menu])
+  for(const i of wishes)if(!patch.reservation||r.menu==null)patch['dish'+i]=0
+  open(patch)
+}
+function itinerary(){
+  if(!booking)return '<p>還沒有可連結的訂位。</p>'
+  const s=records()[booking.menu]
+  return `<div class="stack">${msg('分享菜單 · '+booking.ref,details(booking))}
+    ${s?fields(base.export(s).menu.map(m=>[m.name+' × '+m.portions,money(m.portions*m.price)]))+
+      fields([['偏好',base.summary(s)[3][1]],['菜單總計',money(menuTotal(s))]])+button('record:'+booking.menu,'核對已存菜單'):''}
+    ${button('meal','依這桌人數選菜')}<small>想吃清單是各一份的收藏。分享菜單每兩人一份，單數人數向上取整。</small></div>`
+}
+const refreshMeal=place('ticket','group',itinerary,{meal(){start(booking)}},{where:'#details',after:true,label:'已訂桌次的分享菜單'})
+const pending=place('reserve','reservation',()=>`<div class="stack">${button('plan','帶入人數與時段，先配菜')}
+  ${proposed!=null&&same(records()[proposed],current())?msg('待確認的分享菜單',money(menuTotal(records()[proposed]))+' · 完成訂位後可查閱。'):''}</div>`,
+{plan:()=>start(current())},{where:'#book',after:true,label:'預排菜單'})
+Object.assign(p,{
+  initial:{...base.initial,guests:+guests.value,day:0,seating:seat.value,reservation:null,sold:false},
+  ready(){
+    book.addEventListener('change',()=>{Object.assign(draft(),current(),{reservation:null});pending()})
+    $('#finish').addEventListener('click',()=>{
+      const r=current()
+      booking={...r,ref:'T-'+(++counter+100),menu:proposed!=null&&same(r,records()[proposed])?proposed:null}
+      proposed=null
+    })
+    $('#cancel').addEventListener('click',()=>{booking=null;draft().reservation=null;refreshMeal()})
+  },
+  draw(s){
+    const title=s.reservation?'已訂 '+s.reservation:'預排分享菜單'
+    const view=base.draw(s)
+    return view+panel(title,line([['桌次',details(s)],['菜單狀態',s.sold?'波浪麵售罄':'正常供應']])+tick(s,'sold','模擬番茄手工波浪麵售罄'))
+  },
+  change(s,k){if(k==='guests'&&s.guests>2)s.seating='大桌'},
+  issue(s){
+    if(s.reservation&&(!booking||s.reservation!==booking.ref))return ['這張訂位已取消或更新。','改為預排菜單',{reservation:null}]
+    if(s.reservation&&!same(s,booking))return ['人數與原桌次不同。','還原原訂人數',{guests:booking.guests,seating:booking.seating},'guests']
+    if(s.sold&&s.dish1===0)return ['番茄手工波浪麵售罄。','只換野菇燉飯',{dish1:1},'dish1']
+    return base.issue(s)
+  },
+  review(s){
+    return s.reservation?line([['原訂桌次',details(s)]]):
+      seg(s,'day',dates,'日期')+seg(s,'table',hours,'用餐時段')+line([['座位',s.seating],['剩餘',capacities[s.day][s.table]+' 位']])
+  },
+  reviewIssue(s){
+    const error=this.issue(s)
+    if(error)return error
+    if(!available(s)){
+      const table=capacities[s.day].findIndex(n=>n>=s.guests)
+      return ['這個時段容納不下本桌。','改用當日可訂時段',{table},'table']
+    }
+  },
+  summary:s=>[['桌次',details(s)],...base.summary(s).slice(1)],
+  save(r){
+    const n=records().length
+    if(r.reservation){booking.menu=n;return}
+    proposed=n;date.selectedIndex=r.day;guests.value=String(r.guests);seat.value=r.seating;refresh()
+    book.elements.hour.value=hours[r.table]
+  },
+  export:r=>({...base.export(r),booking:r.reservation,table:details(r),preferences:[r.noFish,r.noMilk],cost:menuTotal(r)}),
+  after:r=>r.reservation?jump('ticket','回到訂位摘要'):jump('reserve','以這份菜單預約')
+})
+    })(); break
+    case "wild-coast": (() => {
+const {schedule,backAt}=base
+const bags=()=>[...$('#kit').querySelectorAll('label')].filter(v=>v.querySelector('input').checked).map(v=>v.textContent)
+const distance=s=>round(trails[s.trail].km[s.stop]*2,1)
+function start(i){open({trail:+i,stop:2,closed:false,equipment:bags()})}
+for(const [i,t] of trails.entries())place(t.id,'walk-'+i,()=>button('turn','比較折返點與日落'),{turn:()=>start(i)},{where:page(t.id).querySelector('.profile'),after:true})
+const routeView=place('plan','back',()=>`<div class="stack">${msg('折返路書','上方合計為整條步道單程。以下路書按折返點計算來回與休息。')}
+  <div class="row">${plan.map(t=>button('edit:'+trails.indexOf(t),t.name+' · 安排折返')).join('')||jump('routes','加入步道')}</div>
+  ${records().map((r,i)=>`<article>${msg(trails[r.trail].name+' · '+distance(r)+' km',r.equipment.join('、')||'製表時尚未勾選裝備')}
+    ${fields(schedule(r).map(k=>[(k.turn?'折返 · ':'')+k.place,clock(k.time)+' · '+k.height+' m']))}
+    ${button('record:'+i,'查看路書 '+(i+1))}</article>`).join('')}</div>`,
+  {edit:start},{where:'#totals',after:true})
+place('gear','pack',()=>`<div class="row">${plan.map(t=>button('edit:'+trails.indexOf(t),'帶裝備到'+t.name)).join('')||jump('routes','先挑選步道')}</div>`,{edit:start},{where:$('#unpack').parentElement,after:true})
+Object.assign(p,{
+  initial:{...base.initial,closed:false,equipment:[]},
+  ready(){
+    $('#trip').addEventListener('click',()=>{if(plan.length)draft().trail=trails.indexOf(plan[0]);routeView()})
+    for(const button of document.querySelectorAll('[data-trail]'))button.addEventListener('click',()=>{
+      draft().trail=trails.findIndex(v=>v.id===button.dataset.trail)
+    })
+  },
+  enter(s){s.equipment=bags()},
+  draw(s){
+    return base.draw(s)+panel('裝備與路況',line([['已整理',s.equipment.join('、')||'尚無'],['折返距離',distance(s)+' km']])+
+      tick(s,'closed','模擬從第二段開始封閉')+jump('gear','檢查裝備清單'))
+  },
+  issue(s){
+    if(s.closed&&s.stop>=2)return ['第二段起封閉。','在第一站折返，保留配速',{stop:1},'stop']
+    return base.issue(s)
+  },
+  summary:s=>[...base.summary(s),['來回',distance(s)+' km'],['裝備',s.equipment.join('、')||'未勾選']],
+  export:s=>({...base.export(s),distance:distance(s),pace:s.pace,rest:s.rest,minutes:backAt(s)-s.start,equipment:s.equipment}),
+  after:()=>jump('plan','對照每一段時間')
+})
+    })(); break
+    case "forma": (() => {
+const {spaces,spaceLeft,passage}=base
+const roomNames=[spaces,['共讀空間','藏書','討論區','管理區'],['營業區','備料','烘焙區','服務區']]
+const types=[...$('#kind').options].map(o=>o.text)
+const locks=s=>roomNames[s.kind].filter((_,i)=>s['lock'+i])
+const convert=n=>Math.floor(n*400/121)
+const areas=s=>Object.fromEntries(roomNames[s.kind].map((n,i)=>[n,s['area'+i]]))
+let shown=-1
+function origin(){
+  const source=$('#area').valueAsNumber,kind=$('#kind').selectedIndex,reference=ref.selectedIndex
+  if(!$('#area').reportValidity())return
+  const total=convert(source)
+  open({...p.initial,reference,kind,source,total,memo:$('#request').value.trim()||projects[reference].note,
+    ...Object.fromEntries([.29,.24,.17,.1].map((ratio,i)=>['area'+i,Math.floor(total*ratio)]))})
+}
+const tx=(s,text)=>spaces.reduce((t,key,i)=>t.replaceAll(key,roomNames[s.kind][i]),text)
+place('brief','convert',()=>button('start','保留坪數，分配各區與通道'),{start:origin},{where:'[data-page="brief"] form',after:true})
+place('summary','area-program',()=>{
+  const r=records()[shown]
+  return `<div class="stack">${r?`<article><h3>${projects[r.reference].name} · ${types[r.kind]}</h3>${fields([...Object.entries(areas(r)).map(([name,n])=>[name,n+' m²']),
+    ['通道',passage(r)+' m²'],['保留',spaceLeft(r)+' m²'],['鎖定',locks(r).join('、')||'無']])}${jump(projects[r.reference].id,'回看參考案')}</article>`:''}
+    ${button('start','以這份委託分配面積')}${links(records(),s=>projects[s.reference].name+' ／ '+s.total+' m²')}</div>`
+},{start:origin},{where:'#sheet',after:true,label:'面積表'})
+Object.assign(p,{
+  initial:{...base.initial,source:null,kind:0},
+  ready(){
+    for(const a of document.querySelectorAll('[data-brief]'))a.addEventListener('click',()=>{
+      Object.assign(draft(),{reference:ref.selectedIndex,kind:$('#kind').selectedIndex})
+    })
+    $('[data-page="brief"] form').addEventListener('submit',()=>{shown=-1})
+  },
+  draw(s){
+    return tx(s,base.draw(s))+panel('保留必要面積',select(s,'kind','用途',types)+
+      (s.source?line([['原委託',s.source+' 坪'],['換算上限',convert(s.source)+' m²']])+'<small>試算以 1 坪約 3.3058 m² 換算，無條件捨去小數。餘數留在原委託。</small>':'')+
+      roomNames[s.kind].map((n,i)=>tick(s,'lock'+i,'鎖定 '+n)).join(''))
+  },
+  issue(s){
+    if(s.source&&s.total>convert(s.source))return ['超出原委託坪數。','取回面積上限',{total:convert(s.source)},'total']
+    if(spaceLeft(s)>=0)return
+    const next=[s.priority,...[0,1,2,3].filter(i=>i!==s.priority).sort((a,b)=>s['area'+b]-s['area'+a])].filter(i=>!s['lock'+i])
+    let left=-spaceLeft(s),patch={}
+    for(const i of next){
+      const diff=Math.min(s['area'+i],left)
+      patch['area'+i]=s['area'+i]-diff;left-=diff
+      if(!left)break
+    }
+    if(left)return ['鎖定區域已超出可用面積。請手動解鎖或調整。','返回調整',null,'total']
+    return ['分配面積超出 '+(-spaceLeft(s))+' m²。','縮小未鎖定區域',patch,'area'+next[0]]
+  },
+  proof:s=>tx(s,base.proof(s)),
+  review:s=>area(s,'memo','希望保留的設計',300,4)+line([['用途',types[s.kind]],['鎖定',locks(s).join('、')||'無']]),
+  summary:s=>[...base.summary(s),['原單位',s.source?s.source+' 坪':s.total+' m²'],['鎖定',locks(s).join('、')||'無']],
+  save(r){
+    shown=records().length
+    ref.selectedIndex=r.reference;$('#kind').selectedIndex=r.kind;update()
+    $('#inspired').textContent=projects[r.reference].name
+    $('#scope').textContent=types[r.kind]+'　/　'+(r.source?r.source+' 坪 · ':'')+r.total+' m²'
+    $('#area').value=r.source||Math.ceil(r.total*121/40)/10
+    $('#idea').textContent=$('#request').value=r.memo
+    $('#sheet').hidden=false;$('#empty').hidden=true
+  },
+  export:s=>({rooms:areas(s),unit:'m²',total:s.total,locked:locks(s),passage:passage(s),remaining:spaceLeft(s),sourcePing:s.source,reference:projects[s.reference].id}),
+  after:()=>jump('summary','查看空間委託摘要'),
+  reset(){shown=-1}
+})
+    })(); break
+    case "paper-isle": (() => {
+const {stories,duration}=base
+const events=['只排閱讀','4/10 · 海上的信','4/24 · 旅行的顏色']
+const deadlines=[Infinity,9,23]
+let selection=-1,enrolled=-1
+function windows(s){
+  let day=0
+  return s.bag.flatMap(i=>{
+    const last=s['part'+i]?32:stories[i][2],days=[]
+    for(let n=(s.start?.[i]||0)+1;n<=last;n+=s.pace)days.push({day:++day,book:books[i].id,first:n,last:Math.min(last,n+s.pace-1)})
+    return days
+  })
+}
+const timetable=s=>table(['4 月','書名','頁碼'],windows(s).map(w=>[w.day+' 日',books.find(b=>b.id===w.book).name,w.first+'–'+w.last]))
+function bookmarks(){
+  const s=draft()
+  s.start=books.map(b=>b.page)
+  s.bag=books.flatMap((b,i)=>shelf.has(b.id)?[i]:[])
+}
+const plans=place('shelf','calendar',()=>`<div class="stack">${shelf.size?button('read','依書架與目前頁碼安排閱讀'):jump('books','選一本試讀')}
+  <p>從書籤指向的頁面開始，前面頁數視為已讀。閱讀計畫從 4 月 1 日開始。只有收藏與試讀頁碼會由瀏覽器儲存。</p>
+  ${links(records(),s=>s.name+' · '+duration(s)+' 天')}</div>`,{
+  read(){bookmarks();open({})}
+},{where:'#bookmarks',after:true,label:'閱讀月曆'})
+place('events','club',()=>{
+  const r=records()[enrolled>=0?enrolled:selection]
+  if(!r)return jump('shelf','從書架排行程')
+  return `<div class="stack">${msg(r.name,events[r.meet]+' ／ '+r.bag.map(i=>books[i].name).join('、'))}
+    ${fields(windows(r).map(w=>['4 月 '+w.day+' 日',books.find(b=>b.id===w.book).name+' · '+w.first+'–'+w.last+' 頁']))}
+    ${r.meet&&enrolled<0?button('choose','選擇規劃場次'):''}${button('record:'+(enrolled>=0?enrolled:selection),'回到這份月曆')}</div>`
+},{choose(){eventForm.querySelectorAll('input')[records()[selection].meet===1?0:2].click()}},{where:'#pass',after:true,label:'讀書會準備'})
+Object.assign(p,{
+  initial:{...base.initial,start:[0,0,0],meet:0,keep:false},
+  ready(){
+    if(shelf.size)bookmarks()
+    for(const a of document.querySelectorAll('[data-save],.turns button'))a.addEventListener('click',()=>{if(a.hasAttribute('data-save')||shelf.size)bookmarks()})
+    $('#bookmarks').addEventListener('click',e=>{if(e.target.closest('button')){bookmarks();plans()}})
+    eventForm.addEventListener('submit',()=>{
+      const r=records()[selection]
+      enrolled=r?.meet&&eventForm.querySelectorAll('input')[r.meet===1?0:2].checked?selection:-1
+      if(enrolled>=0)$('#booking').textContent+=' ／ '+r.name
+    })
+    $('#cancel').addEventListener('click',()=>{enrolled=-1})
+  },
+  draw(s){
+    return base.draw(s)+panel('共讀時程',seg(s,'meet',events,'讀書會')+
+      '<small>選讀從書籤起讀到第 32 頁。報名前一天須讀完。場次要到活動頁另行確認。</small>'+live(timetable(s)))
+  },
+  issue(s){
+    if(!s.bag.length)return base.issue(s)
+    if(duration(s)>deadlines[s.meet])return ['讀不完，會超過共讀日期。','改參加 4/24，保留目前頁數',{meet:2},'meet']
+    return base.issue(s)
+  },
+  summary:s=>[...base.summary(s),['共讀',events[s.meet]],['頁數',sum(windows(s).map(w=>w.last-w.first+1))+' 頁']],
+  review:s=>base.review(s)+tick(s,'keep','把本次選書加入本機書架')+timetable(s),
+  save(r){
+    selection=records().length
+    if(r.keep){for(const i of r.bag)shelf.add(books[i].id);save()}
+  },
+  export:r=>({...base.export(r),pages:windows(r),event:events[r.meet]}),
+  after:()=>jump('events','選擇讀書會')+jump('shelf','回到書架'),
+  reset(){selection=enrolled=-1}
+})
+    })(); break
   }
   if(views.length){
     const {ready,visit}=p
@@ -4464,6 +5401,7 @@ Object.assign(p,{
   ]
   const itinerary=s=>s.stops.map(i=>fieldwork[s.site][5][i])
   registry.strataworks={
+    fieldwork,
     icon:'layers',custom:true,kicker:'STRATA / FIELD VISITS',steps:['參訪路線','行前核對','參訪紀錄'],
     initial:{site:0,stops:[0,2],people:6,slot:0},cta:'核對參訪',commit:'製作路線單',
     draw(s){
@@ -4534,13 +5472,15 @@ Object.assign(p,{
   }
 
   const materials=[['青檸碎石','瓶蓋與輕質包裝',32],['杏桃汽泡','回收餐盤與色片',22],['藍調積木','工廠邊料與籃框',45]]
+  const stock=s=>s.lot?[86,95,118][s.mix]:materials[s.mix][2]
   const kilos=s=>round(s.area*4*s.ratio/100,2)
   const formula=s=>`<div class="stack tight">
-      ${facts(['再生料',kilos(s)+' kg','現有 '+materials[s.mix][2]+' kg',kilos(s)>materials[s.mix][2]?'bad':'ok'],
+      ${facts(['再生料',kilos(s)+' kg','現有 '+stock(s)+' kg',kilos(s)>stock(s)?'bad':'ok'],
       ['基底材料',round(s.area*4-kilos(s),2)+' kg'])}
       <div class="composition"><span style="width:${s.ratio}%"></span></div><small>每平方公尺示範用料為 4 kg</small>
     </div>`
   registry.loopmill={
+    stock,kilos,
     custom:true,icon:'reset',kicker:'MATERIAL LAB',steps:['調配樣板','配方核對','樣板紀錄'],
     initial:{mix:0,area:8,ratio:70,finish:0},cta:'試算用料',commit:'保存配方',
     draw(s){
@@ -4554,8 +5494,8 @@ Object.assign(p,{
           ${live(formula(s))}${next('試算用料')}</aside></div>`
     },
     issue(s){
-      if(kilos(s)>materials[s.mix][2]){
-        const area=Math.floor(materials[s.mix][2]*100/(4*s.ratio))
+      if(kilos(s)>stock(s)){
+        const area=Math.floor(stock(s)*100/(4*s.ratio))
         return ['再生料存量不足，無法製作整批。','縮至 '+area+' m²',{area},'area']
       }
     },
@@ -4602,7 +5542,7 @@ Object.assign(p,{
 
   registry.roastery={}
 
-  const farms=[['澄海離岸風場',8,96,42],['青丘陸域風場',4,48,31]]
+  const farms=[['澄海離岸風場',8,96,42],['青丘陸域風場',4,48,31],['南野光電站',2,24,18]]
   const mw=s=>farms[s.site][1]*s.units
   const year=(size,factor)=>round(size*8760*factor/100000,2)
   const wind=s=>{
@@ -4615,18 +5555,19 @@ Object.assign(p,{
       ${line([['相較基準',round(model-current,2)+' GWh / 年']])}</div>`
   }
   registry.aerfield={
-    custom:true,icon:'pulse',kicker:'AERFIELD　 /　 ENERGY LAB',steps:['風場情境','發電比較','情境紀錄'],initial:{site:0,units:9,factor:38,period:1},
+    farms,mw,year,
+    custom:true,icon:'pulse',kicker:'AERFIELD　 /　 ENERGY LAB',steps:['場址情境','發電比較','情境紀錄'],initial:{site:0,units:9,factor:38,period:1},
     cta:'比對發電量',commit:'保存情境',
     draw(s){
       return `<figure class="wind-field">${cover('aerfield','沿岸風場')}
-          ${feature('AERFIELD   /   ENERGY SCENARIOS','風，換算成一年的電。','用機組數與容量因數，和同一座風場的基準比較。')}</figure>
-        <div class="power-grid"><div class="stack">${seg(s,'site',farms.map(v=>v[0]),'選擇風場')}
-          ${range(s,'units','機組數 · 每台 '+farms[s.site][1]+' MW',2,18,' 台')}${range(s,'factor','容量因數',20,55,'%')}
+          ${feature('AERFIELD   /   ENERGY SCENARIOS','一年能發多少電？','用機組數與容量因數，和同一場址的基準比較。')}</figure>
+        <div class="power-grid"><div class="stack">${seg(s,'site',farms.map(v=>v[0]),'選擇場址')}
+          ${range(s,'units','機組數 · 每台 '+farms[s.site][1]+' MW',2,18,' 台')}${range(s,'factor','容量因數',10,55,'%')}
           <small>以一年 8,760 小時計算。使用模擬資料，未計入電網限制與損失。</small></div>
         <section class="stack">${live(wind(s))}${next('比對發電量')}</section></div>`
     },
     issue:s=>mw(s)>farms[s.site][2]?['裝置容量高於本案併網上限。','改為 12 台',{units:12},'units']:null,
-    proof:wind,summary:s=>[['風場',farms[s.site][0]],['機組',s.units+' 台'],['容量因數',s.factor+'%'],['年發電量',year(mw(s),s.factor)+' GWh'],['比較期間',s.period+' 年'],['期間合計',round(year(mw(s),s.factor)*s.period,2)+' GWh']],
+    proof:wind,summary:s=>[['場址',farms[s.site][0]],['機組',s.units+' 台'],['容量因數',s.factor+'%'],['年發電量',year(mw(s),s.factor)+' GWh'],['比較期間',s.period+' 年'],['期間合計',round(year(mw(s),s.factor)*s.period,2)+' GWh']],
     review:s=>seg(s,'period',[[1,'1 年'],[3,'3 年'],[5,'5 年']],'比較期間')+'<p>期間合計為各年採相同參數的情境推算，未考慮逐年衰減。</p>'
   }
 
@@ -4654,6 +5595,7 @@ Object.assign(p,{
       line([['右側留白',margin+' cm'],['前方走道',aisle+' cm']])
   }
   registry.hushform={
+    plan,
     custom:true,icon:'grid',kicker:'HUSHFORM　/　SPACE',steps:['空間安排','型號核對','配置紀錄'],cta:'核對配置',commit:'保存配置',
     initial:{type:1,n:2,turn:0,width:600,depth:300,finish:0},
     draw(s){
@@ -4663,7 +5605,7 @@ Object.assign(p,{
         ${seg(s,'type',pods.map(v=>v[0]),'選擇型號')}
         <div class="pod-detail">${photo('hushform',s.type,name)}<div><h2>${name}　·　${seats} 人</h2><small>${w} × ${d} cm</small></div></div>
         <div class="two keep">${num(s,'width','空間寬',360,960,'cm')+num(s,'depth','空間深',210,440,'cm')}</div>
-        ${range(s,'n','並排數量',1,4,' 座')+seg(s,'turn',['正向','旋轉 90°'],'朝向')}</section>
+        ${range(s,'n','並排數量',1,9,' 座')+seg(s,'turn',['正向','旋轉 90°'],'朝向')}</section>
         <aside class="stack"><h2>俯視配置</h2>${live(floor(s))}
           <p>示範空間的右側入口與前方走道各留 90 cm。此圖僅供初步比較。</p>${next('核對配置')}</aside></div>`
     },
@@ -4722,14 +5664,17 @@ Object.assign(p,{
   ]
   const agenda=s=>{
     let time=840
-    return subjects[s.subject][3].map((title,i)=>{
-      const from=time
-      time+=s['time'+i]
-      return [clock(from)+' — '+clock(time),title]
+    const rows=[]
+    const add=(title,n)=>{const from=time;time+=n;rows.push([clock(from)+' — '+clock(time),title])}
+    subjects[s.subject][3].forEach((title,i)=>{
+      if(i===2&&s.pause)add('休息',s.pause)
+      add(title,s['time'+i])
     })
+    return rows
   }
-  const meeting=s=>s.time0+s.time1+s.time2
+  const meeting=s=>s.time0+s.time1+s.time2+(s.pause||0)
   registry.margin={
+    subjects,agenda,meeting,
     custom:true,icon:'file',kicker:'MARGIN　/　WORKSHOP',steps:['討論設計','議程核對','工作坊紀錄'],cta:'核對議程',commit:'整理提案',
     initial:{subject:0,time0:15,time1:30,time2:15,budget:60,facilitator:0},
     draw(s){
@@ -4753,7 +5698,7 @@ Object.assign(p,{
         }
       },'time0']
     },
-    summary:s=>[['專題',subjects[s.subject][0]],['討論長度',meeting(s)+' 分鐘'],['預留時間',(s.budget-meeting(s))+' 分鐘'],['帶領者',s.facilitator?'專案團隊':'顧問']],
+    summary:s=>[['專題',subjects[s.subject][0]],['議程長度',meeting(s)+' 分鐘'],['預留時間',(s.budget-meeting(s))+' 分鐘'],['帶領者',s.facilitator?'專案團隊':'顧問']],
     proof:s=>line(agenda(s)),review:s=>seg(s,'facilitator',['顧問','專案團隊'],'帶領者')+'<p>議程時間已扣除尚未安排的空檔。下載包含三輪討論的順序和時段。</p>',
     export:s=>({agenda:agenda(s)})
   }
@@ -4773,12 +5718,13 @@ Object.assign(p,{
     ['日月潭紅玉',90,[40,35,45],'薄荷與肉桂','一盞琥珀色，帶清涼的尾韻。']
   ]
   const strengths=['清淡','適中','濃郁']
-  const steep=s=>teas[s.tea][2].map(n=>n+(s.strength-1)*10)
+  const steep=s=>teas[s.tea][2].map(n=>n+(s.strength-1)*10+(s.season?5:0))
   const recipe=s=>`<div class="tea-rounds">${steep(s).map((seconds,i)=>`<div>
     <small>第 ${'一二三'[i]} 泡</small><b>${seconds} <i>秒</i></b>${meter(seconds/70*100,'chart')}
     </div>`).join('')}</div>`
   const grams=s=>round(s.ml/20)
   registry['tea-day']={
+    steep,
     custom:true,icon:'sun',kicker:'日茶所　/　四時茶帖',steps:['調茶','核對茶譜','品茶記'],cta:'製作茶譜',commit:'收進品茶記',
     initial:{tea:0,temp:93,strength:1,ml:140,notes:'',cup:0},
     draw(s){
@@ -4829,6 +5775,7 @@ Object.assign(p,{
     return facts(['每席寬度',pitch+' cm','目標 60',pitch<60?'bad':''],['端距',x+' cm','目標 40',x<40?'bad':''],['椅背後方',y+' cm','目標 40',y<40?'bad':''])
   }
   registry.stillwood={
+    dimension,
     custom:true,icon:'grid',kicker:'STILLWOOD　/　LOOP 01',steps:['空間試擺','搭配單','我的空間'],cta:'確認搭配',commit:'保存配置圖',
     initial:{size:1,seats:6,width:360,depth:320,wood:0,mat:false},
     draw(s){
@@ -4878,6 +5825,7 @@ Object.assign(p,{
       ${pill(a>b?'溫區沒有交集':'重疊溫區 '+a+'–'+b+' °C',a<=s.temp&&b>=s.temp?'ok':'bad')}</div>`
   }
   registry.clayroom={
+    glazes,bodies,vessels,
     custom:true,kicker:'土曜日　/　KILN CLUB',icon:'layers',steps:['搭配','檢查溫區','作品籤'],cta:'做標籤',commit:'收進作品簿',
     initial:{body:1,glaze:1,temp:1200,form:0,mark:'圓與波'},
     draw(s){
@@ -4931,6 +5879,7 @@ Object.assign(p,{
   const ridePlan=s=>line(ride(s).map(({stop,rise,km,time},i)=>[km+' km · '+stop+(i===1?' 補給':''),'↑ '+rise+' m　'+clock(time)]))
   const arrival=s=>ride(s).at(-1).time
   registry.pedal={
+    ride,arrival,
     custom:true,icon:'pulse',kicker:'PEDAL　/　SUNDAY CLUB',steps:['路線設定','分段路書','騎乘紀錄'],cta:'整理路書',commit:'保存車隊路書',
     initial:{route:1,depart:420,rest:15,pace0:23,pace1:16,pace2:21,pace3:28,meet:1},
     draw(s){
@@ -4962,9 +5911,9 @@ Object.assign(p,{
   const pair=s=>{
     const candidates=Array.from({length:24},(_,i)=>i)
       .filter(i=>i%6<5 && available(s,i) && available(s,i+1))
-      .sort((a,b)=>Math.abs(a-s.selected[0])-Math.abs(b-s.selected[0]))
+      .sort((a,b)=>Math.abs(a-(s.selected[0]??0))-Math.abs(b-(s.selected[0]??0)))
     const first=candidates[0]
-    return [first,first+1]
+    return first==null?[]:[first,first+1]
   }
   const adjacent=s=>s.selected.length===2&&s.selected[1]===s.selected[0]+1&&s.selected[0]%6<5&&s.selected.every(i=>available(s,i))
   const seatLabels=s=>s.selected.map(seatName).join(' · ')||'尚未選座'
@@ -4973,6 +5922,7 @@ Object.assign(p,{
   const concert=s=>`<div class="concert-ticket"><small>SONATA　｜　弦與夜</small>
     <h2>${seatLabels(s)}</h2><span>序曲小廳　·　${nights[s.night]}</span><small>示範預選票，無入場效力</small></div>`
   registry.sonata={
+    inventory:sold,pair,adjacent,seatLabels,concertCost,
     custom:true,dark:true,icon:'moon',kicker:'SONATA　/　弦與夜',steps:['連席選位','預選票','我的票券'],cta:'檢查座位',commit:'保存預選票',
     initial:{night:0,zone:0,selected:[3,4],ticket:0},
     draw(s){
@@ -5014,12 +5964,13 @@ Object.assign(p,{
   const conflicts=(s,d)=>s.noFish&&d[2].includes('魚')||s.noMilk&&d[2].includes('奶')
   const meal=s=>line(familyDishes(s).map(d=>[d[0]+' × '+repeats(s),money(d[1]*repeats(s))]))
   registry.tavola={
+    menuTotal,
     custom:true,kicker:'TAVOLA　/　PER LA TAVOLA',icon:'grid',steps:['配菜','桌次','餐桌紀錄'],cta:'檢查菜單',commit:'收藏桌菜',
     initial:{guests:4,noMilk:false,noFish:false,dish0:0,dish1:0,dish2:0,dish3:0,table:0},
     draw(s){
       return `<div class="tablecloth">
         <section class="trattoria"><div>${feature('TAVOLA　/　MENU DA CONDIVIDERE','今晚一起吃。','兩人共享一份，依人數備四道菜。')}${photo('tavola',3,'傍晚點燈的小館')}</div>
-        <div class="stack">${seg(s,'guests',[2,3,4,5,6].map(n=>[n,n+' 人']),'用餐人數')}
+        <div class="stack">${seg(s,'guests',[1,2,3,4].map(n=>[n,n+' 人']),'用餐人數')}
         <div class="row">${tick(s,'noMilk','不選奶類')}${tick(s,'noFish','不選魚類')}</div>
         <small>示範菜單只標記兩種偏好，未做過敏原核對。</small></div></section>
         <section class="tavola-menu"><div class="two">${dishes.map((course,i)=>{
@@ -5067,6 +6018,7 @@ Object.assign(p,{
   const hikeTable=s=>line(schedule(s).map(p=>[(p.turn?'折返 · ':'')+p.place,p.height+' m　'+clock(p.time)]))
   const walk=s=>`<div class="trail-stats">${facts(['來回',round(hikes[s.trail][1][s.stop]*2)+' km'],['回到起點',clock(backAt(s)),'',backAt(s)>1035?'bad':''],['日落前餘裕',(1035-backAt(s))+' 分鐘'])}</div>`+hikeTable(s)
   registry['wild-coast']={
+    backAt,schedule,
     custom:true,dark:true,icon:'pin',kicker:'野岸　/　OUT & BACK',steps:['估算時間','行程表','路書夾'],cta:'核對行程',commit:'放進路書夾',
     initial:{trail:0,stop:2,rest:25,start:660,pace:23,kit:0},
     draw(s){
@@ -5107,14 +6059,15 @@ Object.assign(p,{
   }
   const projects=['海光宅','樹下閱覽室','磚弧烘焙所']
   registry.forma={
+    spaces,spaceLeft,passage,
     custom:true,kicker:'FORMA　/　SPACE PROGRAM',icon:'grid',steps:['空間需求','簡報','提案集'],cta:'轉成簡報',commit:'保存空間簡報',
     initial:{total:110,area0:32,area1:26,area2:18,area3:10,circulation:15,priority:0,reference:0,memo:'留一扇看風的窗。'},
     draw(s){
       return `<div class="forma-title">${feature('FORMA　／　PROGRAMME N° 01','空間的分配')}<span>室內需求　·　m²</span></div>
         <div class="forma-program">
         <figure>${photo('forma',s.reference,projects[s.reference])}<figcaption>${select(s,'reference','參考作品',projects)}</figcaption></figure>
-        <section class="stack">${num(s,'total','可用面積',60,300,'m²')}
-        ${spaces.map((name,i)=>range(s,'area'+i,name,5,55,' m²')).join('')}
+        <section class="stack">${num(s,'total','可用面積',3,33055,'m²')}
+        ${spaces.map((name,i)=>range(s,'area'+i,name,0,Math.max(55,s.total,s['area'+i]),' m²')).join('')}
         ${range(s,'circulation','通道佔總面積',10,30,'%',5)}
         ${select(s,'priority','若超出，優先縮小',spaces)}</section>
         <section class="stack"><h2>分區比例</h2>${live(program(s))}
@@ -5136,7 +6089,7 @@ Object.assign(p,{
   }
 
   const stories=[['末班船的郵差','林夏',168],['貓的早餐時間','禾安',112],['巷口以南','江早',216]]
-  const readingDays=(s,i)=>Math.ceil((s['part'+i]?32:stories[i][2])/s.pace)
+  const readingDays=(s,i)=>Math.ceil(((s['part'+i]?32:stories[i][2])-(s.start?.[i]||0))/s.pace)
   const duration=s=>sum(s.bag.map(i=>readingDays(s,i)))
   const readingPlan=s=>{
     let day=1
@@ -5154,6 +6107,7 @@ Object.assign(p,{
     <div class="row">${action('earlier:'+j,'往前一位','','aria-label="將'+stories[i][0]+'往前移" '+(j?'':'disabled'))}
     ${tick(s,'part'+i,'只讀 32 頁')}</div></div>`).join('')
   registry['paper-isle']={
+    stories,duration,
     custom:true,kicker:'紙上島　/　讀書小隊',icon:'file',steps:['挑選書袋','閱讀月曆','我的書袋'],cta:'排月曆',commit:'收下月曆',
     initial:{bag:[0,1],days:14,pace:24,part0:false,part1:false,part2:false,name:'海風與貓'},
     draw(s){
