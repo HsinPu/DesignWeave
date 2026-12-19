@@ -4706,6 +4706,836 @@ Object.assign(p,{
   reset(){selection=enrolled=-1}
 })
     })(); break
+    case "brine": (() => {
+const {matchesTide,tideDays,lessons,oceanTime,tides}=base
+const roster=new Map(),closed=new Set()
+const staff=['小原','小雨','貝克']
+const where=['浪校木棧板','東側器材屋','北面涼亭']
+let active=null
+const key=s=>[s.day,s.course,s.slot].join('-')
+const coach=s=>staff[(s.day+s.course+s.slot)%3]
+const free=s=>(s.course?3:6)-sum([...roster.values()].filter(r=>key(r)===key(s)).map(r=>r.people))
+const fits=s=>matchesTide(s,s.slot)&&!closed.has(key(s))&&free(s)>=s.people&&(6+s.slot)*60-20>=s.earliest
+function findNext(s){
+  for(const delta of [0,1,2])for(let n=1;n<=12;n++){
+    const v={...s,day:(s.day+delta)%3,slot:(s.slot+n)%12}
+    if(fits(v))return {day:v.day,slot:v.slot}
+  }
+}
+const fee=s=>lessons[s.course][3]*s.people
+const summary=s=>[...base.summary(s).slice(0,4),['教練',coach(s)],['集合點',where[s.day]],['人數',s.people+' 人'],['示範費用',money(fee(s))]]
+function chooseClass(){
+  const s=draft();s.day=day;s.course=type
+  if(s.course&&s.people>3)s.people=3
+  if(!fits(s))Object.assign(s,findNext(s))
+  active=null
+}
+function notify(){
+  const r=roster.get(active)
+  if(!r){render();$('#meet').textContent='參考安排（尚未選定預約） · '+$('#meet').textContent;return}
+  $('#meet').textContent=tideDays[r.day]+' · '+lesson[r.course]+' · '+clock((6+r.slot)*60-20)+' 於'+where[r.day]+'集合。'+oceanTime(r.slot)+' 開始。'
+}
+place('lessons','school',()=>`<div class="stack">${msg('確認課程名額','畫面上方為課種單價。依可到時間與人數安排練習，費用已含借板。')}
+  ${button('choose','安排此日與班別')}</div>`,{choose(){chooseClass();open({})}},{where:'#detail',after:true})
+place('plan','notice',()=>`<div class="stack">${[...roster].map(([n,r])=>`<article>${fields(summary(r))}${fields([['本時段剩餘',free(r)+' 位']])}
+  <div class="row">${button('record:'+n,'原通知')}${button('cancel:'+n,'取消這堂課')}</div></article>`).join('')||'尚未保留場次。'}</div>`,{
+  cancel(i){roster.delete(+i);if(active===+i)active=null;notify()}
+},{where:'#meet',after:true,label:'已留的練習課'})
+Object.assign(p,{
+  initial:{...base.initial,people:1,earliest:420},
+  ready(){for(const control of [...dates,...courses])control.addEventListener('click',chooseClass)},
+  visit(s,k){if(k==='#plan')notify()},
+  draw(s){
+    return base.draw(s)+panel('課前安排',seg(s,'people',[1,2,3].map(i=>[i,i+' 人']),'同組人數')+
+      select(s,'earliest','最早可集合',[360,420,540,660,780].map(n=>[n,clock(n)]))+
+      line([['示範教練',coach(s)],['名額',closed.has(key(s))?'停課':free(s)+' 位'],['場地',where[s.day]],['總價',money(fee(s))]])+
+      action('storm','模擬本場停課'))
+  },
+  click(s,k){
+    if(k==='storm'){
+      closed.add(key(s))
+      for(const [n,r] of roster)if(key(r)===key(s)){roster.delete(n);if(active===n)active=null}
+    }else if(k==='next-tide')Object.assign(s,findNext(s))
+  },
+  issue(s){
+    if(fits(s))return
+    const next=findNext(s)
+    const reason=closed.has(key(s))?'本場停課。':free(s)<s.people?'名額不足。':'時段不符合示範條件或到場時間。'
+    return [reason,next?'改為 '+tideDays[next.day]+' '+oceanTime(next.slot)+' · '+coach({...s,...next}):'提早抵達',next||{earliest:360},'slot']
+  },
+  review:s=>tick(s,'rental','借用課程附的板子')+line([['集合點',where[s.day]],['示範潮高',tides[s.day][s.slot]+' cm']]),
+  reviewIssue:s=>p.issue(s),summary,
+  save(r){day=r.day;type=r.course;render();active=records().length;roster.set(active,structuredClone(r));notify()},
+  export:r=>({day:tideDays[r.day],meet:clock((6+r.slot)*60-20),time:oceanTime(r.slot),place:where[r.day],coach:coach(r),people:r.people,total:fee(r)}),
+  after:()=>jump('plan','課前通知與裝備清單'),
+  reset(){closed.clear();roster.clear();active=null;notify()}
+})
+    })(); break
+    case "aurora": (() => {
+const {scenes,capacity,seconds,timecode}=base
+const shots=new WeakMap()
+const conditions=['完整觀測','窗口減半','雲層覆蓋']
+let sequence=0
+const valid=s=>s.trial&&s.trial.scene===s.scene&&s.trial.time===s.expose
+const shutter=s=>'ISO '+s.iso+' · '+s.expose+' s'
+const suggestion=s=>s.trial?('試拍 #'+s.trial.id+(valid(s)?' · 沿用設定':' · 已改拍攝條件')):'手動設定'
+const night=s=>names[s.scene]+' · 第 '+(s.scene+1)+' 夜'
+const schedule=s=>s.indoor?'室內選片 · 20:00 – 21:00':'21:00:00 – '+clock(1260+Math.floor(seconds(s)/60))+':'+pad(seconds(s)%60)
+const summary=s=>s.indoor?[['備案',night(s)],['活動',schedule(s)],['保留設定',shutter(s)],['原規劃',s.count+' 張 · 間隔 '+s.gap+' 秒']]:
+  [...base.summary(s),['試鏡',suggestion(s)],['感光度','ISO '+s.iso],['行程',schedule(s)]]
+place('nights','sky',()=>table(['地點','觀測','示範亮度係數'],scenes.map(([title,minutes],i)=>[title,minutes+' 分',levels[i]]),'觀測夜比較'),
+  {},{label:'觀測夜比較'})
+const album=place('album','nights',()=>{
+  const list=[...$('#frames').children].map(el=>shots.get(el)).filter(Boolean)
+  return `<div class="stack">${list.map(r=>button('apply:'+r.id,'#'+r.id+' · '+names[r.scene]+' · ISO '+r.iso+' · '+r.time+' s 排程')).join('')||jump('camera','先存一張試拍')}
+    <h3>我的觀測行程</h3>${links(records(),r=>night(r)+' · '+schedule(r))}</div>`
+},{
+  apply(id){
+    const trial=[...$('#frames').children].map(el=>shots.get(el)).find(r=>r.id===+id)
+    if(trial)open({scene:trial.scene,iso:trial.iso,expose:trial.time,trial,indoor:false,condition:0})
+  }
+},{where:'#frames',before:true,label:'試拍與夜間行程'})
+Object.assign(p,{
+  initial:{...base.initial,condition:0,indoor:false,trial:null,iso:800},
+  ready(){
+    for(const b of buttons)b.addEventListener('click',()=>Object.assign(draft(),{scene,indoor:false,condition:0}))
+    $('#snap').addEventListener('click',()=>{
+      const el=$('#frames').firstElementChild
+      const trial={id:++sequence,iso:+$('#iso').value,time:+$('#time').value,scene}
+      shots.set(el,trial)
+      el.querySelector('p').prepend('#'+trial.id+' · ')
+      el.querySelector('button').addEventListener('click',album)
+      Object.assign(draft(),{scene,iso:trial.iso,expose:trial.time,trial})
+    })
+  },
+  draw:s=>base.draw(s)+panel('當晚天候',seg(s,'condition',conditions,'觀測狀況')+
+    live(line([['試鏡',suggestion(s)],['感光度','ISO '+s.iso],['計畫',s.indoor?'室內選片':capacity(s)?'拍攝序列':'請改排室內活動']]))),
+  change(s,k){if(k==='condition'||k==='scene')s.indoor=false},
+  issue(s){
+    if(!capacity(s))return s.indoor?null:['這一夜沒有可用的觀測窗口。','改排室內選片',{indoor:true}]
+    return base.issue(s)
+  },
+  summary,proof:s=>s.indoor?pill('無戶外拍攝','warn'):base.proof(s),
+  review:s=>s.indoor?'<p>保留取景參數，今晚沒有排入快門。</p>':base.review(s),
+  export:s=>({night:night(s),schedule:schedule(s),trial:s.trial,iso:s.iso,windowSeconds:capacity(s),
+    exposures:s.indoor?[]:base.export(s).exposures}),
+  after:()=>jump('album','回取景簿對照試拍')
+})
+    })(); break
+    case "parfum": (() => {
+const {parts,scentLabel}=base
+const occasions=[['清晨散步',0,45,35,20],['傍晚約會',1,20,55,25],['冬夜閱讀',2,20,25,55]]
+let version=-1,sold=false
+const gifts=[]
+const label=i=>i<0?'花信':'Nº '+(i+1)+' · '+records()[i].name
+const suggestions=occasions.map(([name,i,...blend])=>button('pick:'+i,name+' · '+blend.join(' / ')))
+const packetInfo=()=>({formula:version,title:label(version),volume:$('#volume').value,price:sizes[$('#volume').selectedIndex],
+  ribbon:bands[ribbon].textContent,message:$('#words').textContent})
+const out=()=>sold&&$('#volume').selectedIndex===2
+function sync(){
+  packet()
+  $('#summary').textContent=label(version)+' · '+$('#volume').value+' · '+bands[ribbon].textContent+'緞帶'
+}
+place('notes','palette',()=>msg('一日的三個片刻','從前、中、後調的比重開始，再逐層調整。')+'<div class="actions">'+suggestions.join('')+'</div>',{
+  pick(i){const [,,part0,part1,part2]=occasions[i];open({part0,part1,part2,lock0:false,lock1:false,lock2:false})}
+},{where:'#noteDetail',after:true})
+const refreshGift=place('gift','wrap',()=>`<div class="stack">${msg('配方　／　'+label(version),'每一版都能單獨包裝，容量依瓶身計價。')}
+  <div class="actions">${records().map((r,i)=>button('use:'+i,label(i))).join('')}${jump('workbench','調一瓶新的')}</div>
+  ${button('stock',sold?'恢復 50 ml 供應':'模擬 50 ml 售罄')}
+  ${out()?button('sample','已售罄 · 改用 10 ml 小樣'):'<p>可包裝 · '+money(packetInfo().price)+'</p>'}</div>`,{
+    use(i){version=+i;sync()},stock(){sold=!sold},sample(){$('#volume').selectedIndex=0;sync()}
+  },{where:'#price',after:true,label:'指定禮盒配方'})
+const wrapped=r=>fields([['配方',r.title],['容量',r.volume],['定價',money(r.price)],['緞帶',r.ribbon],['贈言',r.message]])
+place('card','labels',()=>`<div class="stack">${version<0?jump('notes','從花信開始調製'):fields(base.summary(records()[version]))}
+  ${out()?jump('gift','此容量售罄，返回改選小樣'):wrapped(packetInfo())+button('keep','收藏本次包裝')}
+  ${gifts.map(r=>'<article>'+wrapped(r)+(r.formula<0?'':button('record:'+r.formula,'原配方'))+'</article>').join('')}</div>`,{
+    keep(){if(!out()&&JSON.stringify(gifts.at(-1))!==JSON.stringify(packetInfo()))gifts.push(packetInfo())}
+  },{where:'#summary',after:true,label:'禮盒留樣'})
+Object.assign(p,{
+  initial:{...base.initial,lock0:false,lock1:false,lock2:false},
+  ready(){
+    for(const b of bands)b.addEventListener('click',sync)
+    $('#volume').addEventListener('change',()=>{sync();refreshGift()})
+    $('#message').addEventListener('input',sync)
+  },
+  visit(s,k){if(k==='#card'||k==='#gift')sync()},
+  draw:s=>base.draw(s)+panel('配平時保留比重',live(line([['目前合計',sum(parts(s))+'%']]))+
+    [0,1,2].map(i=>tick(s,'lock'+i,'保留'+scentLabel(s,i))).join('')),
+  issue(s){
+    let missing=100-sum(parts(s))
+    if(!missing)return
+    const patch={}
+    for(const i of [2,1,0])if(!s['lock'+i]){
+      const k='part'+i
+      patch[k]=clamp(s[k]+missing,0,100)
+      missing-=patch[k]-s[k]
+    }
+    return missing?['鎖定後無法配平，請解除部分保留。','返回調整',null,'lock0']:
+      ['三段比重合計應為 100%。','配平可變香調',patch,Object.keys(patch)[0]]
+  },
+  save(){version=records().length},
+  saved(){sync()},
+  export:s=>({name:s.name,blend:parts(s).map((part,i)=>({scent:scentLabel(s,i),part}))}),
+  after:()=>jump('gift','指定容量與包裝'),
+  reset(){version=-1;sold=false;gifts.length=0;sync()}
+})
+    })(); break
+    case "drift": (() => {
+const {shoeLength}=base
+const models=['FLOAT R1','FLOAT R2']
+const widths=['標準楦','寬楦']
+const sold=s=>s.model===0&&s.width===0&&s.size===265
+const fit=s=>models[s.model]+' · '+(s.size/10).toFixed(1)+' cm · '+widths[s.width]
+const availability=s=>sold(s)?'原楦缺貨 · 候補':'可試穿'
+const notes=new Map()
+const edited=()=>{
+  const n=Math.round($('#length').valueAsNumber*10)
+  Object.assign(draft(),{left:n,right:n,allowance:10,width:$('#width').selectedIndex,size:Math.ceil((n+10)/5)*5,wait:false,model:0})
+}
+place('fit','pair',()=>button('pair','保留計算結果，逐腳比較'),{
+  pair(){if(!$('form').reportValidity())return;edited();open({})}
+},{where:'#save',after:true})
+place('tryon','shoes',()=>`<div class="stack">${msg('兩腳的差異','上方是快速尺碼。這裡可保留每一雙的試穿結果。')}
+  ${records().map((r,i)=>`<article>${fields([['鞋款',fit(r)],['狀態',availability(r)],['腳長',r.left+' / '+r.right+' mm'],['右腳餘量',(r.size-r.right)+' mm'],['左腳餘量',(r.size-r.left)+' mm']])}
+    ${sold(r)?'':`<label>腳感記錄<input data-key="fit${i}" maxlength="60" value="${esc(notes.get(i)||'')}"></label>`}
+    <div class="row">${button('record:'+i,'試穿卡')}${button('swap:'+i,'換碼比較')}</div></article>`).join('')||jump('fit','先量尺寸')}</div>`,{
+    input(k,el){notes.set(+k.slice(3),el.value)},
+    swap(i){open({...records()[i],wait:false})}
+  },{where:'#list',after:true,label:'雙腳試穿紀錄'})
+const issue=s=>base.issue(s)||(sold(s)&&!s.wait?['這個內長的標準楦已缺貨，可保留候補或改寬楦。','同碼改試寬楦',{width:1},'width']:null)
+Object.assign(p,{
+  initial:{...base.initial,model:0,wait:false},
+  ready(){$('form').addEventListener('submit',edited)},
+  draw:s=>base.draw(s)+panel('比較楦型',seg(s,'model',models,'鞋款')+seg(s,'width',widths,'鞋楦')+
+    live(line([['款式',fit(s)],['供應',sold(s)?'本尺碼已滿':'有現貨'],['目標',shoeLength(s)+' mm']]))+
+    tick(s,'wait','缺貨時保留原尺碼候補')),
+  issue,reviewIssue:issue,
+  summary:s=>[...base.summary(s),['系列',models[s.model]],['狀態',availability(s)]],
+  review:s=>base.review(s).replace('City Runner',models[s.model])+tick(s,'wait','同碼候補'),
+  after:()=>jump('tryon','紀錄實際腳感'),
+  export:s=>({model:models[s.model],width:widths[s.width],available:!sold(s),sizeMM:s.size,targetMM:shoeLength(s),leftMM:s.left,rightMM:s.right}),
+  reset(){notes.clear()}
+})
+    })(); break
+    case "orbital": (() => {
+const devices=[['O-01 有線','可保存三頻設定'],['O-02 藍牙','可保存三頻設定'],['P-10 隨身聽','僅供直接試聽，不支援匯入']]
+const {peak,db}=base
+const status=s=>devices[s.device][1]
+const profile=s=>[s.band0,s.band1,s.band2].map(db).join(' / ')
+const details=s=>[...base.summary(s),['裝置',devices[s.device][0]],['樣段','01 · 3 s 合成音']]
+const summary=s=>details(s).concat([['模式',s.device===2?'本機筆記':'設定檔']])
+place('listen','devices',()=>`<div class="stack">${msg('相容性','虛構設備。頁面只使用合成音，不偵測耳機。')}
+  ${devices.map(([name,mode],i)=>button('target:'+i,(draft().device===i?'✓ ':'')+name+' · '+mode)).join('')}</div>`,{
+    target(i){stop();draft().device=+i}
+  },{where:'#preset',after:true,label:'裝置比較'})
+const updateTest=place('tune','reference',()=>`<div class="stack">${msg('A / B　·　同一段和弦','這裡以百分比混音。試驗室採另一組頻率與分貝，可保留這組混音作對照。')}
+  ${fields([['手動混音',label(levels())],['選擇',devices[draft().device][0]],['匯入',status(draft())]])}
+  ${button('sample','帶入混音記錄')}</div>`,{
+    sample(){stop();open({mix:levels()})}
+  },{where:'#values',after:true,label:'參考混音'})
+place('profiles','tones',()=>`<div class="stack">${msg('三頻實驗室','點選記錄將還原增益和原始參考混音，需自行按下試聽。')}
+  ${records().map((r,i)=>`<article>${fields(summary(r))}<div class="actions">${button('load:'+i,'載入 '+r.name)}${button('record:'+i,'明細')}</div></article>`).join('')||jump('workbench','開始比較')}</div>`,{
+    load(i){stop();const r=records()[i];if(r.mix)apply(r.mix);open(r)}
+  },{where:'#memory',after:true,label:'我的設定'})
+Object.assign(p,{
+  initial:{...base.initial,device:0,mix:null},
+  ready(){
+    for(const el of [...sliders,...buttons,$('#reset')])el.addEventListener(el.matches('input')?'input':'click',()=>{stop();updateTest()})
+  },
+  enter(){if(location.hash.startsWith('#workbench'))stop()},
+  draw:s=>base.draw(s)+panel('播放條件',seg(s,'device',devices.map(r=>r[0]),'示範裝置')+
+    live(line([['支援',status(s)],['參考混音',s.mix?label(s.mix):'無'],['B 組',profile(s)],['最高',db(peak(s))]]))+
+    '<p>A 為平坦原聲，B 為調整後。同一段 3 秒訊號，每次皆從頭播放。</p>'),
+  summary,review:s=>base.review(s)+live(line([['寫入',s.device===2?'只保留本機筆記':'只保存設定檔，不連線']])),
+  export:s=>({...base.export(s),device:devices[s.device][0],canImport:s.device!==2,referenceMix:s.mix}),
+  after:()=>jump('profiles','檢視或載入我的音色')
+})
+    })(); break
+    case "mist-lodge": (() => {
+const {cost,nights,checkout,rooms}=base
+const slots=['07:30','09:00']
+const full=s=>s.month===4&&s.day===19
+const shuttle=s=>!s.ride?'自行抵達':full(s)?'候補 · 尚無座位':'山腳茶站 14:10 · 退房日 11:15 返回'
+const roomKey=(s,n)=>s.room+'-'+s.month+'-'+n
+const keys=s=>nights(s).map(n=>roomKey(s,n))
+const seats=s=>s.ride&&!full(s)?s.people:0
+const signed=s=>{const n=cost(s)-s.previous;return (n>0?'+':'')+money(n)}
+const items=s=>[...base.summary(s).slice(0,-1),['早餐時間',slots[s.slot]],['交通',shuttle(s)],['與上次價差',s.previous?signed(s):'首次預訂']]
+const row=s=>table(['房晚','房型','小計'],nights(s).map(n=>[pad(s.month)+' / '+pad(n),rooms[s.room][0],money(rooms[s.room][1])]),'逐晚價格')
+const prior=()=>stay?stay.plan?cost(stay.plan):+stay.nights*rooms[stay.room===rooms[1][0]?1:0][1]:0
+const refreshItinerary=place('trip','stay',()=>{
+  const r=stay?.plan
+  return `<div class="stack">${r?fields(items(r))+row(r)+fields([['已保留',keys(r).length+' 房晚'],['接駁座位',seats(r)+' 位']]):msg('試排連住','可排 2 月或 4 月的行程，每次至多四晚。')}
+    ${button('change',stay?'查看改期價差':'查看整月房況')}${links(records(),(r,i)=>'歷史 '+(i+1)+' · '+r.month+'/'+r.day+' · '+rooms[r.room][0])}</div>`
+},{change(){editPlan()}},{where:'#itinerary',after:true,label:'住宿資源與歷史'})
+function editPlan(){
+  if(stay?.plan)open({...stay.plan,previous:prior(),editing:true})
+  else{draft().selection=null;open({})}
+}
+const modify=()=>{
+  if(stay?.plan)$('#edit').href='#workbench'
+  else $('#edit').href='#booking'
+  refreshItinerary()
+}
+const vehicle=s=>s.ride&&full(s)&&!s.wait?['本日接駁已滿，保留房晚，可改自駕或單獨候補。','只候補接駁',{wait:true},'ride']:null
+Object.assign(p,{
+  initial:{...base.initial,slot:0,wait:false,previous:0},
+  ready(){
+    $('#edit').addEventListener('click',e=>{
+      if(stay?.plan){e.preventDefault();e.stopImmediatePropagation();editPlan()}
+    },true)
+    $('#action').addEventListener('click',modify)
+    $('#panel').addEventListener('close',modify)
+  },
+  visit(s,key){if(key==='#trip')modify()},
+  enter(s){
+    const selected=s.selection
+    if(!s.editing)base.enter(s)
+    if(selected!==s.selection){s.slot=$('#time').selectedIndex;s.wait=false}
+    s.editing=false;s.previous=prior()
+  },
+  change(s,k){base.change(s,k);if(['day','month','ride'].includes(k))s.wait=false},
+  draw:s=>base.draw(s)+panel('改期試算',row(s)+line([['舊預訂',s.previous?money(s.previous):'無'],['確認後價差',s.previous?signed(s):'—'],['14:10 接駁',full(s)?'額滿 · 可候補':'有座位']])),
+  summary:items,
+  review:s=>base.review(s)+seg(s,'slot',slots,'用餐時間')+(s.ride&&full(s)?tick(s,'wait','只候補接駁，確定住宿'):'')+row(s),
+  reviewIssue:vehicle,
+  save(r){
+    const summary=rooms[r.room][0]+' · '+pad(r.month)+' / '+pad(r.day)+' 至 '+checkout(r)+' · '+money(cost(r))
+    stay={plan:structuredClone(r),summary,details:summary+'\n'+r.people+' 位大人 · '+slots[r.slot]+' 早餐\n'+shuttle(r)}
+    itinerary();modify()
+  },
+  reopen(s){s.previous=prior()},
+  export:r=>({roomNights:keys(r),seats:seats(r),cost:cost(r),checkout:checkout(r),delta:cost(r)-r.previous}),
+  after:()=>jump('trip','我的行程與改期'),
+  reset(){if(stay?.plan){stay=null;itinerary();modify()}}
+})
+    })(); break
+    case "sunzip": (() => {
+const {drinks,price,tastes,delivery}=base
+const plans=[]
+const current=()=>plans.at(-1)
+const earliest=r=>r.locked?2:1
+const total=r=>price(r)+90
+const servings=r=>tastes.map((k,i)=>k+' '+drinks(r)[i]+' 瓶').join(' · ')
+const changeCase=place('checkout','box',()=>`<div class="stack">${msg('換成果汁俱樂部','選一箱改為定期配，確認後才會從購物袋扣除該箱。宅配每次 90 元。')}
+  ${[...bag.keys()].map(n=>button('convert:'+n,'轉入 '+n+' 罐裝一箱')).join('')||jump('home','先選一箱')}</div>`,{
+    convert(n){open({size:+n,fromBag:+n,bottle0:+n,bottle1:0,bottle2:0,previous:null})}
+  },{where:'#order-lines',after:true,label:'訂閱與單箱'})
+place('mixes','blend',()=>button('mix','用這杯調飲裝箱'),{mix(){
+  const bottles=[0,0,0];bottles[flavor]=size
+  open({favorite:flavor,size,bottle0:bottles[0],bottle1:bottles[1],bottle2:bottles[2],fromBag:0,previous:null})
+}},{where:'#ingredients',after:true})
+const rows=r=>r.shipments.map((v,i)=>`<article>${fields([['第 '+(i+1)+' 期',v.date],['內容',servings(v.recipe)],
+  ['狀態',v.skipped?'略過':!i?'已出貨':r.locked&&i===1?'已截止':'可調整'],['含運',money(v.skipped?0:total(v.recipe))]])}</article>`).join('')
+place('order','club',()=>{
+  const r=current()
+  return r?`<div class="stack">${msg('定期配 · 示範三期','同一份訂閱的修改只影響尚未截止的箱子。')}
+    ${rows(r)}${fields([['三期應付',money(sum(r.shipments.map(v=>v.skipped?0:total(v.recipe))))]])}
+    <div class="actions">${button('skip',(r.shipments[earliest(r)].skipped?'恢復':'跳過')+'第 '+(earliest(r)+1)+' 期')}
+    ${r.locked?'':button('lock','模擬第二期截止')}${button('revise','調整未截止的搭配')}</div>
+    ${links(records(),(v,i)=>'單據 '+(i+1)+' · '+v.size+' 瓶')}</div>`:jump('mixes','從口味開始訂閱')
+},{
+  skip(){const r=current(),v=r.shipments[earliest(r)];v.skipped=!v.skipped},
+  lock(){current().locked=true},
+  revise(){const r=current(),v=r.shipments[earliest(r)].recipe;open({...v,previous:plans.length-1,fromBag:0})}
+},{where:'#repeat',after:true,label:'定期配明細'})
+const canChange=s=>s.previous!==null&&s.previous===plans.length-1
+const terms=s=>canChange(s)?'自第 '+(earliest(current())+1)+' 期起變更':'建立三期配送'
+const absent=s=>s.fromBag&&!bag.has(s.fromBag)?['原購物袋已沒有這箱。','改為單獨建立',{fromBag:0}]:null
+Object.assign(p,{
+  initial:{...base.initial,fromBag:0,out:false,previous:null},
+  visit(s,key){if(key==='#order'&&!lastOrder.length&&plans.length)$('#receipt').textContent='尚無單次購買。下方可管理定期配送。'},
+  ready(){new MutationObserver(changeCase).observe($('#order-lines'),{childList:true})},
+  draw:s=>base.draw(s)+panel(terms(s),tick(s,'out','模擬香草漂浮暫停供應')+line([['口味',servings(s)],['來源',s.fromBag?'原購物袋 '+s.fromBag+' 罐':'果汁俱樂部']])),
+  issue(s){
+    if(s.fromBag&&s.fromBag!==s.size)return ['轉入箱型與購物袋不一致。','還原原箱',{size:s.fromBag},'size']
+    return absent(s)||base.issue(s)||(s.out&&s.bottle1>0?['香草漂浮停供。','只把缺貨瓶數換成橙光氣泡',{bottle0:s.bottle0+s.bottle1,bottle1:0}]:null)
+  },
+  summary:s=>[...base.summary(s),['配比',servings(s)],['生效',s.effect||terms(s)]],
+  review:s=>canChange(s)?line([['配送日期不變',delivery(s).join('、')],['生效',terms(s)]]):base.review(s),
+  reviewIssue:absent,
+  save(r,s){
+    r.effect=terms(s)
+    const recipe={...r,previous:null,fromBag:0,effect:null}
+    if(canChange(r)){
+      const entry=current()
+      for(const v of entry.shipments.slice(earliest(entry)))v.recipe={...recipe}
+    }else plans.push({locked:false,shipments:delivery(r).map(date=>({date,recipe,skipped:false}))})
+    if(r.fromBag){
+      const n=bag.get(r.fromBag)-1
+      if(n)bag.set(r.fromBag,n);else bag.delete(r.fromBag)
+      renderBag()
+    }
+    s.fromBag=0;s.previous=null
+  },
+  reopen(s){s.previous=null;s.fromBag=0;s.effect=null},
+  export:s=>({...base.export(s),dates:delivery(s),terms:s.effect,unitPrice:total(s)}),
+  after:()=>jump('order','核對出貨與跳期'),
+  reset(){plans.length=0;if(!lastOrder.length)$('#receipt').textContent='還沒有訂單。來挑一箱甜橙吧。'}
+})
+    })(); break
+    case "night-wave": (() => {
+const {timeline,setLength,timecode,fadeLimit}=base
+const order=a=>a.map(i=>tracks[i].title).join(' → ')
+function pauseOriginal(){sequencing=false;stop();display()}
+const sequence=s=>[...s.queue.map((i,k)=>[pad(k+1),tracks[i].title+' · '+s['length'+i]+' 秒']),
+  ['交疊',s.fade+' 秒 × 2'],['編輯總長',timecode(setLength(s))]]
+const queueNow=place('queue','mix',()=>{
+  const orderNow=[...new Set([...queue,...likes,...draft().queue])]
+  return `<div class="stack">${msg('編一張三曲 EP','依現有佇列、收藏與剩餘曲目排序。這裡仍可依序播放原曲。')}
+    ${fields([['將使用',order(orderNow)],['我的收藏',order([...likes])||'尚未收藏']])}${button('mix','帶入轉場編輯')}
+    ${records().map((r,i)=>`<article><h3>${esc(r.name)}</h3>${fields(sequence(r))}
+      <div class="actions">${button('load:'+i,'還原混音')}${button('native:'+i,'依此曲序排入原曲')}${button('record:'+i,'匯出')}</div></article>`).join('')}</div>`
+},{
+  mix(){pauseOriginal();open({queue:[...new Set([...queue,...likes,...draft().queue])],listen:0})},
+  load(i){pauseOriginal();open(records()[i])},
+  native(i){pauseOriginal();queue.splice(0,queue.length,...records()[i].queue);drawQueue()}
+},{where:'#left',after:true,label:'EP 排列'})
+place('studio','diary',()=>links(records(),r=>r.name+' · '+order(r.queue))+'<p>'+jump('queue','依收藏順序排歌')+'</p>')
+Object.assign(p,{
+  ready(){new MutationObserver(queueNow).observe($('#playlist'),{childList:true})},
+  enter(){if(location.hash.startsWith('#workbench'))pauseOriginal()},
+  draw:s=>base.draw(s)+panel('轉場試播範圍',live(line([['起迄',order(s.queue.slice(s.listen,s.listen+2))],
+    ['本次上限',fadeLimit(s)+' 秒'],['自第',s.fade>fadeLimit(s)?'請先縮短交疊':timecode(timeline(s)[s.listen+1].start)+' 開始交接']]))),
+  export:s=>({...base.export(s),overlap:s.fade,duration:setLength(s),title:s.name,preview:s.listen}),
+  after:()=>jump('queue','回到佇列及混音')
+})
+    })(); break
+    case "kite": (() => {
+const {workshops}=base
+const reservations=new Map()
+const key=i=>[0,3,4][i]
+const remaining=(i,s)=>workshops[i][1]-sum([...reservations].filter(([n,r])=>n!==s.replace&&r.slot===i).map(([n,r])=>r.qty))
+const spot=s=>s.rain?0:events[key(s.slot)][2]
+const locationName=s=>spots[spot(s)].textContent
+const flight=s=>s.rain?'手作棚 · 室內展示':['11:00 · 主草地','14:15 · 主草地','16:00 · 主草地'][s.slot]
+const totals=s=>[...base.summary(s),['取件',locationName(s)],['材料',s.qty+' 包'],['天候',s.rain?'雨備 · 室內展示':'晴天 · 可放飛'],['活動',flight(s)]]
+const conflict=i=>[...marked].some(k=>k!==key(i)&&events[k][3]<events[key(i)][4]&&events[k][4]>events[key(i)][3])
+const eligible=(i,s)=>remaining(i,s)>=s.qty&&!conflict(i)
+const showVenue=place('map','venue',()=>{
+  const index=spots.findIndex(b=>b.getAttribute('aria-pressed')==='true')
+  const here=[...reservations].filter(([n,r])=>spot(r)===index||(!r.rain&&index===1))
+  return here.map(([n,r])=>fields(totals(r))+button('record:'+n,'打開圖樣')).join('')||jump('schedule','查看我的材料袋')
+},{},{where:'#guide',after:true})
+place('program','design',()=>`<div class="actions">${workshops.map(([name],i)=>button('design:'+i,name+' · '+remaining(i,{})+' 包')).join('')}</div>`,{
+  design(i){open({slot:+i,replace:null})}
+},{where:'#agenda',after:true,label:'挑選手作場次'})
+place('schedule','packages',()=>`<div class="stack">${[...reservations].map(([n,r])=>`<article>${fields(totals(r))}
+  ${fields([['可再預約',remaining(r.slot,{})+' 包']])}<div class="row">${button('map:'+n,'領料位置')}${button('update:'+n,'變更場次')}${button('remove:'+n,'退還材料')}</div></article>`).join('')||jump('program','選擇手作工坊')}</div>`,{
+    map(i){locate(spot(reservations.get(+i)));location.hash='map'},
+    update(i){open({...reservations.get(+i),replace:+i})},
+    remove(i){reservations.delete(+i)}
+  },{where:'#mine',after:true,label:'材料袋'})
+Object.assign(p,{
+  initial:{...base.initial,replace:null,rain:false},
+  ready(){
+    for(const b of spots)b.addEventListener('click',showVenue)
+    buttons.forEach((b,i)=>b.addEventListener('click',e=>{
+      const overlaps=[...reservations.values()].some(r=>{
+        const n=key(r.slot)
+        return n!==i&&events[n][3]<events[i][4]&&events[n][4]>events[i][3]
+      })
+      if(!marked.has(i)&&overlaps){e.stopImmediatePropagation();$('#msg').textContent='時間與手作預約重疊，已保留場次。'}
+    },true))
+  },
+  draw(s){
+    const form=base.draw(s,i=>remaining(i,s))
+    return form+panel('領料與活動',tick(s,'rain','切換成雨備場')+line([['領取',locationName(s)],['安排',flight(s)]]))
+  },
+  issue(s){
+    if(eligible(s.slot,s))return
+    const slot=workshops.findIndex((_,i)=>eligible(i,s))
+    return [conflict(s.slot)?'此時段與已選活動衝突。':'這場的材料包不足。',slot<0?'調整人數或行程':'改選 '+workshops[slot][0],slot<0?null:{slot},'slot']
+  },
+  summary:totals,
+  save(r,s){
+    if(r.replace!=null)reservations.delete(r.replace)
+    const i=records().length
+    reservations.set(i,structuredClone(r));s.replace=i
+  },
+  reopen(s){s.replace=ctx.current()},
+  after:()=>jump('schedule','我的行程與領料'),
+  reset(){reservations.clear()}
+})
+    })(); break
+    case "parade": (() => {
+const {sights}=base
+const order=a=>a.map(i=>sights[i]).join(' → ')
+const walk=s=>s.stops.map((i,k)=>[sights[i],visits.has(i)?'已蓋章':s.rest===i?'本日休息':clock(s.arrive+35*k)+' · 逛 25 分鐘'])
+const simulated=i=>{
+  if(!visits.has(i))visits.add(i)
+  album()
+  if(visits.has(active))$('#msg').textContent='已收下「'+sights[active]+'」紀念章。'
+  $('#mark').disabled=visits.has(active)
+}
+const itinerary=s=>{
+  const old=[...visits]
+  const todo=s.stops.filter(i=>!visits.has(i)&&i!==s.rest)
+  const alternate=[0,1,2].find(i=>!visits.has(i)&&i!==s.rest&&!todo.includes(i))
+  if(alternate!==undefined)todo.push(alternate)
+  const stops=[...old,...todo]
+  return {stops,stamp:stops.includes(s.stamp)?s.stamp:stops.at(-1)}
+}
+const collected=place('book','mail',()=>`<div class="stack">${fields([['到訪順序',order([...visits])||'還沒有郵戳']])}
+  ${button('card','用已取得郵戳排版')}${links(records(),r=>r.hello+' · '+sights[r.stamp])}</div>`,{
+  card(){if(visits.size)open({stops:[...visits],stamp:[...visits].at(-1)});else location.hash='spots'}
+},{where:'#progress',after:true,label:'明信片與紀念冊'})
+Object.assign(p,{
+  initial:{...base.initial,arrive:810,rest:-1},
+  ready(){$('#mark').addEventListener('click',()=>{
+    draft().stops=[...new Set([...visits,...draft().stops])]
+    collected()
+  })},
+  draw(s){
+    return base.draw(s)+panel('模擬港口散步',select(s,'arrive','抵達時間',[810,900,975].map(n=>[n,clock(n)]))+
+      select(s,'rest','臨時休息',[[-1,'全數開放'],...sights.map((v,i)=>[i,v])])+line(walk(s))+
+      '<div class="row">'+action('walk','模擬到訪下一站')+pill(visits.size+' 枚已收集')+'</div>')
+  },
+  change(s,k){if(k==='visit'&&!visits.has(s.visit))base.change(s,k)},
+  click(s,k){
+    if(k!=='walk')return
+    const i=s.stops.find(v=>!visits.has(v))
+    if(i===undefined)return '已走完這條路線'
+    if(i===s.rest)return '這站休息中，請調整路線'
+    simulated(i)
+  },
+  issue(s){
+    if(!visits.has(s.rest)&&s.stops.includes(s.rest))return ['路線中有休息的景點。','保留已蓋章地點並改道',itinerary(s)]
+    if(!s.stops.includes(s.stamp)&&s.rest===s.stamp)return ['選取的郵戳是休息站。','換到可到訪站',itinerary(s)]
+    if(!s.stops.includes(s.stamp)||s.stops.some(i=>!visits.has(i))){
+      return ['尚未到訪所有選定景點，郵戳只能使用實際取得的圖樣。','模擬依序走訪並取得郵戳',v=>{
+        if(!v.stops.includes(v.stamp))v.stops.push(v.stamp)
+        v.stops.forEach(simulated)
+      }]
+    }
+  },
+  reviewIssue:s=>p.issue(s),
+  save(r){r.collected=[...visits]},
+  summary:s=>[...base.summary(s),['抵達',clock(s.arrive)]],
+  export:s=>({route:s.stops.map(i=>sights[i]),postmark:sights[s.stamp],earned:s.collected.map(i=>sights[i]),message:s.hello}),
+  after:()=>jump('book','回集章本看郵戳')
+})
+    })(); break
+    case "soundcheck": (() => {
+const {bands,acts}=base
+const start=(s,i)=>bands[i][2]+(s.delay&&i===2?20:0)
+const end=(s,i)=>start(s,i)+bands[i][3]
+const rows=s=>acts(s).map((i,n,list)=>{
+  const previous=list[n-1]
+  const walk=n&&bands[previous][1]!==bands[i][1]?s.walk:0
+  return {id:i,name:bands[i][0],stage:bands[i][1]?'B':'A',time:clock(start(s,i))+' — '+clock(end(s,i)),walk,
+    spare:n?start(s,i)-end(s,previous)-walk:null}
+})
+const conflict=s=>rows(s).find(r=>r.spare!==null&&r.spare<0)
+const list=s=>table(['演出','舞台','演出時間','步行','餘裕'],rows(s).map(r=>[r.name,r.stage,r.time,r.walk+' 分',r.spare===null?'—':r.spare+' 分']),'雙舞台換場')
+const summary=s=>[...base.summary(s).slice(0,-1),['集合',clock(start(s,acts(s)[0])-[10,20,30][s.buffer])],['場次','Side B · 雙舞台特別場']]
+place('playlist','special',()=>`<div class="stack">${msg('Side B　／　雙舞台特別場','上方是南倉的追蹤名單。匯入樂團後請另查特別場的演出時刻和入口。')}
+  ${button('follow','用追蹤樂團排特別場')}
+  ${records().map((r,i)=>`<article>${fields(summary(r))}${list(r)}${button('record:'+i,'入場資訊')}</article>`).join('')}</div>`,{
+  follow(){open(Object.fromEntries(bands.map((b,i)=>['show'+i,chosen.has(i)])))}
+},{where:'#order + a',after:true,label:'雙舞台時間表'})
+Object.assign(p,{
+  initial:{...base.initial,delay:false},
+  draw:s=>base.draw(s)+panel('演出異動',tick(s,'delay','五分糖延後 20 分鐘')+live(list(s)+
+    '<p>A 由大廳入場，B 走西側樓梯。餘裕已扣除換場步行。</p>')),
+  issue(s){
+    if(!s.delay||!acts(s).length)return base.issue(s)
+    const r=conflict(s)
+    if(r)return ['延後開場，換舞台來不及，還差 '+(-r.spare)+' 分。','取消 '+r.name+'，保留其他演出',{['show'+r.id]:false}]
+  },
+  proof:list,summary,
+  review:s=>base.review(s)+'<p>A · 大廳入口　／　B · 西側樓梯。此順場表無票券效力。</p>',
+  export:s=>({shows:rows(s).map(({name,...r})=>({artist:name,...r})),event:'Side B'}),
+  after:()=>jump('playlist','追蹤與特別場入場')
+})
+    })(); break
+    case "sprout": (() => {
+const {suitable,swap}=base
+const full=new Set(),claimed=new Map()
+const openSlot=i=>!full.has(i)&&!claimed.has(i)
+const batch=r=>'B–0'+(r.seed+1)+' / 0418-'+(r.pick?'PM':'AM')
+const info=s=>[...base.summary(s),['批次',batch(s)]]
+const collection=place('slip','garden',()=>{
+  return `<div class="stack">${msg('交換桌　／　領取紀錄','上面是交換清單。每個品種只可領取一次，確認領取後才能記錄發芽日。')}
+    ${records().map((r,i)=>{
+      const entry=claimed.get(r.seed)
+      return `<article>${fields(info(r))}${!entry&&openSlot(r.seed)?button('collect:'+i,'領取一份'):
+        entry?.id===i?`<p>已領取 · 剩 0 份</p><label>發芽日<input type="date" data-key="seed${r.seed}" min="2027-04-18" max="2027-12-31" value="${entry.date}"></label>
+        <p>${entry.date?'已記下 '+entry.date:'還沒發芽'}</p>`:'<p>此品種已領或額滿</p>'}${button('record:'+i,'配對卡')}</article>`
+    }).join('')||jump('pouch','回紙袋挑一包')}</div>`
+},{
+  collect(i){
+    const r=records()[i]
+    if(!openSlot(r.seed))return
+    claimed.set(r.seed,{id:+i,date:''});bag.delete(r.seed);update()
+  },
+  change(k,el){if(!el.reportValidity())return;claimed.get(+k.slice(4)).date=el.value;return true}
+},{where:'#receipt',after:true,label:'種苗交換桌'})
+const bagNow=place('pouch','pot',()=>`<div class="actions">${[...bag].map(i=>button('match:'+i,'配對 '+seeds[i][0])).join('')||jump('flora','逛圖譜')}${jump('slip','查領取紀錄')}</div>`,{
+  match(i){open({seed:+i})}
+},{where:'#bagList',after:true,label:'配對攤位'})
+Object.assign(p,{
+  ready(){new MutationObserver(bagNow).observe($('#bagList'),{childList:true})},
+  draw:s=>base.draw(s)+panel('攤位名額',line(seeds.map(([name],i)=>[name,claimed.has(i)?'已領取':full.has(i)?'額滿':'剩 1 份']))+
+    action('reserved',full.has(s.seed)?'模擬釋出':'模擬本攤額滿')),
+  click(s,k){if(k==='reserved'&&!claimed.has(s.seed)){if(full.has(s.seed))full.delete(s.seed);else full.add(s.seed)}},
+  issue(s){
+    if(suitable(s,s.seed)&&openSlot(s.seed))return base.issue(s)
+    const next=seeds.findIndex((_,i)=>openSlot(i)&&suitable(s,i)&&swap({...s,seed:i})[5]===s.give)
+    return [(!openSlot(s.seed)?'此品種已領或額滿。':'光線或空間不符。')+(next<0?'目前沒有相同交換條件的攤位。':''),
+      next<0?'自己調整條件':'改配 '+seeds[next][0],next<0?null:{seed:next},'seed']
+  },
+  summary:info,
+  export:s=>({plant:swap(s)[0],batch:batch(s),owner:swap(s)[4]}),
+  after:()=>jump('slip','確認領取與照護'),
+  reset(){full.clear();claimed.clear();collection()}
+})
+    })(); break
+    case "moonmail": (() => {
+const {envelope}=base
+const mail=new Map()
+const codes=()=>[...selected,key()]
+const serial=i=>'M'+pad(i+1)
+const display=s=>[...base.summary(s),['圖樣',serial(s.pattern)+' · '+name(s.pattern)]]
+const art=s=>{
+  const shape=stamp(s.pattern)
+  shape.setAttribute('x','17');shape.setAttribute('y','4')
+  shape.setAttribute('width','62');shape.setAttribute('height','78')
+  return new XMLSerializer().serializeToString(shape)
+}
+place('album','posted',()=>`<div class="stack">${msg('星際郵袋','點開圖案選擇星區。信封寄出後會保留原本圖樣。')}
+  ${records().map((r,i)=>`<article>${fields(display(r))}<div class="row">${mail.has(i)?'已投遞 · '+mail.get(i):button('send:'+i,'模擬投遞')}${button('record:'+i,'打開信封')}</div></article>`).join('')||jump('draw','先畫一張郵票')}
+  ${fields([['已寄出',mail.size+' 封']])}</div>`,{
+    send(i){if(!mail.has(+i))mail.set(+i,'LUNA-'+pad(+i+1))}
+  },{where:'#book',before:true,label:'已寄與未寄'})
+place('preview','stick',()=>button('use','用這枚郵票寄信'),{use(){open({pattern:key()})}},{where:'#chosen',after:true})
+Object.assign(p,{
+  initial:{...base.initial,pattern:0},
+  ready(){
+    for(const b of [...motifs,...colors])b.addEventListener('click',()=>{draft().pattern=key()})
+  },
+  draw:s=>base.draw(s)+panel('票冊圖樣',seg(s,'pattern',[...new Set([...codes(),s.pattern])].map(i=>[i,name(i)]),'貼用圖樣')+
+    '<p>面額分開計算。票面代碼只代表插畫編號。</p>'),
+  art,
+  summary:display,
+  proof:s=>live(envelope(s)),
+  after:()=>jump('album','回票冊模擬投遞'),
+  reset(){mail.clear()}
+})
+    })(); break
+    case "exhibition": (() => {
+const {museum,showsAt}=base
+let ticket=null,issueNo=0
+const duration=s=>museum(s).at(-1)?.leave-s.start||0
+const attached=s=>s.pass?.serial===ticket?.serial&&!!ticket
+const label=r=>'T'+pad(r.serial)+' · '+r.date+' · '+r.type
+const admission=s=>s.pass?label(s.pass):'自由試排 · 另需預約'
+const summary=s=>[...base.summary(s),['停留含移動',duration(s)+' 分鐘'],['票面',admission(s)]]
+const readyTour=place('ticket','tour',()=>`<div class="stack">${msg('導覽與票券','依參觀清單排路線。已預約的場次可使用 60 分鐘，會保留跨樓層移動。')}
+  ${button('tour',ticket?'依票面排導覽':'從作品試排')}
+  ${records().map((r,i)=>`<article>${fields(summary(r))}${fields(museum(r).map(v=>[v.name+' · '+v.room,clock(v.enter)+' – '+clock(v.leave)]))}
+    ${r.pass&&!attached(r)?'<p>舊票行程</p>':''}${button('record:'+i,'重開導覽')}</article>`).join('')}</div>`,{
+    tour(){
+      open({pass:ticket?{...ticket}:null,tour:selected.size?[...selected].sort():[active],start:ticket?.start||900})
+    }
+  },{where:'#saved',after:true,label:'導覽行程'})
+Object.assign(p,{
+  initial:{...base.initial,pass:null,closed:-1},
+  ready(){
+    $('#confirm').addEventListener('click',()=>{
+      const date=$('input[name=date]:checked').value
+      ticket={date,start:Number(date.slice(-5,-3))*60,type:$('input[name=type]:checked').value,serial:++issueNo}
+      readyTour()
+    })
+  },
+  draw:s=>base.draw(s)+panel('展廳狀態',select(s,'closed','臨時閉廳',[[-1,'全部開放'],...showsAt.map(([n],i)=>[i,n])])+
+    live(line([['票面',admission(s)],['預計總長',duration(s)+' 分鐘']]))),
+  issue(s){
+    if(!s.tour.length||s.tour.includes(s.closed)){
+      const tour=s.tour.filter(i=>i!==s.closed)
+      if(!tour.length)tour.push([0,1,2].find(i=>i!==s.closed))
+      return [s.tour.length?'路線包含暫閉的展廳。':'目前沒有選取作品。','改走開放展廳',{tour}]
+    }
+    if(s.pass){
+      if(!attached(s))return ['票券已更新。','套用新票',{pass:ticket,start:ticket.start}]
+      if(s.start!==ticket.start)return ['入場時間與票券不同。','回到票面時刻',{start:ticket.start},'start']
+      if(duration(s)>60)return ['本場可停留 60 分鐘。','每件至多 15 分',v=>v.tour.forEach(i=>v['mins'+i]=Math.min(v['mins'+i],15))]
+    }
+    return base.issue(s)
+  },
+  summary,review:s=>base.review(s)+line([['票券',admission(s)]]),
+  export:s=>({...base.export(s),pass:s.pass,totalMinutes:duration(s)}),
+  after:()=>jump('ticket','回我的票券')
+})
+    })(); break
+    case "folio": (() => {
+const {papers,mounts,prints,units}=base
+const edition=s=>'No. '+pad(s.copy)+' / 20'
+const summary=s=>[...base.summary(s),['裝裱版次',edition(s)]]
+const label=s=>summary(s).map(v=>v.join(' ')).join(' · ')
+const diff=s=>papers[s.paper].map((n,i)=>Math.max(0,n+s.margin*2-mounts[s.mount][i]))
+let cited=null
+function use(i){
+  const r=records()[i]
+  cited=i
+  art.selectedIndex=r.print;update()
+  $('#type').selectedIndex=2
+  $('#reference').textContent=label(r)
+  resetPreview()
+  location.hash='brief'
+}
+place('edition','frame',()=>`<div class="stack">${msg('裝裱限定版','取用這幅作品另選畫芯與外框。上方定價只適用無框微噴版。')}
+  ${button('frame','選版次和畫框')}${records().map((r,i)=>button('use:'+i,'委託 '+prints[r.print][0]+' · '+edition(r))).join('')}</div>`,{
+    frame(){open({print:art.selectedIndex})},use
+  },{where:'#choose',after:true,label:'裝裱版次'})
+const citation=place('brief','source',()=>cited===null?jump('edition','查看裝裱版次'):
+  fields(summary(records()[cited]))+button('record:'+cited,'下載裝裱圖'),{},{where:'#reference',after:true,label:'作品摘要'})
+Object.assign(p,{
+  initial:{...base.initial,copy:1},
+  ready(){
+    const clear=()=>{cited=null;citation()}
+    $('#choose').addEventListener('click',clear);$('#type').addEventListener('change',clear)
+  },
+  draw:s=>base.draw(s)+panel('裝裱限定版',num(s,'copy','版次',1,20,' / 20')+
+    live(line([['版號',edition(s)],['最小框面',units(papers[s.paper].map(n=>n+s.margin*2))],['寬高各缺',units(diff(s))]]))),
+  issue(s){
+    const error=base.issue(s)
+    if(error){const [w,h]=diff(s);error[0]+=' 寬少 '+w+' cm，高少 '+h+' cm。'}
+    return error
+  },
+  summary,
+  file(s){
+    const f=base.file(s)
+    f.body=f.body.replace(/<svg [^>]+>/,start=>start+'<title>'+esc(label(s))+'</title>')
+    return f
+  },
+  after:()=>jump('edition','選擇裝裱版次帶入委託'),
+  reset(){if(cited!==null){cited=null;$('#reference').textContent='';resetPreview()}}
+})
+    })(); break
+    case "studio": (() => {
+const {blossoms,stemPrice,secondary,leaves}=base
+const serviceFee=320
+const total=s=>(stemPrice(s)+serviceFee)*s.tables
+const shopping=s=>[[blossoms[s.main][0],s.stems,blossoms[s.main][2]],[secondary[s.filler],s.side,35],[leaves[s.leaf],s.greens,25]]
+const budget=s=>[ ['桌數',s.tables+' 桌'],['花材單桌',money(stemPrice(s))],['全場花材',money(stemPrice(s)*s.tables)],
+  ['佈置服務',money(serviceFee*s.tables)],['全案估價',money(total(s))],['預算差額',money(s.limit-total(s))]]
+const shoppingList=s=>table(['花材','單桌','合計','小計'],shopping(s).map(([n,q,c])=>[n,q+' 枝',q*s.tables+' 枝',money(q*s.tables*c)]),'採買量')
+const suggestion=s=>blossoms.findIndex(v=>v[1]>=s.stems)
+const shown=s=>s.stems<=blossoms[s.main][1]?'所選花材可供應':blossoms[suggestion(s)][0]+' · 全案 '+money(total({...s,main:suggestion(s)})-total(s))
+place('estimate','botanical',()=>`<div class="stack">${msg('客製餐桌配花','上方為套裝參考價。下方另計花材和佈置服務，可保留原場地筆記。')}
+  ${button('build','選桌花與總預算')}${records().map((r,i)=>`<article>${fields([['風格來源',gallery[r.scene][2]],...budget(r)])}${shoppingList(r)}
+  <div class="row">${button('record:'+i,'配花明細')}${button('carry:'+i,'用此估價洽詢')}</div></article>`).join('')}</div>`,{
+  build(){
+    const tables=service.selectedIndex===1?+$('#amount').value:1
+    open({scene:current,tables,limit:tables*3600})
+  },
+  carry(i){
+    const r=records()[i]
+    service.selectedIndex=1;$('#amount').value=String(r.tables);quote()
+    kind.selectedIndex=1;clearFeedback()
+    $('#quote-note').textContent=[gallery[r.scene][2],r.tables+' 桌',blossoms[r.main][0]+' × '+r.stems*r.tables,money(total(r))].join(' · ')
+    location.hash='contact'
+  }
+},{where:'#carry',after:true,label:'花材與佈置'})
+Object.assign(p,{
+  initial:{...base.initial,tables:1,limit:3600,scene:0},
+  draw:s=>base.draw(s)+panel('依空間試算',line([['參考花作',gallery[s.scene][2]]])+num(s,'tables','桌數',1,6,' 桌')+
+    num(s,'limit','全案預算',0,100000,' 元')+live(shoppingList(s)+line([...budget(s),['庫存與替代',shown(s)]]))+
+    '<p>主花額度按桌分配，每桌服務費 320 元。替代品需確認才會採用。</p>'),
+  issue(s){
+    const e=base.issue(s)
+    if(e){e[0]+=' '+shown(s);return e}
+    if(total(s)>s.limit)return ['估價超出預算 '+money(total(s)-s.limit)+'。','接受新預算 '+money(total(s)),{limit:total(s)},'limit']
+  },
+  summary:s=>[...base.summary(s),...budget(s)],
+  review:s=>base.review(s)+shoppingList(s),
+  export:s=>({tables:s.tables,scene:gallery[s.scene][2],shopping:shopping(s).map(([name,n,price])=>({name,units:n*s.tables,price})),service:s.tables*serviceFee,total:total(s)}),
+  after:()=>jump('estimate','回估價單檢查與洽詢')
+})
+    })(); break
+    case "market-cart": (() => {
+const {pottery,cartons,pieces,boxFits,packing,totalBy}=base
+let bound=null,completed=null
+const exchanged=new Map()
+const signature=()=>products.map(q=>q.count).join('-')
+const same=r=>r&&pieces(r).join('-')===signature()
+const splitRows=s=>pieces(s).map((n,i)=>clamp(s['split'+i],0,n))
+function boxes(s){
+  const more=splitRows(s)
+  const make=(box,a)=>({box,n0:a[0],n1:a[1],n2:a[2]})
+  const a=make(s.box,pieces(s).map((n,i)=>n-more[i]))
+  return sum(more)?[a,make(s.second,more)]:[a]
+}
+const shipCost=s=>boxes(s).length*s.ship*120
+const amount=s=>totalBy(s,3)+shipCost(s)
+const packageList=s=>boxes(s).map((q,i)=>`<section><h3>${i+1} · ${cartons[q.box][0]}</h3>
+  ${packing(q)}${line(pottery.map((v,j)=>[v[0],pieces(q)[j]+' 件']))}</section>`).join('')
+const summary=s=>[...base.summary(s).slice(0,4),['箱數',boxes(s).length+' 箱'],['運費',money(shipCost(s))],['含運總計',money(amount(s))]]
+const orderInfo=place('basket','gifts',()=>{
+  const draftOrder=phase===2?completed:same(bound)?bound:null
+  const active=draftOrder?{...draftOrder,ship:Number(picker.value!=='0')}:null
+  return `<div class="stack">${msg('分箱與換貨','每個有效禮盒運費 120 元，自取免運。購物袋調整數量後請重新核對分箱。')}
+    ${!phase&&signature()!=='0-0-0'?button('pack','將購物袋排入禮盒'):''}
+    ${active?fields(summary(active))+packageList(active):''}
+    ${phase===2&&active?products.map((q,i)=>!q.count?'':`<article>${fields([[q.name,'已換 '+(exchanged.get(i)||0)+' / '+q.count]])}
+      ${(exchanged.get(i)||0)<q.count?button('return:'+i,'同款換貨一件'):'已達原數量'}</article>`).join(''):''}
+    ${links(records(),(r,i)=>'裝箱單 '+(i+1)+' · '+money(amount(r)))}</div>`
+},{
+  pack(){
+    if(phase)return
+    const [n0,n1,n2]=products.map(q=>q.count)
+    const values={n0,n1,n2,ship:Number(picker.value!=='0'),signature:signature()}
+    if(!same(bound))Object.assign(values,{split0:0,split1:0,split2:0})
+    open({...(same(bound)?bound:{}),...values})
+  },
+  return(i){
+    const n=exchanged.get(+i)||0
+    if(completed&&phase===2&&n<products[i].count)exchanged.set(+i,n+1)
+  }
+},{where:'#back',after:true,label:'禮盒試裝'})
+function bill(){
+  if(!same(bound))bound=null
+  if(phase===2&&bound&&!completed)completed=structuredClone(bound)
+  if(phase!==2){completed=null;exchanged.clear()}
+  if(bound){
+    const r={...bound,ship:Number(picker.value!=='0')}
+    $('#fee').textContent=money(shipCost(r))
+    $('#total').textContent=money(amount(r))
+    if(phase)$('#review').textContent=picker.selectedOptions[0].text+' · '+sum(pieces(r))+' 件 · '+boxes(r).length+' 箱 · '+money(amount(r))
+  }
+  orderInfo()
+}
+Object.assign(p,{
+  initial:{...base.initial,signature:null,second:0,split0:0,split1:0,split2:0},
+  ready(){new MutationObserver(bill).observe($('#units'),{childList:true})},
+  visit(s,k){if(k==='#basket')bill()},
+  draw:s=>base.draw(s,packageList)+panel('將指定品項移入第二箱',
+    seg(s,'second',cartons.map(v=>v[0]),'第二箱型')+pottery.map(([n,,,,,max],i)=>range(s,'split'+i,n,0,max,' 件')).join('')+
+    live(line([['第二箱實裝',sum(splitRows(s))+' 件'],['試算運費',money(shipCost(s))]]))),
+  change(s,k){if(/^n\d$/.test(k)){const key='split'+k[1];s[key]=Math.min(s[key],s[k])}},
+  issue(s){
+    if(!sum(pieces(s)))return base.issue(s)
+    const more=splitRows(s)
+    if(more.some((n,i)=>s['split'+i]!==n))return ['移入數量超過購物袋。','按現有數量分箱',{split0:more[0],split1:more[1],split2:more[2]}]
+    const list=boxes(s)
+    if(!sum(pieces(list[0])))return ['第一箱不能是空的。','整批改裝第一箱',{box:s.second,split0:0,split1:0,split2:0}]
+    const idx=list.findIndex(v=>!boxFits(v,v.box))
+    if(idx>=0){
+      const box=cartons.findIndex((v,i)=>boxFits(list[idx],i))
+      return ['第 '+(idx+1)+' 箱超過格數或重量。','換成'+cartons[box][0],{[idx?'second':'box']:box}]
+    }
+    if(s.signature&&(phase||s.signature!==signature()))return ['原購物袋已變更。','改存獨立草圖',{signature:null}]
+    if(s.signature&&!same(s))return ['件數與購物袋不同。','還原購物袋件數',v=>products.forEach((q,i)=>{v['n'+i]=q.count})]
+  },
+  proof:packageList,summary,
+  review:s=>seg(s,'ship',['自取','宅配每箱 +120'],'取貨方式')+line([['範圍',s.signature?'套用至購物袋':'獨立裝箱草圖']]),
+  save(r){if(r.signature&&same(r)&&!phase){bound=structuredClone(r);picker.value=r.ship?'120':'0';render();bill()}},
+  export:s=>({...base.export(s),packages:boxes(s).map(q=>({carton:cartons[q.box][0],pieces:pieces(q),weight:totalBy(q,2)})),shipping:shipCost(s),cost:amount(s)}),
+  after:()=>jump('basket','回購物袋核對費用'),
+  reset(){if(!phase){bound=null;completed=null;exchanged.clear();render()}}
+})
+    })(); break
   }
   if(views.length){
     const {ready,visit}=p
@@ -6604,6 +7434,7 @@ Object.assign(p,{
       <text x="${x}" y="214" text-anchor="middle">${pad(i+6)}</text>`).join('')}`)
   }
   registry.brine={
+    matchesTide,tideDays,lessons,oceanTime,tides,
     custom:true,icon:'sun',kicker:'BRINE　/　SURF SCHOOL',steps:['選浪','課前通知','我的課表'],cta:'預覽課表',commit:'留下課表',
     initial:{day:0,slot:3,course:0,rental:true},
     draw(s){
@@ -6629,7 +7460,7 @@ Object.assign(p,{
   const scenes=[['湖岸',45],['星野',90],['銀白',30]]
   const seconds=s=>s.count*s.expose+(s.count-1)*s.gap
   const timecode=n=>pad(Math.floor(n/60))+':'+pad(n%60)
-  const capacity=s=>scenes[s.scene][1]*60
+  const capacity=s=>scenes[s.scene][1]*60*(s.condition===2?0:s.condition===1?.5:1)
   const stars=s=>{
     const arc=Math.min(340,seconds(s)/240),angle=arc*Math.PI/180
     return svg(360,260,'示意星軌旋轉 '+round(arc,2)+' 度',
@@ -6639,15 +7470,16 @@ Object.assign(p,{
         return `<path transform="translate(180 126) rotate(${a})" opacity="${.3+i%7/10}" stroke-width="${i%7===0?2:1}" stroke-linecap="round" d="M${r} 0 A${r} ${r} 0 ${arc>180?1:0} 1 ${r*Math.cos(angle)} ${r*Math.sin(angle)}"/>`
       }).join('')}</g>`,'star-field')
   }
-  const shutter=s=>facts(['拍攝長度',timecode(seconds(s)),'分 : 秒',seconds(s)>capacity(s)?'bad':''],['觀測窗口',scenes[s.scene][1]+' 分'],['疊合角度',round(seconds(s)/240,2)+'°'])
+  const shutter=s=>facts(['拍攝長度',timecode(seconds(s)),'分 : 秒',seconds(s)>capacity(s)?'bad':''],['觀測窗口',capacity(s)/60+' 分'],['疊合角度',round(seconds(s)/240,2)+'°'])
   registry.aurora={
+    scenes,capacity,seconds,timecode,
     custom:true,dark:true,icon:'moon',kicker:'NÓTT　/　STAR TRAILS',steps:['曝光計算','拍攝序列','觀測日誌'],cta:'檢查序列',commit:'保存拍攝表',
     initial:{scene:0,expose:12,gap:2,count:140,first:0},
     draw(s){
       return `<div class="polar"><figure>${cover('aurora','紫綠極光映照雪山與湖畔木屋')}
         ${live(stars(s),'star-box')}<figcaption>星軌疊合示意　／　每小時約 15°</figcaption></figure>
         <section class="stack">${feature('NÓTT　／　WINTER 26','把星光，留久一些。')}
-        ${seg(s,'scene',scenes.map(a=>a[0]),'觀測地點')}${live(shutter(s)+meter(seconds(s)/capacity(s)*100,seconds(s)>capacity(s)?'bad':'chart'),'stack tight')}
+        ${seg(s,'scene',scenes.map(a=>a[0]),'觀測地點')}${live(shutter(s)+meter(seconds(s)/Math.max(1,capacity(s))*100,seconds(s)>capacity(s)?'bad':'chart'),'stack tight')}
         ${range(s,'expose','單張曝光',2,30,' 秒')}${range(s,'gap','張與張之間',0,8,' 秒')}${range(s,'count','張數',10,300,' 張')}
         <small>最後一張不另加間隔。影像為示意，沒有連接相機。</small>${primary('查看拍攝序列')}</section></div>`
     },
@@ -6681,6 +7513,7 @@ Object.assign(p,{
       ${line(layers.map((name,i)=>[scentLabel(s,i),parts(s)[i]+'%']))}</div>`
   }
   registry.parfum={
+    parts,scentLabel,
     custom:true,icon:'sun',kicker:'MIETTE　/　ATELIER',steps:['試配','命名','氣味藏書'],cta:'寫配方',commit:'收進氣味藏書',
     initial:{scent0:0,scent1:0,scent2:0,part0:25,part1:45,part2:30,name:'花信'},
     draw(s){
@@ -6706,6 +7539,7 @@ Object.assign(p,{
   const feet=s=>`<div class="foot-rules">${['left','right'].map((k,i)=>`<div class="row"><b>${i?'右':'左'}腳</b><span>鞋內剩餘 ${s.size-s[k]} mm</span>
     <div class="last" style="width:${s.size/325*100}%"><i style="width:${s[k]/s.size*100}%"></i></div></div>`).join('')}</div>`
   registry.drift={
+    shoeLength,
     custom:true,icon:'pulse',kicker:'DRIFT　/　FIT LAB',steps:['尺寸比對','試穿卡','尺碼夾'],cta:'預覽尺碼',commit:'保存試穿卡',
     initial:{left:246,right:250,size:260,allowance:10,width:0},
     draw(s){
@@ -6782,6 +7616,7 @@ Object.assign(p,{
     return Math.sin(t*n*2*Math.PI)*10**(level/20)*[.42,.22,.1][i]
   }))*(.8+.2*Math.cos(t*4*Math.PI))
   registry.orbital={
+    peak,db,
     custom:true,dark:true,icon:'tune',kicker:'ORBITAL　/　LISTENING LAB',steps:['三頻調音','設定檔','預設集'],cta:'檢查增益',commit:'保存等化器',
     initial:{band0:6,band1:-1,band2:2,trim:-6,name:'夜間細節'},
     draw(s){
@@ -6826,6 +7661,7 @@ Object.assign(p,{
   const cost=s=>rooms[s.room][1]*s.stay
   const booking=s=>line([['房型',rooms[s.room][0]],['入住',pad(s.month)+' / '+pad(s.day)+'　15:00'],['退房',canStay(s)?checkout(s)+'　11:00':'請另選日期'],['住宿含早',money(cost(s))]])
   registry['mist-lodge']={
+    cost,nights,checkout,rooms,
     custom:true,icon:'calendar',kicker:'霧棲山居　/　早春',steps:['查空房','核對行程','住宿紀錄'],cta:'查看行程',commit:'保存行程',
     initial:{room:0,month:4,day:16,stay:1,people:2,breakfast:0,ride:false},
     enter(s){
@@ -6875,6 +7711,7 @@ Object.assign(p,{
     return pad(date.getUTCMonth()+1)+' / '+pad(date.getUTCDate())
   })
   registry.sunzip={
+    drinks,price,tastes,delivery,
     custom:true,icon:'sun',kicker:'SUNZIP　/　MIX A CASE',steps:['裝果箱','配送週期','訂閱紀錄'],cta:'安排配送',commit:'保存配送單',
     initial:{size:6,bottle0:3,bottle1:2,bottle2:1,favorite:0,period:1,start:0},
     draw(s){
@@ -6942,6 +7779,7 @@ Object.assign(p,{
     })),'正在播放第 '+(s.listen+1)+' 段轉場')
   }
   registry['night-wave']={
+    timeline,setLength,timecode,fadeLimit,
     custom:true,dark:true,icon:'play',kicker:'NIGHTWAVE　/　MIXTAPE',steps:['編曲順序','轉場清單','歌單庫'],cta:'核對時間',commit:'保存歌單',
     initial:{queue:[0,1,2],length0:20,length1:24,length2:28,fade:4,listen:0,name:'午夜環線'},
     draw(s){
@@ -7006,15 +7844,16 @@ Object.assign(p,{
       <path d="M342 114v11m36-11v11m-34 14q16 20 32 0" stroke="#1e2542" stroke-linecap="round" stroke-width="6" fill="none"/></g>`,'kite')
   }
   registry.kite={
+    workshops,
     custom:true,icon:'sun',kicker:'風來啦　/　KITE CLUB',steps:['設計風箏','材料袋','風箏冊'],cta:'預覽風箏',commit:'保存風箏',format:'SVG',
     initial:{paint:0,bows:5,slot:0,qty:2,handle:0},
-    draw(s){
+    draw(s,free=i=>workshops[i][1]){
       return `<div class="kite-lawn"><section>${feature('風 來 啦　 /　 草 地 風 箏 節','今天的風，吹什麼顏色？')}
         ${live(kite(s))}</section><section class="kite-desk stack">
         <h2>01　選一組紙色</h2>
         <div class="paper-pair">${kiteColors.map(([name,a,b],i)=>choice('paint',i,s.paint,`<i style="background:linear-gradient(45deg,${a} 50%,${b} 50%)"></i>${name}`)).join('')}</div>
         ${range(s,'bows','尾帶蝴蝶結',1,9,' 個')}<hr><h2>02　來草地一起做</h2>
-        ${select(s,'slot','工坊場次',workshops.map(v=>v[0]+' · 剩 '+v[1]+' 包'))}
+        ${select(s,'slot','工坊場次',workshops.map((v,i)=>v[0]+' · 剩 '+free(i)+' 包'))}
         ${range(s,'qty','人數',1,6,' 人')}${live(line([['每人一包',s.qty+' 包'],['蝴蝶結總數',s.bows*s.qty+' 個']]))}
         ${primary('檢查材料袋')}</section></div>`
     },
@@ -7034,6 +7873,7 @@ Object.assign(p,{
   const card=s=>`<div class="port-card corner-${s.corner}">${photo('parade',s.front+1,sights[s.front])}
     ${stamp(s)}<div><strong>${esc(s.hello)||'寫給夏天的一張明信片'}</strong><small>${s.stops.map(i=>sights[i]).join(' → ')||'請選擇散步地點'}</small></div></div>`
   registry.parade={
+    sights,
     custom:true,icon:'pin',kicker:'小港漫遊　/　夏日手帖',steps:['散步路線','明信片','紀念冊'],cta:'排版郵戳',commit:'收藏明信片',
     initial:{stops:[0,2],stamp:2,corner:0,front:0,hello:'寄一點海風給遠方的你。'},
     draw(s){
@@ -7053,22 +7893,24 @@ Object.assign(p,{
 
   // A second stage deliberately introduces transit time into the original line-up.
   const artists=[['深夜游泳社',0,1080,35],['Low Tide',1,1120,35],['五分糖',0,1150,35],['合成樹',1,1200,40],['斷訊',0,1260,45]]
-  const actTime=i=>clock(artists[i][2])+' — '+clock(artists[i][2]+artists[i][3])
+  const stageStart=(s,i)=>artists[i][2]+(s.delay&&i===2?20:0)
+  const actTime=(s,i)=>clock(stageStart(s,i))+' — '+clock(stageStart(s,i)+artists[i][3])
   const acts=s=>artists.flatMap((_,i)=>s['show'+i]?[i]:[])
   const clash=s=>{
     const list=acts(s)
     return list.find((n,i)=>{
       if(!i)return false
-      const [,stage,start,duration]=artists[list[i-1]]
-      return start+duration+(stage===artists[n][1]?0:s.walk)>artists[n][2]
+      const [,stage,,duration]=artists[list[i-1]]
+      return stageStart(s,list[i-1])+duration+(stage===artists[n][1]?0:s.walk)>stageStart(s,n)
     })
   }
-  const shows=s=>line(acts(s).map(i=>[artists[i][0],actTime(i)+' · '+(artists[i][1]?'B':'A')]))
+  const shows=s=>line(acts(s).map(i=>[artists[i][0],actTime(s,i)+' · '+(artists[i][1]?'B':'A')]))
   const runningOrder=s=>`<div class="stage-poster">${[0,1].map(j=>`<section class="stack">
     <h2>${j?'B　地下室':'A　大廳'}</h2>
     ${artists.map(([name,k],i)=>k!==j?'':choice('show'+i,true,s['show'+i],
-      `<small>${actTime(i)}</small><b>${name}</b><span>${s['show'+i]?'✓ 收進夜場':'＋ 加入'}</span>`,'gig')).join('')}</section>`).join('')}</div>`
+      `<small>${actTime(s,i)}</small><b>${name}</b><span>${s['show'+i]?'✓ 收進夜場':'＋ 加入'}</span>`,'gig')).join('')}</section>`).join('')}</div>`
   registry.soundcheck={
+    bands:artists,acts,
     custom:true,dark:true,icon:'pulse',kicker:'SOUND CHECK　/　SIDE B',steps:['追場','順場表','夜場清單'],cta:'核對路線',commit:'保存夜場',
     initial:{show0:true,show1:false,show2:true,show3:true,show4:false,walk:10,buffer:1},
     draw(s){
@@ -7091,7 +7933,7 @@ Object.assign(p,{
     proof:shows,
     summary:s=>[['第一場',artists[acts(s)[0]][0]],['演出數',acts(s).length+' 組'],['換場',s.walk+' 分鐘'],['集合',clock(artists[acts(s)[0]][2]-[10,20,30][s.buffer])]],
     review:s=>seg(s,'buffer',['提早 10 分','提早 20 分','提早 30 分'],'集合時間'),
-    export:s=>({shows:acts(s).map(i=>({artist:artists[i][0],stage:artists[i][1]?'B':'A',time:actTime(i)}))})
+    export:s=>({shows:acts(s).map(i=>({artist:artists[i][0],stage:artists[i][1]?'B':'A',time:actTime(s,i)}))})
   }
 
   const seeds=[
@@ -7108,6 +7950,7 @@ Object.assign(p,{
   const seedLabel=s=>`<div class="seed-frame">${photo('sprout',s.seed,swap(s)[0]+'植物圖譜')}
     <div class="row"><b>${swap(s)[0]}</b><i>${swap(s)[1]}</i></div></div>`
   registry.sprout={
+    suitable,swap,
     custom:true,icon:'sun',kicker:'種子會　／　SWAP TABLE',steps:['交換圖譜','配對卡','我的紙袋'],cta:'檢查配對',commit:'保存交換卡',
     initial:{light:2,pot:35,seed:0,give:0,pick:0},
     draw(s){
@@ -7155,10 +7998,11 @@ Object.assign(p,{
       <text x="62" y="362" style="font:26px monospace">VIA LUNAR POST　·　${charge} M</text>
       ${values.map((v,i)=>stampCount(s,i)?`<g transform="translate(${313+i*119} 64)">
         <rect width="95" height="113" fill="#fff9e8" stroke="${ink}" stroke-dasharray="5 4" stroke-width="4"/>
-        <path fill="${ink}" d="M47 9L57 35L83 42L57 52L47 76L37 52L11 42L37 35Z"/>
+        ${registry.moonmail.art(s)}
         <text x="47" y="100" text-anchor="middle" style="font:bold 19px monospace">${v} × ${stampCount(s,i)}</text></g>`:'').join('')}</g></g>`)
   }
   registry.moonmail={
+    envelope,
     custom:true,dark:true,icon:'mail',kicker:'MOONMAIL　/　LUNAR POST',steps:['貼郵票','收件人','集郵冊'],cta:'寫信封',commit:'收藏信封',format:'SVG',
     initial:{zone:1,qty0:0,qty1:1,qty2:2,ink:0,to:'月兔'},
     draw(s){
@@ -7212,6 +8056,7 @@ Object.assign(p,{
   }
   const tourList=s=>line(museum(s).map(v=>[v.room+' · '+v.name,clock(v.enter)+' – '+clock(v.leave)]))
   registry.exhibition={
+    museum,showsAt,
     custom:true,icon:'grid',kicker:'海岸美術館　/　潮間帶',steps:['選作品','導覽卡','我的行程'],cta:'排出路線',commit:'保存導覽卡',
     initial:{tour:[0,1,2],mins0:20,mins1:25,mins2:15,start:900,door:0},
     draw(s){
@@ -7270,6 +8115,7 @@ Object.assign(p,{
   }
   const mat=s=>line([['左右留白',(mounts[s.mount][0]-papers[s.paper][0])/2+' cm'],['上下留白',(mounts[s.mount][1]-papers[s.paper][1])/2+' cm']])
   registry.folio={
+    papers,mounts,prints,units,
     custom:true,icon:'grid',kicker:'島的側影　/　FRAME STUDY',steps:['試掛','裝裱尺寸','收藏室'],cta:'核對尺寸',commit:'保存裝裱圖',format:'SVG',
     initial:{print:0,paper:0,mount:0,margin:4,frame:0,glass:0},
     draw(s){
@@ -7314,6 +8160,7 @@ Object.assign(p,{
       <path d="M160 282L253 315M260 272L168 318" stroke="#b34430" stroke-width="10"/>`,'bouquet')
   }
   registry.studio={
+    blossoms,stemPrice,secondary,leaves,
     custom:true,icon:'sun',kicker:'小暑花房　/　花束手記',steps:['選花材','束花卡','花束簿'],cta:'對照花材',commit:'收藏配方',
     initial:{main:0,stems:4,side:5,greens:4,filler:0,leaf:0,message:'謝謝這段相伴。'},
     draw(s){
@@ -7350,15 +8197,16 @@ Object.assign(p,{
       line([['佔用格數',filled+' / '+capacity+' 格'],['器物重量',totalBy(s,2)+' / '+cartons[s.box][2]+' g']])
   }
   registry['market-cart']={
+    pottery,cartons,pieces,boxFits,packing,totalBy,
     custom:true,icon:'grid',kicker:'日常土器　/　GIFT BOX',steps:['禮盒裝箱','核對內容','裝箱紀錄'],cta:'核對禮盒',commit:'保存裝箱圖',
     initial:{n0:2,n1:1,n2:0,box:0,ship:0},
-    draw(s){
+    draw(s,diagram=packing){
       return `<div class="gift-title">${feature('日 常 土 器　/　季 節 禮 盒','一份禮，裝進日常。')}</div>
       <div class="gift-grid"><section class="stack">${pottery.map(([name,slots,g,cost,index,limit],i)=>`<article class="pottery-item">
         ${photo('market-cart',index,name)}<div class="stack tight"><h2>${name}</h2><small>${g} g　·　${slots} 格　·　${money(cost)}</small>
         ${range(s,'n'+i,'數量',0,limit,' 件')}</div></article>`).join('')}</section>
         <section class="packing-panel stack">${seg(s,'box',cartons.map(c=>c[0]),'包裝選擇')}
-        ${live(packing(s)+line([['商品合計',money(totalBy(s,3))]]),'stack')}
+        ${live(diagram(s)+line([['商品合計',money(totalBy(s,3))]]),'stack')}
         <p>缽和盤需相鄰兩格，先裝大件，再放杯子。示範費用不含包裝。</p>${primary('核對禮盒')}</section></div>`
     },
     issue(s){

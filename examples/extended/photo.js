@@ -30,6 +30,7 @@
       <text x="${x}" y="214" text-anchor="middle">${pad(i+6)}</text>`).join('')}`)
   }
   registry.brine={
+    matchesTide,tideDays,lessons,oceanTime,tides,
     custom:true,icon:'sun',kicker:'BRINE　/　SURF SCHOOL',steps:['選浪','課前通知','我的課表'],cta:'預覽課表',commit:'留下課表',
     initial:{day:0,slot:3,course:0,rental:true},
     draw(s){
@@ -55,7 +56,7 @@
   const scenes=[['湖岸',45],['星野',90],['銀白',30]]
   const seconds=s=>s.count*s.expose+(s.count-1)*s.gap
   const timecode=n=>pad(Math.floor(n/60))+':'+pad(n%60)
-  const capacity=s=>scenes[s.scene][1]*60
+  const capacity=s=>scenes[s.scene][1]*60*(s.condition===2?0:s.condition===1?.5:1)
   const stars=s=>{
     const arc=Math.min(340,seconds(s)/240),angle=arc*Math.PI/180
     return svg(360,260,'示意星軌旋轉 '+round(arc,2)+' 度',
@@ -65,15 +66,16 @@
         return `<path transform="translate(180 126) rotate(${a})" opacity="${.3+i%7/10}" stroke-width="${i%7===0?2:1}" stroke-linecap="round" d="M${r} 0 A${r} ${r} 0 ${arc>180?1:0} 1 ${r*Math.cos(angle)} ${r*Math.sin(angle)}"/>`
       }).join('')}</g>`,'star-field')
   }
-  const shutter=s=>facts(['拍攝長度',timecode(seconds(s)),'分 : 秒',seconds(s)>capacity(s)?'bad':''],['觀測窗口',scenes[s.scene][1]+' 分'],['疊合角度',round(seconds(s)/240,2)+'°'])
+  const shutter=s=>facts(['拍攝長度',timecode(seconds(s)),'分 : 秒',seconds(s)>capacity(s)?'bad':''],['觀測窗口',capacity(s)/60+' 分'],['疊合角度',round(seconds(s)/240,2)+'°'])
   registry.aurora={
+    scenes,capacity,seconds,timecode,
     custom:true,dark:true,icon:'moon',kicker:'NÓTT　/　STAR TRAILS',steps:['曝光計算','拍攝序列','觀測日誌'],cta:'檢查序列',commit:'保存拍攝表',
     initial:{scene:0,expose:12,gap:2,count:140,first:0},
     draw(s){
       return `<div class="polar"><figure>${cover('aurora','紫綠極光映照雪山與湖畔木屋')}
         ${live(stars(s),'star-box')}<figcaption>星軌疊合示意　／　每小時約 15°</figcaption></figure>
         <section class="stack">${feature('NÓTT　／　WINTER 26','把星光，留久一些。')}
-        ${seg(s,'scene',scenes.map(a=>a[0]),'觀測地點')}${live(shutter(s)+meter(seconds(s)/capacity(s)*100,seconds(s)>capacity(s)?'bad':'chart'),'stack tight')}
+        ${seg(s,'scene',scenes.map(a=>a[0]),'觀測地點')}${live(shutter(s)+meter(seconds(s)/Math.max(1,capacity(s))*100,seconds(s)>capacity(s)?'bad':'chart'),'stack tight')}
         ${range(s,'expose','單張曝光',2,30,' 秒')}${range(s,'gap','張與張之間',0,8,' 秒')}${range(s,'count','張數',10,300,' 張')}
         <small>最後一張不另加間隔。影像為示意，沒有連接相機。</small>${primary('查看拍攝序列')}</section></div>`
     },
@@ -107,6 +109,7 @@
       ${line(layers.map((name,i)=>[scentLabel(s,i),parts(s)[i]+'%']))}</div>`
   }
   registry.parfum={
+    parts,scentLabel,
     custom:true,icon:'sun',kicker:'MIETTE　/　ATELIER',steps:['試配','命名','氣味藏書'],cta:'寫配方',commit:'收進氣味藏書',
     initial:{scent0:0,scent1:0,scent2:0,part0:25,part1:45,part2:30,name:'花信'},
     draw(s){
@@ -132,6 +135,7 @@
   const feet=s=>`<div class="foot-rules">${['left','right'].map((k,i)=>`<div class="row"><b>${i?'右':'左'}腳</b><span>鞋內剩餘 ${s.size-s[k]} mm</span>
     <div class="last" style="width:${s.size/325*100}%"><i style="width:${s[k]/s.size*100}%"></i></div></div>`).join('')}</div>`
   registry.drift={
+    shoeLength,
     custom:true,icon:'pulse',kicker:'DRIFT　/　FIT LAB',steps:['尺寸比對','試穿卡','尺碼夾'],cta:'預覽尺碼',commit:'保存試穿卡',
     initial:{left:246,right:250,size:260,allowance:10,width:0},
     draw(s){
@@ -208,6 +212,7 @@
     return Math.sin(t*n*2*Math.PI)*10**(level/20)*[.42,.22,.1][i]
   }))*(.8+.2*Math.cos(t*4*Math.PI))
   registry.orbital={
+    peak,db,
     custom:true,dark:true,icon:'tune',kicker:'ORBITAL　/　LISTENING LAB',steps:['三頻調音','設定檔','預設集'],cta:'檢查增益',commit:'保存等化器',
     initial:{band0:6,band1:-1,band2:2,trim:-6,name:'夜間細節'},
     draw(s){
@@ -252,6 +257,7 @@
   const cost=s=>rooms[s.room][1]*s.stay
   const booking=s=>line([['房型',rooms[s.room][0]],['入住',pad(s.month)+' / '+pad(s.day)+'　15:00'],['退房',canStay(s)?checkout(s)+'　11:00':'請另選日期'],['住宿含早',money(cost(s))]])
   registry['mist-lodge']={
+    cost,nights,checkout,rooms,
     custom:true,icon:'calendar',kicker:'霧棲山居　/　早春',steps:['查空房','核對行程','住宿紀錄'],cta:'查看行程',commit:'保存行程',
     initial:{room:0,month:4,day:16,stay:1,people:2,breakfast:0,ride:false},
     enter(s){
@@ -301,6 +307,7 @@
     return pad(date.getUTCMonth()+1)+' / '+pad(date.getUTCDate())
   })
   registry.sunzip={
+    drinks,price,tastes,delivery,
     custom:true,icon:'sun',kicker:'SUNZIP　/　MIX A CASE',steps:['裝果箱','配送週期','訂閱紀錄'],cta:'安排配送',commit:'保存配送單',
     initial:{size:6,bottle0:3,bottle1:2,bottle2:1,favorite:0,period:1,start:0},
     draw(s){
@@ -368,6 +375,7 @@
     })),'正在播放第 '+(s.listen+1)+' 段轉場')
   }
   registry['night-wave']={
+    timeline,setLength,timecode,fadeLimit,
     custom:true,dark:true,icon:'play',kicker:'NIGHTWAVE　/　MIXTAPE',steps:['編曲順序','轉場清單','歌單庫'],cta:'核對時間',commit:'保存歌單',
     initial:{queue:[0,1,2],length0:20,length1:24,length2:28,fade:4,listen:0,name:'午夜環線'},
     draw(s){

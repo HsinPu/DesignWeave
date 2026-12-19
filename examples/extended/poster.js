@@ -30,15 +30,16 @@
       <path d="M342 114v11m36-11v11m-34 14q16 20 32 0" stroke="#1e2542" stroke-linecap="round" stroke-width="6" fill="none"/></g>`,'kite')
   }
   registry.kite={
+    workshops,
     custom:true,icon:'sun',kicker:'風來啦　/　KITE CLUB',steps:['設計風箏','材料袋','風箏冊'],cta:'預覽風箏',commit:'保存風箏',format:'SVG',
     initial:{paint:0,bows:5,slot:0,qty:2,handle:0},
-    draw(s){
+    draw(s,free=i=>workshops[i][1]){
       return `<div class="kite-lawn"><section>${feature('風 來 啦　 /　 草 地 風 箏 節','今天的風，吹什麼顏色？')}
         ${live(kite(s))}</section><section class="kite-desk stack">
         <h2>01　選一組紙色</h2>
         <div class="paper-pair">${kiteColors.map(([name,a,b],i)=>choice('paint',i,s.paint,`<i style="background:linear-gradient(45deg,${a} 50%,${b} 50%)"></i>${name}`)).join('')}</div>
         ${range(s,'bows','尾帶蝴蝶結',1,9,' 個')}<hr><h2>02　來草地一起做</h2>
-        ${select(s,'slot','工坊場次',workshops.map(v=>v[0]+' · 剩 '+v[1]+' 包'))}
+        ${select(s,'slot','工坊場次',workshops.map((v,i)=>v[0]+' · 剩 '+free(i)+' 包'))}
         ${range(s,'qty','人數',1,6,' 人')}${live(line([['每人一包',s.qty+' 包'],['蝴蝶結總數',s.bows*s.qty+' 個']]))}
         ${primary('檢查材料袋')}</section></div>`
     },
@@ -58,6 +59,7 @@
   const card=s=>`<div class="port-card corner-${s.corner}">${photo('parade',s.front+1,sights[s.front])}
     ${stamp(s)}<div><strong>${esc(s.hello)||'寫給夏天的一張明信片'}</strong><small>${s.stops.map(i=>sights[i]).join(' → ')||'請選擇散步地點'}</small></div></div>`
   registry.parade={
+    sights,
     custom:true,icon:'pin',kicker:'小港漫遊　/　夏日手帖',steps:['散步路線','明信片','紀念冊'],cta:'排版郵戳',commit:'收藏明信片',
     initial:{stops:[0,2],stamp:2,corner:0,front:0,hello:'寄一點海風給遠方的你。'},
     draw(s){
@@ -77,22 +79,24 @@
 
   // A second stage deliberately introduces transit time into the original line-up.
   const artists=[['深夜游泳社',0,1080,35],['Low Tide',1,1120,35],['五分糖',0,1150,35],['合成樹',1,1200,40],['斷訊',0,1260,45]]
-  const actTime=i=>clock(artists[i][2])+' — '+clock(artists[i][2]+artists[i][3])
+  const stageStart=(s,i)=>artists[i][2]+(s.delay&&i===2?20:0)
+  const actTime=(s,i)=>clock(stageStart(s,i))+' — '+clock(stageStart(s,i)+artists[i][3])
   const acts=s=>artists.flatMap((_,i)=>s['show'+i]?[i]:[])
   const clash=s=>{
     const list=acts(s)
     return list.find((n,i)=>{
       if(!i)return false
-      const [,stage,start,duration]=artists[list[i-1]]
-      return start+duration+(stage===artists[n][1]?0:s.walk)>artists[n][2]
+      const [,stage,,duration]=artists[list[i-1]]
+      return stageStart(s,list[i-1])+duration+(stage===artists[n][1]?0:s.walk)>stageStart(s,n)
     })
   }
-  const shows=s=>line(acts(s).map(i=>[artists[i][0],actTime(i)+' · '+(artists[i][1]?'B':'A')]))
+  const shows=s=>line(acts(s).map(i=>[artists[i][0],actTime(s,i)+' · '+(artists[i][1]?'B':'A')]))
   const runningOrder=s=>`<div class="stage-poster">${[0,1].map(j=>`<section class="stack">
     <h2>${j?'B　地下室':'A　大廳'}</h2>
     ${artists.map(([name,k],i)=>k!==j?'':choice('show'+i,true,s['show'+i],
-      `<small>${actTime(i)}</small><b>${name}</b><span>${s['show'+i]?'✓ 收進夜場':'＋ 加入'}</span>`,'gig')).join('')}</section>`).join('')}</div>`
+      `<small>${actTime(s,i)}</small><b>${name}</b><span>${s['show'+i]?'✓ 收進夜場':'＋ 加入'}</span>`,'gig')).join('')}</section>`).join('')}</div>`
   registry.soundcheck={
+    bands:artists,acts,
     custom:true,dark:true,icon:'pulse',kicker:'SOUND CHECK　/　SIDE B',steps:['追場','順場表','夜場清單'],cta:'核對路線',commit:'保存夜場',
     initial:{show0:true,show1:false,show2:true,show3:true,show4:false,walk:10,buffer:1},
     draw(s){
@@ -115,7 +119,7 @@
     proof:shows,
     summary:s=>[['第一場',artists[acts(s)[0]][0]],['演出數',acts(s).length+' 組'],['換場',s.walk+' 分鐘'],['集合',clock(artists[acts(s)[0]][2]-[10,20,30][s.buffer])]],
     review:s=>seg(s,'buffer',['提早 10 分','提早 20 分','提早 30 分'],'集合時間'),
-    export:s=>({shows:acts(s).map(i=>({artist:artists[i][0],stage:artists[i][1]?'B':'A',time:actTime(i)}))})
+    export:s=>({shows:acts(s).map(i=>({artist:artists[i][0],stage:artists[i][1]?'B':'A',time:actTime(s,i)}))})
   }
 
   const seeds=[
@@ -132,6 +136,7 @@
   const seedLabel=s=>`<div class="seed-frame">${photo('sprout',s.seed,swap(s)[0]+'植物圖譜')}
     <div class="row"><b>${swap(s)[0]}</b><i>${swap(s)[1]}</i></div></div>`
   registry.sprout={
+    suitable,swap,
     custom:true,icon:'sun',kicker:'種子會　／　SWAP TABLE',steps:['交換圖譜','配對卡','我的紙袋'],cta:'檢查配對',commit:'保存交換卡',
     initial:{light:2,pot:35,seed:0,give:0,pick:0},
     draw(s){
@@ -179,10 +184,11 @@
       <text x="62" y="362" style="font:26px monospace">VIA LUNAR POST　·　${charge} M</text>
       ${values.map((v,i)=>stampCount(s,i)?`<g transform="translate(${313+i*119} 64)">
         <rect width="95" height="113" fill="#fff9e8" stroke="${ink}" stroke-dasharray="5 4" stroke-width="4"/>
-        <path fill="${ink}" d="M47 9L57 35L83 42L57 52L47 76L37 52L11 42L37 35Z"/>
+        ${registry.moonmail.art(s)}
         <text x="47" y="100" text-anchor="middle" style="font:bold 19px monospace">${v} × ${stampCount(s,i)}</text></g>`:'').join('')}</g></g>`)
   }
   registry.moonmail={
+    envelope,
     custom:true,dark:true,icon:'mail',kicker:'MOONMAIL　/　LUNAR POST',steps:['貼郵票','收件人','集郵冊'],cta:'寫信封',commit:'收藏信封',format:'SVG',
     initial:{zone:1,qty0:0,qty1:1,qty2:2,ink:0,to:'月兔'},
     draw(s){
@@ -236,6 +242,7 @@
   }
   const tourList=s=>line(museum(s).map(v=>[v.room+' · '+v.name,clock(v.enter)+' – '+clock(v.leave)]))
   registry.exhibition={
+    museum,showsAt,
     custom:true,icon:'grid',kicker:'海岸美術館　/　潮間帶',steps:['選作品','導覽卡','我的行程'],cta:'排出路線',commit:'保存導覽卡',
     initial:{tour:[0,1,2],mins0:20,mins1:25,mins2:15,start:900,door:0},
     draw(s){
@@ -294,6 +301,7 @@
   }
   const mat=s=>line([['左右留白',(mounts[s.mount][0]-papers[s.paper][0])/2+' cm'],['上下留白',(mounts[s.mount][1]-papers[s.paper][1])/2+' cm']])
   registry.folio={
+    papers,mounts,prints,units,
     custom:true,icon:'grid',kicker:'島的側影　/　FRAME STUDY',steps:['試掛','裝裱尺寸','收藏室'],cta:'核對尺寸',commit:'保存裝裱圖',format:'SVG',
     initial:{print:0,paper:0,mount:0,margin:4,frame:0,glass:0},
     draw(s){
@@ -338,6 +346,7 @@
       <path d="M160 282L253 315M260 272L168 318" stroke="#b34430" stroke-width="10"/>`,'bouquet')
   }
   registry.studio={
+    blossoms,stemPrice,secondary,leaves,
     custom:true,icon:'sun',kicker:'小暑花房　/　花束手記',steps:['選花材','束花卡','花束簿'],cta:'對照花材',commit:'收藏配方',
     initial:{main:0,stems:4,side:5,greens:4,filler:0,leaf:0,message:'謝謝這段相伴。'},
     draw(s){
@@ -374,15 +383,16 @@
       line([['佔用格數',filled+' / '+capacity+' 格'],['器物重量',totalBy(s,2)+' / '+cartons[s.box][2]+' g']])
   }
   registry['market-cart']={
+    pottery,cartons,pieces,boxFits,packing,totalBy,
     custom:true,icon:'grid',kicker:'日常土器　/　GIFT BOX',steps:['禮盒裝箱','核對內容','裝箱紀錄'],cta:'核對禮盒',commit:'保存裝箱圖',
     initial:{n0:2,n1:1,n2:0,box:0,ship:0},
-    draw(s){
+    draw(s,diagram=packing){
       return `<div class="gift-title">${feature('日 常 土 器　/　季 節 禮 盒','一份禮，裝進日常。')}</div>
       <div class="gift-grid"><section class="stack">${pottery.map(([name,slots,g,cost,index,limit],i)=>`<article class="pottery-item">
         ${photo('market-cart',index,name)}<div class="stack tight"><h2>${name}</h2><small>${g} g　·　${slots} 格　·　${money(cost)}</small>
         ${range(s,'n'+i,'數量',0,limit,' 件')}</div></article>`).join('')}</section>
         <section class="packing-panel stack">${seg(s,'box',cartons.map(c=>c[0]),'包裝選擇')}
-        ${live(packing(s)+line([['商品合計',money(totalBy(s,3))]]),'stack')}
+        ${live(diagram(s)+line([['商品合計',money(totalBy(s,3))]]),'stack')}
         <p>缽和盤需相鄰兩格，先裝大件，再放杯子。示範費用不含包裝。</p>${primary('核對禮盒')}</section></div>`
     },
     issue(s){
