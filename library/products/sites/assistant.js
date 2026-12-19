@@ -20,7 +20,7 @@ place('tasks','verified',()=>{
     ${button('find:'+q.id+':'+q.version,'查看共用原文')}</div>`).join(''):jump('workbench','核對整理內容')}
     ${links(list,r=>r.title)}</div>`
 },{find(id,v){focus=+v===2?4:archive.findIndex(q=>q.id===id);location.hash='library';library()}},{label:'待辦來源'})
-place('saved','sources',()=>'<h2>已核對的摘要</h2>'+links(records(),(v,i)=>'第 '+(i+1)+' 版 · '+v.title)+jump('library','回查來源'))
+place('saved','sources',()=>'<div class="stack"><h2>已核對的摘要</h2>'+links(records(),(v,i)=>'第 '+(i+1)+' 版 · '+v.title)+jump('library','回查來源')+'</div>')
 function invalidate(s){
   withdrawn=true;s.confirmed=false;s.version=0
   tasks[0].querySelector('b').textContent='待查'

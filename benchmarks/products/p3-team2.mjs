@@ -12,11 +12,15 @@ const inbox={
   },
   async recover(t){
     await t.click('#mail-6');await t.click('#respond');await t.fill('#text','附上清單確認。');await t.click('#save')
+    await t.see('#saved','展場設備核銷通知','附上清單確認。')
     await t.work();await t.click(t.field('protect'));await t.repair('重要信件');await t.save()
     await t.visit('rules');await press(t,'undo:0');await press(t,'read:6')
     await has(t,'threadLabels','待跟進','設備清單.csv')
     t.equal('rule removed',(await t.get(block('threadLabels'))).includes('專案'),false)
-    await t.click('#respond');await t.value('#text','附上清單確認。')
+    await t.click('#respond');await t.wait('[data-page="reply"]')
+    t.equal('draft reply URL',new URL(t.p.url()).hash,'#reply')
+    await t.see('#to','陳彥');await t.see('#title','展場設備核銷通知');await t.see('#state','已儲存')
+    await t.value('#text','附上清單確認。')
   },
   async return(t){
     await t.work();await t.review();await t.back();await t.visit('rules')

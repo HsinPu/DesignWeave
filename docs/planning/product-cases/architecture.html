@@ -29,7 +29,7 @@
 <div class="meta"><span>02 / 04　PRODUCT CASES</span><time datetime="2026-12-19">2026.12.19</time></div>
 <h1>讓同一筆資料走完整個網站</h1>
 <p class="intro">保留每個品牌的介面與入口。把內容的來源、跨頁變化、例外處理及可驗證的結果連起來，讓 Skill 知道哪些做法能移到目標專案。</p>
-<div class="status"><b>P0–P9 · P8 選案與目標對應</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a><a href="../auto-spec/index.html">全自動 Spec 規劃</a></div>
+<div class="status"><b>P0–P9 · P9 整體驗收與本機交付</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a><a href="../auto-spec/index.html">全自動 Spec 規劃</a></div>
 </header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#layers">現有架構與修改位置</a>
 <a href="#record">資料如何穿過頁面</a>
@@ -40,14 +40,14 @@
 
 <section id="layers">
 <h2><span>02.1</span>現有架構與修改位置</h2>
-<table><caption>現有檔案可以直接查閱。新增資料形狀和行為屬於本次提案。</caption>
-<thead><tr><th scope="col">層次</th><th scope="col">沿用的來源</th><th scope="col">規劃中的變動與界線</th></tr></thead>
+<table><caption>各站沿用原入口。81 站的領域操作位於 <a href="../../../library/products/journal.js">library/products</a>，五個多任務產品保有各自的狀態模型。</caption>
+<thead><tr><th scope="col">層次</th><th scope="col">沿用的來源</th><th scope="col">實作與界線</th></tr></thead>
 <tbody>
-<tr><th scope="row">網站與品牌</th><td data-label="沿用的來源"><a href="../../../examples/filters/index.html">examples/&lt;id&gt;/</a>、<a href="../../../library/cases/filters/case.json">case.json</a>、<a href="../../../tools/looks.py">tools/looks.py</a></td><td data-label="規劃中的變動與界線">主題、內容、原生表單與資料留在各站。使用穩定的站內識別碼，站內舊網址及查詢參數仍可進入對應情境。</td></tr>
-<tr><th scope="row">站內操作</th><td data-label="沿用的來源"><a href="../../../library/extended/workflows.json">workflows.json</a>、<a href="../../../library/extended/navigation.js">navigation.js</a>、<a href="../../../examples/extended/host.js">host.js</a></td><td data-label="規劃中的變動與界線">先逐站盤點資料持有人。提供讀取、驗證、套用、取消及查回的接點。移除同一業務資料在頁面和工作台各建一份的做法。</td></tr>
-<tr><th scope="row">五個多任務產品</th><td data-label="沿用的來源"><a href="../../../library/flagships/ops/site/app.js">各站 app.js</a>、<a href="../../../library/flagships/shared/workspace.js">workspace.js</a>、<a href="../../../library/flagships/ops/patterns.json">patterns.json</a></td><td data-label="規劃中的變動與界線">保留 25 條既有流程的任務碼、初始檢視和角色。沿用現有版本化狀態，按產品補跨流程關係，不搬到另一套介面。</td></tr>
-<tr><th scope="row">輸出與圖庫</th><td data-label="沿用的來源"><a href="../../../tools/extended.py">extended.py</a>、<a href="../../../tools/previews.py">previews.py</a>、<a href="../../../tools/collection.py">collection.py</a></td><td data-label="規劃中的變動與界線">原始資料生成精簡摘要與預覽。以網站 ID 合併首頁、操作和證據，根目錄仍是一站一卡。核准的圖與所有包使用同一版來源。</td></tr>
-<tr><th scope="row">採用與證據</th><td data-label="沿用的來源"><a href="../../../skills/designweave/SKILL.md">Skill 工作流程</a>、<a href="../../../benchmarks/extended/scenarios.json">站內情境</a>、<a href="../../../benchmarks/flagships/replay.mjs">五站重播</a></td><td data-label="規劃中的變動與界線">給助手查可採用的關係、前提、例外與限制。原始截圖、測試題、正解和匿名評閱分開保存，評測程式不得成為案例的執行依賴。</td></tr>
+<tr><th scope="row">網站與品牌</th><td data-label="沿用的來源"><a href="../../../examples/filters/index.html">examples/&lt;id&gt;/</a>、<a href="../../../library/cases/filters/case.json">case.json</a>、<a href="../../../tools/looks.py">tools/looks.py</a></td><td data-label="實作與界線">主題、內容、原生表單與資料留在各站。使用穩定的站內識別碼，站內舊網址及查詢參數仍可進入對應情境。</td></tr>
+<tr><th scope="row">站內操作</th><td data-label="沿用的來源"><a href="../../../library/extended/workflows.json">workflows.json</a>、<a href="../../../library/extended/navigation.js">navigation.js</a>、<a href="../../../examples/extended/host.js">host.js</a></td><td data-label="實作與界線">先逐站盤點資料持有人。提供讀取、驗證、套用、取消及查回的接點。移除同一業務資料在頁面和工作台各建一份的做法。</td></tr>
+<tr><th scope="row">五個多任務產品</th><td data-label="沿用的來源"><a href="../../../library/flagships/ops/site/app.js">各站 app.js</a>、<a href="../../../library/flagships/shared/workspace.js">workspace.js</a>、<a href="../../../library/flagships/ops/patterns.json">patterns.json</a></td><td data-label="實作與界線">保留 25 條既有流程的任務碼、初始檢視和角色。沿用現有版本化狀態，按產品補跨流程關係，不搬到另一套介面。</td></tr>
+<tr><th scope="row">輸出與圖庫</th><td data-label="沿用的來源"><a href="../../../tools/extended.py">extended.py</a>、<a href="../../../tools/previews.py">previews.py</a>、<a href="../../../tools/collection.py">collection.py</a></td><td data-label="實作與界線">原始資料生成精簡摘要與預覽。以網站 ID 合併首頁、操作和證據，根目錄仍是一站一卡。核准的圖與所有包使用同一版來源。</td></tr>
+<tr><th scope="row">採用與證據</th><td data-label="沿用的來源"><a href="../../../skills/designweave/SKILL.md">Skill 工作流程</a>、<a href="../../../benchmarks/extended/scenarios.json">站內情境</a>、<a href="../../../benchmarks/flagships/replay.mjs">五站重播</a></td><td data-label="實作與界線">給助手查可採用的關係、前提、例外與限制。原始截圖、測試題、正解和匿名評閱分開保存，評測程式不得成為案例的執行依賴。</td></tr>
 </tbody></table>
 <div class="note"><b>避免一次改到所有站</b><p>P1 先固定接點與相容行為，逐站接入。共用站內元件會編入 <code>examples/site.js</code>，不能直接修改生成檔。先列出受影響站和重新核准成本，再決定哪些邏輯可保留在站內。</p></div>
 </section>
@@ -110,11 +110,11 @@
 </section>
 <section id="selection">
 <h2><span>02.5</span>Skill 如何採用案例</h2>
-<p>瀏覽總覽和助手選案分開。沿用<a href="../../../skills/designweave/references/cases.md">案例查詢規則</a>、<a href="../../../skills/designweave/references/flagships.md">多任務採用條件</a>與<a href="../../../skills/designweave/references/auto-redesign.md">全自動重構限制</a>。下列擴充在 P8 驗收，目前未發布。</p>
+<p>瀏覽總覽和助手選案分開。沿用<a href="../../../skills/designweave/references/cases.md">案例查詢規則</a>、<a href="../../../skills/designweave/references/flagships.md">多任務採用條件</a>與<a href="../../../skills/designweave/references/auto-redesign.md">全自動重構限制</a>。P8 新增的<a href="../../../skills/designweave/scripts/product-cases.mjs">產品查詢</a>會核對案例版本和資料關係。當授權、限制或可用欄位不符，回傳缺口，不套用案例。</p>
 <ol class="steps"><li><h3>先判斷授權和工作範圍</h3><p>新建與一般改版依明示要求或專案啟用。審查與修復還須允許比較。跳過、規則已足夠或整理規範時停止查案。全自動重構沿用原有適用條件與單一寫回路徑。</p></li>
 <li><h3>按需求拆出可查條件</h3><p>只傳入已去識別的角色、任務、裝置、密度、必要資料關係、禁用動作與需保留行為。先排除衝突，再比較工作流程、資料需求、復原與版面。不能只靠產品名或配色選案。</p></li>
 <li><h3>合併同一站的證據</h3><p>81 站先由 <code>cases.mjs</code> 找到原作，再讓 <code>extended-cases.mjs</code> 以同一 ID 取任務。五個產品經 <code>flagships.mjs</code> 查具名流程。整合時用站 ID 去重，保留各流程版本和來源。</p></li>
-<li><h3>控制資料量與不足情境</h3><p>維持現行輸入限制與 12 KiB 的查詢文字預算，跨查詢記帳。最多看五個候選，選一主案、至多兩項互補做法。現有 extended-cases.json 為 43,318 位元組，讀取上限 65,536。先量測增量，超限時縮短或按需載入核准細節，不能放寬校驗或整站塞入 Skill。</p></li>
+<li><h3>控制資料量與不足情境</h3><p>維持現行輸入限制與 12 KiB 的查詢文字預算，跨查詢記帳。最多看五個候選，選一主案、至多兩項互補做法。extended-cases.json 為 43,318 位元組，產品關係索引為 53,869 位元組，各自低於 65,536 位元組的讀取上限。唯讀對照只列辨識方式和查核步驟。摘要不攜帶網站原始碼、截圖或試用題。</p></li>
 <li><h3>對到目標後再改</h3><p>記錄案例和流程版本、採用原因、捨棄理由、目標路由、元件、資料主鍵、保護行為和驗收證據。無可用資料或找不到唯一對象時標記未涵蓋，尊重原專案約束。重構不自動新增範例的商業功能。</p></li></ol>
 <table><caption>選案的衡量單位是「採用了哪項可驗證的做法」。</caption>
 <thead><tr><th scope="col">需求示意</th><th scope="col">可參考的關係</th><th scope="col">必須排除或保留</th></tr></thead>
@@ -128,7 +128,7 @@
 </section>
 <section id="evidence">
 <h2><span>02.6</span>證據與發行界線</h2>
-<p>規劃中的每站資料表先記站 ID、批次、現行版本、角色、入口、實體主鍵、主要選擇、例外、回查點及禁止操作。每次驗收再記來源、資料版本、裝置、操作、預期、實際、反例與截圖索引。未測、失敗、受限和通過分欄，不能用舊版結果補數。</p>
+<p><a href="../../../benchmarks/products/acceptance.json">逐站驗收資料</a>與<a href="../../../benchmarks/products/baseline.json">原始盤點</a>分開保留。先記站 ID、批次、現行版本、角色、入口、實體主鍵、主要選擇、例外、回查點及禁止操作。每次驗收再記來源、資料版本、裝置、操作、預期、實際、反例與截圖索引。未測、失敗、受限和通過分欄，不能用舊版結果補數。</p>
 <p>完整圖庫、可執行原作與精簡的 Skill 查詢資料各有自己的封裝方式。核對內容來源、案例版本、撤回狀態、索引摘要和包大小。保留原有分發形式，更新來源清單後在乾淨目錄開啟。詳見<a href="roadmap.html#release">發布與復原</a>。</p>
 </section>
 <footer><a href="#top">↑ 回頁首</a><a href="sites.html">逐站清單 →</a></footer>

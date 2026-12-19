@@ -9,9 +9,30 @@ import {chromium} from 'playwright'
 const main=process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href
 const text=path=>readFile(path,'utf8')
 const words=s=>[...new Set((s.match(/#[a-f\d]{3,8}\b/gi)||[]).map(c=>c.toLowerCase()))].sort()
+const file='benchmarks/fixtures/color-baseline.json'
+// C0 stays byte-identical. Only reviewed layout identities move forward.
+// The browser must still report the same root colors, literals, surfaces and states.
+export async function reference(){
+  const {before,current,historical}=await layouts()
+  const original=await readFile(file)
+  const data=JSON.parse(original)
+  assert.equal(createHash('sha256').update(original).digest('hex'),'cfe1515586f050f0af623da57213325251550ae51adf587315b60228da5dacee')
+  assert.equal(data.catalog,before.catalogVersion)
+  assert.equal(data.indexSha256,createHash('sha256').update(historical).digest('hex'))
+  assert.deepEqual(data.items.map(r=>[r.id,r.version,r.source,r.states]),
+    before.entries.map(r=>[r.id,r.version,r.source,r.states.map(s=>s.id)]))
+  const lock=JSON.parse(await text('skills/designweave/assets/cases-lock.json'))
+  assert.equal(lock.catalogVersion,current.catalogVersion)
+  return {catalog:current.catalogVersion,indexSha256:lock.indexSha256,
+    items:data.items.map((row,i)=>{
+      const {source,version}=current.entries[i]
+      return {...row,version,source}
+    })}
+}
 export const census=async page=>{
-  const raw=(await layouts()).historical.toString('utf8')
-  const index=JSON.parse(raw)
+  const {current:index}=await layouts()
+  const raw=await text('skills/designweave/assets/cases.json')
+  assert.deepEqual(JSON.parse(raw),index)
   const items=[]
   for(const {id,version,source,states} of index.entries){
     const c=JSON.parse(await text('library/cases/'+id+'/case.json'))
@@ -55,9 +76,8 @@ if(main){
     await page.route('**/*',r=>r.abort())
     const data=await census(page)
     const count=data.items.filter(i=>Object.values(i.root).every(Boolean)).length
-    const file='benchmarks/fixtures/color-baseline.json'
     if(process.argv[2]==='--initial')await writeFile(file,JSON.stringify(data,null,2)+'\n',{flag:'wx'})
-    else assert.deepEqual(data,JSON.parse(await text(file)),'Census drift: review originals independently')
+    else assert.deepEqual(data,await reference(),'Census drift: review originals independently')
     console.log(data.items.length,'sites,',count,'with six root colors,',data.items.length-count,'different,',data.items.flatMap(i=>i.states).length,'states')
   }finally{await browser.close()}
 }

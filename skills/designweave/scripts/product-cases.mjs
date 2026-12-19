@@ -7,7 +7,7 @@ import {directory} from './flagships.mjs'
 import {readChecked,fields,requireValue as ok,plain,words,semver,json,keyOf} from './flagship-data.mjs'
 import {classify} from './auto-intent.mjs'
 
-const pin='73d572d9fa6004b502ce7a2691c040a1e284095f60260c62eb9427dfbfad9e0c'
+const pin='05f882056300adbfc2df5210a6d36fb737d0e74767ec1adbaa036f48baa0ed0e'
 const file=fileURLToPath(new URL('../assets/product-cases.json',import.meta.url))
 const bytes=x=>Buffer.byteLength(json(x))
 const fold=s=>s.normalize('NFKC').toLowerCase().replaceAll('後臺','後台').trim()

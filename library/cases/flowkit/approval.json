@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-19",
   "evidence": {
     "checks": [
       {
@@ -42,8 +42,8 @@
         1024
       ]
     ],
-    "source": "9fb2fe4ca2e8e941445afba43d47202e00a8f05aa47315d4d3fa69cfe22baa42",
-    "version": "1.0.0"
+    "source": "36f6af88429b5ca7cc646516de988aa10d52d85d885bf42e79dfc1ad8b1c994f",
+    "version": "1.0.1"
   },
-  "reviewer": "Codex - local Chromium desktop and mobile review"
+  "reviewer": "Codex (original layout, step binding, local branch result and 8 desktop/mobile captures reviewed)"
 }

@@ -8,7 +8,7 @@
     "how": "點條件節點，輸入 3000 並改為財務覆核後儲存。"
   },
   "flow-run": {
-    "anchor": "const path=price",
+    "anchor": "const decision=price",
     "how": "前往試跑，使用 3600 元執行。"
   },
   "flow-history": {

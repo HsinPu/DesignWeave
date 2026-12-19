@@ -27,7 +27,7 @@
 <div class="meta"><span>01 / 04　PRODUCT CASES</span><time datetime="2026-12-19">2026.12.19</time></div>
 <h1>把 86 個網站做成完整產品案例</h1>
 <p class="intro">每個網站都要讓人找到足夠資訊、做出選擇、完成工作，出錯後還能接著做。沿用現有網站和品牌，讓 DesignWeave 能引用經過驗證的做法。</p>
-<div class="status"><b>P0–P9 · P8 選案與目標對應</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a><a href="../auto-spec/index.html">全自動 Spec 規劃</a></div>
+<div class="status"><b>P0–P9 · P9 整體驗收與本機交付</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a><a href="../auto-spec/index.html">全自動 Spec 規劃</a></div>
 </header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#pilot">六個先導任務</a>
 <a href="#scope">交付範圍與現況</a>
@@ -54,12 +54,12 @@
 <div class="sample-image"><a href="../../../examples/filters/index.html#workbench"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/extended/previews/filters-desktop.webp" alt="潮汐商行・訂單管理，開啟現有分批履約"></a>
 <p>現有「分批履約」起始預覽</p></div>
 <div class="contrast-pair">
-<div class="found"><b>現況 · 12 / 12 筆品項不符</b><p>明細是 A6 方格本 1 本，配貨顯示海鹽，數量為 2。兩邊都是 120 元。</p></div>
-<div class="wanted"><b>目標 · 待開發</b><p>明細、配貨和報表從同一張訂單取值。超出可用量時，缺貨行留在原批次待處理。</p></div>
+<div class="found"><b>1.95.0 · 12 / 12 筆品項不符</b><p>明細是 A6 方格本 1 本，配貨顯示海鹽，數量為 2。兩邊都是 120 元。</p></div>
+<div class="wanted"><b>1.104.0 · 站內操作</b><p>明細、配貨和報表從同一張訂單取值。超出可用量時，缺貨行留在原批次待處理。</p></div>
 </div>
 </div>
-<div class="readback"><b>驗收時要看到</b><p>12 筆同號訂單逐行比對。已成功的行重試時不再扣庫存。</p></div>
-<div class="minor"><a href="sites.html#case-filters">逐站要求 →</a><a href="../../../examples/filters/index.html">開啟現行網站</a><a href="roadmap.html#p2">P2 先導驗收</a></div>
+<div class="readback"><b>核對重點</b><p>12 筆同號訂單逐行比對。已成功的行重試時不再扣庫存。</p></div>
+<div class="minor"><a href="sites.html#case-filters">驗收紀錄 →</a><a href="../../../examples/filters/index.html">開啟現行網站</a><a href="roadmap.html#p2">P2 先導驗收</a></div>
 </div>
 <div class="example" id="demo-cutline" data-demo="cutline">
 <div class="example-heading"><h3>Cutline・影片剪輯台</h3><span>海岸線 · 25 fps</span></div>
@@ -68,12 +68,12 @@
 <div class="sample-image"><a href="../../../examples/cutline/index.html#workbench"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/extended/previews/cutline-desktop.webp" alt="Cutline・影片剪輯台，開啟現有精剪輸出區間"></a>
 <p>現有「精剪輸出區間」起始預覽</p></div>
 <div class="contrast-pair">
-<div class="found"><b>現況 · 同次操作出現兩種片長</b><p>匯出顯示 16 秒，精剪卻開啟另一條 48 秒的時間軸。</p></div>
-<div class="wanted"><b>目標 · 待開發</b><p>精剪帶入目前版本和 400 幀，保留片段、標記與字幕，輸出前可返回修剪。</p></div>
+<div class="found"><b>1.95.0 · 同次操作出現兩種片長</b><p>匯出顯示 16 秒，精剪卻開啟另一條 48 秒的時間軸。</p></div>
+<div class="wanted"><b>1.104.0 · 站內操作</b><p>精剪帶入目前版本和 400 幀，保留片段、標記與字幕，輸出前可返回修剪。</p></div>
 </div>
 </div>
-<div class="readback"><b>驗收時要看到</b><p>取第 125 幀至第 375 幀前，得到 250 幀。逐段回讀字幕與剪接清單。</p></div>
-<div class="minor"><a href="sites.html#case-cutline">逐站要求 →</a><a href="../../../examples/cutline/index.html">開啟現行網站</a><a href="roadmap.html#p2">P2 先導驗收</a></div>
+<div class="readback"><b>核對重點</b><p>取第 125 幀至第 375 幀前，得到 250 幀。逐段回讀字幕與剪接清單。</p></div>
+<div class="minor"><a href="sites.html#case-cutline">驗收紀錄 →</a><a href="../../../examples/cutline/index.html">開啟現行網站</a><a href="roadmap.html#p2">P2 先導驗收</a></div>
 </div>
 <div class="example" id="demo-counter" data-demo="counter">
 <div class="example-heading"><h3>麥角・烘焙門市收銀</h3><span>收據 #101 · 現金</span></div>
@@ -82,12 +82,12 @@
 <div class="sample-image"><a href="../../../examples/counter/index.html#workbench"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/extended/previews/counter-desktop.webp" alt="麥角・烘焙門市收銀，開啟現有門市退貨"></a>
 <p>現有「門市退貨」起始預覽</p></div>
 <div class="contrast-pair">
-<div class="found"><b>現況 · 退貨入口未帶回新單</b><p>新單是南門店 #101。退貨畫面使用小南門店 #0837，無法直接退剛買的那一項。</p></div>
-<div class="wanted"><b>目標 · 待開發</b><p>以當班收據選單帶回原單，清楚區分歷史練習單、可退量和已退金額。</p></div>
+<div class="found"><b>1.95.0 · 退貨入口未帶回新單</b><p>新單是南門店 #101。退貨畫面使用小南門店 #0837，無法直接退剛買的那一項。</p></div>
+<div class="wanted"><b>1.104.0 · 站內操作</b><p>以當班收據選單帶回原單，清楚區分歷史練習單、可退量和已退金額。</p></div>
 </div>
 </div>
-<div class="readback"><b>驗收時要看到</b><p>退一件 70 元的可頌後，該筆淨額 185 元。舊收據不變，交班單同步。</p></div>
-<div class="minor"><a href="sites.html#case-counter">逐站要求 →</a><a href="../../../examples/counter/index.html">開啟現行網站</a><a href="roadmap.html#p2">P2 先導驗收</a></div>
+<div class="readback"><b>核對重點</b><p>退一件 70 元的可頌後，該筆淨額 185 元。舊收據不變，交班單同步。</p></div>
+<div class="minor"><a href="sites.html#case-counter">驗收紀錄 →</a><a href="../../../examples/counter/index.html">開啟現行網站</a><a href="roadmap.html#p2">P2 先導驗收</a></div>
 </div>
 <div class="example" id="demo-roastery" data-demo="roastery">
 <div class="example-heading"><h3>Ember &amp; Co.・餘燼咖啡供應</h3><span>晨霧 · 每週 6,300 g</span></div>
@@ -96,12 +96,12 @@
 <div class="sample-image"><a href="../../../examples/roastery/index.html#workbench"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/extended/previews/roastery-desktop.webp" alt="Ember &amp; Co.・餘燼咖啡供應，開啟現有每週供豆"></a>
 <p>現有「每週供豆」起始預覽</p></div>
 <div class="contrast-pair">
-<div class="found"><b>現況 · 兩個包裝基準</b><p>一頁用 1 kg 算 7 包，另一頁用 500 g 算 13 包。各自算式成立，包裝選擇沒有銜接。</p></div>
-<div class="wanted"><b>目標 · 待開發</b><p>先選包裝，再把克數、餘量、配送頻率帶到兩頁。改包裝會提示數量變動。</p></div>
+<div class="found"><b>1.95.0 · 兩個包裝基準</b><p>一頁用 1 kg 算 7 包，另一頁用 500 g 算 13 包。各自算式成立，包裝選擇沒有銜接。</p></div>
+<div class="wanted"><b>1.104.0 · 站內操作</b><p>先選包裝，再把克數、餘量、配送頻率帶到兩頁。改包裝會提示數量變動。</p></div>
 </div>
 </div>
-<div class="readback"><b>驗收時要看到</b><p>不計試機損耗。500 g 裝餘 200 g，1 kg 裝餘 700 g，各批加總等於訂購量。</p></div>
-<div class="minor"><a href="sites.html#case-roastery">逐站要求 →</a><a href="../../../examples/roastery/index.html">開啟現行網站</a><a href="roadmap.html#p2">P2 先導驗收</a></div>
+<div class="readback"><b>核對重點</b><p>不計試機損耗。500 g 裝餘 200 g，1 kg 裝餘 700 g，各批加總等於訂購量。</p></div>
+<div class="minor"><a href="sites.html#case-roastery">驗收紀錄 →</a><a href="../../../examples/roastery/index.html">開啟現行網站</a><a href="roadmap.html#p2">P2 先導驗收</a></div>
 </div>
 <div class="example" id="demo-lenslab" data-demo="lenslab">
 <div class="example-heading"><h3>Lenslab・光學模組選型</h3><span>L-16 · 工作距離 600 mm</span></div>
@@ -110,12 +110,12 @@
 <div class="sample-image"><a href="../../../examples/lenslab/index.html#workbench"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/extended/previews/lenslab-desktop.webp" alt="Lenslab・光學模組選型，開啟現有視野計算台"></a>
 <p>現有「視野計算台」起始預覽</p></div>
 <div class="contrast-pair">
-<div class="found"><b>現況 · 判斷依據不足</b><p>技術頁只有焦距、水平視角、應用、系列。無法從表格判斷安裝尺寸及感測器相容性。</p></div>
-<div class="wanted"><b>目標 · 待開發</b><p>讓工程師並排看結構圖、同景樣張與相容表。保留參數，將可用選項帶到索樣。</p></div>
+<div class="found"><b>1.95.0 · 判斷依據不足</b><p>技術頁只有焦距、水平視角、應用、系列。無法從表格判斷安裝尺寸及感測器相容性。</p></div>
+<div class="wanted"><b>1.104.0 · 站內操作</b><p>讓工程師並排看結構圖、同景樣張與相容表。保留參數，將可用選項帶到索樣。</p></div>
 </div>
 </div>
-<div class="readback"><b>驗收時要看到</b><p>感測器寬 12.8 mm 時，16 mm 鏡頭在簡化模型中覆蓋 480 mm。改型號後圖表與列印一起變。</p></div>
-<div class="minor"><a href="sites.html#case-lenslab">逐站要求 →</a><a href="../../../examples/lenslab/index.html">開啟現行網站</a><a href="roadmap.html#p2">P2 先導驗收</a></div>
+<div class="readback"><b>核對重點</b><p>感測器寬 12.8 mm 時，16 mm 鏡頭在簡化模型中覆蓋 480 mm。改型號後圖表與列印一起變。</p></div>
+<div class="minor"><a href="sites.html#case-lenslab">驗收紀錄 →</a><a href="../../../examples/lenslab/index.html">開啟現行網站</a><a href="roadmap.html#p2">P2 先導驗收</a></div>
 </div>
 <div class="example" id="demo-daypost" data-demo="daypost">
 <div class="example-heading"><h3>Daypost・郵件驗證碼</h3><span>練習信箱 · 驗證信重寄</span></div>
@@ -124,21 +124,21 @@
 <div class="sample-image"><a href="../../../examples/daypost/index.html#workbench"><img width="1440" height="900" loading="lazy" decoding="async" src="../../../examples/extended/previews/daypost-desktop.webp" alt="Daypost・郵件驗證碼，開啟現有新信箱驗證"></a>
 <p>現有「新信箱驗證」起始預覽</p></div>
 <div class="contrast-pair">
-<div class="found"><b>現況 · 保留既有復原能力</b><p>已有新舊碼判別與重寄。接下來要驗證延遲送達、信箱切換及登入後的返回位置。</p></div>
-<div class="wanted"><b>目標 · 待開發</b><p>沿用精簡表單，讓最新簽發的信件可辨識，錯碼或到期後保留正確的返回位置。</p></div>
+<div class="found"><b>1.95.0 · 保留既有復原能力</b><p>已有新舊碼判別與重寄。接下來要驗證延遲送達、信箱切換及登入後的返回位置。</p></div>
+<div class="wanted"><b>1.104.0 · 站內操作</b><p>沿用精簡表單，讓最新簽發的信件可辨識，錯碼或到期後保留正確的返回位置。</p></div>
 </div>
 </div>
-<div class="readback"><b>驗收時要看到</b><p>舊信晚到仍失效，最新碼只用一次。換信箱與登出時都清除舊憑據。</p></div>
-<div class="minor"><a href="sites.html#case-daypost">逐站要求 →</a><a href="../../../examples/daypost/index.html">開啟現行網站</a><a href="roadmap.html#p2">P2 先導驗收</a></div>
+<div class="readback"><b>核對重點</b><p>舊信晚到仍失效，最新碼只用一次。換信箱與登出時都清除舊憑據。</p></div>
+<div class="minor"><a href="sites.html#case-daypost">驗收紀錄 →</a><a href="../../../examples/daypost/index.html">開啟現行網站</a><a href="roadmap.html#p2">P2 先導驗收</a></div>
 </div>
 </fieldset>
-<p class="small">這是文件示意。圖片取自目前的任務入口，並非改版後畫面。切換不會更動網站。現況與重現方式見<a href="../../research/24-product-case-audit.md">本機內容盤點</a>。</p>
+<p class="small">圖片取自新版任務入口。點圖可開啟示範網站。各站操作證據見<a href="sites.html">逐站清單</a>。舊版重現方式見<a href="../../research/24-product-case-audit.md">本機內容盤點</a>。</p>
 </section>
 <section id="scope">
 <h2><span>01.2</span>交付範圍與現況</h2>
 <p>以 1.95.0 為起點。81 站的站內操作和 5 個多任務產品都在同一個<a href="../../../index.html?view=site">網站總覽</a>。每個 ID 只維護一個可操作網站，舊入口沿用轉址。16 份 Spec 與 120 套配色是相容性檢查對象，不另算網站。</p>
 <figure><figcaption>使用者在每個產品都能走完的路徑</figcaption><ol class="flow"><li><b>找到依據</b><span>比較資料，知道一個選項為什麼可用或受限。</span></li><li><b>處理變動</b><span>完成一個會改變結果的動作，能處理錯誤或撤銷。</span></li><li><b>查回結果</b><span>從明細、報表或輸出回查原本那筆資料。</span></li></ol></figure>
-<p>桌機與手機各檢查 432 個主要畫面，61 站各有 4 個。原有 420 次流程重播通過，另外比對跨頁資料才發現同號訂單的品項落差。畫面數與字數只用來定位需要深入檢查的地方。</p>
+<p>1.95.0 以桌機與手機各檢查 432 個主要畫面，61 站各有 4 個。原有 420 次流程重播通過，另外比對跨頁資料才發現同號訂單的品項落差。畫面數與字數只用來定位需要深入檢查的地方。</p>
 <div class="note"><b>「真實產品案例」採可離線使用的前端範圍</b><p>提供原創文案、圖像、模擬資料與可實際操作的前端行為。登入、付款、寄信、伺服器控制與推論只做明示模擬。匯出可讀回的檔案，清楚說明格式與限制。上線後端、真實交易及雲端維運另行立案。</p></div>
 </section>
 <section id="depth">
@@ -155,7 +155,7 @@
 </section>
 <section id="done">
 <h2><span>01.4</span>何時可以說完成</h2>
-<p>每站逐項通過內容、操作、跨頁資料、復原、可用性及 Skill 採用檢查。前端案例完成、工具可檢索和助手實際採用分開報告。只有 86 個不同 ID 都有當版證據，才能宣告全部網站升級。</p>
+<p>1.104.0 的 86 站各驗主流程、例外後恢復與取消或返回。桌機及手機合計 516 次，另有 86 次錯值對照。開啟<a href="sites.html">逐站紀錄</a>看實際讀回值。<a href="../../research/25-product-case-validation.md">獨立試用</a>另列助手查詢、選案與採用的限制。</p>
 <div class="readers"><a href="architecture.html#selection"><strong>讓 Skill 用得上</strong>選對做法、對應真實元件、回驗目標站。</a><a href="sites.html"><strong>每一站的工作</strong>按系列查看現況、內容、失敗路徑和結果。</a><a href="roadmap.html#stages"><strong>P0 至 P9</strong>查每階段交付、停止條件與下一批入口。</a></div>
 </section>
 <footer><a href="#top">↑ 回頁首</a><a href="architecture.html">資料與選案 →</a></footer>

@@ -13,7 +13,7 @@ const start=(i,d)=>{
 const shift=(i,d)=>names[i]+' · 12/'+(14+d)+' '+shifts[board[i][d]]
 place('edit','request',()=>board[person][day]?msg('已發布的班次',shift(person,day)+' · 需具備'+req(person,day)+'資格')+button('swap','申請代班'):'尚無可交接的班次。',{swap(){start(person,day)}})
 place('coverage','availability',()=>`<h2>可交接時段</h2><div class="grid">${days.map((name,d)=>`<article>${msg('週'+name,missing(d)?'缺班，代班不會增加當天人力。':'目前班次人數足夠。')}
-  ${board.map((v,i)=>candidate(i,d)>=0?button('swap:'+i+':'+d,shift(i,d)):null).join('')}</article>`).join('')}</div>`,
+  ${actionRow(...board.map((v,i)=>candidate(i,d)>=0?button('swap:'+i+':'+d,shift(i,d)):null))}</article>`).join('')}</div>`,
   {swap:(i,d)=>start(+i,+d)})
 place('hours','weekly',()=>`<div class="stack"><h2>分週工時</h2>${table(['成員','資格','12/14–20','12/21–27'],names.map((name,i)=>[name,training[i],hours(board[i])+' h',nextWeek[i]+' h']),'分週核對')}
   ${links(records(),(v,i)=>'S-'+(i+61)+' · '+v.info[0][1]+' · '+(v.decline?'駁回':'生效'))}</div>`)

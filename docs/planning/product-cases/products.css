@@ -93,6 +93,24 @@
 .site-content dt,.milestone dt {font-weight:bold}
 .products dd {margin:0}
 .relation {padding:6px 10px; border-radius:4px; background:var(--sea)}
+.run-results {
+  margin:12px 0 0;
+  border-block:1px solid #c5d6d6;
+  font-size:.93rem;
+  overflow-wrap:anywhere;
+}
+.run-results summary {
+  display:list-item;
+  padding:12px 4px;
+  font-weight:700;
+  color:var(--pine);
+  cursor:pointer;
+}
+.run-results summary:focus-visible {outline:3px solid var(--blue); outline-offset:2px}
+.run-results summary:hover {text-decoration:underline; text-underline-offset:3px}
+.products .run-results p,.products .run-results ul {font-size:inherit; line-height:1.7; margin:0 4px 10px}
+.products .run-results ul {padding-left:1.25em}
+.run-results del {color:var(--warm); text-decoration-thickness:2px}
 .live-links {margin-top:8px; color:var(--muted)}
 .milestone {padding:20px 22px}
 .stage-title {margin-bottom:8px}

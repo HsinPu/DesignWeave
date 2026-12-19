@@ -9,7 +9,8 @@ p{max-width:72ch}
 small,.meta{font-size:.85rem}
 b,strong,h2,h3{font-weight:650}
 a,button,select,input,textarea{font:inherit;color:inherit;touch-action:manipulation}
-a,button,select{cursor:pointer}
+a,button,select,summary{cursor:pointer}
+summary{min-height:44px;padding-block:10px;touch-action:manipulation}
 a{display:inline-flex;align-items:center;min-height:44px;line-height:1.45;text-underline-offset:.22em}
 input,button,select,textarea{min-height:44px;padding:8px 12px;border:1px solid color-mix(in srgb,currentColor 55%,transparent);border-radius:5px;background:transparent;max-width:100%}
 input[type=checkbox]{width:22px}

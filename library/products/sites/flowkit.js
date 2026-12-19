@@ -18,17 +18,17 @@ function test(s){
   if(verify(s))return '<p>請接好兩個分支並消除循環，才能逐筆試跑。</p>'
   return line(samples(s).map(v=>[money(v),route(s,v).join(' → ')]))
 }
-function logEvent(v,amount,path,kind){
-  history.unshift({id:history.length+1,version:v.version,limit:v.limit,amount,path:[...path],kind})
+function logEvent(v,amount,steps,kind){
+  history.unshift({id:history.length+1,version:v.version,limit:v.limit,amount,steps:[...steps],kind})
 }
-place('rules','graph-edit',()=>button('build','以目前已儲存版本編排節點')+jump('runs','試跑紀錄'),{build:entry},{where:'#msg',after:true})
+place('rules','graph-edit',()=>actionRow(button('build','以目前已儲存版本編排節點'),jump('runs','試跑紀錄')),{build:entry},{where:'#msg',after:true})
 place('simulate','boundary',()=>`<div class="stack">${msg('邊界檢查 · v'+rule.version,'各筆只執行符合條件的分支。')}
   ${fields(samples(config()).map(v=>[money(v),v>=rule.limit?rule.yes:rule.no]))}
   <div class="row">${button('try','試跑門檻上下')}${button('build','以這筆金額編排')}</div>${jump('runs','執行軌跡')}</div>`,{
   build:entry,try(){for(const n of samples(config())){$('#price').value=n;$('#fire').click()}location.hash='runs'}
 },{where:'#result',after:true})
 place('runs','trace',()=>`<div class="stack"><h3>版本與路徑</h3>${history.map(h=>`<article><small>#${h.id} · v${h.version} · 門檻 ${h.limit}</small>
-  <h3>${esc(h.kind)} · ${money(h.amount)}</h3><p>${esc(h.path.join(' → '))}</p>${button('rerun:'+h.id,'用目前規則重試')}</article>`).join('')||'請先執行一次。'}
+  <h3>${esc(h.kind)} · ${money(h.amount)}</h3><p>${esc(h.steps.join(' → '))}</p>${button('rerun:'+h.id,'用目前規則重試')}</article>`).join('')||'請先執行一次。'}
   ${links(records(),r=>'v'+r.version+' · '+r.run)}</div>`,{
   rerun(i){const h=history.find(r=>r.id===+i);$('#price').value=h.amount;$('#fire').click()}
 },{where:'#log',before:true,label:'版本與路徑'})
@@ -63,14 +63,14 @@ Object.assign(p,{
   review:s=>base.review(s)+test(s),
   save(r){
     rule={version:rule.version+1,limit:r.limit,yes:targets[r.yes],no:targets[r.no],exit:r.exit}
-    r.version=rule.version;r.path=route(r)
-    logEvent(rule,r.amount,r.path,r.run)
-    runs.unshift({price:r.amount,rule,path:route(r)[2]})
+    r.version=rule.version;r.steps=route(r)
+    logEvent(rule,r.amount,r.steps,r.run)
+    runs.unshift({price:r.amount,rule,decision:r.steps[2]})
     $('#result').textContent='';render()
   },
-  summary:r=>[...base.summary(r),['版本','v'+(r.version??rule.version+1)],['步驟',(r.path||route(r)).join(' → ')]],
-  export:r=>({version:r.version,path:r.path,boundaries:samples(r).map(n=>({amount:n,path:route(r,n)}))}),
+  summary:r=>[...base.summary(r),['版本','v'+(r.version??rule.version+1)],['步驟',(r.steps||route(r)).join(' → ')]],
+  export:r=>({version:r.version,path:[...r.steps],boundaries:samples(r).map(n=>({amount:n,path:[...route(r,n)]}))}),
   after:()=>jump('runs','核對各版本路徑'),
-  reopen(s){delete s.path;delete s.version},
+  reopen(s){delete s.steps;delete s.version},
   reset(){history.length=runs.length=0;rule={version:1,limit:5000,yes:'主管審核',no:'直接登記'};render()}
 })

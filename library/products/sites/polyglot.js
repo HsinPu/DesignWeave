@@ -23,7 +23,7 @@ place('bundle','deliveries',()=>`<div class="stack"><h3>已交付版本</h3>${re
 function bundle(s){return {...base.export(s),forms:{'files.count':{one:s['single'+s.lang],other:s[localKey(s.lang,1)]}}}}
 const snapshot=place('preview','readback',()=>{
   const r=records()[readIndex]
-  if(!r)return button('check','檢查窄版')+jump('bundle','所有語系檔')
+  if(!r)return actionRow(button('check','檢查窄版'),jump('bundle','所有語系檔'))
   const b=JSON.parse(JSON.stringify(bundle(r)))
   return `<article class="stack">${msg('交付檔 v'+(readIndex+1)+' · '+b.locale,'只讀預覽，和上方編輯中的版本分開。')}
     <div class="row">${[0,1,12].map(n=>button('count:'+n,n+' 份')).join('')}</div>${fields(Object.entries(b.messages).map(([k,v])=>[k,

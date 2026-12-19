@@ -28,7 +28,7 @@
 <div class="meta"><span>04 / 04　PRODUCT CASES</span><time datetime="2026-12-19">2026.12.19</time></div>
 <h1>P0 至 P9 開發與驗收</h1>
 <p class="intro">從可重現的缺口開始，先讓六站走完整個流程，再分批覆蓋另外 80 站。最後驗證 Skill 是否能用對做法，以及各個離線包能否重建。</p>
-<div class="status"><b>P0–P9 · P8 選案與目標對應</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a><a href="../auto-spec/index.html">全自動 Spec 規劃</a></div>
+<div class="status"><b>P0–P9 · P9 整體驗收與本機交付</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a><a href="../auto-spec/index.html">全自動 Spec 規劃</a></div>
 </header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#batches">六批網站怎麼分</a>
 <a href="#stages">各階段交付與停止條件</a>
@@ -44,8 +44,8 @@
 <a href="#p5"><span>P5　企業與生活</span><strong>16 站</strong><small>目標累計 56 / 86</small></a>
 <a href="#p6"><span>P6　影像與插畫</span><strong>17 站</strong><small>目標累計 73 / 86</small></a>
 <a href="#p7"><span>P7　影音與多任務</span><strong>13 站</strong><small>目標累計 86 / 86</small></a></div>
-<p>以上數量是分派目標。P0 和 P1 做基線與共用準備，P2–P7 逐站交付，P8 和 P9 負責整體驗證。沒有重複的站，也不建立第二個網站版本。可從<a href="sites.html">11 個系列</a>反查各站。</p>
-<div class="note"><b>執行紀錄 · P8 已接入 86 站與 25 條具名流程。工具與實作分開驗證，發布依 P9 完整回歸。</b><p>每一階段至少一次英文 Git 提交，批次可按系列拆成可驗收的小批。完成後附本版來源、操作結果、未驗項目與下一階段依賴。只做本機提交，推送需另有指示。</p></div>
+<p>以上數量依實際批次統計。P0 和 P1 做基線與共用準備，P2–P7 逐站交付，P8 和 P9 負責整體驗證。沒有重複的站，也不建立第二個網站版本。可從<a href="sites.html">11 個系列</a>反查各站。</p>
+<div class="note"><b>執行紀錄 · 86 站沿用相同入口。分開記錄新版旅程、原站操作與獨立選案試用。</b><p>每一階段至少一次英文 Git 提交，批次可按系列拆成可驗收的小批。完成後附本版來源、操作結果、未驗項目與下一階段依賴。只做本機提交，推送需另有指示。</p></div>
 </section>
 <section id="stages">
 <h2><span>04.2</span>各階段交付與停止條件</h2>
@@ -124,12 +124,12 @@
 <tr><th scope="row">生命週期與離線</th><td data-label="通過條件">直接開網址、返回、重新整理、停用儲存、無網路及重複提交都按各站已註明的規則處理。</td><td data-label="怎麼防止誤判">練習憑據不能寫進網址、紀錄或輸出。沒有外部請求，禁止接真金流或操作正式設備。匯出需解析內容、種類與實際長度。</td></tr>
 <tr><th scope="row">容量與速度</th><td data-label="通過條件">P0 固定環境記錄首次可操作時間、長清單切換和包大小，在 P1 訂出上限並保留理由。相同裝置和資料各測五次，記中位數與最大值。</td><td data-label="怎麼防止誤判">保留原有大小上限。超限先查素材、重複資料或渲染成本，無法說明的退化停止交付。量測不可混用另一部機器的數字。</td></tr>
 </tbody></table>
-<p><b>規劃下限為 516 次新旅程檢查</b>，即 86 站 × 3 條路徑 × 2 個尺寸。另有每站至少一個刻意錯誤的對照。既有 420 次重播是 1.95.0 的歷史觀察，兩者有重疊，不能直接相加或當作本版已通過。</p>
+<p><b>1.104.0 完成 516 次新旅程檢查</b>，即 86 站 × 3 條路徑 × 2 個尺寸。另有每站一次錯值對照。既有 420 次操作也已在同一份解壓包重新驗證。兩組有重疊，分別列計。<a href="sites.html">逐站查看讀回值</a>。</p>
 <div class="note"><b>逐站驗收表的最低欄位</b><p>網站和版本、情境、角色、裝置、路由、起始資料、每步選擇、預期和實際、反例失敗點、受保護項目、截圖或輸出、審閱者及日期。必要項缺測不得放行，不適用須附理由。</p></div>
 </section>
 <section id="skill">
 <h2><span>04.4</span>如何驗證 Skill 真正用到</h2>
-<table><caption>以下是新驗收設計，未執行。測試輸入、評分答案和來源分開管理。</caption>
+<table><caption>測試輸入、評分答案和來源分開管理。詳見<a href="../../research/25-product-case-validation.md">兩輪試用、補充試驗和未命中結果</a>。</caption>
 <thead><tr><th scope="col">層次</th><th scope="col">樣本與通過方式</th><th scope="col">要留下的證據</th></tr></thead>
 <tbody>
 <tr><th scope="row">查詢工具</th><td data-label="樣本與通過方式">每站一個自然語言正例和一個只改必要條件的排除例。正例要找得到可用關係，反例不可推薦被禁止的行為。另逐條核對 25 個任務代號。</td><td data-label="要留下的證據">可接受站或做法的集合先定義。分別報告命中、漏選、誤選、未涵蓋與查詢大小。兩個 Ledgerly 用任務與 ID 區分。</td></tr>
@@ -144,10 +144,11 @@
 <li><h3>重建與回歸分開</h3><p>在新目錄先產候選，核對來源與截圖後才更新核准資料。驗證命令只讀既有證據。更動共用檔須重跑原作、站內任務、配色及圖鑑相容性。舊版成績、故障樣本與未命中紀錄另存。</p></li>
 <li><h3>由乾淨副本驗收</h3><p>同步中英文 README、版本與變更紀錄，查授權和相對連結，再按已審核的 Git 清單重建來源包。實際安裝精簡 Skill，解壓網站集與總覽，從首頁、深層連結及舊網址都要能回到同一站。</p></li>
 <li><h3>出錯時退回整批相依版本</h3><p>凍結失敗候選和錯誤紀錄。從上一個通過的版本另建副本，成套還原來源、資料形狀、縮圖、索引和核准清單。驗證舊版可用且無資料遺失後再替換有問題的本機包。若無法回讀資料就保留原件並停止。</p></li></ol>
-<table><caption>可沿用的現行檢查入口。新增的語意對照和獨立試用仍需另外實作。</caption>
+<table><caption>本版回歸入口。<a href="../../../benchmarks/products/README.md">重驗說明</a>區分已保存的摘要和新的操作測試。</caption>
 <thead><tr><th scope="col">範圍</th><th scope="col">現有命令或文件</th><th scope="col">完成時另查</th></tr></thead>
 <tbody>
 <tr><th scope="row">本機文件</th><td data-label="現有命令或文件"><code>node --test tests/guide.test.mjs</code></td><td data-label="完成時另查">確認 86 站清單、批次、連結和示意。僅證明規劃可讀。</td></tr>
+<tr><th scope="row">逐站驗收</th><td data-label="現有命令或文件"><code>node --test tests/products-delivery.test.mjs</code></td><td data-label="完成時另查">361 個靜態入口與 21 個動態明細分開查。<a href="../../../benchmarks/products/README.md">本機驗收截圖</a>可依任務比對復原前後。</td></tr>
 <tr><th scope="row">原作與任務</th><td data-label="現有命令或文件"><code>npm run test:extended</code>、<code>node --test tests/flagship-*.test.mjs</code></td><td data-label="完成時另查">保留原有測點，另按實際清單從網站帶值進入任務，檢查跨頁、重試與匯出。</td></tr>
 <tr><th scope="row">圖庫與配色</th><td data-label="現有命令或文件"><code>npm run check:catalog</code>、<code>npm run check:gallery</code>、<code>npm run check:site-release</code></td><td data-label="完成時另查">先依<a href="../../../README.zh-TW.md">維護說明</a>產生該版證據，再用完整解壓包驗證。</td></tr>
 <tr><th scope="row">安裝與分發</th><td data-label="現有命令或文件"><code>npm test</code>、<code>npm run check:host</code>、<code>npm run test:release</code>、<code>npm run build</code>、<code>python tools/release.py --verify</code></td><td data-label="完成時另查">三個標準包與選用包分開核對。核對完成不代表已對外發布。</td></tr>

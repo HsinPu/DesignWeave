@@ -6,6 +6,7 @@ import {createHash} from 'node:crypto'
 import {join,resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {chromium} from 'playwright'
+import {inspectPanels} from './panels.mjs'
 import {step} from '../../skills/designweave/scripts/check.mjs'
 
 const [out,...only]=process.argv.slice(2)
@@ -39,10 +40,29 @@ async function replay(row,width,mode){
   const run={id,width,mode,steps:[],checks:[],images:[],files:[],failures:[]}
   const p=await browser.newPage({offline:true,locale:'zh-TW',viewport:{width,height:width===390?844:900},reducedMotion:'reduce'})
   p.setDefaultTimeout(4400)
-  p.on('pageerror',e=>run.failures.push(e.message))
+  p.on('pageerror',e=>run.failures.push(row.family==='login'?'login script error':e.message))
   p.on('request',req=>{if(/^https?:/.test(req.url()))run.failures.push('external request')})
   const loc=target=>typeof target==='string'?p.locator(selectors[target]||target).first():target
-  const record=(...values)=>run.steps.push([new URL(p.url()).hash,...values])
+  const login=row.family==='login'
+  const route=value=>{
+    const {search,hash}=new URL(value)
+    if(login&&(search||hash&&!row.views.includes(hash.slice(1))&&!/^#workbench(?:-review|-records)?$/.test(hash))){
+      if(!run.failures.includes('login route'))run.failures.push('login route')
+      return '[withheld]'
+    }
+    return hash
+  }
+  if(login){
+    p.on('framenavigated',f=>{if(f===p.mainFrame())route(f.url())})
+    await p.addInitScript(()=>{
+      const set=Storage.prototype.setItem
+      let writes=0
+      Object.defineProperty(window,'dwObservedWrites',{get:()=>writes})
+      Storage.prototype.setItem=function(...args){writes++;return set.apply(this,args)}
+    })
+  }
+  // Login selectors and even native check arguments can contain practice codes.
+  const record=(action,...args)=>run.steps.push([route(p.url()),action,...login?[]:args])
   const visit=async key=>{
     record('visit',key)
     await p.evaluate(key=>{location.hash=key},key)
@@ -51,7 +71,18 @@ async function replay(row,width,mode){
     else await loc('[data-page="'+key+'"]').waitFor()
   }
   const wait=async target=>loc(target).waitFor()
-  const click=async target=>{record('click',String(target));await loc(target).click()}
+  async function inspectActions(){
+    if(!row.entry.startsWith('examples/'))return
+    const {panels}=await p.evaluate(inspectPanels)
+    for(const panel of panels)assert.deepEqual(panel.issues,[],id+' / '+panel.key+' '+JSON.stringify(panel.issues))
+  }
+  const click=async target=>{
+    record('click',String(target))
+    const el=loc(target)
+    await el.waitFor({state:'visible'})
+    await inspectActions()
+    await el.click()
+  }
   const fill=async(target,value)=>{record('fill',target,String(value));await loc(target).fill(String(value))}
   const select=async(target,value)=>{record('select',target,String(value));await loc(target).selectOption(String(value))}
   const op=name=>'[data-op="'+name+'"]:visible'
@@ -77,7 +108,11 @@ async function replay(row,width,mode){
     const text=await get(target)
     for(const value of values)equal(String(target),check(String(target),text,value),value)
   }
-  const value=async(key,want)=>equal(key,await loc(key).inputValue(),String(want))
+  async function value(key,want){
+    const input=loc(key)
+    await input.waitFor({state:'visible'})
+    equal(key,await input.inputValue(),String(want))
+  }
   async function reject(message){
     await click('dw-workbench .primary[data-cmd="review"]')
     await see('problem',message)
@@ -108,6 +143,8 @@ async function replay(row,width,mode){
   }
   async function snap(name,target){
     if(target)await loc(target).evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
+    await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true)))))
+    await inspectActions()
     const dimensions=await p.evaluate(()=>[document.documentElement.scrollWidth,document.documentElement.clientWidth])
     assert.ok(dimensions[0]<=dimensions[1]+1,'document overflow '+dimensions)
     const file=`${id}-${width}-${mode}-${name}.png`
@@ -133,10 +170,14 @@ async function replay(row,width,mode){
     if(mode==='normal'&&width===1440)assert.ok(run.control,'missing matched negative control')
     assert.ok(run.checks.length>=2,'each journey needs at least two readbacks')
     await snap('result')
-    if(row.family==='access')equal('ephemeral login',await p.evaluate(()=>[localStorage.length,sessionStorage.length]),[0,0])
+    if(login){
+      route(p.url())
+      equal('ephemeral login',await p.evaluate(()=>[localStorage.length,sessionStorage.length,window.dwObservedWrites]),[0,0,0])
+      equal('no login downloads',run.files.length,0)
+    }
   }catch(e){
-    run.failures.push(String(e.stack||e).slice(0,1100))
-    await p.screenshot({path:join(out,id+'-'+width+'-'+mode+'-failure.png')}).catch(()=>{})
+    run.failures.push(login?'login step '+run.steps.length+' / '+(e.name||'failed'):String(e.stack||e).slice(0,1100))
+    if(!login)await p.screenshot({path:join(out,id+'-'+width+'-'+mode+'-failure.png')}).catch(()=>{})
   }finally{
     await p.close()
     metadata.runs.push(run)

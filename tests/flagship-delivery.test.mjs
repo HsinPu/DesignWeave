@@ -10,7 +10,7 @@ test('G9 | preserved gallery and matrix identities keep the pilot separate from 
   assert.equal(item.pilotSessions,6)
   assert.equal(item.candidate,'1.73.0')
   assert.equal(item.historicalCatalog,'1.5.2')
-  assert.equal(item.catalog,'1.5.3')
+  assert.equal(item.catalog,'1.6.0')
   assert.equal(qualifies(item),false)
   assert.equal(qualifies({...item,external:{candidate:item.candidate,publication:'eligible'}}),false)
   assert.equal(qualifies({...item,external:{candidate:item.version,publication:'unverified'}}),false)

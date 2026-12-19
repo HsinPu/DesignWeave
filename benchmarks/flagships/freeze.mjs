@@ -12,7 +12,11 @@ export const revision=JSON.parse(await readFile(new URL('./revision.json',import
 export const releaseFingerprint=digest(JSON.stringify([pinned,seal,revision]))
 // New releases do not change the historical candidates or inherit a trial result.
 export const successor=JSON.parse(await readFile(new URL('../extended/runtime.json',import.meta.url)))
-const additions=[
+const history=name=>new URL('../products/history/1.95.0-'+name+'.json',import.meta.url)
+const previousBytes=await readFile(history('runtime'))
+const previousHash='9e5104ebab8d247c86d180f13401e453e605404a30f14806e14c4444aca115cb'
+export const galleryRelease=JSON.parse(previousBytes)
+const earlier=[
   'SKILL.md','assets/cases-lock.json','assets/cases.json','assets/color-evidence-lock.json',
   'assets/color-evidence.json','assets/extended-cases.json','assets/flagship-index.json',
   'assets/flagship-lock.json','assets/flagship-pack.json','assets/spec-examples.json',
@@ -33,6 +37,9 @@ const additions=[
   'scripts/spec-reference-style.mjs','scripts/spec-render.mjs','scripts/spec-style.mjs',
   'scripts/spec-view.mjs','scripts/spec-writing-model.mjs','scripts/spec-writing-style.mjs',
   'scripts/spec-writing.mjs','scripts/spec.mjs']
+const additions=[...earlier,'assets/product-cases.json','scripts/product-cases.mjs','references/auto-redesign.md',
+  'scripts/auto-design.mjs','scripts/auto-plan.mjs','scripts/auto-report.mjs','references/flagships.md',
+  ...['admin','ai','cut','ops','work'].map(id=>'assets/flagship-'+id+'.json')].sort()
 const delta=['assets/flagship-cut.json','assets/flagship-index.json','assets/flagship-lock.json',
   'assets/flagship-pack.json','references/flagships.md','scripts/flagship-data.mjs',
   'scripts/flagship-root.mjs','scripts/flagships.mjs']
@@ -61,14 +68,21 @@ export async function verifyRuntime(){
   assert.ok(files.every(f=>f.isFile()||f.isDirectory()))
   const names=files.filter(f=>f.isFile()).map(f=>join(f.parentPath,f.name).slice(assets.length+1).replaceAll('\\','/')).sort()
   assert.equal(successor.schemaVersion,1)
-  assert.equal(successor.previous,releaseFingerprint)
+  assert.equal(digest(previousBytes),previousHash)
+  assert.equal(galleryRelease.version,'1.95.0')
+  assert.equal(galleryRelease.previous,releaseFingerprint)
+  assert.deepEqual(Object.keys(galleryRelease.runtime).sort(),earlier)
+  assert.equal(galleryRelease.products.matrix,await hash(history('gallery-matrix')))
+  assert.equal(galleryRelease.products.previousArchive,revision.archives['DesignWeave-'+revision.version+'-flagships.zip'])
+  assert.equal(galleryRelease.websites.previousArchive,revision.archives['DesignWeave-'+revision.version+'-sites.zip'])
+  assert.equal(successor.previous,previousHash)
   assert.deepEqual(Object.keys(successor.runtime).sort(),additions)
   assert.deepEqual(names,[...new Set([...Object.keys(pinned.runtime),...additions])].sort())
   const version=JSON.parse(await readFile(join(root,'package.json'))).version
   assert.equal(version,successor.version)
   assert.notEqual(version,revision.version)
   assert.deepEqual(Object.keys(successor.archives).sort(),['flagships','sites','skill'].map(k=>'DesignWeave-'+version+'-'+k+'.zip'))
-  const previous=pack=>revision.archives['DesignWeave-'+revision.version+'-'+pack+'.zip']
+  const previous=pack=>galleryRelease.archives['DesignWeave-'+galleryRelease.version+'-'+pack+'.zip']
   const shipped=pack=>successor.archives['DesignWeave-'+version+'-'+pack+'.zip']
   assert.equal(successor.products.previousArchive,previous('flagships'))
   assert.notEqual(shipped('flagships'),previous('flagships'))
@@ -88,7 +102,7 @@ export async function verifyRuntime(){
     assert.equal(digest(value),successor.runtime[name]??revision.runtime[name]??pinned.runtime[name],name+' changed after the release freeze')
   }
   return {candidate:pinned.version,version,files:names.length,original:fingerprint,revision:revision.version,
-    fingerprint:digest(JSON.stringify([releaseFingerprint,successor]))}
+    fingerprint:digest(JSON.stringify([previousHash,successor]))}
 }
 export async function verifyArchives(dir,releaseSeal){
   const {archives}=trial(releaseSeal).pack

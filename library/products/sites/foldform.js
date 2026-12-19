@@ -119,7 +119,7 @@ Object.assign(p,{
     }
     choose(active);s.revision=r.release
   },
-  export(s){return {version:s.release,questions:s.titles.map(([title])=>title),path:pathFor(s).rows,branches:s.titles.map(([,opts],i)=>opts.map((name,j)=>({name,next:s['path'+i+j]}))) }},
+  export(s){return {version:s.release,questions:s.titles.map(([title])=>title),path:[...pathFor(s).rows],branches:s.titles.map(([,opts],i)=>opts.map((name,j)=>({name,next:s['path'+i+j]}))) }},
   reopen(s){s.revision=forms[s.form].history.length},
   after:()=>jump('fill','填寫已發佈問卷')+jump('answers','查看逐題分母')
 })

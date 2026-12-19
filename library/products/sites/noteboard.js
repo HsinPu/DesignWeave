@@ -23,7 +23,7 @@ const team=s=>owners[s.owner]
 const work=s=>s.decision||'MT-'+pad(tally(s)[0].root+1)
 const round=()=>`<div class="stack"><h2>會後行動　/　${assignments.size} 項</h2><p>上方為第一輪三票。主持人另開五點決議，合併討論仍可追到每張便條。</p>
   ${button('session','主持第二輪')}${[...assignments.values()].map(r=>`<article>${msg(r.decision+' · '+team(r)+' ／ '+due(r),r.discussion)}
-    ${fields(r.originals.map(v=>[v.by+' · '+pad(v.id+1),v.text]))}${button('record:'+r.index,'回查投票')+button('update:'+r.index,'重新指派')}</article>`).join('')}</div>`
+    ${fields(r.originals.map(v=>[v.by+' · '+pad(v.id+1),v.text]))}${actionRow(button('record:'+r.index,'回查投票'),button('update:'+r.index,'重新指派'))}</article>`).join('')}</div>`
 place('summary','actions',round,{session(){open({decision:null})},update(i){open({...records()[i],info:null})}})
 Object.assign(p,{
   initial:{...base.initial,primary:3,secondary:7,linked:false,due:1,discussion:'和圖書館確認場地與夜間人力。'},

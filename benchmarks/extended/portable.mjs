@@ -18,7 +18,7 @@ const extracted=sourceOnly?root:join(dir,'整合網站 案例')
 const url=pathToFileURL(join(extracted,'index.html'))
 const legacy=new URL('examples/extended/index.html',url)
 const errors=[]
-let visits=0
+let visits=0,roundTrips=0
 
 async function journey(page,row,width){
   const start=new URL('examples/'+row.id+'/index.html',url)
@@ -44,36 +44,46 @@ async function journey(page,row,width){
     })
     assert.ok(reachable,row.id+' '+width+' '+key+' reachable')
   }
-  const before=await read()
-  // Change a real control on the site, then inspect the underlying task draft.
-  if(stores){
-    await page.locator('dw-next [data-home-field][aria-pressed=false]').first().click()
-  }else if(await chooser.evaluate(el=>el.tagName==='SELECT')){
-    const index=await chooser.evaluate(el=>Array.from(el.options).findIndex(v=>!v.disabled&&!v.selected))
-    assert.ok(index>=0,'no second choice for '+key)
-    await chooser.selectOption({index})
-  }else{
-    await chooser.focus()
-    await page.keyboard.press(await chooser.evaluate(el=>el.value===el.max)?'ArrowLeft':'ArrowRight')
+  // Re-enter the same document. Try a second choice, then a far option or range endpoint.
+  for(const edge of [false,true]){
+    const before=await read()
+    // Change a real control on the site, then inspect the underlying task draft.
+    if(stores){
+      const options=page.locator('dw-next [data-home-field][aria-pressed=false]')
+      await (edge?options.last():options.first()).click()
+    }else if(await chooser.evaluate(el=>el.tagName==='SELECT')){
+      const index=await chooser.evaluate((el,edge)=>{
+        const available=v=>!v.disabled&&!v.selected
+        const choices=Array.from(el.options)
+        return edge?choices.findLastIndex(available):choices.findIndex(available)
+      },edge)
+      assert.ok(index>=0,'no second choice for '+key)
+      await chooser.selectOption({index})
+    }else{
+      await chooser.focus()
+      const atEnd=await chooser.evaluate(el=>el.value===el.max)
+      await page.keyboard.press(edge?(atEnd?'Home':'End'):(atEnd?'ArrowLeft':'ArrowRight'))
+    }
+    const value=await read()
+    assert.notEqual(value,before,key)
+    const expected=row.id==='daypost'?await chooser.evaluate(el=>String(el.selectedIndex)):value
+    await entry.focus()
+    await page.keyboard.press('Enter')
+    await page.waitForURL(task)
+    await page.waitForSelector('html[data-step=edit] dw-workbench #workspace h1')
+    assert.equal(await page.locator('html').getAttribute('data-site'),row.id)
+    assert.equal(await page.locator('iframe').count(),0)
+    const result=await page.locator('dw-workbench #workspace').evaluate((root,key)=>{
+      const input=root.querySelector('[data-field="'+key+'"]')
+      return input?.value??root.querySelector('[data-pick="'+key+'"][aria-pressed=true]')?.dataset.value
+    },key)
+    assert.equal(result,expected,row.id+' '+width+' '+key+' handoff')
+    await page.locator('dw-workbench .product.return').click()
+    await page.waitForSelector('html[data-view=home] dw-next .dw-task')
+    assert.equal(await read(),value,'home state '+row.id)
+    assert.equal(await page.evaluate(()=>window.sameSiteDocument),true)
+    roundTrips++
   }
-  const value=await read()
-  assert.notEqual(value,before,key)
-  const expected=row.id==='daypost'?'1':value
-  await entry.focus()
-  await page.keyboard.press('Enter')
-  await page.waitForURL(task)
-  await page.waitForSelector('html[data-step=edit] dw-workbench #workspace h1')
-  assert.equal(await page.locator('html').getAttribute('data-site'),row.id)
-  assert.equal(await page.locator('iframe').count(),0)
-  const result=await page.locator('dw-workbench #workspace').evaluate((root,key)=>{
-    const input=root.querySelector('[data-field="'+key+'"]')
-    return input?.value??root.querySelector('[data-pick="'+key+'"][aria-pressed=true]')?.dataset.value
-  },key)
-  assert.equal(result,expected,row.id+' '+width+' '+key+' handoff')
-  await page.locator('dw-workbench .product.return').click()
-  await page.waitForSelector('html[data-view=home] dw-next .dw-task')
-  assert.equal(await read(),value,'home state '+row.id)
-  assert.equal(await page.evaluate(()=>window.sameSiteDocument),true)
   if(row===cases[0]){
     await page.emulateMedia({media:'print'})
     assert.equal(await page.locator('dw-next:visible').count(),0)
@@ -127,9 +137,10 @@ async function visit(){
 try{
   if(!sourceOnly)await run('python',['-B','-X','utf8','tools/extended_pack.py','--verify','--extract',extracted],{cwd:root})
   await visit()
-  console.log(JSON.stringify({visits,errors:errors.length,first:errors.slice(0,12)}))
+  console.log(JSON.stringify({visits,roundTrips,errors:errors.length,first:errors.slice(0,12)}))
   assert.deepEqual(errors,[])
   assert.equal(visits,cases.length*2)
+  assert.equal(roundTrips,visits*2)
   if(!sourceOnly){
     const replay=await run(process.execPath,[join(root,'benchmarks','extended','replay.mjs')],{
       cwd:dir,env:{...process.env,DESIGNWEAVE_EXTENDED:extracted}})

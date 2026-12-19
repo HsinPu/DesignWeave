@@ -2,16 +2,22 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {chromium} from 'playwright'
-import {detect} from '../benchmarks/colors/baseline.mjs'
+import {census,detect,reference} from '../benchmarks/colors/baseline.mjs'
 
 test('color baseline binds all original states and identifies directly styled controls',async()=>{
-  const data=JSON.parse(await readFile('benchmarks/fixtures/color-baseline.json','utf8'))
+  const data=await reference()
   const rows=JSON.parse(await readFile('skills/designweave/assets/cases.json','utf8')).entries
   assert.deepEqual(data.items.map(({id,source,states})=>[id,source,states]),rows.map(r=>[r.id,r.source,r.states.map(s=>s.id)]))
   assert.equal(rows.length,81)
   assert.equal(data.items.filter(i=>Object.values(i.root).every(Boolean)).length,58)
   assert(data.items.find(i=>i.id==='beacon').literal.includes('#99a6ff'))
   assert(data.items.find(i=>i.id==='filters').inspect.includes('theme'))
+  const browser=await chromium.launch()
+  try{
+    const page=await browser.newPage({viewport:{width:1440,height:900},colorScheme:'light',offline:true})
+    await page.route('**/*',r=>r.abort())
+    assert.deepEqual(await census(page),data)
+  }finally{await browser.close()}
 })
 
 test('color controls reject stale IDs, leakage, false zero, lost focus and a missed hard-coded button',async()=>{

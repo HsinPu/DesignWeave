@@ -169,17 +169,20 @@ async function check(page,id){
   await page.goto(new URL('../'+id+'/index.html#workbench',base).href)
   await page.locator('html[data-step=edit] dw-workbench main h1').waitFor()
   await page.evaluate(()=>document.fonts.ready)
+  // The route places focus on the heading in its next animation frame.
+  // Verify that handoff before starting the separate keyboard sequence.
+  await page.locator('dw-workbench main h1:focus').waitFor()
   await page.locator('dw-workbench a.product').focus()
   await page.keyboard.press('Tab')
-  assert.equal(await page.locator('dw-workbench [data-cmd=edit]:focus').count(),1)
+  assert.equal(await page.locator('dw-workbench [data-cmd=edit]:focus').count(),1,'Tab should reach Edit')
   await page.keyboard.press('Enter')
   await page.locator('dw-workbench main h1:focus').waitFor()
   const settings=page.locator('.utilities [data-cmd=settings]')
   await settings.focus()
   await page.keyboard.press('Enter')
-  assert.equal(await page.locator('#work-settings[open] :focus').count(),1)
+  assert.equal(await page.locator('#work-settings[open] :focus').count(),1,'Enter should focus a control inside settings')
   await page.keyboard.press('Escape')
-  assert.equal(await page.locator('.utilities [data-cmd=settings]:focus').count(),1)
+  assert.equal(await page.locator('.utilities [data-cmd=settings]:focus').count(),1,'Escape should return focus to settings')
   summary.keyboard++
   const mode=page.locator('.utilities [data-cmd=mode]')
   for(const width of widths){

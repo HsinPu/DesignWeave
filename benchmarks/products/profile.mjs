@@ -6,12 +6,18 @@ import { pathToFileURL, fileURLToPath } from 'node:url'
 import { cpus, platform, arch } from 'node:os'
 import assert from 'node:assert/strict'
 const root=resolve(process.argv[2]||fileURLToPath(new URL('../..',import.meta.url)))
+const tested=process.env.DW_PRODUCTS_ROOT?resolve(process.env.DW_PRODUCTS_ROOT):root
 const output=resolve(process.argv[3]||'profile.json')
 const json=async file=>JSON.parse(await readFile(join(root,file)))
 const ids=[...(await json('library/extended/workflows.json')).map(r=>r.id),'ops','admin','work','cut','ai']
 assert.equal(new Set(ids).size,86)
 const browser=await chromium.launch({args:['--mute-audio']})
 const version=(await json('package.json')).version
+if(root!==tested){
+  for(const f of ['gallery/data.js','examples/site.js','examples/site.css']){
+    assert.ok((await readFile(join(root,f))).equals(await readFile(join(tested,f))),f+' differs from the measured source')
+  }
+}
 const report={version,host:[platform(),arch(),cpus()[0].model,browser.version()],samples:5,
   runtimeBytes:(await stat(join(root,'examples/site.js'))).size,sites:{}}
 const sorted=a=>a.sort((a,b)=>a-b)
@@ -23,7 +29,7 @@ const errors=[]
 async function worker(){
   while(queue.length){
     const id=queue.shift(),multi=ids.indexOf(id)>=81
-    const entry=pathToFileURL(join(root,multi?'library/flagships/'+id+'/site':'examples/'+id,'index.html')).href
+    const entry=pathToFileURL(join(tested,multi?'library/flagships/'+id+'/site':'examples/'+id,'index.html')).href
     const result={}
     report.sites[id]=result
     for(const width of [390,1440]){

@@ -12,8 +12,8 @@ const kits=place('kit','batches',()=>{
   const items=[...tray],all=records()
   return `<div class="stack"><h3>寄樣需求 · 每款一片</h3>${items.map(i=>{
     const n=all.findLastIndex(r=>r.mix===i)
-    return `<article>${n<0?'<h3>'+materials[i][0]+'</h3>':fields(review(all[n]))+button('record:'+n,'查原配方')}
-      ${button('try:'+i,'調整 '+materials[i][0])}</article>`
+    return `<article>${n<0?'<h3>'+materials[i][0]+'</h3>':fields(review(all[n]))}
+      ${actionRow(n<0?'':button('record:'+n,'查原配方'),button('try:'+i,'調整 '+materials[i][0]))}</article>`
   }).join('')||jump('process','從完工案例挑材料')}<p>庫存為每份需求獨立估算。試算不保留原料。</p></div>`
 },{try:start},{where:'#tray',after:true,label:'批號與用料'})
 Object.assign(p,{

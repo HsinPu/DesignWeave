@@ -1,10 +1,10 @@
 const {legs,closedIndex}=base
 const windows=[[480,1080],[570,1020],[600,1020],[540,930],[420,1140],[660,960]]
 function schedule(s){
-  const path=legs(s)
+  const segments=legs(s)
   let start=s.begin
   return s.route.map((id,j)=>{
-    const walk=path[j-1]?.minutes||0,arrival=start+walk
+    const walk=segments[j-1]?.minutes||0,arrival=start+walk
     const [opening,closing]=windows[id],wait=Math.max(0,opening-arrival)
     const [name,,,,stay]=places[id]
     start=arrival+wait+stay

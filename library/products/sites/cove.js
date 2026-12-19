@@ -19,7 +19,7 @@ function trip(){
   copy[0].textContent=room;copy[1].textContent=body
   return `<div class="stack">${fields([['訂房代號',id],['抵達',pier],['交通',travel]])}
     ${button('trip:'+(1-target),'查看另一趟 · '+stays[1-target][3])}
-    <article>${msg('信任裝置',shared?'共用平板 · 離開此頁即鎖定':'私人裝置 · 撤銷後下次需重新驗證')}
+    <article class="stack">${msg('信任裝置',shared?'共用平板 · 離開此頁即鎖定':'私人裝置 · 撤銷後下次需重新驗證')}
     ${[...known].map(([k,v])=>`<div class="head">${v} · ${k}${button('revoke:'+k,'撤銷 '+k)}</div>`).join('')||'目前沒有已信任的裝置。'}
     <output>${log.slice(-3).reverse().join(' ／ ')||'沒有新活動'}</output></article></div>`
 }

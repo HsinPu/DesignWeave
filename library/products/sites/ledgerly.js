@@ -36,7 +36,7 @@ const redraw=place('movement','subscriber',()=>{
     <label>訂戶<select data-key="customer">${options(rows.map(([id,kind,x])=>id+' · '+kind+' · '+money(x)),rows.findIndex(r=>r[0]===target))}</select></label>
     <div class="grid"><article><h3>${target} · 全年歷程</h3>${fields(journey(target))}</article>
     <article>${msg('建立期初假設','使用本月期初名冊，保留個人新增及異動人數。試算不新增團隊帳號，已結帳月份不會被覆寫。')}
-    ${button('simulate','從這個月試算')}${jump('plan','比較方案與試算紀錄')}</article></div></div>`
+    ${actionRow(button('simulate','從這個月試算'),jump('plan','比較方案與試算紀錄'))}</article></div></div>`
 },{
   group(i){filter=+i},
   change(k,el){target=info(months[month],tier===2?filter:tier)[+el.value][0];return true},simulate

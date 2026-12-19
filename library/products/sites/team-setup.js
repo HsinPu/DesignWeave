@@ -36,7 +36,7 @@ const list=place('members','welcome',()=>`<div class="stack"><div class="head"><
       <div class="row">${!owner()?'唯讀':u.pending?button('accept:'+i+':'+v.id,'接受 #'+v.id)+button('renew:'+i,'重發邀請')+(v.prev?button('accept:'+i+':'+v.prev,'試用先前邀請'):''):
       button('plan:'+i,'安排第一週')+button('switch:'+i,'以新人預覽')+button('transfer:'+i,'預覽轉調')}</div>
       ${pending===name&&owner()?msg('變更預覽',u.role==='編輯者'?'收回編輯與提交流程，未完成工作移交引導人。':'新增編輯與提交流程。')+button('confirm:'+i,'確認轉調')+button('cancel','取消'):''}
-      ${identity===name&&a?`<ol>${a.steps.map((v,j)=>`<li>第 ${v.day} 天 · ${v.task}　${v.done?'完成':
+      ${identity===name&&a?`<ol class="stack">${a.steps.map((v,j)=>`<li>第 ${v.day} 天 · ${v.task}　${v.done?'完成':
         j>0&&!a.steps[j-1].done?'等待前置':u.role!=='編輯者'&&v.taskId>=2?'由引導人處理':button('done:'+i+':'+j,'完成這項')}</li>`).join('')}</ol>`:''}</article>`
   }).join('')}${jump('activity','查看移交紀錄')}</div>`,{
   next(){if(owner())day++},

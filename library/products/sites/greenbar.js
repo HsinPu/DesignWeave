@@ -51,8 +51,8 @@ const workload=place('jobs','runner',()=>`<div class="stack"><div class="head"><
   ${queue.length?queue.slice().reverse().map(show).join(''):fields(base.models.map(([n,f,b])=>[n,f+' GB ＋ 每筆 '+b+' GB']))}</div>`,controls,{label:'本班任務'})
 const card=place('gpu','allocation',()=>{
   const i=+$('#host').value
-  return `<h2>${name(i)}　本班任務</h2>${fields([['額外占用',loads[i]===null?'缺樣':reserved(i)+' GB'],['可用',allowed(i)?available(i)+' GB':'不接單']])}
-  ${queue.filter(r=>r.gpu===i).map(show).join('')}${jump('jobs','派工佇列')}`
+  return `<div class="stack"><h2>${name(i)}　本班任務</h2>${fields([['額外占用',loads[i]===null?'缺樣':reserved(i)+' GB'],['可用',allowed(i)?available(i)+' GB':'不接單']])}
+  ${queue.filter(r=>r.gpu===i).map(show).join('')}${jump('jobs','派工佇列')}</div>`
 },controls,{label:'本卡工作'})
 $('#host').addEventListener('change',card)
 $('#dispatch').addEventListener('click',()=>{

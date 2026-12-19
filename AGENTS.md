@@ -2,6 +2,9 @@
 
 ## 案例總覽
 
+- 網站資料若含行程、決策分支或問卷路徑，內部欄位要按用途命名。修改共用腳本或動態頁時跑 `node --test tests/products-delivery.test.mjs`，分別核對 HTML 入口、由資料建立的明細及真正的動態路由反例。P9 驗收請見 [執行順序](benchmarks/products/README.md)。
+
+- 修改 `dw-section` 時以 `surfaces.mjs` 測五種寬度的初始畫面，再以 `replay.mjs` 進入有資料的狀態。兩者使用同一份 [控制項檢查](benchmarks/products/panels.mjs)。焦點和遮擋只在獨立版面測試檢查，避免主流程操作遭改變。
 - 切換試聽、調整播放中音量及切換站內任務是三種行為。變更聲音控制後同時跑 `node --test tests/sites.test.mjs` 與 `npm run test:site-flows`，確認原站和深色預覽的音訊生命週期。
 - 更新網站預覽時保留 192 MiB 案例包上限。`tools/capture-png.mjs` 僅重新壓縮 PNG 資料，逐張核對解壓內容和其他區塊。即使畫質不變也要重新審閱、核准、封包及驗證。`benchmarks/colors/layout-revisions.json` 逐筆保留原快照與經核准的版面更新。
 
@@ -75,6 +78,10 @@
 
 ## 整合網站
 
+- `tools/install.mjs` 保留 2,000,000 位元組以下的單檔限制。升級時，未壓縮的舊版備份使安裝紀錄超限才使用 `designweave/2`。解壓上限為 4,000,000 位元組。測試須包含 v1 格式、損壞與回復後位元比對。
+
+- [產品驗收程序](benchmarks/products/README.md)以乾淨案例總覽為入口。`node benchmarks/products/acceptance.mjs` 只驗保存的紀錄。要新測請另建目錄執行 `legacy.mjs`、`replay.mjs` 及 `profile.mjs`，確認包與原始碼一致後才用 `--record`。登入站的輸入與選取器不得放入驗收紀錄。
+
 - 86 站的方法維護在 `library/products/relationships.json`。先用 `python tools/product_index.py --write` 產生供審查的文字索引，核對來源、版號與欄位後才更新 `scripts/product-cases.mjs` 的簽章。日常只執行 `npm run check:products`。查詢輸入、對照答案與獨立試用材料不可置入 Skill。同義詞需有物件與動作兩個線索。唯讀比較只提供對照方法，禁止查例或完整專案規則優先。
 
 - 在 `library/products/sites/<id>.js` 延伸對應的案例，列入 `tools/site_runtime.py`。用 `python -B -X utf8 tools/extended.py --catalog` 重新編譯，勿手改 `examples/site.js`。共用依賴變更影響 81 站，批次測試通過不代表舊的截圖或封裝核准仍有效。
@@ -82,7 +89,7 @@
 - 產品案例沿用網站 ID。保留 `benchmarks/products/baseline.json` 的 1.95.0 實測與逐站目標，以 `node --test tests/products-baseline.test.mjs` 核對。後續截圖、計時與旅程測試分開產生，不得覆寫先前證據。
 
 - `docs/planning/product-cases/` 按站 ID 將逐站要求對應到 P2–P7 各一個批次。修改清單後跑 `node --test tests/guide.test.mjs`，核對現行網站、站內任務、具名流程與雙向連結。規劃測試不計為網站通過。現況依據單獨維護在 `docs/research/24-product-case-audit.md`。
-- 檢查站內任務時，先在網站選取或修改一筆資料，再循導覽進入任務。比對同一筆資料的識別碼、品項、數量、單位與狀態。若場景刻意切換到另一組示範資料，檢查入口是否說明切換。單頁重播和跨頁比對分開記錄。
+- 檢查站內任務時，先在網站選取或修改一筆資料，再循導覽進入任務。比對同一筆資料的識別碼、品項、數量、單位與狀態。從任務返回後再進入一次，分開檢查未送出的草稿和已確認的資料。若場景刻意切換到另一組示範資料，檢查入口是否說明切換。單頁重播和跨頁比對分開記錄。
 - `library/extended/workflows.json` 和 `tools/looks.py` 提供網站資料。共用導覽來源為 `library/extended/navigation.js`。修改 `examples/extended/` 下的站內元件後用 `python -B -X utf8 tools/extended.py --catalog` 重建 `examples/site.js`。舊網址僅轉址，勿增加平行入口或第二份網站。
 - 每個案例的真實按鈕、例外、復原、結果與下載檢查放在 benchmarks/extended/scenarios.json。先跑 `npm run test:extended`，再以 `npm run capture:extended -- NEW-FOLDER [id ...]` 拍攝至新目錄。逐張核對兩種寬度後，執行 `python tools/extended.py --review NEW-FOLDER`，對照變更及摘要，加上 `--approve SHA256` 核准，平時只跑 `npm run check:extended`。
 - G9 後新的版本、封存來源和安裝包摘要另放 benchmarks/extended/runtime.json。整合網站入口後的五站重播結果使用 benchmarks/flagships/gallery-matrix.json。保留 G9 原檔與全部歷史校驗。後續版本不能用先前的獨立試用宣稱效果。

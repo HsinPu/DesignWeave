@@ -103,9 +103,18 @@ def check(folder, baseline=None, deps=False):
     # Verify that lineage separately from the newly reviewed, integrated sites.
     previous = release["archives"]["DesignWeave-" + release["version"] + "-sites.zip"]
     assert previous == pinned["archives"]["DesignWeave-" + pinned["version"] + "-sites.zip"]
-    assert previous == successor["websites"]["previousArchive"] != initial[stem + "-sites.zip"]
+    history = clean / "benchmarks/products/history"
+    archive = checked(history / "1.95.0-runtime.json", "9e5104ebab8d247c86d180f13401e453e605404a30f14806e14c4444aca115cb")
+    integrated = json.loads(archive.read_bytes())
+    assert integrated["version"] == "1.95.0"
+    assert successor["previous"] == sha(archive.read_bytes())
+    checked(history / "1.95.0-gallery-matrix.json", integrated["products"]["matrix"])
+    assert previous == integrated["websites"]["previousArchive"]
     prior_products = release["archives"]["DesignWeave-" + release["version"] + "-flagships.zip"]
-    assert prior_products == successor["products"]["previousArchive"] != initial[stem + "-flagships.zip"]
+    assert prior_products == integrated["products"]["previousArchive"]
+    for kind, field in (("sites", "websites"), ("flagships", "products")):
+        parent = integrated["archives"]["DesignWeave-1.95.0-" + kind + ".zip"]
+        assert parent == successor[field]["previousArchive"] != initial[stem + "-" + kind + ".zip"]
     checked(clean / "benchmarks/flagships/gallery-matrix.json", successor["products"]["matrix"])
     for key, path in {"runtime": "examples/site.js", "index": "examples/index.html",
                       "evidence": "library/extended/sites.json"}.items():

@@ -38,7 +38,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-truck],#unload'
 place('runs','sign',()=>{
   const total=sum(stops.map(s=>s[2]))
   return `<div class="stack"><h2>路單與簽收</h2>${fields([['總件量',total+' 箱'],['已簽收',done()+' 箱'],['待送（含車上）',total-done()+' 箱']])}
-  ${runs.map((r,j)=>`<article>${button('record:'+j,r.code+' · '+names[r.truck+1]+' · '+pack(r.list)+' 箱')}
+  ${runs.map((r,j)=>`<article class="stack">${button('record:'+j,r.code+' · '+names[r.truck+1]+' · '+pack(r.list)+' 箱')}
     ${r.list.map(i=>`<div class="head"><span>${stops[i][0]} · ${stops[i][2]} 箱</span>${r.remaining.includes(i)?`<div class="row">${button('sign:'+i,'確認簽收')+button('block:'+i,'封路改派')}</div>`:r.signed.includes(i)?'已簽收':'轉下班'}</div>`).join('')}</article>`).join('')}
     <div class="row">${[...blocked].filter(can).map(i=>button('retry:'+i,'下一班 · '+stops[i][0])).join('')}</div></div>`
 },{sign(i){pending(+i)?.signed.push(+i);mark(+i,true)},block:i=>mark(+i,false),retry:i=>plan([+i])},{label:'貨物簽收'})

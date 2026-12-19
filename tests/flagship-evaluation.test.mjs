@@ -27,7 +27,7 @@ test('Frozen candidate | preserve prior keywords and rule bodies under the new p
   const r=await verifyRuntime()
   const newFiles=Object.keys(successor.runtime).filter(k=>!Object.hasOwn(pinned.runtime,k)).sort()
   assert.deepEqual(newFiles,[
-  'assets/extended-cases.json','references/auto-spec-brief.md','references/auto-spec-signals.md',
+  'assets/extended-cases.json','assets/product-cases.json','references/auto-spec-brief.md','references/auto-spec-signals.md',
   'references/auto-spec.md','references/spec-writing.md','scripts/auto-spec-audit.mjs',
   'scripts/auto-spec-author.mjs','scripts/auto-spec-browser.mjs','scripts/auto-spec-chrome.mjs',
   'scripts/auto-spec-crosscheck.mjs','scripts/auto-spec-deliver.mjs',
@@ -36,7 +36,7 @@ test('Frozen candidate | preserve prior keywords and rule bodies under the new p
   'scripts/auto-spec-select.mjs','scripts/auto-spec-styles.mjs','scripts/auto-spec-target.mjs',
   'scripts/auto-spec-transaction.mjs','scripts/auto-spec-verify.mjs',
   'scripts/auto-spec-views.mjs','scripts/auto-spec-work.mjs','scripts/auto-spec.mjs',
-  'scripts/extended-cases.mjs','scripts/spec-contract.mjs','scripts/spec-detail.mjs',
+  'scripts/extended-cases.mjs','scripts/product-cases.mjs','scripts/spec-contract.mjs','scripts/spec-detail.mjs',
   'scripts/spec-diagrams.mjs','scripts/spec-process-style.mjs','scripts/spec-process.mjs',
   'scripts/spec-reference-style.mjs','scripts/spec-writing-model.mjs',
   'scripts/spec-writing-style.mjs','scripts/spec-writing.mjs'])
@@ -48,18 +48,27 @@ test('Frozen candidate | preserve prior keywords and rule bodies under the new p
   assert.equal(r.version,successor.version)
   assert.notEqual(r.revision,r.version)
   const db=await directory()
-  const cut=structuredClone(await db.product('cut')),index=structuredClone(db.index)
-  assert.equal(cut.version,'1.0.1')
-  cut.version='1.0.0'
-  for(const rule of cut.patterns)rule.revision=cut.version
+  const index=structuredClone(db.index)
   for(const entry of index.entries){
-    const {patterns}=await db.product(entry.id)
-    assert.deepEqual(entry.actions.map(a=>a.label),patterns.map(p=>p.label))
+    const doc=structuredClone(await db.product(entry.id))
+    assert.equal(entry.version,'1.1.0')
+    assert.deepEqual(entry.actions.map(a=>a.label),doc.patterns.map(p=>p.label))
+    entry.version='1.0.0'
+    doc.version=entry.version
+    for(const p of doc.patterns){
+      p.revision=entry.version
+      p.context.revisionNote='首版，以獨立操作與故障重播核對'+p.label
+    }
+    const archive='assets/flagship-'+entry.id+'.json'
+    assert.equal(digest(json(doc)),pinned.runtime[archive],archive)
+    if(entry.id==='cut'){
+      doc.version='1.0.1'
+      for(const p of doc.patterns)p.revision=doc.version
+      assert.equal(digest(json(doc)),revision.runtime[archive])
+    }
     for(const a of entry.actions)delete a.label
   }
   index.version='1.5.0'
-  index.entries.find(e=>e.id==='cut').version=cut.version
-  assert.equal(digest(json(cut)),pinned.runtime['assets/flagship-cut.json'])
   assert.equal(digest(json(index)),pinned.runtime['assets/flagship-index.json'])
 })
 test('Trial version | reject the prior seal and never credit a different task set',()=>{

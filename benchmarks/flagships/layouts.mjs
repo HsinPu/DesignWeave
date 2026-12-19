@@ -14,7 +14,7 @@ export async function layouts(){
   assert.equal(current.catalogVersion,release.catalogVersion)
   assert.notEqual(current.catalogVersion,before.catalogVersion)
   const revisions=JSON.parse(await readFile(new URL('../colors/layout-revisions.json',import.meta.url)))
-  assert.deepEqual(Object.keys(revisions).sort(),['daymark','gatehouse','pulsegrid'])
+  assert.deepEqual(Object.keys(revisions).sort(),['daymark','flowkit','gatehouse','pulsegrid'])
   const entries=before.entries.map(row=>{
     if(!Object.hasOwn(revisions,row.id))return row
     const change=revisions[row.id]

@@ -7,7 +7,7 @@ const collection=place('slip','garden',()=>{
   return `<div class="stack">${msg('交換桌　／　領取紀錄','上面是交換清單。每個品種只可領取一次，確認領取後才能記錄發芽日。')}
     ${records().map((r,i)=>{
       const entry=claimed.get(r.seed)
-      return `<article>${fields(info(r))}${!entry&&openSlot(r.seed)?button('collect:'+i,'領取一份'):
+      return `<article class="stack">${fields(info(r))}${!entry&&openSlot(r.seed)?button('collect:'+i,'領取一份'):
         entry?.id===i?`<p>已領取 · 剩 0 份</p><label>發芽日<input type="date" data-key="seed${r.seed}" min="2027-04-18" max="2027-12-31" value="${entry.date}"></label>
         <p>${entry.date?'已記下 '+entry.date:'還沒發芽'}</p>`:'<p>此品種已領或額滿</p>'}${button('record:'+i,'配對卡')}</article>`
     }).join('')||jump('pouch','回紙袋挑一包')}</div>`

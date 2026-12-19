@@ -51,7 +51,7 @@ function appointments(){
   const all=[...stored.values()]
   return `<div class="stack"><h2>跨區邀請</h2><label>收件者時區<select data-key="recipient">${options(cities.map(v=>v[0]),recipient)}</select></label>
     ${all.map(s=>`<article><h3>${esc(s.subject)} · ${s.channel?'語音':'視訊'}</h3>${fields(meetings(s).map(e=>[e.date,e.cities[recipient][1]+' · 更新 '+e.seq]))}
-      ${button('edit:'+s.uid,'調整這組邀請')}${button('record:'+s.version,'查看本版行事曆')}</article>`).join('')||'尚無跨區會議。'}
+      ${actionRow(button('edit:'+s.uid,'調整這組邀請'),button('record:'+s.version,'查看本版行事曆'))}</article>`).join('')||'尚無跨區會議。'}
       ${button('series','安排跨夏令時間例會')}</div>`
 }
 const refresh=place('agenda','invites',appointments,{
@@ -59,7 +59,7 @@ const refresh=place('agenda','invites',appointments,{
   edit(i){openPlan(structuredClone(stored.get(+i)))},
   series(){openPlan({series:1,at:32})}
 },{where:'#events',after:true,label:'收件方行程'})
-place('invite','schedule',()=>button('go','依這個時間排跨區會議')+button('series','排春季四週例會'),{
+place('invite','schedule',()=>actionRow(button('go','依這個時間排跨區會議'),button('series','排春季四週例會')),{
   go(){openPlan({series:0})},series(){openPlan({series:1,at:32})}
 },{where:'#zones',after:true})
 function checkSingle(){

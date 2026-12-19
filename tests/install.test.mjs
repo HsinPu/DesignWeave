@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
-import {mkdtemp,readFile,writeFile,mkdir,rm,realpath,symlink,cp,unlink} from 'node:fs/promises'
+import {mkdtemp,readFile,readdir,writeFile,mkdir,rm,realpath,symlink,cp,unlink} from 'node:fs/promises'
 import {basename,dirname,join} from 'node:path'
 import {tmpdir} from 'node:os'
 import {execFileSync} from 'node:child_process'
@@ -94,4 +94,62 @@ test('installer: refuse directory junctions, including nested resources',async t
   await assert.rejects(manage('remove',project),/Unmanaged path/)
   await unlink(file)
   assert.equal((await manage('remove',project)).status,'removed')
+})
+
+async function migrationSource(dir,version,files){
+  const source=join(dir,version)
+  const manifest={version,skill:{}}
+  for(const [name,text] of Object.entries(files)){
+    const destination=join(source,'skills','designweave',name)
+    await mkdir(dirname(destination),{recursive:true})
+    await writeFile(destination,text)
+    manifest.skill[name]=createHash('sha256').update(text.replaceAll('\r\n','\n')).digest('hex')
+  }
+  await writeFile(join(source,'package.json'),JSON.stringify({version}))
+  await mkdir(join(source,'tools'))
+  await writeFile(join(source,'tools','release.json'),JSON.stringify(manifest))
+  return source
+}
+test('P9 | read v1 receipts, compress large previous versions and restore their exact bytes',async t=>{
+  for(const large of [false,true]){
+    const {dir,project,target}=await sandbox(t)
+    const files={'SKILL.md':'開發\r\n'.repeat(large?160000:1),'assets/project.json':'[]\n'.repeat(large?210000:1)}
+    const source=await migrationSource(dir,'0.0.1',files)
+    await manage('install',project,source)
+    const receipt=join(target,'.designweave.json')
+    const original=await readFile(receipt)
+    assert.equal(JSON.parse(original).schema,'designweave/1')
+    const update=await manage('upgrade',project)
+    const active=await readFile(receipt)
+    const saved=JSON.parse(active)
+    assert.equal(saved.schema,large?'designweave/2':'designweave/1')
+    assert.ok(active.length<2_000_000)
+    assert.equal((await manage('status',project)).rollback,'0.0.1')
+    if(large){
+      assert.ok(typeof saved.previous==='string')
+      const edited=active.toString().replace(saved.previous,saved.previous.slice(0,-8))
+      const before=await readFile(join(target,'SKILL.md'))
+      await writeFile(receipt,edited)
+      for(const op of ['status','rollback','remove'])await assert.rejects(manage(op,project),/damaged receipt/)
+      assert.deepEqual(await readFile(join(target,'SKILL.md')),before)
+      assert.equal(await readFile(receipt,'utf8'),edited)
+      await writeFile(receipt,active)
+      assert.equal((await manage('status',project)).version,update.version)
+    }
+    assert.equal((await manage('rollback',project)).version,'0.0.1')
+    assert.deepEqual(await readFile(receipt),original)
+    for(const [name,value] of Object.entries(files))assert.equal(await readFile(join(target,name),'utf8'),value)
+    await manage('remove',project)
+  }
+})
+test('P9 | excessive previous content stops before a staged installation is written',async t=>{
+  const {dir,project,target}=await sandbox(t)
+  const big='a'.repeat(1_400_000)
+  const source=await migrationSource(dir,'0.0.1',{'SKILL.md':big,'references/style.md':big,'references/rules.md':big})
+  await manage('install',project,source)
+  const previous=await readFile(join(target,'.designweave.json'),'utf8')
+  await assert.rejects(manage('upgrade',project),/rollback budget/)
+  assert.equal((await manage('status',project)).version,'0.0.1')
+  assert.equal(await readFile(join(target,'.designweave.json'),'utf8'),previous)
+  assert.deepEqual(await readdir(join(project,'.agents')),['skills'])
 })

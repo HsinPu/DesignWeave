@@ -9,14 +9,16 @@ function extra(id){
 const blocked=t=>extra(t.id).pre&&find(extra(t.id).pre)?.stage!=='完成'
 const index=n=>n<=21?21-n:n-14
 function snapshot(s){
+  // Keep an unsaved assignment until the board changes that exact card's owner.
+  const previous=new Map(s.cards?.map(c=>[c.id,c.owner]))
   const all=[...tasks,...[15,14].filter(n=>!find(n)).map(id=>({id,title:work[index(id)][0]}))]
   s.cards=all.map(({id,title,owner,stage})=>{
     const i=index(id),m=extra(id)
     const person=names.indexOf(owner)
-    s['who'+i]=person<0?4:person
-    return {i,id,title,done:stage==='完成',pt:m.points,pre:m.pre}
+    if(!previous.has(id)||previous.get(id)!==owner)s['who'+i]=person<0?4:person
+    return {i,id,title,owner,done:stage==='完成',pt:m.points,pre:m.pre}
   })
-  if(!records().length&&find(16).owner==='若庭')s.who5=3
+  if(!previous.has(16)&&!records().length&&find(16).owner==='若庭')s.who5=3
 }
 function distribution(s){
   return members.map(([name,n],i)=>{
@@ -78,7 +80,7 @@ Object.assign(p,{
     },true)
   },
   visit(){comment=message=''},
-  enter(s){if(!s.cards||!location.hash.startsWith('#workbench')||ctx.route()!=='#home')snapshot(s)},
+  enter:snapshot,
   draw(s){
     if(!s.cards)snapshot(s)
     return panel('容量與請假',names.map((n,i)=>select({...s,['leave'+i]:s['leave'+i]||0},'leave'+i,n+' · 減少點數',[0,2,4,members[i][1]].map(k=>[k,k+' 點']))).join('')+
@@ -105,6 +107,7 @@ Object.assign(p,{
     }
     render();openTask(current)
   },
+  saved(r,s){snapshot(s)},
   export:s=>({assignments:s.cards.map(c=>({id:ref(c.id),name:c.title,points:c.pt,owner:members[s['who'+c.i]][0]}))}),
   after:()=>jump('board','回到團隊看板')+jump('activity','查看分派紀錄')
 })

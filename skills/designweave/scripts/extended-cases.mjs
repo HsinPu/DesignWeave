@@ -5,7 +5,7 @@ import {pathToFileURL} from 'node:url'
 import {loadIndex,interpret,textBudget} from './cases.mjs'
 
 const resource=new URL('../assets/extended-cases.json',import.meta.url)
-const sha256='c8afd28bf13d593a01141071613377e2a000761d1124012099f41d5ba3e40723'
+const sha256='20af69c50a3a1a1cb3c0092461e99ec9d5faa280eb10579720f46878e0c5e594'
 const fields=['schemaVersion','mode','caseId','text','limit','requiredDevices','primaryDevice','excludeActions','compare','skip','projectRule']
 const empty=(status,reason=status)=>({schemaVersion:1,status,reason,access:'none',items:[]})
 const bytes=value=>Buffer.byteLength(JSON.stringify(value)+'\n')

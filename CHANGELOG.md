@@ -2,6 +2,14 @@
 
 版本依 SemVer 管理。以下日期使用臺北時間，僅記錄本機版本，未上傳套件服務。
 
+## 1.104.0 · 2026-12-19
+
+- Compress larger rollback receipts within the existing file limit. The installer still accepts earlier receipts and verifies restored bytes.
+- Separate itinerary segments, approval decisions and form answers from website paths in catalog 1.8.5. Keep the exported data format and verify the original route checks.
+- Keep Relay sprint assignments when returning home. Reconcile changes from the board one card at a time.
+- Group adjacent actions and separate repeated records in product panels. Check control names, spacing, hit targets, focus and draft visibility in the browser.
+- Deliver all 86 in-place offline product journeys with per-site browser checks, refreshed previews, full-site color evidence, one gallery, and a repeatable rollback check.
+
 ## 1.103.1 · 2026-12-19
 
 - Broaden workflow vocabulary across 86 sites and separate read-only comparisons from requests that prohibit case lookup. Preserve selection limits and explicitly excluded actions.

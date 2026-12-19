@@ -50,6 +50,7 @@ function configureProduct(p,ctx){
   const {esc,action,choice,seg,select,num,range,input,area,tick,pill,fact,facts,meter,line,
     live,feature,photo,cover,money,pad,clock,table,svg,panel,split,sum,round,toggle,move,clamp}=studio
   const button=(op,title,style='')=>`<button type="button" class="${style}" data-op="${esc(op)}">${esc(title)}</button>`
+  const actionRow=(...items)=>'<div class="actions">'+items.join('')+'</div>'
   const jump=(where,title)=>`<a href="#${esc(where)}">${esc(title)} →</a>`
   const page=name=>document.querySelector('[data-page="'+name+'"]')
   const port=(where,key,draw,events,options)=>productSection(where,key,draw,events,options)
@@ -59,7 +60,7 @@ function configureProduct(p,ctx){
   const base={...p}
   const {draft,records,open,readRecord}=ctx
   const links=(list,label,empty='尚無已確認的紀錄')=>list.length?
-    '<div class="actions">'+list.map((r,i)=>button('record:'+i,label(r,i))).join('')+'</div>':'<p>'+esc(empty)+'</p>'
+    actionRow(...list.map((r,i)=>button('record:'+i,label(r,i)))):'<p>'+esc(empty)+'</p>'
   const views=[]
   function place(route,key,draw,events={},config={}){
     let view

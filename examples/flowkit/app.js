@@ -10,7 +10,7 @@ function render(){
   $('#yes').textContent=rule.yes
   $('#no').textContent=rule.no
   $('#active').textContent=`v${rule.version}　${gate(rule)} → ${rule.yes}，否則${rule.no}。`
-  $('#log').innerHTML=runs.map(({price,rule,path},i)=>`<details ${i?'':'open'}><summary>#${runs.length-i}　v${rule.version}　NT$ ${price} → ${path}</summary><p>${gate(rule)}　／　是 → ${rule.yes}　否 → ${rule.no}</p></details>`).join('')||'<p>還沒有執行紀錄。先試跑一份示範請購單。</p>'
+  $('#log').innerHTML=runs.map(({price,rule,decision},i)=>`<details ${i?'':'open'}><summary>#${runs.length-i}　v${rule.version}　NT$ ${price} → ${decision}</summary><p>${gate(rule)}　／　是 → ${rule.yes}　否 → ${rule.no}</p></details>`).join('')||'<p>還沒有執行紀錄。先試跑一份示範請購單。</p>'
 }
 $('#apply').onclick=()=>{
   const limit=$('#threshold').valueAsNumber
@@ -23,9 +23,9 @@ $('#apply').onclick=()=>{
 $('#fire').onclick=()=>{
   const price=$('#price').valueAsNumber
   if(!valid(price)){$('#result').textContent='請檢查示範金額。';return}
-  const path=price>=rule.limit?rule.yes:rule.no
-  runs.unshift({price,rule,path})
-  $('#result').textContent='試跑完成 → '+path
+  const decision=price>=rule.limit?rule.yes:rule.no
+  runs.unshift({price,rule,decision})
+  $('#result').textContent='試跑完成 → '+decision
   render()
 }
 $('#price').oninput=()=>{$('#result').textContent=''}

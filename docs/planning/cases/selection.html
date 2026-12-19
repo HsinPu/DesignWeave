@@ -28,7 +28,7 @@
 <header><div class="meta"><span>03 / 04　SELECTION</span><time datetime="2026-12-12">2026.12.12</time></div>
 <h1>AI 如何挑選與採用案例</h1>
 <p class="intro">先看使用者要做什麼，再看哪些案例能補足不同步驟。排名只決定先讀誰，每項做法仍須經過專案規範與實際操作檢查。</p>
-<div class="status"><b>案例目錄 1.8.2</b><a href="../index.html">回到 1.0.0 規劃</a> <a href="../colors/index.html">配色系統規劃 →</a> <a href="../site-colors/index.html">整站換色 →</a> <a href="../spec/index.html">網頁規格書 →</a> <a href="../redesign/index.html">既有網站重構 →</a> <a href="../qa/index.html">設計品質檢查</a> <a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a><a href="../auto-spec/index.html">全自動 Spec 規劃</a><a href="../product-cases/index.html">真實產品案例規劃</a></div></header>
+<div class="status"><b>案例目錄 1.8.5</b><a href="../index.html">回到 1.0.0 規劃</a> <a href="../colors/index.html">配色系統規劃 →</a> <a href="../site-colors/index.html">整站換色 →</a> <a href="../spec/index.html">網頁規格書 →</a> <a href="../redesign/index.html">既有網站重構 →</a> <a href="../qa/index.html">設計品質檢查</a> <a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a><a href="../auto-spec/index.html">全自動 Spec 規劃</a><a href="../product-cases/index.html">真實產品案例規劃</a></div></header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#query">把需求整理成查詢</a>
 <a href="#rank">排除、計分與取捨</a>
 <a href="#walkthrough">試算一個陶藝課需求</a>
@@ -45,7 +45,7 @@
 <li><h3>分離限制和偏好</h3><p>必須支援的裝置、不可使用的行為與授權限制屬硬條件。僅偏好的視覺風格可加分。品牌色、既有元件和無障礙要求逐項留在本地決策中。不要把整份專案、個資或密鑰放進查詢。</p></li>
 </ol>
 <p>以 <a href="../../../skills/designweave/scripts/cases.mjs"><code>cases.mjs --json</code></a> 從標準輸入接受結構化 JSON，輸出單一 JSON 結果。工具只讀，先驗證欄位與詞表。文字別名查找沿用 160 個 Unicode 碼點上限，超出回傳 <code>invalid-query</code>，請濃縮後重查。若連使用者要完成的事都無法辨識，只記錄缺口。</p>
-<p>目錄 1.8.2 提供 <code>fleet</code> 伺服器監控及 <code>login</code> 登入頁面。以「管理好幾台 server」找到 Beacon，加入具體的比較、機櫃、跨區或 GPU 任務後能查到其他工作區。查登入時也可以指定「通行密鑰」、「OTP 登入」、「SSO 登入」或「PIN 登入」。這些範例都用離線示範資料。</p>
+<p>目錄 1.8.5 提供 <code>fleet</code> 伺服器監控及 <code>login</code> 登入頁面。以「管理好幾台 server」找到 Beacon，加入具體的比較、機櫃、跨區或 GPU 任務後能查到其他工作區。查登入時也可以指定「通行密鑰」、「OTP 登入」、「SSO 登入」或「PIN 登入」。這些範例都用離線示範資料。</p>
 <p>圖鑑篩選和任務排名分開處理。前者以作品、風格和實際動作詞找出所有相符作品，後者用動作分數與剩餘需求選至多三案。勾選「只看新增」不影響 Skill 的檢索。</p>
 <p>目錄 1.5.0 新增 <code>production</code> 影音製作和 <code>backoffice</code> 後台管理。查「導演台切換鏡位」可對照預覽與播出，查「影片剪輯與匯出字幕」可對照切點和字幕匯出。只有「後臺管理」時尚缺操作線索，可先在<a href="../../../examples/index.html">風格圖鑑</a>看分類，或補上「庫存管理與到貨驗收」等任務。</p>
 <div class="note"><strong>如果需求偏視覺呢？</strong><p>例如「做一個雜誌風攝影作品集，要能瀏覽系列、讀創作故事、找到委託入口」。把三個閱讀目的列為 <code>browse-series</code>、<code>read-story</code>、<code>find-contact</code>，雜誌風列為偏好。分別看縮圖如何分組、圖文如何交錯、行動入口是否清楚。只有「做得好看一點」又缺少頁面與內容時，先查專案脈絡，不臆造三個任務。</p></div>
@@ -90,7 +90,7 @@
 <h2><span>03.4</span>選到之後讀多少</h2>
 <p>先用小索引在本機完成排名。結果列出目錄版本、狀態、每案 ID 與版本、分數、命中、實際補足的動作、證據層級和缺口。以下節錄同一筆輸入在只有小索引時的輸出欄位。</p>
 <pre aria-label="選案回傳摘要示意">{
-  "schemaVersion": 1, "catalogVersion": "1.8.2",
+  "schemaVersion": 1, "catalogVersion": "1.8.5",
   "status": "matched", "access": "summary-only",
   "items": [
     { "id": "exhibition", "version": "1.1.1", "score": 13,

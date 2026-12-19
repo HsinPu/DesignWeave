@@ -1,0 +1,1415 @@
+{
+  "schemaVersion": 1,
+  "index": "73d572d9fa6004b502ce7a2691c040a1e284095f60260c62eb9427dfbfad9e0c",
+  "queries": "d467d78641806e4c7924ead89cb8a8f3df69e736f8d23e7ed715f42ff029f11c",
+  "answers": "87552bed1c431625dcec9d2ec7bed8daab6f299cee261f0b1b208ee16bed4d6d",
+  "targets": "970480591e65b71ef83d5f03131b09aab332797eb8ebd498aa21afe16ed09d98",
+  "catalog": "1.8.2",
+  "named": "1.6.0",
+  "version": "1.103.1",
+  "browser": "156.0.8078.4",
+  "search": {
+    "queries": 86,
+    "hit": 86,
+    "miss": 0,
+    "wrong": 0,
+    "uncovered": 0,
+    "excluded": 86,
+    "prohibited": 0,
+    "flows": 25,
+    "named": 25,
+    "missingSlot": 25,
+    "largest": 1295,
+    "cli": true
+  },
+  "transfer": "d9f2fcb019af217e082b3ecd0bad893343e5f570f7039ddf9739cf8125ad7836",
+  "width": 390,
+  "rows": [
+    {
+      "number": 1,
+      "id": "beacon",
+      "version": "1.2.2",
+      "flow": "beacon#workbench",
+      "usage": 1094,
+      "excluded": 511,
+      "binding": {
+        "hostId": "pump",
+        "measuredAt": "observed"
+      },
+      "readings": 3,
+      "receipt": "4c3c4cfcfa6bac1d260e5ae474f39b37c16dc6eb19b15227e16924441fc5510d"
+    },
+    {
+      "number": 2,
+      "id": "hostline",
+      "version": "1.2.2",
+      "flow": "hostline#workbench",
+      "usage": 1037,
+      "excluded": 509,
+      "binding": {
+        "hostId": "bin",
+        "snapshot": "captured"
+      },
+      "readings": 3,
+      "receipt": "595bd44d058a416cb9b343df8bd2022d46e705eee30dca0866e1a1f21a6a961e"
+    },
+    {
+      "number": 3,
+      "id": "rackbay",
+      "version": "1.2.2",
+      "flow": "rackbay#workbench",
+      "usage": 1049,
+      "excluded": 501,
+      "binding": {
+        "rackId": "shelf",
+        "unit": "position"
+      },
+      "readings": 3,
+      "receipt": "7d746d0d1023839c5874e606a726af6e7e9f5de5c3156ff42f602bfec6b5624d"
+    },
+    {
+      "number": 4,
+      "id": "meshview",
+      "version": "1.2.2",
+      "flow": "meshview#workbench",
+      "usage": 1038,
+      "excluded": 505,
+      "binding": {
+        "pathId": "segment",
+        "interval": "window"
+      },
+      "readings": 3,
+      "receipt": "bcdb1e28e92e2896b2a7057b41ef198acaf3c1a2bbc540e4292d6a4251776b0b"
+    },
+    {
+      "number": 5,
+      "id": "greenbar",
+      "version": "1.2.2",
+      "flow": "greenbar#workbench",
+      "usage": 1049,
+      "excluded": 501,
+      "binding": {
+        "jobId": "ticket",
+        "deviceId": "printer"
+      },
+      "readings": 3,
+      "receipt": "1f755c671da0164e08d1fda3c8ca5c91a95c2be913170e3569741671495bdd1b"
+    },
+    {
+      "number": 6,
+      "id": "ops",
+      "version": "1.1.0",
+      "flow": "ops-02",
+      "usage": 1078,
+      "excluded": 481,
+      "binding": {
+        "device": "fan",
+        "sample": "record",
+        "time": "clock"
+      },
+      "readings": 4,
+      "receipt": "53559019650c81d8c638397119f040750520f0ae3b7756595b24a1bddb500697"
+    },
+    {
+      "number": 7,
+      "id": "cove",
+      "version": "1.2.2",
+      "flow": "cove#workbench",
+      "usage": 1045,
+      "excluded": 500,
+      "binding": {
+        "tripId": "tour",
+        "deviceId": "terminal"
+      },
+      "readings": 3,
+      "receipt": "8017272dc2db582ef21b0afca76c474759f44a1db00ac4159f2fa3f8124f2d14"
+    },
+    {
+      "number": 8,
+      "id": "keyring",
+      "version": "1.2.2",
+      "flow": "keyring#workbench",
+      "usage": 1028,
+      "excluded": 492,
+      "binding": {
+        "requestId": "attempt",
+        "credentialId": "pass"
+      },
+      "readings": 3,
+      "receipt": "699a2d8fb39cee5b330a336a05eed6b4319a8cc154475004959c88761cec718e"
+    },
+    {
+      "number": 9,
+      "id": "daypost",
+      "version": "1.2.2",
+      "flow": "daypost#workbench",
+      "usage": 1056,
+      "excluded": 502,
+      "binding": {
+        "requestId": "envelope",
+        "issuedAt": "sent"
+      },
+      "readings": 3,
+      "receipt": "729cda931af5f420e8952f7862f2735f51ceac64c603890fa5d5e79c0522f0d6"
+    },
+    {
+      "number": 10,
+      "id": "portal",
+      "version": "1.2.2",
+      "flow": "portal#workbench",
+      "usage": 1023,
+      "excluded": 496,
+      "binding": {
+        "tenantId": "workspace",
+        "invitationId": "notice"
+      },
+      "readings": 3,
+      "receipt": "c45f88740384340587e5d4ef356838f51d6d8514e1456e630ac8d29fefe7a705"
+    },
+    {
+      "number": 11,
+      "id": "hearth",
+      "version": "1.2.2",
+      "flow": "hearth#workbench",
+      "usage": 1007,
+      "excluded": 502,
+      "binding": {
+        "readerId": "learner",
+        "bookmark": "chapter"
+      },
+      "readings": 3,
+      "receipt": "f9a36aa001230801d1179e4ef1f44bc5edbed1274580c25490104f618a319114"
+    },
+    {
+      "number": 12,
+      "id": "chroma",
+      "version": "1.2.2",
+      "flow": "chroma#workbench",
+      "usage": 1035,
+      "excluded": 513,
+      "binding": {
+        "shotId": "page",
+        "gradeVersion": "proof"
+      },
+      "readings": 3,
+      "receipt": "a58ebf18a09a5d2db3a7d6470fa82236fab3c2db3a6c15dad61477433b0ca31a"
+    },
+    {
+      "number": 13,
+      "id": "subtext",
+      "version": "1.2.2",
+      "flow": "subtext#workbench",
+      "usage": 1055,
+      "excluded": 504,
+      "binding": {
+        "cueId": "phrase",
+        "language": "locale"
+      },
+      "readings": 3,
+      "receipt": "e15ecf9e99e5ac72564256a3f9abb6fb79f30e7901b0ea253e7e0c5cb848116a"
+    },
+    {
+      "number": 14,
+      "id": "aircut",
+      "version": "1.2.2",
+      "flow": "aircut#workbench",
+      "usage": 1020,
+      "excluded": 500,
+      "binding": {
+        "segmentId": "excerpt",
+        "sourceTime": "onset"
+      },
+      "readings": 3,
+      "receipt": "b4f6c8cdf0fce0fddf35ddbf2b7c3b3a3724f5f5d48ee5841048f4bfa353557c"
+    },
+    {
+      "number": 15,
+      "id": "lumos",
+      "version": "1.2.2",
+      "flow": "lumos#workbench",
+      "usage": 1030,
+      "excluded": 502,
+      "binding": {
+        "sceneId": "act",
+        "cueId": "signal"
+      },
+      "readings": 3,
+      "receipt": "fdfd43aacfd174688dd7f18dc527612ba1e7cc17dabf0a3f080c66d4b8dc78d0"
+    },
+    {
+      "number": 16,
+      "id": "renderbay",
+      "version": "1.2.2",
+      "flow": "renderbay#workbench",
+      "usage": 1051,
+      "excluded": 504,
+      "binding": {
+        "jobId": "spool",
+        "frame": "sheet"
+      },
+      "readings": 3,
+      "receipt": "403f124b68f0d62de64335c11e4e6c8002f00502bdef71e4ca1b8576c1e0cb68"
+    },
+    {
+      "number": 17,
+      "id": "cuecast",
+      "version": "1.2.2",
+      "flow": "cuecast#workbench",
+      "usage": 1034,
+      "excluded": 512,
+      "binding": {
+        "segmentId": "chapter",
+        "feedId": "camera"
+      },
+      "readings": 3,
+      "receipt": "258158941f440f21b201d50a36082a9d0aeed061f696e7788800b444ea06b612"
+    },
+    {
+      "number": 18,
+      "id": "cutline",
+      "version": "1.2.2",
+      "flow": "cutline#workbench",
+      "usage": 1088,
+      "excluded": 515,
+      "binding": {
+        "projectVersion": "revision",
+        "frame": "sample"
+      },
+      "readings": 3,
+      "receipt": "853bb2cd712a0a4f84ef8d9fe54a474692e7d5cfdb18467650598377ec330efd"
+    },
+    {
+      "number": 19,
+      "id": "takebook",
+      "version": "1.2.2",
+      "flow": "takebook#workbench",
+      "usage": 1036,
+      "excluded": 495,
+      "binding": {
+        "shotId": "scene",
+        "sheetVersion": "call"
+      },
+      "readings": 3,
+      "receipt": "e05959ca93c28b9f6227c5de41aa7a6b1823af1d906f9268ddedeeeb02e31e10"
+    },
+    {
+      "number": 20,
+      "id": "mixroom",
+      "version": "1.2.2",
+      "flow": "mixroom#workbench",
+      "usage": 1042,
+      "excluded": 498,
+      "binding": {
+        "trackId": "stem",
+        "mixVersion": "preset"
+      },
+      "readings": 3,
+      "receipt": "cdc621fa64119700ab791b5749b9f1c1485edddbfb68cd00aebf89caff22878c"
+    },
+    {
+      "number": 21,
+      "id": "cut",
+      "version": "1.1.0",
+      "flow": "cut-02",
+      "usage": 1007,
+      "excluded": 479,
+      "binding": {
+        "clipKey": "part",
+        "playhead": "cursor",
+        "track": "layer"
+      },
+      "readings": 4,
+      "receipt": "03e4a35b5753eca811968de8470e740c345ddbb51c07f7ee7413dff879c806f3"
+    },
+    {
+      "number": 22,
+      "id": "claims",
+      "version": "1.2.2",
+      "flow": "claims#workbench",
+      "usage": 1046,
+      "excluded": 508,
+      "binding": {
+        "claimId": "request",
+        "lineId": "item"
+      },
+      "readings": 3,
+      "receipt": "7fae87fcdb30dbbfd612151fffd2a6695802bd2b614a037eb02829033d9543f2"
+    },
+    {
+      "number": 23,
+      "id": "dispatch",
+      "version": "1.2.2",
+      "flow": "dispatch#workbench",
+      "usage": 1042,
+      "excluded": 511,
+      "binding": {
+        "runId": "run",
+        "orderId": "trip"
+      },
+      "readings": 3,
+      "receipt": "e223f41c580af5edad87ff4521374cbf114995f7f051b52f381114e2313064ca"
+    },
+    {
+      "number": 24,
+      "id": "counter",
+      "version": "1.2.2",
+      "flow": "counter#workbench",
+      "usage": 1020,
+      "excluded": 500,
+      "binding": {
+        "receiptId": "sale",
+        "lineId": "item"
+      },
+      "readings": 3,
+      "receipt": "c6d4f713376766f7e99237520e8bb6779727107b7da23cf53f00e75339e70f43"
+    },
+    {
+      "number": 25,
+      "id": "shiftbook",
+      "version": "1.2.2",
+      "flow": "shiftbook#workbench",
+      "usage": 1004,
+      "excluded": 500,
+      "binding": {
+        "staffId": "worker",
+        "shiftId": "slot"
+      },
+      "readings": 3,
+      "receipt": "4437f1aaa4a26abc2f10881160e92e5f9d74e1638e1cdbc66cfe3d5ac16c263d"
+    },
+    {
+      "number": 26,
+      "id": "remit",
+      "version": "1.2.2",
+      "flow": "remit#workbench",
+      "usage": 998,
+      "excluded": 502,
+      "binding": {
+        "depositId": "transfer",
+        "invoiceId": "bill"
+      },
+      "readings": 3,
+      "receipt": "422f209188b8ce08e4259b22b1d63c25fed4a6448374fdda462a41b33a96570c"
+    },
+    {
+      "number": 27,
+      "id": "stockroom",
+      "version": "1.2.2",
+      "flow": "stockroom#workbench",
+      "usage": 1044,
+      "excluded": 510,
+      "binding": {
+        "transferId": "move",
+        "lotId": "batch"
+      },
+      "readings": 3,
+      "receipt": "f7d7defd8e3d47eb14e6867927a041c12abea9c04dfc6eea2b954669bdfed777"
+    },
+    {
+      "number": 28,
+      "id": "daymark",
+      "version": "1.2.2",
+      "flow": "daymark#workbench",
+      "usage": 1033,
+      "excluded": 496,
+      "binding": {
+        "seriesId": "recurrence",
+        "occurrenceId": "session"
+      },
+      "readings": 3,
+      "receipt": "8c811ca809146a85c075e429a25b1efda39d4a844f9d486bed020c8ebdb4a9d8"
+    },
+    {
+      "number": 29,
+      "id": "gatehouse",
+      "version": "1.2.2",
+      "flow": "gatehouse#workbench",
+      "usage": 1034,
+      "excluded": 502,
+      "binding": {
+        "userId": "member",
+        "grantId": "permission"
+      },
+      "readings": 3,
+      "receipt": "eb2d3825a1270a7e94137975ed4a489d3591cf8b2a9119d607f46a1067b0acd5"
+    },
+    {
+      "number": 30,
+      "id": "pulsegrid",
+      "version": "1.2.2",
+      "flow": "pulsegrid#workbench",
+      "usage": 1057,
+      "excluded": 503,
+      "binding": {
+        "serviceId": "channel",
+        "interval": "period"
+      },
+      "readings": 3,
+      "receipt": "d2dccdada3ceb7f6feff4009902c4c2723b3dcaf6c2c4c163eca4ebe6c5b0fc4"
+    },
+    {
+      "number": 31,
+      "id": "admin",
+      "version": "1.1.0",
+      "flow": "admin-02",
+      "usage": 1011,
+      "excluded": 504,
+      "binding": {
+        "selection": "batch",
+        "retry": "pass",
+        "failure": "error"
+      },
+      "readings": 4,
+      "receipt": "fe3a0a3883b78a003e132cd204472e8da64d87b898a006827e43299806660bfb"
+    },
+    {
+      "number": 32,
+      "id": "strataworks",
+      "version": "1.2.2",
+      "flow": "strataworks#workbench",
+      "usage": 1016,
+      "excluded": 513,
+      "binding": {
+        "projectId": "job",
+        "phaseId": "milestone"
+      },
+      "readings": 3,
+      "receipt": "11ffc026577ed85357050450d93b5857e81a703d53e68162fb0343e2ec6bd912"
+    },
+    {
+      "number": 33,
+      "id": "lenslab",
+      "version": "1.2.2",
+      "flow": "lenslab#workbench",
+      "usage": 1041,
+      "excluded": 502,
+      "binding": {
+        "modelId": "optic",
+        "sensorId": "module"
+      },
+      "readings": 3,
+      "receipt": "0814166f85fc0ad73e28ee1a60d507349434560d199ddb63bdffb82308d4f989"
+    },
+    {
+      "number": 34,
+      "id": "loopmill",
+      "version": "1.2.2",
+      "flow": "loopmill#workbench",
+      "usage": 1030,
+      "excluded": 505,
+      "binding": {
+        "batchId": "dye",
+        "recipeId": "formula"
+      },
+      "readings": 3,
+      "receipt": "689ccfac1d786bec93b226e74915e81ae2d02b1beb397e4dd935931788451406"
+    },
+    {
+      "number": 35,
+      "id": "arcspan",
+      "version": "1.2.2",
+      "flow": "arcspan#workbench",
+      "usage": 1024,
+      "excluded": 508,
+      "binding": {
+        "schemeId": "plan",
+        "pierId": "support"
+      },
+      "readings": 3,
+      "receipt": "7c24a97f7cea41852d5a61885822fdcfcd15d04d7d6c399c144de9ba839790cb"
+    },
+    {
+      "number": 36,
+      "id": "roastery",
+      "version": "1.2.2",
+      "flow": "roastery#workbench",
+      "usage": 1020,
+      "excluded": 500,
+      "binding": {
+        "blendId": "recipe",
+        "packSize": "packaging"
+      },
+      "readings": 3,
+      "receipt": "b8c5e0e40e86fa05fe4e4897fe63fad24927551ed0a5327c9771a9d8733108a1"
+    },
+    {
+      "number": 37,
+      "id": "aerfield",
+      "version": "1.2.2",
+      "flow": "aerfield#workbench",
+      "usage": 1008,
+      "excluded": 499,
+      "binding": {
+        "siteId": "building",
+        "month": "period"
+      },
+      "readings": 3,
+      "receipt": "db721d583c6c5649d40b4e3e76d71f2bf9391819d493e35545fff67c32883078"
+    },
+    {
+      "number": 38,
+      "id": "hushform",
+      "version": "1.2.2",
+      "flow": "hushform#workbench",
+      "usage": 1013,
+      "excluded": 506,
+      "binding": {
+        "modelId": "booth",
+        "planId": "layout"
+      },
+      "readings": 3,
+      "receipt": "eb8aca206a600ba5a9f4d51b8bd72bb8f258fbdf6dea9201a871867a978de10d"
+    },
+    {
+      "number": 39,
+      "id": "portlane",
+      "version": "1.2.2",
+      "flow": "portlane#workbench",
+      "usage": 1015,
+      "excluded": 508,
+      "binding": {
+        "voyageId": "trip",
+        "containerId": "bin"
+      },
+      "readings": 3,
+      "receipt": "43b50224c7a1241ba9eb7d43968dd35c49c435d83dddb513b5ed40ba834fc2d3"
+    },
+    {
+      "number": 40,
+      "id": "margin",
+      "version": "1.2.2",
+      "flow": "margin#workbench",
+      "usage": 1020,
+      "excluded": 503,
+      "binding": {
+        "caseId": "project",
+        "sessionId": "lesson"
+      },
+      "readings": 3,
+      "receipt": "183232412aabf3e08543243d6dfbc43ff89d15a3669553ea9bc1fa1a8515756b"
+    },
+    {
+      "number": 41,
+      "id": "dealroom",
+      "version": "1.2.2",
+      "flow": "dealroom#workbench",
+      "usage": 1009,
+      "excluded": 506,
+      "binding": {
+        "dealId": "bid",
+        "quarter": "term"
+      },
+      "readings": 3,
+      "receipt": "ad572ae38adb92ac87356b02d2e46d88c4eb03d900476a1a3444dd6e24d78f7f"
+    },
+    {
+      "number": 42,
+      "id": "slotty",
+      "version": "1.2.2",
+      "flow": "slotty#workbench",
+      "usage": 1057,
+      "excluded": 514,
+      "binding": {
+        "eventId": "appointment",
+        "occurrenceId": "exception"
+      },
+      "readings": 3,
+      "receipt": "89362d378d86d2b33a34dd4c2203e8db4b16059c7dc18840eff1e9b59ea446d7"
+    },
+    {
+      "number": 43,
+      "id": "ledgerly",
+      "version": "1.2.2",
+      "flow": "ledgerly#workbench",
+      "usage": 1041,
+      "excluded": 502,
+      "binding": {
+        "subscriberId": "subscriber",
+        "month": "term"
+      },
+      "readings": 3,
+      "receipt": "2f0605c448aad5664732f3bd19c9a0b77346d85af6aa9af8d745aa7f95dd1648"
+    },
+    {
+      "number": 44,
+      "id": "polyglot",
+      "version": "1.2.2",
+      "flow": "polyglot#workbench",
+      "usage": 1035,
+      "excluded": 502,
+      "binding": {
+        "messageKey": "copy",
+        "locale": "language"
+      },
+      "readings": 3,
+      "receipt": "5263bfcfe93956e8a7bbc60cf9c5ce6b4fd8b4b7d3bd8d93e34a1fbd4b161bc7"
+    },
+    {
+      "number": 45,
+      "id": "flowkit",
+      "version": "1.2.2",
+      "flow": "flowkit#workbench",
+      "usage": 1076,
+      "excluded": 510,
+      "binding": {
+        "ruleVersion": "policy",
+        "runId": "attempt"
+      },
+      "readings": 3,
+      "receipt": "1b0ce599740d5c5d113d09b09184a3412dfdb1d23e2c5050ecebaf78d86c581a"
+    },
+    {
+      "number": 46,
+      "id": "relay",
+      "version": "1.2.2",
+      "flow": "relay#workbench",
+      "usage": 1041,
+      "excluded": 503,
+      "binding": {
+        "cardId": "issue",
+        "dependencyId": "parent"
+      },
+      "readings": 3,
+      "receipt": "0e5e224f0c1b5cfaeb7d8cbeb5148f0917ea4d434b0fdd4bf4bd127388040214"
+    },
+    {
+      "number": 47,
+      "id": "signal",
+      "version": "1.2.2",
+      "flow": "signal#workbench",
+      "usage": 1054,
+      "excluded": 500,
+      "binding": {
+        "cohortId": "group",
+        "funnelVersion": "definition"
+      },
+      "readings": 3,
+      "receipt": "9088290f8274e8f03b7132bac53b380bcbbc38c579a284876c73af10d910534d"
+    },
+    {
+      "number": 48,
+      "id": "sunday",
+      "version": "1.2.2",
+      "flow": "sunday#workbench",
+      "usage": 1065,
+      "excluded": 510,
+      "binding": {
+        "ticketId": "incident",
+        "visibility": "access"
+      },
+      "readings": 3,
+      "receipt": "c84c27f955e0cca26c1384672ddaafcd38192dc6b5172d58e82b80d7a6d25a39"
+    },
+    {
+      "number": 49,
+      "id": "foldform",
+      "version": "1.2.2",
+      "flow": "foldform#workbench",
+      "usage": 1015,
+      "excluded": 495,
+      "binding": {
+        "formVersion": "survey",
+        "questionId": "prompt"
+      },
+      "readings": 3,
+      "receipt": "441415e113c1e84a0309e5c4b7565ce3a1d0b6f373bdf75c9914e133ec369171"
+    },
+    {
+      "number": 50,
+      "id": "work",
+      "version": "1.1.0",
+      "flow": "work-05",
+      "usage": 1005,
+      "excluded": 493,
+      "binding": {
+        "project": "workspace",
+        "owner": "member",
+        "filter": "query"
+      },
+      "readings": 4,
+      "receipt": "2b8ad91e051a9d03bcc12744c648e5322b3a7511868517de4d79f772ab05e828"
+    },
+    {
+      "number": 51,
+      "id": "tea-day",
+      "version": "1.2.2",
+      "flow": "tea-day#workbench",
+      "usage": 980,
+      "excluded": 492,
+      "binding": {
+        "harvestId": "lot",
+        "infusion": "round"
+      },
+      "readings": 3,
+      "receipt": "65dc9655c1fef4afa2ef0b400b19a7b34d22ee7fa207e799786a735732134f0b"
+    },
+    {
+      "number": 52,
+      "id": "stillwood",
+      "version": "1.2.2",
+      "flow": "stillwood#workbench",
+      "usage": 995,
+      "excluded": 502,
+      "binding": {
+        "chairId": "piece",
+        "position": "area"
+      },
+      "readings": 3,
+      "receipt": "3df5df939ca8e633a725a36e7de3a535619ed9561ae7b6e2f793ccaddbf7d101"
+    },
+    {
+      "number": 53,
+      "id": "clayroom",
+      "version": "1.2.2",
+      "flow": "clayroom#workbench",
+      "usage": 997,
+      "excluded": 498,
+      "binding": {
+        "pieceId": "work",
+        "firingId": "oven"
+      },
+      "readings": 3,
+      "receipt": "20bf08975ef7e3eeda5f8291cebd5fe8703c16c4fb76098f059ceefd59787e17"
+    },
+    {
+      "number": 54,
+      "id": "pedal",
+      "version": "1.2.2",
+      "flow": "pedal#workbench",
+      "usage": 1005,
+      "excluded": 497,
+      "binding": {
+        "routeId": "trail",
+        "teamId": "pack"
+      },
+      "readings": 3,
+      "receipt": "5dc6cd181ad9368fa2be13b4100639f9849a425cf43b20ccef21f6eb50a12fd0"
+    },
+    {
+      "number": 55,
+      "id": "sonata",
+      "version": "1.2.2",
+      "flow": "sonata#workbench",
+      "usage": 1017,
+      "excluded": 501,
+      "binding": {
+        "performanceId": "concert",
+        "seatId": "seat"
+      },
+      "readings": 3,
+      "receipt": "66fdf3710d968ae77466c8d85b860ef9c3fefd570dd6d58b7e4a37935d9bdc67"
+    },
+    {
+      "number": 56,
+      "id": "tavola",
+      "version": "1.2.2",
+      "flow": "tavola#workbench",
+      "usage": 1021,
+      "excluded": 498,
+      "binding": {
+        "reservationId": "booking",
+        "dishId": "meal"
+      },
+      "readings": 3,
+      "receipt": "7d7391b234aa7e151bb2443b075f90b4a0f28729e9fd9efa81f7a304ae19457f"
+    },
+    {
+      "number": 57,
+      "id": "wild-coast",
+      "version": "1.2.2",
+      "flow": "wild-coast#workbench",
+      "usage": 1022,
+      "excluded": 496,
+      "binding": {
+        "routeId": "path",
+        "sectionId": "leg"
+      },
+      "readings": 3,
+      "receipt": "3aa9ed8aaafad0033b28f9639eb39ec16336b2b32ed8b16f801618621b247564"
+    },
+    {
+      "number": 58,
+      "id": "forma",
+      "version": "1.2.2",
+      "flow": "forma#workbench",
+      "usage": 1027,
+      "excluded": 500,
+      "binding": {
+        "projectId": "building",
+        "zoneId": "area"
+      },
+      "readings": 3,
+      "receipt": "c234fb579542cb9082fd0723f3cbea9ae947799db8fc183fd690f9acdb96976d"
+    },
+    {
+      "number": 59,
+      "id": "paper-isle",
+      "version": "1.2.2",
+      "flow": "paper-isle#workbench",
+      "usage": 1074,
+      "excluded": 510,
+      "binding": {
+        "editionId": "volume",
+        "pageRange": "chapter"
+      },
+      "readings": 3,
+      "receipt": "d9139ed57bd9cdcaed7ea6f99d6c37af7223c3207cdde172f162fbff6501580d"
+    },
+    {
+      "number": 60,
+      "id": "brine",
+      "version": "1.2.2",
+      "flow": "brine#workbench",
+      "usage": 1017,
+      "excluded": 492,
+      "binding": {
+        "lessonId": "course",
+        "slotId": "session"
+      },
+      "readings": 3,
+      "receipt": "5de3fa496f8e98c633c7fa7a73f99a3a205e712f9b76baa321192e48c81537d0"
+    },
+    {
+      "number": 61,
+      "id": "aurora",
+      "version": "1.2.2",
+      "flow": "aurora#workbench",
+      "usage": 1011,
+      "excluded": 494,
+      "binding": {
+        "nightId": "date",
+        "sequenceId": "series"
+      },
+      "readings": 3,
+      "receipt": "27a6ec3b47aa18aaca122b5948502c5f7f8ebdd2c54baa70f4763f9d6c5618a4"
+    },
+    {
+      "number": 62,
+      "id": "parfum",
+      "version": "1.2.2",
+      "flow": "parfum#workbench",
+      "usage": 1010,
+      "excluded": 485,
+      "binding": {
+        "formulaId": "recipe",
+        "version": "revision"
+      },
+      "readings": 3,
+      "receipt": "27b14d1b9ee86c52768a33c28a0e1777e7c1babeab2adbd40e244e976c29ae67"
+    },
+    {
+      "number": 63,
+      "id": "drift",
+      "version": "1.2.2",
+      "flow": "drift#workbench",
+      "usage": 999,
+      "excluded": 495,
+      "binding": {
+        "shoeId": "style",
+        "size": "option"
+      },
+      "readings": 3,
+      "receipt": "64458ca3c218de084840046fa501c744e0dd6c7cc0165b9cab10c7e434c13ccf"
+    },
+    {
+      "number": 64,
+      "id": "orbital",
+      "version": "1.2.2",
+      "flow": "orbital#workbench",
+      "usage": 1045,
+      "excluded": 503,
+      "binding": {
+        "sourceId": "sound",
+        "profileId": "profile"
+      },
+      "readings": 3,
+      "receipt": "4424bd1ef2ad149e2e23bb84ad882670eede00870ce808fb13ef1ea9ef1bb770"
+    },
+    {
+      "number": 65,
+      "id": "mist-lodge",
+      "version": "1.3.2",
+      "flow": "mist-lodge#workbench",
+      "usage": 1041,
+      "excluded": 498,
+      "binding": {
+        "reservationId": "reservation",
+        "night": "date"
+      },
+      "readings": 3,
+      "receipt": "1713fd117005033cf6e54c26a4ca26fa2c027e07069d20ec50603519e416ddaa"
+    },
+    {
+      "number": 66,
+      "id": "sunzip",
+      "version": "1.3.2",
+      "flow": "sunzip#workbench",
+      "usage": 1008,
+      "excluded": 506,
+      "binding": {
+        "subscriptionId": "plan",
+        "cycle": "period"
+      },
+      "readings": 3,
+      "receipt": "7e0f454433579bdfd2813c19a879292512d66d75b1ccd5b1dd92bbe8a99e6351"
+    },
+    {
+      "number": 67,
+      "id": "night-wave",
+      "version": "1.3.2",
+      "flow": "night-wave#workbench",
+      "usage": 1011,
+      "excluded": 503,
+      "binding": {
+        "queueId": "playlist",
+        "trackId": "song"
+      },
+      "readings": 3,
+      "receipt": "6922db4c1204526c99a126934df65c568569bd03da22c3a627e42d4c5b6928ea"
+    },
+    {
+      "number": 68,
+      "id": "kite",
+      "version": "1.2.2",
+      "flow": "kite#workbench",
+      "usage": 980,
+      "excluded": 494,
+      "binding": {
+        "sessionId": "lesson",
+        "kitId": "pack"
+      },
+      "readings": 3,
+      "receipt": "fa58ad76e413485c69e2ec125b2affacd7df515e174d06630091f986b4454064"
+    },
+    {
+      "number": 69,
+      "id": "parade",
+      "version": "1.2.2",
+      "flow": "parade#workbench",
+      "usage": 1016,
+      "excluded": 498,
+      "binding": {
+        "stopId": "point",
+        "stampId": "seal"
+      },
+      "readings": 3,
+      "receipt": "a2cff7b52305bade1cab6ebbd303bf47d2c9736c114f2d085d9080d0653456da"
+    },
+    {
+      "number": 70,
+      "id": "soundcheck",
+      "version": "1.2.2",
+      "flow": "soundcheck#workbench",
+      "usage": 1014,
+      "excluded": 501,
+      "binding": {
+        "dayId": "date",
+        "stageId": "venue"
+      },
+      "readings": 3,
+      "receipt": "8756dce1d1c5406c15090aa934021a9c3d233705a1b000cdfc7fd68473fe73ad"
+    },
+    {
+      "number": 71,
+      "id": "sprout",
+      "version": "1.2.2",
+      "flow": "sprout#workbench",
+      "usage": 1008,
+      "excluded": 488,
+      "binding": {
+        "varietyId": "species",
+        "lotId": "batch"
+      },
+      "readings": 3,
+      "receipt": "a024640cfa908da0fa319363bacfb6650cc3843e3ef65794507c6158c42ccf41"
+    },
+    {
+      "number": 72,
+      "id": "moonmail",
+      "version": "1.2.2",
+      "flow": "moonmail#workbench",
+      "usage": 986,
+      "excluded": 495,
+      "binding": {
+        "designId": "art",
+        "envelopeId": "letter"
+      },
+      "readings": 3,
+      "receipt": "6c0510a73046796d00f8a9973446be74a805c352c0a35b6d973b3a8ee761a9f5"
+    },
+    {
+      "number": 73,
+      "id": "exhibition",
+      "version": "1.3.2",
+      "flow": "exhibition#workbench",
+      "usage": 1048,
+      "excluded": 510,
+      "binding": {
+        "galleryId": "room",
+        "slotId": "hour"
+      },
+      "readings": 3,
+      "receipt": "3de4ced011d0a6454fafcfa9467726ed3b8e3511f4e21322f63cf0de44e5070c"
+    },
+    {
+      "number": 74,
+      "id": "folio",
+      "version": "1.3.2",
+      "flow": "folio#workbench",
+      "usage": 1010,
+      "excluded": 497,
+      "binding": {
+        "artworkId": "image",
+        "edition": "run"
+      },
+      "readings": 3,
+      "receipt": "28a0f0f4e8e8a944ee128203e2674dc908392d517c3780c4051b11b4970b3d71"
+    },
+    {
+      "number": 75,
+      "id": "studio",
+      "version": "1.3.2",
+      "flow": "studio#workbench",
+      "usage": 995,
+      "excluded": 492,
+      "binding": {
+        "stemId": "material",
+        "tableCount": "tables"
+      },
+      "readings": 3,
+      "receipt": "357de8a22ac8174c65ee0bffda3717ad0d84989667a485d515f497cebcd79f97"
+    },
+    {
+      "number": 76,
+      "id": "market-cart",
+      "version": "1.3.2",
+      "flow": "market-cart#workbench",
+      "usage": 1032,
+      "excluded": 505,
+      "binding": {
+        "itemId": "product",
+        "boxId": "package"
+      },
+      "readings": 3,
+      "receipt": "7e7724dc5ef1049bef4598785436337424c0d5bbceb420d8c0e11baad6ee4e33"
+    },
+    {
+      "number": 77,
+      "id": "noteboard",
+      "version": "1.2.2",
+      "flow": "noteboard#workbench",
+      "usage": 998,
+      "excluded": 499,
+      "binding": {
+        "noteId": "proposal",
+        "roundId": "ballot"
+      },
+      "readings": 3,
+      "receipt": "c2018ff9fea8921d6557b444d4fbc4782bc835824c28912097cf536807099354"
+    },
+    {
+      "number": 78,
+      "id": "diffdesk",
+      "version": "1.2.2",
+      "flow": "diffdesk#workbench",
+      "usage": 1046,
+      "excluded": 500,
+      "binding": {
+        "paragraphId": "section",
+        "revision": "edition"
+      },
+      "readings": 3,
+      "receipt": "c803deabbf9ee788f944885e9c26bdb89839002eba5c9b8e601c85c9e3efb249"
+    },
+    {
+      "number": 79,
+      "id": "habitbox",
+      "version": "1.2.2",
+      "flow": "habitbox#workbench",
+      "usage": 1005,
+      "excluded": 488,
+      "binding": {
+        "habitId": "target",
+        "day": "date"
+      },
+      "readings": 3,
+      "receipt": "bf6a6de5c66f3baa5a35629090fd48f21d426dc14b8e8e2614d674969af36bf1"
+    },
+    {
+      "number": 80,
+      "id": "cartograph",
+      "version": "1.2.2",
+      "flow": "cartograph#workbench",
+      "usage": 1035,
+      "excluded": 502,
+      "binding": {
+        "routeId": "plan",
+        "stopId": "point"
+      },
+      "readings": 3,
+      "receipt": "db6dd04f070b0d7fda8a78eb59dc64bda961540a450cac7f0f54434a7c0c84e4"
+    },
+    {
+      "number": 81,
+      "id": "inbox",
+      "version": "1.2.2",
+      "flow": "inbox#workbench",
+      "usage": 1054,
+      "excluded": 499,
+      "binding": {
+        "threadId": "thread",
+        "messageId": "letter"
+      },
+      "readings": 3,
+      "receipt": "ad6537878c9559e735b0ca63fa4e0031229139e5944b100321cb1d39cdc8eb90"
+    },
+    {
+      "number": 82,
+      "id": "file-desk",
+      "version": "1.3.2",
+      "flow": "file-desk#workbench",
+      "usage": 1006,
+      "excluded": 502,
+      "binding": {
+        "assetId": "file",
+        "revision": "generation"
+      },
+      "readings": 3,
+      "receipt": "1920c724f0c24d2c76a9e3753cdac8409935c9befc6de24e6d6661d3a177d407"
+    },
+    {
+      "number": 83,
+      "id": "assistant",
+      "version": "1.3.2",
+      "flow": "assistant#workbench",
+      "usage": 1046,
+      "excluded": 512,
+      "binding": {
+        "noteVersion": "source",
+        "quoteId": "passage"
+      },
+      "readings": 3,
+      "receipt": "ff939dfedfd8fce127797c2b9e210e8933c519543ead4fee55ca65cb58751c07"
+    },
+    {
+      "number": 84,
+      "id": "filters",
+      "version": "1.3.2",
+      "flow": "filters#workbench",
+      "usage": 1060,
+      "excluded": 503,
+      "binding": {
+        "orderId": "basket",
+        "lineId": "position"
+      },
+      "readings": 3,
+      "receipt": "9dbf86b5e979ebd8270029339e3fc4b67bc16a24ad998fa415c3472799985eb8"
+    },
+    {
+      "number": 85,
+      "id": "team-setup",
+      "version": "1.3.2",
+      "flow": "team-setup#workbench",
+      "usage": 1061,
+      "excluded": 514,
+      "binding": {
+        "memberId": "person",
+        "invitationId": "invite"
+      },
+      "readings": 3,
+      "receipt": "66f6179a163f9758c9e82c98e3d73bc0106be7ee379c21f2aa8b6e06b0007b9f"
+    },
+    {
+      "number": 86,
+      "id": "ai",
+      "version": "1.1.0",
+      "flow": "ai-03",
+      "usage": 1030,
+      "excluded": 507,
+      "binding": {
+        "requestKey": "request",
+        "threadKey": "channel",
+        "stop": "halt"
+      },
+      "readings": 4,
+      "receipt": "211d0eeb01c584f386cc9b19bb11293ffc15851c39025c4d62441c1c6c848175"
+    }
+  ],
+  "flows": [
+    {
+      "id": "ops-01",
+      "expected": "ops",
+      "matched": true,
+      "blocked": true,
+      "bytes": 1083
+    },
+    {
+      "id": "ops-02",
+      "expected": "ops",
+      "matched": true,
+      "blocked": true,
+      "bytes": 1141
+    },
+    {
+      "id": "ops-03",
+      "expected": "ops",
+      "matched": true,
+      "blocked": true,
+      "bytes": 1231
+    },
+    {
+      "id": "ops-04",
+      "expected": "ops",
+      "matched": true,
+      "blocked": true,
+      "bytes": 1013
+    },
+    {
+      "id": "ops-05",
+      "expected": "ops",
+      "matched": true,
+      "blocked": true,
+      "bytes": 1077
+    },
+    {
+      "id": "admin-01",
+      "expected": "admin",
+      "matched": true,
+      "blocked": true,
+      "bytes": 1166
+    },
+    {
+      "id": "admin-02",
+      "expected": "admin",
+      "matched": true,
+      "blocked": true,
+      "bytes": 1066
+    },
+    {
+      "id": "admin-03",
+      "expected": "admin",
+      "matched": true,
+      "blocked": true,
+      "bytes": 1139
+    },
+    {
+      "id": "admin-04",
+      "expected": "admin",
+      "matched": true,
+      "blocked": true,
+      "bytes": 1114
+    },
+    {
+      "id": "admin-05",
+      "expected": "admin",
+      "matched": true,
+      "blocked": true,
+      "bytes": 1081
+    },
+    {
+      "id": "work-01",
+      "expected": "work",
+      "matched": true,
+      "blocked": true,
+      "bytes": 1112
+    },
+    {
+      "id": "work-02",
+      "expected": "work",
+      "matched": true,
+      "blocked": true,
+      "bytes": 1105
+    },
+    {
+      "id": "work-03",
+      "expected": "work",
+      "matched": true,
+      "blocked": true,
+      "bytes": 1095
+    },
+    {
+      "id": "work-04",
+      "expected": "work",
+      "matched": true,
+      "blocked": true,
+      "bytes": 1153
+    },
+    {
+      "id": "work-05",
+      "expected": "work",
+      "matched": true,
+      "blocked": true,
+      "bytes": 1071
+    },
+    {
+      "id": "cut-01",
+      "expected": "cut",
+      "matched": true,
+      "blocked": true,
+      "bytes": 1118
+    },
+    {
+      "id": "cut-02",
+      "expected": "cut",
+      "matched": true,
+      "blocked": true,
+      "bytes": 1078
+    },
+    {
+      "id": "cut-03",
+      "expected": "cut",
+      "matched": true,
+      "blocked": true,
+      "bytes": 1044
+    },
+    {
+      "id": "cut-04",
+      "expected": "cut",
+      "matched": true,
+      "blocked": true,
+      "bytes": 1090
+    },
+    {
+      "id": "cut-05",
+      "expected": "cut",
+      "matched": true,
+      "blocked": true,
+      "bytes": 1098
+    },
+    {
+      "id": "ai-01",
+      "expected": "ai",
+      "matched": true,
+      "blocked": true,
+      "bytes": 1112
+    },
+    {
+      "id": "ai-02",
+      "expected": "ai",
+      "matched": true,
+      "blocked": true,
+      "bytes": 1295
+    },
+    {
+      "id": "ai-03",
+      "expected": "ai",
+      "matched": true,
+      "blocked": true,
+      "bytes": 1072
+    },
+    {
+      "id": "ai-04",
+      "expected": "ai",
+      "matched": true,
+      "blocked": true,
+      "bytes": 1087
+    },
+    {
+      "id": "ai-05",
+      "expected": "ai",
+      "matched": true,
+      "blocked": true,
+      "bytes": 1117
+    }
+  ]
+}

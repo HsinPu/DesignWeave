@@ -359,6 +359,18 @@ async function checkProductPlan(browser,page,name,assignments){
         }
       }
     }finally{await target.close()}
+    const results=page.locator('.run-results')
+    assert.equal(await results.count(),86)
+    assert.equal(await results.locator('del').count(),86)
+    for(const width of [320,390,768,1440]){
+      await page.setViewportSize({width,height:900})
+      await results.first().locator('summary').focus()
+      await page.keyboard.press('Enter')
+      assert.equal(await results.first().locator('li:visible').count(),2)
+      await results.evaluateAll(nodes=>nodes.forEach(n=>n.open=true))
+      assert.ok(await results.evaluateAll(nodes=>nodes.every(n=>n.scrollWidth<=n.clientWidth+1)))
+      await results.evaluateAll(nodes=>nodes.forEach(n=>n.open=false))
+    }
     // Keep large preview files out of print. Every brief must still be readable.
     await page.emulateMedia({media:'print'})
     assert.equal(await page.locator('[data-site] [data-part=verify]:visible').count(),86)
@@ -382,6 +394,7 @@ test('offline planning pages: local links, section navigation and responsive tab
   try {
     const page=await browser.newPage({locale:'zh-TW'})
     const network=[],siteLinks=new Set(),pageLinks=new Set(),assignments=new Map()
+    const {catalogVersion}=JSON.parse(await readFile('library/catalog.json','utf8'))
     await page.route(/^https?:/,route=>{network.push(route.request().url());return route.abort()})
     for(const name of ['index','architecture','roadmap','evaluation',
                        'cases/index','cases/catalog','cases/selection','cases/roadmap',
@@ -440,6 +453,7 @@ test('offline planning pages: local links, section navigation and responsive tab
         assert.doesNotMatch(await page.locator('head meta[name=description]').getAttribute('content'),/[<>]/)
         if(name==='redesign/preview')await checkRedesignPreview(page)
       }
+      if(name.startsWith('cases/'))assert.equal(await page.locator('.status b').innerText(),'案例目錄 '+catalogVersion,name)
       if(name==='cases/selection'){
         const [input,shown]=(await page.locator('pre').allTextContents()).map(v=>JSON.parse(v))
         const out=await lookup(input)
