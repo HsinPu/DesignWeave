@@ -538,7 +538,13 @@ scenarios.dealroom=async p=>{
   assert.match(await p.innerText('#last'),/保留原始註記/)
   await go(p,'forecast')
   await chartData(p,'#summary .record,#estimate')
-  assert.match(await p.innerText('#summary .record:nth-child(3)'),/115,000.*80%.*92,000/s)
+  // Each deal has independent odds. Check the three inputs and each weighted
+  // value as well as their stage totals, across all four palette states.
+  const deals=['[data-op="lead:1"]','[data-op="lead:2"]','[data-op="lead:6"]']
+  await chartData(p,deals.map(q=>'.head:has('+q+')').join(','))
+  assert.match(await p.innerText('#summary .record:nth-child(3)'),/議價.*115,000.*3 案.*92,000/s)
+  for(const [i,expected] of [/一月花藝.*24,000.*80%.*19,200/s,/海潮小館.*36,000.*80%.*28,800/s,/春山農場.*55,000.*80%.*44,000/s].entries())
+    assert.match(await p.innerText('.head:has('+deals[i]+')'),expected)
 }
 scenarios.slotty=async p=>{
   await chartInput(p,'#hour',23)

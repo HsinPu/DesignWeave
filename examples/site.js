@@ -4940,7 +4940,9 @@ place('profiles','tones',()=>`<div class="stack">${msg('三頻實驗室','點選
 Object.assign(p,{
   initial:{...base.initial,device:0,mix:null},
   ready(){
-    for(const el of [...sliders,...buttons,$('#reset')])el.addEventListener(el.matches('input')?'input':'click',()=>{stop();updateTest()})
+    // The original monitor is live. Its sliders adjust existing gain nodes.
+    for(const el of sliders)el.addEventListener('input',()=>updateTest())
+    for(const el of [...buttons,$('#reset')])el.addEventListener('click',()=>{stop();updateTest()})
   },
   enter(){if(location.hash.startsWith('#workbench'))stop()},
   draw:s=>base.draw(s)+panel('播放條件',seg(s,'device',devices.map(r=>r[0]),'示範裝置')+

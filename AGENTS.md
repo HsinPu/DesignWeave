@@ -2,6 +2,7 @@
 
 ## 案例總覽
 
+- 切換試聽、調整播放中音量及切換站內任務是三種行為。變更聲音控制後同時跑 `node --test tests/sites.test.mjs` 與 `npm run test:site-flows`，確認原站和深色預覽的音訊生命週期。
 - 更新網站預覽時保留 192 MiB 案例包上限。`tools/capture-png.mjs` 僅重新壓縮 PNG 資料，逐張核對解壓內容和其他區塊。即使畫質不變也要重新審閱、核准、封包及驗證。`benchmarks/colors/layout-revisions.json` 逐筆保留原快照與經核准的版面更新。
 
 - 根目錄 `index.html` 與 `gallery/` 提供唯一的完整案例總覽。81 個網站及五個多任務產品同屬「網站」，每站一張卡。Spec 和配色另列。可直接離線開啟，不把畫面裝進 Skill。站內任務沿用各站網址與 ID。規劃頁的動態連結須用瀏覽器開啟目標確認，不能只搜尋靜態 HTML 的 `id`。
