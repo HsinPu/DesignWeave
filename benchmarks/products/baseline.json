@@ -1,0 +1,3898 @@
+{
+  "source": "ef9107658f28f99cdc8c99b0804127e8781d55d2",
+  "version": "1.95.0",
+  "widths": [
+    1440,
+    390
+  ],
+  "runtime": "83e08d8f67a3e43fd11744d82feb90c3dce7066e629d4dd10e892fe0c4536221",
+  "sites": [
+    {
+      "id": "beacon",
+      "stage": "P3",
+      "family": "infra",
+      "entry": "examples/beacon/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "node",
+        "alerts",
+        "rules"
+      ],
+      "flows": [
+        "beacon#workbench"
+      ],
+      "retention": "memory",
+      "protected": "事件與取樣時間",
+      "journey": "接班人從告警進主機，對照上次原因，附上讀值交班，再從事件找回交班單。",
+      "exception": "挑缺樣主機，先交接未知狀態，再補取最新樣本。",
+      "expected": "舊交班單保留當時的空值。新讀值只補該主機該時刻，確認告警不改健康狀態。",
+      "observed": "9 台主機有資源趨勢，選取的主機能帶到交班頁。",
+      "legacyAssertions": [
+        [
+          "beacon",
+          11
+        ]
+      ],
+      "screensHash": "baaf50691e53f7098cc52cd81e0c1cb5539a6875dc3c6db719cfaef0faadbace",
+      "measurements": {
+        "390": [
+          100,
+          237,
+          21,
+          121
+        ],
+        "1440": [
+          97,
+          209,
+          20,
+          130
+        ]
+      }
+    },
+    {
+      "id": "hostline",
+      "stage": "P3",
+      "family": "infra",
+      "entry": "examples/hostline/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "compare",
+        "capacity",
+        "daily"
+      ],
+      "flows": [
+        "hostline#workbench"
+      ],
+      "retention": "memory",
+      "protected": "主機與容量快照",
+      "journey": "維運人員從預估滿載日找來源主機，選目的地試算，把前後用量帶入變動表。",
+      "exception": "先讓目的地超出保留門檻，再換主機或減量，取消試算可回原清冊。",
+      "expected": "來源減量等於目的地增量。離線日留空，沒有成長時不顯示虛構滿載日。",
+      "observed": "能並排看 8 台主機的讀值，試算空間與移轉負載。",
+      "legacyAssertions": [
+        [
+          "hostline",
+          9
+        ]
+      ],
+      "screensHash": "01f3981060944345b63cec6a452a1805ad4d7acd62798006bed18c1057d8d305",
+      "measurements": {
+        "390": [
+          78,
+          225,
+          18,
+          94
+        ],
+        "1440": [
+          86,
+          179,
+          18,
+          90
+        ]
+      }
+    },
+    {
+      "id": "rackbay",
+      "stage": "P3",
+      "family": "infra",
+      "entry": "examples/rackbay/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "unit",
+        "power",
+        "round"
+      ],
+      "flows": [
+        "rackbay#workbench"
+      ],
+      "retention": "memory",
+      "protected": "機櫃、機位與設備",
+      "journey": "從需求單選設備高度，排入機櫃，確認工單，再於巡檢圖找到該設備。",
+      "exception": "讓第二格遇到占用，換到連續空位後仍須通過總功率檢查。",
+      "expected": "草稿不占用正式機位。確認後機位數和瓦數只增加一次，撤回恢復原值。",
+      "observed": "A01、A02 可查溫度和用電，A03 能試排機位。",
+      "legacyAssertions": [
+        [
+          "rackbay",
+          7
+        ]
+      ],
+      "screensHash": "b74436a542870b333ef3449f3cdecd886dc240121b6ebae68167611a1c643fbf",
+      "measurements": {
+        "390": [
+          95,
+          177,
+          19,
+          98
+        ],
+        "1440": [
+          82,
+          180,
+          15,
+          84
+        ]
+      }
+    },
+    {
+      "id": "meshview",
+      "stage": "P3",
+      "family": "infra",
+      "entry": "examples/meshview/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "region",
+        "routes",
+        "history"
+      ],
+      "flows": [
+        "meshview#workbench"
+      ],
+      "retention": "memory",
+      "protected": "區域、線路與事件",
+      "journey": "網管從延遲尖峰找到出問題的線路，試走備援，保存比較並回看恢復時點。",
+      "exception": "中途斷線先停止沿用舊估值，切換替代路徑。兩路皆斷時保留最後可用時間。",
+      "expected": "同時段的各段延遲相加等於總值，瓶頸頻寬取最小值，舊路徑紀錄可重查。",
+      "observed": "能找出跨區延遲、斷線路段和備援路徑。",
+      "legacyAssertions": [
+        [
+          "meshview",
+          7
+        ]
+      ],
+      "screensHash": "8b167b5b9ca2cb7b447b187b1dde6ea48f2f771d985a3767848d875e0966a9d3",
+      "measurements": {
+        "390": [
+          83,
+          169,
+          16,
+          100
+        ],
+        "1440": [
+          121,
+          188,
+          23,
+          126
+        ]
+      }
+    },
+    {
+      "id": "greenbar",
+      "stage": "P3",
+      "family": "infra",
+      "entry": "examples/greenbar/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "gpu",
+        "jobs",
+        "log"
+      ],
+      "flows": [
+        "greenbar#workbench"
+      ],
+      "retention": "memory",
+      "protected": "工作、節點與顯示卡",
+      "journey": "從排隊工作找可用 GPU，調整批次，模擬派工，回到卡片查看執行時間和結果。",
+      "exception": "確認前讓節點離線，保留參數，改派可用卡並重試。",
+      "expected": "失敗卡不殘留占用。同一工作只跑一次，完成後釋放量等於原先保留量。",
+      "observed": "8 張 GPU 有使用量和排隊狀態，可按顯存派工。",
+      "legacyAssertions": [
+        [
+          "greenbar",
+          8
+        ]
+      ],
+      "screensHash": "c64319eabc18bddbd3356a2311a016d333fa57103549625210bcd9085089d590",
+      "measurements": {
+        "390": [
+          80,
+          190,
+          14,
+          125
+        ],
+        "1440": [
+          93,
+          189,
+          17,
+          99
+        ]
+      }
+    },
+    {
+      "id": "ops",
+      "stage": "P7",
+      "family": "infra",
+      "entry": "library/flagships/ops/site/index.html",
+      "version": "1.0.0",
+      "views": [
+        "fleet",
+        "zones",
+        "host",
+        "compare",
+        "history",
+        "events",
+        "timeline",
+        "maintenance",
+        "rules",
+        "log"
+      ],
+      "flows": [
+        "ops-01",
+        "ops-02",
+        "ops-03",
+        "ops-04",
+        "ops-05"
+      ],
+      "retention": "session",
+      "protected": "機房、主機、GPU 與共同事件",
+      "journey": "值班員由多機異常查同一取樣窗，定位單卡，模擬維護，交班後追蹤服務恢復。",
+      "exception": "單卡延遲回報且一台維護衝突，先處理可用主機，讓缺樣保留為未知。",
+      "expected": "主機與卡號、時間範圍和服務影響可逆查。確認一條告警不會把整群標成健康。",
+      "observed": "4 個機房、120 台主機可追到單卡，含缺樣與維護交班。",
+      "screensHash": "9673ef47774bbdd239485878992ff4f4d244c34797b47d22ff292a95a326c2b3",
+      "measurements": {
+        "390": [
+          78,
+          252,
+          32,
+          47
+        ],
+        "1440": [
+          80,
+          235,
+          35,
+          48
+        ]
+      }
+    },
+    {
+      "id": "cove",
+      "stage": "P4",
+      "family": "login",
+      "entry": "examples/cove/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "recover",
+        "post",
+        "stay"
+      ],
+      "flows": [
+        "cove#workbench"
+      ],
+      "retention": "memory",
+      "protected": "旅程與受信裝置",
+      "journey": "旅客從訂房行程進入驗證，辨識裝置、登入後回到原行程，再撤銷舊機信任。",
+      "exception": "拒絕陌生要求後改用共用機，離開再返回仍需重新驗證。",
+      "expected": "共用機不可長期信任。撤銷只影響選定裝置，登出後返回不露出行程。",
+      "observed": "有密碼重設、旅程入口與陌生裝置確認。",
+      "legacyAssertions": [
+        [
+          "cove",
+          13
+        ]
+      ],
+      "screensHash": "1a8e1fe83599b435ee17b49a8cc4b5f6d36de3b647360fb2a8fda6e9db52e436",
+      "measurements": {
+        "390": [
+          102,
+          213,
+          11,
+          80
+        ],
+        "1440": [
+          105,
+          178,
+          12,
+          77
+        ]
+      }
+    },
+    {
+      "id": "keyring",
+      "stage": "P4",
+      "family": "login",
+      "entry": "examples/keyring/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "verify",
+        "backup",
+        "vault"
+      ],
+      "flows": [
+        "keyring#workbench"
+      ],
+      "retention": "memory",
+      "protected": "裝置、驗證請求與備援碼",
+      "journey": "使用者取消裝置驗證，改用可用備援碼進保管庫，再查看已消耗的名額。",
+      "exception": "重用舊碼時拒絕，全部用盡時改走模擬身分復原，不自動解鎖。",
+      "expected": "同碼只能通過一次。清單、活動紀錄和錯誤文案都不回顯原碼。",
+      "observed": "取消通行密鑰驗證後能改用一次性備援碼。",
+      "legacyAssertions": [
+        [
+          "keyring",
+          12
+        ]
+      ],
+      "screensHash": "27424ccd6a47eaaee866caf7114b7c55dcc00dea52604aee872bae50a045d478",
+      "measurements": {
+        "390": [
+          81,
+          142,
+          11,
+          61
+        ],
+        "1440": [
+          178,
+          206,
+          70,
+          100
+        ]
+      }
+    },
+    {
+      "id": "daypost",
+      "stage": "P2",
+      "family": "login",
+      "entry": "examples/daypost/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "code",
+        "letters",
+        "help"
+      ],
+      "flows": [
+        "daypost#workbench"
+      ],
+      "retention": "memory",
+      "protected": "信箱與驗證請求批次",
+      "journey": "收件者從待辦信件登入，重寄後比對兩封信，驗證成功回到指定信件。",
+      "exception": "讓第一封較晚抵達。舊碼失敗仍能用最新碼，換地址則清掉上一個地址的請求。",
+      "expected": "以簽發批次判斷有效性。有效期邊界、重複提交、登出返回均不能重新開信。",
+      "observed": "會辨識最新驗證信，重寄後舊碼失效。",
+      "legacyAssertions": [
+        [
+          "daypost",
+          9
+        ]
+      ],
+      "screensHash": "039dac1c8623645b87faa482073ba7e124a13c2dd0639c57d2b467aeeb3034ca",
+      "measurements": {
+        "390": [
+          100,
+          173,
+          18,
+          125
+        ],
+        "1440": [
+          83,
+          150,
+          12,
+          78
+        ]
+      }
+    },
+    {
+      "id": "portal",
+      "stage": "P4",
+      "family": "login",
+      "entry": "examples/portal/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "sso",
+        "apps",
+        "guide"
+      ],
+      "flows": [
+        "portal#workbench"
+      ],
+      "retention": "memory",
+      "protected": "組織、邀請與應用",
+      "journey": "使用者從應用邀請進入正確組織，選身分，認證後直達受邀項目並可切換組織。",
+      "exception": "先選錯租戶，再走邀請重發。權限不足時保留申請去向。",
+      "expected": "原應用可找回，錯誤組織看不到其內容。切換後舊角色的捷徑即失效。",
+      "observed": "可切換組織與身分，選錯帳號仍保留目的地。",
+      "legacyAssertions": [
+        [
+          "portal",
+          9
+        ]
+      ],
+      "screensHash": "cc447547cb5cca383e6d1daafa699181556825e5e6f61ca59082b0f9c6e0dad6",
+      "measurements": {
+        "390": [
+          91,
+          197,
+          14,
+          92
+        ],
+        "1440": [
+          107,
+          193,
+          17,
+          83
+        ]
+      }
+    },
+    {
+      "id": "hearth",
+      "stage": "P4",
+      "family": "login",
+      "entry": "examples/hearth/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "profiles",
+        "library",
+        "guide"
+      ],
+      "flows": [
+        "hearth#workbench"
+      ],
+      "retention": "memory",
+      "protected": "讀者、書籤與閱讀時數",
+      "journey": "選讀者解鎖，從上次頁碼續讀，暫停後切到另一位，再回來查看剩餘時間。",
+      "exception": "超過時限先停讀，改短時段或由示範家長批准一次延時。",
+      "expected": "只改該讀者的時間和書籤。換人清空 PIN，重按批准不重複加時。",
+      "observed": "3 位讀者各有 PIN，解鎖前能核對閱讀時間。",
+      "legacyAssertions": [
+        [
+          "hearth",
+          11
+        ]
+      ],
+      "screensHash": "2da4dbecce01e047f508b7e96cc453db2208f8c3f7c884d3978c806567c5c3cd",
+      "measurements": {
+        "390": [
+          89,
+          136,
+          13,
+          75
+        ],
+        "1440": [
+          123,
+          153,
+          15,
+          78
+        ]
+      }
+    },
+    {
+      "id": "chroma",
+      "stage": "P7",
+      "family": "media",
+      "entry": "examples/chroma/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "wipe",
+        "contact",
+        "looks"
+      ],
+      "flows": [
+        "chroma#workbench"
+      ],
+      "retention": "memory",
+      "protected": "鏡號與調色版本",
+      "journey": "調色師把參考鏡套到同場戲，逐鏡微調後在連播中比較，輸出調色表。",
+      "exception": "高光超限時只復原出問題的鏡頭，再用相同畫面重測。",
+      "expected": "前後比較使用同一幀。輸出讀值與目前版本相符，參考鏡和未選鏡不變。",
+      "observed": "4 個鏡頭可調色、前後比對並查看高光。",
+      "legacyAssertions": [
+        [
+          "chroma",
+          12
+        ]
+      ],
+      "screensHash": "5a7a2863e213a217cd7750654a387401aae874f7772228bb95fc3c7a7011f512",
+      "measurements": {
+        "390": [
+          216,
+          229,
+          22,
+          141
+        ],
+        "1440": [
+          250,
+          261,
+          21,
+          170
+        ]
+      }
+    },
+    {
+      "id": "subtext",
+      "stage": "P7",
+      "family": "media",
+      "entry": "examples/subtext/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "style",
+        "proof",
+        "export"
+      ],
+      "flows": [
+        "subtext#workbench"
+      ],
+      "retention": "memory",
+      "protected": "字幕段、說話者與時間碼",
+      "journey": "字幕員按說話者找段落，拆分長句，調出點，在影片預覽並匯出雙語字幕。",
+      "exception": "刻意讓兩段重疊，再修正一段，保留另一語言已完成的校訂。",
+      "expected": "重新讀取 WebVTT，起訖、語言、行序、文字和預覽相同，無負時長或遺失句子。",
+      "observed": "4 段雙語字幕可校時、檢查閱讀速度及匯出。",
+      "legacyAssertions": [
+        [
+          "subtext",
+          15
+        ]
+      ],
+      "screensHash": "4bf9904c304d60ba99ac0dc1a0019292481914dab051323eaac7c9ea78c60cc0",
+      "measurements": {
+        "390": [
+          157,
+          234,
+          15,
+          113
+        ],
+        "1440": [
+          160,
+          259,
+          26,
+          103
+        ]
+      }
+    },
+    {
+      "id": "aircut",
+      "stage": "P7",
+      "family": "media",
+      "entry": "examples/aircut/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "order",
+        "notes",
+        "proof"
+      ],
+      "flows": [
+        "aircut#workbench"
+      ],
+      "retention": "memory",
+      "protected": "逐字稿片段與章節",
+      "journey": "剪輯者從訪談文字定位聲音，重排章節，刪除贅句，試聽接點後輸出剪輯表。",
+      "exception": "刪到必要開場或超過目標長度時，允許復原指定片段再調整。",
+      "expected": "每段能回查原始時間。成片長度等於保留片段總長，章節起點隨順序重算。",
+      "observed": "可依逐字稿重排訪談，核對剪後長度。",
+      "legacyAssertions": [
+        [
+          "aircut",
+          9
+        ]
+      ],
+      "screensHash": "464912a92646a66b087cad332678b8995d4d6f6e80f4178132dcd59607881e84",
+      "measurements": {
+        "390": [
+          139,
+          278,
+          21,
+          109
+        ],
+        "1440": [
+          126,
+          257,
+          17,
+          75
+        ]
+      }
+    },
+    {
+      "id": "lumos",
+      "stage": "P7",
+      "family": "media",
+      "entry": "examples/lumos/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "cues",
+        "run",
+        "patch"
+      ],
+      "flows": [
+        "lumos#workbench"
+      ],
+      "retention": "memory",
+      "protected": "場景、燈區與演出指令",
+      "journey": "燈控人員預演一段連續轉場，暫停後手動調光，再接回指定場景並輸出提示表。",
+      "exception": "淡入過快時先保留目前燈位，修正時間再試，緊急全暗可隨時中止。",
+      "expected": "預備場景不改當前輸出。恢復後只執行下一道指令，匯出亮度和秒數可回查。",
+      "observed": "3 個燈光場景可調亮度、淡入與演出順序。",
+      "legacyAssertions": [
+        [
+          "lumos",
+          7
+        ]
+      ],
+      "screensHash": "125dea09cbbbdeaff5a2156f2226c37c3891e0cc4b87b54963af3a88ffc8f9f3",
+      "measurements": {
+        "390": [
+          145,
+          216,
+          16,
+          97
+        ],
+        "1440": [
+          121,
+          223,
+          15,
+          77
+        ]
+      }
+    },
+    {
+      "id": "renderbay",
+      "stage": "P7",
+      "family": "media",
+      "entry": "examples/renderbay/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "frames",
+        "nodes",
+        "done"
+      ],
+      "flows": [
+        "renderbay#workbench"
+      ],
+      "retention": "memory",
+      "protected": "工作、影格區間與重試",
+      "journey": "值班員從失敗工作進缺格圖，僅派送缺口，模擬處理完成後核對整段成果。",
+      "exception": "在補算途中斷開節點，改派剩餘範圍，保留已回報的部分。",
+      "expected": "全部影格等於完成、未完成、處理中三組的聯集且互不重疊。已完成格不重送。",
+      "observed": "算圖佇列能定位缺格，節點離線時可改派。",
+      "legacyAssertions": [
+        [
+          "renderbay",
+          7
+        ]
+      ],
+      "screensHash": "3b2e138b90d976fd9ece8dfc230c365009b3d405376960090fd7cd7803321c86",
+      "measurements": {
+        "390": [
+          123,
+          207,
+          16,
+          93
+        ],
+        "1440": [
+          120,
+          228,
+          17,
+          88
+        ]
+      }
+    },
+    {
+      "id": "cuecast",
+      "stage": "P7",
+      "family": "media",
+      "entry": "examples/cuecast/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "rundown",
+        "graphics",
+        "history",
+        "output"
+      ],
+      "flows": [
+        "cuecast#workbench"
+      ],
+      "retention": "memory",
+      "protected": "節目段、預監與播出源",
+      "journey": "導播跟節目單預監下一鏡，臨時插播，調整後續時間，再回到正確來賓與字卡。",
+      "exception": "預監斷訊時保持現有播出，改用備援訊號再切換。",
+      "expected": "逐段對照切換紀錄。每次切換只生效一次，未播出的預監與字卡不進成片紀錄。",
+      "observed": "有預監、播出、字卡、節目表和斷訊切換。",
+      "legacyAssertions": [
+        [
+          "cuecast",
+          12
+        ]
+      ],
+      "screensHash": "671fc0d990bf4089e987eac33f0e18d87fab9a88aae34da205a10a3495983299",
+      "measurements": {
+        "390": [
+          170,
+          234,
+          21,
+          101
+        ],
+        "1440": [
+          138,
+          241,
+          13,
+          86
+        ]
+      }
+    },
+    {
+      "id": "cutline",
+      "stage": "P2",
+      "family": "media",
+      "entry": "examples/cutline/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "library",
+        "captions",
+        "export",
+        "keys"
+      ],
+      "flows": [
+        "cutline#workbench"
+      ],
+      "retention": "memory",
+      "protected": "專案版本、素材與幀",
+      "journey": "在海岸線分割一段、改字幕，進精剪設區間，返回再匯出 SRT 與剪輯清單。",
+      "exception": "改短成片讓舊出點失效，標出受影響範圍，調回有效幀後才准輸出。",
+      "expected": "16 秒、25 fps 對應 400 幀。由 4 段分割為 5 段後總長不變，區間 [125,375) 為 250 幀，匯出保留修改。",
+      "observed": "能切片、改字幕和匯出，16 秒成片進精剪卻顯示 48 秒。",
+      "legacyAssertions": [
+        [
+          "cutline",
+          11
+        ]
+      ],
+      "screensHash": "b293763a0962ef2cfcc302d8c1cfcda435933f8ef7fca9b3089d80abb23a7fbc",
+      "measurements": {
+        "390": [
+          261,
+          358,
+          19,
+          113
+        ],
+        "1440": [
+          219,
+          320,
+          18,
+          95
+        ]
+      }
+    },
+    {
+      "id": "takebook",
+      "stage": "P7",
+      "family": "media",
+      "entry": "examples/takebook/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "list",
+        "reel",
+        "sheet"
+      ],
+      "flows": [
+        "takebook#workbench"
+      ],
+      "retention": "memory",
+      "protected": "場次、鏡號與通告版本",
+      "journey": "導演修改分鏡，按地點排拍攝順序，生成通告，回報完成後返回鏡頭清單。",
+      "exception": "讓戶外鏡頭晚於日落，改序後重新核對轉場和演員時段。",
+      "expected": "同一鏡號跨頁維持場次、時長與註記。新通告可追到改動，舊版不被覆寫。",
+      "observed": "分鏡有鏡位及通告，排程可核對日落時間。",
+      "legacyAssertions": [
+        [
+          "takebook",
+          12
+        ]
+      ],
+      "screensHash": "edbffd7f82d9cd374381ca0119b651b72052c874c58dda6717b4e4a7478fda25",
+      "measurements": {
+        "390": [
+          270,
+          296,
+          17,
+          243
+        ],
+        "1440": [
+          120,
+          251,
+          15,
+          93
+        ]
+      }
+    },
+    {
+      "id": "mixroom",
+      "stage": "P7",
+      "family": "media",
+      "entry": "examples/mixroom/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "pattern",
+        "scenes",
+        "bounce"
+      ],
+      "flows": [
+        "mixroom#workbench"
+      ],
+      "retention": "memory",
+      "protected": "曲段、軌道與混音快照",
+      "journey": "混音師依段落調整聲像、靜音與推桿，切換兩版試聽後輸出立體聲檔。",
+      "exception": "峰值溢出先定位曲段和來源軌，調低該軌或恢復快照後重播。",
+      "expected": "用同一段取樣比較預覽與 WAV 的時長、左右聲道及峰值。靜音只消除指定軌。",
+      "observed": "4 軌、16 步編曲，有混音快照與峰值檢查。",
+      "legacyAssertions": [
+        [
+          "mixroom",
+          13
+        ]
+      ],
+      "screensHash": "889764ab6ddc6cb4c6a575db26ffb2159122fd4d97a7078421fe436736efe9e2",
+      "measurements": {
+        "390": [
+          263,
+          435,
+          20,
+          91
+        ],
+        "1440": [
+          302,
+          428,
+          18,
+          94
+        ]
+      }
+    },
+    {
+      "id": "cut",
+      "stage": "P7",
+      "family": "media",
+      "entry": "library/flagships/cut/site/index.html",
+      "version": "1.0.1",
+      "views": [
+        "timeline",
+        "projects",
+        "media",
+        "source",
+        "program",
+        "inspector",
+        "mixer",
+        "captions",
+        "versions",
+        "output"
+      ],
+      "flows": [
+        "cut-01",
+        "cut-02",
+        "cut-03",
+        "cut-04",
+        "cut-05"
+      ],
+      "retention": "session",
+      "protected": "素材來源、剪輯決定與輸出版本",
+      "journey": "剪輯師從版本比較定位改動，重連一份素材，修剪字幕邊界，試聽後交付新版。",
+      "exception": "同名但幀率或時長不同的來源先拒絕，重選相容版本並保留鎖軌。",
+      "expected": "逐幀核對新舊版本、字幕時碼與混音設定。重連只影響引用該素材的片段，舊輸出不變。",
+      "observed": "12 軌、160 段，可逐幀剪接、調音、對字幕及查輸出版本。",
+      "screensHash": "4e5ca6378fb053717c68f1803116f1a1396eb69ded491bee6600df63d8018ab6",
+      "measurements": {
+        "390": [
+          113,
+          215,
+          38,
+          44
+        ],
+        "1440": [
+          196,
+          395,
+          44,
+          61
+        ]
+      }
+    },
+    {
+      "id": "claims",
+      "stage": "P3",
+      "family": "admin",
+      "entry": "examples/claims/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "archive",
+        "budget",
+        "policy"
+      ],
+      "flows": [
+        "claims#workbench"
+      ],
+      "retention": "memory",
+      "protected": "申請單、預算與分攤明細",
+      "journey": "會計從一張費用單查看憑證，拆給兩個計畫，退回補件，再以同一單號複核。",
+      "exception": "讓一個計畫超支，只調整該筆和差額，取消操作時還原上次已核准的分配。",
+      "expected": "分攤加總等於申請額。退回不占正式預算，重送不增加第二張申請。",
+      "observed": "可審閱 4 筆費用及核對分攤預算。",
+      "legacyAssertions": [
+        [
+          "claims",
+          10
+        ]
+      ],
+      "screensHash": "d8d0eb6b0de55784109800eed7fca83ae026b021cfc6a4cf9b1a7440864f6354",
+      "measurements": {
+        "390": [
+          74,
+          180,
+          12,
+          110
+        ],
+        "1440": [
+          75,
+          200,
+          13,
+          101
+        ]
+      }
+    },
+    {
+      "id": "dispatch",
+      "stage": "P3",
+      "family": "admin",
+      "entry": "examples/dispatch/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "load",
+        "runs",
+        "log"
+      ],
+      "flows": [
+        "dispatch#workbench"
+      ],
+      "retention": "memory",
+      "protected": "出車班次、訂單與停靠點",
+      "journey": "調度員分配車輛，按承載量合併停靠點，模擬簽收後安排未送達的下一班。",
+      "exception": "第一班遇封路或超重時拆單改車，保留已簽收的停靠點。",
+      "expected": "貨物只屬於一個有效班次。已送與待送加總守恆，路線、路單及箱數相符。",
+      "observed": "2 輛車、6 個停靠點可調度，超載能拆單。",
+      "legacyAssertions": [
+        [
+          "dispatch",
+          8
+        ]
+      ],
+      "screensHash": "e70924796f01c8e3e639871f90f99a2705174d9c802786a6414bf2fc3bc09641",
+      "measurements": {
+        "390": [
+          100,
+          164,
+          20,
+          103
+        ],
+        "1440": [
+          99,
+          202,
+          16,
+          106
+        ]
+      }
+    },
+    {
+      "id": "counter",
+      "stage": "P2",
+      "family": "admin",
+      "entry": "examples/counter/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "cash",
+        "receipt",
+        "sales"
+      ],
+      "flows": [
+        "counter#workbench"
+      ],
+      "retention": "memory",
+      "protected": "門市、原收據與退貨行",
+      "journey": "店員完成 #101，直接用該收據辦一項部分退貨，再從報表回查原單。",
+      "exception": "對已退品項超量退款時拒絕，調回可退量後再提交。保留 #0837 作另一筆舊單。",
+      "expected": "門市與原成交價不變。255 元退一件 70 元後，該筆淨額為 185 元，不誤動其他收據。",
+      "observed": "能結帳找零，收據 #101 完成後退貨頁預設 #0837。",
+      "legacyAssertions": [
+        [
+          "counter",
+          9
+        ]
+      ],
+      "screensHash": "1d4483fb7b73bbeca643cdaeb4e56f5896defb3ef67e884d2f9fa3a1113beeef",
+      "measurements": {
+        "390": [
+          195,
+          216,
+          16,
+          144
+        ],
+        "1440": [
+          86,
+          194,
+          13,
+          88
+        ]
+      }
+    },
+    {
+      "id": "shiftbook",
+      "stage": "P3",
+      "family": "admin",
+      "entry": "examples/shiftbook/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "edit",
+        "coverage",
+        "hours"
+      ],
+      "flows": [
+        "shiftbook#workbench"
+      ],
+      "retention": "memory",
+      "protected": "員工、班別與請假單",
+      "journey": "店長從缺班日找具備職能的人，核對兩邊總工時，批准代班後更新個人班表。",
+      "exception": "候選人已有同時段班次時保留原申請，換人後再次檢查週上限。",
+      "expected": "雙方工時增減相抵，跨週分開計。拒絕換班不影響先前發布的班次。",
+      "observed": "週班表可對照工時、缺班與代班衝突。",
+      "legacyAssertions": [
+        [
+          "shiftbook",
+          7
+        ]
+      ],
+      "screensHash": "1e759be6f84433ca8d9eca7cffdb102a2d5e818528c84aac22808f0e0adb4b03",
+      "measurements": {
+        "390": [
+          77,
+          157,
+          15,
+          76
+        ],
+        "1440": [
+          88,
+          209,
+          16,
+          85
+        ]
+      }
+    },
+    {
+      "id": "remit",
+      "stage": "P3",
+      "family": "admin",
+      "entry": "examples/remit/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "matches",
+        "exceptions",
+        "close"
+      ],
+      "flows": [
+        "remit#workbench"
+      ],
+      "retention": "memory",
+      "protected": "銀行入帳與沖銷分錄",
+      "journey": "會計從銀行流水勾選應收項，預覽分錄，核銷後由發票追溯每次收款。",
+      "exception": "故意多分配或漏勾一張單，阻擋結案，修正分配後可撤銷該次核銷。",
+      "expected": "沖銷額扣除列明的匯費等於入帳淨額。各張未結額可重算，撤銷後回到原餘額。",
+      "observed": "可勾稽入帳、應收單和手續費，找出差額。",
+      "legacyAssertions": [
+        [
+          "remit",
+          8
+        ]
+      ],
+      "screensHash": "c7fc4cfd6ad62452ee355b1099cbed46e1c058ade7028758503b229d8bbeae22",
+      "measurements": {
+        "390": [
+          90,
+          182,
+          16,
+          94
+        ],
+        "1440": [
+          90,
+          226,
+          20,
+          92
+        ]
+      }
+    },
+    {
+      "id": "stockroom",
+      "stage": "P3",
+      "family": "admin",
+      "entry": "examples/stockroom/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "receive",
+        "count",
+        "orders",
+        "history"
+      ],
+      "flows": [
+        "stockroom#workbench"
+      ],
+      "retention": "memory",
+      "protected": "倉點、批號與調撥單",
+      "journey": "倉管從缺貨品項發出調撥，目的倉部分簽收，追查短收並完成補件。",
+      "exception": "數量低於來源安全量時先縮單，簽收少一件時建立待查紀錄。",
+      "expected": "兩倉實存加在途與待查數合計不變。重複簽收不重複入庫。",
+      "observed": "有到貨驗收、安全庫存和跨倉調撥。",
+      "legacyAssertions": [
+        [
+          "stockroom",
+          15
+        ]
+      ],
+      "screensHash": "496b0a31b5578cb053d987b28433bb87d9055426d4f32f30be2e42292720d8a8",
+      "measurements": {
+        "390": [
+          131,
+          203,
+          22,
+          108
+        ],
+        "1440": [
+          156,
+          201,
+          21,
+          117
+        ]
+      }
+    },
+    {
+      "id": "daymark",
+      "stage": "P3",
+      "family": "admin",
+      "entry": "examples/daymark/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "edit",
+        "review",
+        "published"
+      ],
+      "flows": [
+        "daymark#workbench"
+      ],
+      "retention": "memory",
+      "protected": "預約系列、單次例外與版本",
+      "journey": "場地人員建立週期預約，調整其中一場，核對受影響名單後發布並查看差異。",
+      "exception": "確認前另一筆預約占用同一場地，只改衝突的那天，或捨棄草稿。",
+      "expected": "四次預約各有穩定編號，只有改期場次更新。草稿不出現在公開班表。",
+      "observed": "可改週曆、核對草稿、發布及排除單次撞期。",
+      "legacyAssertions": [
+        [
+          "daymark",
+          14
+        ]
+      ],
+      "screensHash": "87899b84feeca26f8f79fbfcbf914fa5962d84054f3db2d0a2704b1fbf56d2fa",
+      "measurements": {
+        "390": [
+          98,
+          183,
+          18,
+          124
+        ],
+        "1440": [
+          99,
+          185,
+          28,
+          117
+        ]
+      }
+    },
+    {
+      "id": "gatehouse",
+      "stage": "P3",
+      "family": "admin",
+      "entry": "examples/gatehouse/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "members",
+        "preview",
+        "audit"
+      ],
+      "flows": [
+        "gatehouse#workbench"
+      ],
+      "retention": "memory",
+      "protected": "成員、權限來源與到期時間",
+      "journey": "管理員從有效權限查來源，限時開放一份文件，切到成員預覽，再收回權限。",
+      "exception": "阻擋移除最後一位管理員。授權提前撤銷再走到到期時刻不重複處理。",
+      "expected": "到期前後比對角色矩陣和實際能用的動作，原有權限不被一起刪除。",
+      "observed": "有角色矩陣、管理員限制及臨時授權。",
+      "legacyAssertions": [
+        [
+          "gatehouse",
+          10
+        ]
+      ],
+      "screensHash": "707ac24c5adae9ff9b783948cc5e9c313e6557d456fd282ed3c3adc88ab160db",
+      "measurements": {
+        "390": [
+          99,
+          162,
+          20,
+          103
+        ],
+        "1440": [
+          95,
+          178,
+          22,
+          137
+        ]
+      }
+    },
+    {
+      "id": "pulsegrid",
+      "stage": "P3",
+      "family": "admin",
+      "entry": "examples/pulsegrid/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "signals",
+        "incidents",
+        "incident",
+        "log"
+      ],
+      "flows": [
+        "pulsegrid#workbench"
+      ],
+      "retention": "memory",
+      "protected": "服務依賴、異常與維護窗口",
+      "journey": "值班員由延遲尖峰查受影響服務，排定維護，觀察恢復曲線，再附上復盤。",
+      "exception": "原時段碰上尖峰時改期，窗口結束後檢查仍在持續的異常。",
+      "expected": "暫停通知只影響指定服務及時段。警報歷史和原讀值仍存在，恢復有取樣依據。",
+      "observed": "有服務延遲、警報及維護時段影響分析。",
+      "legacyAssertions": [
+        [
+          "pulsegrid",
+          12
+        ]
+      ],
+      "screensHash": "3f9eeeebdab8db14b18a4a42755c3d46383c0870e036fbcf8c1430ec0fc9eb79",
+      "measurements": {
+        "390": [
+          103,
+          288,
+          22,
+          90
+        ],
+        "1440": [
+          100,
+          239,
+          21,
+          82
+        ]
+      }
+    },
+    {
+      "id": "admin",
+      "stage": "P7",
+      "family": "admin",
+      "entry": "library/flagships/admin/site/index.html",
+      "version": "1.0.0",
+      "views": [
+        "inbox",
+        "expenses",
+        "detail",
+        "receipt",
+        "bulk",
+        "compare",
+        "exceptions",
+        "history",
+        "roles",
+        "audit"
+      ],
+      "flows": [
+        "admin-01",
+        "admin-02",
+        "admin-03",
+        "admin-04",
+        "admin-05"
+      ],
+      "retention": "session",
+      "protected": "費用單版本、預算期與稽核事件",
+      "journey": "審核人跨頁挑單、比較原始憑證與修訂，分批處理，轉交會計核對月結和稽核檔。",
+      "exception": "同批混入鎖單、舊版及權限變動。僅重送合法失敗項，保留各張補件理由。",
+      "expected": "按單號與版本回算兩月預算。已成功項只入帳一次，匯出不含角色不可見的憑證。",
+      "observed": "240 張費用單支援批次審核、部分失敗重試與稽核。",
+      "screensHash": "c093656f094d05ac5f08c160ac00612dcf108061890577f6428b60b9b50b525e",
+      "measurements": {
+        "390": [
+          58,
+          172,
+          30,
+          53
+        ],
+        "1440": [
+          74,
+          229,
+          38,
+          50
+        ]
+      }
+    },
+    {
+      "id": "strataworks",
+      "stage": "P5",
+      "family": "company",
+      "entry": "examples/strataworks/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "projects",
+        "field",
+        "brief"
+      ],
+      "flows": [
+        "strataworks#workbench"
+      ],
+      "retention": "memory",
+      "protected": "工程、施工階段與參訪梯次",
+      "journey": "業主依工程類型看實績，從某階段安排參訪，再將專案和問題帶入合作需求。",
+      "exception": "施工區臨時封閉時顯示替代動線，改梯次後保留團體人數。",
+      "expected": "訪客單與洽詢摘要引用同一工程和有效階段。封閉區不得出現在行程。",
+      "observed": "3 類工程有短篇實績、現場筆記和參訪規劃。",
+      "legacyAssertions": [
+        [
+          "strataworks",
+          9
+        ]
+      ],
+      "screensHash": "12b7a724383ceb210e0b78e75a980ad138bf861d1a6b6015a6dad6e0e13873b6",
+      "measurements": {
+        "390": [
+          93,
+          158,
+          12,
+          81
+        ],
+        "1440": [
+          96,
+          161,
+          12,
+          90
+        ]
+      }
+    },
+    {
+      "id": "lenslab",
+      "stage": "P2",
+      "family": "company",
+      "entry": "examples/lenslab/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "selector",
+        "sheet",
+        "sample"
+      ],
+      "flows": [
+        "lenslab#workbench"
+      ],
+      "retention": "memory",
+      "protected": "型號、感測器與試樣單",
+      "journey": "工程師按目標寬度選型，固定物距比較視野，挑相容模組，將參數帶到索樣和列印。",
+      "exception": "讓機構空間或視野不符，指出衝突欄位，換型號後保留其餘參數。",
+      "expected": "L-16 在 600 mm 物距、12.8 mm 感測器寬的簡化模型下覆蓋 480 mm。索樣表同型號同單位。",
+      "observed": "3 款鏡頭可試算視野，技術頁只有 4 欄。",
+      "legacyAssertions": [
+        [
+          "lenslab",
+          9
+        ]
+      ],
+      "screensHash": "181ee734a75aa49fdb17a21c5568bcaf4225b70f4b57c6ea1609605a0190308f",
+      "measurements": {
+        "390": [
+          77,
+          210,
+          14,
+          85
+        ],
+        "1440": [
+          77,
+          193,
+          14,
+          87
+        ]
+      }
+    },
+    {
+      "id": "loopmill",
+      "stage": "P5",
+      "family": "company",
+      "entry": "examples/loopmill/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "chips",
+        "process",
+        "kit"
+      ],
+      "flows": [
+        "loopmill#workbench"
+      ],
+      "retention": "memory",
+      "protected": "色樣、配方批號與樣板包",
+      "journey": "設計師從完工案例選樣，設定板材面積及配比，核對用料後整理寄樣需求。",
+      "exception": "指定批次不夠時減量或選替代批次，先看色差再確認。",
+      "expected": "樣板、試算、需求表的批號和比例一致，原料加總及剩餘量可由面積重算。",
+      "observed": "可挑色、組樣板包，依再生比例試算用料。",
+      "legacyAssertions": [
+        [
+          "loopmill",
+          9
+        ]
+      ],
+      "screensHash": "d0c32d7699619d46b0bf60f3823a4947a56a1cfc95880167a087cc482352c282",
+      "measurements": {
+        "390": [
+          76,
+          158,
+          13,
+          91
+        ],
+        "1440": [
+          101,
+          186,
+          17,
+          93
+        ]
+      }
+    },
+    {
+      "id": "arcspan",
+      "stage": "P5",
+      "family": "company",
+      "entry": "examples/arcspan/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "study",
+        "walk",
+        "pass"
+      ],
+      "flows": [
+        "arcspan#workbench"
+      ],
+      "retention": "memory",
+      "protected": "橋型、墩位與研究方案",
+      "journey": "參觀者對照兩案，調整墩位，保存有註解的研究圖，再選對應導覽。",
+      "exception": "把墩位移進通航帶，鍵盤移回合法邊界後可重新比較。",
+      "expected": "各跨加總等於全長，圖面、數值和導覽方案一致。切換方案不污染另一案。",
+      "observed": "一座橋有剖面、墩位試排和導覽預約。",
+      "legacyAssertions": [
+        [
+          "arcspan",
+          11
+        ]
+      ],
+      "screensHash": "139593d62b6452e6b2049c529fea54bb5fd2dfa38c6f613ab97ca18a79bf988c",
+      "measurements": {
+        "390": [
+          86,
+          238,
+          12,
+          105
+        ],
+        "1440": [
+          98,
+          225,
+          19,
+          96
+        ]
+      }
+    },
+    {
+      "id": "roastery",
+      "stage": "P2",
+      "family": "company",
+      "entry": "examples/roastery/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "beans",
+        "supply",
+        "sheet"
+      ],
+      "flows": [
+        "roastery#workbench"
+      ],
+      "retention": "memory",
+      "protected": "配方、包裝克數與配送批次",
+      "journey": "店主從配方輸入杯量、營業日和每杯克數，選包裝，排配送，列印同一張備貨單。",
+      "exception": "單批超量時拆批，換包裝後重新核對包數，沿用杯量和營業日。",
+      "expected": "不計損耗時 50 × 7 × 18 g 為 6,300 g。選 500 g 是 13 包餘 200 g，選 1 kg 是 7 包餘 700 g。",
+      "observed": "同樣 6.3 kg，備貨按 1 kg 算 7 包，供豆按 500 g 算 13 包。",
+      "legacyAssertions": [
+        [
+          "roastery",
+          8
+        ]
+      ],
+      "screensHash": "b5a3fb926b56988c44be0bd3b8db74a5838a5469feb57dc9bfcade3eecde2671",
+      "measurements": {
+        "390": [
+          84,
+          241,
+          13,
+          106
+        ],
+        "1440": [
+          82,
+          192,
+          14,
+          96
+        ]
+      }
+    },
+    {
+      "id": "aerfield",
+      "stage": "P5",
+      "family": "company",
+      "entry": "examples/aerfield/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "solutions",
+        "projects",
+        "sea",
+        "hill",
+        "sun",
+        "impact",
+        "estimate",
+        "plan"
+      ],
+      "flows": [
+        "aerfield#workbench"
+      ],
+      "retention": "memory",
+      "protected": "場址、機組與供電方案",
+      "journey": "採購依場址比較季節缺口，調整機組數，將供需差異帶入全年提案。",
+      "exception": "併網容量超限時降低機組數，回到年度表查看缺口變動。",
+      "expected": "月量加總等於年量，容量和電量的單位分列，未滿足需求單獨可查。",
+      "observed": "3 個能源專案連到在地影響和年度發電試算。",
+      "legacyAssertions": [
+        [
+          "aerfield",
+          15
+        ]
+      ],
+      "screensHash": "79f31b2f9936a39b4e550126bd41d085039efcc80c1cd2d59e1020ca315eafcf",
+      "measurements": {
+        "390": [
+          112,
+          195,
+          12,
+          84
+        ],
+        "1440": [
+          155,
+          250,
+          17,
+          94
+        ]
+      }
+    },
+    {
+      "id": "hushform",
+      "stage": "P5",
+      "family": "company",
+      "entry": "examples/hushform/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "range",
+        "solo",
+        "duo",
+        "team",
+        "compare",
+        "design",
+        "service",
+        "quote"
+      ],
+      "flows": [
+        "hushform#workbench"
+      ],
+      "retention": "memory",
+      "protected": "艙型、空間配置與報價行",
+      "journey": "採購從三款規格挑艙型，依現場配置旋轉排放，選組裝服務並回到詢價單。",
+      "exception": "入口被擋或搬運尺寸過大時指定問題艙位，改朝向或換型號。",
+      "expected": "平面圖可放數等於詢價數，單價按型號回填，一次性服務費只計一次。",
+      "observed": "3 款艙型可比尺寸、價格，還有配置、安裝與詢價。",
+      "legacyAssertions": [
+        [
+          "hushform",
+          18
+        ]
+      ],
+      "screensHash": "5f65145d955798090ec1e0449ac970cd746f3b7f49e0dfd36923c61c137da70c",
+      "measurements": {
+        "390": [
+          101,
+          206,
+          13,
+          75
+        ],
+        "1440": [
+          111,
+          269,
+          21,
+          110
+        ]
+      }
+    },
+    {
+      "id": "portlane",
+      "stage": "P5",
+      "family": "company",
+      "entry": "examples/portlane/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "services",
+        "schedule",
+        "voyage",
+        "saved",
+        "track",
+        "guide"
+      ],
+      "flows": [
+        "portlane#workbench"
+      ],
+      "retention": "memory",
+      "protected": "船班、貨櫃與追蹤事件",
+      "journey": "貨主查船期，按箱量試裝，選班次後追蹤在途貨，到港後比對原預計日期。",
+      "exception": "錯過截關時轉下一班，重新估算抵港日，保留已完成的裝櫃資料。",
+      "expected": "各櫃件數、重量、體積與明細相符。改期後只有受影響貨件的預計日期更新。",
+      "observed": "可查船期、追貨、估箱量並核對截關日。",
+      "legacyAssertions": [
+        [
+          "portlane",
+          20
+        ]
+      ],
+      "screensHash": "e264ce83a73eb55c55ad03d24f5c64873877dab0183f927b61dba39ac730d27f",
+      "measurements": {
+        "390": [
+          133,
+          169,
+          12,
+          102
+        ],
+        "1440": [
+          139,
+          201,
+          13,
+          103
+        ]
+      }
+    },
+    {
+      "id": "margin",
+      "stage": "P5",
+      "family": "company",
+      "entry": "examples/margin/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "work",
+        "market",
+        "mill",
+        "hotel",
+        "practice",
+        "notes",
+        "about",
+        "workshop",
+        "brief"
+      ],
+      "flows": [
+        "margin#workbench"
+      ],
+      "retention": "memory",
+      "protected": "客戶專案、研究依據與工作坊",
+      "journey": "潛在客戶從相近業務問題找到案例，選研究方法，編排工作坊和洽談提綱。",
+      "exception": "議程超過可用時間時保留必要議題，縮短其他輪次或調整時段。",
+      "expected": "每個議題能回查案例證據。休息和討論時間都算入總長，最終提綱無漏項。",
+      "observed": "零售、製造、旅宿各有案例，另有研究筆記和工作坊。",
+      "legacyAssertions": [
+        [
+          "margin",
+          18
+        ]
+      ],
+      "screensHash": "62e5084ea2df227e3fbac91fb2b79f67c06e8cd1bd0d50d88e3558ae25160da5",
+      "measurements": {
+        "390": [
+          126,
+          224,
+          13,
+          99
+        ],
+        "1440": [
+          84,
+          182,
+          12,
+          94
+        ]
+      }
+    },
+    {
+      "id": "dealroom",
+      "stage": "P4",
+      "family": "saas",
+      "entry": "examples/dealroom/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "deals",
+        "detail",
+        "forecast"
+      ],
+      "flows": [
+        "dealroom#workbench"
+      ],
+      "retention": "memory",
+      "protected": "商機、階段異動與季度",
+      "journey": "主管從季度預測回查一筆商機，修改信心與簽約日，安排跟進後核對新季度。",
+      "exception": "將同一商機跨季移動，再標為失單，撤回後恢復原預測。",
+      "expected": "商機只進一季。加權總額等於各有效商機金額乘機率之和，結案理由可追溯。",
+      "observed": "調整商機階段、信心和簽約日能重算預測。",
+      "legacyAssertions": [
+        [
+          "dealroom",
+          9
+        ]
+      ],
+      "screensHash": "2a87ebea811fcf78906b7079ad8937351e27515a5b7ab32da77c1a1adc4e4c6c",
+      "measurements": {
+        "390": [
+          94,
+          210,
+          20,
+          95
+        ],
+        "1440": [
+          103,
+          234,
+          20,
+          104
+        ]
+      }
+    },
+    {
+      "id": "slotty",
+      "stage": "P4",
+      "family": "saas",
+      "entry": "examples/slotty/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "times",
+        "invite",
+        "agenda"
+      ],
+      "flows": [
+        "slotty#workbench"
+      ],
+      "retention": "memory",
+      "protected": "會議、時區與單次例外",
+      "journey": "主辦人找到交集，排四週例會，改動其中一次，再由收件方檢視邀請。",
+      "exception": "其中一地因夏令時間撞期時重找交集，保留其餘三次及主辦時區。",
+      "expected": "逐次讀回行事曆檔與畫面，三地指向同一時刻。改期有更新序號且無重複事件。",
+      "observed": "台北、東京、倫敦可對時，避開忙碌時段發邀請。",
+      "legacyAssertions": [
+        [
+          "slotty",
+          9
+        ]
+      ],
+      "screensHash": "e40f5a2356ebb7b1e871cac931e45a52a8fa054cf08e734566cbd5a50d9c2ebd",
+      "measurements": {
+        "390": [
+          76,
+          151,
+          15,
+          66
+        ],
+        "1440": [
+          86,
+          159,
+          15,
+          72
+        ]
+      }
+    },
+    {
+      "id": "ledgerly",
+      "stage": "P4",
+      "family": "saas",
+      "entry": "examples/ledgerly/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "report",
+        "movement",
+        "plan"
+      ],
+      "flows": [
+        "ledgerly#workbench"
+      ],
+      "retention": "memory",
+      "protected": "訂戶、方案與月度異動",
+      "journey": "分析師從月收減少找出客群，開訂戶歷程，建立續訂假設，再與實際月份對照。",
+      "exception": "同一人同月取消又升級時標出矛盾，改正後保留其他分群參數。",
+      "expected": "期初加各類淨異動等於期末，訂戶不重複計入，試算不覆寫已結月份。",
+      "observed": "可逐月拆解新增、升級和取消，試算續訂情境。",
+      "legacyAssertions": [
+        [
+          "ledgerly",
+          8
+        ]
+      ],
+      "screensHash": "deb9c1f08307799fc4f4f902d6421a7fdf955d9973f8256b8823e74f09388c5f",
+      "measurements": {
+        "390": [
+          87,
+          236,
+          20,
+          98
+        ],
+        "1440": [
+          87,
+          237,
+          17,
+          88
+        ]
+      }
+    },
+    {
+      "id": "polyglot",
+      "stage": "P4",
+      "family": "saas",
+      "entry": "examples/polyglot/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "editor",
+        "preview",
+        "bundle"
+      ],
+      "flows": [
+        "polyglot#workbench"
+      ],
+      "retention": "memory",
+      "protected": "字串鍵、語系與交付版本",
+      "journey": "譯者依畫面找缺字，調整窄版譯文，檢查變數後交付語系包，再由預覽讀回。",
+      "exception": "故意漏一個變數或複數分支，定位到該鍵，修正後只重查受影響的語系。",
+      "expected": "匯出鍵值、變數集合與預覽一致。缺譯與使用備援文案分開顯示，不改其他語系。",
+      "observed": "4 條介面字串可翻譯、核對變數與切換預覽寬度。",
+      "legacyAssertions": [
+        [
+          "polyglot",
+          11
+        ]
+      ],
+      "screensHash": "f60554c461d39b9337d8cae08a28e6756cb6cf82e3c13c7a2c6631b6f034ebb6",
+      "measurements": {
+        "390": [
+          92,
+          197,
+          13,
+          95
+        ],
+        "1440": [
+          77,
+          178,
+          12,
+          81
+        ]
+      }
+    },
+    {
+      "id": "flowkit",
+      "stage": "P4",
+      "family": "saas",
+      "entry": "examples/flowkit/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "rules",
+        "simulate",
+        "runs"
+      ],
+      "flows": [
+        "flowkit#workbench"
+      ],
+      "retention": "memory",
+      "protected": "規則版本、節點與執行事件",
+      "journey": "流程設計者接好條件，跑過門檻上下及等值，發布版本，再開舊紀錄比對路徑。",
+      "exception": "孤立節點、缺出口或無終止條件的循環阻擋發布。修正後重跑失敗事件。",
+      "expected": "每案只有一條實際執行路徑和明確終點，舊事件仍依當時版本解釋。",
+      "observed": "可改單一金額門檻、試跑兩條分支及補接終點。",
+      "legacyAssertions": [
+        [
+          "flowkit",
+          12
+        ]
+      ],
+      "screensHash": "66e336e2a45c769f1634633167a5d5b27415f208457dfbe2e0b220c1ee9cedb3",
+      "measurements": {
+        "390": [
+          75,
+          175,
+          15,
+          90
+        ],
+        "1440": [
+          118,
+          222,
+          16,
+          84
+        ]
+      }
+    },
+    {
+      "id": "relay",
+      "stage": "P4",
+      "family": "saas",
+      "entry": "examples/relay/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "tour",
+        "pricing",
+        "guide",
+        "board",
+        "create",
+        "task",
+        "activity"
+      ],
+      "flows": [
+        "relay#workbench"
+      ],
+      "retention": "memory",
+      "protected": "工作卡、前置任務與衝刺",
+      "journey": "組長建卡、分派、調整容量，前置項完成後解除阻擋，再從活動列返回原卡。",
+      "exception": "成員請假使可用容量不足時，拆出下期工作或改派，保留既有討論。",
+      "expected": "看板與清單引用同一卡。點數只計一次，前置任務未完成時不提前解除阻擋。",
+      "observed": "看板、建卡、指派、活動紀錄及工作量規劃齊全。",
+      "legacyAssertions": [
+        [
+          "relay",
+          17
+        ]
+      ],
+      "screensHash": "e48c673aa27e58ab215c48ff91850582a3eb935e4150de5996fda53c95bc5837",
+      "measurements": {
+        "390": [
+          90,
+          228,
+          24,
+          93
+        ],
+        "1440": [
+          105,
+          246,
+          20,
+          102
+        ]
+      }
+    },
+    {
+      "id": "signal",
+      "stage": "P4",
+      "family": "saas",
+      "entry": "examples/signal/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "overview",
+        "funnel",
+        "saved",
+        "guide",
+        "pricing"
+      ],
+      "flows": [
+        "signal#workbench"
+      ],
+      "retention": "memory",
+      "protected": "事件、分群與漏斗版本",
+      "journey": "分析師從整體流失找到特定渠道，對照上期，保存條件後從報表重新開啟。",
+      "exception": "樣本太小或某步驟為零時標明無法推算，放寬條件後維持同一漏斗。",
+      "expected": "相鄰層人數差可重算流失，定義和分母隨儲存條件還原，零分母不顯示假百分比。",
+      "observed": "能切換裝置、比較兩種漏斗分母及保存分析。",
+      "legacyAssertions": [
+        [
+          "signal",
+          16
+        ]
+      ],
+      "screensHash": "f444ecd34fc7056f5e7fc5bb27f845551da1af7de9d9684b232ce4d3a3d520e8",
+      "measurements": {
+        "390": [
+          90,
+          247,
+          15,
+          89
+        ],
+        "1440": [
+          78,
+          209,
+          13,
+          81
+        ]
+      }
+    },
+    {
+      "id": "sunday",
+      "stage": "P4",
+      "family": "saas",
+      "entry": "examples/sunday/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "tour",
+        "inbox",
+        "thread",
+        "snippets",
+        "report",
+        "prices"
+      ],
+      "flows": [
+        "sunday#workbench"
+      ],
+      "retention": "memory",
+      "protected": "客服案件、可見範圍與回覆時限",
+      "journey": "客服讀歷程、留內部便條、轉派並模擬回信，結案後重開，再看週報變化。",
+      "exception": "將同事便條誤貼到外寄欄時攔下，移回內部欄並保留客戶回覆。",
+      "expected": "外寄預覽沒有內部文字，週報只計同一張案件一次，等待時段按列明規則扣除。",
+      "observed": "從認領到內部備註、結案、重開和週報都有內容。",
+      "legacyAssertions": [
+        [
+          "sunday",
+          22
+        ]
+      ],
+      "screensHash": "0fa76562c0f051c452a7e75c9181738d1f955be838c91cc601a4af30b115f741",
+      "measurements": {
+        "390": [
+          91,
+          198,
+          14,
+          107
+        ],
+        "1440": [
+          76,
+          187,
+          13,
+          99
+        ]
+      }
+    },
+    {
+      "id": "foldform",
+      "stage": "P4",
+      "family": "saas",
+      "entry": "examples/foldform/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "templates",
+        "build",
+        "fill",
+        "thanks",
+        "answers",
+        "guide",
+        "pricing"
+      ],
+      "flows": [
+        "foldform#workbench"
+      ],
+      "retention": "memory",
+      "protected": "問卷版本、分支與回答",
+      "journey": "主辦方改題、測兩條作答路徑，發布新版本後收一筆回覆，再查逐題統計。",
+      "exception": "建立分支循環或跳過必要問題，阻擋發布。修正後從上次測試點續填。",
+      "expected": "各版本分母只取實際看過該題的人。未顯示欄位不送出，舊版答案仍按舊題目呈現。",
+      "observed": "3 份範本可編輯、試填及分版統計，也會找出迴圈。",
+      "legacyAssertions": [
+        [
+          "foldform",
+          19
+        ]
+      ],
+      "screensHash": "cf96512e60cea05813479d8fbec70a2998bb35eec12db2b149c524307a2efd8b",
+      "measurements": {
+        "390": [
+          71,
+          183,
+          12,
+          81
+        ],
+        "1440": [
+          82,
+          209,
+          17,
+          85
+        ]
+      }
+    },
+    {
+      "id": "work",
+      "stage": "P7",
+      "family": "saas",
+      "entry": "library/flagships/work/site/index.html",
+      "version": "1.0.0",
+      "views": [
+        "board",
+        "inbox",
+        "projects",
+        "list",
+        "issue",
+        "cycle",
+        "schedule",
+        "people",
+        "saved",
+        "log"
+      ],
+      "flows": [
+        "work-01",
+        "work-02",
+        "work-03",
+        "work-04",
+        "work-05"
+      ],
+      "retention": "session",
+      "protected": "專案、相依工作與週期",
+      "journey": "負責人建立依賴，從週期排入時程，調整人力，完成前置卡後回查下游工作。",
+      "exception": "多人同時變更或滿欄時保留草稿，選擇改派或重排，取消後回原卡。",
+      "expected": "看板、清單和時程的卡號、版本、負責人一致。解除一項依賴不可解除其餘阻擋。",
+      "observed": "看板、清單、週期和時程會同步，也有衝突與復原。",
+      "screensHash": "32fb28bde2e824748896b0296f9e730bb7a032a2139685d34107d3fa882c2f55",
+      "measurements": {
+        "390": [
+          72,
+          160,
+          25,
+          29
+        ],
+        "1440": [
+          74,
+          215,
+          25,
+          31
+        ]
+      }
+    },
+    {
+      "id": "tea-day",
+      "stage": "P5",
+      "family": "life",
+      "entry": "examples/tea-day/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "leaves",
+        "steep",
+        "journal"
+      ],
+      "flows": [
+        "tea-day#workbench"
+      ],
+      "retention": "memory",
+      "protected": "茶款、採收批次與沖泡紀錄",
+      "journey": "讀者挑同一款不同季節，調壺量、溫度與濃度，完成三泡後記下品飲差異。",
+      "exception": "設定越出建議溫區時保留茶款和壺量，回調後重新計時。",
+      "expected": "茶譜和日誌逐泡對得上批次、水溫與秒數，改第二次沖泡不覆寫首泡筆記。",
+      "observed": "3 款茶能比較風味、計算沖泡時間及寫品茶記。",
+      "legacyAssertions": [
+        [
+          "tea-day",
+          9
+        ]
+      ],
+      "screensHash": "9b7d594ffc0f2d2533ec51b5994f7a42af9b92297c506d649a68e3e1117350d8",
+      "measurements": {
+        "390": [
+          115,
+          170,
+          16,
+          81
+        ],
+        "1440": [
+          91,
+          195,
+          14,
+          91
+        ]
+      }
+    },
+    {
+      "id": "stillwood",
+      "stage": "P5",
+      "family": "life",
+      "entry": "examples/stillwood/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "build",
+        "size",
+        "list"
+      ],
+      "flows": [
+        "stillwood#workbench"
+      ],
+      "retention": "memory",
+      "protected": "椅型、木色與房間配置",
+      "journey": "屋主比較坐感與木色，按房間尺寸排座位，再把可行組合加入選購清單。",
+      "exception": "排滿後拉窄走道，標出卡住的座位，縮席或改椅型再試。",
+      "expected": "圖面實際席數、木色與清單逐項相符，已移除座位不計價。",
+      "observed": "主打一張椅子，可選木色、量桌距和排座位。",
+      "legacyAssertions": [
+        [
+          "stillwood",
+          9
+        ]
+      ],
+      "screensHash": "f474ee79cf995d97505f6c138ff61908d46b8bbc95f83f2ff0beaafd8f458f56",
+      "measurements": {
+        "390": [
+          98,
+          191,
+          22,
+          108
+        ],
+        "1440": [
+          74,
+          175,
+          12,
+          95
+        ]
+      }
+    },
+    {
+      "id": "clayroom",
+      "stage": "P5",
+      "family": "life",
+      "entry": "examples/clayroom/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "studio",
+        "calendar",
+        "ticket"
+      ],
+      "flows": [
+        "clayroom#workbench"
+      ],
+      "retention": "memory",
+      "protected": "課程、作品與窯次",
+      "journey": "學員挑器型報名，完成配釉並查作品標籤，追蹤窯次到可領件。",
+      "exception": "原釉色與泥料不合時保留器型。窯期延後可改領件日。",
+      "expected": "同一件作品的材料、溫區和窯次跨頁相符，改領件日不重複占課程名額。",
+      "observed": "可挑器型、釉色、課次，試配泥料和燒成溫區。",
+      "legacyAssertions": [
+        [
+          "clayroom",
+          9
+        ]
+      ],
+      "screensHash": "db61181a646b33da7397e68e4c69af3eceeea6a61f5facf3f8e6838d834bb7bb",
+      "measurements": {
+        "390": [
+          82,
+          209,
+          12,
+          77
+        ],
+        "1440": [
+          75,
+          175,
+          12,
+          64
+        ]
+      }
+    },
+    {
+      "id": "pedal",
+      "stage": "P5",
+      "family": "life",
+      "entry": "examples/pedal/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "routes",
+        "pace",
+        "ride"
+      ],
+      "flows": [
+        "pedal#workbench"
+      ],
+      "retention": "memory",
+      "protected": "路線版本、補給點與分隊",
+      "journey": "領騎依隊員配速選線，加入休息，安排折返，把路書分享版與個人行程核對。",
+      "exception": "預計錯過補給站或遇封路，改用短線並保留出發時間和分隊。",
+      "expected": "終點時間等於分段騎乘加停留，所有補給點沿路線排列且先後順序與剖面一致。",
+      "observed": "3 條路線可看爬升，估算分段配速與補給時間。",
+      "legacyAssertions": [
+        [
+          "pedal",
+          10
+        ]
+      ],
+      "screensHash": "74ec2741fcd9853f9d9f6ea71c04473ac0fe2ec8cf221809f9b8a5ca691ab63e",
+      "measurements": {
+        "390": [
+          74,
+          164,
+          16,
+          121
+        ],
+        "1440": [
+          98,
+          178,
+          14,
+          93
+        ]
+      }
+    },
+    {
+      "id": "sonata",
+      "stage": "P5",
+      "family": "life",
+      "entry": "examples/sonata/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "program",
+        "seats",
+        "pass"
+      ],
+      "flows": [
+        "sonata#workbench"
+      ],
+      "retention": "memory",
+      "protected": "演出場次、票區與座位",
+      "journey": "觀眾依曲目挑場次，看視線後替兩人選連席，確認票價，再回訂票紀錄。",
+      "exception": "確認前其中一席被占用時提示同區替代，改選後釋出原暫留席。",
+      "expected": "兩席在同一場同一排且連續。票面與座位圖、票種和合計相符，另一場不受影響。",
+      "observed": "有 80 分鐘節目單、座位圖、票價和連座選擇。",
+      "legacyAssertions": [
+        [
+          "sonata",
+          10
+        ]
+      ],
+      "screensHash": "f0518ab7c82610c63f9bcbd9b0211440aa45e996792e5b34d5290306a443c403",
+      "measurements": {
+        "390": [
+          76,
+          174,
+          13,
+          80
+        ],
+        "1440": [
+          84,
+          183,
+          15,
+          78
+        ]
+      }
+    },
+    {
+      "id": "tavola",
+      "stage": "P5",
+      "family": "life",
+      "entry": "examples/tavola/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "menu",
+        "kitchen",
+        "visit",
+        "reserve",
+        "ticket"
+      ],
+      "flows": [
+        "tavola#workbench"
+      ],
+      "retention": "memory",
+      "protected": "桌次、賓客偏好與菜單",
+      "journey": "訂位者選人數和時段，依同桌偏好選菜，帶著共享菜單回看訂位摘要。",
+      "exception": "一項料理售罄或不符偏好時，僅替換該道，桌次與其餘菜色不變。",
+      "expected": "份數、金額和偏好標記與訂位相符，停供菜色不出現在確認單。",
+      "observed": "有菜單、廚房故事、飲食偏好配餐和訂位。",
+      "legacyAssertions": [
+        [
+          "dine",
+          19
+        ]
+      ],
+      "screensHash": "b75e9a6f4108bba00f8b30aabf557857d9aa1ced6c56955b6146ae31820c0d42",
+      "measurements": {
+        "390": [
+          167,
+          206,
+          17,
+          111
+        ],
+        "1440": [
+          131,
+          202,
+          19,
+          119
+        ]
+      }
+    },
+    {
+      "id": "wild-coast",
+      "stage": "P5",
+      "family": "life",
+      "entry": "examples/wild-coast/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "routes",
+        "bluff",
+        "rail",
+        "light",
+        "plan",
+        "gear",
+        "journal"
+      ],
+      "flows": [
+        "wild-coast#workbench"
+      ],
+      "retention": "memory",
+      "protected": "步道路段、封閉時段與行程",
+      "journey": "健行者按日照和體力選路，安排裝備及折返時間，再由路書回查各路段。",
+      "exception": "模擬步道封閉或超過日落時限，保留個人配速，改走短程方案。",
+      "expected": "總里程、折返點、休息和預計抵達相符，路書不含已封閉路段。",
+      "observed": "3 條步道有地形、裝備清單、日照和折返估算。",
+      "legacyAssertions": [
+        [
+          "walk",
+          21
+        ]
+      ],
+      "screensHash": "fd05dd3f96338434493a6604e7a73ad6dbe0481a4a7db310e9973a191c3bbaf8",
+      "measurements": {
+        "390": [
+          141,
+          209,
+          18,
+          92
+        ],
+        "1440": [
+          139,
+          215,
+          13,
+          83
+        ]
+      }
+    },
+    {
+      "id": "forma",
+      "stage": "P5",
+      "family": "life",
+      "entry": "examples/forma/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "works",
+        "house",
+        "library",
+        "roastery",
+        "practice",
+        "process",
+        "brief",
+        "summary"
+      ],
+      "flows": [
+        "forma#workbench"
+      ],
+      "retention": "memory",
+      "protected": "建築案、空間用途與需求版本",
+      "journey": "委託人由相近案例選用途，分配各區面積及走道，再產生有參考圖的需求簡報。",
+      "exception": "面積超出上限時顯示缺口，鎖住必要區域後重新分配。",
+      "expected": "各區加上交通空間不超額，簡報保留原單位、案名、已鎖定值與尚未分配面積。",
+      "observed": "3 個作品交代業主需求和設計取捨，能試分配面積。",
+      "legacyAssertions": [
+        [
+          "brief",
+          18
+        ]
+      ],
+      "screensHash": "27b6c82239738742ad355ac5f0487b5da7ec3920bcef39caaed6a7d765b3ab85",
+      "measurements": {
+        "390": [
+          97,
+          171,
+          12,
+          84
+        ],
+        "1440": [
+          116,
+          167,
+          14,
+          86
+        ]
+      }
+    },
+    {
+      "id": "paper-isle",
+      "stage": "P5",
+      "family": "life",
+      "entry": "examples/paper-isle/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "books",
+        "ferry",
+        "cat",
+        "bike",
+        "shelf",
+        "events",
+        "about"
+      ],
+      "flows": [
+        "paper-isle#workbench"
+      ],
+      "retention": "local reading progress, transient task",
+      "protected": "書目、版本與共讀活動",
+      "journey": "讀者從試讀選書進書架，安排每日閱讀頁數，預約能在進度內完成的共讀會。",
+      "exception": "活動前讀不完時改選章節或另一梯次，保留已讀進度。",
+      "expected": "書架、月曆與活動使用同一版書。每段頁碼不重複，總數等於所選範圍。",
+      "observed": "3 本選書可試讀、收藏、排閱讀日程及查共讀活動。",
+      "legacyAssertions": [
+        [
+          "reading",
+          17
+        ]
+      ],
+      "screensHash": "7e1111a950cf1e328d7b609de33da8033869533df2fbc7006441f37edaf5fa87",
+      "measurements": {
+        "390": [
+          159,
+          178,
+          13,
+          102
+        ],
+        "1440": [
+          121,
+          180,
+          14,
+          111
+        ]
+      }
+    },
+    {
+      "id": "brine",
+      "stage": "P6",
+      "family": "photo",
+      "entry": "examples/brine/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "conditions",
+        "lessons",
+        "plan"
+      ],
+      "flows": [
+        "brine#workbench"
+      ],
+      "retention": "memory",
+      "protected": "課程級別、教練與時段",
+      "journey": "學員依程度和可到場時間比較課程，核對教練與裝備，取得課前通知。",
+      "exception": "原場次停課時保留人數和級別，選另一個符合條件的教練與時段。",
+      "expected": "確認與通知的日期、地點、費用和人數一致。取消場次不再占用名額。",
+      "observed": "能按潮位和程度選課，不符時可改選時段。",
+      "legacyAssertions": [
+        [
+          "brine",
+          9
+        ]
+      ],
+      "screensHash": "b8f509587a83fa69e7ed2cc43bf0dabc7ab2f660057242c82c4396d23f11013a",
+      "measurements": {
+        "390": [
+          84,
+          163,
+          12,
+          102
+        ],
+        "1440": [
+          83,
+          179,
+          19,
+          72
+        ]
+      }
+    },
+    {
+      "id": "aurora",
+      "stage": "P6",
+      "family": "photo",
+      "entry": "examples/aurora/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "nights",
+        "camera",
+        "album"
+      ],
+      "flows": [
+        "aurora#workbench"
+      ],
+      "retention": "memory",
+      "protected": "觀測夜、設定檔與拍攝序列",
+      "journey": "學員比較取景條件，調曝光、間隔和張數，保存試拍，再排入該夜行程。",
+      "exception": "窗口縮短時下修張數，無可用時段改到室內活動，保留原設定。",
+      "expected": "N 張只含 N−1 個間隔。最後一張完成時間不超過窗口，取景簿仍保留先前試拍。",
+      "observed": "3 夜觀測紀錄可搭配曝光試驗和拍攝序列。",
+      "legacyAssertions": [
+        [
+          "aurora",
+          12
+        ]
+      ],
+      "screensHash": "f445c3332f46335b1be690007909ebe8f392a8f19cead99b0c446f1c569dcdce",
+      "measurements": {
+        "390": [
+          77,
+          184,
+          15,
+          78
+        ],
+        "1440": [
+          113,
+          191,
+          25,
+          74
+        ]
+      }
+    },
+    {
+      "id": "parfum",
+      "stage": "P6",
+      "family": "photo",
+      "entry": "examples/parfum/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "notes",
+        "gift",
+        "card"
+      ],
+      "flows": [
+        "parfum#workbench"
+      ],
+      "retention": "memory",
+      "protected": "香型、試香配方與禮盒",
+      "journey": "顧客按場合比較香型，調配比例，存成試香卡，選容量、緞帶和留言預覽禮盒。",
+      "exception": "比例不足時只調整可變香調，容量售罄可改小樣，保留留言。",
+      "expected": "三調合計 100%，配方卡與禮盒引用相同配方版本，價格按新容量重新計算。",
+      "observed": "單款香水有香調、配方比例和禮盒預覽。",
+      "legacyAssertions": [
+        [
+          "parfum",
+          10
+        ]
+      ],
+      "screensHash": "cfef4622079afdccda85ab33229f8954928bccb63194c752ad5014d0c90fd8ed",
+      "measurements": {
+        "390": [
+          74,
+          158,
+          11,
+          82
+        ],
+        "1440": [
+          74,
+          162,
+          12,
+          84
+        ]
+      }
+    },
+    {
+      "id": "drift",
+      "stage": "P6",
+      "family": "photo",
+      "entry": "examples/drift/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "build",
+        "fit",
+        "tryon"
+      ],
+      "flows": [
+        "drift#workbench"
+      ],
+      "retention": "memory",
+      "protected": "鞋款、左右腳量測與試穿單",
+      "journey": "跑者輸入雙腳長度，對照鞋內長和楦寬，挑兩雙試穿，記下腳感後換碼。",
+      "exception": "建議尺碼缺貨時標出替代楦型或保留候補，不能默默換小一號。",
+      "expected": "以較長腳和保留量核對鞋內長。試穿單逐雙保留款式、尺碼與不可用原因。",
+      "observed": "一款跑鞋有結構分解、兩種楦寬和雙腳量測。",
+      "legacyAssertions": [
+        [
+          "drift",
+          10
+        ]
+      ],
+      "screensHash": "4efe2737fb4b6190c04349850bfb8a6d748c57e18447efc80836213995d95ec1",
+      "measurements": {
+        "390": [
+          83,
+          157,
+          11,
+          72
+        ],
+        "1440": [
+          110,
+          194,
+          13,
+          78
+        ]
+      }
+    },
+    {
+      "id": "orbital",
+      "stage": "P6",
+      "family": "photo",
+      "entry": "examples/orbital/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "listen",
+        "tune",
+        "profiles"
+      ],
+      "flows": [
+        "orbital#workbench"
+      ],
+      "retention": "memory",
+      "protected": "耳機、音源與等化器設定",
+      "journey": "使用者查裝置相容性，固定同一段聲音比較原聲和調整值，保存後重新套用。",
+      "exception": "增益過高時暫停試聽，降低總增益再由使用者啟播。",
+      "expected": "讀回頻段與增益要等於保存值。切換設定不自動播放，合成效果不宣稱是真機音質。",
+      "observed": "用合成音試聽，能調等化器並保存音色。",
+      "legacyAssertions": [
+        [
+          "orbital",
+          8
+        ]
+      ],
+      "screensHash": "e76f8e16fa5f8cf051dae85c53e7d4f368068953c4b859301c738d5c7383a372",
+      "measurements": {
+        "390": [
+          74,
+          154,
+          12,
+          64
+        ],
+        "1440": [
+          74,
+          177,
+          14,
+          65
+        ]
+      }
+    },
+    {
+      "id": "mist-lodge",
+      "stage": "P6",
+      "family": "photo",
+      "entry": "examples/mist-lodge/index.html",
+      "version": "1.2.1",
+      "views": [
+        "home",
+        "rooms",
+        "table",
+        "walk",
+        "visit",
+        "trip"
+      ],
+      "flows": [
+        "mist-lodge#workbench"
+      ],
+      "retention": "memory",
+      "protected": "訂房、房晚與接駁",
+      "journey": "旅客查房、選連住日期、預約早餐和接駁，再從我的行程改期及確認價差。",
+      "exception": "第二晚滿房時提供連續空檔。接駁額滿可單獨候補或改自駕。",
+      "expected": "4 月 18 日住兩晚於 20 日退房。房價只計兩晚，改期或取消釋出原房晚及車位。",
+      "observed": "房型、餐食、步道及接駁齊全，日期和晚數能帶入日曆。",
+      "legacyAssertions": [
+        [
+          "stay",
+          15
+        ],
+        [
+          "itinerary",
+          19
+        ]
+      ],
+      "screensHash": "31a52d5802551261ca37fb83eb3c3960e4c3061a41f77d69d2ac57c00f683f13",
+      "measurements": {
+        "390": [
+          149,
+          221,
+          14,
+          77
+        ],
+        "1440": [
+          134,
+          215,
+          17,
+          87
+        ]
+      }
+    },
+    {
+      "id": "sunzip",
+      "stage": "P6",
+      "family": "photo",
+      "entry": "examples/sunzip/index.html",
+      "version": "1.2.1",
+      "views": [
+        "home",
+        "mixes",
+        "faq",
+        "checkout",
+        "order"
+      ],
+      "flows": [
+        "sunzip#workbench"
+      ],
+      "retention": "memory",
+      "protected": "訂閱箱、口味與出貨週期",
+      "journey": "從單箱改成訂閱，分配各口味，確認首期後跳過一期，再預覽下次配送。",
+      "exception": "某口味停供時僅替換缺少的瓶數，超出截止日的調整留到下一期。",
+      "expected": "單箱數量符合 6 或 12 瓶。略過期不計費，過往出貨明細不被新配方改寫。",
+      "observed": "可選箱購、查配送、試調飲和組訂閱箱。",
+      "legacyAssertions": [
+        [
+          "order",
+          12
+        ],
+        [
+          "mix",
+          16
+        ],
+        [
+          "checkout",
+          16
+        ]
+      ],
+      "screensHash": "2d5385ab134a075b3bcef67ac8e5b6e4f22fb2e78eb20b455f52cfccb36487c5",
+      "measurements": {
+        "390": [
+          113,
+          214,
+          12,
+          72
+        ],
+        "1440": [
+          104,
+          320,
+          12,
+          77
+        ]
+      }
+    },
+    {
+      "id": "night-wave",
+      "stage": "P6",
+      "family": "photo",
+      "entry": "examples/night-wave/index.html",
+      "version": "1.2.1",
+      "views": [
+        "home",
+        "catalog",
+        "queue",
+        "studio"
+      ],
+      "flows": [
+        "night-wave#workbench"
+      ],
+      "retention": "memory",
+      "protected": "曲目、播放佇列與轉場",
+      "journey": "聽眾從曲庫收藏、編排、試播相鄰轉場，再存成可還原的曲序表。",
+      "exception": "交疊超過短片段時提示可用範圍，改序時保留仍適用的設定。",
+      "expected": "總長等於曲長合計減實際交疊。曲目順序、試聽和輸出相符，末曲不多扣一次。",
+      "observed": "3 首曲目可收藏、排序、試播和調整交疊。",
+      "legacyAssertions": [
+        [
+          "music",
+          16
+        ],
+        [
+          "audio",
+          8
+        ],
+        [
+          "queue",
+          16
+        ]
+      ],
+      "screensHash": "790d85e23c90400ff152de94f063ef866e7dd5cf7708c1d17a30757622a2d836",
+      "measurements": {
+        "390": [
+          291,
+          355,
+          16,
+          67
+        ],
+        "1440": [
+          261,
+          353,
+          15,
+          67
+        ]
+      }
+    },
+    {
+      "id": "kite",
+      "stage": "P6",
+      "family": "poster",
+      "entry": "examples/kite/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "program",
+        "schedule",
+        "map"
+      ],
+      "flows": [
+        "kite#workbench"
+      ],
+      "retention": "memory",
+      "protected": "節目場次、材料包與個人行程",
+      "journey": "家庭挑風箏造型，依材料包選手作場，再把領料地點和放飛活動加入行程。",
+      "exception": "材料不足或轉到雨備場時保留圖樣，改人數與場次後更新行程。",
+      "expected": "同一場只扣一次材料，圖樣、預約人數、時段與地圖位置能互查。",
+      "observed": "有單日節目、場地圖、風箏配色和材料包檢查。",
+      "legacyAssertions": [
+        [
+          "kite",
+          9
+        ]
+      ],
+      "screensHash": "d9a4954fce0dac7075e9285e3e79b7cd893e03e6c783d399759d1c15dffd6e79",
+      "measurements": {
+        "390": [
+          71,
+          141,
+          11,
+          79
+        ],
+        "1440": [
+          84,
+          157,
+          13,
+          78
+        ]
+      }
+    },
+    {
+      "id": "parade",
+      "stage": "P6",
+      "family": "poster",
+      "entry": "examples/parade/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "spots",
+        "visit",
+        "book"
+      ],
+      "flows": [
+        "parade#workbench"
+      ],
+      "retention": "memory",
+      "protected": "景點、開放時段與郵戳",
+      "journey": "旅客依到港時間排散步，逐站模擬到訪集章，再把選定郵戳放進明信片。",
+      "exception": "景點休息時重新排序，只替換未到訪的站，已蓋章的歷程保留。",
+      "expected": "明信片僅可使用已取得郵戳。同一站重訪不重複計數，圖面順序與存檔一致。",
+      "observed": "3 處景點可讀故事、集章和編排明信片。",
+      "legacyAssertions": [
+        [
+          "parade",
+          11
+        ]
+      ],
+      "screensHash": "aec73f13f74acd0271dd10093e17986a1835eb941832506217791e6e09fac90a",
+      "measurements": {
+        "390": [
+          115,
+          173,
+          13,
+          97
+        ],
+        "1440": [
+          139,
+          195,
+          75,
+          118
+        ]
+      }
+    },
+    {
+      "id": "soundcheck",
+      "stage": "P6",
+      "family": "poster",
+      "entry": "examples/soundcheck/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "artists",
+        "stage",
+        "playlist"
+      ],
+      "flows": [
+        "soundcheck#workbench"
+      ],
+      "retention": "memory",
+      "protected": "演出日期、舞台與樂團",
+      "journey": "聽眾從追蹤樂團選場次，排雙舞台演出和步行時間，再由行程回查入場資訊。",
+      "exception": "演出延後造成撞場時提出同團別場或取消該場，保留其他選擇。",
+      "expected": "收藏可跨場，時刻和票券不可混用。相鄰演出的空檔須涵蓋換場時間。",
+      "observed": "本場有 5 組樂團，特別場有雙舞台追場規劃。",
+      "legacyAssertions": [
+        [
+          "soundcheck",
+          11
+        ]
+      ],
+      "screensHash": "6f95bf3bff13086ff36eecfff52a54909529243fa43ec5e8641057e6b58a1968",
+      "measurements": {
+        "390": [
+          108,
+          182,
+          14,
+          96
+        ],
+        "1440": [
+          72,
+          156,
+          13,
+          82
+        ]
+      }
+    },
+    {
+      "id": "sprout",
+      "stage": "P6",
+      "family": "poster",
+      "entry": "examples/sprout/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "flora",
+        "pouch",
+        "slip"
+      ],
+      "flows": [
+        "sprout#workbench"
+      ],
+      "retention": "memory",
+      "protected": "品種、交換批次與領取紀錄",
+      "journey": "參加者選家中條件與可交換種苗，配對攤位，領取後記錄發芽日。",
+      "exception": "指定品種額滿或採光不符時保留原條件，改選另一個可兌換批次。",
+      "expected": "領取單與可用名額同步，同一品種不重複兌換，照護紀錄指向實際領取批次。",
+      "observed": "有 4 種植物圖譜，可依採光和盆徑配對。",
+      "legacyAssertions": [
+        [
+          "sprout",
+          10
+        ]
+      ],
+      "screensHash": "1cc517939b09fb3061c1e448d8b2e10cd923111f0405521df85e23e514912bab",
+      "measurements": {
+        "390": [
+          82,
+          176,
+          14,
+          120
+        ],
+        "1440": [
+          82,
+          209,
+          38,
+          137
+        ]
+      }
+    },
+    {
+      "id": "moonmail",
+      "stage": "P6",
+      "family": "poster",
+      "entry": "examples/moonmail/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "draw",
+        "album",
+        "preview"
+      ],
+      "flows": [
+        "moonmail#workbench"
+      ],
+      "retention": "memory",
+      "protected": "自製票、信封與投遞紀錄",
+      "journey": "使用者設計郵票，挑收件星區，補足郵資後寄出，從票冊查看已寄信封。",
+      "exception": "郵資不足時保留排版，補票後再送。重按投遞不產生第二封。",
+      "expected": "信封只用已選圖樣，票面合計與應付相符。重開 SVG 能辨識圖樣與文字。",
+      "observed": "3 種圖樣可換色、集郵、匯出及試算郵資。",
+      "legacyAssertions": [
+        [
+          "moonmail",
+          8
+        ]
+      ],
+      "screensHash": "875d66724b3b1990824bc2511895214b6a4e68e03a0c1323690c3ad039ace950",
+      "measurements": {
+        "390": [
+          75,
+          184,
+          12,
+          78
+        ],
+        "1440": [
+          76,
+          179,
+          14,
+          80
+        ]
+      }
+    },
+    {
+      "id": "exhibition",
+      "stage": "P6",
+      "family": "poster",
+      "entry": "examples/exhibition/index.html",
+      "version": "1.2.1",
+      "views": [
+        "home",
+        "guide",
+        "visit",
+        "ticket"
+      ],
+      "flows": [
+        "exhibition#workbench"
+      ],
+      "retention": "memory",
+      "protected": "作品、展廳與入場時段",
+      "journey": "訪客從作品選展廳，依時段排停留時間，取得票券後重開個人導覽。",
+      "exception": "展廳暫閉或閉館前來不及，保留收藏，調整路徑再核對。",
+      "expected": "動線、樓層、總停留與票面入場時段相符。暫閉作品不得出現在可走路線。",
+      "observed": "3 件作品有導覽、預約和閉館前的路線安排。",
+      "legacyAssertions": [
+        [
+          "booking",
+          16
+        ],
+        [
+          "guide",
+          13
+        ]
+      ],
+      "screensHash": "323473190daae18eb1d0c528dc89fe29b6eb180fc3fd34b2f6c58d0009793f34",
+      "measurements": {
+        "390": [
+          86,
+          204,
+          18,
+          66
+        ],
+        "1440": [
+          86,
+          212,
+          18,
+          69
+        ]
+      }
+    },
+    {
+      "id": "folio",
+      "stage": "P6",
+      "family": "poster",
+      "entry": "examples/folio/index.html",
+      "version": "1.2.1",
+      "views": [
+        "home",
+        "about",
+        "edition",
+        "brief"
+      ],
+      "flows": [
+        "folio#workbench"
+      ],
+      "retention": "memory",
+      "protected": "作品、版次與裝裱委託",
+      "journey": "讀者由作品挑版次，調畫芯與留白，預覽框色後將配置帶入委託摘要。",
+      "exception": "畫框過小時顯示缺少的尺寸，換框後保留紙張和作品。",
+      "expected": "兩側留白計入框內尺寸。預覽、輸出圖和委託摘要的作品、版次與尺寸一致。",
+      "observed": "3 幅版畫連到作者、委託說明和裝裱預覽。",
+      "legacyAssertions": [
+        [
+          "browse",
+          11
+        ],
+        [
+          "missing",
+          4
+        ],
+        [
+          "edition",
+          11
+        ]
+      ],
+      "screensHash": "ff539f431caf9d4ac8db73480aca488d5a7278d6b04c99f32e7e37c7a8ae53dd",
+      "measurements": {
+        "390": [
+          85,
+          201,
+          14,
+          55
+        ],
+        "1440": [
+          85,
+          202,
+          14,
+          61
+        ]
+      }
+    },
+    {
+      "id": "studio",
+      "stage": "P6",
+      "family": "poster",
+      "entry": "examples/studio/index.html",
+      "version": "1.2.1",
+      "views": [
+        "home",
+        "gallery",
+        "estimate",
+        "visit"
+      ],
+      "flows": [
+        "studio#workbench"
+      ],
+      "retention": "memory",
+      "protected": "花材批次、替代品與報價",
+      "journey": "客戶選空間案例，輸入桌數和預算，配花後將用量帶回估價單。",
+      "exception": "主花不足時比較替代效果和價差，保留其他材料，確認後才變更。",
+      "expected": "單桌用量乘桌數等於採買量，成本與服務費可分項追溯，未選替代品不計費。",
+      "observed": "有週花、餐桌、花束案例與估價，能依庫存換花。",
+      "legacyAssertions": [
+        [
+          "inquire",
+          14
+        ],
+        [
+          "quote",
+          9
+        ]
+      ],
+      "screensHash": "b8fe6dc7c0d743d051fc276fc1fdc76fd1df01199f73a38bbe42441cb4616723",
+      "measurements": {
+        "390": [
+          89,
+          220,
+          19,
+          64
+        ],
+        "1440": [
+          79,
+          214,
+          15,
+          65
+        ]
+      }
+    },
+    {
+      "id": "market-cart",
+      "stage": "P6",
+      "family": "poster",
+      "entry": "examples/market-cart/index.html",
+      "version": "1.2.1",
+      "views": [
+        "home",
+        "cup",
+        "bowl",
+        "dish",
+        "clay",
+        "care",
+        "basket"
+      ],
+      "flows": [
+        "market-cart#workbench"
+      ],
+      "retention": "memory",
+      "protected": "器物、購物袋與箱格",
+      "journey": "顧客混搭器物進購物袋，直接排入禮盒，改箱型後回看明細，再模擬部分換貨。",
+      "exception": "遇重量上限或尺寸不合時將指定品項拆到第二箱，不丟失其餘配置。",
+      "expected": "每件器物恰好入一箱。禮盒件數等於購物袋，運費按有效箱數計且退換不超原量。",
+      "observed": "3 件器物各有商品頁，另有工藝、保養和裝箱試排。",
+      "legacyAssertions": [
+        [
+          "checkout",
+          24
+        ],
+        [
+          "stock",
+          9
+        ],
+        [
+          "empty",
+          8
+        ],
+        [
+          "single",
+          13
+        ]
+      ],
+      "screensHash": "7d35803e4f63f596dd1df8f0696585cf0572be4ac9957332a967224279c58ac9",
+      "measurements": {
+        "390": [
+          129,
+          217,
+          14,
+          72
+        ],
+        "1440": [
+          183,
+          194,
+          12,
+          125
+        ]
+      }
+    },
+    {
+      "id": "noteboard",
+      "stage": "P3",
+      "family": "tools",
+      "entry": "examples/noteboard/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "edit",
+        "vote",
+        "summary"
+      ],
+      "flows": [
+        "noteboard#workbench"
+      ],
+      "retention": "memory",
+      "protected": "便條、投票輪次與決議",
+      "journey": "主持人收集意見、合併重複提案、投票，再將高票決議指派負責人和完成期限。",
+      "exception": "票數超額時撤回指定一票，拆開合併主題時保留原作者和討論。",
+      "expected": "各輪分開計票，決議可回查所有原便條。同一決議重開不產生第二項工作。",
+      "observed": "可寫便條、投票、整理主題和查看決議。",
+      "legacyAssertions": [
+        [
+          "noteboard",
+          12
+        ]
+      ],
+      "screensHash": "fba82d338bf73a909b3a8b024d441e167605cc55af034b1826f9ad413e0c4025",
+      "measurements": {
+        "390": [
+          91,
+          206,
+          20,
+          102
+        ],
+        "1440": [
+          91,
+          183,
+          17,
+          114
+        ]
+      }
+    },
+    {
+      "id": "diffdesk",
+      "stage": "P3",
+      "family": "tools",
+      "entry": "examples/diffdesk/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "thread",
+        "draft",
+        "history"
+      ],
+      "flows": [
+        "diffdesk#workbench"
+      ],
+      "retention": "memory",
+      "protected": "稿件版本、段落與編輯人",
+      "journey": "編輯從差異跳到討論，接受部分修改，手動合併同段衝突，再將定稿與上一版對照。",
+      "exception": "有人在合併前先改稿，僅標示有歧義的段落，保留未衝突的決定。",
+      "expected": "逐段核對定稿順序、作者與來源，復原最後一步不得清除其他段落已接受的內容。",
+      "observed": "能逐段比對、留言、合併衝突和復原修訂。",
+      "legacyAssertions": [
+        [
+          "diffdesk",
+          14
+        ]
+      ],
+      "screensHash": "1dfbb7d60d6cc1d95aff1cc8edde3282cf2db38eae7fa0a9ff0a974066ec4f48",
+      "measurements": {
+        "390": [
+          73,
+          163,
+          12,
+          96
+        ],
+        "1440": [
+          75,
+          193,
+          12,
+          84
+        ]
+      }
+    },
+    {
+      "id": "habitbox",
+      "stage": "P3",
+      "family": "tools",
+      "entry": "examples/habitbox/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "week",
+        "add",
+        "review"
+      ],
+      "flows": [
+        "habitbox#workbench"
+      ],
+      "retention": "memory",
+      "protected": "習慣、每日紀錄與目標週",
+      "journey": "使用者回顧本週達成率，從落後項目調整下週時間，暫停一項再恢復。",
+      "exception": "一天超量時搬到另一日。若整週已滿，保留原排程並說明缺少分鐘。",
+      "expected": "純移動不改週總分鐘。暫停日不當作失敗，跨月不重複累計同一天。",
+      "observed": "一週可打卡、補登、回顧和分配每日時間。",
+      "legacyAssertions": [
+        [
+          "habitbox",
+          13
+        ]
+      ],
+      "screensHash": "b74ff474451a8a8128d085bfa4405855e03d4497b88bce566f87cc5d843a9bed",
+      "measurements": {
+        "390": [
+          87,
+          199,
+          15,
+          91
+        ],
+        "1440": [
+          83,
+          226,
+          17,
+          107
+        ]
+      }
+    },
+    {
+      "id": "cartograph",
+      "stage": "P3",
+      "family": "tools",
+      "entry": "examples/cartograph/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "places",
+        "route",
+        "guide"
+      ],
+      "flows": [
+        "cartograph#workbench"
+      ],
+      "retention": "memory",
+      "protected": "路段、停靠點與營業時間",
+      "journey": "旅人從地點庫選點，排列造訪順序，試算到離時間，再帶著替代路線列印行程。",
+      "exception": "封路造成趕不上末站時重排或另選入口，未解決的關門衝突先提示。",
+      "expected": "圖面、行程卡和列印版逐站對得上。時間包含步行、等候與停留，無法通行的路段剔除。",
+      "observed": "可挑地標、排順序、估算時間和繞過封路。",
+      "legacyAssertions": [
+        [
+          "cartograph",
+          9
+        ]
+      ],
+      "screensHash": "5acef7a0976491c9e86dc5a2716ed275d73031da4fa4c29b203dfd23b968364f",
+      "measurements": {
+        "390": [
+          78,
+          166,
+          15,
+          88
+        ],
+        "1440": [
+          77,
+          172,
+          16,
+          93
+        ]
+      }
+    },
+    {
+      "id": "inbox",
+      "stage": "P3",
+      "family": "tools",
+      "entry": "examples/inbox/index.html",
+      "version": "1.1.1",
+      "views": [
+        "home",
+        "reply",
+        "rules",
+        "drafts"
+      ],
+      "flows": [
+        "inbox#workbench"
+      ],
+      "retention": "memory",
+      "protected": "討論串、信件與規則順序",
+      "journey": "使用者先試跑規則，比較命中清單，再套用標籤、回到原串並續寫草稿。",
+      "exception": "重要信誤中時新增排除條件，套用後可撤銷本輪標籤。",
+      "expected": "一封信符合兩條規則只列一次，撤銷保留原有手動標籤、附件和回覆草稿。",
+      "observed": "6 封範例信可回覆、存草稿及試跑分類規則。",
+      "legacyAssertions": [
+        [
+          "inbox",
+          13
+        ]
+      ],
+      "screensHash": "ed814dad1e9eefebd8cbe4657634e96b46157fc89cf8e53f3c8240a46a274c8b",
+      "measurements": {
+        "390": [
+          85,
+          183,
+          15,
+          96
+        ],
+        "1440": [
+          88,
+          201,
+          15,
+          80
+        ]
+      }
+    },
+    {
+      "id": "file-desk",
+      "stage": "P3",
+      "family": "tools",
+      "entry": "examples/file-desk/index.html",
+      "version": "1.2.1",
+      "views": [
+        "home",
+        "search",
+        "preview",
+        "stars",
+        "bin"
+      ],
+      "flows": [
+        "file-desk#workbench"
+      ],
+      "retention": "memory",
+      "protected": "素材識別碼、版本與路徑",
+      "journey": "編輯跨資料夾選素材，預覽編號後改名，從星號和搜尋回查，再還原其中一件。",
+      "exception": "中間序號碰撞時先不寫入，換起號。還原遇占名時保留雙方。",
+      "expected": "始終依識別碼追蹤，副檔名不變，失敗批次不留半套名稱，未選素材不受影響。",
+      "observed": "6 個檔案可搜尋、預覽、回收與批次改名。",
+      "legacyAssertions": [
+        [
+          "manage",
+          18
+        ],
+        [
+          "all",
+          7
+        ],
+        [
+          "stars",
+          12
+        ],
+        [
+          "restore",
+          11
+        ]
+      ],
+      "screensHash": "699f90e64f8af7d2e31cfca46c7f556c0bf0938159bef1d38220c9b1a2f0799b",
+      "measurements": {
+        "390": [
+          79,
+          132,
+          13,
+          113
+        ],
+        "1440": [
+          79,
+          162,
+          20,
+          122
+        ]
+      }
+    },
+    {
+      "id": "assistant",
+      "stage": "P3",
+      "family": "tools",
+      "entry": "examples/assistant/index.html",
+      "version": "1.2.1",
+      "views": [
+        "home",
+        "library",
+        "tasks",
+        "saved"
+      ],
+      "flows": [
+        "assistant#workbench"
+      ],
+      "retention": "memory",
+      "protected": "筆記版本、引文與待辦",
+      "journey": "整理人從摘要開原文，核對負責人，選擇採信版本，將已確認項目移入待辦。",
+      "exception": "來源被撤回時顯示該段待查，改引可見原文後再保存。",
+      "expected": "每個結論回到正確原句及版本。矛盾未解時不產生確定日期，私人內容不入共用摘要。",
+      "observed": "能從活動筆記整理待辦，摘要可附原文引句。",
+      "legacyAssertions": [
+        [
+          "compose",
+          14
+        ],
+        [
+          "plan",
+          17
+        ],
+        [
+          "save",
+          6
+        ]
+      ],
+      "screensHash": "46fb086bbf9c02d27c06046201fa669d37d2354e7e454c9279139f9f381634a7",
+      "measurements": {
+        "390": [
+          98,
+          185,
+          19,
+          128
+        ],
+        "1440": [
+          83,
+          199,
+          12,
+          147
+        ]
+      }
+    },
+    {
+      "id": "filters",
+      "stage": "P2",
+      "family": "tools",
+      "entry": "examples/filters/index.html",
+      "version": "1.2.1",
+      "views": [
+        "home",
+        "detail",
+        "stores",
+        "activity"
+      ],
+      "flows": [
+        "filters#workbench"
+      ],
+      "retention": "memory",
+      "protected": "訂單、品項行與履約批次",
+      "journey": "店員從訂單明細加入批次，跨店選單，拆出例外，確認出貨後由門市報表回查原單。",
+      "exception": "讓其中一單缺貨，保留篩選外選項。只重試欠貨行，重送已成功批次不再扣庫存。",
+      "expected": "逐筆核對原 12 筆，T-001 均為南港、A6 方格本 1 本、120 元。明細與庫存異動可逐行回算。",
+      "observed": "有 80 筆訂單，履約頁 12 筆的品項全與同號明細不符。",
+      "legacyAssertions": [
+        [
+          "search",
+          7
+        ],
+        [
+          "retry",
+          8
+        ],
+        [
+          "empty",
+          4
+        ],
+        [
+          "theme",
+          4
+        ],
+        [
+          "cancel",
+          6
+        ],
+        [
+          "dispatch",
+          14
+        ]
+      ],
+      "screensHash": "eaff4db87b39eb3420871de289dfaa8a8632f7432a52771a7620f0d4b8eff79d",
+      "measurements": {
+        "390": [
+          80,
+          200,
+          414,
+          449
+        ],
+        "1440": [
+          77,
+          204,
+          424,
+          429
+        ]
+      }
+    },
+    {
+      "id": "team-setup",
+      "stage": "P3",
+      "family": "tools",
+      "entry": "examples/team-setup/index.html",
+      "version": "1.2.1",
+      "views": [
+        "home",
+        "members",
+        "permissions",
+        "activity"
+      ],
+      "flows": [
+        "team-setup#workbench"
+      ],
+      "retention": "memory",
+      "protected": "成員、角色與到職計畫",
+      "journey": "主管發模擬邀請，安排第一週，切換新人身分驗證可做事項，再試轉調與移交。",
+      "exception": "邀請過期先重發，循環依賴先拆開。職務變更需預覽收回的權限。",
+      "expected": "舊邀請失效，成員只建立一次。每個前置工作較早完成，離職後未結任務仍有負責人。",
+      "observed": "可邀請成員、預覽角色權限及安排入職順序。",
+      "legacyAssertions": [
+        [
+          "onboard",
+          20
+        ],
+        [
+          "members",
+          16
+        ]
+      ],
+      "screensHash": "cc85f7d5179f4d9e7f1838f0c4bd86513ebdf9f544e8920a2041dfd79761fc03",
+      "measurements": {
+        "390": [
+          72,
+          145,
+          14,
+          97
+        ],
+        "1440": [
+          88,
+          177,
+          16,
+          101
+        ]
+      }
+    },
+    {
+      "id": "ai",
+      "stage": "P7",
+      "family": "ai",
+      "entry": "library/flagships/ai/site/index.html",
+      "version": "1.0.0",
+      "views": [
+        "chat",
+        "threads",
+        "branches",
+        "catalog",
+        "library",
+        "downloads",
+        "running",
+        "resources",
+        "loading",
+        "requests"
+      ],
+      "flows": [
+        "ai-01",
+        "ai-02",
+        "ai-03",
+        "ai-04",
+        "ai-05"
+      ],
+      "retention": "session",
+      "protected": "模型版本、對話分支與請求",
+      "journey": "操作者比較載入成本，選模型對話，停止後重生一個分支，再按請求查看延遲及資源。",
+      "exception": "載入失敗時保留仍在服務的模型。切換對話後讓上一輪片段晚到，核對已停止狀態。",
+      "expected": "服務模型與所選目標分列。晚到片段不串到新分支，停止後資源只釋放一次。",
+      "observed": "模擬模型下載、顯存不足、串流停止與回答分支。",
+      "screensHash": "e9897fc8e29a022535ab8153697a0a6cf6d541b6032ea6de83889aae39f4eba1",
+      "measurements": {
+        "390": [
+          57,
+          175,
+          25,
+          46
+        ],
+        "1440": [
+          72,
+          227,
+          30,
+          56
+        ]
+      }
+    }
+  ],
+  "runs": {
+    "original": 208,
+    "workbench": 162,
+    "workspace": 50,
+    "orderLinesPerDevice": 12,
+    "itemMismatches": 12,
+    "qtyMismatches": 11
+  },
+  "profile": {
+    "version": "1.95.0",
+    "host": [
+      "win32",
+      "x64",
+      "Intel(R) Xeon(R) CPU E5-2697 v4 @ 2.30GHz",
+      "156.0.8078.4"
+    ],
+    "samples": 5,
+    "runtimeBytes": 561083
+  }
+}

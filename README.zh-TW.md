@@ -684,7 +684,7 @@ npm run test:bundle -- dist/DesignWeave-cases-1.7.1.zip
 | 五個旗艦案例 | [互動總覽](docs/planning/flagships/index.html) · [25 條工作流程](docs/planning/flagships/products.html) · [Skill 如何運用案例](docs/planning/flagships/architecture.html) · [G0 至 G9 與成效驗收](docs/planning/flagships/roadmap.html) |
 | 旗艦案例研究 | [12 個產品儲存庫](docs/research/15-flagship-products.md) · [5 個工具與方法、本機基準](docs/research/16-flagship-skills.md) |
 
-**離線閱讀**　保留完整目錄，以瀏覽器開啟 `docs/planning/index.html`。十一組規劃各四頁，使用本機樣式，不需要伺服器或安裝套件。既有網站重構、設計品質檢查、全自動重構、旗艦案例、全自動 Spec 與真實產品案例頁的切換只改變示意。86 站升級尚在規劃階段。開啟[案例總覽](index.html?view=site)可以一起瀏覽 86 個網站，每站只有一筆，操作流程就在各站內。實際量測、評分和修正請使用[設計品質檢查](#設計品質檢查)。若要操作獨立網站副本，請[試跑監控台範例](#既有網站重構)。若 GitHub 顯示 HTML 原始碼，請下載完整儲存庫後在本機開啟。研究頁是 Markdown，可在 GitHub 或支援 Markdown 的編輯器閱讀。
+**離線閱讀**　保留完整目錄，以瀏覽器開啟 `docs/planning/index.html`。十一組規劃各四頁，使用本機樣式，不需要伺服器或安裝套件。既有網站重構、設計品質檢查、全自動重構、旗艦案例、全自動 Spec 與真實產品案例頁的切換只改變示意。[86 站升級基準](benchmarks/products/README.md)已封存。開啟[案例總覽](index.html?view=site)可以一起瀏覽 86 個網站，每站只有一筆，操作流程就在各站內。實際量測、評分和修正請使用[設計品質檢查](#設計品質檢查)。若要操作獨立網站副本，請[試跑監控台範例](#既有網站重構)。若 GitHub 顯示 HTML 原始碼，請下載完整儲存庫後在本機開啟。研究頁是 Markdown，可在 GitHub 或支援 Markdown 的編輯器閱讀。
 
 **配色狀態**　[瀏覽器報告](benchmarks/results/site-colors.json)涵蓋 81 站、382 頁及 391 個操作狀態，逐一測試 120 套配色、兩種明暗模式及兩種尺寸。370,800 格通過，另有 240 格受限於 Filters 原生深色狀態，不能強制切到亮色。配色搜尋開發組 60／60、保留組 59／60。
 

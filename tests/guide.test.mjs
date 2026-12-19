@@ -292,7 +292,7 @@ const pilots=['filters','cutline','counter','roastery','lenslab','daypost']
 async function checkProductPlan(browser,page,name,assignments){
   assert.equal(await page.locator('script').count(),0)
   assert.equal(await page.locator('aside nav [aria-current=page]').getAttribute('href'),name.split('/')[1]+'.html')
-  assert.match(await page.locator('.status b').innerText(),/規劃中/)
+  assert.match(await page.locator('.status b').innerText(),/^P0–P9 · P[0-9] .+/)
   const ids=await page.locator('[id]').evaluateAll(nodes=>nodes.map(n=>n.id))
   assert.equal(new Set(ids).size,ids.length)
   if(name==='product-cases/index'){

@@ -72,6 +72,8 @@
 
 ## 整合網站
 
+- 產品案例沿用網站 ID。保留 `benchmarks/products/baseline.json` 的 1.95.0 實測與逐站目標，以 `node --test tests/products-baseline.test.mjs` 核對。後續截圖、計時與旅程測試分開產生，不得覆寫先前證據。
+
 - `docs/planning/product-cases/` 按站 ID 將逐站要求對應到 P2–P7 各一個批次。修改清單後跑 `node --test tests/guide.test.mjs`，核對現行網站、站內任務、具名流程與雙向連結。規劃測試不計為網站通過。現況依據單獨維護在 `docs/research/24-product-case-audit.md`。
 - 檢查站內任務時，先在網站選取或修改一筆資料，再循導覽進入任務。比對同一筆資料的識別碼、品項、數量、單位與狀態。若場景刻意切換到另一組示範資料，檢查入口是否說明切換。單頁重播和跨頁比對分開記錄。
 - `library/extended/workflows.json` 和 `tools/looks.py` 提供網站資料。共用導覽來源為 `library/extended/navigation.js`。修改 `examples/extended/` 下的站內元件後用 `python -B -X utf8 tools/extended.py --catalog` 重建 `examples/site.js`。舊網址僅轉址，勿增加平行入口或第二份網站。
