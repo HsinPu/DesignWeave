@@ -72,6 +72,7 @@
 
 ## 整合網站
 
+- 檢查站內任務時，先在網站選取或修改一筆資料，再循導覽進入任務。比對同一筆資料的識別碼、品項、數量、單位與狀態。若場景刻意切換到另一組示範資料，檢查入口是否說明切換。單頁重播和跨頁比對分開記錄。
 - `library/extended/workflows.json` 和 `tools/looks.py` 提供網站資料。共用導覽來源為 `library/extended/navigation.js`。修改 `examples/extended/` 下的站內元件後用 `python -B -X utf8 tools/extended.py --catalog` 重建 `examples/site.js`。舊網址僅轉址，勿增加平行入口或第二份網站。
 - 每個案例的真實按鈕、例外、復原、結果與下載檢查放在 benchmarks/extended/scenarios.json。先跑 `npm run test:extended`，再以 `npm run capture:extended -- NEW-FOLDER [id ...]` 拍攝至新目錄。逐張核對兩種寬度後，執行 `python tools/extended.py --review NEW-FOLDER`，對照變更及摘要，加上 `--approve SHA256` 核准，平時只跑 `npm run check:extended`。
 - G9 後新的版本、封存來源和安裝包摘要另放 benchmarks/extended/runtime.json。整合網站入口後的五站重播結果使用 benchmarks/flagships/gallery-matrix.json。保留 G9 原檔與全部歷史校驗。後續版本不能用先前的獨立試用宣稱效果。
