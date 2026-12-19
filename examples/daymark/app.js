@@ -95,7 +95,7 @@
         const lanes = [...group.rooms].sort()
         for (const item of group.items) {
           const draft = different(item,live.find(b=>b.id===item.id))
-          const event = control('', 'event r'+item.room+(draft?' draft':'')+(item.length===1?' short':''),()=>open(item))
+          const event = control('', 'event r'+item.room+(draft?' draft':'')+(item.length===1?' short':''),()=>item.recurring ? location.hash='workbench' : open(item))
           const cols = lanes.length
           const s = event.style
           s.setProperty('--at', item.time-9)
@@ -193,6 +193,18 @@
     $('edition').textContent = '2026 年 12 月　·　第 '+version+' 版　·　共 '+live.length+' 筆預約'
     $('bookings').replaceChildren(...live.slice().sort((a,b)=>a.date-b.date || a.time-b.time)
       .map(b=>el('article',describe(b),'r'+b.room)))
+  }
+  // The calendar shows two weeks. Series use the same reservations in that interval.
+  $('bookings').calendar = {
+    busy: (date,room,time) => [...bookings,...live].some(b=>!b.recurring&&b.date===date&&b.room===room&&b.time<=time&&b.time+b.length>time),
+    publish(items) {
+      const rows = items.filter(b=>dates.includes(b.date)).map(b=>({...b,recurring:true,length:1}))
+      bookings = bookings.filter(b=>!b.recurring).concat(rows)
+      live = live.filter(b=>!b.recurring).concat(rows)
+      version++
+      draw()
+      published()
+    }
   }
   prepare(null)
   document.addEventListener('siteview',({detail})=>{

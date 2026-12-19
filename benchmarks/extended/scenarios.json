@@ -24,7 +24,7 @@
   "shiftbook": {"try":["cover=1"],"error":"時間重疊","check":["蘇青 → 楊禾","32 / 40 小時"],"adjust":["?notify"],"final":"無"},
   "remit": {"try":["#fee=0"],"error":"未平衡","check":["NT$ 970","NT$ 980","NT$ 10"],"adjust":["account=1"],"final":"專案帳"},
   "stockroom": {"try":["#units=20"],"error":"跌破","check":["14 件","調出後9","調入後22"],"adjust":["service=1"],"final":"專車"},
-  "daymark": {"try":["!slot:1:12"],"error":"時段衝突","check":["11:00–12:00","16:00–17:00","1 場"],"adjust":["#title=小組攝影"],"final":"小組攝影","ext":"ics","file":["DTSTART:20261221T030000Z","DTSTART:20270104T080000Z","SUMMARY:小組攝影","END:VCALENDAR"]},
+  "daymark": {"try":["!slot:1:12"],"error":"時段衝突","check":["13:00–14:00","16:00–17:00","1 場"],"adjust":["#title=小組攝影"],"final":"小組攝影","ext":"ics","file":["DTSTART:20261221T050000Z","DTSTART:20270104T080000Z","SUMMARY:小組攝影","END:VCALENDAR"]},
   "gatehouse": {"try":["!grant:2:3"],"error":"不能新增發布","check":["媒體庫","檢視 → 編輯"],"adjust":["#reason=調整專題圖片"],"final":"調整專題圖片"},
   "pulsegrid": {"try":["#start=19"],"error":"流量尖峰","check":["16:00–18:00","2 筆"],"adjust":["channel=1"],"final":"系統公告"},
   "strataworks": {"try":["!area:1"],"error":"封閉","check":["市集廣場 → 二樓展廳","石岸文化中心"],"adjust":["slot=1"],"final":"14:00"},

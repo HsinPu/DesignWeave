@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-19",
   "evidence": {
     "checks": [
       {
@@ -24,7 +24,7 @@
       "start/1440x900.png": "c66bc769e243dba06e43a8420cbfdeaf66780a33f1630667f37aa7f2e616c3e9",
       "start/390x844.png": "4efaa3626347c16189fdd8fd8b8b796504c8384716e3390b8cbdcbb959ce03d3",
       "time-clash/1440x900.png": "1019c651b0bddf33d298f8ef38fe18b3a4f919622b3104c0c9858ce98b783196",
-      "time-clash/390x844.png": "da7df998af3adb74c43e72f06e50fa44f8faa700ac7dab2dd974ad471a151b73"
+      "time-clash/390x844.png": "a840403ad1da06c699b46b2aac1feb120c2d05117c732bee523fc4368f77b102"
     },
     "sizes": [
       [
@@ -44,8 +44,8 @@
         1024
       ]
     ],
-    "source": "331250f89d1ec71cadb476e7f5f4701feae6586367103bfb406de6bcb56b9959",
-    "version": "1.0.0"
+    "source": "db6af031188b6b3052aebd0870dce692e2f0691c99ef8026377ac2e008308658",
+    "version": "1.1.0"
   },
-  "reviewer": "Codex - local Chromium desktop and mobile review"
+  "reviewer": "Codex"
 }

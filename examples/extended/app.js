@@ -258,7 +258,7 @@
       const base=site.id+'-'+String(current+1).padStart(2,'0')
       const file=p.file?.(data) || {
         ext:'json',type:'application/json',
-        body:JSON.stringify({demo:true,site:id,task:site.task,record:current+1,items:p.summary(data),...p.export?.(data)},null,2)+'\n'
+        body:JSON.stringify({...p.export?.(data),demo:true,site:id,task:site.task,record:current+1,items:p.summary(data)},null,2)+'\n'
       }
       const link=document.createElement('a')
       link.download=base+'.'+file.ext

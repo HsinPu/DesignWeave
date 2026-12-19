@@ -59,6 +59,7 @@
   }
   const responders=['南區值班組','資料庫小組','基礎設施組']
   registry.beacon={
+    sample,nodes,
     icon:'pulse',dark:true,kicker:'NORTH LAB  /  OPERATIONS',
     steps:['主機比較','交班內容','交班紀錄'],cta:'整理交班單',commit:'確認交班',
     initial:{node:0,filter:0,scale:0,fresh:false,team:0,note:'請比對下一個觀測時段，確認負載是否回落。'},
@@ -125,6 +126,7 @@
   }
   const times=['當班離峰 23:00','次日清晨 04:00','下一次維護窗口']
   registry.hostline={
+    pool,gb,
     icon:'server',kicker:'HOSTLINE   /   CAPACITY LAB',steps:['試算表','移轉計畫','計畫紀錄'],
     cta:'核對容量',initial:{from:2,to:0,amount:12,at:0},commit:'保存計畫',
     draw(s){
@@ -159,6 +161,7 @@
   }).join('')}</div>`
   const techs=['維運一組','協力機房組']
   registry.rackbay={
+    equipment,units,load,free,
     icon:'server',kicker:'RACK   /   A03     •     16U',steps:['機位配置','施工工單','上架紀錄'],
     cta:'核對機位',commit:'建立工單',initial:{model:1,start:7,tech:0},
     draw(s){
@@ -209,6 +212,7 @@
     }).join('')}
     ${cities.map(([name,code,x,y],i)=>`<g transform="translate(${x} ${y})"><circle r="12" fill="var(--panel)" stroke="var(--accent)" stroke-width="4"/><circle r="4" fill="var(--accent)"/><text y="${i===2?-20:34}" text-anchor="middle" style="font-size:17px;font-weight:650;paint-order:stroke;stroke:var(--panel);stroke-width:5px">${name} · ${code}</text></g>`).join('')}`)
   registry.meshview={
+    hops,routeName,cities,paths,links,
     icon:'layers',kicker:'MESHVIEW  /  APAC CORE',steps:['連線地圖','繞路確認','路由紀錄'],cta:'檢查路由',
     initial:{route:1,demand:420,minutes:1},commit:'儲存演練',
     draw(s){
@@ -241,6 +245,7 @@
       <div class="terminal">£ ${models[s.model][0].split(' ')[0].toLowerCase()} --batch ${s.batch} --node gpu-${cards[s.gpu][0]}<br>
       &gt; ${available(s)===null?'OFFLINE':available(s)<required(s)?'SHORT BY '+(required(s)-available(s))+' GB':'FIT  /  '+(available(s)-required(s))+' GB FREE'}</div></div>`
   registry.greenbar={
+    cards,models,required,available,
     icon:'server',dark:true,kicker:'GB::LOCAL  /  CUDA POOL    [ 08 ]',steps:['工作配置','派工檢查','佇列紀錄'],
     cta:'檢查資源',commit:'加入示範佇列',initial:{gpu:4,model:0,batch:4,priority:0},
     draw(s){

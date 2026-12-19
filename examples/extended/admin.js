@@ -22,7 +22,7 @@
     initial:{proof:0,exhibit:3200,launch:1640,office:0},cta:'檢查分攤',commit:'保存傳票',
     draw(s){
       return `<div class="claims-board">
-        <section class="stack"><h2>待分攤 · 3</h2>${proofs.map(([name,author,org],i)=>
+        <section class="stack"><h2>可核對 · 3</h2>${proofs.map(([name,author,org],i)=>
           choice('proof',i,s.proof,`<small>ER-24${pad(i+1)}　/　${org}</small><b>${name}</b><span>${author}</span>`,'claim')).join('')}</section>
         ${slip(s)}
         ${panel('分攤至計畫',num(s,'exhibit','展覽計畫 · 可用 4,000',0,8000,'元')+num(s,'launch','新作發表 · 可用 3,000',0,8000,'元')+
@@ -46,7 +46,7 @@
 
   const stops=[['春草書局',6,135,100],['大橋商場',12,324,71],['星河餐館',7,500,106],
     ['中央劇場',5,472,261],['河西工房',9,212,315],['百貨北門',4,96,230]]
-  const vans=[['甲車',18],['乙車',28],['丙車',36]]
+  const vans=[['甲車',20],['乙車',20]]
   const boxes=s=>sum(s.list.map(i=>stops[i][1]))
   function distance(s){
     let x=295,y=210,total=0
@@ -122,6 +122,7 @@
         action('shift:'+i+':'+d,shifts[n],'shift-'+n+(s.day===d && s.cover===i?' proposed':''),`aria-label="${name} 週${days[d]} ${shifts[n]}班" aria-pressed="${i===s.person&&s.day===d}" ${n==='0'?'disabled':''}`)
     }).join('')).join('')}</div>`
   registry.shiftbook={
+    rota,
     dark:true,icon:'calendar',kicker:'WEEK 51　/　12.14 — 12.20',steps:['選取班次','人力核對','換班紀錄'],cta:'核對代班',commit:'登記換班',
     initial:{person:0,day:0,cover:5,notify:true},
     draw(s){
@@ -155,15 +156,15 @@
   const matching=s=>invoices.flatMap(([name],i)=>name===bank[s.pay][0]?[i]:[])
   const recon=s=>facts(['銀行入帳',money(bank[s.pay][1])],['應收合計',money(gross(s))],
     ['扣除匯費後',money(gross(s)-s.fee)],['差額',money(difference(s)),'',difference(s)?'bad':'ok'])
-  const payLine=(v,i,prefix)=>`<span><b>${v[0]}</b><small class="mono">${prefix}-12${pad(i+1)}</small></span><strong>${money(v[1])}</strong>`
+  const payLine=(v,i,prefix)=>`<span><b>${v[0]}</b><small class="mono">${prefix}-${230+i}</small></span><strong>${money(v[1])}</strong>`
   registry.remit={
     icon:'layers',kicker:'REMIT　/　營業戶 021　・　TWD',steps:['銀行流水','沖銷預覽','對帳紀錄'],cta:'核對分錄',commit:'完成沖銷',
     initial:{pay:4,picked:[5],fee:10,account:0},
     draw(s){
       return live(recon(s),'sheet totals')+split(
-        panel('銀行流水',bank.map((v,i)=>choice('pay',i,s.pay,payLine(v,i,'BK'),'payline')).join('')+
+        panel('銀行流水',bank.map((v,i)=>choice('pay',i,s.pay,payLine(v,i,'PAY'),'payline')).join('')+
           num(s,'fee','從應收款扣除的匯費',0,50,'元'),'<small>本期 5 筆</small>'),
-        panel('應收憑單',invoices.map((v,i)=>action('invoice:'+i,payLine(v,i,'AR')+
+        panel('應收憑單',invoices.map((v,i)=>action('invoice:'+i,payLine(v,i,'INV')+
           icon(s.picked.includes(i)?'check':'plus'),'payline',`aria-pressed="${s.picked.includes(i)}"`)).join(''),
           action('match','選取同名憑單')),'equal')
     },
@@ -200,6 +201,7 @@
       ${meter((n+d)/(start+dest)*100,n+d<m?'warn':'ok')}<small>安全水位 ${m} 件</small></div>`).join(icon('next'))}</div>`
   }
   registry.stockroom={
+    goods,stock,
     icon:'layers',kicker:'STOCKROOM / 山集　・　2 個倉點',steps:['調撥商品','庫存核對','調撥台帳'],cta:'核對庫存',commit:'保存調撥單',
     initial:{product:0,from:1,units:4,service:0},
     draw(s){
@@ -236,12 +238,14 @@
   const dates=['20261214','20261221','20261228','20270104']
   const dateLabel=i=>dates[i].slice(4,6)+'/'+dates[i].slice(-2)
   const blocked=[[9,12,14,10],[12,11,15,9],[16,14,9,13]]
-  const booked=(s,i,h)=>h>=blocked[s.room][i]&&h<blocked[s.room][i]+2
+  const booked=(s,i,h)=>i<2?document.getElementById('bookings').calendar.busy([14,21][i],s.room,h):
+    s.hold?.room===s.room&&s.hold.index===i&&s.hold.hour===h||h>=blocked[s.room][i]&&h<blocked[s.room][i]+2
   const when=(s,i)=>s.special[i]??s.hour
   const clash=(s,i)=>booked(s,i,when(s,i))
   const hoursList=[9,10,11,12,13,14,15,16,17]
   const bookings=s=>line(dates.map((_,i)=>[dateLabel(i)+'　'+rooms[s.room],pad(when(s,i))+':00–'+pad(when(s,i)+1)+':00']))
   registry.daymark={
+    when,dates,rooms,
     icon:'calendar',kicker:'DAYMARK   /   冬季拍攝企劃',steps:['每週時段','檢查例外','系列紀錄'],cta:'檢查衝突',commit:'產生日曆',format:'行事曆',
     initial:{hour:16,room:0,special:{},title:'冬季商品拍攝'},
     draw(s){
@@ -275,7 +279,7 @@
       const title=s.title.replace(/[\\,;]/g,m=>'\\'+m)
       const events=dates.flatMap((d,i)=>{
         const h=when(s,i)
-        return ['BEGIN:VEVENT','UID:daymark-'+d+'-'+s.room+'-'+h+'@example.test','DTSTAMP:20261201T000000Z',
+        return ['BEGIN:VEVENT','UID:daymark-'+d+'@example.test','SEQUENCE:'+(s.revs?.[i]||0),'DTSTAMP:20261201T000000Z',
           'DTSTART:'+d+'T'+pad(h-8)+'0000Z','DTEND:'+d+'T'+pad(h-7)+'0000Z',
           'SUMMARY:'+title,'LOCATION:'+rooms[s.room],'END:VEVENT']
       })
@@ -292,6 +296,7 @@
   })
   const regular=(s,i)=>people[s.user][2][i]
   registry.gatehouse={
+    people,resources,permissions,
     icon:'shield',kicker:'GATEHOUSE　/　編輯部　・　TEAM 04',steps:['權限提案','差異核對','授權紀錄'],
     initial:{user:2,levels:[2,2,1,1],hours:4,reason:'臨時協作上傳'},cta:'檢查權限',commit:'產生授權紀錄',
     draw(s){
@@ -312,6 +317,7 @@
       if(diffs(s).length!==1||s.levels.some((v,i)=>v===3&&v>regular(s,i))){
         const levels=[...people[s.user][2]]
         const i=levels.findIndex(v=>v<2)
+        if(i<0)return ['此角色無可新增的權限。','選擇另一位成員']
         levels[i]++
         return ['臨時權限範圍須為單一資源，且不能新增發布。','限縮至'+resources[i]+permissions[levels[i]],{levels}]
       }
@@ -326,7 +332,7 @@
   const services=[['API Gateway',['Checkout','Events']],['Media CDN',['Events']],['Checkout',[]],['Events',[]]]
   const events=[[0,9,'延遲偏高'],[0,12,'閘道逾時'],[1,14,'分發延遲'],[0,15,'流量突增'],[2,16,'檢查失敗'],[3,17,'佇列積壓'],[2,20,'結帳延遲']]
   const impact=s=>[services[s.service][0],...services[s.service][1]]
-  const delayed=s=>events.filter(([idx,h])=>impact(s).includes(services[idx][0])&&h>=s.start&&h<s.start+s.span)
+  const delayed=s=>events.filter(([idx,h])=>(idx===s.service||s.related!==false&&impact(s).includes(services[idx][0]))&&h>=s.start&&h<s.start+s.span)
   function usage(s){
     const values=[16,13,20,8,9,12,21,35,58,60,65,70,96,88,55,57,53,71,81,92,98,86,60,33]
     return svg(740,252,'每小時負載，選擇 '+s.start+' 至 '+(s.start+s.span)+' 時',
@@ -338,6 +344,7 @@
   const busy=h=>[12,13,18,19,20,21].includes(h)
   const timeBox=s=>pad(s.start)+':00–'+pad(s.start+s.span)+':00'
   registry.pulsegrid={
+    services,events,impact,delayed,
     icon:'pulse',dark:true,kicker:'PULSEGRID   /   MAINTENANCE',steps:['時段試算','公告預覽','維護紀錄'],cta:'核對影響',commit:'保存公告',
     initial:{service:0,start:15,span:2,channel:0},
     draw(s){

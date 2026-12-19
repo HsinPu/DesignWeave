@@ -152,6 +152,7 @@
   }
   $('person').append(...people.map((name,i)=>new Option(name,i)))
   $('person').value = 1
+  $('person').rolesForPreview = index=>({name:people[index],role:roles[assigned[index]],levels:levels[assigned[index]].slice()})
   $('person').onchange = preview
   $('type').onchange = history
   document.addEventListener('siteview',({detail})=>{

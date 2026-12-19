@@ -17,8 +17,9 @@
   const sticky=(s,i)=>`<article class="sticky tone-${i%4}"><div class="row"><b>${notes[i][1]}　·　${pad(i+1)}</b>
     ${action('undo:'+i,'−','',`aria-label="移除便條 ${i+1} 一點" ${votes(s,i)?'':'disabled'}`)}<strong>${votes(s,i)}</strong>
     ${action('vote:'+i,'＋','',`aria-label="投給便條 ${i+1} 一點"`)}</div>
-    <p>${notes[i][0]}</p>${select(s,'col'+i,'主題',topics)}</article>`
+    <p>${esc(notes[i][0])}</p>${select(s,'col'+i,'主題',topics)}</article>`
   registry.noteboard={
+    notes,topics,
     custom:true,icon:'grid',kicker:'STICKY　/　深夜圖書館',steps:['分組投票','結論','討論紀錄'],cta:'收票',commit:'保存討論決議',
     initial:{ballot:[3,3,8,1],owner:0,...Object.fromEntries(notes.map((_,i)=>['col'+i,Math.floor(i/3)]))},
     draw(s){
@@ -54,6 +55,7 @@
   const article=s=>edits.map((_,i)=>chosenText(s,i))
   const manuscript=s=>`<article class="manuscript stack"><h2>${esc(chosenText(s,0))}</h2>${article(s).slice(1).map(p=>`<p>${esc(p)}</p>`).join('')}</article>`
   registry.diffdesk={
+    article,
     dark:true,icon:'layers',kicker:'DIFFDESK　/　河畔市場　V.04',steps:['比對','整合稿','版本紀錄'],cta:'看整合稿',commit:'另存整合稿',format:'TXT',
     initial:{row:1,by:'編輯小組',...Object.fromEntries(edits.flatMap((_,i)=>[['take'+i,i===0?0:1],['merged'+i,'']]))},
     draw(s){
@@ -90,13 +92,14 @@
     <small>週${name}</small></div>`).join('')}</div>`
   const weekTotal=s=>sum(weekdays.map((_,d)=>daySum(s,d)))
   registry.habitbox={
+    habits,daySum,weekTotal,
     icon:'calendar',kicker:'MELLOW　/　生活手帳',steps:['安排一週','核對日程','習慣清單'],cta:'排好一週',commit:'保存習慣表',
     initial:{budget:45,plans:[[0,1,2,3,4,5,6],[0,2,4],[1,3,5],[0,2,4],[1,3,6]],focus:2},
     draw(s){
       return split(`<div class="habit-week"><div class="week-row"><span>每次時間</span>${weekdays.map(v=>`<b>${v}</b>`).join('')}</div>
-        ${habits.map(([h,n],i)=>`<div class="week-row"><div><b>${h}</b><small>${n} 分鐘</small></div>${weekdays.map((v,d)=>{
+        ${habits.map(([h,n],i)=>`<div class="week-row"><div><b>${esc(h)}</b><small>${n} 分鐘</small></div>${weekdays.map((v,d)=>{
           const on=s.plans[i].includes(d)
-          return action('mark:'+i+':'+d,on?'✓':'＋','ink-'+i,`aria-pressed="${on}" aria-label="週${v} ${h}"`)
+          return action('mark:'+i+':'+d,on?'✓':'＋','ink-'+i,`aria-pressed="${on}" aria-label="週${v} ${esc(h)}"`)
         }).join('')}</div>`).join('')}
         <div class="week-row"><b>合計</b>${weekdays.map((_,d)=>`<strong class="${daySum(s,d)>s.budget?'bad':''}">${daySum(s,d)}</strong>`).join('')}</div></div>`,
         panel('每天預留的時間',seg(s,'budget',[30,45,60,75].map(n=>[n,n+' 分']),'每日上限')+habitBars(s)+
@@ -176,6 +179,7 @@
     return [places[i][0],clock(start)+' – '+clock(start+places[i][3])]
   }))
   registry.cartograph={
+    legs,closedIndex,
     icon:'pin',kicker:'PATHWAYS　/　河灣區',steps:['編排行程','路線卡','步行紀錄'],cta:'檢查路線',commit:'保存路線卡',
     initial:{route:[0,1,3],closed:0,detour:false,begin:540},
     draw(s){
@@ -223,6 +227,7 @@
       <span>${important?'★ ':''}${subject}</span>${hit?pill(important?'誤選重要信':labels[s.label],important?'bad':''):pill(matches(s,i)?'已排除':'略過')}</div>`
   }).join('')}</div>`
   registry.inbox={
+    hits,letters,labels,
     icon:'mail',kicker:'LETTERLY　/　收件匣　07',steps:['規則條件','試跑摘要','沙盒紀錄'],cta:'核對命中',commit:'保存試跑',
     initial:{by:1,pattern:'展場',protect:true,label:0,name:'展覽籌備'},
     draw(s){
@@ -251,8 +256,9 @@
   const duplicates=s=>targets(s).filter(([,name])=>occupied(s).includes(name.toLowerCase()))
   const namingTable=s=>line(targets(s))
   const filenameSequence=s=>`<div class="names-result">${targets(s).map(([old,next])=>
-    `<div><span>${old}</span>${icon('next')}<strong class="${occupied(s).includes(next.toLowerCase())?'bad':''}">${esc(next)}</strong></div>`).join('')||'<p>請勾選至少一個檔案</p>'}</div>`
+    `<div><span>${esc(old)}</span>${icon('next')}<strong class="${occupied(s).includes(next.toLowerCase())?'bad':''}">${esc(next)}</strong></div>`).join('')||'<p>請勾選至少一個檔案</p>'}</div>`
   registry['file-desk']={
+    files,targets,
     dark:true,icon:'file',kicker:'分格　／　素材庫　/　批次作業',steps:['命名規則','對照表','預覽紀錄'],cta:'核對名稱',commit:'保存對照表',
     initial:{file0:false,file1:false,file2:false,file3:true,file4:true,file5:true,prefix:'海岸',start:1,sep:0,label:'網站用圖'},
     draw(s){
@@ -291,6 +297,7 @@
     <h3>${sources[i][2]}</h3><p>${esc(excerpt(s,i))}</p>
     ${s['ref'+i]?`<small>[${pad(i+1)}] ${sources[i][0]}　「${sources[i][1]}」</small>`:pill('缺少引文','bad')}</div>`).join('')||'<p>從筆記本挑選一段材料。</p>'}</article>`
   registry.assistant={
+    sources,citations,
     icon:'file',kicker:'流光筆記　/　活動筆記',steps:['整理來源','逐段對照','帶引文摘要'],cta:'檢查引文',commit:'保存帶引文摘要',
     initial:{row:0,title:'河岸導覽準備',confirmed:false,
       ...Object.fromEntries(sources.flatMap((a,i)=>[['use'+i,i<2],['ref'+i,true],['note'+i,a[3]]]))},
@@ -347,6 +354,7 @@
       (cycle===-1?'':pill('循環 · '+onboarding(s)[cycle],'bad'))
   }
   registry['team-setup']={
+    recruits,ordered,onboarding,
     custom:true,icon:'layers',kicker:'輕舟　/　新手第一週',steps:['設定範本','到職清單','範本紀錄'],cta:'生成清單',commit:'保存範本',
     initial:{person:0,batch:2,mentor:0,...Object.fromEntries(baseDeps.map((v,i)=>['dep'+i,v]))},
     draw(s){

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-19",
   "evidence": {
     "checks": [
       {
@@ -44,8 +44,8 @@
         1024
       ]
     ],
-    "source": "5b7bd0a53608d4497fc0982111fc8cff05e844554ddf039dd260c7b99d96691c",
-    "version": "1.0.0"
+    "source": "ef016f1058abb3ade5239ff329b10afb510479dd6b69a003d22bc654e19e5c13",
+    "version": "1.1.0"
   },
-  "reviewer": "Codex - local Chromium desktop and mobile review"
+  "reviewer": "Codex"
 }

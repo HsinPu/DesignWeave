@@ -212,6 +212,7 @@
     }))
     if (!records.length) $('records').append(node('p','尚無處理紀錄。','note'))
   }
+  $('records').samples = () => ({names:names.slice(),series:series.map(s=>s.slice()),active:{...active},service:selected,point})
   document.addEventListener('siteview',({detail})=>{
     list()
     if (detail==='home') metrics()

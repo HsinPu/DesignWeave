@@ -58,7 +58,37 @@ function configureProduct(p,ctx){
   const msg=(title,desc)=>`<h3>${esc(title)}</h3><p>${esc(desc)}</p>`
   const base={...p}
   const {draft,records,open,readRecord}=ctx
+  const links=(list,label,empty='尚無已確認的紀錄')=>list.length?
+    '<div class="actions">'+list.map((r,i)=>button('record:'+i,label(r,i))).join('')+'</div>':'<p>'+esc(empty)+'</p>'
+  const views=[]
+  function place(route,key,draw,events={},config={}){
+    let view
+    const refresh=()=>view?.refresh()
+    views.push({
+      route:'#'+route,refresh,
+      attach(){
+        view=port(config.where||page(route),key,draw,{record:i=>readRecord(+i),...events},config)
+      }
+    })
+    return refresh
+  }
+  const graph=(series,label,unit='',cap=0)=>{
+    const max=Math.max(cap,1,...series.filter(v=>v!=null))
+    const dx=308/Math.max(1,series.length-1),y=v=>round(98-v*80/max)
+    return svg(340,122,label+' '+series.map(v=>v==null?'缺樣':v+unit).join('、'),
+      `<g stroke="currentColor" opacity=".24"><path d="M16 18H324M16 58H324M16 98H324"/></g>
+      <g stroke="currentColor" stroke-width="2" fill="none">${series.map((v,i)=>{
+        const x=round(16+i*dx)
+        if(v==null)return `<path d="M${x-3} 105l6 6m-6 0l6 -6"/>`
+        return (series[i-1]!=null?`<path d="M${round(x-dx)} ${y(series[i-1])}L${x} ${y(v)}"/>`:'')+`<circle cx="${x}" cy="${y(v)}" r="2" fill="currentColor"/>`
+      }).join('')}</g>`)
+  }
   switch(site.id){
     /* product modules */
+  }
+  if(views.length){
+    const {ready,visit}=p
+    p.ready=function(s){ready?.call(this,s);for(const v of views)v.attach()}
+    p.visit=function(s,key){visit?.call(this,s,key);for(const v of views)if(v.route===key)v.refresh()}
   }
 }
