@@ -2612,6 +2612,1163 @@ Object.assign(p,{
   export:r=>({schedule:r.steps}),reset(){assigned.clear();handoff.length=0}
 })
     })(); break
+    case "cove": (() => {
+// The return destination and this device's trust have independent lifetimes.
+const stays=[
+  ['海灣別館','雙人海景房　／　6 月 18 至 20 日','抵達日 15:00 開放入住，在露台享用迎賓冰茶。隔天 08:30 於南側石階集合，步行前往港邊市集。','C18','馬公港','步行 8 分鐘'],
+  ['西嶼小屋','庭院套房　／　8 月 6 至 8 日','入住前將行李放在榕樹旁的行李房。隔天 06:20 在廊下等候潮間帶嚮導。','W06','外垵站','接駁車 12 分鐘']
+]
+const known=new Map([['M3','舊手機 · 台中'],['K6','家用電腦 · 台北']])
+let target=0,shared=false,blocked=false,log=[]
+function lock(){
+  active=shared=false;ctx.clearAccess()
+  $('#private').hidden=true;$('#locked').hidden=false
+  draft().days=0
+}
+const login=i=>{target=+i;open({days:0,rejected:blocked,validated:false})}
+function trip(){
+  if(!active)return ''
+  const [hotel,room,body,id,pier,travel]=stays[target]
+  $('#private h2').textContent=hotel+'　·　兩晚'
+  const copy=$('#private').querySelectorAll('p')
+  copy[0].textContent=room;copy[1].textContent=body
+  return `<div class="stack">${fields([['訂房代號',id],['抵達',pier],['交通',travel]])}
+    ${button('trip:'+(1-target),'查看另一趟 · '+stays[1-target][3])}
+    <article>${msg('信任裝置',shared?'共用平板 · 離開此頁即鎖定':'私人裝置 · 撤銷後下次需重新驗證')}
+    ${[...known].map(([k,v])=>`<div class="head">${v} · ${k}${button('revoke:'+k,'撤銷 '+k)}</div>`).join('')||'目前沒有已信任的裝置。'}
+    <output>${log.slice(-3).reverse().join(' ／ ')||'沒有新活動'}</output></article></div>`
+}
+place('stay','journey',trip,{
+  trip(i){target=+i},
+  revoke(k){if(known.delete(k))log.push(k+' 已撤銷信任')}
+},{where:'#out',before:true,label:'行程與已信任的裝置'})
+place('stay','unlock',()=>active?'':button('login','重新驗證訂房 '+stays[target][3]),{login:()=>login(target)},{where:'#locked',after:true})
+place('home','destination',()=>`<h3>從訂房通知回來</h3><div class="row">${stays.map((r,i)=>button('login:'+i,'驗證 '+r[3])).join('')}</div>`,{login},{where:'#sign',after:true,label:'驗證裝置並返回行程'})
+Object.assign(p,{
+  ready(){
+    $('#sign').addEventListener('submit',()=>{if(active)shared=false})
+    $('#activate').addEventListener('click',()=>{known.clear();lock();log.push('已重設密碼並清除信任')})
+  },
+  enter(s){s.rejected=blocked;if(shared&&location.hash.startsWith('#workbench'))lock()},
+  visit(s,key){if(shared&&key!=='#stay')lock()},
+  click(s,key){if(key==='deny')blocked=true;return base.click(s,key)},
+  issue(s){
+    const fail=base.issue(s)
+    if(fail)fail[2]=v=>{blocked=true;Object.assign(v,{device:0,days:0,rejected:true})}
+    return fail
+  },
+  summary:s=>[...base.summary(s),['返回訂房',stays[s.target??target][3]]],
+  save(r,s){
+    r.target=target;blocked=s.rejected;active=true;shared=!s.device
+    if(s.device===1&&s.days)known.set('A7','個人筆電 · 台北 · 7 天')
+    log.push((shared?'C2 共用平板':'A7 個人筆電')+' · 已登入')
+  },
+  after:()=>jump('stay','回到我的旅程'),
+  reset(){lock();target=0}
+})
+    })(); break
+    case "keyring": (() => {
+// Both recovery routes consume the same demonstration codes, including after a lock.
+let log=[],recovery=0,others=2
+function syncUsed(s){s.used=codes.flatMap((v,i)=>used.has(v)?[i]:[])}
+function use(i){if(codes[i]&&!used.has(codes[i])){used.add(codes[i]);log.push('已使用備援名額 '+(i+1))}}
+const quota=()=>fields([['一次性備援碼',used.size+' / 3 已用'],['可用名額',3-used.size+' 組']])
+function request(){
+  if(!recovery){recovery=1;log.push('已送交示範身分復原')}
+  session='';ctx.clearAccess()
+}
+function help(){
+  return used.size===3?`<div class="stack">${msg('名額已用盡','示範身分復原不會解鎖保管庫。審核後請另行確認可信任裝置。')}
+    ${!recovery?button('recover','提交身分復原'):recovery===1?'等待示範審核'+button('approve','模擬審核完成'):'審核完成，仍需裝置確認。'+jump('verify','前往裝置驗證')}</div>`:''
+}
+place('backup','allowance',()=>quota()+help(),{recover:request,approve(){if(recovery===1){recovery=2;log.push('身分審核完成')}}},{where:'#result',after:true,label:'備援名額'})
+place('vault','vault-log',()=>session?`<div class="stack">${quota()}${fields([['其他工作階段',others+' 台']])}
+  ${others?button('end','結束其他裝置'):''}<article><h3>保管庫活動</h3>${log.slice(-6).reverse().map(v=>'<p>'+v+'</p>').join('')||'本次透過裝置確認。'}</article></div>`:'',{
+  end(){others=0;log.push('已登出其他裝置')}
+},{where:'#lock',before:true,label:'復原活動'})
+Object.assign(p,{
+  ready(){
+    $('#cancel').addEventListener('click',()=>{draft().mode=1;draft().cancelled=true;draft().code=''})
+    $('#choices').addEventListener('click',()=>{draft().device=[...$('#choices').children].findIndex(b=>b.getAttribute('aria-pressed')==='true')})
+    $('#codes').addEventListener('click',e=>{
+      const i=codes.indexOf(e.target.closest('[data-code]')?.dataset.code)
+      if(i>=0&&location.hash==='#vault'){log.push('已使用備援名額 '+(i+1));syncUsed(draft())}
+    })
+  },
+  visit(s,key){
+    s.code='';syncUsed(s)
+    if(key==='#backup'){
+      for(const [i,b] of [...$('#codes').children].entries())if(s.used.includes(i))b.textContent='名額 '+(i+1)+'　已使用'
+      s.mode=1
+    }
+  },
+  enter:syncUsed,
+  draw(s){
+    let content=base.draw(s)
+    if(s.mode){
+      for(const i of s.used)content=content.replace('<b class="mono">'+codes[i]+'</b>','<b>名額 '+(i+1)+'</b>')
+      if(!s.used.length)content+=action('sample-used','模擬另一台裝置已使用第一組')
+      if(s.used.length===3)content+=panel('備援碼用盡',jump('backup','改用示範身分復原'))
+    }
+    return content
+  },
+  click(s,cmd,args){
+    if(cmd==='sample-used'){use(0);syncUsed(s);return '第一組已用。'}
+    return base.click(s,cmd,args)
+  },
+  reviewIssue(s){syncUsed(s);return base.issue(s)},
+  save(r,s){
+    if(s.mode)use(codes.indexOf(s.code.toUpperCase().trim()))
+    syncUsed(s);r.used=s.used.slice()
+    r.code=s.code='';s.validated=false
+    if(r.protect)others=0
+    session=r.mode?'備用碼':base.summary(r)[0][1]
+    log.push('登入 · '+session)
+  },
+  after:()=>jump('vault','查看保管庫'),
+  reset(){session='';$('#files').hidden=true}
+})
+    })(); break
+    case "portal": (() => {
+let visitId=1,expired=false,selection=null,preference=null
+const requests=[]
+const tools=[
+  [['封面修訂 · v12','檢視兩張封面及退件註記'],['春季導覽','4 / 6 項完成 · 等待燙金樣張'],['製作小組','原稿 · 莊明　校樣 · 顧芸']],
+  [['橋面配置 D-06','核對跨距及立面尺寸'],['第 18 週','西側橋台查驗 · 4 件已結案'],['本週工時','現場 24 小時 · 製圖 6 小時']]
+]
+function disconnect(){
+  ctx.clearAccess();selection=null;account=null
+  $('#allowed').hidden=true;$('#products').replaceChildren()
+}
+function changeTeam(s,index){
+  disconnect();s.org=index;s.role=0;s.remember=false
+  team=teams[index];$('#org').value=team.code;setup()
+}
+function resend(){expired=false;visitId++}
+const roleId=()=>Number($('#who').value==='guest')
+const permitted=(i,j)=>account&&teams.indexOf(team)===i&&(!j||account==='staff')
+function sendRequest(s){
+  if(s.org!==s.destination||!s.role||!s.tool||expired)return
+  const id=s.org+'-'+s.tool
+  if(!requests.some(r=>r.id===id))requests.push({id,org:s.org,tool:s.tool,ref:visitId})
+}
+place('sso','invited',()=>{
+  const s=draft()
+  return `<div class="stack">${msg('應用邀請 '+visitId,s.destination!==s.org?'這是另一個組織，請先核對邀請。':team.tools[s.tool])}
+    ${button('verify','比對邀請與登入身分')}</div>`
+},{verify(){open({role:roleId()})}},{where:'#consent',before:true})
+place('apps','desk',()=>{
+  if(!account)return ''
+  const i=teams.indexOf(team),j=selection
+  const q=requests.filter(r=>r.org===i)
+  const [title,desc]=j!=null&&permitted(i,j)?tools[i][j]:['','']
+  return `<div class="stack"><div class="row">${team.tools.map((n,k)=>permitted(i,k)?button('view:'+i+':'+k,n):'').join('')}</div>
+    ${title?'<article><small>'+team.tools[j]+'</small>'+msg(title,desc)+'</article>':''}
+    ${q.length?fields(q.map(r=>['申請 #'+r.ref,team.tools[r.tool]+' · 待審'])):''}
+    ${button('switch','改用'+teams[1-i].name)}</div>`
+},{
+  view(org,k){if(permitted(+org,+k))selection=+k},
+  switch(){changeTeam(draft(),1-teams.indexOf(team));location.hash='sso'}
+},{where:'#exit',before:true,label:'目前組織的工作項目'})
+place('guide','requests',()=>!requests.length?'':fields(requests.map(r=>['申請 #'+r.ref,teams[r.org].name+' · '+teams[r.org].tools[r.tool]+' / 待審']))+button('resume','返回最近一筆申請'),{
+  resume(){const r=requests.at(-1);changeTeam(draft(),r.org);open({role:1,destination:r.org,tool:r.tool})}
+},{label:'示範申請回條'})
+Object.assign(p,{
+  ready(){
+    $('#who').addEventListener('change',()=>{disconnect();draft().role=roleId()})
+    $('#consent').addEventListener('click',()=>{selection=0})
+  },
+  visit(s,key){
+    if(key==='#sso'){
+      disconnect();s.org=teams.indexOf(team);s.role=roleId()
+      if(s.org===s.destination)s.tool=clamp(s.tool,0,2)
+    }
+  },
+  enter(s){base.enter(s);if(ctx.route()==='#sso')s.role=roleId()},
+  change(s,key){
+    if(['org','role','tool','destination'].includes(key))ctx.clearAccess()
+    if(key==='org'||key==='role')disconnect()
+    if(key==='destination'||key==='tool')resend()
+  },
+  draw(s){
+    const pending=requests.some(r=>r.id===s.org+'-'+s.tool)
+    return base.draw(s).replace('0214',String(visitId).padStart(4,'0'))+
+      panel('邀請狀態',expired?action('resend','重新發送邀請'):action('expire','模擬邀請到期')+
+        (s.role&&s.org===s.destination&&s.tool?(pending?' 已申請存取 · 待審 '+jump('guide','查看申請'):action('request','申請此應用的權限')):''))
+  },
+  click(s,key){
+    if(key==='expire')expired=true
+    if(key==='resend')resend()
+    if(key==='request')sendRequest(s)
+  },
+  issue(s){
+    if(s.org!==s.destination)return base.issue(s)
+    if(expired)return ['本封邀請已到期。','重發到原組織',resend,'org']
+    return base.issue(s)
+  },
+  reviewIssue(s){return this.issue(s)},
+  save(r,s){
+    team=teams[s.org];$('#org').value=team.code;setup()
+    account=s.role?'guest':'staff';$('#who').value=account;role()
+    selection=s.tool;preference=s.remember?s.org:null
+    s.fromOrg=s.org
+  },
+  after:r=>base.after(r)+jump('apps','進入受邀應用'),
+  reset(){
+    disconnect();expired=false
+    team=teams[preference??0];$('#org').value=preference==null?'':team.code;setup()
+  }
+})
+    })(); break
+    case "hearth": (() => {
+const left=[20,30,15],extended=new Set(),history=[[],[],[]]
+let allow=null,slot=0,denied=''
+function remaining(i){return left[i]+' 分鐘'}
+function extend(i){
+  if(extended.has(i))return
+  extended.add(i);left[i]+=15;history[i].push('家長核准一次延時 15 分鐘')
+  denied=''
+}
+function pause(){
+  allow=null;unlocked=false;typed=draft().pin='';display();read();ctx.clearAccess()
+}
+function chooseReader(s,i){
+  pause();current=i;s.reader=i;s.page=positions[i];s.pin=''
+  denied='';display()
+}
+function stop(){
+  history[current].push('暫停在第 '+(positions[current]+1)+' 章')
+  pause();location.hash='profiles'
+}
+function consume(){
+  if(!unlocked||!left[current])return
+  const minutes=Math.min(5,left[current],slot)
+  left[current]-=minutes;slot-=minutes
+  history[current].push('閱讀 '+minutes+' 分鐘 · 第 '+(positions[current]+1)+' 章')
+  if(!slot||!left[current]){
+    denied='本次閱讀已結束，剩餘 '+remaining(current)+'。請重新驗證。'
+    pause()
+  }
+}
+place('library','clock',()=>unlocked?
+  `<div class="stack">${fields([['本次還可讀',slot+' 分鐘'],['今日剩餘',remaining(current)]])}
+    <div class="row">${button('tick','模擬讀 5 分鐘')}${button('pause','暫停並換人')}</div>
+    <article><h3>最近閱讀</h3>${history[current].slice(-4).reverse().map(x=>'<p>'+x+'</p>').join('')||'今天第一次閱讀'}</article></div>`:
+  denied?`<output>${denied}</output>${button('more','安排下一次閱讀')}`:'',{
+    tick:consume,pause:stop,more(){open({page:positions[current],reader:current,pin:''})}
+  },{where:'#locked',after:true,label:'閱讀計時與暫停'})
+place('profiles','family-time',()=>fields(readers.map(([name],i)=>[name,remaining(i)+(extended.has(i)?' · 已延時':'')])),{},{where:'#readers',after:true,label:'今天剩餘時間'})
+Object.assign(p,{
+  ready(){
+    document.addEventListener('click',e=>{
+      if(e.target.closest('[data-profile]'))chooseReader(draft(),current)
+      if(e.target.closest('#next,#prev'))draft().page=positions[current]
+    })
+  },
+  enter(s){if(s.reader!==current)chooseReader(s,current);s.page=positions[s.reader];s.pin=''},
+  visit(s,key){
+    s.pin=''
+    if(key==='#library'){
+      if(allow===current){unlocked=true;allow=null}
+      else if(unlocked)slot=left[current]
+      if(!left[current]){unlocked=false;denied='今天的時間已用完。'}
+      read()
+    }else allow=null
+  },
+  change(s,key){
+    if(key==='reader')chooseReader(s,s.reader)
+    if(key==='duration')s.pin=''
+  },
+  draw(s){
+    const i=s.reader
+    return base.draw(s).replace(/剩下 \d+ 分鐘/,'剩下 '+remaining(i))+
+      panel('今晚的安排',fields([['上次書籤','第 '+(positions[i]+1)+' 章'],['還可使用',remaining(i)]])+(
+        extended.has(i)?'<p>今天的家長延時已使用。</p>':action('extend','示範家長批准延長 15 分鐘')))
+  },
+  click(s,key){if(key==='extend'){extend(s.reader);s.pin=''}},
+  issue(s){
+    const i=s.reader
+    if(s.duration>left[i]){
+      const n=[30,20,15,10].find(v=>v<=left[i])
+      return n?['超過'+readers[i][0]+'剩下的閱讀時間。','改為 '+n+' 分鐘並重新解鎖',{duration:n,pin:''},'pin']:
+        ['沒有足夠的閱讀時間。',extended.has(i)?'回到讀者選單':'示範家長延長一次',v=>{if(extended.has(i))location.hash='profiles';else{extend(i);v.pin='';v.duration=15}},'pin']
+    }
+    if(s.pin!==readers[i][1])return ['請使用'+readers[i][0]+'的四位數練習 PIN。','重新輸入',null,'pin']
+  },
+  reviewIssue(s){return this.issue(s)},
+  save(r,s){base.save(r,s);allow=current=s.reader;positions[current]=s.page;slot=s.duration;denied='';display()},
+  after:()=>jump('library','打開書架繼續讀'),
+  reset(){pause();denied=''}
+})
+    })(); break
+    case "dealroom": (() => {
+const {entries}=base
+const quarters=['2026 Q4','2027 Q1']
+const reasons=['未取得預算','改由內部執行','時程無法配合']
+let committed=structuredClone(p.initial),shown=0,follow='',reason=0
+const id=i=>'D-'+(301+i)
+const openDeal=i=>{
+  current=+i
+  detail();location.hash='detail'
+}
+const included=(s,q)=>entries({...s,quarter:q}).filter(c=>c.included)
+const weighted=list=>sum(list.map(l=>l.projected))
+const finish=s=>{
+  committed=structuredClone(s);shown=s.quarter;current=s.deal
+  for(const [i,lead] of leads.entries())lead[2]=s['stage'+i]
+}
+const trace=Array.from(leads,()=>[])
+const nameFor=r=>quarters[r.quarter]+' · '+amount(weighted(included(r,r.quarter)))
+function refreshForecast(){
+  const list=included(committed,shown)
+  $('#volume').textContent=amount(sum(list.map(v=>v.value)))
+  document.querySelector('.funnel small').textContent=quarters[shown]+'　／　TWD'
+  for(const [i,el] of [...$('#steps').children].entries())el.querySelector('b').textContent=list.filter(l=>l.stage===i).length+' 筆'
+  const each=phases.map((n,i)=>{
+    const part=list.filter(l=>l.stage===i),money=sum(part.map(l=>l.value))
+    return `<div class="record"><b>${n}</b><span>${amount(money)} · ${part.length} 案</span><strong>${amount(weighted(part))}</strong></div>`
+  })
+  $('#summary').innerHTML=each.join('')
+  $('#summary').previousElementSibling.textContent=quarters[shown]+'　逐案金額 × 目前信心。排除失單，包含成交金額。'
+  $('#estimate').textContent='加權預測　'+amount(weighted(list))
+  for(const a of $('#list').querySelectorAll('a')){
+    const i=+a.dataset.lead
+    if(committed['lost'+i])a.querySelector('em').textContent='失單'
+    if(+$('#stage').value>=0&&!list.some(v=>v.idx===i))a.hidden=true
+  }
+}
+function start(i){
+  const v=entries(committed)[i]
+  open({...structuredClone(committed),deal:i,quarter:+(v.month>12)})
+}
+const detailRefresh=place('detail','next-call',()=>{
+  const i=current,v=entries(committed)[i]
+  return `<div class="stack">${fields([['編號',id(i)],['預計簽約',quarters[+(v.month>12)]+' · '+(v.month%12||12)+' 月 '+(v.day||18)+' 日'],
+    ['預測',v.lost?'失單 · '+v.lost:v.chance+'%　'+amount(v.projected)],['待辦',v.follow||'尚未安排']])}
+    <label>跟進事項<input data-key="follow" value="${esc(follow)}" maxlength="70" placeholder="週五與採購確認報價"></label>
+    <div class="row">${button('note','安排跟進')}${button('edit','調整信心與簽約日')}</div>
+    ${v.lost?button('undo','撤回失單'):`<label>結案理由<select data-key="reason">${options(reasons,reason)}</select></label>${button('close','標為失單')}`}
+    <article><h3>商機歷程</h3>${trace[i].slice().reverse().map(x=>'<p>'+esc(x)+'</p>').join('')||'尚無變更'}</article></div>`
+},{
+  input(k,el){if(k==='follow')follow=el.value},
+  change(k,el){if(k==='reason')reason=+el.value},
+  edit(){start(current)},
+  note(){
+    if(!follow.trim())return
+    draft()['follow'+current]=committed['follow'+current]=follow.trim()
+    trace[current].push('跟進 · '+follow.trim());follow=''
+  },
+  close(){if(!committed['lost'+current])mark(reasons[reason])},
+  undo(){if(committed['lost'+current])mark('')}
+},{where:'#status',after:true,label:'跟進與結案'})
+function mark(value){
+  const i=current
+  committed['lost'+i]=draft()['lost'+i]=value
+  trace[i].push(value?'失單 · '+value:'撤回失單，恢復原有機率')
+  refreshForecast()
+}
+place('forecast','outlook',()=>{
+  const rows=included(committed,shown)
+  return `<div class="stack"><div class="row">${quarters.map((q,i)=>button('quarter:'+i,q+' · '+amount(weighted(included(committed,i))))).join('')}</div>
+    ${rows.map(row=>`<div class="head">${button('lead:'+row.idx,row.name)}<span>${amount(row.value)} × ${row.chance}% → ${amount(row.projected)}</span></div>`).join('')||'本季尚無商機。'}
+    <article><h3>已存快照</h3>${links(records(),nameFor)}</article></div>`
+},{lead:openDeal,quarter(i){shown=+i;refreshForecast()}},{where:'#estimate',after:true,label:'逐季查帳'})
+Object.assign(p,{
+  ready(){
+    $('#stage').addEventListener('change',refreshForecast)
+    $('#save').addEventListener('click',()=>{
+      const i=current,k=leads[i][2]
+      for(const s of [draft(),committed]){
+        if(s['stage'+i]!==k)s['chance'+i]=odds[k]
+        s['stage'+i]=k
+      }
+      trace[i].push(phases[k]+' · '+leads[i][3]);refreshForecast();detailRefresh()
+    })
+  },
+  visit(s,key){refreshForecast();if(key==='#detail'){s.deal=current;follow='';reason=0}},
+  draw(s){
+    const i=s.deal
+    return base.draw(s)+panel(id(i)+' · 簽約日',seg({...s,['day'+i]:s['day'+i]||18},'day'+i,[[6,'6 日'],[18,'18 日'],[26,'26 日']],'當月日期')+
+      (s['lost'+i]?'<p>已失單 · '+esc(s['lost'+i])+'</p>':line([['跟進',s['follow'+i]||'尚未安排']])))
+  },
+  issue(s){
+    if(s['lost'+s.deal])return ['失單已排除，請先撤回或選擇其他商機。','返回商機',()=>openDeal(s.deal),'deal']
+    return base.issue(s)
+  },
+  save(r){
+    finish(r)
+    for(const v of entries(r))if(v.idx===current||v.included)trace[v.idx].push('預測 '+quarters[+(v.month>12)]+' · '+(v.month%12||12)+'/'+v.day+' · '+v.chance+'%')
+  },
+  summary:r=>r.scope?base.summary(r):[...base.summary(r),['簽約日',entries(r)[r.deal].name+' · '+(r['month'+r.deal]%12||12)+'/'+(r['day'+r.deal]||18)]],
+  after:()=>jump('forecast','對照季度預測'),
+  reset(){finish(p.initial);for(const a of trace)a.length=0}
+})
+    })(); break
+    case "slotty": (() => {
+// Slot numbers are half-hours on the organizer's clock. Use the event date for every city.
+const series=['2027-03-17','2027-03-24','2027-03-31','2027-04-07']
+const zones=['Asia/Taipei','Asia/Tokyo','Europe/London']
+const fmt=zones.map(timeZone=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone}))
+const when=(date,k)=>Date.parse(date+'T00:00:00+08:00')+k*1800000
+const localTime=(date,k,i)=>fmt[i].format(when(date,k))
+const utc=ms=>new Date(ms).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'
+const dates=s=>s.series?series:['2026-12-'+s.date]
+const slot=(s,i)=>s['when'+i]??s.at
+const stored=new Map()
+let serial=0,recipient=2
+function meetings(s){
+  return dates(s).map((date,i)=>{
+    const k=slot(s,i),start=when(date,k),end=when(date,k+s.length)
+    return {i,date,k,start,end,uid:'slotty-'+s.uid+'-'+(i+1)+'@example.test',seq:s['seq'+i]||0,
+      cities:cities.map(([name],j)=>[name,localTime(date,k,j)+' – '+localTime(date,k+s.length,j)])}
+  })
+}
+function conflict(s,date,k){
+  for(let b=k;b<k+s.length;b++){
+    if(b<28||b>=39)return '跨出工作時間'
+    const london=localTime(date,b,2)
+    if(london<'07:00'||london>='12:30')return '倫敦非工作時段'
+    if([30,31].includes(b))return '台北忙碌'
+    if(b===34)return '東京忙碌'
+    if(london==='11:00'||date==='2027-03-31'&&london>='09:00'&&london<'10:00')return '倫敦忙碌 · '+london
+    if(!s.series&&events.some(e=>e.day===s.date&&e.hour===Math.floor(b/2)))return '已有本機行程'
+  }
+  const start=when(date,k),end=when(date,k+s.length)
+  for(const other of stored.values()){
+    if(other.uid===s.uid)continue
+    if(meetings(other).some(e=>e.start<end&&e.end>start))return '已排入另一場會議'
+  }
+  return ''
+}
+const slots=Array.from({length:11},(_,i)=>i+28)
+const free=(s,date)=>slots.filter(k=>!conflict(s,date,k))
+const replaceTime=(s,i,k)=>{s['when'+i]=k}
+function schedule(s,edit){
+  return meetings(s).map(({i,date,cities:times,k,seq})=>{
+    const clash=conflict(s,date,k)
+    return panel(date+' · 第 '+(i+1)+' 次',line(times)+(edit?seg({...s,['when'+i]:k},'when'+i,
+      [...new Set([k,...free(s,date)])].sort((a,b)=>a-b).map(m=>[m,clock(m*30)]),'台北時段')+
+      (clash?pill(clash,'bad'):pill('三地有空','ok')):pill('更新序號 '+seq)))
+  }).join('')
+}
+function openPlan(changes){
+  openState(draft());open(changes)
+}
+function appointments(){
+  const all=[...stored.values()]
+  return `<div class="stack"><h2>跨區邀請</h2><label>收件者時區<select data-key="recipient">${options(cities.map(v=>v[0]),recipient)}</select></label>
+    ${all.map(s=>`<article><h3>${esc(s.subject)} · ${s.channel?'語音':'視訊'}</h3>${fields(meetings(s).map(e=>[e.date,e.cities[recipient][1]+' · 更新 '+e.seq]))}
+      ${button('edit:'+s.uid,'調整這組邀請')}${button('record:'+s.version,'查看本版行事曆')}</article>`).join('')||'尚無跨區會議。'}
+      ${button('series','安排跨夏令時間例會')}</div>`
+}
+const refresh=place('agenda','invites',appointments,{
+  change(k,el){recipient=+el.value;return true},
+  edit(i){openPlan(structuredClone(stored.get(+i)))},
+  series(){openPlan({series:1,at:32})}
+},{where:'#events',after:true,label:'收件方行程'})
+place('invite','schedule',()=>button('go','依這個時間排跨區會議')+button('series','排春季四週例會'),{
+  go(){openPlan({series:0})},series(){openPlan({series:1,at:32})}
+},{where:'#zones',after:true})
+function checkSingle(){
+  const overlap=[...stored.values()].filter(v=>!v.series&&v.date===day).flatMap(meetings)
+  const overlaps=h=>overlap.some(v=>v.k<h*2+2&&v.k+(v.end-v.start)/1800000>h*2)
+  for(const b of $('#choices').querySelectorAll('button'))if(overlaps(+b.dataset.hour)){b.disabled=true;b.textContent+=' · 跨區'}
+  if(overlaps(hour)){$('#add').disabled=$('#prepare').hidden=true;$('#picked').textContent='已有跨區邀請'}
+}
+Object.assign(p,{
+  initial:{...base.initial,series:0,date:16,subject:'每週進度'},
+  ready(){
+    for(const id of ['#days','#choices','#hour','#events'])$(id).addEventListener(id==='#hour'?'input':'click',checkSingle)
+    $('#add').addEventListener('click',checkSingle)
+  },
+  visit(s,key){render();checkSingle();if(key==='#times'||key==='#invite')s.fromNative=true},
+  enter(s,key){
+    if(['#times','#invite'].includes(key)&&s.fromNative)openState(s)
+  },
+  draw(s){
+    const pick=s.uid?pill(s.series?'四週 · 3/17 至 4/7':'12 月 '+s.date+' 日'):seg(s,'series',['單次 · 12 月 '+s.date+' 日','四週 · 3/17 至 4/7'],'行程範圍')
+    if(!s.series)return base.draw(s).replaceAll('16 DEC 2026',s.date+' DEC 2026').replace('WED　・',['WED','THU','FRI'][s.date-16]+'　・').replace('12 月 16 日','12 月 '+s.date+' 日')+
+      panel('主辦地 · 台北',pick+live(line(meetings(s)[0].cities)))
+    return feature('ASIA / TAIPEI','跨區週會','固定台北時間，倫敦於第三週改用夏令時間。第三週倫敦 09:00–10:00 有例會。')+
+      panel(s.subject,pick+seg(s,'length',[[1,'30 分鐘'],[2,'60 分鐘'],[3,'90 分鐘']],'每次會議')+action('find-time','逐次尋找交集'))+
+      '<div class="grid">'+schedule(s,true)+'</div>'+action('review','檢查四次邀請','primary')
+  },
+  change(s,key){
+    if(key==='series')for(let i=0;i<4;i++)delete s['when'+i]
+    if(key==='at')delete s.when0
+  },
+  click(s,cmd){
+    if(cmd!=='find-time')return
+    for(const [i,d] of dates(s).entries()){
+      const list=free(s,d),k=slot(s,i)
+      if(s.series&&list.includes(k)||!list.length)continue
+      const next=list.find(v=>v>k)??list[0]
+      if(s.series)replaceTime(s,i,next);else s.at=next
+    }
+  },
+  issue(s){
+    const prev=stored.get(s.uid)
+    if(prev&&s.version!==prev.version)return ['邀請已有新版。','取回目前版本',v=>Object.assign(v,structuredClone(prev)),'series']
+    for(const {date,k,i} of meetings(s)){
+      const why=conflict(s,date,k)
+      if(!why)continue
+      const list=free(s,date),fixed=list.find(n=>n>k)??list[0]
+      return [date+'　'+why,fixed?'只調整第 '+(i+1)+' 次':'縮短會議再試',v=>{
+        if(!fixed){v.length=1;return}
+        if(s.series)replaceTime(v,i,fixed);else v.at=fixed
+      },s.series?'when'+i:'at']
+    }
+  },
+  proof:s=>schedule(s,false),
+  review:s=>seg(s,'channel',['視訊','語音'],'會議類型')+'<p>主辦地為台北，以 UTC 儲存。只產生本機邀請，不會寄出。</p>',
+  summary:s=>[['主題',s.subject],['日期',dates(s)[0]],['台北時間',clock(slot(s,0)*30)],['次數',dates(s).length+' 次'],['時長',s.length*30+' 分鐘'],['會議類型',s.channel?'語音':'視訊']],
+  prepare(s){
+    const old=stored.get(s.uid)
+    for(const e of meetings(s)){
+      const prev=old&&meetings(old)[e.i]
+      s['seq'+e.i]=prev?prev.seq+Number(prev.start!==e.start||prev.end!==e.end||old.channel!==s.channel):0
+    }
+  },
+  save(r,s){
+    this.prepare(r)
+    if(!r.uid)r.uid=++serial
+    r.version=records().length
+    stored.set(r.uid,structuredClone(r));Object.assign(s,r)
+  },
+  after:()=>jump('agenda','核對收件者行程'),
+  file(s){
+    return {ext:'ics',type:'text/calendar',body:['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//DesignWeave//Slotty//ZH',
+      ...meetings(s).flatMap(e=>['BEGIN:VEVENT','UID:'+e.uid,'SEQUENCE:'+e.seq,'DTSTAMP:20261201T000000Z','DTSTART:'+utc(e.start),'DTEND:'+utc(e.end),
+        'SUMMARY:跨區'+(s.channel?'語音':'視訊')+'會議 · '+s.subject,'END:VEVENT']),'END:VCALENDAR',''].join('\r\n')}
+  },
+  reset(){stored.clear();serial=0;refresh()}
+})
+function openState(s){
+  for(const k of Object.keys(s))delete s[k]
+  Object.assign(s,structuredClone(p.initial),{date:day,at:hour*2,subject:$('#topic').value})
+}
+    })(); break
+    case "ledgerly": (() => {
+// Reconstruct the twelve closed ledgers from their original adds, transfers and cancellations.
+let serial=0
+const ids=n=>Array.from({length:n},()=>'S-'+String(++serial).padStart(3,'0'))
+const ledger=[ids(100),ids(20)]
+const months=data.map(m=>{
+  const start=structuredClone(ledger)
+  const upgraded=ledger[0].splice(0,m[2][1]/price[1])
+  const lost=ledger.map((list,i)=>list.splice(0,m[3][i]/price[i]))
+  const added=ledger.map((list,i)=>ids(m[1][i]/price[i]))
+  ledger[1].push(...upgraded)
+  for(const [i,group] of added.entries())ledger[i].push(...group)
+  return {start,upgraded,lost,added}
+})
+let target='',filter=0
+const info=(m,i)=>[...m.lost[i].map(id=>[id,'取消',-price[i]]),...m.added[i].map(id=>[id,'新增',price[i]]),
+  ...m.upgraded.map(id=>[id,'升級',i?1200:-300])]
+function journey(id){
+  return months.flatMap((m,index)=>{
+    const status=m.upgraded.includes(id)?'轉至團隊':m.lost.flat().includes(id)?'取消':m.added.flat().includes(id)?'新訂':m.start[0].includes(id)?'個人續約':m.start[1].includes(id)?'團隊續約':''
+    return status?[[index+1+' 月',status]]:[]
+  })
+}
+function simulate(){
+  const m=months[month]
+  const id=target&&m.start[0].includes(target)?target:m.start[0][0]
+  open({period:month,opening:m.start[0].length,groups:m.start[1].length,subscriber:id,new:m.added[0].length,
+    left:m.lost[0].length,up:m.upgraded.length,lostTeams:m.lost[1].length,cancel:false,promote:false})
+}
+const redraw=place('movement','subscriber',()=>{
+  const m=months[month],i=tier===2?filter:tier
+  const rows=info(m,i)
+  if(!rows.some(r=>r[0]===target))target=rows[0]?.[0]||''
+  return `<div class="stack"><h2>${month+1} 月 · ${types[i]}異動</h2>
+    ${tier===2?'<div class="row">'+button('group:0','個人')+button('group:1','團隊')+'</div>':''}
+    ${fields([['期初',money(data[month][0][i])],['本月異動',money(sum(rows.map(r=>r[2])))],['期末',money(data[month][4][i])]])}
+    <label>訂戶<select data-key="customer">${options(rows.map(([id,kind,x])=>id+' · '+kind+' · '+money(x)),rows.findIndex(r=>r[0]===target))}</select></label>
+    <div class="grid"><article><h3>${target} · 全年歷程</h3>${fields(journey(target))}</article>
+    <article>${msg('建立期初假設','使用本月期初名冊，保留個人新增及異動人數。試算不新增團隊帳號，已結帳月份不會被覆寫。')}
+    ${button('simulate','從這個月試算')}${jump('plan','比較方案與試算紀錄')}</article></div></div>`
+},{
+  group(i){filter=+i},
+  change(k,el){target=info(months[month],tier===2?filter:tier)[+el.value][0];return true},simulate
+},{where:'#result',after:true,label:'分群異動來源'})
+const closing=s=>s.opening*300+s.groups*1200+s.new*300-s.left*300+s.up*900-s.lostTeams*1200
+place('plan','comparison',()=>`<div class="stack"><h3>已結帳與假設</h3>${links(records(),s=>(s.period+1)+' 月 · 實際 '+money(data[s.period][4][2])+' ／ 假設 '+money(closing(s)))}${button('simulate','依目前月份試算')}</div>`,{simulate},{where:'#split',after:true})
+function assigns(s){
+  const m=months[s.period],other=m.start[0].filter(v=>v!==s.subscriber)
+  const pool=(!s.cancel&&!s.promote)?[...other,s.subscriber]:other
+  const promotes=[...(s.promote?[s.subscriber]:[]),...pool.splice(0,Math.max(0,s.up-Number(s.promote)))]
+  const cancels=[...(s.cancel?[s.subscriber]:[]),...pool.splice(0,Math.max(0,s.left-Number(s.cancel)))]
+  return {promotes,cancels,teamLoss:m.start[1].slice(0,s.lostTeams)}
+}
+Object.assign(p,{
+  initial:{...base.initial,period:0,opening:100,groups:20,subscriber:'S-001',cancel:false,promote:false},
+  ready(){$('#month').addEventListener('change',redraw)},
+  draw(s){
+    return base.draw(s)+panel('期初名冊 · '+(s.period+1)+' 月',line([['已結帳月收',money(data[s.period][4][2])],['個人名冊',s.subscriber]])+
+      '<p>可將名冊中的此人指定給下列群組，人數包含在本次試算內。未指定時依帳號順序分配。</p>'+
+      tick(s,'cancel','指定此人取消')+tick(s,'promote','指定此人升級'))
+  },
+  change(s,key){if(key==='promote'&&s.promote)s.up=Math.max(1,s.up);if(key==='cancel'&&s.cancel)s.left=Math.max(1,s.left)},
+  issue(s){
+    if(s.promote&&s.cancel)return [s.subscriber+' 不可同月取消又升級。','保留升級，另選取消名額',{cancel:false},'cancel']
+    if(s.promote&&!s.up||s.cancel&&!s.left)return ['請保留指定的名額。','取消個別指定',{promote:false,cancel:false},'up']
+    if(s.left+s.up>s.opening)return ['取消與升級人數超過原有個人帳號。','依可用帳號調整',{up:s.opening-s.left,promote:false},'up']
+  },
+  summary:s=>[...base.summary(s),['比較月份',s.period+1+' 月'],['與實際差額',money(closing(s)-data[s.period][4][2])]],
+  export:s=>({...base.export(s),...assigns(s),opening:s.opening*300+s.groups*1200,closing:closing(s),actual:data[s.period][4][2]}),
+  after:()=>jump('plan','查看月份對照')
+})
+    })(); break
+    case "polyglot": (() => {
+const labels=['繁體中文','日本語']
+const defaults=terms.map(v=>v.slice())
+const singular=['只有 {count} 份檔案。','ファイルは {count} 件だけです。']
+const localKey=(l,i)=>'text'+l+i
+const testString=(value,source)=>!!value.trim()&&tokens(value)===tokens(source)&&!/[{}]/.test(value.replace(/\{[a-z]+\}/g,''))
+const show=(v,count=12)=>v.replaceAll('{name}',()=>$('#user').value||'Mina').replaceAll('{count}',String(count))
+let readIndex=-1,exampleCount=1
+function fromNative(s){
+  s.lang=lang-1;s.row=row
+  for(const [i,t] of terms.entries())s[localKey(s.lang,i)]=t[lang+1]
+}
+function start(){fromNative(draft());open({})}
+const diagnostics=place('editor','audit',()=>`<div class="stack"><h3>${labels[lang-1]} · 介面檢查</h3>
+  <p>試讀以「小佳」代入。交付測試另以 Mina 與 12 份檔案檢查窄版。原文備援只供預覽。</p>
+  <div class="row">${button('check','檢查本語系與單數文案')}${button('missing','試作缺譯版本')}</div>
+  ${fields(terms.map(([id,,...v])=>[id,v[lang-1]?'已儲存':'未翻譯']))}</div>`,{
+  check:start,missing(){fromNative(draft());open({[localKey(lang-1,row)]:''})}
+},{where:'#status',after:true,label:'翻譯交付'})
+place('bundle','deliveries',()=>`<div class="stack"><h3>已交付版本</h3>${records().map((s,i)=>`<div class="head">${labels[s.lang]} · v${i+1}
+  ${button('preview:'+i,'讀回預覽')}${button('record:'+i,'查看交付檔')}</div>`).join('')||'尚未交付'}${button('check','整理目前語系')}</div>`,{
+  check:start,preview(i){readIndex=+i;location.hash='preview'}
+},{where:'#json',after:true})
+function bundle(s){return {...base.export(s),forms:{'files.count':{one:s['single'+s.lang],other:s[localKey(s.lang,1)]}}}}
+const snapshot=place('preview','readback',()=>{
+  const r=records()[readIndex]
+  if(!r)return button('check','檢查窄版')+jump('bundle','所有語系檔')
+  const b=JSON.parse(JSON.stringify(bundle(r)))
+  return `<article class="stack">${msg('交付檔 v'+(readIndex+1)+' · '+b.locale,'只讀預覽，和上方編輯中的版本分開。')}
+    <div class="row">${[0,1,12].map(n=>button('count:'+n,n+' 份')).join('')}</div>${fields(Object.entries(b.messages).map(([k,v])=>[k,
+      show(k==='files.count'?b.forms[k][exampleCount===1?'one':'other']:v,exampleCount)]))}${jump('bundle','回到交付檔')}</article>`
+},{check:start,count(i){exampleCount=+i}},{where:'#demo',after:true,label:'已交付版本試讀'})
+Object.assign(p,{
+  initial:{...base.initial,single0:singular[0],single1:singular[1],text13:terms[3][3]},
+  ready(){
+    $('#save').addEventListener('click',()=>{if($('#status').textContent.startsWith('已儲存'))draft()[localKey(lang-1,row)]=terms[row][lang+1];diagnostics()})
+    for(const id of ['#langs','#lang'])$(id).addEventListener(id==='#langs'?'click':'change',()=>{draft().lang=lang-1;diagnostics()})
+    $('#strings').addEventListener('click',()=>{draft().row=row})
+    $('#user').addEventListener('input',snapshot)
+  },
+  draw(s){
+    const l=s.lang,value=s[localKey(l,s.row)],original=terms[s.row][1]
+    const max=s.width?36:16
+    const wide=v=>Array.from(v.replace('{name}','Mina').replace('{count}','12')).reduce((n,c)=>n+(/[ -~]/.test(c)?1:2),0)>max
+    return base.draw(s)+panel('files.count · 產品文案分支',area(s,'single'+l,'只有一份（one）',110,2)+
+      live(line([['one',s['single'+l].replace('{count}','1')],['other',s[localKey(l,1)].replace('{count}','12')],
+        [terms[s.row][0],!value.trim()?'缺譯 · 備援 '+original:wide(value)?'超過建議寬度':'符合建議寬度']]))+
+      '<p>此產品針對剛好一份檔案提供獨立的提示。寬度為估算，須核對上方試讀。</p>')
+  },
+  issue(s){
+    const l=s.lang
+    for(const [i,v] of terms.entries()){
+      const k=localKey(l,i),text=s[k]
+      if(testString(text,v[1]))continue
+      const suffix=tokens(v[1])
+      const repaired=text.trim()&&suffix&&!/[{}]/.test(text)&&text.length<95?text.trim()+' '+suffix:defaults[i][l+2]
+      return [labels[l]+' · '+v[0]+' 有缺譯或變數不符。','修正並定位',{row:i,[k]:repaired},k]
+    }
+    const key='single'+l
+    if(!testString(s[key],terms[1][1]))return ['files.count · one 分支缺少 {count}。','恢復單數分支',{row:1,[key]:singular[l]},key]
+  },
+  save(r){
+    display=lang=r.lang+1;row=r.row
+    for(const [i,v] of terms.entries())v[lang+1]=r[localKey(r.lang,i)]
+    readIndex=records().length;choose()
+  },
+  export:bundle,
+  after:()=>jump('preview','代入並檢查交付檔')+jump('bundle','版本清單'),
+  reset(){readIndex=-1;for(const [i,v] of defaults.entries())terms[i]=v.slice();lang=display=1;row=0;choose()}
+})
+    })(); break
+    case "flowkit": (() => {
+const {targets}=base
+const history=[]
+const config=()=>({limit:rule.limit,yes:targets.indexOf(rule.yes),no:targets.indexOf(rule.no)})
+const known=()=>({amount:valid($('#price').valueAsNumber)?$('#price').valueAsNumber:p.initial.amount,...config()})
+const entry=()=>open({...known(),exit:0,extra:false})
+function route(s,amount=s.amount){
+  const yes=amount>=s.limit
+  const pick=targets[yes?s.yes:s.no]
+  return ['收到申請',yes?'達到門檻':'低於門檻',pick,...(s.exit===2?['留存收據']:[]),'完成']
+}
+function verify(s){
+  if(!s.yes||!s.no)return base.issue(s)
+  if(s.exit===1)return ['分支退回同一條件，形成無終止的循環。','接回完成',{exit:0},'exit']
+  if(s.extra&&s.exit!==2)return ['留存收據是孤立節點。','接上收據步驟',{exit:2},'exit']
+}
+const samples=s=>[s.limit-1,s.limit,s.limit+1].filter(valid)
+function test(s){
+  if(verify(s))return '<p>請接好兩個分支並消除循環，才能逐筆試跑。</p>'
+  return line(samples(s).map(v=>[money(v),route(s,v).join(' → ')]))
+}
+function logEvent(v,amount,path,kind){
+  history.unshift({id:history.length+1,version:v.version,limit:v.limit,amount,path:[...path],kind})
+}
+place('rules','graph-edit',()=>button('build','以目前已儲存版本編排節點')+jump('runs','試跑紀錄'),{build:entry},{where:'#msg',after:true})
+place('simulate','boundary',()=>`<div class="stack">${msg('邊界檢查 · v'+rule.version,'各筆只執行符合條件的分支。')}
+  ${fields(samples(config()).map(v=>[money(v),v>=rule.limit?rule.yes:rule.no]))}
+  <div class="row">${button('try','試跑門檻上下')}${button('build','以這筆金額編排')}</div>${jump('runs','執行軌跡')}</div>`,{
+  build:entry,try(){for(const n of samples(config())){$('#price').value=n;$('#fire').click()}location.hash='runs'}
+},{where:'#result',after:true})
+place('runs','trace',()=>`<div class="stack"><h3>版本與路徑</h3>${history.map(h=>`<article><small>#${h.id} · v${h.version} · 門檻 ${h.limit}</small>
+  <h3>${esc(h.kind)} · ${money(h.amount)}</h3><p>${esc(h.path.join(' → '))}</p>${button('rerun:'+h.id,'用目前規則重試')}</article>`).join('')||'請先執行一次。'}
+  ${links(records(),r=>'v'+r.version+' · '+r.run)}</div>`,{
+  rerun(i){const h=history.find(r=>r.id===+i);$('#price').value=h.amount;$('#fire').click()}
+},{where:'#log',before:true,label:'版本與路徑'})
+Object.assign(p,{
+  initial:{...base.initial,exit:0,extra:false},
+  commit:'發佈規則並試跑',
+  ready(){
+    for(const id of ['#ifTrue','#ifFalse'])for(const v of targets.slice(1))if(![...$(id).options].some(o=>o.value===v))$(id).add(new Option(v,v))
+    $('#apply').addEventListener('click',()=>{
+      if(valid($('#threshold').valueAsNumber))Object.assign(draft(),config(),{exit:0,extra:false})
+    })
+    $('#fire').addEventListener('click',()=>{
+      const v=$('#price').valueAsNumber
+      if(valid(v))logEvent(rule,v,route({...config(),exit:rule.exit},v),'本機試跑')
+    })
+  },
+  draw(s){
+    return base.draw(s)+panel('合流與終止',tick(s,'extra','新增留存收據節點')+seg(s,'exit',['直接完成','回到原條件','留存收據再完成'],'分支後續')+
+      live(test(s))+action('boundary','重新試跑門檻上下'))
+  },
+  click(s,key,args){
+    if(key==='boundary'){
+      const result=verify(s)
+      if(result)return result[0]
+      return '已依序試跑 '+samples(s).length+' 筆，結果列於上方。'
+    }
+    return base.click(s,key,args)
+  },
+  change(s,k){if(k==='exit'&&s.exit===2)s.extra=true;if(k==='extra'&&!s.extra&&s.exit===2)s.exit=0},
+  issue:verify,
+  reviewIssue:s=>verify(s)||base.reviewIssue(s),
+  review:s=>base.review(s)+test(s),
+  save(r){
+    rule={version:rule.version+1,limit:r.limit,yes:targets[r.yes],no:targets[r.no],exit:r.exit}
+    r.version=rule.version;r.path=route(r)
+    logEvent(rule,r.amount,r.path,r.run)
+    runs.unshift({price:r.amount,rule,path:route(r)[2]})
+    $('#result').textContent='';render()
+  },
+  summary:r=>[...base.summary(r),['版本','v'+(r.version??rule.version+1)],['步驟',(r.path||route(r)).join(' → ')]],
+  export:r=>({version:r.version,path:r.path,boundaries:samples(r).map(n=>({amount:n,path:route(r,n)}))}),
+  after:()=>jump('runs','核對各版本路徑'),
+  reopen(s){delete s.path;delete s.version},
+  reset(){history.length=runs.length=0;rule={version:1,limit:5000,yes:'主管審核',no:'直接登記'};render()}
+})
+    })(); break
+    case "relay": (() => {
+const {work,members}=base
+const meta=new Map()
+const find=n=>tasks.find(t=>t.id===+n)
+const ref=n=>'REL-'+n
+function extra(id){
+  if(!meta.has(id))meta.set(id,{comments:[],pre:0,points:work[21-id]?.[1]||2})
+  return meta.get(id)
+}
+const blocked=t=>extra(t.id).pre&&find(extra(t.id).pre)?.stage!=='完成'
+const index=n=>n<=21?21-n:n-14
+function snapshot(s){
+  const all=[...tasks,...[15,14].filter(n=>!find(n)).map(id=>({id,title:work[index(id)][0]}))]
+  s.cards=all.map(({id,title,owner,stage})=>{
+    const i=index(id),m=extra(id)
+    const person=names.indexOf(owner)
+    s['who'+i]=person<0?4:person
+    return {i,id,title,done:stage==='完成',pt:m.points,pre:m.pre}
+  })
+  if(!records().length&&find(16).owner==='若庭')s.who5=3
+}
+function distribution(s){
+  return members.map(([name,n],i)=>{
+    const group=s.cards.filter(c=>s['who'+c.i]===i)
+    return {name,i,cap:n-(s['leave'+i]||0),group,load:sum(group.map(c=>c.pt))}
+  })
+}
+function shift(s){
+  for(const {group,load,cap} of distribution(s).slice(0,4)){
+    let over=load-cap
+    const list=group.sort((a,b)=>a.pt-b.pt||b.i-a.i)
+    while(over>0&&list.length){
+      const j=list.findIndex(c=>c.pt>=over),c=list.splice(j<0?list.length-1:j,1)[0]
+      s['who'+c.i]=4;over-=c.pt
+    }
+  }
+}
+let message='',comment=''
+function cardById(i){
+  message=comment='';openTask(find(i));location.hash='task'
+}
+function plan(){snapshot(draft());open({})}
+const redraw=place('task','relations',()=>{
+  const m=extra(current.id)
+  return `<div class="stack"><h3>前置工作與估點</h3><div class="grid">
+    <label>工作量<select data-key="pts">${[1,2,3,5,8].map(n=>`<option value="${n}" ${n===m.points?'selected':''}>${n} 點</option>`).join('')}</select></label>
+    <label>等候下列工作<select data-key="dependency"><option value="0">沒有前置工作</option>${tasks.filter(t=>t!==current).map(t=>`<option value="${t.id}" ${m.pre===t.id?'selected':''}>${ref(t.id)} · ${esc(t.title)}</option>`).join('')}</select></label></div>
+    <output>${esc(message||(!m.pre?'可開始':ref(m.pre)+(blocked(current)?' 尚未完成 · 已阻擋':' 已完成 · 已解除阻擋')))}</output>
+    <div class="row">${m.pre?button('card:'+m.pre,'開啟 '+ref(m.pre)):''}${button('plan','核對本期容量')}</div>
+    <article><h3>討論</h3>${m.comments.map(txt=>'<p>'+esc(txt)+'</p>').join('')}</article>
+    <label>補充資訊<input data-key="comment" maxlength="100" value="${esc(comment)}"></label>${button('post','留下討論')}</div>`
+},{
+  input(k,el){if(k==='comment')comment=el.value},
+  post(){if(!comment.trim())return;extra(current.id).comments.push(comment.trim());comment='';record(current,'補充討論')},
+  change(k,el){
+    if(k==='comment')return
+    message=''
+    const m=extra(current.id)
+    if(k==='pts')m.points=+el.value
+    if(k==='dependency'){
+      for(let t=find(el.value);t;t=find(extra(t.id).pre))if(t===current){message='不可循環相依';return true}
+      if(current.stage==='完成'&&+el.value&&find(el.value).stage!=='完成')message='已完成工作不能依賴未完成項目'
+      else m.pre=+el.value
+    }
+    return true
+  },
+  plan,card:cardById
+},{where:'#change',after:true,label:'相依與討論'})
+place('board','planning',()=>`<div class="stack"><div class="head"><h3>本期規劃</h3>${button('plan','排入人員與點數')}</div>${tasks.filter(blocked).map(c=>button('card:'+c.id,ref(c.id)+' 等候 '+ref(extra(c.id).pre))).join('')}${links(records(),r=>r.goal)}</div>`,{plan,card:cardById},{where:'#items',after:true})
+const loads=s=>line(distribution(s).map(r=>[r.name,r.i===4?r.load+' 點':r.load+' / '+r.cap+' 點']))
+Object.assign(p,{
+  ready(){
+    snapshot(draft())
+    for(const id of ['#filter','#assignee'])$(id).add(new Option('下期等待','待辦'))
+    $('#change').addEventListener('submit',e=>{
+      if($('#stage').value!=='待辦'&&blocked(current)){
+        e.preventDefault();e.stopImmediatePropagation();message='前置工作尚未完成';redraw()
+      }
+    },true)
+  },
+  visit(){comment=message=''},
+  enter(s){if(!s.cards||!location.hash.startsWith('#workbench')||ctx.route()!=='#home')snapshot(s)},
+  draw(s){
+    if(!s.cards)snapshot(s)
+    return panel('容量與請假',names.map((n,i)=>select({...s,['leave'+i]:s['leave'+i]||0},'leave'+i,n+' · 減少點數',[0,2,4,members[i][1]].map(k=>[k,k+' 點']))).join('')+
+      loads(s)+action('balance','移出超額任務')+'<p>點數包含本期已完成項目。REL-16 首次規劃建議改由阿澤負責。REL-15、14 是未排入的候選工作。</p>')+
+      '<div class="kanban">'+distribution(s).map(r=>`<section class="kan-col stack"><b>${r.name} · ${r.load} 點</b>
+      ${r.group.map(c=>`<div class="task-card stack"><small>${ref(c.id)} · ${c.pt} pt ${c.done?'· 已完成':''}</small>
+        <h3>${esc(c.title)}</h3>${c.pre?'<small>前置 '+ref(c.pre)+'</small>':''}${select(s,'who'+c.i,'負責人',members.map(v=>v[0]))}</div>`).join('')}</section>`).join('')+'</div>'
+  },
+  click(s,key){if(key==='balance')shift(s)},
+  issue(s){
+    const over=distribution(s).find(r=>r.i<4&&r.load>r.cap)
+    if(over)return [over.name+'超出可用點數。','移回下期待辦',shift]
+    if(distribution(s)[4].group.length===s.cards.length)return ['尚未排入任何任務。','排入訪談',{who0:0}]
+  },
+  proof:loads,
+  summary:s=>[['衝刺目標',s.goal],['範圍',s.cards.length-distribution(s)[4].group.length+' 件'],['待辦',distribution(s)[4].group.map(c=>c.title).join('、')||'無']],
+  review:s=>input(s,'goal','本期目標',80)+line(s.cards.map(c=>[c.title,members[s['who'+c.i]][0]+' · '+c.pt+' pt'])),
+  save(r){
+    for(const c of r.cards){
+      const n=r['who'+c.i],owner=members[n][0]
+      let t=find(c.id)
+      if(!t&&n!==4){t={id:c.id,title:c.title,stage:'待辦',owner,note:''};tasks.push(t);record(t,'加入本期')}
+      if(t&&t.owner!==owner){t.owner=owner;record(t,n===4?'下期待辦':'分派')}
+    }
+    render();openTask(current)
+  },
+  export:s=>({assignments:s.cards.map(c=>({id:ref(c.id),name:c.title,points:c.pt,owner:members[s['who'+c.i]][0]}))}),
+  after:()=>jump('board','回到團隊看板')+jump('activity','查看分派紀錄')
+})
+    })(); break
+    case "signal": (() => {
+const {metrics,groups}=base
+const sources=['所有來源','直接造訪','推廣連結','新活動 · 無註冊']
+function previous(s){
+  if(s.days!==7||s.segment===3)return null
+  return metrics({...s,previous:true})
+}
+const ratios=(v,j,s)=>v[j===s.start||!s.relative?s.start:j-1]
+const pct=(v,d)=>d?(v*100/d).toFixed(1)+'%':'無法推算'
+const compare=s=>{
+  const cur=metrics(s),old=previous(s)
+  return labels.slice(s.start,s.end+1).map((name,i)=>{
+    const j=i+s.start,n=cur[j],d=ratios(cur,j,s)
+    return [name,n,d,pct(n,d),i?cur[j-1]-n:'—',old?old[j]:'未提供']
+  })
+}
+function inspect(s){
+  return table(['階段','本期','分母','比例','較前步少','上期'],compare(s))+
+    '<p>推廣與直接造訪為示範拆分，另以無註冊活動示範零分母。可用範圍為 3/1 至 3/14，選 7 天能與前一週對照。</p>'
+}
+let selected=0
+function filterState(){
+  return {segment:devices.indexOf(device),days:+period.value,start:0,end:2,relative,channel:selected}
+}
+const redraw=place('funnel','sources',()=>{
+  const s=filterState(),rows=compare(s)
+  return `<div class="stack"><h2>流失與來源</h2><label>數據來源<select data-key="source">${options(sources,selected)}</select></label>
+    ${fields(rows.map(([label,n,d,rate,lost,was])=>[label,n+' / '+d+' · '+rate+' · 流失 '+lost+' ／ 上期 '+was]))}
+    <div class="row">${button('week','比較最近兩週')}${button('make','保留條件並分析')}</div></div>`
+},{change(k,el){selected=+el.value;return true},week(){period.value='7';update()},make(){open(filterState())}},{where:'#drop',after:true})
+place('saved','reports',()=>`<div class="stack"><h3>已保存的漏斗</h3>${records().map((r,i)=>`<article>
+  ${msg(sources[r.channel]+' · '+groups[r.segment],r.days+' 天 · '+labels[r.start]+' → '+labels[r.end]+' · '+(r.relative?'以前一步':'以起點')+'為分母')}
+  <div class="row">${button('view:'+i,'還原條件')}${button('record:'+i,'查看報表')}</div></article>`).join('')||'尚無漏斗分析。'}</div>`,{
+  view(i){open(records()[+i])}
+},{where:'#shelf',after:true})
+Object.assign(p,{
+  initial:{...base.initial,channel:0,relative:false},
+  ready(){
+    for(const id of ['#first','#prev'])$(id).addEventListener('click',redraw)
+    $('#pin').addEventListener('click',()=>Object.assign(saved.get(label()),{relative,source:selected}))
+    $('#shelf').addEventListener('click',e=>{
+      const a=e.target.closest('a')
+      if(a){const v=saved.get(label());relative=!!v?.relative;selected=v?.source||0;update()}
+    })
+    for(const id of ['#devices','#sample'])$(id).addEventListener('click',()=>{draft().segment=devices.indexOf(device)})
+  },
+  visit(s,key){if(key==='#overview'||key==='#funnel')Object.assign(s,filterState())},
+  draw(s){
+    return base.draw(s)+panel('比較來源',seg(s,'channel',sources,'來源')+tick(s,'relative','逐步以相鄰上一步為分母')+inspect(s))
+  },
+  issue(s){
+    const n=metrics(s)[s.start]
+    if(!n)return ['分母為零，無法推算。','保留起訖並擴大來源',{channel:0},'channel']
+    if(n<50)return ['樣本不足 50 人，無法製作分析表。','擴大樣本',{segment:0,channel:0},'segment']
+    return base.issue(s)
+  },
+  summary:s=>[...base.summary(s),['來源',sources[s.channel]],['明細分母',s.relative?'前一步':'起始人數']],
+  review:s=>base.review(s)+inspect(s),
+  export:s=>({...base.export(s),source:sources[s.channel],days:s.days,relative:s.relative,previous:previous(s),detail:compare(s)}),
+  after:()=>jump('saved','開啟已保存報表')
+})
+    })(); break
+    case "sunday": (() => {
+const {agents}=base
+const timings=letters.map((m,i)=>({total:[42,65,96,33][i],waiting:[12,20,48,0][i],closed:m.closed?1:0,reopened:0}))
+const currentId=()=>letters.indexOf(current)
+const stamp=i=>'SUN-'+(407+i)
+function privateNotes(s){
+  const notes=letters.flatMap((m,i)=>[m.drafts.private,...m.messages.filter(v=>v.by==='team').map(v=>v.text),s?.['note'+i]||''])
+  return [...new Set(notes.flatMap(t=>t.split('\n')).map(t=>t.trim()).filter(Boolean))].sort((a,b)=>b.length-a.length)
+}
+function clean(value,s){
+  let text=value.split('\n').filter(t=>!t.includes('【內部】')).join('\n')
+  for(const note of privateNotes(s))text=text.replaceAll(note,'')
+  return text.trim()
+}
+function applyDraft(s){
+  const i=currentId()
+  s.msg=i
+  if(current.drafts.public)s['reply'+i]=current.drafts.public
+  const note=current.drafts.private||current.messages.filter(t=>t.by==='team').at(-1)?.text
+  if(note)s['note'+i]=note
+  if(agents.includes(current.agent))s.agent=agents.indexOf(current.agent)
+}
+const preview=s=>`<div class="customer"><small>顧客將看到的文字</small><p>${esc(clean(s['reply'+s.msg],s)||'尚未填寫')}</p></div>`
+const redraw=place('thread','handling',()=>{
+  const i=currentId(),v=timings[i],messages=current.messages.filter(m=>m.by!=='team')
+  return `<div class="stack"><h3>${stamp(i)} · ${current.agent}</h3>
+    ${fields([['經過',v.total+' 分鐘'],['等候顧客',v.waiting+' 分鐘'],['處理時間',v.total-v.waiting+' 分鐘']])}
+    ${current.closed?'已結案，重新開啟後可再交接。':`<div class="row">${button('work','處理 5 分鐘')}${button('wait','等候 15 分鐘')}${button('pass','核對交接與回覆')}</div>`}
+    <article><h3>顧客端對話</h3>${messages.map(m=>`<p>${m.by==='visitor'?'來信':'回覆'}　${esc(m.text)}</p>`).join('')}</article>
+    ${jump('report','查看本週工時')}</div>`
+},{
+  work(){timings[currentId()].total+=5},
+  wait(){const v=timings[currentId()];v.total+=15;v.waiting+=15},
+  pass(){applyDraft(draft());open({})}
+},{where:'#status',after:true,label:'處理時間與外部對話'})
+place('report','weekly',()=>`<div class="stack">${msg('本週 · '+letters.length+' 張案件','以來信編號計一次。工時為處理中經過的時間扣除等候顧客的分鐘，結案期間不計時。')}
+  ${letters.map((m,i)=>`<div class="head">${button('thread:'+i,stamp(i)+' · '+m.name)}
+    <span>${timings[i].total-timings[i].waiting} 分鐘 · 重開 ${timings[i].reopened} 次 · ${m.closed?'結案':'處理中'}</span></div>`).join('')}
+  <article><h3>內部交接紀錄</h3>${links(records(),r=>stamp(r.msg)+' · '+agents[r.agent])}</article></div>`,{
+  thread(i){current=letters[+i];channel='public';thread();location.hash='thread'}
+},{where:'#loads',after:true})
+Object.assign(p,{
+  ready(){
+    $('#agent').add(new Option('子寧','子寧'))
+    $('#agent').addEventListener('change',redraw)
+    $('#resolve').addEventListener('click',()=>{
+      const v=timings[currentId()]
+      if(current.closed)v.closed++
+      else v.reopened++
+      redraw()
+    })
+    $('#reply').addEventListener('submit',e=>{
+      const value=$('#draft').value
+      if(channel==='public'&&clean(value,draft())!==value.trim()){
+        e.preventDefault();e.stopImmediatePropagation()
+        $('#status').textContent='含內部便條，已阻擋。請使用交接檢查。'
+      }
+    },true)
+    $('#reply').addEventListener('submit',redraw)
+  },
+  enter(s,key){if(key==='#thread')applyDraft(s)},
+  visit(s,key){
+    if(key==='#report'){
+      refresh()
+      const count=letters.filter(m=>!m.closed&&m.agent==='子寧').length
+      if(count)$('#loads').insertAdjacentHTML('beforeend','<p>子寧<b>'+count+' 封</b></p>')
+    }
+  },
+  change(s,key){
+    if(key==='msg'){
+      const m=letters[s.msg]
+      if(agents.includes(m.agent))s.agent=agents.indexOf(m.agent)
+      if(m.drafts.public)s['reply'+s.msg]=m.drafts.public
+    }
+  },
+  draw(s){
+    return base.draw(s).replace(/<div class="customer">[\s\S]*?<\/div>/,()=>preview(s))+
+      panel('處理紀錄 · '+stamp(s.msg),line(letters[s.msg].messages.map(v=>[v.by==='team'?'內部':v.by==='agent'?'回覆':'來信',v.text]))+
+        '<small>交接檔含內部摘要，僅供團隊使用。錯貼檢查比對內部標記和已知便條，不會判讀改寫後的語意。</small>')
+  },
+  issue(s){
+    const m=letters[s.msg],k='reply'+s.msg
+    if(m.closed)return ['這張案件已結案。','開啟原信件',()=>{current=m;thread();location.hash='thread'},'msg']
+    const fail=base.issue(s)
+    if(fail)return fail
+    if(clean(s[k],s)!==s[k].trim())return ['回覆含有內部便條。','僅保留顧客回覆',{[k]:clean(s[k],s)},k]
+  },
+  reviewIssue(s){return this.issue(s)},
+  proof:preview,
+  save(r){
+    const m=current=letters[r.msg],note=r['note'+r.msg].trim()
+    m.agent=agents[r.agent]
+    if(note&&m.messages.filter(v=>v.by==='team').at(-1)?.text!==note)m.messages.push({by:'team',text:note})
+    m.drafts.public=r['reply'+r.msg];m.drafts.private=''
+    channel='public';thread()
+  },
+  after:()=>jump('thread','回到對話並確認模擬回覆')
+})
+    })(); break
+    case "foldform": (() => {
+const {pathFor}=base
+const follow=[
+  [['希望安排的時間？',['週六','週日']],['是否需要器材？',['需要','自備']]],
+  [['想再參加嗎？',['願意','還不確定']],['希望收到哪種教材？',['筆記','影片']]],
+  [['午餐時間？',['中午十二點','下午一點']],['用餐方式？',['內用','外帶']]]
+]
+const questionSet=(i,v)=>[[v.question,v.options],...structuredClone(follow[i])]
+const planFrom=()=>{
+  const source=latest()
+  return {...structuredClone(source.plan||base.initial),form:active,revision:forms[active].history.length,
+    titles:questionSet(active,source),name:forms[active].title,required:source.plan?.required||false}
+}
+function begin(){
+  const s=planFrom()
+  if(ctx.route()==='#build'){
+    s.titles[0]=[$('#question').value.trim(),['#a','#b','#c'].map(id=>$(id).value.trim())]
+    if(!s.titles[0][0]||s.titles[0][1].some(v=>!v)||new Set(s.titles[0][1]).size!==3){
+      $('#warning').textContent='請確認問題與三個選項，內容不可空白或重複。';return
+    }
+  }
+  open(s)
+}
+function trace(s){
+  const {rows,loop}=pathFor(s)
+  return line(rows.map(({idx,answer})=>['Q'+(idx+1)+' · '+s.titles[idx][0],s.titles[idx][1][answer]]))+
+    pill(loop<0?'完成':'迴圈 Q'+(loop+1),loop<0?'ok':'bad')
+}
+const states=s=>[0,1,2].flatMap(a=>[0,1].flatMap(b=>[0,1].map(c=>pathFor({...s,answer0:a,answer1:b,answer2:c}))))
+const paths=s=>new Set(states(s).map(p=>p.rows.map(v=>v.idx+'-'+v.answer).join('/'))).size
+let answers={},entryError=''
+function shown(){
+  const data=latest(),s=data.plan,n=$('#choices input:checked')
+  if(!n)return []
+  let idx=0
+  const rows=[]
+  while(idx<3){
+    const answer=idx===0?+n.value:answers[idx]
+    rows.push({idx,answer})
+    if(answer==null||!s)break
+    idx=s['path'+idx+answer]
+  }
+  return rows
+}
+const questions=place('fill','questions',()=>{
+  const s=latest().plan
+  if(!s)return ''
+  return `<div class="stack">${shown().slice(1).map(({idx,answer})=>{
+    const [q,opts]=s.titles[idx]
+    return `<article><h3>${esc(q)}</h3><div class="row">${opts.map((txt,j)=>button('answer:'+idx+':'+j,(answer===j?'✓ ':'')+txt)).join('')}</div></article>`
+  }).join('')}<div role="alert">${esc(entryError)}</div></div>`
+},{answer(i,j){answers[i]=+j;entryError='';for(const k of Object.keys(answers))if(!shown().some(r=>r.idx===+k))delete answers[k]}},
+{where:'#extra',before:true,label:'依回答追問'})
+const stats=place('answers','breakdown',()=>{
+  const [i,j]=version.value.split('-').map(Number),data=forms[i].history[j]
+  const titles=data.plan?.titles||questionSet(i,data).slice(0,1)
+  return `<div class="stack"><h3>第 ${j+1} 版 · 逐題分母</h3>${titles.map(([q,opts],idx)=>{
+    const replies=data.responses.flatMap(r=>(r.shown||[{idx:0,answer:r.index}]).filter(row=>row.idx===idx))
+    return `<article>${msg(q,'看過這一題 '+replies.length+' 人')}${fields(opts.map((opt,n)=>{
+      const votes=replies.filter(v=>v.answer===n).length
+      return [opt,replies.length?votes+' / '+replies.length+' · '+Math.round(100*votes/replies.length)+'%':'無作答']
+    }))}</article>`
+  }).join('')}${links(records().filter(r=>r.form===i&&r.release===j+1),()=> '查看跳題版本')}</div>`
+},{record(){const [i,j]=version.value.split('-').map(Number);readRecord(records().findIndex(r=>r.form===i&&r.release===j+1))}},
+{where:'#analysis',after:true,label:'逐題作答人數'})
+place('build','builder',()=>`<h3>${esc(forms[active].title)} · v${forms[active].history.length}</h3><p>單題版選 C 時可設定必填追問。需要多題可帶入剛修改的題目。</p>${button('branch','編排多題與測試分支')}`,{branch:begin},{where:'#editor',after:true})
+Object.assign(p,{
+  initial:{...base.initial,...planFrom()},
+  ready(){
+    $('#choices').addEventListener('change',()=>{answers={};entryError='';questions()})
+    let pending
+    $('#poll').addEventListener('submit',e=>{
+      const list=shown(),data=latest()
+      if(list.some(r=>r.answer==null)){
+        e.preventDefault();e.stopImmediatePropagation();entryError='請回答目前的追問。';questions();return
+      }
+      pending={data,n:data.responses.length,list}
+    },true)
+    // Native validation may decline the submission. Attach only to its new response.
+    $('#poll').addEventListener('submit',()=>{
+      const {data,n,list}=pending
+      if(data.responses.length>n){
+        const row=data.responses[n]
+        row.shown=list
+        if(!row.note)delete row.note
+      }
+      pending=null
+    })
+    version.addEventListener('change',stats)
+  },
+  visit(s,key){
+    if(key==='#fill'){answers={};entryError=''}
+    if(key==='#build')Object.assign(s,planFrom())
+  },
+  draw(s){
+    const [title,opts]=s.titles[s.row]
+    return `<div class="survey">
+      <section class="stack"><h2>表單問題 · v${s.revision}</h2>${s.titles.map(([q],i)=>choice('row',i,s.row,'Q'+(i+1)+'　'+esc(q),'question')).join('')}${tick(s,'required','所有人必答第二題')}</section>
+      <section class="panel stack"><h2>${esc(title)}</h2>${opts.map((ans,j)=>select(s,'path'+s.row+j,ans,['Q1','Q2','Q3','結束'])).join('')}</section>
+      <section class="trial stack"><h2>試填</h2>${pathFor(s).rows.map(({idx})=>`<div><strong>${esc(s.titles[idx][0])}</strong>${seg(s,'answer'+idx,s.titles[idx][1],s.titles[idx][0])}</div>`).join('')}
+      ${action('reset-form','重填')}</section></div>${panel('試填路徑 · 共 '+paths(s)+' 種',trace(s))}`
+  },
+  commit:'發布這版問卷',
+  issue(s){
+    const error=base.issue(s)
+    if(error)return error
+    if(s.required&&states(s).some(v=>!v.rows.some(r=>r.idx===1)))return ['有路徑跳過必要的 Q2。','所有第一題選項接到 Q2',{row:0,path00:1,path01:1,path02:1},'path00']
+    if(s.revision!==forms[s.form].history.length)return ['已有新版本。','載入最新版本',v=>{choose(v.form);Object.assign(v,planFrom())},'row']
+  },
+  proof:trace,review:s=>input(s,'name','表單名稱',40)+trace(s),
+  save(r,s){
+    active=r.form
+    const [question,opts]=r.titles[0]
+    r.release=r.revision+1
+    forms[active].history.push({question,options:opts.slice(),branch:branch.checked,theme:theme.value,responses:[],plan:structuredClone(r)})
+    $('#library').children[active].querySelector('h3').textContent=question
+    if(!active){
+      $('.stage .poster h3').textContent=question
+      for(const a of document.querySelectorAll('[data-example]'))a.textContent=letter(+a.dataset.example)+opts[+a.dataset.example]
+    }
+    choose(active);s.revision=r.release
+  },
+  export(s){return {version:s.release,questions:s.titles.map(([title])=>title),path:pathFor(s).rows,branches:s.titles.map(([,opts],i)=>opts.map((name,j)=>({name,next:s['path'+i+j]}))) }},
+  reopen(s){s.revision=forms[s.form].history.length},
+  after:()=>jump('fill','填寫已發佈問卷')+jump('answers','查看逐題分母')
+})
+    })(); break
   }
   if(views.length){
     const {ready,visit}=p
@@ -2764,7 +3921,7 @@ Object.assign(p,{
   }
   registry.keyring={
     dark:true,icon:'shield',kicker:'KEYRING  /  RECOVERY',steps:['選擇方式','身分確認','復原紀錄'],commit:'完成復原',
-    initial:{device:0,mode:0,cancelled:false,code:'',used:[0],protect:true},
+    initial:{device:0,mode:0,cancelled:false,code:'',used:[],protect:true},
     draw(s){
       return `<section class="login stack vault">${orbit}
         ${lead('回到你的保管庫','選擇一台可信任的裝置，或使用一次性備援碼。')}
@@ -5279,7 +6436,9 @@ Object.assign(p,{
   function entries(s){
     return forecast.map(([name,value],i)=>{
       const stage=s['stage'+i],month=s['month'+i],chance=s['chance'+i]
-      return {name,value,stage,month,chance,projected:Math.round(value*chance/100),included:(s.quarter===0)===(month<=12)}
+      const lost=s['lost'+i]||''
+      return {idx:i,name,value,stage,month,chance,lost,day:s['day'+i]||18,follow:s['follow'+i]||'',
+        projected:lost?0:Math.round(value*chance/100),included:!lost&&(s.quarter===0)===(month<=12)}
     })
   }
   const quarter=s=>entries(s).filter(v=>v.included)
@@ -5289,13 +6448,14 @@ Object.assign(p,{
   }).join('')}</div>`
   const dealTotals=s=>facts(['商機總額',money(sum(quarter(s).map(c=>c.value)))],['加權預測',money(sum(quarter(s).map(c=>c.projected)))],['已成交',money(sum(quarter(s).filter(c=>c.stage===3).map(c=>c.value)))])
   registry.dealroom={
+    entries,
     custom:true,icon:'layers',kicker:'DEALROOM   /   SALES',steps:['營收預測','快照內容','預測紀錄'],cta:'保存預測',commit:'保存季度快照',
     initial:{deal:0,quarter:0,scope:0,...Object.fromEntries(forecast.flatMap((v,i)=>[['stage'+i,v[2]],['chance'+i,baseOdds[v[2]]],['month'+i,v[3]]]))},
     draw(s){
       const i=s.deal,selected=entries(s)[i]
       return `<div class="crm-title row">${feature('DEALROOM　/　PIPELINE','本季能簽下多少？')}${seg(s,'quarter',['2026 Q4','2027 Q1'],'預測季度')}</div>`+
         split(panel('商機漏斗',live(dealTotals(s)+forecastBar(s),'stack')+
-          `<div class="deals">${entries(s).map((v,j)=>choice('deal',j,i,`<b>${v.name}</b><span>${phases[v.stage]}</span><span>${v.month%12||12} 月</span><span data-live>${v.chance}%</span><span data-live>${v.included?money(v.projected):'跨季'}</span>`,'deal')).join('')}</div>`,
+          `<div class="deals">${entries(s).map((v,j)=>choice('deal',j,i,`<b>${v.name}</b><span>${phases[v.stage]}</span><span>${v.month%12||12} 月</span><span data-live>${v.chance}%</span><span data-live>${v.lost?'失單':v.included?money(v.projected):'跨季'}</span>`,'deal')).join('')}</div>`,
           pill(quarter(s).length+' 案納入')),
           panel(selected.name,select(s,'stage'+i,'銷售階段',phases)+select(s,'month'+i,'預計簽約月份',[10,11,12,13,14,15].map(m=>[m,(m>12?'2027 / ':'2026 / ')+pad(m%12||12)]))+
             (selected.stage===3?pill('已成交 · 100%','ok'):range(s,'chance'+i,'成交信心',0,95,'%',5))+
@@ -5361,7 +6521,7 @@ Object.assign(p,{
     return [...startSlots.filter(v=>v>s.at),...startSlots.filter(v=>v<=s.at)].find(k=>canMeet(s,k))
   }
 
-  const changeMoney=s=>[54000,s.new*300,-s.left*300,-s.lostTeams*1200,s.up*900]
+  const changeMoney=s=>[s.opening*300+s.groups*1200,s.new*300,-s.left*300,-s.lostTeams*1200,s.up*900]
   const waterfall=s=>{
     const labels=['期初','新訂','個人流失','團隊流失','升級','期末']
     const values=changeMoney(s)
@@ -5377,19 +6537,19 @@ Object.assign(p,{
         <text x="${x+38}" y="286" text-anchor="middle">${labels[i]}</text>`
       }).join(''))
   }
-  const subscriptions=s=>facts(['個人方案',100+s.new-s.left-s.up+' 人','每人 NT$ 300'],['團隊方案',20+s.up-s.lostTeams+' 組','每組 NT$ 1,200'],['期末月收',money(sum(changeMoney(s)))])
+  const subscriptions=s=>facts(['個人方案',s.opening+s.new-s.left-s.up+' 人','每人 NT$ 300'],['團隊方案',s.groups+s.up-s.lostTeams+' 組','每組 NT$ 1,200'],['期末月收',money(sum(changeMoney(s)))])
   registry.ledgerly={
     icon:'pulse',kicker:'LEDGERLY　/　MRR SIMULATOR',steps:['訂戶模型','預測明細','營收紀錄'],cta:'核對營收',commit:'保存推估',
     initial:{new:12,left:8,up:6,lostTeams:1,term:1},
     draw(s){
       return split(panel('經常性收入 · 月變動',live(waterfall(s)+subscriptions(s),'stack'),pill('TWD'))+
-        panel('如何計算','<p>月初有 100 個個人帳號與 20 個團隊。只有原有個人帳號可以升級，升級後每組每月多 900 元。新訂戶下一個月才能升級。</p>'),
-        panel('變動條件',range(s,'new','新增個人帳號',0,60,' 人')+range(s,'left','個人取消',0,100,' 人')+
-          range(s,'up','個人轉團隊',0,100,' 組')+range(s,'lostTeams','團隊取消',0,20,' 組')+
-          live(line([['可升級上限',(100-s.left)+' 組'],['升級淨增',money(s.up*900)]]))))
+        panel('如何計算','<p>月初有 '+s.opening+' 個個人帳號與 '+s.groups+' 個團隊。只有原有個人帳號可以升級，升級後每組每月多 900 元。新訂戶下一個月才能升級。</p>'),
+        panel('變動條件',range(s,'new','新增個人帳號',0,60,' 人')+range(s,'left','個人取消',0,s.opening,' 人')+
+          range(s,'up','個人轉團隊',0,s.opening,' 組')+range(s,'lostTeams','團隊取消',0,s.groups,' 組')+
+          live(line([['可升級上限',(s.opening-s.left)+' 組'],['升級淨增',money(s.up*900)]]))))
     },
     issue:s=>s.left+s.up>100?['取消與升級人數超過原有個人帳號。','依可用帳號調整',{up:100-s.left},'up']:null,
-    proof:waterfall,summary:s=>[['期末月收',money(sum(changeMoney(s)))],['淨變動',money(sum(changeMoney(s))-54000)],['升級',s.up+' 組'],['期間',s.term+' 個月'],['相同月收推估',money(sum(changeMoney(s))*s.term)]],
+    proof:waterfall,summary:s=>[['期末月收',money(sum(changeMoney(s)))],['淨變動',money(sum(changeMoney(s))-s.opening*300-s.groups*1200)],['升級',s.up+' 組'],['期間',s.term+' 個月'],['相同月收推估',money(sum(changeMoney(s))*s.term)]],
     review:s=>seg(s,'term',[[1,'1 個月'],[3,'3 個月'],[12,'12 個月']],'預估期間')+subscriptions(s),
     export:s=>({added:s.new,cancelled:s.left,cancelledTeams:s.lostTeams,upgraded:s.up})
   }
@@ -5439,7 +6599,7 @@ Object.assign(p,{
     export:s=>({locale:s.lang?'ja-JP':'zh-TW',messages:Object.fromEntries(strings.map((v,i)=>[v[0],s[keyFor(s,i)]])),...(s.include?{source:Object.fromEntries(strings.map(v=>v.slice(0,2)))}:{})})
   }
 
-  const targets=['尚未連接','主管審核','直接登記','財務複核']
+  const targets=['尚未連接','主管審核','直接登記','財務覆核','採購覆核','送組長確認']
   const granted=s=>s.amount>=s.limit
   const chosen=s=>targets[granted(s)?s.yes:s.no]
   const graph=s=>`<div class="flow-map"><div class="node begin"><small>01　收到申請</small><strong>${money(s.amount)}</strong></div>
@@ -5448,6 +6608,7 @@ Object.assign(p,{
       <small>${i?'否　小額':'是　大額'} ${granted(s)===!i?'● 命中':''}</small><strong>${targets[s[key]]}</strong>
       </div>`).join('')}</div></div>`
   registry.flowkit={
+    targets,
     icon:'layers',dark:true,kicker:'FLOWKIT　/　FINANCE　・　SANDBOX',steps:['節點編排','試跑結果','執行軌跡'],cta:'試跑事件',commit:'保存本次試跑',
     initial:{amount:7850,limit:5000,yes:1,no:2,run:'展場印刷申請'},
     draw(s){
@@ -5486,6 +6647,7 @@ Object.assign(p,{
       <h3>${work[j][0]}</h3>${select(s,'who'+j,'負責人',members.map(m=>m[0]))}</div>`).join('')||'<p>尚無任務</p>'}</section>`
   }).join('')
   registry.relay={
+    work,members,
     icon:'grid',kicker:'RELAY   /   SPRINT 12　·　產品改版',steps:['衝刺分派','承諾範圍','衝刺紀錄'],cta:'核對點數',commit:'保存衝刺',
     initial:{who0:0,who1:1,who2:2,who3:0,who4:1,who5:3,who6:4,who7:4,goal:'完成手機導覽與首次使用體驗'},
     draw(s){
@@ -5520,19 +6682,21 @@ Object.assign(p,{
   const metricNames=['到站','註冊','發佈']
   const groups=['所有訪客','桌機','手機','邀請測試組']
   const metrics=s=>metricNames.map((_,i)=>{
-    if(s.segment===3)return [28,12,4][i]
-    return sum(visits.map((series,j)=>s.segment===0||s.segment===j+1?
-      sum(series.slice(-s.days).map(n=>Math.round(n*[[1,.5,.25],[1,.4,.12]][j][i]))):0))
+    const all=s.segment===3?[28,12,4][i]:sum(visits.map((series,j)=>s.segment===0||s.segment===j+1?
+      sum((s.previous?series.slice(0,7):series.slice(-s.days)).map(n=>Math.round(n*[[1,.5,.25],[1,.4,.12]][j][i]))):0))
+    const direct=Math.round(all*[.54,.62,.72][i])
+    return [all,direct,all-direct,i?0:Math.round(all*.1)][s.channel||0]
   })
-  const rate=(a,b)=>round(a/b*100,2)+'%'
+  const rate=(a,b)=>b?round(a/b*100,2)+'%':'無法推算'
   const funnel=s=>{
     const m=metrics(s)
     return `<div class="funnel">${m.map((n,i)=>i<s.start||i>s.end?'':`<div class="funnel-stage">
       <div class="row"><b>${pad(i+1)}　${metricNames[i]}</b><strong>${n.toLocaleString('en-US')} 人</strong></div>
-      <div class="funnel-meter"><i style="width:${n/m[s.start]*100}%"></i></div>
-      <small>${rate(n,m[s.start])} ${i>s.start?'　·　前一步流失 '+(m[i-1]-n)+' 人':'　·　基準群組'}</small></div>`).join('')}</div>`
+      <div class="funnel-meter"><i style="width:${m[s.start]?n/m[s.start]*100:0}%"></i></div>
+      <small>${rate(n,m[s.relative&&i>s.start?i-1:s.start])} ${i>s.start?'　·　前一步流失 '+(m[i-1]-n)+' 人':'　·　基準群組'}</small></div>`).join('')}</div>`
   }
   registry.signal={
+    metrics,groups,
     dark:true,icon:'pulse',kicker:'SIGNAL　/　FUNNEL EXPLORER',steps:['分群條件','漏斗摘要','分析紀錄'],cta:'生成分析表',commit:'保存分析',
     initial:{segment:0,start:0,end:2,days:14,metric:0},
     draw(s){
@@ -5552,34 +6716,36 @@ Object.assign(p,{
     summary(s){
       const m=metrics(s)
       return [['群組',groups[s.segment]],['分析期間',s.days+' 天'],['起訖',metricNames[s.start]+' → '+metricNames[s.end]],['分母',m[s.start]+' 人'],
-        ['轉換率',rate(m[s.end],m[s.start])],['報表重點',s.metric?'人數':'比率']]
+        ['整體轉換率',rate(m[s.end],m[s.start])],['報表重點',s.metric?'人數':'比率']]
     },
-    review:s=>seg(s,'metric',['比率','人數'],'報表重點')+line(metrics(s).flatMap((n,i)=>i<s.start||i>s.end?[]:[[metricNames[i],s.metric?n+' 人':rate(n,metrics(s)[s.start])]])),
+    review:s=>seg(s,'metric',['比率','人數'],'報表重點')+line(metrics(s).flatMap((n,i)=>i<s.start||i>s.end?[]:[[metricNames[i],s.metric?n+' 人':rate(n,metrics(s)[s.relative&&i>s.start?i-1:s.start])]])),
     export:s=>({steps:metrics(s).slice(s.start,s.end+1)})
   }
 
   const messages=[
     ['依庭','可以更改取貨日嗎？','我原本選週五到店取貨，臨時要出差。可以改到下週三嗎？','請確認下週三的保留名額。','謝謝你提前告知，請再確認方便取貨的時段。'],
     ['阿傑','禮物包裝的選擇','朋友要搬新家，有適合喬遷的禮物包裝嗎？','請先查暖黃色包裝紙的庫存。','可以附上一張小卡。你希望寫下什麼祝福呢？'],
-    ['禾子','週六手作課候補','最近一場額滿了，想問哪裡可以登記候補。','先向課務確認候補名單。','已收到你的問題，我們正在確認下一場的時間。']
+    ['禾子','週六手作課候補','最近一場額滿了，想問哪裡可以登記候補。','先向課務確認候補名單。','已收到你的問題，我們正在確認下一場的時間。'],
+    ['小花','已收到明信片','今天收到了，謝謝你們！','確認明信片已到。','謝謝你回覆收件狀況。']
   ]
   const agents=['小岑','阿漫','子寧']
   const privateLine=txt=>txt.includes('【內部】')
   const visibleReply=s=>s['reply'+s.msg].split('\n').filter(t=>!privateLine(t)).join('\n').trim()
   const customer=s=>`<div class="customer"><small>顧客將看到的文字</small><p>${esc(visibleReply(s)||'尚未填寫')}</p></div>`
   registry.sunday={
+    agents,
     icon:'mail',kicker:'SUNDAY　/　TEAM INBOX',steps:['整理對話','交接核對','交接紀錄'],cta:'預覽交接',commit:'保存交接',
     initial:{msg:0,agent:0,notify:true,...Object.fromEntries(messages.flatMap((v,i)=>[['note'+i,v[3]],['reply'+i,v[4]]]))},
     draw(s){
       const [name,subject,body]=messages[s.msg]
       return `<div class="inbox-grid"><aside class="mail-list stack">
-        <h2>待交接　3</h2>${messages.map(([who,heading],i)=>choice('msg',i,s.msg,
+        <h2>本週案件　4</h2>${messages.map(([who,heading],i)=>choice('msg',i,s.msg,
           `<span class="avatar">${who[0]}</span><span><b>${who}</b><small>${heading}</small></span>`,'thread')).join('')}
         ${cover('sunday','共享信箱插畫')}</aside>
         <section class="panel"><h2>${subject}</h2>
-          <div class="balloon"><b>${name}</b><p>${body}</p></div>${area(s,'reply'+s.msg,'回覆草稿',360,5)}
+          <div class="balloon"><b>${name}</b><p>${body}</p></div>${area(s,'reply'+s.msg,'回覆草稿',600,5)}
           ${live(customer(s))}<small>確認後只保存示範，不會送出訊息。</small></section>
-        <aside class="panel"><h2>內部交接</h2>${select(s,'agent','接手專員',agents)+area(s,'note'+s.msg,'內部摘要',160,4)}
+        <aside class="panel"><h2>內部交接</h2>${select(s,'agent','接手專員',agents)+area(s,'note'+s.msg,'內部摘要',600,4)}
           ${action('misplace','模擬誤貼內部備註')}<small>標為「【內部】」的整行只供團隊閱讀。</small></aside></div>`
     },
     click(s,cmd){
@@ -5624,6 +6790,7 @@ Object.assign(p,{
       ${icon('next')}${loop<0?pill('完成','ok'):pill('迴圈 Q'+(loop+1),'bad')}</div>`
   }
   registry.foldform={
+    pathFor,
     icon:'file',kicker:'FOLDFORM　/　活動調查　03',steps:['跳題編排','試填路徑','表單紀錄'],cta:'檢查所有分支',commit:'保存路徑圖',
     initial:{row:0,answer0:0,answer1:0,answer2:1,path00:1,path01:2,path02:3,path10:2,path11:3,path20:3,path21:3,name:'週末工作坊'},
     draw(s){

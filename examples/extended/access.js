@@ -54,7 +54,7 @@
   }
   registry.keyring={
     dark:true,icon:'shield',kicker:'KEYRING  /  RECOVERY',steps:['選擇方式','身分確認','復原紀錄'],commit:'完成復原',
-    initial:{device:0,mode:0,cancelled:false,code:'',used:[0],protect:true},
+    initial:{device:0,mode:0,cancelled:false,code:'',used:[],protect:true},
     draw(s){
       return `<section class="login stack vault">${orbit}
         ${lead('回到你的保管庫','選擇一台可信任的裝置，或使用一次性備援碼。')}

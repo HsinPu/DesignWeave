@@ -9,7 +9,7 @@ NAV = "library/extended/navigation.js"
 RUNTIME = "examples/site.js"
 PALETTES = "library/flagships/shared/palettes.js"
 BASE = "examples/extended/"
-PRODUCTS = ("filters", "counter", "cutline", "daypost", "roastery", "lenslab", "beacon", "hostline", "meshview", "rackbay", "greenbar", "claims", "dispatch", "shiftbook", "remit", "stockroom", "daymark", "gatehouse", "pulsegrid", "noteboard", "diffdesk", "habitbox", "cartograph", "inbox", "file-desk", "assistant", "team-setup")
+PRODUCTS = ("filters", "counter", "cutline", "daypost", "roastery", "lenslab", "beacon", "hostline", "meshview", "rackbay", "greenbar", "claims", "dispatch", "shiftbook", "remit", "stockroom", "daymark", "gatehouse", "pulsegrid", "noteboard", "diffdesk", "habitbox", "cartograph", "inbox", "file-desk", "assistant", "team-setup", "cove", "keyring", "portal", "hearth", "dealroom", "slotty", "ledgerly", "polyglot", "flowkit", "relay", "signal", "sunday", "foldform")
 SUPPORT = {"library/products/" + name for name in ("runtime.js", "journal.js", "native.css")}
 SUPPORT.update("library/products/sites/" + key + ".js" for key in PRODUCTS)
 

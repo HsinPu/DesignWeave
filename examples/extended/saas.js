@@ -12,7 +12,9 @@
   function entries(s){
     return forecast.map(([name,value],i)=>{
       const stage=s['stage'+i],month=s['month'+i],chance=s['chance'+i]
-      return {name,value,stage,month,chance,projected:Math.round(value*chance/100),included:(s.quarter===0)===(month<=12)}
+      const lost=s['lost'+i]||''
+      return {idx:i,name,value,stage,month,chance,lost,day:s['day'+i]||18,follow:s['follow'+i]||'',
+        projected:lost?0:Math.round(value*chance/100),included:!lost&&(s.quarter===0)===(month<=12)}
     })
   }
   const quarter=s=>entries(s).filter(v=>v.included)
@@ -22,13 +24,14 @@
   }).join('')}</div>`
   const dealTotals=s=>facts(['商機總額',money(sum(quarter(s).map(c=>c.value)))],['加權預測',money(sum(quarter(s).map(c=>c.projected)))],['已成交',money(sum(quarter(s).filter(c=>c.stage===3).map(c=>c.value)))])
   registry.dealroom={
+    entries,
     custom:true,icon:'layers',kicker:'DEALROOM   /   SALES',steps:['營收預測','快照內容','預測紀錄'],cta:'保存預測',commit:'保存季度快照',
     initial:{deal:0,quarter:0,scope:0,...Object.fromEntries(forecast.flatMap((v,i)=>[['stage'+i,v[2]],['chance'+i,baseOdds[v[2]]],['month'+i,v[3]]]))},
     draw(s){
       const i=s.deal,selected=entries(s)[i]
       return `<div class="crm-title row">${feature('DEALROOM　/　PIPELINE','本季能簽下多少？')}${seg(s,'quarter',['2026 Q4','2027 Q1'],'預測季度')}</div>`+
         split(panel('商機漏斗',live(dealTotals(s)+forecastBar(s),'stack')+
-          `<div class="deals">${entries(s).map((v,j)=>choice('deal',j,i,`<b>${v.name}</b><span>${phases[v.stage]}</span><span>${v.month%12||12} 月</span><span data-live>${v.chance}%</span><span data-live>${v.included?money(v.projected):'跨季'}</span>`,'deal')).join('')}</div>`,
+          `<div class="deals">${entries(s).map((v,j)=>choice('deal',j,i,`<b>${v.name}</b><span>${phases[v.stage]}</span><span>${v.month%12||12} 月</span><span data-live>${v.chance}%</span><span data-live>${v.lost?'失單':v.included?money(v.projected):'跨季'}</span>`,'deal')).join('')}</div>`,
           pill(quarter(s).length+' 案納入')),
           panel(selected.name,select(s,'stage'+i,'銷售階段',phases)+select(s,'month'+i,'預計簽約月份',[10,11,12,13,14,15].map(m=>[m,(m>12?'2027 / ':'2026 / ')+pad(m%12||12)]))+
             (selected.stage===3?pill('已成交 · 100%','ok'):range(s,'chance'+i,'成交信心',0,95,'%',5))+
@@ -94,7 +97,7 @@
     return [...startSlots.filter(v=>v>s.at),...startSlots.filter(v=>v<=s.at)].find(k=>canMeet(s,k))
   }
 
-  const changeMoney=s=>[54000,s.new*300,-s.left*300,-s.lostTeams*1200,s.up*900]
+  const changeMoney=s=>[s.opening*300+s.groups*1200,s.new*300,-s.left*300,-s.lostTeams*1200,s.up*900]
   const waterfall=s=>{
     const labels=['期初','新訂','個人流失','團隊流失','升級','期末']
     const values=changeMoney(s)
@@ -110,19 +113,19 @@
         <text x="${x+38}" y="286" text-anchor="middle">${labels[i]}</text>`
       }).join(''))
   }
-  const subscriptions=s=>facts(['個人方案',100+s.new-s.left-s.up+' 人','每人 NT$ 300'],['團隊方案',20+s.up-s.lostTeams+' 組','每組 NT$ 1,200'],['期末月收',money(sum(changeMoney(s)))])
+  const subscriptions=s=>facts(['個人方案',s.opening+s.new-s.left-s.up+' 人','每人 NT$ 300'],['團隊方案',s.groups+s.up-s.lostTeams+' 組','每組 NT$ 1,200'],['期末月收',money(sum(changeMoney(s)))])
   registry.ledgerly={
     icon:'pulse',kicker:'LEDGERLY　/　MRR SIMULATOR',steps:['訂戶模型','預測明細','營收紀錄'],cta:'核對營收',commit:'保存推估',
     initial:{new:12,left:8,up:6,lostTeams:1,term:1},
     draw(s){
       return split(panel('經常性收入 · 月變動',live(waterfall(s)+subscriptions(s),'stack'),pill('TWD'))+
-        panel('如何計算','<p>月初有 100 個個人帳號與 20 個團隊。只有原有個人帳號可以升級，升級後每組每月多 900 元。新訂戶下一個月才能升級。</p>'),
-        panel('變動條件',range(s,'new','新增個人帳號',0,60,' 人')+range(s,'left','個人取消',0,100,' 人')+
-          range(s,'up','個人轉團隊',0,100,' 組')+range(s,'lostTeams','團隊取消',0,20,' 組')+
-          live(line([['可升級上限',(100-s.left)+' 組'],['升級淨增',money(s.up*900)]]))))
+        panel('如何計算','<p>月初有 '+s.opening+' 個個人帳號與 '+s.groups+' 個團隊。只有原有個人帳號可以升級，升級後每組每月多 900 元。新訂戶下一個月才能升級。</p>'),
+        panel('變動條件',range(s,'new','新增個人帳號',0,60,' 人')+range(s,'left','個人取消',0,s.opening,' 人')+
+          range(s,'up','個人轉團隊',0,s.opening,' 組')+range(s,'lostTeams','團隊取消',0,s.groups,' 組')+
+          live(line([['可升級上限',(s.opening-s.left)+' 組'],['升級淨增',money(s.up*900)]]))))
     },
     issue:s=>s.left+s.up>100?['取消與升級人數超過原有個人帳號。','依可用帳號調整',{up:100-s.left},'up']:null,
-    proof:waterfall,summary:s=>[['期末月收',money(sum(changeMoney(s)))],['淨變動',money(sum(changeMoney(s))-54000)],['升級',s.up+' 組'],['期間',s.term+' 個月'],['相同月收推估',money(sum(changeMoney(s))*s.term)]],
+    proof:waterfall,summary:s=>[['期末月收',money(sum(changeMoney(s)))],['淨變動',money(sum(changeMoney(s))-s.opening*300-s.groups*1200)],['升級',s.up+' 組'],['期間',s.term+' 個月'],['相同月收推估',money(sum(changeMoney(s))*s.term)]],
     review:s=>seg(s,'term',[[1,'1 個月'],[3,'3 個月'],[12,'12 個月']],'預估期間')+subscriptions(s),
     export:s=>({added:s.new,cancelled:s.left,cancelledTeams:s.lostTeams,upgraded:s.up})
   }
@@ -172,7 +175,7 @@
     export:s=>({locale:s.lang?'ja-JP':'zh-TW',messages:Object.fromEntries(strings.map((v,i)=>[v[0],s[keyFor(s,i)]])),...(s.include?{source:Object.fromEntries(strings.map(v=>v.slice(0,2)))}:{})})
   }
 
-  const targets=['尚未連接','主管審核','直接登記','財務複核']
+  const targets=['尚未連接','主管審核','直接登記','財務覆核','採購覆核','送組長確認']
   const granted=s=>s.amount>=s.limit
   const chosen=s=>targets[granted(s)?s.yes:s.no]
   const graph=s=>`<div class="flow-map"><div class="node begin"><small>01　收到申請</small><strong>${money(s.amount)}</strong></div>
@@ -181,6 +184,7 @@
       <small>${i?'否　小額':'是　大額'} ${granted(s)===!i?'● 命中':''}</small><strong>${targets[s[key]]}</strong>
       </div>`).join('')}</div></div>`
   registry.flowkit={
+    targets,
     icon:'layers',dark:true,kicker:'FLOWKIT　/　FINANCE　・　SANDBOX',steps:['節點編排','試跑結果','執行軌跡'],cta:'試跑事件',commit:'保存本次試跑',
     initial:{amount:7850,limit:5000,yes:1,no:2,run:'展場印刷申請'},
     draw(s){
@@ -219,6 +223,7 @@
       <h3>${work[j][0]}</h3>${select(s,'who'+j,'負責人',members.map(m=>m[0]))}</div>`).join('')||'<p>尚無任務</p>'}</section>`
   }).join('')
   registry.relay={
+    work,members,
     icon:'grid',kicker:'RELAY   /   SPRINT 12　·　產品改版',steps:['衝刺分派','承諾範圍','衝刺紀錄'],cta:'核對點數',commit:'保存衝刺',
     initial:{who0:0,who1:1,who2:2,who3:0,who4:1,who5:3,who6:4,who7:4,goal:'完成手機導覽與首次使用體驗'},
     draw(s){
@@ -253,19 +258,21 @@
   const metricNames=['到站','註冊','發佈']
   const groups=['所有訪客','桌機','手機','邀請測試組']
   const metrics=s=>metricNames.map((_,i)=>{
-    if(s.segment===3)return [28,12,4][i]
-    return sum(visits.map((series,j)=>s.segment===0||s.segment===j+1?
-      sum(series.slice(-s.days).map(n=>Math.round(n*[[1,.5,.25],[1,.4,.12]][j][i]))):0))
+    const all=s.segment===3?[28,12,4][i]:sum(visits.map((series,j)=>s.segment===0||s.segment===j+1?
+      sum((s.previous?series.slice(0,7):series.slice(-s.days)).map(n=>Math.round(n*[[1,.5,.25],[1,.4,.12]][j][i]))):0))
+    const direct=Math.round(all*[.54,.62,.72][i])
+    return [all,direct,all-direct,i?0:Math.round(all*.1)][s.channel||0]
   })
-  const rate=(a,b)=>round(a/b*100,2)+'%'
+  const rate=(a,b)=>b?round(a/b*100,2)+'%':'無法推算'
   const funnel=s=>{
     const m=metrics(s)
     return `<div class="funnel">${m.map((n,i)=>i<s.start||i>s.end?'':`<div class="funnel-stage">
       <div class="row"><b>${pad(i+1)}　${metricNames[i]}</b><strong>${n.toLocaleString('en-US')} 人</strong></div>
-      <div class="funnel-meter"><i style="width:${n/m[s.start]*100}%"></i></div>
-      <small>${rate(n,m[s.start])} ${i>s.start?'　·　前一步流失 '+(m[i-1]-n)+' 人':'　·　基準群組'}</small></div>`).join('')}</div>`
+      <div class="funnel-meter"><i style="width:${m[s.start]?n/m[s.start]*100:0}%"></i></div>
+      <small>${rate(n,m[s.relative&&i>s.start?i-1:s.start])} ${i>s.start?'　·　前一步流失 '+(m[i-1]-n)+' 人':'　·　基準群組'}</small></div>`).join('')}</div>`
   }
   registry.signal={
+    metrics,groups,
     dark:true,icon:'pulse',kicker:'SIGNAL　/　FUNNEL EXPLORER',steps:['分群條件','漏斗摘要','分析紀錄'],cta:'生成分析表',commit:'保存分析',
     initial:{segment:0,start:0,end:2,days:14,metric:0},
     draw(s){
@@ -285,34 +292,36 @@
     summary(s){
       const m=metrics(s)
       return [['群組',groups[s.segment]],['分析期間',s.days+' 天'],['起訖',metricNames[s.start]+' → '+metricNames[s.end]],['分母',m[s.start]+' 人'],
-        ['轉換率',rate(m[s.end],m[s.start])],['報表重點',s.metric?'人數':'比率']]
+        ['整體轉換率',rate(m[s.end],m[s.start])],['報表重點',s.metric?'人數':'比率']]
     },
-    review:s=>seg(s,'metric',['比率','人數'],'報表重點')+line(metrics(s).flatMap((n,i)=>i<s.start||i>s.end?[]:[[metricNames[i],s.metric?n+' 人':rate(n,metrics(s)[s.start])]])),
+    review:s=>seg(s,'metric',['比率','人數'],'報表重點')+line(metrics(s).flatMap((n,i)=>i<s.start||i>s.end?[]:[[metricNames[i],s.metric?n+' 人':rate(n,metrics(s)[s.relative&&i>s.start?i-1:s.start])]])),
     export:s=>({steps:metrics(s).slice(s.start,s.end+1)})
   }
 
   const messages=[
     ['依庭','可以更改取貨日嗎？','我原本選週五到店取貨，臨時要出差。可以改到下週三嗎？','請確認下週三的保留名額。','謝謝你提前告知，請再確認方便取貨的時段。'],
     ['阿傑','禮物包裝的選擇','朋友要搬新家，有適合喬遷的禮物包裝嗎？','請先查暖黃色包裝紙的庫存。','可以附上一張小卡。你希望寫下什麼祝福呢？'],
-    ['禾子','週六手作課候補','最近一場額滿了，想問哪裡可以登記候補。','先向課務確認候補名單。','已收到你的問題，我們正在確認下一場的時間。']
+    ['禾子','週六手作課候補','最近一場額滿了，想問哪裡可以登記候補。','先向課務確認候補名單。','已收到你的問題，我們正在確認下一場的時間。'],
+    ['小花','已收到明信片','今天收到了，謝謝你們！','確認明信片已到。','謝謝你回覆收件狀況。']
   ]
   const agents=['小岑','阿漫','子寧']
   const privateLine=txt=>txt.includes('【內部】')
   const visibleReply=s=>s['reply'+s.msg].split('\n').filter(t=>!privateLine(t)).join('\n').trim()
   const customer=s=>`<div class="customer"><small>顧客將看到的文字</small><p>${esc(visibleReply(s)||'尚未填寫')}</p></div>`
   registry.sunday={
+    agents,
     icon:'mail',kicker:'SUNDAY　/　TEAM INBOX',steps:['整理對話','交接核對','交接紀錄'],cta:'預覽交接',commit:'保存交接',
     initial:{msg:0,agent:0,notify:true,...Object.fromEntries(messages.flatMap((v,i)=>[['note'+i,v[3]],['reply'+i,v[4]]]))},
     draw(s){
       const [name,subject,body]=messages[s.msg]
       return `<div class="inbox-grid"><aside class="mail-list stack">
-        <h2>待交接　3</h2>${messages.map(([who,heading],i)=>choice('msg',i,s.msg,
+        <h2>本週案件　4</h2>${messages.map(([who,heading],i)=>choice('msg',i,s.msg,
           `<span class="avatar">${who[0]}</span><span><b>${who}</b><small>${heading}</small></span>`,'thread')).join('')}
         ${cover('sunday','共享信箱插畫')}</aside>
         <section class="panel"><h2>${subject}</h2>
-          <div class="balloon"><b>${name}</b><p>${body}</p></div>${area(s,'reply'+s.msg,'回覆草稿',360,5)}
+          <div class="balloon"><b>${name}</b><p>${body}</p></div>${area(s,'reply'+s.msg,'回覆草稿',600,5)}
           ${live(customer(s))}<small>確認後只保存示範，不會送出訊息。</small></section>
-        <aside class="panel"><h2>內部交接</h2>${select(s,'agent','接手專員',agents)+area(s,'note'+s.msg,'內部摘要',160,4)}
+        <aside class="panel"><h2>內部交接</h2>${select(s,'agent','接手專員',agents)+area(s,'note'+s.msg,'內部摘要',600,4)}
           ${action('misplace','模擬誤貼內部備註')}<small>標為「【內部】」的整行只供團隊閱讀。</small></aside></div>`
     },
     click(s,cmd){
@@ -357,6 +366,7 @@
       ${icon('next')}${loop<0?pill('完成','ok'):pill('迴圈 Q'+(loop+1),'bad')}</div>`
   }
   registry.foldform={
+    pathFor,
     icon:'file',kicker:'FOLDFORM　/　活動調查　03',steps:['跳題編排','試填路徑','表單紀錄'],cta:'檢查所有分支',commit:'保存路徑圖',
     initial:{row:0,answer0:0,answer1:0,answer2:1,path00:1,path01:2,path02:3,path10:2,path11:3,path20:3,path21:3,name:'週末工作坊'},
     draw(s){
