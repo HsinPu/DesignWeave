@@ -7,7 +7,7 @@ import {directory} from './flagships.mjs'
 import {readChecked,fields,requireValue as ok,plain,words,semver,json,keyOf} from './flagship-data.mjs'
 import {classify} from './auto-intent.mjs'
 
-const pin='287632575fae6483592724c97f625eedf45b9906510d344e455ec37dfdb20ca6'
+const pin='73d572d9fa6004b502ce7a2691c040a1e284095f60260c62eb9427dfbfad9e0c'
 const file=fileURLToPath(new URL('../assets/product-cases.json',import.meta.url))
 const bytes=x=>Buffer.byteLength(json(x))
 const fold=s=>s.normalize('NFKC').toLowerCase().replaceAll('後臺','後台').trim()
@@ -22,11 +22,22 @@ const both=(s,left,right)=>{
 }
 const identifier=/^[a-z][a-z0-9-]{0,62}$/
 const flowId=/^(ops|work|ai|cut|admin)-0[1-5]$/
-const negative=/(?:不(?:要|用|可|得|需|支援)|排除|禁止|避免|別用|只讀|唯讀|\b(?:without|no|not|never|avoid|exclude|read.only|don't)\b)/i
+const negative=/(?:不(?:要|用|可|得|需|支援)|排除|禁止|避免|別用|不查|勿查|不要查|\b(?:without|no|not|never|avoid|exclude|don't)\b)/i
+const readonly=/(?:只讀|唯讀|僅供檢視|僅供查閱|\bread[ -]?only\b)/i
+// A synonym alone is insufficient. Prefer two original terms over a pair
+// found only in the broader vocabulary. Do not break ties by input order.
+function relation(s,row){
+  const direct=both(s,row.subjects,row.verbs)
+  if(direct)return 4+direct
+  const wide=both(s,[...row.subjects,...row.topics],[...row.verbs,...row.signals])
+  if(!wide)return 0
+  const anchor=Number(hits(s,row.subjects).length>0)+0.5*Number(hits(s,row.verbs).length>0)
+  return Math.min(9,2+anchor+wide/3)
+}
 function validate(q){
-  fields(q,'mode','enabled compare skip projectRule request source text needs roles devices slots states exclude excludeActions density spent')
+  fields(q,'mode','enabled compare skip projectRule readOnly request source text needs roles devices slots states exclude excludeActions density spent')
   ok(bytes(q)<=8192&&['auto','create','redesign','audit','fix','spec','memory'].includes(q.mode))
-  for(const key of ['enabled','compare','skip','projectRule'])if(key in q)ok(typeof q[key]==='boolean')
+  for(const key of ['enabled','compare','skip','projectRule','readOnly'])if(key in q)ok(typeof q[key]==='boolean')
   if('spent' in q)ok(Number.isSafeInteger(q.spent)&&q.spent>=0)
   if('request' in q)plain(q.request,1000)
   if('source' in q)plain(q.source,32)
@@ -66,6 +77,8 @@ async function sources(){
   ok(data.schemaVersion===1&&data.catalog===catalog.catalogVersion&&data.named===db.index.version)
   ok(data.entries.length===86&&new Set(data.entries.map(r=>r.id)).size===86&&base.size===81&&named.size===5)
   for(const r of data.entries){
+    r.topics=r.topics.split(' ')
+    r.signals=r.signals.split(' ')
     ok(semver.test(r.version)&&!catalog.revoked.includes(r.id))
     const e=base.get(r.id)
     if(e)ok(!named.has(r.id)&&e.version===r.layout&&e.states.some(s=>s.actions.includes(r.action)))
@@ -83,18 +96,18 @@ function candidates(n,q,{base,named,rows}){
     const original=base.get(row.id)
     if(original){
       if(exact.length)continue
-      const match=both(s,row.subjects,row.verbs)
+      const match=relation(s,row)
       if(match){
         const density=original.style.includes('dense')?'dense':'regular'
-        pool.push({row,original,score:4+match+Number(q.density===density)})
+        pool.push({row,original,score:match+Number(q.density===density)})
       }
     }else{
       const entry=named.get(row.id)
       for(const action of entry.actions){
         const primary=row.action===action.flow
-        const relational=primary?both(s,row.subjects,row.verbs):0
+        const relational=primary?relation(s,row):0
         const match=exact.length?(exact.includes(action.flow)?100:0):
-          Math.max(relational?4+relational:0,both(s,entry.terms,action.terms))
+          Math.max(relational,both(s,entry.terms,action.terms))
         if(match)pool.push({row,action,entry,primary,score:match})
       }
     }
@@ -104,11 +117,11 @@ function candidates(n,q,{base,named,rows}){
 
 function conflict(c,q,disallowed){
   const {row,original,action}=c
-  const terms=original?[...row.subjects,...row.verbs,...original.states.flatMap(s=>s.actions)]:
-    [action.id,action.flow,action.label,...action.terms,...(c.primary?row.verbs:[])]
+  const terms=original?[...row.subjects,...row.verbs,...row.signals,...original.states.flatMap(s=>s.actions)]:
+    [action.id,action.flow,action.label,...action.terms,...(c.primary?[...row.verbs,...row.signals]:[])]
   const roles=original?[row.role]:action.roles
   const states=original?original.states.filter(x=>x.actions.includes(row.action)).map(x=>x.id):action.states
-  if(disallowed.some(d=>d===row.id||terms.some(t=>fold(t)===d||hits(d,[t]).length)))return 'forbidden'
+  if(disallowed.some(d=>d===row.id||row.topics.some(t=>fold(t)===d)||terms.some(t=>fold(t)===d||hits(d,[t]).length)))return 'forbidden'
   if((q.devices||[]).some(d=>!(original||action).devices.includes(d)))return 'device'
   if(q.roles&&!roles.some(r=>q.roles.includes(r)))return 'role'
   if(q.states&&!states.some(s=>q.states.includes(s)))return 'state'
@@ -168,8 +181,9 @@ export async function productCases(q,{prior=0,seen=new Set(),chosen=new Set(),le
   const spent=Math.max(prior,q.spent||0),size=Math.max(length,bytes(q))
   if(!allowed(q))return finish(q,blocked('skipped',spent),spent,size)
   if(spent+size>=textBudget)return blocked('budget-exhausted',textBudget)
+  const inspect=q.mode==='audit'||q.readOnly||needs.some(n=>readonly.test(n.text))
   const out={schemaVersion:1,mode:q.mode,status:'no-match',access:'summary-only',verified:false,
-    purpose:({spec:'expression-only',fix:'repair-only',audit:'read-only',auto:'compare-only'})[q.mode]||'reference',
+    purpose:inspect&&q.mode!=='spec'?'read-only':({spec:'expression-only',fix:'repair-only',audit:'read-only',auto:'compare-only'})[q.mode]||'reference',
     items:[],rejected:[],needs:needs.map(n=>({id:n.id,required:!n.optional,
       status:({need:'uncovered',keep:'preserve',forbid:'forbidden',unknown:'clarify'})[n.kind]}))}
   try{
@@ -210,6 +224,14 @@ export async function productCases(q,{prior=0,seen=new Set(),chosen=new Set(),le
       if(!chosen.has(key)&&chosen.size>=3){reject(n,'adoption-limit',id);continue}
       const detail=first.original?await readOriginal(first,q,src):await readNamed(first,q,src,wants,controls,adopted)
       if(detail.reason){reject(n,detail.reason,id);continue}
+      if(inspect){
+        // The caller may compare existing fields, not initiate the example's actions.
+        detail.pattern=first.original||first.primary?first.row.inspect:'只比對現有資料與「'+first.action.label+'」的識別欄'
+        detail.protect='只讀既有資料，保留目前狀態與權限，不執行案例操作。'
+        detail.recover='無法判斷時標記未核實，保持原值。'
+        detail.check='選兩個不同識別值，逐一核對可見資訊和來源是否一致。'
+        delete detail.mobile
+      }
       const entry=current??{id,title:(first.original||first.entry).title,version:first.row.version,steps:[]}
       const use=chosen.size&&chosen.values().next().value!==key?'support':'primary'
       entry.steps.push({needs:[n.id],use,...detail})
@@ -266,7 +288,7 @@ export async function siteReference(labels,{request,source}){
     const {rows}=await sources()
     const matches=[]
     for(const s of [...new Set(labels.map(fold))]){
-      if(negative.test(s)||s.length>300)continue
+      if(negative.test(s)||readonly.test(s)||s.length>300)continue
       for(const r of rows.filter(x=>x.layout)){
         const score=both(s,r.subjects,r.verbs)
         if(score)matches.push({id:r.id,score,text:[...hits(s,r.subjects),...hits(s,r.verbs)].join(' ')})

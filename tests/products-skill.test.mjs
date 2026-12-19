@@ -152,3 +152,39 @@ test('P8 | inventory contributes only a unique, permitted reference and a checke
   result.items[0].steps[0].check='mutated'
   assert.throws(()=>traceSelection(result,binding))
 })
+
+test('P8 | broader terms support comparison without granting mutation or relaxing exclusions',async()=>{
+  const compare={mode:'fix',compare:true}
+  for(const [s,id] of [
+    ['報支 申請 逐筆核對金額','claims'],['雲端硬碟 同名文件 原路徑','file-desk'],
+    ['店內訂位 餐廳 餘位和桌數','tavola'],['選演出場次與開演時間','soundcheck'],
+    ['雙語字幕 預覽入點和秒數','subtext'],['例會 時差 本地時間','slotty'],
+    ['攝影營 能見度和天氣','aurora'],['硬體配件 規格 相容性','lenslab'],
+    ['restaurant reservation table capacity','tavola']
+  ]){
+    const r=await ask({...compare,text:s,readOnly:true})
+    assert.equal(r.items[0]?.id,id,s)
+    const step=r.items[0].steps[0]
+    assert.equal(r.verified,false)
+    assert.equal(r.purpose,'read-only')
+    assert.match(step.protect,/只讀/)
+    assert.match(step.check,/可見資訊/)
+    const block=await ask({...compare,text:s,excludeActions:[step.action]})
+    assert.equal(block.items.length,0)
+  }
+  for(const v of ['唯讀','只讀','read-only','READ ONLY']){
+    const r=await ask({...compare,text:text+' '+v,readOnly:false})
+    assert.equal(r.purpose,'read-only')
+    assert.equal(r.items[0].id,'filters')
+    assert.equal(await siteReference([text+' '+v],auto),null)
+  }
+  assert.equal((await ask({...compare,readOnly:'true'})).status,'invalid-query')
+  assert.equal((await ask({mode:'audit',readOnly:true})).status,'skipped')
+  assert.equal((await ask({...compare,readOnly:true,skip:true})).status,'skipped')
+  assert.equal((await ask({...compare,text:'餐廳預約 唯讀 不查案例'})).items.length,0)
+  assert.equal((await ask({...compare,text:'餐廳預約',exclude:['預約']})).items.length,0)
+  assert.equal((await ask({...compare,text:'預覽'})).items.length,0)
+  const named=await productCases({enabled,mode:'audit',compare:true,needs:[flow('ai-04')]})
+  assert.equal(named.purpose,'read-only')
+  assert.match(named.items[0].steps[0].pattern,/只比對/)
+})

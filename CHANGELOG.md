@@ -2,6 +2,10 @@
 
 版本依 SemVer 管理。以下日期使用臺北時間，僅記錄本機版本，未上傳套件服務。
 
+## 1.103.1 · 2026-12-19
+
+- Broaden workflow vocabulary across 86 sites and separate read-only comparisons from requests that prohibit case lookup. Preserve selection limits and explicitly excluded actions.
+
 ## 1.103.0 · 2026-12-19
 
 - 依工作對象和操作選擇 86 個網站的做法。版面、資料關係、流程版本和保留行為可一起查詢，具名流程維持角色、裝置與必要欄位檢查。

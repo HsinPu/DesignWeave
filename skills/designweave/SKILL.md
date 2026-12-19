@@ -3,7 +3,7 @@ name: designweave
 description: "Run Design QA. Use DesignWeave for full automatic website redesign (使用 DesignWeave 全自動重構網站). Design, implement, repair, or review web interfaces, responsive layouts, UI accessibility and project design systems. Redesign existing sites with side-by-side previews, staged edits, regression checks and rollback. Use DesignWeave for automatic web specs (使用 DesignWeave 寫 spec). Write or update offline HTML web specs, PRDs, UI annotations, flowcharts, API and event contracts, decision records, runbooks and acceptance tracking. Find and compare color palettes, check contrast, or export light and dark theme tokens on request. 適用於既有網站重構、改版提案、前端設計、網頁規格書、畫面標註、流程圖、需求與驗收追蹤、配色查詢、品牌色與明暗主題、手機排版修復、設計品質檢查、介面審查與 DESIGN.md 整理。Skip translation-only tasks and backend-only changes."
 license: MIT
 metadata:
-  version: "1.103.0"
+  version: "1.103.1"
 ---
 
 # DesignWeave
@@ -29,7 +29,7 @@ metadata:
 
 已有明確規則時略過查詢。自動化流程可傳入 `--project-rule` 跳過推薦。查無結果時沿用專案證據，明示未知事項，不能把搜尋結果當成使用者決定。沒有 Node.js 時可依任務直接讀[原創建議](assets/catalog.json)。
 
-獲准參考跨頁、資料對應、異常恢復或密集操作時，先看[跨頁與資料關係](references/cases.md)。以 `node SKILL/scripts/product-cases.mjs --stdin` 查 86 站合併摘要。先用工作對象及動作查，不要只搜品牌。`fix` 和 `audit` 還須同意比較。沒有合適案例就照目標證據辦理，完整規則或明示略過時不查。查到摘要不代表實作或驗收。
+獲准參考跨頁、資料對應、異常恢復或密集操作時，先看[跨頁與資料關係](references/cases.md)。以 `node SKILL/scripts/product-cases.mjs --stdin` 查 86 站合併摘要。先用工作對象及動作查，不要只搜品牌。`fix` 和 `audit` 還須同意比較。唯讀資料加 `readOnly:true`，僅比對既有欄位。沒有合適案例就照目標證據辦理，完整規則或明示略過時不查。查到摘要不代表實作或驗收。
 
 需要具名流程的詳細證據時，依[旗艦案例](references/flagships.md)用 [flagships.mjs](scripts/flagships.mjs) 查詢。對到實際元件，驗證原站與反例。全自動重構由既有入口依原站辨識。只查到摘要時不可聲稱套用或驗收。
 

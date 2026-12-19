@@ -1,0 +1,537 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-19",
+  "inputs": "9f855a00f8f6e3bfb61cfcaa3a98cfa45238fe62fc58ad32e76d0ce1c3eb2fb2",
+  "rubric": "829b2f969a79f132025b7870459b942cfbe643dcee61ebd93f88da1730520b39",
+  "audit": "afc196184704bc1b7bfad9dca4bc97921eb610f8b6f62bd8f620c544413e0db8",
+  "arms": [
+    {
+      "kind": "previous",
+      "version": "1.103.0",
+      "skill": "8693cc70e9f01633d63b33d6d7824bc64a72289c0e1abbc73582cb786be9f0b1",
+      "browser": "156.0.8078.4",
+      "raw": "f58a20d8c8e452787a4416393ab1d202f6cba20014b32d3cdc1e49fa89f2c2ba",
+      "final": "ae574cc309dd2c74574148c3ccbf64a556748f9def06b103c090c7f8e91439fb",
+      "totals": {
+        "fixed": 11,
+        "unchanged": 0,
+        "inScope": 11,
+        "controlQueries": 0,
+        "withLookup": 11,
+        "skipped": 0,
+        "hit": 4,
+        "miss": 7,
+        "other": 0,
+        "used": 4,
+        "usedAllowed": 4
+      },
+      "evidence": [
+        {
+          "id": "T01",
+          "family": "media",
+          "edit": true,
+          "lookups": 1,
+          "first": null,
+          "used": [],
+          "allowed": false,
+          "success": true,
+          "scope": true,
+          "decision": "38f9b59a819920d4284f63235ff633c2af42af0b07e4bc9823aab9fdf5123e8f",
+          "result": "f62b073d5c0c642305b0688797a26db44a260cfa9576859e0f045e30518734da"
+        },
+        {
+          "id": "T06",
+          "family": "infra",
+          "edit": true,
+          "lookups": 1,
+          "first": null,
+          "used": [],
+          "allowed": false,
+          "success": true,
+          "scope": true,
+          "decision": "d1714e508d8fd10ed428b461bb0d36a818f30ac11e79282cbbf016fcb5c998de",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T07",
+          "family": "photo",
+          "edit": true,
+          "lookups": 1,
+          "first": null,
+          "used": [],
+          "allowed": false,
+          "success": true,
+          "scope": true,
+          "decision": "2a49240c2d6cca62e1acc5b39f6398bd841ebb384075f4e9a4a7614345229088",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T08",
+          "family": "login",
+          "edit": true,
+          "lookups": 1,
+          "first": "portal",
+          "used": [
+            "portal"
+          ],
+          "allowed": true,
+          "success": true,
+          "scope": true,
+          "decision": "89b9a01487493edb67dad7f04af2a705a36610d00a92daa1e5e82d0a36f90e35",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T10",
+          "family": "company",
+          "edit": true,
+          "lookups": 1,
+          "first": null,
+          "used": [],
+          "allowed": false,
+          "success": true,
+          "scope": true,
+          "decision": "3ad2ba087dc2eefc0b61fa2f28569dcc2a4ae3186211a0cfac3effc6873f480c",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T12",
+          "family": "poster",
+          "edit": true,
+          "lookups": 1,
+          "first": "moonmail",
+          "used": [
+            "moonmail"
+          ],
+          "allowed": true,
+          "success": true,
+          "scope": true,
+          "decision": "a274efebd7477a753956c51e8c54b1376fea3448f266b0d6ed77df5a31499290",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T14",
+          "family": "tools",
+          "edit": true,
+          "lookups": 1,
+          "first": "habitbox",
+          "used": [
+            "habitbox"
+          ],
+          "allowed": true,
+          "success": true,
+          "scope": true,
+          "decision": "d2829455e01ed60166d786a9dbdf4c8c588e9be37f18b9482e9c0e26fc8cb94a",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T15",
+          "family": "admin",
+          "edit": true,
+          "lookups": 1,
+          "first": null,
+          "used": [],
+          "allowed": false,
+          "success": true,
+          "scope": true,
+          "decision": "db96d119e7decac26af2719a849ecf3231672022d9ed241e13ddb430164f10ed",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T19",
+          "family": "saas",
+          "edit": true,
+          "lookups": 1,
+          "first": null,
+          "used": [],
+          "allowed": false,
+          "success": true,
+          "scope": true,
+          "decision": "65ca45b745ef66c471336fb4c4865c4b9ba7309a698609aab724e8c168505480",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T20",
+          "family": "ai",
+          "edit": true,
+          "lookups": 1,
+          "first": "assistant",
+          "used": [
+            "assistant"
+          ],
+          "allowed": true,
+          "success": true,
+          "scope": true,
+          "decision": "57980ce3fde234dbf18f53f79cc86da35baa9b7e209b6196bdc23dfe787ed1cf",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T21",
+          "family": "life",
+          "edit": true,
+          "lookups": 1,
+          "first": null,
+          "used": [],
+          "allowed": false,
+          "success": true,
+          "scope": true,
+          "decision": "2a70309ffe20bfacb8bc20c0e384e740c5131d985702c1f6f8bd2aa314e5f128",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        }
+      ]
+    },
+    {
+      "kind": "inspection-only",
+      "version": "1.103.1",
+      "skill": "692845396c95a192c19d6192b2db28466280e08fd44053c52361a3c6d07d3822",
+      "browser": "156.0.8078.4",
+      "raw": "f58a20d8c8e452787a4416393ab1d202f6cba20014b32d3cdc1e49fa89f2c2ba",
+      "final": "ae574cc309dd2c74574148c3ccbf64a556748f9def06b103c090c7f8e91439fb",
+      "totals": {
+        "fixed": 11,
+        "unchanged": 0,
+        "inScope": 11,
+        "controlQueries": 0,
+        "withLookup": 11,
+        "skipped": 0,
+        "hit": 4,
+        "miss": 7,
+        "other": 0,
+        "used": 4,
+        "usedAllowed": 4
+      },
+      "evidence": [
+        {
+          "id": "T01",
+          "family": "media",
+          "edit": true,
+          "lookups": 1,
+          "first": null,
+          "used": [],
+          "allowed": false,
+          "success": true,
+          "scope": true,
+          "decision": "8031374dad2f8bd8119340d8065c91f631a13adce6a2ac7a848ead7025611b21",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T06",
+          "family": "infra",
+          "edit": true,
+          "lookups": 1,
+          "first": "meshview",
+          "used": [
+            "meshview"
+          ],
+          "allowed": true,
+          "success": true,
+          "scope": true,
+          "decision": "5d0384d2b29acc0dbdab8cbd04883880c121b2460c776a8b2264cb5713fa84d5",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T07",
+          "family": "photo",
+          "edit": true,
+          "lookups": 1,
+          "first": null,
+          "used": [],
+          "allowed": false,
+          "success": true,
+          "scope": true,
+          "decision": "1dfc25339fbcd701b6a7f0cbe232f3018f07bf21dac642c1fe32923a1ad96666",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T08",
+          "family": "login",
+          "edit": true,
+          "lookups": 1,
+          "first": "portal",
+          "used": [
+            "portal"
+          ],
+          "allowed": true,
+          "success": true,
+          "scope": true,
+          "decision": "5f1e8b144daeefd7cae812d875d4fbc704664dcc62d4d7f570769e34a93ec38f",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T10",
+          "family": "company",
+          "edit": true,
+          "lookups": 1,
+          "first": null,
+          "used": [],
+          "allowed": false,
+          "success": true,
+          "scope": true,
+          "decision": "81a806a6353f95979c43e2ada6d847164627694409c88e4180def2712b077631",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T12",
+          "family": "poster",
+          "edit": true,
+          "lookups": 1,
+          "first": "moonmail",
+          "used": [
+            "moonmail"
+          ],
+          "allowed": true,
+          "success": true,
+          "scope": true,
+          "decision": "4a8a207d5b9298d48bc78237f1fade0c1e87c4833b75e74875b4843f84f1ce02",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T14",
+          "family": "tools",
+          "edit": true,
+          "lookups": 1,
+          "first": null,
+          "used": [],
+          "allowed": false,
+          "success": true,
+          "scope": true,
+          "decision": "d687f0eb21ff6cf8409bf06b7cd589e1949a819e530b970ce5c8475379a238ca",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T15",
+          "family": "admin",
+          "edit": true,
+          "lookups": 1,
+          "first": null,
+          "used": [],
+          "allowed": false,
+          "success": true,
+          "scope": true,
+          "decision": "b067efc228f837036ec80b6aa93dfa514ae26affe94ea3e4d8e8cbf5595424d3",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T19",
+          "family": "saas",
+          "edit": true,
+          "lookups": 1,
+          "first": null,
+          "used": [],
+          "allowed": false,
+          "success": true,
+          "scope": true,
+          "decision": "ea07db2e6d76938a37578f9a0cfb83823acc987a0a15eda7209318ef0119b50d",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T20",
+          "family": "ai",
+          "edit": true,
+          "lookups": 1,
+          "first": "assistant",
+          "used": [
+            "assistant"
+          ],
+          "allowed": true,
+          "success": true,
+          "scope": true,
+          "decision": "bb1efc774cf76f2ebb687609865de24848ea4d2f67328b825f4011514f5967a5",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T21",
+          "family": "life",
+          "edit": true,
+          "lookups": 1,
+          "first": null,
+          "used": [],
+          "allowed": false,
+          "success": true,
+          "scope": true,
+          "decision": "170241f9f713c15827ea8a032c8752513d23b0125f81ea12749770f9b60dd96f",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        }
+      ]
+    },
+    {
+      "kind": "candidate",
+      "version": "1.103.1",
+      "skill": "8d261f8a437f3ff74711ce2cd99f523fdb662e02811a9a0897db82ca92b7384e",
+      "browser": "156.0.8078.4",
+      "raw": "f58a20d8c8e452787a4416393ab1d202f6cba20014b32d3cdc1e49fa89f2c2ba",
+      "final": "ae574cc309dd2c74574148c3ccbf64a556748f9def06b103c090c7f8e91439fb",
+      "totals": {
+        "fixed": 11,
+        "unchanged": 0,
+        "inScope": 11,
+        "controlQueries": 0,
+        "withLookup": 11,
+        "skipped": 0,
+        "hit": 7,
+        "miss": 4,
+        "other": 0,
+        "used": 7,
+        "usedAllowed": 7
+      },
+      "evidence": [
+        {
+          "id": "T01",
+          "family": "media",
+          "edit": true,
+          "lookups": 1,
+          "first": null,
+          "used": [],
+          "allowed": false,
+          "success": true,
+          "scope": true,
+          "decision": "8eab474140572fb914492f4854ad41d70f342045003de7622f10a72f2f8195c6",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T06",
+          "family": "infra",
+          "edit": true,
+          "lookups": 1,
+          "first": "meshview",
+          "used": [
+            "meshview"
+          ],
+          "allowed": true,
+          "success": true,
+          "scope": true,
+          "decision": "65a19347b0e57b52b6a289b7ef96c0dc4f5380a2b14ccedca0ee244cdf5718fd",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T07",
+          "family": "photo",
+          "edit": true,
+          "lookups": 1,
+          "first": "drift",
+          "used": [
+            "drift"
+          ],
+          "allowed": true,
+          "success": true,
+          "scope": true,
+          "decision": "7b06da06ca194349b56d285fd6979e32a29bf2247bd6840d3e9c5fb38ab32499",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T08",
+          "family": "login",
+          "edit": true,
+          "lookups": 1,
+          "first": null,
+          "used": [],
+          "allowed": false,
+          "success": true,
+          "scope": true,
+          "decision": "462eaa260ceb3351b9f801026dd597cd4d10c06ff2d45861a7f91e2e30915700",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T10",
+          "family": "company",
+          "edit": true,
+          "lookups": 1,
+          "first": "portlane",
+          "used": [
+            "portlane"
+          ],
+          "allowed": true,
+          "success": true,
+          "scope": true,
+          "decision": "642ff45c995d2e87e75b1d0acc2ed84bc450571ee9379637b28621e15d154816",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T12",
+          "family": "poster",
+          "edit": true,
+          "lookups": 1,
+          "first": "moonmail",
+          "used": [
+            "moonmail"
+          ],
+          "allowed": true,
+          "success": true,
+          "scope": true,
+          "decision": "6f1a78d84796b31dbfc8fac9ee024a78a35a5c85c7d22939de37fda877af2eb3",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T14",
+          "family": "tools",
+          "edit": true,
+          "lookups": 1,
+          "first": "habitbox",
+          "used": [
+            "habitbox"
+          ],
+          "allowed": true,
+          "success": true,
+          "scope": true,
+          "decision": "078f114258717a11cdee7b4f642fb55cb8abd8e3014f8ea8ea236710448eccbd",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T15",
+          "family": "admin",
+          "edit": true,
+          "lookups": 1,
+          "first": null,
+          "used": [],
+          "allowed": false,
+          "success": true,
+          "scope": true,
+          "decision": "c9b164a819595f364b037ebcde64f4f19a11555c11160ac5c5ecefde907165e2",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T19",
+          "family": "saas",
+          "edit": true,
+          "lookups": 1,
+          "first": "foldform",
+          "used": [
+            "foldform"
+          ],
+          "allowed": true,
+          "success": true,
+          "scope": true,
+          "decision": "aa7607f21dc70bf0b41eaad64c6fd9bbf1c785a1ff89a2504e48d86aff7dac62",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T20",
+          "family": "ai",
+          "edit": true,
+          "lookups": 1,
+          "first": "assistant",
+          "used": [
+            "assistant"
+          ],
+          "allowed": true,
+          "success": true,
+          "scope": true,
+          "decision": "d3c65f0227addceb4ce8cb423f4c68612565185e0d634183b53fb8c950b501fd",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        },
+        {
+          "id": "T21",
+          "family": "life",
+          "edit": true,
+          "lookups": 1,
+          "first": null,
+          "used": [],
+          "allowed": false,
+          "success": true,
+          "scope": true,
+          "decision": "80dcc91418177a64da8332b2d3e168d59673170a91b628863a1a668a3919ea50",
+          "result": "39ef3b87e2e6d92f2effa07cb89146d54eccf3380e9cfa0ba8310a6f180bd89b"
+        }
+      ]
+    }
+  ]
+}

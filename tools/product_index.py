@@ -1,4 +1,4 @@
-"""Build only the signed, text-only relationships used by the installed skill."""
+"""Build only the pinned, text-only relationships used by the installed skill."""
 import argparse
 import hashlib
 import json
@@ -33,18 +33,18 @@ def build(root=ROOT):
           catalog["catalogVersion"] == companion["catalogVersion"], "site revisions")
     rows = read("library/products/relationships.json")
     check(len(rows) == 86 and {r["id"] for r in rows} == base.keys() | products.keys(), "one row per site")
-    check(all(len({r[k] for r in rows}) == len(rows) for k in ("pattern", "protect")), "repeated advice")
+    check(all(len({r[k] for r in rows}) == len(rows) for k in ("pattern", "protect", "inspect")), "repeated advice")
     for row in rows:
         key, action = row["id"], row["action"]
-        check(set(row) == set("id role keys action subjects verbs pattern protect".split()), key)
+        check(set(row) == set("id role keys action subjects verbs pattern protect topics signals inspect".split()), key)
         check(re.fullmatch("[a-z][a-z-]{1,35}", row["role"]), key)
-        for name in ("keys", "subjects", "verbs"):
-            terms = row[name]
+        for name in ("keys", "subjects", "verbs", "topics", "signals"):
+            terms = row[name].split(" ") if name in ("topics", "signals") else row[name]
             check(1 <= len(terms) == len(set(terms)) <= 14 and all(
                 re.fullmatch("[a-z][a-zA-Z0-9]{0,38}" if name == "keys" else r"[\w-]{2,32}", term)
                 for term in terms), key + " invalid " + name)
         check(all(5 <= len(row[k]) <= 96 and not re.search(r"[\x00-\x1f<>]", row[k])
-                  for k in ("pattern", "protect")), key + " length")
+                  for k in ("pattern", "protect", "inspect")), key + " length")
         if key in base:
             entry = base[key]
             check(key not in catalog["revoked"] and

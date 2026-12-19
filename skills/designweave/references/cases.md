@@ -10,13 +10,15 @@
 {"mode":"fix","enabled":true,"compare":true,"devices":["mobile","desktop"],"text":"訂單跨頁配貨"}
 ```
 
-- 查詢用 `create`、`redesign` 或 `spec` 明示 `enabled:true`。`fix` 和 `audit` 另需明示 `compare:true`。`skip`、`projectRule` 或 `memory` 停止。規格書只參考表達方法，實際需求及 API 依專案證據。只讀模式不改檔。
+- 查詢用 `create`、`redesign` 或 `spec` 明示 `enabled:true`。`fix` 和 `audit` 另需明示 `compare:true`。`skip`、`projectRule` 或 `memory` 停止。規格書只參考表達方法，實際需求及 API 依專案證據。只讀模式不改檔。若對象為唯讀資料，另傳 `readOnly:true`，維持原有授權與排除條件。`audit` 或含「唯讀」的任務只回查核方法。明確拒絕查例時根本不啟動查詢。
 - 問題寫「工作對象＋實際動作」。可傳 `roles`、`slots`、`states`、`devices`、`density`（dense 或 regular）。`slots` 表達可見的必要欄位角色，例如 `orderId`、`lineId`，不要傳真實資料。品牌、配色或案例名稱本身不足以入選。裝置要包含所有必要尺寸，含平板只採明示支援的案例。
 - 用 `excludeActions` 排除原作動作，`exclude` 排除站、流程、動作代號或對應詞。多項需求用 `needs` 取代 `text`，每項給 `id`（N1 到 N99）、`text`，可指定 `flow` 和 `kind`（need、keep、forbid 或 unknown）。明確拆出禁用與保留條件。不能把「不要」刪掉後重查。`optional:true` 僅用於可略過的條件。多任務產品也可指定具名流程，必要的詳細資料按[工作區參考](flagships.md)查。
 - 最多 16 個條件，所有問題文字合計 160 碼點，輸入上限 8,192 位元組。在同一決策中最多看五站。用匯出的 `productSession()` 依序查詢，或把前次 `spent` 帶入下一次，另行查摘要或片段時手動加計。查詢輸入和文字結果累計至多 12 KiB。同 ID 的不同流程只算一站。不要透過換工具重設限額。`budget-exhausted`、`index-unavailable`、`invalid-query` 時停止引用。`uncovered` 或 `blocked` 代表仍有缺口。
 - `items[].version` 是網站流程版本。`steps` 各列流程、版面版本（`layout`）、角色、必要欄位、方法（`pattern`）、保留事項、復原與檢查。命中是規劃，`verified` 仍是 false。禁止把示例文案、資料、按鈕、外部服務或商業規則當成目標站要求。比對 `avoid` 與實際權限，若不符就捨棄。沒有唯一對應時回報缺口，用目標專案已知的事實做事。
 
 改動前在私人紀錄中寫明所採用的站 ID、流程與版本、捨棄項和理由。逐一對應目標的路由、元件、實體主鍵、要保護的行為和驗收步驟。用模組的 `productCases()` 即時查詢後，可在同一工作階段以 `traceSelection(result,target)` 核對欄位對應。`target` 要有原選案的 `id`、`version`、`flow`、`role`，目標 `route`、`component`、從每個 `keys` 名稱到不同目標欄位的 `map`，以及 `preserve`、`test`、`reason`、`discard`。不可用序列化後或修改過的摘要。紀錄與查詢分開，不把原站片段送到搜尋工具。
+
+先用原站的領域物件和動作描述需求。可用同義詞，例如「週期營收、訂閱升級」或「訂位、桌型、餘位」。不確定時列出未涵蓋項目，不能改寫需求來取得命中。
 
 假設原站的訂單頁用「單號＋明細序號」，採用逐行回查，捨棄示範品項。用同一訂單裡兩筆同名明細核對來源、目標及返回值。再用一筆故意對錯行的資料確定檢查能失敗。若原站僅唯讀，維持唯讀，不加出貨動作。對應、實作、測試與實際寫回分別記錄。
 
