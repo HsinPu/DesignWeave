@@ -194,3 +194,48 @@ export async function batch(dir,options,project,batchId){
     return {result,verification,recovery,retest}
   })
 }
+
+// Structural sessions add one verified dependency group to the same writer and append-only event chain.
+// The caller owns both locks. An interrupted group is recoverable, never resumed.
+export async function structuralBatch(ctx,journal,{fence,step,verify}){
+  const {journalState,startBatch,logFile,finishBatch,certify}=await import('./sr-journal.mjs')
+  const {publish}=await import('./sr-files.mjs')
+  const {run,root}=journal
+  const {decision,plan,work,pick,access}=ctx
+  ensure(run.structural===1&&run.mode==='rehearsal'&&root===ctx.root&&root===join(work,'..','trial',ctx.site||'')&&
+    run.id===access.id&&run.claim===access.claim&&run.decision===decision.id&&run.plan===plan.id&&
+    decision.selected===pick.result.name&&pick.result.technical&&pick.candidate.identity===journal.selection.approval&&
+    digest(run.changes.map(c=>c.path))===digest(plan.batches[0])&&plan.batches.length===1,'Unbound structural batch')
+  const {state}=await journalState(journal)
+  const completed=new Map()
+  const permit=async()=>access.permit(run.decision)
+  await permit()
+  await fence(completed)
+  await startBatch(journal,state)
+  for(const [index,c] of run.changes.entries()){
+    await step('before',c,index)
+    await permit()
+    await fence(completed)
+    await logFile(journal,state,run.op,c.path,'intent')
+    const body=pick.candidate.files.get(c.path)
+    const published=await publish(root,c,body,run.op,async identity=>{
+      await logFile(journal,state,run.op,c.path,'staged',identity)
+      await step('staged',c,index)
+      await permit()
+    })
+    await step('published',c,index)
+    await logFile(journal,state,run.op,c.path,'completed',published)
+    completed.set(c.path,published)
+    await fence(completed)
+  }
+  await finishBatch(journal,state)
+  await step('written')
+  await permit()
+  const receipt=await verify()
+  await fence(completed)
+  await step('verified')
+  await permit()
+  await fence(completed)
+  await certify(journal,receipt)
+  return receipt
+}

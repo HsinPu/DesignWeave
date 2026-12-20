@@ -14,6 +14,7 @@ const round=v=>Math.round(v*10)/10
 const anchor=(ctx,path,width)=>ctx.study.samples.find(s=>s.point.path===path&&s.point.width===(width<768?390:1440))
 const targetOf=(ctx,path)=>ctx.plan.targets.find(t=>t.paths.includes(path))
 const pointId=(i,w,theme)=>'p'+i+'-'+w+'-'+theme
+const measurementAccess=ctx=>ctx.recovering?{check:()=>ctx.access.check('restore')}:ctx.access
 const subject=a=>({key:a.id,c:{frame:a.frame},history:a.history})
 const identityList=data=>controlsFor(data).map(c=>c.frame+'-'+identity(c)).sort()
 const actionOf=(ctx,path)=>ctx.study.tasks.filter(t=>t.path===path)
@@ -101,7 +102,7 @@ export async function fiveRuns(ctx,view){
     const path=t?.path||sample.point.path
     const point={...pointFor(path,1440),timing,mocks:ctx.options.entryMocks?.[path]}
     if(t)await replayTask(ctx.browser,view,t,point)
-    else if(sample.automatic.length)await automaticProbe(ctx.browser,view,point,subject(sample.automatic[0]),ctx.access)
+    else if(sample.automatic.length)await automaticProbe(ctx.browser,view,point,subject(sample.automatic[0]),measurementAccess(ctx))
     else{
       const observation=await testPoint(ctx.browser,view,point)
       ensure(!observation.gaps.length,'Incomplete load measurement')
@@ -199,7 +200,7 @@ export async function measure(ctx,name,view,{candidate,against,exact=false,timin
     }
     for(const [i,a] of sample.automatic.entries()){
       await charge(ctx)
-      const observed=await automaticProbe(ctx.browser,view,start,subject(a),ctx.access,null,async(page,data)=>{
+      const observed=await automaticProbe(ctx.browser,view,start,subject(a),measurementAccess(ctx),null,async(page,data)=>{
         if(data.path===point.path)await branch(page,data,a.id,'-a'+i)
       })
       ensure(observed.route===a.route,'Unexpected destination')

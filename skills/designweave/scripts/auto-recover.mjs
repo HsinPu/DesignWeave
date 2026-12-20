@@ -19,7 +19,7 @@ async function outstanding(ctx,source){
   }
   return open
 }
-async function releaseAbandoned(ctx){
+export async function releaseAbandoned(ctx){
   const path=lockName(ctx.root)
   if(!await stat(path))return
   const lock=await readJSON(path)

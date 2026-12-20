@@ -39,6 +39,7 @@ const nameOf={A:'頁內索引',B:'清單與明細',C:'任務順序'}
 const desc={planned:'已定位',blocked:'未通過',retained:'保留現況'}
 const fmt=n=>Number.isFinite(n)?String(Math.round(n*10)/10):'—'
 const reason=s=>({
+  'Disposable rehearsal rebuilt and verified':'演練副本已重建及複驗，原始專案沒有修改。',
   'Pending independent or project checks':'操作與結構已完成自動量測，仍有下列項目待核對。',
   'independent-visual-review':'尚缺兩輪獨立視覺判讀',
   'Isolated preview':'本次只建立可驗證的副本。',
@@ -115,7 +116,7 @@ export async function deliverStructural(ctx,outcome){
     createHash('sha256').update(interaction).digest('base64')+"'; base-uri 'none'; form-action 'none'"
   const html='<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
     '<meta http-equiv="Content-Security-Policy" content="'+policy+'"><title>DesignWeave · 結構重構驗收</title><style>'+style+'</style>'+
-    '<body><a class="skip" href="#evidence">跳到驗收</a><header><div><span>DesignWeave / 結構重構</span><h1>'+esc(label[outcome.status]||outcome.status)+
+    '<body><a class="skip" href="#evidence">跳到驗收</a><header><div><span>DesignWeave / 結構重構</span><h1>'+(outcome.disposable?'拋棄式演練 · ':'')+esc(label[outcome.status]||outcome.status)+
     (outcome.choice?' · '+esc(outcome.choice):'')+'</h1><p>'+esc(reason(outcome.reason)||'請核對下方證據')+'</p>'+
     list((outcome.outstanding||[]).map(reason))+list(outcome.remaining||[])+
     '<small>來源 '+esc(ctx.tree.id.slice(0,14))+' · 本機合成環境 · 瀏覽器觀察 '+ctx.usage.observations+' 次 · 截圖 '+ctx.usage.screens+' 張 · 修正 '+ctx.usage.rounds+' 輪</small>'+

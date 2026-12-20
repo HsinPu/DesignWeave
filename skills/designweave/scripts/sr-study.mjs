@@ -1,6 +1,6 @@
 import {realpath} from 'node:fs/promises'
 import {randomUUID} from 'node:crypto'
-import {join,resolve} from 'node:path'
+import {join,resolve,relative,isAbsolute} from 'node:path'
 import {tmpdir} from 'node:os'
 import {digest,ensure,fields,json} from './spec-model.mjs'
 import {directory,writeNew,fresh} from './spec-io.mjs'
@@ -12,6 +12,13 @@ import {launchSR,snapshot,isolate,observePage,routeURL} from './sr-browser.mjs'
 import {automaticControls,automaticProbe,proveTask,validateTasks} from './sr-tasks.mjs'
 
 export const widths=[320,390,768,1024,1440,1920]
+export async function trustedHost(root,path){
+  ensure(path,'Supply a trusted host directory outside the site')
+  const host=await realpath(await directory(path))
+  const rel=relative(root,host)
+  ensure(isAbsolute(rel)||/^\.\.(?:[\\/]|$)/.test(rel),'Tools must come from outside the site')
+  return host
+}
 export const pointFor=(path,width)=>({path,width,height:width<500?844:900})
 export async function beginStudy(options){
   const intent=classify(options.request,options.source)
@@ -21,7 +28,8 @@ export async function beginStudy(options){
   const root=intent.site?await realpath(await directory(join(base,intent.site))):base
   const access=mandate(options,root)
   await access.check('inspect')
-  const driverRoot=await realpath(await directory(options.driverRoot||root))
+  const driverRoot=await trustedHost(root,options.driverRoot)
+  if(options.parserRoot)await trustedHost(root,options.parserRoot)
   const tree=await structuralTree(root,{...options,driverRoot})
   const workBase=resolve(options.work||tmpdir())
   const dest=options.work?workBase:join(workBase,'dw-study-'+randomUUID())
@@ -29,7 +37,7 @@ export async function beginStudy(options){
   const work=await fresh(dest)
   separate(root,await realpath(work))
   options.onWorkspace?.(work)
-  const toolchain=await realpath(await directory(options.toolchain||root))
+  const toolchain=await trustedHost(root,options.toolchain||driverRoot)
   const runtime=await implementation()
   const scope={schema:1,root,request:digest(options.request),source:tree.id,graph:tree.graph.identity,runtime}
   const started=Date.now()

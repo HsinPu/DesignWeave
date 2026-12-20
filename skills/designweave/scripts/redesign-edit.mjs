@@ -52,6 +52,9 @@ export async function history(ctx){
       validateIntent(ctx,e)
       ensure((e.op==='apply')!==active.has(e.batch),'Repeated change in journal')
       pending=e
+    }else if(e.kind==='source'&&ctx.run.structural===1){
+      ensure(pending&&pending.id===e.id&&pending.changes.some(f=>f.path===e.path)&&
+        ['intent','staged','completed','restoring','restored'].includes(e.step),'Unexpected structural file event')
     }else if(e.kind==='done'||e.kind==='reverted'){
       ensure(pending&&pending.id===e.id,'Unmatched operation')
       if(e.kind==='done'){
@@ -123,7 +126,7 @@ async function checked(path,hash){
 }
 // Stage a sibling, then check the exact displaced file. Link without clobbering a
 // concurrent creator. In a conflict preserve both versions for manual recovery.
-async function replace(path,before,bytes,id){
+async function replace(path,before,bytes,id,ready){
   const info=await stat(path)
   ensure(info?.isFile()&&!info.isSymbolicLink()&&info.nlink===1,'Invalid source path')
   const temp=path+'.dw-'+id+'.tmp',old=path+'.dw-'+id+'.old'
@@ -135,6 +138,7 @@ async function replace(path,before,bytes,id){
     await handle.sync()
   }finally{await handle.close()}
   try{
+    if(ready)await ready(temp)
     // Check link support before moving the original, including on removable media.
     await link(temp,old)
     await unlink(old)
@@ -155,7 +159,7 @@ async function replace(path,before,bytes,id){
     if(sha(await readFile(temp))===sha(bytes))await unlink(temp)
   }
 }
-export {replace as replaceSource}
+export {replace as replaceSource,reconcile as reconcileSource}
 function validateIntent(ctx,task){
   const batch=ctx.batches.find(b=>b.id===task.batch)
   ensure(batch&&digest(batch.files)===digest(task.changes.map(c=>c.path)),'Unexpected operation files')
