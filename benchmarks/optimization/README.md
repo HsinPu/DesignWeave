@@ -1,0 +1,9 @@
+# 全自動網站優化驗證
+
+## OP0 原始基準
+
+2026-12-20 從本機提交 `04dee9f` 另建乾淨目錄，以 `python -B -X utf8 tools/release.py` 及 `--verify` 重建並驗證 1.113.1。三個 ZIP、鎖檔、發布清單與[原始計畫](../../docs/planning/auto-optimize/roadmap.html)的摘要保存在 [frozen.json](frozen.json)。封裝與保留題都在版本庫外。重新生成的摘要不能覆蓋既有基準。
+
+`node --test tests/optimization-baseline.test.mjs tests/auto-intent.test.mjs` 在 Windows 上通過 4 項。以合成費用台重播五個寬度與兩種角色，兩輪十個測點相同。只加大兩個按鈕的間距通過，另四份改錯對象、換掉品牌色、縮小字級及漏測角色的副本均遭攔截。此測試直接量實際邊界和原站操作結果，只校驗開發用對照，不是已安裝 Skill 的成績。
+
+獨立試用須分開保存站點、口令、版本與工作識別，未啟動、未執行和未驗證都保留在原分母。固定命令、助手自己提供的成功訊息、相同的來源雜湊都無法單獨證明做對了事。
