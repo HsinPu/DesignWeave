@@ -470,6 +470,123 @@ async function checkStructuralGuide(page,name){
   }
 }
 
+async function checkOptimizationGuide(page,name){
+  const current=name.split('/')[1]+'.html'
+  assert.equal(await page.locator('aside nav [aria-current=page]').getAttribute('href'),current)
+  assert.equal(await page.locator('script').count(),0)
+  assert.match(await page.locator('.status b').innerText(),/規劃中/)
+  await page.setViewportSize({width:320,height:900})
+  const menu=page.locator('.status details')
+  await menu.locator('summary').focus()
+  await page.keyboard.press('Enter')
+  assert.equal(await menu.locator('a:visible').count(),12)
+  assert.equal(await menu.evaluate(n=>n.scrollWidth<=n.clientWidth+1),true)
+  await page.keyboard.press('Enter')
+  assert.equal(await menu.locator('a:visible').count(),0)
+  assert.ok(await page.locator('tbody tr').evaluateAll(rows=>rows.length>0&&rows.every(row=>{
+    const cols=row.closest('table').tHead.rows[0].cells
+    return row.cells.length===cols.length&&[...row.cells].slice(1).every((cell,i)=>cell.dataset.label===cols[i+1].textContent)
+  })))
+  if(current==='index.html'){
+    const lab=page.locator('.lab'),visible=lab.locator('.scene:visible')
+    const scenarios=['fix','drift','wrong','gap','clean']
+    for(const width of [320,390,760,761,1001,1440]){
+      await page.setViewportSize({width,height:920})
+      await lab.locator('input').first().check()
+      await lab.locator('input').first().focus()
+      for(const [i,id] of scenarios.entries()){
+        if(i)await page.keyboard.press('ArrowRight')
+        assert.equal(await visible.count(),1)
+        assert.equal(await visible.getAttribute('data-outcome'),id)
+        assert.equal(await visible.getAttribute('id'),await lab.locator('input:checked').getAttribute('aria-controls'))
+        const panels=await visible.locator('.sample').evaluateAll(items=>items.map(item=>{
+          const [a,b]=item.querySelectorAll('.actions span')
+          return {
+            gap:b.getBoundingClientRect().left-a.getBoundingClientRect().right,
+            color:getComputedStyle(b).backgroundColor,radius:getComputedStyle(b).borderRadius,
+            selected:item.querySelector('.selected span').textContent,
+            sent:item.querySelector('.receipt b').textContent
+          }
+        }))
+        assert.equal(panels.length,2)
+        const [before,after]=panels
+        assert.equal(before.gap,id==='clean'?8:2)
+        assert.equal(after.gap,8)
+        assert.equal(before.color===after.color,id!=='drift')
+        assert.equal(before.radius===after.radius,id!=='drift')
+        assert.ok(panels.every(p=>p.selected==='B-42'))
+        assert.equal(before.sent,'B-42 × 1')
+        assert.equal(after.sent,id==='wrong'?'A-41 × 1':'B-42 × 1')
+        assert.ok(await lab.locator('label,.ledger:visible,.sample:visible').evaluateAll(items=>
+          items.every(n=>n.scrollWidth<=n.clientWidth+1&&n.getBoundingClientRect().height>=44)),id+' at '+width)
+      }
+    }
+    await lab.locator('label[for=pick-wrong]').click()
+    await page.emulateMedia({media:'print'})
+    assert.equal(await visible.getAttribute('data-outcome'),'wrong')
+    assert.equal(await lab.locator('input:visible').count(),0)
+    await page.emulateMedia({media:'screen'})
+  }
+  if(current==='architecture.html'){
+    const finding=JSON.parse(await page.locator('[data-example=op-finding]').textContent())
+    assert.equal(finding.rule,'GAP-01')
+    assert.equal(finding.change.selector,finding.target.group)
+    assert.equal(finding.target.record,'B-42')
+    assert.deepEqual([finding.before.gapPx,finding.goal.gapPx],[2,8])
+    assert.ok(finding.checks.includes('readonly.none'))
+    assert.equal(finding.decision,'proposed')
+  }
+  if(current==='rules.html'){
+    const gate=page.locator('.gate'),causes=['brand','effect','unknown']
+    const check=async expected=>{
+      assert.equal(await gate.locator('.ok').isVisible(),expected.length===0)
+      assert.equal(await gate.locator('.fail').isVisible(),expected.length>0)
+      assert.deepEqual(await gate.locator('[data-block]:visible').evaluateAll(items=>items.map(n=>n.dataset.block)),expected)
+    }
+    for(const width of [320,768,1440]){
+      await page.setViewportSize({width,height:920})
+      const totals=await page.locator('.compare-numbers dl').evaluateAll(lists=>lists.map(list=>
+        [...list.querySelectorAll('dd')].map(node=>{
+          const range=document.createRange()
+          range.selectNodeContents(node)
+          return {row:node.parentNode.textContent,end:range.getBoundingClientRect().right,
+            height:node.parentNode.getBoundingClientRect().height}
+        })))
+      assert.equal(totals.length,2)
+      const [original,candidate]=totals
+      assert.equal(original.length,3)
+      assert.deepEqual(original.map(({row,height})=>[row,height]),candidate.map(({row,height})=>[row,height]))
+      const spread=rows=>Math.max(...rows.map(r=>r.end))-Math.min(...rows.map(r=>r.end))
+      assert.ok(spread(original)>5&&spread(candidate)<1,'Units aligned without changing rows at '+width)
+      for(let mask=0;mask<8;mask++){
+        const expected=causes.filter((id,i)=>mask&(1<<i))
+        for(const id of causes){
+          const input=gate.locator('#fail-'+id)
+          if(await input.isChecked()!==expected.includes(id)){
+            await input.focus()
+            await page.keyboard.press('Space')
+          }
+        }
+        await check(expected)
+      }
+    }
+    await page.emulateMedia({media:'print'})
+    assert.equal(await gate.locator('input:visible').count(),0)
+    await check(causes)
+    await page.emulateMedia({media:'screen'})
+  }
+  if(current==='roadmap.html'){
+    const ids=Array.from({length:10},(_,i)=>'OP'+i)
+    assert.deepEqual(await page.locator('.phase-jump a').evaluateAll(links=>links.map(n=>n.hash.slice(1))),ids)
+    assert.deepEqual(await page.locator('[data-phase]').evaluateAll(nodes=>nodes.map(n=>n.id)),ids)
+    const rows=page.locator('[data-matrix=trials] tbody th')
+    assert.deepEqual(await rows.evaluateAll(items=>items.map(n=>Number(n.textContent.match(/(\d+) 站/)[1]))),[8,4,4])
+  }
+  await page.emulateMedia({media:'print'})
+  assert.ok((await page.pdf({format:'A4',printBackground:true})).length>10000)
+  await page.emulateMedia({media:'screen'})
+}
+
 test('offline planning pages: local links, section navigation and responsive tables',async()=>{
   const browser=await chromium.launch()
   try {
@@ -488,11 +605,12 @@ test('offline planning pages: local links, section navigation and responsive tab
                        'auto-spec/index','auto-spec/architecture','auto-spec/rules','auto-spec/roadmap',
                        'flagships/index','flagships/products','flagships/architecture','flagships/roadmap',
                        'product-cases/index','product-cases/architecture','product-cases/sites','product-cases/roadmap',
-                       'structural-redesign/index','structural-redesign/architecture','structural-redesign/selection','structural-redesign/roadmap']){
+                       'structural-redesign/index','structural-redesign/architecture','structural-redesign/selection','structural-redesign/roadmap',
+                       'auto-optimize/index','auto-optimize/architecture','auto-optimize/rules','auto-optimize/roadmap']){
       const url=pathToFileURL(resolve('docs/planning/'+name+'.html'))
       await page.goto(url.href)
       const group=name.slice(0,name.lastIndexOf('/')+1)
-      const destinations=['','cases/','colors/','site-colors/','spec/','redesign/','qa/','auto-redesign/','flagships/','auto-spec/','product-cases/','structural-redesign/']
+      const destinations=['','cases/','colors/','site-colors/','spec/','redesign/','qa/','auto-redesign/','flagships/','auto-spec/','product-cases/','structural-redesign/','auto-optimize/']
         .filter(folder=>folder!==group).map(folder=>(group?'../':'')+folder+'index.html')
       const linksToGuides=await page.locator('.status a[href$="index.html"]').evaluateAll(links=>links.map(a=>a.getAttribute('href')))
       assert.deepEqual(linksToGuides.sort(),destinations.sort(),name)
@@ -500,6 +618,7 @@ test('offline planning pages: local links, section navigation and responsive tab
       if(name.startsWith('flagships/'))await checkFlagshipGuide(page,name)
       if(name.startsWith('product-cases/'))await checkProductPlan(browser,page,name,assignments)
       if(name.startsWith('structural-redesign/'))await checkStructuralGuide(page,name)
+      if(name.startsWith('auto-optimize/'))await checkOptimizationGuide(page,name)
       if(name.startsWith('auto-redesign/')){
         assert.equal(await page.locator('aside nav [aria-current=page]').getAttribute('href'),name.split('/')[1]+'.html')
         assert.equal(await page.locator('.status b').innerText(),'A0–A9 · 已實作')

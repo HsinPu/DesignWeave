@@ -1,0 +1,118 @@
+/* Offline guide. The two expense panels are illustrations, never action controls. */
+.status b {color:#814009;background:#fff0d7}
+.status details[open] {flex:1 0 100%}
+.status summary {width:fit-content;cursor:pointer;color:var(--blue);padding:5px 0}
+.status details div {display:flex;gap:8px 20px;flex-wrap:wrap;padding:12px 16px;background:white;border:1px solid var(--line);border-radius:8px}
+.status details a {padding-block:4px}
+.invocation {display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap;background:var(--ink);color:white;padding:16px 22px;margin-top:22px;border-radius:10px}
+.invocation span {font-size:14px;color:var(--mint);font-weight:700}
+.invocation strong {font-size:clamp(17px,2vw,21px);line-height:1.45}
+.invocation + section {margin-top:32px}
+section .fine {font-size:14px;color:var(--muted)}
+pre code {font-size:inherit;background:none;color:inherit;padding:0;line-height:inherit}
+pre {line-height:1.55}
+.lab,.gate {min-inline-size:0;margin-inline:0;padding:16px 20px 20px;border-radius:12px;border:1px solid #bfcede;background:white}
+legend {padding:1px 10px;border:1px solid #bfcede;color:#213e64;border-radius:5px;background:var(--paper);font-size:14px;font-weight:650}
+.choices {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.choices label {display:flex;justify-content:center;align-items:center;gap:7px;line-height:1.45;min-height:46px;padding:7px 4px;border:1px solid #a5b6cf;border-radius:6px;font-size:15px;cursor:pointer;color:#193458;font-weight:600}
+.choices label:hover {border-color:var(--blue);background:#f3f6ff}
+.choices input {margin:0;accent-color:var(--blue);width:16px;height:16px;flex:none}
+.choices label:focus-within {outline:3px solid #cb5800;outline-offset:2px}
+.choices label:has(:checked) {background:#e8f0ff;box-shadow:inset 0 0 0 1px var(--blue);border-color:var(--blue);color:#123e9a}
+.scene {margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sample {--accent:#115e57;--curve:4px;font-size:15px;font-variant-numeric:tabular-nums}
+.compare-numbers {padding:16px 20px;border:1px solid var(--line);border-radius:10px;background:white;break-inside:avoid}
+.totals {border-top:2px solid var(--accent);margin:8px 0 0}
+.totals div {display:grid;grid-template-columns:1fr 1fr;align-items:baseline;padding:7px 12px;border-bottom:1px solid var(--line)}
+.totals dd {margin:0;font-weight:600;color:var(--accent)}
+.totals.aligned dd {text-align:end}
+.sample.drift {--accent:#653cb1;--curve:32px}
+.sample-label,.ledger-head,.ledger-bottom,.receipt,.slip-title,.finding,.phase-title {display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.sample-label {font-size:15px;color:var(--muted);margin-bottom:6px}
+.sample-label strong {color:var(--ink)}
+.ledger {border:1px solid #aebfbe;border-radius:8px;overflow:hidden;line-height:1.5;color:#143739}
+.ledger-head {padding:9px 14px;background:var(--accent);color:white}
+.ledger-head small {font-size:14px}
+.line {display:grid;grid-template-columns:1fr 1.5fr auto;gap:8px;align-items:center;border-bottom:1px solid #ccdbda;padding:10px 14px}
+.line span:first-child {font:600 14px var(--mono)}
+.line.selected {background:#e5f4ef;box-shadow:inset 4px 0 var(--accent)}
+.ledger-bottom {align-items:center;padding:12px 14px;row-gap:8px}
+.ledger-bottom>span {font-size:14px}
+.actions {display:flex;gap:8px}
+.actions.tight {gap:2px}
+.actions span {display:inline-block;font-size:14px;font-weight:600;line-height:1.5;min-width:62px;padding:7px 10px;text-align:center;border:1px solid var(--accent);border-radius:var(--curve);color:var(--accent)}
+.actions span:last-child {background:var(--accent);color:white}
+.receipt {margin-top:6px;color:var(--muted);font-size:14px}
+.receipt b {font:600 14px var(--mono);color:var(--ink)}
+[data-outcome=wrong] .sample:last-child .receipt b {color:#a13416;text-decoration:underline double;text-underline-offset:3px}
+.finding {justify-content:flex-start;margin:16px 0 8px}
+.finding strong {background:#fff1e2;color:#883e07;border-radius:4px;font-size:14px;padding:2px 9px}
+[data-outcome=fix] .finding strong,[data-outcome=clean] .finding strong,.ok {color:#064f45;background:#def6ed}
+.scene p+p {margin-top:6px}
+.gate .choices {margin-block:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.verdict>div,.math {padding:16px 20px;border-radius:8px}
+.fail {background:#fff1e2;color:#802d0d}
+.verdict p {color:inherit}
+.verdict ul,.math p {margin-top:6px}
+.math {background:#e7eefc;border-left:4px solid #254eb8}
+.slip,.phase {padding:20px 22px;color:var(--ink);border:1px solid var(--line);border-radius:10px;background:white;break-inside:avoid}
+.slip-title,.phase-title {font-size:18px}
+.slip-title span,.phase-title span {color:var(--muted);font-size:14px}
+.facts {margin:12px 0 0}
+.facts div {display:grid;grid-template-columns:8.5em 1fr;gap:4px 16px;border-top:1px solid var(--line);padding-block:10px}
+.facts div:last-child {padding-bottom:0}
+.facts dt {font-weight:600;color:#204993}
+.facts dd {margin:0;color:#30445c}
+.phase-jump {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:8px}
+.phase-jump a {display:flex;align-items:center;min-height:44px;background:white;border:1px solid var(--line);border-radius:6px;padding:8px 14px;text-decoration:none;font-size:15px;font-weight:600}
+.phase-jump a:hover {border-color:var(--blue);text-decoration:underline}
+.phase h3 {margin:0}
+.phase h3 a {font:600 17px var(--mono);margin-right:12px}
+.phase:target {border-color:var(--blue);box-shadow:0 0 0 2px #baceff}
+.phase-title span {font-weight:600}
+@supports selector(:has(*)) {
+  .lab:has(#pick-fix:checked) .scene:not([data-outcome=fix]),
+  .lab:has(#pick-drift:checked) .scene:not([data-outcome=drift]),
+  .lab:has(#pick-wrong:checked) .scene:not([data-outcome=wrong]),
+  .lab:has(#pick-gap:checked) .scene:not([data-outcome=gap]),
+  .lab:has(#pick-clean:checked) .scene:not([data-outcome=clean]),
+  .gate:has(:checked) .ok,
+  .gate:not(:has(:checked)) .fail,
+  .gate:not(:has(#fail-brand:checked)) [data-block=brand],
+  .gate:not(:has(#fail-effect:checked)) [data-block=effect],
+  .gate:not(:has(#fail-unknown:checked)) [data-block=unknown] {display:none}
+  .verdict li {margin-top:0}
+}
+@media screen and (max-width:760px) {
+  .choices,.gate .choices {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .choices label:last-child {grid-column:1/-1}
+  .pair {grid-template-columns:minmax(0,1fr)}
+  .invocation {padding:14px 16px;gap:3px;align-items:flex-start;flex-direction:column}
+  .facts div {grid-template-columns:minmax(0,1fr)}
+  .gate,.lab,.slip,.phase,.math {padding:14px}
+  .meta {letter-spacing:0;flex-wrap:wrap}
+  .ledger-bottom {padding:10px}
+  footer {font-size:14px;gap:6px}
+}
+@media screen and (max-width:380px) {
+  .choices label {font-size:14px;gap:4px}
+  .gate .choices {grid-template-columns:1fr}
+  .lab,.gate {padding:12px}
+  .sample {font-size:14px}
+  .ledger-bottom {column-gap:4px}
+  .actions span {min-width:54px;padding:6px}
+}
+@media print {
+  .choices,.status details,.status a,.phase-jump {display:none}
+  .invocation,.invocation span,.status b,.math,.verdict>div {color:black;background:white}
+  .invocation {padding:6px 12px;border:1px solid #777}
+  .scene,.pair,.gate,.facts div {break-inside:avoid}
+  .scene {border:0;padding:0;margin-top:4px}
+  .lab,.gate,.slip,.phase {padding:10px}
+  .ledger,.finding strong,.verdict>div {print-color-adjust:exact}
+  .phase-title span {font-size:10pt}
+  .facts div {padding-block:5px}
+  .receipt,.sample-label {font-size:10pt}
+  pre {font-size:9pt}
+}

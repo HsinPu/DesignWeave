@@ -44,6 +44,8 @@
 
 [全自動重構規劃](../planning/auto-redesign/index.html)沿用上述告警情境與[宿主載入測試](../../benchmarks/qa/README.md)。五個結果是流程示意。[1.65.0 的獨立試用](../../benchmarks/auto/README.md)另記錄原句、自動套用、操作複驗與失敗情境。
 
+[全自動網站優化規劃](../planning/auto-optimize/index.html)沿用設計品質檢查、[跨頁試用紀錄](27-structural-redesign-evaluation.md)與既有站驗收經驗。另見[執行架構](../planning/auto-optimize/architecture.html)、[風格與功能保護](../planning/auto-optimize/rules.html)及[開發計畫](../planning/auto-optimize/roadmap.html)。互動示意與預定門檻未計入實測結果。
+
 ## 五個旗艦案例
 
 2026-12-17 核對 17 個公開儲存庫，含重新查閱的工具，與前文有重疊。OpenCut 主線和封存版依儲存庫分列。這批以文件、型別、程式和測試為依據，沒有執行上游產品。

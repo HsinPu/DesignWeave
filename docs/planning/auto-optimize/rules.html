@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>怎麼判定風格和功能都有保留 · DesignWeave 全自動網站優化規劃</title>
+<meta name="description" content="間距變好了，仍可能改掉品牌或讓按鈕操作錯誤。逐項核對原站約定，任何一項必要證據缺失都要清楚寫出。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="optimize.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="全自動網站優化規劃"><a href="index.html"><span>01</span>優化目標</a>
+<a href="architecture.html"><span>02</span>執行架構</a>
+<a href="rules.html" aria-current="page"><span>03</span>保留與驗收</a>
+<a href="roadmap.html"><span>04</span>開發計畫</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#try">少一項證據會怎樣</a>
+<a href="#style">先找出原站的設計規律</a>
+<a href="#inference">原站沒有設計文件時</a>
+<a href="#limits">哪些能修，哪些先建議</a>
+<a href="#behavior">功能保留要驗什麼</a>
+<a href="#decision">通過後才能套用</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main" tabindex="-1">
+<header>
+<div class="meta"><span>03 / 04　AUTO OPTIMIZATION</span><time datetime="2026-12-20">2026.12.20</time></div>
+<h1>怎麼判定風格和功能都有保留</h1>
+<p class="intro">間距變好了，仍可能改掉品牌或讓按鈕操作錯誤。逐項核對原站約定，任何一項必要證據缺失都要清楚寫出。</p>
+<div class="status"><b>OP0–OP9 · 規劃中，尚未實作</b><a href="../../../README.zh-TW.md">現行使用說明</a>
+<details><summary>其他 12 組規劃</summary><div><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a><a href="../auto-spec/index.html">全自動 Spec 規劃</a><a href="../product-cases/index.html">真實產品案例規劃</a><a href="../structural-redesign/index.html">全站理解與結構重構</a></div></details></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#try">少一項證據會怎樣</a>
+<a href="#style">先找出原站的設計規律</a>
+<a href="#inference">原站沒有設計文件時</a>
+<a href="#limits">哪些能修，哪些先建議</a>
+<a href="#behavior">功能保留要驗什麼</a>
+<a href="#decision">通過後才能套用</a></nav></details>
+<div class="invocation"><span>套用原則</span><strong>改得更好，原有的操作仍然做得到</strong></div>
+<section id="try">
+<h2><span>01</span>少一項證據會怎樣</h2>
+<fieldset class="gate"><legend>切換驗收條件 · 可複選</legend>
+<p>假設 OP-017 已從 2 px 改為 8 px，原站允許修改這個樣式，而且其餘檢查都已通過。加上一項或多項問題，看看結果如何改變。</p>
+<div class="choices"><label for="fail-brand"><input type="checkbox" id="fail-brand" aria-controls="op-verdict">品牌色被改動</label>
+<label for="fail-effect"><input type="checkbox" id="fail-effect" aria-controls="op-verdict">核准送錯單據</label>
+<label for="fail-unknown"><input type="checkbox" id="fail-unknown" aria-controls="op-verdict">唯讀角色未測</label></div>
+<div class="verdict" id="op-verdict">
+<div class="ok"><b>候選合格，可進入本機套用前檢查</b><p>已達本站間距要求，操作目標、其他資料與品牌均維持原樣。實際寫回前仍須重查來源與當次授權。</p></div>
+<div class="fail"><b>保留原站，這份候選不能套用</b><ul><li data-block="brand">品牌色不符，退回只修改間距的版本。</li><li data-block="effect">功能退步，停止這批修正並保存操作紀錄。</li><li data-block="unknown">缺少唯讀角色證據，列為未驗證，不能推定通過。</li></ul></div>
+</div>
+</fieldset>
+<p class="fine">本區只示意三項攔截條件，不執行測試或寫檔。實際判斷依<a href="#decision">完整驗收條件</a>。不支援切換的瀏覽器會一併列出合格與攔截範例。</p>
+</section>
+<section id="style">
+<h2><span>02</span>先找出原站的設計規律</h2>
+<p>將每條規則記成「元件角色、主題、視窗、狀態、來源、允許值、保護位置」。先套用使用者明示限制及專案設計規範，再查實際載入的樣式、元件定義與同類對照。若規範和現況不一致，就列出差異。不能自行把整站改成其中一方。</p>
+<table>
+<caption>每一個允許值都要有來源</caption>
+<thead><tr><th scope="col">保護層次</th><th scope="col">如何取得基準</th><th scope="col">候選要符合什麼</th></tr></thead>
+<tbody>
+<tr><th scope="row">固定不動</th><td data-label="如何取得基準">Logo、圖像、圖示、品牌色、警告及成功等語意色、字型家族、導覽層級、內容順序、可見名稱及行為。</td><td data-label="候選要符合什麼">資產與結構不變。每種主題及互動狀態的保護值逐項相同，禁止藉由父層透明度、濾鏡或覆蓋層繞過。</td></tr>
+<tr><th scope="row">維持原來的視覺語言</th><td data-label="如何取得基準">字級、字重、圓角、陰影、對齊、表格密度、每列資訊數量、主要操作位置、頁面區域比例。</td><td data-label="候選要符合什麼">先保護原值。只有已列入問題、在允許屬性內且有同角色先例者可局部修正。關鍵操作不能因此移出可視或可達範圍。</td></tr>
+<tr><th scope="row">允許局部調整</th><td data-label="如何取得基準">先找明文規則、原站已採用的設計變數或同元件既有變體。沒有明文時，至少兩處互相獨立的同角色實例一致，且沒有相反先例，才列為可測候選。</td><td data-label="候選要符合什麼">挑出符合目標的原站值，依序選受影響元件最少、變化最小者。不可從任意網站搬入固定數值。證據不足只提建議。</td></tr>
+<tr><th scope="row">保護其他畫面</th><td data-label="如何取得基準">同一套資料、瀏覽器與字型下重播原站，先記錄可重現的渲染差異、允許變動區域及受布局影響的相鄰區。</td><td data-label="候選要符合什麼">區外畫面超過事先固定的原站噪聲就攔截。區內仍查其餘屬性、位置、可讀性和行為。不能在看到差異後才擴大容許範圍。</td></tr>
+</tbody></table>
+<div class="note"><b>一個 2 px 間距怎麼決定改成多少</b><p>若原站規範已要求 8 px，且 <code>--space-2</code> 在相關主題都解析成 8 px，就只改這一列的 <code>gap</code>。同時量測實際按鈕邊界，防止外距、縮放或負位移造成數值符合但仍然太近。若原站刻意使用密集工具列，缺少依據時只報告風險。</p></div>
+<p>有爭議的視覺問題先看去識別的整頁，再看局部。依據為主次操作能否被辨識、閱讀次序與原站辨識度。依<a href="../../../skills/designweave/references/qa-vision.md">現有看圖流程</a>保存證據。只有偏好差異時不自動改動，必要判讀缺失或歧見未解時不能自動套用。</p>
+</section>
+<section id="inference">
+<h2><span>03</span>原站沒有設計文件時</h2>
+<p>先讀實際畫面和程式。假設週報的金額很難逐筆比較，月報與對帳頁的同類金額都靠右，週報卻沿用文字欄位的靠左設定。兩處參考來自不同元件，金額單位、表格密度和閱讀方向一致。</p>
+<div class="pair compare-numbers">
+<div class="sample">
+<strong>週報原版 · 金額起點相同</strong>
+<dl class="totals"><div><dt>北店</dt><dd>$8,940</dd></div><div><dt>中店</dt><dd>$105</dd></div><div><dt>南店</dt><dd>$21,530</dd></div></dl>
+</div>
+<div class="sample">
+<strong>週報候選 · 個位數對齊</strong>
+<dl class="totals aligned"><div><dt>北店</dt><dd>$8,940</dd></div><div><dt>中店</dt><dd>$105</dd></div><div><dt>南店</dt><dd>$21,530</dd></div></dl>
+</div>
+</div>
+<p class="fine">合成示意。兩版只改金額欄的文字對齊。顏色、字型、行高、數字格式及資料順序維持相同。</p>
+<h3>如何從「看起來很亂」找到能驗收的改法</h3>
+<ol class="steps">
+<li><h3>先查有沒有特殊用途</h3><p>從其他頁面比對標題層次、邊界、間距、密度與主次操作，再看整頁是否容易找對目標。若這一欄其實是可輸入的金額、混合幣別或有意搭配圖形，就不能直接照搬靜態數字的設定。</p></li>
+<li><h3>先記下可驗證的目標</h3><p>只讓週報的唯讀金額沿用同站既有的尾端對齊。以原畫面檢查各格文字尾端座標，量測個位數是否對齊。保留欄寬、字級、行數、排序、資料 ID 與匯出內容。</p></li>
+<li><h3>補測容易被忽略的資料</h3><p>用長金額、負數、空值、窄版與文字放大重播。檢查排序後金額仍屬於同一間店。若資料會被裁切、格式不一致或對齊無法改善辨識，就撤掉這份候選。</p></li>
+</ol>
+<p>如果整站沒有可比較的先例，仍可依可重現的遮擋、文字截斷或焦點失去等問題提出最小修正。在副本驗證效果，清楚分開量測證據與審美偏好。缺少自動套用所需的設計依據時，保留預覽和理由。</p>
+</section>
+<section id="limits">
+<h2><span>04</span>哪些能修，哪些先建議</h2>
+<table>
+<caption>修正範圍以局部樣式為限，每個問題都要有具體複驗方式</caption>
+<thead><tr><th scope="col">問題</th><th scope="col">可以在副本嘗試</th><th scope="col">超出範圍時</th></tr></thead>
+<tbody>
+<tr><th scope="row">間距、對齊與點擊區</th><td data-label="可以在副本嘗試">沿用同組間距、內距與最小尺寸，修正局部對齊。以指標、鍵盤和相鄰控制項核對實際命中。</td><td data-label="超出範圍時">若需搬移按鈕、改互動事件、擴張隱形點擊區或犧牲其他操作，保留原版。</td></tr>
+<tr><th scope="row">字體與資訊密度</th><td data-label="可以在副本嘗試">還原同角色既有行高或字級、修正不合規的換行與局部留白。量測可讀文字、行數及同屏核心資料。</td><td data-label="超出範圍時">不換字體，不刪內容、不隱藏欄位，不縮字遮掩溢出。給密集後台強加大留白只列為偏好。</td></tr>
+<tr><th scope="row">對比與狀態</th><td data-label="可以在副本嘗試">只用原站已用於相同語意、同一主題的合格文字或表面色。查一般、懸停、焦點、錯誤、停用和明暗兩版。</td><td data-label="超出範圍時">鎖色沒有可行解時列出需要決策的衝突。不得自動換整套色票，也不能直接套黑白色。圖片、混色與漸層不明時需覆核。</td></tr>
+<tr><th scope="row">響應式與長文字</th><td data-label="可以在副本嘗試">先試原有換行、寬度或彈性容器約束，查斷點兩側、內容展開、觸控與放大。</td><td data-label="超出範圍時">不能用裁切、隱藏、全頁縮放或強制遮蔽橫向捲動來通過。確有必要的時間軸、表格捲動依原用法測試。</td></tr>
+<tr><th scope="row">焦點、錯誤及操作回饋</th><td data-label="可以在副本嘗試">既有焦點樣式被樣式覆蓋時，恢復同角色清楚的外框，檢查 Tab、返回和彈窗閉合後的焦點。</td><td data-label="超出範圍時">若需改 DOM、ARIA 語意、焦點程式、可見文案、表單規則、請求或權限，說明原因及另案修法。</td></tr>
+</tbody></table>
+<p>套用前必須解析來源差異和實際生效結果。拒絕新外部資源、全域重設、改動共用變數定義、隱藏與重疊技巧、改變顯示次序及未列入的規則。即使只改 CSS，仍須查到每一個受影響的頁面和狀態。編譯後內容無法對回原始碼就不寫入。</p>
+</section>
+<section id="behavior">
+<h2><span>05</span>功能保留要驗什麼</h2>
+<p>以操作前後的資料身分和實際效果作準。先跑專案已有測試，再用隔離資料補足遺漏的功能、角色和狀態。保留路由、深連結、查詢參數、導覽、鍵盤順序、可存取名稱、事件接線、輸入驗證、API 合約、權限、持久化及匯出內容。</p>
+<table>
+<caption>下表為擬議的反例。每一站仍以自己的功能清單為準</caption>
+<thead><tr><th scope="col">原站情境</th><th scope="col">重播與驗收</th><th scope="col">看起來成功也要攔截的例子</th></tr></thead>
+<tbody>
+<tr><th scope="row">費用審核</th><td data-label="重播與驗收">兩筆同金額，點 B-42。確認 HTTP 方法、端點、資料 ID、次數、結果及重新整理後的狀態。取消與唯讀身分均零寫入。</td><td data-label="看起來成功也要攔截的例子">畫面顯示成功，實際送出 A-41，或連按時送兩次。</td></tr>
+<tr><th scope="row">登入與錯誤</th><td data-label="重播與驗收">測鍵盤、密碼顯示切換、欄位錯誤、失效憑證、重試、回跳網址及登出。只用隔離的測試資料。</td><td data-label="看起來成功也要攔截的例子">錯誤訊息被蓋住、返回後錯頁，或提供給訪客受限入口。</td></tr>
+<tr><th scope="row">監控台</th><td data-label="重播與驗收">固定兩台同讀值主機，切換篩選、交班、缺樣、新取樣和返回。核對主機 ID、讀值時間與狀態。</td><td data-label="看起來成功也要攔截的例子">兩台讀值相同，操作卻套在第一台。離線顯示成健康或缺樣顯示成零。</td></tr>
+<tr><th scope="row">購物與表單</th><td data-label="重播與驗收">同名不同規格，改數量後換頁再返回。測空資料、長標籤、取消、重送、伺服器錯誤及草稿保留。</td><td data-label="看起來成功也要攔截的例子">小畫面看得到按鈕，但價格單位被截斷或重試建立第二張單。</td></tr>
+<tr><th scope="row">剪輯與導演台</th><td data-label="重播與驗收">拖放、鍵盤微調與復原後，核對片段 ID、時間碼、播放頭、軌道、預覽與輸出目標。模擬輸出。</td><td data-label="看起來成功也要攔截的例子">工具列更整齊，畫布座標卻偏移一格，或預覽切換改到播出來源。</td></tr>
+</tbody></table>
+<p>正常、載入中、空白、錯誤、部分成功及復原各自留證。只看到一個成功通知、畫面總數相同或請求成功，都不能替代目標身分和副作用核對。測不到的實際後端結果要明列，不能用模擬請求冒充正式環境驗收。</p>
+</section>
+<section id="decision">
+<h2><span>06</span>通過後才能套用</h2>
+<ol class="steps">
+<li><h3>有權限且範圍完整</h3><p>直接委託有效，來源唯一，沒有待選、唯讀或預覽限制。全部路由、角色與共用元件影響已盤點。凍結後缺項、未知與未分配路由均為零。</p></li>
+<li><h3>先驗證原站可比較</h3><p>相同條件下基準可重現。功能清單非空，原有功能與專案必要測試可靠。若原站本身有壞掉的操作，列為既有缺陷，不能自動把它定義為可接受行為。</p></li>
+<li><h3>證明有改善</h3><p>至少一個預先記錄的問題從失敗變通過，重測點與選取目標相同。沒有可修問題就標明無需修改。主觀偏好、增加分數或改動行數都不能單獨證明改善。</p></li>
+<li><h3>逐項保住原設計與功能</h3><p>受保護的視覺與來源差異為零，超出允許區域的差異為零。功能清單覆蓋率與通過率各 100%，所有適用 QA 測點都有證據，專案測試通過。沒有新增退步、P0、P1 或待決的必要覆核。既有未修 P2 必須列出原因。</p></li>
+<li><h3>寫回前後都核實</h3><p>確認相同來源、檔案身分、授權、備份、空間與復原預算。套用後再查完整基準、候選等價性與實際載入版本。只有全部符合才列為已套用。否則依<a href="architecture.html#write">復原程序</a>處理。</p></li>
+</ol>
+<div class="note"><b>遇到品牌與可讀性衝突時</b><p>若鎖定的品牌色與背景對比不足，先找同語意且原站已用的其他背景。沒有合格組合就將問題、選項與影響交給使用者決定。不能悄悄放寬驗收門檻。</p></div>
+<p>沿用 <a href="../../../skills/designweave/scripts/qa-rules.mjs">Design QA 的 12 類規則</a>及原計畫的必要分數。P0 功能或保護區退步、P1 可用性阻擋均不可用其他優點抵銷。即使通過，也只聲明在已列明的站點、角色、資料及環境中驗證過的結果。</p>
+</section>
+<footer><a href="architecture.html">← 執行架構</a><a href="#top">↑ 回頁首</a><a href="roadmap.html">開發計畫 →</a></footer>
+</main>
+</body>
+</html>

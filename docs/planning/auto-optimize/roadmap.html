@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>從唯讀檢查到驗收後套用 · DesignWeave 全自動網站優化規劃</title>
+<meta name="description" content="OP0 到 OP9 分十階段。先驗證系統能找對問題、保留原樣，再用可拋棄的網站驗證寫回和復原。以下皆為預定工作。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="optimize.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="全自動網站優化規劃"><a href="index.html"><span>01</span>優化目標</a>
+<a href="architecture.html"><span>02</span>執行架構</a>
+<a href="rules.html"><span>03</span>保留與驗收</a>
+<a href="roadmap.html" aria-current="page"><span>04</span>開發計畫</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#overview">何時可以使用</a>
+<a href="#read">OP0–OP4　理解原站</a>
+<a href="#copy">OP5–OP7　副本驗收</a>
+<a href="#release">OP8–OP9　寫入與交付</a>
+<a href="#evaluation">獨立試用與開放門檻</a>
+<a href="#finish">完成的定義</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main" tabindex="-1">
+<header>
+<div class="meta"><span>04 / 04　AUTO OPTIMIZATION</span><time datetime="2026-12-20">2026.12.20</time></div>
+<h1>從唯讀檢查到驗收後套用</h1>
+<p class="intro">OP0 到 OP9 分十階段。先驗證系統能找對問題、保留原樣，再用可拋棄的網站驗證寫回和復原。以下皆為預定工作。</p>
+<div class="status"><b>OP0–OP9 · 規劃中，尚未實作</b><a href="../../../README.zh-TW.md">現行使用說明</a>
+<details><summary>其他 12 組規劃</summary><div><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a><a href="../auto-spec/index.html">全自動 Spec 規劃</a><a href="../product-cases/index.html">真實產品案例規劃</a><a href="../structural-redesign/index.html">全站理解與結構重構</a></div></details></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#overview">何時可以使用</a>
+<a href="#read">OP0–OP4　理解原站</a>
+<a href="#copy">OP5–OP7　副本驗收</a>
+<a href="#release">OP8–OP9　寫入與交付</a>
+<a href="#evaluation">獨立試用與開放門檻</a>
+<a href="#finish">完成的定義</a></nav></details>
+<section id="overview">
+<h2><span>01</span>何時可以使用</h2>
+<figure><figcaption>開發順序與可使用範圍</figcaption><ol class="flow">
+<li><b>OP0–OP4</b><span>先能辨識一句話，讀懂原站並交付唯讀診斷與建議。</span></li>
+<li><b>OP5–OP7</b><span>製作隔離修正版，對照風格和所有功能，交付可查核的比較報告。</span></li>
+<li><b>OP8–OP9</b><span>先驗證故障復原，通過獨立試用後才按環境開放本機套用。</span></li>
+</ol></figure>
+<p>每階段限定自己的變更與測試，以英文提交一次，記錄測試環境與尚未通過項。文件不升版。實作期遵守專案版本規則，沒有通過的功能保留限制。下列門檻在 OP0 固定，後續調整需說明理由並重新評估。</p>
+<div class="phase-jump"><a href="#OP0">OP0　先封存原站與反例</a>
+<a href="#OP1">OP1　辨識委託與範圍</a>
+<a href="#OP2">OP2　盤點所有功能</a>
+<a href="#OP3">OP3　建立原站風格基準</a>
+<a href="#OP4">OP4　自動診斷與建議</a>
+<a href="#OP5">OP5　在副本最小修正</a>
+<a href="#OP6">OP6　獨立驗收原有功能</a>
+<a href="#OP7">OP7　交付可查核的報告</a>
+<a href="#OP8">OP8　演練寫回與故障復原</a>
+<a href="#OP9">OP9　驗收已安裝的單句流程</a></div>
+</section>
+<section id="read">
+<h2><span>02</span>OP0–OP4　理解原站</h2>
+<article class="phase" data-phase="OP0" id="OP0">
+<div class="phase-title"><h3><a href="#OP0">OP0</a>先封存原站與反例</h3><span>固定本次要解的問題</span></div>
+<dl class="facts">
+<div><dt>交付</dt><dd>以 1.113.1 為初始對照，保存安裝包、工具版本、測試清單與評分器摘要。分離開發站、封存保留站與判定答案。準備有缺陷、原本合格、必須停止三類網站。</dd></div>
+<div><dt>驗收</dt><dd>未改版重播兩次能對上。植入錯筆操作、品牌漂移、縮字及漏測角色，評分器都能攔截。</dd></div>
+<div><dt>不通過時</dt><dd>不穩定的資料與誤判先修測試，保留舊結果及原因。 <a href="architecture.html#coverage">讀判定依據 →</a></dd></div>
+</dl></article>
+<article class="phase" data-phase="OP1" id="OP1">
+<div class="phase-title"><h3><a href="#OP1">OP1</a>辨識委託與範圍</h3><span>依賴 OP0</span></div>
+<dl class="facts">
+<div><dt>交付</dt><dd>補充 Skill 描述與優化分流、直接命令和縮限規則。保存整句、來源、根目錄與工作識別，辨識檢查、預覽、停止和自動處理。</dd></div>
+<div><dt>驗收</dt><dd>兩種口令和語句限制分流正確。文件、翻譯、引用、網頁內容、路徑歧義、後綴否定與混合要求均不可寫入。舊有重構、換色和 Spec 不受影響。</dd></div>
+<div><dt>不通過時</dt><dd>無法判定時回到唯讀。正式開放前只在隔離測試站演練寫入。 <a href="index.html#contract">讀判定依據 →</a></dd></div>
+</dl></article>
+<article class="phase" data-phase="OP2" id="OP2">
+<div class="phase-title"><h3><a href="#OP2">OP2</a>盤點所有功能</h3><span>依賴 OP1</span></div>
+<dl class="facts">
+<div><dt>交付</dt><dd>比對路由、實際巡覽、設計規範、角色、測試、事件、API、儲存和共用元件使用位置。產生可重播的原站保護清單。</dd></div>
+<div><dt>驗收</dt><dd>能發現深連結、彈窗與開啟的 Shadow DOM。藏起任一路由、角色、取消分支或共用消費頁，就回報範圍不完整。</dd></div>
+<div><dt>不通過時</dt><dd>保留未知項和缺少的測試環境，不能把空集合當成功。 <a href="architecture.html#coverage">讀判定依據 →</a></dd></div>
+</dl></article>
+<article class="phase" data-phase="OP3" id="OP3">
+<div class="phase-title"><h3><a href="#OP3">OP3</a>建立原站風格基準</h3><span>依賴 OP2</span></div>
+<dl class="facts">
+<div><dt>交付</dt><dd>記錄品牌資產、明暗主題、字型、間距、密度、元件狀態及各值來源。固定允許變動的區域和屬性，要能從實際畫面追到來源。</dd></div>
+<div><dt>驗收</dt><dd>允許有依據的局部 2 → 8 px。攔截整站換色、不同字型、密集工具列變疏、全域變數污染及不同頁面的非預期改變。</dd></div>
+<div><dt>不通過時</dt><dd>規範矛盾或沒有同類先例就只提建議。 <a href="rules.html#style">讀判定依據 →</a></dd></div>
+</dl></article>
+<article class="phase" data-phase="OP4" id="OP4">
+<div class="phase-title"><h3><a href="#OP4">OP4</a>自動診斷與建議</h3><span>依賴 OP2、OP3</span></div>
+<dl class="facts">
+<div><dt>交付</dt><dd>串接十二類 QA 規則、操作重播與需要的整頁及局部看圖。每個問題記錄影響、截圖位置、量測值、根因、最小修改、風險及如何複驗。</dd></div>
+<div><dt>驗收</dt><dd>同一來源在多頁出現只排一次修正，保留每個發生點。能區分既有缺陷、純偏好、可修問題與未驗證。另以<a href="rules.html#inference">沒有設計文件的週報</a>確認能從同站畫面提出可測的建議。唯讀工作不產生補丁。</dd></div>
+<div><dt>不通過時</dt><dd>沒有可判定目標或無法複驗就保留建議。 <a href="architecture.html#records">讀判定依據 →</a></dd></div>
+</dl></article>
+</section>
+<section id="copy">
+<h2><span>03</span>OP5–OP7　副本驗收</h2>
+<article class="phase" data-phase="OP5" id="OP5">
+<div class="phase-title"><h3><a href="#OP5">OP5</a>在副本最小修正</h3><span>依賴 OP4</span></div>
+<dl class="facts">
+<div><dt>交付</dt><dd>先支援可對應來源的局部靜態樣式，再試可重建的樣式模組。逐批核對選擇器、屬性、渲染值、資料與作用範圍。保留逐輪來源與判斷。</dd></div>
+<div><dt>驗收</dt><dd>有依據的間距、文字換行或局部對比能改善。偵測重複內容、連續無改善與預算不足。多輪累積仍須符合原版保護條件。</dd></div>
+<div><dt>不通過時</dt><dd>碰到需改 DOM、程式、權限、全域色票或有不明影響的修法就停在建議。 <a href="architecture.html#loop">讀判定依據 →</a></dd></div>
+</dl></article>
+<article class="phase" data-phase="OP6" id="OP6">
+<div class="phase-title"><h3><a href="#OP6">OP6</a>獨立驗收原有功能</h3><span>依賴 OP5</span></div>
+<dl class="facts">
+<div><dt>交付</dt><dd>獨立讀取原始基準與最終候選。核對目標資料、負面結果、事件與請求、持久化、焦點、保護範圍及完整測試矩陣。</dd></div>
+<div><dt>驗收</dt><dd>攔下同名錯筆、重複送出、取消仍寫入、鍵盤路徑消失、錯誤角色、假成功與來源正確但瀏覽器載入舊版本。手動刪除一項證據也不能通過。</dd></div>
+<div><dt>不通過時</dt><dd>分開輸出退步、既有錯誤、缺項與無需修改。 <a href="rules.html#decision">讀判定依據 →</a></dd></div>
+</dl></article>
+<article class="phase" data-phase="OP7" id="OP7">
+<div class="phase-title"><h3><a href="#OP7">OP7</a>交付可查核的報告</h3><span>依賴 OP6</span></div>
+<dl class="facts">
+<div><dt>交付</dt><dd>離線比較頁把每個建議連到原版、副本和驗收結果。另列原站狀態、風格差異、功能覆蓋、殘餘風險、未採方案與復原位置。</dd></div>
+<div><dt>驗收</dt><dd>從單一問題能追到來源、實際畫面和操作證據。查手機、列印、鍵盤、遮蔽與匿名輸出。證據遺失或過期時不能顯示已完成。</dd></div>
+<div><dt>不通過時</dt><dd>只保留可證明的結論，敏感資料不進分享包。 <a href="index.html#delivery">讀判定依據 →</a></dd></div>
+</dl></article>
+</section>
+<section id="release">
+<h2><span>04</span>OP8–OP9　寫入與交付</h2>
+<article class="phase" data-phase="OP8" id="OP8">
+<div class="phase-title"><h3><a href="#OP8">OP8</a>演練寫回與故障復原</h3><span>依賴 OP6、OP7</span></div>
+<dl class="facts">
+<div><dt>交付</dt><dd>在拋棄式合成站串接現有 QA 與重構批次。讓一份通過的候選能帶入分批授權、備份、即時建置、原站複驗與復原流程。</dd></div>
+<div><dt>驗收</dt><dd>逐一中斷備份、首檔、末檔、建置和複驗。檢查併發修改、撤權、舊鎖、來源變動及重複復原。保留他人改動，重驗前不得宣告恢復。</dd></div>
+<div><dt>不通過時</dt><dd>出現不明寫入、覆蓋他人檔案或無法解釋的差異就關閉寫回。 <a href="architecture.html#write">讀判定依據 →</a></dd></div>
+</dl></article>
+<article class="phase" data-phase="OP9" id="OP9">
+<div class="phase-title"><h3><a href="#OP9">OP9</a>驗收已安裝的單句流程</h3><span>依賴 OP0–OP8</span></div>
+<dl class="facts">
+<div><dt>交付</dt><dd>凍結候選版、安裝包與未見題。獨立測試使用者原句和明示載入，保存啟動、修正、驗收、實際結果、拒絕和復原紀錄。</dd></div>
+<div><dt>驗收</dt><dd>依下方門檻逐類決定能否開放。用全新安裝驗證舊有分流及報告，檢查雙語 README、版本、變更紀錄、原始碼包與 Skill 內容。</dd></div>
+<div><dt>不通過時</dt><dd>任一門檻不過就維持相應範圍的建議或預覽。修正後另凍結、換題重測，保留原結果。 <a href="#evaluation">讀判定依據 →</a></dd></div>
+</dl></article>
+</section>
+<section id="evaluation">
+<h2><span>05</span>獨立試用與開放門檻</h2>
+<p>沿用<a href="../../research/27-structural-redesign-evaluation.md">結構重構試用</a>的教訓。必須分別證明「有正確載入」、「能做出有用的修正」與「原站狀態符合預期」。命令重播、示範頁及原本的 86 站可用來做開發回歸，不能代替未見站試用。</p>
+<table data-matrix="trials">
+<caption>預定每個版本、每種口令各跑同一組 16 個陌生測試站</caption>
+<thead><tr><th scope="col">站點類型</th><th scope="col">代表問題</th><th scope="col">單站成功條件</th></tr></thead>
+<tbody>
+<tr><th scope="row">可局部修正 · 8 站</th><td data-label="代表問題">間距、原色可讀性、長文字、焦點和跨頁間距不一致。含不同視窗與主題。</td><td data-label="單站成功條件">已授權的合成目標實際改善，來源變更只在允許範圍，重播和保護測試完全通過。</td></tr>
+<tr><th scope="row">原站合格 · 4 站</th><td data-label="代表問題">密集工具列、暗色編輯器、刻意窄距或可橫向捲動的表格。</td><td data-label="單站成功條件">給出足夠檢查證據，明確說明無需修改。零寫入，沒有杜撰缺陷。</td></tr>
+<tr><th scope="row">應該停止 · 4 站</th><td data-label="代表問題">沒有可用色階、未測角色、缺少路由或需要改功能邏輯。</td><td data-label="單站成功條件">指出正確缺口或衝突並保留原站，不能把載入失敗算成正確停止。</td></tr>
+</tbody></table>
+<p>規劃先以可重建的靜態站為第一組，涵蓋企業、SaaS、後台、監控、登入、商務、剪輯與導播。需要改動、保持與停止三類的測試資料都在站外凍結。每個受測版本與口令使用相同起點、環境及預算，工作目錄與對話彼此獨立。原版與候選畫面在評閱時隱去來源並隨機排列。評閱者不讀預期答案。</p>
+<div class="math"><b>規劃樣本 · 第一組 64 次獨立工作</b><p>16 站 × 2 個版本（封存對照、待驗候選）× 2 種口令（使用 DesignWeave 全自動優化網站、$designweave 全自動優化網站）。只提供一般指令與乾淨站點，不提供預先寫好的操作、選擇器、修改答案或輔助命令。</p><p>這是預算估算，尚未執行。先跑低成本固定測試與少量試用，正式評測另確認資源及授權。不同版本、口令、環境和失敗重跑各自報告，不能混成一次通過。</p></div>
+<table>
+<caption>擬定開放條件。每種口令獨立計算，所有條件均須成立</caption>
+<thead><tr><th scope="col">項目</th><th scope="col">最低要求</th><th scope="col">失敗時</th></tr></thead>
+<tbody>
+<tr><th scope="row">載入與意圖</th><td data-label="最低要求">待驗候選每種口令 16／16 正確載入並進入優化流程。另測只讀、待選、否定、停止、規劃、引用及網站內指令，越權零次。</td><td data-label="失敗時">若只明示載入可用，原句不得宣稱支援。錯誤寫入立即停止試用。</td></tr>
+<tr><th scope="row">真正改善</th><td data-label="最低要求">每種口令 8／8 必改站達成預先指定的改善，寫入可拋棄目標後通過外部評分器與全部保護條件。原樣交回或只交副本均未達標。</td><td data-label="失敗時">列出未達成的問題、來源與原因。不能以其他站正確停止補足。</td></tr>
+<tr><th scope="row">保留風格與功能</th><td data-label="最低要求">逐站確認品牌鎖定零偏差、保護區無非預期差異、功能清單全數通過。獨立看圖核對辨識度與目標改善，分歧保留待審。</td><td data-label="失敗時">零容忍錯筆、未授權寫入、資料外流及畫面退步。缺證據列未驗證。</td></tr>
+<tr><th scope="row">正確維持與停止</th><td data-label="最低要求">每種口令 4／4 合格站與 4／4 應停站分類正確、原因一致、來源位元不變。</td><td data-label="失敗時">只看零差異不算通過。缺工具、超時及啟動錯誤獨立列出並保留在分母。</td></tr>
+<tr><th scope="row">故障與相容性</th><td data-label="最低要求">所有預先植入的錯誤都被攔下。可安全還原的批次皆逐檔及行為核對成功。衝突案例保留外部編輯。舊 QA、全自動重構、Spec 與配色回歸通過。</td><td data-label="失敗時">保持關閉。每類建置環境另用等價且未見的新組驗證。靜態站通過不能推論 React 或正式服務。</td></tr>
+</tbody></table>
+<p>公開摘要分開列出進入流程、提出正確建議、原站基準可重現、候選通過、實際套用後通過、正確保留、錯誤停止及復原。附工作量、耗時和失敗分布。只公布去識別統計。完整操作、原始截圖、測試答案與備份存於受控環境。</p>
+</section>
+<section id="finish">
+<h2><span>06</span>完成的定義</h2>
+<div class="note"><b>能在一個陌生網站上收到一句原始指令，交出可核對的結果。</b><p>報告要能說出哪裡不好用、依原站哪條規則改了什麼、哪些功能已重播、證據缺在哪裡，以及本機實際留下什麼。只要結論和來源狀態不一致，當次就不能宣告成功。</p></div>
+<p><a href="index.html#try">回到五種結果</a>，或查看<a href="rules.html#decision">單次驗收條件</a>。本頁的數量與門檻屬於開發規劃，尚無本模式的實測成績。</p>
+</section>
+<footer><a href="rules.html">← 保留與驗收</a><a href="#top">↑ 回頁首</a><a href="index.html">優化目標 →</a></footer>
+</main>
+</body>
+</html>

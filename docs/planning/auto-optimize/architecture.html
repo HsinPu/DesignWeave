@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>從全站盤點到本機複驗 · DesignWeave 全自動網站優化規劃</title>
+<meta name="description" content="助手提出改法，瀏覽器重播原來的任務。每個改動都要對得上原站證據，通過保護條件後才有機會寫回。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="optimize.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="全自動網站優化規劃"><a href="index.html"><span>01</span>優化目標</a>
+<a href="architecture.html" aria-current="page"><span>02</span>執行架構</a>
+<a href="rules.html"><span>03</span>保留與驗收</a>
+<a href="roadmap.html"><span>04</span>開發計畫</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#route">誰負責哪一段</a>
+<a href="#coverage">全站範圍怎麼確定</a>
+<a href="#records">證據如何串起來</a>
+<a href="#loop">怎麼修正與停止</a>
+<a href="#write">本機套用與復原</a>
+<a href="#host">專案支援與資料邊界</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main" tabindex="-1">
+<header>
+<div class="meta"><span>02 / 04　AUTO OPTIMIZATION</span><time datetime="2026-12-20">2026.12.20</time></div>
+<h1>從全站盤點到本機複驗</h1>
+<p class="intro">助手提出改法，瀏覽器重播原來的任務。每個改動都要對得上原站證據，通過保護條件後才有機會寫回。</p>
+<div class="status"><b>OP0–OP9 · 規劃中，尚未實作</b><a href="../../../README.zh-TW.md">現行使用說明</a>
+<details><summary>其他 12 組規劃</summary><div><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a><a href="../auto-spec/index.html">全自動 Spec 規劃</a><a href="../product-cases/index.html">真實產品案例規劃</a><a href="../structural-redesign/index.html">全站理解與結構重構</a></div></details></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#route">誰負責哪一段</a>
+<a href="#coverage">全站範圍怎麼確定</a>
+<a href="#records">證據如何串起來</a>
+<a href="#loop">怎麼修正與停止</a>
+<a href="#write">本機套用與復原</a>
+<a href="#host">專案支援與資料邊界</a></nav></details>
+<section id="route">
+<h2><span>01</span>誰負責哪一段</h2>
+<figure><figcaption>一次工作 · 只有最後一段可以改動已授權的本機網站</figcaption><ol class="flow">
+<li><b>助手理解任務</b><span>原句、專案規範與原站行為 → 範圍、目標和不可更動項目。</span></li>
+<li><b>工具固定證據</b><span>測試計畫與原站基準 → 發現、建議、副本、前後差異和未測清單。</span></li>
+<li><b>宿主把關寫入</b><span>驗收結果、最新授權和相同來源 → 套用、重驗或安全停止。</span></li>
+</ol></figure>
+<p>在既有 <a href="../../../skills/designweave/SKILL.md">SKILL.md</a> 增加精簡的辨識描述及一條專屬分流。只有符合優化意圖才讀擬新增的 <code>references/auto-optimize.md</code>。預定由 <code>scripts/auto-optimize.mjs</code> 協調現有工具。下表中的轉接與新規則均待實作。</p>
+<table>
+<caption>各階段要交接的資料及限制</caption>
+<thead><tr><th scope="col">責任</th><th scope="col">沿用哪些元件</th><th scope="col">本模式新增什麼</th></tr></thead>
+<tbody>
+<tr><th scope="row">01　辨識</th><td data-label="沿用哪些元件"><a href="../../../skills/designweave/scripts/auto-intent.mjs">auto-intent</a> 的完整原句、來源與撤回原則。</td><td data-label="本模式新增什麼">分開辨識優化與重構。記下本輪根目錄、有效限制和所需模式。舊版的重構判斷不能直接拿來核准優化。</td></tr>
+<tr><th scope="row">02　盤點</th><td data-label="沿用哪些元件"><a href="../../../skills/designweave/scripts/sr-map.mjs">sr-map</a> 的來源關係與影響範圍，搭配原專案測試及實際巡覽。</td><td data-label="本模式新增什麼">將頁面、元件、樣式來源與功能對應到可重播任務。只讀取關係，不產生結構改寫。</td></tr>
+<tr><th scope="row">03　查驗</th><td data-label="沿用哪些元件"><a href="../../../skills/designweave/scripts/qa.mjs">qa.mjs</a> 的計畫、觀測、操作與判定。</td><td data-label="本模式新增什麼">建立風格保護表、功能清單與每項建議的證據。唯讀沿用 audit，預覽用 preview，只有獲准修改的原始碼才可進入修改流程。</td></tr>
+<tr><th scope="row">04　修正</th><td data-label="沿用哪些元件"><a href="../../../skills/designweave/scripts/qa-repair.mjs">qa-repair</a> 的候選修正、比較和退步偵測。</td><td data-label="本模式新增什麼">先檢查允許的樣式屬性、使用範圍及原站數值，才送副本重測。原有自動修法也要過同一套限制。</td></tr>
+<tr><th scope="row">05　套用</th><td data-label="沿用哪些元件"><a href="../../../skills/designweave/scripts/auto-apply.mjs">auto-apply</a> 的專案鎖與分批驗證、<a href="../../../skills/designweave/scripts/qa-apply.mjs">qa-apply</a> 的批次與復原。</td><td data-label="本模式新增什麼">讓單一候選能通過既有批次核准、選案摘要與 SP-07 比對。無法建立一致批次就停在預覽。禁止偽造三案、直接寫檔或借用重構口令。</td></tr>
+<tr><th scope="row">06　交付</th><td data-label="沿用哪些元件"><a href="../../../skills/designweave/scripts/qa-report.mjs">qa-report</a> 的前後證據及<a href="../../../skills/designweave/scripts/auto-recover.mjs">復原檢查</a>。</td><td data-label="本模式新增什麼">同一頁列出建議、選擇理由、實際套用結果和仍待確認的功能。套用狀態由已驗證紀錄產生。</td></tr>
+</tbody></table>
+<p>原句只取自本次直接指令。先辨識<a href="index.html#contract">討論、停止、只讀及預覽</a>。即使前半句完全相同，也要保留後面的限制。多個網站根目錄、無法理解的限制或重構與優化交疊時，只進行可確定的唯讀工作，列出需釐清的範圍。</p>
+</section>
+<section id="coverage">
+<h2><span>02</span>全站範圍怎麼確定</h2>
+<ol class="steps">
+<li><h3>先找出所有入口和影響範圍</h3><p>合併路由表、入口檔、實際連結、站內分頁、彈窗、元件、樣式引用、操作事件、測試與規格。記下每個來源。比對實際巡覽，補入動態路由、深連結、登入前後、懶載入、開啟的 Shadow DOM 與權限差異。無法穿透的區域標記未知。</p></li>
+<li><h3>由功能倒推測試</h3><p>每個身分與入口都列出「目標物件 → 前置狀態 → 操作 → 可見結果 → 請求或資料效果 → 不應變動的對象」。補上錯誤、復原、鍵盤與返回。以原有規格和可靠的原站行為互相核對。若沒有既有測試，助手先在站外補上可重播的合成情境，讓測試抓到刻意植入的錯誤，再用於原站和候選。原站本身有錯就另記，禁止把錯誤當正確答案。</p></li>
+<li><h3>用相同資料建立可重現基準</h3><p>在隔離環境用可重設的測試身分與合成資料。固定字型、時鐘、語系、主題、視窗及資料種子。至少兩次從相同狀態重播原站與未改副本，對照截圖和實際結果。動態區只准事前標記，不能蓋住控制項、錯誤提示或關鍵數據。差異無法解釋則不寫回。</p></li>
+<li><h3>先固定分母，再開始修正</h3><p>形成「功能 × 適用角色 × 分支 × 必測環境」的清單。每項連回來源。計畫、工具版本、受保護區、合成資料及資源上限一起凍結。新增路由或發現新功能就重建基準。副本不得縮小分母、改預期、隱藏資料或把失敗改成不適用。</p></li>
+</ol>
+<div class="math"><b>覆蓋率與通過率分開列</b><p>適用 12 項，通過 10 項、失敗 1 項、未測 1 項。覆蓋率為 11／12，通過率為 10／12。兩者都沒有達到 12／12，且要同時列出失敗和未測的原因。</p><p>有依據且事先記錄的不適用項才可排除。來源未盤清、分母為零或角色未知時，不能宣稱全站通過。功能、畫面測點與專案既有測試各自統計。</p></div>
+<p>預設檢查 320、390、768、1024、1440 px 和實際斷點兩側。按原站支援帶入明暗主題、鍵盤、觸控、文字放大與長標籤。每輪可先跑影響範圍，最終仍重跑凍結的完整清單，含共用元件其他使用頁。</p>
+</section>
+<section id="records">
+<h2><span>03</span>證據如何串起來</h2>
+<p>每一筆建議都要能還原到相同頁面、身分、操作和狀態。下例是<a href="index.html#delivery">審核列 OP-017</a> 的擬議格式，使用虛構的測試站資料，尚未執行。</p>
+<pre data-example="op-finding"><code>{
+  "version": 1,
+  "id": "OP-017",
+  "rule": "GAP-01",
+  "severity": "P2",
+  "basis": "site-rule",
+  "task": "expense.approve.second",
+  "point": "manager/390x844/light/selected",
+  "target": {"route": "/expenses", "group": ".expense-actions", "record": "B-42"},
+  "before": {"gapPx": 2},
+  "goal": {"gapPx": 8, "source": "DESIGN.md#actions"},
+  "change": {
+    "file": "src/expenses.css",
+    "selector": ".expense-actions",
+    "property": "gap",
+    "value": "var(--space-2)"
+  },
+  "preserve": ["brand.action", "actions.order", "claims.readonly", "A-41.status"],
+  "checks": ["gap.used", "narrow.wrap", "approve.once", "cancel.none", "readonly.none"],
+  "decision": "proposed"
+}</code></pre>
+<table>
+<caption>每次建立全新的站外私人目錄。下列名稱是設計稿</caption>
+<thead><tr><th scope="col">紀錄</th><th scope="col">寫入者與必要內容</th><th scope="col">消費者與失效條件</th></tr></thead>
+<tbody>
+<tr><th scope="row">scope.json</th><td data-label="寫入者與必要內容">宿主記錄請求類型、站點身分、相對路徑範圍、資料模式與預算。</td><td data-label="消費者與失效條件">盤點器。僅在當次工作保留完整原句，檔案只存摘要與必要限制，不從此檔恢復授權。</td></tr>
+<tr><th scope="row">baseline/</th><td data-label="寫入者與必要內容">盤點器保存來源摘要、功能編號、測試計畫、風格依據、兩次原版證據和缺口。</td><td data-label="消費者與失效條件">QA 與比較器。來源、瀏覽器、測試資料、規則或環境改變即重測。</td></tr>
+<tr><th scope="row">findings.json</th><td data-label="寫入者與必要內容">助手將原始量測連到位置、原因、影響、最小修法、保護項和複驗方式。先存建議再排修正。</td><td data-label="消費者與失效條件">候選產生器。缺目標、數值依據或反例測試時不得自動套用。</td></tr>
+<tr><th scope="row">rounds/</th><td data-label="寫入者與必要內容">隔離執行器逐輪留存修改來源、變動前後摘要、建置、重播、畫面證據與拒絕原因。</td><td data-label="消費者與失效條件">驗收器重新讀取實際候選。不同輪次、基準或工作階段的結果不得混用。</td></tr>
+<tr><th scope="row">decision.json</th><td data-label="寫入者與必要內容">宿主將候選內容、保護條件、所有判定及待寫清單綁定到同次工作。</td><td data-label="消費者與失效條件">寫入端重算，遇到缺欄、重複編號、未知版本、檔案漂移或撤權立即停止。</td></tr>
+<tr><th scope="row">journal/ 與 report.html</th><td data-label="寫入者與必要內容">沿用原有備份及變更日誌。另建報告，依項目連到前後畫面、步驟、未測清單及復原狀態。</td><td data-label="消費者與失效條件">復原器只接受本次工作與原站相符的紀錄。報告僅供閱讀，不能觸發寫入。</td></tr>
+</tbody></table>
+</section>
+<section id="loop">
+<h2><span>04</span>怎麼修正與停止</h2>
+<figure><figcaption>每輪先留證據，之後才判斷要不要繼續</figcaption><ol class="flow">
+<li><b>找根因</b><span>把同一樣式來源引起的跨頁告警歸在一起，保留每個發生點。</span></li>
+<li><b>最小改動</b><span>從已核對版本建立新副本。每批只處理一個根因，先測受影響頁與反例。</span></li>
+<li><b>整體複驗</b><span>逐項比較原始基準。可修正就再試，通過就凍結，風格或功能退步就淘汰。</span></li>
+</ol></figure>
+<p>排序先看阻擋程度，再看受影響的操作與可重現性。先排除缺權限、原站功能異常及需改邏輯者。多個候選均合格時，依原定問題修復數、變動元件數、檔案數和差異範圍依序比較。若只能靠主觀喜好分勝負，保留較小改動或維持原樣。單純整理設計可參考<a href="rules.html#inference">無設計文件的週報</a>。</p>
+<p>首次以原版為起點。下一輪只能繼承已證實有改善且沒有新增退步的修正，同時比對原版與前輪，避免多次小改累積成大改。重複同一內容、連續兩輪無改善、最多三輪、超出時間或資源都停止。發現錯誤寫入、權限越界或重播改錯對象，立即停止該批。</p>
+<p>以現有 <a href="../../../skills/designweave/references/qa.md">QA 工作階段</a>的時間、畫面與模型呼叫上限計算成本。先保留套用後複驗及復原所需額度。大型網站先分批查驗，預算不足時交付實際完成項與缺口，不能降採樣換取全站通過。沒有可信的看圖能力時，列出無法判定的視覺項目。</p>
+</section>
+<section id="write">
+<h2><span>05</span>本機套用與復原</h2>
+<ol class="steps">
+<li><h3>核對同一份輸入</h3><p>只在<a href="rules.html#decision">候選驗收通過</a>後，取得同站唯一鎖。重讀使用者最新指令、專案限制、目標實體路徑、原版內容、待寫檔、候選摘要、測試計畫和既有未提交變動。拒絕越界、連結別名、已被他人修改的目標與預算不足。</p></li>
+<li><h3>分批備份與檢查</h3><p>先列出差異，落實每檔的原始位元備份與寫入前紀錄。每次只寫核准的來源並即刻重查。每批重建並重播受影響的操作。最後在本機結果上完整執行原測試、功能、風格與 QA，並對照已驗收候選。</p></li>
+<li><h3>失敗立即停止後續寫入</h3><p>若已寫入且復原仍獲准，逆序撤回本次所有已寫批次，逐檔核對身分、位元和原始操作。遇其他人編輯就保留其內容，指出衝突及可復原檔案。禁止整庫重設、強制覆蓋或用舊決定繼續寫入。</p></li>
+<li><h3>中斷後先唯讀查驗</h3><p>記錄哪些檔案已備份、寫入、重驗或還原。重啟只允許查驗，經授權才能復原。若使用者叫停一切寫入，連復原也停止。已還原但重測失敗要獨立呈現，再次查驗不得重複撤銷。</p></li>
+</ol>
+<table>
+<caption>報告分開記錄驗收結論與原站狀態</caption>
+<thead><tr><th scope="col">原站狀態</th><th scope="col">成立條件</th><th scope="col">讀者看到什麼</th></tr></thead>
+<tbody>
+<tr><th scope="row">unchanged</th><td data-label="成立條件">檢查、預覽、無需改動、受阻或證據不足。</td><td data-label="讀者看到什麼">另列原因與建議。未驗證和無需修改分開。</td></tr>
+<tr><th scope="row">applied</th><td data-label="成立條件">已核准內容寫入本機來源，全部複驗通過。</td><td data-label="讀者看到什麼">前後差異、驗收清單、留存位置與復原方式。</td></tr>
+<tr><th scope="row">restored</th><td data-label="成立條件">本次寫入已逆序復原，位元及基準操作重驗成功。</td><td data-label="讀者看到什麼">失敗原因與復原證明，修正記為未交付。</td></tr>
+<tr><th scope="row">restore-unverified</th><td data-label="成立條件">檔案已還原，但原版行為無法重驗。</td><td data-label="讀者看到什麼">待驗項目、環境問題與重驗方法。</td></tr>
+<tr><th scope="row">partial</th><td data-label="成立條件">仍有中斷、衝突或無法確認的寫入。</td><td data-label="讀者看到什麼">列出每個檔案的狀態、保留的備份與下一個安全步驟。</td></tr>
+</tbody></table>
+</section>
+<section id="host">
+<h2><span>06</span>專案支援與資料邊界</h2>
+<table>
+<caption>預定按實測能力開放。任何環境都不能僅憑截圖判定功能保留</caption>
+<thead><tr><th scope="col">專案條件</th><th scope="col">可以自動做的部分</th><th scope="col">何時停下來</th></tr></thead>
+<tbody>
+<tr><th scope="row">靜態 HTML 與本機 CSS</th><td data-label="可以自動做的部分">第一批套用目標。使用可信的 Node.js 22+、Playwright、Chromium 與可重置測試資料。僅開放有完整依據的局部樣式。</td><td data-label="何時停下來">檔案對應不明、外部依賴無法隔離、已有來源修改或沒有可信測試時只產出可證實部分。</td></tr>
+<tr><th scope="row">React、JSX／TSX 等建置站</th><td data-label="可以自動做的部分">第二批先驗證靜態樣式來源對照，使用可信專案既有建置流程。原版和候選各自建置並啟動在不同本機連接埠。</td><td data-label="何時停下來">來源到建置產物、實際載入版本和重建結果都要對上。無法對回來源的產物、動態產生樣式及其他框架先限建議或預覽。</td></tr>
+<tr><th scope="row">登入、後端、第三方服務</th><td data-label="可以自動做的部分">只用隔離測試帳號、本機假資料和可重播的模擬回應，標明覆蓋的是前端合約還是整合測試。</td><td data-label="何時停下來">沒有安全測試環境，就不建立正式交易、不要求真實密碼。依賴真實回應才能判定的功能保留為未知。</td></tr>
+<tr><th scope="row">網址、截圖或環境不完整</th><td data-label="可以自動做的部分">可閱讀的範圍先列建議及需要的測試條件。</td><td data-label="何時停下來">不能寫回。沒有可執行網站就不能宣稱做過瀏覽器驗收。</td></tr>
+</tbody></table>
+<p>測試資料、截圖、請求內容、備份與未匿名報告只留在站外私人目錄。不得把帳密、正式個資或憑證寫入計畫、案例庫、安裝包與版本庫。只載入已信任的工具，不自行安裝依賴或啟用外部服務。外部分享、推送、上線均不包含在優化口令中。</p>
+</section>
+<footer><a href="index.html">← 優化目標</a><a href="#top">↑ 回頁首</a><a href="rules.html">保留與驗收 →</a></footer>
+</main>
+</body>
+</html>

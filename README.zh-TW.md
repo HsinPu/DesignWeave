@@ -4,7 +4,7 @@
 
 DesignWeave 是給程式助手使用的前端設計 Skill。它能重構既有網站、撰寫離線 HTML 規格書、依現有設計規範建立或修改介面，協助重現操作問題、檢查其他頁面有沒有受到影響，也能只審查、列出證據，或整理專案的 `DESIGN.md`。
 
-**1.113.1** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html) · [配色系統規劃](docs/planning/colors/index.html) · [整站換色規劃](docs/planning/site-colors/index.html) · [逐案結果](docs/planning/site-colors/coverage.html) · [網頁規格書規劃](docs/planning/spec/index.html) · [全自動 Spec 架構](docs/planning/auto-spec/index.html) · [既有網站重構](docs/planning/redesign/index.html) · [設計品質檢查](docs/planning/qa/index.html) · [全自動重構](docs/planning/auto-redesign/index.html) · [旗艦案例指南](docs/planning/flagships/index.html) · [86 站升級規劃](docs/planning/product-cases/index.html) · [全站理解與結構重構規劃](docs/planning/structural-redesign/index.html)
+**1.113.1** · [MIT](LICENSE) · [變更紀錄](CHANGELOG.md) · [研究資料](docs/research/README.md) · [架構規劃](docs/planning/index.html) · [案例庫架構](docs/planning/cases/index.html) · [配色系統規劃](docs/planning/colors/index.html) · [整站換色規劃](docs/planning/site-colors/index.html) · [逐案結果](docs/planning/site-colors/coverage.html) · [網頁規格書規劃](docs/planning/spec/index.html) · [全自動 Spec 架構](docs/planning/auto-spec/index.html) · [既有網站重構](docs/planning/redesign/index.html) · [設計品質檢查](docs/planning/qa/index.html) · [全自動重構](docs/planning/auto-redesign/index.html) · [旗艦案例指南](docs/planning/flagships/index.html) · [86 站升級規劃](docs/planning/product-cases/index.html) · [全站理解與結構重構規劃](docs/planning/structural-redesign/index.html) · [全自動網站優化規劃](docs/planning/auto-optimize/index.html)
 
 **[開啟案例總覽](index.html)** · [直接看 16 份 Spec](gallery/specs/index.html)
 
@@ -95,6 +95,8 @@ npm run demo:qa
 檢查自己的網站時，先用 `node skills/designweave/scripts/qa.mjs draft index.html --root SITE` 或 `init CHECK.json` 起草計畫。把 JSON 存在站外，補上操作及結果斷言，確認使用合成資料，再[執行檢查及產生私人 HTML 報告](skills/designweave/references/qa.md)。缺少證據會列為未驗證，看圖需要能讀圖的宿主。自動修正限副本上的特定靜態樣式，寫回原站需另有授權並分步執行。
 
 [重跑驗收](benchmarks/qa/README.md)時，`npm run bench:qa` 檢查 24 組合成對照，`npm run test:qa-sites` 重播四個既有案例並列出仍需覆核的項目。
+
+**規劃中**　[全自動網站優化](docs/planning/auto-optimize/index.html)以保留原風格與功能為目標。可在文件中比較五種驗收結果。預定口令「使用 DesignWeave 全自動優化網站」尚未實作。
 
 ## 既有網站重構
 
@@ -694,11 +696,12 @@ npm run test:bundle -- dist/DesignWeave-cases-1.8.5.zip
 | 設計品質檢查 | [五組告警對照](docs/planning/qa/index.html#try) · [12 類規則與 8 種情境](docs/planning/qa/rules.html) · [架構與修正](docs/planning/qa/architecture.html) · [Q0 至 Q9 驗收](docs/planning/qa/roadmap.html) · [1.45.0 本機實測](docs/research/14-design-qa.md) |
 | 全自動重構 | [一句話啟動](docs/planning/auto-redesign/index.html) · [架構與流程](docs/planning/auto-redesign/architecture.html) · [選案與驗收](docs/planning/auto-redesign/rules.html) · [A0 至 A9 開發與測試](docs/planning/auto-redesign/roadmap.html) |
 | 全站理解與結構重構 | [四種情境](docs/planning/structural-redesign/index.html#try) · [網站地圖與證據](docs/planning/structural-redesign/architecture.html) · [86 站選案與改寫](docs/planning/structural-redesign/selection.html) · [SR0 至 SR9 與驗收](docs/planning/structural-redesign/roadmap.html) · [標題查詢實測](docs/research/26-structural-redesign-baseline.md) |
+| 全自動網站優化（規劃中） | [五種結果](docs/planning/auto-optimize/index.html#try) · [執行架構](docs/planning/auto-optimize/architecture.html) · [風格與功能保護](docs/planning/auto-optimize/rules.html) · [OP0 至 OP9](docs/planning/auto-optimize/roadmap.html) |
 | 86 站產品案例升級與驗收 | [六站先導](docs/planning/product-cases/index.html#pilot) · [資料架構與 Skill 選案](docs/planning/product-cases/architecture.html) · [86 站逐站清單](docs/planning/product-cases/sites.html) · [P0 至 P9 開發與驗收](docs/planning/product-cases/roadmap.html) · [現況盤點](docs/research/24-product-case-audit.md) |
 | 五個旗艦案例 | [互動總覽](docs/planning/flagships/index.html) · [25 條工作流程](docs/planning/flagships/products.html) · [Skill 如何運用案例](docs/planning/flagships/architecture.html) · [G0 至 G9 與成效驗收](docs/planning/flagships/roadmap.html) |
 | 旗艦案例研究 | [12 個產品儲存庫](docs/research/15-flagship-products.md) · [5 個工具與方法、本機基準](docs/research/16-flagship-skills.md) |
 
-**離線閱讀**　保留完整目錄，以瀏覽器開啟 `docs/planning/index.html`。十二組規劃各四頁，使用本機樣式，不需要伺服器或安裝套件。既有網站重構、設計品質檢查、全自動重構、旗艦案例、全自動 Spec、真實產品案例與結構重構頁的切換只改變示意。[86 站升級基準](benchmarks/products/README.md)已封存。開啟[案例總覽](index.html?view=site)可以一起瀏覽 86 個網站，每站只有一筆，操作流程就在各站內。實際量測、評分和修正請使用[設計品質檢查](#設計品質檢查)。若要操作獨立網站副本，請[試跑監控台範例](#既有網站重構)。若 GitHub 顯示 HTML 原始碼，請下載完整儲存庫後在本機開啟。研究頁是 Markdown，可在 GitHub 或支援 Markdown 的編輯器閱讀。
+**離線閱讀**　保留完整目錄，以瀏覽器開啟 `docs/planning/index.html`。十三組規劃各四頁，使用本機樣式，不需要伺服器或安裝套件。既有網站重構、設計品質檢查、全自動重構、旗艦案例、全自動 Spec、真實產品案例、結構重構與全自動網站優化頁的切換只改變示意。[86 站升級基準](benchmarks/products/README.md)已封存。開啟[案例總覽](index.html?view=site)可以一起瀏覽 86 個網站，每站只有一筆，操作流程就在各站內。實際量測、評分和修正請使用[設計品質檢查](#設計品質檢查)。若要操作獨立網站副本，請[試跑監控台範例](#既有網站重構)。若 GitHub 顯示 HTML 原始碼，請下載完整儲存庫後在本機開啟。研究頁是 Markdown，可在 GitHub 或支援 Markdown 的編輯器閱讀。
 
 **配色狀態**　[瀏覽器報告](benchmarks/results/site-colors.json)涵蓋 81 站、382 頁及 391 個操作狀態，逐一測試 120 套配色、兩種明暗模式及兩種尺寸。370,800 格通過，另有 240 格受限於 Filters 原生深色狀態，不能強制切到亮色。配色搜尋開發組 60／60、保留組 59／60。
 
