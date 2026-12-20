@@ -13,3 +13,5 @@
 執行 `node SKILL/scripts/auto-optimize.mjs map --request "完整原句" --root SITE --driver HOST --synthetic` 可核對來源、相依頁、動態控制項、主題、斷點和未確認角色。沒有合成資料確認時只讀取來源。工作目錄須站外且全新，省略 --work 時會建立暫存目錄。盤點完成還要重播，不能只憑標題宣稱保留功能。
 
 用 `style` 代替 `map` 可重播未改網站，將原站設計依據與受影響的樣式寫到站外 `baseline/style.json`。出現歧見只列建議。不同寬度下的同一元件不可重複計入獨立先例。
+
+用 `run` 進行診斷。先讀 `findings.json`，檢查問題位置、原站依據、影響、風險與複驗方式。`qa/baseline/qa` 保存當次量測，不同工作的證據不可混用。核對沒有被巡覽到的頁面與角色，不能將缺少資料當作合格。

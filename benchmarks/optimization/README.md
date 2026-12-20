@@ -25,3 +25,9 @@
 從原站設計規範或同類元件建立風格基準，查驗跨頁樣式及位置變化。僅供檢視。
 
 `node --test tests/optimization-style.test.mjs` 通過 2 項，含兩次未改版觀察、實際改距、品牌色和字型退步、矛盾規範與無設計文件的金額對齊。
+
+## OP4 · 1.117.0
+
+自動建立原站基準，輸出附位置、依據、風險和複驗方法的改善建議。
+
+`node --test tests/optimization-audit.test.mjs tests/optimization-style.test.mjs` 共 4 項通過。五種寬度的實際按鈕間距都是 2 px。未授權修正時只有基準與建議，確認缺失資料不顯示為通過。

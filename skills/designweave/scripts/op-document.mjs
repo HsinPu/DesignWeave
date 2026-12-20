@@ -35,7 +35,7 @@ export function inspectDocument(){
         'color','backgroundColor','backgroundImage','borderRadius','borderWidth','borderColor','boxShadow','opacity','filter',
         'visibility','display','order','position','overflow','whiteSpace','overflowWrap','flexWrap','justifyContent',
         'columnGap','rowGap','padding','margin','minWidth','minHeight','outline','cursor','pointerEvents','zIndex','transform']
-      const bounds=[r.x,r.y,r.width,r.height].map(n=>Math.round(n*100)/100)
+      const bounds=[r.x,r.y,r.width,r.height]
       nodes.push({key,tag:tag(e),group,attributes,classes:[...e.classList],direct,visible,interactive,shadow,
         bounds,scroll:[e.scrollWidth,e.scrollHeight,e.clientWidth,e.clientHeight],style:Object.fromEntries(props.map(k=>[k,s[k]]))})
       if(e.shadowRoot){gaps.push('shadow-needs-replay:'+key);walk(e.shadowRoot,true)}
