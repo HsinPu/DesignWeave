@@ -24,6 +24,20 @@ async function differences({a,b,regions}){
   }
   const left=await raster(a),right=await raster(b)
   if(left.width!==right.width||left.height!==right.height)return {missing:'page-size-changed'}
+  // Count the complement of the union, including the overlapping before/after boxes.
+  const width=left.width,height=left.height
+  const boxes=regions.map(([x,y,w,h])=>[Math.max(0,Math.floor(x)),Math.max(0,Math.floor(y)),
+    Math.min(width,Math.ceil(x+w)),Math.min(height,Math.ceil(y+h))]).filter(([x,y,r,b])=>x<r&&y<b)
+  const bands=[...new Set(boxes.flatMap(([,top,,bottom])=>[top,bottom]))].sort((a,b)=>a-b)
+  let protectedArea=width*height
+  for(let i=1;i<bands.length;i++){
+    const y=bands[i-1],rows=bands[i]-y
+    let end=0
+    for(const [x,,right] of boxes.filter(([,t,,b])=>t<=y&&y<b).sort(([x],[u])=>x-u)){
+      protectedArea-=Math.max(0,right-Math.max(end,x))*rows
+      end=Math.max(end,right)
+    }
+  }
   let inside=0,outside=0
   for(let i=0;i<left.pixels.length;i+=4){
     if(left.pixels[i]===right.pixels[i]&&left.pixels[i+1]===right.pixels[i+1]&&
@@ -32,7 +46,7 @@ async function differences({a,b,regions}){
     if(regions.some(([l,t,w,h])=>x>=Math.floor(l)&&y>=Math.floor(t)&&x<Math.ceil(l+w)&&y<Math.ceil(t+h)))inside++
     else outside++
   }
-  return {inside,outside}
+  return {inside,outside,protectedArea}
 }
 export async function imageCheck(ctx,item){
   const browser=await driver(ctx.driverRoot).chromium.launch()
@@ -58,9 +72,9 @@ export async function imageCheck(ctx,item){
         }
       }
       const diff=await page.evaluate(differences,{a:await get(ctx.baseQA,left),b:await get(item.run,right),regions})
-      results.push({point:p.id,...diff})
+      results.push({point:p.id,case:p.case,size:p.size,theme:p.theme,...diff})
     }
-    return {passed:results.length>0&&results.every(r=>r.outside===0&&!r.missing)&&results.some(r=>r.inside>0),results}
+    return {passed:results.length>0&&results.every(r=>r.outside===0&&r.protectedArea>0&&!r.missing)&&results.some(r=>r.inside>0),results}
   }finally{await browser.close()}
 }
 export async function baselineOperations(ctx){

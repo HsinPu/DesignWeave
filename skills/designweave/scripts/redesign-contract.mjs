@@ -61,7 +61,17 @@ export function counterPlan(plan,flow){
   test.steps[flow.counter.step-1]=flow.counter.instead
   return {...plan,cases:[test]}
 }
-export function validateContract(brief,contract){
+// The only alternative to an unchanged full view is an automatic, single
+// optimization with independently measured protected pixels for every view.
+function protectedRegions(brief,run,proof,matrix){
+  if(!run?.automatic||brief.id!=='optimization'||brief.directions!=='single'||!proof)return false
+  const {pixels,behavior,stable}=proof
+  return proof.passed&&proof.receipt&&proof.style?.passed&&behavior?.passed&&behavior.total>0&&stable?.passed&&
+    behavior.total===stable.total&&pixels?.passed&&pixels.results.some(r=>r.inside>0)&&
+    pixels.results.every(r=>r.outside===0&&r.protectedArea>0&&!r.missing)&&
+    matrix.every(({test,size})=>pixels.results.some(r=>r.case===test.id&&digest(r.size)===digest(size)))
+}
+export function validateContract(brief,contract,run,regionProof){
   fields(contract,'schemaVersion plan flows','protection')
   ensure(contract.schemaVersion===1,'Unsupported protection schemaVersion')
   const {plan,flows}=contract
@@ -73,7 +83,8 @@ export function validateContract(brief,contract){
       !/(?:^|\/)(?:package(?:-lock)?|tsconfig)\.json$/i.test(file),'Expected local browser resources')
   }
   const matrix=casesFor(plan)
-  ensure(matrix.some(row=>row.protected)&&matrix.some(row=>!row.protected),
+  const covered=protectedRegions(brief,run,regionProof,matrix)
+  ensure((!regionProof||covered)&&(covered||matrix.some(row=>row.protected))&&matrix.some(row=>!row.protected),
     'Define both a redesign target and a protected flow or width')
   many(flows,'flows',{key:f=>identity(f.id,'flow ID').toLowerCase(),max:80})
   ensure(flows.length*plan.sizes.length<=1000,'Split plans above 1000 checks')
@@ -99,20 +110,20 @@ export function validateContract(brief,contract){
   ensure(!tests.size,'Unmapped tests: '+[...tests.keys()].join(', '))
   return contract
 }
-export async function guard(ctx,contract){
-  validateContract(ctx.brief,contract)
+export async function guard(ctx,contract,regionProof){
+  validateContract(ctx.brief,contract,ctx.run,regionProof)
   const hashes=await fingerprints(ctx)
   ensure(digest(hashes)===digest(ctx.run.hashes),'Project changed after inventory')
   const {plan,flows}=contract
   const inputs=await fingerprints(ctx,plan.files||[])
   const mapping=flows.map(f=>({...trace(f),...(f.test?{test:f.test}:{})}))
-  const saved=await save(ctx,'protection.json',{contract,mapping,plan:planHash(plan),inputs})
+  const saved=await save(ctx,'protection.json',{contract,mapping,plan:planHash(plan),inputs,...regionProof?{regionProof}:{}})
   return {hash:saved.hash,mapping,checks:flows.length*plan.sizes.length,
     protected:casesFor(plan).filter(row=>row.protected).length}
 }
 export async function protectedRun(ctx){
   const guard=await record(ctx,'protection.json')
-  const {plan,flows}=validateContract(ctx.brief,guard.contract)
+  const {plan,flows}=validateContract(ctx.brief,guard.contract,ctx.run,guard.regionProof)
   ensure(guard.plan===planHash(plan),'Changed browser plan')
   return {...ctx,guard,plan,flows}
 }

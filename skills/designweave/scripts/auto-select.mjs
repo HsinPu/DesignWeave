@@ -33,10 +33,10 @@ function schedule(ctx,item){
     (batches.find(b=>b.routes.includes(j.route.split('#')[0]))||batches[0]).flows.push(j.id)
   return batches.map(({title,files,flows},i)=>({id:'batch'+(i+1),title,files,flows,depends:i?['batch'+i]:[]}))
 }
-async function register(ctx,items){
+async function register(ctx,items,findings){
   const folder=join(ctx.work,'choices')
   for(const item of items)await copyInputs(join(folder,item.id),new Map(item.design.files.map(k=>[k,item.sources.get(k)])))
-  const data={schemaVersion:1,options:items.map(i=>i.design),findings:[
+  const data={schemaVersion:1,options:items.map(i=>i.design),findings:findings||[
     {target:'行動版與桌機',problem:'操作空間、閱讀寬度與可讀性',basis:'原版與三個獨立副本的瀏覽器量測',
       measure:'核實指定物件、未選對象、保護畫面、有效點擊區及文字對比'}]}
   await writeNew(folder,{'options.json':json(data)})
@@ -68,16 +68,21 @@ export async function choose(ctx,comparison){
     if(assessment.qualified&&gate(base.decision,item).qualified)pool.push(item)
   }
   ensure(pool.length,'There is no eligible design')
+  return linkDecision(ctx,items,pool)
+}
+// The same QA selection and redesign journal bind both workflows to actual source bytes.
+export async function linkDecision(ctx,items,pool,optimization){
+  const args=serial(ctx)
   await mutate(ctx.qa,args,async active=>{
     ensure(available(active,ctx.costs.reserve,30000),'Not enough time or evidence budget for application and recovery')
     await charge(active,'proposals',{screens:ctx.costs.registration})
   })
-  const group=await register(ctx,items)
+  const group=await register(ctx,items,optimization?.findings)
   const item=pool.sort(rank).find(i=>group.options.some(o=>o.id===i.id&&o.status==='passed'))
   ensure(item,'No proposal passed both checks')
   const batches=schedule(ctx,item)
   const decision={schemaVersion:1,proposal:group.id,hash:group.hash,choice:item.id,by:'assistant',
-    scope:'site',batches,reason:'原站保護條件與 QA 均通過。依覆蓋率、分數、已登記的領域改善、變更檔數及案號排序。',
+    scope:'site',batches,reason:optimization?.reason||'原站保護條件與 QA 均通過。依覆蓋率、分數、已登記的領域改善、變更檔數及案號排序。',
     rules:['保留原始內容與未選取的資料','確認每批與最終版本的操作結果']}
   const approved=await selectRound(ctx.qa,args,item.name)
   const selection=await select(await redRun(ctx),decision)
@@ -85,7 +90,7 @@ export async function choose(ctx,comparison){
   ensure(frozen.coverage.scope==='site'&&digest(frozen.option.changes)===digest(item.changes),
     'Selection does not match the measured files')
   await fence(ctx)
-  const binding={...ctx.flagship?{adoption:digest([ctx.flagship,ctx.guidance]),domain:item.domain.result}:{},automatic:ctx.access.id,claim:ctx.access.claim,source:ctx.tree.id,runtime:ctx.runtime,qa:approved.approval,
+  const binding={...optimization?{optimization:digest(ctx.optimization)}:{},...ctx.flagship?{adoption:digest([ctx.flagship,ctx.guidance]),domain:item.domain.result}:{},automatic:ctx.access.id,claim:ctx.access.claim,source:ctx.tree.id,runtime:ctx.runtime,qa:approved.approval,
     interactions:ctx.interactions,delegated:ctx.delegated,selection:selection.hash,group:group.hash,plan:digest(ctx.plan),version:item.name,
     receipt:item.receipt,files:item.changes,schedule:frozen.selection.schedule}
   const hash=digest(binding)

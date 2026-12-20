@@ -43,8 +43,8 @@ export async function verifyLive(ctx,changes,reference,phase,deadline){
   const root=compiled?join(folder,'site'):ctx.root
   if(compiled)await copyInputs(root,view.assets)
   const live=compiled?await serve(ctx,view):null
-  const rows=await observe(ctx,view,live?.origin,phase)
-  const interactions=interactionSummary(rows)
+  const rows=ctx.optimization?[]:await observe(ctx,view,live?.origin,phase)
+  const interactions=ctx.optimization?await (await import('./op-live.mjs')).liveOperations(ctx,view,live?.origin,phase,deadline):interactionSummary(rows)
   const domain=evidence(ctx.flagship,rows)
   if(domain)ensure(!domain.invalid&&digest(domain)===digest(phase==='restore'?ctx.flagship.initial:ctx.expectedDomain),
     'Live domain evidence changed')
@@ -75,6 +75,11 @@ async function permission(ctx,selection,changes){
     scope.id===binding.automatic&&scope.runtime===binding.runtime&&scope.plan===binding.plan&&
     scope.claim===binding.claim&&scope.source===binding.source&&digest(scope.files)===digest(ctx.plan.writable),
     'Changed recovery scope')
+  if(binding.optimization||ctx.optimization||scope.optimization){
+    ensure(binding.optimization===digest(scope.optimization)&&binding.optimization===digest(ctx.optimization),
+      'Changed optimization scope')
+    await (await import('./op-live.mjs')).checkSelection(ctx,selection)
+  }
   if(binding.adoption||ctx.flagship||scope.flagship){
     ensure(binding.adoption===digest([scope.flagship,scope.guidance])&&binding.adoption===digest([ctx.flagship,ctx.guidance])&&
       digest(selection.item.domain.result)===digest(binding.domain),'Changed domain authority')

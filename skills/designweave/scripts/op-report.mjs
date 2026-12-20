@@ -27,7 +27,7 @@ const label=p=>escape(p.size.join(' × '))+' · '+(p.theme==='dark'?'深色':'�
 const brief=(ctx,r,valid)=>{
   const status=title(r,valid),ops=valid&&ctx.proof?.behavior
   return '<header><div><span>DESIGNWEAVE　/　網站優化</span><h1>'+status+'</h1><p>'+
-    (r.rehearsal?'隔離演練，委託的原站未變更。':r.status==='applied'?'原站已變更。':r.status==='restored'?'原站已回復。':
+    (r.rehearsal&&!r.provisioned?'隔離演練，委託的原站未變更。':r.provisioned?'拋棄式測試站 · '+escape(r.status):r.status==='applied'?'原站已變更。':r.status==='restored'?'原站已回復。':
       ['pending','conflict'].includes(r.status)?'原站有待確認的變更。':'原站未寫入。')+'</p></div></header><main>'+
     '<div class="stats">'+metric(ctx.scope?.routes.length??'—','已盤點路由')+metric(r.findings??'—','改善建議')+
     metric(ops?(ops.total-ops.missing.length-ops.changed.length)+' / '+ops.total:'—','副本操作一致')+
@@ -128,7 +128,7 @@ export async function report(ctx,r){
   const styles=await readBytes(css)
   let valid=true,pairs=[],images={}
   try{
-    await checkEvidence(ctx,{current:!['applied','pending','conflict','restored'].includes(r.status)})
+    await checkEvidence(ctx,{current:!['applied','partial','restore-unverified','restored'].includes(r.status)})
     ;({images,pairs}=await captures(ctx))
   }catch{
     valid=false

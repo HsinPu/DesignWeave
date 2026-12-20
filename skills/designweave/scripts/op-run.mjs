@@ -3,21 +3,28 @@ import {openOptimization,discover} from './op-scope.mjs'
 import {dispose} from './auto-build.mjs'
 import {baselineOperations,verifyCandidate} from './op-verify.mjs'
 import {repairCopies} from './op-fix.mjs'
+import {applyOptimization} from './op-live.mjs'
+import {disposable,validateDisposable} from './op-sandbox.mjs'
 import {report} from './op-report.mjs'
 import {diagnose} from './op-diagnose.mjs'
 
-export async function runOptimization(options={}){
+export const runOptimization=(options={})=>run(options)
+export async function rehearseOptimization(options={}){
+  const target=await disposable(options)
+  return run(target.options,target)
+}
+async function run(options,target){
   const intent=routeOptimization(options.request,options.source)
   if(!intent.inspect)return {status:'not-started',route:intent.route,files:[]}
   const ctx=await openOptimization(options)
-  const result={status:'unchanged',mode:intent.route,work:ctx.work,files:[]}
+  const result={status:'unchanged',mode:intent.route,work:ctx.work,files:[],...target?{rehearsal:true,provisioned:!!target.marker,target:ctx.root}:{}}
   try{
-    const outcome=await execute(ctx,result,intent,options)
+    const outcome=await execute(ctx,result,intent,options,target)
     try{return Object.assign(outcome,await report(ctx,outcome))}
     catch{return {...outcome,reportError:'Report unavailable. Check the private workspace.'}}
   }finally{ctx.access.close();await dispose(ctx)}
 }
-async function execute(ctx,result,intent,options){
+async function execute(ctx,result,intent,options,target){
   try{
     ctx.scope=await discover(ctx,options)
     result.missing=ctx.scope.missing
@@ -41,6 +48,20 @@ async function execute(ctx,result,intent,options){
       result.reason='preview'
       const proof=ctx.proof=await verifyCandidate(ctx,item)
       result.acceptance={passed:proof.passed,blockers:proof.blockers}
+      if(proof.passed&&intent.apply&&target){
+        await validateDisposable(ctx,target)
+        const transaction=await applyOptimization(ctx,options)
+        result.transaction=transaction
+        result.status=transaction.status
+        result.recovery='redesign/'
+        if(transaction.status==='applied'){
+          result.reason='rehearsed'
+          result.targetFiles=result.changes
+        }else{
+          result.reason=({partial:'conflict','restore-unverified':'pending',restored:'restored'})[transaction.status]||'unverified'
+          result.missing=[...result.missing,transaction.reason,...transaction.warnings||[]].filter(Boolean)
+        }
+      }
     }else result.reason=result.missing.length?'incomplete-scope':result.findings?'review':'no-fix-needed'
     return result
   }catch(error){

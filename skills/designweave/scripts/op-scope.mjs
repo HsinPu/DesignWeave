@@ -45,11 +45,11 @@ export function discoveryPlan(ctx){
   plan.data='synthetic'
   return plan
 }
-export async function collect(ctx,view=ctx.original,origin=ctx.service?.origin){
+export async function collect(ctx,view=ctx.original,origin=ctx.service?.origin,phase='measure'){
   const plan=ctx.discovery,frames=[],browser=await driver(ctx.driverRoot).chromium.launch()
   try{
     for(const c of plan.check.cases)for(const size of plan.check.sizes)for(const theme of plan.themes){
-      await ctx.access.check('measure')
+      await ctx.access.check(phase)
       ensure(Date.now()<ctx.deadline,'Observation deadline reached')
       const point=pointFor(c,size,theme)
       const {result,gaps,loaded}=await withPage({plan,point,assets:view.assets,origin,browser},({page})=>page.evaluate(inspectDocument))
