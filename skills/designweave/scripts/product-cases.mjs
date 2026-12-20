@@ -67,7 +67,7 @@ const allowed=q=>!q.skip&&!q.projectRule&&q.mode!=='memory'&&
   (!['audit','fix'].includes(q.mode)||q.compare===true)&&
   (q.mode==='auto'?q.source==='user'&&classify(q.request,q.source).write:q.enabled===true)
 
-async function sources(){
+export async function sources(){
   const data=JSON.parse(await readChecked(file,pin))
   const {catalog,signature}=await loadIndex()
   ok(signature.indexSha256===data.caseHash)

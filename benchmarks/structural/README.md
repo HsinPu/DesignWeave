@@ -20,3 +20,9 @@
 在已核對的合成站執行 `node SKILL/scripts/auto-redesign.mjs explore --request "使用 DesignWeave 全自動重構網站" --synthetic --driver HOST --root SITE`。依需要以 `--toolchain` 指定可信 React 工具。私人目錄內的 scope、site-map 與 tasks 紀錄只供同一次檢查。初步觀察不是最終驗收，明確的行為測試與自動探索另計。
 
 `node --test tests/structural-*.test.mjs tests/auto-intent.test.mjs` 共 12 項通過。第一輪找出開放元件焦點位於元件內部，已補上深層檢查及鍵盤反例。另有同源框、JSX 編譯、相同按鈕名稱、連續展開與返回、阻擋外部來源、指定模擬請求、舊答覆及不可執行任務。測試中的推理回應由測試端提供。
+
+## SR3 產品對照
+
+`node tools/structural-profiles.mjs NEW.json` 以離線 Chromium 擷取首頁、站內工作區與各具名流程的入口。指定未存在的審查檔，在同一台機器重跑一次。確認來源、版本和差異後才更新 [量測](../../library/products/surfaces.json)，用 `python tools/product_index.py --write` 產生待審資料，核對來源後更新 [讀取程式](../../skills/designweave/scripts/sr-catalog.mjs) 的固定摘要。平時 `npm run check:products` 只核對。
+
+本輪兩次各 384 個畫面，原始 JSON 完全一致。81 站各兩種情境，五個產品各六種情境，每個情境量 1440 × 900 和 390 × 844。首屏控制項為視窗內可見的控制元素數量，位置取首個可見導覽區，明暗以標題前景估計，字級與控制項高度以 CSS 像素計。這些資料不證明特定使用者偏好或操作正確。原作品、標題探測、操作重播分開處理。

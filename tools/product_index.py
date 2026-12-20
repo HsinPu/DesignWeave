@@ -66,6 +66,58 @@ def build(root=ROOT):
     return data
 
 
+PROFILES = Path("library/products/surfaces.json")
+SURFACES = ASSETS / "structural-index.json"
+ADAPTER = ASSETS.parent / "scripts/sr-catalog.mjs"
+KEYS = "navigation controls above target title tone sections rows fields regions tables media".split()
+
+
+def profiles(relationships, root=ROOT):
+    """Validate the reviewed observations against the approved inputs, then pack numbers only."""
+    raw = (root / PROFILES).read_bytes()
+    doc = json.loads(raw)
+    rows = json.loads(relationships)
+    check(doc["schema"] == 1 and doc["sizes"] == [[1440, 900], [390, 844]], "wrong measurements")
+    check(len(doc["entries"]) == len(rows["entries"]) == 86, "incomplete profile")
+    names = {"library/extended/sites.json", "examples/site.js", "examples/site.css", "library/extended/workflows.json"}
+    names.update(str(ASSETS / f"{name}.json").replace("\\", "/")
+                 for name in ("cases", "extended-cases", "product-cases", "flagship-lock", "flagship-pack"))
+    packed = []
+    for original, entry in zip(rows["entries"], doc["entries"]):
+        key, version = original["id"], original["version"]
+        check((entry["id"], entry["version"]) == (key, version), key + " profile version")
+        if "layout" in original:
+            names.add(f"examples/{key}/index.html")
+            views = ["home", "workbench"]
+        else:
+            names.add(f"library/flagships/{key}/site/index.html")
+            product = json.loads((root / ASSETS / f"flagship-{key}.json").read_bytes())
+            check(version == product["version"] and len(product["patterns"]) == 5, key + " product")
+            views = ["home"] + [p["view"] for p in product["patterns"]]
+        expected = [(w, v) for w, _ in doc["sizes"] for v in views]
+        check([(s["width"], s["view"]) for s in entry["samples"]] == expected, key + " view order")
+        samples = []
+        for observation in entry["samples"]:
+            check(set(observation) == set(KEYS) | {"width", "view"}, key + " measurement keys")
+            check(observation["navigation"] in ("none", "row", "left", "right") and
+                  observation["tone"] in ("light", "dark"), key + " navigation or contrast")
+            check(all(type(observation[k]) is int and 0 <= observation[k] < 20000
+                      for k in KEYS if k not in ("navigation", "tone")), key + " sample range")
+            check(observation["above"] <= observation["controls"] and observation["title"] > 0,
+                  key + " visible controls")
+            samples.append([observation[k] for k in KEYS])
+        packed.append([key, version, views, samples])
+    check(set(doc["inputs"]) == names, "profile source set")
+    for name in sorted(names):
+        check(hashlib.sha256((root / name).read_bytes()).hexdigest() == doc["inputs"][name],
+              "stale measured source " + name)
+    data = dict(schemaVersion=1, measurements=hashlib.sha256(raw).hexdigest(),
+                products=hashlib.sha256(relationships).hexdigest(), columns=KEYS, sizes=doc["sizes"], rows=packed)
+    encoded = (json.dumps(data, separators=(",", ":")) + "\n").encode()
+    check(len(encoded) <= 65536, "profile budget")
+    return encoded
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true", help="prepare a review candidate, never approve it")
@@ -79,6 +131,14 @@ def main():
     else:
         check(target.read_bytes() == raw, "stale product index")
         check("const pin='" + signature + "'" in (ROOT / SCRIPT).read_text("utf-8"), "unreviewed product index")
+    encoded = profiles(raw)
+    pin = hashlib.sha256(encoded).hexdigest()
+    print(f"86 structural profiles / {len(encoded)} bytes / {pin}")
+    if args.write:
+        (ROOT / SURFACES).write_bytes(encoded)
+    else:
+        check((ROOT / SURFACES).read_bytes() == encoded, "stale structural profile")
+        check("const pin='" + pin + "'" in (ROOT / ADAPTER).read_text("utf-8"), "unreviewed structural profile")
 
 
 if __name__ == "__main__":

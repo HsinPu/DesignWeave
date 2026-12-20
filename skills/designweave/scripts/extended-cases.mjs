@@ -33,7 +33,7 @@ function validate(input){
     check(Array.isArray(input[k])&&input[k].length<=32&&input[k].every(idOK))
 }
 
-async function readCompanion(catalog){
+export async function readCompanion(catalog){
   const info=await lstat(resource)
   if(!info.isFile()||info.nlink!==1||info.size>65536)throw Error('index-unavailable')
   const raw=await readFile(resource)
