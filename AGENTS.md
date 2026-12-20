@@ -13,6 +13,8 @@
 
 ## 專案工作流程
 
+- SR 的基準與已執行檢查見 [結構重構驗證](benchmarks/structural/README.md)。保留測試輸入、評分器、私人截圖與站外副本均不隨安裝包發布。原句與明示載入分別計算，命令重播不算獨立助手。
+
 - 開始與結束任務時檢查本檔、MEMORY.md、英文 README.md 與繁體中文 README.zh-TW.md。兩版相互連結，同步版本、功能、案例、操作指令與驗收限制。其餘開發文件沿用繁體中文。檔案使用 UTF-8 與相對內部連結。
 - 兩版 README 面向讀者，MEMORY.md 保存經驗與決策依據。docs/research/ 使用 GitHub Flavored Markdown，僅放來源、方法、參考價值與限制，由 README.md 索引。
 - 架構、規劃、優先順序和待執行的評測只在 docs/planning/ 維護為離線 HTML，不另存 Markdown 版。原版、cases/ 案例庫、colors/ 配色、site-colors/ 整站換色、spec/ 網頁規格書、redesign/ 既有網站重構、qa/ 設計品質檢查、auto-redesign/ 全自動重構、flagships/ 旗艦案例、auto-spec/ 全自動 Spec、product-cases/ 真實產品案例與 structural-redesign/ 全站理解及結構重構各四頁，入口皆為 index.html。調整跨組導覽時同步十二組頁首、研究索引與兩版 README，分開標示已交付功能和提案。

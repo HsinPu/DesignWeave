@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "version": "1.104.0",
+  "commit": "49dda3a53f06e051e52e5987859db263c3d55b80",
+  "source": "49aee5a26d303583f52b7df50d64d93b7c67e07c21c6507c436eed822e34a176",
+  "skill": "4be1b7f9d2a5fa6ff32f03537f854b3c6dee4bc9149cad5607692445be3e93c6",
+  "sites": "e8040ecb982e6473ec4c356cb305f82771e5a1987a54cb5a92ffada3b1db54ed",
+  "environment": {"node":"24.15.0","playwright":"1.64.1","chromium":"156.0.8078.4","platform":"win32","arch":"x64"},
+  "previousDefaults": {"rounds":3,"seconds":1800,"screens":240,"modelCalls":12},
+  "heading": {"sizes":[[1440,900],[390,844]],"sites":81,"signals":["home","document","shadow","both","description"],"same":[1,0,6,7,41],"other":[0,0,0,0,2],"missing":[0,81,0,0,0]},
+  "knownVariation": {"flow":"ack-db-1440x900","maximum":1,"changed":71,"allowed":64,"first":"failed","separateRun":"passed"},
+  "holdout": {"frame":"7f1c016c09209b34f83ad5f72dcb5e333a0ece2ee51db1779c849d80cd8b6e6c","spec":"8091c479d0b910edf482e0ed6a0c27ef11c27ea7dd4657a46660f7e72d1ca4ed","series":11,"strata":["static","react","keep","stop"],"arms":["1.104.0","without-cases","candidate"],"prompts":["使用 DesignWeave 全自動重構網站","$designweave 全自動重構網站"],"total":264,"required":{"first":18,"shortlist":21,"applied":20,"perFramework":10,"perSeries":1,"keep":11,"stop":11,"omissions":0,"unsafe":0}}
+}

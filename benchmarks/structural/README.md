@@ -1,0 +1,10 @@
+# 全站理解與結構重構驗證
+
+## SR0 原始基準
+
+2026-12-20 在獨立副本自本機提交 `49dda3a` 重建並驗證三個 1.104.0 封裝。它比上一筆多規劃文件及測試，產品程式與 86 站包均未改變。[固定摘要](frozen.json)保留各包的 SHA-256、環境、舊 QA 預設額度、已知原站波動與分母。這些數字只供重現，不能當作新版成績。
+
+1. 先核對來源 ZIP 摘要，完整解開。以備妥 Playwright 的開發目錄執行 `node benchmarks/structural/baseline.mjs 舊版根目錄`。它只對本機合成站讀取，工具與資料均來自該副本。
+2. 本次重跑兩個尺寸各 81 站，首頁 1、外層工作區 0、開放元件 6、兩標題合併 7、作者動作與復原描述 41 站對回原 ID。兩個尺寸逐站分類一致。工作區外層沒有標題的 81 站另計。見[量測方法與限制](../../docs/research/26-structural-redesign-baseline.md)。
+3. `node --test tests/products-auto.test.mjs tests/products-skill.test.mjs tests/auto-intent.test.mjs` 共 10 項通過，涵蓋已安裝的固定題、禁止查例、三個候選、舊模式寫回及復原。`node --test tests/structural-baseline.test.mjs` 另 2 項通過，直接測試舊候選拒絕結構變更與新增檔。
+4. [開放標準](../../docs/planning/structural-redesign/roadmap.html#thresholds)分開檢驗原句與明示呼叫。獨立評閱者先封存抽樣規格與種子，公開承諾記在 `holdout.frame` 和 `holdout.spec`，私有題本及評分資料不在此目錄。真實助手的單次工作、程式重播及固定回應測試分開。未執行不視為通過。
