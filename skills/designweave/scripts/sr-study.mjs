@@ -1,4 +1,5 @@
-import {realpath,mkdtemp} from 'node:fs/promises'
+import {realpath} from 'node:fs/promises'
+import {randomUUID} from 'node:crypto'
 import {join,resolve} from 'node:path'
 import {tmpdir} from 'node:os'
 import {digest,ensure,fields,json} from './spec-model.mjs'
@@ -23,8 +24,10 @@ export async function beginStudy(options){
   const driverRoot=await realpath(await directory(options.driverRoot||root))
   const tree=await structuralTree(root,{...options,driverRoot})
   const workBase=resolve(options.work||tmpdir())
-  separate(root,workBase)
-  const work=options.work?await fresh(workBase):await mkdtemp(join(workBase,'dw-study-'))
+  const dest=options.work?workBase:join(workBase,'dw-study-'+randomUUID())
+  separate(root,dest)
+  const work=await fresh(dest)
+  separate(root,await realpath(work))
   options.onWorkspace?.(work)
   const toolchain=await realpath(await directory(options.toolchain||root))
   const runtime=await implementation()
@@ -117,6 +120,7 @@ export async function study(ctx){
     const related=new Set([t.path.split(/[?#]/)[0]])
     for(const name of related)for(const file of graph.files.find(f=>f.file===name)?.dependencies||[])related.add(file)
     ensure(witnessFiles.every(f=>related.has(f.file)&&f.kind==='app'),'Unrelated source witness')
+    ensure(!t.fields||t.fields.every(name=>witnessFiles.some(f=>f.fields?.includes(name))),'Field outside task evidence')
     for(const width of screenWidths){
       const point=pointFor(t.path,width)
       await charge(ctx,'observations',t.counter?2:1)

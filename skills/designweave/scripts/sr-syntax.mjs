@@ -115,7 +115,13 @@ function javascript(doc,tools,source,code,offset,lang){
       const entry=node(doc,source,text(open.tagName),attrs,parent,at,offset+open.end,
         n.closingElement?offset+n.closingElement.getStart(file):null,offset+n.end,'jsx',owner)
       entry.direct=!!n.openingElement
+      entry.parts=[]
       for(const child of n.children||[]){
+        if(!t.isJsxText(child)||child.text.trim()){
+          const direct=t.isJsxElement(child)||t.isJsxSelfClosingElement(child)
+          entry.parts.push({start:offset+child.getStart(file),end:offset+child.end,
+            tag:direct?text((child.openingElement||child).tagName):null,expression:t.isJsxExpression(child)})
+        }
         if(!t.isJsxElement(child)&&!t.isJsxSelfClosingElement(child)&&(!t.isJsxText(child)||child.text.trim()))entry.direct=false
         visit(child,entry.index,owner,depth+1)
       }

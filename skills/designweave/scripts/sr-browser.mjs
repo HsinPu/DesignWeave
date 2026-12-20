@@ -92,7 +92,7 @@ export async function isolate(browser,view,point,act){
 
 // Executed in the isolated page. Return bounded, descriptive data, never commands, tokens, cookies or passwords.
 function readSurface(){
-  const rows=[],titles=[],texts=[],landmarks=[],markers=[],states=[],panels=[],gaps=[]
+  const elementsFor=[],rows=[],titles=[],texts=[],landmarks=[],markers=[],states=[],panels=[],gaps=[]
   let elements=0
   const norm=s=>s?.replace(/\s+/g,' ').trim()||''
   const label=e=>norm(e.getAttribute('aria-label')||e.labels?.[0]?.innerText||e.innerText||e.getAttribute('alt')||e.getAttribute('title')||e.getAttribute('placeholder')).slice(0,160)
@@ -136,6 +136,7 @@ function readSurface(){
             checked:e.checked??null,href:href||null,field:e.getAttribute('name')||null}
           const form=e.form
           if(form)info.form=[form.getAttribute('method'),form.getAttribute('action')]
+          elementsFor.push(e)
           rows.push({...info,selector:locator(e),box:rect(e),value:/^(input|textarea|select)$/.test(tag)&&!['password','file'].includes(e.type)?e.value:null})
         }
         for(const c of e.childNodes)if(c.nodeType===3&&norm(c.nodeValue))texts.push(norm(c.nodeValue))
@@ -148,7 +149,18 @@ function readSurface(){
   if(rows.length>120||texts.length>2000)gaps.push('surface-limit')
   const main=document.querySelector('main,[role=main]')||document.body
   const s=getComputedStyle(main)
-  return {titles:titles.slice(0,90),controls:rows.slice(0,120),texts:texts.slice(0,2000),markers,landmarks,states,gaps:[...new Set(gaps)],panels,
+  const zones=[...main.children].slice(0,90).map(e=>{
+    const name=e.matches('h1,h2,h3,h4')?e:e.querySelector('h1,h2,h3,h4,legend,caption')
+    const keys=elementsFor.flatMap((c,i)=>c===e||e.contains(c)?[i]:[])
+    return {tag:e.localName,id:e.id||null,role:e.getAttribute('role'),visible:visible(e),keys,
+      heading:name?label(name):norm(e.getAttribute('aria-label')).slice(0,100),
+      detail:e.matches('output,[aria-live],dialog,[role=status]')||!!e.querySelector('output,[aria-live],dialog,[role=status]'),
+      list:e.matches('table,ol,ul,[role=list]')||!!e.querySelector('table,ol,ul,[role=list]'),
+      refs:[...e.querySelectorAll('[aria-controls]'),e].map(c=>c.getAttribute('aria-controls')).filter(Boolean)}
+  })
+  const boundary={count:document.querySelectorAll('main,[role=main]').length,tag:main.localName,
+    id:main.id||null,visible:visible(main),zones,links:rows.filter(c=>c.href?.startsWith('#')).map(c=>c.href)}
+  return {boundary,titles:titles.slice(0,90),controls:rows.slice(0,120),texts:texts.slice(0,2000),markers,landmarks,states,gaps:[...new Set(gaps)],panels,
     style:{font:s.fontFamily.slice(0,90),size:s.fontSize,color:s.color,background:s.backgroundColor,box:rect(main)},
     width:innerWidth,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),height:document.documentElement.scrollHeight,
     lang:document.documentElement.lang,shadow:!!document.querySelector(':defined')&&[...document.querySelectorAll('*')].some(e=>e.shadowRoot)}

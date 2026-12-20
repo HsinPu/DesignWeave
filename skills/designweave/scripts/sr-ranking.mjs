@@ -144,7 +144,7 @@ function detail(r,catalog){
     recover:f.recover,mobile:f.mobile,check:f.check,avoid:f.avoid,depends:f.depends}
 }
 function priority(groups,id,unmet){
-  const rows=groups.filter(g=>g.choice.winner===id&&unmet.has(g.id))
+  const rows=groups.filter(g=>id&&g.choice.winner===id&&unmet.has(g.id))
   const scores=rows.map(g=>g.choice.top[0].low)
   return {id,count:rows.length,minimum:Math.min(100,...scores),mean:scores.reduce((s,v)=>s+v,0)/(rows.length||1)}
 }
@@ -188,7 +188,9 @@ export function shortlist(catalog,groups,{spent=0,seen=[]}={}){
 export function adopt(groups,short,catalog,discard=[]){
   const available=short.read.filter(x=>!discard.includes(x.id))
   const picks=[],omitted=[],taken=new Set(),used=new Set()
-  const rank=id=>priority(groups.filter(g=>g.axis==='operation'),id,new Set(groups.map(g=>g.id)))
+  const tasks=groups.filter(g=>g.axis==='operation'),needs=new Set(tasks.map(g=>g.id))
+  const byId=new Map(uniq(groups.map(g=>g.choice.winner)).map(id=>[id,priority(tasks,id,needs)]))
+  const rank=id=>byId.get(id)
   const sorted=[...groups].sort((a,b)=>{
     const x=rank(a.choice.winner),y=rank(b.choice.winner)
     return Number(b.axis==='design')-Number(a.axis==='design')||y.count-x.count||y.minimum-x.minimum||y.mean-x.mean||

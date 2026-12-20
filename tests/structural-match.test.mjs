@@ -98,4 +98,6 @@ test('SR4 | equal page-type weights, no compensation and one design language acr
   assert.equal(mixed[0].choice.winner,mixed[1].choice.winner)
   assert.equal(mixed[0].site.rows.length,86)
   assert.equal(mixed[0].choice.winner,null)
+  const empty=compareAll(catalog,[{...gpu,verified:false},{...orders,verified:false}])
+  assert.equal(adopt(empty,shortlist(catalog,empty),catalog).omitted.length,2)
 })
