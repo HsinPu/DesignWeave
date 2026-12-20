@@ -23,7 +23,7 @@ const page=(body,style='report.css')=>'<!doctype html><html lang="zh-Hant"><head
   '<link rel="stylesheet" href="'+style+'"></head><body>'+body+'</body></html>'
 const list=values=>'<ul>'+values.map(v=>'<li>'+v+'</li>').join('')+'</ul>'
 const metric=(value,text)=>'<div><strong>'+escape(value)+'</strong>'+text+'</div>'
-const label=p=>escape(p.size.join(' × '))+' · '+(p.theme==='dark'?'深色':'淺色')+' · '+escape(p.input==='touch'?'觸控':'一般')
+const label=p=>escape(p.size.join(' × '))+' · '+(p.theme==='dark'?'深色':'淺色')+' · '+escape(p.input==='touch'?'觸控':p.input==='keyboard'?'鍵盤焦點':'一般')
 const brief=(ctx,r,valid)=>{
   const status=title(r,valid),ops=valid&&ctx.proof?.behavior
   return '<header><div><span>DESIGNWEAVE　/　網站優化</span><h1>'+status+'</h1><p>'+
@@ -65,6 +65,17 @@ async function captures(ctx){
     const diff=ctx.proof?.pixels.results.find(d=>d.point===point.id)
     pairs.push({id:'screen-'+(pairs.length+1),point,frame:frame?.point,before,after,diff})
   }
+  for(const diff of ctx.proof?.pixels.results.filter(r=>r.state==='focus')||[]){
+    const frame=ctx.frames.find(f=>f.point.case===diff.case&&f.point.size[0]===diff.size[0]&&f.point.theme===diff.theme)?.point
+    for(const h of [diff.before,diff.after]){
+      ensure(/^[a-f0-9]{64}$/.test(h),'Missing focus digest')
+      const bytes=await readBytes(join(ctx.work,'focus',h+'.png'),80*1024*1024)
+      ensure(sha(bytes)===h,'Altered focus image')
+      images['images/'+h+'.png']=bytes
+    }
+    pairs.unshift({id:'focus-'+diff.point,point:{...frame,id:diff.point,input:'keyboard'},frame,diff,
+      before:'images/'+diff.before+'.png',after:'images/'+diff.after+'.png'})
+  }
   return {images,pairs}
 }
 function advice(ctx,pairs){
@@ -72,16 +83,19 @@ function advice(ctx,pairs){
   return ctx.advice.items.map((item,i)=>{
     const matches=pairs.filter(p=>item.points.some(o=>[p.point.id,p.frame?.id].includes(o.point)))
     const used=ctx.item?.targets.some(t=>t.id===item.id)
+    const samples=item.related||item.points
+    const ratio=samples.find(p=>Number.isFinite(p.value?.ratio))
+    const measured=ratio?'<p>實測文字對比 '+ratio.value.ratio.toFixed(2)+' 比 1，目標至少 '+escape(ratio.expected)+' 比 1。</p>':''
     const note=item.basis==='site-rule'?'原站設計規範':item.basis?'原站同類元件':'實測觀察，需確認設計依據'
     return '<article><div class="lead"><b>'+escape(item.rule)+' · '+escape(item.level)+'</b><span>'+(used?'已在副本調整':'保留原狀')+'</span></div>'+
       '<h3>'+(i+1)+'　'+masked(item.selector)+'</h3><p>'+masked(item.suggestion)+'</p>'+
       (item.file?'<p><code>'+masked(item.file)+' · '+masked(item.property)+'</code>　'+masked(item.actual)+' → <strong>'+masked(item.expected)+'</strong></p>':'')+
-      '<p>'+note+'。'+masked(item.risk)+' '+masked(item.retest)+'</p>'+
+      measured+'<p>'+note+'。'+masked(item.risk)+' '+masked(item.retest)+'</p>'+
       '<div class="actions">'+(matches.length?'<a href="#'+matches[0].id+'">查看對照 · '+matches.length+' 組</a>':'')+
       '<a href="#operations">操作證據</a><a href="#decision">驗收結果</a></div>'+
       '<details><summary>逐筆量測與畫面</summary>'+list(item.points.map(o=>{
         const p=pairs.find(v=>v.point.id===o.point||v.frame?.id===o.point)
-        const actual=typeof o.value==='object'?'詳見本機量測':masked(o.value)
+        const actual=typeof o.value==='object'?(Number.isFinite(o.value?.gap)?o.value.gap.toFixed(1)+' px':'詳見本機量測'):masked(o.value)
         return (p?'<a href="#'+p.id+'">'+masked(p.frame?.route)+' · '+label(p.point)+'</a>':'無對應畫面')+'　'+actual
       }))+'</details></article>'
   }).join('')

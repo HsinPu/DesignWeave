@@ -48,7 +48,9 @@ test('Frozen candidate | preserve prior keywords and rule bodies under the new p
   'scripts/sr-regions.mjs','scripts/sr-report.mjs','scripts/sr-review.mjs',
   'scripts/sr-run.mjs','scripts/sr-study.mjs','scripts/sr-syntax.mjs',
   'scripts/sr-tasks.mjs','scripts/sr-text.mjs','scripts/sr-transaction.mjs',
-  'scripts/sr-transform.mjs','scripts/sr-types.mjs','scripts/sr-variants.mjs'].sort())
+  'scripts/sr-transform.mjs','scripts/sr-types.mjs','scripts/sr-variants.mjs',
+  'assets/op-report.css','references/auto-optimize.md','scripts/auto-optimize.mjs',
+  ...['diagnose','document','fix','intent','live','replay','report','run','sandbox','scope','states','style','verify'].map(n=>'scripts/op-'+n+'.mjs')].sort())
   assert.equal(r.files,pinned.files+newFiles.length)
   assert.equal(r.candidate,'1.73.0')
   assert.equal(r.original,fingerprint)

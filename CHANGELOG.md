@@ -2,6 +2,11 @@
 
 版本依 SemVer 管理。以下日期使用臺北時間，僅記錄本機版本，未上傳套件服務。
 
+## 1.122.0 · 2026-12-20
+
+- OP9. Run the installed one-sentence optimization workflow with evidence-backed local repairs, verification and recovery rehearsals.
+- Keep ordinary sites unchanged. Publish separate [trial outcomes and limitations](docs/research/28-auto-optimization-evaluation.md) for both prompts and versions.
+
 ## 1.121.0 · 2026-12-20
 
 - OP8. Rehearse one verified proposal through the shared QA, staged application and rollback journal on disposable sites.

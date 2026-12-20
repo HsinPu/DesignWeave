@@ -323,6 +323,11 @@ async function checkProductPlan(browser,page,name,assignments){
     assert.equal(line.unitPrice*line.qty,120)
   }
   if(name==='product-cases/sites'){
+    const receipt=JSON.parse(await readFile('benchmarks/products/acceptance.json','utf8'))
+    const current=JSON.parse(await readFile('package.json','utf8'))
+    const evidence=page.locator('a[href="../../../benchmarks/products/acceptance.json"]').filter({hasText:'逐項證據'})
+    assert.equal(receipt.version,current.version)
+    assert.ok((await evidence.locator('..').innerText()).includes(receipt.version+' 的逐項證據'))
     const tasks=JSON.parse(await readFile('library/extended/workflows.json','utf8'))
     const briefs=await page.locator('[data-site]').evaluateAll(nodes=>nodes.map(n=>({
       id:n.dataset.site,anchor:n.id,phase:n.dataset.stage,entry:n.querySelector('[data-site-entry]').getAttribute('href'),
@@ -474,7 +479,7 @@ async function checkOptimizationGuide(page,name){
   const current=name.split('/')[1]+'.html'
   assert.equal(await page.locator('aside nav [aria-current=page]').getAttribute('href'),current)
   assert.equal(await page.locator('script').count(),0)
-  assert.match(await page.locator('.status b').innerText(),/規劃中/)
+  assert.match(await page.locator('.status b').innerText(),/OP0–OP9 .*隔離優化與驗收/)
   await page.setViewportSize({width:320,height:900})
   const menu=page.locator('.status details')
   await menu.locator('summary').focus()
@@ -580,6 +585,12 @@ async function checkOptimizationGuide(page,name){
     assert.deepEqual(await page.locator('.phase-jump a').evaluateAll(links=>links.map(n=>n.hash.slice(1))),ids)
     assert.deepEqual(await page.locator('[data-phase]').evaluateAll(nodes=>nodes.map(n=>n.id)),ids)
     const rows=page.locator('[data-matrix=trials] tbody th')
+    const record=JSON.parse(await readFile('benchmarks/optimization/trials.json','utf8'))
+    const table=await page.locator('#trial-results tbody tr').evaluateAll(items=>items.map(el=>[...el.cells].map(c=>c.textContent)))
+    assert.deepEqual(table,record.groups.map(g=>[
+      record.archives[g.arm].version+' · '+(g.prompt==='plain'?'普通原句':'明示 Skill'),g.completed+'／16',
+      ...['repair','retain','stop'].map(k=>g.counts[k].passed+'／'+g.counts[k].planned),(g.reasons.passed||0)+'／16'
+    ]))
     assert.deepEqual(await rows.evaluateAll(items=>items.map(n=>Number(n.textContent.match(/(\d+) 站/)[1]))),[8,4,4])
   }
   await page.emulateMedia({media:'print'})

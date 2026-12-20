@@ -81,6 +81,17 @@ try {
   for(const trial of specProbes)assert.equal(autoSpec('intent',trial.prompt).entry,trial.explicit?'explicit':'natural')
   assert.equal(autoSpec('intent','「使用 DesignWeave 寫 spec」是什麼意思？').activate,false)
   console.log('Installed automatic spec routing and first-request discovery:',specProbes.map(s=>[s.prompt,s.bodyLoaded]))
+  const optimization=requests.filter(r=>r.expected==='optimization')
+  const {main:optimize}=await import(pathToFileURL(join(target,'scripts','auto-optimize.mjs')).href)
+  const {protocol}=JSON.parse(await readFile('benchmarks/optimization/frozen.json','utf8'))
+  assert.deepEqual(optimization.map(r=>r.prompt),protocol.prompts)
+  for(const {prompt} of optimization){
+    assert.equal((await optimize(['route','--request',prompt])).route,'optimize')
+    assert.equal((await optimize(['route','--request',prompt+'，只提建議'])).copy,false)
+    assert.equal((await optimize(['route','--request',prompt+'，先預覽'])).apply,false)
+    assert.equal((await optimize(['run','--request','「'+prompt+'」是什麼意思？','--root',project])).status,'not-started')
+  }
+  console.log('Installed website optimization routing and first-request discovery:',optimization.map(s=>[s.prompt,s.bodyLoaded]))
   const automatic=requests.filter(r=>r.expected==='automatic')
   assert.equal(automatic.length,2)
   assert.ok(automatic.some(r=>r.task==='使用 DesignWeave 全自動重構網站'&&!r.explicit))

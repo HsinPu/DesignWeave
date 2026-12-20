@@ -29,7 +29,7 @@
 <div class="meta"><span>02 / 04　AUTO OPTIMIZATION</span><time datetime="2026-12-20">2026.12.20</time></div>
 <h1>從全站盤點到本機複驗</h1>
 <p class="intro">助手提出改法，瀏覽器重播原來的任務。每個改動都要對得上原站證據，通過保護條件後才有機會寫回。</p>
-<div class="status"><b>OP0–OP9 · 規劃中，尚未實作</b><a href="../../../README.zh-TW.md">現行使用說明</a>
+<div class="status"><b>OP0–OP9 · 1.122.0 隔離優化與驗收</b><a href="../../../README.zh-TW.md">現行使用說明</a>
 <details><summary>其他 12 組規劃</summary><div><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a><a href="../auto-spec/index.html">全自動 Spec 規劃</a><a href="../product-cases/index.html">真實產品案例規劃</a><a href="../structural-redesign/index.html">全站理解與結構重構</a></div></details></div>
 </header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#route">誰負責哪一段</a>
@@ -45,7 +45,7 @@
 <li><b>工具固定證據</b><span>測試計畫與原站基準 → 發現、建議、副本、前後差異和未測清單。</span></li>
 <li><b>宿主把關寫入</b><span>驗收結果、最新授權和相同來源 → 套用、重驗或安全停止。</span></li>
 </ol></figure>
-<p>在既有 <a href="../../../skills/designweave/SKILL.md">SKILL.md</a> 增加精簡的辨識描述及一條專屬分流。只有符合優化意圖才讀擬新增的 <code>references/auto-optimize.md</code>。預定由 <code>scripts/auto-optimize.mjs</code> 協調現有工具。下表中的轉接與新規則均待實作。</p>
+<p>在既有 <a href="../../../skills/designweave/SKILL.md">SKILL.md</a> 增加精簡的辨識描述及一條專屬分流。只有符合優化意圖才讀<a href="../../../skills/designweave/references/auto-optimize.md">優化指南</a>。由 <code>scripts/auto-optimize.mjs</code> 協調既有工具。下表說明設計目標，正式可用範圍依本版驗證結果判定。</p>
 <table>
 <caption>各階段要交接的資料及限制</caption>
 <thead><tr><th scope="col">責任</th><th scope="col">沿用哪些元件</th><th scope="col">本模式新增什麼</th></tr></thead>
@@ -103,7 +103,7 @@
 <tr><th scope="row">findings.json</th><td data-label="寫入者與必要內容">助手將原始量測連到位置、原因、影響、最小修法、保護項和複驗方式。先存建議再排修正。</td><td data-label="消費者與失效條件">候選產生器。缺目標、數值依據或反例測試時不得自動套用。</td></tr>
 <tr><th scope="row">rounds/</th><td data-label="寫入者與必要內容">隔離執行器逐輪留存修改來源、變動前後摘要、建置、重播、畫面證據與拒絕原因。</td><td data-label="消費者與失效條件">驗收器重新讀取實際候選。不同輪次、基準或工作階段的結果不得混用。</td></tr>
 <tr><th scope="row">decision.json</th><td data-label="寫入者與必要內容">宿主將候選內容、保護條件、所有判定及待寫清單綁定到同次工作。</td><td data-label="消費者與失效條件">寫入端重算，遇到缺欄、重複編號、未知版本、檔案漂移或撤權立即停止。</td></tr>
-<tr><th scope="row">journal/ 與 report.html</th><td data-label="寫入者與必要內容">沿用原有備份及變更日誌。另建報告，依項目連到前後畫面、步驟、未測清單及復原狀態。</td><td data-label="消費者與失效條件">復原器只接受本次工作與原站相符的紀錄。報告僅供閱讀，不能觸發寫入。</td></tr>
+<tr><th scope="row">redesign/ 與 report/index.html</th><td data-label="寫入者與必要內容">沿用原有備份及變更日誌。另建報告，依項目連到前後畫面、步驟、未測清單及復原狀態。</td><td data-label="消費者與失效條件">復原器只接受本次工作與原站相符的紀錄。報告僅供閱讀，不能觸發寫入。</td></tr>
 </tbody></table>
 </section>
 <section id="loop">
@@ -139,11 +139,11 @@
 <section id="host">
 <h2><span>06</span>專案支援與資料邊界</h2>
 <table>
-<caption>預定按實測能力開放。任何環境都不能僅憑截圖判定功能保留</caption>
+<caption>按實測能力開放。任何環境都不能僅憑截圖判定功能保留</caption>
 <thead><tr><th scope="col">專案條件</th><th scope="col">可以自動做的部分</th><th scope="col">何時停下來</th></tr></thead>
 <tbody>
-<tr><th scope="row">靜態 HTML 與本機 CSS</th><td data-label="可以自動做的部分">第一批套用目標。使用可信的 Node.js 22+、Playwright、Chromium 與可重置測試資料。僅開放有完整依據的局部樣式。</td><td data-label="何時停下來">檔案對應不明、外部依賴無法隔離、已有來源修改或沒有可信測試時只產出可證實部分。</td></tr>
-<tr><th scope="row">React、JSX／TSX 等建置站</th><td data-label="可以自動做的部分">第二批先驗證靜態樣式來源對照，使用可信專案既有建置流程。原版和候選各自建置並啟動在不同本機連接埠。</td><td data-label="何時停下來">來源到建置產物、實際載入版本和重建結果都要對上。無法對回來源的產物、動態產生樣式及其他框架先限建議或預覽。</td></tr>
+<tr><th scope="row">靜態 HTML 與本機 CSS</th><td data-label="可以自動做的部分">一般專案只交付站外副本。使用可信的 Node.js 22+、Playwright、Chromium 與可重置測試資料。僅在有完整依據時修正局部樣式。</td><td data-label="何時停下來">檔案對應不明、外部依賴無法隔離、已有來源修改或沒有可信測試時只產出可證實部分。</td></tr>
+<tr><th scope="row">React、JSX／TSX 等建置站</th><td data-label="可以自動做的部分">驗證可對回的靜態樣式，以站外可信工具建置原站和候選，各自在不同本機連接埠啟動。站點依賴的腳本不會自行執行。</td><td data-label="何時停下來">來源到建置產物、實際載入版本和重建結果都要對上。無法對回來源的產物、動態產生樣式及其他框架先限建議或預覽。</td></tr>
 <tr><th scope="row">登入、後端、第三方服務</th><td data-label="可以自動做的部分">只用隔離測試帳號、本機假資料和可重播的模擬回應，標明覆蓋的是前端合約還是整合測試。</td><td data-label="何時停下來">沒有安全測試環境，就不建立正式交易、不要求真實密碼。依賴真實回應才能判定的功能保留為未知。</td></tr>
 <tr><th scope="row">網址、截圖或環境不完整</th><td data-label="可以自動做的部分">可閱讀的範圍先列建議及需要的測試條件。</td><td data-label="何時停下來">不能寫回。沒有可執行網站就不能宣稱做過瀏覽器驗收。</td></tr>
 </tbody></table>

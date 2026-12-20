@@ -29,7 +29,13 @@ export async function disposable(options){
     const {root}=access
     if(options.disposable){
       const marker=await claim(root,options.disposable)
-      return {options,root,marker}
+      const allowed=async grant=>{
+        if(options.allowed&&await options.allowed(grant)!==true)return false
+        if(grant.op!=='write'&&grant.op!=='select')return true
+        const path=join(dirname(root),'disposable-authorization.json')
+        return sha(await readBytes(path))===options.disposable
+      }
+      return {options:{...options,allowed},root,marker}
     }
     const tree=await readTree(root)
     const inputs=new Map(tree.sources)

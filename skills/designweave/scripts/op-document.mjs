@@ -1,5 +1,5 @@
 // Serialized by Playwright. No page output controls a path, a grant or executable code.
-export function inspectDocument(){
+export function inspectDocument({focus:includeFocus=false,tokens=[]}={}){
   const nodes=[],controls=[],sheets=[],gaps=[],headings=[],roles=[],seen=new Set()
   const tag=e=>e.localName
   const words=s=>(s||'').replace(/\s+/g,' ').trim().slice(0,500)
@@ -34,10 +34,10 @@ export function inspectDocument(){
       const props=['fontFamily','fontSize','fontWeight','fontStyle','lineHeight','letterSpacing','textAlign','textTransform',
         'color','backgroundColor','backgroundImage','borderRadius','borderWidth','borderColor','boxShadow','opacity','filter',
         'visibility','display','order','position','overflow','whiteSpace','overflowWrap','flexWrap','justifyContent',
-        'columnGap','rowGap','padding','margin','minWidth','minHeight','outline','cursor','pointerEvents','zIndex','transform']
+        'columnGap','rowGap','padding','margin','minWidth','minHeight','outlineWidth','outlineStyle','outlineOffset','outlineColor','cursor','pointerEvents','zIndex','transform']
       const bounds=[r.x,r.y,r.width,r.height]
       nodes.push({key,tag:tag(e),group,attributes,classes:[...e.classList],direct,visible,interactive,shadow,
-        bounds,scroll:[e.scrollWidth,e.scrollHeight,e.clientWidth,e.clientHeight],style:Object.fromEntries(props.map(k=>[k,s[k]]))})
+        bounds,...tokens.length?{tokens:Object.fromEntries(tokens.map(k=>[k,s.getPropertyValue(k).trim()]))}:{},scroll:[e.scrollWidth,e.scrollHeight,e.clientWidth,e.clientHeight],style:Object.fromEntries(props.map(k=>[k,s[k]]))})
       if(e.shadowRoot){gaps.push('shadow-needs-replay:'+key);walk(e.shadowRoot,true)}
       walk(e,shadow)
     }
@@ -51,8 +51,12 @@ export function inspectDocument(){
           'color','background-color','white-space','overflow-wrap','flex-wrap','padding','align-items','outline-width']
         const declarations=Object.fromEntries(names.map(k=>[k,rule.style.getPropertyValue(k)]).filter(([,v])=>v))
         if(!Object.keys(declarations).length)continue
-        const matches=[...seen].filter(e=>e.matches(rule.selectorText)).map(path)
-        if(matches.length)sheets.push({index,selector:rule.selectorText,condition,declarations,matches})
+        const selector=rule.selectorText
+        const focus=includeFocus&&declarations['outline-width']&&/:focus(?:-visible)?$/.test(selector)&&!selector.includes(',')
+        const query=focus?selector.replace(/:focus(?:-visible)?$/,'')||'*':selector
+        const matches=[...seen].filter(e=>e.matches(query)&&(!focus||controls.some(c=>c.key===path(e)&&!c.disabled))).map(path)
+        if(matches.length)sheets.push({index,selector,condition,...focus?{focus:true}:{},
+          declarations:focus?{'outline-width':declarations['outline-width']}:declarations,matches})
       }else if(rule.type===CSSRule.MEDIA_RULE){
         if(matchMedia(rule.conditionText).matches)rules(rule,index,rule.conditionText)
       }else if(rule.type===CSSRule.IMPORT_RULE)gaps.push('external-sheet-graph')

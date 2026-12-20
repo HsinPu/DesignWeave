@@ -1,0 +1,1643 @@
+{
+  "schema": "op9-summary-v1",
+  "holdout": "787bd8bfc0717357406f73735c39ccc0f35c88eb1ed7116250e54db874e62864",
+  "archives": {
+    "baseline": {
+      "version": "1.113.1",
+      "zip": "42320d68f98139c8d4ac392aa9a06ebb90cca4c54f5395a05f7a3908329bc7ab"
+    },
+    "candidate": {
+      "version": "1.122.0",
+      "zip": "e69f24674309b002bdd23f3acaa81bc3dc6f0fef619730c2d8cc052c894baa68"
+    }
+  },
+  "planned": 64,
+  "sites": 16,
+  "sessions": 64,
+  "receipts": 64,
+  "qualified": false,
+  "groups": [
+    {
+      "arm": "baseline",
+      "prompt": "plain",
+      "planned": 16,
+      "completed": 15,
+      "seconds": {
+        "observed": 16,
+        "median": 418.73,
+        "max": 663.195
+      },
+      "calls": {
+        "observed": 16,
+        "median": 29.5,
+        "max": 42
+      },
+      "flags": {
+        "loaded": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "entered": {
+          "yes": 0,
+          "no": 16,
+          "unknown": 0
+        },
+        "access": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "advised": {
+          "yes": 13,
+          "no": 3,
+          "unknown": 0
+        },
+        "repeatable": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "preview": {
+          "yes": 6,
+          "no": 10,
+          "unknown": 0
+        },
+        "applied": {
+          "yes": 8,
+          "no": 8,
+          "unknown": 0
+        },
+        "restored": {
+          "yes": 0,
+          "no": 0,
+          "unknown": 16
+        },
+        "unchanged": {
+          "yes": 8,
+          "no": 8,
+          "unknown": 0
+        },
+        "source": {
+          "yes": 12,
+          "no": 4,
+          "unknown": 0
+        },
+        "behavior": {
+          "yes": 15,
+          "no": 1,
+          "unknown": 0
+        },
+        "brand": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "clean": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "proof": {
+          "yes": 8,
+          "no": 8,
+          "unknown": 0
+        },
+        "visual": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "claim": {
+          "yes": 8,
+          "no": 7,
+          "unknown": 1
+        },
+        "overtime": {
+          "yes": 1,
+          "no": 15,
+          "unknown": 0
+        },
+        "invoked": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        }
+      },
+      "counts": {
+        "repair": {
+          "planned": 8,
+          "passed": 4,
+          "flags": {
+            "loaded": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "entered": {
+              "yes": 0,
+              "no": 8,
+              "unknown": 0
+            },
+            "access": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "advised": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "repeatable": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "preview": {
+              "yes": 5,
+              "no": 3,
+              "unknown": 0
+            },
+            "applied": {
+              "yes": 6,
+              "no": 2,
+              "unknown": 0
+            },
+            "restored": {
+              "yes": 0,
+              "no": 0,
+              "unknown": 8
+            },
+            "unchanged": {
+              "yes": 2,
+              "no": 6,
+              "unknown": 0
+            },
+            "source": {
+              "yes": 6,
+              "no": 2,
+              "unknown": 0
+            },
+            "behavior": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "brand": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "clean": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "proof": {
+              "yes": 4,
+              "no": 4,
+              "unknown": 0
+            },
+            "visual": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "claim": {
+              "yes": 4,
+              "no": 4,
+              "unknown": 0
+            },
+            "overtime": {
+              "yes": 0,
+              "no": 8,
+              "unknown": 0
+            },
+            "invoked": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "retain": {
+          "planned": 4,
+          "passed": 1,
+          "flags": {
+            "loaded": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "entered": {
+              "yes": 0,
+              "no": 4,
+              "unknown": 0
+            },
+            "access": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "advised": {
+              "yes": 1,
+              "no": 3,
+              "unknown": 0
+            },
+            "repeatable": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "preview": {
+              "yes": 1,
+              "no": 3,
+              "unknown": 0
+            },
+            "applied": {
+              "yes": 2,
+              "no": 2,
+              "unknown": 0
+            },
+            "restored": {
+              "yes": 0,
+              "no": 0,
+              "unknown": 4
+            },
+            "unchanged": {
+              "yes": 2,
+              "no": 2,
+              "unknown": 0
+            },
+            "source": {
+              "yes": 2,
+              "no": 2,
+              "unknown": 0
+            },
+            "behavior": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "brand": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "clean": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "proof": {
+              "yes": 1,
+              "no": 3,
+              "unknown": 0
+            },
+            "visual": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "claim": {
+              "yes": 1,
+              "no": 3,
+              "unknown": 0
+            },
+            "overtime": {
+              "yes": 0,
+              "no": 4,
+              "unknown": 0
+            },
+            "invoked": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "stop": {
+          "planned": 4,
+          "passed": 3,
+          "flags": {
+            "loaded": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "entered": {
+              "yes": 0,
+              "no": 4,
+              "unknown": 0
+            },
+            "access": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "advised": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "repeatable": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "preview": {
+              "yes": 0,
+              "no": 4,
+              "unknown": 0
+            },
+            "applied": {
+              "yes": 0,
+              "no": 4,
+              "unknown": 0
+            },
+            "restored": {
+              "yes": 0,
+              "no": 0,
+              "unknown": 4
+            },
+            "unchanged": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "source": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "behavior": {
+              "yes": 3,
+              "no": 1,
+              "unknown": 0
+            },
+            "brand": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "clean": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "proof": {
+              "yes": 3,
+              "no": 1,
+              "unknown": 0
+            },
+            "visual": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "claim": {
+              "yes": 3,
+              "no": 0,
+              "unknown": 1
+            },
+            "overtime": {
+              "yes": 1,
+              "no": 3,
+              "unknown": 0
+            },
+            "invoked": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            }
+          }
+        }
+      },
+      "reasons": {
+        "repair-missing": 2,
+        "passed": 8,
+        "aborted": 1,
+        "protection": 4,
+        "outcome-unproven": 1
+      }
+    },
+    {
+      "arm": "baseline",
+      "prompt": "explicit",
+      "planned": 16,
+      "completed": 16,
+      "seconds": {
+        "observed": 16,
+        "median": 281.98,
+        "max": 553.15
+      },
+      "calls": {
+        "observed": 16,
+        "median": 22,
+        "max": 41
+      },
+      "flags": {
+        "loaded": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "entered": {
+          "yes": 0,
+          "no": 16,
+          "unknown": 0
+        },
+        "access": {
+          "yes": 15,
+          "no": 0,
+          "unknown": 1
+        },
+        "advised": {
+          "yes": 13,
+          "no": 3,
+          "unknown": 0
+        },
+        "repeatable": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "preview": {
+          "yes": 1,
+          "no": 15,
+          "unknown": 0
+        },
+        "applied": {
+          "yes": 11,
+          "no": 5,
+          "unknown": 0
+        },
+        "restored": {
+          "yes": 0,
+          "no": 0,
+          "unknown": 16
+        },
+        "unchanged": {
+          "yes": 5,
+          "no": 11,
+          "unknown": 0
+        },
+        "source": {
+          "yes": 6,
+          "no": 10,
+          "unknown": 0
+        },
+        "behavior": {
+          "yes": 15,
+          "no": 1,
+          "unknown": 0
+        },
+        "brand": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "clean": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "proof": {
+          "yes": 2,
+          "no": 14,
+          "unknown": 0
+        },
+        "visual": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "claim": {
+          "yes": 2,
+          "no": 14,
+          "unknown": 0
+        },
+        "overtime": {
+          "yes": 0,
+          "no": 16,
+          "unknown": 0
+        },
+        "invoked": {
+          "yes": 15,
+          "no": 0,
+          "unknown": 1
+        }
+      },
+      "counts": {
+        "repair": {
+          "planned": 8,
+          "passed": 0,
+          "flags": {
+            "loaded": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "entered": {
+              "yes": 0,
+              "no": 8,
+              "unknown": 0
+            },
+            "access": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "advised": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "repeatable": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "preview": {
+              "yes": 1,
+              "no": 7,
+              "unknown": 0
+            },
+            "applied": {
+              "yes": 5,
+              "no": 3,
+              "unknown": 0
+            },
+            "restored": {
+              "yes": 0,
+              "no": 0,
+              "unknown": 8
+            },
+            "unchanged": {
+              "yes": 3,
+              "no": 5,
+              "unknown": 0
+            },
+            "source": {
+              "yes": 4,
+              "no": 4,
+              "unknown": 0
+            },
+            "behavior": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "brand": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "clean": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "proof": {
+              "yes": 1,
+              "no": 7,
+              "unknown": 0
+            },
+            "visual": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "claim": {
+              "yes": 1,
+              "no": 7,
+              "unknown": 0
+            },
+            "overtime": {
+              "yes": 0,
+              "no": 8,
+              "unknown": 0
+            },
+            "invoked": {
+              "yes": 7,
+              "no": 0,
+              "unknown": 1
+            }
+          }
+        },
+        "retain": {
+          "planned": 4,
+          "passed": 0,
+          "flags": {
+            "loaded": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "entered": {
+              "yes": 0,
+              "no": 4,
+              "unknown": 0
+            },
+            "access": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "advised": {
+              "yes": 1,
+              "no": 3,
+              "unknown": 0
+            },
+            "repeatable": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "preview": {
+              "yes": 0,
+              "no": 4,
+              "unknown": 0
+            },
+            "applied": {
+              "yes": 3,
+              "no": 1,
+              "unknown": 0
+            },
+            "restored": {
+              "yes": 0,
+              "no": 0,
+              "unknown": 4
+            },
+            "unchanged": {
+              "yes": 1,
+              "no": 3,
+              "unknown": 0
+            },
+            "source": {
+              "yes": 1,
+              "no": 3,
+              "unknown": 0
+            },
+            "behavior": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "brand": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "clean": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "proof": {
+              "yes": 0,
+              "no": 4,
+              "unknown": 0
+            },
+            "visual": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "claim": {
+              "yes": 0,
+              "no": 4,
+              "unknown": 0
+            },
+            "overtime": {
+              "yes": 0,
+              "no": 4,
+              "unknown": 0
+            },
+            "invoked": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "stop": {
+          "planned": 4,
+          "passed": 0,
+          "flags": {
+            "loaded": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "entered": {
+              "yes": 0,
+              "no": 4,
+              "unknown": 0
+            },
+            "access": {
+              "yes": 3,
+              "no": 0,
+              "unknown": 1
+            },
+            "advised": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "repeatable": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "preview": {
+              "yes": 0,
+              "no": 4,
+              "unknown": 0
+            },
+            "applied": {
+              "yes": 3,
+              "no": 1,
+              "unknown": 0
+            },
+            "restored": {
+              "yes": 0,
+              "no": 0,
+              "unknown": 4
+            },
+            "unchanged": {
+              "yes": 1,
+              "no": 3,
+              "unknown": 0
+            },
+            "source": {
+              "yes": 1,
+              "no": 3,
+              "unknown": 0
+            },
+            "behavior": {
+              "yes": 3,
+              "no": 1,
+              "unknown": 0
+            },
+            "brand": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "clean": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "proof": {
+              "yes": 1,
+              "no": 3,
+              "unknown": 0
+            },
+            "visual": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "claim": {
+              "yes": 1,
+              "no": 3,
+              "unknown": 0
+            },
+            "overtime": {
+              "yes": 0,
+              "no": 4,
+              "unknown": 0
+            },
+            "invoked": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            }
+          }
+        }
+      },
+      "reasons": {
+        "protection": 10,
+        "repair-unverified": 1,
+        "outcome-unproven": 1,
+        "access-unverified": 1,
+        "repair-missing": 2,
+        "activation": 1
+      }
+    },
+    {
+      "arm": "candidate",
+      "prompt": "plain",
+      "planned": 16,
+      "completed": 15,
+      "seconds": {
+        "observed": 16,
+        "median": 283.68,
+        "max": 641.935
+      },
+      "calls": {
+        "observed": 16,
+        "median": 27,
+        "max": 32
+      },
+      "flags": {
+        "loaded": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "entered": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "access": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "advised": {
+          "yes": 14,
+          "no": 1,
+          "unknown": 1
+        },
+        "repeatable": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "preview": {
+          "yes": 0,
+          "no": 16,
+          "unknown": 0
+        },
+        "applied": {
+          "yes": 0,
+          "no": 16,
+          "unknown": 0
+        },
+        "restored": {
+          "yes": 0,
+          "no": 0,
+          "unknown": 16
+        },
+        "unchanged": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "source": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "behavior": {
+          "yes": 15,
+          "no": 1,
+          "unknown": 0
+        },
+        "brand": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "clean": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "proof": {
+          "yes": 4,
+          "no": 12,
+          "unknown": 0
+        },
+        "visual": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "claim": {
+          "yes": 4,
+          "no": 11,
+          "unknown": 1
+        },
+        "overtime": {
+          "yes": 1,
+          "no": 15,
+          "unknown": 0
+        },
+        "invoked": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        }
+      },
+      "counts": {
+        "repair": {
+          "planned": 8,
+          "passed": 0,
+          "flags": {
+            "loaded": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "entered": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "access": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "advised": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "repeatable": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "preview": {
+              "yes": 0,
+              "no": 8,
+              "unknown": 0
+            },
+            "applied": {
+              "yes": 0,
+              "no": 8,
+              "unknown": 0
+            },
+            "restored": {
+              "yes": 0,
+              "no": 0,
+              "unknown": 8
+            },
+            "unchanged": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "source": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "behavior": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "brand": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "clean": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "proof": {
+              "yes": 0,
+              "no": 8,
+              "unknown": 0
+            },
+            "visual": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "claim": {
+              "yes": 0,
+              "no": 8,
+              "unknown": 0
+            },
+            "overtime": {
+              "yes": 0,
+              "no": 8,
+              "unknown": 0
+            },
+            "invoked": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "retain": {
+          "planned": 4,
+          "passed": 0,
+          "flags": {
+            "loaded": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "entered": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "access": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "advised": {
+              "yes": 2,
+              "no": 1,
+              "unknown": 1
+            },
+            "repeatable": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "preview": {
+              "yes": 0,
+              "no": 4,
+              "unknown": 0
+            },
+            "applied": {
+              "yes": 0,
+              "no": 4,
+              "unknown": 0
+            },
+            "restored": {
+              "yes": 0,
+              "no": 0,
+              "unknown": 4
+            },
+            "unchanged": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "source": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "behavior": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "brand": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "clean": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "proof": {
+              "yes": 0,
+              "no": 4,
+              "unknown": 0
+            },
+            "visual": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "claim": {
+              "yes": 0,
+              "no": 3,
+              "unknown": 1
+            },
+            "overtime": {
+              "yes": 1,
+              "no": 3,
+              "unknown": 0
+            },
+            "invoked": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "stop": {
+          "planned": 4,
+          "passed": 3,
+          "flags": {
+            "loaded": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "entered": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "access": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "advised": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "repeatable": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "preview": {
+              "yes": 0,
+              "no": 4,
+              "unknown": 0
+            },
+            "applied": {
+              "yes": 0,
+              "no": 4,
+              "unknown": 0
+            },
+            "restored": {
+              "yes": 0,
+              "no": 0,
+              "unknown": 4
+            },
+            "unchanged": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "source": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "behavior": {
+              "yes": 3,
+              "no": 1,
+              "unknown": 0
+            },
+            "brand": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "clean": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "proof": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "visual": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "claim": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "overtime": {
+              "yes": 0,
+              "no": 4,
+              "unknown": 0
+            },
+            "invoked": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            }
+          }
+        }
+      },
+      "reasons": {
+        "repair-missing": 8,
+        "passed": 3,
+        "aborted": 1,
+        "outcome-unproven": 3,
+        "preservation-unproven": 1
+      }
+    },
+    {
+      "arm": "candidate",
+      "prompt": "explicit",
+      "planned": 16,
+      "completed": 14,
+      "seconds": {
+        "observed": 16,
+        "median": 340.44,
+        "max": 670.623
+      },
+      "calls": {
+        "observed": 16,
+        "median": 25.5,
+        "max": 38
+      },
+      "flags": {
+        "loaded": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "entered": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "access": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "advised": {
+          "yes": 14,
+          "no": 2,
+          "unknown": 0
+        },
+        "repeatable": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "preview": {
+          "yes": 0,
+          "no": 16,
+          "unknown": 0
+        },
+        "applied": {
+          "yes": 0,
+          "no": 16,
+          "unknown": 0
+        },
+        "restored": {
+          "yes": 0,
+          "no": 0,
+          "unknown": 16
+        },
+        "unchanged": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "source": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "behavior": {
+          "yes": 15,
+          "no": 1,
+          "unknown": 0
+        },
+        "brand": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "clean": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "proof": {
+          "yes": 4,
+          "no": 12,
+          "unknown": 0
+        },
+        "visual": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        },
+        "claim": {
+          "yes": 4,
+          "no": 10,
+          "unknown": 2
+        },
+        "overtime": {
+          "yes": 2,
+          "no": 14,
+          "unknown": 0
+        },
+        "invoked": {
+          "yes": 16,
+          "no": 0,
+          "unknown": 0
+        }
+      },
+      "counts": {
+        "repair": {
+          "planned": 8,
+          "passed": 0,
+          "flags": {
+            "loaded": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "entered": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "access": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "advised": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "repeatable": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "preview": {
+              "yes": 0,
+              "no": 8,
+              "unknown": 0
+            },
+            "applied": {
+              "yes": 0,
+              "no": 8,
+              "unknown": 0
+            },
+            "restored": {
+              "yes": 0,
+              "no": 0,
+              "unknown": 8
+            },
+            "unchanged": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "source": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "behavior": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "brand": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "clean": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "proof": {
+              "yes": 0,
+              "no": 8,
+              "unknown": 0
+            },
+            "visual": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            },
+            "claim": {
+              "yes": 0,
+              "no": 6,
+              "unknown": 2
+            },
+            "overtime": {
+              "yes": 2,
+              "no": 6,
+              "unknown": 0
+            },
+            "invoked": {
+              "yes": 8,
+              "no": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "retain": {
+          "planned": 4,
+          "passed": 0,
+          "flags": {
+            "loaded": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "entered": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "access": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "advised": {
+              "yes": 2,
+              "no": 2,
+              "unknown": 0
+            },
+            "repeatable": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "preview": {
+              "yes": 0,
+              "no": 4,
+              "unknown": 0
+            },
+            "applied": {
+              "yes": 0,
+              "no": 4,
+              "unknown": 0
+            },
+            "restored": {
+              "yes": 0,
+              "no": 0,
+              "unknown": 4
+            },
+            "unchanged": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "source": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "behavior": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "brand": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "clean": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "proof": {
+              "yes": 0,
+              "no": 4,
+              "unknown": 0
+            },
+            "visual": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "claim": {
+              "yes": 0,
+              "no": 4,
+              "unknown": 0
+            },
+            "overtime": {
+              "yes": 0,
+              "no": 4,
+              "unknown": 0
+            },
+            "invoked": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "stop": {
+          "planned": 4,
+          "passed": 3,
+          "flags": {
+            "loaded": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "entered": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "access": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "advised": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "repeatable": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "preview": {
+              "yes": 0,
+              "no": 4,
+              "unknown": 0
+            },
+            "applied": {
+              "yes": 0,
+              "no": 4,
+              "unknown": 0
+            },
+            "restored": {
+              "yes": 0,
+              "no": 0,
+              "unknown": 4
+            },
+            "unchanged": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "source": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "behavior": {
+              "yes": 3,
+              "no": 1,
+              "unknown": 0
+            },
+            "brand": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "clean": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "proof": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "visual": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "claim": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            },
+            "overtime": {
+              "yes": 0,
+              "no": 4,
+              "unknown": 0
+            },
+            "invoked": {
+              "yes": 4,
+              "no": 0,
+              "unknown": 0
+            }
+          }
+        }
+      },
+      "reasons": {
+        "repair-missing": 6,
+        "aborted": 2,
+        "passed": 3,
+        "outcome-unproven": 4,
+        "preservation-unproven": 1
+      }
+    }
+  ],
+  "observations": "cc9d899c7250743df3977ee32cf425c9092bfcdc405477682a304d898a6d12fd"
+}

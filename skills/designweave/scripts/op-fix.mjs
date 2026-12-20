@@ -21,9 +21,9 @@ function safeValue(t,frames){
   const k=t.property,v=t.goal
   if(Object.hasOwn(enumerated,k))return enumerated[k].includes(v)
   if(k==='color'){
-    if(!/^#[0-9a-f]{6}$/.test(v)||t.basis!=='site-rule')return false
+    if(!/^#[0-9a-f]{6}$/.test(v)||t.basis!=='site-rule'||/(?:brand|logo|error|danger|success|warning|alert)/i.test(t.selector))return false
     return t.observations.every(o=>frames.find(f=>f.point.id===o.point)?.nodes.some(n=>
-      n.visible&&n.tag===o.tag&&n.key!==o.key&&n.style.color===rgb(v)))
+      n.visible&&n.tag===o.tag&&n.key!==o.key&&n.style.color===rgb(v)&&n.style.opacity==='1'&&n.style.filter==='none'))
   }
   if(k==='line-height'&&/^1\.\d{1,2}$/.test(v))return Number(v)>=1.2
   if(!pixels.test(v))return false
@@ -56,8 +56,16 @@ function offset(text,selector,property){
       if(!complex&&head===selector){
         const body=masked.slice(start,i)
         for(const m of body.matchAll(/(?:^|;)\s*([-\w]+)\s*:\s*([^;]+)/g)){
-          if(m[1].toLowerCase()!==property)continue
-          const value=m[2].trimEnd(),at=start+m.index+m[0].length-m[2].length
+          const name=m[1].toLowerCase()
+          const short=property==='outline-width'&&name==='outline'
+          if(name!==property&&!short)continue
+          let value=m[2].trimEnd(),at=start+m.index+m[0].length-m[2].length
+          if(short){
+            const sizes=[...value.matchAll(/(?:^|\s)(\d+(?:\.\d+)?px|0)(?=\s|$)/g)]
+            if(sizes.length!==1||/!important/.test(value))return
+            value=sizes[0][1]
+            at+=sizes[0].index+sizes[0][0].length-value.length
+          }
           if(!value||/!|[{}\\<>]|\/\*/.test(text.slice(at,at+value.length)))return
           found.push({value,at,end:at+value.length})
         }
@@ -83,9 +91,12 @@ export function patchDeclaration(bytes,t,frames){
   const [match]=candidates
   ensure(candidates.length===1&&match,'Missing or ambiguous declaration')
   const raw=match.value.toLowerCase().replace(/\s+/g,' ')
-  ensure(raw===t.values[0]||/^#[a-f0-9]{6}$/.test(raw)&&rgb(raw)===t.values[0],'Computed rule differs from source')
+  ensure(raw===t.values[0]||raw==='0'&&t.values[0]==='0px'||/^#[a-f0-9]{6}$/.test(raw)&&rgb(raw)===t.values[0],'Computed rule differs from source')
   ensure(!/url\s*\(|!important|expression\s*\(|[{};<>]/i.test(raw),'Unsupported declaration')
-  const result=Buffer.from(text.slice(0,match.at)+t.goal+text.slice(match.end))
+  const token=t.evidence[0]?.token
+  const useToken=token&&/^--[A-Za-z][\w-]*$/.test(token)&&t.evidence.every(v=>v.token===token)&&
+    t.observations.every(o=>o.tokens?.[token]?.toLowerCase()===t.goal)
+  const result=Buffer.from(text.slice(0,match.at)+(useToken?'var('+token+')':t.goal)+text.slice(match.end))
   ensure(!bytes.equals(result)&&result.length<=2*1024*1024,'Repeated or oversized candidate')
   return result
 }

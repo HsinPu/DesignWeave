@@ -39,6 +39,7 @@ export function groupGap(frame,key){
 export function beforeValue(frame,target,key){
   const node=frame.nodes.find(n=>n.key===key)
   if(!node?.visible)return null
+  if(target.focus)return frame.focus?.[key]?.style.outlineWidth??null
   if(target.property==='gap')return groupGap(frame,key)
   if(target.property==='min-height')return node.bounds[3]
   if(target.property==='min-width')return node.bounds[2]
@@ -68,12 +69,13 @@ export function makeAdvice(scope,guide,frames,qa){
     index.set(id,entry)
   }
   for(const item of index.values()){
-    const known=items.find(t=>t.rule===item.rule&&item.points.every(p=>{
+    const key=item.selector?.replace(/^body:nth-child\(\d+\)/,'body')
+    const known=items.find(t=>(t.rule===item.rule||item.why==='text-clipped'&&t.rule==='RWD-01')&&item.points.every(p=>{
       const record=qa.records?.find(r=>r.point.id===p.point)
       if(!record)return false
       const frame=frames.find(f=>f.point.route===record.point.route&&f.point.size[0]===record.point.size[0]&&f.point.theme===record.point.theme)
-      const control=frame?.controls.find(c=>c.key===item.selector)
-      return frame&&t.points.some(o=>o.point===frame.point.id&&(o.key===control?.group||o.key===item.selector))
+      const control=frame?.controls.find(c=>c.key===key)
+      return frame&&t.points.some(o=>o.point===frame.point.id&&(o.key===key||t.rule==='GAP-01'&&o.key===control?.group))
     }))
     if(known)(known.related??=[]).push(...item.points)
     else items.push(item)
@@ -88,7 +90,7 @@ function planFor(ctx,options){
   const intent=ctx.access.intent
   plan.mode=intent.apply?'implement':intent.copy?'preview':'audit'
   if(intent.apply)plan.writable=ctx.tree.editable
-  const gaps=[...new Set(ctx.style.targets.filter(t=>t.property==='gap'&&t.basis==='site-rule').map(t=>parseFloat(t.goal)))]
+  const gaps=[...new Set(ctx.style.standards.filter(t=>t.property==='gap').map(t=>parseFloat(t.goal)))]
   if(gaps.length===1&&gaps[0]<=128)plan.design={gap:gaps[0]}
   for(const [i,c] of plan.check.cases.entries()){
     const set=ctx.frames.filter(f=>f.point.case===c.id)

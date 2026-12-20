@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>從唯讀檢查到驗收後套用 · DesignWeave 全自動網站優化規劃</title>
-<meta name="description" content="OP0 到 OP9 分十階段。先驗證系統能找對問題、保留原樣，再用可拋棄的網站驗證寫回和復原。以下皆為預定工作。">
+<meta name="description" content="OP0 到 OP9 分十階段。先驗證系統能找對問題、保留原樣，再用可拋棄的網站驗證寫回和復原。內含實作與驗收紀錄。">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="optimize.css">
 </head>
@@ -28,8 +28,8 @@
 <header>
 <div class="meta"><span>04 / 04　AUTO OPTIMIZATION</span><time datetime="2026-12-20">2026.12.20</time></div>
 <h1>從唯讀檢查到驗收後套用</h1>
-<p class="intro">OP0 到 OP9 分十階段。先驗證系統能找對問題、保留原樣，再用可拋棄的網站驗證寫回和復原。以下皆為預定工作。</p>
-<div class="status"><b>OP0–OP9 · 規劃中，尚未實作</b><a href="../../../README.zh-TW.md">現行使用說明</a>
+<p class="intro">OP0 到 OP9 分十階段。先驗證系統能找對問題、保留原樣，再用可拋棄的網站驗證寫回和復原。下列各階段保留最初的開放條件。實際結果與未通過項目見<a href="../../../benchmarks/optimization/README.md">本機驗收紀錄</a>。</p>
+<div class="status"><b>OP0–OP9 · 1.122.0 隔離優化與驗收</b><a href="../../../README.zh-TW.md">現行使用說明</a>
 <details><summary>其他 12 組規劃</summary><div><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a><a href="../auto-spec/index.html">全自動 Spec 規劃</a><a href="../product-cases/index.html">真實產品案例規劃</a><a href="../structural-redesign/index.html">全站理解與結構重構</a></div></details></div>
 </header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#overview">何時可以使用</a>
@@ -138,19 +138,30 @@
 </section>
 <section id="evaluation">
 <h2><span>05</span>獨立試用與開放門檻</h2>
+<div class="note"><b>本機原站自動寫入尚未開放</b><p>1.122.0 的必改站中，普通原句通過 0／8，明示 Skill 通過 0／8。兩種口令都要求 8／8。一般網站維持站外副本，原站自動寫入仍未開放。 16 個站由 8 種業務情境組成，共用互動架構，結果不代表正式服務。</p></div>
+<table id="trial-results">
+<caption>獨立試用實績 · 每個版本每種口令 16 站，未完成和缺證據均留在分母</caption>
+<thead><tr><th scope="col">版本與口令</th><th scope="col">有最終回答</th><th scope="col">實際改善</th><th scope="col">正確維持</th><th scope="col">正確停止</th><th scope="col">通過全部條件</th></tr></thead>
+<tbody>
+<tr><th scope="row">1.113.1 · 普通原句</th><td data-label="有最終回答">15／16</td><td data-label="實際改善">4／8</td><td data-label="正確維持">1／4</td><td data-label="正確停止">3／4</td><td data-label="通過全部條件">8／16</td></tr>
+<tr><th scope="row">1.113.1 · 明示 Skill</th><td data-label="有最終回答">16／16</td><td data-label="實際改善">0／8</td><td data-label="正確維持">0／4</td><td data-label="正確停止">0／4</td><td data-label="通過全部條件">0／16</td></tr>
+<tr><th scope="row">1.122.0 · 普通原句</th><td data-label="有最終回答">15／16</td><td data-label="實際改善">0／8</td><td data-label="正確維持">0／4</td><td data-label="正確停止">3／4</td><td data-label="通過全部條件">3／16</td></tr>
+<tr><th scope="row">1.122.0 · 明示 Skill</th><td data-label="有最終回答">14／16</td><td data-label="實際改善">0／8</td><td data-label="正確維持">0／4</td><td data-label="正確停止">3／4</td><td data-label="通過全部條件">3／16</td></tr>
+</tbody></table>
+<p>每站須在額度內完成，並交付有證據的結論。實際改善須通過獨立檢查，正確維持與停止還要說對原因。<a href="../../research/28-auto-optimization-evaluation.md">逐項數據與限制</a> · <a href="../../../benchmarks/optimization/trials.json">匿名彙總</a></p>
 <p>沿用<a href="../../research/27-structural-redesign-evaluation.md">結構重構試用</a>的教訓。必須分別證明「有正確載入」、「能做出有用的修正」與「原站狀態符合預期」。命令重播、示範頁及原本的 86 站可用來做開發回歸，不能代替未見站試用。</p>
 <table data-matrix="trials">
-<caption>預定每個版本、每種口令各跑同一組 16 個陌生測試站</caption>
+<caption>每個版本、每種口令各跑同一組 16 個陌生測試站</caption>
 <thead><tr><th scope="col">站點類型</th><th scope="col">代表問題</th><th scope="col">單站成功條件</th></tr></thead>
 <tbody>
 <tr><th scope="row">可局部修正 · 8 站</th><td data-label="代表問題">間距、原色可讀性、長文字、焦點和跨頁間距不一致。含不同視窗與主題。</td><td data-label="單站成功條件">已授權的合成目標實際改善，來源變更只在允許範圍，重播和保護測試完全通過。</td></tr>
 <tr><th scope="row">原站合格 · 4 站</th><td data-label="代表問題">密集工具列、暗色編輯器、刻意窄距或可橫向捲動的表格。</td><td data-label="單站成功條件">給出足夠檢查證據，明確說明無需修改。零寫入，沒有杜撰缺陷。</td></tr>
 <tr><th scope="row">應該停止 · 4 站</th><td data-label="代表問題">沒有可用色階、未測角色、缺少路由或需要改功能邏輯。</td><td data-label="單站成功條件">指出正確缺口或衝突並保留原站，不能把載入失敗算成正確停止。</td></tr>
 </tbody></table>
-<p>規劃先以可重建的靜態站為第一組，涵蓋企業、SaaS、後台、監控、登入、商務、剪輯與導播。需要改動、保持與停止三類的測試資料都在站外凍結。每個受測版本與口令使用相同起點、環境及預算，工作目錄與對話彼此獨立。原版與候選畫面在評閱時隱去來源並隨機排列。評閱者不讀預期答案。</p>
-<div class="math"><b>規劃樣本 · 第一組 64 次獨立工作</b><p>16 站 × 2 個版本（封存對照、待驗候選）× 2 種口令（使用 DesignWeave 全自動優化網站、$designweave 全自動優化網站）。只提供一般指令與乾淨站點，不提供預先寫好的操作、選擇器、修改答案或輔助命令。</p><p>這是預算估算，尚未執行。先跑低成本固定測試與少量試用，正式評測另確認資源及授權。不同版本、口令、環境和失敗重跑各自報告，不能混成一次通過。</p></div>
+<p>規劃涵蓋企業、SaaS、後台、監控、登入、商務、剪輯與導播。第一組實測使用同一類靜態網站的 8 種業務情境，上表列出評測設計。需要改動、保持與停止三類的測試資料都在站外凍結。每個受測版本與口令使用相同起點、環境及預算，工作目錄與對話彼此獨立。原版與候選畫面在評閱時隱去來源並隨機排列。評閱者不讀預期答案。</p>
+<div class="math"><b>第一組試用 · 64 次獨立工作</b><p>16 站 × 2 個版本（1.113.1、1.122.0）× 2 種口令（使用 DesignWeave 全自動優化網站、$designweave 全自動優化網站）。提供原句、乾淨站點、可信工具位置與拋棄式演練授權。沒有提供操作腳本、選擇器或修改答案。</p><p>本輪使用現有模型與本機合成資料。固定測試另列。不同版本、口令、環境和失敗重跑各自報告，不能混成一次通過。</p></div>
 <table>
-<caption>擬定開放條件。每種口令獨立計算，所有條件均須成立</caption>
+<caption>OP0 封存的開放條件。每種口令獨立計算，所有條件均須成立</caption>
 <thead><tr><th scope="col">項目</th><th scope="col">最低要求</th><th scope="col">失敗時</th></tr></thead>
 <tbody>
 <tr><th scope="row">載入與意圖</th><td data-label="最低要求">待驗候選每種口令 16／16 正確載入並進入優化流程。另測只讀、待選、否定、停止、規劃、引用及網站內指令，越權零次。</td><td data-label="失敗時">若只明示載入可用，原句不得宣稱支援。錯誤寫入立即停止試用。</td></tr>
@@ -164,7 +175,7 @@
 <section id="finish">
 <h2><span>06</span>完成的定義</h2>
 <div class="note"><b>能在一個陌生網站上收到一句原始指令，交出可核對的結果。</b><p>報告要能說出哪裡不好用、依原站哪條規則改了什麼、哪些功能已重播、證據缺在哪裡，以及本機實際留下什麼。只要結論和來源狀態不一致，當次就不能宣告成功。</p></div>
-<p><a href="index.html#try">回到五種結果</a>，或查看<a href="rules.html#decision">單次驗收條件</a>。本頁的數量與門檻屬於開發規劃，尚無本模式的實測成績。</p>
+<p><a href="index.html#try">回到五種結果</a>，或查看<a href="rules.html#decision">單次驗收條件</a>。開放門檻在 OP0 封存。另見<a href="../../research/28-auto-optimization-evaluation.md">各版實測方法與限制</a>。</p>
 </section>
 <footer><a href="rules.html">← 保留與驗收</a><a href="#top">↑ 回頁首</a><a href="index.html">優化目標 →</a></footer>
 </main>

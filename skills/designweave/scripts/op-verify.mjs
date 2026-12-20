@@ -5,6 +5,7 @@ import {driver} from './qa-plan.mjs'
 import {serial} from './auto-plan.mjs'
 import {attempts,resultFor,session} from './qa-session.mjs'
 import {materialize,achieved} from './op-fix.mjs'
+import {focusComparisons} from './op-states.mjs'
 import {protectStyle} from './op-style.mjs'
 import {fence} from './auto-source.mjs'
 import {replayOperations,compareOperations} from './op-replay.mjs'
@@ -51,7 +52,7 @@ async function differences({a,b,regions}){
 export async function imageCheck(ctx,item){
   const browser=await driver(ctx.driverRoot).chromium.launch()
   try{
-    const page=await browser.newPage(),results=[]
+    const page=await browser.newPage(),results=[],focused=new Set(),captures={}
     const get=async(run,record)=>{
       const img=record.images.find(v=>v.kind==='full')
       ensure(img&&/^images\/[a-z0-9-]+\.png$/.test(img.file),'Missing full-page capture')
@@ -71,9 +72,15 @@ export async function imageCheck(ctx,item){
           if(n?.visible)regions.push(n.bounds)
         }
       }
+      if(before.focus&&!focused.has(before.point.id)){
+        focused.add(before.point.id)
+        results.push(...await focusComparisons(item,page,differences,regions,before,after))
+        for(const f of [before,after])for(const s of Object.values(f.focus||{}))captures['focus/'+s.sha+'.png']=s.image
+      }
       const diff=await page.evaluate(differences,{a:await get(ctx.baseQA,left),b:await get(item.run,right),regions})
       results.push({point:p.id,case:p.case,size:p.size,theme:p.theme,...diff})
     }
+    if(Object.keys(captures).length)await writeNew(ctx.work,captures)
     return {passed:results.length>0&&results.every(r=>r.outside===0&&r.protectedArea>0&&!r.missing)&&results.some(r=>r.inside>0),results}
   }finally{await browser.close()}
 }
@@ -120,7 +127,8 @@ export async function verifyCandidate(ctx,item){
   const behavior=compareOperations(ctx.operations,operations)
   const pixels=await imageCheck(ctx,item)
   const criteria=passCriteria({source,scope:ctx.advice.missing,stable:ctx.repeated,behavior,style,pixels,
-    goals:item.targets.length>0&&item.targets.every(t=>achieved(item.frames,t)),baseline:original.decision,decision:saved.decision})
+    goals:item.targets.length>0&&item.targets.every(t=>achieved(item.frames,t))&&
+      ctx.advice.items.filter(i=>i.action==='propose').every(i=>item.targets.some(t=>t.id===i.id)),baseline:original.decision,decision:saved.decision})
   const proof={...criteria,source:ctx.tree.id,changes,baseline:ctx.operations.hash,receipt:item.receipt,
     candidate:operations.hash,style,pixels,behavior,stable:ctx.repeated}
   await fence(ctx)

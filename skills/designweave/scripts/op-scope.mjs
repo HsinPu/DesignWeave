@@ -10,7 +10,7 @@ import {dispose,render,serve} from './auto-build.mjs'
 import {mapSite} from './sr-map.mjs'
 import {affected} from './redesign-inventory.mjs'
 import {optimizationAccess,routeOptimization} from './op-intent.mjs'
-import {inspectDocument} from './op-document.mjs'
+import {interactiveFrame} from './op-states.mjs'
 
 const widths=new Map([[320,800],[390,844],[768,1024],[1024,768],[1440,900]])
 export function environments(tree){
@@ -46,13 +46,16 @@ export function discoveryPlan(ctx){
   return plan
 }
 export async function collect(ctx,view=ctx.original,origin=ctx.service?.origin,phase='measure'){
+  const tokens=ctx.optimization?.tokens??[...new Set((ctx.rules?.notes||[]).flatMap(n=>n.text.match(/--[A-Za-z][\w-]*/g)||[]))].slice(0,32)
+  ctx.tokens=tokens
+  const focus=ctx.optimization?.focus??!!ctx.rules?.notes.some(r=>/outline|focus|焦點|外框/i.test(r.text))
   const plan=ctx.discovery,frames=[],browser=await driver(ctx.driverRoot).chromium.launch()
   try{
     for(const c of plan.check.cases)for(const size of plan.check.sizes)for(const theme of plan.themes){
       await ctx.access.check(phase)
       ensure(Date.now()<ctx.deadline,'Observation deadline reached')
       const point=pointFor(c,size,theme)
-      const {result,gaps,loaded}=await withPage({plan,point,assets:view.assets,origin,browser},({page})=>page.evaluate(inspectDocument))
+      const {result,gaps,loaded}=await withPage({plan,point,assets:view.assets,origin,browser},({page})=>interactiveFrame(page,focus,tokens))
       frames.push({...result,point,loaded,gaps:[...result.gaps,...gaps]})
     }
     return frames

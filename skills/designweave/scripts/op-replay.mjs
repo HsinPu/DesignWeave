@@ -7,12 +7,17 @@ function state(){
   const inventory=[...document.querySelectorAll('a,button,input,textarea,select,summary,[role],[aria-live],[data-id]')]
   const controls=inventory.map(e=>[e.localName,e.id,e.dataset.id,e.innerText?.trim(),e.value,e.checked,e.disabled,
     e.getAttribute('aria-pressed'),e.getAttribute('aria-expanded'),e.getAttribute('aria-selected'),e.checkVisibility()])
+  const appearance=inventory.map(e=>{
+    const s=getComputedStyle(e)
+    return [s.backgroundColor,s.backgroundImage,s.borderRadius,s.fontFamily,s.opacity,s.visibility,s.pointerEvents,
+      s.filter,s.transform,s.boxShadow,s.outlineStyle,s.outlineOffset,e.matches('button,a,input,select,[role=button]')?s.color:null]
+  })
   const store=s=>Object.keys(s).sort().map(k=>[k,s.getItem(k)])
   return {path:location.pathname+location.search+location.hash,text:document.body.innerText.replace(/\s+/g,' ').trim(),
-    controls,persistent:store(localStorage),session:store(sessionStorage),
+    controls,appearance,persistent:store(localStorage),session:store(sessionStorage),
     focus:inventory.indexOf(document.activeElement),scrollX:document.documentElement.scrollWidth>innerWidth+1}
 }
-const functional=a=>digest({...a,focus:null})
+const functional=a=>digest({...a,appearance:null,focus:null})
 const keyFor=c=>digest([c.key,c.name,c.role,c.record,c.type,c.disabled])
 async function activate(page,c,method){
   const el=page.locator(c.key)
@@ -60,23 +65,26 @@ async function exercise(ctx,env,c,method,policy){
     }
     const start=await page.evaluate(state)
     if(!c)return {start:digest(start)}
-    const changes=[]
+    const changes=[],covers=[]
     const perform=async item=>{
       await ctx.access.check('measure')
-      const old=await page.evaluate(state)
+      const old=await page.evaluate(state),prior=events.length
       await activate(page,item,method)
       await ready('body')
-      const next=await page.evaluate(state)
+      const next=await page.evaluate(state),sent=events.slice(prior)
       ensure(!next.scrollX||old.scrollX,'Overflow after interaction')
       const effect=functional(old)!==functional(next)
       if(item.href){
         const url=new URL(item.href)
         ensure(page.url()===url.href,'Wrong route after activation')
-      }else if(!item.disabled)ensure(effect||events.length>0,'No verifiable action result')
+      }else if(!item.disabled)ensure(effect||sent.length>0,'No verifiable action result')
+      ensure(new Set(sent.map(e=>digest(e))).size===sent.length,'Repeated event during one action')
+      if(item.disabled)ensure(!effect&&!sent.length,'Disabled control sent a result')
       if(item.record){
-        for(const [,detail] of events)if(detail&&Object.hasOwn(detail,'id'))
+        for(const [,detail] of sent)if(detail&&Object.hasOwn(detail,'id'))
           ensure(String(detail.id)===item.record,'Wrong record targeted')
       }
+      covers.push(item.key)
       changes.push({control:keyFor(item),state:digest(next),effect,events:digest(events)})
       return next
     }
@@ -88,7 +96,8 @@ async function exercise(ctx,env,c,method,policy){
       const cancel=opened.find(x=>/^(cancel|close|dismiss|back|undo|取消|關閉|返回|復原)$/i.test(x.name))
       if(cancel){
         const cancelled=await perform(cancel)
-        ensure(digest(cancelled.persistent)===digest(start.persistent),'Cancel changed persisted data')
+        ensure(digest([cancelled.persistent,cancelled.session])===digest([start.persistent,start.session]),'Cancel changed persisted data')
+        ensure(!await page.locator(cancel.key).isVisible(),'Cancel failed to close the interaction')
       }
       const remaining=opened.filter(x=>x!==cancel)
       ensure(!remaining.length,'New branch needs separate replay')
@@ -104,10 +113,10 @@ async function exercise(ctx,env,c,method,policy){
       changes.push({reload:digest(await page.evaluate(state))})
     }
     ensure(events.length<=100,'Event limit exceeded')
-    return {start:digest(start),changes,events:digest(events)}
+    return {start:digest(start),changes,covers,events:digest(events)}
   })
   ensure(!run.gaps.length,'Unverified operation: '+run.gaps.join(', '))
-  return {at:point.id,key:c?.key||'page',method,proof:digest(run.result)}
+  return {at:point.id,key:c?.key||'page',method,...run.result.covers?{covers:run.result.covers}:{},proof:digest(run.result)}
 }
 export function tasksFor(frames){
   const tasks=[]
@@ -146,6 +155,17 @@ export async function replayOperations(ctx,view,origin,frames,phase='measure'){
   }
   try{await Promise.all(Array.from({length:Math.min(4,jobs.length)},worker))}
   finally{await browser.close()}
+  // A hidden control must be exercised on another applicable view or exposed by a replay.
+  const routes=new Map(frames.map(f=>[f.point.id,f.point.route]))
+  for(const f of frames){
+    const seen=new Set(tests.filter(r=>r.proof&&routes.get(r.at)===f.point.route).flatMap(r=>r.covers||[]))
+    const untested=f.hiddenActions.filter(k=>!seen.has(k))
+    if(untested.length){
+      const record=tests.find(r=>r.at===f.point.id&&r.method==='open')
+      delete record.proof
+      record.missing='Unverified hidden controls: '+untested.slice(0,4).join(', ')
+    }
+  }
   const total=tests.length,verified=tests.filter(r=>r.proof).length
   return {hash:digest(tests),total,verified,tests}
 }

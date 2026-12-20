@@ -37,7 +37,8 @@ async function execute(ctx,result,intent,options,target){
     result.reason='audit'
     await baselineOperations(ctx)
     result.operations={total:ctx.operations.total,verified:ctx.operations.verified,stable:ctx.repeated.passed}
-    if(!ctx.repeated.passed)result.missing=[...result.missing,'incomplete-or-unstable-operations']
+    if(!ctx.repeated.passed)result.missing=[...new Set([...result.missing,'incomplete-or-unstable-operations',
+      ...ctx.repeated.missing.map(m=>m.reason)])]
     if(!intent.copy)return result
     const item=await repairCopies(ctx)
     result.rounds=ctx.rounds

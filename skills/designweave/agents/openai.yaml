@@ -1,4 +1,4 @@
 interface:
   display_name: "DesignWeave"
-  short_description: "全自動重構網站、比較三案、驗證操作與介面品質、規劃配色和網頁規格"
+  short_description: "保留風格優化網站、全自動重構、驗證操作與介面品質、規劃配色和網頁規格"
   default_prompt: "請用 $designweave 盤點這個網站的操作與設計，保留既有功能，比較三種改版方向，先給我預覽。"
