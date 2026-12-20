@@ -2,6 +2,10 @@
 
 版本依 SemVer 管理。以下日期使用臺北時間，僅記錄本機版本，未上傳套件服務。
 
+## 1.116.0 · 2026-12-20
+
+- OP3. Record existing styles, document their sources and detect drift across components and breakpoints. Inspection is read-only.
+
 ## 1.115.0 · 2026-12-20
 
 - OP2. Map affected routes, controls, roles and responsive states before changing an existing site. Inspection is read-only.

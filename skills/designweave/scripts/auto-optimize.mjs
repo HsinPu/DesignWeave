@@ -1,6 +1,7 @@
 import {pathToFileURL} from 'node:url'
 import {ensure,json} from './spec-model.mjs'
 import {resolve} from 'node:path'
+import {inspectStyle} from './op-style.mjs'
 import {inspectSite} from './op-scope.mjs'
 import {routeOptimization} from './op-intent.mjs'
 
@@ -22,6 +23,7 @@ export function parseOptions(rest){
   return options
 }
 export async function main(args){
+  if(args[0]==='style')return inspectStyle(parseOptions(args.slice(1)))
   if(args[0]==='map')return inspectSite(parseOptions(args.slice(1)))
   const [cmd,flag,request]=args
   ensure(cmd==='route'&&flag==='--request'&&args.length===3,'Expected route --request MESSAGE')

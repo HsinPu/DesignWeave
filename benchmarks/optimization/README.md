@@ -19,3 +19,9 @@
 唯讀盤點全站路由、共用樣式、實際控制項、角色缺口和斷點。尚未開放套用。
 
 `node --test tests/optimization-scope.test.mjs tests/optimization-intent.test.mjs` 通過 4 項。含共用樣式雙頁 16 個測點、缺少角色、開放 Shadow DOM 及未確認測試資料的情境。
+
+## OP3 · 1.116.0
+
+從原站設計規範或同類元件建立風格基準，查驗跨頁樣式及位置變化。僅供檢視。
+
+`node --test tests/optimization-style.test.mjs` 通過 2 項，含兩次未改版觀察、實際改距、品牌色和字型退步、矛盾規範與無設計文件的金額對齊。

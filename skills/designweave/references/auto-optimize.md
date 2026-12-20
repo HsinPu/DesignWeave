@@ -11,3 +11,5 @@
 在可信的本機專案使用 Node.js 22 以上。HOST 是站外已備妥 Playwright、Chromium、parse5 8.0.1 與 TypeScript 6.0.3 的可信工具目錄。編譯站另以 --toolchain 指向站外已有的 esbuild、React 和 React DOM。不要自行安裝或執行陌生專案的外掛。只在確認本機合成資料和隔離服務後才加 --synthetic。不要將帳密、驗證值或正式交易帶入。
 
 執行 `node SKILL/scripts/auto-optimize.mjs map --request "完整原句" --root SITE --driver HOST --synthetic` 可核對來源、相依頁、動態控制項、主題、斷點和未確認角色。沒有合成資料確認時只讀取來源。工作目錄須站外且全新，省略 --work 時會建立暫存目錄。盤點完成還要重播，不能只憑標題宣稱保留功能。
+
+用 `style` 代替 `map` 可重播未改網站，將原站設計依據與受影響的樣式寫到站外 `baseline/style.json`。出現歧見只列建議。不同寬度下的同一元件不可重複計入獨立先例。
