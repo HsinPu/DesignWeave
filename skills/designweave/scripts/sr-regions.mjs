@@ -118,7 +118,8 @@ function pairRegions(doc,main,tree,samples){
   const file=tree.graph.files.find(f=>f.file===doc.file)
   const anchor=file.facts.find(x=>x.at===main.start&&x.kind==='element')
   ensure(anchor,'Missing source witness')
-  return {file:doc.file,owner:main.owner,kind:main.kind,hash:doc.hash,anchor:anchor.id,
+  const spacing=unique(samples.map(s=>s.data.boundary.endSpace))
+  return {file:doc.file,owner:main.owner,kind:main.kind,hash:doc.hash,anchor:anchor.id,endSpace:spacing.length===1?spacing[0]:0,
     main:{start:main.start,end:main.end,openEnd:main.openEnd,closeStart:main.closeStart,hash:main.hash},
     locale:translations===lang.zh?'zh':'en',paths:unique(samples.map(s=>s.point.path)),samples:samples.map(s=>s.id),
     baseline,impact:impactSet,originalNav:desktop.data.landmarks.filter(x=>/^(?:navigation|nav)$/.test(x.tag)).length,

@@ -94,7 +94,7 @@ async function execute(page,row,timeout,frame=page){
   }
   await step(frame,row,timeout)
 }
-export async function replayTask(browser,view,t,point={},counter=false){
+export async function replayTask(browser,view,t,point={},counter=false,witness){
   const path=t.path,timeout=point.timeout??2200
   const recipe={...point,path,timeout,mocks:(counter?t.counter.mocks:undefined)??t.mocks??[]}
   const out=await isolate(browser,view,recipe,async(page,env)=>{
@@ -106,6 +106,7 @@ export async function replayTask(browser,view,t,point={},counter=false){
         const locator=page.locator(cmd[1])
         if(await locator.count()===1)used.push(await locator.evaluate(e=>e.id||e.getAttribute('data-id')||e.outerHTML.slice(0,120)))
       }
+      const started=performance.now()
       try{await execute(page,cmd,counter?Math.min(timeout,450):timeout)}
       catch(err){
         if(counter&&i===t.counter.failsAt&&/^Outcome did not match: /.test(err.message)){
@@ -114,10 +115,14 @@ export async function replayTask(browser,view,t,point={},counter=false){
         }
         throw Error('Task '+t.id+' failed at '+i+' ('+cmd[0]+')')
       }
-      if(operations.has(cmd[0]))await settle(page)
+      if(operations.has(cmd[0])){
+        await settle(page)
+        point.timing?.('interaction',performance.now()-started)
+      }
       const obs=await observePage(page)
       ensure(!obs.gaps.length,'Unverified task state')
       trace.push({i,op:cmd[0],at:obs.path,proof:obs.proof,requests:env.calls.length})
+      if(!counter&&witness&&t.proof.includes(i))await witness(page,obs,i,trace)
     }
     ensure(!counter||rejected,'Counterexample was accepted')
     return {before:before.proof,trace,rejected,used:used.map(sha),end:(await observePage(page)).proof}
@@ -125,8 +130,8 @@ export async function replayTask(browser,view,t,point={},counter=false){
   ensure(!out.gaps.length,'Task has gaps: '+out.gaps.join(','))
   return {...out.result,calls:out.calls,loaded:out.loaded}
 }
-export async function proveTask(browser,view,t,point={}){
-  const positive=await replayTask(browser,view,t,point)
+export async function proveTask(browser,view,t,point={},witness){
+  const positive=await replayTask(browser,view,t,point,false,witness)
   const negative=t.counter?await replayTask(browser,view,t,point,true):null
   const signature=({before,trace,rejected,end,calls})=>({before,trace,rejected,end,calls})
   return {id:t.id,role:t.role,branch:t.branch,route:t.path,status:'confirmed',positive,negative,
@@ -152,7 +157,7 @@ export function automaticControls(obs,available){
     return {key,c,reason}
   })
 }
-export async function automaticProbe(browser,view,point,target,access,discover){
+export async function automaticProbe(browser,view,point,target,access,discover,witness){
   await access?.check('measure')
   const out=await isolate(browser,view,point,async page=>{
     for(const prior of target.history||[]){
@@ -169,8 +174,10 @@ export async function automaticProbe(browser,view,point,target,access,discover){
     ensure(current.length===1,'Lost or duplicated control')
     const locator=frame.locator(current[0].selector)
     ensure(await locator.count()===1,'Need a stable control')
+    const started=performance.now()
     await locator.click()
     await settle(page)
+    point.timing?.('interaction',performance.now()-started)
     const end=await observePage(page)
     ensure(!end.gaps.length,'Unverified destination')
     if(current[0].href){
@@ -184,8 +191,9 @@ export async function automaticProbe(browser,view,point,target,access,discover){
     }
     ensure(start.proof!==end.proof,'No observable outcome')
     await discover?.(start,end)
+    if(witness)await witness(page,end)
     return {before:start.proof,after:end.proof,route:end.path,labels:end.titles.slice(0,4),changed:end.proof!==start.proof}
   })
   ensure(!out.gaps.length,'Unverified action: '+out.gaps.join(','))
-  return {id:target.key,frame:target.c.frame,history:target.history||[],...out.result,calls:out.calls}
+  return {id:target.key,frame:target.c.frame,history:target.history||[],...out.result,calls:out.calls,loaded:out.loaded}
 }

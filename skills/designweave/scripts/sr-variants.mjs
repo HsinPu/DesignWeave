@@ -49,10 +49,31 @@ export async function exerciseNavigation(page,variant,target){
     ensure(await page.evaluate(({to,up})=>up?document.activeElement?.getAttribute('data-dw-sr-jump')===to:
       document.activeElement?.id===to,{to,up}),'Broken task handoff')
   }
+  let resume=null
+  if(variant.pattern!=='outline'){
+    const primary=root.locator('[data-dw-sr-panel="'+variant.focus+'"]')
+    const next=primary.locator('[data-dw-sr-tools] a').last()
+    const back=root.locator('[data-dw-sr-panel="'+variant.follow+'"] [data-dw-sr-resume]')
+    const options=primary.locator('button[id]:enabled,input[id]:enabled,select[id]:enabled')
+    const fields=(await root.getAttribute('data-dw-sr-fields')).split(' ').filter(Boolean)
+    const usable=await options.evaluateAll((items,names)=>items.filter(e=>e.getClientRects().length&&
+      names.every(k=>e.closest('['+k+']')?.getAttribute(k))).map(e=>e.id),fields)
+    if(usable.length){
+      resume=usable.at(-1)
+      ensure(await page.evaluate(id=>{
+        const el=document.getElementById(id)
+        el?.focus()
+        return !!el&&el===document.activeElement
+      },resume),'Cannot focus original task')
+      await next.click({timeout:1400})
+      await back.click({timeout:1400})
+      ensure(await page.evaluate(id=>document.activeElement.id===id,resume),'Did not return to the original control')
+    }
+  }
   await settle(page)
   const end=await observePage(page)
   ensure(end.proof===source.proof&&end.path===source.path,'Navigation changed a protected outcome')
-  return {tabs,visited,return:true,proof:end.proof,order:ids}
+  return {tabs,visited,resume,return:true,proof:end.proof,order:ids}
 }
 export async function smoke(ctx,candidate){
   const checks=[]

@@ -79,9 +79,11 @@ export async function isolate(browser,view,point,act){
     page.on('requestfailed',req=>{if(!seen.has(req))gaps.add('missing-'+req.resourceType())})
     page.on('console',msg=>{if(/content security policy|violates the following/i.test(msg.text()))gaps.add('content-policy')})
     await page.clock.setFixedTime(new Date('2025-05-14T10:00:00.000Z'))
+    const opening=performance.now()
     const response=await page.goto(routeURL(path),{waitUntil:'load'})
     ensure(response?.ok(),'Entry not loaded')
     await settle(page)
+    point.timing?.('load',performance.now()-opening)
     const result=await act(page,{gaps,loaded,calls})
     await settle(page)
     if(calls.length!==mocks.length)gaps.add('incomplete-requests')
@@ -158,7 +160,10 @@ function readSurface(){
       list:e.matches('table,ol,ul,[role=list]')||!!e.querySelector('table,ol,ul,[role=list]'),
       refs:[...e.querySelectorAll('[aria-controls]'),e].map(c=>c.getAttribute('aria-controls')).filter(Boolean)}
   })
-  const boundary={count:document.querySelectorAll('main,[role=main]').length,tag:main.localName,
+  const after=main.nextElementSibling
+  const lastGap=after&&visible(after)&&s.display==='block'&&s.marginBottom==='0px'&&getComputedStyle(after).marginTop==='0px'?
+    after.getBoundingClientRect().top-main.getBoundingClientRect().bottom:0
+  const boundary={endSpace:lastGap>0&&lastGap<=96?lastGap:0,count:document.querySelectorAll('main,[role=main]').length,tag:main.localName,
     id:main.id||null,visible:visible(main),zones,links:rows.filter(c=>c.href?.startsWith('#')).map(c=>c.href)}
   return {boundary,titles:titles.slice(0,90),controls:rows.slice(0,120),texts:texts.slice(0,2000),markers,landmarks,states,gaps:[...new Set(gaps)],panels,
     style:{font:s.fontFamily.slice(0,90),size:s.fontSize,color:s.color,background:s.backgroundColor,box:rect(main)},

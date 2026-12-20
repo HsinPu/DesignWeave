@@ -2,6 +2,10 @@
 
 版本依 SemVer 管理。以下日期使用臺北時間，僅記錄本機版本，未上傳套件服務。
 
+## 1.111.0 · 2026-12-20
+
+- SR7. Verify two baselines and three isolated designs at six widths. Preserve original task results, activity outside the main region and QA rules. The local report separates measured improvements from outstanding reviews.
+
 ## 1.110.0 · 2026-12-20
 
 - SR6. Draft three isolated static, JSX or TSX workspaces. Reparse each original subtree, type-check TSX using host libraries and test navigation without executing project commands.
