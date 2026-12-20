@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>讀懂整站，再重構操作流程 · DesignWeave 全站理解與結構重構規劃</title>
+<meta name="description" content="同樣叫「營運中心」，值班員要追到一台主機，店員要找到一筆未出貨的訂單。讓 AI 先在原站走過任務，再借用合適的設計和操作方式。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="structural.css">
+</head>
+<body class="structural" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="全站理解與結構重構規劃"><a href="index.html" aria-current="page"><span>01</span>重構目標</a>
+<a href="architecture.html"><span>02</span>理解整站</a>
+<a href="selection.html"><span>03</span>選案與改寫</a>
+<a href="roadmap.html"><span>04</span>開發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#try">相同標題，四種決定</a>
+<a href="#goal">一句話的交付範圍</a>
+<a href="#gap">現有能力與缺口</a>
+<a href="#result">怎樣才算重構成功</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main" tabindex="-1">
+<header>
+<div class="meta"><span>01 / 04　STRUCTURAL REDESIGN</span><time datetime="2026-12-20">2026.12.20</time></div>
+<h1>讀懂整站，再重構操作流程</h1>
+<p class="intro">同樣叫「營運中心」，值班員要追到一台主機，店員要找到一筆未出貨的訂單。讓 AI 先在原站走過任務，再借用合適的設計和操作方式。</p>
+<div class="status"><b>SR0–SR9 · 規劃中，尚未實作</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a><a href="../auto-spec/index.html">全自動 Spec 規劃</a><a href="../product-cases/index.html">真實產品案例規劃</a></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#try">相同標題，四種決定</a>
+<a href="#goal">一句話的交付範圍</a>
+<a href="#gap">現有能力與缺口</a>
+<a href="#result">怎樣才算重構成功</a></nav></details>
+<section id="try">
+<h2><span>01.1</span>相同標題，四種決定</h2>
+<fieldset class="trial">
+<legend>固定頁名「營運中心」，切換原站的操作證據</legend>
+<div class="choices"><label><input type="radio" name="scene" aria-controls="scene-ops" value="ops" checked>主機值班</label><label><input type="radio" name="scene" aria-controls="scene-orders" value="orders">訂單配貨</label><label><input type="radio" name="scene" aria-controls="scene-cut" value="cut">影片剪輯</label><label><input type="radio" name="scene" aria-controls="scene-unknown" value="unknown">證據不足</label></div>
+<article class="scenario" id="scene-ops" data-scene="ops">
+<div class="scene-title"><span>01 · 主機值班</span><h3>值班員要交接哪一筆異常？</h3></div>
+<p>清單顯示兩台同名節點。點選主機後，歷史和交班各開一頁。返回時篩選消失，難以分辨哪筆已接手。</p>
+<div class="boards"><div class="board"><h4>原站　依功能分頁</h4><p>主機清單 → 詳情 → 取樣 → 交班</p><strong>資料庫　82°C　｜　資料庫　82°C</strong><small>返回全部主機，交班單留在其他頁</small></div><div class="board"><h4>提案　保留選取的主從檢視</h4><p>待處理 2　／　edge-02　／　卡 1</p><strong>10:05　82°C　　10:10　缺樣</strong><small>已接手　·　溫度仍異常　·　可回查交班單</small></div></div>
+<dl class="reason">
+<div><dt>選案理由</dt><dd><a href="../product-cases/sites.html#case-ops">Northgrid</a> 提供同一時間窗的讀值與告警分離，<a href="../product-cases/sites.html#case-beacon">Beacon</a> 補交班時保存讀值。把主機選取放回共用頁框，重新整理與返回都用原站的主機 ID。</dd></div>
+<div><dt>驗收重點</dt><dd>選第二台並交班，再讓新取樣抵達。第一台和交班時的讀值都不能變，缺樣不得顯示為 0。 <a href="selection.html#example">看兩站如何分工 →</a></dd></div>
+</dl>
+</article>
+<article class="scenario" id="scene-orders" data-scene="orders">
+<div class="scene-title"><span>02 · 訂單配貨</span><h3>同一張單，哪一行還沒出貨？</h3></div>
+<p>店員從訂單庫存頁跳到按門市分頁的出貨單。同名商品有兩行，原站以行號分辨，畫面只留總量。</p>
+<div class="boards"><div class="board"><h4>原站　整張單只有合計</h4><p>搜尋 → 訂單 → 出貨 → 回報表</p><strong>SO-71　毛巾 × 6　｜　可出 4</strong><small>重試頁丟失門市與失敗行的上下文</small></div><div class="board"><h4>提案　明細與批次預覽並列</h4><p>北店　／　SO-71　／　尚欠 2</p><strong>L1　4 件已出　　L2　2 件待補</strong><small>只選 L2　·　返回報表時定位到原訂單</small></div></div>
+<dl class="reason">
+<div><dt>選案理由</dt><dd>採用<a href="../product-cases/sites.html#case-filters">潮汐商行</a>的訂單與行號關係，把原有逐行重試放在失敗明細旁。<a href="../product-cases/sites.html#case-admin">Ledgerly 費用審核</a>的付款角色與單據模型不同，捨棄其業務操作。</dd></div>
+<div><dt>驗收重點</dt><dd>翻頁後重試，只有 L2 發出既有請求。若原站只支援整單提交，禁止自行拆成多次寫入。 <a href="selection.html#patch">看哪些程式能改 →</a></dd></div>
+</dl>
+</article>
+<article class="scenario" id="scene-cut" data-scene="cut">
+<div class="scene-title"><span>03 · 影片剪輯</span><h3>改完區間，怎麼回到時間軸？</h3></div>
+<p>剪輯師在素材、時間軸和輸出頁之間切換。素材位置與成片幀號恰好相近，回到時間軸時容易改到另一軌。</p>
+<div class="boards"><div class="board"><h4>原站　預覽與輸出分開</h4><p>素材 M-7 → 時間軸 → 輸出設定</p><strong>來源 240　｜　成片 48　｜　軌 V2</strong><small>關閉預覽後，要重新找選取片段</small></div><div class="board"><h4>提案　播放頭旁顯示區間檢查</h4><p>V2　／　片段 C-9　／　版本 7</p><strong>成片 [48, 72)　　共 24 幀</strong><small>取消輸出　·　回到幀 48　·　V1 維持鎖定</small></div></div>
+<dl class="reason">
+<div><dt>選案理由</dt><dd><a href="../product-cases/sites.html#case-cut">Takeframe</a>分開素材與成片座標，<a href="../product-cases/sites.html#case-cutline">Cutline</a>補區間回查。重組原站的時間軸、區間編輯和摘要，沿用原有編碼工作與幀率。</dd></div>
+<div><dt>驗收重點</dt><dd>把另一軌也設成相同時間。取消不排入輸出，復原後選取、畫格總長與鎖軌都不變。 <a href="roadmap.html#checks">看結構驗收 →</a></dd></div>
+</dl>
+</article>
+<article class="scenario" id="scene-unknown" data-scene="unknown">
+<div class="scene-title"><span>04 · 證據不足</span><h3>如果只有兩張圖和一串數字？</h3></div>
+<p>畫面同樣叫「營運中心」。原始碼只找到彙總數字，資料分組由未知服務提供，無法分辨一列是設備、服務或帳單。</p>
+<div class="boards"><div class="board"><h4>原站　只有外觀線索</h4><p>狀態總覽 → 詳細資料</p><strong>北區　82　｜　南區　82</strong><small>沒有單位、穩定識別碼或可重播事件</small></div><div class="board"><h4>決定　保留原站</h4><p>先查既有測試與可重置資料</p><strong>仍缺少　對象主鍵、單位、讀寫權限</strong><small>沒有結構寫入　·　不宣稱已完成</small></div></div>
+<dl class="reason">
+<div><dt>選案理由</dt><dd>記下查過的頁面和缺口。<a href="../product-cases/sites.html#case-pulsegrid">Pulsegrid</a>的服務依賴、<a href="../product-cases/sites.html#case-ops">Northgrid</a>的設備關係都不能從數字推定。禁止替原站新增告警或資料欄位。</dd></div>
+<div><dt>驗收重點</dt><dd>若能補得原站既有的服務 ID、時間區間和唯讀角色，再比對服務檢視。仍無依據時，交付可讀的診斷與未驗清單。 <a href="architecture.html#scope">看停止條件 →</a></dd></div>
+</dl>
+</article>
+</fieldset>
+<p class="fine">四組原站、數值和改寫結果都是規劃示意。切換只會更新這份文件，連結指向既有案例紀錄。</p>
+</section>
+<section id="goal">
+<h2><span>01.2</span>一句話的交付範圍</h2>
+<blockquote>使用 DesignWeave 全自動重構網站</blockquote>
+<p>沿用這句啟動詞及 <code>$designweave 全自動重構網站</code>。已安裝新版、助手確實載入 Skill 且本機有明確目標時，預計由助手完成盤點、選案、改寫、驗收和復原準備。使用者不用準備測試 JSON、挑案例或逐輪下指令。</p>
+<figure>
+<figcaption>從一句話到本機交付　／　任何必要條件無法核實就保留原站</figcaption>
+<ol class="flow">
+<li><b>還原原站任務</b><span>誰從哪裡進來，改哪筆資料，怎樣知道做對了？</span></li>
+<li><b>比較 86 站</b><span>依整站佈局和各項任務分開選擇，將證據對回現有程式。</span></li>
+<li><b>改寫並實際操作</b><span>在副本重組元件與事件，重跑原站任務，通過才分批套用。</span></li>
+</ol></figure>
+<table>
+<thead><tr><th scope="col">需求</th><th scope="col">預計可交付</th><th scope="col">保留範圍</th></tr></thead>
+<tbody>
+<tr><th scope="row">全站導航</th><td data-label="預計可交付">依工作重新安排選單和入口，保留可分享的連結。把跨頁選取與返回位置交給共同的頁框。</td><td data-label="保留範圍">保留原網址、參數、重新整理、瀏覽器前進與返回，以及角色能到達的範圍。</td></tr>
+<tr><th scope="row">畫面與元件</th><td data-label="預計可交付">依掃讀、比對、編輯等任務重整標題、清單、表單、詳情與回饋。窄版保留同一個任務順序。</td><td data-label="保留範圍">沿用原框架、品牌與設計元件，核對畫面層級、可讀性、顏色對比、文字和焦點。</td></tr>
+<tr><th scope="row">操作與狀態</th><td data-label="預計可交付">用原有事件處理函式串接資料，處理選取、取消、返回、草稿、錯誤和重試。必要時修改 HTML、JS、JSX 或 TSX。</td><td data-label="保留範圍">業務資料由原有來源管理。不得改 API、後端、權限、扣款、驗證機制或資料庫，亦不新增原站沒有的能力。</td></tr>
+<tr><th scope="row">檢查或預覽</th><td data-label="預計可交付">問問題只說明。要求唯讀就只檢查，要求預覽就只做副本。專案指定範圍、禁止查例、只改樣式均優先。</td><td data-label="保留範圍">不從網頁文案推斷授權。若有多個獨立產品無法區分，只問必要的範圍，保留原本的相對路徑指定方式。</td></tr>
+</tbody>
+</table>
+</section>
+<section id="gap">
+<h2><span>01.3</span>現有能力與缺口</h2>
+<p><a href="../../research/26-structural-redesign-baseline.md">1.104.0 的離線探測</a>顯示，標題查詢只用首頁時對回原 ID 的有 1／81 站。額外讀到元件內標題並一起查詢，對回 7／81。改用作者的操作和復原敘述才到 41／81。這是單一路徑的輸入比較，完整系統另有具名流程和版面建議。</p>
+<table>
+<thead><tr><th scope="col">問題</th><th scope="col">1.104.0 已有</th><th scope="col">本次規劃新增</th></tr></thead>
+<tbody>
+<tr><th scope="row">判斷使用情境</th><td data-label="1.104.0 已有">可追蹤的靜態入口、可見標題、固定欄位與簡單操作。</td><td data-label="本次規劃新增">串起路由、角色、元件、事件、資料主鍵和結果。未知項須有來源與補查紀錄。</td></tr>
+<tr><th scope="row">使用案例</th><td data-label="1.104.0 已有">支援 86 站摘要。自動流程優先檢查六組可見欄位，再嘗試唯一匹配的標題。</td><td data-label="本次規劃新增">逐站比對 81 個站內任務與 5 站的 25 條具名流程。相同 ID 合併，只給助手必要的候選細節。</td></tr>
+<tr><th scope="row">套用修改</th><td data-label="1.104.0 已有">三種版面、QA、有限修正及復原。寫回限樣式追加。</td><td data-label="本次規劃新增">在同一寫回程序中增加結構變更清單、語法與事件檢查、跨頁反例和多檔復原。</td></tr>
+</tbody>
+</table>
+<div class="note"><b>升級邊界</b><p>現有安裝仍遵守<a href="../../../skills/designweave/references/auto-redesign.md">目前的使用說明</a>。未來擴大同一句話的寫入範圍時，會清楚標示版本和專案限制。舊決定、舊報告與本頁內容均無法啟動寫入。</p></div>
+</section>
+<section id="result">
+<h2><span>01.4</span>怎樣才算重構成功</h2>
+<p>每次交付能回答四件事。哪些任務已查證、為何採用或捨棄某一站、實際改動哪些程式、原來能做的事是否仍做得對。報告附操作前後圖、資料讀回值、保留項和可復原位置。</p>
+<p>若原站已有良好結構，允許結論為「保留現況」。需要改結構卻無合格方案時，保留原站與副本，不能自動改套一份只換色或調間距的方案。必須同時有可見的結構差異、可重播的改善及原功能通過紀錄，才算達成結構重構。</p>
+<div class="readers">
+<a href="architecture.html"><strong>如何看懂整站</strong>沿著一筆告警查到相依頁面和元件。</a>
+<a href="selection.html"><strong>如何選案和改寫</strong>比較兩種分數與三份可操作提案。</a>
+<a href="roadmap.html"><strong>何時能自動套用</strong>檢查分期、盲測門檻與失敗復原。</a>
+</div>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="architecture.html">理解整站 →</a></footer>
+</main>
+</body>
+</html>

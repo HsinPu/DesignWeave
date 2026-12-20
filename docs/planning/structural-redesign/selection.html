@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>從 86 站選出能用的做法 · DesignWeave 全站理解與結構重構規劃</title>
+<meta name="description" content="同一個網站可以借用一站的資訊層次，再借用另一站的例外處理。每項選擇都要能對回目標的資料、元件和測試，最後以原站任務裁決。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="structural.css">
+</head>
+<body class="structural" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="全站理解與結構重構規劃"><a href="index.html"><span>01</span>重構目標</a>
+<a href="architecture.html"><span>02</span>理解整站</a>
+<a href="selection.html" aria-current="page"><span>03</span>選案與改寫</a>
+<a href="roadmap.html"><span>04</span>開發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#catalog">每站有哪些可比較資料</a>
+<a href="#score">分開比較設計與操作</a>
+<a href="#example">監控與交班的選案試算</a>
+<a href="#transfer">把案例對到目標程式</a>
+<a href="#patch">可修改的結構與邊界</a>
+<a href="#compare">三案如何勝出</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main" tabindex="-1">
+<header>
+<div class="meta"><span>03 / 04　STRUCTURAL REDESIGN</span><time datetime="2026-12-20">2026.12.20</time></div>
+<h1>從 86 站選出能用的做法</h1>
+<p class="intro">同一個網站可以借用一站的資訊層次，再借用另一站的例外處理。每項選擇都要能對回目標的資料、元件和測試，最後以原站任務裁決。</p>
+<div class="status"><b>SR0–SR9 · 規劃中，尚未實作</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a><a href="../auto-spec/index.html">全自動 Spec 規劃</a><a href="../product-cases/index.html">真實產品案例規劃</a></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#catalog">每站有哪些可比較資料</a>
+<a href="#score">分開比較設計與操作</a>
+<a href="#example">監控與交班的選案試算</a>
+<a href="#transfer">把案例對到目標程式</a>
+<a href="#patch">可修改的結構與邊界</a>
+<a href="#compare">三案如何勝出</a></nav></details>
+<section id="catalog">
+<h2><span>03.1</span>每站有哪些可比較資料</h2>
+<p>先由本機程式用相同條件比較全部 <strong>86 個站點</strong>，再請助手深入閱讀合適的幾個案例。每個站點只有一個 ID。保存完整的候選清單及排除原因，讓人能查到為何某站沒有被採用。</p>
+<table>
+<thead><tr><th scope="col">資料來源</th><th scope="col">保留什麼</th><th scope="col">補齊什麼</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="../../../skills/designweave/assets/product-cases.json">86 筆站點摘要</a></th><td data-label="保留什麼">穩定 ID、版號、任務、資料主鍵、角色、要保護的結果和不適用條件。</td><td data-label="補齊什麼">每條關係加上可追溯的來源、場景、變更範圍、例外、依賴及可觀察的驗收條件。</td></tr>
+<tr><th scope="row"><a href="../../../skills/designweave/assets/cases.json">81 站版面</a>與<a href="../../../library/extended/workflows.json">站內任務</a></th><td data-label="保留什麼">既有版面版本、裝置、風格、操作、復原和結果。</td><td data-label="補齊什麼">分開記載整站導航、清單與明細的關係、操作回饋、資料密度、窄版如何重排及返回位置。不能只留深色、極簡等標籤。</td></tr>
+<tr><th scope="row"><a href="../../../skills/designweave/assets/flagship-index.json">五個多任務產品</a></th><td data-label="保留什麼">25 條具名流程各有欄位、角色、狀態、相依、排除條件及操作反例。</td><td data-label="補齊什麼">將每條流程納入同一種比較。每個任務按該站最佳相容流程計分，不能靠擁有五條流程累加優勢。</td></tr>
+<tr><th scope="row">視覺與行為依據</th><td data-label="保留什麼">已核准的原作、預覽、流程及各自的版本。</td><td data-label="補齊什麼">按相同狀態記錄主操作位置、字級、欄數、層級與焦點。圖像存在時才作視覺對照，未讀圖就明示只採結構摘要。</td></tr>
+</tbody>
+</table>
+<p>由現有 <a href="../../../tools/product_index.py">product_index.py</a> 產出受版本約束的特徵資料。核對 <a href="../product-cases/sites.html">86 個站點</a>、81 個站內任務和 25 條具名流程，缺項、重複、撤回或來源變動都要失效。安裝包只帶必要文字和規則。畫面對照用經核對的本機資料，沒有圖檔時不可假稱已看過，也不自行下載。</p>
+<p>逐站比較留在本機。沿用<a href="../../../skills/designweave/references/cases.md">案例查詢限制</a>，同一決策交給助手詳讀的候選至多五站，查詢和文字結果合計 12 KiB。原有單次查詢限制仍有效。長任務由本機分組計算，超出閱讀量就標出未讀部分，不重開會話清空額度。</p>
+<h3>一個網站同時有官網、登入和後台</h3>
+<p>例如一個已有「光學產品選型 → 登入 → 查詢索樣進度」的企業站。先鎖定全站品牌、導覽與行動版行為，再沿同一個型號驗證各段交接。這裡列的是待比對的做法，結果需以目標專案決定。</p>
+<table>
+<thead><tr><th scope="col">工作區</th><th scope="col">可參考的案例</th><th scope="col">整站一致性</th></tr></thead>
+<tbody>
+<tr><th scope="row">公開產品頁</th><td data-label="可參考的案例"><a href="../product-cases/sites.html#case-lenslab">Lenslab</a> 以相同物距和單位比較型號。沿用原站品牌、圖像與物件選擇順序。</td><td data-label="整站一致性">標題層級、原網址、搜尋摘要、語系切換、產品文案與索樣入口保留。不能引用案例的規格或型號。</td></tr>
+<tr><th scope="row">企業登入</th><td data-label="可參考的案例"><a href="../product-cases/sites.html#case-portal">Portico</a> 的組織確認只適用於原站確實有租戶與邀請關係時。</td><td data-label="整站一致性">沿用原登入提供者。按原規則保留目的地及型號，換組織清掉無權檢視的上下文，不可傳遞憑據。</td></tr>
+<tr><th scope="row">申請進度</th><td data-label="可參考的案例">先辨別是樣品申請、訂單或跨倉調撥。<a href="../product-cases/sites.html#case-filters">潮汐商行</a>需要訂單行，<a href="../product-cases/sites.html#case-stockroom">Stockroom</a>需要調撥批號。</td><td data-label="整站一致性">若只有申請 ID，兩站的出貨操作都捨棄，依原站做進度與返回。換一筆同名型號後回查，不能顯示上一張申請。</td></tr>
+</tbody>
+</table>
+<p>跨區共用一組色彩與元件規則，依任務調整密度。若專案容許換色，可比較<a href="../colors/index.html">現有配色系統</a>的 120 套配色，先保留品牌與狀態語意，再測主要畫面和例外狀態。不能把不同站的配色、導覽和術語各自貼進同一個產品。</p>
+</section>
+<section id="score">
+<h2><span>03.2</span>分開比較設計與操作</h2>
+<p><strong>先排除不相容項。</strong> 逐條核對使用目的、允許參考的範圍、版本、角色、裝置、資料粒度、必要欄位、禁止動作及現行設計規範。權限不合、無法綁定實體或要求新增外部操作的流程不得採用。若只借用視覺排列，需另證明它不依賴被排除的功能。</p>
+<table>
+<caption>兩軸各 100 分。權重與門檻為首輪設計值，需在開發集校準後凍結。</caption>
+<thead><tr><th scope="col">分數項目</th><th scope="col">設計適配 D</th><th scope="col">操作適配 O</th></tr></thead>
+<tbody>
+<tr><th scope="row">30 分</th><td data-label="設計適配 D">整站導覽、頁框和工作區安排，是否貼近主要目標？</td><td data-label="操作適配 O">使用者要做的事、角色與完成結果是否一致？</td></tr>
+<tr><th scope="row">25 分</th><td data-label="設計適配 D">資訊密度、閱讀順序及主次操作是否合適？</td><td data-label="操作適配 O">實體、識別碼、資料粒度和單位能否逐一對應？</td></tr>
+<tr><th scope="row">20 分</th><td data-label="設計適配 D">桌機與手機能否保留同一條工作路徑？</td><td data-label="操作適配 O">狀態轉換、事件先後及取消語意能否對回原站？</td></tr>
+<tr><th scope="row">15 分</th><td data-label="設計適配 D">能否沿用原品牌、字體、配色、元件語言？</td><td data-label="操作適配 O">缺值、部分成功、逾時、重試與回查方式是否相容？</td></tr>
+<tr><th scope="row">10 分</th><td data-label="設計適配 D">鍵盤、焦點、標籤及非色彩提示是否可採用？</td><td data-label="操作適配 O">未選資料、原權限與反例是否可驗證？</td></tr>
+</tbody>
+</table>
+<p>每項有直接證據給 1，能指出必要轉換且不改原契約給 0.5，明確不符給 0。未知項的保守下限算 0、上限算 1，不重新調整分母。每一項須列出原站證據 ID、案例依據和理由，程式重算加權和。硬性排除優先於分數。</p>
+<p>設計分數依主要頁型計算，操作分數依任務計算。合併原站重複的路由範本，先對各必要頁型等權平均，再核對每種必要頁型是否達標。跨任務的主案優先涵蓋最多必要任務，再比較必要任務的最低分及平均分。分別保留設計與操作排序，不能用平均外觀分數填補缺失的操作。</p>
+<div class="note"><b>低信心時先找能改變決定的證據</b><p>每軸候選下限暫定至少 70 分，且領先其他可行候選上限至少 8 分。先比較同一用途，只有一個合格者仍須過基本門檻。分差不足或區間重疊時，針對最有區辨力的欄位再觀察一次。仍不確定就捨棄該引用，保留原站可證實的做法。必要契約不清時停止套用。</p></div>
+<p>一份設計以一個主要案例為骨架，最多補兩項能增加已核實行為的做法，合計至多三條引用。若兩種規則衝突，先保留原站，再捨棄衝突的做法。</p>
+<h3>程式全量比較，助手按需詳讀</h3>
+<ol class="steps">
+<li><h3>先把原站任務寫成關係</h3><p>助手從已證實的任務提取「誰、對哪個物件、做什麼、結果在哪裡、失敗後如何恢復」。例如「接手」與 <code>acknowledge</code> 只有在同一事件 ID 由待處理轉為已受理、健康讀值不變時才視為同一行為。語言和欄位別名保留原文與出處。</p></li>
+<li><h3>逐站核對同一組問題</h3><p>建立「86 站 × 必要頁型」與「86 站 × 必要任務」兩張表。本機工具比對導覽層級、元件用途、主鍵與狀態轉換，不設定標題命中、產業或品牌的入場條件。逐格記載係數、理由、證據或不適用原因。每欄都須有 86 個不同站點的處置結果，禁止查例的專案則整體標示略過。</p></li>
+<li><h3>先找互補，再決定取捨</h3><p>保留可用的設計主案，優先選能涵蓋最多未解任務的合格流程。若超過五站，先比較新增涵蓋數，再比較操作分數下限，仍相同就補查或放棄該引用。未讀、無匹配、被排除與未涵蓋要分開記錄。沒有案例支援的必要任務仍須逐一保護。</p></li>
+<li><h3>帶回原始證據重排</h3><p>助手只詳讀入圍資料，核對來源畫面、狀態與例外。若發現資料粒度不符，退回工具重算所有受影響的分數。沒有詳讀的第六站不得直接採用，也不可換一次查詢便重新取得五站額度。案例不適用但原站證據充分時，可依原站獨立重構，報告明說沒有採用案例。</p></li>
+</ol>
+</section>
+<section id="example">
+<h2><span>03.3</span>監控與交班的選案試算</h2>
+<p>假設原站有主機、卡號、時間、溫度、事件狀態和交班單。要解決的第一個任務是「在同一時窗辨認哪張卡缺樣」。下表只摘三個案例說明算法，五個係數依上表順序。分數與候選差距均為示意，尚未對 86 站實際排名。</p>
+<table class="ranking">
+<caption>假設其餘合格站點的兩軸上限均低於 80 分。</caption>
+<thead><tr><th scope="col">案例</th><th scope="col">設計 D</th><th scope="col">單卡比對 O</th><th scope="col">決定依據</th></tr></thead>
+<tbody>
+<tr data-rank="ops"><th scope="row"><a href="../product-cases/sites.html#case-ops">Northgrid</a></th><td data-label="設計 D"><span class="points" data-vector="1 1 1 0.5 1"><b>92.5 分</b>1 · 1 · 1 · 0.5 · 1</span></td><td data-label="單卡比對 O"><span class="points" data-vector="1 1 1 0.5 1"><b>92.5 分</b>1 · 1 · 1 · 0.5 · 1</span></td><td data-label="決定依據">同機同卡與同一時間窗可直接對應。沿用原站的品牌與重試處理。</td></tr>
+<tr data-rank="beacon"><th scope="row"><a href="../product-cases/sites.html#case-beacon">Beacon</a></th><td data-label="設計 D"><span class="points" data-vector="0.5 1 1 0.5 1"><b>77.5 分</b>0.5 · 1 · 1 · 0.5 · 1</span></td><td data-label="單卡比對 O"><b>排除</b>　不能綁定單卡</td><td data-label="決定依據">交班可借用主機與取樣時間，無法單靠主機代表哪張卡。</td></tr>
+<tr data-rank="pulsegrid"><th scope="row"><a href="../product-cases/sites.html#case-pulsegrid">Pulsegrid</a></th><td data-label="設計 D"><span class="points" data-vector="0.5 1 0.5 0.5 1"><b>67.5 分</b>0.5 · 1 · 0.5 · 0.5 · 1</span></td><td data-label="單卡比對 O"><b>排除</b>　不能綁定單卡</td><td data-label="決定依據">服務影響鏈和維護窗口無法唯一對應實體 GPU。</td></tr>
+</tbody>
+</table>
+<fieldset class="challenge">
+<legend>改變原站資料，看哪一項建議失效</legend>
+<label><input type="checkbox" name="missing" aria-controls="map-ready map-blocked">原站拿不到卡號，兩張卡只有相同溫度</label>
+<div id="map-ready" data-outcome="ready"><h3>欄位齊全　／　可進入副本比較</h3>
+<p>以 Northgrid 的 <code>ops-02</code> 組織讀值和時間窗，另採 <code>ops-03</code> 區分接手與設備健康。第三項用 Beacon 的交班快照，依主機與取樣時間閱讀主機級交班單，卡號沿用原站明細。</p>
+<p>兩項補充各自對「事件接手」和「主機交班」重新比較。這裡假設兩者各自達標且無衝突。選到案例仍須通過後續操作驗收。</p></div>
+<div id="map-blocked" data-outcome="blocked"><h3>缺少必要欄位　／　禁止套用單卡重構</h3>
+<p>單卡比對缺少穩定識別碼，原先的 92.5 分失效。不能按溫度、畫面順序或陣列位置配對。改查來源型別、事件與測試替身，找不到就把單卡路徑列為未驗。</p>
+<p>即使主機級交班仍可對應，也無法滿足全部必要任務。可交付唯讀觀察，不可悄悄縮小範圍後宣稱全站已改。</p></div>
+</fieldset>
+<p class="fine">例如 Northgrid 的設計分數為 30 ＋ 25 ＋ 20 ＋ 7.5 ＋ 10。若原站只有服務層資料，需按服務任務重新排序，不能沿用這張試算表。</p>
+</section>
+<section id="transfer">
+<h2><span>03.4</span>把案例對到目標程式</h2>
+<p>把「參考這個站」拆成可查驗的對照。下列檔名與事件是合成目標的示意。真實改寫取目標的型別、元件和原處理函式。禁止把範例資料、商標、測試答案或整份原始碼移入目標。</p>
+<table>
+<thead><tr><th scope="col">引用與原站證據</th><th scope="col">要改的位置與關係</th><th scope="col">保留行為與測試</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>ops-02</code><br>同機同卡同時間窗</th><td data-label="要改的位置與關係"><code>HostList</code> 的選取改由 <code>FleetPage</code> 保存，讀值列把 <code>device</code> 對到 <code>hostId + deviceId</code>，<code>sample</code> 對到 <code>temperature</code>，<code>time</code> 對到 <code>sampledAt</code>。</td><td data-label="保留行為與測試">同一張卡渲染兩個時間點，缺樣明示。切換到另一台同卡號設備，再讓舊回應抵達，不更新目前選取。</td></tr>
+<tr><th scope="row"><code>ops-03</code><br>事件處置獨立</th><td data-label="要改的位置與關係"><a href="architecture.html#evidence">S7、B4、B5、T2</a> 支持將 <code>eventKey</code> 對到 <code>eventId</code>，<code>action</code> 沿用 <code>onAcknowledge</code>，<code>health</code> 保留原始來源。</td><td data-label="保留行為與測試">把操作移到所選事件旁，禁止自行設為健康。接手只呼叫一次，其他事件不動。唯讀者看不到可執行入口。</td></tr>
+<tr><th scope="row"><code>beacon#workbench</code><br>回查交班</th><td data-label="要改的位置與關係"><code>HandoffHistory</code> 讀既有交班單的 <code>hostId</code> 和 <code>sampledAt</code>，對應案例的 <code>hostId</code>、<code>measuredAt</code>。不引入範例的重設或儲存方式。</td><td data-label="保留行為與測試">交班後到達新樣本，舊單仍顯示當時值。既有服務若只回傳即時值，不得從前端重造歷史。</td></tr>
+</tbody>
+</table>
+<p>每筆對照保存來源 ID、版號、流程、角色、原站檔案及符號、欄位轉換、採用與捨棄理由、必守條件、測試 ID。分別記錄「已比較、已讀、已映射、已實作、已驗收」。沒有差異與重播結果，只能說參考過。</p>
+</section>
+<section id="patch">
+<h2><span>03.5</span>可修改的結構與邊界</h2>
+<p>AI 在隔離副本提出結構變更，工具把每筆操作限制在已解析且獲准的節點。每筆包含目標檔案、符號、來源摘要、變更前提、預期差異、驗收項、受影響路由和反向操作。重讀前提失效或同名位置不唯一時停止。</p>
+<table>
+<thead><tr><th scope="col">變更類型</th><th scope="col">允許的改寫</th><th scope="col">驗證範圍</th></tr></thead>
+<tbody>
+<tr><th scope="row">HTML 與導覽</th><td data-label="允許的改寫">依語意搬移清單、標題、明細、導覽和表單群組。可調整既有入口的層級與導覽文字，保留目的地。</td><td data-label="驗證範圍">比較原網址、錨點、返回、表單歸屬、ID 參照、標籤、閱讀順序及鍵盤焦點。禁止複製一組重複 ID 的手機版。</td></tr>
+<tr><th scope="row">元件與頁框</th><td data-label="允許的改寫">沿用現有框架，以語法樹定位元件。可抽出明細、拆分過大的頁面、合併重複呈現，建立必要的本機前端子元件。</td><td data-label="驗證範圍">追蹤匯入及共用消費端。核對 props、事件處理、穩定 key、狀態生命週期、掛載和卸載，不用文字搜尋取代程式。</td></tr>
+<tr><th scope="row">互動與狀態</th><td data-label="允許的改寫">把跨面板選取移到同一層，重接原事件、焦點與錯誤恢復。可重排純呈現步驟，合併重複選取。</td><td data-label="驗證範圍">不得跳過確認、權限與必要步驟。比對先後順序、載入、取消、返回、雙擊、重試及舊回應。核對請求方法、參數、次數、作用對象與結果。</td></tr>
+<tr><th scope="row">樣式與回饋</th><td data-label="允許的改寫">按目標設計系統調整欄位、色彩、狀態標籤、觸控與動態效果。衝突時保留品牌色和既有元件。</td><td data-label="驗證範圍">檢查主次操作、對比、資訊密度、溢出、縮放、鍵盤和輔助名稱。不能隱藏資料或停用按鈕換取高分。</td></tr>
+</tbody>
+</table>
+<div class="diff">
+<h3>選取狀態移出單一清單　／　元件樹示意</h3>
+<pre><code>原先  FleetPage
+      ├ HostList [local selectedIndex]
+      ├ AlertPanel [reads current row]
+      └ HandoffHistory [local filter]
+
+提案  FleetPage [selectedHostId, deviceId, filter, returnFocus]
+      ├ HostList [select by ID]
+      ├ Inspector [selectedHostId + deviceId]
+      │ ├ SampleWindow [sampledAt]
+      │ └ AlertPanel [eventId, existing onAcknowledge]
+      └ HandoffHistory [saved snapshot]</code></pre>
+<p>先交由原頁框保存選取主鍵，再改清單的事件參數，最後重接明細和返回焦點。這三個相依變更要同批驗收。從篩選後的第二列切回第一列，順序交換後仍要讀到正確主機。</p>
+</div>
+<p>靜態站採結構化 HTML 解析與受限 JS 編輯。React 使用 JSX／TSX 語法樹、元件依賴及既有建置工具。保留與任務無關的註解與格式。重解析候選後，將語法差異與變更清單逐項核對。新增相依套件、後端、權限判斷、儲存格式、分析追蹤、路由守衛和正式服務均不在這次自動寫入範圍。</p>
+<div class="note"><b>保留既有樣式限制</b><p>僅授權改樣式時仍須通過 <a href="../../../skills/designweave/scripts/auto-design.mjs">safeAddition</a>。結構改寫另加有版本的檢查，經核准後才交給同一套 <a href="../../../skills/designweave/scripts/redesign-edit.mjs">變更日誌</a> 和 <a href="../../../skills/designweave/scripts/auto-recover.mjs">復原程序</a>。不能用任意文字補丁、腳本或繞過驗收的直接寫入取代。</p></div>
+<h3>搬動元件後，怎麼證明功能沒變？</h3>
+<p>現行 <a href="../../../skills/designweave/scripts/auto-design.mjs">候選檢查</a> 和 <a href="../../../skills/designweave/scripts/auto-apply.mjs">寫回複驗</a> 都保護原有標籤與操作。結構模式需分開「可變的定位方式」和「不准改的業務結果」。沿用相同的邏輯任務 ID、角色、資料與斷言，只有導覽及定位步驟可以按已核准的對照變更。</p>
+<table>
+<thead><tr><th scope="col">比對時點</th><th scope="col">如何允許新結構</th><th scope="col">不可略過的檢查</th></tr></thead>
+<tbody>
+<tr><th scope="row">原站 → 候選</th><td data-label="如何允許新結構">把原站的「第二列接手」和候選的「所選事件面板接手」綁到同一個角色、事件 ID、操作與效果。另存兩套可見定位步驟。</td><td data-label="不可略過的檢查">用可及名稱、容器和主鍵唯一對應。舊入口須有去向，原有深層連結仍須可用。不能把第二列寫死為永遠第二筆。</td></tr>
+<tr><th scope="row">候選 → 寫回後</th><td data-label="如何允許新結構">以當選副本的完整元素、導覽、來源和建置紀錄核對實際寫回。再以原站行為契約和改動目標重播。</td><td data-label="不可略過的檢查">可見結果、事件次數、資料作用範圍都要相符。若既有測試綁死舊結構，保留原測試及失敗紀錄，不繞過專案要求的測試。</td></tr>
+<tr><th scope="row">復原 → 原站</th><td data-label="如何允許新結構">核對原始檔案集合與位元，重建並使用原本的定位和原操作證據。</td><td data-label="不可略過的檢查">比較原版基準，不能用新版測點驗舊版。缺少復原結果要列為未核實。</td></tr>
+</tbody>
+</table>
+<p>原本的樣式模式繼續逐項比對控制項。結構模式新增專用檢查，未登錄的差異仍依原規則駁回。專案明訂的保護頁與指定寬度永遠逐張比對。沒有指定保護頁時，舊模式保留 1920 px 原畫面。規劃中的結構模式也要測 1920 px，但在生成候選前先凍結可改區域和不變區域。可改區驗證結構目標及行為，不變區仍比對原貌。沒有可靠的界線就不寫回，不能看過結果後才擴大可改區域。</p>
+</section>
+<section id="compare">
+<h2><span>03.6</span>三案如何勝出</h2>
+<p>三案來自同一份原站快照、約束、資料和測試。案例是可引用的設計依據，候選是目標網站的可操作副本。三案可以借用同一站，但必須在導航、資訊層次或操作流程至少一項產生可查驗的差異。</p>
+<table>
+<thead><tr><th scope="col">示例方案</th><th scope="col">原站要發生的結構差異</th><th scope="col">可能淘汰的理由</th></tr></thead>
+<tbody>
+<tr><th scope="row">A　保留導覽</th><td data-label="原站要發生的結構差異">保留頁面，將狀態與接手放在對應事件同一列，接手後讓焦點留在該列。</td><td data-label="可能淘汰的理由">改動較小，若主要問題是必須跨頁重選主機，這一案可能未解決。</td></tr>
+<tr><th scope="row">B　主從比對</th><td data-label="原站要發生的結構差異">把清單、時間窗和事件置於共用頁框。桌機並排，手機沿同一選取進入明細，再回原位置。</td><td data-label="可能淘汰的理由">若裝置變更時仍引用舊事件，或窄版看不到完整名稱，立即擋下。</td></tr>
+<tr><th scope="row">C　交班優先</th><td data-label="原站要發生的結構差異">用既有待處理項目串接事件、接手、交班與回查。保留歷史直接入口。</td><td data-label="可能淘汰的理由">若新增步驟拖慢例行巡檢，或未保留唯讀者的查閱路徑，不能勝出。</td></tr>
+</tbody>
+</table>
+<p>先以<a href="roadmap.html#checks">不可抵銷的條件</a>淘汰不合格候選。其餘按預先約定的主要任務改善幅度、次要任務無退步、QA 表現、影響範圍由小到大及固定案號決定。舉例，原站完成交班要重選主機兩次，B、C 都降為零，才比較其他任務和改動成本。選案適配分數不帶入這一輪。</p>
+<p>三案共用最多三輪修正。修正只比較自己的上一版，另與凍結原站確認無退步。已有合格案就選擇，遇到重複內容、連續兩輪無進展、剩餘成本不足以重新驗收及還原，或沒有安全修法就停止。結構目標未達時，樣式改善不得當成成功。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="roadmap.html">開發與驗收 →</a></footer>
+</main>
+</body>
+</html>

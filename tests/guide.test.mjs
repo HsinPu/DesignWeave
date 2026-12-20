@@ -389,6 +389,87 @@ async function checkProductPlan(browser,page,name,assignments){
   }
 }
 
+async function checkStructuralGuide(page,name){
+  assert.equal(await page.locator('aside nav [aria-current=page]').getAttribute('href'),name.split('/')[1]+'.html')
+  assert.equal(await page.locator('script').count(),0)
+  assert.match(await page.locator('.status b').innerText(),/規劃中，尚未實作/)
+  assert.deepEqual(await page.locator('table').evaluateAll(tables=>tables.flatMap(t=>{
+    const headings=Array.from(t.tHead.rows[0].cells,c=>c.textContent)
+    return Array.from(t.tBodies[0].rows).flatMap(row=>Array.from(row.cells)
+      .filter((c,i)=>i>0&&c.dataset.label!==headings[i]).map(c=>c.textContent))
+  })),[])
+  if(name==='structural-redesign/index'){
+    const lab=page.locator('.trial'),shown=lab.locator('[data-scene]:visible')
+    const expected=['ops','orders','cut','unknown']
+    for(const width of [320,390,721,1001,1440]){
+      await page.setViewportSize({width,height:900})
+      await lab.locator('input').first().check()
+      await lab.locator('input').first().focus()
+      for(const [i,id] of expected.entries()){
+        if(i)await page.keyboard.press('ArrowRight')
+        assert.equal(await shown.count(),1)
+        assert.equal(await shown.getAttribute('data-scene'),id)
+        assert.equal(await shown.getAttribute('id'),await lab.locator('input:checked').getAttribute('aria-controls'))
+        assert.equal(await shown.locator('.board:visible').count(),2)
+        assert.ok(await lab.locator('label,.board:visible').evaluateAll(nodes=>nodes.length===6&&nodes.every(n=>
+          n.scrollWidth<=n.clientWidth+1&&n.getBoundingClientRect().height>=44)))
+      }
+    }
+    await page.emulateMedia({media:'print'})
+    assert.equal(await shown.getAttribute('data-scene'),'unknown')
+    assert.equal(await lab.locator('input:visible').count(),0)
+    await page.emulateMedia({media:'screen'})
+  }
+  if(['structural-redesign/architecture','structural-redesign/selection'].includes(name)){
+    const code=page.locator('pre code')
+    for(const media of ['screen','print']){
+      await page.emulateMedia({media})
+      const [fg,bg]=await code.evaluate(el=>{
+        const style=getComputedStyle(el)
+        const hex=s=>'#'+s.match(/\d+/g).slice(0,3).map(n=>Number(n).toString(16).padStart(2,'0')).join('')
+        const bg=style.backgroundColor==='rgba(0, 0, 0, 0)'?getComputedStyle(el.parentElement).backgroundColor:style.backgroundColor
+        return [hex(style.color),hex(bg)]
+      })
+      assert.ok(contrast(fg,bg)>=4.5,name+' '+media+' '+fg+' on '+bg)
+    }
+    await page.emulateMedia({media:'screen'})
+  }
+  if(name==='structural-redesign/architecture'){
+    const task=JSON.parse(await page.locator('[data-example=task]').textContent())
+    assert.equal(task.role,'duty')
+    assert.ok(task.key.includes('eventId')&&task.key.includes('hostId')&&task.keep.includes('health'))
+    const ids=await page.locator('#evidence tbody th').allTextContents()
+    assert.deepEqual(task.evidence,ids.map(s=>s.split('　')[0]))
+  }
+  if(name==='structural-redesign/selection'){
+    const inputs=await page.locator('[data-vector]').evaluateAll(nodes=>nodes.map(n=>
+      [n.dataset.vector.split(' ').map(Number),parseFloat(n.querySelector('b').textContent)]))
+    const weights=(await page.locator('#score tbody th').allTextContents()).map(n=>parseFloat(n))
+    assert.equal(weights.reduce((a,b)=>a+b,0),100)
+    assert.equal(inputs.length,4)
+    for(const [parts,score] of inputs){
+      assert.equal(parts.length,weights.length)
+      assert.ok(parts.every(v=>[0,0.5,1].includes(v)))
+      assert.equal(parts.reduce((s,v,i)=>s+v*weights[i],0),score)
+    }
+    const check=page.locator('[name=missing]'),shown=page.locator('[data-outcome]:visible')
+    assert.equal(await shown.getAttribute('data-outcome'),'ready')
+    await check.focus()
+    await page.keyboard.press('Space')
+    assert.equal(await shown.getAttribute('data-outcome'),'blocked')
+    await page.emulateMedia({media:'print'})
+    assert.equal(await shown.getAttribute('data-outcome'),'blocked')
+    assert.equal(await check.isVisible(),false)
+    await page.emulateMedia({media:'screen'})
+    await check.uncheck()
+    assert.equal(await shown.getAttribute('data-outcome'),'ready')
+  }
+  if(name==='structural-redesign/roadmap'){
+    assert.deepEqual(await page.locator('[data-phase]').evaluateAll(rows=>rows.map(r=>r.dataset.phase)),
+      Array.from({length:10},(_,i)=>'SR'+i))
+  }
+}
+
 test('offline planning pages: local links, section navigation and responsive tables',async()=>{
   const browser=await chromium.launch()
   try {
@@ -406,17 +487,19 @@ test('offline planning pages: local links, section navigation and responsive tab
                        'auto-redesign/index','auto-redesign/architecture','auto-redesign/rules','auto-redesign/roadmap',
                        'auto-spec/index','auto-spec/architecture','auto-spec/rules','auto-spec/roadmap',
                        'flagships/index','flagships/products','flagships/architecture','flagships/roadmap',
-                       'product-cases/index','product-cases/architecture','product-cases/sites','product-cases/roadmap']){
+                       'product-cases/index','product-cases/architecture','product-cases/sites','product-cases/roadmap',
+                       'structural-redesign/index','structural-redesign/architecture','structural-redesign/selection','structural-redesign/roadmap']){
       const url=pathToFileURL(resolve('docs/planning/'+name+'.html'))
       await page.goto(url.href)
       const group=name.slice(0,name.lastIndexOf('/')+1)
-      const destinations=['','cases/','colors/','site-colors/','spec/','redesign/','qa/','auto-redesign/','flagships/','auto-spec/','product-cases/']
+      const destinations=['','cases/','colors/','site-colors/','spec/','redesign/','qa/','auto-redesign/','flagships/','auto-spec/','product-cases/','structural-redesign/']
         .filter(folder=>folder!==group).map(folder=>(group?'../':'')+folder+'index.html')
       const linksToGuides=await page.locator('.status a[href$="index.html"]').evaluateAll(links=>links.map(a=>a.getAttribute('href')))
       assert.deepEqual(linksToGuides.sort(),destinations.sort(),name)
       if(name.startsWith('auto-spec/'))await checkSpecPlan(page,name)
       if(name.startsWith('flagships/'))await checkFlagshipGuide(page,name)
       if(name.startsWith('product-cases/'))await checkProductPlan(browser,page,name,assignments)
+      if(name.startsWith('structural-redesign/'))await checkStructuralGuide(page,name)
       if(name.startsWith('auto-redesign/')){
         assert.equal(await page.locator('aside nav [aria-current=page]').getAttribute('href'),name.split('/')[1]+'.html')
         assert.equal(await page.locator('.status b').innerText(),'A0–A9 · 已實作')

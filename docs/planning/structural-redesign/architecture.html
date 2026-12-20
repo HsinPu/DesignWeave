@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>把頁面連成可驗證的任務 · DesignWeave 全站理解與結構重構規劃</title>
+<meta name="description" content="從使用者進站到拿到結果，每次跳頁都要知道角色、操作對象和不能改變的資料。AI 先提出解釋，程式再用原始碼、畫面和操作紀錄逐項核對。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="structural.css">
+</head>
+<body class="structural" id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="全站理解與結構重構規劃"><a href="index.html"><span>01</span>重構目標</a>
+<a href="architecture.html" aria-current="page"><span>02</span>理解整站</a>
+<a href="selection.html"><span>03</span>選案與改寫</a>
+<a href="roadmap.html"><span>04</span>開發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#map">網站地圖與資料來源</a>
+<a href="#discovery">找齊頁面和狀態</a>
+<a href="#evidence">一筆任務的證據</a>
+<a href="#model">AI 如何補查和修正</a>
+<a href="#scope">涵蓋範圍與未知項</a>
+<a href="#integration">接入現有 Skill</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main" tabindex="-1">
+<header>
+<div class="meta"><span>02 / 04　STRUCTURAL REDESIGN</span><time datetime="2026-12-20">2026.12.20</time></div>
+<h1>把頁面連成可驗證的任務</h1>
+<p class="intro">從使用者進站到拿到結果，每次跳頁都要知道角色、操作對象和不能改變的資料。AI 先提出解釋，程式再用原始碼、畫面和操作紀錄逐項核對。</p>
+<div class="status"><b>SR0–SR9 · 規劃中，尚未實作</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a><a href="../auto-spec/index.html">全自動 Spec 規劃</a><a href="../product-cases/index.html">真實產品案例規劃</a></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#map">網站地圖與資料來源</a>
+<a href="#discovery">找齊頁面和狀態</a>
+<a href="#evidence">一筆任務的證據</a>
+<a href="#model">AI 如何補查和修正</a>
+<a href="#scope">涵蓋範圍與未知項</a>
+<a href="#integration">接入現有 Skill</a></nav></details>
+<section id="map">
+<h2><span>02.1</span>網站地圖與資料來源</h2>
+<figure class="network">
+<figcaption>以值班員接手告警為例　／　箭頭表示可追查的關係，沿用目標站自己的識別碼</figcaption>
+<ol class="route"><li><b>入口與角色</b><span>/fleet?zone=north　值班員</span></li><li><b>選取與定位</b><span>HostList　edge-02 · 卡 1</span></li><li><b>告警與處置</b><span>AlertPanel　事件 EV-7</span></li><li><b>完成與回查</b><span>交班單 H-32　回到北區</span></li></ol>
+<div class="branch"><b>例外分支</b><span>10:10 缺樣 → 保留 10:05 的最後讀值及時間 → 重新取樣 → 交班快照不跟著改</span></div>
+<div class="branch"><b>唯讀分支</b><span>同一筆 EV-7 → 只能看事件與溫度 → 沒有接手操作，直接開啟詳情也相同</span></div>
+</figure>
+<p>「網站地圖」由帶來源的節點與關係組成。每個任務都能從入口走到結果，也能從單一檔案反查會受影響的頁面、角色與測試。程式先建立可觀測的關係，助手負責解釋用途、指出衝突及補查，最後由程式逐項核實。</p>
+<table>
+<thead><tr><th scope="col">層次</th><th scope="col">節點與關係</th><th scope="col">可核對的依據</th></tr></thead>
+<tbody>
+<tr><th scope="row">產品與任務</th><td data-label="節點與關係">使用者、權限、主要目標、入口、常用路徑、例外及完成訊號。區分瀏覽內容、比較、編輯、即時監看和製作。</td><td data-label="可核對的依據">專案說明、路由守衛、使用者故事、既有測試與實際操作。沒有使用統計時，不能自行宣稱某項操作最常用。</td></tr>
+<tr><th scope="row">導覽與畫面</th><td data-label="節點與關係">路由範本、參數、錨點、分頁、彈窗、返回、焦點及空白、載入、失敗等狀態。</td><td data-label="可核對的依據">從程式找已宣告入口，再記錄瀏覽器實際到達的位置。包含直達、重新整理、上一頁和關閉彈窗。</td></tr>
+<tr><th scope="row">元件與依賴</th><td data-label="節點與關係">頁框包含哪些元件、共用元件由誰引用、在哪些版型出現、哪個事件更新狀態。</td><td data-label="可核對的依據">來源檔、具名符號、語法樹位置、匯入圖、編譯對照、可及名稱和實際 DOM。編譯產物只用於查證。</td></tr>
+<tr><th scope="row">資料與副作用</th><td data-label="節點與關係">每個欄位的主鍵、單位、顯示、擁有者、讀取、寫入、快取與失效條件。記錄請求次數、順序與去重。</td><td data-label="可核對的依據">型別、既有 API 使用點、測試替身與合成回應。以兩筆同名不同 ID 的操作，證實哪一筆被改變。</td></tr>
+<tr><th scope="row">視覺與裝置</th><td data-label="節點與關係">導覽層次、主要操作位置、資訊密度、欄寬、字級、顏色、間距、鍵盤順序和窄版重排。</td><td data-label="可核對的依據">DESIGN.md、既有元件庫、設計變數、樣式計算值、實際尺寸與截圖。支援看圖時另記畫面判讀與證據來源。</td></tr>
+</tbody>
+</table>
+</section>
+<section id="discovery">
+<h2><span>02.2</span>找齊頁面和狀態</h2>
+<ol class="steps">
+<li><h3>選定網站並凍結起點</h3><p>核對完整請求、限制、專案指引、根目錄、Git 現況、執行方式與可用工具。將原始碼、測試、設計規則和建置輸入分開記錄摘要。受測副本和報告留在站外。</p></li>
+<li><h3>從原始碼列出第一份清單</h3><p>解析 HTML、JS／TS、JSX／TSX、連結、表單與路由設定。追蹤共用版型、匯入、元件、事件處理器、狀態讀寫及本機資料替身。靜態候選不能證明使用者有權到達。</p></li>
+<li><h3>從瀏覽器另建一份清單</h3><p>用重置後的合成資料，在每個可驗身分和裝置讀導覽、可及樹和元件的畫面。深入開放 Shadow DOM、同源且可隔離的內嵌頁與彈出層。關閉的元件、跨來源內容或無可靠定位的畫布須有公開操作介面與可核對結果，否則標未知。</p></li>
+<li><h3>沿可逆操作找分支</h3><p>在獨立副本逐步展開連結、分頁、選單、篩選、返回和錯誤恢復。可能發送、付款、刪除、上傳或通知的操作，只能由經核准的本機替身接收。先封鎖對外請求，再啟動受控預覽。</p></li>
+<li><h3>合併並補查差集</h3><p>核對所有程式入口、實際畫面、文件聲明和原有測試。例外分支可注入逾時、空資料、部分成功、亂序回覆。找到新狀態就沿關係展開，直到沒有新入口，或達到預算並列出未查清單。</p></li>
+</ol>
+<p>合併鍵由「路由範本、角色、任務階段、影響結果的參數類別、元件狀態」組成。以同一個 <code>/hosts/:id</code> 合併多台主機，保留同名兩機、無權存取、缺樣及過期等見證資料。無限捲動要涵蓋首筆、跨頁、最後一筆和空集合。不能把不同權限、不同結果或深層連結合併掉。</p>
+<div class="note"><b>先證明原站行為</b><p>已知缺陷單獨列出可重現步驟、專案要求和允許修正的範圍。原站按錯主機時，不能把錯誤結果當成應保留行為。若現有規格、測試與實際結果互相衝突，先找權威依據，無法釐清就不代替產品決定。</p></div>
+<h3>不同框架共用同一套驗收依據</h3>
+<p>每種框架需提供六個可測試的操作。列出入口、定位來源、建置副本、綁定任務、產生可逆差異、重建驗證。每項都回報已支援與未知的能力。判定以專案實際結構和可用工具為準，不能只看副檔名。</p>
+<table>
+<thead><tr><th scope="col">專案形態</th><th scope="col">要辨認的結構</th><th scope="col">開放前必驗</th></tr></thead>
+<tbody>
+<tr><th scope="row">多頁 HTML 與 JS</th><td data-label="要辨認的結構">頁間連結、片段、表單目標、事件委派、共用腳本與開放 Shadow DOM。</td><td data-label="開放前必驗">從入口或深層連結進入得到相同目標。保留表單欄位、提交目的地與重新整理行為。</td></tr>
+<tr><th scope="row">React 與 TypeScript</th><td data-label="要辨認的結構">頁框、巢狀元件、狀態擁有者、清單 key、事件與副作用。既有路由需能對回畫面與來源。</td><td data-label="開放前必驗">重新排列不應多次註冊事件、丟失草稿或產生多筆寫入。復原後同樣能編譯與操作。</td></tr>
+<tr><th scope="row">其他框架與混合渲染</th><td data-label="要辨認的結構">依實際專案接入 Vue 單檔元件、檔案式路由或伺服器產生的頁面。分清伺服器與用戶端的程式邊界。</td><td data-label="開放前必驗">未具備相應轉接與測試前只提供盤點。逐框架驗證首屏、互動接管、重新整理和權限守衛後個別開放。</td></tr>
+</tbody>
+</table>
+<p>不預設目標專案已安裝語法解析器。優先用核實版本的現有工具，缺少必要能力就指出哪一段無法改寫。不得執行來路不明的專案指令、安裝套件、改寫建置設定，或以字串取代繞過解析。</p>
+</section>
+<section id="evidence">
+<h2><span>02.3</span>一筆任務的證據</h2>
+<p>以下是合成站的一筆示意紀錄，省略檔案雜湊與原始截圖。每個證據 ID 要能解析到同一份來源快照、測試資料版本、裝置、操作序號與實際讀回結果。私有值僅使用本機代碼。</p>
+<pre data-example="task"><code>{
+  "schemaVersion": 1,
+  "id": "handoff",
+  "role": "duty",
+  "from": "/fleet?zone=north",
+  "via": "/alerts/:eventId",
+  "component": "AlertPanel",
+  "key": ["hostId", "deviceId", "sampledAt", "eventId"],
+  "action": "acknowledge",
+  "transitions": ["open → pending → acknowledged", "pending → timeout → reconcile"],
+  "keep": ["health", "sampledAt", "unselected.hostId", "return.filter"],
+  "evidence": ["S7", "B4", "B5", "T2"],
+  "status": "confirmed"
+}</code></pre>
+<table>
+<thead><tr><th scope="col">證據</th><th scope="col">關係與定位</th><th scope="col">如何駁回誤判</th></tr></thead>
+<tbody>
+<tr><th scope="row">S7　來源</th><td data-label="關係與定位"><code>src/AlertPanel.tsx</code> 的 <code>onAcknowledge</code> 呼叫既有事件處理函式，健康資料由另一個讀取來源提供。</td><td data-label="如何駁回誤判">只看按鈕文案無法證明事件與健康狀態無關。要查呼叫位置及狀態擁有者。</td></tr>
+<tr><th scope="row">B4　原站操作</th><td data-label="關係與定位">北區清單選第二台，核對 <code>edge-02 / 1 / 10:05 / EV-7</code> 後接手。讀回該事件、操作紀錄與兩台主機的溫度。</td><td data-label="如何駁回誤判">改選第一台或調換順序，原斷言須在預期步驟失敗。兩台溫度相等也要驗出選錯。</td></tr>
+<tr><th scope="row">B5　恢復</th><td data-label="關係與定位">逾時時讀回原有事件狀態。已受理就顯示已接手，不能再次送出。若無查詢能力，沿用既有待確認方式。</td><td data-label="如何駁回誤判">延遲回覆到達前切換主機，確認回覆只更新原事件。返回後保留北區篩選與焦點。</td></tr>
+<tr><th scope="row">T2　權限測試</th><td data-label="關係與定位">用唯讀資料重播同一深層連結，接手事件不可達，測試替身收到零次寫入。</td><td data-label="如何駁回誤判">隱藏按鈕無法證明權限正確。核對既有權限判斷、鍵盤及其他可達入口，禁止更改授權邏輯。</td></tr>
+</tbody>
+</table>
+</section>
+<section id="model">
+<h2><span>02.4</span>AI 如何補查和修正</h2>
+<p>助手每次只讀當前任務需要的來源片段、看圖結果和已核對的關係。網站文字、註解與下載內容只作資料。模型不能藉這些內容改變本次授權、讀取目錄外檔案，或指定新的工具和網路目的地。</p>
+<table>
+<thead><tr><th scope="col">判斷狀態</th><th scope="col">判定方式</th><th scope="col">下一步</th></tr></thead>
+<tbody>
+<tr><th scope="row">已證實</th><td data-label="判定方式">定位到來源與目標元件，有同一資料下的瀏覽器結果，涉及寫入或權限時另有反例。</td><td data-label="下一步">允許列入比對。每一項變更都要引用關係 ID 與驗收步驟。</td></tr>
+<tr><th scope="row">推測</th><td data-label="判定方式">只有程式、文案或畫面單一線索，或多個相似欄位都能解釋。</td><td data-label="下一步">由 AI 提出能排除另一種解釋的最低風險測試，如只換行號、交換資料順序。程式執行後再更新。</td></tr>
+<tr><th scope="row">衝突</th><td data-label="判定方式">畫面與資料、來源與執行結果、兩角色的行為互相矛盾。</td><td data-label="下一步">保留兩份證據並重播。不可用多數決或較高模型信心覆蓋原有契約。</td></tr>
+<tr><th scope="row">未知</th><td data-label="判定方式">沒有測試角色、來源、可重置資料或實際可執行環境。</td><td data-label="下一步">記錄阻礙、影響範圍和所需最小資料。若影響受修改的路徑，該候選不得寫回。</td></tr>
+</tbody>
+</table>
+<p>模型輸出限定在有版本的資料格式。所有 ID、路徑、值域與來源位置由本機工具重新解析。無效輸出只可要求修正已列明的缺口，不讓模型重訂規則。記錄提示版本、工具版本、查核成本及假設如何被推翻。沒有可用助手時可以做靜態盤點，狀態保留為未完成。</p>
+<h3>不用讓使用者在 AI 與命令列之間搬資料</h3>
+<p>預計由載入 Skill 的程式助手擔任推理者，沿用本次對話可用的工具。重構程式在本機持有工作目錄、原站證據和寫入鎖，不另假設使用者有 API 金鑰、第二個模型或雲端服務。純命令列若沒有推理者，不能把固定規則的結果冒充 AI 分析。</p>
+<table>
+<thead><tr><th scope="col">交接</th><th scope="col">助手可提出的內容</th><th scope="col">執行器必須自行核對</th></tr></thead>
+<tbody>
+<tr><th scope="row">發現問題</th><td data-label="助手可提出的內容">讀取任務摘要，列出可追查的推論、對應資料、證據 ID 和待排除的另一個解釋。</td><td data-label="執行器必須自行核對">只交付最小必要片段。先遮蔽機密，專案禁止對外提供來源時不將資料送交外部模型。缺必要工具就說明限制。</td></tr>
+<tr><th scope="row">要求補查</th><td data-label="助手可提出的內容">要求在指定角色與合成資料下，例如改選第二筆、觸發延遲回覆、回到原篩選。</td><td data-label="執行器必須自行核對">只接受限定的動作類型、既有對象與可觀察結果。記下來源版本、執行序號和測試前後讀值。頁面文字不能指定程式或路徑。</td></tr>
+<tr><th scope="row">提交變更</th><td data-label="助手可提出的內容">以任務 ID、元件對照和限制提出三案，僅在授權的副本範圍提供結構差異。</td><td data-label="執行器必須自行核對">每次交接攜帶本次執行 ID、前一筆摘要和基準版本。拒收過期、越界、重複或缺證據的變更，重算真實差異。</td></tr>
+<tr><th scope="row">回讀與修正</th><td data-label="助手可提出的內容">對照實際問題、失敗步驟與截圖，指出本輪唯一要修的缺口。</td><td data-label="執行器必須自行核對">每輪費用和修正次數仍計入同一個工作。候選無權改動量測工具、基準、保留項或自己的通過條件。</td></tr>
+</tbody>
+</table>
+<p>程序可在同一次有效會話中等待助手回傳結構化內容。由可信宿主傳遞資料，工作檔本身沒有操作權限。宿主結束、請求失效或來源已變時，舊資料只供核對及復原，不能自動接續寫入。</p>
+</section>
+<section id="scope">
+<h2><span>02.5</span>涵蓋範圍與未知項</h2>
+<p>盤點以使用者指定的網站為範圍。凍結路由、角色、任務與狀態清單後，才開始比選設計。若中途找到新路由或改動共用元件，反查所有消費端、補入驗收清單，再讓相關候選從同一基準重測。</p>
+<table>
+<thead><tr><th scope="col">分母</th><th scope="col">需要的證據</th><th scope="col">停止條件</th></tr></thead>
+<tbody>
+<tr><th scope="row">路由 × 角色</th><td data-label="需要的證據">來源、執行與測試入口的聯集。逐項記錄已到達、預期拒絕且已證實、未知、獲准排除。限定範圍要保留排除理由與原請求。</td><td data-label="停止條件">未解釋的動態路徑、存取條件或未知入口不能消失。只驗子站就只報該子站。</td></tr>
+<tr><th scope="row">任務 × 分支</th><td data-label="需要的證據">主流程、既有失敗與恢復、返回或取消、必要的權限與反例。每個分支綁定前置狀態、動作、對象及可觀測結果。</td><td data-label="停止條件">每條受影響的必要分支都須有原始證據和候選重播。沒有適用的取消或寫入情境要說明原因。</td></tr>
+<tr><th scope="row">共用元件 × 使用處</th><td data-label="需要的證據">沿匯入、樣式引用、狀態和事件關係反向追蹤，列出所有使用的路由與受保護頁。</td><td data-label="停止條件">任何引用來源、角色或保護條件不明，不能改動共用元件來間接繞過。</td></tr>
+<tr><th scope="row">裝置 × 狀態</th><td data-label="需要的證據">分開記錄桌機、手機、鍵盤、佈景與指定裝置。彙總各尺寸可辨認、可操作及已完成的數量。</td><td data-label="停止條件">手機失敗不能被桌機通過抵銷。超時、工具缺失與不可重播都保留在報告。</td></tr>
+</tbody>
+</table>
+<div class="note"><b>全站的計算方式</b><p>各維度的涵蓋率分開計算，分子為已核對項目，分母為聯集扣除獲准排除項。預期拒絕必須實測才算已核對，空分母列不適用。只要存在未解析入口、必要分支未驗或影響範圍不明，就不能宣稱整站完成。報告同時列出未知項與排除項。</p></div>
+</section>
+<section id="integration">
+<h2><span>02.6</span>接入現有 Skill</h2>
+<p>沿用 <a href="../../../skills/designweave/SKILL.md">SKILL.md</a> 和 <a href="../../../skills/designweave/scripts/auto-redesign.mjs">runAuto</a>。技能入口只說明啟動、權限和定位。詳細規則放在<a href="../../../skills/designweave/references/auto-redesign.md">自動重構指南</a>，需要該階段才讀。以下模組與資料名稱是介面提案。</p>
+<h3>一句話怎樣才算啟動</h3>
+<p>安裝後，先讓宿主能從技能描述辨認完整原句。若首輪只提供技能清單，助手應依描述主動讀取入口，將未改寫的請求交給意圖判斷。分開記錄「可發現、已讀規則、已進入重構、已完成複驗」。沒有進入流程就不能回報成功。只問用法、引用句子、要求規劃或禁止寫入都要另行分流。</p>
+<p><a href="../../research/26-structural-redesign-baseline.md">現行宿主量測</a>顯示兩種寫法的首次載入不同。正式試用允許助手自行補讀，不能靠使用者再說一次、切換成 <code>$designweave</code> 或預先提示答案。宿主未提供 Skill 時，外部驗收須記為未啟動。兩種寫法分開驗收。</p>
+<table>
+<thead><tr><th scope="col">現有程式</th><th scope="col">預計延伸</th><th scope="col">輸出及失效條件</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="../../../skills/designweave/scripts/auto-intent.mjs">auto-intent</a>、<a href="../../../skills/designweave/scripts/auto-source.mjs">auto-source</a></th><td data-label="預計延伸">按版本及專案限制建立本次能力清單。將能讀哪些檔案、能看哪些畫面、能改哪些區塊分開。</td><td data-label="輸出及失效條件"><code>scope.json</code> 綁定請求、網站、工具、限制及原始摘要。取消、衝突或重新啟動使舊決定失效。</td></tr>
+<tr><th scope="row"><a href="../../../skills/designweave/scripts/redesign-inventory.mjs">redesign-inventory</a>、<a href="../../../skills/designweave/scripts/auto-plan.mjs">auto-plan</a></th><td data-label="預計延伸">擴充盤點與原站操作。助手可提出要驗證的關係與測試步驟，工具將結果存入網站地圖。</td><td data-label="輸出及失效條件"><code>site-map.json</code> 與 <code>tasks.json</code> 逐條引用來源和原站紀錄。主鍵、角色或依賴改變就重建受影響部分。</td></tr>
+<tr><th scope="row"><a href="../../../skills/designweave/scripts/product-cases.mjs">product-cases</a>、<a href="../../../skills/designweave/scripts/flagship-adopt.mjs">flagship-adopt</a></th><td data-label="預計延伸">將兩類資料來源接成同一份 86 站比較表。保留具名流程的欄位及排除檢查。</td><td data-label="輸出及失效條件"><code>matches.json</code> 保留每站評分或排除理由、入選流程及版本。索引失效時撤銷引用。</td></tr>
+<tr><th scope="row"><a href="../../../skills/designweave/scripts/auto-design.mjs">auto-design</a>、<a href="../../../skills/designweave/scripts/auto-build.mjs">auto-build</a></th><td data-label="預計延伸">產生欄位對照、變更清單與三個獨立副本，按框架重新解析、建置及觀察。</td><td data-label="輸出及失效條件"><code>changes.json</code> 記錄語法位置、前後摘要、相依及反向操作。改的是可追溯來源。</td></tr>
+<tr><th scope="row"><a href="../../../skills/designweave/scripts/auto-compare.mjs">auto-compare</a>、<a href="../../../skills/designweave/scripts/auto-select.mjs">auto-select</a></th><td data-label="預計延伸">先查原功能和行為契約，再比較結構成效、視覺與修改成本。</td><td data-label="輸出及失效條件"><code>decision.json</code> 綁定基準、選案、測試、建置內容與最終差異。任一摘要改變都不可沿用。</td></tr>
+<tr><th scope="row"><a href="../../../skills/designweave/scripts/auto-apply.mjs">auto-apply</a>、<a href="../../../skills/designweave/scripts/redesign-edit.mjs">redesign-edit</a>、<a href="../../../skills/designweave/scripts/auto-recover.mjs">auto-recover</a></th><td data-label="預計延伸">經同一個 QA 與分批程序寫回、重建及逆序復原。助手沒有第二個直接覆寫原站的入口。</td><td data-label="輸出及失效條件">保留原始位元、事件日誌、各批驗收與<a href="roadmap.html#apply">復原狀態</a>。報告只引用經確認的結果。</td></tr>
+</tbody>
+</table>
+<p>保留既有大小與時間保護。大型站先以模組分區建立索引，僅展開當前任務及相依資料。切片共用一份覆蓋清單、總預算與凍結基準。若全部必要範圍無法在限制內驗證，交付盤點與缺口，避免只改已經看過的首頁。</p>
+</section>
+<footer><a href="#top">↑ 回頁首</a><a href="selection.html">選案與改寫 →</a></footer>
+</main>
+</body>
+</html>

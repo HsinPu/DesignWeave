@@ -55,6 +55,8 @@
 
 ## 網站內容與跨頁資料
 
+[自動重構的標題查詢實測](26-structural-redesign-baseline.md)在 1.104.0 比較首頁、元件內標題和作者描述。量測範圍限標題查詢。另讀[全站理解與結構重構目標](../planning/structural-redesign/index.html)、[網站地圖](../planning/structural-redesign/architecture.html)、[選案與改寫](../planning/structural-redesign/selection.html)及[分期驗收](../planning/structural-redesign/roadmap.html)。
+
 [產品案例的選案與使用試驗](25-product-case-validation.md)比較允許參考、要求先查例以及明示保留原站的情況。逐題紀錄分開列出未查、未命中、採用及實際完成。
 
 [1.95.0 的 86 站盤點](24-product-case-audit.md)整理主要畫面、既有操作重播和另外核對的六站，包含同號訂單的品項差異。[升級目標](../planning/product-cases/index.html)、[資料與選案](../planning/product-cases/architecture.html)、[逐站清單](../planning/product-cases/sites.html)和[分期驗收](../planning/product-cases/roadmap.html)另列為規劃。

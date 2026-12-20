@@ -15,8 +15,9 @@
 
 - 開始與結束任務時檢查本檔、MEMORY.md、英文 README.md 與繁體中文 README.zh-TW.md。兩版相互連結，同步版本、功能、案例、操作指令與驗收限制。其餘開發文件沿用繁體中文。檔案使用 UTF-8 與相對內部連結。
 - 兩版 README 面向讀者，MEMORY.md 保存經驗與決策依據。docs/research/ 使用 GitHub Flavored Markdown，僅放來源、方法、參考價值與限制，由 README.md 索引。
-- 架構、規劃、優先順序和待執行的評測只在 docs/planning/ 維護為離線 HTML，不另存 Markdown 版。原版、cases/ 案例庫、colors/ 配色、site-colors/ 整站換色、spec/ 網頁規格書、redesign/ 既有網站重構、qa/ 設計品質檢查、auto-redesign/ 全自動重構、flagships/ 旗艦案例、auto-spec/ 全自動 Spec 與 product-cases/ 真實產品案例各四頁，入口皆為 index.html。調整跨組導覽時同步十一組頁首、研究索引與兩版 README，分開標示已交付功能和提案。
+- 架構、規劃、優先順序和待執行的評測只在 docs/planning/ 維護為離線 HTML，不另存 Markdown 版。原版、cases/ 案例庫、colors/ 配色、site-colors/ 整站換色、spec/ 網頁規格書、redesign/ 既有網站重構、qa/ 設計品質檢查、auto-redesign/ 全自動重構、flagships/ 旗艦案例、auto-spec/ 全自動 Spec、product-cases/ 真實產品案例與 structural-redesign/ 全站理解及結構重構各四頁，入口皆為 index.html。調整跨組導覽時同步十二組頁首、研究索引與兩版 README，分開標示已交付功能和提案。
 - 旗艦案例的規劃頁情境與採用資料是文件示意。G0 的原版摘要、測試組別與保留題雜湊在 benchmarks/flagships/，原題與判讀分開保管。禁止用新輸出覆蓋基準、用重播冒充模型試用。更動時用 `node --test tests/guide.test.mjs` 核對五組正反例、流程錨點、舊案例狀態、資料示例和階段。規劃數量不計入已發布圖庫、可用指令或驗收成績。
+- 更新 [結構重構規劃](docs/planning/structural-redesign/index.html) 時以 `node --test tests/guide.test.mjs` 檢查四個情境、缺欄位切換、計分、鍵盤、列印與跨組連結。現行查詢另用 `node --test tests/products-auto.test.mjs tests/products-skill.test.mjs`。分開記錄標題探測、案例固定題與整站試用。
 - 全自動重構由 `skills/designweave/references/auto-redesign.md` 與 `scripts/auto-redesign.mjs` 進入。保留完整使用者指令，先做意圖判斷，再盤點、比較和選案。沿用 QA 和重構的單一寫入路徑，不得另寫覆蓋原站的捷徑。中止後只准檢查或按授權復原，不能用舊決定繼續寫回。
 - 用 `node --test tests/guide.test.mjs` 檢查文件五種情境。備妥根目錄和 benchmarks/react 的相依後跑 `npm run demo:auto -- all`、`npm run test:auto-faults` 和 `npm run check:host -- --react`。分開記錄首次載入、助手獨立試用及命令重播。只在臨時合成站注入故障，保留凍結來源及失敗紀錄。驗收摘要放 benchmarks/auto/，完整報告、截圖和還原資料留在站外，不收入 Skill。
 - 設計品質檢查的五組示意取自 docs/research/14-design-qa.md 的合成頁。用 `node --test tests/guide.test.mjs` 查導覽、鍵盤、列印及示意。實際驗收讀 skills/designweave/references/qa.md，執行 `npm run demo:qa`、`npm run test:qa-sites`、`npm run bench:qa` 與 `npm run check:host -- --react`。

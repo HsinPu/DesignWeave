@@ -1,0 +1,124 @@
+/* Reader only. The examples are static comparisons with native form controls. */
+.structural {--teal:#146653;--sea:#e3f5f1;--amber:#844010;--sand:#fff1df}
+.structural .status b {background:var(--sand);color:var(--amber)}
+.structural .status {row-gap:6px}
+.structural header+details+section {margin-top:36px}
+.structural .fine {font-size:14px;line-height:1.7;color:var(--muted)}
+.structural h4 {margin:0;font-size:15px;color:var(--blue)}
+.structural summary {cursor:pointer}
+.structural .steps h3 {margin-bottom:4px}
+.structural .steps p {font-size:15.5px}
+.structural .trial,.structural .challenge {
+  min-inline-size:0;margin-inline:0;padding:16px 20px 20px;
+  border:1px solid #c0cfe2;border-radius:10px;background:white
+}
+.structural legend {font-weight:600;font-size:15px;color:var(--muted);padding:0 8px;max-width:100%}
+.structural .choices {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.structural fieldset label {
+  min-height:46px;display:flex;align-items:center;gap:8px;cursor:pointer;
+  background:var(--paper);border:1px solid #a6b9ce;border-radius:6px;padding:8px 12px;
+  font-size:15px;font-weight:600;color:#294661
+}
+.structural .choices label {justify-content:center}
+.structural fieldset input {width:17px;height:17px;flex:none;margin:0;accent-color:var(--blue)}
+.structural fieldset label:hover {border-color:var(--blue)}
+.structural fieldset label:focus-within {outline:3px solid #bd530d;outline-offset:2px}
+.structural fieldset label:has(:checked) {color:white;background:var(--ink);border-color:var(--ink)}
+.structural fieldset input:checked {accent-color:var(--mint)}
+.structural fieldset input:focus-visible {outline-offset:1px}
+.scenario {margin-top:18px}
+.scenario+.scenario {padding-top:18px;border-top:1px solid var(--line)}
+.scene-title {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px}
+.scene-title span {font-size:14px;font-weight:700;color:var(--blue)}
+.scene-title h3 {margin:0;font-size:20px}
+.boards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.board {padding:14px 16px;border-radius:8px;background:var(--paper);border-top:3px solid #91a8c1}
+.board:last-child {background:var(--sea);border-color:#24846f}
+.board:last-child h4 {color:var(--teal)}
+.board strong {display:block;margin-block:6px;padding-block:8px;border-block:1px solid #355e7933;font-size:17px}
+.board p {margin-top:6px;font-size:15px}
+.board small {font-size:14px;color:#3c536b;display:block}
+[data-scene=unknown] .board:last-child,.challenge [data-outcome=blocked] {background:var(--sand);border-color:#c16120}
+[data-scene=unknown] .board:last-child h4,.challenge [data-outcome=blocked] h3 {color:var(--amber)}
+.reason {margin:0;font-size:15.5px}
+.reason div {display:grid;grid-template-columns:5em 1fr;gap:14px;padding:10px 0 0;border-top:1px solid var(--line)}
+.reason div+div {margin-top:10px}
+.reason dt {font-weight:600;color:var(--ink)}
+.reason dd {margin:0;color:#30445c}
+.reason a {display:inline-block}
+.challenge [data-outcome] {margin-top:14px;padding:16px 20px;background:var(--sea);border-left:3px solid #24846f}
+.challenge [data-outcome] h3 {color:var(--teal)}
+.challenge [data-outcome] p+p {margin-top:8px}
+@supports selector(:has(input:checked)) {
+  .trial:has(:checked) .scenario {display:none;border:0;padding:0}
+  .trial:has([value=ops]:checked) [data-scene=ops],
+  .trial:has([value=orders]:checked) [data-scene=orders],
+  .trial:has([value=cut]:checked) [data-scene=cut],
+  .trial:has([value=unknown]:checked) [data-scene=unknown] {display:block}
+  .challenge:has(:checked) [data-outcome=ready],
+  .challenge:has(input:not(:checked)) [data-outcome=blocked] {display:none}
+}
+.route {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.route li {padding:10px 6px 10px 0;position:relative;border-top:2px solid var(--mint)}
+.route li:not(:last-child)::after {content:'→';position:absolute;top:10px;right:-20px;color:var(--mint)}
+.route b,.points b {display:block;font-size:17px}
+.route span {font-size:14px}
+.branch {display:grid;grid-template-columns:5em 1fr;gap:16px;font-size:15px;line-height:1.65;border-top:1px solid #66819f;padding-top:10px;margin-top:10px}
+.branch b {color:var(--mint)}
+.structural .ranking td:not(:last-child) {width:23%}
+.structural .ranking th:first-child {width:17%}
+.points {font:14px/1.6 var(--mono)}
+.points b {font:600 16px/1.8 "Segoe UI","Microsoft JhengHei",sans-serif;color:var(--teal)}
+.structural pre {line-height:1.6}
+.structural pre code {background:transparent;padding:0;border-radius:0;font:inherit;color:inherit}
+.structural .diff h3 {margin-block:22px 10px}
+.structural .diff p {margin-top:12px}
+.structural [data-phase] th b {font:600 17px/1.6 var(--mono);color:var(--blue)}
+.structural [data-phase]:target th {background:var(--sea);box-shadow:inset 4px 0 0 var(--teal)}
+@media screen and (max-width:1100px) {
+  .structural .ranking td,.structural .ranking th {padding:12px}
+}
+@media screen and (max-width:800px) {
+  .route {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 26px}
+  .route li:nth-child(2)::after {content:none}
+}
+@media screen and (max-width:720px) {
+  .structural .trial,.structural .challenge {padding:10px 12px 14px}
+  .structural .choices {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .structural fieldset label {padding:8px 5px;font-size:15px;gap:5px}
+  .structural .challenge label {padding:10px;gap:8px}
+  .structural .challenge [data-outcome] {padding:12px}
+  .structural .boards {grid-template-columns:1fr;gap:10px}
+  .structural .board {padding:12px}
+  .scene-title h3 {font-size:18px}
+  .structural .ranking th:first-child,.structural .ranking td:not(:last-child) {width:100%}
+  .structural .ranking td+td {padding-top:0}
+  .structural .meta {letter-spacing:0;gap:6px;flex-wrap:wrap}
+  .structural .steps h3 {min-height:28px}
+  .reason div {grid-template-columns:1fr;gap:2px}
+  .branch {display:block}
+  .branch b {display:block}
+}
+@media screen and (max-width:540px) {
+  .route {grid-template-columns:1fr;gap:8px}
+  .route li {padding:8px 0 4px 28px}
+  .route li:not(:last-child)::after {content:'↓';top:9px;right:auto;left:2px}
+  .structural .status {column-gap:12px}
+}
+@media print {
+  .structural .status a,.structural .choices,.structural .challenge label,.structural legend {display:none}
+  .structural .status b {padding:0;color:black}
+  .structural .trial,.structural .challenge {padding:0;border:0;break-inside:avoid}
+  .structural .board {border:1px solid #888;padding:9px}
+  .structural .board strong {font-size:11pt}
+  .structural .board small,.structural .board p,.reason,.structural .steps p {font-size:10pt}
+  .structural header+details+section {margin-top:14pt}
+  .structural .scene-title h3 {font-size:12pt}
+  .route {gap:12px}
+  .route li,.branch {color:black;border-color:#777}
+  .route li:not(:last-child)::after,.branch b {color:black}
+  .route li:not(:last-child)::after {content:none}
+  .structural .ranking td,.structural .ranking th {font-size:9pt;padding:6px}
+  .points,.points b {font-size:9pt}
+  .structural .mobile-toc,.structural .mobile-toc[open] {display:none}
+}
