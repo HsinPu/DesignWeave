@@ -1,6 +1,7 @@
 import {routeOptimization} from './op-intent.mjs'
 import {openOptimization,discover} from './op-scope.mjs'
 import {dispose} from './auto-build.mjs'
+import {repairCopies} from './op-fix.mjs'
 import {diagnose} from './op-diagnose.mjs'
 
 export async function runOptimization(options={}){
@@ -18,6 +19,15 @@ export async function runOptimization(options={}){
     result.findings=ctx.advice.items.length
     result.qa={status:ctx.initial.status,coverage:ctx.initial.coverage,points:ctx.baseQA.records.length}
     result.reason='audit'
+    if(!intent.copy)return result
+    const item=await repairCopies(ctx)
+    result.rounds=ctx.rounds
+    if(item){
+      ctx.item=item
+      result.candidate=item.path
+      result.changes=Object.keys(item.changes)
+      result.reason='preview'
+    }else result.reason=result.missing.length?'incomplete-scope':result.findings?'review':'no-fix-needed'
     return result
   }catch(error){
     return {...result,reason:'unverified',missing:[...result.missing||[],error.message]}

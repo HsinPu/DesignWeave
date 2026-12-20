@@ -2,6 +2,10 @@
 
 版本依 SemVer 管理。以下日期使用臺北時間，僅記錄本機版本，未上傳套件服務。
 
+## 1.118.0 · 2026-12-20
+
+- OP5. Repair evidenced CSS declarations on isolated copies and compare the result with the original site.
+
 ## 1.117.0 · 2026-12-20
 
 - OP4. Run a read-only Design QA review and record evidence, risks and retest steps for local fixes.

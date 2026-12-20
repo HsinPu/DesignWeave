@@ -31,3 +31,9 @@
 自動建立原站基準，輸出附位置、依據、風險和複驗方法的改善建議。
 
 `node --test tests/optimization-audit.test.mjs tests/optimization-style.test.mjs` 共 4 項通過。五種寬度的實際按鈕間距都是 2 px。未授權修正時只有基準與建議，確認缺失資料不顯示為通過。
+
+## OP5 · 1.118.0
+
+依據原站規範在隔離副本微調樣式，每輪重測並保留來源差異。尚未寫回原站。
+
+`node --test tests/optimization-repair.test.mjs tests/optimization-audit.test.mjs` 通過 4 項。確認預覽只變更授權的單一宣告，拒絕重複宣告、全域選擇器、越界內容及沒有原站依據的值。
