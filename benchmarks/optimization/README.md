@@ -7,3 +7,9 @@
 `node --test tests/optimization-baseline.test.mjs tests/auto-intent.test.mjs` 在 Windows 上通過 4 項。以合成費用台重播五個寬度與兩種角色，兩輪十個測點相同。只加大兩個按鈕的間距通過，另四份改錯對象、換掉品牌色、縮小字級及漏測角色的副本均遭攔截。此測試直接量實際邊界和原站操作結果，只校驗開發用對照，不是已安裝 Skill 的成績。
 
 獨立試用須分開保存站點、口令、版本與工作識別，未啟動、未執行和未驗證都保留在原分母。固定命令、助手自己提供的成功訊息、相同的來源雜湊都無法單獨證明做對了事。
+
+## OP1 · 1.114.0
+
+分開辨識優化與重構，支援完整原句、指定子目錄、唯讀及預覽。此階段只判斷範圍。
+
+`node --test tests/optimization-intent.test.mjs tests/auto-intent.test.mjs` 通過 4 項。包含取消、子目錄大小寫、歧義、權限撤回及非使用者來源。

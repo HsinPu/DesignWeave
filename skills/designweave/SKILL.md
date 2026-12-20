@@ -1,9 +1,9 @@
 ---
 name: designweave
-description: "Run Design QA. Use DesignWeave for full automatic website redesign (使用 DesignWeave 全自動重構網站). Map pages, verify tasks and preview structural HTML or React redesigns with evidence from 86 sites. Design, implement, repair, or review web interfaces, responsive layouts, UI accessibility and project design systems. Redesign existing sites with side-by-side previews, staged edits, regression checks and rollback. Use DesignWeave for automatic web specs (使用 DesignWeave 寫 spec). Write or update offline HTML web specs, PRDs, UI annotations, flowcharts, API and event contracts, decision records, runbooks and acceptance tracking. Find and compare color palettes, check contrast, or export light and dark theme tokens on request. 適用於既有網站重構、改版提案、前端設計、網頁規格書、畫面標註、流程圖、需求與驗收追蹤、配色查詢、品牌色與明暗主題、手機排版修復、設計品質檢查、介面審查與 DESIGN.md 整理。Skip translation-only tasks and backend-only changes."
+description: "Run Design QA. Preserve existing style and behavior during website optimization (使用 DesignWeave 全自動優化網站). Use DesignWeave for full automatic website redesign (使用 DesignWeave 全自動重構網站). Map pages, verify tasks and preview structural HTML or React redesigns with evidence from 86 sites. Design, implement, repair, or review web interfaces, responsive layouts, UI accessibility and project design systems. Redesign existing sites with side-by-side previews, staged edits, regression checks and rollback. Use DesignWeave for automatic web specs (使用 DesignWeave 寫 spec). Write or update offline HTML web specs, PRDs, UI annotations, flowcharts, API and event contracts, decision records, runbooks and acceptance tracking. Find and compare color palettes, check contrast, or export light and dark theme tokens on request. 適用於既有網站重構、改版提案、前端設計、網頁規格書、畫面標註、流程圖、需求與驗收追蹤、配色查詢、品牌色與明暗主題、手機排版修復、設計品質檢查、介面審查與 DESIGN.md 整理。Skip translation-only tasks and backend-only changes."
 license: MIT
 metadata:
-  version: "1.113.1"
+  version: "1.114.0"
 ---
 
 # DesignWeave
@@ -17,6 +17,7 @@ metadata:
 - **[全自動 Spec](references/auto-spec.md)**　直接要求「使用 DesignWeave 寫 spec」或「$designweave 寫 spec」時優先讀這份指南。保留完整限制，由你依 [auto-spec.mjs](scripts/auto-spec.mjs) 完成盤點、選案、撰寫、逐條複讀、修正及受控交付。只詢問、引用、否定、翻譯、唯讀、局部輸出或只重構時不啟動整套文件寫入。專案內只授權交付 `docs/spec/`。不要順手建立或改寫 README、AGENTS、MEMORY、DESIGN 等維護文件。
 - **[網頁規格書](references/spec.md)**　寫 Spec、PRD、畫面或元件規格、操作流程、驗收追蹤時，用 [spec.mjs](scripts/spec.mjs) 把專案需求整理成可離線開啟的 HTML。依閱讀任務選版型，預設 SP-07。用 `pattern SP-xx` 查一份相近示例，按[寫法指南](references/spec-writing.md)取用決策表、情境、事件、資料、維運、遷移或衡量等段落。依專案證據畫出含例外與返回路徑的流程圖，另列狀態、服務時序、API 欄位、復原和可量測的驗收門檻。未知部分列為待確認。只有文件需求時保留產品程式。只要求解說或比較時維持唯讀。
 - **[建立](references/create.md)**　依受眾、內容和主要任務決定資訊層級、字體、色彩與操作狀態。從真實內容出發，讓手機和桌面都能完成核心流程。
+- **[全自動網站優化](references/auto-optimize.md)**　直接要求「使用 DesignWeave 全自動優化網站」或「$designweave 全自動優化網站」時，讀這份指南。保留原有風格與操作。完整保留限制，檢查、預覽、引用或規劃不能授權寫入。
 - **[全自動重構](references/auto-redesign.md)**　使用者直接要求「使用 DesignWeave 全自動重構網站」或「$designweave 全自動重構網站」時，先讀本分流及[結構重構](references/structural-redesign.md)，由你盤點、建立操作證據、比較與複驗。一般站點的結構變更目前停在隔離預覽。只檢查、僅預覽、等我選、否定、引用或討論功能不授權套用。
 - **[既有網站重構](references/redesign.md)**　為現有網站改版、比較方向或分批重構時，先盤點原站，依真實操作寫保護條件，用 [redesign.mjs](scripts/redesign.mjs) 保存基準。自行設計並實作隔離副本，預設交付三案等使用者選擇。選案後產生 SP-07。獲准修改原站才可套用，逐批驗證並交付前後對照與復原方式。
 - **[修改或修復](references/change.md)**　先找出首個失敗的操作或排版約束。沿用現有元件，優先解除造成問題的局部限制。考慮窄容器、長文案與放大文字，保留內容、焦點與可點擊區。避免用裁切、隱藏、任意縮字掩蓋溢出。
