@@ -94,12 +94,36 @@ async function execute(page,row,timeout,frame=page){
   }
   await step(frame,row,timeout)
 }
+// Re-read the actual assertion after the wait, also on a negative. A missing target is not a wrong value.
+async function readback(page,row){
+  const [op,selector,field]=row
+  if(op==='url')return fromURL(page.url())
+  const target=page.locator(selector)
+  if(op==='count')return target.count()
+  if(op==='visible'||op==='hidden')return (await target.isVisible())===(op==='visible')
+  ensure(await target.count()===1,'Unobservable result for '+op)
+  if(op==='text'){
+    ensure(await target.isVisible(),'Cannot compare invisible results')
+    return (await target.innerText()).trim()
+  }
+  if(op==='attribute')return target.getAttribute(field)
+  if(op==='checked')return target.isChecked()
+  ensure(op==='value'&&!await target.evaluate(e=>e.matches('input[type=password],input[type=file]')),'Private result')
+  return target.inputValue()
+}
+function observed(row,value,negative=false){
+  const [op,selector,field,expected]=row
+  const wanted=op==='url'?selector:op==='attribute'?expected:['visible','hidden'].includes(op)?true:field
+  ensure((value===wanted)!==negative,'Assertion changed before readback')
+  const secret=/password|secret|authorization|token|api.key|密碼|金鑰/i.test(selector+' '+(op==='attribute'?field:''))
+  return {op,actual:secret||String(value).length>512?{hidden:true,sha:digest(value)}:value}
+}
 export async function replayTask(browser,view,t,point={},counter=false,witness){
   const path=t.path,timeout=point.timeout??2200
   const recipe={...point,path,timeout,mocks:(counter?t.counter.mocks:undefined)??t.mocks??[]}
   const out=await isolate(browser,view,recipe,async(page,env)=>{
     const before=await observePage(page),trace=[],used=[]
-    let rejected=false
+    let rejected=false,alternative=null
     for(const [idx,row] of t.steps.entries()){
       const i=idx+1,cmd=counter&&t.counter.step===i?t.counter.instead:row
       if(operations.has(cmd[0])&&!['back','reload'].includes(cmd[0])){
@@ -110,6 +134,7 @@ export async function replayTask(browser,view,t,point={},counter=false,witness){
       try{await execute(page,cmd,counter?Math.min(timeout,450):timeout)}
       catch(err){
         if(counter&&i===t.counter.failsAt&&/^Outcome did not match: /.test(err.message)){
+          alternative={i,...observed(cmd,await readback(page,cmd),true)}
           rejected=true
           break
         }
@@ -121,11 +146,12 @@ export async function replayTask(browser,view,t,point={},counter=false,witness){
       }
       const obs=await observePage(page)
       ensure(!obs.gaps.length,'Unverified task state')
-      trace.push({i,op:cmd[0],at:obs.path,proof:obs.proof,requests:env.calls.length})
+      const result=t.proof.includes(i)?observed(cmd,await readback(page,cmd)):undefined
+      trace.push({i,op:cmd[0],at:obs.path,proof:obs.proof,requests:env.calls.length,...result?{result}:{}})
       if(!counter&&witness&&t.proof.includes(i))await witness(page,obs,i,trace)
     }
     ensure(!counter||rejected,'Counterexample was accepted')
-    return {before:before.proof,trace,rejected,used:used.map(sha),end:(await observePage(page)).proof}
+    return {before:before.proof,trace,rejected,alternative,used:used.map(sha),end:(await observePage(page)).proof}
   })
   ensure(!out.gaps.length,'Task has gaps: '+out.gaps.join(','))
   return {...out.result,calls:out.calls,loaded:out.loaded}
@@ -133,7 +159,7 @@ export async function replayTask(browser,view,t,point={},counter=false,witness){
 export async function proveTask(browser,view,t,point={},witness){
   const positive=await replayTask(browser,view,t,point,false,witness)
   const negative=t.counter?await replayTask(browser,view,t,point,true):null
-  const signature=({before,trace,rejected,end,calls})=>({before,trace,rejected,end,calls})
+  const signature=({before,trace,rejected,alternative,end,calls})=>({before,trace,rejected,alternative,end,calls})
   return {id:t.id,role:t.role,branch:t.branch,route:t.path,status:'confirmed',positive,negative,
     hash:digest([signature(positive),negative&&signature(negative)])}
 }

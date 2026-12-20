@@ -32,6 +32,8 @@ for(const kind of ['static','react','typed'])test('SR6 | '+kind+' writes only is
         const test=await isolate(ctx.browser,item.view,pointFor('index.html',320),async page=>{
           const press=async selector=>page.locator(selector).click({timeout:1500})
           await press('#line02')
+          assert.match(await page.locator('[data-dw-sr-context]').innerText(),/磅秤\s+02/)
+          assert.doesNotMatch(await page.locator('[data-dw-sr-context]').innerText(),/C91/)
           await press('[data-dw-sr-panel="g1"] [data-dw-sr-jump]')
           await press('[data-dw-sr-resume]')
           assert.equal(await page.evaluate(()=>document.activeElement.id),'line02')
@@ -39,6 +41,7 @@ for(const kind of ['static','react','typed'])test('SR6 | '+kind+' writes only is
           await press('[data-dw-sr-panel="g1"] [data-dw-sr-jump]')
           await press('[data-dw-sr-resume]')
           assert.equal(await page.evaluate(()=>document.activeElement.dataset.dwSrPanel),'g1')
+          assert.equal(await page.locator('[data-dw-sr-context]').textContent(),'')
           assert.equal(await page.locator('#line').textContent(),'C91-02')
           await press('#cancel')
           assert.equal(await page.evaluate(()=>document.activeElement.id),'line02')

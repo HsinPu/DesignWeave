@@ -1,29 +1,26 @@
 import {realpath} from 'node:fs/promises'
 import {randomUUID} from 'node:crypto'
-import {join,resolve,relative,isAbsolute} from 'node:path'
+import {join,resolve} from 'node:path'
 import {tmpdir} from 'node:os'
 import {digest,ensure,fields,json} from './spec-model.mjs'
 import {directory,writeNew,fresh} from './spec-io.mjs'
 import {classify,mandate} from './auto-intent.mjs'
 import {implementation} from './auto-source.mjs'
 import {separate} from './qa-plan.mjs'
-import {structuralTree} from './sr-map.mjs'
+import {structuralTree,trustedHost} from './sr-map.mjs'
+import {localAssistant} from './sr-assistant.mjs'
 import {launchSR,snapshot,isolate,observePage,routeURL} from './sr-browser.mjs'
 import {automaticControls,automaticProbe,proveTask,validateTasks} from './sr-tasks.mjs'
 
 export const widths=[320,390,768,1024,1440,1920]
-export async function trustedHost(root,path){
-  ensure(path,'Supply a trusted host directory outside the site')
-  const host=await realpath(await directory(path))
-  const rel=relative(root,host)
-  ensure(isAbsolute(rel)||/^\.\.(?:[\\/]|$)/.test(rel),'Tools must come from outside the site')
-  return host
-}
+export {trustedHost}
 export const pointFor=(path,width)=>({path,width,height:width<500?844:900})
 export async function beginStudy(options){
   const intent=classify(options.request,options.source)
   ensure(intent.write,'No current direct request for automatic redesign')
   ensure(options.synthetic===true,'Use verified local synthetic data only')
+  if(options.assistant)ensure(options.assistant===true&&options.work&&!options.assist&&!options.journeys,
+    'Use a new private workspace and one assistant for this session')
   const base=await realpath(await directory(options.root||process.cwd()))
   const root=intent.site?await realpath(await directory(join(base,intent.site))):base
   const access=mandate(options,root)
@@ -39,14 +36,16 @@ export async function beginStudy(options){
   options.onWorkspace?.(work)
   const toolchain=await trustedHost(root,options.toolchain||driverRoot)
   const runtime=await implementation()
-  const scope={schema:1,root,request:digest(options.request),source:tree.id,graph:tree.graph.identity,runtime}
+  const scope={schema:1,session:access.id,root,request:digest(options.request),source:tree.id,graph:tree.graph.identity,runtime}
   const started=Date.now()
   const limits={screens:240,seconds:1800,rounds:3,modelCalls:12,observations:500,...options.budget}
   for(const [key,max] of Object.entries({screens:5000,seconds:86400,rounds:3,modelCalls:100,observations:5000}))
     ensure(Number.isSafeInteger(limits[key])&&limits[key]>=(key==='rounds'?0:1)&&limits[key]<=max,'Invalid '+key+' budget')
   await writeNew(work,{'scope.json':json({...scope,limits}),'site-map.json':json(tree.graph)})
-  return {scope,access,work,root,tree,driverRoot,toolchain,runtime,limits,started,options,
+  const ctx={scope,access,work,root,tree,driverRoot,toolchain,runtime,limits,started,options,
     deadline:started+limits.seconds*1000,usage:{screens:0,observations:0,modelCalls:0,rounds:0}}
+  if(options.assistant)ctx.options={...options,assist:localAssistant(ctx)}
+  return ctx
 }
 export async function charge(ctx,what='observations',n=1){
   await ctx.access.check(ctx.recovering?'restore':'measure')
@@ -60,13 +59,21 @@ export async function ask(ctx,stage,packet){
   await charge(ctx,'modelCalls')
   const request={schema:1,stage,source:ctx.tree.id,graph:ctx.scope.graph,...packet}
   const response=await fn(structuredClone(request))
+  await ctx.access.check('measure')
+  ensure(Date.now()<ctx.deadline,'Assistant reply deadline')
   ensure(response&&response.schema===1&&response.stage===stage&&response.source===request.source&&response.graph===request.graph,
     'Stale or malformed assistant evidence')
   const size=Buffer.byteLength(JSON.stringify(response))
   ensure(size<128*1024,'Assistant response exceeds working limit')
   const result=JSON.parse(JSON.stringify(response))
-  await writeNew(ctx.work,{['consultation-'+ctx.usage.modelCalls+'.json']:json({stage,prompt:digest(request),
-    response:digest(result),size})})
+  const audit={schema:1,session:ctx.access.id,stage,turn:ctx.usage.modelCalls,previous:ctx.previous||ctx.access.claim,
+    prompt:digest(request),response:digest(result),size,via:ctx.options.assistant?'local':'host'}
+  await writeNew(ctx.work,{['consultation-'+audit.turn+'.json']:json(audit)})
+  ctx.consultations??=[]
+  ctx.consultations.push(audit)
+  ctx.previous=digest(audit)
+  const live=await structuralTree(ctx.root,{driverRoot:ctx.driverRoot,parserRoot:ctx.options.parserRoot})
+  ensure(live.id===ctx.scope.source&&live.graph.identity===ctx.scope.graph,'Site changed while awaiting assistant')
   return result
 }
 export const testPoint=async(browser,view,point,hook)=>isolate(browser,view,point,async page=>{

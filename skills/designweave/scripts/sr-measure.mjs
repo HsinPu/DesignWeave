@@ -45,7 +45,7 @@ export function reserve(ctx,writing=false){
   for(const r of matrix){
     const tasks=actionOf(ctx,r.point.path)
     screens+=r.change?(ctx.options.reviewScreens?3:2):1
-    observations+=1+Number(!!r.change)+tasks.reduce((n,t)=>n+(t.counter?2:1),0)+r.actions.length
+    observations+=1+3*Number(!!r.change)+tasks.reduce((n,t)=>n+(t.counter?2:1),0)+r.actions.length
     actions+=tasks.length+r.actions.length
     for(const t of tasks)screens+=t.proof.filter(i=>counted(ctx,t,i)).length*2
     for(const [, , ,route] of r.actions)if(route===r.point.path)screens+=r.change?2:1
@@ -196,6 +196,7 @@ export async function measure(ctx,name,view,{candidate,against,exact=false,timin
         checkAssets(against?.assets[tag],p.loaded,view,scope,exact)
       }
       out.tasks.push({id,role:t.role,branch:t.branch,hash:proof.hash,used:proof.positive.used,
+        results:proof.positive.trace.filter(s=>s.result).map(s=>({i:s.i,...s.result})),alternative:proof.negative?.alternative??null,
         calls:proof.positive.calls,rejected:proof.negative?.rejected??null})
     }
     for(const [i,a] of sample.automatic.entries()){

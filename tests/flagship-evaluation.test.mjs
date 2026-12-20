@@ -39,7 +39,16 @@ test('Frozen candidate | preserve prior keywords and rule bodies under the new p
   'scripts/extended-cases.mjs','scripts/product-cases.mjs','scripts/spec-contract.mjs','scripts/spec-detail.mjs',
   'scripts/spec-diagrams.mjs','scripts/spec-process-style.mjs','scripts/spec-process.mjs',
   'scripts/spec-reference-style.mjs','scripts/spec-writing-model.mjs',
-  'scripts/spec-writing-style.mjs','scripts/spec-writing.mjs'])
+  'scripts/spec-writing-style.mjs','scripts/spec-writing.mjs',
+  'assets/structural-index.json','references/structural-redesign.md','scripts/sr-assistant.mjs',
+  'scripts/sr-browser.mjs','scripts/sr-catalog.mjs','scripts/sr-decision.mjs',
+  'scripts/sr-files.mjs','scripts/sr-frame.mjs','scripts/sr-journal.mjs',
+  'scripts/sr-map.mjs','scripts/sr-match.mjs','scripts/sr-measure.mjs',
+  'scripts/sr-plan.mjs','scripts/sr-quality.mjs','scripts/sr-ranking.mjs',
+  'scripts/sr-regions.mjs','scripts/sr-report.mjs','scripts/sr-review.mjs',
+  'scripts/sr-run.mjs','scripts/sr-study.mjs','scripts/sr-syntax.mjs',
+  'scripts/sr-tasks.mjs','scripts/sr-text.mjs','scripts/sr-transaction.mjs',
+  'scripts/sr-transform.mjs','scripts/sr-types.mjs','scripts/sr-variants.mjs'].sort())
   assert.equal(r.files,pinned.files+newFiles.length)
   assert.equal(r.candidate,'1.73.0')
   assert.equal(r.original,fingerprint)

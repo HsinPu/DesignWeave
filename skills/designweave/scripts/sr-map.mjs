@@ -1,10 +1,18 @@
-import {join,posix} from 'node:path'
+import {join,posix,relative,isAbsolute} from 'node:path'
 import {realpath} from 'node:fs/promises'
 import {sha,ensure,digest} from './spec-model.mjs'
 import {directory,readBytes,stat} from './spec-io.mjs'
 import {affected,inventory} from './redesign-inventory.mjs'
 import {fold,local} from './redesign-core.mjs'
 import {parsers,syntax} from './sr-syntax.mjs'
+
+export async function trustedHost(root,path){
+  ensure(path,'Supply a trusted host directory outside the site')
+  const host=await realpath(await directory(path))
+  const rel=relative(root,host)
+  ensure(isAbsolute(rel)||/^\.\.(?:[\\/]|$)/.test(rel),'Tools must come from outside the site')
+  return host
+}
 
 const unique=items=>[...new Set(items)].sort()
 const supported=/\.(?:html?|m?js|jsx|ts|tsx|css)$/i
@@ -51,7 +59,8 @@ export async function structuralTree(input,options={}){
   const entries=[],checked=new Set()
   const note=(file,reason,at)=>unknown.push({file,reason,...Number.isInteger(at)?{at}:{}})
   let tools
-  try{tools=await parsers(options.parserRoot||options.driverRoot)}
+  const location=options.parserRoot||options.driverRoot
+  try{tools=await parsers(await trustedHost(root,location))}
   catch{note('','Missing trusted parse5 8.0.1 and TypeScript 6.0.3 host tools')}
   let size=0
   async function load(file,hash,max){

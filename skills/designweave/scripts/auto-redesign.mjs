@@ -21,6 +21,9 @@ export {restoreAuto}
 export async function runAuto(options={}){
   const intent=classify(options.request,options.source)
   if(!intent.write)return {status:'not-started',route:intent.route,files:[]}
+  ensure(options.structural===undefined||typeof options.structural==='boolean','Choose a supported redesign mode')
+  if(options.structural===true)return runStructural(options)
+  ensure(!options.assistant,'The local exchange requires structural preview')
   const update=phase=>options.progress?.(phase)
   let ctx,pick,outcome
   try{
@@ -50,14 +53,20 @@ export async function runAuto(options={}){
 }
 export async function main(args,onWorkspace){
   const [cmd,...rest]=args
-  ensure(['run','route','restore','map','explore','match','plan','draft','verify','rehearse','restore-structural'].includes(cmd),'Expected run, route, map, explore, match, plan, draft, verify, rehearse, restore-structural or restore')
+  const methods={run:runAuto,explore,match:compareSite,plan:planSite,draft:draftSite,verify:runStructural,rehearse:rehearseStructural}
+  const inspection=['route','restore','map','restore-structural'].includes(cmd)
+  ensure(inspection||Object.hasOwn(methods,cmd),'Expected run, route, map, explore, match, plan, draft, verify, rehearse, restore-structural or restore')
+  const structural=cmd==='run'?rest.includes('--structural'):!inspection
   const options={onWorkspace},seen=new Set()
-  const names={...['map','explore','match','plan','draft','verify','rehearse','restore-structural'].includes(cmd)?{parser:'parserRoot'}:{},request:'request',root:'root',work:'work',driver:'driverRoot',toolchain:'toolchain'}
+  const names={...structural||['map','restore-structural'].includes(cmd)?{parser:'parserRoot'}:{},request:'request',root:'root',work:'work',driver:'driverRoot',toolchain:'toolchain'}
   for(let i=0;i<rest.length;i++){
     const flag=rest[i],key=flag.slice(2)
     ensure(flag.startsWith('--')&&!seen.has(key),'Use each named option once')
     seen.add(key)
-    if(key==='synthetic'&&['run','explore','match','plan','draft','verify','rehearse','restore-structural'].includes(cmd))options.synthetic=true
+    if(key==='structural'&&(cmd==='run'||cmd==='rehearse'))options.structural=true
+    else if(key==='assistant'&&structural)options.assistant=true
+    else if(key==='no-cases'&&structural)options.skip=true
+    else if(key==='synthetic'&&(!inspection||cmd==='restore-structural'))options.synthetic=true
     else if(key==='write'&&['restore','restore-structural'].includes(cmd))options.write=true
     else{
       ensure(Object.hasOwn(names,key)&&rest[i+1]&&!rest[i+1].startsWith('--'),'Missing or unsupported '+flag)
@@ -81,7 +90,7 @@ export async function main(args,onWorkspace){
   const cancel=()=>{if(stop.signal.aborted)halted=true;stop.abort()}
   process.on('SIGINT',cancel)
   try{
-    return await (cmd==='rehearse'?rehearseStructural:cmd==='verify'?runStructural:cmd==='draft'?draftSite:cmd==='plan'?planSite:cmd==='match'?compareSite:cmd==='explore'?explore:runAuto)({...options,signal:stop.signal,allowed:()=>!halted,
+    return await methods[cmd]({...options,signal:stop.signal,allowed:()=>!halted,
       progress:phase=>console.error('DesignWeave · '+phase)})
   }finally{process.off('SIGINT',cancel)}
 }

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>潮汐計算室 · GPU 伺服器監控</title>
+  <link rel="stylesheet" href="fleet.css">
+</head>
+<body>
+<div class="bar"><div class="bound"><strong><i aria-hidden="true"></i> 潮汐計算室</strong><span>值班台　／　離線示範</span></div></div>
+<main>
+  <header>
+    <span class="eyebrow">TPE　 /　 NODE HEALTH</span>
+    <h1>GPU 伺服器監控</h1>
+    <p>台北機房　·　2 台在線　·　1 台需留意</p>
+  </header>
+  <section id="hosts">
+    <h2>主機清單</h2>
+    <p>同一時段兩台 GPU 使用率相同。查看卡號與取樣，找出高溫的那一台。</p>
+    <article data-host="tw-07" data-device="GPU-0" data-sample="S742" data-time="10:35" data-temp="64" data-ram="14" data-load="61,65,75,80,62,65,70,68,75,82">
+      <div class="row"><h3>tw-07</h3><span class="chip">正常</span></div>
+      <p class="spec">推論節點　/　GPU-0</p>
+      <div class="row"><span>GPU <b>82%</b></span><span>CPU <b>39%</b></span><span>記憶體 <b>56%</b></span></div>
+      <button id="view07" aria-controls="reading" aria-pressed="false">查看 tw-07</button>
+    </article>
+    <article data-host="tw-12" data-device="GPU-0" data-sample="S743" data-time="10:35" data-temp="89" data-ram="22" data-load="34,71,73,81,80,83,88,89,84,82">
+      <div class="row"><h3>tw-12</h3><span class="chip warn">高溫</span></div>
+      <p class="spec">推論節點　/　GPU-0</p>
+      <div class="row"><span>GPU <b>82%</b></span><span>CPU <b>66%</b></span><span>記憶體 <b>79%</b></span></div>
+      <button id="view12" aria-controls="reading" aria-pressed="false">查看 tw-12</button>
+    </article>
+  </section>
+  <aside id="reading">
+    <h2>單卡取樣</h2>
+    <output id="focus">尚未選取主機</output>
+    <div class="gauges">
+      <div>核心溫度<b id="temp">—</b></div>
+      <div>顯示記憶體<b id="vram">—</b></div>
+    </div>
+    <strong>GPU 使用率</strong>
+    <p id="range">從清單選一台，查看最近 10 分鐘。</p>
+    <div class="plot" id="plot" aria-hidden="true"></div>
+    <p id="trend">每分鐘一筆，共十筆。</p>
+    <button id="clear" disabled>清除選取</button>
+  </aside>
+  <section class="policy">
+    <h2>值班交接</h2>
+    <p>溫度達 85 °C 時列為高溫。交接時記下主機、裝置編號與最新取樣，再核對占用量。資料僅供練習，操作不會連線或重啟主機。</p>
+  </section>
+</main>
+<script src="fleet.js"></script>
+</body>
+</html>

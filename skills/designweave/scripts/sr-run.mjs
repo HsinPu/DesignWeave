@@ -63,7 +63,11 @@ async function execute(options,writing){
     if(writing)outcome={...outcome,disposable:true,trial:ctx.root,choice:ctx.pick?.result.name,
       outstanding:outcome.outstanding||ctx.pick?.result.missing}
     try{report=await deliverStructural(ctx,outcome)}catch(e){reportError=e.message}
-    const result={...outcome,work:ctx.work,report,reportError,files:outcome.files||[],usage:ctx.usage,
+    const result={...outcome,mode:'structural-preview',writesToInput:false,work:ctx.work,report,reportError,
+      files:outcome.files||[],usage:ctx.usage,paths:ctx.study?.paths,tasks:ctx.study?.tasks.map(t=>t.id),
+      catalog:ctx.matches?.status,compared:ctx.matches?.groups.reduce((n,g)=>n+g.cells.length,0),
+      references:ctx.matches?.picks.map(p=>({id:p.id,flow:p.flow,axes:p.axes})),
+      assistant:ctx.options.assistant?'local':ctx.options.assist?'host':'none',
       blocked:ctx.plan?.blocked,chosen:ctx.pick?.result.name,attempts:ctx.trials?.map(t=>t.result.name)}
     if(!writing)return result
     return {...result,status:outcome.status==='applied'?'rehearsed':outcome.status,rehearsal:outcome.status,

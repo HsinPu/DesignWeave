@@ -16,6 +16,9 @@ const history=name=>new URL('../products/history/1.95.0-'+name+'.json',import.me
 const previousBytes=await readFile(history('runtime'))
 const previousHash='9e5104ebab8d247c86d180f13401e453e605404a30f14806e14c4444aca115cb'
 export const galleryRelease=JSON.parse(previousBytes)
+const productBytes=await readFile(new URL('../products/history/1.104.0-runtime.json',import.meta.url))
+const productRelease=JSON.parse(productBytes)
+const productHash='8c02635b7ca12d0a607943c6da6c0845ca6eae23c56c99f121e2423782fe8bda'
 const earlier=[
   'SKILL.md','assets/cases-lock.json','assets/cases.json','assets/color-evidence-lock.json',
   'assets/color-evidence.json','assets/extended-cases.json','assets/flagship-index.json',
@@ -40,6 +43,18 @@ const earlier=[
 const additions=[...earlier,'assets/product-cases.json','scripts/product-cases.mjs','references/auto-redesign.md',
   'scripts/auto-design.mjs','scripts/auto-plan.mjs','scripts/auto-report.mjs','references/flagships.md',
   ...['admin','ai','cut','ops','work'].map(id=>'assets/flagship-'+id+'.json')].sort()
+const structural=[
+  'assets/structural-index.json','references/structural-redesign.md','scripts/sr-assistant.mjs',
+  'scripts/sr-browser.mjs','scripts/sr-catalog.mjs','scripts/sr-decision.mjs',
+  'scripts/sr-files.mjs','scripts/sr-frame.mjs','scripts/sr-journal.mjs',
+  'scripts/sr-map.mjs','scripts/sr-match.mjs','scripts/sr-measure.mjs',
+  'scripts/sr-plan.mjs','scripts/sr-quality.mjs','scripts/sr-ranking.mjs',
+  'scripts/sr-regions.mjs','scripts/sr-report.mjs','scripts/sr-review.mjs',
+  'scripts/sr-run.mjs','scripts/sr-study.mjs','scripts/sr-syntax.mjs',
+  'scripts/sr-tasks.mjs','scripts/sr-text.mjs','scripts/sr-transaction.mjs',
+  'scripts/sr-transform.mjs','scripts/sr-types.mjs','scripts/sr-variants.mjs',
+  'scripts/auto-recover.mjs','scripts/auto-redesign.mjs','scripts/qa-apply.mjs',
+  'scripts/redesign-edit.mjs']
 const delta=['assets/flagship-cut.json','assets/flagship-index.json','assets/flagship-lock.json',
   'assets/flagship-pack.json','references/flagships.md','scripts/flagship-data.mjs',
   'scripts/flagship-root.mjs','scripts/flagships.mjs']
@@ -75,20 +90,28 @@ export async function verifyRuntime(){
   assert.equal(galleryRelease.products.matrix,await hash(history('gallery-matrix')))
   assert.equal(galleryRelease.products.previousArchive,revision.archives['DesignWeave-'+revision.version+'-flagships.zip'])
   assert.equal(galleryRelease.websites.previousArchive,revision.archives['DesignWeave-'+revision.version+'-sites.zip'])
-  assert.equal(successor.previous,previousHash)
-  assert.deepEqual(Object.keys(successor.runtime).sort(),additions)
-  assert.deepEqual(names,[...new Set([...Object.keys(pinned.runtime),...additions])].sort())
+  assert.equal(digest(productBytes),productHash)
+  assert.equal(productRelease.version,'1.104.0')
+  assert.equal(productRelease.previous,previousHash)
+  assert.deepEqual(Object.keys(productRelease.runtime).sort(),additions)
+  assert.equal(successor.previous,productHash)
+  const current=[...additions,...structural].sort()
+  assert.deepEqual(Object.keys(successor.runtime).sort(),current)
+  assert.deepEqual(names,[...new Set([...Object.keys(pinned.runtime),...current])].sort())
   const version=JSON.parse(await readFile(join(root,'package.json'))).version
   assert.equal(version,successor.version)
   assert.notEqual(version,revision.version)
   assert.deepEqual(Object.keys(successor.archives).sort(),['flagships','sites','skill'].map(k=>'DesignWeave-'+version+'-'+k+'.zip'))
-  const previous=pack=>galleryRelease.archives['DesignWeave-'+galleryRelease.version+'-'+pack+'.zip']
-  const shipped=pack=>successor.archives['DesignWeave-'+version+'-'+pack+'.zip']
-  assert.equal(successor.products.previousArchive,previous('flagships'))
-  assert.notEqual(shipped('flagships'),previous('flagships'))
+  const archive=(release,pack)=>release.archives['DesignWeave-'+release.version+'-'+pack+'.zip']
+  for(const [key,pack] of [['products','flagships'],['websites','sites']]){
+    const gallery=archive(galleryRelease,pack),product=archive(productRelease,pack)
+    assert.equal(productRelease[key].previousArchive,gallery)
+    assert.notEqual(product,gallery)
+    assert.deepEqual(successor[key],{...productRelease[key],previousArchive:product})
+    assert.equal(archive(successor,pack),product)
+  }
+  assert.notEqual(archive(successor,'skill'),archive(productRelease,'skill'))
   assert.equal(successor.products.matrix,await hash(new URL('./gallery-matrix.json',import.meta.url)))
-  assert.equal(successor.websites.previousArchive,previous('sites'))
-  assert.notEqual(shipped('sites'),previous('sites'))
   const {execFileSync}=await import('node:child_process')
   const script=['import json','from tools.release import build,sha','from tools.flagship_pack import build as products',
     'print(json.dumps({k:sha(v) for k,v in {**build(),**products()}.items() if k.endswith(("-skill.zip","-sites.zip","-flagships.zip"))}))'].join('\n')
@@ -102,7 +125,7 @@ export async function verifyRuntime(){
     assert.equal(digest(value),successor.runtime[name]??revision.runtime[name]??pinned.runtime[name],name+' changed after the release freeze')
   }
   return {candidate:pinned.version,version,files:names.length,original:fingerprint,revision:revision.version,
-    fingerprint:digest(JSON.stringify([previousHash,successor]))}
+    fingerprint:digest(JSON.stringify([productHash,successor]))}
 }
 export async function verifyArchives(dir,releaseSeal){
   const {archives}=trial(releaseSeal).pack

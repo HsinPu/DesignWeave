@@ -9,7 +9,9 @@ import {redRun,serial} from './auto-plan.mjs'
 import {exclusive,lockName,rebuild,verifyLive,writeBatches,projectChecks} from './auto-apply.mjs'
 import {edit,history,recover,undoContext,verify} from './redesign-edit.mjs'
 import {attempts,clearDeadLock,session} from './qa-session.mjs'
-import {loadRun} from './qa-evidence.mjs'
+import {engine,loadRun} from './qa-evidence.mjs'
+
+const changedEngine='QA engine changed. Use the trusted version that recorded the baseline to verify recovery.'
 
 async function outstanding(ctx,source){
   const open=[]
@@ -44,6 +46,8 @@ async function replay(ctx,options,source){
     ctx.service=await serve(ctx,ctx.original,Number(new URL(ctx.plan.check.origin).port))
   await rebuild(ctx,{},ctx.original)
   await projectChecks(ctx,options,'restore')
+  // Only a matching QA engine can compare this reference. Preserve the restoration and its journal.
+  ensure(!ref.errors.some(e=>e.file==='engine'),changedEngine)
   const result=await verifyLive(ctx,{},ref,'restore')
   ensure(result.status==='matched','Incomplete restoration')
   await fence(ctx)
@@ -145,8 +149,12 @@ export async function restoreAuto(work,options={}){
   const raw=await redRun(ctx)
   ensure(raw.run.automatic===scope.id&&scope.plan===digest(plan),'Mismatched recovery scope')
   const state=await history(await undoContext(raw))
-  if(!options.write)return {status:'preview',active:[...state.active.keys()],pending:state.pending?.batch||null,
-    remaining:await outstanding(ctx,raw.run.hashes)}
+  if(!options.write){
+    const recorded=await readJSON(join(qa,'session.json'))
+    const warnings=recorded.engine===await engine()?[]:[changedEngine]
+    return {status:'preview',active:[...state.active.keys()],pending:state.pending?.batch||null,
+      remaining:await outstanding(ctx,raw.run.hashes),...(warnings.length?{warnings}:{})}
+  }
   await ctx.access.check('restore')
   options.onWorkspace?.(work)
   await releaseAbandoned(ctx)

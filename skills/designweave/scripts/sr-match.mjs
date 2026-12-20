@@ -14,17 +14,17 @@ export async function constraints(tree,options={}){
     rules.push(bytes.toString())
   }
   const source=rules.join('\n')
-  const skip=/(?:禁止|不准|不要|不可|不得|勿|不允許)(?:使用|查詢|查找|查|參考|引用)?(?:外部|任何|設計)?(?:案例|範例)|(?:do not|never|no)\s+(?:(?:use|look up|consult|read|reference)\s+)?(?:external\s+)?(?:examples?|case[s ]|references?)/i.test(source)
-  const keep=/(?:禁止|不可|不得|不准)(?:改寫|修改|寫入|重構|更動)|僅(?:准|允許|可)(?:修改|調整)?(?:樣式|CSS)|只改(?:樣式|CSS)|\b(?:read.only|css.only|no edits|do not (?:modify|edit|change|rewrite|refactor))\b/i.test(source)
+  const skip=/(?:禁止|不准|不要|不可|不得|勿|不允許|不|略過|停用)(?:使用|查詢|查找|查|參考|引用|查閱)?(?:外部|任何|設計)?(?:案例|範例)|(?:do not|never|no)\s+(?:(?:use|look up|consult|read|reference)\s+)?(?:external\s+)?(?:examples?|case[s ]|references?)/i.test(source)
+  const keep=/(?:禁止|不可|不得|不准|不要|不)(?:改寫|修改|寫入|重構|更動|改動)|(?:只|僅)(?:准|允許|可|能)?(?:修改|改|調整)?\s*(?:樣式|CSS)|唯讀|只讀|\b(?:read.only|css.only|no edits|do not (?:modify|edit|change|rewrite|refactor))\b/i.test(source)
   return {skip:skip||!!options.projectRule||!!options.skip,keep:keep||!!options.keep,documents:rules.length}
 }
 function appearance(desktop,mobile){
-  const density=s=>s.controls.filter(c=>c.box[1]<900&&c.box[1]+c.box[3]>0).length
+  const density=s=>s.controls.filter(({box:[x,y,w,h]})=>y<(s.width<500?844:900)&&y+h>0&&x<s.width&&x+w>0).length
   const nav=desktop.landmarks.find(x=>['navigation','nav'].includes(x.tag))?.box
   const light=(desktop.style.color.match(/\d+/g)||[]).slice(0,3).map(Number).reduce((a,b)=>a+b,0)>430
   return {home:desktop.path==='index.html',density:density(desktop),phone:mobile?density(mobile):undefined,
     navigation:!nav?'none':nav[2]>nav[3]?'row':nav[0]<desktop.width/2?'left':'right',
-    tone:light?'dark':'light',rows:desktop.controls.some(c=>c.row),fields:desktop.controls.some(c=>c.field),
+    tone:light?'dark':'light',rows:desktop.controls.some(c=>c.row),fields:desktop.controls.some(c=>['input','textarea','select'].includes(c.tag)),
     accessible:desktop.controls.every(c=>c.name||c.disabled)}
 }
 const all=a=>[...new Set(a)]
@@ -39,6 +39,7 @@ export function needsFor(record,graph,interpretations=[]){
     const text=[...desk.titles,...desk.frames.flatMap(f=>f.titles),...desk.controls.map(c=>c.name),
       ...desk.example,...mobile.titles].join(' ').slice(0,6000)
     const sample=appearance(desk,mobile)
+    if(tasks.some(t=>t.counter&&record.proofs.filter(p=>p.task===t.id&&p.proof.negative?.rejected).length===2))sample.home=false
     const examples=tasks.map(t=>t.goal).join(' ')
     needs.push({id:'layout-'+witness[0],axis:'design',path,query:(examples+' '+text).trim(),sample,
       template:digest([sample,desk.landmarks.map(l=>l.tag),desk.controls.map(c=>[c.tag,c.role,c.type]),all(tasks.map(t=>t.role)).sort()]),
@@ -83,7 +84,9 @@ export async function matchSite(ctx){
   const {options,tree,study:record}=ctx
   const policy=await constraints(tree,options)
   const catalog=await structuralCatalog({...options,skip:policy.skip})
-  const needs=needsFor(record,tree.graph)
+  const planned=ctx.regions&&new Set(ctx.regions.targets.flatMap(t=>t.paths))
+  const scope=items=>items.map(n=>planned&&!planned.has(n.path)||options.protectedPaths?.includes(n.path)?{...n,protected:true}:n)
+  const needs=scope(needsFor(record,tree.graph))
   const summary={schema:1,source:tree.id,record:record.id,policy,catalog:catalog.id,status:catalog.status}
   if(catalog.status==='skipped'){
     const result={...summary,groups:[],picks:[],short:{read:[],spent:0,ids:[]},omitted:needs.map(n=>({need:n.id,reason:'skipped'}))}
@@ -93,16 +96,24 @@ export async function matchSite(ctx){
   }
   const controls={...options.policy,readOnly:!!(options.policy?.readOnly||policy.keep)}
   const initial=compareAll(catalog,needs,controls)
-  const gaps=initial.filter(g=>g.choice.reason).map(g=>({id:g.id,reason:g.choice.reason}))
-  let changed=[]
+  const gaps=initial.filter(g=>g.choice.reason&&!g.protected).map(g=>({id:g.id,reason:g.choice.reason}))
+  let changed=[],spent=options.prior?.spent??0
   if(gaps.length&&options.assist){
-    const hints=await ask(ctx,'clarify',{gaps,needs:needs.map(({query,...n})=>n)})
+    // Field vocabulary only. Expose no additional case identities or records before shortlisting.
+    const remaining=12288-(options.prior?.spent??0)
+    const terms=all(initial.filter(g=>g.axis==='operation'&&!g.protected&&g.choice.reason).flatMap(g=>
+      g.cells.filter(c=>c.excluded==='unbound fields'&&c.evidence.action.length).flatMap(c=>c.evidence.missing)))
+      .filter(k=>/^[a-z][a-zA-Z0-9]{0,38}$/.test(k)).sort().slice(0,32)
+    const bytes=Buffer.byteLength(JSON.stringify({terms})+'\n')
+    const vocabulary=terms.length&&bytes<=remaining?{terms}:{}
+    if(vocabulary.terms)spent+=bytes
+    const hints=await ask(ctx,'clarify',{gaps,needs:needs.map(({query,...n})=>n),...vocabulary})
     fields(hints,'schema source graph stage interpretations','clarification response')
     changed=hints.interpretations
     ensure(Array.isArray(changed)&&changed.every(x=>gaps.some(g=>g.id===x.id)),'Unexpected clarification')
   }
-  const groups=changed.length?compareAll(catalog,needsFor(record,tree.graph,changed),controls):initial
-  const short=shortlist(catalog,groups,options.prior)
+  const groups=changed.length?compareAll(catalog,scope(needsFor(record,tree.graph,changed)),controls):initial
+  const short=shortlist(catalog,groups,{...options.prior,spent})
   const discard=[]
   if(options.assist&&short.read.length){
     const review=await ask(ctx,'review',{references:short.read})

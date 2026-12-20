@@ -29,8 +29,9 @@
 <div class="meta"><span>03 / 04　STRUCTURAL REDESIGN</span><time datetime="2026-12-20">2026.12.20</time></div>
 <h1>從 86 站選出能用的做法</h1>
 <p class="intro">同一個網站可以借用一站的資訊層次，再借用另一站的例外處理。每項選擇都要能對回目標的資料、元件和測試，最後以原站任務裁決。</p>
-<div class="status"><b>SR0–SR9 · 分階段驗證，見實測紀錄</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a><a href="../auto-spec/index.html">全自動 Spec 規劃</a><a href="../product-cases/index.html">真實產品案例規劃</a></div>
+<div class="status"><b>SR0–SR9 · 分階段驗證，見實測紀錄</b><a href="../../../benchmarks/structural/README.md">驗證結果</a><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a><a href="../auto-spec/index.html">全自動 Spec 規劃</a><a href="../product-cases/index.html">真實產品案例規劃</a></div>
 </header>
+<div class="note"><b>1.113.1 的選案與改寫範圍</b><p>安裝包提供 86 站、106 條操作對照與 384 筆畫面量測。檢視 <code>matches.json</code> 的評分與排除，再用 <code>blueprint.json</code> 對回目標來源。禁止查例時保留本地分析。未達門檻時可以不採用案例。</p><p>支援可對回單一主內容區的完整子區塊。三案分別試排段落導覽、相關區域並列與分段順序，並保留原有事件及表單。跨服務重建、任意改寫狀態管理與新增後端能力仍在範圍外。以下情境用於說明設計目標。</p></div>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#catalog">每站有哪些可比較資料</a>
 <a href="#score">分開比較設計與操作</a>
 <a href="#example">監控與交班的選案試算</a>

@@ -108,9 +108,15 @@ function pairRegions(doc,main,tree,samples){
     g.actions=g.controls.map(c=>c.selector)
     const targets=g.parts.flatMap(k=>views[0][k].slice.map(z=>z.id)).filter(Boolean)
     g.addressable=targets.some(id=>desktop.data.boundary.links.includes('#'+id))
+    // Associate controls and result panels only when the same explicit relationship exists at every width.
+    const ids=view=>g.parts.flatMap(k=>view[k].slice.map(z=>z.id)).filter(Boolean)
+    const refs=view=>g.parts.flatMap(k=>view[k].slice.flatMap(z=>z.refs.flatMap(s=>s.split(/\s+/)))).filter(Boolean)
+    g.destinations=unique(ids(views[0]).filter(id=>views.every(v=>ids(v).includes(id))))
+    g.controlsFor=unique(refs(views[0]).filter(id=>views.every(v=>refs(v).includes(id))))
     g.parts=g.parts.map(k=>parts[k])
     delete g.controls
   }
+  for(const g of groups)g.related=groups.filter(o=>o!==g&&o.destinations.some(id=>g.controlsFor.includes(id))).map(o=>o.id)
   ensure(new Set(groups.map(g=>g.label)).size===groups.length,'Ambiguous region labels')
   const baseline=groups.filter(g=>g.addressable).length
   ensure(baseline<groups.length,'Existing in-page navigation')

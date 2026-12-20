@@ -1,11 +1,11 @@
 import {join} from 'node:path'
 import {writeNew,readBytes} from './spec-io.mjs'
-import {digest,sha,json,ensure} from './spec-model.mjs'
+import {digest,sha,json,ensure,fields} from './spec-model.mjs'
 import {imageBytes} from './sr-quality.mjs'
 import {preflight,measure,mayRepeat,fixedInputs} from './sr-measure.mjs'
 import {createVariant,hostChecks,readCopy,assertGenerated} from './sr-transform.mjs'
 import {structuralTree} from './sr-map.mjs'
-import {charge} from './sr-study.mjs'
+import {charge,ask} from './sr-study.mjs'
 import {verifyCatalog} from './sr-catalog.mjs'
 import {visualCheck} from './sr-review.mjs'
 
@@ -27,7 +27,7 @@ function assess(ctx,c,run,visual){
   const blocks=[]
   if(!run.pixels.every(p=>p.equal))blocks.push('protected-pixels')
   if(!run.metrics?.within)blocks.push('project-performance-budget')
-  if(run.qa.exit||!run.qa.coverage||run.qa.coverage<1)blocks.push('design-qa')
+  if(run.qa.exit||!run.qa.coverage||run.qa.coverage<1||run.screens.some(s=>s.rows.some(r=>r.why?.startsWith('text-stress-'))))blocks.push('design-qa')
   if(run.effects.some(e=>e.after<=e.before||!e.behavior.return))blocks.push('structural-gain')
   if(visual.status==='failed')blocks.push('visual-review')
   const oldGaps=before.qa.cells.filter(r=>r.rule==='GAP-01'&&r.status==='failed')
@@ -74,9 +74,18 @@ export async function verifyDecision(ctx){
     digest(d.attempts)===digest(ctx.trials.map(a=>a.result)),'Unbound final decision')
   const raw=await readBytes(join(ctx.work,'decision.json'),8*1024*1024)
   ensure(sha(raw)===sha(json(d)),'Decision changed')
-  for(const [key,value] of [['acceptance',ctx.testSpec],['blueprint',ctx.plan],['tasks',ctx.study],['matches',ctx.matches]]){
+  for(const [key,value] of [['scope',{...ctx.scope,limits:ctx.limits}],['site-map',ctx.tree.graph],['acceptance',ctx.testSpec],['blueprint',ctx.plan],['tasks',ctx.study],['matches',ctx.matches]]){
     const file=await readBytes(join(ctx.work,key+'.json'),96*1024*1024)
     ensure(sha(file)===sha(json(value)),'Changed evidence '+key)
+  }
+  if(ctx.previous){
+    let last=ctx.access.claim
+    for(const record of ctx.consultations){
+      const file=await readBytes(join(ctx.work,'consultation-'+record.turn+'.json'))
+      ensure(sha(file)===sha(json(record))&&record.previous===last,'Changed consultation receipt')
+      last=digest(record)
+    }
+    ensure(ctx.previous===last&&d.consultation===last,'Wrong consultation chain')
   }
   for(const r of [ctx.before,ctx.repeat,pick.run])await checkedEvidence(ctx,r)
   checkStable(ctx.before,ctx.repeat)
@@ -129,6 +138,16 @@ export async function compareStructures(ctx,{writing=false}={}){
       return {parent,repair:correctionFor(parent.run,repairs)}
     }).find(t=>t.repair)
     if(!next)break
+    if(ctx.options.assistant||ctx.options.assistRepairs){
+      const {parent,repair}=next
+      const approaches={1:'Increase target sizes and spacing',2:'Stack constrained regions',3:'Use inherited or system contrast'}
+      const issues=parent.run.qa.cells.filter(c=>['failed','unverified'].includes(c.status)).map(c=>({point:c.point,rule:c.rule,status:c.status}))
+      const answer=await ask(ctx,'repair',{attempt:parent.result.name,issues,proposed:repair,approach:approaches[repair]})
+      ensure(answer,'Missing repair decision')
+      fields(answer,'schema source graph stage choice','repair response')
+      if(answer.choice===null)break
+      ensure(answer.choice===repair,'Repair must address the measured defect')
+    }
     await charge(ctx,'rounds')
     await evaluate(next.parent.result.id,next.repair,next.parent)
     const last=trials.at(-1)
@@ -137,7 +156,7 @@ export async function compareStructures(ctx,{writing=false}={}){
   fixedInputs(ctx)
   const pick=ctx.pick=good()[0]
   const decision={schema:1,plan:plan.id,seal:ctx.seal,source:ctx.tree.id,claim:ctx.access.claim,
-    original:a.id,repeat:b.id,attempts:trials.map(t=>t.result),selected:pick?.result.name,
+    original:a.id,repeat:b.id,consultation:ctx.previous,attempts:trials.map(t=>t.result),selected:pick?.result.name,
     identity:pick?.candidate.identity,measure:pick?.run.id,eligible:!!pick?.result.eligible,
     scope:sort(mutableFiles(plan)),usage:{...ctx.usage}}
   decision.id=digest(decision)

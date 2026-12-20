@@ -34,6 +34,7 @@ test('SR7 | double baseline, six widths, three proposals, private offline report
       assert.deepEqual(t.run.screens.map(e=>e.point.width),[320,390,768,1024,1440,1920])
       assert.equal(t.run.metrics.load.samples.length,5)
       assert.equal(t.run.effects.length,6)
+      assert.ok(t.run.screens.every(s=>s.stress.length===2&&s.stress.every(p=>p.touched>0)))
       assert.ok(t.run.pixels.every(e=>e.equal))
     }
     assert.equal(ctx.usage.screens,60)

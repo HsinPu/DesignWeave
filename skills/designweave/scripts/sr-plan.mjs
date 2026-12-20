@@ -44,7 +44,7 @@ function defaultFocus(t){
 function configure(t,hint){
   const fallback=defaultFocus(t)
   if(hint){
-    fields(hint,'target focus evidence intent','region choice')
+    fields(hint,'target focus related evidence intent','region choice')
     ensure(t.groups.some(g=>g.id===hint.focus)&&Array.isArray(hint.evidence)&&hint.evidence.includes(t.anchor)&&
       hint.evidence.some(id=>t.samples.includes(id))&&hint.evidence.every(id=>[t.anchor,...t.samples].includes(id)),
       'Unknown or ungrounded region choice')
@@ -53,7 +53,10 @@ function configure(t,hint){
   }
   const focus=hint?.focus||fallback
   const chosen=t.groups.find(g=>g.id===focus)
-  const follow=t.groups.find(g=>g.type==='result'&&g.id!==focus)||t.groups.find(g=>g.id!==focus&&g.actions.length)||
+  if(hint?.related!==undefined)ensure(hint.related!==focus&&t.groups.some(g=>g.id===hint.related)&&
+    (!chosen.related.length||chosen.related.includes(hint.related)),'Conflicting task destination')
+  const follow=t.groups.find(g=>g.id===hint?.related)||t.groups.find(g=>chosen.related.includes(g.id))||
+    t.groups.find(g=>g.type==='result'&&g.id!==focus)||t.groups.find(g=>g.id!==focus&&g.actions.length)||
     t.groups.find(g=>g.id!==focus)
   const design=t.links.find(r=>r.axis==='design')
   const layout=design?.layout
@@ -110,7 +113,10 @@ function obligations(ctx,targets){
   const tasks=record.tasks.map(t=>({id:t.id,role:t.role,path:t.path,branch:t.branch,contract:digest(t),proof:t.proof,
     confirmations:record.proofs.filter(p=>p.task===t.id).map(p=>p.id),sources:t.sources}))
   const uses=unique(targets.flatMap(t=>t.impact.files))
-  const themes=options.themes??['light']
+  const dark=[...tree.sources].some(([path,source])=>/\.(?:html?|css|[cm]?[jt]sx?)$/.test(path)&&
+    /prefers-color-scheme/i.test(source.toString()))
+  const themes=options.themes??(dark?['light','dark']:['light'])
+  if(dark)ensure(Array.isArray(themes)&&themes.includes('dark'),'The site requires a dark scheme replay')
   ensure(Array.isArray(themes)&&themes.includes('light')&&themes.length===new Set(themes).size&&
     themes.every(t=>['light','dark'].includes(t)),'Unsupported theme list')
   return {paths,tasks,uses,roles:unique(tasks.map(t=>t.role)),graph:tree.graph.identity,widths,themes,
@@ -125,7 +131,7 @@ export async function blueprint(ctx){
   ensure(tree.id===record.source&&matches.record===record.id&&record.id===idOf(record)&&matches.id===idOf(matches),
     'Unbound baseline or case comparison')
   await verifyCatalog({...options,skip:matches.policy.skip},matches.catalog)
-  const found=locateRegions(tree,record,options.protectedPaths)
+  const found=ctx.regions??locateRegions(tree,record,options.protectedPaths)
   const blocked=[...record.blocked,...found.blocked]
   if(matches.policy.keep||options.policy?.readOnly)blocked.push({reason:'Preserve structure by instruction'})
   if(tree.graph.files.some(f=>f.facts.some(e=>e.kind==='effects'&&e.name!=='form'))&&
@@ -135,7 +141,7 @@ export async function blueprint(ctx){
   let hints=[]
   if(options.assist&&!blocked.length&&pool.length){
     const advice=await ask(ctx,'plan',{targets:pool.map(t=>({id:t.id,anchor:t.anchor,samples:t.samples,paths:t.paths,
-      regions:t.groups.map(g=>({id:g.id,type:g.type,label:g.label,actions:g.actions})),
+      regions:t.groups.map(g=>({id:g.id,type:g.type,label:g.label,actions:g.actions,related:g.related})),
       matched:t.links.map(l=>({need:l.need,region:l.source.region})),recommended:defaultFocus(t)}))})
     fields(advice,'schema stage source graph priorities','plan response')
     hints=advice.priorities
@@ -162,6 +168,8 @@ export async function blueprint(ctx){
 }
 export async function prepareBlueprint(ctx){
   await study(ctx)
+  // Fix the change and protection boundary before consulting any reference.
+  ctx.regions=locateRegions(ctx.tree,ctx.study,ctx.options.protectedPaths)
   await matchSite(ctx)
   return blueprint(ctx)
 }

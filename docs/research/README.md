@@ -55,6 +55,8 @@
 
 ## 網站內容與跨頁資料
 
+[陌生站的結構重構試用](27-structural-redesign-evaluation.md)記錄 44 站、三組安裝及兩種口令，分開檢視啟動、操作驗收、限制與開放條件。
+
 [自動重構的標題查詢實測](26-structural-redesign-baseline.md)在 1.104.0 比較首頁、元件內標題和作者描述。量測範圍限標題查詢。另讀[全站理解與結構重構目標](../planning/structural-redesign/index.html)、[網站地圖](../planning/structural-redesign/architecture.html)、[選案與改寫](../planning/structural-redesign/selection.html)及[分期驗收](../planning/structural-redesign/roadmap.html)。
 
 [產品案例的選案與使用試驗](25-product-case-validation.md)比較允許參考、要求先查例以及明示保留原站的情況。逐題紀錄分開列出未查、未命中、採用及實際完成。

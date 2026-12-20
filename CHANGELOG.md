@@ -2,6 +2,14 @@
 
 版本依 SemVer 管理。以下日期使用臺北時間，僅記錄本機版本，未上傳套件服務。
 
+## 1.113.1 · 2026-12-20
+
+- SR9 修正。拋棄式演練接受明示的結構參數，並提供完整命令。跨版本復原時標明 QA 引擎差異，並修正 Windows 在移動原檔時中斷造成建立時間不符的問題。原站寫入與復原權限維持原有限制。盲測使用下列已凍結候選，修正版另用開發情境複驗。
+
+## 1.113.0 · 2026-12-20
+
+- SR9. Connect the assistant to site mapping, 86-site comparisons and verified structural previews. Keep writes to new disposable copies until independent release gates pass.
+
 ## 1.112.0 · 2026-12-20
 
 - SR8. Rehearse a verified batch and its reversal on a new disposable copy. Recheck the deployed bytes, original task outcomes and file identities. No structural writer is enabled on the input project.

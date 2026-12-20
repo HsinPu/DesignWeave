@@ -1,9 +1,10 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {appendFile,readFile,writeFile} from 'node:fs/promises'
+import {appendFile,cp,readFile,writeFile} from 'node:fs/promises'
 import {execFile} from 'node:child_process'
 import {promisify} from 'node:util'
 import {join,resolve} from 'node:path'
+import {pathToFileURL} from 'node:url'
 import {project} from '../benchmarks/auto/sites.mjs'
 import {prepare} from '../skills/designweave/scripts/auto-plan.mjs'
 import {dispose} from '../skills/designweave/scripts/auto-build.mjs'
@@ -47,6 +48,14 @@ test('A7 | process death in second batch retains the journal and supports idempo
   await assert.rejects(exec(process.execPath,['benchmarks/auto/crash.mjs',p.root,p.work],{windowsHide:true}),e=>e.code===73)
   const preview=await restoreAuto(p.work,p)
   assert.deepEqual(preview.active,['batch1','batch2'])
+  assert.equal(preview.warnings,undefined)
+  const tools=join(p.dir,'different-engine')
+  await cp(resolve('skills/designweave/scripts'),tools,{recursive:true})
+  await appendFile(join(tools,'qa-apply.mjs'),'\n// synthetic version change\n')
+  const other=await import(pathToFileURL(join(tools,'auto-recover.mjs')))
+  const changed=await other.restoreAuto(p.work,p)
+  assert.deepEqual(changed.active,preview.active)
+  assert.match(changed.warnings[0],/QA engine changed/)
   assert.notEqual(await p.hash(),before)
   await assert.rejects(restoreAuto(p.work,{...p,write:true,allowed:()=>false}),/authorization/)
   const result=await restoreAuto(p.work,{...p,write:true})

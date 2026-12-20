@@ -139,8 +139,10 @@ async function replace(path,before,bytes,id,ready){
   }finally{await handle.close()}
   try{
     if(ready)await ready(temp)
-    // Check link support before moving the original, including on removable media.
-    await link(temp,old)
+    // Probe before displacing the source. On Windows the next rename to this name
+    // can inherit the probe's creation time. A structural journal tracks that time,
+    // so the probe must refer to the file that will be moved here.
+    await link(ready?path:temp,old)
     await unlink(old)
     await checked(path,before)
     await rename(path,old)

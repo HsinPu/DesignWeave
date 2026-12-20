@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>光港 · 主機監控</title>
+<style>
+body{background:#f5f8fa;color:#192e43;font:16px/1.6 system-ui,sans-serif;margin:0}
+main{width:min(92%,70rem);margin:24px auto}
+h1,h2,p{margin:0 0 12px}
+h1{font-size:27px}h2{font-size:20px}
+section,aside{padding:16px;border:1px solid #bccad5;background:#fff;border-radius:10px;margin-bottom:14px}
+select,button{display:block;min-height:46px;max-width:100%;font:inherit;margin:12px 0;padding:6px 12px;color:#fff;background:#015984;border:1px solid #013c62;border-radius:5px}
+select:focus-visible,button:focus-visible{outline:3px solid #af5200;outline-offset:4px}
+output{display:block;font-weight:bold}
+</style>
+</head>
+<body>
+<main>
+<h1>值班台 · GPU 取樣紀錄</h1>
+<p>光港機房　／　離線練習</p>
+<section><h2>查詢單卡時間窗</h2>
+<label for="window">tw-07 伺服器 · GPU-0</label>
+<select id="window" aria-controls="detail">
+<option value="new" data-device="GPU-0" data-sample="S742" data-time="10:35">最新一筆</option>
+<option value="previous" data-device="GPU-0" data-sample="S741" data-time="10:34">前一筆</option>
+</select>
+</section>
+<aside id="detail"><h2>取樣結果</h2>
+<output id="line">GPU-0 / S742 / 10:35</output>
+<p id="heat">64 °C</p>
+<button id="clear" disabled>返回最新讀值</button>
+</aside>
+</main>
+<script>
+const pick=document.getElementById('window'),clear=document.getElementById('clear')
+function refresh(){
+ const item=pick.selectedOptions[0].dataset
+ document.getElementById('line').textContent=[item.device,item.sample,item.time].join(' / ')
+ document.getElementById('heat').textContent=pick.value==='new'?'64 °C':'85 °C'
+ clear.disabled=pick.value==='new'
+}
+pick.onchange=refresh
+clear.onclick=()=>{pick.value='new';refresh();pick.focus()}
+</script>
+</body></html>

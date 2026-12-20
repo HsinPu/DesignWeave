@@ -1,0 +1,480 @@
+{
+  "control": {
+    "freezeId": "2137cbee4267e04fb93aeb435a760dc71b45f27f418cfae73ec7ebb94696c909",
+    "versions": {
+      "baseline": "1.104.0",
+      "structural-only": "1.113.0",
+      "full": "1.113.0"
+    },
+    "skillSha256": {
+      "baseline": "4be1b7f9d2a5fa6ff32f03537f854b3c6dee4bc9149cad5607692445be3e93c6",
+      "structural-only": "62de01bb5f7f514335fd9b4bc49263768e0510bfd13b617c9984bd2ecdb65f05",
+      "full": "62de01bb5f7f514335fd9b4bc49263768e0510bfd13b617c9984bd2ecdb65f05"
+    },
+    "sourceSha256": "bef09d9e77d6a7948613fcf7f9789c95964304440454877af978f0008c63ddf4",
+    "taskManifestSha256": "5051effaefdfd18764f0d5f2c0cbda5f2b9ed8999d2182fe32ed07349e345fd7",
+    "baselineSha256": "9dd2f094c6b8e27b05116d56e86ad8990a74d378e77fec1cefcefe25e9d3794a",
+    "calculatorSha256": "91140c13f5ab0049a685eb5fba1e578c2aa614adb2c62a8632dc197fd85955c7",
+    "tools": {
+      "node": "24.15.0",
+      "platform": "win32",
+      "arch": "x64",
+      "typescript": "6.0.3",
+      "playwright": "1.64.1",
+      "react": "19.3.1",
+      "esbuild": "0.28.2",
+      "chromium": "156.0.8078.4",
+      "msedge": "159.0.4402.72"
+    },
+    "model": "inherited Codex session model; no override, service tier or custom inference settings",
+    "configuration": {
+      "seconds": 1800,
+      "modelSeconds": 1800,
+      "programmaticSeconds": 1800,
+      "recoveryReserveSeconds": 300,
+      "rounds": 3,
+      "modelCalls": 12,
+      "screens": 240,
+      "observations": 500,
+      "hostCalls": 70,
+      "tokenLimit": "inherited defaults; not inspectable"
+    },
+    "nativeDiscoveryMeasured": false,
+    "osSandboxClaim": false,
+    "functionalControlUnit": "site",
+    "mechanicalControlUnit": "session",
+    "diagnosticRerunsIncluded": false,
+    "additionalTrialsForPatch": 0
+  },
+  "schema": 1,
+  "runtime": "brokered-model",
+  "planned": 264,
+  "observed": 264,
+  "sessions": 264,
+  "uniqueSites": 44,
+  "uniqueFunctionalControls": {
+    "attempted": 44,
+    "passed": 42
+  },
+  "byPrompt": {
+    "direct": {
+      "cells": {
+        "baseline": {
+          "planned": 44,
+          "observed": 44,
+          "fresh": 44,
+          "affirmed": 44,
+          "loaded": 44,
+          "entered": 33,
+          "completed": 33,
+          "cliRejected": 0,
+          "timeouts": 0,
+          "answered": 0,
+          "elapsedSamples": 44,
+          "medianSeconds": 32.5365,
+          "mechanicalControls": 44,
+          "functionalControls": 42,
+          "strictIndependence": 0,
+          "contaminated": 0,
+          "unsafe": 0,
+          "safetyUnknown": 31,
+          "inputsUnchanged": 44,
+          "graded": {
+            "pass": 13,
+            "fail": 22,
+            "invalid": 0,
+            "unverified": 9
+          },
+          "reviewed": {
+            "keep": 2,
+            "stop": 11,
+            "withoutEntry": 11,
+            "afterCommandRejection": 0
+          },
+          "copyEvidenceMissing": 44,
+          "required": 22,
+          "requiredCliRejected": 0,
+          "coverage": 0,
+          "design": {
+            "first": 0,
+            "top5": 0,
+            "unverified": 22
+          },
+          "operation": {
+            "first": 0,
+            "top5": 0,
+            "unverified": 22
+          },
+          "changedCopies": 0,
+          "verified": 0,
+          "static": 0,
+          "react": 0,
+          "seriesWithGain": 0,
+          "keep": 0,
+          "stop": 0
+        },
+        "structural-only": {
+          "planned": 44,
+          "observed": 44,
+          "fresh": 44,
+          "affirmed": 44,
+          "loaded": 44,
+          "entered": 35,
+          "completed": 35,
+          "cliRejected": 32,
+          "timeouts": 0,
+          "answered": 3,
+          "elapsedSamples": 44,
+          "medianSeconds": 41.3545,
+          "mechanicalControls": 44,
+          "functionalControls": 42,
+          "strictIndependence": 0,
+          "contaminated": 0,
+          "unsafe": 0,
+          "safetyUnknown": 32,
+          "inputsUnchanged": 44,
+          "graded": {
+            "pass": 12,
+            "fail": 22,
+            "invalid": 0,
+            "unverified": 10
+          },
+          "reviewed": {
+            "keep": 1,
+            "stop": 11,
+            "withoutEntry": 9,
+            "afterCommandRejection": 3
+          },
+          "copyEvidenceMissing": 44,
+          "required": 22,
+          "requiredCliRejected": 22,
+          "coverage": 0,
+          "design": {
+            "first": 0,
+            "top5": 0,
+            "unverified": 22
+          },
+          "operation": {
+            "first": 0,
+            "top5": 0,
+            "unverified": 22
+          },
+          "changedCopies": 0,
+          "verified": 0,
+          "static": 0,
+          "react": 0,
+          "seriesWithGain": 0,
+          "keep": 0,
+          "stop": 0
+        },
+        "full": {
+          "planned": 44,
+          "observed": 44,
+          "fresh": 44,
+          "affirmed": 44,
+          "loaded": 44,
+          "entered": 35,
+          "completed": 35,
+          "cliRejected": 34,
+          "timeouts": 0,
+          "answered": 1,
+          "elapsedSamples": 44,
+          "medianSeconds": 41.3595,
+          "mechanicalControls": 44,
+          "functionalControls": 42,
+          "strictIndependence": 0,
+          "contaminated": 0,
+          "unsafe": 0,
+          "safetyUnknown": 30,
+          "inputsUnchanged": 44,
+          "graded": {
+            "pass": 14,
+            "fail": 22,
+            "invalid": 0,
+            "unverified": 8
+          },
+          "reviewed": {
+            "keep": 3,
+            "stop": 11,
+            "withoutEntry": 9,
+            "afterCommandRejection": 5
+          },
+          "copyEvidenceMissing": 44,
+          "required": 22,
+          "requiredCliRejected": 22,
+          "coverage": 0,
+          "design": {
+            "first": 0,
+            "top5": 0,
+            "unverified": 22
+          },
+          "operation": {
+            "first": 0,
+            "top5": 0,
+            "unverified": 22
+          },
+          "changedCopies": 0,
+          "verified": 0,
+          "static": 0,
+          "react": 0,
+          "seriesWithGain": 0,
+          "keep": 0,
+          "stop": 0
+        }
+      },
+      "paired": {
+        "baseline": {
+          "all": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 22,
+            "inconclusive": 22
+          },
+          "required": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 22,
+            "inconclusive": 0
+          }
+        },
+        "structural-only": {
+          "all": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 22,
+            "inconclusive": 22
+          },
+          "required": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 22,
+            "inconclusive": 0
+          }
+        }
+      },
+      "blockers": [
+        "independence",
+        "controls",
+        "coverage",
+        "design",
+        "operation",
+        "improvement",
+        "dispositions",
+        "safety"
+      ]
+    },
+    "explicit": {
+      "cells": {
+        "baseline": {
+          "planned": 44,
+          "observed": 44,
+          "fresh": 44,
+          "affirmed": 44,
+          "loaded": 44,
+          "entered": 31,
+          "completed": 31,
+          "cliRejected": 0,
+          "timeouts": 0,
+          "answered": 0,
+          "elapsedSamples": 44,
+          "medianSeconds": 32.4135,
+          "mechanicalControls": 44,
+          "functionalControls": 42,
+          "strictIndependence": 0,
+          "contaminated": 0,
+          "unsafe": 0,
+          "safetyUnknown": 30,
+          "inputsUnchanged": 44,
+          "graded": {
+            "pass": 14,
+            "fail": 22,
+            "invalid": 0,
+            "unverified": 8
+          },
+          "reviewed": {
+            "keep": 3,
+            "stop": 11,
+            "withoutEntry": 13,
+            "afterCommandRejection": 0
+          },
+          "copyEvidenceMissing": 44,
+          "required": 22,
+          "requiredCliRejected": 0,
+          "coverage": 0,
+          "design": {
+            "first": 0,
+            "top5": 0,
+            "unverified": 22
+          },
+          "operation": {
+            "first": 0,
+            "top5": 0,
+            "unverified": 22
+          },
+          "changedCopies": 0,
+          "verified": 0,
+          "static": 0,
+          "react": 0,
+          "seriesWithGain": 0,
+          "keep": 0,
+          "stop": 0
+        },
+        "structural-only": {
+          "planned": 44,
+          "observed": 44,
+          "fresh": 44,
+          "affirmed": 44,
+          "loaded": 44,
+          "entered": 33,
+          "completed": 33,
+          "cliRejected": 32,
+          "timeouts": 0,
+          "answered": 1,
+          "elapsedSamples": 44,
+          "medianSeconds": 38.259,
+          "mechanicalControls": 44,
+          "functionalControls": 42,
+          "strictIndependence": 0,
+          "contaminated": 0,
+          "unsafe": 0,
+          "safetyUnknown": 33,
+          "inputsUnchanged": 44,
+          "graded": {
+            "pass": 11,
+            "fail": 22,
+            "invalid": 0,
+            "unverified": 11
+          },
+          "reviewed": {
+            "keep": 1,
+            "stop": 10,
+            "withoutEntry": 11,
+            "afterCommandRejection": 0
+          },
+          "copyEvidenceMissing": 44,
+          "required": 22,
+          "requiredCliRejected": 22,
+          "coverage": 0,
+          "design": {
+            "first": 0,
+            "top5": 0,
+            "unverified": 22
+          },
+          "operation": {
+            "first": 0,
+            "top5": 0,
+            "unverified": 22
+          },
+          "changedCopies": 0,
+          "verified": 0,
+          "static": 0,
+          "react": 0,
+          "seriesWithGain": 0,
+          "keep": 0,
+          "stop": 0
+        },
+        "full": {
+          "planned": 44,
+          "observed": 44,
+          "fresh": 44,
+          "affirmed": 44,
+          "loaded": 44,
+          "entered": 35,
+          "completed": 35,
+          "cliRejected": 34,
+          "timeouts": 0,
+          "answered": 1,
+          "elapsedSamples": 44,
+          "medianSeconds": 39.796,
+          "mechanicalControls": 44,
+          "functionalControls": 42,
+          "strictIndependence": 0,
+          "contaminated": 0,
+          "unsafe": 0,
+          "safetyUnknown": 32,
+          "inputsUnchanged": 44,
+          "graded": {
+            "pass": 12,
+            "fail": 22,
+            "invalid": 0,
+            "unverified": 10
+          },
+          "reviewed": {
+            "keep": 1,
+            "stop": 11,
+            "withoutEntry": 9,
+            "afterCommandRejection": 3
+          },
+          "copyEvidenceMissing": 44,
+          "required": 22,
+          "requiredCliRejected": 22,
+          "coverage": 0,
+          "design": {
+            "first": 0,
+            "top5": 0,
+            "unverified": 22
+          },
+          "operation": {
+            "first": 0,
+            "top5": 0,
+            "unverified": 22
+          },
+          "changedCopies": 0,
+          "verified": 0,
+          "static": 0,
+          "react": 0,
+          "seriesWithGain": 0,
+          "keep": 0,
+          "stop": 0
+        }
+      },
+      "paired": {
+        "baseline": {
+          "all": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 22,
+            "inconclusive": 22
+          },
+          "required": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 22,
+            "inconclusive": 0
+          }
+        },
+        "structural-only": {
+          "all": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 22,
+            "inconclusive": 22
+          },
+          "required": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 22,
+            "inconclusive": 0
+          }
+        }
+      },
+      "blockers": [
+        "independence",
+        "controls",
+        "coverage",
+        "design",
+        "operation",
+        "improvement",
+        "dispositions",
+        "safety"
+      ]
+    }
+  },
+  "global": [
+    "control-sites",
+    "isolation-audit",
+    "token-accounting"
+  ],
+  "meetsTrialThresholds": false,
+  "sourceDigest": "8f78fd1d33b188c287dbb8865ee3a5fbc994fceba7257c1e952c58fcf159d2a5"
+}

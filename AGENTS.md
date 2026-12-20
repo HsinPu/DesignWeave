@@ -14,6 +14,9 @@
 ## 專案工作流程
 
 - SR 的基準與已執行檢查見 [結構重構驗證](benchmarks/structural/README.md)。保留測試輸入、評分器、私人截圖與站外副本均不隨安裝包發布。原句與明示載入分別計算，命令重播不算獨立助手。
+- SR9 的 `run --structural --assistant` 只在站外產生副本。可信的合成測試才可用 `rehearse --assistant` 演練寫入和復原。助手只提交當次問題的資料，授權、驗收、檔案與預算由宿主掌握。先以 `node --test tests/structural-*.test.mjs`、`npm run demo:structural` 及 `npm run demo:structural -- monitor` 檢查。修改 Skill 後先核對 `tools/release.json`，再測全新安裝和跨版本復原。用 `node benchmarks/structural/installed.mjs SKILL interval` 驗證預設額度內的命令列寫入演練和還原。
+- 變動結構副本的寫入或復原邏輯時，另跑 `npm run test:structural-faults`。測試在臨時站中止子程序，應核對復原後的原始位元、未解決的外部編輯及輸入站零改動。
+- 更新產品結構對照要依 [驗證順序](benchmarks/structural/README.md) 重測、核閱並檢查 `npm run check:products`。模型試用前固定題本、三組封裝與計分規則。遇到介面問題保留原成績，修正版用新題另評。
 
 - 開始與結束任務時檢查本檔、MEMORY.md、英文 README.md 與繁體中文 README.zh-TW.md。兩版相互連結，同步版本、功能、案例、操作指令與驗收限制。其餘開發文件沿用繁體中文。檔案使用 UTF-8 與相對內部連結。
 - 兩版 README 面向讀者，MEMORY.md 保存經驗與決策依據。docs/research/ 使用 GitHub Flavored Markdown，僅放來源、方法、參考價值與限制，由 README.md 索引。

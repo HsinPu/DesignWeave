@@ -49,8 +49,10 @@ const reason=s=>({
   'Need two to nine distinct task or reading regions':'缺少可獨立導覽的區域',
   'Need separate source regions':'原有內容只需要一個區域',
   'Existing in-page navigation':'原站已有頁內導覽',
-  'excluded':'排除不合條件的案例','weak':'證據不足','overlap':'分數重疊','unread':'未詳讀','skipped':'不查案例',
+  'protected':'保護原頁','rejected in review':'已審閱並捨棄','adoption limit':'已達引用上限','excluded':'排除不合條件的案例','weak':'證據不足','overlap':'分數重疊','unread':'未詳讀','skipped':'不查案例',
   'design-qa':'自動 QA 未通過','protected-pixels':'保護畫面有差異','visual-review':'視覺判讀未通過',
+  'Insufficient screens for complete verification':'剩餘截圖額度不足。請查閱預算清單，所有必要畫面均予保留。',
+  'Insufficient observations for complete verification':'剩餘操作額度不足，尚未完成全站驗收。',
   'unverified':'未驗證','spacing-regression':'元件間距退步'
 })[s]||s
 function comparison(ctx){
@@ -71,6 +73,34 @@ function comparison(ctx){
     '</select></label></div><p id="reading" aria-live="polite"></p><div class="pair">'+figure('source','原站','before')+
     figure('chosen','對照版本',choices[0])+'</div>')
 }
+function caseReview(ctx){
+  const r=ctx.matches
+  if(!r?.groups.length)return '<p>這次沒有查詢案例。</p>'
+  const scores=r.groups.map(({axis,id,path,choice,cells})=>[
+    path+' · '+id,axis==='operation'?'操作':'設計',cells.length,
+    choice.winner||reason(choice.reason),choice.top.map(t=>t.id+' '+fmt(t.low)+(t.low<t.high?'–'+fmt(t.high):'')).join(' ／ ')||'—',
+    fmt(choice.margin)])
+  const used=(ctx.trials||[]).flatMap(t=>(t.candidate?.changes||[]).flatMap(c=>c.links.filter(l=>l.used).map(l=>[
+    t.result.name,l.flow,l.need,l.region?'操作與返回':'導覽位置與密度',t.result.technical?'通過自動量測':'未通過'])))
+  const viewed=r.short.read.map(v=>v.title+' · '+v.flow+(r.discard.includes(v.id)?' ／ 已捨棄':''))
+  return '<details><summary>選案分數與排除理由</summary><p>分數採保守下限，領先幅度以其他可行案例的最高上限計算。保護頁經過盤點與驗收，不參與改版投票。分數不能當作任務成功率。</p>'+
+    cells(['需求','比較軸','站數','首選或原因','前五與分數','領先幅度'],scores)+list(viewed)+'</details>'+
+    (used.length?'<details><summary>案例實際影響哪些提案</summary>'+
+      cells(['版本','流程','對照','採用範圍','候選驗收'],used)+'</details>':'')
+}
+function readbacks(ctx){
+  const runs=[ctx.before,...(ctx.trials||[]).map(t=>t.run)].filter(Boolean)
+  if(!ctx.plan.obligations.tasks.length||!runs.length)return ''
+  const value=v=>v?.hidden?'已遮蔽':v===''?'（空字串）':String(v)
+  const records=runs.map(run=>{
+    const rows=run.flows.flatMap(f=>f.tasks.map(t=>[f.key,t.id,t.role,t.branch,
+      t.results.map(r=>r.i+' · '+r.op+' → '+value(r.actual)).join(' ／ '),
+      t.alternative?t.alternative.i+' · '+value(t.alternative.actual)+' ／ 正確拒絕':'不適用',t.calls.length]))
+    return '<details><summary>'+esc(run.name==='before'?'原站':run.name)+' · '+rows.length+' 組重播</summary>'+
+      cells(['檢查點','任務','測試角色','分支','步驟與實際結果','反例讀值','模擬請求數'],rows)+'</details>'
+  })
+  return section('逐筆讀回與反例','<p>每個檢查點包含頁面順序、寬度和佈景。請求數只計本機模擬服務。測試角色限於本次合成資料，未驗證正式環境的權限。</p>'+records.join(''))
+}
 function decisions(ctx){
   const {plan,decision:d}=ctx
   if(!plan)return ''
@@ -87,7 +117,7 @@ function decisions(ctx){
     l.source.file+' · '+(l.source.region||t.id),Object.entries(l.fields).map(p=>p.join(' → ')).join(' / ')||'僅佈局',l.keep]))
   const refs=ctx.matches
   const mapping=section('結構與參考依據','<p>'+esc(refs?.groups.reduce((n,g)=>n+g.cells.length,0)||0)+' 筆比較 · 詳讀 '+
-    esc(refs?.short?.ids.length||0)+' 站。以下列出提案對照，實際改動以候選差異及重播為準。</p>'+
+    esc(refs?.short?.ids.length||0)+' 站。以下列出提案對照，實際改動以候選差異及重播為準。</p>'+caseReview(ctx)+
     (changes.length?cells(['位置','群組','用途','原操作','來源'],changes):'')+(use.length?cells(['案例','流程','方法','位置','欄位','保留'],use):'<p>未沿用外部流程。保留原站已確認的操作。</p>')+
     (refs?.omitted?.length?'<details><summary>未採用的需求</summary>'+list(refs.omitted.map(o=>o.need+' · '+reason(o.reason)))+'</details>':''))
   const choices=ctx.trials?.length?section('三案比較','<p>自動 QA 只計入已量測規則。視覺判讀與專案檢查另外列出，缺項時不能以分數替代。</p>'+
@@ -96,14 +126,21 @@ function decisions(ctx){
       run?run.pixels.filter(p=>p.equal).length+' / '+run.screens.length:'未驗',[...r.blocks,...r.missing||[],r.reason].filter(Boolean).map(reason).join(' / ')||'完整'
     ]),d?.selected)+ctx.trials.map(({run,result})=>run?.qa.exit?'<details><summary>'+esc(result.name)+' · 未通過項目</summary>'+
       list(run.qa.cells.filter(r=>['failed','unverified'].includes(r.status)).map(r=>r.point+' / '+r.rule+' / '+r.reason))+'</details>':'').join('')):''
-  return choices+info+mapping
+  return choices+info+mapping+readbacks(ctx)
 }
 function timing(ctx){
   const runs=[ctx.before,...(ctx.trials||[]).map(t=>t.run)].filter(t=>t?.metrics)
   if(!runs.length)return ''
   const show=s=>s?fmt(s.median)+' / '+fmt(s.peak):'無指定操作'
+  const stress=runs.flatMap(r=>['zoom','long'].map(mode=>{
+    const checks=r.screens.flatMap(s=>s.stress||[]).filter(p=>p.mode===mode)
+    return [r.name,mode==='zoom'?'文字放大 200%':'延長可見標籤',checks.length,
+      checks.filter(p=>p.issues.length||p.overflow>1).length,Math.max(0,...checks.map(p=>p.overflow))]
+  }))
   return section('成本與差異','<p>每版五次新瀏覽器環境。時間為中位數 / 峰值，單位毫秒。資料取自本機合成測試，不能推論正式環境的速度。</p>'+
     cells(['版本','載入','核心互動','瀏覽器資源（位元組）'],runs.map(r=>[r.name,show(r.metrics.load),show(r.metrics.interaction),r.metrics.bytes]))+
+    '<details><summary>長文與文字放大</summary><p>在變更頁的進入畫面另量文字放大及延長標籤。只記錄版面量測，原圖維持正常字級。新裁切或橫向溢出增加會阻止入選。</p>'+
+    cells(['版本','情境','檢查畫面','有問題的畫面','最寬溢出 px'],stress)+'</details>'+
     (ctx.plan?.changes?.length?cells(['預定檔案','變更','逆向步驟'],ctx.plan.changes.map(c=>[c.file,c.kind==='new'?'新增':'重組',c.kind==='new'?'確認身分與內容後移除':'還原原始位元及權限'])):''))
 }
 export async function deliverStructural(ctx,outcome){
@@ -118,6 +155,9 @@ export async function deliverStructural(ctx,outcome){
     '<meta http-equiv="Content-Security-Policy" content="'+policy+'"><title>DesignWeave · 結構重構驗收</title><style>'+style+'</style>'+
     '<body><a class="skip" href="#evidence">跳到驗收</a><header><div><span>DesignWeave / 結構重構</span><h1>'+(outcome.disposable?'拋棄式演練 · ':'')+esc(label[outcome.status]||outcome.status)+
     (outcome.choice?' · '+esc(outcome.choice):'')+'</h1><p>'+esc(reason(outcome.reason)||'請核對下方證據')+'</p>'+
+    '<p>'+(ctx.consultations?.length?'助手交接 '+ctx.consultations.length+' 次，詳見本機紀錄。':'本次無助手交接。')+
+    (outcome.disposable?'寫回範圍只含拋棄式副本。':'結構變更僅供預覽，原站未改。')+'</p>'+
+    (outcome.disposable?list([outcome.trial,outcome.backup].filter(Boolean)):'')+
     list((outcome.outstanding||[]).map(reason))+list(outcome.remaining||[])+
     '<small>來源 '+esc(ctx.tree.id.slice(0,14))+' · 本機合成環境 · 瀏覽器觀察 '+ctx.usage.observations+' 次 · 截圖 '+ctx.usage.screens+' 張 · 修正 '+ctx.usage.rounds+' 輪</small>'+
     '<nav aria-label="本機證據">'+links.join('')+'</nav></div></header><main id="evidence">'+comparison(ctx)+decisions(ctx)+timing(ctx)+

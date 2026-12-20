@@ -27,35 +27,79 @@
 
 本輪兩次各 384 個畫面，原始 JSON 完全一致。81 站各兩種情境，五個產品各六種情境，每個情境量 1440 × 900 和 390 × 844。首屏控制項為視窗內可見的控制元素數量，位置取首個可見導覽區，明暗以標題前景估計，字級與控制項高度以 CSS 像素計。這些資料不證明特定使用者偏好或操作正確。原作品、標題探測、操作重播分開處理。
 
-## SR4 · Separate design and operation decisions
+## SR4 設計與操作分開選案
 
-Use `auto-redesign.mjs match` with the same local host and direct request as `explore`. Private `matches.json` records 86 decisions per need, exclusions, intervals, direct page witnesses, local and site choices, references read and rejected. A repeated page type has one vote. A strong home page cannot cover up a weak required section. The five factors use 30/25/20/15/10, with a lower bound of 70 and a margin of 8 against the next upper bound. These are conservative heuristics, not success probabilities. A single clarification can provide source-grounded aliases. Rejection never promotes an unread runner-up.
+`match` 的合成環境和原句與 `explore` 相同。私人 `matches.json` 保留每項需求的 86 站比較、排除條件、分數區間、來源頁面、局部與全站判斷，以及讀過或捨棄的對照。同類頁面只投一票，首頁高分不能抵銷其他必要區域的缺口。兩軸各有五項因素，權重為 30、25、20、15、10。下限需達 70 且與下一名上限相差至少 8 分。這是選案規則，不能解讀為成功機率。允許一次依來源補充別名，捨棄候選也不會自動遞補未讀案例。
 
-`tests/structural-match.test.mjs` covers the same title with a GPU time window, partial order fulfillment and a timeline, a different title with the same workflow, missing keys, reused keys, roles, cross-page ties, explicit restrictions and cumulative 5-site / 12 KiB / 3-reference limits. One interactive order fixture was replayed at both sizes with a failing substitution. The command leaves source bytes unchanged. These are development checks, separate from holdout evaluation.
+`tests/structural-match.test.mjs` 驗同名的 GPU 時間區間、部分履約與時間軸，另含異名同任務、缺鍵、重複鍵、角色、跨頁平手與禁止查例。整次至多深入讀取 5 站、12 KiB、採用 3 份對照。合成訂單站在兩種尺寸重播，另外注入錯值，並核對輸入檔案未變。此處與陌生網站試用分開。
 
-## SR5 · Source-bound structure and task proposals
+## SR5 來源與操作提案
 
-`plan` adds `blueprint.json` to a fresh private session. The three designs share the original files, fields, proof steps, roles, consumers and six widths. The generated inventory describes the current and proposed content hierarchy, entry, related region, return strategy and inverse for each file. A task reference requires a witnessed action and bound fields. A local choice is allowed when there is no safe reference. No action or identity is imported from an example.
+`plan` 在本次目錄產生 `blueprint.json`。三案共用原始檔、資料欄位、驗收步驟、角色、受影響引用處與六種尺寸。逐檔記錄資訊層級、操作入口、相關區域、返回策略與逆向變更。操作對照必須有實際動作與可綁定欄位。不符合時允許本地方案，禁止從案例引入新業務動作或主鍵。
 
-Both synthetic warehouse implementations in `sites.mjs` distinguish two lines with the same product, test the wrong line, cancel and retain the reading page. `tests/structural-plan.test.mjs` also checks shared consumers, repeated React children, malformed advice, duplicate proposals and preservation. The multi-page test exposed an empty result sorting error for sections with no eligible operation. That case now has dedicated coverage. A protected page in the fixture uses its own URL so the existing help link still has an observable outcome. Only a single verified main landmark and two to nine distinct navigable regions are proposed. Unresolved component boundaries remain blocked.
+[配貨站](sites.mjs)的靜態與 React 版本都用兩筆同名品項驗證錯行、取消與說明頁。`tests/structural-plan.test.mjs` 另含共用程式、重複 JSX 子節點、錯誤建議、重複提案及保留要求。多頁試驗發現無可用操作的頁面會在排序時失敗，已加上回歸測試。保護頁有獨立網址，能驗證說明連結有到達目標。已支援單一可驗證的主內容區與 2 至 9 個可導覽區塊，無法對回來源時停止。
 
-## SR6 · Isolated, reproducible source edits
+## SR6 可重建的獨立副本
 
-`draft` creates `copies/A`, `copies/B`, `copies/C` and per-variant manifests in the private directory. Static markup uses a local stylesheet and script. The JSX/TSX adapter adds a scoped React child. Both preserve the original child bytes, handlers, destination URLs and form ownership. Host-only compilation uses the snapshot and pinned tools. The in-memory type check uses TypeScript 6.0.3 and the host's React and React DOM 19.3.0 declarations. It does not replace a required project build or test. A host can supply trusted project checks. Missing required checks are itemized.
+`draft` 在私人目錄建立 `copies/A`、`copies/B`、`copies/C` 及逐案清單。靜態版加入本地樣式和腳本，JSX 與 TSX 版加入限定範圍的 React 子元件。保留原子節點位元組、事件、目的網址及所屬表單。只用快照和可信宿主的工具建置。型別檢查採 TypeScript 6.0.3、React 與 React DOM 的 19.3.0 型別宣告。原專案所需測試與建置仍須另外由可信宿主執行，缺少的檢查逐項列出。
 
-`tests/structural-draft.test.mjs` builds 3 × 3 variants in fresh static, JSX and TSX sites. It checks data, the wrong row, simultaneous same-name actions, keyboard destinations and Escape, changed keys, cancel, help and back. An invalid type, extra source, out-of-scope path and modified stylesheet must fail. Compiler validation caught a string-valued JSX tab index. The generator now emits a numeric JSX value. A separate 320 / 1440 layout, color and focus smoke check of B exposed an unreadable color representation. An explicit translucent RGB backdrop was measurable in both sizes. Original bytes remain untouched in this phase.
+`tests/structural-draft.test.mjs` 建置靜態、JSX、TSX 各三案，檢查同名操作、錯列、鍵盤移動、Escape、資料主鍵、取消、說明與返回。錯誤型別、多餘來源、範圍外路徑和變更過的樣式檔都須失敗。編譯查出 JSX 的頁籤順序誤用字串，已改成數值。另於 320 和 1440 像素檢查 B 的排版、焦點與顏色，改用可量測的半透明 RGB 背景。
 
-## SR7 · Frozen verification and offline comparison
+## SR7 固定驗收與離線比較
 
-`verify` records the matrix before any copies exist, compares two cold original runs, and tests A, B and C at 320, 390, 768, 1024, 1440 and 1920 CSS pixels. It preserves every original assertion and counterexample, takes screenshots of distinct declared outcomes, and replays keyboard navigation separately from ordinary Tab traversal. Outside the editable landmark, record visible sibling geometry on the actual page and compare screenshots normalized to the original main height. Unchanged pages and exact rebuilds use whole-page comparisons. The existing pixel threshold and QA layout, color, focus and weighted rule evaluator are reused. Optional two-pass review uses the existing blinded review packets. Missing independent visual evidence is reported, never manufactured.
+`verify` 先固定驗收矩陣，原站冷啟動兩次，再用 320、390、768、1024、1440、1920 像素驗 A、B、C。保留所有斷言與反例，依結果狀態擷取畫面，另測鍵盤導覽。可改區外的元素先量實際位置，再依原主內容高度對齊，比較受保護區。保留頁與重建結果用整頁比對。沿用 QA 的像素門檻、排版、對比、焦點與加權檢查。可由宿主接上兩輪獨立盲評，未驗狀態直接顯示在報告中。
 
-- On the synthetic React order site, two originals and three copies used 210 captures. All three had 18 additional working destinations across the six widths. B and C returned to the original control at six widths. B also kept the related pair side by side at two wider sizes. The selection was B, a technical preview with independent visual review outstanding.
-- The reading fixture selected A. A collapsed 16 px bottom margin and cross-test focus interference were found and corrected. The local HTML report was opened offline at 320 and 1440 with working image links. The contrast fault initially rejected all three, then a bounded repair passed against the same original and six widths. No target was written.
-- `tests/structural-verify.test.mjs` challenges identity, repeated submissions, unauthorized requests, changed disabled state, a substituted screenshot, an unstable baseline, missing coverage, low budgets and a fake improvement. Timing is five fresh local context loads and the first observed action when available. Values include the test harness and imply no production speedup.
+- 合成 React 配貨站的兩次原版與三份候選共 210 張截圖。三案各增加 18 個可用導覽目標。B、C 在六種寬度都能回到原控制項，B 在兩種寬版並列相關區塊。工具選出 B，仍待獨立視覺判讀。
+- 純閱讀站選出 A。曾發現 16 px 底部邊距重疊與測試間焦點干擾，修正後在 320 和 1440 像素離線開啟報告及圖片連結。低對比反例最初三案全數失敗，有限修正後在相同原版及六種尺寸重驗通過，沒有修改目標。
+- `tests/structural-verify.test.mjs` 刻意注入錯鍵、重送、未授權請求、停用狀態改變、替換截圖、不穩定原版、驗收缺口、額度不足與偽改善。計時涵蓋五次獨立本機載入及可取得的首次操作，包含檢查工具本身的時間。
 
-## SR8 · Disposable batches and recovery
+## SR8 拋棄式寫回與復原
 
-`rehearse` copies the inspected input into a fresh private `trial` sibling. `session` contains the original declaration, approvals, independent lookup evidence, selected source hashes, the batch journal and backups. The command returns `rehearsed` only after disk readback and a full original-task replay of the installed result. `files` on the input stays empty. The existing job lock, mutation lock, sealed event chain and replacement primitive also serve the synthetic batch. New children are staged with exclusive creation, then published without clobbering a name. Their identity is recorded before publication. Explicit inspection of `restore-structural` is read-only. Recovery requires the matching disposable root, private session, separate host tools and `--write`. It never resumes a decision.
+`rehearse` 先複製已盤點的專案到站外新建的 `trial`。`session` 保存宣告、授權、案例查核、選案時的來源摘要、批次日誌與備份。實際寫入、從磁碟讀回並重跑原任務後才能回報 `rehearsed`，輸入站的 `files` 維持空陣列。沿用鎖、事件鏈和替換操作。建立新檔時檢查名稱及檔案身分，避免蓋到別人新增的檔案。`restore-structural` 預設唯讀。復原需要相符的試驗站、私人工作階段、站外工具和 `--write`，不會繼續執行先前決定。
 
-- Static exercise and `tests/structural-transaction.test.mjs` verified a fresh static edit and a compiled React warehouse, unchanged independent work, actual rebuild, stop and lock checks, exact original bytes and permissions, and removal of only the correct child. The larger React case explicitly supplied a 360-screen test limit for seven runs. Production defaults are unchanged. The first static recovery found restored bytes but lacked the original project inventory for the final replay. A fresh inventory fixed the omission and the full repeat returned `restored`.
-- `tests/structural-faults.test.mjs` ends an independent child process after linking a new file but before recording completion. It also covers a stopped writer and stopped rollback, same-name replacement with the original content, a late user edit, failed host verification, another creator, spelling collisions, hard links and traversal. Conflicting files survived recovery. These checks authorize no deployment or general site writes.
+- 靜態演練與 `tests/structural-transaction.test.mjs` 核對靜態網站及編譯的 React 配貨站。包含保留未提交工作、重建、停止、鎖、位元組、檔案權限及移除指定新增檔。較大的 React 驗證另設 360 張上限以容納七輪，預設仍為 240。首次靜態復原雖已還原檔案，最終重播缺少原版盤點。修正後重驗為 `restored`。
+- `tests/structural-faults.test.mjs` 在連結新檔且尚未記錄完成時中止獨立程序。另有寫入與復原中止、內容相同但檔案身分不同、外部編輯、宿主驗收失敗、另一個建立者、名稱衝突、硬連結及路徑越界。衝突檔均保留。演練未授權部署或修改一般使用者專案。
+
+## SR9 交付與獨立試用
+
+[操作入口](../../skills/designweave/references/structural-redesign.md)包含兩種口令、命令、交接資料與停止規則。開發環境先安裝根目錄和 `benchmarks/react` 各自鎖定的套件與可信的 Playwright 瀏覽器。所有演練限本機合成資料。以下三種檢查分開解讀。
+
+1. `npm run demo:structural` 在臨時資料夾建立雙頁示範，另可加 `-- react` 或 `-- typed`。先測同名品項、錯行和取消，再比較三個版本。靜態示範在輸出的 `interactive` 提供原站和三個真實副本。進入報告可核對原始畫面、方案與實際讀回值。配貨示範由 [sites.mjs](sites.mjs) 提供任務和回應。另用 `npm run demo:structural -- monitor` 重播[伺服器監控](monitor/index.html)。兩者都適合在已公開的資料上重現行為。生成的副本位於工作目錄，保留整份才可離線閱讀。
+2. 從乾淨安裝取得 SKILL 路徑，執行 `node benchmarks/structural/compatibility.mjs SKILL`。提供公開題的角色與欄位，驗證結構選案能採用或排除對照。再分別執行 `node benchmarks/structural/installed.mjs SKILL static`、`react` 及 `typed`。指令末尾一次只放一種網站。每種分三個全新專案，預先分配相應檢查額度。React 組關閉案例對照，其他兩組使用完整對照。這是命令與工具鏈相容性測試，沒有模型評分。
+3. [獨立試用紀錄](../../docs/research/27-structural-redesign-evaluation.md) 使用新工作、新合成網站與三組固定安裝。只有負責驗收的本機環境能讀逐題資料。執行 `node benchmarks/structural/gates.mjs PRIVATE_EXPORT` 可重算去識別摘要。最高分的對照、前五名、合格的結構變更、合格保留與合理停止各有自己的證據要求。程式不會切換使用者專案的寫回權限。
+
+### 1.113.1 安裝後檢查
+
+- 發行包的 163 個技能檔案逐份符合清單。固定對照中 86 個首選、86 組排除、86 項唯讀檢查、25 個具名流程、25 組缺欄位及 25 組不相容角色皆符合預期。P9 的 258 個片段與 789 次讀回也在這次安裝重跑，摘要與 1.104.0 相同。
+- 上述三種示範各跑三個獨立環境。預設的演練命令需要 294 張，超過 240 張，三次在寫入前保留副本並指出額度不足。預覽需要 210 張，三次選出 B。宿主演練一開始就配置 360 張，三次都寫入試驗站後重建、重播、預覽復原清單、逐位元還原。靜態版涉及三檔，JSX 與 TSX 各兩檔。兩組啟用案例的網站各有五項需求比較 430 筆，採用 `filters#workbench`。關閉案例的組別沒有比較或引用，也選出 B。三組皆使用固定回應，沒有證明採用案例優於停用案例。
+- 在 Windows 的 Codex CLI 0.179.0-alpha.5.1 跑 `npm run check:host -- --react`。獨立專案能列出技能。固定回應的本機端點只在 `$designweave 全自動重構網站` 首次請求中看到完整技能內文。普通原句首次沒有，後續是否載入未知。安裝版同時驗過 16 種規格版型、靜態 6 個與編譯 8 個 QA 測點、React 的 8 個原版、反例、通過及復原測點。
+- `node benchmarks/products/rollback.mjs OLD NEW` 驗過 1.104.0 升級、還原後 136 個舊檔、安裝收據與三個使用者檔案。歷史相容矩陣另驗 1.0.0、1.3.0 和 1.113.1 及兩版案例包。1.104.0 樣式流程在合成靜態和 React 站各套用一次，再由 1.113.1 還原。兩站檔案都與原版相同，因 QA 引擎摘要已改而回報 `restore-unverified`。用保留的可信原版本重驗都為 `restored`，未重複撤銷批次。
+
+### 1.113.1 監控站交接
+
+本次開發另以[監控站](monitor/index.html)的公開原始碼與模擬資料，實際呼叫新安裝的 `run --structural --assistant`。由本次開發助手讀取兩種尺寸與來源事實，透過 `sr-assistant.mjs` 依序交回任務、釐清、覆核與區域選擇。題目由同一助手建立，這是開發驗證。先取得本次結果，再將四份回覆寫成[可重播的測試](monitor.mjs)並逐筆核對。
+
+- 兩台主機 GPU 使用率為 82%，卡號與時間相同。逐台選取並以另一台作反例。核對主機、卡號、取樣、時間、溫度、顯示記憶體、柱數、旁列與清除結果。兩種尺寸的四組正反例均可區分。
+- 一組版面與兩個操作需求比較 258 筆。操作參考 `ops-02` 的裝置和取樣對應，捨棄團隊邀請案例。沒有充分理由替換原站的淺色外觀。共 180 張截圖、258 次觀察。B 與 C 都能回到原列，B 在兩種寬螢幕把清單和取樣並排。三案通過程式檢查，B 為預覽首選，仍待獨立視覺複驗。
+- 另在解壓的離線示範檢查兩站、原版與三案、六種寬度。核對兩次選取後的十筆柱狀圖讀值、取消焦點、並排工作區的返回連結、訂單行、手機切換與報告。展示版移除工作路徑與工作識別，原始資料保留在私人工作目錄，沒有收入網站案例庫。
+
+### 1.113.1 預設額度下的寫入演練
+
+本次開發助手另用[單卡歷史取樣](interval/index.html)與普通中文原句，從站外呼叫安裝版 `rehearse --structural --assistant`。指令同時保留演練和結構兩個參數。先實際回答三次交接，另在程式內比對原始題目和三份[重播回覆](interval.mjs)。使用 `node benchmarks/structural/installed.mjs SKILL interval` 可執行相同命令及復原。這項公開控制與 264 次盲測分開。
+
+- 單一頁面只有一個查詢任務和返回操作，兩個尺寸各核對正反例。設計與操作共 172 筆比較，對應 Northgrid 的 `ops-02`。六種寬度、七次量測事先保留 168 張，低於預設 240 張。前六次的原站、重播、三案和寫回後複驗實際使用 144 張。
+- 三案都通過程式檢查，改善量和 QA 分數相同，A 案涉及的位元組最少。只在新試驗站加入樣式、腳本並變更 HTML。寫回與復原後各自用瀏覽器讀回前筆 `S741` 的 85 °C、最新 `S742` 的 64 °C 及選擇器焦點。預覽復原清單不改站，授權復原後檔案逐位元相同且無剩餘項目。獨立視覺判讀尚未進行，不能據此寫回一般專案。
+
+### 故障與乾淨安裝
+
+- `npm run test:structural-faults` 逐次建立新站和子程序。第一次 16 項中 14 項通過，移動舊檔與反向移回時中止的兩項，均因 Windows 沿用硬連結測試檔的建立時間而無法確認原件。改以即將移動的檔案建立測試連結，保留身分、內容和權限檢查。針對移動、正反向測試連結和反向移回另跑 4 項通過。
+- 修正後從 1.113.1 乾淨解壓的來源重跑，18／18 項通過。包含備份、意圖、三個檔案各自暫存及發布、取代檔案、寫入與最終驗收、逆序復原、重複復原、模擬空間不足、外部修改、決策更動與寫到一半撤回索引。全部演練都核對輸入站位元。此處測的是本機程序中止與模擬錯誤，未模擬實體斷電。
+- 原有樣式流程另跑 `npm run test:auto-faults`，備份、建立日誌前、最終 QA 及復原途中中止後共 4 項通過。
+- 先在獨立目錄解壓，根目錄及 `benchmarks/react` 分別以 `npm ci --offline --ignore-scripts` 安裝。設定 `DW_SPEC_BROWSER=1` 和 `DESIGNWEAVE_GALLERY_ALL=1` 跑 `npm test`。凍結候選 1.113.0 的首次回歸為 471／479，四項受系統瀏覽器的沙箱限制影響，另四項需要更新文件、相容性清單或發行證據。保留該批紀錄。開放本機無頭瀏覽器並核對發行資料後，1.113.1 在加入監控站重播前為 487／487，加入後從全新解壓目錄執行 **488／488 通過，零略過**。這些是不同批次，沒有合併計分。未在其他作業系統複測。
+- 確認 163 份 Skill 檔案及 137 份測試目錄檔案與完整回歸使用的版本逐位元相同。另跑 13 項導覽與評分檢查、10 項發布檢查、安裝版的單卡命令測試，以及擴充測試程式後的三組配貨安裝測試。每組皆重新建立三個專案。試用報告已逐一切換兩站三案和每個量測狀態，320 和 1440 px 合計 252 組原圖、候選圖與標籤一致。
+
+### 1.113.0 凍結候選
+
+[六組摘要](trials.json)保留 264 次工作與原始分母，兩種口令都未達標。132 次必改試驗均未完成結構改寫。另有 76 次能由來源支持保留或停止的理由，56 次判斷未核實。單獨的理由不補入完整流程通過數。原始碼、輸入清單、命令拒絕、排名、角色、獨立複驗與副本修改狀態分開判讀。對照按站計算，42／44 通過。詳見[方法、差異及限制](../../docs/research/27-structural-redesign-evaluation.md)。
+
+摘要所用 1.113.0 已於執行前鎖定。1.113.1 接受演練時明示 `--structural`，並分開列出兩條完整命令。上述公開題重跑不計入盲測。依 [SR9 門檻](../../docs/planning/structural-redesign/roadmap.html#thresholds)，一般專案只開放隔離預覽。

@@ -7,6 +7,7 @@ import {focusResults} from './qa-layout.mjs'
 import {score} from './qa-decision.mjs'
 import {comparePixels} from './check.mjs'
 import {charge} from './sr-study.mjs'
+import {textProbes,regressions} from './sr-text.mjs'
 
 const levels=['failed','unverified','pending','stale','passed','excluded']
 export function quality(records,additional=[]){
@@ -102,7 +103,10 @@ export async function inspectScreen(ctx,page,obs,spec,original){
     return false
   })
   rows.push({rule:'TXT-01',status:ambiguous?'unverified':'passed',why:ambiguous?'same visible name and row':'distinct action cues'})
-  return {key,point,entry,change,task,...evidence,outer,detail,main,rows,proof:obs.proof,controls:digest(identity.map(digest).sort()),
+  const stress=entry&&change?await textProbes(ctx,page):undefined
+  const worse=stress&&original?regressions(original.stress,stress):[]
+  if(worse.length)rows.push({rule:'RWD-01',status:'failed',why:'text-stress-'+worse.join('-')})
+  return {key,point,entry,change,task,...evidence,outer,detail,main,rows,stress,proof:obs.proof,controls:digest(identity.map(digest).sort()),
     advisory:record.advice.map(r=>[r.rule,r.why,r.target]),aria:sha(await page.locator('body').ariaSnapshot({timeout:1800}))}
 }
 export async function compareScreens(ctx,before,after,mode){
@@ -113,7 +117,7 @@ export async function compareScreens(ctx,before,after,mode){
     ensure(r.key===b.key&&digest(r.point)===digest(b.point)&&r.entry===b.entry&&r.change===b.change&&
       r.task===b.task&&r.proof===b.proof&&r.controls===b.controls,'Page, identity, label or result changed at '+r.key)
     if(mode!=='candidate'||!r.change){
-      ensure(r.aria===b.aria,'Unapproved accessibility difference at '+r.key)
+      ensure(r.aria===b.aria&&digest(r.stress||[])===digest(b.stress||[]),'Unapproved accessibility difference at '+r.key)
       const result=await comparePixels(ctx.browser,await imageBytes(ctx,b.file,b.sha),await imageBytes(ctx,r.file,r.sha))
       results.push({key:r.key,scope:'whole page',...result})
     }else if(r.entry){

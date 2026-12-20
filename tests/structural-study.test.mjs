@@ -32,6 +32,7 @@ test('SR2 | real keyboard path through an open component, same names, iframe, ne
   assert.equal(out.confirmed,2)
   const doc=await read(p,'tasks.json')
   assert.ok(doc.proofs.every(p=>p.proof.negative.rejected))
+  assert.ok(doc.proofs.every(p=>p.proof.positive.trace[2].result.actual==='r2'&&p.proof.negative.alternative.actual==='r1'))
   assert.deepEqual(doc.samples.find(s=>s.point.path==='index.html').data.frames[0].titles,['說明'])
   assert.equal(out.usage.modelCalls,1)
   assert.equal(await p.hash(),before)

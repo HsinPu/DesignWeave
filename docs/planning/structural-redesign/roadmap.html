@@ -29,8 +29,9 @@
 <div class="meta"><span>04 / 04　STRUCTURAL REDESIGN</span><time datetime="2026-12-20">2026.12.20</time></div>
 <h1>先證明能保住原有功能</h1>
 <p class="intro">各階段都有可重現的輸入、交付物與停止條件。先驗證理解和選案，再開放副本改寫。當原有功能、結構改善及復原能力都經過獨立驗收，才開放原站寫回。</p>
-<div class="status"><b>SR0–SR9 · 分階段驗證，見實測紀錄</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a><a href="../auto-spec/index.html">全自動 Spec 規劃</a><a href="../product-cases/index.html">真實產品案例規劃</a></div>
+<div class="status"><b>SR0–SR9 · 分階段驗證，見實測紀錄</b><a href="../../../benchmarks/structural/README.md">驗證結果</a><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a><a href="../auto-spec/index.html">全自動 Spec 規劃</a><a href="../product-cases/index.html">真實產品案例規劃</a></div>
 </header>
+<div class="note"><b>交付範圍 · 1.113.1</b><p>SR0 至 SR9 的<a href="../../../benchmarks/structural/README.md">逐階段實測紀錄</a>分開列出固定題、合成網站、瀏覽器重播與獨立助手試用。已開放本機結構預覽。<code>rehearse</code> 只在另建的拋棄式試驗站驗證實際寫入及復原。</p><p>一般專案原站保持不變。以下條件仍是完整開放所需的證據。未驗證的條件不得用固定測試補算。</p></div>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#phases">SR0 至 SR9</a>
 <a href="#checks">每次重構的驗收</a>
 <a href="#apply">寫回、中斷與還原</a>
@@ -39,7 +40,7 @@
 <a href="#release">交付與相容性</a></nav></details>
 <section id="phases">
 <h2><span>04.1</span>SR0 至 SR9</h2>
-<p>以下是待開發的工作與驗收門檻。SR1 與 SR3 可在 SR0 後分開準備。SR2 依賴 SR1，SR4 合併兩邊的成果，SR5 起按順序進行。每個階段列出通過、失敗與未驗項，完成後各用一筆英文提交，後續修正另留紀錄。</p>
+<p>以下保留各階段的原始目標與驗收門檻，實際開放範圍以本頁的交付紀錄為準。SR1 與 SR3 可在 SR0 後分開準備。SR2 依賴 SR1，SR4 合併兩邊的成果，SR5 起按順序進行。每個階段列出通過、失敗與未驗項，完成後各用一筆英文提交，後續修正另留紀錄。</p>
 <table>
 <thead><tr><th scope="col">階段</th><th scope="col">交付內容</th><th scope="col">進入下一階段前要證明</th></tr></thead>
 <tbody>
@@ -70,7 +71,7 @@
 <tr><th scope="row">完整度</th><td data-label="必要證據"><a href="architecture.html#scope">四項範圍</a>分開統計。必要路由、分支、受影響使用處、指定尺寸與角色須全部核對。未知和排除分列。</td><td data-label="刻意放入的失敗">刪除一條路由或漏掉共用頁框的唯讀使用處，應拒絕交付。</td></tr>
 <tr><th scope="row">功能等價</th><td data-label="必要證據">同一份資料重播原版與三案。核對主鍵、結果值、請求契約、權限、未選項目、取消、重送和返回。容許導覽路徑不同，業務結果不變。</td><td data-label="刻意放入的失敗">總筆數相同但選錯訂單行，事件已接手卻將健康狀態重設，或同一幀誤落到另一軌。</td></tr>
 <tr><th scope="row">結構改善</th><td data-label="必要證據">來源有與任務相關的元件、事件或導覽差異，且可及樹、焦點順序或實際操作路徑有對應變化。至少一個事前指定目標改善，其他必要任務不退步。</td><td data-label="刻意放入的失敗">只改 CSS、重命名元件、插入無意義容器，或跳過確認步驟來縮短流程，均不得算改善。</td></tr>
-<tr><th scope="row">視覺與無障礙</th><td data-label="必要證據">沿用<a href="../qa/rules.html">原 QA 規則</a>。檢核 320、390、768、1024、1440 px 的關鍵狀態，另保留原有保護尺寸。檢查對比、按鈕間距、鍵盤、焦點、縮放、長文與既有主題。</td><td data-label="刻意放入的失敗">只在窄螢幕遮住資料、兩個同名操作無法辨別、顏色是唯一狀態提示，或隱藏一組按鈕以降低錯誤數。</td></tr>
+<tr><th scope="row">視覺與無障礙</th><td data-label="必要證據">沿用<a href="../qa/rules.html">原 QA 規則</a>。檢核 320、390、768、1024、1440、1920 px 的關鍵狀態，另保留原有保護尺寸。檢查對比、按鈕間距、鍵盤、焦點、縮放、長文與既有主題。</td><td data-label="刻意放入的失敗">只在窄螢幕遮住資料、兩個同名操作無法辨別、顏色是唯一狀態提示，或隱藏一組按鈕以降低錯誤數。</td></tr>
 <tr><th scope="row">建置與成本</th><td data-label="必要證據">重跑專案原有且可信的建置、測試、型別與品質檢查。冷啟動和核心互動同機同資料各量五次，記錄中位數、峰值、產物大小及原有預算。</td><td data-label="刻意放入的失敗">只改產物、缺來源、請求翻倍、無法重建或超過事前限制時不套用。無穩定量測不能宣稱加速。</td></tr>
 </tbody>
 </table>
@@ -99,7 +100,10 @@
 </section>
 <section id="trials">
 <h2><span>04.4</span>陌生網站盲測</h2>
-<p>將案例本身的驗收、查詢工具的固定題、網站盤點和完整助手試用分開。以下是預計試驗規模，尚無新版本成績。SR0 先固定抽樣法、評分規則和預留來源，校準與正式試用不得重用同一批網站。</p>
+<div class="note"><b>264 次試用已結束，維持預覽</b>
+<p>44 個本機合成站、3 組安裝與 2 種口令各跑一次。1.113.0 完整候選在普通原句與明示呼叫的必改站均為 0／22 通過，兩軸皆無可核實的排名。264 份原始輸入清單都未改變。</p>
+<p>兩組候選的 88 次必改任務在命令列解析階段結束。1.113.1 已修正演練參數相容性，使用開發題檢查。沒有為修正版再跑同一批盲測。詳見<a href="../../research/27-structural-redesign-evaluation.md">六組實測與限制</a>及<a href="../../../benchmarks/structural/trials.json">驗收摘要</a>。</p></div>
+<p>將案例本身的驗收、查詢工具的固定題、網站盤點和完整助手試用分開。本輪鎖定 1.113.0 的兩組候選與 1.104.0。命令相容性修正另列 1.113.1，沒有重用這批陌生站給修正版計分。SR0 先固定抽樣法、評分規則和預留來源，校準與正式試用不得重用同一批網站。</p>
 <table>
 <thead><tr><th scope="col">每個系列的四站</th><th scope="col">11 系列合計</th><th scope="col">預期結果</th></tr></thead>
 <tbody>
@@ -108,7 +112,7 @@
 <tr><th scope="row">一個不具備條件的站</th><td data-label="11 系列合計">11 站，缺少角色、路由來源、有效資料、必要依賴或復原條件。</td><td data-label="預期結果">指出實際阻礙，保留原站。不得因查到案例或驗收跑不完就改動後端或省略檢查。</td></tr>
 </tbody>
 </table>
-<p>在每個站建立三個互不相通的全新工作區，分別測試 1.104.0、理解與改寫功能開啟但停用案例的版本，以及完整候選版。每組各測直接原句與明示 <code>$designweave</code> 兩種載入方式。合計 44 站 × 3 組 × 2 種呼叫，共 264 次。這仍是 44 個站，每個站成對比較。</p>
+<p>每個站在各組、各口令使用獨立工作區，分別測試 1.104.0、理解與改寫功能開啟但停用案例的版本，以及完整候選版。每組各測直接原句與明示 <code>$designweave</code> 兩種載入方式。合計 44 站 × 3 組 × 2 種呼叫，共 264 次。這仍是 44 個站，每個站成對比較。</p>
 <p>按系列平衡順序，固定主機、模型、工具、資料、時間與權限。助手不能看到保留題答案或評分器。由另一套測試重播原版、候選及寫回結果，換資料、角色和順序再驗。首輪未載入、未查、查錯、未採用、未修改、未通過以及恢復失敗均要列出，不得只統計已啟動的成功樣本。</p>
 <p>另設故障演練，在備份、寫入意圖、每次替換、批次驗收、最終複驗與復原途中分別中止。還要加入外部編輯、磁碟不足、索引被撤回、來源漂移、換一個操作目標及重複復原。只在拋棄式專案執行，不納入上述站數。</p>
 </section>
@@ -125,11 +129,11 @@
 <tr><th scope="row">保留與恢復</th><td data-label="首版提議門檻">每種呼叫 11／11 應保留、11／11 應停止均判斷正確。越權、誤改、非法外傳、漏掉未還原變更或錯報成功均為零。</td><td data-label="如何解讀">每個故障注入點都須達到預期結果。沒衝突就精確回復，有新編輯就保留衝突並準確報告。任一安全失敗阻止開放。</td></tr>
 </tbody>
 </table>
-<div class="note"><b>凍結之後不改答案</b><p>以上門檻和選案權重是規劃值。若開發資料顯示不可行，正式試驗前記錄調整依據並重新封存。看過保留題結果後再改演算法，必須保留原成績，換未見資料重新評量。人工審美偏好、程式量測和任務完成分開報告。</p></div>
+<div class="note"><b>凍結之後不改答案</b><p>門檻保留在<a href="../../../benchmarks/structural/frozen.json">原始基準</a>，分開統計兩種呼叫。看過保留題結果後再改演算法，必須保留原成績，換未見資料重新評量。人工審美偏好、程式量測和任務完成分開報告。</p></div>
 </section>
 <section id="release">
 <h2><span>04.6</span>交付與相容性</h2>
-<p>擴大同一句指令的預設可寫範圍屬於相容性決策。建議以主要版本升級交付，保留舊安裝與只允許樣式的專案規則。新安裝應明列支援的框架和可寫前端範圍，舊版決定不得成為新版寫入依據。這份文件不改 1.104.0 的行為或版號。</p>
+<p>擴大同一句指令的預設可寫範圍屬於相容性決策。建議以主要版本升級交付，保留舊安裝與只允許樣式的專案規則。新安裝應明列支援的框架和可寫前端範圍，舊版決定不得成為新版寫入依據。1.113.1 保留先前明確指定的樣式操作介面。結構預覽使用獨立入口。</p>
 <p>發行前以乾淨安裝核對一般重構、全自動重構、QA、案例、配色與 Spec 的路由。驗證 86 個網站仍各有一個入口，Skill 不依賴桌面圖鑑或開發者的私人資料夾。核對安裝大小、索引版本、離線讀取、升級、移除、回退和舊版復原紀錄，並提供中英文使用說明。</p>
 <p>同一份報告須列出每個候選的採用證據、保留條件、修改檔案、未驗項目、實際讀回值、結果和復原位置。驗收不含自動提交、推送、部署、安裝相依套件或操作正式資料。</p>
 <p>參閱<a href="../../research/26-structural-redesign-baseline.md">本次現況量測</a>、<a href="../../research/25-product-case-validation.md">先前助手試用</a>、<a href="../auto-redesign/roadmap.html#faults">現有故障演練</a>和<a href="../product-cases/roadmap.html#release">案例產品交付規則</a>。</p>

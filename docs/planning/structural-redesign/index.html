@@ -27,8 +27,9 @@
 <div class="meta"><span>01 / 04　STRUCTURAL REDESIGN</span><time datetime="2026-12-20">2026.12.20</time></div>
 <h1>讀懂整站，再重構操作流程</h1>
 <p class="intro">同樣叫「營運中心」，值班員要追到一台主機，店員要找到一筆未出貨的訂單。讓 AI 先在原站走過任務，再借用合適的設計和操作方式。</p>
-<div class="status"><b>SR0–SR9 · 分階段驗證，見實測紀錄</b><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a><a href="../auto-spec/index.html">全自動 Spec 規劃</a><a href="../product-cases/index.html">真實產品案例規劃</a></div>
+<div class="status"><b>SR0–SR9 · 分階段驗證，見實測紀錄</b><a href="../../../benchmarks/structural/README.md">驗證結果</a><a href="../../../README.zh-TW.md">使用說明</a><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a><a href="../auto-spec/index.html">全自動 Spec 規劃</a><a href="../product-cases/index.html">真實產品案例規劃</a></div>
 </header>
+<div class="note"><b>1.113.1 可試用結構預覽</b><p>在支援的本機合成環境，助手可以從來源與操作證據找出相關區域，比較三種結構並交付可操作副本。若無法確認角色、分支或寫入效果，保留原站並列出缺口。一般專案尚未開放自動寫回。</p><p>在備妥相依套件的開發目錄執行 <code>npm run demo:structural</code> 可試同名品項配貨。執行 <code>npm run demo:structural -- monitor</code> 可比較兩台使用率相同的主機。打開列出的 <code>interactive</code>，切換原站與 A、B、C。兩站示範都預先提供任務。<a href="roadmap.html#trials">已完成的陌生站試用</a>仍未通過寫回門檻。</p></div>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#try">相同標題，四種決定</a>
 <a href="#goal">一句話的交付範圍</a>
 <a href="#gap">現有能力與缺口</a>
@@ -80,13 +81,13 @@
 <section id="goal">
 <h2><span>01.2</span>一句話的交付範圍</h2>
 <blockquote>使用 DesignWeave 全自動重構網站</blockquote>
-<p>沿用這句啟動詞及 <code>$designweave 全自動重構網站</code>。已安裝新版、助手確實載入 Skill 且本機有明確目標時，預計由助手完成盤點、選案、改寫、驗收和復原準備。使用者不用準備測試 JSON、挑案例或逐輪下指令。</p>
+<p>沿用這句啟動詞及 <code>$designweave 全自動重構網站</code>。助手載入新版 Skill 且能確認唯一目標與合成環境時，依序盤點、驗證操作、選案及預覽。宿主未自動載入時，請使用明示呼叫。使用者不用準備測試 JSON、挑案例或逐輪下指令。</p>
 <figure>
 <figcaption>從一句話到本機交付　／　任何必要條件無法核實就保留原站</figcaption>
 <ol class="flow">
 <li><b>還原原站任務</b><span>誰從哪裡進來，改哪筆資料，怎樣知道做對了？</span></li>
 <li><b>比較 86 站</b><span>依整站佈局和各項任務分開選擇，將證據對回現有程式。</span></li>
-<li><b>改寫並實際操作</b><span>在副本重組元件與事件，重跑原站任務，通過才分批套用。</span></li>
+<li><b>改寫並實際操作</b><span>在副本重組元件與事件，重跑原站任務，查看比較報告。</span></li>
 </ol></figure>
 <table>
 <thead><tr><th scope="col">需求</th><th scope="col">預計可交付</th><th scope="col">保留範圍</th></tr></thead>

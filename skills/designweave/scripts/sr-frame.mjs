@@ -17,6 +17,24 @@ const mount=`function mountWorkspace(root: HTMLElement) {
     return el.id || key?.replaceAll('|','') || record.length ?
       JSON.stringify([key,record,el.localName,el.id,el.getAttribute('name'),el.getAttribute('href'),el.getAttribute('aria-label')]) : ''
   }
+  function remember(panel: HTMLElement, el: HTMLElement) {
+    const identity = signature(el)
+    const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-dw-sr-resume]'))
+      .filter(a => a.dataset.dwSrJump === panel.id)
+    if (!links.length) return
+    if (identity) saved.set(panel.id,{identity})
+    else saved.delete(panel.id)
+    // Only echo an existing visible row label. Never use an input value or print the internal key.
+    const row = el.closest('tr,article,li,[role=row],[data-row-id],[data-key],[data-id]')
+    const label = row?.querySelector<HTMLElement>('th,td,h3,h4,strong,span')
+    const text = identity && label?.checkVisibility({checkOpacity:true,checkVisibilityCSS:true}) &&
+      !label.closest('button,a,[role=button]') && !label.querySelector('input,textarea,select,button,a')
+      ? label.innerText.trim().replace(/\\s+/g,' ') : ''
+    for (const link of links) {
+      const hint = link.querySelector<HTMLElement>('[data-dw-sr-context]')
+      if (hint) hint.textContent = text && text.length <= 42 ? ' · '+text : ''
+    }
+  }
   function current(id: string) {
     for (const link of choices) {
       if (link.dataset.dwSrJump === id) link.setAttribute('aria-current','location')
@@ -31,8 +49,7 @@ const mount=`function mountWorkspace(root: HTMLElement) {
     if (!panel) return
     current(panel.id)
     if (el === panel || el.closest('[data-dw-sr-ui]')) return
-    const identity = signature(el)
-    if (identity) saved.set(panel.id,{identity})
+    remember(panel,el)
   }
   function click(event: MouseEvent) {
     const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('[data-dw-sr-jump]')
@@ -55,6 +72,9 @@ const mount=`function mountWorkspace(root: HTMLElement) {
         matches[0].focus()
         if (document.activeElement === matches[0]) return
       }
+      saved.delete(target.id)
+      const hint = link.querySelector<HTMLElement>('[data-dw-sr-context]')
+      if (hint) hint.textContent = ''
     }
     target.focus({preventScroll:true})
     target.scrollIntoView({block:'start',behavior:'instant'})
@@ -97,6 +117,9 @@ function stylesheet(t,variant,repair){
     '& [data-dw-sr-ui]{position:static;display:flex;align-items:stretch;justify-content:flex-start;flex-wrap:wrap;gap:10px;box-sizing:border-box;min-width:0;width:100%;max-width:100%;height:auto;margin:0;padding:0;color:inherit;background:none;border:0;font:inherit;letter-spacing:normal;line-height:1.45}',
     '& [data-dw-sr-menu]{padding-block:12px;border-block:1px solid var(--dw-line);margin-block:4px}',
     '& [data-dw-sr-ui] a[data-dw-sr-jump]{position:static;display:inline-flex;align-items:center;justify-content:flex-start;gap:9px;min-height:'+target+'px;height:auto;width:auto;min-width:44px;max-width:100%;box-sizing:border-box;line-height:1.45;text-align:start;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;border:1px solid transparent;border-radius:6px;color:inherit;background:transparent;box-shadow:none;margin:0;padding:8px 12px;white-space:normal;overflow-wrap:anywhere;font:inherit;font-size:max(.95rem,15px);cursor:pointer}',
+    '& [data-dw-sr-ui] a[data-dw-sr-resume]{flex-wrap:wrap;gap:2px 6px}',
+    '& [data-dw-sr-context]{font-variant-numeric:tabular-nums;font-weight:600;max-width:100%}',
+    '& [data-dw-sr-context]:empty{display:none}',
     '& [data-dw-sr-ui] a[data-dw-sr-jump]:hover{background-color:var(--dw-soft);border-color:var(--dw-line)}',
     '& [data-dw-sr-ui] a[data-dw-sr-jump][aria-current=location]{font-weight:700;border-color:currentColor;background-color:var(--dw-soft);text-decoration:none}',
     '& [data-dw-sr-ui] [data-dw-sr-number]{font:600 .8125rem/1.35 ui-monospace,monospace;font-variant-numeric:tabular-nums}',
@@ -137,7 +160,8 @@ function markup(t,v,source){
   const group=id=>t.groups.find(g=>g.id===id)
   const jump=(id,body,attr='')=>{
     const dest=(attr.includes('data-dw-sr-up')?target(id)+'-jump':target(id))
-    return '<a data-dw-sr-jump="'+target(id)+'" href="#'+dest+'" aria-controls="'+dest+'"'+attr+'>'+body+'</a>'
+    const context=attr.includes('data-dw-sr-resume')?'<span data-dw-sr-context=""></span>':''
+    return '<a data-dw-sr-jump="'+target(id)+'" href="#'+dest+'" aria-controls="'+dest+'"'+attr+'>'+body+context+'</a>'
   }
   const menu='<nav data-dw-sr-ui="" data-dw-sr-menu="" aria-label="'+word[t.intent]+'">'+v.menu.map((id,i)=>
     jump(id,'<span data-dw-sr-number="" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span><span>'+

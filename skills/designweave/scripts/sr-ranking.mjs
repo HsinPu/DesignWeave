@@ -38,11 +38,11 @@ const keyMap=(need,f)=>{
 function evidence(entry,f,need,policy,hit){
   const subject=hit([...entry.subjects,...entry.terms])
   const topic=hit(entry.topics)
-  const action=hit(f.verbs),other=hit(f.signals)
+  const action=hit([...f.verbs,f.operator]),other=hit(f.signals)
   const pair=(left,right)=>left.some(x=>right.some(y=>!fold(x).includes(fold(y))&&!fold(y).includes(fold(x))))
   const keys=keyMap(need,f)
   const strong=pair(subject,action),wide=pair([...subject,...topic],[...action,...other])
-  const aligned=strong||wide||(!keys.missing.length&&!!(action.length||subject.length))
+  const aligned=strong||wide||(!keys.missing.length&&action.length>0)
   let skip=exclude(entry,f,policy,hit)
   const reasons={subject,topic,action,other,...keys}
   if(!skip&&!need.verified)skip='unconfirmed task'
@@ -50,7 +50,7 @@ function evidence(entry,f,need,policy,hit){
   if(!skip&&need.state&&!f.states.includes(need.state))skip='state mismatch'
   if(!skip&&keys.missing.length)skip='unbound fields'
   if(!skip&&!aligned)skip='no independent object and action'
-  if(!skip&&!need.counter)skip='no operation counterexample'
+  if(!skip&&(!need.counter||!need.transition))skip='no operation counterexample'
   const op=interval([aligned?1:subject.length||topic.length ? .5 : 0,keys.missing.length?0:keys.translated ? .5 : 1,
     action.length&&need.transition?1:other.length&&need.transition ? .5 : 0,need.recovery?1:need.counter ? .5 : null,
     need.counter&&need.secondary?1:need.counter ? .5 : 0])
@@ -64,7 +64,8 @@ function layoutFit(need,sample,choice,entry,excluded){
   const structure=choice.match>=2?(similar||choice.match===3?1:0.5):choice.match&&similar?0.5:0
   const density=sample.density===metrics.desktop.above?1:compatible(sample.density,metrics.desktop.above)
   const fit=sample.fields===!!metrics.desktop.fields&&sample.rows===!!metrics.desktop.rows
-  const ordering=choice.match>=2&&fit&&density?1:density||fit?0.5:0
+  const sharedControl=(sample.rows&&metrics.desktop.rows>0)||(sample.fields&&metrics.desktop.fields>0)
+  const ordering=choice.match>=2&&fit&&density?1:density||fit||sharedControl?0.5:0
   const phone=sample.phone===undefined?null:sample.phone>0&&metrics.mobile.above>0?
     compatible(sample.phone,metrics.mobile.above)?1:.5:.5
   const palette=sample.tone===metrics.desktop.tone?1:.5
@@ -107,9 +108,15 @@ export function compareAll(catalog,demands,policy={}){
   const groups=demands.map(need=>{
     ensure(['design','operation'].includes(need.axis)&&need.witness.length,'Missing evidence')
     const cells=catalog.entries.map(e=>cell(e,need,policy,need.axis))
-    return {id:need.id,axis:need.axis,path:need.path,template:need.template??need.path,cells,choice:chooseFit(cells)}
+    const group={id:need.id,axis:need.axis,path:need.path,template:need.template??need.path,cells,choice:chooseFit(cells)}
+    if(need.protected){
+      group.protected=true
+      group.localChoice=group.choice
+      group.choice={winner:null,reason:'protected',top:[],margin:null}
+    }
+    return group
   })
-  const design=groups.filter(g=>g.axis==='design')
+  const design=groups.filter(g=>g.axis==='design'&&!g.protected)
   if(design.length>1){
     const site=sharedDesign(design)
     for(const g of design){
@@ -149,7 +156,8 @@ function priority(groups,id,unmet){
   return {id,count:rows.length,minimum:Math.min(100,...scores),mean:scores.reduce((s,v)=>s+v,0)/(rows.length||1)}
 }
 export function shortlist(catalog,groups,{spent=0,seen=[]}={}){
-  ensure(Number.isInteger(spent)&&spent>=0&&spent<=textBudget&&Array.isArray(seen)&&seen.length<=5,'Invalid comparison budget')
+  ensure(Number.isInteger(spent)&&spent>=0&&spent<=textBudget&&Array.isArray(seen)&&seen.length<=5&&
+    new Set(seen).size===seen.length&&seen.every(id=>catalog.entries.some(e=>e.id===id)),'Invalid comparison budget')
   const design=groups.filter(g=>g.axis==='design'),ops=groups.filter(g=>g.axis==='operation')
   const leaders=uniq(groups.map(g=>g.choice.winner).filter(Boolean)),unmet=new Set(groups.map(g=>g.id))
   const order=[],tied=new Set()
