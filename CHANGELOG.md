@@ -2,6 +2,10 @@
 
 版本依 SemVer 管理。以下日期使用臺北時間，僅記錄本機版本，未上傳套件服務。
 
+## 1.119.0 · 2026-12-20
+
+- OP6. Replay functional outcomes and compare the protected area of every screenshot before accepting a preview.
+
 ## 1.118.0 · 2026-12-20
 
 - OP5. Repair evidenced CSS declarations on isolated copies and compare the result with the original site.

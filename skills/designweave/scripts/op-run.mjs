@@ -1,6 +1,7 @@
 import {routeOptimization} from './op-intent.mjs'
 import {openOptimization,discover} from './op-scope.mjs'
 import {dispose} from './auto-build.mjs'
+import {baselineOperations,verifyCandidate} from './op-verify.mjs'
 import {repairCopies} from './op-fix.mjs'
 import {diagnose} from './op-diagnose.mjs'
 
@@ -19,6 +20,9 @@ export async function runOptimization(options={}){
     result.findings=ctx.advice.items.length
     result.qa={status:ctx.initial.status,coverage:ctx.initial.coverage,points:ctx.baseQA.records.length}
     result.reason='audit'
+    await baselineOperations(ctx)
+    result.operations={total:ctx.operations.total,verified:ctx.operations.verified,stable:ctx.repeated.passed}
+    if(!ctx.repeated.passed)result.missing=[...result.missing,'incomplete-or-unstable-operations']
     if(!intent.copy)return result
     const item=await repairCopies(ctx)
     result.rounds=ctx.rounds
@@ -27,6 +31,8 @@ export async function runOptimization(options={}){
       result.candidate=item.path
       result.changes=Object.keys(item.changes)
       result.reason='preview'
+      const proof=ctx.proof=await verifyCandidate(ctx,item)
+      result.acceptance={passed:proof.passed,blockers:proof.blockers}
     }else result.reason=result.missing.length?'incomplete-scope':result.findings?'review':'no-fix-needed'
     return result
   }catch(error){
