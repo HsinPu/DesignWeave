@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "version": "1.122.1",
-  "previous": "35d42606dcf50cfb5837dfd6abd0ec10bc7613dcb10ec8a6216fde1d26d196d4",
+  "version": "1.122.2",
+  "previous": "63ad5636921c6e7967b808ff84af63e98ec7254e1326a4c1cbccefedbbc09bbb",
   "archives": {
-    "DesignWeave-1.122.1-skill.zip": "5aa58a977278458136ec3cc8d24baa3cc0dd363558c1c3f0bbe5031bc58e3bc9",
-    "DesignWeave-1.122.1-sites.zip": "e8040ecb982e6473ec4c356cb305f82771e5a1987a54cb5a92ffada3b1db54ed",
-    "DesignWeave-1.122.1-flagships.zip": "94299d93b8e5f74856b4181605aa56732f3ca00e2dddf1d82f9fd46e5381ad69"
+    "DesignWeave-1.122.2-skill.zip": "f93d04ecbc5721094f46fe1a909d0f2accfc0a11c4f275cd9b6245fb29b89d1e",
+    "DesignWeave-1.122.2-sites.zip": "e8040ecb982e6473ec4c356cb305f82771e5a1987a54cb5a92ffada3b1db54ed",
+    "DesignWeave-1.122.2-flagships.zip": "94299d93b8e5f74856b4181605aa56732f3ca00e2dddf1d82f9fd46e5381ad69"
   },
   "runtime": {
     "SKILL.md": "9c7761a225a9c4d883aea6f6557e8cb26e3f505a2ae8d1f60988cc5b1380c33b",
@@ -23,7 +23,7 @@
     "assets/flagship-ops.json": "5b58571db0333906767a13d4081fa5059013c1dfb6db25e724a8ebb58c8d9380",
     "assets/flagship-pack.json": "75c3e492dd59118080337220ab32004d80af2eb2b5640130e642d51ba3c68211",
     "assets/flagship-work.json": "ffcb7008a7ec442235493374e17255fabf6bf0e8d7bb302f853bdfd57a9f4e45",
-    "assets/op-report.css": "6ce5fea794c5748ea87b7e33aff2d9b5585ae02613046b5dc4f33258685d9ccb",
+    "assets/op-report.css": "4e2cee7d5eba58a4d48f033e3c37787de600259a724a8445459d1e7433351ce9",
     "assets/product-cases.json": "05f882056300adbfc2df5210a6d36fb737d0e74767ec1adbaa036f48baa0ed0e",
     "assets/spec-examples.json": "e2d4a9eccb3f1e58f45ef8e609319fdb0ad1d7a529694eeb75c5376ec454bb6c",
     "assets/structural-index.json": "721cd8b427a42a782f63eca69e3582f102ee867f1d4c13b6b86ef74425e025eb",
@@ -73,7 +73,7 @@
     "scripts/op-intent.mjs": "0728ef5f831612b09bb4b6f2f33300eb322e786de7ca5ec7ab1b57fb669c11a3",
     "scripts/op-live.mjs": "ecbe4b1db3e9853f1b7e2c0bedd3a2cf9435cb477830ddd1c65c76f3af6cbd76",
     "scripts/op-replay.mjs": "4da6e1eb132f135742c538aa8b75530f3fdcdf1d9ff3e56ab39432334328c129",
-    "scripts/op-report.mjs": "e67224ea2e0e66e8a2a1d1834acd17b80fdaa933bf653fc072cc26e27ad6c571",
+    "scripts/op-report.mjs": "8d734435021fbacd47c8419c142384072e4bd7e308456bf5b3f25a2921c6fd99",
     "scripts/op-run.mjs": "b831a8e80bc0fb2073d3b816400c813dc0a86dbd56f35f98ee69455a114881d9",
     "scripts/op-sandbox.mjs": "75401c8d0097213d8e3694682971190dd6fd37c7c1388aec33f8b4f2ca40c5a9",
     "scripts/op-scope.mjs": "ccb8d39d9beb8f6e7a698a903576e3f8a57a5acf0d09288175c239f9d81dce77",

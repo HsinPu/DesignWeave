@@ -20,6 +20,9 @@ a:hover,summary:hover{background:#cef4e7}
 :focus-visible{outline:3px solid #9c490b;outline-offset:3px}
 .lead{justify-content:space-between;color:var(--muted);font-size:.9rem}
 .lead b{color:var(--accent)}
+.target{font-size:.9rem;color:var(--muted)}
+.measurement{padding:12px 14px;border-left:3px solid var(--accent);background:#edf7f4;font-variant-numeric:tabular-nums}
+.measurement strong{color:var(--accent)}
 p+p,.actions{margin-top:10px}
 code{background:#edf2f1;font-size:.9em;padding:2px 6px;border-radius:4px}
 ul,ol{padding-inline-start:1.6rem;margin-bottom:0}

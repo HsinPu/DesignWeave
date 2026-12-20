@@ -17,7 +17,12 @@ const titles={audit:'唯讀檢查','incomplete-scope':'仍有未確認的範圍'
   'no-fix-needed':'量測範圍內無需調整',unverified:'驗收資料不完整',rehearsed:'已驗證拋棄式副本',applied:'已套用並複驗',
   restored:'已復原並複驗',conflict:'保留現況，等待核對',pending:'復原尚待確認'}
 const methods={open:'開啟',pointer:'滑鼠',keyboard:'鍵盤',touch:'觸控'}
-const tips={'Missing trusted parse5 8.0.1 and TypeScript 6.0.3 host tools':'缺少可信的 parse5 8.0.1 和 TypeScript 6.0.3 工具',
+const tips={'enhanced-size':'可沿用目前的外觀，檢查能否擴大標籤或按鈕的點擊區，再確認不會碰到相鄰操作。',
+  'spacing-exception':'控制項偏小，需保留足夠的周圍空間，避免誤觸相鄰操作。',
+  'target-spacing':'可點擊範圍和周圍間距不足，需一起檢查相鄰控制項。',
+  'unknown-backdrop':'背景顏色無法可靠判定，請用實際畫面確認文字對比。',
+  'embedded-content':'嵌入內容仍需另行檢查。','text-clipped':'文字可能遭到裁切，請確認重要內容是否仍可讀取。',
+  'Missing trusted parse5 8.0.1 and TypeScript 6.0.3 host tools':'缺少可信的 parse5 8.0.1 和 TypeScript 6.0.3 工具',
   'stale-evidence':'驗收工具、副本或證據無法核對，請以同一版本重新執行',
   'contrast-not-improved':'原有文字對比下降或缺少逐點改善證據',
   'confirm-synthetic-data':'需確認具備隔離環境與合成資料','trusted-driver-required':'缺少站外瀏覽器工具',
@@ -34,7 +39,8 @@ const page=(body,style='report.css')=>'<!doctype html><html lang="zh-Hant"><head
   '<link rel="stylesheet" href="'+style+'"></head><body>'+body+'</body></html>'
 const list=values=>'<ul>'+values.map(v=>'<li>'+v+'</li>').join('')+'</ul>'
 const metric=(value,text)=>'<div><strong>'+escape(value)+'</strong>'+text+'</div>'
-const label=p=>escape(p.size.join(' × '))+' · '+(p.theme==='dark'?'瀏覽器偏好深色':'瀏覽器偏好淺色')+' · '+escape(p.input==='touch'?'觸控':p.input==='keyboard'?'鍵盤焦點':'一般')
+const label=p=>escape(p.size.join(' × '))+' · '+(p.theme==='dark'?'瀏覽器偏好深色':'瀏覽器偏好淺色')+' · '+(p.input==='keyboard'?'鍵盤焦點':p.input==='touch'?'觸控':'一般')+
+  (p.stage?.id==='before'?' · 檢查前':p.stage?.id==='after'?' · 檢查後':'')
 const brief=(ctx,r,valid)=>{
   const status=title(r,valid),ops=valid&&ctx.proof?.behavior
   return '<header><div><span>DESIGNWEAVE　/　網站優化</span><h1>'+status+'</h1><p>'+
@@ -136,7 +142,69 @@ async function captures(ctx){
   }
   return {images,pairs}
 }
+const shortNumber=n=>String(Number(n.toFixed(2)))
+const dimensions=o=>{
+  const value=Array.isArray(o.value)?o.value:o.value?.size
+  return Array.isArray(value)&&value.length===2&&value.every(n=>Number.isFinite(n)&&n>=0)?
+    value.map(shortNumber).join(' × ')+' px':null
+}
+export function sampleText(item,o){
+  if(item.rule==='TAP-01'){
+    const size=dimensions(o)
+    if(size)return size
+  }
+  if(item.rule==='COL-01'&&Number.isFinite(o.value?.ratio))return o.value.ratio.toFixed(2)+' 比 1'
+  if(Number.isFinite(o.value?.gap))return shortNumber(o.value.gap)+' px'
+  if(Number.isFinite(o.value)&&['gap','min-height','min-width'].includes(item.property))
+    return shortNumber(o.value)+' px'
+  if(typeof o.value==='number'&&Number.isFinite(o.value))return masked(o.value)
+  if(typeof o.value==='string'&&o.value.trim())return masked(o.value)
+  return '數值未確認'
+}
+function hitArea(item){
+  const measured=item.points.map(dimensions)
+  const unique=[...new Set(measured.filter(Boolean))]
+  if(!unique.length)return ''
+  const sizes=unique.slice(0,3).join('、')+(unique.length>3?' 等 '+unique.length+' 種尺寸':'')
+  const expected=[...new Set(item.points.map(p=>p.expected))]
+  const suggested=item.why==='enhanced-size'&&item.level==='advice'&&expected.length===1&&
+    Number.isFinite(expected[0])&&expected[0]>0
+  return '<p class="measurement">實測點擊區　<strong>'+sizes+'</strong>（寬 × 高）。'+
+    (measured.includes(null)?'部分測點的尺寸未確認。':'')+
+    (suggested?'建議寬高各至少 '+shortNumber(expected[0])+' px，僅供改善參考。':'')+'</p>'
+}
+const headings={'COL-01':'文字對比','COL-02':'圖示與邊界對比','GAP-01':'相鄰控制項的間距',
+  'TAP-01':'點擊範圍','LAY-01':'遮擋與裁切','TYP-01':'文字排版','COM-01':'元件一致性',
+  'VIS-01':'畫面辨識','RWD-01':'窄版顯示','INT-01':'操作回饋','A11Y-01':'鍵盤操作與焦點',
+  'TXT-01':'操作名稱','REG-01':'原站操作','REG-02':'保護區'}
+export function controlHeading(ctx,item,matches){
+  const title=Object.hasOwn(headings,item.rule)?headings[item.rule]:'檢查項目'
+  // Only identify controls whose original name agrees in every matched frame.
+  // A private label is plain text and must never be added to the anonymous page.
+  const points=new Set(matches.map(p=>p.frame?.id))
+  if(!points.size||points.has(undefined)||item.points?.some(o=>!matches.some(p=>matchesSample(p,o))))return title
+  const key=item.selector?.replace(/^body:nth-child\(\d+\)/,'body')
+  const names=new Set()
+  for(const id of points){
+    const frame=ctx.frames?.find(f=>f.point.id===id)
+    const controls=frame?.controls?.filter(c=>c.key===key)
+    if(controls?.length!==1)return title
+    const {name,type}=controls[0]
+    if(['password','file','hidden','email'].includes(type)||typeof name!=='string'||!name.trim()||name.length>36||
+      !/^[\p{L}\p{M}\p{N} .·，、()（）_+-]+$/u.test(name)||
+      /password|secret|token|bearer|api.?key|密碼|金鑰|權杖/i.test(name)||frame.controls.filter(c=>c.name===name).length!==1)return title
+    names.add(name)
+  }
+  return names.size===1?'「'+masked([...names][0])+'」的'+title:title
+}
+function matchesSample(p,o){
+  if(!o.point)return false
+  if(p.point?.id===o.point)return true
+  return p.frame?.id===o.point&&(p.diff?.state!=='focus'||p.diff.key===o.key)
+}
+
 export function measuredResult(ctx,item){
+  if(item.rule==='TAP-01'&&!item.property)return hitArea(item)
   const target=ctx.item?.targets.find(t=>t.id===item.id)
   const samples=item.related||item.points
   const ratios=samples.filter(p=>Number.isFinite(p.value?.ratio)&&Number.isFinite(p.expected))
@@ -152,7 +220,7 @@ export function measuredResult(ctx,item){
     const after=following.length&&following.every(Number.isFinite)?' → <strong>'+show(following)+'</strong>':''
     const thresholds=[...new Set(ratios.map(p=>p.expected))]
     const goal=thresholds.length===1?'，目標至少 '+escape(thresholds[0])+' 比 1':''
-    return '<p>問題位置的最低文字對比　'+current+after+goal+'。</p>'
+    return '<p class="measurement">問題位置的最低文字對比　'+current+after+goal+'。</p>'
   }
   if(!target||!item.points.length||!['gap','min-width','min-height'].includes(item.property))return ''
   const prior=item.points.map(p=>p.value)
@@ -160,32 +228,38 @@ export function measuredResult(ctx,item){
     const frame=ctx.item.frames.find(f=>f.point.id===p.point)
     return frame?beforeValue(frame,target,p.key):null
   })
-  const metric={gap:'按鈕實際淨距','min-width':'實際寬度','min-height':'實際高度'}[item.property]
+  const metric={gap:'最小按鈕淨距','min-width':'最小寬度','min-height':'最小高度'}[item.property]
   if(![...prior,...later].every(Number.isFinite))return ''
-  return '<p>問題位置的最小'+metric+'　'+Math.min(...prior)+' px → <strong>'+Math.min(...later)+' px</strong>。</p>'
+  return '<p class="measurement">實測'+metric+'　'+shortNumber(Math.min(...prior))+' px → <strong>'+shortNumber(Math.min(...later))+' px</strong>。</p>'
 }
 function advice(ctx,pairs){
   if(ctx.map?.routes?.length&&!ctx.frames)return '<p>仍需量測文字對比、按鈕淨距、窄版換行與鍵盤焦點。'+
     '先在隔離環境備妥可信瀏覽器工具和可重置的合成資料，再以同一需求重跑。'+
     '若樣式由多個檔案引用，要逐頁比對，才能決定適合修改的位置與數值。</p>'
   if(!ctx.advice?.items.length)return '<p>本次沒有可列出的修正。請一併查看缺項及檢查範圍。</p>'
-  return ctx.advice.items.map((item,i)=>{
-    const matches=pairs.filter(p=>item.points.some(o=>[p.point.id,p.frame?.id].includes(o.point)))
-    const used=ctx.item?.targets.some(t=>t.id===item.id)
+  const adjusted=new Set(ctx.item?.targets.map(t=>t.id)||[])
+  // Keep urgent findings first, then show adjustments ahead of optional advice.
+  const priority=item=>item.level==='P0'?0:adjusted.has(item.id)?1:item.level==='advice'?3:2
+  return [...ctx.advice.items].sort((a,b)=>priority(a)-priority(b)).map((item,i)=>{
+    const matches=pairs.filter(p=>item.points.some(o=>matchesSample(p,o)))
+    const used=adjusted.has(item.id)
     const measured=measuredResult(ctx,item)
     const evidence=[...new Set((item.evidence||[]).map(row=>row.source).filter(Boolean))]
     const origin=evidence.length?' · '+evidence.map(masked).join('、'):''
-    const note=item.basis==='site-rule'?'原站設計規範':item.basis?'原站同類元件':'實測觀察，需確認設計依據'
-    return '<article><div class="lead"><b>'+escape(item.rule)+' · '+escape(item.level)+'</b><span>'+(used?'已在副本調整':'保留原狀')+'</span></div>'+
-      '<h3>'+(i+1)+'　'+masked(item.selector)+'</h3><p>'+masked(item.suggestion)+'</p>'+
+    const note=item.basis==='site-rule'?'原站設計規範':item.basis?'原站同類元件':'實測觀察'
+    const changes=item.file?' '+item.property+' → '+item.expected:''
+    const suggestion=changes&&item.suggestion.endsWith(changes)?item.suggestion.slice(0,-changes.length):item.suggestion
+    return '<article><div class="lead"><b>'+escape(item.rule)+' · '+(item.level==='advice'?'建議':escape(item.level))+'</b><span>'+(used?'已在副本調整':'保留原狀')+'</span></div>'+
+      '<h3>'+(i+1)+'　'+controlHeading(ctx,item,matches)+'</h3>'+
+      '<p class="target">位置　<code>'+masked(item.selector)+'</code></p><p>'+masked(suggestion)+'</p>'+
       (item.why?'<p>原因　'+masked(Object.hasOwn(tips,item.why)?tips[item.why]:item.why)+'</p>':'')+
       (item.file?'<p><code>'+masked(item.file)+' · '+masked(item.property)+'</code> '+masked(item.actual)+' → <strong>'+masked(item.expected)+'</strong></p>':'')+
       measured+'<p>'+note+origin+'。'+masked(item.risk)+' '+masked(item.retest)+'</p>'+
-      '<div class="actions">'+(matches.length?'<a href="#'+matches[0].id+'">查看對照 · '+matches.length+' 組</a>':'')+
+      '<div class="actions">'+(matches.length?'<a href="#'+matches[0].id+'">'+(ctx.item?'查看對照':'查看原站')+' · '+matches.length+' 組</a>':'')+
       '<a href="#operations">操作證據</a><a href="#decision">驗收結果</a></div>'+
       '<details><summary>逐筆量測與畫面</summary>'+list(item.points.map(o=>{
-        const p=pairs.find(v=>v.point.id===o.point||v.frame?.id===o.point)
-        const actual=typeof o.value==='object'?(Number.isFinite(o.value?.gap)?o.value.gap.toFixed(1)+' px':'詳見本機量測'):masked(o.value)
+        const p=matches.find(v=>matchesSample(v,o))
+        const actual=sampleText(item,o)
         return (p?'<a href="#'+p.id+'">'+masked(p.frame?.route)+' · '+label(p.point)+'</a>':'無對應畫面')+'　'+actual
       }))+'</details></article>'
   }).join('')
@@ -212,7 +286,8 @@ function operations(ctx,pairs,valid){
     (ctx.operations.tests.some(r=>r.nativePicker)?'原生選單以模擬輸入選擇選項，未測作業系統的選擇器。':'')+
     (ctx.afterRun?'另比對候選結果。':'尚無副本操作證據。')+'指紋記錄操作效果、資料、事件與可見狀態，僅顯示前 12 碼。</p>'+
     '<details><summary>逐筆核對 · '+ctx.operations.total+' 項</summary><ol class="checks">'+ctx.operations.tests.map((row,i)=>{
-      const p=pairs.find(p=>p.frame?.id===row.at),next=ctx.afterRun?.tests[i],repeat=ctx.repeatRun?.tests[i]
+      const p=pairs.find(p=>p.frame?.id===row.at&&(p.diff?.state!=='focus'||row.method==='keyboard'&&p.diff.key===row.key))
+      const next=ctx.afterRun?.tests[i],repeat=ctx.repeatRun?.tests[i]
       const ok=row.proof&&digest(row)===digest(repeat||null)
       const label=!ok?'基準未確認':!next?'僅基準':digest(row)===digest(next)?'一致':'未通過'
       const missing=row.missing||repeat?.missing||next?.missing
@@ -261,6 +336,9 @@ function routeCoverage(ctx,pairs){
 function local(ctx,r,valid,pairs){
   const issues=[...new Set([...(r.missing||[]),...(ctx.proof?.blockers||[]),...(!valid?['缺少可核對的原始證據，請重新量測。']:[])])]
   const skipped=ctx.rounds?.filter(v=>!v.better)||[]
+  const adjusted=valid&&ctx.item?new Set(ctx.item.targets.map(t=>t.id)):null
+  const changed=adjusted&&ctx.advice?.items.filter(v=>adjusted.has(v.id)).length
+  const retained=changed?ctx.advice.items.length-changed:0
   return page(brief(ctx,r,valid)+'<nav aria-label="報告章節"><a href="#decision">驗收結果</a><a href="#suggestions">改善建議</a>'+
     '<a href="#operations">操作證據</a><a href="#screens">前後畫面</a></nav>'+
     '<section id="decision"><h2>01　驗收結果</h2><article><h3>'+
@@ -268,6 +346,8 @@ function local(ctx,r,valid,pairs){
     '<p>'+(valid&&ctx.frames?'比對原站的品牌、字體、結構及控制項。':'尚未完成可核對的畫面與操作檢查。')+(valid&&ctx.proof?'未允許的樣式差異 '+ctx.proof.style.violations.length+' 項。':'')+
     '檢查範圍限本次列出的路由、狀態、資料及裝置。正式環境與未重播的行為仍需獨立確認。</p>'+
     (issues.length?list(issues.map(v=>masked(Object.hasOwn(tips,v)?tips[v]:v))):'')+
+    (changed?'<p>副本已調整 '+changed+' 項'+(retained?'，另有 '+retained+' 項保留原狀':'')+
+      '。<a href="#suggestions">查看調整依據</a></p>':'')+
     (valid?routeCoverage(ctx,pairs):'')+
     (valid&&r.project?'<p>專案既有檢查　原始副本 '+(r.project.original?'通過':'未確認')+
       ' · 優化副本 '+(r.project.preview?'通過':'未確認')+'</p>':'')+
@@ -278,7 +358,7 @@ function local(ctx,r,valid,pairs){
     (skipped.length?'<h3>未採用的嘗試</h3>'+list(skipped.map(v=>masked(v.reason||v.reasons.map(k=>Object.hasOwn(tips,k)?tips[k]:k).join('、')))):'')+
     '</article></section><section id="suggestions"><h2>02　改善建議</h2>'+(valid?advice(ctx,pairs):'<p>證據失效，不顯示原有改善數值。</p>')+'</section>'+
     '<section id="operations"><h2>03　操作證據</h2><article>'+operations(ctx,pairs,valid)+'</article></section>'+
-    '<section id="screens"><h2>04　前後畫面</h2>'+(pairs.length?screens(pairs):'<p>無可核對的畫面。</p>')+'</section>'+
+    '<section id="screens"><h2>04　前後畫面</h2>'+(pairs.length?'<p>'+(ctx.item?'可並排或上下比對原站與副本。':'這次只記錄原站畫面。')+'「檢查前」和「檢查後」指同一路由的量測時點。實際互動結果請看<a href="#operations">操作證據</a>。</p>'+screens(pairs):'<p>無可核對的畫面。</p>')+'</section>'+
     '<footer>本機私人報告 · 截圖可能含站內資料。只分享獨立的 anonymous 目錄。此報告記錄產生時的量測，來源變更後需重新驗證。</footer></main>')
 }
 export async function report(ctx,r){

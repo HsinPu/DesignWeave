@@ -2,6 +2,12 @@
 
 版本依 SemVer 管理。以下日期使用臺北時間，僅記錄本機版本，未上傳套件服務。
 
+## 1.122.2 · 2026-12-21
+
+- Show measured hit areas and separate optional size guidance from failed checks. Identify uniquely named controls in the local report and distinguish capture stages.
+- Summarize adjustments and unchanged suggestions. Keep private labels out of the anonymous report and link operations to the matching screen.
+- Keep the [original OP9 results](docs/research/28-auto-optimization-evaluation.md) unchanged. Ordinary sites still receive previews only.
+
 ## 1.122.1 · 2026-12-21
 
 - Check dialog cancellation, selection and reset against the intended record. Revisit anchor destinations and compare persistent effects.

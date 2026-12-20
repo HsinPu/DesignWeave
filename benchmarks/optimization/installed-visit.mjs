@@ -86,6 +86,27 @@ assert.deepEqual(ops,await read('operations.json'))
 for(const [branch,count] of Object.entries({confirm:48,cancel:48,escape:20}))
   assert.equal(ops.tests.filter(t=>t.branch===branch&&t.proof).length,count)
 
+// Verify the private report independently. A tap-size recommendation cannot
+// be mistaken for a failed check, and the original control labels stay local.
+const html=await readFile(result.report,'utf8')
+const advice=html.slice(html.indexOf('id="suggestions"'),html.indexOf('id="operations"'))
+assert.ok(advice.indexOf('已在副本調整')>=0&&advice.indexOf('已在副本調整')<advice.indexOf('保留原狀'))
+assert.match(html,/副本已調整 1 項，另有 2 項保留原狀/)
+assert.match(advice,/實測最小按鈕淨距　2 px → <strong>12 px/)
+assert.match(advice,/「華語」的點擊範圍/)
+assert.match(advice,/「英語」的點擊範圍/)
+assert.match(advice,/建議寬高各至少 44 px，僅供改善參考/)
+assert.match(advice,/檢查前/)
+assert.match(advice,/檢查後/)
+assert.doesNotMatch(advice,/enhanced-size|詳見本機量測|數值未確認/)
+assert.doesNotMatch(await readFile(result.anonymous,'utf8'),/華語|英語|溪口|trips|museum\.css|<img/)
+const items=(await read('findings.json')).items.filter(i=>i.why==='enhanced-size')
+assert.equal(items.length,2)
+for(const item of items)for(const {value} of item.points){
+  const measured=value.map(n=>Number(n.toFixed(2))).join(' × ')+' px'
+  assert.ok(advice.includes(measured),measured)
+}
+
 // Exercise consecutive actions and the persisted record separately from Skill replay.
 const browser=await chromium.launch()
 const errors=[]

@@ -7,7 +7,49 @@ import {join} from 'node:path'
 import {chromium} from 'playwright'
 import {fixture,request} from '../benchmarks/optimization/controls.mjs'
 import {runOptimization} from '../skills/designweave/scripts/op-run.mjs'
-import {report} from '../skills/designweave/scripts/op-report.mjs'
+import {controlHeading,measuredResult,report,sampleText} from '../skills/designweave/scripts/op-report.mjs'
+
+test('Optimization | measure actual tap dimensions separately from suggested thresholds and incomplete rows',()=>{
+  const hit={rule:'TAP-01',why:'enhanced-size',level:'advice',points:[
+    {value:[84,33],expected:44},{value:[84,33],expected:44},{value:[82.125,33],expected:44}]}
+  const body=measuredResult({},hit)
+  assert.match(body,/84 × 33 px、82\.13 × 33 px/)
+  assert.match(body,/建議寬高各至少 44 px，僅供改善參考/)
+  assert.equal(sampleText(hit,hit.points[0]),'84 × 33 px')
+  assert.equal(sampleText(hit,{value:{size:[13.75,21],neighbor:'untrusted'}}),'13.75 × 21 px')
+  assert.equal(sampleText({rule:'COL-01'},{value:{ratio:2.484}}),'2.48 比 1')
+  assert.equal(sampleText({rule:'GAP-01',property:'gap'},{value:12}),'12 px')
+  assert.equal(sampleText({rule:'GAP-01'},{value:{gap:0}}),'0 px')
+  assert.equal(sampleText({rule:'RWD-01'},{value:[100,120]}),'數值未確認')
+  assert.equal(sampleText(hit,{value:'<script> token=not-a-value'}),'&lt;script&gt; [已遮蔽]')
+  for(const value of [null,[10],['84',33],[-1,42],[12,NaN],[Infinity,11],{size:[12,'private']}])
+    assert.equal(sampleText(hit,{value}),'數值未確認')
+  const partial={...hit,points:[...hit.points,{value:null,expected:24}]}
+  assert.match(measuredResult({},partial),/部分測點的尺寸未確認/)
+  assert.doesNotMatch(measuredResult({},partial),/44 px|24 px/)
+  assert.doesNotMatch(measuredResult({},{...hit,level:'P1',why:'target-spacing'}),/建議寬高/)
+})
+
+test('Optimization | label only an identified control with a consistent, unique and safe private name',()=>{
+  const matches=[{frame:{id:'small'}},{frame:{id:'large'}}]
+  const issue={rule:'TAP-01',selector:'body:nth-child(2) > input:nth-child(2)'}
+  const frame=(id,name)=>({point:{id},controls:[{name,key:'body > input:nth-child(2)'}]})
+  const a=frame('small','華語'), b=frame('large','華語')
+  const title=(x=b)=>controlHeading({frames:[a,x]},issue,matches)
+  assert.equal(title(),'「華語」的點擊範圍')
+  for(const edited of ['英語','',null,'<img src=x>','A'.repeat(48),'資料\u202e','info@example.org','C:\\private\\folder','API_KEY','Bearer placeholder'])
+    assert.equal(title(frame('large',edited)),'點擊範圍')
+  assert.equal(title(frame('else','華語')),'點擊範圍')
+  const duplicate={...b,controls:[...b.controls,{name:'華語',key:'#other'}]}
+  assert.equal(title(duplicate),'點擊範圍')
+  const privateField={...b,controls:[{...b.controls[0],type:'password'}]}
+  assert.equal(title(privateField),'點擊範圍')
+  assert.equal(controlHeading({frames:[a,b]},{...issue,points:[{point:'unknown'}]},matches),'點擊範圍')
+  for(const name of ['<img src=x>','reader@example.org','API_KEY','Bearer placeholder','A'.repeat(48),'\u202emissing']){
+    const frames=[frame('small',name),frame('large',name)]
+    assert.equal(controlHeading({frames},issue,matches),'點擊範圍')
+  }
+})
 
 test('OP7 | stale evidence fails closed, private details are escaped and never enter the anonymous summary',async t=>{
   const work=await mkdtemp(join(tmpdir(),'op-report-'))
