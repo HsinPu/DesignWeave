@@ -3,6 +3,7 @@ import {openOptimization,discover} from './op-scope.mjs'
 import {dispose} from './auto-build.mjs'
 import {baselineOperations,verifyCandidate} from './op-verify.mjs'
 import {repairCopies} from './op-fix.mjs'
+import {report} from './op-report.mjs'
 import {diagnose} from './op-diagnose.mjs'
 
 export async function runOptimization(options={}){
@@ -10,6 +11,13 @@ export async function runOptimization(options={}){
   if(!intent.inspect)return {status:'not-started',route:intent.route,files:[]}
   const ctx=await openOptimization(options)
   const result={status:'unchanged',mode:intent.route,work:ctx.work,files:[]}
+  try{
+    const outcome=await execute(ctx,result,intent,options)
+    try{return Object.assign(outcome,await report(ctx,outcome))}
+    catch{return {...outcome,reportError:'Report unavailable. Check the private workspace.'}}
+  }finally{ctx.access.close();await dispose(ctx)}
+}
+async function execute(ctx,result,intent,options){
   try{
     ctx.scope=await discover(ctx,options)
     result.missing=ctx.scope.missing
@@ -37,5 +45,5 @@ export async function runOptimization(options={}){
     return result
   }catch(error){
     return {...result,reason:'unverified',missing:[...result.missing||[],error.message]}
-  }finally{await dispose(ctx)}
+  }
 }

@@ -1,6 +1,6 @@
 {
   "name": "designweave",
-  "version": "1.119.0",
+  "version": "1.120.0",
   "private": true,
   "type": "module",
   "description": "Frontend design skill and reproducible browser checks",
@@ -35,6 +35,7 @@
     "test:flagship-rebuild": "python -B -X utf8 benchmarks/flagships/rebuild.py",
     "test:auto-faults": "node --test tests/auto-faults.mjs",
     "test:structural-faults": "node --test tests/structural-interruptions.mjs",
+    "demo:optimization": "node benchmarks/optimization/demo.mjs",
     "demo:auto": "node benchmarks/auto/demo.mjs",
     "demo:structural": "node benchmarks/structural/demo.mjs",
     "demo:qa": "node benchmarks/qa/demo.mjs",

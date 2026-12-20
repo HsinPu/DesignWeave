@@ -68,6 +68,7 @@ export async function baselineOperations(ctx){
   const second=await replayOperations(ctx,ctx.original,ctx.service?.origin,ctx.frames)
   const repeated=compareOperations(first,second)
   ctx.operations=first
+  ctx.repeatRun=second
   ctx.repeated=repeated
   await writeNew(ctx.work,{'baseline/operations.json':json(first),'baseline/repeat.json':json(second)})
   await fence(ctx)
@@ -101,6 +102,7 @@ export async function verifyCandidate(ctx,item){
   const source=digest(item.changes)===digest(changes)&&Object.entries(changes).every(([k,h])=>saved.run.inputs.hashes[k]===h)
   const style=protectStyle(ctx.frames,item.frames,item.targets)
   const operations=await replayOperations(ctx,item.view,item.server?.origin,item.frames)
+  ctx.afterRun=operations
   const behavior=compareOperations(ctx.operations,operations)
   const pixels=await imageCheck(ctx,item)
   const criteria=passCriteria({source,scope:ctx.advice.missing,stable:ctx.repeated,behavior,style,pixels,
