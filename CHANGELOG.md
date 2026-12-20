@@ -2,6 +2,10 @@
 
 版本依 SemVer 管理。以下日期使用臺北時間，僅記錄本機版本，未上傳套件服務。
 
+## 1.108.0 · 2026-12-20
+
+- SR4. The read-only match step scores 86 products separately for layout and behavior. Unproven workflows, ambiguous results and unread references stay out of the plan.
+
 ## 1.107.0 · 2026-12-20
 
 - SR3. Join 86 signed product records to 384 measured views and 106 workflows. Verify pinned revisions and explicit exclusions before comparing.

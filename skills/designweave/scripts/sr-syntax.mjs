@@ -45,8 +45,8 @@ function node(doc,source,tag,attrs,parent,start,openEnd,closeStart,end,kind,owne
   if(/^[A-Z]/.test(tag))doc.uses.push({...at,name:tag})
   for(const [name,value] of Object.entries(attrs)){
     if(/^on/i.test(name))doc.events.push({...at,name:name.slice(2).toLowerCase(),handler:named(value)?value:null})
-    if(name==='key'||name.startsWith('data-')&&/(?:id|key|sku|unit|time)/.test(name))
-      doc.fields.push(name)
+    if(name==='key'||name.startsWith('data-'))doc.fields.push(name)
+    if(name==='name'&&named(value)&&/^(input|select|textarea)$/.test(tag))doc.fields.push(value)
     if(/^aria-/.test(name))doc.states.push({...at,name})
   }
   return entry
@@ -74,7 +74,8 @@ function javascript(doc,tools,source,code,offset,lang){
     }
     if(t.isPropertyAccessExpression(n)||t.isPropertyAssignment(n)||t.isPropertySignature(n)||t.isShorthandPropertyAssignment(n)){
       const name=symbol(n.name)||literal(n.name)
-      if(name&&field.test(name)&&!(t.isCallExpression(n.parent)&&n.parent.expression===n))doc.fields.push(name)
+      if(named(name)&&(field.test(name)||!t.isPropertyAccessExpression(n)||n.expression?.name?.text==='dataset')&&
+        !(t.isCallExpression(n.parent)&&n.parent.expression===n))doc.fields.push(name)
       if(name==='path'&&t.isPropertyAssignment(n))doc.routes.push({at,kind:'route',path:literal(n.initializer)||null,owner})
       if(['requiresAuth','isAuthenticated','permission','permissions','role'].includes(name))doc.guards.push({name,at,owner})
     }

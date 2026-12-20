@@ -26,3 +26,9 @@
 `node tools/structural-profiles.mjs NEW.json` 以離線 Chromium 擷取首頁、站內工作區與各具名流程的入口。指定未存在的審查檔，在同一台機器重跑一次。確認來源、版本和差異後才更新 [量測](../../library/products/surfaces.json)，用 `python tools/product_index.py --write` 產生待審資料，核對來源後更新 [讀取程式](../../skills/designweave/scripts/sr-catalog.mjs) 的固定摘要。平時 `npm run check:products` 只核對。
 
 本輪兩次各 384 個畫面，原始 JSON 完全一致。81 站各兩種情境，五個產品各六種情境，每個情境量 1440 × 900 和 390 × 844。首屏控制項為視窗內可見的控制元素數量，位置取首個可見導覽區，明暗以標題前景估計，字級與控制項高度以 CSS 像素計。這些資料不證明特定使用者偏好或操作正確。原作品、標題探測、操作重播分開處理。
+
+## SR4 · Separate design and operation decisions
+
+Use `auto-redesign.mjs match` with the same local host and direct request as `explore`. Private `matches.json` records 86 decisions per need, exclusions, intervals, direct page witnesses, local and site choices, references read and rejected. A repeated page type has one vote. A strong home page cannot cover up a weak required section. The five factors use 30/25/20/15/10, with a lower bound of 70 and a margin of 8 against the next upper bound. These are conservative heuristics, not success probabilities. A single clarification can provide source-grounded aliases. Rejection never promotes an unread runner-up.
+
+`tests/structural-match.test.mjs` covers the same title with a GPU time window, partial order fulfillment and a timeline, a different title with the same workflow, missing keys, reused keys, roles, cross-page ties, explicit restrictions and cumulative 5-site / 12 KiB / 3-reference limits. One interactive order fixture was replayed at both sizes with a failing substitution. The command leaves source bytes unchanged. These are development checks, separate from holdout evaluation.
