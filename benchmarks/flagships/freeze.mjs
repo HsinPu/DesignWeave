@@ -22,6 +22,11 @@ const productHash='8c02635b7ca12d0a607943c6da6c0845ca6eae23c56c99f121e2423782fe8
 const structuralBytes=await readFile(new URL('../products/history/1.113.1-runtime.json',import.meta.url))
 const structuralRelease=JSON.parse(structuralBytes)
 const structuralHash='7c5b87c8dcc8b7f4e856de0af5222e4112faae4fd590895e565c22e3a4254697'
+const optimizationBytes=await readFile(new URL('../products/history/1.122.0-runtime.json',import.meta.url))
+const optimizationRelease=JSON.parse(optimizationBytes)
+const optimizationHash='35d42606dcf50cfb5837dfd6abd0ec10bc7613dcb10ec8a6216fde1d26d196d4'
+const patch=['references/auto-optimize.md','scripts/qa-layout.mjs',
+  ...['diagnose','document','fix','live','replay','report','run','scope','states','style','verify'].map(name=>'scripts/op-'+name+'.mjs')]
 const optimization=[
   'agents/openai.yaml','assets/op-report.css','references/auto-optimize.md',
   'scripts/auto-apply.mjs','scripts/auto-optimize.mjs','scripts/auto-select.mjs','scripts/redesign-contract.mjs',
@@ -106,10 +111,17 @@ export async function verifyRuntime(){
   assert.equal(structuralRelease.previous,productHash)
   const old=[...additions,...structural].sort()
   assert.deepEqual(Object.keys(structuralRelease.runtime).sort(),old)
-  assert.equal(successor.previous,structuralHash)
-  const current=[...new Set([...old,...optimization])].sort()
+  assert.equal(digest(optimizationBytes),optimizationHash)
+  assert.equal(optimizationRelease.version,'1.122.0')
+  assert.equal(optimizationRelease.previous,structuralHash)
+  const automatic=[...new Set([...old,...optimization])].sort()
+  assert.deepEqual(Object.keys(optimizationRelease.runtime).sort(),automatic)
+  assert.equal(successor.previous,optimizationHash)
+  const current=[...new Set([...automatic,...patch])].sort()
   for(const key of old)if(!['SKILL.md','scripts/auto-recover.mjs'].includes(key))
-    assert.equal(successor.runtime[key],structuralRelease.runtime[key],key+' differs from the structural release')
+    assert.equal(optimizationRelease.runtime[key],structuralRelease.runtime[key],key+' differs from the structural release')
+  const changed=current.filter(key=>successor.runtime[key]!==optimizationRelease.runtime[key])
+  assert.deepEqual(changed.sort(),[...patch].sort(),'Unexpected changes to the frozen optimization release')
   assert.deepEqual(Object.keys(successor.runtime).sort(),current)
   assert.deepEqual(names,[...new Set([...Object.keys(pinned.runtime),...current])].sort())
   const version=JSON.parse(await readFile(join(root,'package.json'))).version
@@ -123,10 +135,12 @@ export async function verifyRuntime(){
     assert.notEqual(product,gallery)
     assert.deepEqual(successor[key],{...productRelease[key],previousArchive:product})
     assert.equal(archive(structuralRelease,pack),product)
+    assert.equal(archive(optimizationRelease,pack),product)
     assert.equal(archive(successor,pack),product)
   }
   assert.notEqual(archive(structuralRelease,'skill'),archive(productRelease,'skill'))
-  assert.notEqual(archive(successor,'skill'),archive(structuralRelease,'skill'))
+  assert.notEqual(archive(optimizationRelease,'skill'),archive(structuralRelease,'skill'))
+  assert.notEqual(archive(successor,'skill'),archive(optimizationRelease,'skill'))
   assert.equal(successor.products.matrix,await hash(new URL('./gallery-matrix.json',import.meta.url)))
   const {execFileSync}=await import('node:child_process')
   const script=['import json','from tools.release import build,sha','from tools.flagship_pack import build as products',
@@ -141,7 +155,7 @@ export async function verifyRuntime(){
     assert.equal(digest(value),successor.runtime[name]??revision.runtime[name]??pinned.runtime[name],name+' changed after the release freeze')
   }
   return {candidate:pinned.version,version,files:names.length,original:fingerprint,revision:revision.version,
-    fingerprint:digest(JSON.stringify([structuralHash,successor]))}
+    fingerprint:digest(JSON.stringify([optimizationHash,successor]))}
 }
 export async function verifyArchives(dir,releaseSeal){
   const {archives}=trial(releaseSeal).pack

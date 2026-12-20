@@ -12,7 +12,7 @@ import {applyVerified} from './auto-recover.mjs'
 import {checkEvidence} from './op-report.mjs'
 import {collect} from './op-scope.mjs'
 import {materialize} from './op-fix.mjs'
-import {replayOperations,compareOperations} from './op-replay.mjs'
+import {replayOperations,compareOperations,restoredRings} from './op-replay.mjs'
 
 const summary=op=>({hash:op.hash,total:op.total,verified:op.verified})
 export async function liveOperations(ctx,view,origin,phase,deadline){
@@ -52,7 +52,7 @@ async function prepareJournal(ctx){
   ctx.contract={schemaVersion:1,plan:plan.check,flows}
   ctx.interactions=summary(ctx.operations)
   ctx.delegated=[]
-  ctx.optimization={tokens:ctx.tokens,focus:ctx.frames.some(f=>f.focus),access:ctx.access.id,verification:digest(proof),original:ctx.tree.id,receipt:proof.receipt,
+  ctx.optimization={tokens:ctx.tokens,restoredRings:restoredRings(ctx),focus:ctx.frames.some(f=>f.focus),access:ctx.access.id,verification:digest(proof),original:ctx.tree.id,receipt:proof.receipt,
     baseline:ctx.advice.receipt,inventory:digest(ctx.scope),style:ctx.style.id,advice:digest(ctx.advice)}
   const brief={schemaVersion:1,id:'optimization',mode:'implement',directions:'single',chooser:'assistant',
     cases:false,colors:false,roles:plan.roles,goal:'改善已驗證的介面問題，保留原本風格及所有功能',

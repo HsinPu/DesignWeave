@@ -2,6 +2,15 @@
 
 版本依 SemVer 管理。以下日期使用臺北時間，僅記錄本機版本，未上傳套件服務。
 
+## 1.122.1 · 2026-12-21
+
+- Check dialog cancellation, selection and reset against the intended record. Revisit anchor destinations and compare persistent effects.
+- Verify text contrast at each affected viewport and theme. Preserve inherited line heights, neighboring controls, keyboard cues and protected regions.
+- Match design notes to individual components and their conditions. Mask quoted diagnostic values and local paths in reports.
+- Bind project checks and preview files to the current run. Show shared CSS dependencies and pending checks when the browser is unavailable. Recheck the measurement scripts and reject stale evidence before handoff.
+- Check existing product sites against their current QA evidence. Retain the original results and flag unmeasured Shadow DOM content, including overlapping text warnings.
+- Verify a two-page print studio demo offline with or without local storage. Keep the [1.122.0 trial results](docs/research/28-auto-optimization-evaluation.md) separate. Ordinary websites remain preview-only.
+
 ## 1.122.0 · 2026-12-20
 
 - OP9. Run the installed one-sentence optimization workflow with evidence-backed local repairs, verification and recovery rehearsals.

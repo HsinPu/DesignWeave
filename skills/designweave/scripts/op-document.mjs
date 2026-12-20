@@ -55,7 +55,10 @@ export function inspectDocument({focus:includeFocus=false,tokens=[]}={}){
         const focus=includeFocus&&declarations['outline-width']&&/:focus(?:-visible)?$/.test(selector)&&!selector.includes(',')
         const query=focus?selector.replace(/:focus(?:-visible)?$/,'')||'*':selector
         const matches=[...seen].filter(e=>e.matches(query)&&(!focus||controls.some(c=>c.key===path(e)&&!c.disabled))).map(path)
-        if(matches.length)sheets.push({index,selector,condition,...focus?{focus:true}:{},
+        if(matches.length)sheets.push({index,selector,condition,...focus?{focus:true,ring:{
+          width:rule.style.outlineWidth,style:rule.style.outlineStyle,color:rule.style.outlineColor,
+          value:rule.style.outline,priority:rule.style.getPropertyPriority('outline')
+        }}:{},
           declarations:focus?{'outline-width':declarations['outline-width']}:declarations,matches})
       }else if(rule.type===CSSRule.MEDIA_RULE){
         if(matchMedia(rule.conditionText).matches)rules(rule,index,rule.conditionText)
@@ -69,7 +72,30 @@ export function inspectDocument({focus:includeFocus=false,tokens=[]}={}){
   })
   if(!headings[0]?.[1])gaps.push('missing-heading')
   if(controls.length>40)gaps.push('control-limit')
-  return {nodes,controls,headings,sources,sheets,roles:[...new Set(roles)],gaps:[...new Set(gaps)],
+  let anchor=null
+  if(location.hash){
+    let id
+    try{id=decodeURIComponent(location.hash.slice(1))}catch{}
+    const destinations=[...seen].filter(e=>e.id===id||e.localName==='a'&&e.getAttribute('name')===id)
+    if(id&&destinations.length===1){
+      const target=destinations[0]
+      const headings='h1,h2,h3,h4,h5,h6,[role=heading]'
+      for(const e of [...target.querySelectorAll(headings),target,...target.querySelectorAll('p,li')]){
+        const r=e.getBoundingClientRect(),key=path(e),label=words(e.innerText)
+        if(!label||!r.width||!r.height||r.top<0||r.left<0||r.bottom>innerHeight+.5||r.right>innerWidth+.5||
+          !e.checkVisibility({checkOpacity:true,checkVisibilityCSS:true}))continue
+        anchor=[key,label]
+        break
+      }
+    }
+    if(!anchor)gaps.push('unverified-fragment')
+  }
+  const surface=Object.fromEntries([document.documentElement,document.body].map(e=>{
+    const s=getComputedStyle(e),mode=e.getAttribute('data-theme')
+    return [e.localName,{scheme:s.colorScheme,background:s.backgroundColor,ink:s.color,direction:s.direction,
+      mode:['dark','light'].includes(mode)?mode:null,font:s.fontFamily}]
+  }))
+  return {surface,anchor,offset:[scrollX,scrollY],nodes,controls,headings,sources,sheets,roles:[...new Set(roles)],gaps:[...new Set(gaps)],
     viewport:[innerWidth,innerHeight],overflow:document.documentElement.scrollWidth>innerWidth+1,
     hiddenActions:[...seen].filter(e=>e.matches(action)&&!controls.some(c=>c.key===path(e))).map(path)}
 }

@@ -1,4 +1,6 @@
 /* Offline guide. The two expense panels are illustrations, never action controls. */
+/* Text magnification can make the link taller than its off-screen offset. */
+.skip:not(:focus) {clip-path:inset(50%);pointer-events:none}
 .status b {color:#814009;background:#fff0d7}
 .status details[open] {flex:1 0 100%}
 .status summary {width:fit-content;cursor:pointer;color:var(--blue);padding:5px 0}

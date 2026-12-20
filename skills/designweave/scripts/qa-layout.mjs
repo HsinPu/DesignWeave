@@ -160,16 +160,24 @@ export async function focusResults(page,items,design={}){
       rows.push(finding('A11Y-01',status,reason,item))
   }
   const order=[]
+  let arrow=false
   for(let i=0;remaining.size&&i<Math.min(250,items.length+5);i++){
-    await page.keyboard.press('Tab')
+    await page.keyboard.press(arrow?'ArrowRight':'Tab')
+    arrow=false
     const result=await page.evaluate(selectors=>{
       const e=document.activeElement,s=getComputedStyle(e),b=e.getBoundingClientRect()
       const hit=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)
-      return {target:selectors.find(k=>e.matches(k)),hit:!!hit&&e.contains(hit),indicator:e.matches(':focus-visible')&&
+      const target=selectors.find(k=>e.matches(k))
+      const peer=e instanceof HTMLInputElement&&e.type==='radio'&&!!e.name&&selectors.some(k=>{
+        const r=document.querySelector(k)
+        return r!==e&&r instanceof HTMLInputElement&&r.type==='radio'&&r.name===e.name&&r.form===e.form&&!r.disabled
+      })
+      return {target,peer,hit:!!hit&&e.contains(hit),indicator:e.matches(':focus-visible')&&
         ((s.outlineStyle!=='none'&&parseFloat(s.outlineWidth)>0&&s.outlineColor!=='rgba(0, 0, 0, 0)')||s.boxShadow!=='none')}
     },[...remaining.keys()])
     if(!result.target)continue
     const item=remaining.get(result.target)
+    arrow=result.peer
     order.push(result.target)
     remaining.delete(result.target)
     if(!result.hit)check(item,'failed','focus-obscured')

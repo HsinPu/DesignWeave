@@ -1,0 +1,363 @@
+[
+  {
+    "id": "beacon",
+    "source": "7c50b1443cd4506ac83fe580b5913b2688893d5823fb3e16f7611e316630ca40",
+    "browser": "156.0.8078.4",
+    "replay": "passed",
+    "required": 2,
+    "passed": 2,
+    "status": "unverified",
+    "counts": {
+      "passed": 6,
+      "failed": 0,
+      "pending": 0,
+      "unverified": 20,
+      "stale": 0,
+      "excluded": 0
+    },
+    "rules": [
+      "COL-01",
+      "LAY-01",
+      "TAP-01",
+      "TYP-01",
+      "A11Y-01"
+    ],
+    "points": [
+      {
+        "size": [
+          390,
+          844
+        ],
+        "stage": "before",
+        "controls": 20,
+        "issues": {
+          "LAY-01 embedded-content": 1,
+          "TAP-01 embedded-content": 1,
+          "A11Y-01 embedded-content": 1,
+          "TYP-01 embedded-content": 1,
+          "COL-01 unknown-backdrop": 8
+        },
+        "targets": "9c680c8beed88b8f615b7b8778575dca0f58373ac090ed2a5fa3b2c18f513e51"
+      },
+      {
+        "size": [
+          390,
+          844
+        ],
+        "stage": "after",
+        "controls": 13,
+        "issues": {
+          "LAY-01 embedded-content": 1,
+          "TAP-01 embedded-content": 1,
+          "A11Y-01 embedded-content": 1,
+          "TYP-01 embedded-content": 1,
+          "COL-01 unknown-backdrop": 8
+        },
+        "targets": "c1baab5f8faf13a5371b482448e3dd9ba8b926a2f66ca15dab38d8384c8ebb94"
+      },
+      {
+        "size": [
+          1440,
+          900
+        ],
+        "stage": "before",
+        "controls": 24,
+        "issues": {
+          "LAY-01 embedded-content": 1,
+          "TAP-01 embedded-content": 1,
+          "A11Y-01 embedded-content": 1,
+          "TYP-01 embedded-content": 1,
+          "COL-01 unknown-backdrop": 8
+        },
+        "targets": "39df8db2300d13de534523f596ff5d5fd593eeaaa2f098a94265da644b8b718c"
+      },
+      {
+        "size": [
+          1440,
+          900
+        ],
+        "stage": "after",
+        "controls": 17,
+        "issues": {
+          "LAY-01 embedded-content": 1,
+          "TAP-01 embedded-content": 1,
+          "A11Y-01 embedded-content": 1,
+          "TYP-01 embedded-content": 1,
+          "COL-01 unknown-backdrop": 8
+        },
+        "targets": "ddb0ccc41d2e9e76be44e499408edd75baff6eda4abfe2e35c66314baf53a5e2"
+      }
+    ]
+  },
+  {
+    "id": "keyring",
+    "source": "1e13fa6ddd950e03b22d62621289cfb40a7d40b2619d7dca010b2f7d30cacc50",
+    "browser": "156.0.8078.4",
+    "replay": "passed",
+    "required": 2,
+    "passed": 2,
+    "status": "unverified",
+    "counts": {
+      "passed": 6,
+      "failed": 0,
+      "pending": 0,
+      "unverified": 20,
+      "stale": 0,
+      "excluded": 0
+    },
+    "rules": [
+      "A11Y-01",
+      "COL-01",
+      "LAY-01",
+      "TAP-01",
+      "TYP-01"
+    ],
+    "points": [
+      {
+        "size": [
+          390,
+          844
+        ],
+        "stage": "before",
+        "controls": 5,
+        "issues": {
+          "LAY-01 embedded-content": 1,
+          "TAP-01 embedded-content": 1,
+          "A11Y-01 embedded-content": 1,
+          "TYP-01 embedded-content": 1,
+          "COL-01 unknown-backdrop": 11
+        },
+        "targets": "ebe2c46fc710107d076a2acb44126c2e69f01a8522d2cb2ae9210d92c88b8015"
+      },
+      {
+        "size": [
+          390,
+          844
+        ],
+        "stage": "after",
+        "controls": 7,
+        "issues": {
+          "LAY-01 embedded-content": 1,
+          "TAP-01 embedded-content": 1,
+          "A11Y-01 embedded-content": 1,
+          "TYP-01 embedded-content": 1,
+          "COL-01 unknown-backdrop": 11
+        },
+        "targets": "8886b557aaa2a54f5c0e832196bef3f9119d816d7ff1280e45adcf9570677861"
+      },
+      {
+        "size": [
+          1440,
+          900
+        ],
+        "stage": "before",
+        "controls": 9,
+        "issues": {
+          "LAY-01 embedded-content": 1,
+          "TAP-01 embedded-content": 1,
+          "A11Y-01 embedded-content": 1,
+          "TYP-01 embedded-content": 1,
+          "COL-01 unknown-backdrop": 16
+        },
+        "targets": "95e77200a92df9ccd76a82c5ce3a9629cd2722b49c4ca18b5f9ab92e8e6e3eeb"
+      },
+      {
+        "size": [
+          1440,
+          900
+        ],
+        "stage": "after",
+        "controls": 11,
+        "issues": {
+          "LAY-01 embedded-content": 1,
+          "TAP-01 embedded-content": 1,
+          "A11Y-01 embedded-content": 1,
+          "TYP-01 embedded-content": 1,
+          "COL-01 unknown-backdrop": 16
+        },
+        "targets": "8da212588f67f4bc33393c81a08f223195294ad5c16c45851e36cb100b8b6a7b"
+      }
+    ]
+  },
+  {
+    "id": "claims",
+    "source": "2f1c326ce281e18f002e2b1048207289dc2e7e32de2276d48dd7a95b7ae27415",
+    "browser": "156.0.8078.4",
+    "replay": "passed",
+    "required": 2,
+    "passed": 2,
+    "status": "unverified",
+    "counts": {
+      "passed": 6,
+      "failed": 0,
+      "pending": 0,
+      "unverified": 20,
+      "stale": 0,
+      "excluded": 0
+    },
+    "rules": [
+      "COL-01",
+      "LAY-01",
+      "TAP-01",
+      "TYP-01",
+      "A11Y-01"
+    ],
+    "points": [
+      {
+        "size": [
+          390,
+          844
+        ],
+        "stage": "before",
+        "controls": 12,
+        "issues": {
+          "LAY-01 embedded-content": 1,
+          "TAP-01 embedded-content": 1,
+          "A11Y-01 embedded-content": 1,
+          "TYP-01 embedded-content": 1,
+          "COL-01 unknown-backdrop": 10
+        },
+        "targets": "e6a6a2a80849aba89032af88c20fb7bb3ebc15092a5b566859dc2d092b86a104"
+      },
+      {
+        "size": [
+          390,
+          844
+        ],
+        "stage": "after",
+        "controls": 11,
+        "issues": {
+          "LAY-01 embedded-content": 1,
+          "TAP-01 embedded-content": 1,
+          "A11Y-01 embedded-content": 1,
+          "TYP-01 embedded-content": 1,
+          "COL-01 unknown-backdrop": 10
+        },
+        "targets": "f10facb261159dee3fc989ef6256e3dbb19a30e86a951a9f839be4afc01c9f40"
+      },
+      {
+        "size": [
+          1440,
+          900
+        ],
+        "stage": "before",
+        "controls": 16,
+        "issues": {
+          "LAY-01 embedded-content": 1,
+          "TAP-01 embedded-content": 1,
+          "A11Y-01 embedded-content": 1,
+          "TYP-01 embedded-content": 1,
+          "COL-01 unknown-backdrop": 10
+        },
+        "targets": "fff2aaca1f8453a5be858be8d612ee0efe7c2ff29630a7d170c9dda98751774a"
+      },
+      {
+        "size": [
+          1440,
+          900
+        ],
+        "stage": "after",
+        "controls": 15,
+        "issues": {
+          "LAY-01 embedded-content": 1,
+          "TAP-01 embedded-content": 1,
+          "A11Y-01 embedded-content": 1,
+          "TYP-01 embedded-content": 1,
+          "COL-01 unknown-backdrop": 10
+        },
+        "targets": "076a972033bcce989b45224c09b3593ca37f58bffac33dbbaab2d54256bb7981"
+      }
+    ]
+  },
+  {
+    "id": "cutline",
+    "source": "63a2f04862190ba321e7a6074513ea477f2ac2f4e6a32547dfd921445c3407fd",
+    "browser": "156.0.8078.4",
+    "replay": "passed",
+    "required": 2,
+    "passed": 2,
+    "status": "unverified",
+    "counts": {
+      "passed": 6,
+      "failed": 0,
+      "pending": 0,
+      "unverified": 20,
+      "stale": 0,
+      "excluded": 0
+    },
+    "rules": [
+      "LAY-01",
+      "TAP-01",
+      "COL-01",
+      "TYP-01",
+      "A11Y-01"
+    ],
+    "points": [
+      {
+        "size": [
+          390,
+          844
+        ],
+        "stage": "before",
+        "controls": 27,
+        "issues": {
+          "LAY-01 embedded-content": 1,
+          "TAP-01 embedded-content": 1,
+          "A11Y-01 embedded-content": 1,
+          "TYP-01 embedded-content": 1,
+          "TYP-01 text-clipped": 7,
+          "COL-01 unknown-backdrop": 6
+        },
+        "targets": "cb74b59b1fed3ec8dc8c1a0c42fcd9bfef2a5e3afbb92609805fe4a8521939a6"
+      },
+      {
+        "size": [
+          390,
+          844
+        ],
+        "stage": "after",
+        "controls": 7,
+        "issues": {
+          "LAY-01 embedded-content": 1,
+          "TAP-01 embedded-content": 1,
+          "A11Y-01 embedded-content": 1,
+          "TYP-01 embedded-content": 1,
+          "COL-01 unknown-backdrop": 1
+        },
+        "targets": "5290784397f55ce06ebec75dead95c50fafc35c00dd1bf63908d0c00f129c113"
+      },
+      {
+        "size": [
+          1440,
+          900
+        ],
+        "stage": "before",
+        "controls": 31,
+        "issues": {
+          "LAY-01 embedded-content": 1,
+          "TAP-01 embedded-content": 1,
+          "A11Y-01 embedded-content": 1,
+          "TYP-01 embedded-content": 1,
+          "COL-01 unknown-backdrop": 6
+        },
+        "targets": "f769ceceefb289dbd59e119d4137c343385b3a79b79243aa00a501cdca5f90dd"
+      },
+      {
+        "size": [
+          1440,
+          900
+        ],
+        "stage": "after",
+        "controls": 11,
+        "issues": {
+          "LAY-01 embedded-content": 1,
+          "TAP-01 embedded-content": 1,
+          "A11Y-01 embedded-content": 1,
+          "TYP-01 embedded-content": 1,
+          "COL-01 unknown-backdrop": 1
+        },
+        "targets": "0b8f6d3f03a88c31f79f1e5f2d87a658abf1c180abf19ea64c599d8c6b011d1e"
+      }
+    ]
+  }
+]

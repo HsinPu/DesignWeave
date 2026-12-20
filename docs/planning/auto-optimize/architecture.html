@@ -26,10 +26,10 @@
 </aside>
 <main id="main" tabindex="-1">
 <header>
-<div class="meta"><span>02 / 04　AUTO OPTIMIZATION</span><time datetime="2026-12-20">2026.12.20</time></div>
+<div class="meta"><span>02 / 04　AUTO OPTIMIZATION</span><time datetime="2026-12-21">2026.12.21</time></div>
 <h1>從全站盤點到本機複驗</h1>
 <p class="intro">助手提出改法，瀏覽器重播原來的任務。每個改動都要對得上原站證據，通過保護條件後才有機會寫回。</p>
-<div class="status"><b>OP0–OP9 · 1.122.0 隔離優化與驗收</b><a href="../../../README.zh-TW.md">現行使用說明</a>
+<div class="status"><b>OP0–OP9 · 1.122.1 隔離優化與驗收</b><a href="../../../README.zh-TW.md">現行使用說明</a>
 <details><summary>其他 12 組規劃</summary><div><a href="../index.html">原版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例規劃</a><a href="../auto-spec/index.html">全自動 Spec 規劃</a><a href="../product-cases/index.html">真實產品案例規劃</a><a href="../structural-redesign/index.html">全站理解與結構重構</a></div></details></div>
 </header>
 <details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#route">誰負責哪一段</a>
@@ -95,15 +95,16 @@
   "decision": "proposed"
 }</code></pre>
 <table>
-<caption>每次建立全新的站外私人目錄。下列名稱是設計稿</caption>
+<caption>每次建立全新的站外私人目錄。依實際完成的步驟保留紀錄</caption>
 <thead><tr><th scope="col">紀錄</th><th scope="col">寫入者與必要內容</th><th scope="col">消費者與失效條件</th></tr></thead>
 <tbody>
-<tr><th scope="row">scope.json</th><td data-label="寫入者與必要內容">宿主記錄請求類型、站點身分、相對路徑範圍、資料模式與預算。</td><td data-label="消費者與失效條件">盤點器。僅在當次工作保留完整原句，檔案只存摘要與必要限制，不從此檔恢復授權。</td></tr>
-<tr><th scope="row">baseline/</th><td data-label="寫入者與必要內容">盤點器保存來源摘要、功能編號、測試計畫、風格依據、兩次原版證據和缺口。</td><td data-label="消費者與失效條件">QA 與比較器。來源、瀏覽器、測試資料、規則或環境改變即重測。</td></tr>
+<tr><th scope="row">request.json</th><td data-label="寫入者與必要內容">宿主記錄請求類型、站點身分、相對路徑範圍、資料模式與預算。</td><td data-label="消費者與失效條件">盤點器。僅在當次工作保留完整原句，檔案只存摘要與必要限制，不從此檔恢復授權。</td></tr>
+<tr><th scope="row">map.json、inventory.json 與 baseline/</th><td data-label="寫入者與必要內容">盤點器保存來源摘要、功能編號、測試計畫、風格依據、兩次原版證據和缺口。</td><td data-label="消費者與失效條件">QA 與比較器。來源、瀏覽器、測試資料、規則或環境改變即重測。</td></tr>
 <tr><th scope="row">findings.json</th><td data-label="寫入者與必要內容">助手將原始量測連到位置、原因、影響、最小修法、保護項和複驗方式。先存建議再排修正。</td><td data-label="消費者與失效條件">候選產生器。缺目標、數值依據或反例測試時不得自動套用。</td></tr>
 <tr><th scope="row">rounds/</th><td data-label="寫入者與必要內容">隔離執行器逐輪留存修改來源、變動前後摘要、建置、重播、畫面證據與拒絕原因。</td><td data-label="消費者與失效條件">驗收器重新讀取實際候選。不同輪次、基準或工作階段的結果不得混用。</td></tr>
-<tr><th scope="row">decision.json</th><td data-label="寫入者與必要內容">宿主將候選內容、保護條件、所有判定及待寫清單綁定到同次工作。</td><td data-label="消費者與失效條件">寫入端重算，遇到缺欄、重複編號、未知版本、檔案漂移或撤權立即停止。</td></tr>
-<tr><th scope="row">redesign/ 與 report/index.html</th><td data-label="寫入者與必要內容">沿用原有備份及變更日誌。另建報告，依項目連到前後畫面、步驟、未測清單及復原狀態。</td><td data-label="消費者與失效條件">復原器只接受本次工作與原站相符的紀錄。報告僅供閱讀，不能觸發寫入。</td></tr>
+<tr><th scope="row">operations.json、verification.json</th><td data-label="寫入者與必要內容">候選操作和原版對照，附改善、風格、保護區與未驗證項。若專案要求測試，另存 project-original.json 與 project-preview.json。</td><td data-label="消費者與失效條件">交付前再比對副本與紀錄。來源或階段不符、漏掉指定檢查和任意額外檔案均不能通過。</td></tr>
+<tr><th scope="row">scope.json、decision.json</th><td data-label="寫入者與必要內容">只有授權演練進入寫入階段，才將候選內容、保護條件、所有判定及待寫清單綁定到同次工作。</td><td data-label="消費者與失效條件">寫入端重算，遇到缺欄、重複編號、未知版本、檔案漂移或撤權立即停止。</td></tr>
+<tr><th scope="row">redesign/ 與 report/index.html</th><td data-label="寫入者與必要內容">沿用原有備份及變更日誌。報告依項目連到前後畫面、步驟、未測清單及復原狀態。匿名摘要留在獨立的 anonymous/。</td><td data-label="消費者與失效條件">復原器只接受本次工作與原站相符的紀錄。報告僅供閱讀，不能觸發寫入。</td></tr>
 </tbody></table>
 </section>
 <section id="loop">

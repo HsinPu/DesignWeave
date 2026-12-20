@@ -39,7 +39,11 @@ export function groupGap(frame,key){
 export function beforeValue(frame,target,key){
   const node=frame.nodes.find(n=>n.key===key)
   if(!node?.visible)return null
-  if(target.focus)return frame.focus?.[key]?.style.outlineWidth??null
+  if(target.focus){
+    const style=frame.focus?.[key]?.style
+    if(style?.outlineStyle==='none')return 'none'
+    return style?.outlineWidth??null
+  }
   if(target.property==='gap')return groupGap(frame,key)
   if(target.property==='min-height')return node.bounds[3]
   if(target.property==='min-width')return node.bounds[2]
@@ -65,7 +69,7 @@ export function makeAdvice(scope,guide,frames,qa){
     const id=digest([issue.rule,issue.target,issue.why]).slice(0,16)
     const entry=index.get(id)||{id,rule:issue.rule,selector:issue.target,level:issue.status==='advice'?'advice':rules[issue.rule].level,
       action:'review',why:issue.why,suggestion:remedies[issue.rule],risk:'缺少足夠的自動修改依據。',retest:rules[issue.rule].retest,points:[]}
-    entry.points.push({point:issue.point,value:issue.actual,expected:issue.expected,rect:issue.rect,state:issue.status})
+    entry.points.push({point:issue.point,target:issue.target,value:issue.actual,expected:issue.expected,rect:issue.rect,state:issue.status})
     index.set(id,entry)
   }
   for(const item of index.values()){
@@ -80,7 +84,7 @@ export function makeAdvice(scope,guide,frames,qa){
     if(known)(known.related??=[]).push(...item.points)
     else items.push(item)
   }
-  const missing=[...scope.missing,...guide.conflicts.map(t=>'design-conflict:'+t.selector+'/'+t.property),
+  const missing=[...scope.missing,...guide.conflicts.map(t=>(t.locked?'design-locked:':'design-conflict:')+t.selector+'/'+t.property),
     ...qa.missing.map(m=>m.kind||'qa-evidence')]
   return {schemaVersion:1,source:guide.source,style:guide.id,receipt:qa.receipt,missing:[...new Set(missing)],
     items:items.sort((a,b)=>a.level.localeCompare(b.level)||b.points.length-a.points.length||a.id.localeCompare(b.id))}
@@ -94,8 +98,9 @@ function planFor(ctx,options){
   if(gaps.length===1&&gaps[0]<=128)plan.design={gap:gaps[0]}
   for(const [i,c] of plan.check.cases.entries()){
     const set=ctx.frames.filter(f=>f.point.case===c.id)
-    const heading=set[0].headings[0]
-    if(heading&&set.every(f=>digest(f.headings[0]||null)===digest(heading))){
+    const focus=f=>c.fragment?f.anchor:f.headings[0]
+    const heading=focus(set[0])
+    if(heading&&set.every(f=>digest(focus(f)||null)===digest(heading))){
       c.see=[heading[0]]
       c.ready=heading[0]
       c.steps=[['text',...heading]]
@@ -104,7 +109,7 @@ function planFor(ctx,options){
     const affected=ctx.scope.consumers.some(v=>v.routes.some(r=>r.split('#')[0]===c.path))
     if(!affected)c.protect=true
   }
-  plan.budget={...defaults,...options.budget}
+  plan.budget={...ctx.request.limits}
   if(options.reviewTasks)for(const t of plan.tasks){
     const detail=options.reviewTasks[t.id]
     if(detail)t.review=detail
@@ -113,7 +118,7 @@ function planFor(ctx,options){
   costs.registration=Math.ceil(costs.registration/3)
   costs.reserve=costs.registration+costs.apply+costs.restore
   const required=(intent.copy?2+plan.budget.rounds:1)*allowance(plan)+(intent.apply?costs.reference+costs.reserve:0)
-  if(options.budget?.screens===undefined)plan.budget.screens=Math.min(5000,Math.max(required,defaults.screens))
+  if(ctx.request.dynamic)plan.budget.screens=Math.min(ctx.request.limits.screens,Math.max(required,defaults.screens))
   validatePlan(plan)
   ensure(plan.budget.screens>=required,'Insufficient screens for the required checks and recovery')
   ctx.costs=costs
@@ -140,6 +145,8 @@ export async function diagnose(ctx,options){
   }
   await fence(ctx)
   ctx.advice=makeAdvice(scope,ctx.style,ctx.frames,{...ctx.initial,records:ctx.baseQA.records})
+  if(ctx.precheck&&!ctx.precheck.passed&&!ctx.advice.missing.includes('project-checks-required'))
+    ctx.advice.missing.push('project-checks-required')
   await writeNew(work,{'findings.json':json(ctx.advice)})
   return ctx.advice
 }

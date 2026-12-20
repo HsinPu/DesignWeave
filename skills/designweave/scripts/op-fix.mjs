@@ -22,10 +22,22 @@ function safeValue(t,frames){
   if(Object.hasOwn(enumerated,k))return enumerated[k].includes(v)
   if(k==='color'){
     if(!/^#[0-9a-f]{6}$/.test(v)||t.basis!=='site-rule'||/(?:brand|logo|error|danger|success|warning|alert)/i.test(t.selector))return false
-    return t.observations.every(o=>frames.find(f=>f.point.id===o.point)?.nodes.some(n=>
-      n.visible&&n.tag===o.tag&&n.key!==o.key&&n.style.color===rgb(v)&&n.style.opacity==='1'&&n.style.filter==='none'))
+    return t.observations.every(o=>{
+      const frame=frames.find(f=>f.point.id===o.point)
+      if(!frame)return false
+      const nodes=new Map(frame.nodes.map(n=>[n.key,n]))
+      let node=nodes.get(o.key)
+      if(!node||node.interactive)return false
+      for(let depth=0;node&&depth<=nodes.size;depth++,node=nodes.get(node.group)){
+        const roles=[node.attributes?.role,node.attributes?.id,...node.classes||[]]
+        if(roles.some(v=>/(?:brand|logo|warning|alert|success|danger|error|destructive)/i.test(v)))return false
+      }
+      return frame.nodes.some(n=>n.visible&&n.tag===o.tag&&n.key!==o.key&&n.style.color===rgb(v)&&
+        n.style.opacity==='1'&&n.style.filter==='none')
+    })
   }
-  if(k==='line-height'&&/^1\.\d{1,2}$/.test(v))return Number(v)>=1.2
+  if(k==='line-height'&&/^1\.\d{1,2}$/.test(v))return Number(v)>=1.2&&t.observations.every(o=>Number.isFinite(o.fontPx)&&/px$/.test(o.computed[0])&&
+    Number(v)*o.fontPx>=parseFloat(o.computed[0]))
   if(!pixels.test(v))return false
   const n=parseFloat(v)
   if(['min-width','min-height'].includes(k))return n>=24&&n<=64
@@ -36,7 +48,7 @@ function safeValue(t,frames){
 }
 // Preserve all original bytes except one known declaration. Ignore comments, strings
 // and nested rules while locating it. CSSOM and a fresh render provide independent checks.
-function offset(text,selector,property){
+function offset(text,selector,property,restoreRing,restoreValue){
   const masked=text.replace(/\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g,m=>' '.repeat(m.length))
   const found=[]
   let start=0,head='',depth=0,complex=false
@@ -60,6 +72,11 @@ function offset(text,selector,property){
           const short=property==='outline-width'&&name==='outline'
           if(name!==property&&!short)continue
           let value=m[2].trimEnd(),at=start+m.index+m[0].length-m[2].length
+          if(restoreRing){
+            if(!short||text.slice(at,at+value.length)!==value)return
+            found.push({value,at,end:at+value.length})
+            continue
+          }
           if(short){
             const sizes=[...value.matchAll(/(?:^|\s)(\d+(?:\.\d+)?px|0)(?=\s|$)/g)]
             if(sizes.length!==1||/!important/.test(value))return
@@ -73,6 +90,16 @@ function offset(text,selector,property){
       start=i+1
     }
   }
+  if(restoreRing){
+    if(depth||found.length!==2||found[1].value!=='none')return
+    const ring=found[0].value.match(/^([1-5]px)\s+solid\s+(#[a-f0-9]{6})$/i)
+    if(!ring||ring[1]!==restoreRing.width||rgb(ring[2])!==restoreRing.color)return
+    return {...found[1],restore:found[0].value}
+  }
+  if(restoreValue){
+    if(depth||found.length!==2||found[0].value.toLowerCase()!==restoreValue)return
+    return found[1]
+  }
   if(!depth&&found.length===1)return found[0]
 }
 export function patchDeclaration(bytes,t,frames){
@@ -81,7 +108,12 @@ export function patchDeclaration(bytes,t,frames){
   ensure(safeValue(t,frames),'Unapproved style value or property')
   const text=new TextDecoder('utf8',{fatal:true,ignoreBOM:true}).decode(bytes)
   const candidates=[]
-  if(t.file.endsWith('.css'))candidates.push(offset(text,t.selector,t.property))
+  if(t.restoreRing)ensure(t.file.endsWith('.css')&&t.focus&&t.property==='outline-width'&&t.basis==='site-rule'&&
+    t.restoreRing.width===t.goal&&t.values[0]==='none','Unsupported focus reset')
+  if(t.restoreValue)ensure(t.file.endsWith('.css')&&!t.focus&&t.basis==='site-rule'&&
+    ['gap','color','white-space','overflow-wrap','flex-wrap','line-height','font-size'].includes(t.property)&&
+    t.restoreValue===(t.property==='color'?rgb(t.goal):t.goal)&&t.restoreValue!==t.values[0],'Unsupported rule reset')
+  if(t.file.endsWith('.css'))candidates.push(offset(text,t.selector,t.property,t.restoreRing,t.restoreValue?t.goal:undefined))
   else if(/\.html?$/.test(t.file))for(const m of text.matchAll(/<style(?:\s[^>]*)?>([\s\S]*?)<\/style\s*>/gi)){
     const result=offset(m[1],t.selector,t.property)
     if(!result)continue
@@ -91,12 +123,13 @@ export function patchDeclaration(bytes,t,frames){
   const [match]=candidates
   ensure(candidates.length===1&&match,'Missing or ambiguous declaration')
   const raw=match.value.toLowerCase().replace(/\s+/g,' ')
-  ensure(raw===t.values[0]||raw==='0'&&t.values[0]==='0px'||/^#[a-f0-9]{6}$/.test(raw)&&rgb(raw)===t.values[0],'Computed rule differs from source')
+  const fraction=t.property==='line-height'&&/^(?:\d+|\d*\.\d+)$/.test(raw)&&String(Number(raw))===t.values[0]
+  ensure(fraction||raw===t.values[0]||raw==='0'&&t.values[0]==='0px'||/^#[a-f0-9]{6}$/.test(raw)&&rgb(raw)===t.values[0],'Computed rule differs from source')
   ensure(!/url\s*\(|!important|expression\s*\(|[{};<>]/i.test(raw),'Unsupported declaration')
   const token=t.evidence[0]?.token
   const useToken=token&&/^--[A-Za-z][\w-]*$/.test(token)&&t.evidence.every(v=>v.token===token)&&
     t.observations.every(o=>o.tokens?.[token]?.toLowerCase()===t.goal)
-  const result=Buffer.from(text.slice(0,match.at)+(useToken?'var('+token+')':t.goal)+text.slice(match.end))
+  const result=Buffer.from(text.slice(0,match.at)+(match.restore||(useToken?'var('+token+')':t.goal))+text.slice(match.end))
   ensure(!bytes.equals(result)&&result.length<=2*1024*1024,'Repeated or oversized candidate')
   return result
 }
@@ -121,6 +154,33 @@ export function achieved(frames,t){
     if(t.property==='line-height'&&!t.goal.endsWith('px'))return Math.abs(parseFloat(v)-parseFloat(n.style.fontSize)*Number(t.goal))<0.1
     return v===(t.property==='color'?rgb(t.goal):t.goal)
   })
+}
+
+// A documented foreground color must actually improve the affected text. Do not
+// trade a regression on one page, viewport or theme for a higher overall score.
+export function improvesText(before,after,frames,target){
+  if(target.property!=='color')return true
+  let improved=false
+  for(const o of target.observations){
+    const p=frames.find(f=>f.point.id===o.point)?.point
+    if(!p)return false
+    const rows=before.records.filter(r=>r.point.case===p.case&&r.point.theme===p.theme&&digest(r.point.size)===digest(p.size))
+    if(!rows.length)return false
+    const match=r=>r.rule==='COL-01'&&r.target?.replace(/^body:nth-child\(\d+\)/,'body')===o.key
+    for(const row of rows){
+      const left=row.rows.filter(match)
+      const right=after.records.find(r=>r.point.id===row.point.id)?.rows.filter(match)
+      if(!left.length||right?.length!==left.length)return false
+      for(const [i,prev] of left.entries()){
+        const next=right[i]
+        const original=prev.status==='passed'?prev.actual:prev.status==='failed'?prev.actual?.ratio:null
+        if(next.status!=='passed'||next.target!==prev.target||prev.expected!==next.expected||
+           !Number.isFinite(original)||!Number.isFinite(next.actual)||next.actual<original||next.actual<next.expected)return false
+        if(next.actual>original)improved=true
+      }
+    }
+  }
+  return improved
 }
 
 async function evaluateCopy(ctx,s,job,parent,index){
@@ -152,6 +212,7 @@ async function evaluateCopy(ctx,s,job,parent,index){
   await fence(ctx)
   const reasons=[]
   if(!goal)reasons.push('target-not-met')
+  if(!targets.every(t=>improvesText(ctx.baseQA,run,ctx.frames,t)))reasons.push('contrast-not-improved')
   if(!protection.passed)reasons.push('style-drift')
   if(decision.coverage!==1||decision.missing.length)reasons.push('missing-evidence')
   if(regression(ctx.initial,decision)||parent&&regression(parent.decision,decision))reasons.push('qa-regression')
@@ -160,7 +221,7 @@ async function evaluateCopy(ctx,s,job,parent,index){
   const decisionRecord={name,targets:targets.map(t=>t.id),changes,goal,better,reasons,
     violations:protection.violations,receipt:run.receipt.id,source:ctx.tree.id,qa:decision.status}
   await writeNew(ctx.work,{['rounds/'+name+'.json']:json(decisionRecord)})
-  return {...decisionRecord,id:'A',layout:identity,run,decision,targets,view,sources,frames,path,server}
+  return {...decisionRecord,evidence:digest(JSON.parse(json(decisionRecord))),id:'A',layout:identity,run,decision,targets,view,sources,frames,path,server}
 }
 export async function repairCopies(ctx){
   ensure(ctx.access.intent.copy,'No candidate authorized')
@@ -186,7 +247,7 @@ export async function repairCopies(ctx){
         stall++
         continue
       }
-      ctx.rounds.push({job:job.id,name:item.name,better:item.better,receipt:item.receipt,reasons:item.reasons})
+      ctx.rounds.push({job:job.id,name:item.name,better:item.better,receipt:item.receipt,reasons:item.reasons,evidence:item.evidence})
       if(item.better){best=item;stall=0}else stall++
       if(item.reasons.some(r=>['qa-regression','protected-regression','missing-evidence'].includes(r)))break
     }
