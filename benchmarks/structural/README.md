@@ -14,3 +14,9 @@
 `node skills/designweave/scripts/auto-redesign.mjs map --root SITE --parser HOST` 只盤點。HOST 使用開發目錄鎖定的 parse5 8.0.1 與 TypeScript 6.0.3，未提供可信工具就列入未知。不得以陌生網站的設定或編譯外掛代替。輸出包含相對路徑，留在本機。圖上的欄位與事件代表原始碼線索，未證實使用者可以執行。
 
 `node --test tests/structural-*.test.mjs tests/auto-intent.test.mjs` 共 7 項通過。涵蓋共享和循環依賴、JSX 文件相對連結、行尾與表情符號位移、壞語法、重複入口、條件權限及動態路徑。獨立閱卷方完成 44 站原始檢查，保留題公開清單 SHA-256 為 `5051effaefdfd18764f0d5f2c0cbda5f2b9ed8999d2182fe32ed07349e345fd7`。這是準備紀錄。
+
+## SR2 瀏覽器探索
+
+在已核對的合成站執行 `node SKILL/scripts/auto-redesign.mjs explore --request "使用 DesignWeave 全自動重構網站" --synthetic --driver HOST --root SITE`。依需要以 `--toolchain` 指定可信 React 工具。私人目錄內的 scope、site-map 與 tasks 紀錄只供同一次檢查。初步觀察不是最終驗收，明確的行為測試與自動探索另計。
+
+`node --test tests/structural-*.test.mjs tests/auto-intent.test.mjs` 共 12 項通過。第一輪找出開放元件焦點位於元件內部，已補上深層檢查及鍵盤反例。另有同源框、JSX 編譯、相同按鈕名稱、連續展開與返回、阻擋外部來源、指定模擬請求、舊答覆及不可執行任務。測試中的推理回應由測試端提供。

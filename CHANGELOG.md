@@ -2,6 +2,10 @@
 
 版本依 SemVer 管理。以下日期使用臺北時間，僅記錄本機版本，未上傳套件服務。
 
+## 1.106.0 · 2026-12-20
+
+- SR2. Explore local synthetic tasks in isolated browsers, trace controls across states, and verify assistant hypotheses against original source and counterexamples. No structural writes yet.
+
 ## 1.105.0 · 2026-12-20
 
 - SR1. Map frontend sources, state owners, event handlers and reverse dependencies with pinned host parsers. This inspection is read-only.
