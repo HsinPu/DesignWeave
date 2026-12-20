@@ -5,3 +5,9 @@
 先讀當前專案指引、設計規範、原始碼、現有測試及本機修改。完整保留本輪原句和所有限制。可用 `node SKILL/scripts/auto-optimize.mjs route --request "完整原句"` 輔助分流。SKILL 為安裝目錄。可在口令後以空格附上 `./子目錄`（限英數、連字號與底線），依原有大小寫定位。多站或限制不清就只檢視已確認的部分。
 
 只檢查時走[唯讀 QA](qa.md)。預覽或等使用者選時只交付站外副本。取消或停止後不再套用，停止所有寫入時連復原都不能繼續。辨識結果無法授權寫檔。現階段僅支援辨識，未開放自動套用。
+
+## 盤點
+
+在可信的本機專案使用 Node.js 22 以上。HOST 是站外已備妥 Playwright、Chromium、parse5 8.0.1 與 TypeScript 6.0.3 的可信工具目錄。編譯站另以 --toolchain 指向站外已有的 esbuild、React 和 React DOM。不要自行安裝或執行陌生專案的外掛。只在確認本機合成資料和隔離服務後才加 --synthetic。不要將帳密、驗證值或正式交易帶入。
+
+執行 `node SKILL/scripts/auto-optimize.mjs map --request "完整原句" --root SITE --driver HOST --synthetic` 可核對來源、相依頁、動態控制項、主題、斷點和未確認角色。沒有合成資料確認時只讀取來源。工作目錄須站外且全新，省略 --work 時會建立暫存目錄。盤點完成還要重播，不能只憑標題宣稱保留功能。

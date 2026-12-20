@@ -13,3 +13,9 @@
 分開辨識優化與重構，支援完整原句、指定子目錄、唯讀及預覽。此階段只判斷範圍。
 
 `node --test tests/optimization-intent.test.mjs tests/auto-intent.test.mjs` 通過 4 項。包含取消、子目錄大小寫、歧義、權限撤回及非使用者來源。
+
+## OP2 · 1.115.0
+
+唯讀盤點全站路由、共用樣式、實際控制項、角色缺口和斷點。尚未開放套用。
+
+`node --test tests/optimization-scope.test.mjs tests/optimization-intent.test.mjs` 通過 4 項。含共用樣式雙頁 16 個測點、缺少角色、開放 Shadow DOM 及未確認測試資料的情境。

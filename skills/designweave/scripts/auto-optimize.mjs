@@ -1,8 +1,28 @@
 import {pathToFileURL} from 'node:url'
 import {ensure,json} from './spec-model.mjs'
+import {resolve} from 'node:path'
+import {inspectSite} from './op-scope.mjs'
 import {routeOptimization} from './op-intent.mjs'
 
+export function parseOptions(rest){
+  const names={root:'root',driver:'driverRoot',parser:'parserRoot',work:'work',toolchain:'toolchain',request:'request'}
+  const options={},seen=new Set()
+  for(let i=0;i<rest.length;i++){
+    const flag=rest[i],key=flag.slice(2)
+    ensure(flag.startsWith('--')&&!seen.has(key),'Expected a unique named option')
+    seen.add(key)
+    if(key==='synthetic')options.synthetic=true
+    else{
+      ensure(Object.hasOwn(names,key)&&rest[i+1]&&!rest[i+1].startsWith('--'),'Unsupported or incomplete '+flag)
+      const value=rest[++i]
+      options[names[key]]=key==='request'?value:resolve(value)
+    }
+  }
+  ensure(options.request,'Pass the original request')
+  return options
+}
 export async function main(args){
+  if(args[0]==='map')return inspectSite(parseOptions(args.slice(1)))
   const [cmd,flag,request]=args
   ensure(cmd==='route'&&flag==='--request'&&args.length===3,'Expected route --request MESSAGE')
   return routeOptimization(request)
