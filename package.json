@@ -1,6 +1,6 @@
 {
   "name": "designweave",
-  "version": "1.109.0",
+  "version": "1.110.0",
   "private": true,
   "type": "module",
   "description": "Frontend design skill and reproducible browser checks",
@@ -88,6 +88,8 @@
     "test:color-package": "python tests/color_package.py"
   },
   "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
     "parse5": "8.0.1",
     "playwright": "1.64.1",
     "typescript": "6.0.3",

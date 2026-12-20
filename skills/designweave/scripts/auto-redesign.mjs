@@ -7,6 +7,7 @@ import {mapSite} from './sr-map.mjs'
 import {explore} from './sr-study.mjs'
 import {compareSite} from './sr-match.mjs'
 import {planSite} from './sr-plan.mjs'
+import {draftSite} from './sr-variants.mjs'
 import {dispose} from './auto-build.mjs'
 import {proposals} from './auto-design.mjs'
 import {compare} from './auto-compare.mjs'
@@ -47,14 +48,14 @@ export async function runAuto(options={}){
 }
 export async function main(args,onWorkspace){
   const [cmd,...rest]=args
-  ensure(['run','route','restore','map','explore','match','plan'].includes(cmd),'Expected run, route, map, explore, match, plan or restore')
+  ensure(['run','route','restore','map','explore','match','plan','draft'].includes(cmd),'Expected run, route, map, explore, match, plan, draft or restore')
   const options={onWorkspace},seen=new Set()
-  const names={...['map','explore','match','plan'].includes(cmd)?{parser:'parserRoot'}:{},request:'request',root:'root',work:'work',driver:'driverRoot',toolchain:'toolchain'}
+  const names={...['map','explore','match','plan','draft'].includes(cmd)?{parser:'parserRoot'}:{},request:'request',root:'root',work:'work',driver:'driverRoot',toolchain:'toolchain'}
   for(let i=0;i<rest.length;i++){
     const flag=rest[i],key=flag.slice(2)
     ensure(flag.startsWith('--')&&!seen.has(key),'Use each named option once')
     seen.add(key)
-    if(key==='synthetic'&&['run','explore','match','plan'].includes(cmd))options.synthetic=true
+    if(key==='synthetic'&&['run','explore','match','plan','draft'].includes(cmd))options.synthetic=true
     else if(key==='write'&&cmd==='restore')options.write=true
     else{
       ensure(Object.hasOwn(names,key)&&rest[i+1]&&!rest[i+1].startsWith('--'),'Missing or unsupported '+flag)
@@ -77,7 +78,7 @@ export async function main(args,onWorkspace){
   const cancel=()=>{if(stop.signal.aborted)halted=true;stop.abort()}
   process.on('SIGINT',cancel)
   try{
-    return await (cmd==='plan'?planSite:cmd==='match'?compareSite:cmd==='explore'?explore:runAuto)({...options,signal:stop.signal,allowed:()=>!halted,
+    return await (cmd==='draft'?draftSite:cmd==='plan'?planSite:cmd==='match'?compareSite:cmd==='explore'?explore:runAuto)({...options,signal:stop.signal,allowed:()=>!halted,
       progress:phase=>console.error('DesignWeave · '+phase)})
   }finally{process.off('SIGINT',cancel)}
 }
@@ -87,7 +88,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
     const result=await main(process.argv.slice(2),work=>process.chdir(work))
     console.log(json(result))
     if(result.reportError||result.status&&!(process.argv[2]==='restore'?
-      ['restored','preview','unchanged']:['applied','not-started','observed','compared','planned','retained']).includes(result.status))
+      ['restored','preview','unchanged']:['applied','not-started','observed','compared','planned','retained','drafted']).includes(result.status))
       process.exitCode=2
   }catch(error){console.error('DesignWeave:',error.message);process.exitCode=2}
 }

@@ -2,6 +2,10 @@
 
 版本依 SemVer 管理。以下日期使用臺北時間，僅記錄本機版本，未上傳套件服務。
 
+## 1.110.0 · 2026-12-20
+
+- SR6. Draft three isolated static, JSX or TSX workspaces. Reparse each original subtree, type-check TSX using host libraries and test navigation without executing project commands.
+
 ## 1.109.0 · 2026-12-20
 
 - SR5. The plan step binds three navigation and task structures to the original syntax tree, observed actions, reversible files and protected page boundaries. It does not edit the site.
