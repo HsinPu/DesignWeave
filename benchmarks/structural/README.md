@@ -8,3 +8,9 @@
 2. 本次重跑兩個尺寸各 81 站，首頁 1、外層工作區 0、開放元件 6、兩標題合併 7、作者動作與復原描述 41 站對回原 ID。兩個尺寸逐站分類一致。工作區外層沒有標題的 81 站另計。見[量測方法與限制](../../docs/research/26-structural-redesign-baseline.md)。
 3. `node --test tests/products-auto.test.mjs tests/products-skill.test.mjs tests/auto-intent.test.mjs` 共 10 項通過，涵蓋已安裝的固定題、禁止查例、三個候選、舊模式寫回及復原。`node --test tests/structural-baseline.test.mjs` 另 2 項通過，直接測試舊候選拒絕結構變更與新增檔。
 4. [開放標準](../../docs/planning/structural-redesign/roadmap.html#thresholds)分開檢驗原句與明示呼叫。獨立評閱者先封存抽樣規格與種子，公開承諾記在 `holdout.frame` 和 `holdout.spec`，私有題本及評分資料不在此目錄。真實助手的單次工作、程式重播及固定回應測試分開。未執行不視為通過。
+
+## SR1 來源與影響範圍
+
+`node skills/designweave/scripts/auto-redesign.mjs map --root SITE --parser HOST` 只盤點。HOST 使用開發目錄鎖定的 parse5 8.0.1 與 TypeScript 6.0.3，未提供可信工具就列入未知。不得以陌生網站的設定或編譯外掛代替。輸出包含相對路徑，留在本機。圖上的欄位與事件代表原始碼線索，未證實使用者可以執行。
+
+`node --test tests/structural-*.test.mjs tests/auto-intent.test.mjs` 共 7 項通過。涵蓋共享和循環依賴、JSX 文件相對連結、行尾與表情符號位移、壞語法、重複入口、條件權限及動態路徑。獨立閱卷方完成 44 站原始檢查，保留題公開清單 SHA-256 為 `5051effaefdfd18764f0d5f2c0cbda5f2b9ed8999d2182fe32ed07349e345fd7`。這是準備紀錄。

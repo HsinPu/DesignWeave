@@ -1,8 +1,8 @@
 {
-  "version": "1.104.0",
+  "version": "1.105.0",
   "skill": {
     "LICENSE": "a8778c5ea5546ad9257ed1f818cc0d52df97a159c9d5ac1492a632f28236eacb",
-    "SKILL.md": "9d3f516c4f755bf8a4f6bb1e096ca01d440b1473f8ab6e08f2e16f20627b3c47",
+    "SKILL.md": "3312afdc19682b4e29ae60182eb32b8827f380dc81944b5810aa74720bf4e4e3",
     "agents/openai.yaml": "a5ec137255e0fc15bf721e2b72db35ea56cbe87be8e2235b8203ec67a8a7e316",
     "assets/cases-lock.json": "fbfb9945c48cc8d1d73fdc24999820c56b11d22709e0aab3964bec5fe6dc2730",
     "assets/cases.json": "9c78c338861d88870017b03aef688a7b4f55470a4b9513c5bef6dba607b52a3a",
@@ -49,7 +49,7 @@
     "scripts/auto-interactions.mjs": "68bd0d987f4417d717724c4f070d6f4936a0e653855a97b6a8337c8a1a437428",
     "scripts/auto-plan.mjs": "6cc5124e563dc20593b624ea22678e638fd8fcb5c671b6865589f76e9f12e33d",
     "scripts/auto-recover.mjs": "e13d986d28be51f55ead6a66cb2959395d5da57f31252c6754505325730edc44",
-    "scripts/auto-redesign.mjs": "4882fa1a4624320eb71125208b339c063d37155a9328d4edf7e749322d804461",
+    "scripts/auto-redesign.mjs": "197ab2031065329dcd1fc7b1ce98d7fbf7898b43cfcf46ef1d892a47c5030843",
     "scripts/auto-report.mjs": "0b9775293c7f10572c1abe9072b28767202547a44a13b97cea2ace5fc7f94257",
     "scripts/auto-review.mjs": "ac810d4add135b22c517894ad6173adde8ff0b40ed7ab74e998bf5023f5746ae",
     "scripts/auto-select.mjs": "a0137cfeaaa7df06066f687f2c0250e82dbf43481c4b8d1ca84cd7bd5ad749c1",
@@ -136,7 +136,9 @@
     "scripts/spec-writing-model.mjs": "887d31bb5726daeab8332cbe8da4ffe0f9f90811a6a74572200f359201636bd2",
     "scripts/spec-writing-style.mjs": "32f336a222be1dfd4be747b54621ab46edd4c68ba8b776d507b68489c7111826",
     "scripts/spec-writing.mjs": "e8b4108d77c8d0992b19ee3608cd1412a1353766c1efa3c887cebbc0aafb565d",
-    "scripts/spec.mjs": "4764a02e9d0c8c8f3e04d5f3257b91226e9e9e57539d7795c0bf327fa6ffd08b"
+    "scripts/spec.mjs": "4764a02e9d0c8c8f3e04d5f3257b91226e9e9e57539d7795c0bf327fa6ffd08b",
+    "scripts/sr-map.mjs": "9194c898d0c63d375a6fe69405605966b89d54f44b65f715f345a227705a3404",
+    "scripts/sr-syntax.mjs": "4a2f480003841a514982a62a90be65f4bb4077458c662c364a056fc3fd40977a"
   },
   "source": [
     ".gitattributes",
@@ -2203,6 +2205,8 @@
     "skills/designweave/scripts/spec-writing-style.mjs",
     "skills/designweave/scripts/spec-writing.mjs",
     "skills/designweave/scripts/spec.mjs",
+    "skills/designweave/scripts/sr-map.mjs",
+    "skills/designweave/scripts/sr-syntax.mjs",
     "tests/auto-apply.test.mjs",
     "tests/auto-baseline.test.mjs",
     "tests/auto-compare.test.mjs",
@@ -2319,6 +2323,7 @@
     "tests/spec-writing.test.mjs",
     "tests/spec.test.mjs",
     "tests/structural-baseline.test.mjs",
+    "tests/structural-map.test.mjs",
     "tests/test_extended.py",
     "tests/test_library.py",
     "tests/test_packs.py",

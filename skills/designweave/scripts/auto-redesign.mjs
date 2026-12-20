@@ -3,6 +3,7 @@ import {resolve} from 'node:path'
 import {ensure,json} from './spec-model.mjs'
 import {classify} from './auto-intent.mjs'
 import {prepare} from './auto-plan.mjs'
+import {mapSite} from './sr-map.mjs'
 import {dispose} from './auto-build.mjs'
 import {proposals} from './auto-design.mjs'
 import {compare} from './auto-compare.mjs'
@@ -43,9 +44,9 @@ export async function runAuto(options={}){
 }
 export async function main(args,onWorkspace){
   const [cmd,...rest]=args
-  ensure(['run','route','restore'].includes(cmd),'Expected run, route or restore')
+  ensure(['run','route','restore','map'].includes(cmd),'Expected run, route, map or restore')
   const options={onWorkspace},seen=new Set()
-  const names={request:'request',root:'root',work:'work',driver:'driverRoot',toolchain:'toolchain'}
+  const names={...cmd==='map'?{parser:'parserRoot'}:{},request:'request',root:'root',work:'work',driver:'driverRoot',toolchain:'toolchain'}
   for(let i=0;i<rest.length;i++){
     const flag=rest[i],key=flag.slice(2)
     ensure(flag.startsWith('--')&&!seen.has(key),'Use each named option once')
@@ -57,6 +58,10 @@ export async function main(args,onWorkspace){
       const value=rest[++i]
       options[names[key]]=key==='request'?value:resolve(value)
     }
+  }
+  if(cmd==='map'){
+    ensure([...seen].every(k=>['root','parser','driver'].includes(k)),'Map is read only')
+    return mapSite(options.root||process.cwd(),options)
   }
   if(cmd==='restore'){
     ensure(options.work&&!options.request,'Provide the private work directory for recovery')

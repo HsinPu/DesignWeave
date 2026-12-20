@@ -2,6 +2,10 @@
 
 版本依 SemVer 管理。以下日期使用臺北時間，僅記錄本機版本，未上傳套件服務。
 
+## 1.105.0 · 2026-12-20
+
+- SR1. Map frontend sources, state owners, event handlers and reverse dependencies with pinned host parsers. This inspection is read-only.
+
 ## 1.104.0 · 2026-12-19
 
 - Compress larger rollback receipts within the existing file limit. The installer still accepts earlier receipts and verifies restored bytes.

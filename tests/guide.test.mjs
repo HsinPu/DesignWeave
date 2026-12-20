@@ -392,7 +392,7 @@ async function checkProductPlan(browser,page,name,assignments){
 async function checkStructuralGuide(page,name){
   assert.equal(await page.locator('aside nav [aria-current=page]').getAttribute('href'),name.split('/')[1]+'.html')
   assert.equal(await page.locator('script').count(),0)
-  assert.match(await page.locator('.status b').innerText(),/規劃中，尚未實作/)
+  assert.match(await page.locator('.status b').innerText(),/分階段驗證，見實測紀錄/)
   assert.deepEqual(await page.locator('table').evaluateAll(tables=>tables.flatMap(t=>{
     const headings=Array.from(t.tHead.rows[0].cells,c=>c.textContent)
     return Array.from(t.tBodies[0].rows).flatMap(row=>Array.from(row.cells)
