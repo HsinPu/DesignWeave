@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>真實產品案例 2.0 規劃 · DesignWeave</title>
+<meta name="description" content="讓每個案例都能從需求走到實際操作，再回查改善前後的證據。先試五站，逐批深化 86 個網站與 16 份規格書。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="depth.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="真實產品案例 2.0 規劃"><a href="index.html" aria-current="page"><span>01</span>升級目標</a>
+<a href="architecture.html"><span>02</span>資料架構</a>
+<a href="cases.html"><span>03</span>逐案清單</a>
+<a href="roadmap.html"><span>04</span>開發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#trace">從一張交班單看驗收</a>
+<a href="#goals">這一輪要補什麼</a>
+<a href="#pilots">五站先做哪些事</a>
+<a href="#done">怎麼算完成一項任務</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main" tabindex="-1">
+<header>
+<div class="meta"><span>01 / 04　PRODUCT CASES 2.0</span><time datetime="2026-12-21">2026.12.21</time></div>
+<h1>真實產品案例 2.0</h1>
+<p class="intro">讓每個案例都能從需求走到實際操作，再回查改善前後的證據。先試五站，逐批深化 86 個網站與 16 份規格書。</p>
+<div class="status"><b>PC0–PC9 · 規劃中</b><a href="../../research/29-product-depth-audit.md">1.122.2 現況盤點</a><a href="../../../README.zh-TW.md">現行功能</a>
+<details><summary>其他 13 組規劃</summary><div><a href="../index.html">初版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例</a><a href="../auto-spec/index.html">全自動 Spec</a><a href="../product-cases/index.html">首輪產品案例</a><a href="../structural-redesign/index.html">結構重構</a><a href="../auto-optimize/index.html">網站優化</a></div></details></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#trace">從一張交班單看驗收</a>
+<a href="#goals">這一輪要補什麼</a>
+<a href="#pilots">五站先做哪些事</a>
+<a href="#done">怎麼算完成一項任務</a></nav></details>
+
+<section id="trace">
+<h2><span>01</span>從一張交班單看驗收</h2>
+<p>選一個情境，再勾選「查看錯誤結果」。對照同一筆操作的預期與錯誤結果。所有預期取自 <a href="../../../gallery/specs/SP-07/index.html">SP-07 港灣機房</a>，切換只會改變文件示意。</p>
+<fieldset class="matrix">
+<legend>驗收追蹤 · 主機告警接手</legend>
+<div class="matrix-top"><span>6 / 12 條驗收條件節選</span><label for="counter"><input type="checkbox" id="counter">查看錯誤結果</label></div>
+<div class="matrix-grid"><div class="picklist">
+<div class="pickheader" aria-hidden="true"><span>編號</span><span>情境</span><span>需求</span><span>實測</span></div>
+<label for="pick-AC-01" data-condition="AC-01"><input type="radio" id="pick-AC-01" name="scenario" value="AC-01" aria-controls="read-AC-01">
+<span class="code">AC-01</span><strong>只確認一筆</strong><span class="require"><span>FR-01</span> · <span>FR-02</span></span><span class="pending">待測</span></label>
+<label for="pick-AC-04" data-condition="AC-04"><input type="radio" id="pick-AC-04" name="scenario" value="AC-04" aria-controls="read-AC-04">
+<span class="code">AC-04</span><strong>取消後再交班</strong><span class="require"><span>FR-04</span></span><span class="pending">待測</span></label>
+<label for="pick-AC-06" data-condition="AC-06"><input type="radio" id="pick-AC-06" name="scenario" value="AC-06" aria-controls="read-AC-06" checked>
+<span class="code">AC-06</span><strong>舊版送出</strong><span class="require"><span>FR-06</span></span><span class="pending">待測</span></label>
+<label for="pick-AC-09" data-condition="AC-09"><input type="radio" id="pick-AC-09" name="scenario" value="AC-09" aria-controls="read-AC-09">
+<span class="code">AC-09</span><strong>唯讀改派</strong><span class="require"><span>FR-09</span></span><span class="pending">待測</span></label>
+<label for="pick-AC-08" data-condition="AC-08"><input type="radio" id="pick-AC-08" name="scenario" value="AC-08" aria-controls="read-AC-08">
+<span class="code">AC-08</span><strong>回查交班單</strong><span class="require"><span>FR-08</span></span><span class="pending">待測</span></label>
+<label for="pick-AC-12" data-condition="AC-12"><input type="radio" id="pick-AC-12" name="scenario" value="AC-12" aria-controls="read-AC-12">
+<span class="code">AC-12</span><strong>寫入中斷</strong><span class="require"><span>FR-04</span> · <span>FR-08</span></span><span class="pending">待測</span></label>
+<p class="hint">可用方向鍵換列。依需求編號和 API 查回規格。這些預期尚未用於網站實測。</p>
+</div>
+<div class="readings"><article id="read-AC-01" class="readout" data-example="AC-01" data-contract="API-02">
+<div class="readhead"><span>SP-07　/　AC-01</span><span>示意 · 未執行</span></div>
+<h3>只確認一筆</h3>
+<dl class="gwt"><div><dt>前提</dt><dd>三筆待確認。I-204 屬於 db-tpe-01，記憶體 91%。</dd></div><div><dt>動作</dt><dd>確認 db-tpe-01。</dd></div><div><dt>預期</dt><dd>該列已讀且仍為警告，記憶體維持 91%，待確認剩兩筆。</dd></div></dl>
+<div class="service"><b>POST</b> <code>/incidents/{id}/read</code></div>
+<div class="effect correct"><div><b>I-204</b><span>待確認 3 筆 → <strong>待確認 2 筆</strong></span></div><p><b>預期處理</b>　仍顯示記憶體警告 91%。</p></div>
+<div class="effect faulty"><div><b>I-204</b><span>待確認 3 筆 → <strong>主機變為正常</strong></span></div><p><b>反例</b>　已讀只應更新通知。健康狀態由取樣決定。</p></div>
+<div class="source-links"><a href="../../../gallery/specs/SP-07/requirements.html#FR-01">FR-01</a><a href="../../../gallery/specs/SP-07/requirements.html#FR-02">FR-02</a><a href="../../../gallery/specs/SP-07/api.html#API-02">API-02</a><a href="../../../gallery/specs/SP-07/acceptance.html#AC-01">AC-01 原文</a></div></article>
+<article id="read-AC-04" class="readout" data-example="AC-04" data-contract="API-03">
+<div class="readhead"><span>SP-07　/　AC-04</span><span>示意 · 未執行</span></div>
+<h3>取消後再交班</h3>
+<dl class="gwt"><div><dt>前提</dt><dd>甲已認領事件，乙在下一班。</dd></div><div><dt>動作</dt><dd>選乙，取消。再選乙並確認交班。</dd></div><div><dt>預期</dt><dd>取消後仍是甲。確認成功後改為乙，只新增一張交班單。</dd></div></dl>
+<div class="service"><b>POST</b> <code>/incidents/{id}/assignment</code></div>
+<div class="effect correct"><div><b>交班單</b><span>甲 · 0 張 → <strong>乙 · 1 張</strong></span></div><p><b>預期處理</b>　第一輪取消時仍為甲，第二輪確認才新增一張。</p></div>
+<div class="effect faulty"><div><b>交班單</b><span>甲 · 0 張 → <strong>乙 · 2 張</strong></span></div><p><b>反例</b>　取消也留下交班單。只看最後的負責人會漏判。</p></div>
+<div class="source-links"><a href="../../../gallery/specs/SP-07/requirements.html#FR-04">FR-04</a><a href="../../../gallery/specs/SP-07/api.html#API-03">API-03</a><a href="../../../gallery/specs/SP-07/acceptance.html#AC-04">AC-04 原文</a></div></article>
+<article id="read-AC-06" class="readout" data-example="AC-06" data-contract="API-03">
+<div class="readhead"><span>SP-07　/　AC-06</span><span>示意 · 未執行</span></div>
+<h3>舊版送出</h3>
+<dl class="gwt"><div><dt>前提</dt><dd>草稿使用第 8 版，另一位主管已改成第 9 版。</dd></div><div><dt>動作</dt><dd>提交舊版交班。</dd></div><div><dt>預期</dt><dd>顯示 409 及新負責人，草稿可查看。未再次確認前不會覆寫第 9 版。</dd></div></dl>
+<div class="service"><b>POST</b> <code>/incidents/{id}/assignment</code></div>
+<div class="effect correct"><div><b>指派版本</b><span>草稿 v8 → <strong>保留 v9</strong></span></div><p><b>預期處理</b>　回傳 409，保留原草稿，顯示最新負責人。</p></div>
+<div class="effect faulty"><div><b>指派版本</b><span>草稿 v8 → <strong>覆寫為 v10</strong></span></div><p><b>反例</b>　舊草稿蓋掉別人的交班。畫面顯示成功仍要攔下。</p></div>
+<div class="source-links"><a href="../../../gallery/specs/SP-07/requirements.html#FR-06">FR-06</a><a href="../../../gallery/specs/SP-07/api.html#API-03-OWNER_CHANGED">API-03</a><a href="../../../gallery/specs/SP-07/acceptance.html#AC-06">AC-06 原文</a></div></article>
+<article id="read-AC-09" class="readout" data-example="AC-09" data-contract="API-03">
+<div class="readhead"><span>SP-07　/　AC-09</span><span>示意 · 未執行</span></div>
+<h3>唯讀改派</h3>
+<dl class="gwt"><div><dt>前提</dt><dd>只讀觀察者查看 I-204。</dd></div><div><dt>動作</dt><dd>檢查交班控制並直接以觀察者身分提出改派。</dd></div><div><dt>預期</dt><dd>頁面無可送出的改派操作，服務拒絕請求，負責人與歷史均不變。</dd></div></dl>
+<div class="service"><b>POST</b> <code>/incidents/{id}/assignment</code></div>
+<div class="effect correct"><div><b>觀察者</b><span>無改派權 → <strong>負責人不變</strong></span></div><p><b>預期處理</b>　畫面無送出操作，模擬服務亦拒絕改派。</p></div>
+<div class="effect faulty"><div><b>觀察者</b><span>無改派權 → <strong>歷程多一筆</strong></span></div><p><b>反例</b>　只隱藏按鈕仍會產生異動，須比對角色與事件紀錄。</p></div>
+<div class="source-links"><a href="../../../gallery/specs/SP-07/requirements.html#FR-09">FR-09</a><a href="../../../gallery/specs/SP-07/api.html#API-03-ASSIGN_DENIED">API-03</a><a href="../../../gallery/specs/SP-07/acceptance.html#AC-09">AC-09 原文</a></div></article>
+<article id="read-AC-08" class="readout" data-example="AC-08" data-contract="API-04">
+<div class="readhead"><span>SP-07　/　AC-08</span><span>示意 · 未執行</span></div>
+<h3>回查交班單</h3>
+<dl class="gwt"><div><dt>前提</dt><dd>H-041 完成後主機取樣由 91% 降到 42%。</dd></div><div><dt>動作</dt><dd>開啟 H-041。</dd></div><div><dt>預期</dt><dd>顯示 db-tpe-01、值班甲、值班乙及交班當時的 17:15，非最新取樣時間。</dd></div></dl>
+<div class="service"><b>GET</b> <code>/handoffs/{id}</code></div>
+<div class="effect correct"><div><b>H-041</b><span>最新 42% → <strong>保留 17:15</strong></span></div><p><b>預期處理</b>　回查的主機、甲乙雙方與交班時刻都必須吻合。</p></div>
+<div class="effect faulty"><div><b>H-041</b><span>最新 42% → <strong>時間隨取樣更新</strong></span></div><p><b>反例</b>　歷史單誤連即時資料，舊讀值與當班時間都失去依據。</p></div>
+<div class="source-links"><a href="../../../gallery/specs/SP-07/requirements.html#FR-08">FR-08</a><a href="../../../gallery/specs/SP-07/api.html#API-04">API-04</a><a href="../../../gallery/specs/SP-07/acceptance.html#AC-08">AC-08 原文</a></div></article>
+<article id="read-AC-12" class="readout" data-example="AC-12" data-contract="API-03">
+<div class="readhead"><span>SP-07　/　AC-12</span><span>示意 · 未執行</span></div>
+<h3>寫入中斷</h3>
+<dl class="gwt"><div><dt>前提</dt><dd>交班寫入時歷程儲存失敗。</dd></div><div><dt>動作</dt><dd>提交後重新讀取事件。</dd></div><div><dt>預期</dt><dd>負責人、版次與交班單數量全部保持原值。</dd></div></dl>
+<div class="service"><b>POST</b> <code>/incidents/{id}/assignment</code></div>
+<div class="effect correct"><div><b>三項核對</b><span>歷程儲存失敗 → <strong>全部維持原值</strong></span></div><p><b>預期處理</b>　重新讀取負責人、版本與交班單數量，確認都沒有異動。</p></div>
+<div class="effect faulty"><div><b>三項核對</b><span>歷程儲存失敗 → <strong>只換了負責人</strong></span></div><p><b>反例</b>　交班單未建立，但指派已生效。部分寫入不能算復原。</p></div>
+<div class="source-links"><a href="../../../gallery/specs/SP-07/requirements.html#FR-04">FR-04</a><a href="../../../gallery/specs/SP-07/requirements.html#FR-08">FR-08</a><a href="../../../gallery/specs/SP-07/api.html#API-03-ASSIGN_ABORTED">API-03</a><a href="../../../gallery/specs/SP-07/acceptance.html#AC-12">AC-12 原文</a></div></article></div></div>
+</fieldset>
+<div class="relay"><span>目前可看</span><a href="../../../examples/beacon/index.html#workbench">Beacon 事件值班室 ↗</a><a href="../../../gallery/specs/SP-07/workflows.html#FL-01-process">流程圖 ↗</a><a href="../../../gallery/specs/SP-07/workflows.html#FL-01-map">狀態圖 ↗</a><a href="../../../gallery/specs/SP-07/workflows.html#FL-01-sequence">時序圖 ↗</a></div>
+<p>Beacon 目前能比較主機、補樣與交班。SP-07 另定義指派版本衝突。兩者只有部分行為可對照。<a href="architecture.html#binding">查看如何判斷哪些部分能連結</a>。</p>
+</section>
+<section id="goals">
+<h2><span>02</span>這一輪要補什麼</h2>
+<p>同一網站保留一個正式入口。使用者從原本的卡片就能進入任務、看規格、比對修改，再回到同一個篩選結果。沿用現有 120 套配色。這輪專注在網站任務和驗收。</p><table class=""><caption>規劃基線取自 1.122.2。右欄都是開發目標。</caption><thead><tr><th scope="col">範圍</th><th scope="col">目前能查到</th><th scope="col">這輪完成的條件</th></tr></thead>
+<tbody>
+<tr><th scope="row">網站</th><td data-label="目前能查到">81 站各有一條主要任務記錄，另 5 站各有五條。原站還有其他互動。</td><td data-label="這輪完成的條件">81 站各至少三條可獨立驗收的任務。五站保留 25 條具名流程並補跨流程交接。<a href="cases.html#batches">核對 86 站</a></td></tr>
+<tr><th scope="row">規格</th><td data-label="目前能查到">16 份八章文件各有一個主流程，合計 52 份 API 說明。分支已含衝突與重試。</td><td data-label="這輪完成的條件">每份選三個獨立成果，沿用原編號。以權限、時序、欄位和失敗後的資料補足描述。<a href="cases.html#specs">核對 16 份</a></td></tr>
+<tr><th scope="row">前後對照</th><td data-label="目前能查到">可查<a href="../../../benchmarks/optimization/press/index.html">印巷</a>與<a href="../../../benchmarks/optimization/installed-visit.mjs">自然館測試</a>的<a href="../../../benchmarks/optimization/README.md">驗收紀錄</a>。圖鑑未提供同站改善入口。</td><td data-label="這輪完成的條件">同站頁籤串連問題、依據、差異及複驗。合格網站可保留原樣，未驗項不計通過。<a href="architecture.html#comparison">查看對照規則</a></td></tr>
+<tr><th scope="row">操作與設計</th><td data-label="目前能查到">桌機與手機共 516 次操作有紀錄。四站抽查的 104 格中，80 格待覆核。</td><td data-label="這輪完成的條件">新舊操作都能重播。逐項列出 Shadow DOM、背景與鍵盤覆核，保留舊結果。<a href="roadmap.html#quality">如何驗收</a></td></tr>
+<tr><th scope="row">Skill</th><td data-label="目前能查到">已能查 86 站和 25 條具名流程。查到案例後仍需驗證目標網站。</td><td data-label="這輪完成的條件">從目標任務找出合適的操作與檢查方式，列出沿用、改寫和捨棄的理由。<a href="architecture.html#modes">比較使用方式</a></td></tr>
+</tbody></table>
+<div class="numbers"><div><strong>268</strong><span>目標任務下限</span><small>81 × 3 ＋ 5 × 5</small></div><div><strong>48</strong><span>目標規格流程下限</span><small>16 × 3</small></div><div><strong>1,608</strong><span>目標操作檢查下限</span><small>268 × 2 個尺寸 × 3 種情境</small></div></div>
+<p>以上是提案估算。網站任務和規格流程可以多對多，不能合併計數。現有 516 次是以站為單位的歷史紀錄，須另行保留。</p>
+</section>
+<section id="pilots">
+<h2><span>03</span>五站先做哪些事</h2>
+<p>前四站已有設計檢查缺口，適合驗證改版後是否真的看得到內層元件。第五站加入跨日、時區與行事曆匯出。下方圖片是現有任務，文字是規劃。</p>
+<div class="pilots"><article class="pilot" id="pilot-beacon" data-pilot="beacon">
+<div class="poster"><a href="../../../examples/beacon/index.html#workbench"><img loading="lazy" width="1440" height="900" src="../../../examples/extended/previews/beacon-desktop.webp" alt="開啟Beacon・多機監控牆的現行任務"></a><p>監控　/　<a href="../../../examples/beacon/index.html#workbench">事件值班室</a>　·　<a href="cases.html#site-beacon">看任務表</a></p></div>
+<div><b class="eyeline">Beacon・多機監控牆</b><h3>畫面顯示成功，究竟誰接手了事件？</h3><p>保留缺樣交班。增加值班員認領與主管重派兩項任務，分開驗證通知狀態、指派版本與歷史快照。</p><p><b>故意做錯</b>　兩筆同名事件排序互換。送出過期草稿後查回原負責人、版次及歷程。</p><p><b>改善示意</b>　讓過期提示貼近衝突欄位，維持警告色與中斷曲線。</p></div></article>
+<article class="pilot" id="pilot-keyring" data-pilot="keyring">
+<div class="poster"><a href="../../../examples/keyring/index.html#workbench"><img loading="lazy" width="1440" height="900" src="../../../examples/extended/previews/keyring-desktop.webp" alt="開啟Keyring・通行密鑰登入的現行任務"></a><p>登入　/　<a href="../../../examples/keyring/index.html#workbench">備援復原</a>　·　<a href="cases.html#site-keyring">看任務表</a></p></div>
+<div><b class="eyeline">Keyring・通行密鑰登入</b><h3>取消後，舊驗證結果還會開啟保管庫嗎？</h3><p>沿用備援復原，增加受信裝置撤銷與其他工作階段失效。以合成裝置模擬本人換機。</p><p><b>故意做錯</b>　取消第一個請求後完成第二個，讓第一個回應晚到。鎖定、剩餘次數和裝置名單須吻合。</p><p><b>改善示意</b>　改善改用備援碼的鍵盤焦點。報告不得留下備援碼或裝置識別值。</p></div></article>
+<article class="pilot" id="pilot-claims" data-pilot="claims">
+<div class="poster"><a href="../../../examples/claims/index.html#workbench"><img loading="lazy" width="1440" height="900" src="../../../examples/extended/previews/claims-desktop.webp" alt="開啟簽閱・費用審核台的現行任務"></a><p>費用　/　<a href="../../../examples/claims/index.html#workbench">費用分攤</a>　·　<a href="cases.html#site-claims">看任務表</a></p></div>
+<div><b class="eyeline">簽閱・費用審核台</b><h3>兩筆同額申請，哪一筆真的入帳？</h3><p>由明細分攤延伸到送件人換版補件、會計結帳與差額回沖。角色各自持有不同權限。</p><p><b>故意做錯</b>　送出舊版核准並模擬重複回應。核對單號、行號與預算期，另一張單和上期預算都不變。</p><p><b>改善示意</b>　靠右對齊小計，分隔退回和核准。金額、焦點順序與原有密度都要保留。</p></div></article>
+<article class="pilot" id="pilot-cutline" data-pilot="cutline">
+<div class="poster"><a href="../../../examples/cutline/index.html#workbench"><img loading="lazy" width="1440" height="900" src="../../../examples/extended/previews/cutline-desktop.webp" alt="開啟Cutline・影片剪輯台的現行任務"></a><p>影音　/　<a href="../../../examples/cutline/index.html#workbench">精剪輸出區間</a>　·　<a href="cases.html#site-cutline">看任務表</a></p></div>
+<div><b class="eyeline">Cutline・影片剪輯台</b><h3>剪短一段後，舊字幕還指向同一幀嗎？</h3><p>保留精剪區間，加入校對者逐幀退件與剪輯師封存交付版本。匯出仍依被選版本。</p><p><b>故意做錯</b>　版本一的標註在版本二才送達。核對來源幀、成片幀、鎖軌與實際下載檔。</p><p><b>改善示意</b>　拉開標記與出點控制，保留時間軸縮放、鍵盤捷徑與既有配色。</p></div></article>
+<article class="pilot" id="pilot-slotty" data-pilot="slotty">
+<div class="poster"><a href="../../../examples/slotty/index.html#workbench"><img loading="lazy" width="1440" height="900" src="../../../examples/extended/previews/slotty-desktop.webp" alt="開啟Slotty・跨時區會議的現行任務"></a><p>SaaS　/　<a href="../../../examples/slotty/index.html#workbench">共同空檔</a>　·　<a href="cases.html#site-slotty">看任務表</a></p></div>
+<div><b class="eyeline">Slotty・跨時區會議</b><h3>改了今天的會議，下週的安排會被改到嗎？</h3><p>延伸共同空檔，加入單次改期徵詢及與會者替補。核對各時區看到的場次與邀請。</p><p><b>故意做錯</b>　模擬跨日、回覆晚到和主持人取消。比對同一個 UTC 時刻、場次鍵及實際匯出檔。</p><p><b>改善示意</b>　強化跨日日期提示。保留三地時間、其他場次與不可用時段。</p></div></article>
+</div>
+</section>
+<section id="done">
+<h2><span>04</span>怎麼算完成一項任務</h2>
+<figure><figcaption>每項任務都要能回答三個問題</figcaption><ol class="flow"><li><b>改的是哪一筆？</b><span>用原站資料鍵、角色、前置條件和版本確認目標。</span></li><li><b>真的完成了嗎？</b><span>重讀資料、檔案或畫面，核對非目標物件並捕捉錯筆。</span></li><li><b>可以回查嗎？</b><span>連回來源、規格、例外、未測範圍及同版驗收紀錄。</span></li></ol></figure>
+<p>例如，只把「選時段、送出、成功」拆成三頁，仍只算一項預約。若預約後能獨立改期並讓與會者回覆，三個結果都能查回，才可列為三項任務。桌機、手機、失敗重試、切換角色或配色都不能灌入任務數。</p><div class="note"><b>本輪範圍</b><p>所有產品資料採離線模擬。2.0 是案例深化計畫的名稱，現行套件仍為 1.122.2。這份規劃不新增指令、不修改正式案例，也不開放一般專案自動寫回。</p></div><div class="readers"><a href="architecture.html"><strong>開發者與 Skill</strong>資料怎麼連，助手能借用哪些做法。</a><a href="cases.html"><strong>案例作者</strong>查每站保留項目、擴充任務和驗收反例。</a><a href="roadmap.html"><strong>驗收與發布</strong>依 PC0–PC9 檢查進度與停止條件。</a></div>
+</section>
+
+<footer><a href="#top">↑ 回頁首</a><a href="architecture.html">資料架構 →</a></footer>
+</main>
+</body>
+</html>

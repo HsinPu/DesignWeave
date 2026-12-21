@@ -475,7 +475,21 @@ async function checkStructuralGuide(page,name){
   }
 }
 
-async function checkOptimizationGuide(page,name){
+async function checkGuideMenuAndTableLabels(page,guideCount){
+  const menu=page.locator('.status details')
+  await menu.locator('summary').focus()
+  await page.keyboard.press('Enter')
+  assert.equal(await menu.locator('a:visible').count(),guideCount)
+  assert.equal(await menu.evaluate(n=>n.scrollWidth<=n.clientWidth+1),true)
+  await page.keyboard.press('Enter')
+  assert.equal(await menu.locator('a:visible').count(),0)
+  assert.ok(await page.locator('tbody tr').evaluateAll(rows=>rows.length>0&&rows.every(row=>{
+    const cols=row.closest('table').tHead.rows[0].cells
+    return row.cells.length===cols.length&&[...row.cells].slice(1).every((cell,i)=>cell.dataset.label===cols[i+1].textContent)
+  })))
+}
+
+async function checkOptimizationGuide(page,name,guideCount){
   const current=name.split('/')[1]+'.html'
   assert.equal(await page.locator('aside nav [aria-current=page]').getAttribute('href'),current)
   assert.equal(await page.locator('script').count(),0)
@@ -492,17 +506,7 @@ async function checkOptimizationGuide(page,name){
   await page.keyboard.press('Enter')
   assert.equal(await page.evaluate(()=>document.activeElement.id),'main')
   await skip.evaluate(el=>{el.style.removeProperty('font-size')})
-  const menu=page.locator('.status details')
-  await menu.locator('summary').focus()
-  await page.keyboard.press('Enter')
-  assert.equal(await menu.locator('a:visible').count(),12)
-  assert.equal(await menu.evaluate(n=>n.scrollWidth<=n.clientWidth+1),true)
-  await page.keyboard.press('Enter')
-  assert.equal(await menu.locator('a:visible').count(),0)
-  assert.ok(await page.locator('tbody tr').evaluateAll(rows=>rows.length>0&&rows.every(row=>{
-    const cols=row.closest('table').tHead.rows[0].cells
-    return row.cells.length===cols.length&&[...row.cells].slice(1).every((cell,i)=>cell.dataset.label===cols[i+1].textContent)
-  })))
+  await checkGuideMenuAndTableLabels(page,guideCount)
   if(current==='index.html'){
     const lab=page.locator('.lab'),visible=lab.locator('.scene:visible')
     const scenarios=['fix','drift','wrong','gap','clean']
@@ -609,6 +613,144 @@ async function checkOptimizationGuide(page,name){
   await page.emulateMedia({media:'screen'})
 }
 
+const depthPilots=['beacon','keyring','claims','cutline','slotty']
+const depthWaves={'PC2':5,'PC7-A':16,'PC7-B':17,'PC7-C':17,'PC7-D':18,'PC7-E':8,'PC7-F':5}
+const depthSpec=async id=>JSON.parse(await readFile('gallery/specs/'+id+'/data/spec.json','utf8'))
+
+async function checkDepthGuide(page,name,guideCount){
+  assert.equal(await page.locator('.status b').innerText(),'PC0–PC9 · 規劃中')
+  assert.equal(await page.locator('aside nav [aria-current=page]').getAttribute('href'),name.split('/')[1]+'.html')
+  assert.equal(await page.locator('script').count(),0)
+  const ids=await page.locator('[id]').evaluateAll(els=>els.map(e=>e.id))
+  assert.equal(new Set(ids).size,ids.length,name+' has duplicate anchors')
+  await checkGuideMenuAndTableLabels(page,guideCount)
+  const spec=await depthSpec('SP-07')
+  if(name==='product-depth/index'){
+    assert.deepEqual(await page.locator('[data-pilot]').evaluateAll(els=>els.map(e=>e.dataset.pilot)),depthPilots)
+    assert.deepEqual(await page.locator('.numbers strong').allTextContents(),['268','48','1,608'])
+    const scenarios=['AC-01','AC-04','AC-06','AC-09','AC-08','AC-12']
+    assert.deepEqual(await page.locator('[data-condition]').evaluateAll(els=>els.map(e=>e.dataset.condition)),scenarios)
+    assert.deepEqual(await page.locator('.pending').allTextContents(),scenarios.map(()=>'待測'))
+    assert.equal(await page.locator('.readout:visible').getAttribute('data-example'),'AC-06')
+    await page.focus('#pick-AC-06')
+    await page.keyboard.press('ArrowDown')
+    assert.equal(await page.locator('.readout:visible').getAttribute('data-example'),'AC-09')
+    await page.focus('#counter')
+    await page.keyboard.press('Space')
+    assert.ok(await page.isVisible('#read-AC-09 .faulty'))
+    for(const id of scenarios){
+      await page.check('#pick-'+id)
+      const row=spec.acceptance.find(s=>s.id===id)
+      const api=spec.api.find(a=>a.id===row.api)
+      const shown=page.locator('.readout:visible')
+      assert.equal(await shown.getAttribute('id'),'read-'+id)
+      assert.equal(await shown.getAttribute('data-contract'),api.id)
+      assert.deepEqual(await shown.locator('dd').allTextContents(),[row.given,row.when,row.then])
+      assert.equal(await shown.locator('.service').textContent(),api.method+' '+api.path)
+      assert.deepEqual(await shown.locator('.source-links a').evaluateAll(els=>els.map(a=>a.hash.slice(1))),
+        [...row.requirements,api.id+(row.error?'-'+row.error:''),id])
+      for(const wrong of [false,true]){
+        await page.setChecked('#counter',wrong)
+        assert.equal(await shown.locator('.correct').isVisible(),!wrong)
+        assert.equal(await shown.locator('.faulty').isVisible(),wrong)
+      }
+    }
+    await page.locator('.pilot img').evaluateAll(imgs=>Promise.all(imgs.map(i=>{i.loading='eager';return i.decode()})))
+    await page.emulateMedia({media:'print'})
+    assert.equal(await page.locator('.readout:visible').getAttribute('data-example'),'AC-12')
+    assert.equal(await page.locator('.effect:visible').count(),1)
+    assert.ok(await page.isVisible('#read-AC-12 .faulty'))
+  }
+  if(name==='product-depth/architecture'){
+    const fixture=JSON.parse(await readFile('tests/fixtures/spec-beacon.json','utf8'))
+    const example=await page.locator('#identity').evaluate(el=>({...el.dataset}))
+    assert.deepEqual(example,{layout:spec.layout,specId:spec.id,fixtureId:fixture.id})
+    assert.equal(fixture.layout,spec.layout)
+    assert.notEqual(fixture.id,spec.id)
+    assert.notEqual(fixture.requirements.find(r=>r.id==='FR-01').rule,spec.requirements.find(r=>r.id==='FR-01').rule)
+    const binding=JSON.parse(await page.locator('[data-example=binding]').textContent())
+    const {sites}=JSON.parse(await readFile('benchmarks/products/acceptance.json','utf8'))
+    const beacon=sites.find(s=>s.id==='beacon')
+    assert.deepEqual([binding.siteId,binding.taskId,binding.role,binding.keys,binding.siteVersion,binding.layoutVersion],
+      [beacon.id,beacon.flows[0],beacon.role,beacon.keys,beacon.version,beacon.layout])
+    const ac=spec.acceptance.find(a=>a.id===binding.spec.acceptance)
+    const req=spec.requirements.find(r=>r.id===ac.requirements[0])
+    assert.deepEqual(binding.spec,{layout:spec.layout,id:spec.id,version:spec.version,flow:spec.flows[0].id,
+      requirement:req.id,screen:req.screen,api:ac.api,acceptance:'AC-06'})
+    assert.deepEqual([binding.relation,binding.verified,binding.receipt],['pattern',false,null])
+    assert.ok(binding.missing.includes('revision'))
+    assert.equal(await page.locator('.answer:visible').getAttribute('data-purpose'),'optimize')
+    for(const mode of ['create','fix','audit','redesign','optimize','spec']){
+      await page.check('#use-'+mode)
+      assert.equal(await page.locator('.answer:visible').getAttribute('data-purpose'),mode)
+    }
+    await page.emulateMedia({media:'print'})
+    assert.equal(await page.locator('.answer:visible').getAttribute('data-purpose'),'spec')
+  }
+  if(name==='product-depth/cases'){
+    const {sites}=JSON.parse(await readFile('benchmarks/products/acceptance.json','utf8'))
+    const existing=JSON.parse(await readFile('library/extended/workflows.json','utf8'))
+    const rows=await page.locator('tr[data-site]').evaluateAll(els=>els.map(tr=>({
+      id:tr.dataset.site,batch:tr.dataset.batch,anchor:tr.id,group:tr.closest('section').id,
+      links:['.site-name','.task-name'].map(sel=>tr.querySelector(sel).getAttribute('href')),
+      task:tr.querySelector('.task-name').textContent,proposals:[...tr.cells].slice(2).map(c=>c.textContent)
+    })))
+    assert.deepEqual(rows.map(r=>r.id).sort(),sites.map(s=>s.id).sort())
+    assert.equal(new Set(rows.flatMap(r=>r.proposals)).size,86*3)
+    assert.deepEqual(rows.filter(r=>r.batch==='PC2').map(r=>r.id),depthPilots)
+    for(const [wave,count] of Object.entries(depthWaves))assert.equal(rows.filter(r=>r.batch===wave).length,count)
+    for(const r of rows){
+      const {entry}=sites.find(s=>s.id===r.id)
+      const task=existing.find(s=>s.id===r.id)
+      assert.equal(r.anchor,'site-'+r.id)
+      assert.equal(r.group,r.batch)
+      assert.equal(r.batch==='PC7-F',flagshipSites.includes(r.id))
+      assert.equal(r.task,task?.task??'保留五條流程')
+      assert.deepEqual(r.links,['../../../'+entry,'../../../'+entry+(task?'#workbench':'')])
+    }
+    const links=await page.locator('[data-spec]').evaluateAll(els=>els.map(el=>({
+      id:el.dataset.spec,ref:el.dataset.reference,links:[...el.querySelectorAll('a')].map(a=>a.getAttribute('href')),
+      proposals:[el.cells[2].textContent,el.cells[3].textContent]
+    })))
+    assert.deepEqual(links.map(l=>l.id),Array.from({length:16},(_,i)=>'SP-'+String(i+1).padStart(2,'0')))
+    assert.equal(new Set(links.flatMap(l=>l.proposals)).size,32)
+    const inverse=await page.locator('tr[data-site] .spec-ref').evaluateAll(els=>els.map(el=>
+      el.closest('tr').dataset.site+el.hash).sort())
+    assert.deepEqual(inverse,links.filter(r=>r.ref!=='-').map(r=>r.ref+'#spec-'+r.id).sort())
+    for(const row of links){
+      const s=await depthSpec(row.id)
+      const dir='../../../gallery/specs/'+row.id+'/'
+      assert.deepEqual(row.links,[dir+'index.html',dir+'workflows.html#'+s.flows[0].id,
+        ...(row.ref==='-'?[]:['#site-'+row.ref])])
+    }
+    await page.emulateMedia({media:'print'})
+    assert.equal(await page.locator('tr[data-site]:visible,tr[data-spec]:visible').count(),102)
+  }
+  if(name==='product-depth/roadmap'){
+    const phases=await page.locator('[data-phase]').evaluateAll(els=>els.map(e=>e.dataset.phase))
+    assert.deepEqual(phases,Array.from({length:10},(_,i)=>'PC'+i))
+    const waves=await page.locator('[data-wave]').evaluateAll(els=>els.map(tr=>
+      [tr.dataset.wave,...[...tr.cells].slice(1,4).map(c=>Number(c.textContent))]))
+    assert.deepEqual(waves,Object.entries(depthWaves).map(([key,count])=>{
+      const tasks=count*(key==='PC7-F'?5:3)
+      return [key,count,tasks,tasks*6]
+    }))
+    for(let mask=0;mask<8;mask++){
+      const keys=['tested','guarded','trap']
+      for(const [i,key] of keys.entries())await page.setChecked('#'+key,!!(mask&(1<<i)))
+      const visible=await page.locator('.stop:visible').evaluateAll(els=>els.map(n=>n.classList[1]))
+      assert.deepEqual(visible,keys.filter((_,i)=>!(mask&(1<<i))).map(k=>'for-'+k))
+      assert.equal(await page.isVisible('.ready'),mask===7)
+    }
+    await page.focus('#trap')
+    await page.keyboard.press('Space')
+    await page.emulateMedia({media:'print'})
+    assert.ok(await page.isVisible('.for-trap'))
+    assert.equal(await page.locator('.ready:visible').count(),0)
+  }
+  await page.emulateMedia({media:'screen'})
+}
+
 test('offline planning pages: local links, section navigation and responsive tables',async()=>{
   const browser=await chromium.launch()
   try {
@@ -628,11 +770,12 @@ test('offline planning pages: local links, section navigation and responsive tab
                        'flagships/index','flagships/products','flagships/architecture','flagships/roadmap',
                        'product-cases/index','product-cases/architecture','product-cases/sites','product-cases/roadmap',
                        'structural-redesign/index','structural-redesign/architecture','structural-redesign/selection','structural-redesign/roadmap',
-                       'auto-optimize/index','auto-optimize/architecture','auto-optimize/rules','auto-optimize/roadmap']){
+                       'auto-optimize/index','auto-optimize/architecture','auto-optimize/rules','auto-optimize/roadmap',
+                       'product-depth/index','product-depth/architecture','product-depth/cases','product-depth/roadmap']){
       const url=pathToFileURL(resolve('docs/planning/'+name+'.html'))
       await page.goto(url.href)
       const group=name.slice(0,name.lastIndexOf('/')+1)
-      const destinations=['','cases/','colors/','site-colors/','spec/','redesign/','qa/','auto-redesign/','flagships/','auto-spec/','product-cases/','structural-redesign/','auto-optimize/']
+      const destinations=['','cases/','colors/','site-colors/','spec/','redesign/','qa/','auto-redesign/','flagships/','auto-spec/','product-cases/','structural-redesign/','auto-optimize/','product-depth/']
         .filter(folder=>folder!==group).map(folder=>(group?'../':'')+folder+'index.html')
       const linksToGuides=await page.locator('.status a[href$="index.html"]').evaluateAll(links=>links.map(a=>a.getAttribute('href')))
       assert.deepEqual(linksToGuides.sort(),destinations.sort(),name)
@@ -640,7 +783,8 @@ test('offline planning pages: local links, section navigation and responsive tab
       if(name.startsWith('flagships/'))await checkFlagshipGuide(page,name)
       if(name.startsWith('product-cases/'))await checkProductPlan(browser,page,name,assignments)
       if(name.startsWith('structural-redesign/'))await checkStructuralGuide(page,name)
-      if(name.startsWith('auto-optimize/'))await checkOptimizationGuide(page,name)
+      if(name.startsWith('auto-optimize/'))await checkOptimizationGuide(page,name,destinations.length)
+      if(name.startsWith('product-depth/'))await checkDepthGuide(page,name,destinations.length)
       if(name.startsWith('auto-redesign/')){
         assert.equal(await page.locator('aside nav [aria-current=page]').getAttribute('href'),name.split('/')[1]+'.html')
         assert.equal(await page.locator('.status b').innerText(),'A0–A9 · 已實作')

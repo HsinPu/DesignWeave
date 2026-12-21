@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>把網站任務連回需求 · DesignWeave 真實產品案例 2.0 規劃</title>
+<meta name="description" content="每個案例只維護一次。規格、比較頁與 Skill 共用穩定代號，分開標示能借用的做法和已驗證的行為。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="depth.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="真實產品案例 2.0 規劃"><a href="index.html"><span>01</span>升級目標</a>
+<a href="architecture.html" aria-current="page"><span>02</span>資料架構</a>
+<a href="cases.html"><span>03</span>逐案清單</a>
+<a href="roadmap.html"><span>04</span>開發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#path">資料的來源與去向</a>
+<a href="#binding">如何判斷關係</a>
+<a href="#modes">Skill 如何選用</a>
+<a href="#comparison">改善前後怎麼比</a>
+<a href="#navigation">同一張卡怎麼走</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main" tabindex="-1">
+<header>
+<div class="meta"><span>02 / 04　PRODUCT CASES 2.0</span><time datetime="2026-12-21">2026.12.21</time></div>
+<h1>把網站任務連回需求</h1>
+<p class="intro">每個案例只維護一次。規格、比較頁與 Skill 共用穩定代號，分開標示能借用的做法和已驗證的行為。</p>
+<div class="status"><b>PC0–PC9 · 規劃中</b><a href="../../research/29-product-depth-audit.md">1.122.2 現況盤點</a><a href="../../../README.zh-TW.md">現行功能</a>
+<details><summary>其他 13 組規劃</summary><div><a href="../index.html">初版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例</a><a href="../auto-spec/index.html">全自動 Spec</a><a href="../product-cases/index.html">首輪產品案例</a><a href="../structural-redesign/index.html">結構重構</a><a href="../auto-optimize/index.html">網站優化</a></div></details></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#path">資料的來源與去向</a>
+<a href="#binding">如何判斷關係</a>
+<a href="#modes">Skill 如何選用</a>
+<a href="#comparison">改善前後怎麼比</a>
+<a href="#navigation">同一張卡怎麼走</a></nav></details>
+
+<section id="path">
+<h2><span>01</span>資料的來源與去向</h2>
+<figure><figcaption>一份來源，分成讀者與助手需要的資料</figcaption><ol class="flow"><li><b>作者維護</b><span>網站保留一個站號。任務記角色及資料鍵，規格記合約和驗收條件。</span></li><li><b>建置時核對</b><span>驗證來源版本、欄位、錨點和證據，建立雙向索引。單邊缺失就停止那筆連結。</span></li><li><b>依用途提供</b><span>圖鑑提供可操作的網站與對照。Skill 只讀核准的做法、排除條件與檢查方法。</span></li></ol></figure><table class=""><caption>現有維護位置與建議新增的資料分開列示。新增路徑均為提案。</caption><thead><tr><th scope="col">資料</th><th scope="col">由哪裡維護</th><th scope="col">建置與使用方式</th></tr></thead>
+<tbody>
+<tr><th scope="row">網站與任務</th><td data-label="由哪裡維護"><a href="../../../library/products/relationships.json">現有資料關係</a>與 <a href="../../../library/extended/workflows.json">81 個站內任務</a>。五個產品沿用各自的 <a href="../../../library/flagships/ops/patterns.json">具名流程</a>。</td><td data-label="建置與使用方式">沿用 <code>library/products/sites/</code> 和各產品的原生程式。由 <code>tools/extended.py</code> 編譯，禁止直接修改產物 <code>examples/site.js</code>。</td></tr>
+<tr><th scope="row">任務清單 · 新增</th><td data-label="由哪裡維護">建議以 <code>library/products/journeys/&lt;site&gt;.json</code> 保存穩定任務代號、舊入口、先決條件、角色、資料鍵、終點和反例。</td><td data-label="建置與使用方式">同站已收錄的任務只引用原代號。<code>siteId + taskId</code> 唯一，不能因調整標題而換號。補上新流程後再更新關係與結構索引。</td></tr>
+<tr><th scope="row">規格與對照 · 新增</th><td data-label="由哪裡維護">保留 <a href="../../../skills/designweave/assets/spec-examples.json">16 份規格來源</a>。在 <code>library/products/links/</code> 放網站到規格的關係，含引用部位、角色差距和理由。</td><td data-label="建置與使用方式">一筆關係產生正向和反向連結。<a href="../../../tools/collection.py">圖鑑建置</a>檢查章節、控件與連結，避免手改生成的 HTML。</td></tr>
+<tr><th scope="row">改善前後 · 新增</th><td data-label="由哪裡維護">建議在 <code>library/products/comparisons/</code> 收錄公開合成場景、故障條件、原則、重播方法及核准後的縮圖摘要。</td><td data-label="建置與使用方式">從同一來源建立暫存副本，故障示範與原生限制各自標示。不將副本登記為第二個網站，不收使用者專案、私人記錄或保留題。</td></tr>
+<tr><th scope="row">驗收與發布</th><td data-label="由哪裡維護"><a href="../../../benchmarks/products/README.md">既有操作與效能</a>、<a href="../../../benchmarks/qa/README.md">設計檢查</a>及<a href="../../../benchmarks/optimization/README.md">優化試用</a>分開保存。</td><td data-label="建置與使用方式">建議另存 <code>benchmarks/products/depth/</code> 的版本化公開摘要。完整截圖、授權及測試答案留在站外。每項判定帶來源、測試與工具版本。</td></tr>
+</tbody></table><p>讀取舊資料時，缺少新欄位只保留既有操作和連結。新欄位驗證通過後才啟用對照。關係撤回時雙向同步下架並保留歷史紀錄，上一個核准版本仍可開啟。</p>
+</section>
+<section id="binding">
+<h2><span>02</span>如何判斷關係</h2>
+<p>現況中，<a href="../../../examples/beacon/index.html#workbench">Beacon</a> 以主機和取樣時間核對交班。<a href="../../../gallery/specs/SP-07/acceptance.html#AC-06">SP-07 的 AC-06</a> 還要有事件、負責人和版本。即使名稱相同，也不能把交班快照當成已驗過版本衝突。</p>
+<div class="note" id="identity" data-layout="SP-07" data-spec-id="harbor" data-fixture-id="beacon-replay">
+<b>同樣寫 SP-07，指的是哪份規格？</b>
+<p><a href="../../../tests/fixtures/spec-beacon.json">Beacon 操作測試</a>的文件代號為 <code>beacon-replay</code>，只核對篩選、趨勢、確認和下一次取樣。<a href="../../../gallery/specs/SP-07/data/spec.json">港灣機房</a>的代號是 <code>harbor</code>，包含交班契約。兩者都採用 SP-07 驗收追蹤版型，也都有 FR-01。先比對文件代號與版本，再查章節代號。只改文件代號、保留版型與章節相同的測試，必須能擋住誤連。</p>
+</div>
+<div class="trace-line">
+<a href="../../../gallery/specs/SP-07/requirements.html#FR-06">FR-06 版本衝突</a><a href="../../../gallery/specs/SP-07/workflows.html#FL-01">FL-01 交接流程</a><a href="../../../gallery/specs/SP-07/api.html#API-03-OWNER_CHANGED">API-03 交班失敗</a><a href="../../../gallery/specs/SP-07/acceptance.html#AC-06">AC-06 重新讀取</a>
+</div>
+<p><b>一筆未驗證的關係提案</b>　下例展示映射器會要求的欄位，並非可直接匯入的設定。<code>missing</code> 指現有任務鍵不足以證明契約一致。</p>
+<pre data-example="binding">{
+  &quot;schemaVersion&quot;: 1,
+  &quot;siteId&quot;: &quot;beacon&quot;,
+  &quot;taskId&quot;: &quot;beacon#workbench&quot;,
+  &quot;siteVersion&quot;: &quot;1.2.5&quot;,
+  &quot;layoutVersion&quot;: &quot;1.0.0&quot;,
+  &quot;role&quot;: &quot;duty&quot;,
+  &quot;keys&quot;: [
+    &quot;hostId&quot;,
+    &quot;measuredAt&quot;
+  ],
+  &quot;spec&quot;: {
+    &quot;layout&quot;: &quot;SP-07&quot;,
+    &quot;id&quot;: &quot;harbor&quot;,
+    &quot;version&quot;: &quot;0.4.0&quot;,
+    &quot;flow&quot;: &quot;FL-01&quot;,
+    &quot;requirement&quot;: &quot;FR-06&quot;,
+    &quot;screen&quot;: &quot;UI-02&quot;,
+    &quot;api&quot;: &quot;API-03&quot;,
+    &quot;acceptance&quot;: &quot;AC-06&quot;
+  },
+  &quot;relation&quot;: &quot;pattern&quot;,
+  &quot;missing&quot;: [
+    &quot;incidentId&quot;,
+    &quot;revision&quot;,
+    &quot;assigneeId&quot;
+  ],
+  &quot;verified&quot;: false,
+  &quot;receipt&quot;: null
+}</pre><table class=""><caption>同站可以有不同等級的關係。只有一種允許共用驗收步驟。</caption><thead><tr><th scope="col">關係</th><th scope="col">成立條件</th><th scope="col">可以提供什麼</th></tr></thead>
+<tbody>
+<tr><th scope="row">同一任務 · exact</th><td data-label="成立條件">角色、入口、資料鍵、寫入條件、版本及可觀察終點一一對應。</td><td data-label="可以提供什麼">可互跳到對應情境與驗收步驟。任何測試結論都要用本次目標重新驗證。</td></tr>
+<tr><th scope="row">借用做法 · pattern</th><td data-label="成立條件">操作相似，實體、合約或角色不同。需記缺口及不能帶入的內容。</td><td data-label="可以提供什麼">允許閱讀做法。標明「僅供參考」，不能繼承 API、狀態、服務承諾或通過紀錄。</td></tr>
+<tr><th scope="row">沒有對應 · none</th><td data-label="成立條件">找不到合法來源、角色被禁止、版本過期、欄位歧義或該站沒有這項行為。</td><td data-label="可以提供什麼">顯示原因與本站驗收摘要。停用失效入口，禁止依名稱補連。若原有對應資料過期，保留舊關係與變更原因，複驗前停用。沒有合適的案例仍可用本站證據獨立工作。</td></tr>
+</tbody></table><p>若要從參考升為同一任務，須先從站內事件取出穩定鍵，再對應規格的 <code>id</code>、<code>revision</code> 與 <code>assigneeId</code>。送出舊版本後應觀察到指定衝突、舊草稿與當前指派，並確認另一筆事件不變。更改成以列號選取應被反例抓到。</p>
+<p>網站版本、版面版本、規格版本及驗收工具分開比對。真實證據另記內容摘要、起訖狀態、步驟、資料集、輸入裝置、畫面、操作結果及未測原因。有任一依賴更動就顯示過期，不能沿用綠燈。</p>
+</section>
+<section id="modes">
+<h2><span>03</span>Skill 如何選用</h2>
+<p>以機房值班台為例。切換工作目的會更換建議與驗收重點。這是文件示意，沒有呼叫 Skill。各模式仍走原本的分流。</p>
+<fieldset class="modes"><legend>同一站的六種使用方式</legend><div class="choices"><label><input type="radio" name="purpose" id="use-create" value="create" aria-controls="answer-create">新建網站</label>
+<label><input type="radio" name="purpose" id="use-fix" value="fix" aria-controls="answer-fix">局部調整</label>
+<label><input type="radio" name="purpose" id="use-audit" value="audit" aria-controls="answer-audit">唯讀檢查</label>
+<label><input type="radio" name="purpose" id="use-redesign" value="redesign" aria-controls="answer-redesign">全自動重構</label>
+<label><input type="radio" name="purpose" id="use-optimize" value="optimize" aria-controls="answer-optimize" checked>保留風格優化</label>
+<label><input type="radio" name="purpose" id="use-spec" value="spec" aria-controls="answer-spec">寫規格</label>
+</div><article class="answer" id="answer-create" data-purpose="create">
+<h3>新建網站</h3><p class="prompt">參考案例做一個機房值班台</p><p><b>可以借用</b>　以主機清單、取樣時間和交班結果找版面與操作，保留無資料及延遲狀態。</p><p><b>本案要查</b>　交班單要在原事件查回。若目標沒有接班人欄位，不能自行加入主管審批。</p></article>
+<article class="answer" id="answer-fix" data-purpose="fix">
+<h3>局部調整</h3><p class="prompt">比照案例調整手機上的交班確認</p><p><b>可以借用</b>　取得比較同意後只借用衝突提示、鍵盤焦點和操作間距。</p><p><b>本案要查</b>　原入口、鍵盤順序、送出次數與窄版折行皆須重播。不能順手重新分頁。</p></article>
+<article class="answer" id="answer-audit" data-purpose="audit">
+<h3>唯讀檢查</h3><p class="prompt">比對案例檢查交班流程，先不要修改</p><p><b>可以借用</b>　列出主機、事件、時間與負責人的核對方法，回報證據與盲區。</p><p><b>本案要查</b>　沒有寫入或修復。缺少交班記錄要明列未知，不能把案例示意當成實測。</p></article>
+<article class="answer" id="answer-redesign" data-purpose="redesign">
+<h3>全自動重構</h3><p class="prompt">使用 DesignWeave 全自動重構網站</p><p><b>可以借用</b>　盤點原站路由、角色與任務，參考主從檢視和跨頁帶值，說明哪些步驟可合併。</p><p><b>本案要查</b>　在隔離預覽對照新舊任務圖。重播補樣、交班與返回。不得遺失原路由、深連結或篩選。</p></article>
+<article class="answer" id="answer-optimize" data-purpose="optimize">
+<h3>保留風格優化</h3><p class="prompt">使用 DesignWeave 全自動優化網站</p><p><b>可以借用</b>　從本站證據找出操作過近或錯誤訊息被遮住的情況，參考局部處理方法。</p><p><b>本案要查</b>　以同資料與焦點比對前後。保留字體、警告色、密度、路由和全部功能。沒有問題就不改。</p></article>
+<article class="answer" id="answer-spec" data-purpose="spec">
+<h3>寫規格</h3><p class="prompt">使用 DesignWeave 寫 spec</p><p><b>可以借用</b>　從 16 種寫法挑選適合的章節、圖表和 API 表達方式。網站僅用於理解情境。</p><p><b>本案要查</b>　從專案查證每個入口、欄位、行為與錯誤。如果沒有版本控制證據，就標待確認，不能套用 SP-07 的 409。</p></article>
+</fieldset><table class=""><caption>選案順序與停止條件。對應現行約束及本輪擴充方案。</caption><thead><tr><th scope="col">順序</th><th scope="col">處理方式</th><th scope="col">缺少證據時</th></tr></thead>
+<tbody>
+<tr><th scope="row">01　授權</th><td data-label="處理方式">沿用<a href="../../../skills/designweave/SKILL.md">現行入口</a>。一般查例須明示或專案已啟用。局部修復、唯讀檢查另需同意比較。明示禁止、專案已有規則或已指定做法時略過。</td><td data-label="缺少證據時">純詢問、引用或規劃都不啟動寫入。優化和全自動重構沿用各自的隔離流程與限制。</td></tr>
+<tr><th scope="row">02　過濾</th><td data-label="處理方式">從目標站整理任務、角色、實體鍵、狀態、裝置、密度與保留、禁用項。先排除寫入權限不足、角色衝突、缺必要欄位或不支援裝置的做法。</td><td data-label="缺少證據時">只提供已知行為。缺角色、鍵不唯一或禁用條件衝突時列出缺口，不刪除限制重查。</td></tr>
+<tr><th scope="row">03　排序</th><td data-label="處理方式">優先比對必要操作與終點，再比較失敗恢復和返回原處，其次才是版面與風格。選一主案及最多兩個互補做法，並列時記錄剩餘差距。</td><td data-label="缺少證據時">不能僅憑名稱或顏色入選。依<a href="../../../skills/designweave/references/cases.md">查詢規則</a>在同一決策累計最多五站、輸入和文字結果共 12 KiB，耗盡即停止引用。</td></tr>
+<tr><th scope="row">04　映射</th><td data-label="處理方式">從目標路由連到元件和唯一鍵。用原查詢結果與 <code>traceSelection</code> 記錄版本、角色、欄位對應、採用、改寫、捨棄及回歸步驟。</td><td data-label="缺少證據時">對應資料只留在私人工作目錄。查詢內容不得含實值、原畫面、識別碼或內部網址。查詢失敗不影響僅依本站事實提出建議。</td></tr>
+<tr><th scope="row">05　複驗</th><td data-label="處理方式">分開記錄查到、採用、實作、驗收及實際套用。成功與失敗各重播一次，確認旁邊同名物件沒變。規格以目標原始碼或核准文件為準。</td><td data-label="缺少證據時">選中時維持 <code>verified:false</code>。查到合適做法不增加權限。自動寫回的放行條件獨立審查。</td></tr>
+</tbody></table><div class="note"><b>選到相似案例，仍有可能不採用</b><p>若目標只讀取主機狀況，可借用 Beacon 的缺樣標記，捨棄交班操作。若目標要主管調度，必須先找到真實指派欄位和權限。兩者都不能從外觀推出。</p></div>
+</section>
+<section id="comparison">
+<h2><span>04</span>改善前後怎麼比</h2>
+<figure><figcaption>同一任務、同一批假資料，只改一個可說明的因素</figcaption><ol class="flow"><li><b>A　問題與依據</b><span>區分實際問題與刻意注入的示範。記下當時畫面、尺寸、焦點、量測方式及受阻動作。</span></li><li><b>B　最小修正</b><span>在隔離副本只修受影響元件。相同資料與操作重測，逐項比較變化和受保護區域。</span></li><li><b>C　錯誤修法</b><span>刻意做出看似正常的結果，例如移除提示後不再溢位，驗收仍須抓到資訊消失。</span></li></ol></figure><table class=""><caption>五個試點各準備四種判讀材料。保留原樣和受阻都要附理由。</caption><thead><tr><th scope="col">情境</th><th scope="col">讀者看到的證據</th><th scope="col">不能接受的結果</th></tr></thead>
+<tbody>
+<tr><th scope="row">可改善</th><td data-label="讀者看到的證據">並列 A、B 的原尺寸截圖與差異摘要，列問題位置、影響、建議、修正範圍、前後觀察及回查步驟。</td><td data-label="不能接受的結果">只呈現一張美化完成圖，或可用性改善卻擅改品牌、資訊密度與功能。</td></tr>
+<tr><th scope="row">錯誤修法</th><td data-label="讀者看到的證據">同一場景換成 C，標示偵測規則，例如按鈕間距增加，卻使原快捷鍵失效。</td><td data-label="不能接受的結果">驗收接受 C，或只靠像素差異判定流程成功。</td></tr>
+<tr><th scope="row">維持原樣</th><td data-label="讀者看到的證據">原本合格，或只是風格不同。列出仍通過的操作、相同輸出及零改動。</td><td data-label="不能接受的結果">為了展示前後變化虛造缺陷。</td></tr>
+<tr><th scope="row">暫停判定</th><td data-label="讀者看到的證據">圖層不透明度、嵌入元件、第三方狀態或測試權限不足。列出還缺的證據及可安全複驗的方法。</td><td data-label="不能接受的結果">當成已通過、無問題或自動套用。</td></tr>
+</tbody></table><h3>以印巷預約為例</h3>
+<p><a href="../../../benchmarks/optimization/press/index.html">原始示範</a>的實測記錄中，修正版將按鈕淨距由 2 調為 12 px，說明文字對比由 2.48 提升至 7.86。<a href="../../../benchmarks/optimization/README.md">該次報告</a>另核對 92 項操作和 20 組保護區。未來案例應保留這樣的量測與前後畫面，並加入移除按鈕以換取空間的錯誤修法，確認驗收會擋下。</p>
+<p>判斷間距是否合適，需要一併檢查命中範圍、鄰近操作、輸入方式和專案規則。只憑單一像素值不足以判斷。前後兩次必須使用相同字型、縮放、裝置和資料版本。動態值固定在同一時間，差異遮罩逐項說明，不能遮住受測欄位。</p>
+<p>沿用<a href="../../../benchmarks/optimization/README.md">既有優化驗收</a>的隔離原則。公開包只收自製合成示範和可重播摘要。原始私有截圖、程式碼、工作階段與使用者內容不進案例庫。<a href="roadmap.html#quality">查看各項阻擋條件</a>。</p>
+</section>
+<section id="navigation">
+<h2><span>05</span>同一張卡怎麼走</h2>
+<table class=""><caption>提案中的入口。現有檔案和舊書籤仍可使用。</caption><thead><tr><th scope="col">位置</th><th scope="col">讀者會怎麼走</th><th scope="col">相容與失效處理</th></tr></thead>
+<tbody>
+<tr><th scope="row">網站卡片</th><td data-label="讀者會怎麼走">由<a href="../../../index.html">總覽</a>選站，在同一卡片下切換任務、規格及改善對照。任務名稱直接開實作位置。</td><td data-label="相容與失效處理">只用同一站號，保留首頁、舊任務和原圖。新任務用核准的代號，禁止把資料寫進網址。</td></tr>
+<tr><th scope="row">任務與規格</th><td data-label="讀者會怎麼走">顯示對應等級、角色和來源版本。以需求、流程、介面、API 和驗收編號精準定位，規格端也能返回正確任務。</td><td data-label="相容與失效處理">圖鑑的檢視、系列、搜尋及站號維持在本機，網址只保留公開選項。返回恢復捲動與鍵盤焦點。直接開啟沒有來處時退回公開索引。</td></tr>
+<tr><th scope="row">歷程與重設</th><td data-label="讀者會怎麼走">保留每站的記憶體、工作階段或暫存規則。重新進入同站先檢查結果是否仍存在，否則說明如何重建。</td><td data-label="相容與失效處理">分享連結不重播提交。重設只動本案例，登入失效後清除個人資料。兩分頁、重新整理、上一頁都列入測試。</td></tr>
+<tr><th scope="row">離線交付</th><td data-label="讀者會怎麼走">完整案例包提供網頁、圖片、任務與回查。純規格包保留規格內部鏈結及文字參照。安裝版 Skill 只附必要索引和方法。</td><td data-label="相容與失效處理">解壓到含空格及中文的路徑，斷網直接打開。缺少網站時不建立死鏈。新舊包都驗證，禁止依賴作者電腦的絕對路徑。</td></tr>
+</tbody></table><div class="readers"><a href="index.html#trace"><strong>操作範例</strong>切換六項驗收條件。</a><a href="cases.html#specs"><strong>逐份規格</strong>對照 16 個主流程和擴充方向。</a><a href="roadmap.html#quality"><strong>交付前</strong>查看哪些條件會阻擋上架。</a></div>
+</section>
+
+<footer><a href="#top">↑ 回頁首</a><a href="cases.html">逐案清單 →</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,184 @@
+/* Offline reading aids. The controls select illustrations only. */
+.skip:not(:focus) {clip-path:inset(50%);pointer-events:none}
+.status b,.pending {color:#793e09;background:#fff0d7}
+.status details[open] {flex:1 0 100%}
+.status summary {color:var(--blue);cursor:pointer;width:fit-content;padding:6px 0}
+.status details div {display:flex;gap:8px 20px;flex-wrap:wrap;padding:12px 16px;background:white;border:1px solid var(--line);border-radius:8px}
+.status details a {padding-block:4px}
+:target:is(tr,article) {outline:3px solid var(--blue);outline-offset:-3px;background:#eef5ff}
+small {display:block;color:var(--muted);font-size:.9em;line-height:1.6;margin-top:4px;font-weight:400}
+fieldset {min-width:0;min-inline-size:0;margin-inline:0;padding:0;border:0}
+legend {font-size:18px;font-weight:700;padding:0 0 8px}
+input {accent-color:#2452b8;width:18px;height:18px;margin:0;flex:none;cursor:pointer}
+label {display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}
+label:has(:focus-visible) {outline:3px solid #ad4300;outline-offset:-3px}
+label:has(:focus-visible) input {outline:none}
+.matrix-top,.readhead,.effect>div,.back {display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;align-items:center}
+.matrix-top {background:var(--ink);color:white;border-radius:11px 11px 0 0;padding:4px 18px;font-size:15px}
+.matrix-top label {color:var(--mint);font-weight:600;padding-inline:6px}
+.matrix-top label:has(:focus-visible) {outline-color:var(--mint)}
+.matrix-grid {display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);border:1px solid var(--line);border-top:none;border-radius:0 0 12px 12px;background:white}
+.matrix-grid>*,.pilots>*,.pilot>*,.answer {min-width:0}
+.picklist {border-right:1px solid var(--line)}
+.picklist label,.pickheader {display:grid;gap:4px 9px;grid-template-columns:18px 52px minmax(70px,1.35fr) minmax(48px,1fr) 42px;align-items:center;padding:10px 14px;font-size:15px;line-height:1.5}
+.pickheader {color:var(--muted);font-size:13px;background:var(--paper);font-weight:700}
+.pickheader span:first-child {grid-column:2}
+.pickheader span:last-child {text-align:center}
+.picklist label {border-bottom:1px solid var(--line);min-height:55px}
+.picklist label:hover,.choices label:hover {background:#edf4ff}
+.picklist label:has(:checked) {box-shadow:inset 4px 0 var(--blue);background:#e7efff;color:#163d99}
+.code,.require,.readhead,.phase h3 span,.phase-links a,.numbers strong {font:600 14px/1.6 var(--mono);font-variant-numeric:tabular-nums}
+.code {color:var(--blue)}
+.require {color:var(--muted);font-size:13px}
+.require span {white-space:nowrap}
+.pending {font-size:13px;border-radius:4px;padding:2px 0;text-align:center}
+.hint {padding:12px 16px;color:var(--muted);font-size:14px}
+.readout {padding:18px 22px}
+.readout+.readout,.answer+.answer {border-top:1px solid var(--line)}
+.readhead {color:var(--blue)}
+.readhead span+span {font:600 13px/1.6 "Segoe UI","Microsoft JhengHei",sans-serif;color:var(--muted)}
+.readout h3 {font-size:21px;margin:6px 0}
+.gwt,.phase dl {margin:0}
+.gwt>div,.phase dl>div {display:grid;grid-template-columns:3em minmax(0,1fr);gap:6px;padding:6px 0;font-size:15px;line-height:1.65}
+dt {font-weight:700;color:var(--muted)}
+dd {margin:0}
+.service {display:flex;align-items:baseline;gap:10px;line-height:1.55;background:#edf3fc;color:#20409a;padding:7px 11px;border-radius:6px;margin:8px 0 12px;font-size:14px}
+.service code,.commit code {background:transparent;padding:0}
+.effect {border-inline-start:4px solid #087557;padding:9px 12px;background:#e4f6f0;color:#0b503f;font-size:14px}
+.effect.faulty,.stop {border-color:#ad3d21;background:#fff1e9;color:#88290f}
+.effect p {color:inherit;margin-top:4px;line-height:1.65}
+.effect strong {font-size:16px}
+.source-links,.relay,.trace-line,.jumps,.phase-links,.choices,.toggles {display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.source-links {margin-top:8px;font-size:14px}
+.source-links a,.relay a,.back a {display:flex;align-items:center;min-height:40px}
+.relay,.back {font-size:15px;gap:6px 20px}
+.relay span {font-weight:700}
+.numbers {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.numbers>div {background:white;border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.numbers strong {display:block;color:var(--blue);font-size:29px}
+.numbers span {font-weight:700}
+.pilots {display:grid;gap:16px}
+.pilot {background:white;border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:22px;padding:20px;align-items:center}
+.poster>a {display:block}
+.poster img {display:block;max-width:100%;height:auto;aspect-ratio:auto;border:1px solid var(--line);border-radius:6px}
+.poster p {font-size:14px;margin-top:8px}
+.eyeline {color:var(--blue);font-size:14px}
+.pilot h3 {margin:3px 0 8px;font-size:19px}
+.pilot p+p,.phase+.phase {margin-top:8px}
+.pilot p {font-size:15px}
+.trace-line a,.jumps a,.phase-links a,.toggles label,.choices label {display:flex;align-items:center;min-height:44px;padding:7px 12px;background:white;border:1px solid var(--line);border-radius:6px}
+.trace-line a {font-weight:600;font-size:15px}
+.choices,.phase-links {gap:8px}
+.choices label,.toggles label {font-size:15px}
+.choices label:has(:checked),.toggles label:has(:checked) {background:#e6eeff;color:#153879;border-color:var(--blue);font-weight:bold}
+.answer,.decision {padding:20px 22px;border:1px solid var(--line);border-radius:10px;background:white;margin-top:12px}
+.answer p+p {margin-top:9px}
+.prompt {font-weight:600;color:var(--blue)}
+.phase {background:white;padding:18px 22px;border:1px solid var(--line);border-radius:10px}
+.phase h3 span {background:var(--ink);color:var(--mint);padding:4px 10px;border-radius:5px;margin-right:5px}
+.phase dl>div {grid-template-columns:6em minmax(0,1fr);font-size:16px}
+.commit {border-top:1px solid var(--line);margin-top:8px;padding-top:9px;font-size:14px}
+.commit b {margin-right:8px}
+.decision {margin-top:24px}
+.decision legend {padding:0 8px}
+.toggles {margin-top:12px}
+.verdict p {padding:8px 14px;margin-top:8px;border-radius:6px}
+.verdict .ready {display:none;background:#def5ec;color:#095441}
+.case-grid,.batch-grid {table-layout:fixed}
+.case-grid th,.case-grid td,.batch-grid th,.batch-grid td {line-height:1.65;padding:12px}
+.case-grid .site-name,.case-grid .task-name {display:block}
+.case-grid th small {font-family:var(--mono)}
+.case-grid :is(td,th):first-child {width:20%}
+.case-grid :is(td,th):nth-child(2) {width:17%}
+.case-grid :is(td,th):last-child {width:29%}
+.batch-grid :is(td,th):first-child {width:23%}
+.batch-grid :is(td,th):nth-child(2),.batch-grid :is(td,th):nth-child(3),.batch-grid :is(td,th):nth-child(4) {width:12%;text-align:right;font-variant-numeric:tabular-nums}
+.batch-grid tbody tr:last-child {background:#e4f6f0;font-weight:bold}
+@supports selector(:has(*)) {
+  .matrix:has(#pick-AC-01:checked) .readout:not([data-example="AC-01"]),
+  .matrix:has(#pick-AC-04:checked) .readout:not([data-example="AC-04"]),
+  .matrix:has(#pick-AC-06:checked) .readout:not([data-example="AC-06"]),
+  .matrix:has(#pick-AC-09:checked) .readout:not([data-example="AC-09"]),
+  .matrix:has(#pick-AC-08:checked) .readout:not([data-example="AC-08"]),
+  .matrix:has(#pick-AC-12:checked) .readout:not([data-example="AC-12"]),
+  .modes:has(#use-create:checked) .answer:not([data-purpose="create"]),
+  .modes:has(#use-fix:checked) .answer:not([data-purpose="fix"]),
+  .modes:has(#use-audit:checked) .answer:not([data-purpose="audit"]),
+  .modes:has(#use-redesign:checked) .answer:not([data-purpose="redesign"]),
+  .modes:has(#use-optimize:checked) .answer:not([data-purpose="optimize"]),
+  .modes:has(#use-spec:checked) .answer:not([data-purpose="spec"]),
+  .matrix:has(#counter:checked) .correct,
+  .matrix:not(:has(#counter:checked)) .faulty,
+  .decision:has(#tested:checked) .for-tested,
+  .decision:has(#guarded:checked) .for-guarded,
+  .decision:has(#trap:checked) .for-trap {display:none}
+  .decision:not(:has(input:not(:checked))) .ready {display:block}
+}
+@media screen and (max-width:1150px) {
+  .picklist label,.pickheader {padding-inline:10px;gap:4px 6px;grid-template-columns:18px 46px minmax(60px,1fr) 52px 34px}
+  .case-grid th,.case-grid td,.batch-grid th,.batch-grid td {padding:10px 8px}
+  .readout {padding:16px}
+}
+@media screen and (max-width:840px),screen and (min-width:1001px) and (max-width:1099px) {
+  .picklist label,.pickheader {grid-template-columns:18px 46px minmax(60px,1fr) 36px}
+  .picklist .require,.pickheader span:nth-child(3) {display:none}
+}
+@media screen and (max-width:720px) {
+  .matrix-grid,.pilot,.numbers {grid-template-columns:1fr}
+  .matrix-top {padding:6px 14px;font-size:14px}
+  .picklist {border-right:none;border-bottom:1px solid var(--line)}
+  .picklist .require,.pickheader span:nth-child(3) {display:block}
+  .picklist label,.pickheader {grid-template-columns:18px 46px minmax(65px,1fr) minmax(46px,.65fr) 38px;min-height:44px;padding:8px 10px}
+  .pickheader {min-height:34px}
+  .hint {font-size:13px;padding:9px 12px}
+  .pilot,.answer,.decision,.phase,.readout {padding:15px}
+  .numbers>div {padding:10px 15px}
+  .numbers strong {display:inline-block;font-size:23px;margin-right:10px}
+  .numbers small {margin:0}
+  .phase dl>div {grid-template-columns:1fr;gap:2px;font-size:15px}
+  .phase .commit b {display:block}
+  .case-grid :is(td,th):nth-child(n),.batch-grid :is(td,th):nth-child(n) {width:100%;text-align:left;padding:9px 14px}
+  .case-grid td+td,.batch-grid td+td {padding-top:0}
+  .case-grid a {display:inline-flex;align-items:center;min-height:44px;padding-block:4px}
+  .case-grid .site-name,.case-grid .task-name {display:flex}
+  .case-grid small {display:inline-block;margin:0 10px 0 0}
+  .case-grid th {line-height:1.4}
+  .case-grid td:first-of-type small {display:block}
+  .case-grid th small a {padding-inline:4px}
+  .case-grid td:last-child small {display:block}
+  .case-grid td:last-child {background:#f5f9ff}
+  .source-links a,.relay a,.back a {min-height:44px}
+  .source-links,.relay,.phase-links {gap:2px 14px}
+  .phase-links {gap:7px}
+  .choices,.toggles {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .toggles {grid-template-columns:1fr}
+  .choices label {padding:6px 8px;gap:6px}
+}
+@media screen and (max-width:379px) {
+  .picklist label,.pickheader {font-size:14px;padding-inline:7px;grid-template-columns:17px 45px minmax(60px,1fr) 43px 34px;gap:4px}
+  .picklist .require,.code {font-size:12px}
+  .choices {grid-template-columns:1fr}
+  .readout,.phase,.decision {padding:12px}
+}
+@media print {
+  .status details,.jumps,.phase-links,.back,.hint,.choices,.skip,.mobile-toc,.readers {display:none}
+  .pilot,.phase,.readout,.answer,.decision,.matrix,.numbers {break-inside:avoid}
+  .pilot,.phase,.readout,.answer,.decision {padding:10px}
+  .matrix-top,.readhead,.matrix-grid,.phase h3 span,.numbers strong,.matrix-top label,.service,.effect,.code,.pending,.stop,.ready,.prompt,.pickheader {color:var(--ink);background:white}
+  .matrix-top {border:1px solid var(--line);font-size:10pt}
+  .picklist label,.pickheader {gap:4px;grid-template-columns:16px 45px minmax(60px,1fr) 49px 30px;padding:6px;min-height:30px}
+  .gwt>div,.phase dl>div,.picklist label,.pilot p,.case-grid th,.case-grid td,.batch-grid th,.batch-grid td,.commit,.effect,.answer p,.decision label,.service {font-size:10pt;padding:5px;line-height:1.5}
+  .require,.code,.pending,.readhead,.source-links {font-size:9pt}
+  .picklist label:has(:checked) {font-weight:bold;box-shadow:none;border:1px solid}
+  .toggles label {min-height:0}
+  .answer h3,.readout h3,.pilot h3 {font-size:12pt}
+  .source-links a,.relay a,.matrix-top label {min-height:0}
+  .case-grid small,.batch-grid small {font-size:9pt}
+  .phase h3 span {border:1px solid;padding:1px 4px}
+  .phase h3 {margin:4px 0 6px}
+  .pilots {display:block}
+  .pilot+.pilot {margin-top:10px}
+  .case-grid {border-radius:0}
+  .choices label,.toggles label {color:var(--ink)}
+  .phase+.phase {margin-top:10px}
+}

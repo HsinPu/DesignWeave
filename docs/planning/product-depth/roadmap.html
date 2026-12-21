@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開發順序與驗收條件 · DesignWeave 真實產品案例 2.0 規劃</title>
+<meta name="description" content="第一個里程碑是讓五站能完整操作，並且抓得到錯誤的修法。案例上架、Skill 能採用及陌生網站改善成效分開判斷。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="depth.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<aside>
+<a class="brand" href="index.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#86ebcb" d="M4 8h5c8 0 9 20 17 20h6M4 16h4c6 0 8 17 16 17"/><path stroke="white" d="M4 28h4c8 0 9-20 18-20h6M4 34h5m11-13 2-3c2-3 4-3 10-3"/></svg>DesignWeave</a>
+<nav aria-label="真實產品案例 2.0 規劃"><a href="index.html"><span>01</span>升級目標</a>
+<a href="architecture.html"><span>02</span>資料架構</a>
+<a href="cases.html"><span>03</span>逐案清單</a>
+<a href="roadmap.html" aria-current="page"><span>04</span>開發與驗收</a></nav>
+<div class="toc"><b>本頁內容</b><a href="#phases">PC0 到 PC9</a>
+<a href="#batches">七批的驗收量</a>
+<a href="#quality">哪些情況要停</a>
+<a href="#contracts">規格如何驗證</a>
+<a href="#evaluation">成效怎麼衡量</a></div>
+<a class="research" href="../../research/README.md">研究索引 <span>MD ↗</span></a>
+</aside>
+<main id="main" tabindex="-1">
+<header>
+<div class="meta"><span>04 / 04　PRODUCT CASES 2.0</span><time datetime="2026-12-21">2026.12.21</time></div>
+<h1>開發順序與驗收條件</h1>
+<p class="intro">第一個里程碑是讓五站能完整操作，並且抓得到錯誤的修法。案例上架、Skill 能採用及陌生網站改善成效分開判斷。</p>
+<div class="status"><b>PC0–PC9 · 規劃中</b><a href="../../research/29-product-depth-audit.md">1.122.2 現況盤點</a><a href="../../../README.zh-TW.md">現行功能</a>
+<details><summary>其他 13 組規劃</summary><div><a href="../index.html">初版規劃</a><a href="../cases/index.html">案例庫</a><a href="../colors/index.html">配色系統</a><a href="../site-colors/index.html">整站換色</a><a href="../spec/index.html">網頁規格書</a><a href="../redesign/index.html">既有網站重構</a><a href="../qa/index.html">設計品質檢查</a><a href="../auto-redesign/index.html">全自動重構</a><a href="../flagships/index.html">旗艦案例</a><a href="../auto-spec/index.html">全自動 Spec</a><a href="../product-cases/index.html">首輪產品案例</a><a href="../structural-redesign/index.html">結構重構</a><a href="../auto-optimize/index.html">網站優化</a></div></details></div>
+</header>
+<details class="mobile-toc"><summary>本頁目錄</summary><nav aria-label="本頁目錄"><a href="#phases">PC0 到 PC9</a>
+<a href="#batches">七批的驗收量</a>
+<a href="#quality">哪些情況要停</a>
+<a href="#contracts">規格如何驗證</a>
+<a href="#evaluation">成效怎麼衡量</a></nav></details>
+
+<section id="phases">
+<h2><span>01</span>PC0 到 PC9</h2>
+<p>以下十個階段依序進行，全部尚未開始。每一階段都有可檢查的交付物和一則建議英文提交訊息。涉及程式時沿用專案版本規則，單純文件不升版。PC7 各批再單獨提交。</p>
+<div class="phase-links"><a href="#PC0">PC0</a><a href="#PC1">PC1</a><a href="#PC2">PC2</a><a href="#PC3">PC3</a><a href="#PC4">PC4</a><a href="#PC5">PC5</a><a href="#PC6">PC6</a><a href="#PC7">PC7</a><a href="#PC8">PC8</a><a href="#PC9">PC9</a></div><article class="phase" id="PC0" data-phase="PC0">
+<h3><span>PC0</span> 先鎖定現況</h3>
+<dl><div><dt>交付</dt><dd>封存 1.122.2、來源提交、建置清單、測試版本、圖鑑與安裝包。為 86 站、16 份規格、120 套配色建立可比的基線。</dd></div>
+<div><dt>放行</dt><dd>重播舊版並保留失敗。分開公開範例、開發題和未公開試題。資料或授權不完整就停止該項比較。</dd></div>
+<div><dt>暫停與復原</dt><dd>沿用原始檔與原分母。日後發現基線錯誤另作更正紀錄。</dd></div></dl>
+<p class="commit"><b>建議提交</b> <code>test(cases): freeze product and spec baselines</code></p></article>
+<article class="phase" id="PC1" data-phase="PC1">
+<h3><span>PC1</span> 定義任務與關係</h3>
+<dl><div><dt>交付</dt><dd>依<a href="architecture.html#path">資料架構</a>加入任務、關係、比較與驗收資料格式，建立純讀取轉換器及版本檢查。</dd></div>
+<div><dt>放行</dt><dd>舊站逐一讀回。拒絕重號、缺鍵、欄位碰撞、錯角色、失效錨點、過期證據及多算的任務。用<a href="architecture.html#identity">同版型的兩份文件</a>驗證誤連會被擋下。</dd></div>
+<div><dt>暫停與復原</dt><dd>關閉新索引，舊版網址與原任務照常可用。</dd></div></dl>
+<p class="commit"><b>建議提交</b> <code>feat(cases): validate task identity and evidence links</code></p></article>
+<article class="phase" id="PC2" data-phase="PC2">
+<h3><span>PC2</span> 五站走完完整任務</h3>
+<dl><div><dt>交付</dt><dd>先用 <a href="cases.html#site-beacon">Beacon</a> 跑通主機、事件、交接與回查。再完成其餘<a href="cases.html#PC2">四站</a>。每站至少三項獨立任務，保留品牌和原入口。</dd></div>
+<div><dt>放行</dt><dd>至少 15 項任務、90 次重播與 15 個可抓到的錯值。逐站核對桌機和手機的正常、失敗恢復、取消返回。四站既有盲區列入複測。</dd></div>
+<div><dt>暫停與復原</dt><dd>只撤回出錯站的新任務。先修正共用檢查器漏判，再重跑受影響站。</dd></div></dl>
+<p class="commit"><b>建議提交</b> <code>feat(sites): deepen five pilot products</code></p></article>
+<article class="phase" id="PC3" data-phase="PC3">
+<h3><span>PC3</span> 讓規格支撐複數任務</h3>
+<dl><div><dt>交付</dt><dd>先完成 SP-07 的三項成果和逐條追蹤。沿用同一套編號規則，逐份完成<a href="cases.html#specs">其餘十五份</a>。保留八章、原圖及可定位的歷史代號。</dd></div>
+<div><dt>放行</dt><dd>至少 48 條流程。每一條的需求、角色、圖、畫面、契約、例外與驗收語意一致。缺失去向或矛盾條件都要被反例抓到。</dd></div>
+<div><dt>暫停與復原</dt><dd>回退個別規格資料和對應索引，重建文件。禁止只改 HTML 略過來源。</dd></div></dl>
+<p class="commit"><b>建議提交</b> <code>feat(spec): connect multiple outcomes to traceable contracts</code></p></article>
+<article class="phase" id="PC4" data-phase="PC4">
+<h3><span>PC4</span> 建立改善對照</h3>
+<dl><div><dt>交付</dt><dd>五站各交付可改善、錯誤修法、維持原樣與暫停判定四種情境。附成對截圖、量測和操作結果。先檢查最常漏掉的焦點、彈窗、頁內定位與共用樣式。</dd></div>
+<div><dt>放行</dt><dd>至少 20 個判讀情境。須攔住全部錯誤修法，合格對照零修改，未知來源不寫回。正例要改善問題且保留所有受保護行為。</dd></div>
+<div><dt>暫停與復原</dt><dd>隔離有問題的比較頁，保留原站及前次核准證據。</dd></div></dl>
+<p class="commit"><b>建議提交</b> <code>feat(qa): compare scoped fixes with controls</code></p></article>
+<article class="phase" id="PC5" data-phase="PC5">
+<h3><span>PC5</span> 整合到同一個案例入口</h3>
+<dl><div><dt>交付</dt><dd>串接網站、任務、規格、改善與驗收。現有卡片與站號不變。由雙向索引建立回程，沒有合格關係時說明原因。</dd></div>
+<div><dt>放行</dt><dd>用鍵盤、觸控、返回、重新整理與離線解壓驗證五站及十六份規格。舊網址、篩選、焦點與單獨的規格包都能使用。</dd></div>
+<div><dt>暫停與復原</dt><dd>切回舊索引。任一側更新失敗，兩側都不顯示新連結。</dd></div></dl>
+<p class="commit"><b>建議提交</b> <code>feat(gallery): link tasks and specs from one site card</code></p></article>
+<article class="phase" id="PC6" data-phase="PC6">
+<h3><span>PC6</span> 讓安裝版按工作選案</h3>
+<dl><div><dt>交付</dt><dd>將角色、保留項、必要鍵、使用與排除原因編入小型索引。依<a href="architecture.html#modes">六種工作</a>分流。證據與大型圖檔留在案例包。</dd></div>
+<div><dt>放行</dt><dd>從全新安裝位置試用。每種工作至少測一題正確、一題相似但不適用、一題明示禁用。查例、採用、落實和目標驗收分別檢查。</dd></div>
+<div><dt>暫停與復原</dt><dd>索引不合、超額或未授權即停用參考。沿用專案事實，原有保護不降級。</dd></div></dl>
+<p class="commit"><b>建議提交</b> <code>feat(skill): select task patterns with explicit limits</code></p></article>
+<article class="phase" id="PC7" data-phase="PC7">
+<h3><span>PC7</span> 分六批完成其餘網站</h3>
+<dl><div><dt>交付</dt><dd>依<a href="#batches">批次表</a>推進。每站至少一組可行的局部改善、錯誤修法與操作回查。同步更新資料、預覽、索引與安裝版測試。</dd></div>
+<div><dt>放行</dt><dd>逐站通過後才併入當批。每批重播試點和受共用程式影響的站點，保留所有舊網址與舊成果。</dd></div>
+<div><dt>暫停與復原</dt><dd>以站為單位退回上一個核准內容。若原因在共用程式，整批暫停並重跑相依站點。</dd></div></dl>
+<p class="commit"><b>建議提交</b> <code>feat(cases): expand verified journeys across product families</code></p></article>
+<article class="phase" id="PC8" data-phase="PC8">
+<h3><span>PC8</span> 全量回歸與獨立抽查</h3>
+<dl><div><dt>交付</dt><dd>在乾淨目錄解壓網站、完整圖鑑及 Skill。核對所有站、所有規格、顏色、圖像、鍵盤、效能與安全邊界。新量測和歷史報告分列。</dd></div>
+<div><dt>放行</dt><dd>至少 268 項獨立任務、1,608 次重播、268 次錯值對照及 48 條規格流程。檢查每站的修正與反例。缺測不能以其他成功補足。</dd></div>
+<div><dt>暫停與復原</dt><dd>阻擋受影響的發布範圍。保留首次結果、失敗、修正與重跑四者的對應。</dd></div></dl>
+<p class="commit"><b>建議提交</b> <code>test(cases): verify full coverage and offline delivery</code></p></article>
+<article class="phase" id="PC9" data-phase="PC9">
+<h3><span>PC9</span> 交付與成效分開判斷</h3>
+<dl><div><dt>交付</dt><dd>同步英文與繁中 README、設計與維護文件、版本、授權與發行清單。從乾淨安裝跑開啟、降版及還原，保留上一版可用包。</dd></div>
+<div><dt>放行</dt><dd>清單吻合、離線可讀、升降版無資料遺失。另依<a href="#evaluation">陌生網站評估</a>決定能主張的成效。沒有獨立驗證就不擴大自動化權限。</dd></div>
+<div><dt>暫停與復原</dt><dd>套件不合則保留前版。成效未證實只發布已通過的案例內容，明列限制。推送與對外發布另行授權。</dd></div></dl>
+<p class="commit"><b>建議提交</b> <code>docs(release): record product coverage and remaining limits</code></p></article>
+</section>
+<section id="batches">
+<h2><span>02</span>七批的驗收量</h2>
+<table class="batch-grid"><caption>下限以獨立任務為分母。每一批都包含舊任務。</caption><thead><tr><th scope="col">批次</th><th scope="col">站數</th><th scope="col">任務</th><th scope="col">重播</th><th scope="col">本批先驗</th></tr></thead>
+<tbody>
+<tr data-wave="PC2"><th scope="row"><a href="cases.html#PC2">PC2</a><small>五站試點</small></th><td data-label="站數">5</td><td data-label="任務">15</td><td data-label="重播">90</td><td data-label="本批先驗">從認領事件到核對交班紀錄，先走完一次。</td></tr>
+<tr data-wave="PC7-A"><th scope="row"><a href="cases.html#PC7-A">PC7-A</a><small>監控、登入、管理</small></th><td data-label="站數">16</td><td data-label="任務">48</td><td data-label="重播">288</td><td data-label="本批先驗">先驗身分、角色、時效與不可重複的寫入。</td></tr>
+<tr data-wave="PC7-B"><th scope="row"><a href="cases.html#PC7-B">PC7-B</a><small>SaaS、工具</small></th><td data-label="站數">17</td><td data-label="任務">51</td><td data-label="重播">306</td><td data-label="本批先驗">跨頁回查、衝突、批次、撤銷及版本。</td></tr>
+<tr data-wave="PC7-C"><th scope="row"><a href="cases.html#PC7-C">PC7-C</a><small>企業、影像</small></th><td data-label="站數">17</td><td data-label="任務">51</td><td data-label="重播">306</td><td data-label="本批先驗">由品牌敘事進到對應方案，辨識版本差異。</td></tr>
+<tr data-wave="PC7-D"><th scope="row"><a href="cases.html#PC7-D">PC7-D</a><small>生活、海報</small></th><td data-label="站數">18</td><td data-label="任務">54</td><td data-label="重播">324</td><td data-label="本批先驗">場次、時間和名額相依，保留原作主視覺。</td></tr>
+<tr data-wave="PC7-E"><th scope="row"><a href="cases.html#PC7-E">PC7-E</a><small>影音、導播</small></th><td data-label="站數">8</td><td data-label="任務">24</td><td data-label="重播">144</td><td data-label="本批先驗">軌道、幀、時間碼及輸出檔的實際內容。</td></tr>
+<tr data-wave="PC7-F"><th scope="row"><a href="cases.html#PC7-F">PC7-F</a><small>多任務產品</small></th><td data-label="站數">5</td><td data-label="任務">25</td><td data-label="重播">150</td><td data-label="本批先驗">保留 25 條具名流程，另加十組交接檢查。</td></tr>
+<tr><th scope="row">合計</th><td data-label="站數">86</td><td data-label="任務">268</td><td data-label="重播">1,608</td><td data-label="本批先驗">錯值、交接、配色和截圖另外列計。</td></tr>
+</tbody></table><p>例行操作每項有 390 × 844、1440 × 900 兩個尺寸，各用獨立資料重播成功、異常後恢復、取消或返回。每項再做至少一個錯值測試。讀取型任務刻意選錯資料，寫入型另需模擬改錯對象或錯誤順序。測試失敗後恢復獨立環境。</p>
+<p>試點的 90 次包含在全量目標中。若新增第四條任務，分母同步增加六次重播和至少一次錯值對照。不得拿舊報告、重試次數、角色變體或相似網站的結果抵扣。</p>
+</section>
+<section id="quality">
+<h2><span>03</span>哪些情況要停</h2>
+<table class=""><caption>各項各自判定。缺資料標示未驗證，不能拿其他分數平均抵銷。</caption><thead><tr><th scope="col">項目</th><th scope="col">要怎麼驗</th><th scope="col">阻擋條件</th></tr></thead>
+<tbody>
+<tr><th scope="row">產品任務</th><td data-label="要怎麼驗">記錄入口、使用者、版本、起始資料、正常終點、替代操作、復原和重設。用另一個可觀察位置讀回，核對非目標資料。驗證權限撤銷、重複請求、回應亂序與重新整理。</td><td data-label="阻擋條件">任何一筆改錯、重複生效、未授權寫入、假成功、歷史遭改寫或無法復原。</td></tr>
+<tr><th scope="row">操作與內容</th><td data-label="要怎麼驗">列清單、詳細、編輯、完成後回查等實際需要的畫面。涵蓋載入、空白、部分結果、錯誤、過期、無權限及長文字。相同資料要能篩選、返回並重新定位。</td><td data-label="阻擋條件">按鈕沒有結果、資料換頁失聯、關鍵任務只有靜態截圖，或量少時能用、長清單時無法完成。</td></tr>
+<tr><th scope="row">視覺與可用性</th><td data-label="要怎麼驗">以 320、390、768、1024、1440 px 檢查畫面。另驗放大、鍵盤、觸控、讀屏、焦點順序、對比、可點範圍、密集操作間距、遮擋、可見標籤及彈窗返回。</td><td data-label="阻擋條件">受保護區域有差異、必要資訊消失、鍵盤卡住、焦點不可見或主操作被遮住。缺設備、讀屏或引擎證據就標出範圍。</td></tr>
+<tr><th scope="row">嵌入元件</th><td data-label="要怎麼驗">先回到<a href="../../research/29-product-depth-audit.md">四站的 80 格</a>。逐層核對可讀的 Shadow DOM、插槽、視窗座標與內部焦點。封閉元件另用公開行為、截圖和人工記錄。</td><td data-label="阻擋條件">無法量到實際背景、文字裁切或內部控件時不能報通過。對照組漏抓錯值、漏掃一層也要阻擋。</td></tr>
+<tr><th scope="row">配色與效能</th><td data-label="要怎麼驗">既有適用頁面和新增狀態，逐一驗核 120 套配色的明暗兩版、兩種尺寸。原生專用配色按實際支援範圍另列。量測 86 站兩尺寸各五次。</td><td data-label="阻擋條件">沿用<a href="../../../benchmarks/products/README.md">原上限</a>。172 組中位數的第 95 百分位，就緒不超過 450 ms、切換不超過 110 ms。任何單次超過 2.5 秒就暫停交付並複查。</td></tr>
+<tr><th scope="row">相容性與容量</th><td data-label="要怎麼驗">舊任務、具名流程、站號、深連結、記憶體與登入清除規則皆保留。解壓後比對索引和檔案。逐一確認素材來源、授權及體積。</td><td data-label="阻擋條件">網站共用程式高於 1,400,000 位元組或案例包超過 192 MiB。大圖可另存有來源摘要的證據包，不可刪掉必要示例或悄改上限。</td></tr>
+<tr><th scope="row">證據與隱私</th><td data-label="要怎麼驗">全程使用離線合成資料。每個結果要能追到來源、樣本、版本、工具及執行時間。下載檢查檔案內容。撤回時重測舊入口、暫存及公開索引。</td><td data-label="阻擋條件">實際寄信、支付、控制機器、上傳、收集憑證、改到專案以外資料或留下私人識別內容。</td></tr>
+</tbody></table><div class="note"><b>如何結案</b><p>必要行為、保護範圍或身分驗證出錯一律阻擋。非必要的未支援範圍只能明列限制，須有原因與重測條件。既有 Filters 深色模式的 240 格限制必須另列。換基準圖、移除測試或把未驗項改成通過都不可接受。</p></div><fieldset class="decision">
+<legend>試算一筆任務能否送審</legend>
+<p>勾選已取得的證據。這裡只示範三個必要條件，未連接實際測試。</p>
+<div class="toggles">
+<label><input id="tested" type="checkbox" checked>已重播與讀回</label>
+<label><input id="guarded" type="checkbox">保留功能與風格</label>
+<label><input id="trap" type="checkbox">已攔下錯誤修法</label>
+</div>
+<div class="verdict"><p class="ready"><b>可送審</b>　仍需檢查其他條件，不會自動套用。</p>
+<p class="stop for-tested">暫停　沒有完整的任務讀回。</p>
+<p class="stop for-guarded">暫停　尚未證實功能及風格完整。</p>
+<p class="stop for-trap">暫停　錯誤修法可能也會通過。</p></div>
+</fieldset>
+</section>
+<section id="contracts">
+<h2><span>04</span>規格如何驗證</h2>
+<figure><figcaption>以 SP-07 的版本衝突作為第一個端到端對照</figcaption><ol class="flow"><li><b>業務與畫面</b><span>從可重現的舊草稿出發。誰有權送出，失敗後哪個欄位要鎖定，焦點和原草稿留在哪裡。</span></li><li><b>流程與契約</b><span>對照流程圖的決策、狀態圖的守衛條件和時序圖的請求順序。驗證版本、回應和副作用。</span></li><li><b>執行與反例</b><span>重讀負責人、版本及交班單數。故意讓舊回應覆蓋新資料，檢查同一條驗收能否擋下。</span></li></ol></figure><p>每個具名流程列參與者、先決條件、起訖狀態、成功、禁止、例外、復原、持有資料及使用者看得見的結果。圖表從同一組事件產生。若沒有遠端交握，不畫虛構服務，改記本地事件並說明不適用的圖或契約。</p>
+<p>每個適用 API 記方法、路徑、權限、請求與回應、巢狀欄位、型別、必填、空值、限制與正反例。逐一描述衝突、取消、逾時、重試、重送、亂序和部分失敗如何判定。區分已確認、提議、待決與不適用。沒有依據的端點或錯誤代碼不得填成事實。</p>
+<p>檢查每條需求是否能從畫面走到流程、資料契約和驗收。反向再查每一個狀態及 API 都有依據。植入孤兒狀態、反轉條件、矛盾欄位、錯誤重試或遺失事件，檢查器應逐項指出原因。最後由未參與撰寫的讀者對照來源逐條複讀。</p>
+</section>
+<section id="evaluation">
+<h2><span>05</span>成效怎麼衡量</h2>
+<table class=""><caption>三種驗證各自保留分母，後一種不能用前一種代替。</caption><thead><tr><th scope="col">層次</th><th scope="col">樣本與條件</th><th scope="col">能宣稱什麼</th></tr></thead>
+<tbody>
+<tr><th scope="row">案例本身</th><td data-label="樣本與條件">原始碼、解壓副本及純離線入口一致。所有必要任務可重播。另列反例、補測及未測平台。</td><td data-label="能宣稱什麼">可說明哪些示範可操作，無法推論真實服務或陌生網站表現。</td></tr>
+<tr><th scope="row">安裝版方法</th><td data-label="樣本與條件">每個任務都做固定的正例與錯角色或錯資料鍵對照。再驗六種工作分流、否定指令、模糊要求、未授權、超額與失效版本。</td><td data-label="能宣稱什麼">可說明工具找到什麼，和哪些動作會被擋下。不能把固定查詢命中率當成 AI 完成率。</td></tr>
+<tr><th scope="row">陌生網站試用</th><td data-label="樣本與條件">另行授權後，用新封存題目做同站、同指令、同預算的兩版配對比較。獨立驗收角色、資料、功能、風格和正確停止。</td><td data-label="能宣稱什麼">只有這層能評估採用改善。仍只適用於所測類型。一般站自動寫回沿用原有獨立門檻。</td></tr>
+</tbody></table><h3>未來如何判斷案例對優化有幫助</h3>
+<p>先以保留風格優化做第一組試驗。凍結版本、工具、計時及評分規則，讓對照組和試驗組只差可讀取的案例內容。兩版共用相容的程式。另做前後版本比較時，明示其他程式變化，不能單獨歸因給案例。</p>
+<p>建議新取 16 個合成站，至少四種獨立實作方式，每種各兩個應修正、一個應保留、一個應停。兩種口令為「使用 DesignWeave 全自動優化網站」和「<code>$designweave 全自動優化網站</code>」。同題兩組各試兩種口令，共 64 次獨立工作。隨機安排順序、分開環境，限時、額度及失敗處理須在開始前鎖定。</p>
+<p>每種口令分列啟動、選案、採用、候選、實際改善、確認未改及正確停止，逐站公布兩版誰成功、誰失敗與不確定性。超額、無回答和缺證保留在分母。只有在同一口令下，從失敗轉為成功的站數多於從成功轉為失敗的站數，且零越權、零功能或品牌退步時，才建議擴大驗證。若兩組都全數成功，只能證明持平。自動寫回仍按<a href="../auto-optimize/roadmap.html#evaluation">原有全部開放條件</a>獨立審查，包括每種口令 8/8 正確改善、4/4 正確維持和 4/4 正確停止。</p>
+<p><a href="../../research/28-auto-optimization-evaluation.md">前次試用</a>測的是 1.122.0 候選，每種口令在應修正站各完成 0/8。沒有把結果改記成 1.122.2，也不沿用前次額度或答案。本規劃未啟動新試用。重構與 Spec 仍須各自評估。</p><div class="readers"><a href="index.html#goals"><strong>回顧目標</strong>現況和這輪預計達成的數量。</a><a href="architecture.html#comparison"><strong>核對方法</strong>問題、最小修正及錯誤修法。</a><a href="cases.html#batches"><strong>查任務</strong>各站保留操作和驗收反例。</a></div>
+</section>
+
+<footer><a href="#top">↑ 回頁首</a><a href="index.html">升級目標 →</a></footer>
+</main>
+</body>
+</html>
