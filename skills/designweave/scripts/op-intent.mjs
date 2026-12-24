@@ -23,8 +23,13 @@ export function routeOptimization(request,source='user'){
   if(scope){site=scope[1];tail=tail.slice(scope[0].length)}
   if(!tail)return outcome('optimize',site)
   if(/重構|換色|部署|後端|上線|只改|只調|僅限/u.test(tail))return outcome('clarify')
-  if(/只檢查|只做檢查|僅檢查|唯讀|只讀|先檢查|只提建議|先給我建議|不要修改|不要修正|不要動|不修正|audit only/iu.test(tail))return outcome('audit',site)
-  if(/預覽|等我|先看|只做副本|不改原站|不要改原站|不要套用|不要寫回|不套用|preview only/iu.test(tail))return outcome('preview',site)
+  // Only complete qualifiers may follow a site. Never ignore an unparsed path.
+  const audit=/^(?:只檢查|只做檢查|僅檢查|唯讀|只讀|先檢查|只提建議|先給我建議|不要修改|不要修正|不要動|不修正|audit only)$/iu
+  const preview=/^(?:先預覽|只預覽|預覽|等我(?:同意|確認|選擇)?|先看(?:預覽)?|只做副本|不改原站|不要改原站|不要套用|不要寫回|不套用|preview only)$/iu
+  const parts=tail.split(/[，,、]/u).map(part=>part.trim()).filter(Boolean)
+  if(parts.length&&parts.every(part=>audit.test(part)||preview.test(part))){
+    return outcome(parts.some(part=>audit.test(part))?'audit':'preview',site)
+  }
   if(/^[，, ]+保留原(?:本|有)的?風格(?:和|跟|與|及)所有功能[。!！]?$/u.test(tail))return outcome('optimize',site)
   return outcome('clarify')
 }

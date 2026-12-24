@@ -19,6 +19,18 @@ test('OP1 | keep the entire instruction and distinguish local optimization from 
   for(const s of ['先預覽','等我同意','不要套用','不改原站'])assert.equal(classify(request+'，'+s).route,'preview')
   await assert.rejects(main(['route','--request',request,'--write']))
 })
+test('OP1 | an unresolved site never grants access to the parent',async()=>{
+  for(const mode of ['先預覽','只檢查','preview only','audit only']){
+    const valid=classify(`${request} ./Client/ui-2，${mode}`)
+    assert.equal(valid.site,'Client/ui-2')
+    assert.equal(valid.route,/預覽|preview/u.test(mode)?'preview':'audit')
+    for(const path of ['./Client.v2','./../x','./a/../../b','./','./Client v2','./甲','C:\\site','/site','./a ./b']){
+      const s=`${request} ${path}，${mode}`
+      assert.deepEqual(classify(s),{route:'clarify',inspect:false,copy:false,apply:false},s)
+      await assert.rejects(optimizationAccess({request:s}),/direct website optimization request/)
+    }
+  }
+})
 test('OP1 | scope, fresh approval, narrowing and cancellation',async()=>{
   const root=await mkdtemp(join(tmpdir(),'op-intent-'))
   await mkdir(join(root,'Client'))
